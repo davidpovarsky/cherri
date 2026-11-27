@@ -86,10 +86,10 @@ func TestP15CacheNativeConditionEncoding(t *testing.T) {
 }
 func TestP15CacheRejectsUnqualifiedPersistence(t *testing.T) {
 	cases := []struct{ name, body, legacyBody, options, legacyOptions string }{
-		{"list", "yield [1,2]", "yield [1,2]", "", ""},
-		{"dictionary", "yield {\"x\":1}", "yield {\"x\":1}", "", ""},
+		{"nested_list_or_legacy_list", "yield [[1,2]]", "yield [1,2]", "", ""},
+		{"optional_map_or_legacy_dictionary", "let item:Map<Text,Optional<Number>>={\"x\":none}\nyield item", "yield {\"x\":1}", "", ""},
 		{"optional_absence", "yield none", "yield nil", "", ""},
-		{"json_null", "yield null", "yield nil", "", ""},
+		{"nested_null_or_legacy_absence", "yield [null]", "yield nil", "", ""},
 		{"native_file", "yield getType(text(\"file\"),\"public.data\")", "yield getType(text(\"file\"),\"public.data\")", "", ""},
 		{"void", "wait(1)", "wait(1)", "", ""},
 		{"negative_ttl", "yield 1", "yield 1", "key:\"key\",ttl:-1", "\"key\",-1"},

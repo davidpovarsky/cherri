@@ -1,0 +1,7 @@
+// Compiler/source fixture only; native persistence acceptance is separate.
+shortcut "Typed structural cache" { version:"27" }
+let result=cache(key:"typed-structural-example",ttl:300){
+    let values:Map<Text,List<Bool>>={"empty":[],"values":[false,true,false]}
+    yield values
+}
+return result
