@@ -139,7 +139,32 @@ def number_json_as_text(actions):
    r[0]["WFItemType"]=0;return
  raise AssertionError("Number JSON fragment field missing")
 
+
+def retag_carrier(actions,action,key):
+ for item in actions:
+  p=params(item);value=p.get(key)
+  if name(item)!=action or not isinstance(value,dict):continue
+  if value.get("WFSerializationType")=="WFTextTokenString":
+   state=value["Value"];assert state["string"]=="\ufffc"
+   references=state["attachmentsByRange"];assert set(references)=={"{0, 1}"}
+   p[key]={"WFSerializationType":"WFTextTokenAttachment","Value":references["{0, 1}"]}
+  else:
+   assert value["WFSerializationType"]=="WFTextTokenAttachment"
+   p[key]={"WFSerializationType":"WFTextTokenString","Value":{"string":"\ufffc","attachmentsByRange":{"{0, 1}":value["Value"]}}}
+  return
+ raise AssertionError(("native carrier mutation site missing",action,key))
+def match_bare_attachment(actions):retag_carrier(actions,"text.match","text")
+def replace_bare_attachment(actions):retag_carrier(actions,"text.replace","WFInput")
+def split_bare_attachment(actions):retag_carrier(actions,"text.split","text")
+def number_token_string(actions):retag_carrier(actions,"number","WFNumberActionNumber")
+def combine_token_string(actions):retag_carrier(actions,"text.combine","text")
+
 FAULTS=[
+ ("text_match_bare_attachment","list_number",match_bare_attachment),
+ ("text_replace_bare_attachment","list_number",replace_bare_attachment),
+ ("text_split_bare_attachment","list_number",split_bare_attachment),
+ ("number_token_string","list_number",number_token_string),
+ ("combine_token_string","list_number",combine_token_string),
  ("drop_list_item","list_number",drop_list),
  ("reorder_list_items","list_number",reorder_list),
  ("omit_nested_empty_array_value","map_list",drop_empty_array_state),

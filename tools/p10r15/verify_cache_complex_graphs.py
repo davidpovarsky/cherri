@@ -8,12 +8,72 @@ evidence and does not catch native parser/conversion failures into cache misses.
 Expected typed values and archival nodes are authored independently below.
 """
 from pathlib import Path
-import argparse,base64,copy,hashlib,json,math,re,sys
+import argparse,base64,copy,functools,hashlib,json,math,re,sys
 from verify_cache_graphs import Graph,NativeAbort,Date,number,text
 
 NULL={"_cherri_value_cell_v1":"1","kind":"null","has_value":"1"}
 NUMBER=r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?"
 B64=r"(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?"
+
+
+# Parameter envelopes are checked before semantic execution. Resolving a token
+# string and a bare attachment to the same modeled value is not native wire
+# qualification. The four scalar consumers below are bound to independently
+# captured Apple state samples; Combine keeps its declared whole-list input.
+@functools.lru_cache(maxsize=1)
+def native_carrier_contract():
+ root=Path(__file__).resolve().parents[2]
+ paths={name:root/"docs/apple-runtime/macos-27"/name for name in ("parameter-encodings.json","encoding-table.json")}
+ encodings=json.loads(paths["parameter-encodings.json"].read_bytes())["actionParameters"]
+ states=json.loads(paths["encoding-table.json"].read_bytes())["stateClasses"]
+ specs=[
+  ("text.match","text","WFTextInputParameter","WFVariableStringParameterState"),
+  ("text.replace","WFInput","WFTextInputParameter","WFVariableStringParameterState"),
+  ("text.split","text","WFTextInputParameter","WFVariableStringParameterState"),
+  ("number","WFNumberActionNumber","WFNumberFieldParameter","WFNumberStringSubstitutableState"),
+ ]
+ samples={}
+ for action,key,field_class,state in specs:
+  fields=[p for p in encodings["is.workflow.actions."+action] if p["key"]==key]
+  assert len(fields)==1 and fields[0]["class"]==field_class and fields[0]["singleStateClass"]==state,("native parameter binding",action,key,fields)
+  samples[(action,key)]=states[state]["variable:ActionOutput"]
+ samples[("text.combine","text")]={"WFSerializationType":"WFTextTokenAttachment","Value":{"Type":"ActionOutput"}}
+ return samples,{name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in paths.items()}
+
+def native_carrier_refs(value):
+ if isinstance(value,dict):
+  return ([value] if value.get("Type")=="ActionOutput" else [])+[
+   ref for child in value.values() for ref in native_carrier_refs(child)]
+ if isinstance(value,list):return [ref for child in value for ref in native_carrier_refs(child)]
+ return []
+
+def validate_native_carriers(actions):
+ samples,_=native_carrier_contract();prior={};counts={}
+ for index,action in enumerate(actions):
+  name=action["WFWorkflowActionIdentifier"].removeprefix("is.workflow.actions.")
+  params=action.get("WFWorkflowActionParameters") or {}
+  key="WFInput" if name=="text.replace" else "WFNumberActionNumber" if name=="number" else "text"
+  sample=samples.get((name,key))
+  if sample is not None:
+   actual=params[key]
+   if name!="number" or isinstance(actual,dict):
+    refs=native_carrier_refs(actual)
+    assert len(refs)==1,("native carrier reference count",index,name,key,len(refs))
+    ref=refs[0];uuid=ref.get("OutputUUID")
+    assert uuid in prior and prior[uuid],("native carrier producer",index,name,uuid)
+    expected=copy.deepcopy(sample)
+    identity={"Type":"ActionOutput","OutputUUID":uuid,"OutputName":prior[uuid]}
+    if expected["WFSerializationType"]=="WFTextTokenString":
+     expected["Value"]["attachmentsByRange"]["{0, 1}"]=identity
+    else:
+     assert expected["WFSerializationType"]=="WFTextTokenAttachment"
+     expected["Value"]=identity
+    assert actual==expected,("native parameter carrier",index,name,key,actual,expected)
+    label=name+"."+key;counts[label]=counts.get(label,0)+1
+  if params.get("UUID"):
+   assert params["UUID"] not in prior,("duplicate producer UUID",index,params["UUID"])
+   prior[params["UUID"]]=params.get("CustomOutputName")
+ return counts
 
 def json_text(value,compact_numbers=True,pretty=False):
  def normalize(v):
@@ -277,6 +337,7 @@ def test_case(record,mode):
  test=record["test"];global_value=test=="TestP15CacheComplexGlobalNamespace"
  name="map_number" if global_value else test.split("/")[1]
  kind,value=EXPECTED[name];actions=record["actions"]
+ validate_native_carriers(actions)
  assert not record.get("error"),record.get("error")
  bypass=test.startswith("TestP15CacheComplexZeroTTLGraphs")
  unsafe=name in ("map_path_key","map_empty_key")
@@ -412,6 +473,7 @@ def corrupt_nodes(kind,node):
 
 def capture_case(record,mode):
  assert not record.get("error"),record.get("error")
+ validate_native_carriers(record["actions"])
  zero="/ttl=0/" in record["test"]
  scenarios=[("ttl0",(1000,),3,2,0)] if zero else [
   ("second_hit",(1000,1010,1020),2,1,1),
@@ -448,7 +510,7 @@ def main():
     checked.append({"test":record["test"],"graph_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"mode":mode,"cases":cases})
    except (AssertionError,NativeAbort,KeyError,ValueError,TypeError) as error:
     failures.append({"test":record["test"],"mode":mode,"error":repr(error)})
- result={"status":"PASS" if not failures and checked else "FAIL","scope":"Independent actual emitted graph model; native parser/conversion aborts are retained; no native acceptance.","graphs":len({x["test"] for x in checked+failures}),"model_runs":len(checked),"scenarios":sum(len(x["cases"]) for x in checked),"modes":modes,"checks":checked,"failures":failures}
+ result={"status":"PASS" if not failures and checked else "FAIL","scope":"Independent actual emitted graph model; native parser/conversion aborts are retained; no native acceptance.","graphs":len({x["test"] for x in checked+failures}),"model_runs":len(checked),"scenarios":sum(len(x["cases"]) for x in checked),"native_carrier_metadata_sha256":native_carrier_contract()[1],"modes":modes,"checks":checked,"failures":failures}
  print(json.dumps(result,ensure_ascii=False,indent=2))
  return 0 if result["status"]=="PASS" else 1
 if __name__=="__main__":sys.exit(main())

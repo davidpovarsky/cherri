@@ -87,7 +87,7 @@ The initial production RED captured 47 named failures and eight exclusion passes
 
 Further retained intermediate runs exposed a source-type value/pointer admission error, a source fixture that used an already-rejected literal empty key, and a test helper incorrectly applied to TTL zero. Independent review identified an empty-regex-match guard gap and Split empty-component ambiguity before qualification. An actual-graph pilot separately exposed integral JSON count spelling (`3.0`) inconsistent with the node count grammar; its five model failures are preserved.
 
-### Actual final cohorts
+### Initial source cohorts (frozen at `83f1e9ac`)
 
 | Original result | Actual scope and outcome | SHA-256 |
 | --- | --- | --- |
@@ -100,8 +100,37 @@ Further retained intermediate runs exposed a source-type value/pointer admission
 | `model-final-01/capture-detail/result.original.json` | Unmodified scalar capture oracle: eight graphs, 64 scenarios, 16 rejected mutations | `c0ec6031b2450a67dbd0fc7277da49612f16c1f4bcd4e4586c9c7299a55141be` |
 | `guard-counterexamples-01/result.original.json` | Six source-bound guard observations: original empty-numeric/Split counterexamples and fixed controls, retained v1 alias limitation, v2 lexical guard | `4065d6be651f55b81b27134d7a96ea74e9eeeb011154fefe5694acfc4ae297e9` |
 
-The Go cohorts cover **399 distinct named passing test identities** after the three test-only failures were resolved. The second run's five passes overlap the first; they are not five additional unique tests. Both completed Go owners and the five final model subprocesses record parent reaping and an absent owned process group. No final run timed out or changed its pinned source during execution. The only Go file changed between the combined cohort and targeted rerun was the test-only TTL-zero guard in `p15_cache_complex_test.go`.
+The two initial Go cohorts cover **399 distinct named passing test identities** after the three test-only failures were resolved. The second run's five passes overlap the first; they are not five additional unique tests. Both completed Go owners and the five final model subprocesses record parent reaping and an absent owned process group. No final run timed out or changed its pinned source during execution. The only Go file changed between the combined cohort and targeted rerun was the test-only TTL-zero guard in `p15_cache_complex_test.go`.
 
-The final handoff records source hashes, original commands/results, process closure, the independent model modes, actual miss-produced archives reused by separate hit executions, independently authored good/bad archives, typed downstream values, captured writes, expiry/rollback/scope controls and causal graph mutations. Model and Go counts describe their exact cohorts and must not be added as disjoint tests.
+The initial handoff records source hashes, original commands/results, process closure, the independent model modes, actual miss-produced archives reused by separate hit executions, independently authored good/bad archives, typed downstream values, captured writes, expiry/rollback/scope controls and causal graph mutations. Model and Go counts describe their exact cohorts and must not be added as disjoint tests.
+
+
+### Native parameter carrier review and repair
+
+Independent review of frozen implementation `83f1e9ac97901a2739bb3663273c7df1fa9c020a` found four new-helper parameter envelopes that did not match the captured macOS 27 native state contract. The repair changes only these four production lines:
+
+| Dynamic consumer | Captured state | Correct carrier |
+| --- | --- | --- |
+| `text.match.text` | `WFVariableStringParameterState` | `WFTextTokenString` |
+| `text.replace.WFInput` | `WFVariableStringParameterState` | `WFTextTokenString` |
+| `text.split.text` | `WFVariableStringParameterState` | `WFTextTokenString` |
+| `number.WFNumberActionNumber` | `WFNumberStringSubstitutableState` | `WFTextTokenAttachment` |
+
+The `text.combine.text` whole-list input remains a bare attachment. Numeric Dictionary rows retain the existing typed-row token-string convention. No original scalar/Date branch changed.
+
+The test oracle reads `docs/apple-runtime/macos-27/parameter-encodings.json` and `encoding-table.json` directly, substitutes only the actual preceding producer's UUID/name into the captured sample, and compares the complete envelope, placeholder and UTF-16 attachment range. Six actual Debug/Release structural graphs cover Number lists, Text maps and definite null. Ten independent corruptions cover the four wrong carriers, a coercing Combine carrier, incorrect placeholder/range, an extra field and wrong producer identity/name.
+
+On unchanged `83f1` production, the new oracle produced **31 named FAIL and 17 PASS**: all four defective consumer paths failed in all six graphs, with their parent cases; whole-list Combine and oracle controls passed. The original RED output is retained. After the four-line repair, the focused GREEN includes the carrier oracle, all complex-cache families and existing authored Text carrier controls: **133 named PASS, zero FAIL**, with 75 emitted records.
+
+The initial semantic model resolved both carrier forms to a modeled value; its historical PASS did not qualify the native envelopes. The updated structural model checks the captured-state contract before semantic execution. Five additional actual-graph mutations independently restore each wrong carrier, including the unchanged Combine control, and must fail that gate. Native execution remains unperformed.
+
+| Follow-up original | Actual outcome | SHA-256 |
+| --- | --- | --- |
+| `carrier-red-01/receipt.original.json` | 31 named FAIL / 17 PASS, six graphs, Go exit 1; production `83f1` unchanged | `85aa8a93b607ab1ed2bcede684537422cc1ddd569b6cfe80abb67470c367da5d` |
+| `carrier-green-01/receipt.original.json` | 133 named PASS / 0 FAIL, 75 emitted records, Go exit 0 | `4134fbe98bbf4867995d2e8beea5a9f5de3e4f9962ebc1bdf2891da589300b57` |
+| `carrier-model-01/structural.stdout.original.json` | 62 new actual graphs, 186 mode runs, 4,185 scenarios, all PASS after native-envelope validation | `ef75b3bc78a1d3d3b01b0bae61d616de21cb9e9a483535d8780f9dbd076aee34` |
+| `carrier-model-01/structural-faults.stdout.original.json` | 20 actual graph mutations, all rejected, including five native-carrier mutations | `d256ee774aafe40f2b4848e4eae0420bda488ecf682b38f760f4fd6ca0457f5c` |
+
+Both Go owners and both follow-up model subprocesses record the parent reaped and the owned process group absent, with no timeout or signal. All pinned source and model inputs stayed unchanged during their respective runs. The initial cohorts and follow-up overlap; their counts are not additive. The original `83f1` handoff, failures and receipts remain immutable, with a separately named follow-up handoff binding the repair.
 
 All original task obligations outside the admitted matrix and the required native gates remain open.

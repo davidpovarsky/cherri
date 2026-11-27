@@ -24,12 +24,12 @@ func (b *scopedCacheEmitter) valueCharacters(value *Reference) *Reference {
 }
 func (b *scopedCacheEmitter) valueMatch(value *Reference, pattern any) *Reference {
 	return b.produce("text.match", map[string]any{
-		"WFMatchTextPattern": pattern, "text": cacheReference(value), "WFMatchTextCaseSensitive": true,
+		"WFMatchTextPattern": pattern, "text": cacheText(value), "WFMatchTextCaseSensitive": true,
 	})
 }
 func (b *scopedCacheEmitter) valueReplace(value *Reference, pattern string) *Reference {
 	return b.produce("text.replace", map[string]any{
-		"WFInput": cacheReference(value), "WFReplaceTextFind": pattern,
+		"WFInput": cacheText(value), "WFReplaceTextFind": pattern,
 		"WFReplaceTextReplace": "", "WFReplaceTextRegularExpression": true, "WFReplaceTextCaseSensitive": true,
 	})
 }
@@ -52,7 +52,7 @@ func (b *scopedCacheEmitter) valueType(value, witness *Reference) {
 }
 func (b *scopedCacheEmitter) valueSplit(value *Reference, separator string) *Reference {
 	var parts = b.produce("text.split", map[string]any{
-		"text": cacheReference(value), "WFTextSeparator": "Custom", "WFTextCustomSeparator": separator,
+		"text": cacheText(value), "WFTextSeparator": "Custom", "WFTextCustomSeparator": separator,
 	})
 	b.rejectIf(b.count(parts), 4, 0, OperandNumber)
 	b.valueValid(func() {
@@ -128,7 +128,7 @@ func (b *scopedCacheEmitter) valueParseNumber(text *Reference) *Reference {
 	b.valueValid(func() {
 		// The lexical guard excludes Boolean/null/string tokens. Native number
 		// range/conversion errors are not caught or advertised as cache misses.
-		var number = b.produce("number", map[string]any{"WFNumberActionNumber": cacheText(text)})
+		var number = b.produce("number", map[string]any{"WFNumberActionNumber": cacheReference(text)})
 		b.rejectIf(b.count(number), 5, 1, OperandNumber)
 		b.valueValid(func() {
 			b.valueType(number, b.numberType)
