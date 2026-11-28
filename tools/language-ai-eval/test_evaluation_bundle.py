@@ -393,11 +393,28 @@ class ProvenanceControls(unittest.TestCase):
                 eb.read_regular(actual, 8)
 
     @contextmanager
-    def prepared_profile_control(self, profile):
+    def prepared_profile_control(self, profile, *, changed_guide=None):
         # Public deterministic unit material: no fresh seed or compiler executes.
         repository = Path(eb.__file__).resolve().parents[2]
         version = profile.rsplit("/", 1)[1]
-        output = self.root / ("offline-profile-" + version)
+        # These profiles freeze their public guides independently of evolving
+        # documentation. Supply exact historical bytes only in this existing
+        # synthetic source/compiled-binary control; never repin production.
+        original_read = eb.read_regular
+        frozen = {}
+        for arm, relative in eb.GUIDE_FILES.items():
+            fixture = Path(__file__).with_name("testdata") / "reviewed-guides" / (arm + ".md")
+            raw = original_read(fixture)
+            self.assertEqual(eb.digest(raw), eb.GUIDE_HASHES[arm])
+            frozen[repository / relative] = raw
+        if changed_guide is not None:
+            self.assertIn(changed_guide, eb.GUIDE_FILES)
+            frozen[repository / eb.GUIDE_FILES[changed_guide]] += b"synthetic unreviewed guide drift\n"
+        def reviewed_input(path, *args, **kwargs):
+            value = frozen.get(Path(path))
+            return value if value is not None else original_read(path, *args, **kwargs)
+        suffix = "-changed-" + changed_guide if changed_guide is not None else ""
+        output = self.root / ("offline-profile-" + version + suffix)
         compiler = self.root / ("nonexecutable-compiler-control-" + version)
         compiler.write_bytes(b"synthetic compiler control; never execute\n")
         compiler_hash = eb.digest(compiler.read_bytes())
@@ -419,15 +436,26 @@ class ProvenanceControls(unittest.TestCase):
             if arguments == ["rev-parse", "HEAD"]:
                 return b"cccccccccccccccccccccccccccccccccccccccc\n"
             if len(arguments) == 2 and arguments[0] == "show":
-                return (repository / arguments[1].split(":", 1)[1]).read_bytes()
+                path = repository / arguments[1].split(":", 1)[1]
+                return frozen[path] if path in frozen else path.read_bytes()
             raise AssertionError("unexpected synthetic source operation")
-        with mock.patch.object(eb, "COMPILER_SHA256", compiler_hash), \
+        with mock.patch.object(eb, "read_regular", side_effect=reviewed_input), \
+             mock.patch.object(eb, "COMPILER_SHA256", compiler_hash), \
              mock.patch.object(eb, "V2_COMPILER_SHA256", compiler_hash), \
              mock.patch.object(eb.secrets, "token_bytes", return_value=bytes(range(32))) as seed, \
              mock.patch.object(eb.subprocess, "check_output", side_effect=git_control):
             eb.create_bundle(output, repository, compiler, receipt, response, profile=profile)
             seed.assert_called_once_with(32)
             yield eb.load_bundle(output, require_anchor=False)
+
+    def test_frozen_profile_guide_drift_rejects_without_repinning_before_signature(self):
+        for profile in (eb.PROFILE, eb.V2_PROFILE):
+            for arm in eb.GUIDE_FILES:
+                with self.subTest(profile=profile, arm=arm), mock.patch.object(eb, "crypto") as crypto:
+                    with self.assertRaisesRegex(eb.BundleError, "UNREVIEWED_GUIDE"):
+                        with self.prepared_profile_control(profile, changed_guide=arm):
+                            self.fail("unreviewed guide reached a sealed bundle")
+                    crypto.assert_not_called()
 
     def test_profile_v1_constants_and_fresh_instance_derivation_are_preserved(self):
         self.assertEqual(eb.PROFILE, "fresh-six-exact-instances/v1")

@@ -1,0 +1,24 @@
+{
+  "schema": "cherri-offline-frozen-guide-fixtures/1",
+  "sourceCommits": [
+    "b791ce0616d1821cebfc57909a6bc50a195ca68c",
+    "57b6d919757e1d0262993c6f11c6dc1cd17d6177"
+  ],
+  "guides": {
+    "legacy": {
+      "originalPath": "docs/agent-technical-reference.md",
+      "fixture": "legacy.md",
+      "bytes": 25040,
+      "sha256": "d0fc72289957f6f94eef37f21949b71befc363fa80bffb9c2e5bddab83b0d86e",
+      "gitBlob": "ee31185668598f3b26013957877c3e2753b1442e"
+    },
+    "v2": {
+      "originalPath": "docs/language-v2/language-guide.md",
+      "fixture": "v2.md",
+      "bytes": 9694,
+      "sha256": "e2bda24b3431c62c6307cd4a817edd553e7c2efbbb69600c63d43cbaf5c028b3",
+      "gitBlob": "aa9211ca102f3f9a822f072909cf94c07bcae119"
+    }
+  },
+  "scope": "Exact public guide inputs for synthetic offline v1/v2 unit controls only. Production GUIDE_HASHES, code-root reads, Git equality, provider profiles and acceptance gates are unchanged. These fixtures do not qualify current evolving documentation or any real evaluation bundle."
+}
