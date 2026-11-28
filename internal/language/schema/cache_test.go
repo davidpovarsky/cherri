@@ -57,7 +57,7 @@ func TestCacheOptionsAndScalarKinds(t *testing.T) {
 	for _, entry := range []struct {
 		value types.Type
 		kind  string
-	}{{types.Text, "text"}, {types.Number, "number"}, {types.Bool, "bool"}, {types.Void, ""}, {types.JsonNull, ""}, {types.JsonValue, ""}, {types.AnyContent, ""}, {types.NewOptional(types.Text), ""}, {types.NewList(types.Number), ""}, {types.NewMap(types.Text, types.Number), ""}} {
+	}{{types.Text, "text"}, {types.Number, "number"}, {types.Bool, "bool"}, {types.Void, ""}, {types.JsonNull, "null"}, {types.JsonValue, ""}, {types.AnyContent, ""}, {types.NewOptional(types.Text), ""}, {types.NewList(types.Number), "list<number>"}, {types.NewMap(types.Text, types.Number), "map<number>"}} {
 		if got := CacheValueKind(entry.value); got != entry.kind {
 			t.Fatalf("%s: %q", entry.value, got)
 		}

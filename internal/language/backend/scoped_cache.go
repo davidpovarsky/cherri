@@ -10,6 +10,7 @@ type ScopedCacheConfig struct {
 	Namespace, Kind string
 	TTL             float64
 	Global          bool
+	Shape           *CacheValueShape
 }
 type ScopedCacheEmitter func(identifier string, parameters map[string]any, outputUUID, outputName string) error
 
@@ -23,7 +24,11 @@ func EmitScopedCache(config ScopedCacheConfig, prefix string, nextID func() stri
 	if math.IsNaN(config.TTL) || math.IsInf(config.TTL, 0) || config.TTL < 0 {
 		return nil, fmt.Errorf("E_CACHE_TTL: invalid native lifecycle TTL")
 	}
-	if config.Kind != "text" && config.Kind != "number" && config.Kind != "bool" && config.Kind != "date" {
+	if config.Shape != nil {
+		if identity := config.Shape.Identity(); identity == "" || identity != config.Kind {
+			return nil, fmt.Errorf("E_CACHE_VALUE_TYPE: invalid structural archive contract")
+		}
+	} else if config.Kind != "text" && config.Kind != "number" && config.Kind != "bool" && config.Kind != "date" {
 		return nil, fmt.Errorf("E_CACHE_VALUE_TYPE: unsupported archive type")
 	}
 	b := &scopedCacheEmitter{config: config, prefix: prefix, nextID: nextID, emit: emit}
@@ -49,6 +54,10 @@ func EmitScopedCache(config ScopedCacheConfig, prefix string, nextID func() stri
 	b.numberType = b.produce("getitemtype", map[string]any{"WFInput": cacheReference(b.zero)})
 	dictionary := b.produce("dictionary", map[string]any{"WFItems": SemanticValue{Kind: ValDict, DictVal: []DictEntry{{Key: "witness", Value: SemanticValue{Kind: ValBool, BoolVal: true}}}}})
 	b.dictionaryType = b.produce("getitemtype", map[string]any{"WFInput": cacheReference(dictionary)})
+	if config.Shape != nil {
+		var boolean = b.lookup(dictionary, "witness")
+		b.booleanType = b.produce("getitemtype", map[string]any{"WFInput": cacheReference(boolean)})
+	}
 	b.epoch = b.produce("date", map[string]any{"WFDateActionMode": "Specified Date", "WFDateActionDate": "1970-01-01T00:00:00Z"})
 	if config.Kind == "date" {
 		b.dateType = b.produce("getitemtype", map[string]any{"WFInput": cacheReference(b.epoch)})
@@ -97,6 +106,8 @@ type scopedCacheEmitter struct {
 	emit                                                             ScopedCacheEmitter
 	err                                                              error
 	zero, one, textType, numberType, dictionaryType, dateType, epoch *Reference
+	booleanType                                                      *Reference
+	valueSerial                                                      int
 }
 
 func cacheReference(value *Reference) SemanticValue {
@@ -195,6 +206,10 @@ func (b *scopedCacheEmitter) readEnvelope(envelope, now *Reference) {
 	})
 }
 func (b *scopedCacheEmitter) readKnownEnvelope(envelope, now *Reference) {
+	if b.config.Shape != nil {
+		b.readStructuralEnvelope(envelope, now)
+		return
+	}
 	b.set("valid", b.one)
 	fields := map[string]*Reference{}
 	for _, key := range []string{"version", "typeTag", "created", "expires", "ttl", "value", "namespace"} {
@@ -267,6 +282,10 @@ func (b *scopedCacheEmitter) readKnownEnvelope(envelope, now *Reference) {
 	})
 }
 func (b *scopedCacheEmitter) storeEnvelope(value *Reference) {
+	if b.config.Shape != nil {
+		b.storeStructuralEnvelope(value)
+		return
+	}
 	// Native scalar contracts are checked before storage. Failure is explicit:
 	// no typed source promise is satisfied by coercing an unexpected collection.
 	if b.config.Kind != "text" {

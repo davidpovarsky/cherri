@@ -9,7 +9,7 @@ func TestCacheDatePersistenceAdmission(t *testing.T) {
 	if got := CacheValueKind(types.Date); got != "date" {
 		t.Fatalf("Date persistence kind = %q", got)
 	}
-	for _, value := range []types.Type{types.NewOptional(types.Date), types.File, types.JsonNull, types.JsonValue, types.NewList(types.Date)} {
+	for _, value := range []types.Type{types.NewOptional(types.Date), types.File, types.JsonValue, types.NewList(types.Date)} {
 		if got := CacheValueKind(value); got != "" {
 			t.Fatalf("unqualified %s admitted as %q", value, got)
 		}

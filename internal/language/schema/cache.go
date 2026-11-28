@@ -67,6 +67,10 @@ func (options CacheOptions) Namespace(kind string) string {
 	if options.Global {
 		scope = "global"
 	}
+	if kind == "null" || strings.HasPrefix(kind, "list<") || strings.HasPrefix(kind, "map<") {
+		var shape = sha256.Sum256([]byte(kind))
+		return "cherri.cache.v2." + scope + "." + hex.EncodeToString(shape[:]) + "." + hex.EncodeToString(sum[:])
+	}
 	return "cherri.cache.v1." + scope + "." + kind + "." + hex.EncodeToString(sum[:])
 }
 func CacheValueKind(value types.Type) string {
@@ -83,6 +87,9 @@ func CacheValueKind(value types.Type) string {
 	case types.Date.Equals(value):
 		return "date"
 	default:
+		if shape := CacheValueShape(value); shape != nil {
+			return shape.Identity()
+		}
 		return ""
 	}
 }
@@ -142,7 +149,7 @@ func init() {
 			parameter("global", types.Bool, true), parameter("sensitive", types.Bool, true), parameter("allowSensitive", types.Bool, true)},
 		EvidenceStatus: EvidenceInferred, Docs: ActionDocs{
 			Title: "Cache Typed Value with TTL", Category: "storage",
-			Description:      "Legacy and V2 scalar scoped block with no block parameters. Lazy iOS27 Stored Content cache for source-typed Text, Number, Bool and Date. Date uses an epoch-offset archive with exact native reconstruction guards; its original object is returned on a miss. The body must return one supported value; Void and unqualified complex/native objects are rejected. Literal key/ttl/scope; ttl0 bypasses storage. Versioned scalar envelope, post-body expiry, clock rollback and changed-policy misses. Sensitive values require explicit opt-in. Dictionary/List/Optional/JsonNull/File, atomic compare-and-set and recoverable native parser/storage errors are not supported; native cache acceptance remains pending.",
+			Description:      "Scoped block with no block parameters. Lazy iOS27 Stored Content cache for present source-typed Text, Number, Bool and Date in Legacy/V2. V2 additionally admits source-proven Map<Text,T>/List<T> with recursive Text/Number/Bool leaves, excluding direct nested Lists, and definite JsonNull. Structural v2 archives validate full recursive type, counts and canonical text; nonempty path-free Unicode Map keys are supported, while an unsupported runtime key/leaf skips persistence and returns the original body value. JsonNull reconstructs its canonical private cell; Optional, mixed/unknown/private nested values, Record, Legacy containers and File remain unsupported. Date retains exact epoch-offset reconstruction guards. Literal key/ttl/scope, sensitive opt-in, ttl0 bypass, post-body expiry, rollback and policy misses are preserved. Native parser/conversion/storage errors, atomic compare-and-set and native/iPad acceptance remain outside this source implementation.",
 			InsertionSnippet: "cache(key:\"key\", ttl:300) { <#typed value#> }",
 		},
 	}
