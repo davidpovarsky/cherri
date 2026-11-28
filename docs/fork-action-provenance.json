@@ -1523,6 +1523,32 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "makeArchive",
+      "identifier": "is.workflow.actions.makezip",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/documents.cherri",
+      "forkLocations": [
+        "action.go",
+        "archive_format_codec.go",
+        "decompile.go",
+        "archive_format_codec_test.go",
+        "tests/archive_format.cherri",
+        "docs/archive-format-codec.md"
+      ],
+      "firstForkCommit": "8df6923ce0852daa62475b82f141174d8ba7ee26",
+      "change": "Encode the eight existing dotted makeArchive literal formats as native WFArchiveFormat IDs. Decode those IDs back to public spellings, retain raw fallback for historical dotted or unknown native IDs, and withhold direct preview edit origin from converted values.",
+      "reason": "The retained macOS 27 Make Archive metadata distinguishes native IDs such as zip from display titles such as .zip; the inherited literal serializer wrote the title.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (SHA256 79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f), is.workflow.actions.makezip / WFArchiveFormat cases; TestP10R15ArchiveFormat* and docs/archive-format-codec.md record independent metadata expectations, pre-overlay native action graph roundtrips, and frozen RED/GREEN receipt hashes.",
+      "notes": [
+        "The public signature, eight-member enum, optional/default behavior, runtime references and explicit raw/native.action values are preserved. cpgz is not added to the public API.",
+        "Source and wire-metadata compatibility only. This change does not explain or repair the separately observed runtime failure, prove File output, or close full macro, signed, physical iPad or formal 179-case acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
@@ -3489,6 +3515,25 @@
       "reason": "Original task1220544665232021 requires configurable traversal beyond same-origin URL next markers. Exact Mac RED63 established missing arguments/schema before production.",
       "evidence": "docs/language-v2/paginate-marker-modes-qualification-20261125.md; independent intake fa309c29eeee8964fb0cad18e0ecec28e379f58cda62602c86e8094232deed87 binds158 original passes and40 focused passes in separate actual MacGo1.27.4 runs,198 distinct identities,62+8 actual fixture products.",
       "note": "Compiler/schema/native-structure qualification only. Original failed run retained. CLI/model producer remains pending; no native Apple execution, HTTP status/retry/cancellation/Link, callback or full release acceptance is inferred."
+    },
+    {
+      "name": "P10R15 source-proven recursive cache persistence",
+      "locations": [
+        "internal/language/schema/cache.go",
+        "internal/language/schema/cache_values.go",
+        "internal/language/backend/cache_value_contract.go",
+        "internal/language/backend/scoped_cache.go",
+        "internal/language/backend/scoped_cache_value_text.go",
+        "internal/language/backend/scoped_cache_values.go",
+        "internal/language/lower/cache_blocks.go",
+        "tools/p10r15/verify_cache_complex_graphs.py",
+        "tools/p10r15/verify_cache_complex_faults.py"
+      ],
+      "firstForkCommit": "83f1e9ac97901a2739bb3663273c7df1fa9c020a",
+      "change": "Extend the existing Stored Content cache with source-proven present V2 Map<Text,T>/List<T> for recursive Text/Number/Bool leaves and definite JsonNull. Use full recursive type identity, all-Text v2 headers, guarded counted/Base64 child frames and deliberate canonical native reconstruction. Preserve existing scalar/Date v1, lazy Previous, TTL, scope, privacy and captured writes.",
+      "reason": "Original task1220544665232085 still had an unowned source gap for complex persistence. In-process tagged transport does not itself establish an archive codec; the single-reference result boundary cannot represent general Optional presence.",
+      "evidence": "docs/language-v2/cache-structural-persistence-20261127.md; accepted frozen source458d9cc20766deafdf30e2c7aa1e32955d80d829, handoff SHA2566570090cc1d8bf018f9ea314d0590ea9cceb7b2d1daf88b2d8420761e0d07804 and final review closure5fe9c5acf607b15dc0d8cdcaca6dcd8c576c6b35a5e48e7a2dca0dc9b5dca8e0. Follow-up original carrier GREEN133 named PASS;62 actual graphs/186 declared mode runs/4185 model scenarios;20 causal rejections. The earlier399 overlapping named passes and initial model outcomes retain their original source scope and superseded carrier limitation. No tests replayed during source adoption.",
+      "note": "Separate non-circular infrastructure metadata anchors83f1e9ac97901a2739bb3663273c7df1fa9c020a; four native parameter carrier repairs are458d9cc20766deafdf30e2c7aa1e32955d80d829. Both independent final reviewers accepted that exact source. No native runtime, File, general Optional/private mixed layouts, Record/Legacy containers, physical iPad/cross-run or full macro/179/release acceptance. Existing v1 Bool/Number native alias and error-recovery limitations remain explicit."
     }
   ]
 }

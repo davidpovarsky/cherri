@@ -4,6 +4,10 @@ Original task: [1220544665232085](https://app.asana.com/0/0/1220544665232085). B
 
 This is a bounded implementation and local qualification record. The original cache task remains open. No Apple runtime, physical iPad, cross-run persistence, signing, final 179 acceptance or release result is granted by this change.
 
+## Subsequent structural source increment
+
+The matrix below records the Date implementation checkpoint. The later, bounded V2 structural subset and its remaining exclusions are documented in [Source-proven structural cache persistence](cache-structural-persistence-20261127.md). That extension does not grant the original native or full-matrix acceptance.
+
 ## Implemented Date archive
 
 Both frontends now admit a present, source-typed Date result. The shared cache lifecycle still captures Previous before helpers and restores it immediately before the lazy miss body. TTL=0 emits only the body and original-value forwarding; no storage, clock or Date archive helpers are added.

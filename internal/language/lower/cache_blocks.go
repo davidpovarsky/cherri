@@ -42,7 +42,7 @@ func (l *Lowerer) lowerCacheBlock(call *syntax.CallExpr) (any, error) {
 	}
 	defer restore()
 	result, err := backend.EmitScopedCache(
-		backend.ScopedCacheConfig{Namespace: options.Namespace(kind), Kind: kind, TTL: options.TTL, Global: options.Global},
+		backend.ScopedCacheConfig{Namespace: options.Namespace(kind), Kind: kind, TTL: options.TTL, Global: options.Global, Shape: schema.CacheValueShape(l.exprTypes[call])},
 		prefix, l.GenerateUUID,
 		func(id string, params map[string]any, uuid, name string) error {
 			nodeID := uuid
