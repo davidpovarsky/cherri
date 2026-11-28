@@ -60,7 +60,8 @@ func TestCombinedEditorProducerInventory(t *testing.T) {
 		}
 	}
 	if len(combinedEditorProductionPaths) != 51 || !reflect.DeepEqual(deriveRepairTestIDs(row.ID, row.Title), combinedEditorTestIDs()) ||
-		!reflect.DeepEqual(deriveRepairFixtures(row.ID), combinedEditorProductionPaths) {
+		!reflect.DeepEqual(deriveRepairFixtures(row.ID), append(append([]string{}, combinedEditorProductionPaths...),
+			joinedNativeUIPath, joinedNativeContractPath, "ios/CherriApp/Diagnostics/EditorDeliveryObservation.swift")) {
 		t.Fatal("complete combined-service producer mapping changed")
 	}
 	if productionTestTimeout(combinedEditorTests) != 3*time.Minute {

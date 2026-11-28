@@ -103,6 +103,9 @@ func TestP15BRG32InstalledAIHarness(t *testing.T) {
 		"tools/language-ai-eval/test_process_group_cleanup.py",
 		"tools/language-ai-eval/test_runner.py",
 		"tools/language-ai-eval/test_sealed_runner.py",
+		"tools/language-ai-eval/testdata/reviewed-guides/legacy.md",
+		"tools/language-ai-eval/testdata/reviewed-guides/provenance.json",
+		"tools/language-ai-eval/testdata/reviewed-guides/v2.md",
 	}
 	if !reflect.DeepEqual(paths, expected) {
 		t.Fatalf("installed harness selection is not the complete tracked package: %v", paths)
@@ -121,9 +124,13 @@ func TestP15BRG32InstalledAIHarness(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		name := filepath.Base(path)
+		name := strings.TrimPrefix(path, "tools/language-ai-eval/")
 		hashes[name] = fmt.Sprintf("%x", sha256.Sum256(raw))
-		if err := os.WriteFile(filepath.Join(installed, name), raw, 0600); err != nil {
+		installedPath := filepath.Join(installed, filepath.FromSlash(name))
+		if err := os.MkdirAll(filepath.Dir(installedPath), 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(installedPath, raw, 0600); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -132,8 +139,8 @@ func TestP15BRG32InstalledAIHarness(t *testing.T) {
 	// It does not invoke any live provider or produce an AI quality score.
 	p15RunAIHarnessControlSuite(t, installed)
 	for _, path := range paths {
-		name := filepath.Base(path)
-		for _, file := range []string{filepath.Join(root, filepath.FromSlash(path)), filepath.Join(installed, name)} {
+		name := strings.TrimPrefix(path, "tools/language-ai-eval/")
+		for _, file := range []string{filepath.Join(root, filepath.FromSlash(path)), filepath.Join(installed, filepath.FromSlash(name))} {
 			raw, err := os.ReadFile(file)
 			if err != nil || fmt.Sprintf("%x", sha256.Sum256(raw)) != hashes[name] {
 				t.Fatalf("installed/original harness changed during read-only controls: %s %v", name, err)

@@ -48,17 +48,33 @@ DOCUMENT_CONTROL_NAMES = {
 }
 CONTROL_NAMES = ORIGINAL_CONTROL_NAMES | DOCUMENT_CONTROL_NAMES
 
+# The portable producer compiles without -D DEBUG. Preserve these exact three
+# production observation blocks in its generated source; they remain inactive.
+# This supplies no execution credit for the DEBUG observer or native UI path.
+# Every other conditional, including changed/absent/duplicate observer blocks,
+# still requires a separate source review.
+REVIEWED_BUILD_DEBUG_OBSERVATIONS = (
+    '#if DEBUG\n            await CherriEditorDeliveryObservation.shared?.afterRealAnalysis(\n                analysis, request: request, generation: generation, liveBuild: liveBuild\n            )\n#endif',
+    '#if DEBUG\n                CherriEditorDeliveryObservation.shared?.didDiscard(\n                    request: request, generation: generation, liveBuild: liveBuild\n                )\n#endif',
+    '#if DEBUG\n            CherriEditorDeliveryObservation.shared?.didPublish(\n                analysis, request: request, generation: generation, liveBuild: liveBuild\n            )\n#endif',
+)
+
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
-def region(text: str, start: str, end: str) -> str:
+def region(text: str, start: str, end: str, reviewed_conditionals: tuple[str, ...] = ()) -> str:
     if text.count(start) != 1 or text.count(end) != 1:
         raise ValueError("ambiguous or missing actual method boundary")
     at, stop = text.index(start), text.index(end)
     if stop <= at:
         raise ValueError("reversed actual method boundary")
     result = text[at:stop].strip()
-    if any(line.strip().startswith("#") for line in result.splitlines()):
+    inspected = result
+    for block in reviewed_conditionals:
+        if inspected.count(block) != 1:
+            raise ValueError("reviewed conditional ownership changed")
+        inspected = inspected.replace(block, "", 1)
+    if any(line.strip().startswith("#") for line in inspected.splitlines()):
         raise ValueError("conditional method ownership is not reviewed")
     return result
 
@@ -83,7 +99,8 @@ def generate(repo: Path) -> tuple[str, dict[str, bytes]]:
     }
     files = {rel: (repo / rel).read_bytes() for rel in paths.values()}
     get = lambda name: files[paths[name]].decode("utf-8", errors="strict")
-    build = region(get("workspace"), "    private func build(", "\n    @MainActor\n    private func refreshActionCatalog")
+    build = region(get("workspace"), "    private func build(", "\n    @MainActor\n    private func refreshActionCatalog",
+                   REVIEWED_BUILD_DEBUG_OBSERVATIONS)
     completion = region(get("completion"), "    private func refreshContextualCompletions(", "\n    private func refreshDiagnostic")
     item = completion_types(get("compiler_types"))
     current_request = region(get("workspace"), "    private var currentBuildRequest:", "\n    @MainActor\n    private func formatSource")

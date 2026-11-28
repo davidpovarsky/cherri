@@ -66,7 +66,8 @@ func TestPreviewEditProducerInventory(t *testing.T) {
 		}
 	}
 	if !reflect.DeepEqual(deriveRepairTestIDs(row.ID, row.Title), previewEditTestIDs()) ||
-		!reflect.DeepEqual(deriveRepairFixtures(row.ID), previewEditProductionPaths) {
+		!reflect.DeepEqual(deriveRepairFixtures(row.ID), append(append([]string{}, previewEditProductionPaths...),
+			joinedNativePreviewUIPath, joinedNativeContractPath, "ios/CherriApp/Preview/CherriPreviewEditTransaction.swift")) {
 		t.Fatal("dedicated RP41 mapping is incomplete")
 	}
 	var ids []string

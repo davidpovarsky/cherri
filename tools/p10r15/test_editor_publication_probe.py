@@ -54,6 +54,33 @@ class EditorPublicationProbeIntakeTests(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 probe.region(text, "A", "B")
 
+    def test_actual_build_debug_observations_are_preserved_and_fail_closed(self):
+        repo = Path(__file__).resolve().parents[2]
+        workspace = (repo / "ios/CherriApp/App/WorkspaceView.swift").read_text()
+        start = "    private func build("
+        end = "\n    @MainActor\n    private func refreshActionCatalog"
+        reviewed = probe.REVIEWED_BUILD_DEBUG_OBSERVATIONS
+        self.assertEqual(len(reviewed), 3)
+        actual = workspace[workspace.index(start):workspace.index(end)].strip()
+        self.assertEqual(probe.region(workspace, start, end, reviewed), actual)
+        generated, _ = probe.generate(repo)
+        self.assertIn(actual.replace("private func ", "func ", 1), generated)
+        for block in reviewed:
+            self.assertEqual(generated.count(block), 1)
+            for label, changed in (
+                ("missing", workspace.replace(block, "", 1)),
+                ("duplicate", workspace.replace(block, block + "\n" + block, 1)),
+                ("foreign_condition", workspace.replace(block, block.replace("#if DEBUG", "#if OTHER"), 1)),
+                ("changed_observer", workspace.replace(block, block.replace("shared?", "other?"), 1)),
+                ("unreviewed_else", workspace.replace(block, block.replace("#endif", "#else\nreturn\n#endif"), 1)),
+            ):
+                with self.subTest(label=label, block=block), self.assertRaises(ValueError):
+                    probe.region(changed, start, end, reviewed)
+        # An extra conditional inside the method is rejected with the allowlist.
+        extra = workspace.replace(start, start + "\n#if OTHER\n", 1)
+        with self.assertRaises(ValueError):
+            probe.region(extra, start, end, reviewed)
+
     def test_rejects_invalid_process_time_or_status(self):
         original = {"exit_code": 0, "timed_out": False, "within_budget": True, "duration_seconds": 1.0, "timeout_seconds": 2.0}
         self.assertTrue(probe.successful(original))
