@@ -1,0 +1,160 @@
+{
+  "schema": "cherri.cache-nested-lists.independent-source-review.derived.v1",
+  "reviewer": "/root/remaining_inventory",
+  "review_date_utc": "2026-11-28",
+  "status": "ACCEPT_STATIC_SOURCE_ONLY",
+  "source_base": "1c3a29f89a3c7eaa514bfba60d1391d526ca176a",
+  "candidate_tree": "f2b9300270df288a7dc1d05e06593acc94097ea5",
+  "original_manifest": {
+    "path": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/manifest.original.json",
+    "sha256": "2321a1386b824b9e89208ff6ac8fc7e50fd498f3df90d120233fa9ed8b941dad",
+    "retained_review_copy": "/workspace/scratch/39943154b43d/nested_cache_source_review/freeze-01/manifest.original.json"
+  },
+  "frozen_files": [
+    {
+      "path": "internal/language/analysis/cache_blocks.go",
+      "sha256": "bb191a3cfa086918e63053124d4c2d9d789f8ce240f6c46dc826c81d7dac2afd",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/internal/language/analysis/cache_blocks.go"
+    },
+    {
+      "path": "internal/language/backend/cache_value_contract.go",
+      "sha256": "82fb69b28e140118319afc08388a957db2a98cc7c911a67e79e4fd22b59e81c2",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/internal/language/backend/cache_value_contract.go"
+    },
+    {
+      "path": "internal/language/backend/scoped_cache_list_cells.go",
+      "sha256": "c3965e51da8f14e5054f217ff10e15e936e38efd597b3f10340e964f9fe7a98c",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/internal/language/backend/scoped_cache_list_cells.go"
+    },
+    {
+      "path": "internal/language/backend/scoped_cache_list_cells_test.go",
+      "sha256": "adab35c31a2612d74a72d71ef05b4dd03de2d7d36d8dbc745e9440598151f857",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/internal/language/backend/scoped_cache_list_cells_test.go"
+    },
+    {
+      "path": "internal/language/backend/scoped_cache_values.go",
+      "sha256": "6b9da3c204a32b70af8ff9184ec2bb0a494d01608969b9b15acafc9bf4e17ce6",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/internal/language/backend/scoped_cache_values.go"
+    },
+    {
+      "path": "internal/language/schema/cache_nested_lists_test.go",
+      "sha256": "24341bf4d79f4207fbb347c08b06704be15ac984021af785de8602d854a13386",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/internal/language/schema/cache_nested_lists_test.go"
+    },
+    {
+      "path": "internal/language/schema/cache_values.go",
+      "sha256": "55ded5a4dc655f0ce8800cbf049f5712ce71b76a0afb9c2bd0761137c7fbbc95",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/internal/language/schema/cache_values.go"
+    },
+    {
+      "path": "internal/language/schema/cache_values_test.go",
+      "sha256": "41589da0c79e1b66b03f52082e629ddb80812e5e997978df6923975ea9d886df",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/internal/language/schema/cache_values_test.go"
+    },
+    {
+      "path": "p15_cache_complex_test.go",
+      "sha256": "e44c4d0d4c5b0cf2b3208ddbd585cb4ab40ce8c0dc0730d00e9f9b8b4edc220d",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/p15_cache_complex_test.go"
+    },
+    {
+      "path": "p15_cache_nested_lists_test.go",
+      "sha256": "a183879e18f185af7c27e374ebd5afdc4e5916922ebd5232559a9edca1455b84",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/p15_cache_nested_lists_test.go"
+    },
+    {
+      "path": "p15_cache_ttl_contract_test.go",
+      "sha256": "7e32dc10c7ebd6aabd69a4c9a2a26615a0137f0f4a318e301271fb31be690859",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/p15_cache_ttl_contract_test.go"
+    },
+    {
+      "path": "testdata/p15-cache-nested-lists/cases.json",
+      "sha256": "2ebfe0a948f5422387af08ff3eafe71cae5779bd3374def9a4e9622ca69a9503",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/testdata/p15-cache-nested-lists/cases.json"
+    },
+    {
+      "path": "testdata/p15-cache-nested-lists/controls.json",
+      "sha256": "56daaa6d2affd1920252d8757c131263c260e5fa5432c0393e62ecd6da85d382",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/testdata/p15-cache-nested-lists/controls.json"
+    },
+    {
+      "path": "tests/language-v2/cache-nested-lists-v2.cherri",
+      "sha256": "adb4b0169ad056b500bc831f1cf9afed3bbc869b430a8feee88c945c5b6d9da9",
+      "restored_snapshot": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/tests/language-v2/cache-nested-lists-v2.cherri"
+    }
+  ],
+  "bindings_verified": {
+    "original_manifest_sha256": true,
+    "all_14_snapshot_sha256": true,
+    "all_five_production_snapshots_read": true,
+    "local_cases_controls_and_new_go_test_sha256": true,
+    "all_three_control_source_sha256": true,
+    "exact_ttl_candidate_and_original_patch_sha256": true,
+    "complete_build_source_pins_rehashed_by_this_reviewer": false
+  },
+  "ttl_review": {
+    "baseline": {
+      "path": "/workspace/scratch/39943154b43d/nested_cache_oracle/base_helpers/p15_cache_ttl_contract_test.go",
+      "sha256": "94d90795db48765fe5c662edc77c708b4ce6cd5a54cdc0dd9f3ae0ac70a86b8f"
+    },
+    "candidate": {
+      "path": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/files/p15_cache_ttl_contract_test.go",
+      "sha256": "7e32dc10c7ebd6aabd69a4c9a2a26615a0137f0f4a318e301271fb31be690859"
+    },
+    "original_patch": {
+      "path": "/workspace/scratch/39943154b43d/cache_nested_lane_checkpoint/host-restored-freeze-01/freeze-01/source-diff.original.patch",
+      "sha256": "b597458ee1e216f744b0dad64a3db077d423f439b86fc852d13add468a8957f7"
+    },
+    "case": "TestP15CacheRejectsUnqualifiedPersistence/nested_list_or_legacy_list",
+    "verdict": "ACCEPT",
+    "changes": "Only the named case receives explicit dialect-specific source. V2 must compile and consumes the nested value through count(value). Legacy must reject specifically with E_CACHE_VALUE_TYPE. Other existing cases retain their paths.",
+    "rationale_correction": "The baseline Go string escapes were valid and decode to real LF and ordinary quotes. This is qualification of a newly admitted V2 layout with retained Legacy rejection, not a syntax-fixture repair.",
+    "comment_note": "The phrase 'now exercises real source' carries the superseded implication. Reword during a later necessary delta; this comment does not block static source acceptance."
+  },
+  "production_findings": [
+    "Separate source admission accepts finite pure List chains of depth at least two with Text/Number/Bool leaves, excluding new Map/private mixed layouts and absent/other leaves.",
+    "Backend identity independently rejects invalid cell bits, absent elements, cycles, and cell-bearing shapes containing Map; old no-cell identities retain their construction.",
+    "Cell encoder verifies one Dictionary, exactly four known keys and three exact Text metadata fields before payload lookup, preserving the distinction between missing payload and present empty List.",
+    "Decoder recursively emits fresh canonical cells with explicit value arrays. New-layout-only post-conversion re-encoding compares the complete node before setting result/hit.",
+    "Successful hit returns the reconstructed native Reference, not the re-encoder Text result. New production emission branches are gated by the cell layout bit.",
+    "Shared lowering, generic lifecycle and private-input boundary implementation are unchanged in the frozen patch; existing result enrollment is reused."
+  ],
+  "test_source_findings": [
+    "Unbound cache expression followed by an omitted-input native consumer has the required private-boundary rejection and a fresh-public-input control, for TTL 0/300 and Debug/Release.",
+    "Typed index/iteration, captured writes, mutable snapshots, excluded layouts, global namespace, TTL-zero helper absence and source fixtures are represented.",
+    "Nine authored source literals match their expected arrays: empty outer/inner/siblings, ordered duplicates, singleton zero, fraction/false, Unicode/escaping, depths three/four and per-level empty containers.",
+    "Three preserved control source strings match their pinned hashes; control categories are scalar Number, Map<Text,List<Bool>> and JsonNull.",
+    "Historical schema expectation and complex nested_list case change only to the newly admitted capability; the exact TTL named-case diff is accepted."
+  ],
+  "static_review_pending_items": [],
+  "scope": {
+    "new_compiler_or_go_runs_by_reviewer": 0,
+    "new_graph_model_replays_by_reviewer": 0,
+    "new_native_or_ci_runs_by_reviewer": 0,
+    "production_source_edits_by_reviewer": 0,
+    "meaning": "Static source/design and fixture review only. This is not successful Go execution, actual graph-model acceptance, native runtime acceptance, source adoption, full-suite, CI or final project completion.",
+    "build_pins_manifest_count": 1025,
+    "build_pins_manifest_sha256": "cbdc8071ebbecea7bc120f3ac00af96afbef2dcece708e1d9cbff476ec927a46"
+  },
+  "separate_oracle_review": {
+    "freeze01_manifest_sha256": "2afcb81102db21e71008873aa9ad7e815cc794338aa5e12390456ea580abac6a",
+    "status": "CHANGES_REQUESTED_NOT_ACCEPTED",
+    "findings": [
+      {
+        "id": "O1",
+        "summary": "Bind the completed producer receipt to graph-pins.original.json and every supplied graph filename/hash, including excluded historical records. Verify receipt source/freeze/tree and completion/closure fields."
+      },
+      {
+        "id": "O2",
+        "summary": "Invalid-body source-content control must prove the exact mutated body value is preserved through the public cache result, with strict typed equality and expected consumer count, rather than merely differing from the valid fixture."
+      }
+    ],
+    "owner_acknowledged": "/root/capacity_recovery",
+    "other_author_owned_refinements": [
+      "Canonical Number-zero guard selector",
+      "Raw native type comparison event selectors",
+      "Public cached binding provenance"
+    ],
+    "actual_graphs_executed_at_freeze01": 0,
+    "pure_helper_receipt_reused": "700 PASS_PURE_HELPERS_ONLY; exact original receipt/result hashes independently matched; no replay by this reviewer."
+  }
+}

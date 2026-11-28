@@ -1,0 +1,135 @@
+{
+  "schema": "cherri.cache-nested-list.public-source-checkpoint.v1",
+  "created_utc": "2026-11-28T23:29:56.105132+00:00",
+  "status": "IN_PROGRESS_SOURCE_ONLY_CHECKPOINT",
+  "repository": "davidpovarsky/cherri",
+  "base_commit": "1c3a29f89a3c7eaa514bfba60d1391d526ca176a",
+  "base_tree": "9bed597bb6ce51ce50dd1e8d22f6067d136ca795",
+  "frozen_candidate_tree": "f2b9300270df288a7dc1d05e06593acc94097ea5",
+  "authored_source_files": 14,
+  "original_source_freeze_sha256": "2321a1386b824b9e89208ff6ac8fc7e50fd498f3df90d120233fa9ed8b941dad",
+  "build_input_count": 1025,
+  "build_input_pins_sha256": "cbdc8071ebbecea7bc120f3ac00af96afbef2dcece708e1d9cbff476ec927a46",
+  "source_patch_sha256": "b597458ee1e216f744b0dad64a3db077d423f439b86fc852d13add468a8957f7",
+  "protected_paths_unchanged": {
+    "internal/language/backend/scoped_cache.go": "fec5844287951b450d69c263d215687a81523586b12aad9d0f567381ec7deb3f",
+    "internal/language/backend/scoped_cache_value_text.go": "bbbcca93cd52e06880524b28fd610d8829cf2c7ead6696f6e8338ce4dc40b487",
+    "internal/language/lower/cache_blocks.go": "2ea7377690b9db1c405ae583608116df594bbc539df91a4aa2519de55ec4fea4",
+    "internal/language/lower/lower.go": "4a28c73289d811282aac7be7bdea5d06f50e51486d951ea685f4064fe77c9eef",
+    "internal/language/schema/cache.go": "25242842b431c324e17deccf12e06e41d90c34b694772221a7d191869b63cb97",
+    "scoped_blocks_legacy.go": "0cd77bb0ef8b491a53d1d7153f88902700d5af996d9d0996456a17446ed50d1d",
+    "tools/p10r15/verify_cache_complex_faults.py": "49932fb22b01c6333498ffd86e98d5c0e1733ec43f0cf417f5604a892aba587f",
+    "tools/p10r15/verify_cache_complex_graphs.py": "b4669e533dac58f79fd8a4b7d9dca98e96abe6fcbe378cdd6cf3455bd1ee14e9",
+    "tools/p10r15/verify_cache_graphs.py": "c8dfc2dc160aecbc9ebdba78d7bebbd20a0937bd0484696dc436a2f910f3252d"
+  },
+  "source_review": "STATIC_ACCEPT_PRODUCTION_AND_FOCUSED_FIXTURES",
+  "focused_go": {
+    "status": "NOT_VERIFIED",
+    "first_launch_acknowledgement": "TRANSPORT_TIMEOUT",
+    "historical_execution": "UNPROVEN",
+    "restored_observation_utc": "2026-11-28T23:27:16Z",
+    "restored_observation": "No launch/start/green files or matching owned runner/Go processes; frozen source, build pins and exact original runner unchanged.",
+    "new_dispatch": "NOT_STARTED_PENDING_PRIMARY_GO_WINDOW_RELEASE"
+  },
+  "actual_new_graph_model_runs": 0,
+  "native_runtime_acceptance": false,
+  "full_ci_acceptance": false,
+  "formal_179_acceptance": false,
+  "baseline_red_receipt_only": {
+    "nested_fixtures_rejected_with_E_CACHE_VALUE_TYPE": 9,
+    "supported_controls_compiled": 3,
+    "sha256": "fa616c0b8437f836d956cfdb999367defab71e1c65f89fe2069576f9ee0e6aef",
+    "all_raw_logs_in_this_checkpoint": false
+  },
+  "archive": {
+    "path": "source-evidence.tar.gz",
+    "bytes": 77699,
+    "sha256": "bd90707074b6740afdd8cc615853e9ff9f06be8bf6fa950e6eeaa0c49abc07aa",
+    "git_blob_sha1": "0940daafe65a68559ae2fd5949328e74ca1ab471",
+    "member_count": 20,
+    "uncompressed_bytes": 238659
+  },
+  "members": {
+    "freeze-01/build-source-pins.original.json": {
+      "bytes": 116449,
+      "sha256": "cbdc8071ebbecea7bc120f3ac00af96afbef2dcece708e1d9cbff476ec927a46"
+    },
+    "freeze-01/files/internal/language/analysis/cache_blocks.go": {
+      "bytes": 1344,
+      "sha256": "bb191a3cfa086918e63053124d4c2d9d789f8ce240f6c46dc826c81d7dac2afd"
+    },
+    "freeze-01/files/internal/language/backend/cache_value_contract.go": {
+      "bytes": 1914,
+      "sha256": "82fb69b28e140118319afc08388a957db2a98cc7c911a67e79e4fd22b59e81c2"
+    },
+    "freeze-01/files/internal/language/backend/scoped_cache_list_cells.go": {
+      "bytes": 1891,
+      "sha256": "c3965e51da8f14e5054f217ff10e15e936e38efd597b3f10340e964f9fe7a98c"
+    },
+    "freeze-01/files/internal/language/backend/scoped_cache_list_cells_test.go": {
+      "bytes": 2281,
+      "sha256": "adab35c31a2612d74a72d71ef05b4dd03de2d7d36d8dbc745e9440598151f857"
+    },
+    "freeze-01/files/internal/language/backend/scoped_cache_values.go": {
+      "bytes": 12790,
+      "sha256": "6b9da3c204a32b70af8ff9184ec2bb0a494d01608969b9b15acafc9bf4e17ce6"
+    },
+    "freeze-01/files/internal/language/schema/cache_nested_lists_test.go": {
+      "bytes": 1362,
+      "sha256": "24341bf4d79f4207fbb347c08b06704be15ac984021af785de8602d854a13386"
+    },
+    "freeze-01/files/internal/language/schema/cache_values.go": {
+      "bytes": 2848,
+      "sha256": "55ded5a4dc655f0ce8800cbf049f5712ce71b76a0afb9c2bd0761137c7fbbc95"
+    },
+    "freeze-01/files/internal/language/schema/cache_values_test.go": {
+      "bytes": 1990,
+      "sha256": "41589da0c79e1b66b03f52082e629ddb80812e5e997978df6923975ea9d886df"
+    },
+    "freeze-01/files/p15_cache_complex_test.go": {
+      "bytes": 8569,
+      "sha256": "e44c4d0d4c5b0cf2b3208ddbd585cb4ab40ce8c0dc0730d00e9f9b8b4edc220d"
+    },
+    "freeze-01/files/p15_cache_nested_lists_test.go": {
+      "bytes": 8700,
+      "sha256": "a183879e18f185af7c27e374ebd5afdc4e5916922ebd5232559a9edca1455b84"
+    },
+    "freeze-01/files/p15_cache_ttl_contract_test.go": {
+      "bytes": 8399,
+      "sha256": "7e32dc10c7ebd6aabd69a4c9a2a26615a0137f0f4a318e301271fb31be690859"
+    },
+    "freeze-01/files/testdata/p15-cache-nested-lists/cases.json": {
+      "bytes": 4659,
+      "sha256": "2ebfe0a948f5422387af08ff3eafe71cae5779bd3374def9a4e9622ca69a9503"
+    },
+    "freeze-01/files/testdata/p15-cache-nested-lists/controls.json": {
+      "bytes": 1967,
+      "sha256": "56daaa6d2affd1920252d8757c131263c260e5fa5432c0393e62ecd6da85d382"
+    },
+    "freeze-01/files/tests/language-v2/cache-nested-lists-v2.cherri": {
+      "bytes": 223,
+      "sha256": "adb4b0169ad056b500bc831f1cf9afed3bbc869b430a8feee88c945c5b6d9da9"
+    },
+    "freeze-01/manifest.original.json": {
+      "bytes": 4094,
+      "sha256": "2321a1386b824b9e89208ff6ac8fc7e50fd498f3df90d120233fa9ed8b941dad"
+    },
+    "freeze-01/source-diff.original.patch": {
+      "bytes": 33892,
+      "sha256": "b597458ee1e216f744b0dad64a3db077d423f439b86fc852d13add468a8957f7"
+    },
+    "freeze-01/source-status.original.txt": {
+      "bytes": 658,
+      "sha256": "75bb7759a8be6d8f605dd576f129da448619bc40bda071bfabe38d99c241eaac"
+    },
+    "red-cli-01/receipt.original.json": {
+      "bytes": 15562,
+      "sha256": "fa616c0b8437f836d956cfdb999367defab71e1c65f89fe2069576f9ee0e6aef"
+    },
+    "run-focused-nested-01.py": {
+      "bytes": 9067,
+      "sha256": "a7b0c3eac3e6024e35e2ea7261fc90222b43b2a3582758e69f792b670d5feeaa"
+    }
+  },
+  "packaging": "New deterministic archive of exact original member bytes. Operational ownership and worktree-creation records are retained separately, outside this public checkpoint."
+}
