@@ -1,0 +1,18 @@
+{
+  "decision": "ACCEPT_SCOPED_C0_EVIDENCE_ADOPTION",
+  "findings": [
+    "Ordinary source topology and exact unchanged 8155-path physical witness",
+    "Exact original two-test selection, zero failure/skip/interruption",
+    "All six groups absent",
+    "505 rows and seven compiler dimensions, full parameter applicability/subkind population joins",
+    "Both fresh raw artifacts equal tracked bytes",
+    "Native counts zero; no native/full179 acceptance"
+  ],
+  "observedUTC": "2026-11-28T17:34:37.482929+00:00",
+  "recountSHA256": "ec08666975801afaf8fccccdc4155732a46d2f8ae61ffaaf7c714529a3e5f1e3",
+  "resultSHA256": "657e99b8bb879e45ea3f8b9fb0f121275096daf675a93be31eb4e3de180299ed",
+  "reviewMethod": "Read-only inspection of original result and separate recount",
+  "reviewerRole": "independent integration owner",
+  "schema": "cherri-current-raw505-independent-review/1",
+  "source": "2a7d664691d1dc155d07c6f3191341a27f76beb7"
+}
