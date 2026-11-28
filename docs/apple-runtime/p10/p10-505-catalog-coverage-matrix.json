@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
-  "sourceCommit": "6509ae2df85b7b0384274c2a22c5b02785f5d189",
-  "inputDependencyFingerprint": "c17891f7af525937fd1dff6c019c31997a92e778c7c167028f3aa6a6ac48d544",
+  "sourceCommit": "5389cf70b3ccda8dd9656bdbb479db2972b1d1f6",
+  "inputDependencyFingerprint": "96adffd240d1f8b0ebd7e4b92958a78656e17cb1c1b16b1a7ece1caeff8d71a5",
   "totalCatalogEntries": 505,
   "summary": {
     "totalEntries": 505,
@@ -5055,7 +5055,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[currentDate]; debug_labels_test.go; p15_content_conversion_acceptance_test.go",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[currentDate]; debug_labels_test.go; p15_cache_complex_test.go; p15_content_conversion_acceptance_test.go",
       "emittedParameterKeys": [
         "WFDateActionMode"
       ],
@@ -19055,7 +19055,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[joinText]; native_text_parameter_test.go; p13_fidelity_promotion_test.go",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[joinText]; native_text_parameter_test.go; p13_fidelity_promotion_test.go; p15_cache_complex_carrier_test.go",
       "emittedParameterKeys": [
         "Show-text",
         "WFTextCustomSeparator",
@@ -20240,7 +20240,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[makeArchive]; decomp_includes_test.go",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[makeArchive]; archive_format_codec_test.go; decomp_includes_test.go",
       "emittedParameterKeys": [
         "WFInput"
       ],
@@ -25260,7 +25260,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[rawAction]; action_parity_test.go; app_intent_test.go; decomp_includes_test.go",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[rawAction]; action_parity_test.go; app_intent_test.go; archive_format_codec_test.go",
       "emittedParameterKeys": [
         "TestKey"
       ],
@@ -36501,7 +36501,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[text]; action_parity_test.go; actions_catalog_test.go; backend_recovery_red_test.go",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[text]; action_parity_test.go; actions_catalog_test.go; archive_format_codec_test.go",
       "emittedParameterKeys": [
         "WFTextActionText"
       ],
