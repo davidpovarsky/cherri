@@ -1,0 +1,17 @@
+{
+  "schema": "cherri.cache-adoption.root-review.v1",
+  "reviewer": "/root",
+  "executor": "/root/cherri_pureline",
+  "record_kind": "Parent collaboration message received during this active session; exact findings persisted without claiming a new runtime check.",
+  "source_sha": "528c778161ecf9a6c6b87f047ee9caa02a6e27ac",
+  "root_observed_at": "2026-11-28T17:03:00Z",
+  "time_precision": "Root reported observation at17:03 UTC, minute precision.",
+  "verdict": "ACCEPTED_NARROW_ADOPTION",
+  "findings": [
+    "Verified actual integration HEAD and lineage9862ef35 to458d9cc2 and proof fc65d13f.",
+    "Diff contains only separate non-circular provenance record and one generated cache capability description line.",
+    "Record preserves source/native/File/Optional/full179 limits; wording matches accepted recursive type constraints.",
+    "Reused agent20sourcepins and exact join union; no duplicated broad tests."
+  ],
+  "original_cache_task_complete": false
+}

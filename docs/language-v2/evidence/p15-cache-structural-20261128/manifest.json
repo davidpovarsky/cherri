@@ -1,0 +1,608 @@
+{
+  "schema": "cherri.cache-source-publication.v1",
+  "created_at": "2026-11-28T17:03:06.366326+00:00",
+  "source_sha": "458d9cc20766deafdf30e2c7aa1e32955d80d829",
+  "joined_sha": "9862ef35bac77f6986212f646593db0524d6e324",
+  "metadata_projection_sha": "528c778161ecf9a6c6b87f047ee9caa02a6e27ac",
+  "archive": {
+    "name": "original-carrier-and-adoption-evidence.tar.gz",
+    "bytes": 2543145,
+    "sha256": "7d7841c116c8f84e0c751efa69075feeda07d1eab452a73bee8e779c393f8322",
+    "members": 145,
+    "uncompressed_bytes": 45101344
+  },
+  "files": {
+    "adoption/attempt01.transport.original.json": {
+      "bytes": 1119,
+      "sha256": "eca3d85dcb04af712b606a8441a9586d225b3e5fb90f8570755b6bf52065c0a2"
+    },
+    "adoption/docs-check.receipt.original.json": {
+      "bytes": 895,
+      "sha256": "317faf681880ce847369ec24f0659a421565493e954a03b9a4331ca925f7e69a"
+    },
+    "adoption/docs-check.stderr.original": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "adoption/docs-check.stdout.original": {
+      "bytes": 112,
+      "sha256": "5b65203e3d69733e8a44b5a424febdc0bf625aa6f34215eac34fd2327a31b6d8"
+    },
+    "adoption/docs-generate.receipt.original.json": {
+      "bytes": 882,
+      "sha256": "6439b0bb43a865dcb97eeba4ec0136091fab79dfea19308cb102d853dd4f3ded"
+    },
+    "adoption/docs-generate.stderr.original": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "adoption/docs-generate.stdout.original": {
+      "bytes": 76,
+      "sha256": "71baffa446ee5ee3751e4bcae6ed2ec8b02698233aa5f13bd85ac25d810fbaaf"
+    },
+    "adoption/registry.receipt.original.json": {
+      "bytes": 973,
+      "sha256": "656ada8cf43b3e7cb9985192f170f23ebab4ea8a85c4a49f2bf7f09a5f4cd1f8"
+    },
+    "adoption/registry.stderr.original": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "adoption/registry.stdout.original": {
+      "bytes": 1274,
+      "sha256": "feadd5db8753b82752936d0633c4ab2e3d8ca4faf1219828d53c6a9da534251c"
+    },
+    "adoption/source-adoption.original.json": {
+      "bytes": 9576,
+      "sha256": "521ab9886299e8f2a90bd973418e7993b6476f30457853aebce7cdde487397ff"
+    },
+    "adoption/validation.original.json": {
+      "bytes": 8427,
+      "sha256": "4bdaad78bbba19323926878b5e7045f15b8135d9e30002fc1a1e81d569922fb9"
+    },
+    "carrier-evidence-manifest.original.json": {
+      "bytes": 28098,
+      "sha256": "a754f3b045040d5d5a621107975ea8f2bf1065acad65a40ae86fe6634f4fba04"
+    },
+    "carrier/carrier-followup-intake.original.json": {
+      "bytes": 1129,
+      "sha256": "3a88c5ac1325947597918d35c54e3ea6db3ca17416321dc350c3401985b709a6"
+    },
+    "carrier/carrier-green-01/authored-tests/internal/language/schema/cache_values_test.go": {
+      "bytes": 1966,
+      "sha256": "379fc2ea585fcb5ba2382c00382b915118bea8a8d82b3ec381dbfdfa8509d2a1"
+    },
+    "carrier/carrier-green-01/authored-tests/p15_cache_complex_test.go": {
+      "bytes": 8357,
+      "sha256": "bf767dd8d3c91fdba2d3ad73521dee3b1c1e0614e9bbb65c75770834fc3c64dd"
+    },
+    "carrier/carrier-green-01/command.original.json": {
+      "bytes": 191,
+      "sha256": "a06be1b93e8dc89838e570436d8e5fb121e4b9eab6e7ba2a4aa836f864870ad1"
+    },
+    "carrier/carrier-green-01/go.stderr.original.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "carrier/carrier-green-01/go.stdout.original.jsonl": {
+      "bytes": 130466,
+      "sha256": "75a2bd80b1c3404ed7f44071a8af087cf9a9aca7d0902e845113f0018c09dc79"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexCapturedWrites_ttl=0_debug.json": {
+      "bytes": 8803,
+      "sha256": "241847055e541b006d6953b55245a1322533218b4879c449b23874e8505d72fb"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexCapturedWrites_ttl=0_release.json": {
+      "bytes": 8807,
+      "sha256": "d6aae18104666b0332d07d947055b15ad13937fe10f665e75ff9479d79eed092"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexCapturedWrites_ttl=300_debug.json": {
+      "bytes": 1726131,
+      "sha256": "449d874b64a406695f66a377dedde5f1bdbccc2414ef35d6b35849569f8fe50e"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexCapturedWrites_ttl=300_release.json": {
+      "bytes": 1726135,
+      "sha256": "8757eba876cd8007e14475a112b64e3d200e7843dc9fd40fe35ebf3315e3e252"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexGlobalNamespace.json": {
+      "bytes": 835091,
+      "sha256": "9d2c57a805e975a4714622d446d10b9160f8747e8314cb352904d3e4c9c35deb"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexNativeParameterCarriers_list_number_debug.json": {
+      "bytes": 736547,
+      "sha256": "af17acb3abeb927dc9fdfe0c2c17ebea499b0a0fe02c2472d1892631e5670b98"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexNativeParameterCarriers_list_number_release.json": {
+      "bytes": 736551,
+      "sha256": "6b4ac076591d8a15d11c09f3c7a9df80a42355eb42ab6224612ae106d792d4b3"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexNativeParameterCarriers_map_text_debug.json": {
+      "bytes": 748962,
+      "sha256": "156429cf6d8a245758cda2e642fc7db1b78b3776d14256b4908a59fd649bb20b"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexNativeParameterCarriers_map_text_release.json": {
+      "bytes": 748966,
+      "sha256": "0cc6f1c2cd85c6edbbf5fbdd9fb5aa8aefa93d4715abeb8868485e0248f6b886"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexNativeParameterCarriers_null_debug.json": {
+      "bytes": 498663,
+      "sha256": "b4d2b9b14dec0681f719d2d6bdc5521665e21c74a7d77694ea869bf29464927a"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexNativeParameterCarriers_null_release.json": {
+      "bytes": 498667,
+      "sha256": "e15ebadb7d9ff7cabbec77209724b0e0979b15efa53fd966807e508ef1abd575"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_empty_list_debug.json": {
+      "bytes": 735301,
+      "sha256": "10450744b2c23983146a2827d3ed252b052c591874c49c913f4564490d45e11e"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_empty_list_release.json": {
+      "bytes": 735305,
+      "sha256": "d9faa28e4d1a673f43cfd0fcb2da3557ca9fe6a1e00dd3361d83c4c4e17a58d0"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_empty_map_debug.json": {
+      "bytes": 834156,
+      "sha256": "fd8a1fbfab4a976f0277b0ef4c027e4f975aec37965f59c357b3ddd0e2302e2d"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_empty_map_release.json": {
+      "bytes": 834160,
+      "sha256": "ca3a37a1551bbc38a4af50fb84485c2d9069327416ffe27a6dc658a0b4bec469"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_bool_debug.json": {
+      "bytes": 616878,
+      "sha256": "b94b58dbbff81198690db32fe83ef3617a9b20f5b54bf437200636ab900e586e"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_bool_release.json": {
+      "bytes": 616882,
+      "sha256": "6f313330f533818b23705b2c87dae22a82007981e3ead2d425a2058b13c3f9c8"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_map_list_debug.json": {
+      "bytes": 1118106,
+      "sha256": "8d29f1115292707210e548b80cfa61232db0b37c751bfc49e1416267d4ec477d"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_map_list_release.json": {
+      "bytes": 1118110,
+      "sha256": "66b4bcd97a864b990a65e8eda0688369f679a07238e233cf83285c12758cd9ad"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_number_debug.json": {
+      "bytes": 736540,
+      "sha256": "ee97c80e0a1cbc48c80cf61b0a2a9d1fb8aaa55f858d4f959accaa4f95b7e6ff"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_number_release.json": {
+      "bytes": 736544,
+      "sha256": "ef3a260bd35c5da78484b74c2371c7e2e9ee94c6c5fae959473103cec7697b8f"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_one_bool_debug.json": {
+      "bytes": 616706,
+      "sha256": "bc289aa8d5985446a729bddb571091145711bd24d9619ee15a1cabaf0d9ec9d3"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_one_bool_release.json": {
+      "bytes": 616710,
+      "sha256": "4a7440b7cad1c7d9027f05670113444a710d71a4c02739f72cda8fd3944c41cd"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_one_map_debug.json": {
+      "bytes": 970839,
+      "sha256": "42451c47844d9fb883cca834cbbb2579843eda1d6619748f3a1df3e8bff0f18a"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_one_map_release.json": {
+      "bytes": 970843,
+      "sha256": "a5084abb34b39be7638c454a8fa57c9638279b49ff9e4ce70752f9ed497c3ee0"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_one_number_debug.json": {
+      "bytes": 735334,
+      "sha256": "de99c1c9415ffbe46db370e106cbc9c75e7e3e691a4254b04be6ec1939e2c3ee"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_one_number_release.json": {
+      "bytes": 735338,
+      "sha256": "d1cda3283f9286eacfcde83a88d5276ab69bbd86120d5e8de7d89640520b3c55"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_one_text_debug.json": {
+      "bytes": 647584,
+      "sha256": "036a6b5a46887df3f354c591f3001f499ee8ed347242f7363d434b4d90a5e3ff"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_one_text_release.json": {
+      "bytes": 647588,
+      "sha256": "8526a8f9a53bdcc99d7bb0ee17596f37926780263f9e6e390c6d01380d3e78a6"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_text_debug.json": {
+      "bytes": 647830,
+      "sha256": "4341df5e91c8335cf86653df133489f17a7ae52d1ae7bec73af3c876db8b2256"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_list_text_release.json": {
+      "bytes": 647834,
+      "sha256": "3627eed5547591c6b3294f1fd75394ffbae45890cff67804a9c9a22efb079760"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_bool_debug.json": {
+      "bytes": 716903,
+      "sha256": "4b262afd9a6d929800c59076eb93d26a1f0b8d62e8c5895c0820af32a3cfaa91"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_bool_release.json": {
+      "bytes": 716907,
+      "sha256": "e53db2cfa9730129689ff5632cc3e92e9311aee61ada589696d7944290d65563"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_cell_keys_debug.json": {
+      "bytes": 748389,
+      "sha256": "80af246a6303811dd0623ac5f99af10129e6b76e210ccf1dada9b79d41ffbd99"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_cell_keys_release.json": {
+      "bytes": 748393,
+      "sha256": "e3134b2df5e6fc6a30e9874a26de990c3fe73d0012a4d9b0b97dc54862324a18"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_empty_key_debug.json": {
+      "bytes": 835282,
+      "sha256": "e3a4902831955799681c1b5a3f0a800ad13f08e8175e2fb22a4953f0ada5a00f"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_empty_key_release.json": {
+      "bytes": 835286,
+      "sha256": "f5f6894d816e17d5036f6bfe3c44206df90ac27e252bcd87168808bd76314e1a"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_list_debug.json": {
+      "bytes": 862356,
+      "sha256": "99c3a2e9bb716c4832358c13d783b30c8c3a33a0478074242572553282d92ca7"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_list_release.json": {
+      "bytes": 862360,
+      "sha256": "091d0a446bdb569d14a0f253015b10f5e73f92282aad0042f496100bcd5b4209"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_map_debug.json": {
+      "bytes": 1071708,
+      "sha256": "3d15fe56205860f3e47fc6754749cfaab34e19d88d0df5b485ca70fa841539f9"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_map_release.json": {
+      "bytes": 1071712,
+      "sha256": "57a5c4383f23ea509ee824c41d62fc564c3a0a007253bc4791c23b0f197cd529"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_number_debug.json": {
+      "bytes": 835108,
+      "sha256": "18ca8b1c6daee9b55e5ecb67c837998569204cc72a59fe05bec8096140a368a9"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_number_release.json": {
+      "bytes": 835112,
+      "sha256": "5ff5484de5c5bb2d529fe70996a247886c5b12f2a8ae5b8c7743493c0cebd213"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_path_key_debug.json": {
+      "bytes": 834631,
+      "sha256": "4d41e99c61387327142a9b3d22614dbeb412cb17b472a7bdc0a41b01e6226700"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_path_key_release.json": {
+      "bytes": 834635,
+      "sha256": "c5b6d3dd6d1db370961319015fb75e15584bec78b9db318e74c6e5506dc6cdc4"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_text_debug.json": {
+      "bytes": 748955,
+      "sha256": "cd59214c6f900d8257ca524d5a6a9e90200aaf0a4390f08f9962d7cc41497c41"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_map_text_release.json": {
+      "bytes": 748959,
+      "sha256": "c86e27478828eeb4d2f9e3b2c62d708c906e2e53c4a9e7c5f15a3531a1d27d91"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_null_debug.json": {
+      "bytes": 498656,
+      "sha256": "f8f6623243465e95c61370accdff14bdbc8f289d6a99f951808c38b9971a1f6c"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexPersistentGraphs_null_release.json": {
+      "bytes": 498660,
+      "sha256": "f2177b5908e3d0516b787d8b76f5608e0189cd337c062a8fa9b0d9b014093047"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexSourceFixture_debug.json": {
+      "bytes": 862231,
+      "sha256": "683db029009a8c6223a6c2dfae8f4d1a1ffa98f809843460f51571285c874b67"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexSourceFixture_release.json": {
+      "bytes": 862235,
+      "sha256": "ee9b2d388077b0f934dfd9804659c72be20aaae30e2b73472e35def18dadf43e"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexUnqualifiedShapes_map_optional.json": {
+      "bytes": 652,
+      "sha256": "58c7268c611b7b25e3f18a1a29194f771c59ceab7839e4212b4ec3091bf6b1ab"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexUnqualifiedShapes_nested_date.json": {
+      "bytes": 629,
+      "sha256": "ca32393a20a5df6b1818ec540ce4088d23228dbe1002c9ea5abc4e3f04e89cd0"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexUnqualifiedShapes_nested_list.json": {
+      "bytes": 637,
+      "sha256": "815223d1ce805a4162768bab4b152ec48a09e4b8be132aee061872315986e8c2"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexUnqualifiedShapes_nested_null.json": {
+      "bytes": 624,
+      "sha256": "fa8c582b52e68c8892c224541f38961d9025cf4ebb785ba3d6276696dbc7fa7f"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexUnqualifiedShapes_optional.json": {
+      "bytes": 621,
+      "sha256": "b272256104a265b6d081b84d6ec95bcc18d0f92cfcae099a3f37e5643521faec"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_empty_list.json": {
+      "bytes": 2437,
+      "sha256": "d051515054d0402e823bae75b95f261cba60d8268a2999495723aa8ec49cd5be"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_empty_map.json": {
+      "bytes": 2014,
+      "sha256": "375a587a1e7dd49fc2d1d56d293d291e3847f9611ee6835138220c1d6af00f27"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_list_bool.json": {
+      "bytes": 2127,
+      "sha256": "6f996fa2266d4586e066a6c9146585de757b6b384d3155609650e4757dd6a810"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_list_map_list.json": {
+      "bytes": 5223,
+      "sha256": "c10a925a02cec48a1206777b61edb2b402d12c8201a8769ad7c7e66ba13a37f7"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_list_number.json": {
+      "bytes": 3676,
+      "sha256": "2f8abae1ee7ae66c5bc9ca0315d96fe11ec4bb09e9b33342d2ea6162157fe37f"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_list_one_bool.json": {
+      "bytes": 1955,
+      "sha256": "031899e3398d7f6e9f638c1f5aeb4364fae011f668c2bf4c04cb1d66b77ad62e"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_list_one_map.json": {
+      "bytes": 2635,
+      "sha256": "52af5d767b7fb8e7775e970ff44c6b1427efb21d310f72f0ebb24532adf1b5cb"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_list_one_number.json": {
+      "bytes": 2470,
+      "sha256": "6df3398bd468b020549b54e6d6ca42aa7862986c028f7e737afedac76390ed3c"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_list_one_text.json": {
+      "bytes": 1951,
+      "sha256": "c2a879b2ecfe79c4069f25091ffea67126d9de0aa097ca7295a80572261f01e9"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_list_text.json": {
+      "bytes": 2197,
+      "sha256": "c34d1567a6fb80db884b6840c5a835434b78140a1fd1e2a1da2dbd678dec69ca"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_map_bool.json": {
+      "bytes": 2874,
+      "sha256": "e98b94ed4b691e1441ea0d29ec6ef29fbff219944a47652d6723c8e122c95dc2"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_map_cell_keys.json": {
+      "bytes": 3478,
+      "sha256": "662e1583274ed77ef5863f8da2933b86012672821857f42378b8216b5a397d1a"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_map_empty_key.json": {
+      "bytes": 3140,
+      "sha256": "020d0a805054992b1bbbfb3811b66e20a6ad734d2c36a5e2ba77db7e9889b2b7"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_map_list.json": {
+      "bytes": 3684,
+      "sha256": "daa728aaa7ac6d442f71b13036b31a293fd655085f41e2ade8a9fdc6fd2c7794"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_map_map.json": {
+      "bytes": 4226,
+      "sha256": "24426babccf420c160eb97122139c74711c6dbcefe36bb3b1012a4d59506fb62"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_map_number.json": {
+      "bytes": 2966,
+      "sha256": "17d0c7bf01f9f92f99228a1cc11d94a8286029ab3f814bcb77b3a4fc594b9fa8"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_map_path_key.json": {
+      "bytes": 2489,
+      "sha256": "fc501b01901c11a63daf5a659d668f82777965a449fbc2f9ccf03e6af92e605b"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_map_text.json": {
+      "bytes": 4044,
+      "sha256": "9ba1f4f21742717421cea03d6a0258e38f9f90d5769c1c200bb33b636c699cc1"
+    },
+    "carrier/carrier-green-01/graphs/TestP15CacheComplexZeroTTLGraphs_null.json": {
+      "bytes": 4467,
+      "sha256": "d1d0e828317cb552c15d7782dc433ff33a57f9e46b0aeadb578d84aa4c597119"
+    },
+    "carrier/carrier-green-01/parent-exit.original.json": {
+      "bytes": 115,
+      "sha256": "5fc7836fd61193eed349e55f870818404e53a50af9c7da8d0158bed328480a72"
+    },
+    "carrier/carrier-green-01/process-start.original.json": {
+      "bytes": 76,
+      "sha256": "7a37d47a64e305fa82cb0ef2667f85f382102a1e936c1c316c10fe4af2b6fcca"
+    },
+    "carrier/carrier-green-01/receipt.original.json": {
+      "bytes": 14262,
+      "sha256": "4134fbe98bbf4867995d2e8beea5a9f5de3e4f9962ebc1bdf2891da589300b57"
+    },
+    "carrier/carrier-green-01/source-diff.original.patch": {
+      "bytes": 10640,
+      "sha256": "3bfc3e10999acefb990d432a08cfddbcbb9a941ffdf2ef03ad8053fc1222903e"
+    },
+    "carrier/carrier-green-01/source-pins.original.json": {
+      "bytes": 114990,
+      "sha256": "90eebb4d70d727c5d8ebeb7ffa1119ba268f6ac6052716c901abb6b680bf5092"
+    },
+    "carrier/carrier-green-01/source-status.original.txt": {
+      "bytes": 187,
+      "sha256": "2f5ce3e1319dea4aca5f9f51c9f16c5954d4b270e796ed3666f1a10869c27c71"
+    },
+    "carrier/carrier-model-01/authored-source/internal/language/backend/scoped_cache_value_text.go": {
+      "bytes": 8973,
+      "sha256": "bbbcca93cd52e06880524b28fd610d8829cf2c7ead6696f6e8338ce4dc40b487"
+    },
+    "carrier/carrier-model-01/authored-source/p15_cache_complex_carrier_test.go": {
+      "bytes": 8327,
+      "sha256": "bed7cef10219dc052910d026e464d0a74637cae935f6ff7b75cd8d5041c9ed45"
+    },
+    "carrier/carrier-model-01/authored-source/tools/p10r15/verify_cache_complex_faults.py": {
+      "bytes": 10568,
+      "sha256": "49932fb22b01c6333498ffd86e98d5c0e1733ec43f0cf417f5604a892aba587f"
+    },
+    "carrier/carrier-model-01/authored-source/tools/p10r15/verify_cache_complex_graphs.py": {
+      "bytes": 28377,
+      "sha256": "b4669e533dac58f79fd8a4b7d9dca98e96abe6fcbe378cdd6cf3455bd1ee14e9"
+    },
+    "carrier/carrier-model-01/authored-source/tools/p10r15/verify_cache_graphs.py": {
+      "bytes": 17898,
+      "sha256": "c8dfc2dc160aecbc9ebdba78d7bebbd20a0937bd0484696dc436a2f910f3252d"
+    },
+    "carrier/carrier-model-01/input-graph-pins.original.json": {
+      "bytes": 9664,
+      "sha256": "e5a1c03b24c81ea5a154e998582956784a1b23d0922ff2d970cac1ed8714680b"
+    },
+    "carrier/carrier-model-01/receipt.original.json": {
+      "bytes": 3226,
+      "sha256": "bcefed5522fe99d03f6f90890f099f4a497c9b2955afae05d4edebc30bc5d537"
+    },
+    "carrier/carrier-model-01/source-pins.original.json": {
+      "bytes": 826,
+      "sha256": "2878c001b3ac495675d918045a2e3666d79455ee7c98a2cd98aad640e037343c"
+    },
+    "carrier/carrier-model-01/structural-faults.command.original.json": {
+      "bytes": 283,
+      "sha256": "69ecf170fc96df5d43e76de7e2cf1041bd987826b3756dc93ccd2d6574804bb7"
+    },
+    "carrier/carrier-model-01/structural-faults.parent-exit.original.json": {
+      "bytes": 115,
+      "sha256": "4f9ae77cfd99ba97ba658ddb26f7cd8a914e6b36e1d664c583647c534e83ce81"
+    },
+    "carrier/carrier-model-01/structural-faults.process-start.original.json": {
+      "bytes": 76,
+      "sha256": "acdf9ac51c502865e41b05b146d8f0d23fd4506837aa712201be8a52b07556a2"
+    },
+    "carrier/carrier-model-01/structural-faults.receipt.original.json": {
+      "bytes": 809,
+      "sha256": "c9be9f9e6071ba486bcf11cff3f01039b0926c1069a919ebceeeb558379a0f26"
+    },
+    "carrier/carrier-model-01/structural-faults.stderr.original.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "carrier/carrier-model-01/structural-faults.stdout.original.json": {
+      "bytes": 7139,
+      "sha256": "d256ee774aafe40f2b4848e4eae0420bda488ecf682b38f760f4fd6ca0457f5c"
+    },
+    "carrier/carrier-model-01/structural.command.original.json": {
+      "bytes": 283,
+      "sha256": "7b2b22efc749af1d60fe7859be43fd910b8a044675c80d57e72c1ede6f72d183"
+    },
+    "carrier/carrier-model-01/structural.parent-exit.original.json": {
+      "bytes": 115,
+      "sha256": "a8c04e18827d0be3420ed9feaa55d12c7fcbcf14b513614a77b8193635377f0d"
+    },
+    "carrier/carrier-model-01/structural.process-start.original.json": {
+      "bytes": 76,
+      "sha256": "8da05377d66b45354acca545ec5f25325fd994262ae6499925e84ded9136d539"
+    },
+    "carrier/carrier-model-01/structural.receipt.original.json": {
+      "bytes": 802,
+      "sha256": "f8341b55e47839eaf8229bd4a9c89cd984e775be83849a164fe127579caf4359"
+    },
+    "carrier/carrier-model-01/structural.stderr.original.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "carrier/carrier-model-01/structural.stdout.original.json": {
+      "bytes": 794401,
+      "sha256": "ef75b3bc78a1d3d3b01b0bae61d616de21cb9e9a483535d8780f9dbd076aee34"
+    },
+    "carrier/carrier-red-01/authored-tests/internal/language/schema/cache_values_test.go": {
+      "bytes": 1966,
+      "sha256": "379fc2ea585fcb5ba2382c00382b915118bea8a8d82b3ec381dbfdfa8509d2a1"
+    },
+    "carrier/carrier-red-01/authored-tests/p15_cache_complex_test.go": {
+      "bytes": 8357,
+      "sha256": "bf767dd8d3c91fdba2d3ad73521dee3b1c1e0614e9bbb65c75770834fc3c64dd"
+    },
+    "carrier/carrier-red-01/command.original.json": {
+      "bytes": 173,
+      "sha256": "483a2e37bd59dba11b6034e5b099649e331fd2d660aeae2125d09da541ae0976"
+    },
+    "carrier/carrier-red-01/go.stderr.original.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "carrier/carrier-red-01/go.stdout.original.jsonl": {
+      "bytes": 74895,
+      "sha256": "f6a5b45b0b4cdd164ffb2702b263400cd62a07610ab0939ef1f14015554a22e0"
+    },
+    "carrier/carrier-red-01/graphs/TestP15CacheComplexNativeParameterCarriers_list_number_debug.json": {
+      "bytes": 725453,
+      "sha256": "c0f2bc180ebd8b9aaa94b3b1ff024d05c435abddfc14bd38cc6301a43a101306"
+    },
+    "carrier/carrier-red-01/graphs/TestP15CacheComplexNativeParameterCarriers_list_number_release.json": {
+      "bytes": 725457,
+      "sha256": "2088cf31bcc02af4f3d4cf1d2b7cf00b41f34dca62abcb13bd08a6f1d09e4a5f"
+    },
+    "carrier/carrier-red-01/graphs/TestP15CacheComplexNativeParameterCarriers_map_text_debug.json": {
+      "bytes": 738642,
+      "sha256": "5fccaca0f0d052f65fe6b99a7d569673bb396260e4d188031669d9333381e286"
+    },
+    "carrier/carrier-red-01/graphs/TestP15CacheComplexNativeParameterCarriers_map_text_release.json": {
+      "bytes": 738646,
+      "sha256": "fd255515d69545126c3b78ee2179fdac542fa13b3d5bc064998349c32e52de8f"
+    },
+    "carrier/carrier-red-01/graphs/TestP15CacheComplexNativeParameterCarriers_null_debug.json": {
+      "bytes": 493245,
+      "sha256": "8cc8d89fb638aaa46cd07751fe2fcbf71ea483b2c33cec20110fc09199175229"
+    },
+    "carrier/carrier-red-01/graphs/TestP15CacheComplexNativeParameterCarriers_null_release.json": {
+      "bytes": 493249,
+      "sha256": "35e6a3f19cc0223c480c3d14bdc514eb1e4b6832afc7d781e8d93e39e5f91a8b"
+    },
+    "carrier/carrier-red-01/parent-exit.original.json": {
+      "bytes": 115,
+      "sha256": "1056c9d850d54ac6635ddc6334542ef0fdfea929aa1d05d1bf884e2d755ea491"
+    },
+    "carrier/carrier-red-01/process-start.original.json": {
+      "bytes": 76,
+      "sha256": "3df396af4c5fd7a3f01bebdde972a84057546abe556034a78f2d2a2cfd7d9bb1"
+    },
+    "carrier/carrier-red-01/receipt.original.json": {
+      "bytes": 6610,
+      "sha256": "85aa8a93b607ab1ed2bcede684537422cc1ddd569b6cfe80abb67470c367da5d"
+    },
+    "carrier/carrier-red-01/source-diff.original.patch": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "carrier/carrier-red-01/source-pins.original.json": {
+      "bytes": 114990,
+      "sha256": "9e7b1f7b8999dc29c654b23737cff784ee87164143d414a924cd703a274f409d"
+    },
+    "carrier/carrier-red-01/source-status.original.txt": {
+      "bytes": 37,
+      "sha256": "6f5a61aaee10b9cc5291e93a17f87ff68066dd27eb4eacdd7358595d4233c73f"
+    },
+    "carrier/carrier-repair-source.original.patch": {
+      "bytes": 26678,
+      "sha256": "d4a8c505369edaca549229c60a319241f637d296f1b5a153a83328d048814aea"
+    },
+    "carrier/carrier-repair.original.json": {
+      "bytes": 2963,
+      "sha256": "80fbf835ecd7d38304e25b4621815a5660b405a9f3b36f66a40ca504f0ba55f8"
+    },
+    "carrier/carrier-tests-authored-01/p15_cache_complex_carrier_test.go": {
+      "bytes": 8327,
+      "sha256": "bed7cef10219dc052910d026e464d0a74637cae935f6ff7b75cd8d5041c9ed45"
+    },
+    "carrier/run-carrier-models-01.py": {
+      "bytes": 4771,
+      "sha256": "c5b6bc6916e396f30e0239a17fcb1a558db09e4c497f579d65ed00b43a2d3643"
+    },
+    "carrier/run-focused-v2.py": {
+      "bytes": 5193,
+      "sha256": "33887ae9a6ba88d7ccf51eb60fa07cff56a9f7eeaf994ab7a1b72422435d03b8"
+    },
+    "final-review-closure.original.json": {
+      "bytes": 2121,
+      "sha256": "5fe9c5acf607b15dc0d8cdcaca6dcd8c576c6b35a5e48e7a2dca0dc9b5dca8e0"
+    },
+    "handoff-02.original.json": {
+      "bytes": 11364,
+      "sha256": "6570090cc1d8bf018f9ea314d0590ea9cceb7b2d1daf88b2d8420761e0d07804"
+    },
+    "handoff.original.json": {
+      "bytes": 10642,
+      "sha256": "6904c1313cdcf1ae183b9aa2cc10c9df6320692e527bff9db9a677635aa1e314"
+    }
+  },
+  "integrity_readback": true,
+  "privacy_scan": {
+    "scope": "Pattern scan for private keys and common provider tokens only; not a universal privacy guarantee. Graphs are the original synthetic source fixtures from the accepted source lane.",
+    "hits": []
+  },
+  "new_native_execution": false,
+  "full_suite_execution": false,
+  "original_cache_task_complete": false,
+  "root_adoption_review": {
+    "file": "root-adoption-review.original.json",
+    "sha256": "d2d0e58893776787b0ad082490955325ec3579859a03e909a4d57b128f18a5b9"
+  }
+}
