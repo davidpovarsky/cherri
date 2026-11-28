@@ -4,8 +4,8 @@ All eleven existing Asana children remain OPEN.
 
 This generated ledger records actual synthetic CLI compilation, native graph checks and exact lossless native-action roundtrip. It does not establish signed runtime, physical-device or installed-consumer acceptance.
 
-- Compiler source: 54d6457295ef4c6bf106f743cc2b93ca32735760
-- Source fingerprint: 8f9d4c675199ff288ead426c3f7f43d9b415993fae47494d844be8254f3dc578
+- Compiler source: e83b337f5afc507437777e86477cb42cc4ae242c
+- Source fingerprint: b0be1117dd52b1b4145aabef8ac9a92e524dd9e9c199d54a0eff7487736ee091
 - Macro fingerprint: ce784c321463b31e50773d31ae44b660b5afad32e7a49e9435ade5d8b593cc7e
 - Canonical compiler macros: 16
 - Structural execution: PASS
@@ -89,6 +89,6 @@ These twelve reviewed fixtures use the same freshly built compiler. Their existi
 - Debug and Release: The controlled compiler comparisons cover declared fixtures; they do not establish every diagnostic or runtime path. External prerequisites: Native result equivalence and debug-mode acceptance.
 - Macro QA and consumers: This ledger builds and tests a compiler; it does not install a Skill, update a provider or execute on Apple. External prerequisites: Final pinned consumer tuple and signed/physical acceptance evidence.
 
-Standalone collect is deliberately not added. Existing for/yield evidence belongs to the typed collection requirement; it is not counted as a new canonical macro. Numeric input construction precedes the constant-size native loop and is counted separately. Cache and retry are outside this ledger's executed fixtures; their source and native acceptance require separately scoped evidence. Label and bounded GET pagination have implementations with open native acceptance. Local export has a bounded Text-only/default-redacted source subset; its native acceptance and remaining typed serialization contract stay open.
+Standalone collect is deliberately not added. Existing for/yield evidence belongs to the typed collection requirement; it is not counted as a new canonical macro. Numeric input construction precedes the constant-size native loop and is counted separately. Cache and retry are outside this ledger's executed fixtures; their source and native acceptance require separately scoped evidence. Label and bounded GET pagination have implementations with open native acceptance. Local export preserves full default redaction. Explicit disclosure supports Text, native Number display text, ISO 8601 Dates and bounded Dictionary field diagnostics with selective redaction before value access. Bool/null/List boundaries, nested containers and native returned File acceptance remain open.
 
 Reproduce with python3 tools/p10r15/generate_macro_contract_coverage.py --refresh, then --verify. Every refresh builds the source and runs the actual CLI. Verification rejects source/producer drift and edited or incomplete evidence. The source SHA is the compiled revision before committing evidence, avoiding a self-referential commit pin.

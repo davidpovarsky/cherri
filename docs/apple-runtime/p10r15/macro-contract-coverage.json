@@ -1,11 +1,11 @@
 {
   "formatVersion": 1,
-  "observedAtUtc": "2026-11-27T16:22:38.676510+00:00",
+  "observedAtUtc": "2026-11-28T17:14:46.956874+00:00",
   "masterAsanaTask": "1220544599390563",
-  "sourceSha": "54d6457295ef4c6bf106f743cc2b93ca32735760",
+  "sourceSha": "e83b337f5afc507437777e86477cb42cc4ae242c",
   "worktreeDirtyBeforeExecution": false,
-  "sourceFingerprint": "8f9d4c675199ff288ead426c3f7f43d9b415993fae47494d844be8254f3dc578",
-  "generatorSHA256": "00d8f74844ae61bb80206488b0b105f86410f1267596067902d53710b1414b29",
+  "sourceFingerprint": "b0be1117dd52b1b4145aabef8ac9a92e524dd9e9c199d54a0eff7487736ee091",
+  "generatorSHA256": "7344c7e0e0adbbe7ba675b8ee006ac861dd66ed2e8856b303601b3ebd9d7c434",
   "buildCommand": [
     "go",
     "build",
@@ -14,8 +14,8 @@
     "<temporary-compiler>",
     "."
   ],
-  "goVersion": "go version go1.27.4 linux/arm64",
-  "compilerSHA256": "8edbb76414d14b99a869ba022ea37118a4494b9641bd53fbb70590c227b1975c",
+  "goVersion": "go version go1.24.13 linux/arm64",
+  "compilerSHA256": "efdad697d139a696dc9aa89638095e7181f5ac7a1d067b84476f6710a3ea04fd",
   "languageVersion": "2.0",
   "schemaFingerprint": "378d23912e98d11fe5da550de96f1715407f0754a2f29cd3593a2c7f4dd4b8c5",
   "macroFingerprint": "ce784c321463b31e50773d31ae44b660b5afad32e7a49e9435ade5d8b593cc7e",
@@ -98,7 +98,7 @@
       "outputType": "AnyContent",
       "docs": {
         "title": "Cache Typed Value with TTL",
-        "description": "Legacy and V2 scalar scoped block with no block parameters. Lazy iOS27 Stored Content cache for source-typed Text, Number, Bool and Date. Date uses an epoch-offset archive with exact native reconstruction guards; its original object is returned on a miss. The body must return one supported value; Void and unqualified complex/native objects are rejected. Literal key/ttl/scope; ttl0 bypasses storage. Versioned scalar envelope, post-body expiry, clock rollback and changed-policy misses. Sensitive values require explicit opt-in. Dictionary/List/Optional/JsonNull/File, atomic compare-and-set and recoverable native parser/storage errors are not supported; native cache acceptance remains pending.",
+        "description": "Scoped block with no block parameters. Lazy iOS27 Stored Content cache for present source-typed Text, Number, Bool and Date in Legacy/V2. V2 additionally admits source-proven Map<Text,T>/List<T> with recursive Text/Number/Bool leaves, excluding direct nested Lists, and definite JsonNull. Structural v2 archives validate full recursive type, counts and canonical text; nonempty path-free Unicode Map keys are supported, while an unsupported runtime key/leaf skips persistence and returns the original body value. JsonNull reconstructs its canonical private cell; Optional, mixed/unknown/private nested values, Record, Legacy containers and File remain unsupported. Date retains exact epoch-offset reconstruction guards. Literal key/ttl/scope, sensitive opt-in, ttl0 bypass, post-body expiry, rollback and policy misses are preserved. Native parser/conversion/storage errors, atomic compare-and-set and native/iPad acceptance remain outside this source implementation.",
         "category": "storage",
         "insertionSnippet": "cache(key:\"key\", ttl:300) { <#typed value#> }"
       },
@@ -1092,7 +1092,7 @@
   "canonicalDocs": {
     "generatedFromThisSource": true,
     "macroFingerprintMatches": true,
-    "sha256": "2260cce2ca72abf6d606aca6827120c2fa90a5cc1c80519a5bcf519f46655c6d"
+    "sha256": "246e1092a2a977dbfb871cf6720ed385675e28d2188c3989556ee415594fcc92"
   },
   "nativeMetadata": {
     "source": "docs/apple-runtime/macos-27/builtin-actions.json",
@@ -1123,7 +1123,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "fe49bbd24f3be55e0a954562f26c1d571c5e625e7fec2fd0b5f4c0a7aecf68f4",
+      "unsignedSHA256": "6b2901f39c6aa03d36fde31cb8bef4fa9357afe077521781600e09f264de4396",
       "nativeActionCount": 22,
       "nativeActionIDs": {
         "is.workflow.actions.alert": 3,
@@ -1174,7 +1174,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "1af7d0f5078f9373ac2cdcab487b35bc07ef2d7b623fdef0e650689f62b5587d",
+      "unsignedSHA256": "82bcf121f6ba4ff657eff983d0e1ceaa662b41a73d34b50abb74d8378a098370",
       "nativeActionCount": 21,
       "nativeActionIDs": {
         "is.workflow.actions.alert": 3,
@@ -1224,7 +1224,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "30c5e79fae811494bd01d199fdda7e1126c11d21fdb7fefeaa35fd70ab6feaeb",
+      "unsignedSHA256": "ee9d8fe50d9dd43cc759263d5f6187313364829768a44bef86309b3602f09163",
       "nativeActionCount": 21,
       "nativeActionIDs": {
         "is.workflow.actions.alert": 3,
@@ -1274,7 +1274,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "85ef1edcb2d15393b5ba4b31a727c31cdb13c3777182b8d42f127d4aeeef6732",
+      "unsignedSHA256": "06eeaf834134d0b0acc34c0e246e6ccd281c73adeb852a29b5c31996bd397187",
       "nativeActionCount": 20,
       "nativeActionIDs": {
         "is.workflow.actions.alert": 3,
@@ -1323,7 +1323,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "a02ebe6acbf3ece959e4e650d6bda1f79614c42ba9a9f56626a87201ab7c0b8f",
+      "unsignedSHA256": "06fc8991a573a5d471218b84ecbca961d2a12ca540aeea4837c5577487f7d570",
       "nativeActionCount": 10,
       "nativeActionIDs": {
         "is.workflow.actions.appendvariable": 1,
@@ -1371,7 +1371,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "da4ecd6baa8f7e8360b9918abd1eb65402a1d4b6792b7501705d72480afbf872",
+      "unsignedSHA256": "9a0af4ef19309bdf9d4c6f95049f6e2c6d5a7c4b0ba6bf7c93102b0cfbd23f3c",
       "nativeActionCount": 4,
       "nativeActionIDs": {
         "is.workflow.actions.dictionary": 1,
@@ -1416,7 +1416,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "9831fef61a8537379bd483f47fe8308c8c1efaa0def326d5dd1babecbb218484",
+      "unsignedSHA256": "d902ba0394d6f735511859a0e298b76870010f7413163e15a68e67a4db4bbeaf",
       "nativeActionCount": 9,
       "nativeActionIDs": {
         "is.workflow.actions.appendvariable": 1,
@@ -1463,7 +1463,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "5430ee76d75b8fc92160bc28fd5015c4ab6a7ded8db99eab18b71dd9a71e5ea6",
+      "unsignedSHA256": "13c0147d4073ee8f5b38e363dfc461624c473ff9e71bd9edbf4d803bced29fef",
       "nativeActionCount": 3,
       "nativeActionIDs": {
         "is.workflow.actions.dictionary": 1,
@@ -1507,7 +1507,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "b11f952b1df0e3867905067e9ae6c2ee19df1daabf58834fe7354ec89735a009",
+      "unsignedSHA256": "b143fd72359edcc8d292946956324cc4c4b7af4e52d77dd3b028e4234fa249bd",
       "nativeActionCount": 9,
       "nativeActionIDs": {
         "is.workflow.actions.getvariable": 3,
@@ -1551,7 +1551,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "cd91d9a8b9ca5784b9f45297c8f268214c01816ec40db4ec233015c81e0a51da",
+      "unsignedSHA256": "dfa844ac26b578f4a475fa6dd9f5444e3d69aa69ceae583cb381aa0e5814e18f",
       "nativeActionCount": 8,
       "nativeActionIDs": {
         "is.workflow.actions.getvariable": 2,
@@ -1597,7 +1597,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "c524801cf4e7a3626656a430386e3ee554ac04d6c855f903906aa344ab041614",
+      "unsignedSHA256": "c74cb5178668ccaa64534f05195f2db3cd7ced488444600b2d1b1607c1f7c7ea",
       "nativeActionCount": 107,
       "nativeActionIDs": {
         "is.workflow.actions.getvariable": 2,
@@ -1643,7 +1643,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "6d98d42156f19d843580db210c5bbc50813ca28a9c0fea99a3b50e5ec928b90c",
+      "unsignedSHA256": "9c7646dd1dc31f761b86c35f99b506e8941eacb572778d990aa9be5dc53a6508",
       "nativeActionCount": 9,
       "nativeActionIDs": {
         "is.workflow.actions.dictionary": 1,
@@ -1691,7 +1691,7 @@
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
       "historicalIDNote": "Original rejected suffix retained; exact source is now checked as a legal Void statement.",
-      "unsignedSHA256": "3a6d5456cfc33707cb733b5e1f67aa6e13101b28feb71f9a22a1d6f42293c740",
+      "unsignedSHA256": "d91f318e4d5fc038c1742d87213b4bd40ba12c23dbeb0142a69a2f702e4db387",
       "nativeActionCount": 7,
       "nativeActionIDs": {
         "is.workflow.actions.appendvariable": 1,
@@ -1787,7 +1787,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "4b0315718b69114b89ebdcee481f1291b37e5df6620a18ddf512193b37c9d6d4",
+      "unsignedSHA256": "dca5252649fda1823d8c2ad408a2038edb3c555e66f29b1ad74f8a002dea5ffb",
       "nativeActionCount": 7,
       "nativeActionIDs": {
         "is.workflow.actions.appendvariable": 1,
@@ -1857,7 +1857,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "604c54a7f4432483faacb0a6344bd385728d25dc459a43aa105cc66c9870c914",
+      "unsignedSHA256": "20f0b0ac937aff4d33484e0f3ef089c94a17fa477a1b57940260f087d7309922",
       "nativeActionCount": 183,
       "nativeActionIDs": {
         "is.workflow.actions.alert": 19,
@@ -1919,7 +1919,7 @@
       "diagnosticTail": "",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "21cf66d66a9795f33239b4911fcc053c244d254aad3b1c5e279259d41b77e34f",
+      "unsignedSHA256": "bfa8badd466c0166c54928dd95b6fef30f27eaa5e73afa44cedb13beb228626d",
       "nativeActionCount": 4,
       "nativeActionIDs": {
         "is.workflow.actions.getvariable": 1,
@@ -1963,7 +1963,7 @@
       "diagnosticTail": "sKey = \"items\", ..., ..., ..., ..., ..., ..., ..., ...): array\n``` (1:59)\n\n\nWarning: Value for action argument 'nextKey' is the same as the default value.\n\n### Paginate Bounded Dictionary Pages\n\nCollect ordered native Dictionary items from bounded GET page bodies. Literal startURL/selectors/caps; optional native HTTP header dictionary with runtime leaf values; same-origin URL/sibling, opaque cursor, or explicit numeric page/offset next markers. Query modes replace only the configured query value, retaining other authored query bytes. Optional immutable page/Void callback runs once per validated page in Legacy and V2. Optional itemKey selects a required Dictionary field and itemType declares dictionary/text/number/bool results with native singleton/type guards. Number and Boolean modes fail before requests when native Boolean and Number types cannot be distinguished. Empty/absent values and standalone nested Lists have no declared lossless result contract. HTTP status verification, retry and transport timeout remain separate contracts. Native runtime acceptance remains required.\n\n```\npaginate(..., ..., rawtext ?nextKey = \"next\", ..., ..., ..., ..., ..., ..., ...): array\n``` (1:67)\n\n",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "19b2bdf32e3e91d683a4552d21eaefd652184badd8ab66589d42eeb4e1c4497d",
+      "unsignedSHA256": "348c0e48e77be8b004c597ade8752a5522fec50a62664a4c67963eda48103d22",
       "nativeActionCount": 182,
       "nativeActionIDs": {
         "is.workflow.actions.alert": 19,
@@ -2024,7 +2024,7 @@
       "diagnosticTail": "sKey = \"items\", ..., ..., ..., ..., ..., ..., ..., ...): array\n``` (1:59)\n\n\nWarning: Value for action argument 'nextKey' is the same as the default value.\n\n### Paginate Bounded Dictionary Pages\n\nCollect ordered native Dictionary items from bounded GET page bodies. Literal startURL/selectors/caps; optional native HTTP header dictionary with runtime leaf values; same-origin URL/sibling, opaque cursor, or explicit numeric page/offset next markers. Query modes replace only the configured query value, retaining other authored query bytes. Optional immutable page/Void callback runs once per validated page in Legacy and V2. Optional itemKey selects a required Dictionary field and itemType declares dictionary/text/number/bool results with native singleton/type guards. Number and Boolean modes fail before requests when native Boolean and Number types cannot be distinguished. Empty/absent values and standalone nested Lists have no declared lossless result contract. HTTP status verification, retry and transport timeout remain separate contracts. Native runtime acceptance remains required.\n\n```\npaginate(..., ..., rawtext ?nextKey = \"next\", ..., ..., ..., ..., ..., ..., ...): array\n``` (1:67)\n\n",
       "signedRuntime": "NOT_EXECUTED",
       "physicalDevice": "NOT_EXECUTED",
-      "unsignedSHA256": "0bbe1043ca083349b4e44966157c1812ca4cf5614c39bb08b6ab7dc2355cee8a",
+      "unsignedSHA256": "50b6220c26d5f468cef4555d6eb0b5ed0d23830967381b30a681e52871d90d8d",
       "nativeActionCount": 3,
       "nativeActionIDs": {
         "is.workflow.actions.getvariable": 1,
@@ -2521,9 +2521,9 @@
   },
   "labelControls": {
     "schemaVersion": "1",
-    "implementationSha": "54d6457295ef4c6bf106f743cc2b93ca32735760",
+    "implementationSha": "e83b337f5afc507437777e86477cb42cc4ae242c",
     "cleanCheckout": true,
-    "compilerSha256": "8edbb76414d14b99a869ba022ea37118a4494b9641bd53fbb70590c227b1975c",
+    "compilerSha256": "efdad697d139a696dc9aa89638095e7181f5ac7a1d067b84476f6710a3ea04fd",
     "helperSha256": "6cdc2685482131f2193f401aa7f99f63492506b82341eb8ec0ddb64830f422e5",
     "fixtures": [
       {
@@ -2535,7 +2535,7 @@
           "nativeExecution": "NOT_RUN",
           "formalAcceptanceGranted": false
         },
-        "unsignedPlistSha256": "c726bb61ce1f3bd5da008a8245bd23558194174083e3aa762e95893b1bd9359a",
+        "unsignedPlistSha256": "d183aef5904fdb7d682b14cedcd98149f18c559fa640496cbd889ecc40a606a9",
         "nativeActionCount": 171,
         "graph": {
           "mode": "plain",
@@ -2763,7 +2763,7 @@
           "nativeExecution": "NOT_RUN",
           "formalAcceptanceGranted": false
         },
-        "unsignedPlistSha256": "2683cc6dfa62f722ff89532b4dd4aea25d8e2c6b8ef5733ddab000a4a4288645",
+        "unsignedPlistSha256": "6ff32f6d52e6f9a3ad7d9f66f3e1cf78c7796728403ea99093f8e75216a204f7",
         "nativeActionCount": 177,
         "graph": {
           "mode": "dated",
@@ -2999,7 +2999,7 @@
           "nativeExecution": "NOT_RUN",
           "formalAcceptanceGranted": false
         },
-        "unsignedPlistSha256": "06a563439274748cde0bc3d2cea21b1c6ae85aaae584d3ce8950535be867ea1f",
+        "unsignedPlistSha256": "4579c8f5dc8ece68402bae8b6db5645376135793416f48dbc279a6bbd160e6af",
         "nativeActionCount": 203,
         "graph": {
           "mode": "typed",
@@ -3266,7 +3266,7 @@
           "nativeExecution": "NOT_RUN",
           "formalAcceptanceGranted": false
         },
-        "unsignedPlistSha256": "de72da59faa68de9bbb05129cd35b3a628064529b7131f4f45b6374d039c73e1",
+        "unsignedPlistSha256": "6a348478414dada6657f952b4789f8f85eecb52210219626131b7f29b7313946",
         "nativeActionCount": 212,
         "graph": {
           "mode": "dated-typed",
@@ -3544,7 +3544,7 @@
           "nativeExecution": "NOT_RUN",
           "formalAcceptanceGranted": false
         },
-        "unsignedPlistSha256": "aacecb0a6a42f479706c53fcde65c8c5cf649b43fce63cc51dee81f7a3cc923b",
+        "unsignedPlistSha256": "e5c7c424ce5997f24c0d6ea14a6c0f3bed068fdde919c9e6b6b627a4b42540d3",
         "nativeActionCount": 204,
         "graph": {
           "mode": "text",
@@ -3812,7 +3812,7 @@
           "nativeExecution": "NOT_RUN",
           "formalAcceptanceGranted": false
         },
-        "unsignedPlistSha256": "434b3e909ea446f19e2f7e0d45391fa9e417c5ab53045bd393a1a03ef2d9bd9c",
+        "unsignedPlistSha256": "efb9b994d9af482730f8a157853ccd28b86f6efcf618641950c73ce397a58e02",
         "nativeActionCount": 212,
         "graph": {
           "mode": "dated-text",
@@ -4090,7 +4090,7 @@
           "nativeExecution": "NOT_RUN",
           "formalAcceptanceGranted": false
         },
-        "unsignedPlistSha256": "a1682dc6be063994972790a1f2186fd05ad49a04a5ce7d5ddf66098ff015a682",
+        "unsignedPlistSha256": "99171575cbc2666fad7b6260e533b318dfe5de454c9f6bb06ac361c3fee1a902",
         "nativeActionCount": 219,
         "graph": {
           "mode": "dated-text",
@@ -4378,7 +4378,7 @@
           "nativeExecution": "NOT_RUN",
           "formalAcceptanceGranted": false
         },
-        "unsignedPlistSha256": "c077aa4a8d3a80284854214bf423ab55d9f30bae5a3555978a88c73e60292a19",
+        "unsignedPlistSha256": "dd1f7752c7447f8bde4963c2c43ec47b5dcdecd658d1c0797eef6a1f777877a4",
         "nativeActionCount": 219,
         "graph": {
           "mode": "dated-typed",
@@ -4666,7 +4666,7 @@
           "nativeExecution": "NOT_RUN",
           "formalAcceptanceGranted": false
         },
-        "unsignedPlistSha256": "40f9b6e1c5e4857cd6fee2670c9ca2d882096a3760a75a50aa1bb37f27ea9c63",
+        "unsignedPlistSha256": "5449f5d2ab91337a0d8cbf633e364faffab02e78317602cacf76dd1041d50a91",
         "nativeActionCount": 184,
         "graph": {
           "mode": "dated",
@@ -4912,7 +4912,7 @@
           "nativeExecution": "NOT_RUN",
           "formalAcceptanceGranted": false
         },
-        "unsignedPlistSha256": "b0d6e617df7929ecb31adae3ff2e8a7804a7a4b927dde334f17ce8069e6c35d2",
+        "unsignedPlistSha256": "b8d499447116f6a6b529973f26ac2c6e27def1f183e297d98d5386a287f595f3",
         "nativeActionCount": 178,
         "graph": {
           "mode": "plain",
@@ -5150,7 +5150,7 @@
           "nativeExecution": "NOT_RUN",
           "formalAcceptanceGranted": false
         },
-        "unsignedPlistSha256": "918447252dc33a56032aef57cad1f4fe5b1a5322d5ae1e0ea01ae53ff9325925",
+        "unsignedPlistSha256": "0718d1b16888c6b5d6bb86ebb682949a4b10db9b33c2c8ae2cbf42f40166b7b9",
         "nativeActionCount": 211,
         "graph": {
           "mode": "text",
@@ -5428,7 +5428,7 @@
           "nativeExecution": "NOT_RUN",
           "formalAcceptanceGranted": false
         },
-        "unsignedPlistSha256": "59a61199d4924139f261c6ba552d7d8b32a67d1999c490acc9e05fdca6e2233a",
+        "unsignedPlistSha256": "0ddd8975ad2b03379499874777251a38cb1509d1bcc95b6679c7d38518925fce",
         "nativeActionCount": 210,
         "graph": {
           "mode": "typed",
@@ -6074,5 +6074,5 @@
     "labelMutationChecks": 314,
     "releaseCompletion": "OPEN"
   },
-  "observationsSHA256": "83bed3bdd7bb4f102e7fbc021b760b4ab47852e4dab97805b602cc83f813aced"
+  "observationsSHA256": "9bb768c6e68d27bd52f7e13cb1ca9af9f2b0327fce32959fbff549e1daee7f71"
 }
