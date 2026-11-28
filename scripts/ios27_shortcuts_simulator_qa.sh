@@ -12,7 +12,7 @@ SAMPLE_ID="${3:-all}"
 CAPTURE_FULL_EDITOR="${4:-true}"
 MAX_EDITOR_PAGES="${5:-20}"
 REQUIRE_RUNTIME="${6:-false}"
-RUN_ID="${GITHUB_RUN_ID:-local-$(date -u +%Y%m%dT%H%M%SZ)}"
+RUN_ID="${GITHUB_RUN_ID:-${QA_LOCAL_RUN_ID:-local-$(date -u +%Y%m%dT%H%M%SZ)}}"
 
 # Validate workflow/CLI inputs upfront (fail closed on invalid input)
 case "$PROBE_LEVEL" in
