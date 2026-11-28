@@ -19,6 +19,7 @@ func init() {
 		}},
 		OutputType: types.AnyContent, OutputTypeName: "AnyContent",
 		Builtin: true, CompilerConstruct: true, ScopedBlock: true,
+		BlockSignature: &ScopedBlockSignature{Inputs: []ScopedBlockInput{}, Invocation: "once", Result: "value-or-void"},
 		EvidenceStatus: EvidenceInferred,
 		Docs: ActionDocs{
 			Title: "Measure Block", Category: "debug",
@@ -35,6 +36,7 @@ func LoopResultScopedMeasureBody(call *syntax.CallExpr, action *ActionSchema) *s
 	if call == nil || call.Block == nil || call.Block.Body == nil || action == nil ||
 		action.ID != "measure" || action.CallableName != "measure" || action.Module != "debug" ||
 		!action.Builtin || action.Custom || !action.CompilerConstruct || !action.ScopedBlock ||
+		!CanonicalScopedBlockSignature(action) ||
 		action.AppleIdentifier != "" || action.Variant != "" || action.AppIntent != nil ||
 		len(action.StaticParameters) != 0 || len(action.EmittedKeys) != 0 ||
 		action.PrimaryParameterID != "label" || action.OutputType == nil ||

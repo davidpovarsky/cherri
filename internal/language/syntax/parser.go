@@ -553,30 +553,11 @@ func (p *Parser) parseFunctionDecl() *FunctionDecl {
 
 	var params []ParameterDecl
 	for p.curr.Type != TokenRParen && p.curr.Type != TokenEOF {
-		var pTok Token
-		if p.curr.Type == TokenIdent || p.curr.Type == TokenTypeKW || p.curr.Type == TokenVar {
-			pTok = p.advance()
-		} else {
-			tok, ok := p.expect(TokenIdent)
-			if !ok {
-				break
-			}
-			pTok = tok
+		var parameter = p.parseParameterDecl(false)
+		if parameter == nil {
+			break
 		}
-		opt := p.match(TokenQuestion)
-		p.expect(TokenColon)
-		tAnno := p.parseTypeAnnotation()
-		var defExpr Expression
-		if p.match(TokenAssign) {
-			defExpr = p.parseExpression(precNone)
-		}
-		params = append(params, ParameterDecl{
-			Span:        pTok.Span,
-			Name:        pTok.Text,
-			Optional:    opt,
-			TypeExpr:    tAnno,
-			DefaultExpr: defExpr,
-		})
+		params = append(params, *parameter)
 		if !p.match(TokenComma) {
 			break
 		}
@@ -1793,10 +1774,18 @@ func (p *Parser) parseCallExpr(callee Expression) *CallExpr {
 	if !previous && p.curr.Type == TokenLBrace && !p.currHasLeadingNewline() {
 		startTok := p.advance()
 		var parameters []*ParameterDecl
-		if p.curr.Type == TokenIdent && p.peek.Type == TokenIn {
-			parameter := p.advance()
-			p.advance() // in
-			parameters = []*ParameterDecl{{Span: parameter.Span, Name: parameter.Text}}
+		if p.scopedBlockHeaderAhead() {
+			for {
+				var parameter = p.parseParameterDecl(true)
+				if parameter == nil {
+					break
+				}
+				parameters = append(parameters, parameter)
+				if !p.match(TokenComma) {
+					break
+				}
+			}
+			p.expect(TokenIn)
 		}
 		body := p.parseBlockContents(startTok)
 		call.Block = &ScopedBlock{Span: body.Span, Body: body, Parameters: parameters}

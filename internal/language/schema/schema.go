@@ -95,6 +95,7 @@ type ActionSchema struct {
 	CompilerConstruct   bool                             `json:"compilerConstruct,omitempty"`
 	ScopedBlock         bool                             `json:"scopedBlock,omitempty"`
 	ScopedBlockOptional bool                             `json:"scopedBlockOptional,omitempty"`
+	BlockSignature      *ScopedBlockSignature            `json:"blockSignature,omitempty"`
 	EvidenceStatus      EvidenceStatus                   `json:"evidenceStatus,omitempty"`
 	StaticParameters    map[string]any                   `json:"staticParameters,omitempty"`
 	MacOnly             bool                             `json:"macOnly,omitempty"`
@@ -277,6 +278,9 @@ func (r *Registry) computeFingerprint(actions []*ActionSchema) string {
 		fmt.Fprintf(h, "ACT:%q:%q:%q:%q:%q:%t:%t:%t:%g:%g:%q\n",
 			a.CallableName, a.AppleIdentifier, a.Variant, a.OutputTypeName, a.PrimaryParameterID,
 			a.CompilerConstruct, a.MacOnly, a.NonMacOnly, a.MinVersion, a.MaxVersion, a.EvidenceStatus)
+		if a.ScopedBlock || a.ScopedBlockOptional || a.BlockSignature != nil {
+			fmt.Fprintf(h, "  BLOCK:%t:%t:%s\n", a.ScopedBlock, a.ScopedBlockOptional, fingerprintJSON(a.BlockSignature))
+		}
 		if len(a.PlatformVersions) > 0 {
 			platforms := make([]string, 0, len(a.PlatformVersions))
 			for platform := range a.PlatformVersions {

@@ -25,12 +25,10 @@ func (a *Analyzer) analyzePaginateBlock(call *syntax.CallExpr, scope *Scope, con
 		return types.Unknown
 	}
 	body := call.Block.Body
-	pageScope := NewScope(scope)
-	pageScope.Define(&Symbol{
-		Name: parameter.Name, Type: types.NewMap(types.Text, types.AnyContent),
-		Mutable: false, Initialized: true, Span: parameter.Span,
-		nativeReferenceTarget: true,
-	})
+	var pageScope, okay = a.scopedParameterScope(call, scope, contract)
+	if !okay {
+		return result
+	}
 	entry := captureBindingFlow(scope)
 	invalidateLoopRefinements(body, pageScope)
 	a.loopDepth++

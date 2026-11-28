@@ -6,6 +6,7 @@ import (
 
 	"github.com/electrikmilk/cherri/internal/language/backend"
 	"github.com/electrikmilk/cherri/internal/language/ir"
+	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/syntax"
 	"github.com/electrikmilk/cherri/internal/language/types"
 )
@@ -15,6 +16,12 @@ import (
 // second native serializer or a Run Shortcut/function invocation for the body.
 func (l *Lowerer) lowerScopedBlockCall(call *syntax.CallExpr) (interface{}, error) {
 	name, simple := call.Callee.(*syntax.IdentExpr)
+	if simple {
+		var contract, found = l.registry.LookupAction(name.Name)
+		if !found || !schema.CanonicalScopedBlockSignature(contract) {
+			return nil, fmt.Errorf("E_BLOCK_UNSUPPORTED at %s: the original compiler block signature is required", call.Span)
+		}
+	}
 	if simple && name.Name == "paginate" {
 		return l.lowerPaginateBlock(call)
 	}

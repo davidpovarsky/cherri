@@ -3,6 +3,7 @@ package analysis
 import (
 	"strings"
 
+	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/syntax"
 	"github.com/electrikmilk/cherri/internal/language/types"
 )
@@ -14,15 +15,14 @@ func (a *Analyzer) analyzeScopedBlockCall(call *syntax.CallExpr, scope *Scope) t
 		return types.Unknown
 	}
 	contract, found := a.registry.LookupAction(name.Name)
-	if !found || !contract.ScopedBlock || a.userFunctions[name.Name] {
+	if !found || !contract.ScopedBlock || !schema.CanonicalScopedBlockSignature(contract) || a.userFunctions[name.Name] {
 		a.error("E_BLOCK_UNSUPPORTED", call.Span, "this call does not accept a scoped block; use for/yield to collect Repeat Results")
 		return types.Unknown
 	}
 	if name.Name == "paginate" {
 		return a.analyzePaginateBlock(call, scope, contract)
 	}
-	if call.Block != nil && len(call.Block.Parameters) != 0 {
-		a.error("E_BLOCK_PARAMETERS", call.Span, "this scoped construct does not accept block parameters")
+	if _, okay := a.scopedParameterScope(call, scope, contract); !okay {
 		return types.Unknown
 	}
 	if name.Name == "cache" {

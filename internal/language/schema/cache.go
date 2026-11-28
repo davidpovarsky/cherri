@@ -144,6 +144,7 @@ func init() {
 	}
 	compilerMacroSchemas["cache"] = &ActionSchema{
 		ID: "cache", CallableName: "cache", Module: "storage", Builtin: true, CompilerConstruct: true, ScopedBlock: true,
+		BlockSignature:     &ScopedBlockSignature{Inputs: []ScopedBlockInput{}, Invocation: "zero-or-once", Result: "value"},
 		PrimaryParameterID: "key", MinVersion: 27, OutputType: types.AnyContent, OutputTypeName: "AnyContent",
 		Parameters: []ParameterSchema{parameter("key", types.Text, false), parameter("ttl", types.Number, false),
 			parameter("global", types.Bool, true), parameter("sensitive", types.Bool, true), parameter("allowSensitive", types.Bool, true)},
@@ -160,6 +161,7 @@ func LoopResultScopedCacheBody(call *syntax.CallExpr, action *ActionSchema) *syn
 	if call == nil || call.Block == nil || call.Block.Body == nil || action == nil || canonical == nil ||
 		action.ID != "cache" || action.CallableName != "cache" || action.Module != "storage" ||
 		!action.Builtin || action.Custom || !action.CompilerConstruct || !action.ScopedBlock ||
+		!CanonicalScopedBlockSignature(action) ||
 		action.AppleIdentifier != "" || action.Variant != "" || action.AppIntent != nil ||
 		len(action.StaticParameters) != 0 || len(action.EmittedKeys) != 0 ||
 		action.PrimaryParameterID != "key" || action.MinVersion != 27 || action.MaxVersion != 0 ||

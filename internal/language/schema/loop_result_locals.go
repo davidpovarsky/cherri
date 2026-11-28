@@ -215,7 +215,7 @@ func PlanLoopResultLocals(program *syntax.Program, registry *Registry) *LoopResu
 				}
 				parameter := PaginatePageParameter(value)
 				plan.ScopedBodies[value] = body
-				plan.PageCallbacks[value] = PageCallbackSource{Block: value.Block, Body: body, Parameter: parameter, Name: parameter.Name}
+				plan.PageCallbacks[value] = PageCallbackSource{Block: value.Block, Body: body, Parameter: parameter, Name: parameter.Name, Annotation: parameter.TypeExpr}
 				// The page binding is local and immutable; captured mutable
 				// declarations join zero pages and every actual page backedge.
 				entry, head := scope.clone(), scope.clone()

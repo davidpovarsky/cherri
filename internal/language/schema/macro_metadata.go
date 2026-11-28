@@ -22,6 +22,11 @@ func (r *Registry) CompilerMacros() []*ActionSchema {
 func cloneCompilerMacro(original *ActionSchema) *ActionSchema {
 	copy := *original
 	copy.Parameters = append([]ParameterSchema(nil), original.Parameters...)
+	if original.BlockSignature != nil {
+		var signature = *original.BlockSignature
+		signature.Inputs = append([]ScopedBlockInput{}, original.BlockSignature.Inputs...)
+		copy.BlockSignature = &signature
+	}
 	for i := range copy.Parameters {
 		if value := original.Parameters[i].DefaultValue; value != nil {
 			copy.Parameters[i].DefaultValue = StringDefault(*value)

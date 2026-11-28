@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"maps"
 	"strings"
+	"unicode"
 
 	"github.com/electrikmilk/cherri/internal/language/backend"
 	"github.com/electrikmilk/cherri/internal/language/schema"
@@ -194,6 +195,17 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 			parserError("E_PAGINATE_PARAMETER: use one immutable page parameter: { page in ... }")
 		}
 		skipInlineWhitespace()
+		if char == ':' {
+			advance()
+			skipInlineWhitespace()
+			var annotated tokenType
+			var ignored any
+			collectType(&annotated, &ignored, ' ')
+			if annotated != Dict || unicode.IsLetter(char) || unicode.IsDigit(char) || char == '_' {
+				parserError("E_BLOCK_PARAMETER_TYPE: the page input is a dictionary")
+			}
+			skipInlineWhitespace()
+		}
 		if !consumeKeyword("in") {
 			parserError("E_PAGINATE_PARAMETER: expected in after the page parameter")
 		}

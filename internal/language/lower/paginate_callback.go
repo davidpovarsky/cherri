@@ -32,6 +32,12 @@ func (l *Lowerer) lowerPaginateBlock(call *syntax.CallExpr) (interface{}, error)
 	if l.loopResultLocalPlan != nil && !l.loopResultLocalPlan.PageCallbackSourceMatches(call) {
 		return nil, fmt.Errorf("E_TARGET_VALUE_SHAPE at %s: page cells require their actual call, parameter and body identities", call.Span)
 	}
+	var bindings, bindingError = schema.BindScopedBlockParameters(call, action, func(annotation syntax.TypeAnnotation) types.Type {
+		return l.typeAnnotations[annotation]
+	})
+	if bindingError != nil {
+		return nil, bindingError
+	}
 	body := call.Block.Body
 	if err := validateScopedBlockSyntax(body); err != nil {
 		return nil, err
@@ -79,7 +85,7 @@ func (l *Lowerer) lowerPaginateBlock(call *syntax.CallExpr) (interface{}, error)
 			delete(l.provenanceSymbols, parameter.Name)
 			l.bindings[parameter.Name] = BindingRef{
 				ExplicitNative: true, OutputUUID: page.ProducerID, OutputName: page.ProducerName,
-				Type: types.NewMap(types.Text, types.AnyContent),
+				Type: bindings[0].Type,
 			}
 			for _, statement := range body.Statements {
 				if err := l.lowerStatement(statement); err != nil {

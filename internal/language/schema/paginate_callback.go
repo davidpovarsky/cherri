@@ -7,7 +7,8 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/types"
 )
 
-// PaginatePageParameter accepts one immutable, implicitly typed page binding.
+// PaginatePageParameter keeps one immutable page declaration's exact identity.
+// Annotations are validated against the shared signature before body effects.
 // Typed selectors/returned items and first-class closures are separate contracts.
 func PaginatePageParameter(call *syntax.CallExpr) *syntax.ParameterDecl {
 	if call == nil || call.Block == nil || call.Block.Body == nil ||
@@ -16,7 +17,7 @@ func PaginatePageParameter(call *syntax.CallExpr) *syntax.ParameterDecl {
 	}
 	parameter := call.Block.Parameters[0]
 	if parameter == nil || parameter.Name == "" || parameter.Optional ||
-		parameter.TypeExpr != nil || parameter.DefaultExpr != nil {
+		parameter.DefaultExpr != nil {
 		return nil
 	}
 	return parameter
@@ -44,10 +45,11 @@ func LoopResultScopedPaginateBody(call *syntax.CallExpr, action *ActionSchema) *
 // PageCallbackSource keeps the exact lexical parameter identity in addition
 // to the existing scoped-body identity. Spelling or a copied body is not proof.
 type PageCallbackSource struct {
-	Block     *syntax.ScopedBlock
-	Body      *syntax.BlockStmt
-	Parameter *syntax.ParameterDecl
-	Name      string
+	Block      *syntax.ScopedBlock
+	Body       *syntax.BlockStmt
+	Parameter  *syntax.ParameterDecl
+	Annotation syntax.TypeAnnotation
+	Name       string
 }
 
 func (plan *LoopResultLocalPlan) PageCallbackSourceMatches(call *syntax.CallExpr) bool {
@@ -59,6 +61,7 @@ func (plan *LoopResultLocalPlan) PageCallbackSourceMatches(call *syntax.CallExpr
 	return found && parameter != nil &&
 		original.Block == call.Block && original.Body == call.Block.Body &&
 		original.Parameter == parameter && original.Name == parameter.Name &&
+		original.Annotation == parameter.TypeExpr &&
 		plan.ScopedBodies[call] == call.Block.Body
 }
 

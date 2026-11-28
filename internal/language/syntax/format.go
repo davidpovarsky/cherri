@@ -485,7 +485,9 @@ func (f *Formatter) formatExpression(expr Expression) {
 				if index > 0 {
 					header += ", "
 				}
-				header += parameter.Name
+				var formatter Formatter
+				formatter.formatParameter(parameter)
+				header += formatter.buf.String()
 			}
 			f.formatBlockWithHeader(e.Block.Body, false, header)
 		}

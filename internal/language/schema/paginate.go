@@ -127,6 +127,10 @@ func init() {
 	result := types.NewList(types.NewMap(types.Text, types.AnyContent))
 	compilerMacroSchemas["paginate"] = &ActionSchema{
 		ID: "paginate", CallableName: "paginate", Module: "web", CompilerConstruct: true, ScopedBlock: true, ScopedBlockOptional: true,
+		BlockSignature: &ScopedBlockSignature{
+			Inputs:     []ScopedBlockInput{{Type: types.NewMap(types.Text, types.AnyContent), TypeName: types.NewMap(types.Text, types.AnyContent).String(), NativeReference: true}},
+			Invocation: "zero-or-more", Result: "void",
+		},
 		AppleIdentifier: "is.workflow.actions.getvariable", PrimaryParameterID: "startURL",
 		Parameters: []ParameterSchema{
 			literalText("startURL", "Initial HTTP(S) URL", "WFPaginateStartURL", nil, false),
