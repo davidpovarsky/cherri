@@ -24,7 +24,7 @@ case "$DEVICE_PROFILE" in
   *) echo "ERROR: Invalid DEVICE_PROFILE '$DEVICE_PROFILE'" >&2; exit 2 ;;
 esac
 case "$SAMPLE_ID" in
-  all|qa-collect-counts-v2|qa-collect-counts-legacy|qa-collect-dictionaries-v2|qa-collect-dictionaries-legacy|qa-functional|qa-functional-legacy|qa-scroll-editor|qa-rtl-hebrew|qa-bool-list|qa-short-circuit|qa-short-circuit-local|qa-f01-diag-counter|qa-f01-diag-predicate|qa-f01-diag-control|qa-f01-diag-logic|qa-require|qa-measure|qa-measure-release|qa-label-file-carrier|qa-label-raw-empty|qa-label-raw-grouping|qa-native-boundary-diagnostic|qa-file-materialization-diagnostic|qa-n03-text-equality-diagnostic|qa-optional-forwarding-diagnostic|qa-nested-list-control|qa-nested-list-candidate|qa-tagged-value-carrier-v2|qa-export-unicode-diagnostic|qa-export-unicode|qa-export-empty|qa-export-thousand|qa-export-redacted|qa-export-unsupported-file|qa-export-text-file|qa-json-body-control|qa-json-body-null-candidate|qa-json-body-file-utf8|qa-retry-control|qa-retry-http500|qa-retry-http404|qa-retry-http429|qa-retry-transport|qa-paginate-ordered|qa-paginate-cycle|qa-paginate-page-cap|qa-paginate-item-cap|qa-paginate-empty|qa-require-zero-diag|qa-label-file-controls|qa-export-file-control|qa-export-build-only|qa-export-parse-only|qa-storage-text-same-run|qa-storage-scope|qa-storage-delete|qa-storage-text-cross-run|qa-http-json-control|qa-http-json-fetch|qa-number-comparison-diag|qa-number-coercion-control|qa-nil-clear|qa-collect-empty-split|qa-export-file-bytes|qa-file-name-binding|qa-file-name-extension|qa-f04-yield-list|qa-f04-yield-empty-list|qa-f04-record-empty|qa-f01-ifresult-let|qa-f01-ifresult-var|qa-binding-capture|qa-typed-defaults|qa-debug-label-plain-v2|qa-debug-label-plain-legacy|qa-debug-label-dated-v2|qa-debug-label-dated-legacy|qa-debug-label-typed-v2|qa-debug-label-typed-legacy|qa-debug-label-dated-typed-v2|qa-debug-label-dated-typed-legacy|qa-debug-label-text-v2|qa-debug-label-text-legacy|qa-debug-label-dated-text-v2|qa-debug-label-dated-text-legacy) ;;
+  all|qa-collect-counts-v2|qa-collect-counts-legacy|qa-collect-dictionaries-v2|qa-collect-dictionaries-legacy|qa-functional|qa-functional-legacy|qa-scroll-editor|qa-rtl-hebrew|qa-bool-list|qa-short-circuit|qa-short-circuit-local|qa-f01-diag-counter|qa-f01-diag-predicate|qa-f01-diag-control|qa-f01-diag-logic|qa-require|qa-measure|qa-measure-release|qa-label-file-carrier|qa-label-raw-empty|qa-label-raw-grouping|qa-native-boundary-diagnostic|qa-file-archive-zip-diagnostic|qa-file-materialization-diagnostic|qa-n03-text-equality-diagnostic|qa-optional-forwarding-diagnostic|qa-nested-list-control|qa-nested-list-candidate|qa-tagged-value-carrier-v2|qa-export-unicode-diagnostic|qa-export-unicode|qa-export-empty|qa-export-thousand|qa-export-redacted|qa-export-unsupported-file|qa-export-text-file|qa-json-body-control|qa-json-body-null-candidate|qa-json-body-file-utf8|qa-retry-control|qa-retry-http500|qa-retry-http404|qa-retry-http429|qa-retry-transport|qa-paginate-ordered|qa-paginate-cycle|qa-paginate-page-cap|qa-paginate-item-cap|qa-paginate-empty|qa-require-zero-diag|qa-label-file-controls|qa-export-file-control|qa-export-build-only|qa-export-parse-only|qa-storage-text-same-run|qa-storage-scope|qa-storage-delete|qa-storage-text-cross-run|qa-http-json-control|qa-http-json-fetch|qa-number-comparison-diag|qa-number-coercion-control|qa-nil-clear|qa-collect-empty-split|qa-export-file-bytes|qa-file-name-binding|qa-file-name-extension|qa-f04-yield-list|qa-f04-yield-empty-list|qa-f04-record-empty|qa-f01-ifresult-let|qa-f01-ifresult-var|qa-binding-capture|qa-typed-defaults|qa-debug-label-plain-v2|qa-debug-label-plain-legacy|qa-debug-label-dated-v2|qa-debug-label-dated-legacy|qa-debug-label-typed-v2|qa-debug-label-typed-legacy|qa-debug-label-dated-typed-v2|qa-debug-label-dated-typed-legacy|qa-debug-label-text-v2|qa-debug-label-text-legacy|qa-debug-label-dated-text-v2|qa-debug-label-dated-text-legacy) ;;
   *) echo "ERROR: Invalid SAMPLE_ID '$SAMPLE_ID'" >&2; exit 2 ;;
 esac
 case "$CAPTURE_FULL_EDITOR" in
@@ -438,6 +438,13 @@ case "$SAMPLE_ID" in
     EXPECTED_SHORTCUT_NAME="qa-optional-forwarding-diagnostic-v2"
     EXPECTED_SEMANTIC_OUTPUT="CHERRI_OPTIONAL_FORWARDING_DIAGNOSTIC_V1:NONE=NONE:EMPTY_TEXT=TEXT[]:FALSE=BOOL[false]:ZERO=NUMBER[0]:EMPTY_LIST=LIST[0]:EMPTY_MAP=MAP[0]:LIST=LIST[2|A|B]:MAP=MAP[1|VALUE|Dictionary]:SNAPSHOT=NONE:WRITTEN=TEXT[]:DEFAULT=TEXT[DEFAULT]"
     ;;
+  qa-file-archive-zip-diagnostic)
+    # Instrumented archive carrier diagnostic; internal File class remains NOT_OBSERVED.
+    TARGET_FIXTURE_ID="qa-file-archive-zip-diagnostic-v2"
+    LEGACY_COUNTERPART_ID="qa-functional-legacy"
+    EXPECTED_SHORTCUT_NAME="qa-file-archive-zip-diagnostic-v2"
+    EXPECTED_SEMANTIC_OUTPUT="CHERRI_QA_ARCHIVE_FILE_DIAG:EXTRACTED_COUNT=1:NAMED_COUNT=1:EXTRACTED_TYPE64=RmlsZQ==:NAMED_TYPE64=RmlsZQ==:NAMED_BYTES64=ewogICJ6IjogMS4wLCAiYSI6IDFlMCwKICAidGV4dCI6ICLXqda414HXnNeV1rnXnSDwn42SIiwKICAiZXNjYXBlZCI6ICJcdTA1RTlcbiIKfQo=:NAME64=Y2hlcnJpLWRlYnVnLmpzb24=:BINARY_TYPE64=RmlsZQ==:TEXT_TYPE64=VGV4dA==:DICTIONARY_TYPE64=RGljdGlvbmFyeQ==:BINARY_COUNT=1:TEXT_COUNT=1:DICTIONARY_COUNT=1:BINARY_BYTES64=AQ==:TEXT_BYTES64=QVJDSElWRV9GSUxFX1RFWFRfV0lUTkVTUw==:DICTIONARY_VALUE64=QVJDSElWRV9GSUxFX0RJQ1RJT05BUllfV0lUTkVTUw=="
+    ;;
   qa-file-materialization-diagnostic)
     # Additive characterization: desired File contract remains independently strict.
     TARGET_FIXTURE_ID="qa-file-materialization-diagnostic-v2"
@@ -784,6 +791,7 @@ from retry_http_probe import validate_fixture_graph
 from json_body_probe import verify_source as verify_json_body_source, verify_graph as verify_json_body_graph, verify_mutations as verify_json_body_mutations
 from export_unicode_diagnostic import validate_export_unicode_graph
 from file_materialization_diagnostic import verify_source as verify_file_materialization_source, verify_graph as verify_file_materialization_graph
+from file_archive_zip_diagnostic import verify_source as verify_archive_zip_source, verify_graph as verify_archive_zip_graph, verify_causal_mutations as verify_archive_zip_mutations
 from n03_text_equality_diagnostic import verify_source as verify_n03_text_equality_source
 from optional_forwarding_diagnostic import verify_source as verify_optional_forwarding_source, verify_prepared_unsigned as verify_optional_forwarding_unsigned
 from binding_defaults_probe import verify_adapter_source, verify_adapter_graph
@@ -843,6 +851,7 @@ fixture_specs = [
     ("qa-label-file-carrier-v2", "p15-label-probes/qa-label-file-carrier-v2.cherri", "v2"),
     ("qa-label-raw-empty-v2", "p15-label-probes/qa-label-raw-empty-v2.cherri", "v2"),
     ("qa-label-raw-grouping-v2", "p15-label-probes/qa-label-raw-grouping-v2.cherri", "v2"),
+    ("qa-file-archive-zip-diagnostic-v2", "qa-file-archive-zip-diagnostic-v2.cherri", "v2"),
     ("qa-file-materialization-diagnostic-v2", "qa-file-materialization-diagnostic-v2.cherri", "v2"),
     ("qa-n03-text-equality-diagnostic-v2", "qa-n03-text-equality-diagnostic-v2.cherri", "v2"),
     ("qa-optional-forwarding-diagnostic-v2", "qa-optional-forwarding-diagnostic-v2.cherri", "v2"),
@@ -971,6 +980,9 @@ for fid, fname, dialect in fixture_specs:
         "jsonBodyGraph": verify_json_body_graph(root_dir, fid, actions),
         "jsonBodyCausalMutations": verify_json_body_mutations(root_dir, fid, actions),
         "exportUnicodeDiagnosticGraph": validate_export_unicode_graph(fid, actions),
+        "fileArchiveZipSource": verify_archive_zip_source(root_dir, fid, src_bytes),
+        "fileArchiveZipGraph": verify_archive_zip_graph(root_dir, fid, actions),
+        "fileArchiveZipCausalMutations": verify_archive_zip_mutations(root_dir, fid, actions),
         "fileMaterializationSource": verify_file_materialization_source(root_dir, fid, src_bytes),
         "n03TextEqualitySource": verify_n03_text_equality_source(root_dir, fid, src_bytes),
         "nestedListProbe": verify_nested_list_prepared(root_dir, fid, src_bytes, plist_bytes),
