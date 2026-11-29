@@ -1,4 +1,6 @@
 import XCTest
+import CryptoKit
+import CoreFoundation
 
 private typealias DifferentialCommand = QAImportCommand
 
@@ -350,6 +352,274 @@ final class CherriDifferentialBatchUITests: XCTestCase {
         }
     }
 
+
+    // Additive observer for the complete original scenarios. It never launches
+    // a workflow or supplies a native value. The separately owned collector
+    // publishes actual invocation progress; XCTest records only AX and taps.
+    private func observeOriginalRuntime(_ command: DifferentialCommand) throws -> [String: Any] {
+        let name = try XCTUnwrap(command.shortcutName)
+        let noncePrefix = "runtime-original-"
+        func require(_ condition: Bool, _ code: String) throws {
+            guard condition else {
+                throw NSError(domain: "CherriCompleteRuntimeUI", code: 1,
+                              userInfo: [NSLocalizedDescriptionKey: code])
+            }
+        }
+        try require(command.operation == "runtime-observe-original" &&
+                    command.id.range(of: "^runtime-original-[0-9a-f]{32}$", options: .regularExpression) != nil,
+                    "ORIGINAL_UI_COMMAND")
+        let nonce = String(command.id.dropFirst(noncePrefix.count))
+        let requestURL = runDirectory.appendingPathComponent("runtime-observation-" + command.id + ".json")
+        let requestBytes = try Data(contentsOf: requestURL)
+        try require(requestBytes.count <= 65536, "ORIGINAL_UI_REQUEST_BOUND")
+        let request = try XCTUnwrap(JSONSerialization.jsonObject(with: requestBytes) as? [String: Any])
+        try require(Set(request.keys) == Set(["schema", "runNonce", "shortcutName", "deviceUdid",
+            "executionProtocol", "expectedDisplays", "menuChoices", "progressFile"]),
+            "ORIGINAL_UI_REQUEST_SCHEMA")
+        let executionProtocol = try XCTUnwrap(request["executionProtocol"] as? String)
+        let device = try XCTUnwrap(request["deviceUdid"] as? String)
+        let displays = try XCTUnwrap(request["expectedDisplays"] as? [String])
+        let choices = try XCTUnwrap(request["menuChoices"] as? [String])
+        let progressName = "native-progress-" + command.id + ".json"
+        try require(request["schema"] as? String == "cherri-native-complete-ui-request/1" &&
+                    request["runNonce"] as? String == nonce && request["shortcutName"] as? String == name &&
+                    request["progressFile"] as? String == progressName && !name.isEmpty &&
+                    device.range(of: "^[0-9A-Fa-f-]{36}$", options: .regularExpression) != nil &&
+                    displays.count <= 256 && choices.count <= 32 &&
+                    (displays + choices).allSatisfy { $0.utf8.count <= 65536 },
+                    "ORIGINAL_UI_REQUEST_CONTEXT")
+        let bundle: String
+        switch executionProtocol {
+        case "ios-imported-workflow-engine/1": bundle = "org.cherrilang.qa.Receiver"
+        case "ios-shortcuts-x-callback/1": bundle = "com.apple.shortcuts"
+        default: throw NSError(domain: "CherriCompleteRuntimeUI", code: 2,
+                              userInfo: [NSLocalizedDescriptionKey: "ORIGINAL_UI_PROTOCOL"])
+        }
+        let app = XCUIApplication(bundleIdentifier: bundle)
+        let folder = runDirectory.appendingPathComponent(command.id + "-original-runtime-ui", isDirectory: true)
+        try require(!FileManager.default.fileExists(atPath: folder.path), "ORIGINAL_UI_OUTPUT_EXISTS")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false,
+                                               attributes: [.posixPermissions: 0o700])
+        let deadline = Date().addingTimeInterval(40)
+        var sequence = 0
+        var observationOrdinal = 0
+        var eventBytes = Data()
+        var tapped = Set<String>()
+        var displayIndex = 0
+        var choiceIndex = 0
+        func budget() throws { try require(Date() < deadline, "ORIGINAL_UI_DEADLINE") }
+        func digest(_ bytes: Data) -> String {
+            SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+        }
+        func saveBytes(_ bytes: Data, _ filename: String) throws -> [String: Any] {
+            try require(bytes.count <= 2 * 1024 * 1024, "ORIGINAL_UI_FILE_BOUND")
+            let url = folder.appendingPathComponent(filename)
+            try bytes.write(to: url, options: .withoutOverwriting)
+            try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+            return ["path": command.id + "-original-runtime-ui/" + filename,
+                    "bytes": bytes.count, "sha256": digest(bytes)]
+        }
+        func save(_ value: Any, _ filename: String) throws -> [String: Any] {
+            let bytes = try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys])
+            return try saveBytes(bytes, filename)
+        }
+        func emit(_ event: String, _ detail: [String: Any], _ uptime: TimeInterval) throws {
+            let row: [String: Any] = ["schema": "cherri-native-complete-ui-events/2",
+                "sequence": sequence, "runNonce": nonce, "shortcutName": name, "deviceUdid": device,
+                "executionProtocol": executionProtocol, "uptime": uptime, "event": event, "detail": detail]
+            var raw = try JSONSerialization.data(withJSONObject: row, options: [.sortedKeys])
+            raw.append(10)
+            try require(eventBytes.count + raw.count <= 2 * 1024 * 1024, "ORIGINAL_UI_STREAM_BOUND")
+            _ = try saveBytes(raw, String(format: "event-%04d.original.jsonl", sequence))
+            eventBytes.append(raw)
+            sequence += 1
+        }
+        func progress() throws -> (Data, [String: Any])? {
+            let url = runDirectory.appendingPathComponent(progressName)
+            guard FileManager.default.fileExists(atPath: url.path) else { return nil }
+            let properties = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
+            try require(properties.isRegularFile == true && properties.isSymbolicLink == false,
+                        "ORIGINAL_UI_PROGRESS_FILE")
+            let raw = try Data(contentsOf: url)
+            try require(raw.count > 0 && raw.count <= 65536, "ORIGINAL_UI_PROGRESS_BOUND")
+            let value = try XCTUnwrap(JSONSerialization.jsonObject(with: raw) as? [String: Any])
+            try require(Set(value.keys) == Set(["schema", "runNonce", "shortcutName", "deviceUdid",
+                "executionProtocol", "state", "uptime", "frameId", "invocationId", "index",
+                "identifier", "prepareSequence"]), "ORIGINAL_UI_PROGRESS_SCHEMA")
+            try require(value["schema"] as? String == "cherri-native-complete-progress/1" &&
+                        value["runNonce"] as? String == nonce &&
+                        value["shortcutName"] as? String == name &&
+                        value["deviceUdid"] as? String == device &&
+                        value["executionProtocol"] as? String == executionProtocol,
+                        "ORIGINAL_UI_PROGRESS_CONTEXT")
+            return (raw, value)
+        }
+        func integer(_ value: Any?) -> Int? {
+            guard let number = value as? NSNumber, CFGetTypeID(number) != CFBooleanGetTypeID() else { return nil }
+            let raw = number.doubleValue
+            guard raw.isFinite, raw >= 0, raw <= 100000, raw.rounded() == raw else { return nil }
+            return Int(raw)
+        }
+        func typeName(_ value: XCUIElement.ElementType) -> String {
+            switch value {
+            case .application: return "application"
+            case .window: return "window"
+            case .sheet: return "sheet"
+            case .alert: return "alert"
+            case .button: return "button"
+            case .staticText: return "staticText"
+            case .textView: return "textView"
+            case .other: return "other"
+            default: return "unsupported"
+            }
+        }
+        typealias Node = (path: [Int], snapshot: XCUIElementSnapshot)
+        func flatten(_ root: XCUIElementSnapshot) throws -> ([Node], [[String: Any]]) {
+            var nodes: [Node] = []
+            var rows: [[String: Any]] = []
+            func visit(_ item: XCUIElementSnapshot, _ path: [Int]) throws {
+                try require(nodes.count < 8192 && path.count <= 64 &&
+                            item.label.utf8.count <= 65536 && item.identifier.utf8.count <= 4096,
+                            "ORIGINAL_UI_AX_BOUND")
+                let frame = item.frame
+                try require([frame.minX, frame.minY, frame.width, frame.height].allSatisfy { $0.isFinite },
+                            "ORIGINAL_UI_AX_FRAME")
+                nodes.append((path, item))
+                rows.append(["path": path, "type": Int(item.elementType.rawValue),
+                    "typeName": typeName(item.elementType), "label": item.label,
+                    "identifier": item.identifier, "enabled": item.isEnabled, "selected": item.isSelected,
+                    "frame": ["x": Double(frame.minX), "y": Double(frame.minY),
+                              "width": Double(frame.width), "height": Double(frame.height)],
+                    "childCount": item.children.count])
+                for (index, child) in item.children.enumerated() { try visit(child, path + [index]) }
+            }
+            try visit(root, [])
+            return (nodes, rows)
+        }
+        _ = try saveBytes(requestBytes, "request.original.json")
+        try emit("started", ["tapCount": 0], ProcessInfo.processInfo.systemUptime)
+        do {
+            while Date() < deadline {
+                guard let observedProgress = try progress() else {
+                    Thread.sleep(forTimeInterval: 0.05)
+                    continue
+                }
+                let value = observedProgress.1
+                if value["state"] as? String == "finished" {
+                    try require(displayIndex == displays.count && choiceIndex == choices.count,
+                                "ORIGINAL_UI_INCOMPLETE_EXPECTED_SEQUENCE")
+                    _ = try saveBytes(observedProgress.0, "progress.finished.original.json")
+                    try emit("finished", ["tapCount": tapped.count], ProcessInfo.processInfo.systemUptime)
+                    _ = try saveBytes(eventBytes, "events.original.jsonl")
+                    return ["outcome": "ORIGINAL_RUNTIME_AX_AND_TAPS_RETAINED",
+                            "displayCount": displayIndex, "choiceCount": choiceIndex,
+                            "tapCount": tapped.count, "nativeRuntimeInvoked": false,
+                            "formalAcceptanceGranted": false]
+                }
+                try require(value["state"] as? String != "error", "ORIGINAL_UI_NATIVE_ERROR")
+                guard value["state"] as? String == "active",
+                      let invocation = value["invocationId"] as? String,
+                      let identifier = value["identifier"] as? String,
+                      !tapped.contains(invocation),
+                      identifier == "is.workflow.actions.showresult" ||
+                        identifier == "is.workflow.actions.choosefrommenu" else {
+                    Thread.sleep(forTimeInterval: 0.05)
+                    continue
+                }
+                let frameID = try XCTUnwrap(value["frameId"] as? String)
+                let actionIndex = try XCTUnwrap(integer(value["index"]))
+                let prepareSequence = try XCTUnwrap(integer(value["prepareSequence"]))
+                try require(invocation.range(of: "^[A-Za-z0-9._:-]{1,128}$", options: .regularExpression) != nil &&
+                            frameID.range(of: "^[A-Za-z0-9._:-]{1,128}$", options: .regularExpression) != nil,
+                            "ORIGINAL_UI_INVOCATION_ID")
+                try budget()
+                try require(app.state == .runningForeground, "ORIGINAL_UI_NATIVE_APP_NOT_FOREGROUND")
+                let snapshot = try app.snapshot()
+                try budget()
+                let flattened = try flatten(snapshot)
+                let observedAt = ProcessInfo.processInfo.systemUptime
+                let observation = observationOrdinal
+                observationOrdinal += 1
+                let progressPin = try saveBytes(observedProgress.0,
+                    String(format: "progress-%04d.original.json", observation))
+                let snapshotPin = try save(["schema": "cherri-native-complete-ax/1",
+                    "bundleIdentifier": bundle, "applicationState": Int(app.state.rawValue),
+                    "uptime": observedAt, "nodes": flattened.1],
+                    String(format: "snapshot-%04d.original.json", observation))
+                let containers = flattened.0.filter {
+                    ($0.snapshot.elementType == .alert || $0.snapshot.elementType == .sheet) &&
+                    !$0.snapshot.frame.isEmpty
+                }
+                // A not-yet-present modal is observed and retained, not tapped.
+                if containers.isEmpty {
+                    Thread.sleep(forTimeInterval: 0.05)
+                    continue
+                }
+                try require(containers.count == 1, "ORIGINAL_UI_MODAL_NOT_UNIQUE")
+                let container = containers[0]
+                let descendants = flattened.0.filter {
+                    $0.path.count > container.path.count &&
+                    Array($0.path.prefix(container.path.count)) == container.path
+                }
+                let result = identifier == "is.workflow.actions.showresult"
+                try require(result ? displayIndex < displays.count : choiceIndex < choices.count,
+                            "ORIGINAL_UI_UNEXPECTED_MODAL")
+                let wanted = result ? displays[displayIndex] : choices[choiceIndex]
+                let contents = descendants.filter {
+                    (result ? ($0.snapshot.elementType == .staticText || $0.snapshot.elementType == .textView) :
+                              $0.snapshot.elementType == .button) && $0.snapshot.label == wanted
+                }
+                let buttons = descendants.filter {
+                    $0.snapshot.elementType == .button && $0.snapshot.isEnabled && !$0.snapshot.frame.isEmpty &&
+                    (result ? ["Done", "OK"].contains($0.snapshot.label) : $0.snapshot.label == wanted)
+                }
+                try require(contents.count == 1 && buttons.count == 1, "ORIGINAL_UI_CONTENT_OR_BUTTON_NOT_UNIQUE")
+                let content = contents[0], button = buttons[0]
+                let current = try XCTUnwrap(try progress())
+                try require(current.1["state"] as? String == "active" &&
+                            current.1["invocationId"] as? String == invocation &&
+                            current.1["frameId"] as? String == frameID &&
+                            integer(current.1["index"]) == actionIndex &&
+                            integer(current.1["prepareSequence"]) == prepareSequence &&
+                            current.1["identifier"] as? String == identifier,
+                            "ORIGINAL_UI_INVOCATION_CHANGED_BEFORE_TAP")
+                _ = try saveBytes(current.0, String(format: "progress-pre-tap-%04d.original.json", sequence))
+                try emit(result ? "result-observed" : "choice-observed", [
+                    "invocationId": invocation, "frameId": frameID,
+                    "index": actionIndex, "identifier": identifier,
+                    "prepareSequence": prepareSequence,
+                    "progress": progressPin, "snapshot": snapshotPin,
+                    "containerPath": container.path, "contentPath": content.path,
+                    "buttonPath": button.path, "actualText": content.snapshot.label], observedAt)
+                try budget()
+                let invokedAt = ProcessInfo.processInfo.systemUptime
+                _ = try save(["invocationId": invocation, "frameId": frameID,
+                    "buttonPath": button.path, "uptime": invokedAt, "tapCount": 1],
+                    String(format: "tap-intent-%04d.original.json", sequence))
+                tapped.insert(invocation)
+                let frame = button.snapshot.frame
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+                    .withOffset(CGVector(dx: frame.midX - app.frame.minX,
+                                         dy: frame.midY - app.frame.minY)).tap()
+                let returnedAt = ProcessInfo.processInfo.systemUptime
+                try emit("tapped", ["invocationId": invocation, "frameId": frameID,
+                    "buttonPath": button.path, "tapCount": 1, "returnedUptime": returnedAt], invokedAt)
+                if result { displayIndex += 1 } else { choiceIndex += 1 }
+                try budget()
+            }
+            throw NSError(domain: "CherriCompleteRuntimeUI", code: 3,
+                          userInfo: [NSLocalizedDescriptionKey: "ORIGINAL_UI_DEADLINE"])
+        } catch {
+            _ = try? saveBytes(eventBytes, "events.failed.original.jsonl")
+            _ = try? save(["outcome": "ORIGINAL_RUNTIME_UI_FAILED",
+                "reason": (error as NSError).localizedDescription, "tapCount": tapped.count,
+                "displayCount": displayIndex, "choiceCount": choiceIndex,
+                "nativeRuntimeInvoked": false, "formalAcceptanceGranted": false],
+                "failure.original.json")
+            throw error
+        }
+    }
+
     private func importShortcut(_ command: DifferentialCommand) throws -> [String: Any] {
         try QAImportedShortcutObserver(runDirectory: runDirectory, shortcuts: shortcuts,
             capture: { self.capture($0) }).importShortcut(command)
@@ -415,6 +685,7 @@ final class CherriDifferentialBatchUITests: XCTestCase {
             case "navigate-existing-editor": receipt = try navigateExistingEditor(command)
             case "import": receipt = try importShortcut(command)
             case "runtime": receipt = try consentForRuntime(command)
+            case "runtime-observe-original": receipt = try observeOriginalRuntime(command)
             case "finish":
                 try write(["id": command.id, "outcome": "FINISHED"], to: "ack-" + command.id + ".json")
                 return
