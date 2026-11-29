@@ -8,6 +8,7 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"math"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -333,6 +334,181 @@ func TestP12_BASE_01_PreOverlayFailClosedBothDialects(t *testing.T) {
 	}
 }
 
+// p12LifecycleDocumentsUnchanged compares the complete decoded document by value.
+// It preserves concrete types, nil/empty distinctions and floating-point bits,
+// without retaining a corpus-wide graph or relying on pointer identity.
+func p12LifecycleDocumentsUnchanged(actual, expected *NativeShortcutDocument) bool {
+	var equal func(reflect.Value, reflect.Value) bool
+	equal = func(a, b reflect.Value) bool {
+		if !a.IsValid() || !b.IsValid() {
+			return a.IsValid() == b.IsValid()
+		}
+		if a.Type() != b.Type() {
+			return false
+		}
+		switch a.Kind() {
+		case reflect.Interface, reflect.Pointer:
+			if a.IsNil() || b.IsNil() {
+				return a.IsNil() == b.IsNil()
+			}
+			return equal(a.Elem(), b.Elem())
+		case reflect.Map:
+			if a.IsNil() != b.IsNil() || a.Len() != b.Len() {
+				return false
+			}
+			iter := a.MapRange()
+			for iter.Next() {
+				if !equal(iter.Value(), b.MapIndex(iter.Key())) {
+					return false
+				}
+			}
+			return true
+		case reflect.Slice, reflect.Array:
+			if a.Kind() == reflect.Slice && a.IsNil() != b.IsNil() {
+				return false
+			}
+			if a.Len() != b.Len() {
+				return false
+			}
+			for i := 0; i < a.Len(); i++ {
+				if !equal(a.Index(i), b.Index(i)) {
+					return false
+				}
+			}
+			return true
+		case reflect.Struct:
+			for i := 0; i < a.NumField(); i++ {
+				if !equal(a.Field(i), b.Field(i)) {
+					return false
+				}
+			}
+			return true
+		case reflect.Bool:
+			return a.Bool() == b.Bool()
+		case reflect.String:
+			return a.String() == b.String()
+		case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+			return a.Int() == b.Int()
+		case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
+			return a.Uint() == b.Uint()
+		case reflect.Float32:
+			if !a.CanInterface() || !b.CanInterface() {
+				return false
+			}
+			av, aOK := a.Interface().(float32)
+			bv, bOK := b.Interface().(float32)
+			return aOK && bOK && math.Float32bits(av) == math.Float32bits(bv)
+		case reflect.Float64:
+			return math.Float64bits(a.Float()) == math.Float64bits(b.Float())
+		default:
+			return false
+		}
+	}
+	return equal(reflect.ValueOf(actual), reflect.ValueOf(expected))
+}
+
+func TestP12LifecycleDocumentImmutability(t *testing.T) {
+	type unsupportedFloat32 float32
+	fixture := func() *NativeShortcutDocument {
+		mode := 0
+		return &NativeShortcutDocument{
+			RawRoot: map[string]any{
+				"float32nan":  math.Float32frombits(0x7f800001),
+				"float64nan":  math.Float64frombits(0x7ff0000000000001),
+				"float32zero": math.Float32frombits(0x80000000),
+				"float64zero": math.Float64frombits(0x8000000000000000),
+				"nilSlice":    []any(nil),
+				"nilMap":      map[string]any(nil),
+				"typed":       uint64(1),
+			},
+			Header:        map[string]any{"name": "synthetic"},
+			HasActionsKey: true,
+			Actions: []NativeActionRecord{{
+				RawAction:           map[string]any{"identifier": "synthetic"},
+				Index:               0,
+				Identifier:          "synthetic",
+				Parameters:          map[string]any{"value": []byte{1, 2}},
+				HadParametersKey:    true,
+				UUID:                "producer",
+				CustomOutputName:    "output",
+				GroupingIdentifier:  "group",
+				ControlFlowMode:     &mode,
+				AppIntentDescriptor: map[string]any{"name": "intent"},
+				ReferencedUUIDs:     []string{"producer"},
+				ReferencedVars:      []string{"variable"},
+				SourceValidity:      "VALID",
+			}},
+			SourceFormat:     "synthetic",
+			SourceHash:       "synthetic-source",
+			ControlFlowValid: false,
+			ControlFlowViolation: &ControlFlowViolationInfo{
+				Code: "synthetic", ActionIndex: 0, Identifier: "synthetic",
+				GroupingID: "group", Message: "synthetic violation",
+			},
+			ProducerUUIDIndex: map[string]int{"producer": 0},
+			ConsumerUUIDIndex: map[string][]int{"producer": {0}},
+		}
+	}
+	cases := []struct {
+		name   string
+		change func(*NativeShortcutDocument, *NativeShortcutDocument)
+		want   bool
+	}{
+		{name: "identical", want: true},
+		{name: "float32_nan_bits", change: func(a, b *NativeShortcutDocument) {
+			a.RawRoot["float32nan"] = math.Float32frombits(0x7fc00001)
+		}},
+		{name: "float64_nan_bits", change: func(a, b *NativeShortcutDocument) {
+			a.RawRoot["float64nan"] = math.Float64frombits(0x7ff8000000000001)
+		}},
+		{name: "float32_signed_zero", change: func(a, b *NativeShortcutDocument) {
+			a.RawRoot["float32zero"] = float32(0)
+		}},
+		{name: "float64_signed_zero", change: func(a, b *NativeShortcutDocument) {
+			a.RawRoot["float64zero"] = float64(0)
+		}},
+		{name: "nil_slice", change: func(a, b *NativeShortcutDocument) {
+			a.RawRoot["nilSlice"] = []any{}
+		}},
+		{name: "nil_map", change: func(a, b *NativeShortcutDocument) {
+			a.RawRoot["nilMap"] = map[string]any{}
+		}},
+		{name: "concrete_type", change: func(a, b *NativeShortcutDocument) {
+			a.RawRoot["typed"] = int64(1)
+		}},
+		{name: "producer_index", change: func(a, b *NativeShortcutDocument) {
+			a.ProducerUUIDIndex["producer"] = 1
+		}},
+		{name: "consumer_index", change: func(a, b *NativeShortcutDocument) {
+			a.ConsumerUUIDIndex["producer"][0] = 1
+		}},
+		{name: "action_reference", change: func(a, b *NativeShortcutDocument) {
+			a.Actions[0].ReferencedUUIDs[0] = "different-producer"
+		}},
+		{name: "source_metadata", change: func(a, b *NativeShortcutDocument) {
+			a.SourceHash = "different-source"
+		}},
+		{name: "violation_metadata", change: func(a, b *NativeShortcutDocument) {
+			a.ControlFlowViolation.Message = "different-violation"
+		}},
+		{name: "unsupported_float32_type", change: func(a, b *NativeShortcutDocument) {
+			a.RawRoot["float32nan"] = unsupportedFloat32(1)
+			b.RawRoot["float32nan"] = unsupportedFloat32(1)
+		}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			actual, expected := fixture(), fixture()
+			if tc.change != nil {
+				tc.change(actual, expected)
+			}
+			if got := p12LifecycleDocumentsUnchanged(actual, expected); got != tc.want {
+				t.Fatalf("complete document equality = %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
+
 // TestP12_BASE_02_LifecycleStagesAndReconcileCorpus verifies Gate A: deterministic Stage 1..5
 // CANDIDATE -> VERIFIED / DEMOTED tracking and reconciles fresh vs non-reset corpus verification.
 func TestP12_BASE_02_LifecycleStagesAndReconcileCorpus(t *testing.T) {
@@ -369,7 +545,8 @@ func TestP12_BASE_02_LifecycleStagesAndReconcileCorpus(t *testing.T) {
 		t.Fatalf("corpus dir inaccessible: %v", err)
 	}
 
-	var docs []*NativeShortcutDocument
+	var inputs [][]byte
+	var inputHashes []string
 	var names []string
 	for _, e := range entries {
 		if !strings.HasSuffix(e.Name(), ".plist") {
@@ -383,54 +560,89 @@ func TestP12_BASE_02_LifecycleStagesAndReconcileCorpus(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s decode failed: %v", e.Name(), err)
 		}
-		docs = append(docs, d)
+		inputs = append(inputs, raw)
+		inputHashes = append(inputHashes, d.SourceHash)
 		names = append(names, e.Name())
+	}
+
+	// Keep the original immutable byte snapshot, not all decoded documents.
+	// Each baseline is decoded independently and never passed to compiler helpers.
+	loadDocuments := func(idx int) (*NativeShortcutDocument, *NativeShortcutDocument) {
+		d, err := DecodeNativeShortcutDocument(inputs[idx])
+		if err != nil {
+			t.Fatalf("%s decode failed: %v", names[idx], err)
+		}
+		baseline, err := DecodeNativeShortcutDocument(inputs[idx])
+		if err != nil {
+			t.Fatalf("%s baseline decode failed: %v", names[idx], err)
+		}
+		if d.SourceHash != inputHashes[idx] || baseline.SourceHash != inputHashes[idx] {
+			t.Fatalf("%s immutable corpus input changed", names[idx])
+		}
+		if !p12LifecycleDocumentsUnchanged(d, baseline) {
+			t.Fatalf("%s decoded document differs from its independent baseline before planning", names[idx])
+		}
+		return d, baseline
 	}
 
 	// Pass A: Clean fresh-process equivalent (resetCompilerStateFully + ClearHybridCandidateCache per file)
 	freshNat := 0
-	freshPerFile := make(map[string]int, len(docs))
+	freshPerFile := make(map[string]int, len(inputs))
 	demotionByStage := map[string]int{}
 	demotionByReason := map[string]int{}
-	for idx, d := range docs {
-		p, _, _, preByDialect, err := verifyCorpusDualHybridWithPreOverlay(d, names[idx], true)
-		if err != nil {
-			t.Fatalf("%v", err)
-		}
-		freshNat += p.NaturalVerifiedCount
-		freshPerFile[names[idx]] = p.NaturalVerifiedCount
-		for _, u := range p.Lifecycle.Transitions {
-			if u.FinalState == "DEMOTED" {
-				demotionByStage[u.FinalStage]++
-				demotionByReason[u.TransitionReason] += u.ActionCount
+	for idx := range inputs {
+		func() {
+			d, baseline := loadDocuments(idx)
+			p, _, _, preByDialect, err := verifyCorpusDualHybridWithPreOverlay(d, names[idx], true)
+			unchanged := p12LifecycleDocumentsUnchanged(d, baseline)
+			if err != nil {
+				t.Fatalf("%v", err)
 			}
-		}
-		for i, dec := range p.Decisions {
-			if dec.Classification != "NATURAL_VERIFIED" {
-				continue
+			if !unchanged {
+				t.Fatalf("%s fresh helper mutated its complete decoded document", names[idx])
 			}
-			for _, dialect := range []string{"legacy", "v2"} {
-				if err := verifyPreOverlayActionSemanticParity(names[idx], dialect, i, d.Actions[i], preByDialect[dialect][i].(map[string]any)); err != nil {
-					t.Fatalf("%v", err)
+			freshNat += p.NaturalVerifiedCount
+			freshPerFile[names[idx]] = p.NaturalVerifiedCount
+			for _, u := range p.Lifecycle.Transitions {
+				if u.FinalState == "DEMOTED" {
+					demotionByStage[u.FinalStage]++
+					demotionByReason[u.TransitionReason] += u.ActionCount
 				}
 			}
-		}
+			for i, dec := range p.Decisions {
+				if dec.Classification != "NATURAL_VERIFIED" {
+					continue
+				}
+				for _, dialect := range []string{"legacy", "v2"} {
+					if err := verifyPreOverlayActionSemanticParity(names[idx], dialect, i, d.Actions[i], preByDialect[dialect][i].(map[string]any)); err != nil {
+						t.Fatalf("%v", err)
+					}
+				}
+			}
+		}()
 	}
 
 	// Pass B: Sequential stateful loop without resetCompilerStateFully/cache clear (reproducing P10R11 process behavior)
 	seqNat := 0
 	diffs := []string{}
-	for idx, d := range docs {
-		p, err := PlanHybridImport(d)
-		if err != nil {
-			t.Fatalf("%s sequential PlanHybridImport failed: %v", names[idx], err)
-		}
-		seqNat += p.NaturalVerifiedCount
-		if p.NaturalVerifiedCount != freshPerFile[names[idx]] {
-			diffs = append(diffs, fmt.Sprintf("%s(fresh=%d,seq=%d)", names[idx], freshPerFile[names[idx]], p.NaturalVerifiedCount))
-		}
+	for idx := range inputs {
+		func() {
+			d, baseline := loadDocuments(idx)
+			p, err := PlanHybridImport(d)
+			unchanged := p12LifecycleDocumentsUnchanged(d, baseline)
+			if err != nil {
+				t.Fatalf("%s sequential PlanHybridImport failed: %v", names[idx], err)
+			}
+			if !unchanged {
+				t.Fatalf("%s sequential planner mutated its complete decoded document", names[idx])
+			}
+			seqNat += p.NaturalVerifiedCount
+			if p.NaturalVerifiedCount != freshPerFile[names[idx]] {
+				diffs = append(diffs, fmt.Sprintf("%s(fresh=%d,seq=%d)", names[idx], freshPerFile[names[idx]], p.NaturalVerifiedCount))
+			}
+		}()
 	}
-	t.Logf("P12_BASE_02 corpus reconciliation: files=%d freshNat=%d seqNat=%d diffs=%v", len(docs), freshNat, seqNat, diffs)
+	t.Logf("P12_BASE_02 corpus reconciliation: files=%d freshNat=%d seqNat=%d diffs=%v", len(inputs), freshNat, seqNat, diffs)
 	t.Logf("P12_BASE_02 demotionStages=%v demotionActionReasons=%v", demotionByStage, demotionByReason)
 	if freshNat != seqNat {
 		t.Fatalf("stateful cache/compiler leakage detected between fresh (%d) and sequential (%d): %v", freshNat, seqNat, diffs)
