@@ -1549,6 +1549,64 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "setClipboard",
+      "identifier": "is.workflow.actions.setclipboard",
+      "upstreamLocation": "actions/sharing.cherri",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "forkLocations": [
+        "internal/language/backend/parameter_codecs.go",
+        "internal/language/lower/parameter_codecs.go",
+        "internal/language/lower/lower.go",
+        "legacy_content_inputs.go",
+        "parser.go",
+        "p15_content_input_test.go",
+        "p15_function_caller_input_test.go",
+        "p15_native_contract_caller_packets_test.go",
+        "docs/language-v2/native-content-input-materialization-20261129.md"
+      ],
+      "firstForkCommit": "825db2849ec3a07c746bad2fb405a8dfa4c52281",
+      "change": "Materialize authored scalar/interpolated content values once when the existing parameter declaration requires an attachment; pass the exact producer ActionOutput in both dialects. Preserve declared inline Text forms, existing references, custom makeParams and explicit raw/native values.",
+      "reason": "The existing content-input schema requires reference forms. V2 semantic text segments and Legacy authored values could bypass scalar materialization and reach WFInput as inline token strings.",
+      "evidence": "docs/language-v2/native-content-input-materialization-20261129.md; independent source review3842ff670440ba044a450439aeeaddac8e8e35be10809baf8e7110cabdb533e4. Original native companion0/93 versus materialized93/93 is a causal lead, while the full original packet remains0/287 and both whole strict native failures remain retained. New hosted RED/GREEN and changed-source native acceptance are pending.",
+      "notes": [
+        "Public action declarations, registry metadata and source/runtime oracles are unchanged.",
+        "Non-circular metadata follows implementation825db2849ec3a07c746bad2fb405a8dfa4c52281; no historical native pass is assigned to it."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "getText",
+      "identifier": "is.workflow.actions.detect.text",
+      "upstreamLocation": "actions/text.cherri",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "forkLocations": [
+        "internal/language/backend/parameter_codecs.go",
+        "internal/language/lower/parameter_codecs.go",
+        "internal/language/lower/lower.go",
+        "legacy_content_inputs.go",
+        "parser.go",
+        "p15_content_input_test.go",
+        "p15_function_caller_input_test.go",
+        "p15_native_contract_caller_packets_test.go",
+        "docs/language-v2/native-content-input-materialization-20261129.md"
+      ],
+      "firstForkCommit": "825db2849ec3a07c746bad2fb405a8dfa4c52281",
+      "change": "Materialize authored scalar/interpolated content values once when the existing parameter declaration requires an attachment; pass the exact producer ActionOutput in both dialects. Preserve declared inline Text forms, existing references, custom makeParams and explicit raw/native values.",
+      "reason": "The existing content-input schema requires reference forms. V2 semantic text segments and Legacy authored values could bypass scalar materialization and reach WFInput as inline token strings.",
+      "evidence": "docs/language-v2/native-content-input-materialization-20261129.md; independent source review3842ff670440ba044a450439aeeaddac8e8e35be10809baf8e7110cabdb533e4. Original native companion0/93 versus materialized93/93 is a causal lead, while the full original packet remains0/287 and both whole strict native failures remain retained. New hosted RED/GREEN and changed-source native acceptance are pending.",
+      "notes": [
+        "Public action declarations, registry metadata and source/runtime oracles are unchanged.",
+        "Non-circular metadata follows implementation825db2849ec3a07c746bad2fb405a8dfa4c52281; no historical native pass is assigned to it."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
@@ -3534,6 +3592,25 @@
       "reason": "Original task1220544665232085 still had an unowned source gap for complex persistence. In-process tagged transport does not itself establish an archive codec; the single-reference result boundary cannot represent general Optional presence.",
       "evidence": "docs/language-v2/cache-structural-persistence-20261127.md; accepted frozen source458d9cc20766deafdf30e2c7aa1e32955d80d829, handoff SHA2566570090cc1d8bf018f9ea314d0590ea9cceb7b2d1daf88b2d8420761e0d07804 and final review closure5fe9c5acf607b15dc0d8cdcaca6dcd8c576c6b35a5e48e7a2dca0dc9b5dca8e0. Follow-up original carrier GREEN133 named PASS;62 actual graphs/186 declared mode runs/4185 model scenarios;20 causal rejections. The earlier399 overlapping named passes and initial model outcomes retain their original source scope and superseded carrier limitation. No tests replayed during source adoption.",
       "note": "Separate non-circular infrastructure metadata anchors83f1e9ac97901a2739bb3663273c7df1fa9c020a; four native parameter carrier repairs are458d9cc20766deafdf30e2c7aa1e32955d80d829. Both independent final reviewers accepted that exact source. No native runtime, File, general Optional/private mixed layouts, Record/Legacy containers, physical iPad/cross-run or full macro/179/release acceptance. Existing v1 Bool/Number native alias and error-recovery limitations remain explicit."
+    },
+    {
+      "name": "P10R15 authored native content-input materialization",
+      "locations": [
+        "internal/language/backend/parameter_codecs.go",
+        "internal/language/lower/parameter_codecs.go",
+        "internal/language/lower/lower.go",
+        "legacy_content_inputs.go",
+        "parser.go",
+        "p15_content_input_test.go",
+        "p15_function_caller_input_test.go",
+        "p15_native_contract_caller_packets_test.go",
+        "docs/language-v2/native-content-input-materialization-20261129.md"
+      ],
+      "firstForkCommit": "825db2849ec3a07c746bad2fb405a8dfa4c52281",
+      "change": "Share the existing accepted-form decision between V2 and Legacy; add typed interpolation producers and expression-bound custom token lowering, and pin Legacy metadata by callable/native identifier/parameter key. Capture authored values once in written order while preserving existing Text codecs, imported native envelopes and debug elision.",
+      "reason": "The existing content-input schema requires reference forms. V2 semantic text segments and Legacy authored values could bypass scalar materialization and reach WFInput as inline token strings.",
+      "evidence": "docs/language-v2/native-content-input-materialization-20261129.md; independent source review3842ff670440ba044a450439aeeaddac8e8e35be10809baf8e7110cabdb533e4. Original native companion0/93 versus materialized93/93 is a causal lead, while the full original packet remains0/287 and both whole strict native failures remain retained. New hosted RED/GREEN and changed-source native acceptance are pending.",
+      "note": "General parameter handling covers existing declared content-input contracts and explicit custom token declarations. Actual hosted tests and newly compiled native runtime must be qualified separately; static review does not close FN04 or full acceptance."
     }
   ]
 }
