@@ -74,6 +74,41 @@ preserves exact raw/imported UUID data and requires
 a new signed runtime result under the unchanged graph guard. Historical whole
 native failures remain failed. See [the scoped evidence and qualification boundary](docs/language-v2/p15-generated-clipboard-identity-20261129.md).
 
+#### Exact raw parameter presence follow-up
+
+Implementation `755df09ecf6f68dd9692e8b7a5c291ebeffbfc89` extends the existing exact
+parameter-presence merge to standalone native actions without a workflow header.
+An explicitly empty parameter dictionary remains distinct from an absent one;
+ordinary generated parameters, opaque values and original UUIDs retain their
+existing contracts. Complete rendered Legacy programs compile as emitted,
+including their required imports, without the test helper adding another include.
+
+The original b241 focused54 result remains FAIL
+(`9c4838fd125fd9583ddc3aaba0edd296eb8e1d7755713e28c8cfcd1153b35d95`).
+Its NativeExact failures comprised two V2 empty-dictionary cells and six Legacy
+duplicate-include cells. All20 parameter/dialect/profile cells and their strict
+UUID/presence checks remain; a generic complete-action-sequence test adds
+standalone and workflow-header coverage. Corrected-source qualification,
+fresh signed native execution and final acceptance remain required. The change
+uses Pure Original compiler paths and adds no Pack dependency.
+
+#### Legacy constant reference snapshots
+
+Implementation `755df09ecf6f68dd9692e8b7a5c291ebeffbfc89` also gives Legacy constant
+reference initializers a real declaration-time producer, retaining ordered
+property/coercion metadata and captured mutable/global values. Ordinary
+Clipboard references use the established parameterless Get Clipboard action
+once; transformations consume that captured output. Explicit native references
+and the existing UUID allocator keep their prior contracts.
+
+The retained b241 alias graphs lacked their referenced producers, while the
+function-layout graphs differed at one source-position-dependent private inline
+binding. The candidate preserves all original assignment scenarios and adds
+complete snapshot/Clipboard graphs and causal corruptions; function comparison
+permits only that witnessed private producer and its unique edge. These controls
+have not yet run on the corrected source. The original failed qualification,
+Pure Original boundary and requirement for fresh native evidence remain intact.
+
 ### 2026-11-23 — Migration fidelity and combined editor evidence at K16
 
 The accepted continuation chain is published K15 daf5d84 → core1079e9b → editor133eac3. Core checks preserve comparison modes through migration (genuine RED, focused25 PASS), strengthen only the supported Dictionary-in-List oracle (49 PASS), and verify affected families (82 named PASS; modules build-only, zero named skips). Their precommit attribution remains explicit.
