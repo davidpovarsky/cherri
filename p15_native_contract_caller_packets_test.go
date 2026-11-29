@@ -16,25 +16,25 @@ import (
 const p15NativeCallerPacketSchema = "cherri-native-caller-input-packet/1"
 
 type p15NativeCallerPacket struct {
-	Schema                 string `json:"schema"`
-	CaseID                 string `json:"caseId"`
-	PacketToken            string `json:"packetToken"`
-	WorkflowName           string `json:"workflowName"`
-	CompileFilename        string `json:"compileFilename"`
-	CanonicalTest          string `json:"canonicalTest"`
-	CanonicalSourceBase64  string `json:"canonicalSourceBase64"`
-	CanonicalSourceSHA256  string `json:"canonicalSourceSha256"`
-	SourceBase64           string `json:"sourceBase64"`
-	SourceSHA256           string `json:"sourceSha256"`
-	SourceBytes            int    `json:"sourceBytes"`
-	UnsignedBase64         string `json:"unsignedBase64"`
-	UnsignedSHA256         string `json:"unsignedSha256"`
-	UnsignedBytes          int    `json:"unsignedBytes"`
-	ActionCount            int    `json:"actionCount"`
-	OriginalGraphOracle    string `json:"originalGraphOracle"`
-	CompanionKind          string `json:"companionKind"`
-	NativeExecuted         bool   `json:"nativeExecuted"`
-	FormalAcceptanceGranted bool  `json:"formalAcceptanceGranted"`
+	Schema                  string `json:"schema"`
+	CaseID                  string `json:"caseId"`
+	PacketToken             string `json:"packetToken"`
+	WorkflowName            string `json:"workflowName"`
+	CompileFilename         string `json:"compileFilename"`
+	CanonicalTest           string `json:"canonicalTest"`
+	CanonicalSourceBase64   string `json:"canonicalSourceBase64"`
+	CanonicalSourceSHA256   string `json:"canonicalSourceSha256"`
+	SourceBase64            string `json:"sourceBase64"`
+	SourceSHA256            string `json:"sourceSha256"`
+	SourceBytes             int    `json:"sourceBytes"`
+	UnsignedBase64          string `json:"unsignedBase64"`
+	UnsignedSHA256          string `json:"unsignedSha256"`
+	UnsignedBytes           int    `json:"unsignedBytes"`
+	ActionCount             int    `json:"actionCount"`
+	OriginalGraphOracle     string `json:"originalGraphOracle"`
+	CompanionKind           string `json:"companionKind"`
+	NativeExecuted          bool   `json:"nativeExecuted"`
+	FormalAcceptanceGranted bool   `json:"formalAcceptanceGranted"`
 }
 
 func p15NativeCallerName(caseID, token string) (string, error) {
@@ -60,14 +60,15 @@ func p15NativeCallerPlainSource() string {
 		"setClipboard(f\"{first}|{second}\")"
 }
 
-// Every original input-read action is still modeled. Only the two UUID edges
-// and one clipboard consumer are added; the original main Nothing is retained.
+// Every original input-read action is still modeled. The original interpolation
+// feeds one Text producer and its exact clipboard edge; main Nothing is retained.
 func p15NativeCallerPlainGraph(actions []map[string]any) error {
 	g := &p15FunctionGraph{actual: actions, groups: map[string]bool{}}
 	input := p15FunctionAttachment(map[string]any{"Type": "ExtensionInput"})
 	first := g.value("getvariable", map[string]any{"WFVariable": input})
 	second := g.value("getvariable", map[string]any{"WFVariable": input})
-	g.emit("setclipboard", map[string]any{"WFInput": p15CallerInputText("\ufffc|\ufffc", p15FunctionEdge(first), p15FunctionEdge(second))})
+	text := g.value("gettext", map[string]any{"WFTextActionText": p15CallerInputText("\ufffc|\ufffc", p15FunctionEdge(first), p15FunctionEdge(second))})
+	g.emit("setclipboard", map[string]any{"WFInput": p15FunctionEdge(text)})
 	g.emit("nothing", nil)
 	return g.compare()
 }
@@ -83,8 +84,8 @@ func p15NativeCallerEmit(t *testing.T, caseID, token, name, canonical, source, k
 		WorkflowName: name, CompileFilename: name + ".cherri", CanonicalTest: testName,
 		CanonicalSourceBase64: base64.StdEncoding.EncodeToString([]byte(canonical)),
 		CanonicalSourceSHA256: p15NativeContractSHA([]byte(canonical)),
-		SourceBase64: base64.StdEncoding.EncodeToString([]byte(source)),
-		SourceSHA256: p15NativeContractSHA([]byte(source)), SourceBytes: len([]byte(source)),
+		SourceBase64:          base64.StdEncoding.EncodeToString([]byte(source)),
+		SourceSHA256:          p15NativeContractSHA([]byte(source)), SourceBytes: len([]byte(source)),
 		UnsignedBase64: base64.StdEncoding.EncodeToString(raw),
 		UnsignedSHA256: p15NativeContractSHA(raw), UnsignedBytes: len(raw), ActionCount: len(actions),
 		OriginalGraphOracle: oracle, CompanionKind: kind,

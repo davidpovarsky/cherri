@@ -837,6 +837,7 @@ func collectArgument(argIndex *int, param *parameterDefinition, paramsSize *int)
 	if !param.infinite && (valueType != Nil && value != nil) {
 		checkArg(param, &argument)
 	}
+	argument = materializeLegacyContentInput(*param, argument)
 	return
 }
 

@@ -67,8 +67,10 @@ func p15CallerInputGraphForWorkflow(actions []map[string]any, nested bool, workf
 	before := g.value("gettext", map[string]any{"WFTextActionText": p15CallerInputText("\ufffc|\ufffc", caller, caller)})
 	positions["payload"] = len(g.expected)
 	result := g.call(g.payload(callee, p15FunctionString("VALUE")))
+	positions["observation"] = len(g.expected)
+	observation := g.value("gettext", map[string]any{"WFTextActionText": p15CallerInputText("\ufffc|\ufffc|\ufffc|\ufffc", p15FunctionEdge(before), p15FunctionEdge(result), caller, caller)})
 	positions["consumer"] = len(g.expected)
-	g.emit("setclipboard", map[string]any{"WFInput": p15CallerInputText("\ufffc|\ufffc|\ufffc|\ufffc", p15FunctionEdge(before), p15FunctionEdge(result), caller, caller)})
+	g.emit("setclipboard", map[string]any{"WFInput": p15FunctionEdge(observation)})
 	return positions, g.finish()
 }
 
@@ -116,7 +118,7 @@ func TestP15FN04CallerInputCorruptions(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			faults := []string{"initial_snapshot_lost", "unguarded_envelope", "marker_key_wrong", "marker_value_wrong", "marker_truthiness", "restore_arguments", "restore_envelope", "body_reads_transport", "caller_reads_transport", "payload_loses_caller", "consumer_reads_transport", "call_uses_wrong_input"}
+			faults := []string{"initial_snapshot_lost", "unguarded_envelope", "marker_key_wrong", "marker_value_wrong", "marker_truthiness", "restore_arguments", "restore_envelope", "body_reads_transport", "caller_reads_transport", "payload_loses_caller", "consumer_reads_transport", "call_uses_wrong_input", "consumer_bypasses_text", "consumer_wrong_text", "text_producer_missing"}
 			if nested {
 				faults = append(faults, "nested_payload_loses_caller", "nested_body_reads_transport")
 			}
@@ -155,8 +157,15 @@ func TestP15FN04CallerInputCorruptions(t *testing.T) {
 						}
 						p15FunctionPayloadRow(t, bad, positions[name], "_cherri_caller_input")["WFValue"] = transport
 					case "consumer_reads_transport":
-						value := p15C01Params(bad[positions["consumer"]])["WFInput"].(map[string]any)["Value"].(map[string]any)
+						value := p15C01Params(bad[positions["observation"]])["WFTextActionText"].(map[string]any)["Value"].(map[string]any)
 						value["attachmentsByRange"].(map[string]any)["{4, 1}"] = transport["Value"]
+					case "consumer_bypasses_text":
+						p15C01Params(bad[positions["consumer"]])["WFInput"] = p15C01Params(bad[positions["observation"]])["WFTextActionText"]
+					case "consumer_wrong_text":
+						p15C01Params(bad[positions["consumer"]])["WFInput"] = p15FunctionEdge(p15C01Params(bad[positions["before"]])["UUID"].(string))
+					case "text_producer_missing":
+						index := positions["observation"]
+						bad = append(bad[:index], bad[index+1:]...)
 					case "call_uses_wrong_input":
 						p15C01Params(bad[positions["payload"]+1])["WFInput"] = transport
 					}

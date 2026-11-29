@@ -5579,7 +5579,7 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 				if b, hasB := actDecl.Bindings[actDecl.PrimaryParam]; hasB && b.WireKey != "" {
 					wireKey = b.WireKey
 				}
-				params[wireKey] = l.lowerCustomCodecValue(actDecl, actDecl.PrimaryParam, val)
+				params[wireKey] = l.lowerCustomCodecValue(actDecl, actDecl.PrimaryParam, val, call.PrimaryArg)
 				providedParams[actDecl.PrimaryParam] = true
 			} else if len(actDecl.Parameters) > 0 {
 				param := actDecl.Parameters[0]
@@ -5587,7 +5587,7 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 				if err != nil {
 					return nil, err
 				}
-				params[getWireKey(param)] = l.lowerCustomCodecValue(actDecl, param.Name, val)
+				params[getWireKey(param)] = l.lowerCustomCodecValue(actDecl, param.Name, val, call.PrimaryArg)
 				providedParams[param.Name] = true
 				posIdx = 1
 			}
@@ -5604,7 +5604,7 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 				if b, hasB := actDecl.Bindings[arg.Label]; hasB && b.WireKey != "" {
 					wireKey = b.WireKey
 				}
-				params[wireKey] = l.lowerCustomCodecValue(actDecl, arg.Label, val)
+				params[wireKey] = l.lowerCustomCodecValue(actDecl, arg.Label, val, arg.Value)
 				providedParams[arg.Label] = true
 			} else {
 				// Positional arg
@@ -5615,7 +5615,7 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 					if err != nil {
 						return nil, err
 					}
-					params[getWireKey(param)] = l.lowerCustomCodecValue(actDecl, param.Name, val)
+					params[getWireKey(param)] = l.lowerCustomCodecValue(actDecl, param.Name, val, arg.Value)
 					providedParams[param.Name] = true
 				} else {
 					return nil, fmt.Errorf("action %q takes at most %d arguments, but more were provided", actionName, len(actDecl.Parameters))
@@ -5631,7 +5631,7 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 					if err != nil {
 						return nil, err
 					}
-					params[getWireKey(param)] = l.lowerCustomCodecValue(actDecl, param.Name, val)
+					params[getWireKey(param)] = l.lowerCustomCodecValue(actDecl, param.Name, val, param.DefaultExpr)
 				}
 			}
 		}

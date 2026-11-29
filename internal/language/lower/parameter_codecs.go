@@ -6,18 +6,6 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/syntax"
 )
 
-// The accepted-form contract takes precedence over a codec's default. Both
-// canonical argument spellings use the same rule; a public custom declaration
-// opts into reference materialization by explicitly declaring the token codec.
-func parameterRequiresReference(codec, wireKey string, acceptedForms []string) bool {
-	for _, form := range acceptedForms {
-		if form == "literal" {
-			return false
-		}
-	}
-	return codec == backend.CodecToken || (wireKey == "WFInput" && codec != backend.CodecText)
-}
-
 // Reuse the existing native scalar producers and shared reference encoder.
 // This consumes an already evaluated value and never evaluates an expression
 // again or converts an existing reference into a second producer.
@@ -31,6 +19,16 @@ func (l *Lowerer) materializeCodecScalar(value backend.SemanticValue) *ir.Attach
 		return l.materializeToAttachment(value.FloatVal)
 	case backend.ValString:
 		return l.materializeToAttachment(value.StrVal)
+	case backend.ValTextSegments:
+		// Keep the evaluated semantic segments intact. The ordinary Text node
+		// reuses the shared reference/UTF-16 encoder, including aggrandizements.
+		var uuid = l.GenerateUUID()
+		l.emitAction(&ir.NativeActionNode{
+			NodeID: uuid, AppleIdentifier: "is.workflow.actions.gettext",
+			OutputUUID: uuid, OutputName: "Text",
+			Parameters: map[string]interface{}{"WFTextActionText": value},
+		})
+		return &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: uuid, OutputName: "Text"}
 	default:
 		return nil
 	}
@@ -41,7 +39,7 @@ func (l *Lowerer) lowerCodecSemanticValue(expr syntax.Expression, codec, wireKey
 	if err != nil {
 		return backend.SemanticValue{}, err
 	}
-	if consumesRuntimeValue && parameterRequiresReference(codec, wireKey, forms) {
+	if consumesRuntimeValue && backend.ParameterRequiresReference(codec, wireKey, forms) {
 		if token := l.materializeCodecScalar(value); token != nil {
 			return l.toSemanticValue(token), nil
 		}
@@ -49,9 +47,17 @@ func (l *Lowerer) lowerCodecSemanticValue(expr syntax.Expression, codec, wireKey
 	return value, nil
 }
 
-func (l *Lowerer) lowerCustomCodecValue(declaration *syntax.ActionDecl, parameter string, value interface{}) interface{} {
+func (l *Lowerer) lowerCustomCodecValue(declaration *syntax.ActionDecl, parameter string, value interface{}, expression syntax.Expression) interface{} {
 	binding := declaration.Bindings[parameter]
 	if binding.Codec == backend.CodecToken {
+		// Custom declarations use the evaluated ordinary-expression path.
+		// Only an authored FString owns this template: native.plist and opaque
+		// native maps must not be inferred to be semantic text from their keys.
+		if _, authored := expression.(*syntax.FStringExpr); authored {
+			if text, okay := value.(map[string]interface{}); okay && text["WFSerializationType"] == "WFTextTokenString" {
+				return l.materializeToAttachment(text)
+			}
+		}
 		if token := l.materializeCodecScalar(l.toSemanticValue(value)); token != nil {
 			return token
 		}
