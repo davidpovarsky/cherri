@@ -115,6 +115,7 @@ func (f *Formatter) formatDeclaration(decl Declaration) {
 				}
 				args = append(args, fmt.Sprintf("locations: [%s]", strings.Join(locStrs, ", ")))
 			}
+			args = append(args, formatExtraTriggerArguments(trig.Parameters)...)
 			if len(args) > 0 {
 				fmt.Fprintf(&f.buf, "trigger %s(%s)\n", trig.Family, strings.Join(args, ", "))
 			} else {
@@ -140,6 +141,7 @@ func (f *Formatter) formatDeclaration(decl Declaration) {
 			}
 			args = append(args, fmt.Sprintf("locations: [%s]", strings.Join(locStrs, ", ")))
 		}
+		args = append(args, formatExtraTriggerArguments(d.Parameters)...)
 		if len(args) > 0 {
 			fmt.Fprintf(&f.buf, "trigger %s(%s)", d.Family, strings.Join(args, ", "))
 		} else {
@@ -689,4 +691,24 @@ func formatTypeAnnotation(t TypeAnnotation) string {
 func escapeFStringPart(s string) string {
 	quoted := quoteStringLiteral(s)
 	return strings.NewReplacer("{", "{{", "}", "}}").Replace(quoted[1 : len(quoted)-1])
+}
+
+// Preserve authored metadata through formatter roundtrips.
+func formatExtraTriggerArguments(params map[string]any) []string {
+	var keys []string
+	for key := range params {
+		if key != "event" && key != "level" && key != "locations" {
+			keys = append(keys, key)
+		}
+	}
+	sort.Strings(keys)
+	var args []string
+	for _, key := range keys {
+		if expr, ok := params[key].(Expression); ok {
+			f := NewFormatter()
+			f.formatExpression(expr)
+			args = append(args, key+": "+f.buf.String())
+		}
+	}
+	return args
 }

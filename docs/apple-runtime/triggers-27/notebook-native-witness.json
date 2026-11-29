@@ -1,0 +1,141 @@
+{
+  "platform": "iOS 27.2 (24B8117)",
+  "scope": "Native serializer / exportWithError, installed Notebook Hebrew 1.5.0 (2026112904); no automation activation or runtime event",
+  "probe": "tools/shortcut-runtime/trigger_probe.m with com.example.notebook replaced by com.davidpovarsky.NotebookHebrew",
+  "rows": [
+    {
+      "exportError": "",
+      "exportSucceeded": 1,
+      "id": "WFAppInFocusTrigger",
+      "input": {
+        "WFAppState": "closed",
+        "WFSelectedApps": {
+          "BundleIdentifier": "com.apple.mobilenotes"
+        }
+      },
+      "kind": "sample",
+      "serialized": {
+        "WFTriggerIdentifier": "WFAppInFocusTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFAppState": "closed",
+          "WFSelectedApps": {
+            "BundleIdentifier": "com.apple.mobilenotes"
+          }
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "exportError": "",
+      "exportSucceeded": 1,
+      "id": "WFAppInFocusTrigger",
+      "input": {
+        "WFAppState": "opened",
+        "WFSelectedApps": {
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew"
+        }
+      },
+      "kind": "sample",
+      "serialized": {
+        "WFTriggerIdentifier": "WFAppInFocusTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFAppState": "opened",
+          "WFSelectedApps": {
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew",
+            "Name": "Notebook Hebrew",
+            "TeamIdentifier": "None"
+          }
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "exportError": "",
+      "exportSucceeded": 1,
+      "id": "WFAppInFocusTrigger",
+      "input": {
+        "WFAppState": "both",
+        "WFSelectedApps": [
+          {
+            "BundleIdentifier": "com.apple.mobilenotes"
+          },
+          {
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew"
+          }
+        ]
+      },
+      "kind": "sample",
+      "serialized": {
+        "WFTriggerIdentifier": "WFAppInFocusTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFAppState": "both",
+          "WFSelectedApps": [
+            {
+              "BundleIdentifier": "com.apple.mobilenotes"
+            },
+            {
+              "BundleIdentifier": "com.davidpovarsky.NotebookHebrew",
+              "Name": "Notebook Hebrew",
+              "TeamIdentifier": "None"
+            }
+          ]
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "exportError": "",
+      "exportSucceeded": 1,
+      "id": "WFNotificationTrigger",
+      "input": {
+        "SelectedApps": {
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew"
+        }
+      },
+      "kind": "sample",
+      "serialized": {
+        "WFTriggerIdentifier": "WFNotificationTrigger",
+        "WFTriggerSerializedParameters": {
+          "SelectedApps": {
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew",
+            "Name": "Notebook Hebrew",
+            "TeamIdentifier": "None"
+          }
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "exportError": "",
+      "exportSucceeded": 1,
+      "id": "WFNotificationTrigger",
+      "input": {
+        "SelectedApps": [
+          {
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew"
+          },
+          {
+            "BundleIdentifier": "com.apple.mobilenotes"
+          }
+        ]
+      },
+      "kind": "sample",
+      "serialized": {
+        "WFTriggerIdentifier": "WFNotificationTrigger",
+        "WFTriggerSerializedParameters": {
+          "SelectedApps": [
+            {
+              "BundleIdentifier": "com.davidpovarsky.NotebookHebrew",
+              "Name": "Notebook Hebrew",
+              "TeamIdentifier": "None"
+            },
+            {
+              "BundleIdentifier": "com.apple.mobilenotes"
+            }
+          ]
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    }
+  ]
+}

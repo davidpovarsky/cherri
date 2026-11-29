@@ -1,0 +1,124 @@
+=== RUN   TestMETA003_Triggers
+=== RUN   TestMETA003_Triggers/Supported
+=== RUN   TestMETA003_Triggers/Unsupported
+--- PASS: TestMETA003_Triggers (0.05s)
+    --- PASS: TestMETA003_Triggers/Supported (0.04s)
+    --- PASS: TestMETA003_Triggers/Unsupported (0.02s)
+=== RUN   TestNativeExtendedTriggerAcceptance
+=== RUN   TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/1/hybrid/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"hybrid","format":1,"input_sha256":"b8a04ac7133cbc0069140f748a34b5ed1eeaec0dc34086c5ddfc83b7a2458b51","mode":"legacy","name":"extended-trigger-native-preservation","output_sha256":"677163cc008ea651437724b5d8117354f95ba2b17d6e3e8c6ef3ffef8adb84dc","runtime_observed":false,"source_sha256":"519044ce18ea8e96523bc7a86998c77f0825b98dafce4208ff981583ed8ca282"}
+=== RUN   TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/1/hybrid/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"hybrid","format":1,"input_sha256":"b8a04ac7133cbc0069140f748a34b5ed1eeaec0dc34086c5ddfc83b7a2458b51","mode":"v2","name":"extended-trigger-native-preservation","output_sha256":"677163cc008ea651437724b5d8117354f95ba2b17d6e3e8c6ef3ffef8adb84dc","runtime_observed":false,"source_sha256":"b6209ff22288f6fdecb6ec9ee4e37d4e3ed4f008028060c0a41435171c8be4f5"}
+=== RUN   TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/1/lossless/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"lossless","format":1,"input_sha256":"b8a04ac7133cbc0069140f748a34b5ed1eeaec0dc34086c5ddfc83b7a2458b51","mode":"legacy","name":"extended-trigger-native-preservation","output_sha256":"677163cc008ea651437724b5d8117354f95ba2b17d6e3e8c6ef3ffef8adb84dc","runtime_observed":false,"source_sha256":"50d4bd6953cb6c8f9f1a602517738795d7735c95dabd0d436ce05eaa327b1297"}
+=== RUN   TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/1/lossless/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"lossless","format":1,"input_sha256":"b8a04ac7133cbc0069140f748a34b5ed1eeaec0dc34086c5ddfc83b7a2458b51","mode":"v2","name":"extended-trigger-native-preservation","output_sha256":"677163cc008ea651437724b5d8117354f95ba2b17d6e3e8c6ef3ffef8adb84dc","runtime_observed":false,"source_sha256":"2916d7012e947f45f870d8d74630dffb12ae9627aba9d3422f17135687dfbab1"}
+=== RUN   TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/2/hybrid/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"hybrid","format":2,"input_sha256":"afe402fb6f6b2811ea33775abcb4518f8dcbfa918b312f6ec19c4a8eb528629e","mode":"legacy","name":"extended-trigger-native-preservation","output_sha256":"677163cc008ea651437724b5d8117354f95ba2b17d6e3e8c6ef3ffef8adb84dc","runtime_observed":false,"source_sha256":"519044ce18ea8e96523bc7a86998c77f0825b98dafce4208ff981583ed8ca282"}
+=== RUN   TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/2/hybrid/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"hybrid","format":2,"input_sha256":"afe402fb6f6b2811ea33775abcb4518f8dcbfa918b312f6ec19c4a8eb528629e","mode":"v2","name":"extended-trigger-native-preservation","output_sha256":"677163cc008ea651437724b5d8117354f95ba2b17d6e3e8c6ef3ffef8adb84dc","runtime_observed":false,"source_sha256":"b6209ff22288f6fdecb6ec9ee4e37d4e3ed4f008028060c0a41435171c8be4f5"}
+=== RUN   TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/2/lossless/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"lossless","format":2,"input_sha256":"afe402fb6f6b2811ea33775abcb4518f8dcbfa918b312f6ec19c4a8eb528629e","mode":"legacy","name":"extended-trigger-native-preservation","output_sha256":"677163cc008ea651437724b5d8117354f95ba2b17d6e3e8c6ef3ffef8adb84dc","runtime_observed":false,"source_sha256":"50d4bd6953cb6c8f9f1a602517738795d7735c95dabd0d436ce05eaa327b1297"}
+=== RUN   TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/2/lossless/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"lossless","format":2,"input_sha256":"afe402fb6f6b2811ea33775abcb4518f8dcbfa918b312f6ec19c4a8eb528629e","mode":"v2","name":"extended-trigger-native-preservation","output_sha256":"677163cc008ea651437724b5d8117354f95ba2b17d6e3e8c6ef3ffef8adb84dc","runtime_observed":false,"source_sha256":"2916d7012e947f45f870d8d74630dffb12ae9627aba9d3422f17135687dfbab1"}
+--- PASS: TestNativeExtendedTriggerAcceptance (7.92s)
+    --- PASS: TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/1/hybrid/legacy (0.08s)
+    --- PASS: TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/1/hybrid/v2 (0.08s)
+    --- PASS: TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/1/lossless/legacy (0.00s)
+    --- PASS: TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/1/lossless/v2 (0.01s)
+    --- PASS: TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/2/hybrid/legacy (0.06s)
+    --- PASS: TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/2/hybrid/v2 (0.11s)
+    --- PASS: TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/2/lossless/legacy (0.01s)
+    --- PASS: TestNativeExtendedTriggerAcceptance/extended-trigger-native-preservation/2/lossless/v2 (0.02s)
+=== RUN   TestNativeExtendedTriggerNegativeAndMultiApp
+=== RUN   TestNativeExtendedTriggerNegativeAndMultiApp/0
+=== RUN   TestNativeExtendedTriggerNegativeAndMultiApp/1
+=== RUN   TestNativeExtendedTriggerNegativeAndMultiApp/2
+=== RUN   TestNativeExtendedTriggerNegativeAndMultiApp/3
+=== RUN   TestNativeExtendedTriggerNegativeAndMultiApp/4
+=== RUN   TestNativeExtendedTriggerNegativeAndMultiApp/5
+=== RUN   TestNativeExtendedTriggerNegativeAndMultiApp/6
+--- PASS: TestNativeExtendedTriggerNegativeAndMultiApp (0.13s)
+    --- PASS: TestNativeExtendedTriggerNegativeAndMultiApp/0 (0.02s)
+    --- PASS: TestNativeExtendedTriggerNegativeAndMultiApp/1 (0.01s)
+    --- PASS: TestNativeExtendedTriggerNegativeAndMultiApp/2 (0.04s)
+    --- PASS: TestNativeExtendedTriggerNegativeAndMultiApp/3 (0.02s)
+    --- PASS: TestNativeExtendedTriggerNegativeAndMultiApp/4 (0.01s)
+    --- PASS: TestNativeExtendedTriggerNegativeAndMultiApp/5 (0.00s)
+    --- PASS: TestNativeExtendedTriggerNegativeAndMultiApp/6 (0.02s)
+=== RUN   TestNativeTriggerDiscoveryCoverage
+=== RUN   TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/1/hybrid/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":3,"exact_tree":true,"fidelity":"hybrid","format":1,"input_sha256":"61e7b64bdb4f9d39042ab32c1456b7fbf9e729cd68c9f8ef758627c1dde0e6ad","mode":"legacy","name":"all-discovered-trigger-ids-structural","output_sha256":"0e1394802a526b88c18c7ad738a9ed56298a0cd6a30ca4ef9dd08b0fe4e40952","runtime_observed":false,"source_sha256":"b1c524630666716066f598cb17673a3eed6a16f8160972829788148c2fc5714a"}
+=== RUN   TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/1/hybrid/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":3,"exact_tree":true,"fidelity":"hybrid","format":1,"input_sha256":"61e7b64bdb4f9d39042ab32c1456b7fbf9e729cd68c9f8ef758627c1dde0e6ad","mode":"v2","name":"all-discovered-trigger-ids-structural","output_sha256":"0e1394802a526b88c18c7ad738a9ed56298a0cd6a30ca4ef9dd08b0fe4e40952","runtime_observed":false,"source_sha256":"9ed4bf132f1a8a5cd32fcf27c8875e6d78ab419d14f7b074add2d37f62b9ddce"}
+=== RUN   TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/1/lossless/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":3,"exact_tree":true,"fidelity":"lossless","format":1,"input_sha256":"61e7b64bdb4f9d39042ab32c1456b7fbf9e729cd68c9f8ef758627c1dde0e6ad","mode":"legacy","name":"all-discovered-trigger-ids-structural","output_sha256":"0e1394802a526b88c18c7ad738a9ed56298a0cd6a30ca4ef9dd08b0fe4e40952","runtime_observed":false,"source_sha256":"c24aa3b6fb69133d172fcd3042099fed3fc88fe3c8871a11a0ee2162262b8144"}
+=== RUN   TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/1/lossless/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":3,"exact_tree":true,"fidelity":"lossless","format":1,"input_sha256":"61e7b64bdb4f9d39042ab32c1456b7fbf9e729cd68c9f8ef758627c1dde0e6ad","mode":"v2","name":"all-discovered-trigger-ids-structural","output_sha256":"0e1394802a526b88c18c7ad738a9ed56298a0cd6a30ca4ef9dd08b0fe4e40952","runtime_observed":false,"source_sha256":"f1b4a06c19c4e6f596877e7f99982ea2b8c06a2d5640379e05d01319e7777d17"}
+=== RUN   TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/2/hybrid/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":3,"exact_tree":true,"fidelity":"hybrid","format":2,"input_sha256":"42630779f9a6866435cb948aa738e2fe43575d9ecbf00fdb7840b9a49f4357e6","mode":"legacy","name":"all-discovered-trigger-ids-structural","output_sha256":"0e1394802a526b88c18c7ad738a9ed56298a0cd6a30ca4ef9dd08b0fe4e40952","runtime_observed":false,"source_sha256":"b1c524630666716066f598cb17673a3eed6a16f8160972829788148c2fc5714a"}
+=== RUN   TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/2/hybrid/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":3,"exact_tree":true,"fidelity":"hybrid","format":2,"input_sha256":"42630779f9a6866435cb948aa738e2fe43575d9ecbf00fdb7840b9a49f4357e6","mode":"v2","name":"all-discovered-trigger-ids-structural","output_sha256":"0e1394802a526b88c18c7ad738a9ed56298a0cd6a30ca4ef9dd08b0fe4e40952","runtime_observed":false,"source_sha256":"9ed4bf132f1a8a5cd32fcf27c8875e6d78ab419d14f7b074add2d37f62b9ddce"}
+=== RUN   TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/2/lossless/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":3,"exact_tree":true,"fidelity":"lossless","format":2,"input_sha256":"42630779f9a6866435cb948aa738e2fe43575d9ecbf00fdb7840b9a49f4357e6","mode":"legacy","name":"all-discovered-trigger-ids-structural","output_sha256":"0e1394802a526b88c18c7ad738a9ed56298a0cd6a30ca4ef9dd08b0fe4e40952","runtime_observed":false,"source_sha256":"c24aa3b6fb69133d172fcd3042099fed3fc88fe3c8871a11a0ee2162262b8144"}
+=== RUN   TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/2/lossless/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":3,"exact_tree":true,"fidelity":"lossless","format":2,"input_sha256":"42630779f9a6866435cb948aa738e2fe43575d9ecbf00fdb7840b9a49f4357e6","mode":"v2","name":"all-discovered-trigger-ids-structural","output_sha256":"0e1394802a526b88c18c7ad738a9ed56298a0cd6a30ca4ef9dd08b0fe4e40952","runtime_observed":false,"source_sha256":"f1b4a06c19c4e6f596877e7f99982ea2b8c06a2d5640379e05d01319e7777d17"}
+--- PASS: TestNativeTriggerDiscoveryCoverage (0.42s)
+    --- PASS: TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/1/hybrid/legacy (0.07s)
+    --- PASS: TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/1/hybrid/v2 (0.10s)
+    --- PASS: TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/1/lossless/legacy (0.00s)
+    --- PASS: TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/1/lossless/v2 (0.03s)
+    --- PASS: TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/2/hybrid/legacy (0.06s)
+    --- PASS: TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/2/hybrid/v2 (0.10s)
+    --- PASS: TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/2/lossless/legacy (0.01s)
+    --- PASS: TestNativeTriggerDiscoveryCoverage/all-discovered-trigger-ids-structural/2/lossless/v2 (0.02s)
+=== RUN   TestNativeTriggerCaseFold
+--- PASS: TestNativeTriggerCaseFold (0.00s)
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/1/hybrid/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"hybrid","format":1,"input_sha256":"32656d09bab902cc65ba061f0584ed77bfc90377be4a9622407517dc0f80aa0e","mode":"legacy","name":"seven-trigger-native-preservation","output_sha256":"d939bbc2aaf93fa1bd040dea39453f3282b8c3e3e8fa33ccc6deda279803d6b9","runtime_observed":false,"source_sha256":"4ebeb1a0dadc4e40e5d61be2c748ec2dc645d44a9b32c591b7f8cca202d00547"}
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/1/hybrid/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"hybrid","format":1,"input_sha256":"32656d09bab902cc65ba061f0584ed77bfc90377be4a9622407517dc0f80aa0e","mode":"v2","name":"seven-trigger-native-preservation","output_sha256":"d939bbc2aaf93fa1bd040dea39453f3282b8c3e3e8fa33ccc6deda279803d6b9","runtime_observed":false,"source_sha256":"a3fbe12958a29c07adf111a712aeb0363bc33679a938771ac605c805e55aa5f0"}
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/1/lossless/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"lossless","format":1,"input_sha256":"32656d09bab902cc65ba061f0584ed77bfc90377be4a9622407517dc0f80aa0e","mode":"legacy","name":"seven-trigger-native-preservation","output_sha256":"d939bbc2aaf93fa1bd040dea39453f3282b8c3e3e8fa33ccc6deda279803d6b9","runtime_observed":false,"source_sha256":"fa9864ddbc98941ba05e2c9383a53d1146ebd00c91a22c0ebcdf3759a158d541"}
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/1/lossless/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"lossless","format":1,"input_sha256":"32656d09bab902cc65ba061f0584ed77bfc90377be4a9622407517dc0f80aa0e","mode":"v2","name":"seven-trigger-native-preservation","output_sha256":"d939bbc2aaf93fa1bd040dea39453f3282b8c3e3e8fa33ccc6deda279803d6b9","runtime_observed":false,"source_sha256":"da40ba3c02afe4d062846f203944d0a2b8b6cf77a1653c822318aa2c2e503770"}
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/2/hybrid/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"hybrid","format":2,"input_sha256":"3b880cac70753fee70333ec6e9b4324be91bb267fbc1ad3927d17ef05a20778d","mode":"legacy","name":"seven-trigger-native-preservation","output_sha256":"d939bbc2aaf93fa1bd040dea39453f3282b8c3e3e8fa33ccc6deda279803d6b9","runtime_observed":false,"source_sha256":"4ebeb1a0dadc4e40e5d61be2c748ec2dc645d44a9b32c591b7f8cca202d00547"}
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/2/hybrid/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"hybrid","format":2,"input_sha256":"3b880cac70753fee70333ec6e9b4324be91bb267fbc1ad3927d17ef05a20778d","mode":"v2","name":"seven-trigger-native-preservation","output_sha256":"d939bbc2aaf93fa1bd040dea39453f3282b8c3e3e8fa33ccc6deda279803d6b9","runtime_observed":false,"source_sha256":"a3fbe12958a29c07adf111a712aeb0363bc33679a938771ac605c805e55aa5f0"}
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/2/lossless/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"lossless","format":2,"input_sha256":"3b880cac70753fee70333ec6e9b4324be91bb267fbc1ad3927d17ef05a20778d","mode":"legacy","name":"seven-trigger-native-preservation","output_sha256":"d939bbc2aaf93fa1bd040dea39453f3282b8c3e3e8fa33ccc6deda279803d6b9","runtime_observed":false,"source_sha256":"fa9864ddbc98941ba05e2c9383a53d1146ebd00c91a22c0ebcdf3759a158d541"}
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/2/lossless/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"lossless","format":2,"input_sha256":"3b880cac70753fee70333ec6e9b4324be91bb267fbc1ad3927d17ef05a20778d","mode":"v2","name":"seven-trigger-native-preservation","output_sha256":"d939bbc2aaf93fa1bd040dea39453f3282b8c3e3e8fa33ccc6deda279803d6b9","runtime_observed":false,"source_sha256":"da40ba3c02afe4d062846f203944d0a2b8b6cf77a1653c822318aa2c2e503770"}
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_0
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_1
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_2
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_3
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_4
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_5
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_6
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/wrong_payload
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/wrong_order
+=== RUN   TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/duplicate_identity
+--- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip (1.85s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/1/hybrid/legacy (0.05s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/1/hybrid/v2 (0.06s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/1/lossless/legacy (0.00s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/1/lossless/v2 (0.01s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/2/hybrid/legacy (0.04s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/2/hybrid/v2 (0.06s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/2/lossless/legacy (0.00s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/seven-trigger-native-preservation/2/lossless/v2 (0.01s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_0 (0.00s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_1 (0.00s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_2 (0.00s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_3 (0.00s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_4 (0.00s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_5 (0.00s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/reject_missing_family_6 (0.00s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/wrong_payload (0.00s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/wrong_order (0.00s)
+    --- PASS: TestP15RP32SevenTriggerMigrationAndNativeRoundTrip/duplicate_identity (0.00s)
+PASS
+ok  	github.com/electrikmilk/cherri	10.406s

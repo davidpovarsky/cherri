@@ -47,35 +47,48 @@ func collectTrigger() {
 	advance()
 
 	var triggerParams = make(map[string]any)
-	switch collectIdentifier {
-	case "screenshot":
-		var list = valueList{name: "screenshot location", list: &validScreenshotLocations}
-		triggerParams["ScreenshotLocations"] = list.parseList('\n')
-	case "battery":
-		var batteryLevel = collectUntil('\n')
-		var batteryLevelFloat, err = strconv.ParseFloat(batteryLevel, 64)
+	if schema.IsNativeTriggerFamily(collectIdentifier) {
+		args, err := schema.DecodeNativeTriggerArguments(collectIdentifier, strings.TrimSpace(collectUntil('\n')))
 		if err != nil {
-			parserError("Invalid battery level: " + batteryLevel)
+			parserError(err.Error())
+			return
 		}
-		// -0.01 is to Compensate for battery level being required to be an actual decimal value.
-		triggerParams["WFBatteryLevel"] = batteryLevelFloat - 0.01
-	case "stageManager":
-		var list = valueList{name: "stage manager type", list: &validStageManagerTypes}
-		triggerParams["WFStageManagerType"] = list.parse('\n')
-	case "wifi":
-		var list = valueList{name: "wifi connection type", list: &validWifiConnectionTypes}
-		triggerParams["WFConnectionType"] = list.parse('\n')
-	case "bluetooth":
-		var list = valueList{name: "bluetooth connection type", list: &validConnectionTypes}
-		triggerParams["WFBluetoothConnectionType"] = list.parse('\n')
-	case "display":
-		var list = valueList{name: "display connection type", list: &validConnectionTypes}
-		triggerParams["WFConnectionType"] = list.parse('\n')
-	case "charging":
-		var list = valueList{name: "charging connection type", list: &validConnectionTypes}
-		triggerParams["WFConnectionType"] = list.parse('\n')
-	}
+		triggerParams, err = schema.BuildNativeTriggerParameters(collectIdentifier, args)
+		if err != nil {
+			parserError(err.Error())
+			return
+		}
+	} else {
+		switch collectIdentifier {
+		case "screenshot":
+			var list = valueList{name: "screenshot location", list: &validScreenshotLocations}
+			triggerParams["ScreenshotLocations"] = list.parseList('\n')
+		case "battery":
+			var batteryLevel = collectUntil('\n')
+			var batteryLevelFloat, err = strconv.ParseFloat(batteryLevel, 64)
+			if err != nil {
+				parserError("Invalid battery level: " + batteryLevel)
+			}
+			// -0.01 is to Compensate for battery level being required to be an actual decimal value.
+			triggerParams["WFBatteryLevel"] = batteryLevelFloat - 0.01
+		case "stageManager":
+			var list = valueList{name: "stage manager type", list: &validStageManagerTypes}
+			triggerParams["WFStageManagerType"] = list.parse('\n')
+		case "wifi":
+			var list = valueList{name: "wifi connection type", list: &validWifiConnectionTypes}
+			triggerParams["WFConnectionType"] = list.parse('\n')
+		case "bluetooth":
+			var list = valueList{name: "bluetooth connection type", list: &validConnectionTypes}
+			triggerParams["WFBluetoothConnectionType"] = list.parse('\n')
+		case "display":
+			var list = valueList{name: "display connection type", list: &validConnectionTypes}
+			triggerParams["WFConnectionType"] = list.parse('\n')
+		case "charging":
+			var list = valueList{name: "charging connection type", list: &validConnectionTypes}
+			triggerParams["WFConnectionType"] = list.parse('\n')
+		}
 
+	}
 	var triggerUUID = createUUID(&collectIdentifier)
 
 	automationTriggers = append(automationTriggers, AutomationTrigger{

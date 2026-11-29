@@ -353,6 +353,9 @@ func (p *Parser) parseTriggerDecl() *TriggerDecl {
 				paramNameTok := p.advance()
 				p.advance() // colon
 				paramName := paramNameTok.Text
+				if _, exists := trig.Parameters[paramName]; exists {
+					p.errorAt(paramNameTok.Span, "duplicate trigger parameter "+paramName)
+				}
 				switch paramName {
 				case "event":
 					if p.match(TokenDot) {

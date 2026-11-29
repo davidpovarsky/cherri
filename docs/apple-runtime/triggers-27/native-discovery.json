@@ -1,0 +1,2853 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only native parameter discovery and synthetic serializer samples; not signed import or event execution",
+  "platforms": {
+    "macOS 27.0 26A428": [
+      {
+        "id": "WFAirplaneModeTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "on",
+            "enum": [
+              "on",
+              "off",
+              "both"
+            ],
+            "key": "WFAirplaneModeType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFAlarmTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFAlarmPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFAlarms"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "firing",
+            "enum": [
+              "firing",
+              "snoozed",
+              "stopped"
+            ],
+            "key": "WFAlarmState"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFAppInBackgroundTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFAppInFocusTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFAppPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFSelectedApps"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "opened",
+            "enum": [
+              "opened",
+              "closed",
+              "both"
+            ],
+            "key": "WFAppState"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFArriveLocationTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFLocationParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFArriveLocation"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "WFArriveTimeRange"
+          },
+          {
+            "class": "WFDatePickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFArriveStartTime"
+          },
+          {
+            "class": "WFDatePickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFArriveEndTime"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFBatteryLevelTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFSliderParameter",
+            "default": 50,
+            "enum": [],
+            "key": "WFBatteryLevel"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "equals",
+            "enum": [
+              "equals",
+              "rises_above",
+              "falls_below"
+            ],
+            "key": "WFBatteryLevelComparison"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFBluetoothTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFBluetoothDevicePickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFSelectedDevices"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "connect",
+            "enum": [
+              "connect",
+              "disconnect",
+              "both"
+            ],
+            "key": "WFBluetoothConnectionType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFCarPlayConnectionTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "connect",
+            "enum": [
+              "connect",
+              "disconnect",
+              "both"
+            ],
+            "key": "WFCarPlayConnectionType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFDNDTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFDiskMountTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFLegacyTriggerParameter",
+            "default": null,
+            "enum": [],
+            "key": "__legacy_parameter__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFEmailTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFTableTemplateTriggerFilterParameter",
+            "default": {
+              "Value": {
+                "WFActionParameterFilterPrefix": 1,
+                "WFActionParameterFilterTemplates": [
+                  {
+                    "Operator": 0,
+                    "Property": "Sender",
+                    "Removable": false,
+                    "Values": {}
+                  }
+                ],
+                "WFContentPredicateBoundedDate": false
+              },
+              "WFSerializationType": "WFContentPredicateTableTemplate"
+            },
+            "enum": [],
+            "key": "WFEmailConditions"
+          },
+          {
+            "class": "WFEmailAddressFieldParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFEmailSender"
+          },
+          {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFEmailSubjectContains"
+          },
+          {
+            "class": "WorkflowKit.WFEmailAccountPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFEmailAccount"
+          },
+          {
+            "class": "WFEmailAddressFieldParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFEmailRecipient"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFExternalDisplayTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "connect",
+            "enum": [
+              "connect",
+              "disconnect",
+              "both"
+            ],
+            "key": "WFConnectionType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFExternalDriveConnectionTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFExternalDriveTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFExternalStorageTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFFileTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFLegacyTriggerParameter",
+            "default": null,
+            "enum": [],
+            "key": "__legacy_parameter__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFFilesystemTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFFolderTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFLegacyTriggerParameter",
+            "default": null,
+            "enum": [],
+            "key": "__legacy_parameter__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFKeyboardTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "connect",
+            "enum": [
+              "connect",
+              "disconnect",
+              "both"
+            ],
+            "key": "WFConnectionType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFLeaveLocationTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFLocationParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFLeaveLocation"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "WFLeaveTimeRange"
+          },
+          {
+            "class": "WFDatePickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFLeaveStartTime"
+          },
+          {
+            "class": "WFDatePickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFLeaveEndTime"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFLocationTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFLowPowerModeTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "on",
+            "enum": [
+              "on",
+              "off",
+              "both"
+            ],
+            "key": "WFLowPowerModeType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFMessageTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFTableTemplateTriggerFilterParameter",
+            "default": {
+              "Value": {
+                "WFActionParameterFilterPrefix": 1,
+                "WFActionParameterFilterTemplates": [
+                  {
+                    "Operator": 0,
+                    "Property": "Sender",
+                    "Removable": false,
+                    "Values": {}
+                  }
+                ],
+                "WFContentPredicateBoundedDate": false
+              },
+              "WFSerializationType": "WFContentPredicateTableTemplate"
+            },
+            "enum": [],
+            "key": "WFMessageConditions"
+          },
+          {
+            "class": "WFContactHandleFieldParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFMessageSender"
+          },
+          {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFMessageContains"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFNFCTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFNFCTagPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFNFCTag"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFNotificationTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFAppPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "SelectedApps"
+          },
+          {
+            "class": "WorkflowKit.WFTableTemplateTriggerFilterParameter",
+            "default": {
+              "Value": {
+                "WFActionParameterFilterPrefix": 1,
+                "WFActionParameterFilterTemplates": [],
+                "WFContentPredicateBoundedDate": false
+              },
+              "WFSerializationType": "WFContentPredicateTableTemplate"
+            },
+            "enum": [],
+            "key": "Conditions"
+          },
+          {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "enum": [],
+            "key": "Title"
+          },
+          {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "enum": [],
+            "key": "Subtitle"
+          },
+          {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "enum": [],
+            "key": "Body"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFPlugInTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "connect",
+            "enum": [
+              "connect",
+              "disconnect",
+              "both"
+            ],
+            "key": "WFConnectionType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFPredictedLocationTransitionTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFScreenshotTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFScreenshotLocationParameter",
+            "default": [
+              "photos",
+              "files",
+              "clipboard"
+            ],
+            "enum": [
+              "photos",
+              "files",
+              "clipboard"
+            ],
+            "key": "ScreenshotLocations"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFSleepTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "wind_down",
+            "enum": [
+              "wind_down",
+              "bedtime",
+              "wake_up"
+            ],
+            "key": "WFSleepMode"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFSoundRecognitionTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFSoundRecognitionPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFSounds"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFStageManagerTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "on",
+            "enum": [
+              "on",
+              "off",
+              "both"
+            ],
+            "key": "WFStageManagerType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFTimeOfDayTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "time",
+            "enum": [
+              "time",
+              "sunrise",
+              "sunset"
+            ],
+            "key": "WFTimeEvent"
+          },
+          {
+            "class": "WFDatePickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFTime"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "at_time",
+            "enum": [
+              "4_hours_before",
+              "3_hours_before",
+              "2_hours_before",
+              "1_hour_before",
+              "45_mins_before",
+              "30_mins_before",
+              "15_mins_before",
+              "at_time",
+              "15_mins_after",
+              "30_mins_after",
+              "45_mins_after",
+              "1_hour_after",
+              "2_hours_after",
+              "3_hours_after",
+              "4_hours_after"
+            ],
+            "key": "WFTimeOffset"
+          },
+          {
+            "class": "WFRecurrenceRuleParameter",
+            "default": {
+              "frequency": 3,
+              "interval": 1
+            },
+            "enum": [],
+            "key": "WFRecurrence"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFUserFocusActivityTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFFocusModesPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFFocusMode"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "enable",
+            "enum": [
+              "enable",
+              "disable",
+              "both"
+            ],
+            "key": "WFFocusEvent"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFWalletTransactionTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFWalletCardPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFWalletCards"
+          },
+          {
+            "class": "WorkflowKit.WFMerchantTypePickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFWalletMerchantTypes"
+          },
+          {
+            "class": "WorkflowKit.WFMerchantPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFWalletMerchants"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFWifiTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFWifiNetworkPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFNetworks"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "joined",
+            "enum": [
+              "joined",
+              "disconnected",
+              "both"
+            ],
+            "key": "WFConnectionType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "WFRunAfterConnectionInterruption"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFWindowTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFWorkoutTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFWorkoutTypePickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFWorkoutTypes"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "start",
+            "enum": [
+              "start",
+              "end",
+              "both"
+            ],
+            "key": "WFWorkoutEvent"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "exportError": "SQLite error 23: authorization denied",
+        "exportSucceeded": 0,
+        "id": "WFAppInFocusTrigger",
+        "input": {
+          "WFAppState": "closed",
+          "WFSelectedApps": {
+            "BundleIdentifier": "com.apple.mobilenotes"
+          }
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFAppInFocusTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFAppState": "closed",
+            "WFSelectedApps": {
+              "BundleIdentifier": "com.apple.Notes",
+              "Name": "Notes",
+              "TeamIdentifier": "0000000000"
+            }
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "SQLite error 23: authorization denied",
+        "exportSucceeded": 0,
+        "id": "WFAppInFocusTrigger",
+        "input": {
+          "WFAppState": "opened",
+          "WFSelectedApps": {
+            "BundleIdentifier": "com.example.notebook"
+          }
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFAppInFocusTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFAppState": "opened",
+            "WFSelectedApps": {
+              "BundleIdentifier": "com.example.notebook"
+            }
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "SQLite error 23: authorization denied",
+        "exportSucceeded": 0,
+        "id": "WFAppInFocusTrigger",
+        "input": {
+          "WFAppState": "both",
+          "WFSelectedApps": [
+            {
+              "BundleIdentifier": "com.apple.mobilenotes"
+            },
+            {
+              "BundleIdentifier": "com.example.notebook"
+            }
+          ]
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFAppInFocusTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFAppState": "both",
+            "WFSelectedApps": [
+              {
+                "BundleIdentifier": "com.apple.Notes",
+                "Name": "Notes",
+                "TeamIdentifier": "0000000000"
+              },
+              {
+                "BundleIdentifier": "com.example.notebook"
+              }
+            ]
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "SQLite error 23: authorization denied",
+        "exportSucceeded": 0,
+        "id": "WFNotificationTrigger",
+        "input": {
+          "SelectedApps": {
+            "BundleIdentifier": "com.example.notebook"
+          }
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFNotificationTrigger",
+          "WFTriggerSerializedParameters": {
+            "SelectedApps": {
+              "BundleIdentifier": "com.example.notebook"
+            }
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "SQLite error 23: authorization denied",
+        "exportSucceeded": 0,
+        "id": "WFNotificationTrigger",
+        "input": {
+          "SelectedApps": [
+            {
+              "BundleIdentifier": "com.example.notebook"
+            },
+            {
+              "BundleIdentifier": "com.apple.mobilenotes"
+            }
+          ]
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFNotificationTrigger",
+          "WFTriggerSerializedParameters": {
+            "SelectedApps": [
+              {
+                "BundleIdentifier": "com.example.notebook"
+              },
+              {
+                "BundleIdentifier": "com.apple.Notes",
+                "Name": "Notes",
+                "TeamIdentifier": "0000000000"
+              }
+            ]
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "SQLite error 23: authorization denied",
+        "exportSucceeded": 0,
+        "id": "WFAirplaneModeTrigger",
+        "input": {
+          "WFAirplaneModeType": "off"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFAirplaneModeTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFAirplaneModeType": "off"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "SQLite error 23: authorization denied",
+        "exportSucceeded": 0,
+        "id": "WFLowPowerModeTrigger",
+        "input": {
+          "WFLowPowerModeType": "both"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFLowPowerModeTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFLowPowerModeType": "both"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "SQLite error 23: authorization denied",
+        "exportSucceeded": 0,
+        "id": "WFCarPlayConnectionTrigger",
+        "input": {
+          "WFCarPlayConnectionType": "disconnect"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFCarPlayConnectionTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFCarPlayConnectionType": "disconnect"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "SQLite error 23: authorization denied",
+        "exportSucceeded": 0,
+        "id": "WFKeyboardTrigger",
+        "input": {
+          "WFConnectionType": "both"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFKeyboardTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFConnectionType": "both"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "SQLite error 23: authorization denied",
+        "exportSucceeded": 0,
+        "id": "WFSleepTrigger",
+        "input": {
+          "WFSleepMode": "wake_up"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFSleepTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFSleepMode": "wake_up"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "id": "WFTimeOfDayTrigger",
+        "input": {
+          "WFRecurrence": {
+            "frequency": 3,
+            "interval": 1
+          },
+          "WFTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFTimeEvent": "time"
+        },
+        "kind": "sampleError",
+        "reason": "Invalid type in JSON write (Foundation.__NSSwiftData)"
+      },
+      {
+        "id": "WFTimeOfDayTrigger",
+        "input": {
+          "WFRecurrence": {
+            "frequency": 3,
+            "interval": 1
+          },
+          "WFTimeEvent": "sunrise",
+          "WFTimeOffset": "15_mins_after"
+        },
+        "kind": "sampleError",
+        "reason": "Invalid type in JSON write (Foundation.__NSSwiftData)"
+      },
+      {
+        "exportError": "SQLite error 23: authorization denied",
+        "exportSucceeded": 0,
+        "id": "WFAlarmTrigger",
+        "input": {
+          "WFAlarmState": "stopped"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFAlarmTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFAlarmState": "stopped"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "SQLite error 23: authorization denied",
+        "exportSucceeded": 0,
+        "id": "WFWorkoutTrigger",
+        "input": {
+          "WFWorkoutEvent": "end"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFWorkoutTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFWorkoutEvent": "end"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "contentClass": "WFNotificationContentItem",
+        "id": "WFNotificationTrigger",
+        "kind": "triggerInput"
+      }
+    ],
+    "iOS 27.2 24B8117": [
+      {
+        "id": "WFAirplaneModeTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "on",
+            "enum": [
+              "on",
+              "off",
+              "both"
+            ],
+            "key": "WFAirplaneModeType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFAlarmTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFAlarmPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFAlarms"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "firing",
+            "enum": [
+              "firing",
+              "snoozed",
+              "stopped"
+            ],
+            "key": "WFAlarmState"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFAppInBackgroundTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFAppInFocusTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFAppPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFSelectedApps"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "opened",
+            "enum": [
+              "opened",
+              "closed",
+              "both"
+            ],
+            "key": "WFAppState"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFArriveLocationTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFLocationParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFArriveLocation"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "WFArriveTimeRange"
+          },
+          {
+            "class": "WFDateComponentsPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFArriveStartTimeComponents"
+          },
+          {
+            "class": "WFDateComponentsPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFArriveEndTimeComponents"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFBatteryLevelTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFSliderParameter",
+            "default": 50,
+            "enum": [],
+            "key": "WFBatteryLevel"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "equals",
+            "enum": [
+              "equals",
+              "rises_above",
+              "falls_below"
+            ],
+            "key": "WFBatteryLevelComparison"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFBluetoothTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFBluetoothDevicePickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFSelectedDevices"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "connect",
+            "enum": [
+              "connect",
+              "disconnect",
+              "both"
+            ],
+            "key": "WFBluetoothConnectionType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFCarPlayConnectionTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "connect",
+            "enum": [
+              "connect",
+              "disconnect",
+              "both"
+            ],
+            "key": "WFCarPlayConnectionType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFDNDTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFDiskMountTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFLegacyTriggerParameter",
+            "default": null,
+            "enum": [],
+            "key": "__legacy_parameter__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFEmailTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFTableTemplateTriggerFilterParameter",
+            "default": {
+              "Value": {
+                "WFActionParameterFilterPrefix": 1,
+                "WFActionParameterFilterTemplates": [
+                  {
+                    "Operator": 0,
+                    "Property": "Sender",
+                    "Removable": false,
+                    "Values": {}
+                  }
+                ],
+                "WFContentPredicateBoundedDate": false
+              },
+              "WFSerializationType": "WFContentPredicateTableTemplate"
+            },
+            "enum": [],
+            "key": "WFEmailConditions"
+          },
+          {
+            "class": "WFEmailAddressFieldParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFEmailSender"
+          },
+          {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFEmailSubjectContains"
+          },
+          {
+            "class": "WorkflowKit.WFEmailAccountPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFEmailAccount"
+          },
+          {
+            "class": "WFEmailAddressFieldParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFEmailRecipient"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFExternalDisplayTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "connect",
+            "enum": [
+              "connect",
+              "disconnect",
+              "both"
+            ],
+            "key": "WFConnectionType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFExternalDriveConnectionTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFExternalDriveTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFExternalStorageTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFFileTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFLegacyTriggerParameter",
+            "default": null,
+            "enum": [],
+            "key": "__legacy_parameter__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFFolderTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFLegacyTriggerParameter",
+            "default": null,
+            "enum": [],
+            "key": "__legacy_parameter__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFKeyboardTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "connect",
+            "enum": [
+              "connect",
+              "disconnect",
+              "both"
+            ],
+            "key": "WFConnectionType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFLeaveLocationTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFLocationParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFLeaveLocation"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "WFLeaveTimeRange"
+          },
+          {
+            "class": "WFDateComponentsPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFLeaveStartTimeComponents"
+          },
+          {
+            "class": "WFDateComponentsPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFLeaveEndTimeComponents"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFLocationTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFLowPowerModeTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "on",
+            "enum": [
+              "on",
+              "off",
+              "both"
+            ],
+            "key": "WFLowPowerModeType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFMessageTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFTableTemplateTriggerFilterParameter",
+            "default": {
+              "Value": {
+                "WFActionParameterFilterPrefix": 1,
+                "WFActionParameterFilterTemplates": [
+                  {
+                    "Operator": 0,
+                    "Property": "Sender",
+                    "Removable": false,
+                    "Values": {}
+                  }
+                ],
+                "WFContentPredicateBoundedDate": false
+              },
+              "WFSerializationType": "WFContentPredicateTableTemplate"
+            },
+            "enum": [],
+            "key": "WFMessageConditions"
+          },
+          {
+            "class": "WFContactHandleFieldParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFMessageSender"
+          },
+          {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFMessageContains"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFNFCTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFNFCTagPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFNFCTag"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFNotificationTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFAppPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "SelectedApps"
+          },
+          {
+            "class": "WorkflowKit.WFTableTemplateTriggerFilterParameter",
+            "default": {
+              "Value": {
+                "WFActionParameterFilterPrefix": 1,
+                "WFActionParameterFilterTemplates": [],
+                "WFContentPredicateBoundedDate": false
+              },
+              "WFSerializationType": "WFContentPredicateTableTemplate"
+            },
+            "enum": [],
+            "key": "Conditions"
+          },
+          {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "enum": [],
+            "key": "Title"
+          },
+          {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "enum": [],
+            "key": "Subtitle"
+          },
+          {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "enum": [],
+            "key": "Body"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFPlugInTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "connect",
+            "enum": [
+              "connect",
+              "disconnect",
+              "both"
+            ],
+            "key": "WFConnectionType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFPredictedLocationTransitionTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFScreenshotTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFScreenshotLocationParameter",
+            "default": [
+              "photos",
+              "files",
+              "clipboard"
+            ],
+            "enum": [
+              "photos",
+              "files",
+              "clipboard"
+            ],
+            "key": "ScreenshotLocations"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFSleepTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "wind_down",
+            "enum": [
+              "wind_down",
+              "bedtime",
+              "wake_up"
+            ],
+            "key": "WFSleepMode"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFSoundRecognitionTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFSoundRecognitionPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFSounds"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFStageManagerTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "on",
+            "enum": [
+              "on",
+              "off",
+              "both"
+            ],
+            "key": "WFStageManagerType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFTimeOfDayTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFEnumerationParameter",
+            "default": "time",
+            "enum": [
+              "time",
+              "sunrise",
+              "sunset"
+            ],
+            "key": "WFTimeEvent"
+          },
+          {
+            "class": "WFDateComponentsPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFTimeComponents"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "at_time",
+            "enum": [
+              "4_hours_before",
+              "3_hours_before",
+              "2_hours_before",
+              "1_hour_before",
+              "45_mins_before",
+              "30_mins_before",
+              "15_mins_before",
+              "at_time",
+              "15_mins_after",
+              "30_mins_after",
+              "45_mins_after",
+              "1_hour_after",
+              "2_hours_after",
+              "3_hours_after",
+              "4_hours_after"
+            ],
+            "key": "WFTimeOffset"
+          },
+          {
+            "class": "WFRecurrenceRuleParameter",
+            "default": {
+              "frequency": 3,
+              "interval": 1
+            },
+            "enum": [],
+            "key": "WFRecurrence"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFUserFocusActivityTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WFFocusModesPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFFocusMode"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "enable",
+            "enum": [
+              "enable",
+              "disable",
+              "both"
+            ],
+            "key": "WFFocusEvent"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFWalletTransactionTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFWalletCardPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFWalletCards"
+          },
+          {
+            "class": "WorkflowKit.WFMerchantTypePickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFWalletMerchantTypes"
+          },
+          {
+            "class": "WorkflowKit.WFMerchantPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFWalletMerchants"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFWifiTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFWifiNetworkPickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFNetworks"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "joined",
+            "enum": [
+              "joined",
+              "disconnected",
+              "both"
+            ],
+            "key": "WFConnectionType"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "WFRunAfterConnectionInterruption"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "id": "WFWindowTrigger",
+        "kind": "definition",
+        "params": []
+      },
+      {
+        "id": "WFWorkoutTrigger",
+        "kind": "definition",
+        "params": [
+          {
+            "class": "WorkflowKit.WFWorkoutTypePickerParameter",
+            "default": null,
+            "enum": [],
+            "key": "WFWorkoutTypes"
+          },
+          {
+            "class": "WFEnumerationParameter",
+            "default": "start",
+            "enum": [
+              "start",
+              "end",
+              "both"
+            ],
+            "key": "WFWorkoutEvent"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": true,
+            "enum": [],
+            "key": "__enabled__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__notify__"
+          },
+          {
+            "class": "WFSwitchParameter",
+            "default": false,
+            "enum": [],
+            "key": "__show_confirmation__"
+          }
+        ]
+      },
+      {
+        "exportError": "",
+        "exportSucceeded": 1,
+        "id": "WFAppInFocusTrigger",
+        "input": {
+          "WFAppState": "closed",
+          "WFSelectedApps": {
+            "BundleIdentifier": "com.apple.mobilenotes"
+          }
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFAppInFocusTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFAppState": "closed",
+            "WFSelectedApps": {
+              "BundleIdentifier": "com.apple.mobilenotes"
+            }
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "Tried to use an invalid parameter state",
+        "exportSucceeded": 0,
+        "id": "WFAppInFocusTrigger",
+        "input": {
+          "WFAppState": "opened",
+          "WFSelectedApps": {
+            "BundleIdentifier": "com.example.notebook"
+          }
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFAppInFocusTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFAppState": "opened",
+            "WFSelectedApps": {
+              "BundleIdentifier": "com.example.notebook"
+            }
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "Tried to use an invalid parameter state",
+        "exportSucceeded": 0,
+        "id": "WFAppInFocusTrigger",
+        "input": {
+          "WFAppState": "both",
+          "WFSelectedApps": [
+            {
+              "BundleIdentifier": "com.apple.mobilenotes"
+            },
+            {
+              "BundleIdentifier": "com.example.notebook"
+            }
+          ]
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFAppInFocusTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFAppState": "both",
+            "WFSelectedApps": [
+              {
+                "BundleIdentifier": "com.apple.mobilenotes"
+              },
+              {
+                "BundleIdentifier": "com.example.notebook"
+              }
+            ]
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "Tried to use an invalid parameter state",
+        "exportSucceeded": 0,
+        "id": "WFNotificationTrigger",
+        "input": {
+          "SelectedApps": {
+            "BundleIdentifier": "com.example.notebook"
+          }
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFNotificationTrigger",
+          "WFTriggerSerializedParameters": {
+            "SelectedApps": {
+              "BundleIdentifier": "com.example.notebook"
+            }
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "Tried to use an invalid parameter state",
+        "exportSucceeded": 0,
+        "id": "WFNotificationTrigger",
+        "input": {
+          "SelectedApps": [
+            {
+              "BundleIdentifier": "com.example.notebook"
+            },
+            {
+              "BundleIdentifier": "com.apple.mobilenotes"
+            }
+          ]
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFNotificationTrigger",
+          "WFTriggerSerializedParameters": {
+            "SelectedApps": [
+              {
+                "BundleIdentifier": "com.example.notebook"
+              },
+              {
+                "BundleIdentifier": "com.apple.mobilenotes"
+              }
+            ]
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "",
+        "exportSucceeded": 1,
+        "id": "WFAirplaneModeTrigger",
+        "input": {
+          "WFAirplaneModeType": "off"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFAirplaneModeTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFAirplaneModeType": "off"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "",
+        "exportSucceeded": 1,
+        "id": "WFLowPowerModeTrigger",
+        "input": {
+          "WFLowPowerModeType": "both"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFLowPowerModeTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFLowPowerModeType": "both"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "",
+        "exportSucceeded": 1,
+        "id": "WFCarPlayConnectionTrigger",
+        "input": {
+          "WFCarPlayConnectionType": "disconnect"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFCarPlayConnectionTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFCarPlayConnectionType": "disconnect"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "",
+        "exportSucceeded": 1,
+        "id": "WFKeyboardTrigger",
+        "input": {
+          "WFConnectionType": "both"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFKeyboardTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFConnectionType": "both"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "",
+        "exportSucceeded": 1,
+        "id": "WFSleepTrigger",
+        "input": {
+          "WFSleepMode": "wake_up"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFSleepTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFSleepMode": "wake_up"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "id": "WFTimeOfDayTrigger",
+        "input": {
+          "WFRecurrence": {
+            "frequency": 3,
+            "interval": 1
+          },
+          "WFTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFTimeEvent": "time"
+        },
+        "kind": "sampleError",
+        "reason": "Invalid type in JSON write (Foundation.__NSSwiftData)"
+      },
+      {
+        "id": "WFTimeOfDayTrigger",
+        "input": {
+          "WFRecurrence": {
+            "frequency": 3,
+            "interval": 1
+          },
+          "WFTimeEvent": "sunrise",
+          "WFTimeOffset": "15_mins_after"
+        },
+        "kind": "sampleError",
+        "reason": "Invalid type in JSON write (Foundation.__NSSwiftData)"
+      },
+      {
+        "exportError": "",
+        "exportSucceeded": 1,
+        "id": "WFAlarmTrigger",
+        "input": {
+          "WFAlarmState": "stopped"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFAlarmTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFAlarmState": "stopped"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "exportError": "",
+        "exportSucceeded": 1,
+        "id": "WFWorkoutTrigger",
+        "input": {
+          "WFWorkoutEvent": "end"
+        },
+        "kind": "sample",
+        "serialized": {
+          "WFTriggerIdentifier": "WFWorkoutTrigger",
+          "WFTriggerSerializedParameters": {
+            "WFWorkoutEvent": "end"
+          },
+          "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+        }
+      },
+      {
+        "contentClass": "WFNotificationContentItem",
+        "id": "WFNotificationTrigger",
+        "kind": "triggerInput"
+      }
+    ]
+  }
+}

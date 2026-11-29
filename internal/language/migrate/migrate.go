@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"unicode"
@@ -280,10 +281,33 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 			argRest := strings.TrimSpace(rest[len(family):])
 
 			if schema.TriggerFamilies[family] == "" {
-				addDiag(lineNum, 1, fmt.Sprintf("unknown trigger family %q; supported families: battery, bluetooth, charging, display, screenshot, stageManager, wifi", family))
+				addDiag(lineNum, 1, fmt.Sprintf("unknown trigger family %q; supported families: %s", family, schema.SupportedTriggerFamilies()))
 				continue
 			}
 
+			if schema.IsNativeTriggerFamily(family) {
+				args, err := schema.DecodeNativeTriggerArguments(family, argRest)
+				if err != nil {
+					addDiag(lineNum, 1, err.Error())
+					continue
+				}
+				keys := make([]string, 0, len(args))
+				for key := range args {
+					keys = append(keys, key)
+				}
+				sort.Strings(keys)
+				var fields []string
+				for _, key := range keys {
+					encoded, err := json.Marshal(args[key])
+					if err != nil {
+						addDiag(lineNum, 1, err.Error())
+						continue
+					}
+					fields = append(fields, key+": "+string(encoded))
+				}
+				triggers = append(triggers, triggerDef{family: family, args: strings.Join(fields, ", ")})
+				continue
+			}
 			switch family {
 			case "battery":
 				if argRest == "" {
