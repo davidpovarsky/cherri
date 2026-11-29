@@ -231,16 +231,20 @@ func (c *p15SCCursor) take(kind, name string, fields map[string]any, output bool
 	action := c.actions[c.index]
 	parameters := p15SCParams(action)
 	ref := map[string]any(nil)
-	if output {
+	if output || kind == "setclipboard" {
 		uuid, ok := parameters["UUID"].(string)
 		if !ok || !p15SCCanonicalUUID(uuid) {
 			c.err = fmt.Errorf("missing native %s output at %d", kind, c.index)
 			return nil
 		}
 		fields["UUID"] = uuid
-		ref = map[string]any{"Type": "ActionOutput", "OutputUUID": uuid}
-		if name != "" {
-			ref["OutputName"] = name
+		// Generated Set Clipboard has a native identity even when this
+		// statement's result is unused. Only an actual output creates an edge.
+		if output {
+			ref = map[string]any{"Type": "ActionOutput", "OutputUUID": uuid}
+			if name != "" {
+				ref["OutputName"] = name
+			}
 		}
 	}
 	if name != "" {

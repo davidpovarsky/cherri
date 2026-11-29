@@ -29,7 +29,7 @@ var p15NativeCompleteSupplementAuthorities = map[string]string{
 	"p15_brg15_joined_transport_test.go":                   "9057c6665be907cbedc3de764a3dac1da949c094cce01ddef1489c356510f0f8",
 	"p15_call_order_test.go":                               "4dfe0da5d869269c435933f622423a47b74d02c6ff5667f7b40a8211b0d17c06",
 	"p15_combined_capture_order_test.go":                   "fe02afec08c09da39d637893829670754840d7d612a8ed02167e89652c362ec6",
-	"p15_combined_value_blocks_test.go":                    "ed6f4ba43d546807e2ab9558163309a89cc30debd1f760611eb9a0bb0c64f112",
+	"p15_combined_value_blocks_test.go":                    "a9b66e07efb04d9335eefd52c0b41893fc48bec9c2896bad7a037c5d50f2978b",
 	"p15_function_transport_strict_oracle_test.go":         "0ed0e1043897ffc818e1db5d83e77f292cf3fc0cb8c191c75d9fe12ced646e1c",
 	"p15_rp26_caller_input_void_test.go":                   "982b9e94e4870fd40b08f378ba3b4a8e48f195259b449d0efe6a391069d9e363",
 	"p15_short_circuit_test.go":                            "0ce9802e470d8a1b0e7f116294bfadaf21e2d311374225e2ecc78437e027bbe5",

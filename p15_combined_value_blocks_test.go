@@ -1050,3 +1050,115 @@ func p15VBNative(t *testing.T, id string) {
 func TestP15F04ValueLoopBoundaryNative(t *testing.T)           { p15VBNative(t, "F04") }
 func TestP15RP23ValueBlockLoopNative(t *testing.T)             { p15VBNative(t, "RP23") }
 func TestBackendRecovery14ValueBlockReturnNative(t *testing.T) { p15VBNative(t, "BRG14") }
+
+func TestP15NativeValueBlockClipboardIdentity(t *testing.T) {
+	var selected *p15VBCase
+	for _, spec := range p15VBCases(t, "BRG14") {
+		if spec.name == "joined_values" {
+			copy := spec
+			selected = &copy
+		}
+	}
+	if selected == nil {
+		t.Fatal("missing original BRG14 joined-values specimen")
+	}
+	actions := p15VBCompile(t, *selected, "BRG14")
+	view, err := p15VBGraph(actions, *selected)
+	if err != nil {
+		t.Fatal(err)
+	}
+	clipboard, present := view.marks["clipboard"]
+	if !present || clipboard < 0 || clipboard >= len(actions) ||
+		actions[clipboard]["WFWorkflowActionIdentifier"] != "is.workflow.actions.setclipboard" {
+		t.Fatal("missing exact original clipboard action")
+	}
+	params := p15SCParams(actions[clipboard])
+	uuid, ok := params["UUID"].(string)
+	if !ok || !p15SCCanonicalUUID(uuid) || len(params) != 2 {
+		t.Fatal("actual generated clipboard must retain exactly its UUID and original input")
+	}
+	for _, action := range actions {
+		if p15VBContainsReference(action, uuid) {
+			t.Fatal("unused clipboard identity acquired an output edge")
+		}
+	}
+	for _, fault := range []string{"missing", "zero", "malformed", "wrong_type", "duplicate", "casefold_duplicate", "unexpected_field", "wrong_input"} {
+		t.Run(fault, func(t *testing.T) {
+			bad := p15SCClone(t, actions)
+			changed := p15SCParams(bad[clipboard])
+			intended := "native setclipboard action differs"
+			switch fault {
+			case "missing":
+				delete(changed, "UUID")
+				intended = "missing native setclipboard output"
+			case "zero":
+				changed["UUID"] = "00000000-0000-0000-0000-000000000000"
+				intended = "invalid native UUID"
+			case "malformed":
+				changed["UUID"] = "clipboard"
+				intended = "invalid native UUID"
+			case "wrong_type":
+				changed["UUID"] = uint64(1)
+				intended = "invalid native UUID"
+			case "duplicate":
+				changed["UUID"] = p15SCParams(bad[view.marks["seed"]])["UUID"]
+				intended = "duplicate native UUID"
+			case "casefold_duplicate":
+				before := p15SCParams(bad[view.marks["seed"]])["UUID"].(string)
+				replacement := "ABCDEF01-2345-4678-89AB-CDEF01234567"
+				for _, action := range bad {
+					p15VBRewrite(action, before, replacement, false)
+				}
+				changed["UUID"] = strings.ToLower(replacement)
+				intended = "duplicate native UUID"
+			case "unexpected_field":
+				changed["NativeValue"] = "unmodeled"
+			case "wrong_input":
+				changed["WFInput"] = p15VBAttachment(p15VBReferenceAt(bad, view.marks["seed"]))
+			}
+			if reflect.DeepEqual(bad, actions) {
+				t.Fatal("clipboard control did not change the actual graph")
+			}
+			if _, err := p15VBGraph(bad, *selected); err == nil || !strings.Contains(err.Error(), intended) {
+				t.Fatalf("clipboard control missed intended %q gate: %v", intended, err)
+			}
+		})
+	}
+	t.Run("canonical_unused_identity", func(t *testing.T) {
+		renamed := p15SCClone(t, actions)
+		p15SCParams(renamed[clipboard])["UUID"] = "AABBCCDD-1111-4222-8333-1234567890AB"
+		if _, err := p15VBGraph(renamed, *selected); err != nil {
+			t.Fatal("canonical unused clipboard identity rejected", err)
+		}
+	})
+	t.Run("unused_result_has_no_edge", func(t *testing.T) {
+		cursor := p15SCCursor{actions: []map[string]any{actions[clipboard]}}
+		ref := cursor.take("setclipboard", "", map[string]any{"WFInput": p15VBAttachment(view.refs["joined"])}, false)
+		if cursor.err != nil || cursor.index != 1 || ref != nil {
+			t.Fatalf("unused clipboard must validate identity without inventing an output edge: %#v, %v", ref, cursor.err)
+		}
+	})
+	t.Run("used_result_retains_exact_edge", func(t *testing.T) {
+		cursor := p15SCCursor{actions: []map[string]any{actions[clipboard]}}
+		ref := cursor.take("setclipboard", "", map[string]any{"WFInput": p15VBAttachment(view.refs["joined"])}, true)
+		if cursor.err != nil || cursor.index != 1 ||
+			!reflect.DeepEqual(ref, map[string]any{"Type": "ActionOutput", "OutputUUID": uuid}) {
+			t.Fatalf("used clipboard result lost its exact native edge: %#v, %v", ref, cursor.err)
+		}
+	})
+	t.Run("non_clipboard_statement_unchanged", func(t *testing.T) {
+		bad := p15SCClone(t, actions)
+		other := view.marks["unused_final"]
+		p15SCParams(bad[other])["UUID"] = "AABBCCDD-1111-4222-8333-1234567890AB"
+		if err := p15SCReferences(bad); err != nil {
+			t.Fatal("non-clipboard control failed before exact fields check", err)
+		}
+		if _, err := p15VBGraph(bad, *selected); err == nil ||
+			!strings.Contains(err.Error(), "native gettext action differs") {
+			t.Fatal("non-clipboard unused statement gained clipboard identity admission", err)
+		}
+	})
+	if _, err := p15VBGraph(actions, *selected); err != nil {
+		t.Fatal("clipboard controls changed the original graph", err)
+	}
+}
