@@ -1,0 +1,4330 @@
+{
+  "added16": {
+    "github.com/electrikmilk/cherri": [
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/append_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/count_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/extra_action",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/prior_value_not_cleared",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/wrong_loop_boundary",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/wrong_marker",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/wrong_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/wrong_presence",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/append_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/count_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/extra_action",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/prior_value_not_cleared",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/wrong_loop_boundary",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/wrong_marker",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/wrong_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/wrong_presence"
+    ],
+    "github.com/electrikmilk/cherri/internal/language/lower": [],
+    "github.com/electrikmilk/cherri/internal/language/schema": []
+  },
+  "allCurrent346": {
+    "github.com/electrikmilk/cherri": [
+      "TestP15F04CellPayloadContextBoundaries",
+      "TestP15F04CellPayloadContextBoundaries/absence_inside_array",
+      "TestP15F04CellPayloadContextBoundaries/final_if_nested_list",
+      "TestP15F04CellPayloadContextBoundaries/final_menu_nested_list",
+      "TestP15F04CellPayloadContextBoundaries/nonfinal_branch",
+      "TestP15F04CellPayloadContextBoundaries/ordinary_binding_in_body",
+      "TestP15F04CellPayloadContextBoundaries/ordinary_native_list",
+      "TestP15F04CellPayloadContextBoundaries/overwritten_nested_list",
+      "TestP15F04CellPayloadContextBoundaries/scope_restored_after_count",
+      "TestP15F04ClosedItemsCountGraphCorruptions",
+      "TestP15F04ClosedItemsCountGraphCorruptions/append_to_other_variable",
+      "TestP15F04ClosedItemsCountGraphCorruptions/count_uses_raw_repeat",
+      "TestP15F04ClosedItemsCountGraphCorruptions/duplicate_append",
+      "TestP15F04ClosedItemsCountGraphCorruptions/false_payload_changed",
+      "TestP15F04ClosedItemsCountGraphCorruptions/final_consumer_bypass",
+      "TestP15F04ClosedItemsCountGraphCorruptions/flattened_payload",
+      "TestP15F04ClosedItemsCountGraphCorruptions/missing_append",
+      "TestP15F04ClosedItemsCountGraphCorruptions/missing_zero_clear",
+      "TestP15F04ClosedItemsCountGraphCorruptions/none_marked_present",
+      "TestP15F04ClosedItemsCountGraphCorruptions/payload_instead_of_cell",
+      "TestP15F04ClosedItemsCountGraphCorruptions/presence_uses_payload",
+      "TestP15F04ClosedItemsCountGraphCorruptions/present_false_marked_absent",
+      "TestP15F04ClosedItemsCountGraphCorruptions/reordered_payload",
+      "TestP15F04ClosedItemsCountGraphCorruptions/unrelated_extra_action",
+      "TestP15F04ClosedItemsCountGraphCorruptions/wrong_count_mode",
+      "TestP15F04ClosedItemsCountGraphCorruptions/wrong_iteration_count",
+      "TestP15F04ClosedItemsCountGraphCorruptions/zero_seeded_with_unrelated",
+      "TestP15F04ClosedItemsCountNativeGraphs",
+      "TestP15F04ClosedItemsCountNativeGraphs/bound_list_payload",
+      "TestP15F04ClosedItemsCountNativeGraphs/for_two_empty_list",
+      "TestP15F04ClosedItemsCountNativeGraphs/for_zero_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/if_empty_list_vs_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/if_empty_map_vs_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/if_empty_text_vs_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/if_false_vs_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/if_zero_vs_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/menu_list_vs_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/mutable_optional_unused_count",
+      "TestP15F04ClosedItemsCountNativeGraphs/overwritten_yield_not_collected",
+      "TestP15F04ClosedItemsCountNativeGraphs/repeat_nested_list_payload",
+      "TestP15F04ClosedItemsCountNativeGraphs/repeat_three_two_items",
+      "TestP15F04ClosedItemsCountNativeGraphs/repeat_two_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/repeat_zero_empty_list",
+      "TestP15F04ClosedItemsCountNativeGraphs/repeat_zero_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/return_path_not_collected",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/action_in_payload",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/character_count",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/earlier_action_in_body",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/function_transport",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/named_items_not_enrolled",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/nested_loop_result",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/ordinary_export",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/source_function_shadow",
+      "TestP15F04KnownListLoopResultsFailClosed",
+      "TestP15F04KnownListLoopResultsFailClosed/bound_list",
+      "TestP15F04KnownListLoopResultsFailClosed/for_empty",
+      "TestP15F04KnownListLoopResultsFailClosed/for_literal",
+      "TestP15F04KnownListLoopResultsFailClosed/function_result",
+      "TestP15F04KnownListLoopResultsFailClosed/if_union",
+      "TestP15F04KnownListLoopResultsFailClosed/menu_union",
+      "TestP15F04KnownListLoopResultsFailClosed/mutable_list",
+      "TestP15F04KnownListLoopResultsFailClosed/nested_loop",
+      "TestP15F04KnownListLoopResultsFailClosed/optional_list",
+      "TestP15F04KnownListLoopResultsFailClosed/repeat_empty",
+      "TestP15F04KnownListLoopResultsFailClosed/repeat_literal",
+      "TestP15F04LocalCellAdmissionBoundaries",
+      "TestP15F04LocalCellAdmissionBoundaries/consuming_other_origin_is_insufficient",
+      "TestP15F04LocalCellAdmissionBoundaries/legacy_mode_with_real_consumer_is_not_selected",
+      "TestP15F04LocalCellAdmissionBoundaries/unused_for_keeps_old_boundary",
+      "TestP15F04LocalCellAdmissionBoundaries/unused_repeat_keeps_old_boundary",
+      "TestP15F04LocalCellBoundaryPromotions",
+      "TestP15F04LocalCellBoundaryPromotions/aliased_collection",
+      "TestP15F04LocalCellBoundaryPromotions/index_consumer",
+      "TestP15F04LocalCellConsumerNativeGraphs",
+      "TestP15F04LocalCellConsumerNativeGraphs/alias_for_two",
+      "TestP15F04LocalCellConsumerNativeGraphs/alias_for_zero",
+      "TestP15F04LocalCellConsumerNativeGraphs/alias_one_empty_list",
+      "TestP15F04LocalCellConsumerNativeGraphs/alias_three_two_items",
+      "TestP15F04LocalCellConsumerNativeGraphs/alias_zero_none",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_decoded_lists",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_empty_list",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_empty_map",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_empty_text",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_false",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_item_optional_alias",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_none",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_zero",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_zero_optional",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_decoded_payload_count",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_dynamic_once",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_empty_list",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_empty_map",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_empty_text",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_false",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_fractional",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_negative",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_none",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_two_items",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_upper_boundary",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_zero",
+      "TestP15F04LocalCellConsumerNativeGraphs/overwritten_yield_once",
+      "TestP15F04LocalCellGraphRejectsCorruption",
+      "TestP15F04LocalCellGraphRejectsCorruption/append_payload_not_cell",
+      "TestP15F04LocalCellGraphRejectsCorruption/append_wrong_accumulator",
+      "TestP15F04LocalCellGraphRejectsCorruption/count_export_reads_cells",
+      "TestP15F04LocalCellGraphRejectsCorruption/decode_payload_without_present_guard",
+      "TestP15F04LocalCellGraphRejectsCorruption/decode_presence_from_payload",
+      "TestP15F04LocalCellGraphRejectsCorruption/decode_wrong_payload_key",
+      "TestP15F04LocalCellGraphRejectsCorruption/drop_append",
+      "TestP15F04LocalCellGraphRejectsCorruption/duplicate_append",
+      "TestP15F04LocalCellGraphRejectsCorruption/extra_unmodeled_action",
+      "TestP15F04LocalCellGraphRejectsCorruption/for_count_yield_reads_item_instead_of_count",
+      "TestP15F04LocalCellGraphRejectsCorruption/for_decoder_reads_other_item",
+      "TestP15F04LocalCellGraphRejectsCorruption/for_iterates_wrong_sequence",
+      "TestP15F04LocalCellGraphRejectsCorruption/for_presence_uses_native_truthiness",
+      "TestP15F04LocalCellGraphRejectsCorruption/for_store_exposes_physical_cell",
+      "TestP15F04LocalCellGraphRejectsCorruption/index_foreign_collection",
+      "TestP15F04LocalCellGraphRejectsCorruption/index_integral_guard",
+      "TestP15F04LocalCellGraphRejectsCorruption/index_lower_bound",
+      "TestP15F04LocalCellGraphRejectsCorruption/index_ordinal_shift",
+      "TestP15F04LocalCellGraphRejectsCorruption/index_upper_bound",
+      "TestP15F04LocalCellGraphRejectsCorruption/presence_default_true",
+      "TestP15F04LocalCellGraphRejectsCorruption/presence_store_uses_payload",
+      "TestP15F04LocalCellGraphRejectsCorruption/value_store_uses_cell",
+      "TestP15F04LocalCellGraphRejectsCorruption/zero_collection_inherits_previous",
+      "TestP15F04LocalCellOptionalDemand",
+      "TestP15F04LocalCellOptionalDemand/changed_presence_branch_rejected",
+      "TestP15F04LocalCellOptionalDemand/local_constructor_retains_independent_flag",
+      "TestP15F04LocalCellScopeRestoration",
+      "TestP15F04LocalCellScopeRestoration/after_loop_reads_inner",
+      "TestP15F04LocalCellScopeRestoration/body_exposes_physical_cell",
+      "TestP15F04LocalCellScopeRestoration/complete_source_capture_and_restoration",
+      "TestP15F04LocalCellScopeRestoration/for_reads_shadow_instead_of_outer",
+      "TestP15F04LocalCellScopeRestoration/shadow_reuses_collection_variable",
+      "TestP15F04LocalCellUnsupportedInterfaces",
+      "TestP15F04LocalCellUnsupportedInterfaces/alternate_count_mode",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/append_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/count_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/extra_action",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/prior_value_not_cleared",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/wrong_loop_boundary",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/wrong_marker",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/wrong_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/wrong_presence",
+      "TestP15F04LocalCellUnsupportedInterfaces/function_export",
+      "TestP15F04LocalCellUnsupportedInterfaces/local_count_shadow",
+      "TestP15F04LocalCellUnsupportedInterfaces/marker_shaped_data_is_ordinary",
+      "TestP15F04LocalCellUnsupportedInterfaces/mutable_alias",
+      "TestP15F04LocalCellUnsupportedInterfaces/mutable_sequence",
+      "TestP15F04LocalCellUnsupportedInterfaces/named_count_mode",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_cell_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/append_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/count_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/extra_action",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/prior_value_not_cleared",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/wrong_loop_boundary",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/wrong_marker",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/wrong_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/wrong_presence",
+      "TestP15F04LocalCellUnsupportedInterfaces/omitted_previous_action",
+      "TestP15F04LocalCellUnsupportedInterfaces/private_sequence_export",
+      "TestP15F04LocalCellUnsupportedInterfaces/private_sequence_in_list",
+      "TestP15F04LocalCellUnsupportedInterfaces/private_sequence_in_map",
+      "TestP15F04LocalCellUnsupportedInterfaces/raw_native_export",
+      "TestP15F04LocalCellUnsupportedInterfaces/raw_repeat_item_alias",
+      "TestP15F04LocalCellUnsupportedInterfaces/source_count_shadow",
+      "TestP15F04LocalCellUnsupportedInterfaces/unselected_action_after_cells",
+      "TestP15F04LocalCellUnsupportedInterfaces/widened_alias",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/after_loop_reads_inner_binding",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/assigned_sequence_reads_raw_repeat_output",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/assignment_duplicated",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/assignment_missing",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/assignment_reads_prior_origin",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/assignment_writes_other_target",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/current_consumer_reads_stale_snapshot",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/distinct_origins_share_accumulator",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/for_item_exposes_physical_cell",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/for_iterates_stale_snapshot",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/index_count_reads_stale_snapshot",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/middle_consumer_reads_live_current",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/old_consumer_reads_live_current",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/presence_decoder_reads_payload",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/shadow_reuses_current_variable",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/snapshot_index_reads_current",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/snapshot_reads_new_origin",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/snapshot_restore_reads_other_origin",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/snapshot_taken_after_assignment",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/zero_clear_inherits_old_values",
+      "TestP15F04MutableLocalAliasNativeGraphs",
+      "TestP15F04MutableLocalAliasNativeGraphs/for_current_decodes_distinct_payload",
+      "TestP15F04MutableLocalAliasNativeGraphs/for_current_shadow_restores",
+      "TestP15F04MutableLocalAliasNativeGraphs/for_snapshot_preserves_false_presence",
+      "TestP15F04MutableLocalAliasNativeGraphs/index_current_after_shrink_upper_bound",
+      "TestP15F04MutableLocalAliasNativeGraphs/index_current_present_empty_text",
+      "TestP15F04MutableLocalAliasNativeGraphs/index_current_present_false",
+      "TestP15F04MutableLocalAliasNativeGraphs/index_current_typed_absence",
+      "TestP15F04MutableLocalAliasNativeGraphs/index_snapshot_present_zero",
+      "TestP15F04MutableLocalAliasNativeGraphs/restore_from_immutable_snapshot",
+      "TestP15F04MutableLocalAliasNativeGraphs/snapshot_one_to_three",
+      "TestP15F04MutableLocalAliasNativeGraphs/snapshot_two_to_zero",
+      "TestP15F04MutableLocalAliasNativeGraphs/snapshot_zero_to_one",
+      "TestP15F04MutableLocalAliasNativeGraphs/two_assignments_keep_three_versions",
+      "TestP15F04MutableLocalAliasSemanticTypeBoundaries",
+      "TestP15F04MutableLocalAliasSemanticTypeBoundaries/assignment_changes_cell_element_type",
+      "TestP15F04MutableLocalAliasSemanticTypeBoundaries/explicit_anycontent_target",
+      "TestP15F04MutableLocalAliasSemanticTypeBoundaries/explicit_covariant_list_target",
+      "TestP15F04MutableLocalAliasSemanticTypeBoundaries/optional_cells_reassigned_from_plain_scalar_loop",
+      "TestP15F04NormalContinuationKeepsShapeBoundary",
+      "TestP15F04NormalContinuationKeepsShapeBoundary/if_one_path_returns_list",
+      "TestP15F04NormalContinuationKeepsShapeBoundary/if_one_path_returns_optional",
+      "TestP15F04NormalContinuationKeepsShapeBoundary/inner_zero_repeat_return",
+      "TestP15F04NormalContinuationKeepsShapeBoundary/menu_one_path_returns_optional",
+      "TestP15F04NormalContinuationKeepsShapeBoundary/zero_for_normal_optional",
+      "TestP15F04NormalContinuationKeepsShapeBoundary/zero_repeat_normal_result",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/definite_assignment",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/explicit_present_conversion",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/explicit_unverified_native_reference",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/guaranteed_return",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/map",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/map_with_list",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/narrowed_parameter",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/opaque_native_last_action",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/optional_join_outside_loop",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/overwritten_none",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/statement_for",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/statement_repeat",
+      "TestP15F04OptionalLoopPresentScalarGraphs",
+      "TestP15F04OptionalLoopPresentScalarGraphs/for_empty_text",
+      "TestP15F04OptionalLoopPresentScalarGraphs/for_false",
+      "TestP15F04OptionalLoopPresentScalarGraphs/for_zero",
+      "TestP15F04OptionalLoopPresentScalarGraphs/repeat_empty_text",
+      "TestP15F04OptionalLoopPresentScalarGraphs/repeat_false",
+      "TestP15F04OptionalLoopPresentScalarGraphs/repeat_zero",
+      "TestP15F04OptionalLoopPresentScalarGraphs/zero_iterations",
+      "TestP15F04OptionalLoopResultsFailClosed",
+      "TestP15F04OptionalLoopResultsFailClosed/final_if_join",
+      "TestP15F04OptionalLoopResultsFailClosed/final_menu_join",
+      "TestP15F04OptionalLoopResultsFailClosed/for_literal_none",
+      "TestP15F04OptionalLoopResultsFailClosed/function_default",
+      "TestP15F04OptionalLoopResultsFailClosed/function_optional_bool",
+      "TestP15F04OptionalLoopResultsFailClosed/function_optional_map",
+      "TestP15F04OptionalLoopResultsFailClosed/function_parameter",
+      "TestP15F04OptionalLoopResultsFailClosed/if_join_alias",
+      "TestP15F04OptionalLoopResultsFailClosed/immutable_none_alias",
+      "TestP15F04OptionalLoopResultsFailClosed/inferred_none_alias",
+      "TestP15F04OptionalLoopResultsFailClosed/mutable_optional",
+      "TestP15F04OptionalLoopResultsFailClosed/optional_number_join",
+      "TestP15F04OptionalLoopResultsFailClosed/optional_type_alias",
+      "TestP15F04OptionalLoopResultsFailClosed/original_discovery_optional",
+      "TestP15F04OptionalLoopResultsFailClosed/repeat_literal_none",
+      "TestP15F04ReturnOnlyLoopBoundaries",
+      "TestP15F04ReturnOnlyLoopBoundaries/for_list",
+      "TestP15F04ReturnOnlyLoopBoundaries/for_menu_all_return",
+      "TestP15F04ReturnOnlyLoopBoundaries/for_optional",
+      "TestP15F04ReturnOnlyLoopBoundaries/for_zero_optional",
+      "TestP15F04ReturnOnlyLoopBoundaries/repeat_if_all_return",
+      "TestP15F04ReturnOnlyLoopBoundaries/repeat_zero_list",
+      "TestP15F04SupportedLoopResultsRemainAvailable",
+      "TestP15F04SupportedLoopResultsRemainAvailable/empty_text",
+      "TestP15F04SupportedLoopResultsRemainAvailable/false",
+      "TestP15F04SupportedLoopResultsRemainAvailable/guaranteed_return",
+      "TestP15F04SupportedLoopResultsRemainAvailable/if_list_outside_loop",
+      "TestP15F04SupportedLoopResultsRemainAvailable/number_zero",
+      "TestP15F04SupportedLoopResultsRemainAvailable/opaque_native_reference",
+      "TestP15F04SupportedLoopResultsRemainAvailable/overwritten_list",
+      "TestP15F04SupportedLoopResultsRemainAvailable/record",
+      "TestP15F04SupportedLoopResultsRemainAvailable/record_containing_list",
+      "TestP15F04SupportedLoopResultsRemainAvailable/statement_loop",
+      "TestP15F04SupportedLoopResultsRemainAvailable/text",
+      "TestP15F04SupportedLoopResultsRemainAvailable/unknown_explicit_boundary",
+      "TestP15F04SupportedLoopResultsRemainAvailable/untyped_native_last_action"
+    ],
+    "github.com/electrikmilk/cherri/internal/language/lower": [
+      "TestLoopResultCellsRequireNormalCompletion",
+      "TestLoopResultCellsRequireNormalCompletion/for_empty_normal_body/list",
+      "TestLoopResultCellsRequireNormalCompletion/for_empty_normal_body/optional",
+      "TestLoopResultCellsRequireNormalCompletion/for_inner_zero_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/for_inner_zero_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/for_menu_all_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/for_menu_all_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/for_menu_one_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/for_menu_one_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/for_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/for_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_if_all_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_if_all_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_if_one_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_if_one_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_inner_zero_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_inner_zero_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_zero_normal_body/list",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_zero_normal_body/optional",
+      "TestLoopResultItemsCountPresenceDemand",
+      "TestLoopResultItemsCountPresenceDemand/aliased_collection_keeps_boundary",
+      "TestLoopResultItemsCountPresenceDemand/named_mode_keeps_boundary",
+      "TestLoopResultItemsCountPresenceDemand/unused_inline_for",
+      "TestLoopResultItemsCountPresenceDemand/unused_inline_repeat",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/absent_plan",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/changed_binding_mutability",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/changed_element",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/cloned_assignment",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/compound_append",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/immutable_target",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/mutable_rhs",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/no_explicit_type",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/ordinary_same_type_rhs",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/ordinary_same_type_target",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/unenrolled_binding",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/unselected_rhs",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/widened_rhs",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/widened_rhs_binding",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/widened_target",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/wrong_target_binding",
+      "TestLoopResultMutableBoundaryPreservesOrdinaryAssignment"
+    ],
+    "github.com/electrikmilk/cherri/internal/language/schema": [
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/block_write",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/compound_assignment",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/direct_mutable_producer",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/else_write",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/for_write",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/if_write",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/inferred_mutable_alias",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/menu_write",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/mutable_rhs_assignment",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/mutable_rhs_initializer",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/nested_mutable_binding",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/nonidentifier_rhs",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/ordinary_list_rhs",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/other_origin_demand_is_insufficient",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/repeat_write",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/uninitialized_alias",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/unread_assigned_version",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/unread_overwritten_initializer",
+      "TestLoopResultMutableAliasPlanReachingOrigins",
+      "TestLoopResultMutableAliasPlanReachingOrigins/initializer_has_independent_consumer",
+      "TestLoopResultMutableAliasPlanReachingOrigins/old_snapshot_and_new_value",
+      "TestLoopResultMutableAliasPlanReachingOrigins/ordinary_scalar_write_preserved",
+      "TestLoopResultMutableAliasPlanReachingOrigins/read_only_shadow_restores_outer",
+      "TestLoopResultMutableAliasPlanReachingOrigins/same_immutable_source",
+      "TestLoopResultMutableAliasPlanReachingOrigins/two_reaching_versions"
+    ]
+  },
+  "archive": {
+    "bytes": 5708363,
+    "path": "/var/cache/cherri-owned-source-preservation-20261129/ci-68741-completed-linux-log-01/complete-original-job-logs.tar.gz",
+    "sha256": "8521256db4caa9cdddb6aee879b30e6ce6cc96e93b47450b7771dd62af1e888e"
+  },
+  "attempt": 1,
+  "currentComparisonSource": "b241ecbab2d8c0781aaed0a7c252393f8b4ec199",
+  "currentComparisonTree": "80cc9a55f184fc14296ea675823066c3a20a0d9a",
+  "currentSourceAcceptance": false,
+  "definingTestFiles": {
+    "internal/language/lower/loop_result_mutable_test.go": {
+      "blob": "f035a41f6d598ab5db45ba6a8985ac484f341144",
+      "bytes": 4938,
+      "parents": [
+        "TestLoopResultMutableAssignmentIndependentLowerBoundary",
+        "TestLoopResultMutableBoundaryPreservesOrdinaryAssignment"
+      ],
+      "sha256": "8427c8458004d362f2c3c0292f2ad416ab40577c18031cf0cdd0f8285996d8a5"
+    },
+    "internal/language/lower/optional_presence_demand_test.go": {
+      "blob": "c1d91ecd5358e0accf3a1d143ce13415fd3b4f74",
+      "bytes": 8805,
+      "parents": [
+        "TestLoopResultCellsRequireNormalCompletion",
+        "TestLoopResultItemsCountPresenceDemand"
+      ],
+      "sha256": "eceab42614c0c4f61c6fe027b975d3ddce3c7f2d56304ca4fad1474f4c246db2"
+    },
+    "internal/language/schema/loop_result_mutable_test.go": {
+      "blob": "e6c2db37e7d9116a1260f491577258dae36f8685",
+      "bytes": 7170,
+      "parents": [
+        "TestLoopResultMutableAliasPlanKeepsClosedBoundaries",
+        "TestLoopResultMutableAliasPlanReachingOrigins"
+      ],
+      "sha256": "532fa396b190c004379520ec194639aeedd4b2f8470f87700d61a44c7dd35fe9"
+    },
+    "p15_collect_list_boundary_test.go": {
+      "blob": "2414228782c0d2a4e5d1e2c793b9749cf69d1f74",
+      "bytes": 7616,
+      "parents": [
+        "TestP15F04KnownListLoopResultsFailClosed",
+        "TestP15F04NormalContinuationKeepsShapeBoundary",
+        "TestP15F04ReturnOnlyLoopBoundaries",
+        "TestP15F04SupportedLoopResultsRemainAvailable"
+      ],
+      "sha256": "2567cc8207c726887de44066867abdea07da7f536deb30c96c75cc934e44cb4a"
+    },
+    "p15_f04_local_cell_consumers_test.go": {
+      "blob": "20b66f48dfb735db12eb9d37423a461baa2e064b",
+      "bytes": 24787,
+      "parents": [
+        "TestP15F04LocalCellBoundaryPromotions",
+        "TestP15F04LocalCellConsumerNativeGraphs",
+        "TestP15F04LocalCellGraphRejectsCorruption",
+        "TestP15F04LocalCellUnsupportedInterfaces"
+      ],
+      "sha256": "1f1f4a5e202f1ded675b13efcd0d68f5a6a22a3400ee6fb4c2ada602559492c5"
+    },
+    "p15_f04_local_cell_scope_test.go": {
+      "blob": "9fcb90376d6e0c26ae20b1a674cd5956fc78881e",
+      "bytes": 7215,
+      "parents": [
+        "TestP15F04LocalCellAdmissionBoundaries",
+        "TestP15F04LocalCellOptionalDemand",
+        "TestP15F04LocalCellScopeRestoration"
+      ],
+      "sha256": "85337fce2d91b1ad5677cc01ad0889f2167db1e3f180f3bfaf47b6974daf3b7b"
+    },
+    "p15_f04_loop_cell_count_test.go": {
+      "blob": "0ba6028df1e7bb8815005804b2c54c2655adf333",
+      "bytes": 17922,
+      "parents": [
+        "TestP15F04CellPayloadContextBoundaries",
+        "TestP15F04ClosedItemsCountGraphCorruptions",
+        "TestP15F04ClosedItemsCountNativeGraphs",
+        "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries"
+      ],
+      "sha256": "b7b55bd4d430fe5b90fce867b931c0607d07c5e241b996d922654ed2f7d29787"
+    },
+    "p15_f04_mutable_local_alias_test.go": {
+      "blob": "12eca65aafce3642760b76b1260d320a2a85c7f8",
+      "bytes": 22627,
+      "parents": [
+        "TestP15F04MutableLocalAliasGraphRejectsCorruption",
+        "TestP15F04MutableLocalAliasNativeGraphs",
+        "TestP15F04MutableLocalAliasSemanticTypeBoundaries"
+      ],
+      "sha256": "801656d67386f1ccee7b5a71c2ac8fef30ed02c56ad8a1af50a9af609b260f03"
+    },
+    "p15_optional_loop_boundary_test.go": {
+      "blob": "09aca6e3332d3b810473cddc952f958977775fbb",
+      "bytes": 11837,
+      "parents": [
+        "TestP15F04OptionalLoopBoundaryPreservesPresentResults",
+        "TestP15F04OptionalLoopPresentScalarGraphs",
+        "TestP15F04OptionalLoopResultsFailClosed"
+      ],
+      "sha256": "9076884417651f7bdd93270396fa71e1690b444aa700d6da800ea1a240d3823f"
+    }
+  },
+  "job": 141195290695,
+  "original330": {
+    "github.com/electrikmilk/cherri": [
+      "TestP15F04CellPayloadContextBoundaries",
+      "TestP15F04CellPayloadContextBoundaries/absence_inside_array",
+      "TestP15F04CellPayloadContextBoundaries/final_if_nested_list",
+      "TestP15F04CellPayloadContextBoundaries/final_menu_nested_list",
+      "TestP15F04CellPayloadContextBoundaries/nonfinal_branch",
+      "TestP15F04CellPayloadContextBoundaries/ordinary_binding_in_body",
+      "TestP15F04CellPayloadContextBoundaries/ordinary_native_list",
+      "TestP15F04CellPayloadContextBoundaries/overwritten_nested_list",
+      "TestP15F04CellPayloadContextBoundaries/scope_restored_after_count",
+      "TestP15F04ClosedItemsCountGraphCorruptions",
+      "TestP15F04ClosedItemsCountGraphCorruptions/append_to_other_variable",
+      "TestP15F04ClosedItemsCountGraphCorruptions/count_uses_raw_repeat",
+      "TestP15F04ClosedItemsCountGraphCorruptions/duplicate_append",
+      "TestP15F04ClosedItemsCountGraphCorruptions/false_payload_changed",
+      "TestP15F04ClosedItemsCountGraphCorruptions/final_consumer_bypass",
+      "TestP15F04ClosedItemsCountGraphCorruptions/flattened_payload",
+      "TestP15F04ClosedItemsCountGraphCorruptions/missing_append",
+      "TestP15F04ClosedItemsCountGraphCorruptions/missing_zero_clear",
+      "TestP15F04ClosedItemsCountGraphCorruptions/none_marked_present",
+      "TestP15F04ClosedItemsCountGraphCorruptions/payload_instead_of_cell",
+      "TestP15F04ClosedItemsCountGraphCorruptions/presence_uses_payload",
+      "TestP15F04ClosedItemsCountGraphCorruptions/present_false_marked_absent",
+      "TestP15F04ClosedItemsCountGraphCorruptions/reordered_payload",
+      "TestP15F04ClosedItemsCountGraphCorruptions/unrelated_extra_action",
+      "TestP15F04ClosedItemsCountGraphCorruptions/wrong_count_mode",
+      "TestP15F04ClosedItemsCountGraphCorruptions/wrong_iteration_count",
+      "TestP15F04ClosedItemsCountGraphCorruptions/zero_seeded_with_unrelated",
+      "TestP15F04ClosedItemsCountNativeGraphs",
+      "TestP15F04ClosedItemsCountNativeGraphs/bound_list_payload",
+      "TestP15F04ClosedItemsCountNativeGraphs/for_two_empty_list",
+      "TestP15F04ClosedItemsCountNativeGraphs/for_zero_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/if_empty_list_vs_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/if_empty_map_vs_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/if_empty_text_vs_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/if_false_vs_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/if_zero_vs_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/menu_list_vs_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/mutable_optional_unused_count",
+      "TestP15F04ClosedItemsCountNativeGraphs/overwritten_yield_not_collected",
+      "TestP15F04ClosedItemsCountNativeGraphs/repeat_nested_list_payload",
+      "TestP15F04ClosedItemsCountNativeGraphs/repeat_three_two_items",
+      "TestP15F04ClosedItemsCountNativeGraphs/repeat_two_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/repeat_zero_empty_list",
+      "TestP15F04ClosedItemsCountNativeGraphs/repeat_zero_none",
+      "TestP15F04ClosedItemsCountNativeGraphs/return_path_not_collected",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/action_in_payload",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/character_count",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/earlier_action_in_body",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/function_transport",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/named_items_not_enrolled",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/nested_loop_result",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/ordinary_export",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/source_function_shadow",
+      "TestP15F04KnownListLoopResultsFailClosed",
+      "TestP15F04KnownListLoopResultsFailClosed/bound_list",
+      "TestP15F04KnownListLoopResultsFailClosed/for_empty",
+      "TestP15F04KnownListLoopResultsFailClosed/for_literal",
+      "TestP15F04KnownListLoopResultsFailClosed/function_result",
+      "TestP15F04KnownListLoopResultsFailClosed/if_union",
+      "TestP15F04KnownListLoopResultsFailClosed/menu_union",
+      "TestP15F04KnownListLoopResultsFailClosed/mutable_list",
+      "TestP15F04KnownListLoopResultsFailClosed/nested_loop",
+      "TestP15F04KnownListLoopResultsFailClosed/optional_list",
+      "TestP15F04KnownListLoopResultsFailClosed/repeat_empty",
+      "TestP15F04KnownListLoopResultsFailClosed/repeat_literal",
+      "TestP15F04LocalCellAdmissionBoundaries",
+      "TestP15F04LocalCellAdmissionBoundaries/consuming_other_origin_is_insufficient",
+      "TestP15F04LocalCellAdmissionBoundaries/legacy_mode_with_real_consumer_is_not_selected",
+      "TestP15F04LocalCellAdmissionBoundaries/unused_for_keeps_old_boundary",
+      "TestP15F04LocalCellAdmissionBoundaries/unused_repeat_keeps_old_boundary",
+      "TestP15F04LocalCellBoundaryPromotions",
+      "TestP15F04LocalCellBoundaryPromotions/aliased_collection",
+      "TestP15F04LocalCellBoundaryPromotions/index_consumer",
+      "TestP15F04LocalCellConsumerNativeGraphs",
+      "TestP15F04LocalCellConsumerNativeGraphs/alias_for_two",
+      "TestP15F04LocalCellConsumerNativeGraphs/alias_for_zero",
+      "TestP15F04LocalCellConsumerNativeGraphs/alias_one_empty_list",
+      "TestP15F04LocalCellConsumerNativeGraphs/alias_three_two_items",
+      "TestP15F04LocalCellConsumerNativeGraphs/alias_zero_none",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_decoded_lists",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_empty_list",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_empty_map",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_empty_text",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_false",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_item_optional_alias",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_none",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_zero",
+      "TestP15F04LocalCellConsumerNativeGraphs/for_zero_optional",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_decoded_payload_count",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_dynamic_once",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_empty_list",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_empty_map",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_empty_text",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_false",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_fractional",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_negative",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_none",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_two_items",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_upper_boundary",
+      "TestP15F04LocalCellConsumerNativeGraphs/index_zero",
+      "TestP15F04LocalCellConsumerNativeGraphs/overwritten_yield_once",
+      "TestP15F04LocalCellGraphRejectsCorruption",
+      "TestP15F04LocalCellGraphRejectsCorruption/append_payload_not_cell",
+      "TestP15F04LocalCellGraphRejectsCorruption/append_wrong_accumulator",
+      "TestP15F04LocalCellGraphRejectsCorruption/count_export_reads_cells",
+      "TestP15F04LocalCellGraphRejectsCorruption/decode_payload_without_present_guard",
+      "TestP15F04LocalCellGraphRejectsCorruption/decode_presence_from_payload",
+      "TestP15F04LocalCellGraphRejectsCorruption/decode_wrong_payload_key",
+      "TestP15F04LocalCellGraphRejectsCorruption/drop_append",
+      "TestP15F04LocalCellGraphRejectsCorruption/duplicate_append",
+      "TestP15F04LocalCellGraphRejectsCorruption/extra_unmodeled_action",
+      "TestP15F04LocalCellGraphRejectsCorruption/for_count_yield_reads_item_instead_of_count",
+      "TestP15F04LocalCellGraphRejectsCorruption/for_decoder_reads_other_item",
+      "TestP15F04LocalCellGraphRejectsCorruption/for_iterates_wrong_sequence",
+      "TestP15F04LocalCellGraphRejectsCorruption/for_presence_uses_native_truthiness",
+      "TestP15F04LocalCellGraphRejectsCorruption/for_store_exposes_physical_cell",
+      "TestP15F04LocalCellGraphRejectsCorruption/index_foreign_collection",
+      "TestP15F04LocalCellGraphRejectsCorruption/index_integral_guard",
+      "TestP15F04LocalCellGraphRejectsCorruption/index_lower_bound",
+      "TestP15F04LocalCellGraphRejectsCorruption/index_ordinal_shift",
+      "TestP15F04LocalCellGraphRejectsCorruption/index_upper_bound",
+      "TestP15F04LocalCellGraphRejectsCorruption/presence_default_true",
+      "TestP15F04LocalCellGraphRejectsCorruption/presence_store_uses_payload",
+      "TestP15F04LocalCellGraphRejectsCorruption/value_store_uses_cell",
+      "TestP15F04LocalCellGraphRejectsCorruption/zero_collection_inherits_previous",
+      "TestP15F04LocalCellOptionalDemand",
+      "TestP15F04LocalCellOptionalDemand/changed_presence_branch_rejected",
+      "TestP15F04LocalCellOptionalDemand/local_constructor_retains_independent_flag",
+      "TestP15F04LocalCellScopeRestoration",
+      "TestP15F04LocalCellScopeRestoration/after_loop_reads_inner",
+      "TestP15F04LocalCellScopeRestoration/body_exposes_physical_cell",
+      "TestP15F04LocalCellScopeRestoration/complete_source_capture_and_restoration",
+      "TestP15F04LocalCellScopeRestoration/for_reads_shadow_instead_of_outer",
+      "TestP15F04LocalCellScopeRestoration/shadow_reuses_collection_variable",
+      "TestP15F04LocalCellUnsupportedInterfaces",
+      "TestP15F04LocalCellUnsupportedInterfaces/alternate_count_mode",
+      "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/function_export",
+      "TestP15F04LocalCellUnsupportedInterfaces/local_count_shadow",
+      "TestP15F04LocalCellUnsupportedInterfaces/marker_shaped_data_is_ordinary",
+      "TestP15F04LocalCellUnsupportedInterfaces/mutable_alias",
+      "TestP15F04LocalCellUnsupportedInterfaces/mutable_sequence",
+      "TestP15F04LocalCellUnsupportedInterfaces/named_count_mode",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_cell_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload",
+      "TestP15F04LocalCellUnsupportedInterfaces/omitted_previous_action",
+      "TestP15F04LocalCellUnsupportedInterfaces/private_sequence_export",
+      "TestP15F04LocalCellUnsupportedInterfaces/private_sequence_in_list",
+      "TestP15F04LocalCellUnsupportedInterfaces/private_sequence_in_map",
+      "TestP15F04LocalCellUnsupportedInterfaces/raw_native_export",
+      "TestP15F04LocalCellUnsupportedInterfaces/raw_repeat_item_alias",
+      "TestP15F04LocalCellUnsupportedInterfaces/source_count_shadow",
+      "TestP15F04LocalCellUnsupportedInterfaces/unselected_action_after_cells",
+      "TestP15F04LocalCellUnsupportedInterfaces/widened_alias",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/after_loop_reads_inner_binding",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/assigned_sequence_reads_raw_repeat_output",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/assignment_duplicated",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/assignment_missing",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/assignment_reads_prior_origin",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/assignment_writes_other_target",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/current_consumer_reads_stale_snapshot",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/distinct_origins_share_accumulator",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/for_item_exposes_physical_cell",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/for_iterates_stale_snapshot",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/index_count_reads_stale_snapshot",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/middle_consumer_reads_live_current",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/old_consumer_reads_live_current",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/presence_decoder_reads_payload",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/shadow_reuses_current_variable",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/snapshot_index_reads_current",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/snapshot_reads_new_origin",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/snapshot_restore_reads_other_origin",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/snapshot_taken_after_assignment",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption/zero_clear_inherits_old_values",
+      "TestP15F04MutableLocalAliasNativeGraphs",
+      "TestP15F04MutableLocalAliasNativeGraphs/for_current_decodes_distinct_payload",
+      "TestP15F04MutableLocalAliasNativeGraphs/for_current_shadow_restores",
+      "TestP15F04MutableLocalAliasNativeGraphs/for_snapshot_preserves_false_presence",
+      "TestP15F04MutableLocalAliasNativeGraphs/index_current_after_shrink_upper_bound",
+      "TestP15F04MutableLocalAliasNativeGraphs/index_current_present_empty_text",
+      "TestP15F04MutableLocalAliasNativeGraphs/index_current_present_false",
+      "TestP15F04MutableLocalAliasNativeGraphs/index_current_typed_absence",
+      "TestP15F04MutableLocalAliasNativeGraphs/index_snapshot_present_zero",
+      "TestP15F04MutableLocalAliasNativeGraphs/restore_from_immutable_snapshot",
+      "TestP15F04MutableLocalAliasNativeGraphs/snapshot_one_to_three",
+      "TestP15F04MutableLocalAliasNativeGraphs/snapshot_two_to_zero",
+      "TestP15F04MutableLocalAliasNativeGraphs/snapshot_zero_to_one",
+      "TestP15F04MutableLocalAliasNativeGraphs/two_assignments_keep_three_versions",
+      "TestP15F04MutableLocalAliasSemanticTypeBoundaries",
+      "TestP15F04MutableLocalAliasSemanticTypeBoundaries/assignment_changes_cell_element_type",
+      "TestP15F04MutableLocalAliasSemanticTypeBoundaries/explicit_anycontent_target",
+      "TestP15F04MutableLocalAliasSemanticTypeBoundaries/explicit_covariant_list_target",
+      "TestP15F04MutableLocalAliasSemanticTypeBoundaries/optional_cells_reassigned_from_plain_scalar_loop",
+      "TestP15F04NormalContinuationKeepsShapeBoundary",
+      "TestP15F04NormalContinuationKeepsShapeBoundary/if_one_path_returns_list",
+      "TestP15F04NormalContinuationKeepsShapeBoundary/if_one_path_returns_optional",
+      "TestP15F04NormalContinuationKeepsShapeBoundary/inner_zero_repeat_return",
+      "TestP15F04NormalContinuationKeepsShapeBoundary/menu_one_path_returns_optional",
+      "TestP15F04NormalContinuationKeepsShapeBoundary/zero_for_normal_optional",
+      "TestP15F04NormalContinuationKeepsShapeBoundary/zero_repeat_normal_result",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/definite_assignment",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/explicit_present_conversion",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/explicit_unverified_native_reference",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/guaranteed_return",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/map",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/map_with_list",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/narrowed_parameter",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/opaque_native_last_action",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/optional_join_outside_loop",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/overwritten_none",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/statement_for",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults/statement_repeat",
+      "TestP15F04OptionalLoopPresentScalarGraphs",
+      "TestP15F04OptionalLoopPresentScalarGraphs/for_empty_text",
+      "TestP15F04OptionalLoopPresentScalarGraphs/for_false",
+      "TestP15F04OptionalLoopPresentScalarGraphs/for_zero",
+      "TestP15F04OptionalLoopPresentScalarGraphs/repeat_empty_text",
+      "TestP15F04OptionalLoopPresentScalarGraphs/repeat_false",
+      "TestP15F04OptionalLoopPresentScalarGraphs/repeat_zero",
+      "TestP15F04OptionalLoopPresentScalarGraphs/zero_iterations",
+      "TestP15F04OptionalLoopResultsFailClosed",
+      "TestP15F04OptionalLoopResultsFailClosed/final_if_join",
+      "TestP15F04OptionalLoopResultsFailClosed/final_menu_join",
+      "TestP15F04OptionalLoopResultsFailClosed/for_literal_none",
+      "TestP15F04OptionalLoopResultsFailClosed/function_default",
+      "TestP15F04OptionalLoopResultsFailClosed/function_optional_bool",
+      "TestP15F04OptionalLoopResultsFailClosed/function_optional_map",
+      "TestP15F04OptionalLoopResultsFailClosed/function_parameter",
+      "TestP15F04OptionalLoopResultsFailClosed/if_join_alias",
+      "TestP15F04OptionalLoopResultsFailClosed/immutable_none_alias",
+      "TestP15F04OptionalLoopResultsFailClosed/inferred_none_alias",
+      "TestP15F04OptionalLoopResultsFailClosed/mutable_optional",
+      "TestP15F04OptionalLoopResultsFailClosed/optional_number_join",
+      "TestP15F04OptionalLoopResultsFailClosed/optional_type_alias",
+      "TestP15F04OptionalLoopResultsFailClosed/original_discovery_optional",
+      "TestP15F04OptionalLoopResultsFailClosed/repeat_literal_none",
+      "TestP15F04ReturnOnlyLoopBoundaries",
+      "TestP15F04ReturnOnlyLoopBoundaries/for_list",
+      "TestP15F04ReturnOnlyLoopBoundaries/for_menu_all_return",
+      "TestP15F04ReturnOnlyLoopBoundaries/for_optional",
+      "TestP15F04ReturnOnlyLoopBoundaries/for_zero_optional",
+      "TestP15F04ReturnOnlyLoopBoundaries/repeat_if_all_return",
+      "TestP15F04ReturnOnlyLoopBoundaries/repeat_zero_list",
+      "TestP15F04SupportedLoopResultsRemainAvailable",
+      "TestP15F04SupportedLoopResultsRemainAvailable/empty_text",
+      "TestP15F04SupportedLoopResultsRemainAvailable/false",
+      "TestP15F04SupportedLoopResultsRemainAvailable/guaranteed_return",
+      "TestP15F04SupportedLoopResultsRemainAvailable/if_list_outside_loop",
+      "TestP15F04SupportedLoopResultsRemainAvailable/number_zero",
+      "TestP15F04SupportedLoopResultsRemainAvailable/opaque_native_reference",
+      "TestP15F04SupportedLoopResultsRemainAvailable/overwritten_list",
+      "TestP15F04SupportedLoopResultsRemainAvailable/record",
+      "TestP15F04SupportedLoopResultsRemainAvailable/record_containing_list",
+      "TestP15F04SupportedLoopResultsRemainAvailable/statement_loop",
+      "TestP15F04SupportedLoopResultsRemainAvailable/text",
+      "TestP15F04SupportedLoopResultsRemainAvailable/unknown_explicit_boundary",
+      "TestP15F04SupportedLoopResultsRemainAvailable/untyped_native_last_action"
+    ],
+    "github.com/electrikmilk/cherri/internal/language/lower": [
+      "TestLoopResultCellsRequireNormalCompletion",
+      "TestLoopResultCellsRequireNormalCompletion/for_empty_normal_body/list",
+      "TestLoopResultCellsRequireNormalCompletion/for_empty_normal_body/optional",
+      "TestLoopResultCellsRequireNormalCompletion/for_inner_zero_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/for_inner_zero_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/for_menu_all_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/for_menu_all_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/for_menu_one_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/for_menu_one_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/for_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/for_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_if_all_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_if_all_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_if_one_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_if_one_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_inner_zero_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_inner_zero_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_return/list",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_return/optional",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_zero_normal_body/list",
+      "TestLoopResultCellsRequireNormalCompletion/repeat_zero_normal_body/optional",
+      "TestLoopResultItemsCountPresenceDemand",
+      "TestLoopResultItemsCountPresenceDemand/aliased_collection_keeps_boundary",
+      "TestLoopResultItemsCountPresenceDemand/named_mode_keeps_boundary",
+      "TestLoopResultItemsCountPresenceDemand/unused_inline_for",
+      "TestLoopResultItemsCountPresenceDemand/unused_inline_repeat",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/absent_plan",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/changed_binding_mutability",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/changed_element",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/cloned_assignment",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/compound_append",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/immutable_target",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/mutable_rhs",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/no_explicit_type",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/ordinary_same_type_rhs",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/ordinary_same_type_target",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/unenrolled_binding",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/unselected_rhs",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/widened_rhs",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/widened_rhs_binding",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/widened_target",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary/wrong_target_binding",
+      "TestLoopResultMutableBoundaryPreservesOrdinaryAssignment"
+    ],
+    "github.com/electrikmilk/cherri/internal/language/schema": [
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/block_write",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/compound_assignment",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/direct_mutable_producer",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/else_write",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/for_write",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/if_write",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/inferred_mutable_alias",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/menu_write",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/mutable_rhs_assignment",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/mutable_rhs_initializer",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/nested_mutable_binding",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/nonidentifier_rhs",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/ordinary_list_rhs",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/other_origin_demand_is_insufficient",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/repeat_write",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/uninitialized_alias",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/unread_assigned_version",
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/unread_overwritten_initializer",
+      "TestLoopResultMutableAliasPlanReachingOrigins",
+      "TestLoopResultMutableAliasPlanReachingOrigins/initializer_has_independent_consumer",
+      "TestLoopResultMutableAliasPlanReachingOrigins/old_snapshot_and_new_value",
+      "TestLoopResultMutableAliasPlanReachingOrigins/ordinary_scalar_write_preserved",
+      "TestLoopResultMutableAliasPlanReachingOrigins/read_only_shadow_restores_outer",
+      "TestLoopResultMutableAliasPlanReachingOrigins/same_immutable_source",
+      "TestLoopResultMutableAliasPlanReachingOrigins/two_reaching_versions"
+    ]
+  },
+  "original330InventorySHA256": "e13092e2a74d0a41d050d3191e7d1439156c2e27b11785e45b053529c3e2674c",
+  "originalLogMember": {
+    "allocatedBytes": 29196288,
+    "bytes": 29190469,
+    "gid": 0,
+    "mode": 420,
+    "mtimeNs": 1795923255570729556,
+    "originalPath": "/var/cache/cherri-ci-primary-68741-terminal-20261129/linux-terminal-originals-rootfs-01/completed-job-logs.stdout.original",
+    "relativePath": "cherri-ci-primary-68741-terminal-20261129/linux-terminal-originals-rootfs-01/completed-job-logs.stdout.original",
+    "sha256": "19497612b98a84402c9e90afc633ff98bfd36b243aa6128015e7ca711f4a6155",
+    "uid": 0
+  },
+  "parents": {
+    "github.com/electrikmilk/cherri": [
+      "TestP15F04CellPayloadContextBoundaries",
+      "TestP15F04ClosedItemsCountGraphCorruptions",
+      "TestP15F04ClosedItemsCountNativeGraphs",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries",
+      "TestP15F04KnownListLoopResultsFailClosed",
+      "TestP15F04LocalCellAdmissionBoundaries",
+      "TestP15F04LocalCellBoundaryPromotions",
+      "TestP15F04LocalCellConsumerNativeGraphs",
+      "TestP15F04LocalCellGraphRejectsCorruption",
+      "TestP15F04LocalCellOptionalDemand",
+      "TestP15F04LocalCellScopeRestoration",
+      "TestP15F04LocalCellUnsupportedInterfaces",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption",
+      "TestP15F04MutableLocalAliasNativeGraphs",
+      "TestP15F04MutableLocalAliasSemanticTypeBoundaries",
+      "TestP15F04NormalContinuationKeepsShapeBoundary",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults",
+      "TestP15F04OptionalLoopPresentScalarGraphs",
+      "TestP15F04OptionalLoopResultsFailClosed",
+      "TestP15F04ReturnOnlyLoopBoundaries",
+      "TestP15F04SupportedLoopResultsRemainAvailable"
+    ],
+    "github.com/electrikmilk/cherri/internal/language/lower": [
+      "TestLoopResultCellsRequireNormalCompletion",
+      "TestLoopResultItemsCountPresenceDemand",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary",
+      "TestLoopResultMutableBoundaryPreservesOrdinaryAssignment"
+    ],
+    "github.com/electrikmilk/cherri/internal/language/schema": [
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries",
+      "TestLoopResultMutableAliasPlanReachingOrigins"
+    ]
+  },
+  "rows": [
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13392,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.13s",
+        "line": 13401
+      },
+      "test": "TestP15F04CellPayloadContextBoundaries"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13400,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13409
+      },
+      "test": "TestP15F04CellPayloadContextBoundaries/absence_inside_array"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13393,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13402
+      },
+      "test": "TestP15F04CellPayloadContextBoundaries/final_if_nested_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13394,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13403
+      },
+      "test": "TestP15F04CellPayloadContextBoundaries/final_menu_nested_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13398,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13407
+      },
+      "test": "TestP15F04CellPayloadContextBoundaries/nonfinal_branch"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13396,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13405
+      },
+      "test": "TestP15F04CellPayloadContextBoundaries/ordinary_binding_in_body"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13397,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13406
+      },
+      "test": "TestP15F04CellPayloadContextBoundaries/ordinary_native_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13395,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13404
+      },
+      "test": "TestP15F04CellPayloadContextBoundaries/overwritten_nested_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13399,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13408
+      },
+      "test": "TestP15F04CellPayloadContextBoundaries/scope_restored_after_count"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13338,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.03s",
+        "line": 13356
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13344,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13362
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/append_to_other_variable"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13349,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13367
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/count_uses_raw_repeat"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13343,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13361
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/duplicate_append"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13353,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13371
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/false_payload_changed"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13350,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13368
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/final_consumer_bypass"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13347,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13365
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/flattened_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13342,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13360
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/missing_append"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13339,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13357
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/missing_zero_clear"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13352,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13370
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/none_marked_present"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13341,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13359
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/payload_instead_of_cell"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13354,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13372
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/presence_uses_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13351,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13369
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/present_false_marked_absent"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13346,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13364
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/reordered_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13355,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13373
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/unrelated_extra_action"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13348,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13366
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/wrong_count_mode"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13345,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13363
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/wrong_iteration_count"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13340,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13358
+      },
+      "test": "TestP15F04ClosedItemsCountGraphCorruptions/zero_seeded_with_unrelated"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13302,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.14s",
+        "line": 13320
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13318,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13336
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/bound_list_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13309,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13327
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/for_two_empty_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13308,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13326
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/for_zero_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13313,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13331
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/if_empty_list_vs_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13314,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13332
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/if_empty_map_vs_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13312,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13330
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/if_empty_text_vs_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13310,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13328
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/if_false_vs_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13311,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13329
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/if_zero_vs_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13315,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13333
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/menu_list_vs_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13319,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13337
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/mutable_optional_unused_count"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13316,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13334
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/overwritten_yield_not_collected"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13307,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13325
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/repeat_nested_list_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13306,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13324
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/repeat_three_two_items"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13304,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13322
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/repeat_two_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13305,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13323
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/repeat_zero_empty_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13303,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13321
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/repeat_zero_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13317,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13335
+      },
+      "test": "TestP15F04ClosedItemsCountNativeGraphs/return_path_not_collected"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13374,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.12s",
+        "line": 13383
+      },
+      "test": "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13380,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13389
+      },
+      "test": "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/action_in_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13377,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13386
+      },
+      "test": "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/character_count"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13381,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13390
+      },
+      "test": "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/earlier_action_in_body"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13376,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13385
+      },
+      "test": "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/function_transport"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13378,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13387
+      },
+      "test": "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/named_items_not_enrolled"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13382,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13391
+      },
+      "test": "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/nested_loop_result"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13375,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13384
+      },
+      "test": "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/ordinary_export"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13379,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13388
+      },
+      "test": "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries/source_function_shadow"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6554,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.18s",
+        "line": 6566
+      },
+      "test": "TestP15F04KnownListLoopResultsFailClosed"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6559,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6571
+      },
+      "test": "TestP15F04KnownListLoopResultsFailClosed/bound_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6556,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6568
+      },
+      "test": "TestP15F04KnownListLoopResultsFailClosed/for_empty"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6555,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6567
+      },
+      "test": "TestP15F04KnownListLoopResultsFailClosed/for_literal"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6561,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6573
+      },
+      "test": "TestP15F04KnownListLoopResultsFailClosed/function_result"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6563,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6575
+      },
+      "test": "TestP15F04KnownListLoopResultsFailClosed/if_union"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6564,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6576
+      },
+      "test": "TestP15F04KnownListLoopResultsFailClosed/menu_union"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6560,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6572
+      },
+      "test": "TestP15F04KnownListLoopResultsFailClosed/mutable_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6565,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6577
+      },
+      "test": "TestP15F04KnownListLoopResultsFailClosed/nested_loop"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6562,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6574
+      },
+      "test": "TestP15F04KnownListLoopResultsFailClosed/optional_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6558,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6570
+      },
+      "test": "TestP15F04KnownListLoopResultsFailClosed/repeat_empty"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6557,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6569
+      },
+      "test": "TestP15F04KnownListLoopResultsFailClosed/repeat_literal"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13292,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.06s",
+        "line": 13297
+      },
+      "test": "TestP15F04LocalCellAdmissionBoundaries"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13295,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13300
+      },
+      "test": "TestP15F04LocalCellAdmissionBoundaries/consuming_other_origin_is_insufficient"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13296,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13301
+      },
+      "test": "TestP15F04LocalCellAdmissionBoundaries/legacy_mode_with_real_consumer_is_not_selected"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13294,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13299
+      },
+      "test": "TestP15F04LocalCellAdmissionBoundaries/unused_for_keeps_old_boundary"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13293,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13298
+      },
+      "test": "TestP15F04LocalCellAdmissionBoundaries/unused_repeat_keeps_old_boundary"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13148,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13151
+      },
+      "test": "TestP15F04LocalCellBoundaryPromotions"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13149,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13152
+      },
+      "test": "TestP15F04LocalCellBoundaryPromotions/aliased_collection"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13150,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13153
+      },
+      "test": "TestP15F04LocalCellBoundaryPromotions/index_consumer"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13092,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.24s",
+        "line": 13120
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13097,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13125
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/alias_for_two"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13096,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13124
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/alias_for_zero"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13094,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13122
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/alias_one_empty_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13095,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13123
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/alias_three_two_items"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13093,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13121
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/alias_zero_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13104,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13132
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/for_decoded_lists"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13118,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13146
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/for_empty_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13119,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13147
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/for_empty_map"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13117,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13145
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/for_empty_text"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13115,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13143
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/for_false"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13105,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13133
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/for_item_optional_alias"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13114,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13142
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/for_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13116,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13144
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/for_zero"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13103,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13131
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/for_zero_optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13102,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13130
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/index_decoded_payload_count"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13101,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13129
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/index_dynamic_once"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13111,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13139
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/index_empty_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13112,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13140
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/index_empty_map"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13110,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13138
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/index_empty_text"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13108,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13136
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/index_false"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13100,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13128
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/index_fractional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13098,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13126
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/index_negative"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13107,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13135
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/index_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13113,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13141
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/index_two_items"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13099,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13127
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/index_upper_boundary"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13109,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13137
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/index_zero"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13106,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13134
+      },
+      "test": "TestP15F04LocalCellConsumerNativeGraphs/overwritten_yield_once"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13154,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.07s",
+        "line": 13178
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13156,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13180
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/append_payload_not_cell"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13157,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13181
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/append_wrong_accumulator"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13160,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13184
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/count_export_reads_cells"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13167,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13191
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/decode_payload_without_present_guard"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13166,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13190
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/decode_presence_from_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13168,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13192
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/decode_wrong_payload_key"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13159,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13183
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/drop_append"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13158,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13182
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/duplicate_append"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13177,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13201
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/extra_unmodeled_action"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13176,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13200
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/for_count_yield_reads_item_instead_of_count"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13175,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13199
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/for_decoder_reads_other_item"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13172,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13196
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/for_iterates_wrong_sequence"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13174,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13198
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/for_presence_uses_native_truthiness"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13173,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13197
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/for_store_exposes_physical_cell"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13165,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13189
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/index_foreign_collection"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13164,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13188
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/index_integral_guard"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13162,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13186
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/index_lower_bound"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13161,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13185
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/index_ordinal_shift"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13163,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13187
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/index_upper_bound"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13169,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13193
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/presence_default_true"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13170,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13194
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/presence_store_uses_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13171,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13195
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/value_store_uses_cell"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13155,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13179
+      },
+      "test": "TestP15F04LocalCellGraphRejectsCorruption/zero_collection_inherits_previous"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13286,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13289
+      },
+      "test": "TestP15F04LocalCellOptionalDemand"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13288,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13291
+      },
+      "test": "TestP15F04LocalCellOptionalDemand/changed_presence_branch_rejected"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13287,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13290
+      },
+      "test": "TestP15F04LocalCellOptionalDemand/local_constructor_retains_independent_flag"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13274,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13280
+      },
+      "test": "TestP15F04LocalCellScopeRestoration"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13278,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13284
+      },
+      "test": "TestP15F04LocalCellScopeRestoration/after_loop_reads_inner"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13277,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13283
+      },
+      "test": "TestP15F04LocalCellScopeRestoration/body_exposes_physical_cell"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13275,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13281
+      },
+      "test": "TestP15F04LocalCellScopeRestoration/complete_source_capture_and_restoration"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13276,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13282
+      },
+      "test": "TestP15F04LocalCellScopeRestoration/for_reads_shadow_instead_of_outer"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13279,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13285
+      },
+      "test": "TestP15F04LocalCellScopeRestoration/shadow_reuses_collection_variable"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13202,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.27s",
+        "line": 13238
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13212,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13248
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/alternate_count_mode"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13215,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13251
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13220,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13256
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/append_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13222,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13258
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/count_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13223,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13259
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/extra_action"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13216,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13252
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/prior_value_not_cleared"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13221,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13257
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/wrong_loop_boundary"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13219,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13255
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/wrong_marker"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13217,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13253
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/wrong_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13218,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13254
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/dynamic_list_payload/wrong_presence"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13207,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13243
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/function_export"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13236,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13272
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/local_count_shadow"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13237,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13273
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/marker_shaped_data_is_ordinary"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13205,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13241
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/mutable_alias"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13204,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13240
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/mutable_sequence"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13211,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13247
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/named_count_mode"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13233,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13269
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/nested_cell_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13224,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13260
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13229,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13265
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/append_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13231,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13267
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/count_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13232,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13268
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/extra_action"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13225,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13261
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/prior_value_not_cleared"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13230,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13266
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/wrong_loop_boundary"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13228,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13264
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/wrong_marker"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13226,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13262
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/wrong_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13227,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13263
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/nested_list_payload/wrong_presence"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13209,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13245
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/omitted_previous_action"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13203,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13239
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/private_sequence_export"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13214,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13250
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/private_sequence_in_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13213,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13249
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/private_sequence_in_map"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13208,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13244
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/raw_native_export"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13234,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13270
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/raw_repeat_item_alias"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13235,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13271
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/source_count_shadow"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13210,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13246
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/unselected_action_after_cells"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13206,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13242
+      },
+      "test": "TestP15F04LocalCellUnsupportedInterfaces/widened_alias"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13504,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.10s",
+        "line": 13525
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13524,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13545
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/after_loop_reads_inner_binding"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13515,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13536
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/assigned_sequence_reads_raw_repeat_output"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13508,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13529
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/assignment_duplicated"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13507,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13528
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/assignment_missing"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13505,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13526
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/assignment_reads_prior_origin"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13506,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13527
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/assignment_writes_other_target"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13512,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13533
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/current_consumer_reads_stale_snapshot"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13514,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13535
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/distinct_origins_share_accumulator"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13522,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13543
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/for_item_exposes_physical_cell"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13521,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13542
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/for_iterates_stale_snapshot"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13518,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13539
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/index_count_reads_stale_snapshot"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13516,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13537
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/middle_consumer_reads_live_current"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13511,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13532
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/old_consumer_reads_live_current"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13520,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13541
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/presence_decoder_reads_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13523,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13544
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/shadow_reuses_current_variable"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13519,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13540
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/snapshot_index_reads_current"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13509,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13530
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/snapshot_reads_new_origin"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13517,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13538
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/snapshot_restore_reads_other_origin"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13510,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13531
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/snapshot_taken_after_assignment"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13513,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 13534
+      },
+      "test": "TestP15F04MutableLocalAliasGraphRejectsCorruption/zero_clear_inherits_old_values"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13476,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.12s",
+        "line": 13490
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13487,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13501
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/for_current_decodes_distinct_payload"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13489,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13503
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/for_current_shadow_restores"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13488,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13502
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/for_snapshot_preserves_false_presence"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13486,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13500
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/index_current_after_shrink_upper_bound"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13485,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13499
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/index_current_present_empty_text"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13482,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13496
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/index_current_present_false"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13484,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13498
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/index_current_typed_absence"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13483,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13497
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/index_snapshot_present_zero"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13481,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13495
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/restore_from_immutable_snapshot"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13479,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13493
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/snapshot_one_to_three"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13477,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13491
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/snapshot_two_to_zero"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13478,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13492
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/snapshot_zero_to_one"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13480,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 13494
+      },
+      "test": "TestP15F04MutableLocalAliasNativeGraphs/two_assignments_keep_three_versions"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13546,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.09s",
+        "line": 13551
+      },
+      "test": "TestP15F04MutableLocalAliasSemanticTypeBoundaries"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13549,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13554
+      },
+      "test": "TestP15F04MutableLocalAliasSemanticTypeBoundaries/assignment_changes_cell_element_type"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13547,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13552
+      },
+      "test": "TestP15F04MutableLocalAliasSemanticTypeBoundaries/explicit_anycontent_target"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13548,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13553
+      },
+      "test": "TestP15F04MutableLocalAliasSemanticTypeBoundaries/explicit_covariant_list_target"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 13550,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 13555
+      },
+      "test": "TestP15F04MutableLocalAliasSemanticTypeBoundaries/optional_cells_reassigned_from_plain_scalar_loop"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6620,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.08s",
+        "line": 6627
+      },
+      "test": "TestP15F04NormalContinuationKeepsShapeBoundary"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6621,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6628
+      },
+      "test": "TestP15F04NormalContinuationKeepsShapeBoundary/if_one_path_returns_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6622,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6629
+      },
+      "test": "TestP15F04NormalContinuationKeepsShapeBoundary/if_one_path_returns_optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6624,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6631
+      },
+      "test": "TestP15F04NormalContinuationKeepsShapeBoundary/inner_zero_repeat_return"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6623,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6630
+      },
+      "test": "TestP15F04NormalContinuationKeepsShapeBoundary/menu_one_path_returns_optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6626,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6633
+      },
+      "test": "TestP15F04NormalContinuationKeepsShapeBoundary/zero_for_normal_optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6625,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6632
+      },
+      "test": "TestP15F04NormalContinuationKeepsShapeBoundary/zero_repeat_normal_result"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23571,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.31s",
+        "line": 23584
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23575,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23588
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults/definite_assignment"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23576,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.03s",
+        "line": 23589
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults/explicit_present_conversion"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23583,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23596
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults/explicit_unverified_native_reference"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23578,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23591
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults/guaranteed_return"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23572,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.03s",
+        "line": 23585
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults/map"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23573,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.03s",
+        "line": 23586
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults/map_with_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23574,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.03s",
+        "line": 23587
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults/narrowed_parameter"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23582,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23595
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults/opaque_native_last_action"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23577,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23590
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults/optional_join_outside_loop"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23579,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.03s",
+        "line": 23592
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults/overwritten_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23580,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23593
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults/statement_for"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23581,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.03s",
+        "line": 23594
+      },
+      "test": "TestP15F04OptionalLoopBoundaryPreservesPresentResults/statement_repeat"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23597,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.06s",
+        "line": 23605
+      },
+      "test": "TestP15F04OptionalLoopPresentScalarGraphs"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23604,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 23612
+      },
+      "test": "TestP15F04OptionalLoopPresentScalarGraphs/for_empty_text"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23602,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 23610
+      },
+      "test": "TestP15F04OptionalLoopPresentScalarGraphs/for_false"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23603,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 23611
+      },
+      "test": "TestP15F04OptionalLoopPresentScalarGraphs/for_zero"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23600,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 23608
+      },
+      "test": "TestP15F04OptionalLoopPresentScalarGraphs/repeat_empty_text"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23598,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 23606
+      },
+      "test": "TestP15F04OptionalLoopPresentScalarGraphs/repeat_false"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23599,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 23607
+      },
+      "test": "TestP15F04OptionalLoopPresentScalarGraphs/repeat_zero"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23601,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 23609
+      },
+      "test": "TestP15F04OptionalLoopPresentScalarGraphs/zero_iterations"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23539,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.38s",
+        "line": 23555
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23551,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23567
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/final_if_join"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23552,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23568
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/final_menu_join"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23540,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23556
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/for_literal_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23549,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.03s",
+        "line": 23565
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/function_default"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23546,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23562
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/function_optional_bool"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23547,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23563
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/function_optional_map"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23548,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23564
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/function_parameter"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23550,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23566
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/if_join_alias"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23542,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.03s",
+        "line": 23558
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/immutable_none_alias"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23543,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.03s",
+        "line": 23559
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/inferred_none_alias"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23544,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23560
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/mutable_optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23554,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23570
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/optional_number_join"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23553,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23569
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/optional_type_alias"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23545,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23561
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/original_discovery_optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 23541,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 23557
+      },
+      "test": "TestP15F04OptionalLoopResultsFailClosed/repeat_literal_none"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6606,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.10s",
+        "line": 6613
+      },
+      "test": "TestP15F04ReturnOnlyLoopBoundaries"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6608,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6615
+      },
+      "test": "TestP15F04ReturnOnlyLoopBoundaries/for_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6612,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6619
+      },
+      "test": "TestP15F04ReturnOnlyLoopBoundaries/for_menu_all_return"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6609,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6616
+      },
+      "test": "TestP15F04ReturnOnlyLoopBoundaries/for_optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6610,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6617
+      },
+      "test": "TestP15F04ReturnOnlyLoopBoundaries/for_zero_optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6611,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6618
+      },
+      "test": "TestP15F04ReturnOnlyLoopBoundaries/repeat_if_all_return"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6607,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6614
+      },
+      "test": "TestP15F04ReturnOnlyLoopBoundaries/repeat_zero_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6578,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.19s",
+        "line": 6592
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6582,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6596
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/empty_text"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6581,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6595
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/false"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6586,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.02s",
+        "line": 6600
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/guaranteed_return"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6588,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6602
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/if_list_outside_loop"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6580,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6594
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/number_zero"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6585,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6599
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/opaque_native_reference"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6589,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6603
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/overwritten_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6583,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6597
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/record"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6584,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6598
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/record_containing_list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6587,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6601
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/statement_loop"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6579,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6593
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/text"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6590,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6604
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/unknown_explicit_boundary"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri",
+      "runLine": 6591,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.01s",
+        "line": 6605
+      },
+      "test": "TestP15F04SupportedLoopResultsRemainAvailable/untyped_native_last_action"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38258,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38279
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38277,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38298
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/for_empty_normal_body/list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38278,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38299
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/for_empty_normal_body/optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38273,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38294
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/for_inner_zero_return/list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38274,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38295
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/for_inner_zero_return/optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38265,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38286
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/for_menu_all_return/list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38266,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38287
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/for_menu_all_return/optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38269,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38290
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/for_menu_one_return/list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38270,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38291
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/for_menu_one_return/optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38261,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38282
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/for_return/list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38262,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38283
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/for_return/optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38263,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38284
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/repeat_if_all_return/list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38264,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38285
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/repeat_if_all_return/optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38267,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38288
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/repeat_if_one_return/list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38268,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38289
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/repeat_if_one_return/optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38271,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38292
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/repeat_inner_zero_return/list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38272,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38293
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/repeat_inner_zero_return/optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38259,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38280
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/repeat_return/list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38260,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38281
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/repeat_return/optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38275,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38296
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/repeat_zero_normal_body/list"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38276,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38297
+      },
+      "test": "TestLoopResultCellsRequireNormalCompletion/repeat_zero_normal_body/optional"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38248,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38253
+      },
+      "test": "TestLoopResultItemsCountPresenceDemand"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38252,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38257
+      },
+      "test": "TestLoopResultItemsCountPresenceDemand/aliased_collection_keeps_boundary"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38251,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38256
+      },
+      "test": "TestLoopResultItemsCountPresenceDemand/named_mode_keeps_boundary"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38250,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38255
+      },
+      "test": "TestLoopResultItemsCountPresenceDemand/unused_inline_for"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38249,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38254
+      },
+      "test": "TestLoopResultItemsCountPresenceDemand/unused_inline_repeat"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38124,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38141
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38125,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38142
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/absent_plan"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38129,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38146
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/changed_binding_mutability"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38136,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38153
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/changed_element"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38126,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38143
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/cloned_assignment"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38140,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38157
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/compound_append"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38132,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38149
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/immutable_target"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38135,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38152
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/mutable_rhs"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38128,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38145
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/no_explicit_type"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38134,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38151
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/ordinary_same_type_rhs"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38133,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38150
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/ordinary_same_type_target"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38127,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38144
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/unenrolled_binding"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38130,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38147
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/unselected_rhs"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38138,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38155
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/widened_rhs"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38139,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38156
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/widened_rhs_binding"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38137,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38154
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/widened_target"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38131,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38148
+      },
+      "test": "TestLoopResultMutableAssignmentIndependentLowerBoundary/wrong_target_binding"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/lower",
+      "runLine": 38158,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 38159
+      },
+      "test": "TestLoopResultMutableBoundaryPreservesOrdinaryAssignment"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39105,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39124
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39119,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39138
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/block_write"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39111,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39130
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/compound_assignment"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39107,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39126
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/direct_mutable_producer"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39115,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39134
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/else_write"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39118,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39137
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/for_write"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39114,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39133
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/if_write"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39106,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39125
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/inferred_mutable_alias"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39116,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39135
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/menu_write"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39110,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39129
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/mutable_rhs_assignment"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39109,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39128
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/mutable_rhs_initializer"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39120,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39139
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/nested_mutable_binding"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39112,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39131
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/nonidentifier_rhs"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39113,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39132
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/ordinary_list_rhs"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39123,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39142
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/other_origin_demand_is_insufficient"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39117,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39136
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/repeat_write"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39108,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39127
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/uninitialized_alias"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39122,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39141
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/unread_assigned_version"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39121,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39140
+      },
+      "test": "TestLoopResultMutableAliasPlanKeepsClosedBoundaries/unread_overwritten_initializer"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39091,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39098
+      },
+      "test": "TestLoopResultMutableAliasPlanReachingOrigins"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39093,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39100
+      },
+      "test": "TestLoopResultMutableAliasPlanReachingOrigins/initializer_has_independent_consumer"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39092,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39099
+      },
+      "test": "TestLoopResultMutableAliasPlanReachingOrigins/old_snapshot_and_new_value"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39096,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39103
+      },
+      "test": "TestLoopResultMutableAliasPlanReachingOrigins/ordinary_scalar_write_preserved"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39097,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39104
+      },
+      "test": "TestLoopResultMutableAliasPlanReachingOrigins/read_only_shadow_restores_outer"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39094,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39101
+      },
+      "test": "TestLoopResultMutableAliasPlanReachingOrigins/same_immutable_source"
+    },
+    {
+      "package": "github.com/electrikmilk/cherri/internal/language/schema",
+      "runLine": 39095,
+      "terminal": {
+        "action": "pass",
+        "elapsed": "0.00s",
+        "line": 39102
+      },
+      "test": "TestLoopResultMutableAliasPlanReachingOrigins/two_reaching_versions"
+    }
+  ],
+  "run": 46214470800,
+  "schema": "cherri-f04-27-parent-current-descendant-identity-provenance/1",
+  "sourceOfObservedEvents": "68741a170d5efb14253d2408d863eb5dc16a88ce"
+}

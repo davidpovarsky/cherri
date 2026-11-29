@@ -1,0 +1,105 @@
+{
+  "build_source_count": 1062,
+  "build_source_pins_sha256": "213852650b821ea7101d9bde2218344f7621099e9a7761737e35bd5f14ec69ba",
+  "current_identity_inventory_sha256": "30ae8907120d6c85c7d7d28de32f35a0226194c407f6726deeccca7f712e7a5d",
+  "files": {
+    "internal/language/lower/loop_result_mutable_test.go": {
+      "blob": "f035a41f6d598ab5db45ba6a8985ac484f341144",
+      "bytes": 4938,
+      "parents": [
+        "TestLoopResultMutableAssignmentIndependentLowerBoundary",
+        "TestLoopResultMutableBoundaryPreservesOrdinaryAssignment"
+      ],
+      "sha256": "8427c8458004d362f2c3c0292f2ad416ab40577c18031cf0cdd0f8285996d8a5"
+    },
+    "internal/language/lower/optional_presence_demand_test.go": {
+      "blob": "c1d91ecd5358e0accf3a1d143ce13415fd3b4f74",
+      "bytes": 8805,
+      "parents": [
+        "TestLoopResultCellsRequireNormalCompletion",
+        "TestLoopResultItemsCountPresenceDemand"
+      ],
+      "sha256": "eceab42614c0c4f61c6fe027b975d3ddce3c7f2d56304ca4fad1474f4c246db2"
+    },
+    "internal/language/schema/loop_result_mutable_test.go": {
+      "blob": "e6c2db37e7d9116a1260f491577258dae36f8685",
+      "bytes": 7170,
+      "parents": [
+        "TestLoopResultMutableAliasPlanKeepsClosedBoundaries",
+        "TestLoopResultMutableAliasPlanReachingOrigins"
+      ],
+      "sha256": "532fa396b190c004379520ec194639aeedd4b2f8470f87700d61a44c7dd35fe9"
+    },
+    "p15_collect_list_boundary_test.go": {
+      "blob": "2414228782c0d2a4e5d1e2c793b9749cf69d1f74",
+      "bytes": 7616,
+      "parents": [
+        "TestP15F04KnownListLoopResultsFailClosed",
+        "TestP15F04NormalContinuationKeepsShapeBoundary",
+        "TestP15F04ReturnOnlyLoopBoundaries",
+        "TestP15F04SupportedLoopResultsRemainAvailable"
+      ],
+      "sha256": "2567cc8207c726887de44066867abdea07da7f536deb30c96c75cc934e44cb4a"
+    },
+    "p15_f04_local_cell_consumers_test.go": {
+      "blob": "20b66f48dfb735db12eb9d37423a461baa2e064b",
+      "bytes": 24787,
+      "parents": [
+        "TestP15F04LocalCellBoundaryPromotions",
+        "TestP15F04LocalCellConsumerNativeGraphs",
+        "TestP15F04LocalCellGraphRejectsCorruption",
+        "TestP15F04LocalCellUnsupportedInterfaces"
+      ],
+      "sha256": "1f1f4a5e202f1ded675b13efcd0d68f5a6a22a3400ee6fb4c2ada602559492c5"
+    },
+    "p15_f04_local_cell_scope_test.go": {
+      "blob": "9fcb90376d6e0c26ae20b1a674cd5956fc78881e",
+      "bytes": 7215,
+      "parents": [
+        "TestP15F04LocalCellAdmissionBoundaries",
+        "TestP15F04LocalCellOptionalDemand",
+        "TestP15F04LocalCellScopeRestoration"
+      ],
+      "sha256": "85337fce2d91b1ad5677cc01ad0889f2167db1e3f180f3bfaf47b6974daf3b7b"
+    },
+    "p15_f04_loop_cell_count_test.go": {
+      "blob": "0ba6028df1e7bb8815005804b2c54c2655adf333",
+      "bytes": 17922,
+      "parents": [
+        "TestP15F04CellPayloadContextBoundaries",
+        "TestP15F04ClosedItemsCountGraphCorruptions",
+        "TestP15F04ClosedItemsCountNativeGraphs",
+        "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries"
+      ],
+      "sha256": "b7b55bd4d430fe5b90fce867b931c0607d07c5e241b996d922654ed2f7d29787"
+    },
+    "p15_f04_mutable_local_alias_test.go": {
+      "blob": "12eca65aafce3642760b76b1260d320a2a85c7f8",
+      "bytes": 22627,
+      "parents": [
+        "TestP15F04MutableLocalAliasGraphRejectsCorruption",
+        "TestP15F04MutableLocalAliasNativeGraphs",
+        "TestP15F04MutableLocalAliasSemanticTypeBoundaries"
+      ],
+      "sha256": "801656d67386f1ccee7b5a71c2ac8fef30ed02c56ad8a1af50a9af609b260f03"
+    },
+    "p15_optional_loop_boundary_test.go": {
+      "blob": "09aca6e3332d3b810473cddc952f958977775fbb",
+      "bytes": 11837,
+      "parents": [
+        "TestP15F04OptionalLoopBoundaryPreservesPresentResults",
+        "TestP15F04OptionalLoopPresentScalarGraphs",
+        "TestP15F04OptionalLoopResultsFailClosed"
+      ],
+      "sha256": "9076884417651f7bdd93270396fa71e1690b444aa700d6da800ea1a240d3823f"
+    }
+  },
+  "original_identity_inventory_sha256": "e13092e2a74d0a41d050d3191e7d1439156c2e27b11785e45b053529c3e2674c",
+  "parents": [
+    "e099477cfa3911c73aa30f5e1a78337c47196390"
+  ],
+  "schema": "cherri.f04-current-source-inputs.v1",
+  "source": "ab430222f5f66e43c51faa4b2a3a16da630e56ed",
+  "source_file_count": 8231,
+  "tree": "553f53414941a873701cb37671d9ea4d262a3e2e"
+}
