@@ -25,6 +25,45 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+### 2026-11-29 — Source-proven pure nested-List cache extension
+
+Implementation `d15225652032d2f2ac6ff66ca9e7957c1ac603d5`
+(tree `c7b6a01dfce333d24b43a450b35b0edc92e4401d`) adds the bounded V2 pure
+nested-List cache contract through the existing shared type, lowering and
+native codec paths. Empty arrays, ordering and source-proven Text/Number/Bool
+leaves retain their recursive structure. Existing scalar/Date and admitted
+Map paths, lazy body execution, TTL zero, namespace, privacy and canonical
+signature guards remain.
+
+The implementation has 21 changed paths: 20 component paths and one exact
+gitignore exception for the public synthetic nested-List fixture; 8,207 files
+are tracked. Source-only adoption receipt SHA256:
+`af9a432324c2c4472c17d5a37f60f7bf6507bfa9384c0d8409a6f83edec59f6b`.
+It records 18 closed process groups and no Go, test or native execution.
+The preceding packaging failure `5ebcd311d78c5fd15167b3b4a1ca7509c19a5f282f9744799f9a5e45614e7e87`
+is preserved; the continuation reused the 16 successful formatter outputs
+and admitted only that public fixture through ordinary Git add.
+
+Component evidence belongs to frozen CACHE source
+`be7b2417036a402813a9bb54be4d14d5aa634015`: 166 named compiler passes in
+three packages, 55 declared-model graphs / 165 mode runs / 4,824 scenarios,
+and 17 causal control groups. Fifteen causal groups have three mode entries
+each; two are static carrier checks. The 45 mode entries are not a total
+underlying execution count. Final handoff02 SHA256:
+`4e3340fecf4c500d1ee0ca0c476cf06dfe1c6c5a1fd8d2456a7e6e734015f0c2`.
+The provenance row pins the model, causal result and both causal reviews.
+Earlier model and capacity failures retain their original outcomes.
+Component counts are not added to historical recursive-cache counts or
+treated as integrated compiler qualification.
+
+The separate provenance row records this implementation without amending it
+and preserves the historical 83f/458 entry. Matching-source integration
+tests, canonical reports, reference/Skill/consumer regeneration and signed
+Apple persistence remain required. The declared model's DictionaryKey
+projection is not native runtime proof. General Optional, mixed Map/cell,
+File, Legacy-container, physical-iPad, full 179 and release acceptance remain
+outside this milestone.
+
 ### 2026-11-29 — Generated clipboard identity and exact native imports
 
 Two original native packets acquired only a missing UUID on Copy to Clipboard;

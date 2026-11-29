@@ -3626,6 +3626,27 @@
       "reason": "The existing content-input schema requires reference forms. V2 semantic text segments and Legacy authored values could bypass scalar materialization and reach WFInput as inline token strings.",
       "evidence": "docs/language-v2/native-content-input-materialization-20261129.md; independent source review3842ff670440ba044a450439aeeaddac8e8e35be10809baf8e7110cabdb533e4. Original native companion0/93 versus materialized93/93 is a causal lead, while the full original packet remains0/287 and both whole strict native failures remain retained. New hosted RED/GREEN and changed-source native acceptance are pending.",
       "note": "General parameter handling covers existing declared content-input contracts and explicit custom token declarations. Actual hosted tests and newly compiled native runtime must be qualified separately; static review does not close FN04 or full acceptance."
+    },
+    {
+      "name": "P10R15 present pure nested-List cache persistence",
+      "locations": [
+        "internal/language/schema/cache_values.go",
+        "internal/language/backend/cache_value_contract.go",
+        "internal/language/backend/scoped_cache_list_cells.go",
+        "internal/language/backend/scoped_cache_values.go",
+        "internal/language/backend/contracts.go",
+        "internal/language/lower/tagged_context.go",
+        "internal/language/lower/tagged_list_cells.go",
+        "language_typed_literal_adapter.go",
+        "p15_cache_nested_lists_test.go",
+        "testdata/p15-cache-nested-lists/cases.json",
+        "testdata/p15-cache-nested-lists/dynamic-cases.json"
+      ],
+      "firstForkCommit": "d15225652032d2f2ac6ff66ca9e7957c1ac603d5",
+      "change": "Extend the existing V2 Stored Content cache to source-proven present homogeneous pure List chains with Text, Number or Bool leaves. Preserve empty nested values and full typed structure with compiler-owned List cells, explicit reference-field intent and canonical reconstruction checks; retain existing scalar/Date and admitted Map behavior.",
+      "reason": "Original cache task 1220544665232085 required closing the direct nested-List gap. The change adds a bounded archive and reconstruction contract without deriving source types from native values or widening general Optional, mixed Map/cell, File or Legacy-container semantics.",
+      "evidence": "Frozen CACHE source be7b2417036a402813a9bb54be4d14d5aa634015, tree 4e3bdd18df27e2e4dd37cad031731878b4cd7e73: original hosted compiler run https://github.com/davidpovarsky/cherri/actions/runs/46225614020 passed 166 named events in 3 packages and retained 101 emitted records. Accepted primary declared-action model: 55 graphs / 165 mode runs / 4,824 scenarios; result SHA256 aaafe8eb43102457564aa2e2c8f8dcd27d0530257ef930cd7ad55e48599edcab. Causal result SHA256 a58d22214e133270b1f8a9db9f92beb3d1282bf533e75bb2f696bdf12785f6b6 contains 17 control groups: 15 with 3 declared-mode entries each and 2 static carrier checks; 45 mode entries are not the total underlying execution count. Peer causal acceptance SHA256 3f785b0565307dfa0d5c6c89315713d7614e9798fd44576a3608b09d02660a71 and ROOT acceptance SHA256 66f9968b55b34a1e56b337c97c031dac33f6e3b12e06181e300dda5b6d35a170 bind the original controls. Final handoff02 SHA256 4e3340fecf4c500d1ee0ca0c476cf06dfe1c6c5a1fd8d2456a7e6e734015f0c2. PRIMARY implementation d15225652032d2f2ac6ff66ca9e7957c1ac603d5, tree c7b6a01dfce333d24b43a450b35b0edc92e4401d, contains 21 changed paths: 20 component paths and the exact public synthetic fixture gitignore exception; 8,207 tracked files. Source-only adoption receipt SHA256 af9a432324c2c4472c17d5a37f60f7bf6507bfa9384c0d8409a6f83edec59f6b records 18 closed groups and zero Go, test or native executions. Matching integrated-source qualification remains pending.",
+      "note": "This separate non-circular metadata row anchors the actual implementation commit without amending it. The historical source-proven recursive cache row, firstForkCommit 83f1e9ac97901a2739bb3663273c7df1fa9c020a, carrier 458d9cc20766deafdf30e2c7aa1e32955d80d829, original counts and failures remain unchanged. The initial integration packaging failure SHA256 5ebcd311d78c5fd15167b3b4a1ca7509c19a5f282f9744799f9a5e45614e7e87 remains preserved; the continuation used the single public-fixture exception and ordinary Git add, without widening private-file ignores. Compiler and model results belong to their original CACHE source and are not restamped onto PRIMARY. The model's DictionaryKey projection correction is not Apple runtime proof. Typed causal comparator rejections are not relabeled as production-guard rejections. Matching integrated-source compiler/reference/consumer qualification and signed native persistence, missing-key, clock, parser/storage error, physical iPad and cross-run behavior remain separate. No general Optional/None, Map-containing direct nested List, null/Date/File collection leaf, Record/Legacy-container, full macro/179 or release acceptance is granted."
     }
   ]
 }
