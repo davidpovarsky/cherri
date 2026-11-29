@@ -297,6 +297,26 @@ func TestP15_LegacyMeasureRejectsUnprovenForms(t *testing.T) {
 				}
 				return
 			}
+			// Retain the exact original negative witness and test identity.
+			// Its newly supported declaration now requires a complete native
+			// value graph in both profiles, using the ordinary control path.
+			if c.want == "E_BLOCK_LEGACY_CONTROL_VALUE" {
+				const ordinarySource = "const result = if 1 == 1 {\ntext(\"x\")\n}\ngetVariable(result)\n"
+				for _, profile := range []BuildProfile{BuildProfileDebug, BuildProfileRelease} {
+					actual, err := compileBuildProfileFixture(t, c.source, true, profile)
+					if err != nil {
+						t.Fatal(err)
+					}
+					ordinary, err := compileBuildProfileFixture(t, ordinarySource, true, profile)
+					if err != nil {
+						t.Fatal(err)
+					}
+					if err := p15LegacyControlGraphError(actual, ordinary, 0, profile); err != nil {
+						t.Fatal(err)
+					}
+				}
+				return
+			}
 			_, err := compileLegacySourceToRawMapInMemoryWithProfile(c.source, BuildProfileDebug)
 			if err == nil || !strings.Contains(err.Error(), c.want) {
 				t.Fatalf("want %s, got %v", c.want, err)

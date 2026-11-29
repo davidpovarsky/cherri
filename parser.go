@@ -893,9 +893,6 @@ func collectVariable(constant bool) {
 	case strings.Contains(lookAheadUntil('\n'), "="):
 		collectVariableModifier(constant, &varType)
 
-		if legacyScopedControlResultAhead() {
-			parserError("E_BLOCK_LEGACY_CONTROL_VALUE: use a local variable and final yield; a Legacy control-result declaration inside a scoped body is not yet supported")
-		}
 		if collectControlFlowOutput(&identifier, &constant) {
 			return
 		}
@@ -976,16 +973,16 @@ func collectControlFlowOutput(identifier *string, constant *bool) (identified bo
 
 	switch {
 	case tokenAhead(If):
-		collectConditionals(*identifier)
+		collectConditionals(legacyScopedControlIdentifier(*identifier))
 		controlFlowOutput = true
 	case tokenAhead(Menu):
-		collectMenu(*identifier)
+		collectMenu(legacyScopedControlIdentifier(*identifier))
 		controlFlowOutput = true
 	case tokenAhead(Repeat):
-		collectRepeat(*identifier)
+		collectRepeat(legacyScopedControlIdentifier(*identifier))
 		controlFlowOutput = true
 	case tokenAhead(RepeatWithEach):
-		collectRepeatEach(*identifier)
+		collectRepeatEach(legacyScopedControlIdentifier(*identifier))
 		controlFlowOutput = true
 	}
 	if controlFlowOutput {

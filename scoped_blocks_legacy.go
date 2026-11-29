@@ -42,12 +42,17 @@ type legacyScopedFrame struct {
 	declared map[string]bool
 }
 
+type legacyScopedControlBinding struct {
+	name, target string
+}
+
 type legacyScopedParseState struct {
 	block     *legacyScopedBlock
 	baseDepth int
 	bindings  map[string]string
 	declared  map[string]bool
 	frames    map[int]legacyScopedFrame
+	controls  map[int]legacyScopedControlBinding
 	step      *legacyScopedStep
 }
 
@@ -80,17 +85,66 @@ func (block *legacyScopedBlock) bindingName() string {
 	return fmt.Sprintf("%s_%d", block.prefix, block.next)
 }
 
-func legacyScopedControlResultAhead() bool {
-	if legacyScopedParsing == nil {
-		return false
+// Use the original control collectors and output token. The declaration is
+// pending until its complete control closes: its header and branches still read
+// the preceding lexical binding, including an outer binding with the same name.
+func legacyScopedControlIdentifier(name string) string {
+	state := legacyScopedParsing
+	if state == nil {
+		return name
 	}
-	ahead := strings.TrimSpace(lookAheadUntil('\n'))
-	for _, keyword := range []string{"if ", "menu ", "repeat ", "for "} {
-		if strings.HasPrefix(ahead, keyword) {
-			return true
+	// The ordinary name check clears repeatItem when replacing a loop alias.
+	// A pending declaration has not replaced it yet: retain the pre-declaration
+	// definition while the original collector reads its header and branches.
+	if previous, exists := state.step.vars[name]; exists && previous.repeatItem {
+		variables[name] = previous
+	}
+	depth := groupingIdx + 1
+	if _, exists := state.controls[depth]; exists {
+		parserError("E_BLOCK_CONTROL_SCOPE: a scoped control declaration is already open")
+	}
+	target := state.block.bindingName()
+	state.controls[depth] = legacyScopedControlBinding{name: name, target: target}
+	return target
+}
+
+func legacyScopedCloseControlScope(depth int, step *legacyScopedStep) {
+	state := legacyScopedParsing
+	frame, exists := state.frames[depth]
+	if !exists {
+		parserError("E_BLOCK_CONTROL_SCOPE: scoped control environment is missing")
+	}
+	binding, declared := state.controls[depth]
+	var definition varValue
+	if declared {
+		// The ordinary end collector owns the constant and native output UUID.
+		// Retain its metadata; relabeling it as a mutable Variable would change
+		// the existing ActionOutput encoding.
+		group := controlFlowGroups[depth]
+		if len(step.tokens) == 0 {
+			parserError("E_BLOCK_CONTROL_SCOPE: a scoped control declaration has no end token")
+		}
+		last := step.tokens[len(step.tokens)-1]
+		if last.valueType != EndClosure || last.value != binding.target ||
+			group.identifier != binding.target || last.ident != group.uuid || last.typeof != group.groupType {
+			parserError("E_BLOCK_CONTROL_SCOPE: a scoped control declaration lost its original end")
+		}
+		var found bool
+		definition, found = variables[binding.target]
+		if !found || !definition.constant {
+			parserError("E_BLOCK_CONTROL_SCOPE: a scoped control declaration has no original constant")
 		}
 	}
-	return false
+	variables, state.bindings, state.declared = maps.Clone(frame.vars), maps.Clone(frame.bindings), maps.Clone(frame.declared)
+	delete(state.frames, depth)
+	if declared {
+		// Publish only after restoring the enclosing lexical frame. Branch
+		// locals disappear; the completed declaration belongs to that frame.
+		variables[binding.name], variables[binding.target] = definition, definition
+		state.bindings[binding.name], state.declared[binding.name] = binding.target, true
+		step.vars[binding.target] = definition
+		delete(state.controls, depth)
+	}
 }
 
 func legacyScopedAppendBinding(name string, operation, valueType tokenType, value any, constant bool) {
@@ -218,6 +272,7 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 	state := &legacyScopedParseState{
 		block: block, baseDepth: groupingIdx, bindings: map[string]string{},
 		declared: map[string]bool{}, frames: map[int]legacyScopedFrame{},
+		controls: map[int]legacyScopedControlBinding{},
 	}
 	if pageCallback {
 		page := varValue{variableType: "ActionOutput", valueType: Dict, value: block.pageTarget, constant: true}
@@ -300,12 +355,7 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 				}
 			}
 		} else if groupingIdx < depth {
-			frame, exists := state.frames[depth]
-			if !exists {
-				parserError("E_BLOCK_CONTROL_SCOPE: scoped control environment is missing")
-			}
-			variables, state.bindings, state.declared = maps.Clone(frame.vars), maps.Clone(frame.bindings), maps.Clone(frame.declared)
-			delete(state.frames, depth)
+			legacyScopedCloseControlScope(depth, &step)
 		} else if len(step.tokens) != 0 {
 			last := step.tokens[len(step.tokens)-1]
 			if last.typeof == Conditional && last.valueType == Else {
@@ -317,7 +367,7 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 			block.steps = append(block.steps, step)
 		}
 	}
-	if char != '}' || groupingIdx != state.baseDepth {
+	if char != '}' || groupingIdx != state.baseDepth || len(state.controls) != 0 {
 		parserError("E_BLOCK_UNTERMINATED: scoped body or nested control region is not closed")
 	}
 	hasResult := explicitResult
@@ -398,6 +448,11 @@ func legacyScopedControlHasValue(block *legacyScopedBlock, target string) bool {
 				}
 				last := stack[len(stack)-1]
 				value := last.tail || last.previousBranches
+				if name, declared := item.value.(string); declared && name != "" {
+					// A captured control result is a declaration, not an implicit
+					// value tail. Bare control tails retain their original check.
+					value = false
+				}
 				stack = stack[:len(stack)-1]
 				if item.ident == target {
 					return value
@@ -486,7 +541,7 @@ func legacyScopedValueType(argument actionArgument, environment map[string]varVa
 		}
 		seen[name] = true
 		if value, found := environment[name]; found {
-			if value.repeatItem {
+			if value.repeatItem || value.valueType == "" {
 				return Variable
 			}
 			return legacyScopedValueType(actionArgument{valueType: value.valueType, value: value.value}, environment, seen)
