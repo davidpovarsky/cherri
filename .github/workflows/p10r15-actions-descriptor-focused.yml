@@ -1,0 +1,57 @@
+name: Actions Descriptor Focused Go Gate
+
+"on": create
+
+permissions:
+  contents: read
+
+concurrency:
+  group: actions-descriptor-b7e629b5-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-actions-descriptor-test:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-actions-descriptor-b7e629b5-20261129-01' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    steps:
+      - name: Check out the controller
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Check out the exact reviewed source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: b7e629b5fc1c810bfa37a0767b261ef9ca8993fe
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Select the qualified Go toolchain
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.24.13'
+          cache: false
+
+      - name: Verify dependencies and execute the exact test once
+        timeout-minutes: 10
+        run: python3 -I -B controller/tools/ci/actions_descriptor_focused.py
+
+      - name: Retain original focused-test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: actions-descriptor-b7e629b5-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-actions-descriptor-b7e629b5
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
