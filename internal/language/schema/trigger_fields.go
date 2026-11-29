@@ -263,12 +263,6 @@ func triggerClock(v any) (any, error) {
 	}
 	return map[string]any{"hour": int64(t.Hour()), "minute": int64(t.Minute())}, nil
 }
-func triggerRecurrence(v any) (any, error) {
-	// Numeric Foundation recurrence frequencies 3/4/5 and interval were
-	// accepted by the native serializer. More elaborate recurrence states
-	// retain exact native.workflow fallback rather than guessed weekday wire.
-	return triggerRecord(triggerRecordField{"frequency", triggerIntRange(3, 5), false}, triggerRecordField{"interval", triggerIntRange(1, 366), false})(v)
-}
 func triggerLocation(v any) (any, error) {
 	r, err := triggerRecord(triggerRecordField{"name", triggerText, false}, triggerRecordField{"latitude", triggerNumberRange(-90, 90), false}, triggerRecordField{"longitude", triggerNumberRange(-180, 180), false})(v)
 	if err != nil {
@@ -280,38 +274,12 @@ func triggerLocation(v any) (any, error) {
 		"verticalAccuracy": float64(-1), "course": float64(-1), "speed": float64(-1), "timestamp": time.Unix(0, 0).UTC(),
 	}}}, nil
 }
-func triggerPredicate(v any) (any, error) {
-	// This is the explicit native predicate-table form, not a second filter
-	// compiler. Only literal plist-compatible values are allowed.
-	m, ok := v.(map[string]any)
-	if !ok || m["WFSerializationType"] != "WFContentPredicateTableTemplate" || len(m) != 2 {
-		return nil, fmt.Errorf("expected native WFContentPredicateTableTemplate record")
-	}
-	body, ok := m["Value"].(map[string]any)
-	if !ok || len(body) != 3 {
-		return nil, fmt.Errorf("invalid native predicate body")
-	}
-	prefix, err := triggerIntRange(0, 1)(body["WFActionParameterFilterPrefix"])
-	if err != nil {
-		return nil, err
-	}
-	bounded, err := triggerBool(body["WFContentPredicateBoundedDate"])
-	if err != nil {
-		return nil, err
-	}
-	rows, ok := body["WFActionParameterFilterTemplates"].([]any)
-	if !ok {
-		return nil, fmt.Errorf("expected predicate rows")
-	}
-	// Nonempty rows have subject-specific property/operator codecs. They
-	// must be preserved from a real native export through native.workflow.
-	if len(rows) != 0 {
-		return nil, fmt.Errorf("nonempty predicate rows require exact native.workflow import; use named text/contact filters for authoring")
-	}
-	return map[string]any{"WFSerializationType": "WFContentPredicateTableTemplate", "Value": map[string]any{"WFActionParameterFilterPrefix": prefix, "WFContentPredicateBoundedDate": bounded, "WFActionParameterFilterTemplates": []any{}}}, nil
-}
 
 var extendedTriggerFields = map[string][]triggerField{
+	"wifi":       {{"networks", "WFNetworks", triggerPicker(triggerText)}, {"runAfterInterruption", "WFRunAfterConnectionInterruption", triggerBool}},
+	"bluetooth":  {{"devices", "WFSelectedDevices", triggerPicker(triggerUUID)}},
+	"screenshot": {{"locations", "ScreenshotLocations", triggerScreenshotLocations}},
+	"battery":    {{"level", "WFBatteryLevel", triggerNumberRange(0, 100)}, {"comparison", "WFBatteryLevelComparison", triggerEnum("equals", "rises_above", "falls_below")}},
 	"alarm": {{"alarms", "WFAlarms", triggerPicker(triggerRecord(
 		triggerRecordField{"alarmID", triggerUUID, false}, triggerRecordField{"cachedDescription", triggerText, false}, triggerRecordField{"isSleepAlarm", triggerBool, false},
 	))}},
@@ -324,10 +292,10 @@ var extendedTriggerFields = map[string][]triggerField{
 	"email": {
 		{"senders", "WFEmailSender", triggerContactHandles(true)}, {"recipients", "WFEmailRecipient", triggerContactHandles(true)},
 		{"subject", "WFEmailSubjectContains", triggerText},
-		{"accounts", "WFEmailAccount", triggerPicker(triggerRecord(triggerRecordField{"accountIdentifier", triggerText, false}, triggerRecordField{"cachedDescription", triggerText, false}))},
+		{"accounts", "WFEmailAccount", triggerPicker(triggerRecord(triggerRecordField{"accountIdentifier", triggerText, false}, triggerRecordField{"cachedDescription", triggerText, false}))}, {"conditions", "WFEmailConditions", triggerTypedConditions("email")},
 	},
-	"message":          {{"senders", "WFMessageSender", triggerContactHandles(false)}, {"contains", "WFMessageContains", triggerText}},
-	"notification":     {{"title", "Title", triggerText}, {"subtitle", "Subtitle", triggerText}, {"body", "Body", triggerText}, {"conditions", "Conditions", triggerPredicate}},
+	"message":          {{"senders", "WFMessageSender", triggerContactHandles(false)}, {"contains", "WFMessageContains", triggerText}, {"conditions", "WFMessageConditions", triggerTypedConditions("message")}},
+	"notification":     {{"title", "Title", triggerText}, {"subtitle", "Subtitle", triggerText}, {"body", "Body", triggerText}, {"conditions", "Conditions", triggerTypedConditions("notification")}},
 	"nfc":              {{"tag", "WFNFCTag", triggerINObject}},
 	"focus":            {{"mode", "WFFocusMode", triggerINObject}},
 	"soundrecognition": {{"sounds", "WFSounds", triggerPicker(triggerText)}},
@@ -351,6 +319,13 @@ func encodeExtendedTriggerFields(family string, args, params map[string]any) err
 		}
 		return nil
 	}
+	if _, has := args["conditions"]; has {
+		for _, k := range []string{"title", "subtitle", "body", "subject", "senders", "recipients", "accounts", "contains"} {
+			if _, ok := args[k]; ok {
+				return fmt.Errorf("conditions cannot be combined with %s", k)
+			}
+		}
+	}
 	if f == "wallet" {
 		if v, ok := args["all"]; ok {
 			if v != true || len(args) != 1 {
@@ -373,6 +348,27 @@ func encodeExtendedTriggerFields(family string, args, params map[string]any) err
 		return fmt.Errorf("unsupported parameter %q for trigger %q", key, family)
 	}
 	switch f {
+	case "battery":
+		if level, ok := params["WFBatteryLevel"]; ok {
+			if params["WFBatteryLevelComparison"] == nil {
+				params["WFBatteryLevel"] = level.(float64) - 0.01
+			}
+		} else {
+			if params["WFBatteryLevelComparison"] != nil {
+				return fmt.Errorf("battery comparison requires level")
+			}
+			params["WFBatteryLevel"] = 0.5
+		}
+	case "screenshot":
+		if params["ScreenshotLocations"] == nil {
+			params["ScreenshotLocations"] = []string{"photos"}
+		}
+	case "wifi":
+		// Apple has no exportable combined joined/disconnected variant on iOS 27.2.
+		// Keep historical bare event compatibility, but reject newly configured invalid combinations.
+		if params["WFConnectionType"] == "both" && (params["WFNetworks"] != nil || params["WFRunAfterConnectionInterruption"] != nil) {
+			return fmt.Errorf("configured Wi-Fi both is not a native variant; declare joined and disconnected separately")
+		}
 	case "email", "message", "wallet":
 		if len(params) == 0 {
 			return fmt.Errorf("trigger %q requires at least one filter (wallet may explicitly use all: true)", family)

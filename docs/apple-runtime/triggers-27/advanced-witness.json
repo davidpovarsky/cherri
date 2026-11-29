@@ -1,0 +1,865 @@
+{
+  "platform": "iOS 27.2 24B8117",
+  "scope": "Synthetic typed predicate, recurrence, original family fields and input variable state",
+  "rows": [
+    {
+      "error": "",
+      "id": "WFNotificationTrigger",
+      "input": {
+        "Conditions": {
+          "Value": {
+            "WFActionParameterFilterPrefix": 0,
+            "WFActionParameterFilterTemplates": [
+              {
+                "Operator": 0,
+                "Property": "Title",
+                "Removable": true,
+                "Values": {
+                  "Title": "Synthetic"
+                }
+              },
+              {
+                "Operator": 0,
+                "Property": "Subtitle",
+                "Removable": true,
+                "Values": {
+                  "Subtitle": "Sub"
+                }
+              },
+              {
+                "Operator": 0,
+                "Property": "Body",
+                "Removable": true,
+                "Values": {
+                  "Body": "Body"
+                }
+              }
+            ],
+            "WFContentPredicateBoundedDate": false
+          },
+          "WFSerializationType": "WFContentPredicateTableTemplate"
+        },
+        "SelectedApps": {
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew"
+        }
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFNotificationTrigger",
+        "WFTriggerSerializedParameters": {
+          "Conditions": {
+            "Value": {
+              "WFActionParameterFilterPrefix": 0,
+              "WFActionParameterFilterTemplates": [
+                {
+                  "Operator": 0,
+                  "Property": "Title",
+                  "Removable": true,
+                  "Values": {
+                    "Title": "Synthetic"
+                  }
+                },
+                {
+                  "Operator": 0,
+                  "Property": "Subtitle",
+                  "Removable": true,
+                  "Values": {
+                    "Subtitle": "Sub"
+                  }
+                },
+                {
+                  "Operator": 0,
+                  "Property": "Body",
+                  "Removable": true,
+                  "Values": {
+                    "Body": "Body"
+                  }
+                }
+              ],
+              "WFContentPredicateBoundedDate": false
+            },
+            "WFSerializationType": "WFContentPredicateTableTemplate"
+          },
+          "SelectedApps": {
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew",
+            "Name": "Notebook Hebrew",
+            "TeamIdentifier": "None"
+          }
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFEmailTrigger",
+      "input": {
+        "WFEmailConditions": {
+          "Value": {
+            "WFActionParameterFilterPrefix": 0,
+            "WFActionParameterFilterTemplates": [
+              {
+                "Operator": 0,
+                "Property": "Sender",
+                "Removable": false,
+                "Values": {
+                  "Email": {
+                    "Value": {
+                      "WFContactFieldValues": [
+                        {
+                          "EntryType": 2,
+                          "SerializedEntry": {
+                            "link.contentkit.emailaddress": "test@example.invalid"
+                          }
+                        }
+                      ]
+                    },
+                    "WFSerializationType": "WFContactFieldValue"
+                  }
+                }
+              },
+              {
+                "Operator": 1,
+                "Property": "Subject",
+                "Removable": true,
+                "Values": {
+                  "Text": "Synthetic"
+                }
+              },
+              {
+                "Operator": 0,
+                "Property": "Account",
+                "Removable": true,
+                "Values": {
+                  "Account": {
+                    "accountIdentifier": "synthetic",
+                    "cachedDescription": "Synthetic"
+                  }
+                }
+              },
+              {
+                "Operator": 0,
+                "Property": "Recipient",
+                "Removable": true,
+                "Values": {
+                  "Email": {
+                    "Value": {
+                      "WFContactFieldValues": [
+                        {
+                          "EntryType": 2,
+                          "SerializedEntry": {
+                            "link.contentkit.emailaddress": "test@example.invalid"
+                          }
+                        }
+                      ]
+                    },
+                    "WFSerializationType": "WFContactFieldValue"
+                  }
+                }
+              }
+            ],
+            "WFContentPredicateBoundedDate": false
+          },
+          "WFSerializationType": "WFContentPredicateTableTemplate"
+        }
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFEmailTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFEmailConditions": {
+            "Value": {
+              "WFActionParameterFilterPrefix": 0,
+              "WFActionParameterFilterTemplates": [
+                {
+                  "Operator": 0,
+                  "Property": "Sender",
+                  "Removable": false,
+                  "Values": {
+                    "Email": {
+                      "Value": {
+                        "WFContactFieldValues": [
+                          {
+                            "EntryType": 2,
+                            "SerializedEntry": {
+                              "link.contentkit.emailaddress": "test@example.invalid"
+                            }
+                          }
+                        ]
+                      },
+                      "WFSerializationType": "WFContactFieldValue"
+                    }
+                  }
+                },
+                {
+                  "Operator": 1,
+                  "Property": "Subject",
+                  "Removable": true,
+                  "Values": {
+                    "Text": "Synthetic"
+                  }
+                },
+                {
+                  "Operator": 0,
+                  "Property": "Account",
+                  "Removable": true,
+                  "Values": {
+                    "Account": {
+                      "accountIdentifier": "synthetic",
+                      "cachedDescription": "Synthetic"
+                    }
+                  }
+                },
+                {
+                  "Operator": 0,
+                  "Property": "Recipient",
+                  "Removable": true,
+                  "Values": {
+                    "Email": {
+                      "Value": {
+                        "WFContactFieldValues": [
+                          {
+                            "EntryType": 2,
+                            "SerializedEntry": {
+                              "link.contentkit.emailaddress": "test@example.invalid"
+                            }
+                          }
+                        ]
+                      },
+                      "WFSerializationType": "WFContactFieldValue"
+                    }
+                  }
+                }
+              ],
+              "WFContentPredicateBoundedDate": false
+            },
+            "WFSerializationType": "WFContentPredicateTableTemplate"
+          }
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFMessageTrigger",
+      "input": {
+        "WFMessageConditions": {
+          "Value": {
+            "WFActionParameterFilterPrefix": 0,
+            "WFActionParameterFilterTemplates": [
+              {
+                "Operator": 0,
+                "Property": "Sender",
+                "Removable": false,
+                "Values": {
+                  "Sender": {
+                    "Value": {
+                      "WFContactFieldValues": [
+                        {
+                          "EntryType": 1,
+                          "SerializedEntry": {
+                            "link.contentkit.phonenumber": "+12025550100"
+                          }
+                        }
+                      ]
+                    },
+                    "WFSerializationType": "WFContactFieldValue"
+                  }
+                }
+              },
+              {
+                "Operator": 1,
+                "Property": "Message",
+                "Removable": true,
+                "Values": {
+                  "Text": "Synthetic"
+                }
+              }
+            ],
+            "WFContentPredicateBoundedDate": false
+          },
+          "WFSerializationType": "WFContentPredicateTableTemplate"
+        }
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFMessageTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFMessageConditions": {
+            "Value": {
+              "WFActionParameterFilterPrefix": 0,
+              "WFActionParameterFilterTemplates": [
+                {
+                  "Operator": 0,
+                  "Property": "Sender",
+                  "Removable": false,
+                  "Values": {
+                    "Sender": {
+                      "Value": {
+                        "WFContactFieldValues": [
+                          {
+                            "EntryType": 1,
+                            "SerializedEntry": {
+                              "link.contentkit.phonenumber": "+12025550100"
+                            }
+                          }
+                        ]
+                      },
+                      "WFSerializationType": "WFContactFieldValue"
+                    }
+                  }
+                },
+                {
+                  "Operator": 1,
+                  "Property": "Message",
+                  "Removable": true,
+                  "Values": {
+                    "Text": "Synthetic"
+                  }
+                }
+              ],
+              "WFContentPredicateBoundedDate": false
+            },
+            "WFSerializationType": "WFContentPredicateTableTemplate"
+          }
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFNotificationTrigger",
+      "input": {
+        "Conditions": {
+          "Value": {
+            "WFActionParameterFilterPrefix": 1,
+            "WFActionParameterFilterTemplates": [
+              {
+                "Operator": 0,
+                "Property": "Title",
+                "Removable": true,
+                "Values": {
+                  "Title": "Synthetic"
+                }
+              },
+              {
+                "Operator": 0,
+                "Property": "Subtitle",
+                "Removable": true,
+                "Values": {
+                  "Subtitle": "Sub"
+                }
+              },
+              {
+                "Operator": 0,
+                "Property": "Body",
+                "Removable": true,
+                "Values": {
+                  "Body": "Body"
+                }
+              }
+            ],
+            "WFContentPredicateBoundedDate": false
+          },
+          "WFSerializationType": "WFContentPredicateTableTemplate"
+        },
+        "SelectedApps": {
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew"
+        }
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFNotificationTrigger",
+        "WFTriggerSerializedParameters": {
+          "Conditions": {
+            "Value": {
+              "WFActionParameterFilterPrefix": 1,
+              "WFActionParameterFilterTemplates": [
+                {
+                  "Operator": 0,
+                  "Property": "Title",
+                  "Removable": true,
+                  "Values": {
+                    "Title": "Synthetic"
+                  }
+                },
+                {
+                  "Operator": 0,
+                  "Property": "Subtitle",
+                  "Removable": true,
+                  "Values": {
+                    "Subtitle": "Sub"
+                  }
+                },
+                {
+                  "Operator": 0,
+                  "Property": "Body",
+                  "Removable": true,
+                  "Values": {
+                    "Body": "Body"
+                  }
+                }
+              ],
+              "WFContentPredicateBoundedDate": false
+            },
+            "WFSerializationType": "WFContentPredicateTableTemplate"
+          },
+          "SelectedApps": {
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew",
+            "Name": "Notebook Hebrew",
+            "TeamIdentifier": "None"
+          }
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFEmailTrigger",
+      "input": {
+        "WFEmailConditions": {
+          "Value": {
+            "WFActionParameterFilterPrefix": 1,
+            "WFActionParameterFilterTemplates": [
+              {
+                "Operator": 0,
+                "Property": "Sender",
+                "Removable": false,
+                "Values": {
+                  "Email": {
+                    "Value": {
+                      "WFContactFieldValues": [
+                        {
+                          "EntryType": 2,
+                          "SerializedEntry": {
+                            "link.contentkit.emailaddress": "test@example.invalid"
+                          }
+                        }
+                      ]
+                    },
+                    "WFSerializationType": "WFContactFieldValue"
+                  }
+                }
+              },
+              {
+                "Operator": 1,
+                "Property": "Subject",
+                "Removable": true,
+                "Values": {
+                  "Text": "Synthetic"
+                }
+              },
+              {
+                "Operator": 0,
+                "Property": "Account",
+                "Removable": true,
+                "Values": {
+                  "Account": {
+                    "accountIdentifier": "synthetic",
+                    "cachedDescription": "Synthetic"
+                  }
+                }
+              },
+              {
+                "Operator": 0,
+                "Property": "Recipient",
+                "Removable": true,
+                "Values": {
+                  "Email": {
+                    "Value": {
+                      "WFContactFieldValues": [
+                        {
+                          "EntryType": 2,
+                          "SerializedEntry": {
+                            "link.contentkit.emailaddress": "test@example.invalid"
+                          }
+                        }
+                      ]
+                    },
+                    "WFSerializationType": "WFContactFieldValue"
+                  }
+                }
+              }
+            ],
+            "WFContentPredicateBoundedDate": false
+          },
+          "WFSerializationType": "WFContentPredicateTableTemplate"
+        }
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFEmailTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFEmailConditions": {
+            "Value": {
+              "WFActionParameterFilterPrefix": 1,
+              "WFActionParameterFilterTemplates": [
+                {
+                  "Operator": 0,
+                  "Property": "Sender",
+                  "Removable": false,
+                  "Values": {
+                    "Email": {
+                      "Value": {
+                        "WFContactFieldValues": [
+                          {
+                            "EntryType": 2,
+                            "SerializedEntry": {
+                              "link.contentkit.emailaddress": "test@example.invalid"
+                            }
+                          }
+                        ]
+                      },
+                      "WFSerializationType": "WFContactFieldValue"
+                    }
+                  }
+                },
+                {
+                  "Operator": 1,
+                  "Property": "Subject",
+                  "Removable": true,
+                  "Values": {
+                    "Text": "Synthetic"
+                  }
+                },
+                {
+                  "Operator": 0,
+                  "Property": "Account",
+                  "Removable": true,
+                  "Values": {
+                    "Account": {
+                      "accountIdentifier": "synthetic",
+                      "cachedDescription": "Synthetic"
+                    }
+                  }
+                },
+                {
+                  "Operator": 0,
+                  "Property": "Recipient",
+                  "Removable": true,
+                  "Values": {
+                    "Email": {
+                      "Value": {
+                        "WFContactFieldValues": [
+                          {
+                            "EntryType": 2,
+                            "SerializedEntry": {
+                              "link.contentkit.emailaddress": "test@example.invalid"
+                            }
+                          }
+                        ]
+                      },
+                      "WFSerializationType": "WFContactFieldValue"
+                    }
+                  }
+                }
+              ],
+              "WFContentPredicateBoundedDate": false
+            },
+            "WFSerializationType": "WFContentPredicateTableTemplate"
+          }
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFMessageTrigger",
+      "input": {
+        "WFMessageConditions": {
+          "Value": {
+            "WFActionParameterFilterPrefix": 1,
+            "WFActionParameterFilterTemplates": [
+              {
+                "Operator": 0,
+                "Property": "Sender",
+                "Removable": false,
+                "Values": {
+                  "Sender": {
+                    "Value": {
+                      "WFContactFieldValues": [
+                        {
+                          "EntryType": 1,
+                          "SerializedEntry": {
+                            "link.contentkit.phonenumber": "+12025550100"
+                          }
+                        }
+                      ]
+                    },
+                    "WFSerializationType": "WFContactFieldValue"
+                  }
+                }
+              },
+              {
+                "Operator": 1,
+                "Property": "Message",
+                "Removable": true,
+                "Values": {
+                  "Text": "Synthetic"
+                }
+              }
+            ],
+            "WFContentPredicateBoundedDate": false
+          },
+          "WFSerializationType": "WFContentPredicateTableTemplate"
+        }
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFMessageTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFMessageConditions": {
+            "Value": {
+              "WFActionParameterFilterPrefix": 1,
+              "WFActionParameterFilterTemplates": [
+                {
+                  "Operator": 0,
+                  "Property": "Sender",
+                  "Removable": false,
+                  "Values": {
+                    "Sender": {
+                      "Value": {
+                        "WFContactFieldValues": [
+                          {
+                            "EntryType": 1,
+                            "SerializedEntry": {
+                              "link.contentkit.phonenumber": "+12025550100"
+                            }
+                          }
+                        ]
+                      },
+                      "WFSerializationType": "WFContactFieldValue"
+                    }
+                  }
+                },
+                {
+                  "Operator": 1,
+                  "Property": "Message",
+                  "Removable": true,
+                  "Values": {
+                    "Text": "Synthetic"
+                  }
+                }
+              ],
+              "WFContentPredicateBoundedDate": false
+            },
+            "WFSerializationType": "WFContentPredicateTableTemplate"
+          }
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFWifiTrigger",
+      "input": {
+        "WFConnectionType": "joined",
+        "WFNetworks": [
+          "Synthetic A",
+          "Synthetic B"
+        ],
+        "WFRunAfterConnectionInterruption": true
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFWifiTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFConnectionType": "joined",
+          "WFNetworks": [
+            "Synthetic A",
+            "Synthetic B"
+          ],
+          "WFRunAfterConnectionInterruption": true
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFBluetoothTrigger",
+      "input": {
+        "WFBluetoothConnectionType": "both",
+        "WFSelectedDevices": [
+          "10000000-0000-4000-8000-000000000001",
+          "10000000-0000-4000-8000-000000000002"
+        ]
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFBluetoothTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFBluetoothConnectionType": "both",
+          "WFSelectedDevices": [
+            "10000000-0000-4000-8000-000000000001",
+            "10000000-0000-4000-8000-000000000002"
+          ]
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFBatteryLevelTrigger",
+      "input": {
+        "WFBatteryLevel": 65,
+        "WFBatteryLevelComparison": "rises_above"
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFBatteryLevelTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFBatteryLevel": 65,
+          "WFBatteryLevelComparison": "rises_above"
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFTimeOfDayTrigger",
+      "input": {
+        "WFRecurrence": {
+          "frequency": 4,
+          "interval": 2,
+          "weekdays": [
+            {
+              "weekday": "mon"
+            },
+            {
+              "weekday": "fri"
+            }
+          ]
+        },
+        "WFTimeComponents": {
+          "hour": 8,
+          "minute": 30
+        },
+        "WFTimeEvent": "time"
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFTimeOfDayTrigger",
+        "WFTriggerMinimumClientVersion": "5114",
+        "WFTriggerSerializedParameters": {
+          "WFRecurrence": {
+            "calendar": {
+              "$data": "eyJjdXJyZW50IjoxLCJmaXJzdFdlZWtkYXkiOjIsImlkZW50aWZpZXIiOiJncmVnb3JpYW4iLCJsb2NhbGUiOnsiY3VycmVudCI6MSwiaWRlbnRpZmllciI6ImVuX0ZSIiwicHJlZmVyZW5jZXMiOnsibGFuZ3MiOlsiZW4tRlIiXSwibG9jYWxlIjoiZW5fRlIifX0sIm1pbmltdW1EYXlzSW5GaXJzdFdlZWsiOjQsInRpbWVab25lIjp7ImlkZW50aWZpZXIiOiJFdXJvcGVcL1BhcmlzIn19"
+            },
+            "daysOfTheMonth": [],
+            "daysOfTheYear": [],
+            "frequency": 4,
+            "hours": [],
+            "interval": 2,
+            "matchingPolicy": "nextTimePreservingSmallerComponents",
+            "minutes": [],
+            "months": [],
+            "repeatedTimePolicy": "first",
+            "seconds": [],
+            "setPositions": [],
+            "weekdays": [],
+            "weeks": []
+          },
+          "WFTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFTimeEvent": "time"
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFTimeOfDayTrigger",
+      "input": {
+        "WFRecurrence": {
+          "daysOfTheMonth": [
+            1,
+            15
+          ],
+          "end": {
+            "count": 5
+          },
+          "frequency": 5,
+          "hours": [
+            8
+          ],
+          "interval": 1,
+          "matchingPolicy": "nextTime",
+          "minutes": [
+            30
+          ],
+          "months": [
+            1,
+            4
+          ],
+          "repeatedTimePolicy": "last",
+          "seconds": [
+            0
+          ],
+          "setPositions": [
+            1
+          ],
+          "weekdays": [
+            {
+              "n": 2,
+              "weekday": "tue"
+            }
+          ]
+        },
+        "WFTimeComponents": {
+          "hour": 8,
+          "minute": 30
+        },
+        "WFTimeEvent": "time"
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFTimeOfDayTrigger",
+        "WFTriggerMinimumClientVersion": "5114",
+        "WFTriggerSerializedParameters": {
+          "WFRecurrence": {
+            "calendar": {
+              "$data": "eyJjdXJyZW50IjoxLCJmaXJzdFdlZWtkYXkiOjIsImlkZW50aWZpZXIiOiJncmVnb3JpYW4iLCJsb2NhbGUiOnsiY3VycmVudCI6MSwiaWRlbnRpZmllciI6ImVuX0ZSIiwicHJlZmVyZW5jZXMiOnsibGFuZ3MiOlsiZW4tRlIiXSwibG9jYWxlIjoiZW5fRlIifX0sIm1pbmltdW1EYXlzSW5GaXJzdFdlZWsiOjQsInRpbWVab25lIjp7ImlkZW50aWZpZXIiOiJFdXJvcGVcL1BhcmlzIn19"
+            },
+            "daysOfTheMonth": [
+              1,
+              15
+            ],
+            "daysOfTheYear": [],
+            "frequency": 5,
+            "hours": [
+              8
+            ],
+            "interval": 1,
+            "matchingPolicy": "nextTime",
+            "minutes": [
+              30
+            ],
+            "months": [],
+            "repeatedTimePolicy": "last",
+            "seconds": [
+              0
+            ],
+            "setPositions": [
+              1
+            ],
+            "weekdays": [],
+            "weeks": []
+          },
+          "WFTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFTimeEvent": "time"
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "triggerInput": {
+        "TriggerIdentifier": "WFNotificationTrigger",
+        "Type": "TriggerOutput"
+      }
+    }
+  ]
+}

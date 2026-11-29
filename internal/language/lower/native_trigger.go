@@ -11,7 +11,7 @@ import (
 // Trigger configuration is compile-time metadata, never an emitted action.
 func nativeTriggerLiteral(value any) (any, error) {
 	switch x := value.(type) {
-	case string:
+	case string, float64, []string:
 		return x, nil
 	case *syntax.LiteralExpr:
 		switch x.Type {

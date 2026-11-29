@@ -114,3 +114,63 @@ Evidence:
 The 28 family registry/authoring coverage is complete at the named compiler
 surface. Advanced native fields, physical/device-dependent behavior and
 consumer/integration release gates are tracked separately and remain open.
+
+## Advanced typed authoring follow-up
+
+The old seven V2 trigger families now use the same schema encoder as the
+21 extensions. Legacy original shorthand is retained for compatibility;
+all 28 families also accept the explicit named JSON argument directive.
+New field codecs cover Wi-Fi network selections/interruption, Bluetooth
+UUID selections, battery comparison, screenshot location lists, and the
+subject-specific condition tables of notification, message and email.
+Named source is not a plist pass-through. For example:
+
+```cherri
+trigger notification(apps:["com.davidpovarsky.NotebookHebrew"], conditions:{
+    match:"all", rows:[{field:"title",value:"Synthetic"},{field:"body",value:"body"}]
+})
+trigger wifi(event:.joined,networks:["Synthetic A","Synthetic B"],runAfterInterruption:true)
+trigger bluetooth(event:.both,devices:["10000000-0000-4000-8000-000000000001"])
+trigger battery(level:65,comparison:"rises_above")
+trigger timeOfDay(time:"08:30",recurrence:{
+    frequency:4,interval:2,weekdays:["mon","fri"],end:{count:5}
+})
+```
+
+Recurrence also has typed months, weekday ordinals, days of month/year,
+weeks, hours/minutes/seconds, positions, end date/count, matching and
+repeated-time policies, and authored calendar/timezone settings. Foundation
+and native LinkMetadata recurrence bridge probes established the field
+encodings. Native compound condition probes demonstrate both logical
+prefixes and all 9 exposed notification/email/message subject definitions.
+The native probe rejects a configured Wi-Fi 'both' variant (use separate
+joined/disconnected triggers); legacy bare syntax remains compatible.
+The existing import lossless mechanism remains independent; it is not
+used to author these new typed parameters.
+
+Verification: eight earlier focused groups PASS 13.516s, and two new
+advanced groups PASS 4.281s including both dialects, migration, typed
+wire comparisons, exact XML/binary hybrid/lossless roundtrips and negative
+controls. The final combined advanced fixture SHA256 is
+3a66523f6994bd3420e6d95b04cf695b4e4bc0b08c15de1ab3c55dd6a2d89003.
+Advanced native individual parameter witnesses: advanced-witness.json
+and tools/shortcut-runtime/trigger_advanced_probe.m.
+The combined advanced fixture has not been revalidated end-to-end in
+Apple WorkflowKit; the attempted validator invocation was blocked before
+execution. Calendar variants and full advanced recurrence runtime remain
+unverified.
+
+Signing: the previous 14-row compiler fixture (e4ce1568) was signed using
+the existing project's exact-file HubSign path (Shortcuty Sign), AEA1
+23797 bytes, SHA256 f41ce57f6f660c09dfaae35b89370abfac513ed971d012863235de4d007be4b0.
+The signed file opened the authentic Add Shortcut import preview on the
+Notebook iOS 27.2 test simulator. It was not confirmed/added, nor were any
+automations activated. The manifest is included. A new signed artifact
+for this revision is a separate gate.
+
+Remaining: device-local file/folder/disk resource binding, platform-specific
+Mac parameters, enablement/confirmation policy (not portable parameter
+state), trigger-input variable integration (native TriggerOutput /
+TriggerIdentifier witness established but no authored compiler integration),
+confirmed signed import, native runtime and full project/consumer integration.
+Do not claim complete project closure from focused compiler tests.

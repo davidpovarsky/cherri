@@ -48,7 +48,7 @@ func collectTrigger() {
 	advance()
 
 	var triggerParams = make(map[string]any)
-	if schema.IsNativeTriggerFamily(collectIdentifier) {
+	if !schema.IsLegacyShorthandTriggerFamily(collectIdentifier) || strings.HasPrefix(strings.TrimSpace(lookAheadUntil('\n')), "{") {
 		args, err := schema.DecodeNativeTriggerArguments(collectIdentifier, strings.TrimSpace(collectUntil('\n')))
 		if err != nil {
 			parserError(err.Error())

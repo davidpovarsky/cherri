@@ -285,7 +285,7 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 				continue
 			}
 
-			if schema.IsNativeTriggerFamily(family) {
+			if !schema.IsLegacyShorthandTriggerFamily(family) || strings.HasPrefix(argRest, "{") {
 				args, err := schema.DecodeNativeTriggerArguments(family, argRest)
 				if err != nil {
 					addDiag(lineNum, 1, err.Error())

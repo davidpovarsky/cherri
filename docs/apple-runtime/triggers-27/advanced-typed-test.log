@@ -1,0 +1,54 @@
+=== RUN   TestNativeTriggerAdvancedTypedFields
+=== RUN   TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/1/hybrid/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"hybrid","format":1,"input_sha256":"4e0876cd3fd3a2f446c848db484900fe44750c1d50f40b814a5b1d01f4613d24","mode":"legacy","name":"advanced-trigger-typed","output_sha256":"bc32fa85d64b0997d744928083e0d47c5d07b03c74d930617cd2e8dc3d2713bf","runtime_observed":false,"source_sha256":"f52db78604352216c4118b6bbe18c672ee161d6eb004c115542612fc754ce8b1"}
+=== RUN   TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/1/hybrid/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"hybrid","format":1,"input_sha256":"4e0876cd3fd3a2f446c848db484900fe44750c1d50f40b814a5b1d01f4613d24","mode":"v2","name":"advanced-trigger-typed","output_sha256":"bc32fa85d64b0997d744928083e0d47c5d07b03c74d930617cd2e8dc3d2713bf","runtime_observed":false,"source_sha256":"04bcd95b898d0cc321013293d28ac8f8b7f6c83889bbe5aab74ed0b15aa66d16"}
+=== RUN   TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/1/lossless/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"lossless","format":1,"input_sha256":"4e0876cd3fd3a2f446c848db484900fe44750c1d50f40b814a5b1d01f4613d24","mode":"legacy","name":"advanced-trigger-typed","output_sha256":"bc32fa85d64b0997d744928083e0d47c5d07b03c74d930617cd2e8dc3d2713bf","runtime_observed":false,"source_sha256":"ceb5870e13a2ede63c83a3bbea2697bb0581ba551532cf341a77c6b836b77081"}
+=== RUN   TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/1/lossless/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"lossless","format":1,"input_sha256":"4e0876cd3fd3a2f446c848db484900fe44750c1d50f40b814a5b1d01f4613d24","mode":"v2","name":"advanced-trigger-typed","output_sha256":"bc32fa85d64b0997d744928083e0d47c5d07b03c74d930617cd2e8dc3d2713bf","runtime_observed":false,"source_sha256":"545759ce275b680aa7e688cecb711c2a15953759536440475faa466177e171ca"}
+=== RUN   TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/2/hybrid/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"hybrid","format":2,"input_sha256":"5a6820619aaa4b0a25768be92e82716ca3cae7fe7907245f1c472b7655da702a","mode":"legacy","name":"advanced-trigger-typed","output_sha256":"bc32fa85d64b0997d744928083e0d47c5d07b03c74d930617cd2e8dc3d2713bf","runtime_observed":false,"source_sha256":"f52db78604352216c4118b6bbe18c672ee161d6eb004c115542612fc754ce8b1"}
+=== RUN   TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/2/hybrid/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"hybrid","format":2,"input_sha256":"5a6820619aaa4b0a25768be92e82716ca3cae7fe7907245f1c472b7655da702a","mode":"v2","name":"advanced-trigger-typed","output_sha256":"bc32fa85d64b0997d744928083e0d47c5d07b03c74d930617cd2e8dc3d2713bf","runtime_observed":false,"source_sha256":"04bcd95b898d0cc321013293d28ac8f8b7f6c83889bbe5aab74ed0b15aa66d16"}
+=== RUN   TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/2/lossless/legacy
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"lossless","format":2,"input_sha256":"5a6820619aaa4b0a25768be92e82716ca3cae7fe7907245f1c472b7655da702a","mode":"legacy","name":"advanced-trigger-typed","output_sha256":"bc32fa85d64b0997d744928083e0d47c5d07b03c74d930617cd2e8dc3d2713bf","runtime_observed":false,"source_sha256":"ceb5870e13a2ede63c83a3bbea2697bb0581ba551532cf341a77c6b836b77081"}
+=== RUN   TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/2/lossless/v2
+    p15_native_acceptance_test.go:79: P15_NATIVE_SPECIMEN:{"action_count":1,"exact_tree":true,"fidelity":"lossless","format":2,"input_sha256":"5a6820619aaa4b0a25768be92e82716ca3cae7fe7907245f1c472b7655da702a","mode":"v2","name":"advanced-trigger-typed","output_sha256":"bc32fa85d64b0997d744928083e0d47c5d07b03c74d930617cd2e8dc3d2713bf","runtime_observed":false,"source_sha256":"545759ce275b680aa7e688cecb711c2a15953759536440475faa466177e171ca"}
+--- PASS: TestNativeTriggerAdvancedTypedFields (4.12s)
+    --- PASS: TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/1/hybrid/legacy (0.14s)
+    --- PASS: TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/1/hybrid/v2 (0.22s)
+    --- PASS: TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/1/lossless/legacy (0.01s)
+    --- PASS: TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/1/lossless/v2 (0.02s)
+    --- PASS: TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/2/hybrid/legacy (0.07s)
+    --- PASS: TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/2/hybrid/v2 (0.09s)
+    --- PASS: TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/2/lossless/legacy (0.00s)
+    --- PASS: TestNativeTriggerAdvancedTypedFields/advanced-trigger-typed/2/lossless/v2 (0.02s)
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields/0
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields/1
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields/2
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields/3
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields/4
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields/5
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields/6
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields/7
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields/8
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields/9
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields/10
+=== RUN   TestNativeTriggerAdvancedRejectsWrongFields/11
+--- PASS: TestNativeTriggerAdvancedRejectsWrongFields (0.14s)
+    --- PASS: TestNativeTriggerAdvancedRejectsWrongFields/0 (0.01s)
+    --- PASS: TestNativeTriggerAdvancedRejectsWrongFields/1 (0.01s)
+    --- PASS: TestNativeTriggerAdvancedRejectsWrongFields/2 (0.01s)
+    --- PASS: TestNativeTriggerAdvancedRejectsWrongFields/3 (0.01s)
+    --- PASS: TestNativeTriggerAdvancedRejectsWrongFields/4 (0.01s)
+    --- PASS: TestNativeTriggerAdvancedRejectsWrongFields/5 (0.01s)
+    --- PASS: TestNativeTriggerAdvancedRejectsWrongFields/6 (0.01s)
+    --- PASS: TestNativeTriggerAdvancedRejectsWrongFields/7 (0.01s)
+    --- PASS: TestNativeTriggerAdvancedRejectsWrongFields/8 (0.01s)
+    --- PASS: TestNativeTriggerAdvancedRejectsWrongFields/9 (0.01s)
+    --- PASS: TestNativeTriggerAdvancedRejectsWrongFields/10 (0.01s)
+    --- PASS: TestNativeTriggerAdvancedRejectsWrongFields/11 (0.02s)
+PASS
+ok  	github.com/electrikmilk/cherri	4.281s

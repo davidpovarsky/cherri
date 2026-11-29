@@ -25,6 +25,13 @@ type NativeTriggerSpec struct {
 // pre-existing legacy families' wire semantics unchanged (M05).
 // Source: iOS 27.2 simulator, 24B8117, WFNewTrigger parameter definitions.
 var NativeTriggerSpecs = map[string]NativeTriggerSpec{
+	"bluetooth":        {Identifier: "WFBluetoothTrigger", EventKey: "WFBluetoothConnectionType", Events: []string{"connect", "disconnect", "both"}, DiscoveredKeys: []string{"WFSelectedDevices"}, Authorable: true},
+	"wifi":             {Identifier: "WFWifiTrigger", EventKey: "WFConnectionType", Events: []string{"joined", "disconnected", "both"}, DiscoveredKeys: []string{"WFNetworks", "WFRunAfterConnectionInterruption"}, Authorable: true},
+	"stageManager":     {Identifier: "WFStageManagerTrigger", EventKey: "WFStageManagerType", Events: []string{"on", "off", "both"}, Authorable: true},
+	"display":          {Identifier: "WFExternalDisplayTrigger", EventKey: "WFConnectionType", Events: []string{"connect", "disconnect", "both"}, Authorable: true},
+	"charging":         {Identifier: "WFPlugInTrigger", EventKey: "WFConnectionType", Events: []string{"connect", "disconnect", "both"}, Authorable: true},
+	"screenshot":       {Identifier: "WFScreenshotTrigger", DiscoveredKeys: []string{"ScreenshotLocations"}, Authorable: true},
+	"battery":          {Identifier: "WFBatteryLevelTrigger", DiscoveredKeys: []string{"WFBatteryLevel", "WFBatteryLevelComparison"}, Authorable: true},
 	"app":              {Identifier: "WFAppInFocusTrigger", EventKey: "WFAppState", Events: []string{"opened", "closed", "both"}, AppKey: "WFSelectedApps", Authorable: true},
 	"notification":     {Identifier: "WFNotificationTrigger", AppKey: "SelectedApps", DiscoveredKeys: []string{"Conditions", "Title", "Subtitle", "Body"}, Authorable: true},
 	"airplaneMode":     {Identifier: "WFAirplaneModeTrigger", EventKey: "WFAirplaneModeType", Events: []string{"on", "off", "both"}, Authorable: true},
@@ -68,6 +75,15 @@ func lookupNativeTriggerSpec(family string) (NativeTriggerSpec, bool) {
 func IsNativeTriggerFamily(family string) bool {
 	_, ok := lookupNativeTriggerSpec(family)
 	return ok
+}
+
+// The original seven directives retain their pre-existing shorthand syntax.
+func IsLegacyShorthandTriggerFamily(family string) bool {
+	switch strings.ToLower(family) {
+	case "bluetooth", "wifi", "stagemanager", "display", "charging", "screenshot", "battery":
+		return true
+	}
+	return false
 }
 
 func SupportedTriggerFamilies() string {

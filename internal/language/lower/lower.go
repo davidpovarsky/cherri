@@ -760,60 +760,9 @@ func (l *Lowerer) lowerTrigger(trig *syntax.TriggerDecl) error {
 	if appleID == "" {
 		return fmt.Errorf("unsupported trigger family %q; supported triggers are: %s", trig.Family, schema.SupportedTriggerFamilies())
 	}
-	params := make(map[string]any)
-	if schema.IsNativeTriggerFamily(trig.Family) {
-		var err error
-		params, err = nativeTriggerParameters(trig)
-		if err != nil {
-			return err
-		}
-	} else {
-		switch trig.Family {
-		case "bluetooth":
-			connType := trig.Event
-			if connType == "" {
-				connType = "connect"
-			}
-			params["WFBluetoothConnectionType"] = connType
-		case "wifi":
-			connType := trig.Event
-			if connType == "" {
-				connType = "joined"
-			}
-			params["WFConnectionType"] = connType
-		case "charging", "display":
-			connType := trig.Event
-			if connType == "" {
-				connType = "connect"
-			}
-			params["WFConnectionType"] = connType
-		case "stageManager":
-			smType := trig.Event
-			if smType == "" {
-				smType = "on"
-			}
-			params["WFStageManagerType"] = smType
-		case "screenshot":
-			if len(trig.Locations) > 0 {
-				params["ScreenshotLocations"] = trig.Locations
-			} else {
-				params["ScreenshotLocations"] = []string{"photos"}
-			}
-		case "battery":
-			if trig.HasLevel {
-				params["WFBatteryLevel"] = trig.Level - 0.01
-			} else {
-				params["WFBatteryLevel"] = 0.5
-			}
-		}
-		for k, v := range trig.Parameters {
-			if k == "event" || k == "level" || k == "locations" {
-				continue
-			}
-			if _, exists := params[k]; !exists {
-				params[k] = v
-			}
-		}
+	params, err := nativeTriggerParameters(trig)
+	if err != nil {
+		return err
 	}
 	triggerUUID := l.GenerateUUID()
 	triggerData := map[string]any{
