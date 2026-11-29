@@ -1,0 +1,29 @@
+[
+  {
+    "name": "control_scalar_number",
+    "source": "shortcut \"cache control\" {version:\"27\"}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){text(\"P15_CACHE_BODY_ONCE\")\nlet value:Number=0\nyield value}\nreturn cached\n",
+    "sourceSHA256": "c769223d22aef5523d7eb13c836c89abbb42493fafebc3337f70c5cc0230bfd6",
+    "baselineSource": "1c3a29f89a3c7eaa514bfba60d1391d526ca176a",
+    "baselineArtifactSHA256": "7ed1515abd42f99a5a7198a776da065bb20adf64c228e92eb936d78b6a1b7d60",
+    "baselineCanonicalSHA256": "43efb0b29987505d91dbc75e30f76529c533250469615fce3a44e858f1d954b9",
+    "actionCount": 219
+  },
+  {
+    "name": "control_map_list",
+    "source": "shortcut \"cache control\" {version:\"27\"}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){text(\"P15_CACHE_BODY_ONCE\")\nlet value:Map<Text,List<Bool>>={\"empty\":[],\"values\":[false,true]}\nyield value}\nreturn cached\n",
+    "sourceSHA256": "2ac988fba9e1bb81e369c85a1d5edb7e32477e6717927a28938c4a1d634eb347",
+    "baselineSource": "1c3a29f89a3c7eaa514bfba60d1391d526ca176a",
+    "baselineArtifactSHA256": "c7b951ad66a397f5202e7f9f4d560df931ef9f741e306fda226e81deb67ec6f4",
+    "baselineCanonicalSHA256": "7eb833808d8ac5657f274a9f5764a19a1941a2585c455b1dc3b9fb6f38b8a08f",
+    "actionCount": 1434
+  },
+  {
+    "name": "control_null",
+    "source": "shortcut \"cache control\" {version:\"27\"}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){text(\"P15_CACHE_BODY_ONCE\")\nlet value:JsonNull=null\nyield value}\nlet values:List<JsonNull>=[cached]\nreturn count(values)\n",
+    "sourceSHA256": "45de40b7fc87437a13ef830de882d6df5586f908c7cceb4caae32a5c46478d30",
+    "baselineSource": "1c3a29f89a3c7eaa514bfba60d1391d526ca176a",
+    "baselineArtifactSHA256": "68dbea3cb8c07c2ffc948decebd7f42036acd6ae738cec8ebecc3e9e8296df6d",
+    "baselineCanonicalSHA256": "00e5ae66797632a0eaf6b1f505f0824944af4ef567613e50773839b98c89b4b6",
+    "actionCount": 819
+  }
+]

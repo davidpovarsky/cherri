@@ -23,7 +23,7 @@ func (a *Analyzer) analyzeCacheBlock(call *syntax.CallExpr, scope *Scope, contra
 	}
 	result := a.analyzeScopedValueBody(call.Block.Body, scope)
 	if schema.CacheValueKind(result) == "" {
-		a.error("E_CACHE_VALUE_TYPE", call.Span, "cache requires a present scalar, JsonNull, or source-proven Map<Text,T>/List<T> with recursive Text/Number/Bool leaves; Optional, direct nested Lists, other JSON/native types and unknown leaves require a separately qualified codec")
+		a.error("E_CACHE_VALUE_TYPE", call.Span, "cache requires a present scalar, JsonNull, or source-proven Map<Text,T>/List<T> with recursive Text/Number/Bool leaves, including pure nested List chains; Optional, Map/private mixed layouts, other JSON/native types and unknown leaves require a separately qualified codec")
 	}
 	return result
 }

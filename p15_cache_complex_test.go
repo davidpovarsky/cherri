@@ -117,6 +117,13 @@ func TestP15CacheComplexUnqualifiedShapes(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			var source = "shortcut \"cache rejected\" {version:\"27\"}\nlet cached=cache(key:\"k\",ttl:1){" + tc.source + "\nyield value}\nreturn 1"
 			var _, err = p15CacheCompileRecord(t, source, false, BuildProfileDebug)
+			// Preserve this original case identity as the newly admitted capability.
+			if tc.name == "nested_list" {
+				if err != nil {
+					t.Fatal("qualified present nested List rejected", err)
+				}
+				return
+			}
 			if err == nil || !strings.Contains(err.Error(), "E_CACHE_VALUE_TYPE") {
 				t.Fatalf("unqualified shape lacks cache rejection: %v", err)
 			}

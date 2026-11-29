@@ -23,7 +23,8 @@ func CodecFingerprint() string {
 		"text_literal_object_character:plain_text_producer:deferred_after_interpolated_calls:exact_output_reference:complete_utf16_placeholder_coverage:pure_string_without_references:enclosing_native_input=existing_result_handle:checked_native_declaration_output_contract:semantic_container_fields_after_authored_values:literal_key_order_preserved:function_and_optional_fields:removed_diagnostics_without_pure_carriers\n" +
 		"authored_text_references:declared_String=WFTextTokenString:explicit_native_attachment_slots_preserved:NumberString_image_and_Variable_list_unchanged\n" +
 		"date_field_references:gettimebetweendates:WFTimeUntilFromDate,WFInput:WFTextTokenString:exact_reference_preserved\n" +
-		"main_result:explicit_return:normal_fallthrough=Nothing:validated_outputMode_legacy:exact_native_workflow_preserved\n"
+		"main_result:explicit_return:normal_fallthrough=Nothing:validated_outputMode_legacy:exact_native_workflow_preserved\n" +
+		"typed_field_references:source_owned:Dictionary=1,List=2,Number=3:default_Text_unchanged:whole_List_not_wrapped\n"
 	sum := sha256.Sum256([]byte(codecDescriptor))
 	return hex.EncodeToString(sum[:])
 }
@@ -96,6 +97,18 @@ const (
 	ValRawNative
 )
 
+// ReferenceFieldKind is compiler-owned field intent for an already evaluated
+// reference inside a typed Dictionary or array. The zero value retains the
+// historical Text field. It does not change references in ordinary parameters.
+type ReferenceFieldKind uint8
+
+const (
+	ReferenceFieldDefault ReferenceFieldKind = iota
+	ReferenceFieldDictionary
+	ReferenceFieldList
+	ReferenceFieldNumber
+)
+
 // DictEntry represents a key-value pair in a semantic dictionary.
 type DictEntry struct {
 	Key string
@@ -110,17 +123,18 @@ type DictEntry struct {
 
 // SemanticValue encapsulates an evaluated expression value.
 type SemanticValue struct {
-	Kind         SemanticValueKind
-	BoolVal      bool
-	IntVal       int64
-	FloatVal     float64
-	StrVal       string
-	Ref          *Reference
-	Segments     []TextSegment
-	ListVal      []SemanticValue
-	DictVal      []DictEntry
-	RawNativeVal any
-	Omitted      bool
+	Kind               SemanticValueKind
+	BoolVal            bool
+	IntVal             int64
+	FloatVal           float64
+	StrVal             string
+	Ref                *Reference
+	ReferenceFieldKind ReferenceFieldKind `json:"-" plist:"-"`
+	Segments           []TextSegment
+	ListVal            []SemanticValue
+	DictVal            []DictEntry
+	RawNativeVal       any
+	Omitted            bool
 }
 
 // CallArgument holds an evaluated argument passed to a resolved call.

@@ -21,7 +21,7 @@ func TestCacheStructuralAdmission(t *testing.T) {
 		{types.NewMap(types.Text, types.NewList(types.Bool)), "map<list<bool>>"},
 		{types.NewList(types.NewMap(types.Text, types.NewList(types.Number))), "list<map<list<number>>>"},
 		{types.JsonNull, "null"},
-		{types.NewList(types.NewList(types.Number)), ""},
+		{types.NewList(types.NewList(types.Number)), "list<cell<list<number>>>"},
 		{types.NewList(types.NewOptional(types.Bool)), ""},
 		{types.NewMap(types.Text, types.JsonNull), ""},
 		{types.NewMap(types.Number, types.Text), ""},

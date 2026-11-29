@@ -1,0 +1,91 @@
+[
+  {
+    "name": "number",
+    "source": "shortcut \"nested dynamic number\" {version:\"27\"}\nvar empty:List<Number>=[]\nvar one:List<Number>=[0]\nvar many:List<Number>=[0,-2.5]\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<Number>>=[empty,one,many,one]\nyield value}\nreturn count(cached)\n",
+    "kind": "list<cell<list<number>>>",
+    "depth": 2,
+    "leaf": "number",
+    "expected": [
+      [],
+      [
+        0
+      ],
+      [
+        0,
+        -2.5
+      ],
+      [
+        0
+      ]
+    ]
+  },
+  {
+    "name": "text",
+    "source": "shortcut \"nested dynamic text\" {version:\"27\"}\nvar empty:List<Text>=[]\nvar one:List<Text>=[\"\"]\nvar many:List<Text>=[\"\",\"שלום 🍒\",\"quote \\\" braces {} \\\\ ￼\"]\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<Text>>=[empty,one,many,one]\nyield value}\nreturn count(cached)\n",
+    "kind": "list<cell<list<text>>>",
+    "depth": 2,
+    "leaf": "text",
+    "expected": [
+      [],
+      [
+        ""
+      ],
+      [
+        "",
+        "שלום 🍒",
+        "quote \" braces {} \\ ￼"
+      ],
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "bool",
+    "source": "shortcut \"nested dynamic bool\" {version:\"27\"}\nvar empty:List<Bool>=[]\nvar one:List<Bool>=[false]\nvar many:List<Bool>=[false,true,false]\nlet flags:Map<Text,Bool>={\"f\":false}\nlet nativeFalse=flags[\"f\"]\nvar nativeOne:List<Bool>=[]\nif nativeFalse!=none {nativeOne=[nativeFalse]}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<Bool>>=[empty,one,nativeOne,many,nativeOne]\nyield value}\nreturn count(cached)\n",
+    "kind": "list<cell<list<bool>>>",
+    "depth": 2,
+    "leaf": "bool",
+    "expected": [
+      [],
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false,
+        true,
+        false
+      ],
+      [
+        false
+      ]
+    ]
+  },
+  {
+    "name": "child_cell",
+    "source": "shortcut \"nested dynamic child_cell\" {version:\"27\"}\nvar empty:List<List<Number>>=[]\nvar one:List<List<Number>>=[[]]\nvar many:List<List<Number>>=[[],[0,-2.5],[]]\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<List<Number>>>=[empty,one,many,one]\nyield value}\nreturn count(cached)\n",
+    "kind": "list<cell<list<cell<list<number>>>>>",
+    "depth": 3,
+    "leaf": "number",
+    "expected": [
+      [],
+      [
+        []
+      ],
+      [
+        [],
+        [
+          0,
+          -2.5
+        ],
+        []
+      ],
+      [
+        []
+      ]
+    ]
+  }
+]
