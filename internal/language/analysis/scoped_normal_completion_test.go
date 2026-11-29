@@ -34,7 +34,7 @@ func TestScopedReturningBranchesKeepNormalResult(t *testing.T) {
 		{"normal_list", "if flag { return 7 } else { yield [2, 3] }", "count(selected)", types.NewList(types.Number)},
 		{"normal_dictionary", "if flag { return 7 } else { yield {\"value\": 2} }", "count(selected)", types.NewMap(types.Text, types.Number)},
 	}
-	for _, construct := range []string{"measure(\"normal\")", "cache(\"normal\", 60)"} {
+	for _, construct := range []string{"measure(\"normal\")", "cache(\"normal\", ttl: 60)"} {
 		for _, tc := range cases {
 			t.Run(construct+"/"+tc.name, func(t *testing.T) {
 				var text = "function chooseScopedReturn(flag: Bool) -> Number {\nlet selected = " + construct + " {\n" + tc.body + "\n}\nreturn " + tc.use + "\n}\nlet actual = chooseScopedReturn(true)"
