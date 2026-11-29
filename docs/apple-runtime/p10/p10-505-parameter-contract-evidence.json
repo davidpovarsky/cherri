@@ -23668,7 +23668,7 @@
         "testName": "OptionalParams_setClipboard",
         "testInput": "#define name ParamContractTest\n#include 'actions/sharing'\nsetClipboard(Ask, true, \"opt_sample\")",
         "expectedBehavior": "compiles both without and with explicit optional arguments and emits expected wire keys",
-        "actualBehavior": "verified omitted (1 keys) vs explicit (3 keys) plist serialization",
+        "actualBehavior": "verified omitted (2 keys) vs explicit (4 keys) plist serialization",
         "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#OptionalParams"
       },
       "enumValidation": {
