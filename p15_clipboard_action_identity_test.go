@@ -393,7 +393,11 @@ func TestP15ClipboardGeneratedIdentityNativeExact(t *testing.T) {
 						rawSource = "native.action(\"" + generatedClipboardIdentifier + "\""
 					}
 					if present {
-						literal, err := encodePlistValueToLiteral(params)
+						nativeParams, ok := params.(map[string]any)
+						if !ok {
+							t.Fatalf("fixture parameters have type %T, want map[string]any", params)
+						}
+						literal, err := encodePlistValueToLiteral(nativeParams)
 						if err != nil {
 							t.Fatal(err)
 						}
