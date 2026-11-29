@@ -1,0 +1,103 @@
+{
+  "schema": "cherri.actions-app-evidence-registry/v1",
+  "task": "1220372963578685",
+  "scope": "Nine observed identifiers; public descriptor metadata and synthetic transport evidence only",
+  "source": {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "version": "4.0.1",
+    "extractionFile": "actions-app-intents.json",
+    "sha256": "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c062",
+    "intentCount": 99,
+    "parameterCount": 301,
+    "versionFile": "actions-version.txt",
+    "versionFileSha256": "cd6321af37482f49efc326524a9fcd7fc86902a48da8d4bbd3dc718d290c3fea",
+    "extractionRun": "https://github.com/davidpovarsky/cherri/actions/runs/39821499226",
+    "extractionSource": "1120c1eb5db1806f44ade9da57e05efa2e525add",
+    "shortcutKit": "ee52c32937053268e4a035eba4b372fe77ec6411",
+    "pure": "bcc0095754e2cc0baaeb4d93dae172b8153b4716"
+  },
+  "versionScope": {
+    "match": "EXACT_EVIDENCE_VERSION",
+    "version": "4.0.1",
+    "installedVersionVerified": false,
+    "consumerEnforcementImplemented": false,
+    "policy": "Metadata is evidence only for this extraction. Other versions require native evidence; absence here does not prove removal or universal unavailability."
+  },
+  "descriptorFixture": "tests/language-v2/actions-app-4.0.1-known-descriptors.json",
+  "importContract": {
+    "classification": "EXACT_NATIVE_FALLBACK",
+    "reasonCode": "THIRD_PARTY_NO_CANONICAL_DEF",
+    "namedCallsAdded": 0
+  },
+  "externalBridgeStatus": "BLOCKED_ORIGINAL_INTERFACE_NOT_RECOVERED",
+  "runtimeStatus": "NOT_EXECUTED",
+  "entries": [
+    {
+      "identifier": "com.sindresorhus.Actions.CreateColorImageIntent",
+      "status": "OBSERVED_DESCRIPTOR",
+      "evidenceVersion": "4.0.1",
+      "fixtureRow": 0,
+      "parameterCount": 4,
+      "nativeExecution": "NOT_EXECUTED"
+    },
+    {
+      "identifier": "com.sindresorhus.Actions.IsLocationServicesEnabledIntent",
+      "status": "OBSERVED_DESCRIPTOR",
+      "evidenceVersion": "4.0.1",
+      "fixtureRow": 1,
+      "parameterCount": 0,
+      "nativeExecution": "NOT_EXECUTED"
+    },
+    {
+      "identifier": "com.sindresorhus.Actions.PickColorIntent",
+      "status": "OBSERVED_DESCRIPTOR",
+      "evidenceVersion": "4.0.1",
+      "fixtureRow": 2,
+      "parameterCount": 2,
+      "nativeExecution": "NOT_EXECUTED"
+    },
+    {
+      "identifier": "com.sindresorhus.Actions.ColorIntent",
+      "status": "NEEDS_NATIVE_EVIDENCE",
+      "evidenceVersion": "4.0.1",
+      "reason": "Exact identifier absent from the pinned extraction; descriptor and availability must not be inferred.",
+      "nativeExecution": "NOT_EXECUTED"
+    },
+    {
+      "identifier": "com.sindresorhus.Actions.IsConnectedToVPNIntent",
+      "status": "NEEDS_NATIVE_EVIDENCE",
+      "evidenceVersion": "4.0.1",
+      "reason": "Exact identifier absent from the pinned extraction; descriptor and availability must not be inferred.",
+      "nativeExecution": "NOT_EXECUTED"
+    },
+    {
+      "identifier": "com.sindresorhus.Actions.GetDeviceDetailsExtended",
+      "status": "NEEDS_NATIVE_EVIDENCE",
+      "evidenceVersion": "4.0.1",
+      "reason": "Exact identifier absent from the pinned extraction; descriptor and availability must not be inferred.",
+      "nativeExecution": "NOT_EXECUTED"
+    },
+    {
+      "identifier": "com.sindresorhus.Actions.IsLowPowerModeIntent",
+      "status": "NEEDS_NATIVE_EVIDENCE",
+      "evidenceVersion": "4.0.1",
+      "reason": "Exact identifier absent from the pinned extraction; descriptor and availability must not be inferred.",
+      "nativeExecution": "NOT_EXECUTED"
+    },
+    {
+      "identifier": "com.sindresorhus.Actions.IsOnlineIntent",
+      "status": "NEEDS_NATIVE_EVIDENCE",
+      "evidenceVersion": "4.0.1",
+      "reason": "Exact identifier absent from the pinned extraction; descriptor and availability must not be inferred.",
+      "nativeExecution": "NOT_EXECUTED"
+    },
+    {
+      "identifier": "com.sindresorhus.Actions.SortListIntent",
+      "status": "NEEDS_NATIVE_EVIDENCE",
+      "evidenceVersion": "4.0.1",
+      "reason": "Exact identifier absent from the pinned extraction; descriptor and availability must not be inferred.",
+      "nativeExecution": "NOT_EXECUTED"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+[
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.CreateColorImageIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "CreateColorImageIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Create Color Image",
+    "description": "Creates a solid color image.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "color",
+        "title": "Hex Color",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "width",
+        "title": "Width",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "height",
+        "title": "Height",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "opacity",
+        "title": "Opacity",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.IsLocationServicesEnabledIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "IsLocationServicesEnabledIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Is Location Services Enabled",
+    "description": "Returns whether location services are enabled on the device.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.PickColorIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "PickColorIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Pick Color",
+    "description": "Lets you pick a color using the system color picker.\n\nOptionally pick a color from an image.\n\nNOTE: On iOS, you need to pick a color within 25 seconds, otherwise the action times out (iOS limitation).",
+    "discoverable": true,
+    "openAppWhenRun": true,
+    "parameters": [
+      {
+        "name": "initialColor",
+        "title": "Initial Color",
+        "optional": true,
+        "valueType": {
+          "entity": {
+            "wrapper": {
+              "typeName": "ColorAppEntity"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "referenceImage",
+        "title": "Reference Image",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  }
+]
