@@ -542,6 +542,27 @@ static void CherriCompleteNormal(id completion) {
     }
     UIView *view=controller.view;
     CherriRequire(view.window==window, @"ACTUAL_PRESENTING_VIEW_WINDOW");
+    UIApplicationState applicationState=UIApplication.sharedApplication.applicationState;
+    UIWindowScene *windowScene=window.windowScene;
+    CherriRequire(windowScene &&
+        [UIApplication.sharedApplication.connectedScenes containsObject:windowScene],
+        @"ACTUAL_CONNECTED_RECEIVER_WINDOW_SCENE");
+    UISceneActivationState sceneActivationState=windowScene.activationState;
+    NSString *sceneSessionIdentifier=windowScene.session.persistentIdentifier;
+    CherriRequire([sceneSessionIdentifier isKindOfClass:NSString.class] &&
+        sceneSessionIdentifier.length, @"ACTUAL_RECEIVER_SCENE_SESSION");
+    NSDictionary *foreground=@{@"schema":@"cherri-native-original-foreground/1",
+        @"runNonce":self.context[@"runNonce"],@"deviceUdid":self.context[@"deviceUdid"],
+        @"applicationState":@(applicationState),@"sceneActivationState":@(sceneActivationState),
+        @"sceneSessionIdentifier":sceneSessionIdentifier,
+        @"windowIsKeyWindow":window.isKeyWindow ? @YES : @NO,
+        @"windowHidden":window.hidden ? @YES : @NO,
+        @"viewBoundToCurrentWindow":view.window==window ? @YES : @NO};
+    CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"native-foreground.original.json"],
+        CherriJSON(foreground));
+    CherriRequire(applicationState==UIApplicationStateActive &&
+        sceneActivationState==UISceneActivationStateForegroundActive,
+        @"ACTUAL_FOREGROUND_ACTIVE_RECEIVER_REQUIRED");
     self.nativeUserInterface=[(id<CherriObservedNativeUIKitHost>)[cls alloc] initWithView:view viewController:controller];
     CherriRequire(self.nativeUserInterface && object_getClass(self.nativeUserInterface)==cls &&
         CherriGet(self.nativeUserInterface,@"view")==view &&
