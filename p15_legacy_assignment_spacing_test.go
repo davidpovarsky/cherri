@@ -108,8 +108,8 @@ func TestP15LegacyAssignmentOperatorSpacing(t *testing.T) {
 			})
 		}
 	}
-	// Function dispatch placeholders use the existing derived allocator so the
-	// full native dictionaries can be compared without discarding literal data.
+	// Derived IDs are replayable for the same source, while private inline names
+	// also include source positions. Prove only that one producer/name relation.
 	t.Run("function", func(t *testing.T) {
 		source := "function echo(text value): text {\noutput(\"{@value}\")\n}\nconst result = echo(text(\"FUNCTION_INPUT\"))\ngetVariable(result)\n"
 		canonical := compileDerivedUUID(t, source, "P15AssignmentContext", true, true)
@@ -117,8 +117,8 @@ func TestP15LegacyAssignmentOperatorSpacing(t *testing.T) {
 			t.Run(layout.name, func(t *testing.T) {
 				variant := strings.ReplaceAll(source, " = ", layout.before+"="+layout.after)
 				actual := compileDerivedUUID(t, variant, "P15AssignmentContext", true, true)
-				if !reflect.DeepEqual(canonical, actual) {
-					t.Fatalf("assignment layout changed the exact function graph: %s", firstPlistDiffPath(canonical, actual, "workflow"))
+				if err := p15AssignmentFunctionGraphError(canonical, actual); err != nil {
+					t.Fatal(err)
 				}
 			})
 		}

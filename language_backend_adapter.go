@@ -1114,7 +1114,10 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 	if err := validateReleaseMacroReferences(s.shortcut.WFWorkflowActions, s.buildProfile); err != nil {
 		return nil, err
 	}
-	if s.hasRawWorkflow || len(s.rawWorkflow) > 0 {
+	// Exact action parameter presence is independent of a workflow header.
+	// The struct encoder omits an empty map, so reuse the exact merge path
+	// whenever an action explicitly owns that distinction.
+	if s.hasRawWorkflow || len(s.rawWorkflow) > 0 || len(s.exactActionParams) > 0 {
 		if !s.rawWorkflowExact {
 			if len(s.shortcut.WFWorkflowTypes) == 0 {
 				s.shortcut.WFWorkflowTypes = schema.DefaultWorkflowTypes()

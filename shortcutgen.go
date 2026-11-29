@@ -278,7 +278,49 @@ func makeVariableValueAction(token *token, customOutputName *string, varUUID *st
 		return
 	}
 
+	// A constant reference owns an immutable snapshot at this declaration.
+	// Allocating its UUID without emitting a producer leaves every alias
+	// consumer dangling and discards the reference's coercion/property chain.
+	if token.typeof == Variable && token.valueType == Variable && variables[token.ident].constant {
+		variable := token.value.(varValue)
+		if makeLegacyClipboardSnapshot(variable, &reference) {
+			return
+		}
+		var value any = legacyInlineSnapshotAction(actionArgument{valueType: Variable, value: token.value})
+		makeVariableValue(&reference, Action, &value)
+		return
+	}
+
 	makeVariableValue(&reference, token.valueType, &token.value)
+}
+
+// Get Variable does not read a native Clipboard attachment. Capture Clipboard
+// once through its established parameterless action, then apply any original
+// transformations to that immutable producer before binding the alias.
+func makeLegacyClipboardSnapshot(variable varValue, reference *WFActionReference) bool {
+	identifier, _ := variable.value.(string)
+	if variable.descriptor != nil || identifier != "Clipboard" {
+		return false
+	}
+	encoded, okay := variableValue(variable).(WFTextTokenAttachment)
+	if !okay || encoded.Value.Type != "Clipboard" {
+		parserError("Clipboard binding did not encode as its native attachment.")
+		return true
+	}
+	if len(encoded.Value.Aggrandizements) == 0 {
+		addStdAction("getclipboard", attachReferenceToParams(map[string]any{}, reference))
+		return true
+	}
+
+	salt := "clipboard-snapshot:" + reference.CustomOutputName
+	capturedUUID := createUUID(&salt)
+	addStdAction("getclipboard", map[string]any{"UUID": capturedUUID})
+	encoded.Value.Type = "ActionOutput"
+	encoded.Value.OutputUUID = capturedUUID
+	addStdAction("getvariable", attachReferenceToParams(map[string]any{
+		"WFVariable": encoded,
+	}, reference))
+	return true
 }
 
 func makeVariableValue(reference *WFActionReference, valueType tokenType, value *any) {

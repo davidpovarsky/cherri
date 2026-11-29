@@ -16,10 +16,20 @@ import (
 
 func p15ClipboardRoot(t *testing.T, source string, legacy bool, profile BuildProfile) map[string]any {
 	t.Helper()
+	if legacy {
+		source = "#include 'actions/sharing'\n" + source
+	}
+	return p15ClipboardSourceRoot(t, source, legacy, profile)
+}
+
+// Imported programs already carry their own required includes. Compile their
+// exact source instead of adding the ordinary clipboard fixture prelude.
+func p15ClipboardSourceRoot(t *testing.T, source string, legacy bool, profile BuildProfile) map[string]any {
+	t.Helper()
 	var root map[string]any
 	var err error
 	if legacy {
-		root, err = compileLegacySourceToRawMapInMemoryWithProfile("#include 'actions/sharing'\n"+source, profile)
+		root, err = compileLegacySourceToRawMapInMemoryWithProfile(source, profile)
 	} else {
 		var raw []byte
 		raw, err = CompileSourceToPlistWithOptions("P15ClipboardIdentity.cherri", source, CompileOptions{BuildProfile: profile})
@@ -457,7 +467,7 @@ func TestP15ClipboardGeneratedIdentityNativeExact(t *testing.T) {
 					func() {
 						defer func() { PreOverlayCaptureHook = previous }()
 						PreOverlayCaptureHook = func(_ string, actions []any) { captured = deepClonePlistSlice(actions) }
-						actual := p15ClipboardRoot(t, source, legacy, profile)
+						actual := p15ClipboardSourceRoot(t, source, legacy, profile)
 						if err := p15NativePreservationError(document.RawRoot, actual); err != nil {
 							t.Fatal(err)
 						}
@@ -477,7 +487,7 @@ func TestP15ClipboardGeneratedIdentityNativeExact(t *testing.T) {
 					if err != nil {
 						t.Fatal(err)
 					}
-					actual := p15ClipboardRoot(t, source, legacy, profile)
+					actual := p15ClipboardSourceRoot(t, source, legacy, profile)
 					if err := p15NativePreservationError(document.RawRoot, actual); err != nil {
 						t.Fatal(err)
 					}
