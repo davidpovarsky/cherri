@@ -51,7 +51,16 @@ func recordDebugExpandedActions(macroName string, startIdx int, expanded []Short
 		resetDebugInstrumentationManifest()
 	}
 	isCollector := macroName == "debugExportTrace"
-	for offset, act := range expanded {
+	for offset := range expanded {
+		act := &expanded[offset]
+		if act.WFWorkflowActionIdentifier == "is.workflow.actions.appendvariable" &&
+			act.WFWorkflowActionParameters["WFVariableName"] == debugLogVariableName && act.debugEvent == nil {
+			debugMarkLogEvent(expanded[offset:offset+1], debugLegacySourceType(Variable), "", false)
+		}
+		if macroName == "debugClearLogs" && act.WFWorkflowActionIdentifier == "is.workflow.actions.setvariable" &&
+			act.WFWorkflowActionParameters["WFVariableName"] == debugLogVariableName {
+			act.debugClear = true
+		}
 		idx := startIdx + offset
 		if isCollector {
 			currentDebugInstrumentation.collectorIdxs[idx] = true
@@ -481,7 +490,7 @@ func resolveDebugMacroCall(name string, params map[string]any, prior []ShortcutA
 		if _, err := debugLiteralFlag(params, "WFDebugShowLogsAsText", name); err != nil {
 			return nil, err
 		}
-		_, labeled, labelErr := debugLiteralLogLabel(params, name)
+		label, labeled, labelErr := debugLiteralLogLabel(params, name)
 		if labelErr != nil {
 			return nil, labelErr
 		}
@@ -495,7 +504,17 @@ func resolveDebugMacroCall(name string, params map[string]any, prior []ShortcutA
 				flags[k] = value
 			}
 		}
-		return buildDebugStdlibActions("debugLog", flags, outputUUID, outputName)
+		expanded, buildErr := buildDebugStdlibActions("debugLog", flags, outputUUID, outputName)
+		if buildErr == nil {
+			// An unrecognized reference retains Unknown provenance; the raw
+			// append above keeps its exact original input and evaluation.
+			sourceUUID := ""
+			if source, exact := debugExactSourceOutput(ref); exact {
+				sourceUUID = source.OutputUUID
+			}
+			debugMarkLogEvent(expanded, debugSourceTypeForOutput(prior, sourceUUID), label, labeled)
+		}
+		return expanded, buildErr
 	}
 	if name == "debugTraceEvent" {
 		stage, _ := params["WFDebugTraceStage"].(string)
@@ -532,7 +551,11 @@ func resolveDebugMacroCall(name string, params map[string]any, prior []ShortcutA
 		cloned[debugLabelContextKey] = true
 		params = cloned
 	}
-	return buildDebugStdlibActions(name, params, outputUUID, outputName)
+	expanded, err := buildDebugStdlibActions(name, params, outputUUID, outputName)
+	if err == nil && name == "debugExport" {
+		err = debugMarkExport(expanded, params)
+	}
+	return expanded, err
 }
 
 // A logged value must be an Apple WFTextTokenAttachment (not a string).

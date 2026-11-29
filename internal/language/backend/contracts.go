@@ -146,6 +146,8 @@ type ResolvedCall struct {
 	NodeID          string
 	// VisualSourceOrigin is opt-in authored-call provenance, never a native field.
 	VisualSourceOrigin *VisualSourceOrigin
+	// SourceResultType is analyzed compiler provenance, never an Apple field.
+	SourceResultType DebugSourceType `json:"-" plist:"-"`
 }
 
 // ControlFlowKind defines control flow structures.

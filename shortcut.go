@@ -37,6 +37,11 @@ type Shortcut struct {
 var shortcut Shortcut
 
 type ShortcutAction struct {
+	// Compiler-only provenance is never serialized into the native plist.
+	debugSource                *debugSourceProducer
+	debugEvent                 *debugSourceEvent
+	debugExport                *debugSourceExportMarker
+	debugClear                 bool
 	rawNativeEnvelope          map[string]any
 	WFWorkflowActionIdentifier string
 	WFWorkflowActionParameters map[string]any `plist:",omitempty"`

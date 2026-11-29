@@ -365,6 +365,10 @@ func makeAction(arguments []actionArgument, reference *WFActionReference) {
 	}
 	// Additionally add the output name and UUID of this action if provided
 	addAction(ident, attachReferenceToParams(params, reference))
+	if !isRawAction {
+		last := len(shortcut.WFWorkflowActions) - 1
+		debugMarkLegacyAction(&shortcut.WFWorkflowActions[last], currentAction.identifier, currentAction.definition.outputType, arguments, shortcut.WFWorkflowActions[:last])
+	}
 	if hasEnvelope {
 		shortcut.WFWorkflowActions[len(shortcut.WFWorkflowActions)-1].rawNativeEnvelope = rawEnvelope
 	}

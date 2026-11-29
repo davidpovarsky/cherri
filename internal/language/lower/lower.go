@@ -2027,6 +2027,7 @@ func (l *Lowerer) lowerBindingNamed(source *syntax.BindingStmt, name string) err
 		}
 		l.bindings[b.Name] = ref
 		l.rememberTaggedBinding(ref)
+		l.rememberDebugBinding(ref)
 	}
 
 	return nil
@@ -5809,6 +5810,9 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 		visualOrigin = l.visualSourceOrigin(call)
 	}
 
+	// Preserve the analyzed authored node before pack expansion clones it.
+	debugSourceResultType := l.debugCallSourceType(call, actionName)
+
 	// Expand only the explicit outer argument pack. The same canonical binder
 	// validates it during analysis; existing source-order snapshots now apply
 	// separately to each original element, without changing nested values.
@@ -5962,6 +5966,7 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 			Arguments:          callArgs,
 			NodeID:             uuid,
 			VisualSourceOrigin: visualOrigin,
+			SourceResultType:   debugSourceResultType,
 		}
 
 		// All authored arguments and their required snapshots now exist. Pure

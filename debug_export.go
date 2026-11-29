@@ -17,7 +17,7 @@ func registerDebugExportMacro() {
 		identifier: "setitemname", outputType: Variable,
 		doc: selfDoc{
 			title:       "Export Local Debug File",
-			description: "Return one local JSON or text artifact without saving, sharing or uploading. Payloads stay fully redacted by default. Explicit redactSensitive:false exports Text, native Number display text, ISO 8601 Dates and bounded Dictionary field diagnostics. It never reconstructs source Bool, null or List boundaries. Nonempty literal redactKeys opts into structural field filtering, including credential and URL/query keys; with redactSensitive:true Text and all non-Dictionary top-level payloads stay redacted. Empty keys do not widen default disclosure. Unsupported native or nested values have explicit statuses. Dates/labels remain separately opt-in. Native File-class acceptance remains open.",
+			description: "Return one local JSON or text artifact without saving, sharing or uploading. Payloads stay fully redacted by default. Explicit redactSensitive:false exports Text, native Number display text, ISO 8601 Dates and bounded Dictionary field diagnostics. Native item rows never guess source Bool, null or List boundaries. When analyzed Bool or flat-list log events are present, a separate sourceEvents section carries compiler-bound source contracts and checked append ranges, including empty events. Unproven Optional presence, private null/nested cells and heterogeneous list layouts remain unsupported. Nonempty literal redactKeys opts into structural field filtering, including credential and URL/query keys; with redactSensitive:true Text and all non-Dictionary top-level payloads stay redacted. Empty keys do not widen default disclosure. Unsupported native or nested values have explicit statuses. Dates/labels remain separately opt-in. Native File-class acceptance remains open.",
 			category:    "debug",
 		},
 		parameters: []parameterDefinition{
@@ -38,6 +38,8 @@ type debugExportOptions struct {
 	includeDates  bool
 	includeLabels bool
 	redactKeys    []string
+	// sourceEvents is compiler-only; source syntax cannot request a forged sidecar.
+	sourceEvents bool
 }
 
 func parseDebugExportOptions(params map[string]any) (debugExportOptions, error) {

@@ -293,6 +293,7 @@ func (s *CanonicalBackendSession) emitResolvedCallWithPageCallback(call backend.
 		WFWorkflowActionIdentifier: fullIdent,
 		WFWorkflowActionParameters: params,
 	}
+	debugMarkCanonicalProducer(&action, ident, call.SourceResultType, s.shortcut.WFWorkflowActions)
 	s.shortcut.WFWorkflowActions = append(s.shortcut.WFWorkflowActions, action)
 	if capturePreviewOrigin {
 		s.rememberPreviewSourceCall(call, params, fullIdent, previewPositions, previewWrites)
@@ -1093,6 +1094,12 @@ func (s *CanonicalBackendSession) AddImportQuestion(q map[string]any) {
 }
 
 func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
+	withEvents, positions, sourceEventErr := finalizeDebugSourceEvents(s.shortcut.WFWorkflowActions)
+	if sourceEventErr != nil {
+		return nil, sourceEventErr
+	}
+	s.shortcut.WFWorkflowActions = withEvents
+	s.exactActionParams = debugReindexExactActions(s.exactActionParams, positions)
 	if err := s.finalizeImportQuestions(); err != nil {
 		return nil, err
 	}

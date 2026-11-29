@@ -82,6 +82,22 @@ func generateShortcutWithProfile(profile BuildProfile) {
 	if shortcut.WFWorkflowImportQuestions == nil {
 		shortcut.WFWorkflowImportQuestions = []WFQuestion{}
 	}
+	withEvents, positions, sourceEventErr := finalizeDebugSourceEvents(shortcut.WFWorkflowActions)
+	if sourceEventErr != nil {
+		exit(sourceEventErr.Error())
+	}
+	shortcut.WFWorkflowActions = withEvents
+	exactActionParamsPresence = debugReindexExactActions(exactActionParamsPresence, positions)
+	if positions != nil {
+		for i := range shortcut.WFWorkflowImportQuestions {
+			old := shortcut.WFWorkflowImportQuestions[i].ActionIndex
+			position, found := positions[old]
+			if !found {
+				exit("DEBUG_EXPORT_SOURCE: unresolved import-question index")
+			}
+			shortcut.WFWorkflowImportQuestions[i].ActionIndex = position
+		}
+	}
 
 	if args.Using("debug") {
 		printShortcutGenDebug()
@@ -302,6 +318,9 @@ func makeVariableValue(reference *WFActionReference, valueType tokenType, value 
 		addStdAction("dictionary", attachReferenceToParams(map[string]any{
 			"WFItems": makeExplicitDictionaryValue(value),
 		}, reference))
+	}
+	if valueType != Action && valueType != Variable && valueType != Arr && len(shortcut.WFWorkflowActions) > 0 {
+		debugMarkSourceProducer(&shortcut.WFWorkflowActions[len(shortcut.WFWorkflowActions)-1], debugLegacySourceType(valueType))
 	}
 }
 

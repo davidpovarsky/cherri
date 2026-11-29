@@ -268,7 +268,7 @@ func (m *debugExportMetadata) labeledRows() WFTextTokenAttachment {
 func buildDebugExportMetadataActions(options debugExportOptions, resultUUID, resultName string) []ShortcutAction {
 	b := &debugExportExpansion{}
 	m := &debugExportMetadata{b: b, options: options, prefix: "__cherri_debug_export_" + strings.ReplaceAll(strings.ToUpper(nextGeneratedUUID("debug-export-metadata")), "-", "") + "_"}
-	if m.payloadEnabled() {
+	if m.payloadEnabled() || options.sourceEvents {
 		m.textType = b.kind(b.text("Cherri export Text witness"))
 		m.numberType = b.kind(b.number(0))
 		var fields any = []WFDictionaryFieldValueItem{}
@@ -319,14 +319,32 @@ func buildDebugExportMetadataActions(options debugExportOptions, resultUUID, res
 	if m.payloadEnabled() {
 		boundaries = `,"sourceTypePolicy":"source-types-not-reconstructed","collectionPolicy":"native-item-stream","nullPolicy":"absence-not-reconstructed"`
 	}
+	var sourceEvents, sourceCoverage WFTextTokenAttachment
+	if options.sourceEvents {
+		sourceRows := m.sourceEventRows(rows)
+		sourceCoverage = m.sourceEventCoverage()
+		sourceEvents = b.produce("text.combine", map[string]any{
+			"text": sourceRows, "WFTextSeparator": "Custom", "WFTextCustomSeparator": ",",
+		})
+	}
 	var envelope any
 	if options.format == "json" {
-		envelope = debugExportTextToken(
-			`{"schemaVersion":"`+debugExportSchemaVersion+`","scope":"run-local-native-items","payloadPolicy":"`+policy+
-				`","dates":"`+dates+`","labels":"`+labels+`"`+boundaries+`,"entries":[`, combined, "]}")
+		parts := []any{`{"schemaVersion":"` + debugExportSchemaVersion + `","scope":"run-local-native-items","payloadPolicy":"` + policy +
+			`","dates":"` + dates + `","labels":"` + labels + `"` + boundaries + `,"entries":[`, combined, "]"}
+		if options.sourceEvents {
+			parts = append(parts, `,"sourceEventPolicy":"analyzed-source-to-raw-append","sourceEventCoverage":`, sourceCoverage, `,"sourceEvents":[`, sourceEvents, "]")
+		}
+		parts = append(parts, "}")
+		envelope = debugExportTextToken(parts...)
 	} else {
 		envelope = debugExportTextToken("Cherri Debug Export 1\nScope: run-local native items\nPayload policy: "+policy+
 			"\nDates: "+dates+"\nLabels: "+labels+"\nEntry encoding: JSON lines; scalar presentations use base64-utf8\nSource types: source-types-not-reconstructed\nCollection policy: native-item-stream\n\n", combined)
+	}
+	if options.sourceEvents && options.format == "text" {
+		// Keep the original item JSON lines and append one complete JSON object
+		// containing source events; private payload policy remains unchanged.
+		original := b.produce("gettext", map[string]any{"WFTextActionText": envelope})
+		envelope = debugExportTextToken(original, "\nSource events (JSON):\n{\"sourceEventCoverage\":", sourceCoverage, ",\"sourceEvents\":[", sourceEvents, "]}\n")
 	}
 	content := b.produce("gettext", map[string]any{"WFTextActionText": envelope})
 	encoded := b.base64(content)
