@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
-  "sourceCommit": "5389cf70b3ccda8dd9656bdbb479db2972b1d1f6",
-  "inputDependencyFingerprint": "96adffd240d1f8b0ebd7e4b92958a78656e17cb1c1b16b1a7ece1caeff8d71a5",
+  "sourceCommit": "550777dee1295ecdac7fdcca2bc9947389937ffc",
+  "inputDependencyFingerprint": "543952865377d726a57744a976c0f9d37cb24922ab3334a9689ea7eeae22f182",
   "totalCatalogEntries": 505,
   "summary": {
     "totalEntries": 505,
@@ -5055,7 +5055,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[currentDate]; debug_labels_test.go; p15_cache_complex_test.go; p15_content_conversion_acceptance_test.go",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[currentDate]; debug_labels_test.go; p15_cache_complex_test.go; p15_cache_nested_lists_test.go",
       "emittedParameterKeys": [
         "WFDateActionMode"
       ],
@@ -10944,7 +10944,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[getClipboard]",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[getClipboard]; p15_legacy_constant_snapshot_test.go",
       "emittedParameterKeys": [],
       "knownLimitations": "None"
     },
@@ -15662,7 +15662,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[getPhoneNumbers]",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[getPhoneNumbers]; p15_content_input_test.go",
       "emittedParameterKeys": [
         "WFInput"
       ],
@@ -16931,7 +16931,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[getText]; p15_combined_parameter_forms_test.go; p15_custom_codec_acceptance_test.go; p15_loop_control_acceptance_test.go",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[getText]; p15_combined_parameter_forms_test.go; p15_content_input_test.go; p15_custom_codec_acceptance_test.go",
       "emittedParameterKeys": [
         "WFInput"
       ],
@@ -25170,7 +25170,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[randomNumber]",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[randomNumber]; p15_scoped_control_results_legacy_test.go",
       "emittedParameterKeys": [
         "WFRandomNumberMaximum",
         "WFRandomNumberMinimum"
@@ -30783,8 +30783,9 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[setClipboard]; p15_combined_arithmetic_test.go; p15_combined_index_arithmetic_test.go; p15_function_acceptance_test.go",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[setClipboard]; p15_clipboard_action_identity_test.go; p15_combined_arithmetic_test.go; p15_combined_index_arithmetic_test.go",
       "emittedParameterKeys": [
+        "UUID",
         "WFInput"
       ],
       "knownLimitations": "None"
