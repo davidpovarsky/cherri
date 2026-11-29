@@ -70,8 +70,22 @@ func TestCombinedEditorProducerInventory(t *testing.T) {
 	var ids []string
 	var assertions, ui = map[string]string{}, map[string]string{}
 	applyRuntimeAndUIMappings("RP39", combinedEditorRequiredTiers, &ids, assertions, ui)
-	if len(ids) != 0 || len(assertions) != 0 || len(ui) != 0 {
-		t.Fatal("uncombined E03/E04 mapping supplied RP39 UI evidence")
+	// Required metadata enrolls this dedicated producer; actual native credit
+	// still requires its original source/process/artifact intake. Historical
+	// editor mappings cannot substitute for this complete joined scenario.
+	if !reflect.DeepEqual(ids, []string{"CherriJoinedContractUITests/testRP39ActualCombinedEditorAndDelayedAnalysisUI"}) || len(assertions) != 0 ||
+		!reflect.DeepEqual(ui, map[string]string{
+			"actual_combined_editor_ui": "true",
+			"format_twice_idempotent_ui": "true",
+			"scoped_unicode_rename_ui": "true",
+			"comments_literals_preserved": "true",
+			"real_analysis_reordered_ui": "true",
+			"current_revision_only": "true",
+			"actual_utf16_caret_observed": "true",
+			"exact_rendered_utf16_diagnostics": "true",
+			"no_fabricated_compiler_results": "true",
+		}) {
+		t.Fatal("RP39 must enroll only its dedicated native method and exact required UI assertions")
 	}
 	var runner = NewRunner()
 	for _, id := range []string{"E03", "E04", "E05", "P05", "RP40", "RP41", "BRG27"} {

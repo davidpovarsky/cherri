@@ -73,8 +73,20 @@ func TestPreviewEditProducerInventory(t *testing.T) {
 	var ids []string
 	assertions, ui := map[string]string{}, map[string]string{}
 	applyRuntimeAndUIMappings("RP41", previewEditRequiredTiers, &ids, assertions, ui)
-	if len(ids) != 0 || len(assertions) != 0 || len(ui) != 0 {
-		t.Fatal("generic E07 UI metadata supplied the distinct joined RP41 scenario")
+	// Required metadata enrolls this dedicated producer; actual native credit
+	// still requires its original source/process/artifact intake. Historical
+	// editor mappings cannot substitute for this complete joined scenario.
+	if !reflect.DeepEqual(ids, []string{"CherriPreviewDocumentUITests/testRP41ActualMappedAndGeneratedPreviewSourceUI"}) || len(assertions) != 0 ||
+		!reflect.DeepEqual(ui, map[string]string{
+			"actual_mapped_generated_preview_ui": "true",
+			"rich_graph_mapped_parameter_edit": "true",
+			"exact_source_region_preserved": "true",
+			"actual_generated_edit_rejected_ui": "true",
+			"readonly_explanation_rendered": "true",
+			"native_rebuild_source_authority": "true",
+			"no_convenience_edit_or_fake_index": "true",
+		}) {
+		t.Fatal("RP41 must enroll only its dedicated native method and exact required UI assertions")
 	}
 	runner := NewRunner()
 	for _, id := range []string{"E07", "RP39", "RP40", "RP51", "BRG27", "BRG28"} {

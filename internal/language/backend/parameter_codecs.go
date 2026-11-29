@@ -22,3 +22,18 @@ func IsRegisteredParameterCodec(name string) bool {
 		return false
 	}
 }
+
+// ParameterRequiresReference applies the declared accepted-form contract before
+// a codec's default. Explicit text codecs and native token-string fields accept
+// composed text directly; token-only content inputs require a value producer.
+func ParameterRequiresReference(codec, wireKey string, acceptedForms []string) bool {
+	if codec == CodecText || codec == CodecTextToken {
+		return false
+	}
+	for _, form := range acceptedForms {
+		if form == "literal" || form == "tokenString" {
+			return false
+		}
+	}
+	return codec == CodecToken || wireKey == "WFInput"
+}
