@@ -159,10 +159,10 @@ bound to the actual 662c26d compiler binary.
 classification and provenance checks, validates the three observed
 descriptors independently, and reuses the existing native import helper
 for the same 24 transport paths. The original Location test and its fourteen
-negative cases remain unchanged. The new Go test source was parsed and
-formatted with `gofmt`; **it has not been compiled or executed**. Its next
-designated gate is the new test on a compiler/test package built from the
-integrated source. The old prebuilt test binary cannot execute this new test.
+negative cases remain unchanged. The initial proposal parsed and formatted the new Go test with `gofmt`;
+at that point it had not been compiled or executed. The source-pinned run
+recorded below subsequently completed that designated gate. The old prebuilt
+test binary cannot execute this new test.
 
 The bounded original-bridge recovery on 2026-11-29 found no
 `actions_app_bridge.py` or build-kit in the reachable historical workspace,
@@ -173,3 +173,41 @@ registry-to-consumer integration, and installed Apple runtime evidence remain
 open. The six unresolved identifiers still require native evidence with
 exact Actions and OS versions. No named action, production action definition,
 Pure change, Apple signing result or full-task completion is claimed.
+
+### Compiled and executed verification — 2026-11-29
+
+[GitHub Actions run 46256234697, attempt 1](https://github.com/davidpovarsky/cherri/actions/runs/46256234697)
+compiled and executed
+`TestP15ActionsAppNineIntentEvidenceAndKnownDescriptors` on exact source
+`b7e629b5fc1c810bfa37a0767b261ef9ca8993fe`, tree
+`dd7a79513963b366e84bf28cac5bebcc8e23ab46`, using Go 1.24.13 on Linux arm64.
+The run finished at 2026-11-29T11:15:20Z (13:15:20 in Israel).
+
+The retained Go JSON contains exactly 28 named run events and 28 named pass
+events: the parent test, three intent groups, and all 24 roundtrip subtests.
+All 24 specimen receipts match their containing test. There are no skipped
+or failed events, and the root package passed. This is an actual new test
+execution, with `-count=1`, following checksum-verified module preparation
+and with module network lookup disabled during the test.
+
+All 8,214 tracked source-file snapshots are byte-identical before and after
+execution. The single focused Go command took 35.351 seconds including
+compilation; the complete owner took 42.217 seconds. No full Go suite or
+native Apple test ran.
+
+Retained evidence under
+`/var/cache/cherri-actions-app-focused-go-b7e629b5-20261129-01`:
+
+- Original result, `artifact/result.original.json`, SHA-256
+  `46b84b7a8a2c10618247c1325d8ec816445b1e90ec4524b22940fb0146145633`.
+- Original Go JSON, `artifact/focused-go-test.stdout.original`, SHA-256
+  `3cc68ada33356de540974f934005cab9cd845d4f0a9ea05a25eff518d4b8bfac`.
+- Independent intake, `independent-result-intake.original.json`, SHA-256
+  `1e2eef5c07fcb8c9816181b34a2f99bcb43c3654cef621fa9c8f92aab5372e29`.
+
+The independent intake verified the original artifact, process receipts,
+event inventory, reviewed controller bytes and unchanged source. This
+documentation-only follow-up does not reattribute that execution to a newer
+source commit. The original bridge, consumer/version controls, six unresolved
+native descriptors, physical-device evidence and full-project acceptance
+remain open.
