@@ -200,7 +200,7 @@ func TestP15D01ScopedMacroDialectAndBodyContract(t *testing.T) {
 			"Empty/absent values and standalone nested Lists are not declared lossless result shapes.",
 			"Link parsing, HTTP status verification, retry and transport timeout remain separate contracts.",
 			"Native runtime acceptance remains required.",
-			") { <#body#> } -> List<Map<Text, AnyContent>>",
+			") [{ input1: Map<Text, AnyContent> in <#body#> }] -> List<Map<Text, AnyContent>>",
 		}},
 	}
 	paginate, found := reg.LookupAction("paginate")
@@ -255,6 +255,9 @@ func TestP15D01CheckGateProducesAndRejectsFaults(t *testing.T) {
 		{"macro_identity", "### `debugLog`", "### `wrongDebugLog`"},
 		{"scoped_dialect", "Legacy and V2 scoped block", "V2-only scoped block"},
 		{"scoped_void_result", "a Void body has no result and cannot be bound or consumed", "a Void body returns an invented value"},
+		{"block_header", "{ input1: Map<Text, AnyContent> in <#body#> }", "{ <#body#> }"},
+		{"block_input_type", "input1: Map<Text, AnyContent> in <#body#>", "input1: Text in <#body#>"},
+		{"block_optionality", "[{ input1: Map<Text, AnyContent> in <#body#> }]", "{ input1: Map<Text, AnyContent> in <#body#> }"},
 		{"missing_category", "## Module: General", "## Absent: General"},
 		{"extra_section", "## Compiler macros", "### `duplicate`\n\n## Compiler macros"},
 	}

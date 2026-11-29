@@ -170,7 +170,19 @@ func buildSignature(a *schema.ActionSchema) string {
 	}
 	block := ""
 	if a.ScopedBlock {
+		var inputs []string
+		if a.BlockSignature != nil {
+			for index, input := range a.BlockSignature.Inputs {
+				inputs = append(inputs, fmt.Sprintf("input%d: %s", index+1, input.TypeName))
+			}
+		}
 		block = " { <#body#> }"
+		if len(inputs) > 0 {
+			block = " { " + strings.Join(inputs, ", ") + " in <#body#> }"
+		}
+		if a.ScopedBlockOptional {
+			block = " [" + strings.TrimSpace(block) + "]"
+		}
 	}
 	return fmt.Sprintf("%s(%s)%s%s", a.CallableName, strings.Join(parts, ", "), block, ret)
 }
@@ -203,6 +215,7 @@ func writeCompilerMacros(b *strings.Builder, reg *schema.Registry) {
 	fmt.Fprintf(b, "**Compiler Macros:** %d\n\n", len(macros))
 	b.WriteString("These compiler expansions are listed separately from the native Apple catalog. Signatures below describe V2 named arguments; Legacy uses its existing positional forms. Each scoped construct describes its supported dialects and body result below. A metadata entry does not certify Apple runtime behavior.\n\n")
 	b.WriteString("Build profile \x60--build-profile=debug|release\x60 defaults to debug. Release removes explicitly diagnostic expansions, preserves body effects and semantic guards, and rejects consumed diagnostic outputs.\n\n")
+	b.WriteString("Square brackets around a scoped body mark an optional body; omit the brackets when writing source. Block input names such as \x60input1\x60 are examples; their ordered types come from the shared block signature.\n\n")
 	for _, m := range macros {
 		fmt.Fprintf(b, "### \x60%s\x60\n\n%s\n\n", m.CallableName, m.Docs.Description)
 		fmt.Fprintf(b, "\x60\x60\x60cherri\n%s\n\x60\x60\x60\n\n", buildSignature(m))
