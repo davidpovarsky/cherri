@@ -1,0 +1,233 @@
+{
+  "acquisitionProcessCount": 2,
+  "actualNamedTests": 86,
+  "actualTestParents": 7,
+  "allActualRunPass": true,
+  "allGroupsReapedAndAbsent": true,
+  "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+  "archiveExpandedBytesRead": 19446781,
+  "archiveMemberCount": 206,
+  "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+  "artifactId": 15328274394,
+  "artifactLogicalBytes": 19446781,
+  "checks": 41100,
+  "compilationInclusiveChildSeconds": 600,
+  "compiledPrograms": 3,
+  "completedAt": "2026-11-29T21:44:25.973998+00:00",
+  "componentProducerMethodsExecuted": true,
+  "controller": "e634b723fb2bef2d92ce3313d100ae68a22d6ef3",
+  "controllerTree": "e68910afd4cfdb11c3090d797594a769215b7062",
+  "currentConsumerAcceptance": false,
+  "declaredSourceParentInventory": [
+    {
+      "bytes": 8801,
+      "declaredParents": [
+        "TestP15F02LoopScopeUnit",
+        "TestP15RP22LoopBindingsUnit",
+        "TestBackendRecovery12LoopIdentityUnit",
+        "TestP15F02LoopNativeGraph",
+        "TestP15RP22LoopNativeGraph",
+        "TestBackendRecovery12LoopNativeGraph"
+      ],
+      "path": "p15_loop_identity_acceptance_test.go",
+      "selectedParents": [
+        "TestBackendRecovery12LoopIdentityUnit",
+        "TestBackendRecovery12LoopNativeGraph",
+        "TestP15F02LoopNativeGraph",
+        "TestP15F02LoopScopeUnit",
+        "TestP15RP22LoopBindingsUnit",
+        "TestP15RP22LoopNativeGraph"
+      ],
+      "sha256": "00dd85682057d69aaa6921fbd7461ca6280812075fc4227201fceb09de0656f6"
+    },
+    {
+      "bytes": 5736,
+      "declaredParents": [
+        "TestP15NativeLoopContractFixtureExport"
+      ],
+      "path": "p15_native_loop_contract_export_test.go",
+      "selectedParents": [
+        "TestP15NativeLoopContractFixtureExport"
+      ],
+      "sha256": "409686f9e920cc41e18f870b44146f194b7980badf066d525a14cc3f65f9c6c8"
+    }
+  ],
+  "docsPublished": false,
+  "eventIntake": {
+    "bytes": 116910,
+    "path": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-independent-intake-loops-01/canonical-family-events.derived.json",
+    "sha256": "1deec01ccddc5d9dfb0756d5b2360d1a699c642182b8aa787a423db12440d5e4"
+  },
+  "failed": 0,
+  "family": "loops",
+  "fileOnlyProfile": {
+    "developmentReadOnly": true,
+    "newReceiptBudgetBytes": 2097152,
+    "noChildProcess": true,
+    "noExtraction": true,
+    "noNetwork": true,
+    "rootLiveFloor": 805306368
+  },
+  "final179Accepted": false,
+  "goTestExecutionStatus": "PASS_ORIGINAL_CANONICAL_FAMILY_EVENTS",
+  "hostedProcessCount": 20,
+  "largestOriginalMemberBytes": 4930508,
+  "liveSigningExecuted": false,
+  "newCurrentSourceCheckoutChecked": false,
+  "noNativeRuntimeCredit": true,
+  "noOracleGo": true,
+  "noTestsReexecuted": true,
+  "originalAcquisition": {
+    "path": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/result.original.json",
+    "sha256": "ea4a27d1d4c9913bb6699b4a96b70d46c126e802851989394e2049ce47c764fc"
+  },
+  "originalGoCommand": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=3m",
+    "-run",
+    "^(TestP15F02LoopScopeUnit|TestP15F02LoopNativeGraph|TestP15RP22LoopBindingsUnit|TestP15RP22LoopNativeGraph|TestBackendRecovery12LoopIdentityUnit|TestBackendRecovery12LoopNativeGraph|TestP15NativeLoopContractFixtureExport)$",
+    "."
+  ],
+  "originalGoStreamSHA256": "939c7c48dd6c1e31ce63534cad195e9a77a7f34f5d4b14f25ac1a165de2df8a5",
+  "originalProducerResultSHA256": "622a48dc5ce10ead454745773ad685774f6e5d2f10a1f9935f0667a1d3f9a090",
+  "originalReferences": {
+    "commands/011-go-environment.stdout.original": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 415,
+      "member": "commands/011-go-environment.stdout.original",
+      "sha256": "7495130275f5d7084fd795a3943f983c173ab73db42c91b64ee0644d58909fb8"
+    },
+    "commands/012-original-canonical-fixture-export.process.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 1677,
+      "member": "commands/012-original-canonical-fixture-export.process.original.json",
+      "sha256": "82794f99002faaa13691d8aadcc0fa9391151fd735d3fb1fa78cc0546d928c37"
+    },
+    "commands/012-original-canonical-fixture-export.start.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 720,
+      "member": "commands/012-original-canonical-fixture-export.start.original.json",
+      "sha256": "d38d46e02ac424bebd60b59ed10b42522e297ec434c92d6f0a9e9330868656ce"
+    },
+    "commands/012-original-canonical-fixture-export.stderr.original": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 0,
+      "member": "commands/012-original-canonical-fixture-export.stderr.original",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/012-original-canonical-fixture-export.stdout.original": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 228057,
+      "member": "commands/012-original-canonical-fixture-export.stdout.original",
+      "sha256": "939c7c48dd6c1e31ce63534cad195e9a77a7f34f5d4b14f25ac1a165de2df8a5"
+    },
+    "controller-after.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 1383,
+      "member": "controller-after.original.json",
+      "sha256": "3d662a4aec92c1af66c71617d3a819b910139f81c0d2bd62060f91a4c99a615d"
+    },
+    "controller-before.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 1383,
+      "member": "controller-before.original.json",
+      "sha256": "3d662a4aec92c1af66c71617d3a819b910139f81c0d2bd62060f91a4c99a615d"
+    },
+    "dependency-handoff.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 923,
+      "member": "dependency-handoff.original.json",
+      "sha256": "8123ff2821bdaed307d20aa5e16f5c8266fafab1c86f9c28b5d83b360db1b7f4"
+    },
+    "fixture-manifest.derived.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 3065,
+      "member": "fixture-manifest.derived.json",
+      "sha256": "eb6f8fb51818f539a35d1f1464dab3c93c6e64b51202e073493dc757e9962033"
+    },
+    "prerequisite-retention.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 20531,
+      "member": "prerequisite-retention.original.json",
+      "sha256": "a4612118545f67551d34a28b2b87822c8c9551f2ecada622b07f76e2227a7d67"
+    },
+    "prerequisite/cache-after.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 4930508,
+      "member": "prerequisite/cache-after.original.json",
+      "sha256": "340d977664cb0b7990dc6da25afd172fb4a708dd6f19d916b72ab73ff728b953"
+    },
+    "prerequisite/result.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 40320,
+      "member": "prerequisite/result.original.json",
+      "sha256": "e2196a351ba429deda06738d9a947d09ca937da012f939860e1cacbad4f1116d"
+    },
+    "prerequisite/toolchain.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 1139,
+      "member": "prerequisite/toolchain.original.json",
+      "sha256": "1a567ca762ac774ba236b931ea1537907959450a3c6c6186c67e7e19b7d0ec48"
+    },
+    "result.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 54248,
+      "member": "result.original.json",
+      "sha256": "622a48dc5ce10ead454745773ad685774f6e5d2f10a1f9935f0667a1d3f9a090"
+    },
+    "source-after.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 2303406,
+      "member": "source-after.original.json",
+      "sha256": "264ecf6e549cfe3f0aef99d34f18dea82af91e9f8d250c5016e52418cb635738"
+    },
+    "source-before.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-loops-01/commands/001-artifact-15328274394.stdout.original",
+      "archiveSHA256": "4948f498570c0a73504cd56f67fb39b0ef9e341d85a11c1141ecdb8482526f59",
+      "bytes": 2303406,
+      "member": "source-before.original.json",
+      "sha256": "264ecf6e549cfe3f0aef99d34f18dea82af91e9f8d250c5016e52418cb635738"
+    }
+  },
+  "parents": [
+    "e099477cfa3911c73aa30f5e1a78337c47196390"
+  ],
+  "prerequisiteProcessCount": 22,
+  "publicationProcessCount": 17,
+  "requiredParents": [
+    "TestBackendRecovery12LoopIdentityUnit",
+    "TestBackendRecovery12LoopNativeGraph",
+    "TestP15F02LoopNativeGraph",
+    "TestP15F02LoopScopeUnit",
+    "TestP15NativeLoopContractFixtureExport",
+    "TestP15RP22LoopBindingsUnit",
+    "TestP15RP22LoopNativeGraph"
+  ],
+  "runId": 46309068604,
+  "schema": "cherri-canonical-family-independent-intake/1",
+  "skipped": 0,
+  "source": "ab430222f5f66e43c51faa4b2a3a16da630e56ed",
+  "sourceAndControllerUnchanged": true,
+  "sourcePhysicalFiles": 8231,
+  "status": "PASS_ORIGINAL_CANONICAL_FAMILY",
+  "structuralExportsOnly": true,
+  "tree": "553f53414941a873701cb37671d9ea4d262a3e2e"
+}

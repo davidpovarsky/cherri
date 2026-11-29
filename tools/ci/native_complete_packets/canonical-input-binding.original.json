@@ -1,0 +1,218 @@
+{
+  "canonicalController": "e634b723fb2bef2d92ce3313d100ae68a22d6ef3",
+  "canonicalRunId": 46309068604,
+  "families": [
+    {
+      "acquisition": {
+        "artifactId": 15329440878,
+        "artifactName": "cherri-native-canonical-flow-ab43022-46309068604-1",
+        "attempt": 1,
+        "controllerCommitSha": "e634b723fb2bef2d92ce3313d100ae68a22d6ef3",
+        "jobId": 141491067447,
+        "jobName": "canonical-flow",
+        "repository": "davidpovarsky/cherri",
+        "runId": 46309068604,
+        "workflowId": 434965859,
+        "workflowPath": ".github/workflows/p10r15-native-canonical-122.yml"
+      },
+      "carrier": {
+        "bytes": 174922,
+        "path": "canonical-originals/flow.go.jsonl.gz",
+        "sha256": "712383c9521171b9912c7deeb212c799337220b66f15d47445c394eeb2507e24"
+      },
+      "group": "flow",
+      "intake": {
+        "bytes": 12383,
+        "path": "canonical-originals/flow.intake.original.json",
+        "sha256": "a3f2856c39118eaa50118dfc1de6787f729459915ceb679c8c4e44bcc8039cc5"
+      },
+      "stream": {
+        "bytes": 1580466,
+        "sha256": "f3b83d61a975b6bc539e000bda5171352de54c54c5fcbee7e37e845ee5f0dd10"
+      }
+    },
+    {
+      "acquisition": {
+        "artifactId": 15328274394,
+        "artifactName": "cherri-native-canonical-loops-ab43022-46309068604-1",
+        "attempt": 1,
+        "controllerCommitSha": "e634b723fb2bef2d92ce3313d100ae68a22d6ef3",
+        "jobId": 141491067329,
+        "jobName": "canonical-loops",
+        "repository": "davidpovarsky/cherri",
+        "runId": 46309068604,
+        "workflowId": 434965859,
+        "workflowPath": ".github/workflows/p10r15-native-canonical-122.yml"
+      },
+      "carrier": {
+        "bytes": 30452,
+        "path": "canonical-originals/loops.go.jsonl.gz",
+        "sha256": "a3a8b0961050d2a1b01bb71aeec39ef92585ddc00c6b322b31726ee37f5e0ba1"
+      },
+      "group": "loops",
+      "intake": {
+        "bytes": 11893,
+        "path": "canonical-originals/loops.intake.original.json",
+        "sha256": "0b6316ae005bba690543e43e42e9991d02c066dc40bd94d04d70d2869300ef54"
+      },
+      "stream": {
+        "bytes": 228057,
+        "sha256": "939c7c48dd6c1e31ce63534cad195e9a77a7f34f5d4b14f25ac1a165de2df8a5"
+      }
+    },
+    {
+      "acquisition": {
+        "artifactId": 15329296561,
+        "artifactName": "cherri-native-canonical-numeric-ab43022-46309068604-1",
+        "attempt": 1,
+        "controllerCommitSha": "e634b723fb2bef2d92ce3313d100ae68a22d6ef3",
+        "jobId": 141491067042,
+        "jobName": "canonical-numeric",
+        "repository": "davidpovarsky/cherri",
+        "runId": 46309068604,
+        "workflowId": 434965859,
+        "workflowPath": ".github/workflows/p10r15-native-canonical-122.yml"
+      },
+      "carrier": {
+        "bytes": 392386,
+        "path": "canonical-originals/numeric.go.jsonl.gz",
+        "sha256": "822aeacbb1aa5a7801b7cfe5d9cb5e733ab3e9472a2dd2300e23b87e42f7b6e9"
+      },
+      "group": "numeric",
+      "intake": {
+        "bytes": 13555,
+        "path": "canonical-originals/numeric.intake.original.json",
+        "sha256": "4044ab88cb579f3350cef5b8e26aadf75bd6f1232cb1893fea539d8d520dbfd0"
+      },
+      "stream": {
+        "bytes": 3174584,
+        "sha256": "1ef6091d31638977b644cc4cef822c62126efeae73ae7dab7c565bf6cd40d7ca"
+      }
+    },
+    {
+      "acquisition": {
+        "artifactId": 15329052266,
+        "artifactName": "cherri-native-canonical-typed-ab43022-46309068604-1",
+        "attempt": 1,
+        "controllerCommitSha": "e634b723fb2bef2d92ce3313d100ae68a22d6ef3",
+        "jobId": 141491067291,
+        "jobName": "canonical-typed",
+        "repository": "davidpovarsky/cherri",
+        "runId": 46309068604,
+        "workflowId": 434965859,
+        "workflowPath": ".github/workflows/p10r15-native-canonical-122.yml"
+      },
+      "carrier": {
+        "bytes": 445727,
+        "path": "canonical-originals/typed.go.jsonl.gz",
+        "sha256": "e395063cb8fb347ef4c9f1c249ce127be79aaf6eeeb7dd2a5a6d788a0881b920"
+      },
+      "group": "typed",
+      "intake": {
+        "bytes": 12014,
+        "path": "canonical-originals/typed.intake.original.json",
+        "sha256": "c9770022de6c1c946d4d225bf4f9deb0a2a3037ffe9c75697db266fe66a37dd1"
+      },
+      "stream": {
+        "bytes": 4162639,
+        "sha256": "f97b54c8f7c5dc8e5b82ced0434f8f217394cae1957b823c627345dd1fb5f08e"
+      }
+    },
+    {
+      "acquisition": {
+        "artifactId": 15328883216,
+        "artifactName": "cherri-native-canonical-rp12-ab43022-46309068604-1",
+        "attempt": 1,
+        "controllerCommitSha": "e634b723fb2bef2d92ce3313d100ae68a22d6ef3",
+        "jobId": 141491067303,
+        "jobName": "canonical-rp12",
+        "repository": "davidpovarsky/cherri",
+        "runId": 46309068604,
+        "workflowId": 434965859,
+        "workflowPath": ".github/workflows/p10r15-native-canonical-122.yml"
+      },
+      "carrier": {
+        "bytes": 401795,
+        "path": "canonical-originals/rp12.go.jsonl.gz",
+        "sha256": "316c936e3185c23e9984e69aec224a4f2ae79480abbe714c3c36ae1af649c1c8"
+      },
+      "group": "rp12",
+      "intake": {
+        "bytes": 11373,
+        "path": "canonical-originals/rp12.intake.original.json",
+        "sha256": "a2cf5e9af5a3a8ac6b7e3bfeed5291c47b8cdbd0d5038bb9d9fc1ff37995d0a4"
+      },
+      "stream": {
+        "bytes": 2695432,
+        "sha256": "d7b6a0b2ba01cf1c0853ad6d8826f930d9f9ae5d6d0252d4ef885e8fe1f12575"
+      }
+    },
+    {
+      "acquisition": {
+        "artifactId": 15329207084,
+        "artifactName": "cherri-native-canonical-signing-ab43022-46309068604-1",
+        "attempt": 1,
+        "controllerCommitSha": "e634b723fb2bef2d92ce3313d100ae68a22d6ef3",
+        "jobId": 141491067265,
+        "jobName": "canonical-signing",
+        "repository": "davidpovarsky/cherri",
+        "runId": 46309068604,
+        "workflowId": 434965859,
+        "workflowPath": ".github/workflows/p10r15-native-canonical-122.yml"
+      },
+      "carrier": {
+        "bytes": 10911,
+        "path": "canonical-originals/signing.go.jsonl.gz",
+        "sha256": "38a2401743d78a66d277aaa548dc9118cb5dca526b3319293617753ec207d76d"
+      },
+      "group": "signing",
+      "intake": {
+        "bytes": 11839,
+        "path": "canonical-originals/signing.intake.original.json",
+        "sha256": "6432b0e8616a086e79f0171d64f1fae5f586940f90945475466cab838e773b5f"
+      },
+      "stream": {
+        "bytes": 62689,
+        "sha256": "a8828f53ae5415d61aee14fad31cb4d91ce792eda523f9e4ea6581f4d3a7b2db"
+      }
+    },
+    {
+      "acquisition": {
+        "artifactId": 15329655086,
+        "artifactName": "cherri-native-canonical-supplement-ab43022-46309068604-1",
+        "attempt": 1,
+        "controllerCommitSha": "e634b723fb2bef2d92ce3313d100ae68a22d6ef3",
+        "jobId": 141491067309,
+        "jobName": "canonical-supplement",
+        "repository": "davidpovarsky/cherri",
+        "runId": 46309068604,
+        "workflowId": 434965859,
+        "workflowPath": ".github/workflows/p10r15-native-canonical-122.yml"
+      },
+      "carrier": {
+        "bytes": 287073,
+        "path": "canonical-originals/supplement.go.jsonl.gz",
+        "sha256": "24c90d94166b4122fdca9f575a7bec73692fb651c2317c44be87f3d7a4695b0f"
+      },
+      "group": "supplement",
+      "intake": {
+        "bytes": 14702,
+        "path": "canonical-originals/supplement.intake.original.json",
+        "sha256": "d4127cd38c951ea3ff803caeeeed8f8de17873d77ace175e997c8d19fc549ab5"
+      },
+      "stream": {
+        "bytes": 2548977,
+        "sha256": "4c16e15719723a3ff9f30d9feb18d5bfc038f6048ae477b3f6686a9c6d2fbce2"
+      }
+    }
+  ],
+  "handoff": {
+    "bytes": 76972,
+    "path": "canonical-originals/handoff.original.json",
+    "sha256": "a3c49346e308c6f15f0531c39290bd211cddc90c1b52c35e0cf6e7c4c3b51071"
+  },
+  "schema": "cherri-native-packet-canonical-input-binding/1",
+  "source": "ab430222f5f66e43c51faa4b2a3a16da630e56ed",
+  "sourceReceiptSHA256": "5e419f0a93f4e3f9d8d20872ea5f8dff478770b4fee6be08c6eb43ac73fc03be",
+  "tree": "553f53414941a873701cb37671d9ea4d262a3e2e"
+}

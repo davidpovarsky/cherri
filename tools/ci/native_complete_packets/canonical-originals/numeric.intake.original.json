@@ -1,0 +1,270 @@
+{
+  "acquisitionProcessCount": 2,
+  "actualNamedTests": 729,
+  "actualTestParents": 13,
+  "allActualRunPass": true,
+  "allGroupsReapedAndAbsent": true,
+  "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+  "archiveExpandedBytesRead": 23883464,
+  "archiveMemberCount": 308,
+  "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+  "artifactId": 15329296561,
+  "artifactLogicalBytes": 23883464,
+  "checks": 41845,
+  "compilationInclusiveChildSeconds": 600,
+  "compiledPrograms": 37,
+  "completedAt": "2026-11-29T21:44:30.476897+00:00",
+  "componentProducerMethodsExecuted": true,
+  "controller": "e634b723fb2bef2d92ce3313d100ae68a22d6ef3",
+  "controllerTree": "e68910afd4cfdb11c3090d797594a769215b7062",
+  "currentConsumerAcceptance": false,
+  "declaredSourceParentInventory": [
+    {
+      "bytes": 32105,
+      "declaredParents": [
+        "TestP15RP15CompoundOnceUnit",
+        "TestP15RP17ComparisonsArithmeticUnit",
+        "TestP15RP15CompoundOnceNative",
+        "TestP15RP17ComparisonsArithmeticNative",
+        "TestP15NativeArithmeticClipboardIdentity"
+      ],
+      "path": "p15_combined_arithmetic_test.go",
+      "selectedParents": [
+        "TestP15RP15CompoundOnceNative",
+        "TestP15RP15CompoundOnceUnit",
+        "TestP15RP17ComparisonsArithmeticNative",
+        "TestP15RP17ComparisonsArithmeticUnit"
+      ],
+      "sha256": "337c9d8525a193a41bcadc022298b608f2e9ae5f02f4db4a7e620315f9a20736"
+    },
+    {
+      "bytes": 32977,
+      "declaredParents": [
+        "TestP15RP21SafeIndexUnit",
+        "TestP15BRG16NumericBoundsUnit",
+        "TestP15RP21SafeIndexNative",
+        "TestP15BRG16NumericBoundsNative"
+      ],
+      "path": "p15_combined_index_arithmetic_test.go",
+      "selectedParents": [
+        "TestP15BRG16NumericBoundsNative",
+        "TestP15BRG16NumericBoundsUnit",
+        "TestP15RP21SafeIndexNative",
+        "TestP15RP21SafeIndexUnit"
+      ],
+      "sha256": "d5f70b94edd9a4ec07ed541a6331e99eb4f8517e4014e62fb1a46cae6856c62b"
+    },
+    {
+      "bytes": 28830,
+      "declaredParents": [
+        "TestP15RP19LiteralUnicodeUnit",
+        "TestBackendRecovery08InlineCodecUnit",
+        "TestP15RP19LiteralUnicodeNativeRoundTrip",
+        "TestBackendRecovery08InlineCodecNativeRoundTrip"
+      ],
+      "path": "p15_combined_unicode_text_test.go",
+      "selectedParents": [
+        "TestBackendRecovery08InlineCodecNativeRoundTrip",
+        "TestBackendRecovery08InlineCodecUnit",
+        "TestP15RP19LiteralUnicodeNativeRoundTrip",
+        "TestP15RP19LiteralUnicodeUnit"
+      ],
+      "sha256": "9aea25aba750313dcf23fcfa0757a59c9505ebc5c8289086baf828037fdf9d68"
+    },
+    {
+      "bytes": 9901,
+      "declaredParents": [
+        "TestP15NativeNumericContractFixtureExport"
+      ],
+      "path": "p15_native_numeric_contract_export_test.go",
+      "selectedParents": [
+        "TestP15NativeNumericContractFixtureExport"
+      ],
+      "sha256": "246d8dae95160baad1dc331aaf712d33bf56d9ddf10af6e4c333da54d1f90eb9"
+    }
+  ],
+  "docsPublished": false,
+  "eventIntake": {
+    "bytes": 1001074,
+    "path": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-independent-intake-numeric-01/canonical-family-events.derived.json",
+    "sha256": "05a3d90d1cbc46256556be148d9006cf9782d8cfeec7d965d39bc3104f278f13"
+  },
+  "failed": 0,
+  "family": "numeric",
+  "fileOnlyProfile": {
+    "developmentReadOnly": true,
+    "newReceiptBudgetBytes": 2097152,
+    "noChildProcess": true,
+    "noExtraction": true,
+    "noNetwork": true,
+    "rootLiveFloor": 805306368
+  },
+  "final179Accepted": false,
+  "goTestExecutionStatus": "PASS_ORIGINAL_CANONICAL_FAMILY_EVENTS",
+  "hostedProcessCount": 20,
+  "largestOriginalMemberBytes": 4930510,
+  "liveSigningExecuted": false,
+  "newCurrentSourceCheckoutChecked": false,
+  "noNativeRuntimeCredit": true,
+  "noOracleGo": true,
+  "noTestsReexecuted": true,
+  "originalAcquisition": {
+    "path": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/result.original.json",
+    "sha256": "ba4f436176dcdd0f534658ddda99ac29343afc13225562ec9e26a646d01ae795"
+  },
+  "originalGoCommand": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=3m",
+    "-run",
+    "^(TestP15RP15CompoundOnceUnit|TestP15RP15CompoundOnceNative|TestP15RP17ComparisonsArithmeticUnit|TestP15RP17ComparisonsArithmeticNative|TestP15RP19LiteralUnicodeUnit|TestP15RP19LiteralUnicodeNativeRoundTrip|TestBackendRecovery08InlineCodecUnit|TestBackendRecovery08InlineCodecNativeRoundTrip|TestP15RP21SafeIndexUnit|TestP15RP21SafeIndexNative|TestP15BRG16NumericBoundsUnit|TestP15BRG16NumericBoundsNative|TestP15NativeNumericContractFixtureExport)$",
+    "."
+  ],
+  "originalGoStreamSHA256": "1ef6091d31638977b644cc4cef822c62126efeae73ae7dab7c565bf6cd40d7ca",
+  "originalProducerResultSHA256": "419530ce80c017989d2ca09ad71a5811199f0a6c7dd74718fe7c2338c04a5b83",
+  "originalReferences": {
+    "commands/011-go-environment.stdout.original": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 419,
+      "member": "commands/011-go-environment.stdout.original",
+      "sha256": "f1b7bf2269db6f4757eb44d14241210b8a22dd9f187d93231880efbb3f33544a"
+    },
+    "commands/012-original-canonical-fixture-export.process.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 1905,
+      "member": "commands/012-original-canonical-fixture-export.process.original.json",
+      "sha256": "ff5fe0847d97db4445512547616b862b62619b6a88d5d8d014dea800b9ae6d2f"
+    },
+    "commands/012-original-canonical-fixture-export.start.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 947,
+      "member": "commands/012-original-canonical-fixture-export.start.original.json",
+      "sha256": "dbfd85ed2f4f83fe63d6f2f424f5cb3b3b1fcf41e7d8f9929f0eb4b8613d944e"
+    },
+    "commands/012-original-canonical-fixture-export.stderr.original": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 0,
+      "member": "commands/012-original-canonical-fixture-export.stderr.original",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/012-original-canonical-fixture-export.stdout.original": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 3174584,
+      "member": "commands/012-original-canonical-fixture-export.stdout.original",
+      "sha256": "1ef6091d31638977b644cc4cef822c62126efeae73ae7dab7c565bf6cd40d7ca"
+    },
+    "controller-after.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 1391,
+      "member": "controller-after.original.json",
+      "sha256": "74cd4094af9bab5cc2f06d7f469584eada95a23a0e7eb7ecdc9b589de09128a6"
+    },
+    "controller-before.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 1391,
+      "member": "controller-before.original.json",
+      "sha256": "74cd4094af9bab5cc2f06d7f469584eada95a23a0e7eb7ecdc9b589de09128a6"
+    },
+    "dependency-handoff.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 929,
+      "member": "dependency-handoff.original.json",
+      "sha256": "faf08848a2ae4e4d23ff8426178b4e022895e97097df385781923704f627e05c"
+    },
+    "fixture-manifest.derived.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 30195,
+      "member": "fixture-manifest.derived.json",
+      "sha256": "b2e666f31b16e7451bd4506a805a2228fe1d73fa6a0a7452abeecf867f161d39"
+    },
+    "prerequisite-retention.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 20539,
+      "member": "prerequisite-retention.original.json",
+      "sha256": "fc671288d5867aefffd8e4bb0f668bbb24f78002e0762607570bf1526d84d62b"
+    },
+    "prerequisite/cache-after.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 4930510,
+      "member": "prerequisite/cache-after.original.json",
+      "sha256": "f08a0447d0e0f86c217d1b758946d679cb464f1121b3223eb26c43d9c290a26d"
+    },
+    "prerequisite/result.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 40300,
+      "member": "prerequisite/result.original.json",
+      "sha256": "526b1638f906dea9158f68c312a225e78f6d33c9fd40408efd7761c3df7ac73f"
+    },
+    "prerequisite/toolchain.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 1145,
+      "member": "prerequisite/toolchain.original.json",
+      "sha256": "767ac9c2726b775a438ebc2fd301a68d7d957bd11dac4ed452615a1c8ca3ccaf"
+    },
+    "result.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 191424,
+      "member": "result.original.json",
+      "sha256": "419530ce80c017989d2ca09ad71a5811199f0a6c7dd74718fe7c2338c04a5b83"
+    },
+    "source-after.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 2303406,
+      "member": "source-after.original.json",
+      "sha256": "264ecf6e549cfe3f0aef99d34f18dea82af91e9f8d250c5016e52418cb635738"
+    },
+    "source-before.original.json": {
+      "archive": "/var/cache/cherri-native-canonical122-ab43022-20261129/hosted-acquisition-numeric-01/commands/001-artifact-15329296561.stdout.original",
+      "archiveSHA256": "6294eb64fa4fb0930d23b948cec15a2333b0efbe7bc92b6961a85a91306abc9e",
+      "bytes": 2303406,
+      "member": "source-before.original.json",
+      "sha256": "264ecf6e549cfe3f0aef99d34f18dea82af91e9f8d250c5016e52418cb635738"
+    }
+  },
+  "parents": [
+    "e099477cfa3911c73aa30f5e1a78337c47196390"
+  ],
+  "prerequisiteProcessCount": 22,
+  "publicationProcessCount": 17,
+  "requiredParents": [
+    "TestBackendRecovery08InlineCodecNativeRoundTrip",
+    "TestBackendRecovery08InlineCodecUnit",
+    "TestP15BRG16NumericBoundsNative",
+    "TestP15BRG16NumericBoundsUnit",
+    "TestP15NativeNumericContractFixtureExport",
+    "TestP15RP15CompoundOnceNative",
+    "TestP15RP15CompoundOnceUnit",
+    "TestP15RP17ComparisonsArithmeticNative",
+    "TestP15RP17ComparisonsArithmeticUnit",
+    "TestP15RP19LiteralUnicodeNativeRoundTrip",
+    "TestP15RP19LiteralUnicodeUnit",
+    "TestP15RP21SafeIndexNative",
+    "TestP15RP21SafeIndexUnit"
+  ],
+  "runId": 46309068604,
+  "schema": "cherri-canonical-family-independent-intake/1",
+  "skipped": 0,
+  "source": "ab430222f5f66e43c51faa4b2a3a16da630e56ed",
+  "sourceAndControllerUnchanged": true,
+  "sourcePhysicalFiles": 8231,
+  "status": "PASS_ORIGINAL_CANONICAL_FAMILY",
+  "structuralExportsOnly": true,
+  "tree": "553f53414941a873701cb37671d9ea4d262a3e2e"
+}
