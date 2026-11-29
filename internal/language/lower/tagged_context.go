@@ -98,6 +98,9 @@ func (l *Lowerer) lowerTypedValueCell(expr syntax.Expression, expected types.Typ
 	if err != nil {
 		return nil, err
 	}
+	if list, okay := presentListCellTarget(target); okay {
+		return l.finishTypedListCell(expr, value, list)
+	}
 	return l.finishValueCell(expr, value)
 }
 

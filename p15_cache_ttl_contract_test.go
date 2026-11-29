@@ -113,11 +113,30 @@ func TestP15CacheRejectsUnqualifiedPersistence(t *testing.T) {
 					}
 					source = "#define version 27\nconst value=cache(" + options + "){\n" + body + "\n}\ngetVariable(value)\n"
 				}
+				var admittedNested = tc.name == "nested_list_or_legacy_list" && !legacy
+				if tc.name == "nested_list_or_legacy_list" {
+					// Separate newly qualified V2 from the unchanged Legacy boundary.
+					// V2 owns a typed cell codec; Legacy still lacks recursive types.
+					if legacy {
+						source = "#define version 27\nconst value = cache(\"key\", 300) {\nyield [1,2]\n}\ngetVariable(value)\n"
+					} else {
+						source = "shortcut \"cache boundary\" {version:\"27\"}\nlet value=cache(key:\"key\",ttl:300){yield [[1,2]]}\nreturn count(value)\n"
+					}
+				}
 				_, err := p15CacheCompileRecord(t, source, legacy, BuildProfileRelease)
+				if admittedNested {
+					if err != nil {
+						t.Fatal("qualified V2 nested List rejected", err)
+					}
+					return
+				}
 				if err == nil {
 					t.Fatal("unqualified persistence was accepted")
 				}
 				message := err.Error()
+				if tc.name == "nested_list_or_legacy_list" && legacy && !strings.Contains(message, "E_CACHE_VALUE_TYPE") {
+					t.Fatalf("Legacy nested rejection was not the cache type boundary: %v", err)
+				}
 				if strings.Contains(message, "Undefined action 'cache") || strings.Contains(message, "E_BLOCK_UNSUPPORTED") {
 					t.Fatalf("cache support itself disappeared: %v", err)
 				}

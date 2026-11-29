@@ -1,0 +1,7 @@
+shortcut "cache nested lists" {version:"27"}
+let cached=cache(key:"P15_COMPLEX_KEY",ttl:300,global:false){
+text("P15_CACHE_BODY_ONCE")
+let value:List<List<Number>>=[[0,-2.5,7],[],[7,0,7]]
+yield value
+}
+return count(cached)

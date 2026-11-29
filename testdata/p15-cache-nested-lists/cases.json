@@ -1,0 +1,154 @@
+[
+  {
+    "name": "outer_empty",
+    "sourceType": "List<List<Number>>",
+    "kind": "list<cell<list<number>>>",
+    "depth": 2,
+    "leaf": "number",
+    "expected": [],
+    "source": "shortcut \"cache nested lists\" {version:\"27\"}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<Number>>=[]\nyield value\n}\nreturn count(cached)\n"
+  },
+  {
+    "name": "inner_empty",
+    "sourceType": "List<List<Number>>",
+    "kind": "list<cell<list<number>>>",
+    "depth": 2,
+    "leaf": "number",
+    "expected": [
+      []
+    ],
+    "source": "shortcut \"cache nested lists\" {version:\"27\"}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<Number>>=[[]]\nyield value\n}\nreturn count(cached)\n"
+  },
+  {
+    "name": "empty_siblings",
+    "sourceType": "List<List<Number>>",
+    "kind": "list<cell<list<number>>>",
+    "depth": 2,
+    "leaf": "number",
+    "expected": [
+      [],
+      []
+    ],
+    "source": "shortcut \"cache nested lists\" {version:\"27\"}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<Number>>=[[],[]]\nyield value\n}\nreturn count(cached)\n"
+  },
+  {
+    "name": "number_order",
+    "sourceType": "List<List<Number>>",
+    "kind": "list<cell<list<number>>>",
+    "depth": 2,
+    "leaf": "number",
+    "expected": [
+      [
+        0,
+        -2.5,
+        7
+      ],
+      [],
+      [
+        7,
+        0,
+        7
+      ]
+    ],
+    "source": "shortcut \"cache nested lists\" {version:\"27\"}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<Number>>=[[0,-2.5,7],[],[7,0,7]]\nyield value\n}\nreturn count(cached)\n"
+  },
+  {
+    "name": "number_single",
+    "sourceType": "List<List<Number>>",
+    "kind": "list<cell<list<number>>>",
+    "depth": 2,
+    "leaf": "number",
+    "expected": [
+      [
+        0
+      ]
+    ],
+    "source": "shortcut \"cache nested lists\" {version:\"27\"}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<Number>>=[[0]]\nyield value\n}\nreturn count(cached)\n"
+  },
+  {
+    "name": "text_unicode",
+    "sourceType": "List<List<Text>>",
+    "kind": "list<cell<list<text>>>",
+    "depth": 2,
+    "leaf": "text",
+    "expected": [
+      [
+        "",
+        "שלום 🍒",
+        "quote \" braces {} \\ ￼"
+      ],
+      [],
+      [
+        ""
+      ]
+    ],
+    "source": "shortcut \"cache nested lists\" {version:\"27\"}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<Text>>=[[\"\",\"שלום 🍒\",\"quote \\\" braces {} \\\\ ￼\"],[],[\"\"]]\nyield value\n}\nreturn count(cached)\n"
+  },
+  {
+    "name": "bool_values",
+    "sourceType": "List<List<Bool>>",
+    "kind": "list<cell<list<bool>>>",
+    "depth": 2,
+    "leaf": "bool",
+    "expected": [
+      [
+        false,
+        true,
+        false
+      ],
+      [],
+      [
+        false
+      ]
+    ],
+    "source": "shortcut \"cache nested lists\" {version:\"27\"}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<Bool>>=[[false,true,false],[],[false]]\nyield value\n}\nreturn count(cached)\n"
+  },
+  {
+    "name": "depth3_empty",
+    "sourceType": "List<List<List<Number>>>",
+    "kind": "list<cell<list<cell<list<number>>>>>",
+    "depth": 3,
+    "leaf": "number",
+    "expected": [
+      [],
+      [
+        [],
+        [
+          0,
+          -2.5
+        ],
+        []
+      ],
+      [
+        []
+      ]
+    ],
+    "source": "shortcut \"cache nested lists\" {version:\"27\"}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<List<Number>>>=[[],[[],[0,-2.5],[]],[[]]]\nyield value\n}\nreturn count(cached)\n"
+  },
+  {
+    "name": "depth4_empty",
+    "sourceType": "List<List<List<List<Text>>>>",
+    "kind": "list<cell<list<cell<list<cell<list<text>>>>>>>",
+    "depth": 4,
+    "leaf": "text",
+    "expected": [
+      [
+        [
+          [],
+          [
+            ""
+          ]
+        ]
+      ],
+      [],
+      [
+        [
+          [
+            "שלום"
+          ]
+        ]
+      ]
+    ],
+    "source": "shortcut \"cache nested lists\" {version:\"27\"}\nlet cached=cache(key:\"P15_COMPLEX_KEY\",ttl:300,global:false){\ntext(\"P15_CACHE_BODY_ONCE\")\nlet value:List<List<List<List<Text>>>>=[[[[],[\"\"]]],[],[[[\"שלום\"]]]]\nyield value\n}\nreturn count(cached)\n"
+  }
+]

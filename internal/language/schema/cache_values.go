@@ -12,6 +12,9 @@ func CacheValueShape(value types.Type) *backend.CacheValueShape {
 	if value == nil || types.MayBeAbsent(value) {
 		return nil
 	}
+	if shape := cacheNestedListShape(value); shape != nil {
+		return shape
+	}
 	if types.JsonNull.Equals(value) {
 		return &backend.CacheValueShape{Kind: "null"}
 	}
@@ -48,6 +51,45 @@ func CacheValueShape(value types.Type) *backend.CacheValueShape {
 		return nil
 	}
 	var shape = child(value)
+	if shape == nil || shape.Identity() == "" {
+		return nil
+	}
+	return shape
+}
+
+// Native List-in-List values use cells at every direct List edge. Keep this
+// admission separate from inline Map arrays, whose existing layout is unchanged.
+func cacheNestedListShape(value types.Type) *backend.CacheValueShape {
+	var root, ok = value.(types.ListType)
+	if !ok {
+		return nil
+	}
+	if _, nested := root.Element.(types.ListType); !nested {
+		return nil
+	}
+	var chain func(types.Type) *backend.CacheValueShape
+	chain = func(value types.Type) *backend.CacheValueShape {
+		if value == nil || types.MayBeAbsent(value) {
+			return nil
+		}
+		if list, ok := value.(types.ListType); ok {
+			var element = chain(list.Element)
+			if element == nil {
+				return nil
+			}
+			return &backend.CacheValueShape{Kind: "list", Element: element, CellElements: element.Kind == "list"}
+		}
+		switch {
+		case types.Text.Equals(value):
+			return &backend.CacheValueShape{Kind: "text"}
+		case types.Number.Equals(value):
+			return &backend.CacheValueShape{Kind: "number"}
+		case types.Bool.Equals(value):
+			return &backend.CacheValueShape{Kind: "bool"}
+		}
+		return nil
+	}
+	var shape = chain(value)
 	if shape == nil || shape.Identity() == "" {
 		return nil
 	}

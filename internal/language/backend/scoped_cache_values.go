@@ -36,6 +36,9 @@ func (b *scopedCacheEmitter) encodeValueNode(shape *CacheValueShape, value *Refe
 			b.set(visited, b.zero)
 			b.valueEach(values, func(item *Reference) {
 				var child = item
+				if shape.CellElements {
+					child = b.readPresentListCell(item)
+				}
 				var key *Reference
 				if shape.Kind == "map" {
 					key = item
@@ -222,6 +225,9 @@ func (b *scopedCacheEmitter) decodeValueCollection(shape *CacheValueShape, count
 							var decoded = b.decodeValueNode(shape.Element, child)
 							b.valueValid(func() {
 								var fragment = decoded.json
+								if shape.CellElements {
+									fragment = b.listCellJSON(fragment)
+								}
 								if keyJSON != nil {
 									fragment = b.valueText(keyJSON, ":", fragment)
 								}
@@ -287,6 +293,14 @@ func (b *scopedCacheEmitter) readStructuralEnvelope(envelope, now *Reference) {
 									}
 									b.valueValid(func() { b.valueEqual(decoded.count, b.valueCountText(actualCount)) })
 								})
+							})
+						}
+						if b.config.Shape.CellElements {
+							// Native reconstruction must preserve every cell and payload,
+							// including empty inner Lists, before this can become a hit.
+							b.valueValid(func() {
+								var roundtrip = b.encodeValueNode(b.config.Shape, result)
+								b.valueValid(func() { b.valueEqual(roundtrip, fields["value"]) })
 							})
 						}
 						b.valueValid(func() {

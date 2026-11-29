@@ -21,7 +21,7 @@ func encodeTypedLiteralParam(value backend.SemanticValue) any {
 	case backend.ValList:
 		items := make([]WFDictionaryFieldValueItem, 0, len(value.ListVal))
 		for _, item := range value.ListVal {
-			items = append(items, EncodeDictionaryItemShared("", encodeTypedLiteralParam(item)))
+			items = append(items, encodeTypedLiteralItem(item))
 		}
 		return makeArrayValue(items)
 	case backend.ValString:
@@ -36,6 +36,31 @@ func encodeTypedLiteralParam(value backend.SemanticValue) any {
 	default:
 		return ConvertSemanticValueToParam(value)
 	}
+}
+
+// The checked cell constructor retains the native field kind of its captured
+// references. Keep their actual object attachment; a List field references the
+// complete array and must not add a one-element array around that reference.
+func encodeTypedLiteralItem(value backend.SemanticValue) WFDictionaryFieldValueItem {
+	var item = EncodeDictionaryItemShared("", encodeTypedLiteralParam(value))
+	if value.ReferenceFieldKind == backend.ReferenceFieldDefault {
+		return item
+	}
+	if value.Kind != backend.ValReference || value.Ref == nil {
+		panic("typed field intent requires a compiler-owned reference")
+	}
+	switch value.ReferenceFieldKind {
+	case backend.ReferenceFieldDictionary:
+		item.WFItemType = 1
+	case backend.ReferenceFieldList:
+		item.WFItemType = 2
+	case backend.ReferenceFieldNumber:
+		item.WFItemType = 3
+		item.WFValue = EncodeTextSegmentsShared([]backend.TextSegment{{IsExpr: true, Reference: value.Ref}})
+	default:
+		panic("unknown compiler-owned reference field kind")
+	}
+	return item
 }
 
 func dictionaryHasComputedKeys(entries []backend.DictEntry) bool {
@@ -56,7 +81,7 @@ func encodeTypedLiteralDictionaryItems(entries []backend.DictEntry) []WFDictiona
 	}
 	items := make([]WFDictionaryFieldValueItem, 0, len(ordered))
 	for _, entry := range ordered {
-		item := EncodeDictionaryItemShared("", encodeTypedLiteralParam(entry.Value))
+		item := encodeTypedLiteralItem(entry.Value)
 		key := entry.Key
 		if len(entry.KeySegments) > 0 {
 			encoded := EncodeTextSegmentsShared(entry.KeySegments)
