@@ -1,6 +1,9 @@
+import hashlib
 import importlib.util
+import json
 from pathlib import Path
 import subprocess
+import tempfile
 import types
 import unittest
 from unittest.mock import Mock, patch
@@ -115,6 +118,146 @@ class ProcessGroupCleanupTests(unittest.TestCase):
         original, raised = self.exercise_timeout(ValueError("synthetic observer failure"))
         self.assertNotIsInstance(raised, subprocess.TimeoutExpired)
         self.assertIn("could not establish termination", str(raised))
+
+
+class ProcessGroupObservationDiagnosticTests(unittest.TestCase):
+    def snapshots(self):
+        canary = "PRIVATE_OBSERVER_CANARY"
+        return [
+            ("snapshot_timeout", subprocess.TimeoutExpired(
+                [canary], 1, output=canary.encode(), stderr=canary.encode())),
+            ("snapshot_os_error", PermissionError(13, canary)),
+            ("snapshot_encoding_error", UnicodeError(canary)),
+            ("snapshot_nonzero", subprocess.CompletedProcess(
+                ["ps"], 7, canary, canary)),
+            ("snapshot_empty", subprocess.CompletedProcess(["ps"], 0, " \n")),
+            ("snapshot_oversized", subprocess.CompletedProcess(
+                ["ps"], 0, canary + "Z" * (runner.MAX_ADAPTER_BYTES + 1))),
+            ("snapshot_missing_owned_row", subprocess.CompletedProcess(
+                ["ps"], 0, "7 Z\n")),
+        ]
+
+    def snapshot_mock(self, response):
+        return ({"side_effect": response} if isinstance(response, BaseException)
+                else {"return_value": response})
+
+    def test_unavailable_snapshot_diagnostics_preserve_fail_closed_bounds(self):
+        for category, response in self.snapshots():
+            with self.subTest(category=category):
+                with patch.object(runner.sys, "platform", "darwin"), \
+                     patch.object(runner.time, "monotonic", return_value=10.0), \
+                     patch.object(runner.os, "killpg", return_value=None) as probe, \
+                     patch.object(runner.subprocess, "run", **self.snapshot_mock(response)) as snapshot:
+                    with self.assertRaises(runner.ProcessGroupObservationError) as raised:
+                        runner.wait_for_posix_group_exit(42, 10.25)
+                error = raised.exception
+                self.assertEqual(str(error), "adapter process-group state could not be observed")
+                self.assertEqual(error.observation["category"], category)
+                self.assertNotIn("PRIVATE_OBSERVER_CANARY", json.dumps(error.observation))
+                self.assertEqual(probe.call_count, 2)
+                for call in probe.call_args_list:
+                    self.assertEqual(call.args, (42, 0))
+                snapshot.assert_called_once()
+                self.assertEqual(snapshot.call_args.args[0],
+                                 ["ps", "-g", "42", "-o", "pgid=", "-o", "stat="])
+                self.assertEqual(snapshot.call_args.kwargs["timeout"], 0.25)
+                self.assertIs(snapshot.call_args.kwargs["stderr"], subprocess.DEVNULL)
+                if isinstance(response, subprocess.CompletedProcess):
+                    captured = response.stdout[:runner.MAX_ADAPTER_BYTES + 1]
+                    self.assertEqual(error.observation, {
+                        "category": category,
+                        "return_code": response.returncode,
+                        "stdout_characters": len(response.stdout),
+                        "stdout_hashed_characters": len(captured),
+                        "stdout_sha256": hashlib.sha256(captured.encode("utf-8")).hexdigest()})
+                else:
+                    expected = {"category": category}
+                    if category == "snapshot_os_error":
+                        expected["errno"] = 13
+                    self.assertEqual(error.observation, expected)
+
+    def test_kernel_probe_reports_only_fixed_category_and_errno(self):
+        with patch.object(runner.os, "killpg",
+                          side_effect=PermissionError(13, "PRIVATE_KERNEL_CANARY")) as probe, \
+             patch.object(runner.subprocess, "run") as snapshot:
+            with self.assertRaises(runner.ProcessGroupObservationError) as raised:
+                runner.posix_group_absent(42, 20.0)
+        probe.assert_called_once_with(42, 0)
+        snapshot.assert_not_called()
+        self.assertEqual(raised.exception.observation,
+                         {"category": "kernel_probe_os_error", "errno": 13})
+        self.assertNotIn("PRIVATE_KERNEL_CANARY", str(raised.exception))
+
+    def test_fresh_kernel_absence_still_resolves_unavailable_snapshots(self):
+        for category, response in self.snapshots():
+            with self.subTest(category=category):
+                with patch.object(runner.time, "monotonic", return_value=10.0), \
+                     patch.object(runner.os, "killpg",
+                                  side_effect=[None, ProcessLookupError]) as probe, \
+                     patch.object(runner.subprocess, "run", **self.snapshot_mock(response)) as snapshot:
+                    runner.wait_for_posix_group_exit(42, 10.25)
+                self.assertEqual(probe.call_count, 2)
+                snapshot.assert_called_once()
+                self.assertEqual(snapshot.call_args.kwargs["timeout"], 0.25)
+
+    def test_unregistered_diagnostic_category_cannot_publish_arbitrary_text(self):
+        with self.assertRaises(ValueError) as raised:
+            runner.ProcessGroupObservationError("PRIVATE_UNREGISTERED_CANARY")
+        self.assertEqual(str(raised.exception), "invalid cleanup observation category")
+
+    def exercise_failed_cleanup(self, observer_error):
+        process = Mock(pid=42, returncode=-9)
+        process.communicate.side_effect = [
+            subprocess.TimeoutExpired(["synthetic-adapter"], 0.6), None]
+        owned_os = types.SimpleNamespace(**vars(runner.os))
+        owned_os.name = "posix"
+        owned_os.killpg = Mock()
+        with tempfile.TemporaryDirectory() as temporary:
+            originals = Path(temporary) / "originals"
+            with patch.object(runner, "os", owned_os), \
+                 patch.object(runner.subprocess, "Popen", return_value=process), \
+                 patch.object(runner, "wait_for_posix_group_exit",
+                              side_effect=observer_error) as quiescence:
+                with self.assertRaises(ValueError) as raised:
+                    runner.run_process(["synthetic-adapter"], {}, 0.6, originals=originals)
+            receipt = json.loads((originals / "process.json").read_bytes())
+        owned_os.killpg.assert_called_once_with(42, runner.signal.SIGKILL)
+        self.assertEqual(process.communicate.call_count, 2)
+        self.assertEqual(process.communicate.call_args_list[0].kwargs["timeout"], 0.6)
+        self.assertGreater(process.communicate.call_args_list[1].kwargs["timeout"], 0)
+        self.assertLessEqual(process.communicate.call_args_list[1].kwargs["timeout"], 5)
+        quiescence.assert_called_once()
+        self.assertTrue(receipt["timed_out"])
+        return raised.exception, receipt
+
+    def test_run_process_retains_redacted_diagnostic_in_original_receipt(self):
+        observer_error = runner.ProcessGroupObservationError(
+            "snapshot_nonzero", observed=subprocess.CompletedProcess(
+                ["ps"], 2, "PRIVATE_OBSERVER_CANARY", "PRIVATE_STDERR_CANARY"))
+        raised, receipt = self.exercise_failed_cleanup(observer_error)
+        self.assertEqual(type(raised), ValueError)
+        self.assertEqual(str(raised),
+                         "adapter process-group cleanup could not establish termination: state_unobservable")
+        self.assertEqual(receipt["cleanup_observation"], observer_error.observation)
+        self.assertEqual(raised.cleanup_observation, observer_error.observation)
+        published = json.dumps(receipt) + str(raised) + repr(getattr(raised, "__notes__", []))
+        self.assertNotIn("PRIVATE_OBSERVER_CANARY", published)
+        self.assertNotIn("PRIVATE_STDERR_CANARY", published)
+        if hasattr(raised, "add_note"):
+            self.assertEqual(raised.__notes__, [
+                "cleanup_observation=" + json.dumps(observer_error.observation, sort_keys=True)])
+
+    def test_foreign_exception_metadata_does_not_enter_the_receipt(self):
+        observer_error = ValueError("PRIVATE_EXCEPTION_CANARY")
+        observer_error.observation = {"category": "PRIVATE_ATTRIBUTE_CANARY"}
+        raised, receipt = self.exercise_failed_cleanup(observer_error)
+        self.assertEqual(str(raised),
+                         "adapter process-group cleanup could not establish termination: process_cleanup_error")
+        self.assertNotIn("cleanup_observation", receipt)
+        self.assertFalse(hasattr(raised, "cleanup_observation"))
+        published = json.dumps(receipt) + str(raised) + repr(getattr(raised, "__notes__", []))
+        self.assertNotIn("PRIVATE_EXCEPTION_CANARY", published)
+        self.assertNotIn("PRIVATE_ATTRIBUTE_CANARY", published)
 
 
 if __name__ == "__main__":

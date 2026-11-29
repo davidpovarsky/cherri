@@ -102,6 +102,28 @@ def atomic_json(path, value):
             os.unlink(temporary)
 
 
+class ProcessGroupObservationError(ValueError):
+    """Fixed failure category with bounded, non-text observer diagnostics."""
+
+    def __init__(self, category, *, error=None, observed=None):
+        if category not in {
+                "kernel_probe_os_error", "snapshot_timeout", "snapshot_os_error",
+                "snapshot_encoding_error", "snapshot_nonzero", "snapshot_empty",
+                "snapshot_oversized", "snapshot_missing_owned_row"}:
+            raise ValueError("invalid cleanup observation category")
+        super().__init__("adapter process-group state could not be observed")
+        self.observation = {"category": category}
+        if isinstance(error, OSError) and type(error.errno) is int:
+            self.observation["errno"] = error.errno
+        if observed is not None:
+            captured = observed.stdout[:MAX_ADAPTER_BYTES + 1]
+            self.observation.update(
+                return_code=observed.returncode,
+                stdout_characters=len(observed.stdout),
+                stdout_hashed_characters=len(captured),
+                stdout_sha256=digest(captured.encode("utf-8")))
+
+
 def posix_group_absent(group, deadline):
     # Only ESRCH for this exact owned group proves kernel absence. Permission
     # errors and a missing process-table row cannot stand in for that proof.
@@ -111,8 +133,8 @@ def posix_group_absent(group, deadline):
         if time.monotonic() >= deadline:
             raise ValueError("adapter process-group cleanup deadline expired")
         return True
-    except OSError:
-        raise ValueError("adapter process-group state could not be observed") from None
+    except OSError as error:
+        raise ProcessGroupObservationError("kernel_probe_os_error", error=error) from None
     return False
 
 
@@ -136,17 +158,23 @@ def wait_for_posix_group_exit(group, deadline):
                                       text=True, encoding="ascii", errors="strict",
                                       env={"PATH": os.defpath, "LC_ALL": "C"},
                                       timeout=min(1.0, remaining), check=False)
-        except (OSError, subprocess.TimeoutExpired, UnicodeError):
+        except (OSError, subprocess.TimeoutExpired, UnicodeError) as error:
             # The group can finish after the initial kernel probe while ps is
             # starting or blocked. A fresh ESRCH within the original deadline
             # is conclusive even when this independent snapshot is unavailable.
             if posix_group_absent(group, deadline):
                 return
-            raise ValueError("adapter process-group state could not be observed") from None
+            category = ("snapshot_timeout" if isinstance(error, subprocess.TimeoutExpired)
+                        else "snapshot_os_error" if isinstance(error, OSError)
+                        else "snapshot_encoding_error")
+            raise ProcessGroupObservationError(category, error=error) from None
         if observed.returncode != 0 or not observed.stdout.strip() or len(observed.stdout) > MAX_ADAPTER_BYTES:
             if posix_group_absent(group, deadline):
                 return
-            raise ValueError("adapter process-group state could not be observed")
+            category = ("snapshot_nonzero" if observed.returncode != 0
+                        else "snapshot_empty" if not observed.stdout.strip()
+                        else "snapshot_oversized")
+            raise ProcessGroupObservationError(category, observed=observed)
         active = False
         owned_row = False
         for line in observed.stdout.splitlines():
@@ -168,7 +196,7 @@ def wait_for_posix_group_exit(group, deadline):
         if not owned_row:
             if posix_group_absent(group, deadline):
                 return
-            raise ValueError("adapter process-group state could not be observed")
+            raise ProcessGroupObservationError("snapshot_missing_owned_row", observed=observed)
         if not active:
             return
 
@@ -181,6 +209,7 @@ def run_process(command, request, timeout, originals=None):
         result = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=stdout, stderr=stderr, **options)
         timed_out = None
         cleanup_error = None
+        cleanup_observation = None
         try:
             result.communicate(json.dumps(request).encode(), timeout=timeout)
         except subprocess.TimeoutExpired as error:
@@ -212,6 +241,8 @@ def run_process(command, request, timeout, originals=None):
                         "adapter process-group state was malformed": "owned_state_malformed",
                     }.get(str(failure), "process_cleanup_error")
                     cleanup_error = "adapter process-group cleanup could not establish termination: " + reason
+                    if isinstance(failure, ProcessGroupObservationError):
+                        cleanup_observation = dict(failure.observation)
             timed_out = error
         stdout.seek(0)
         output = stdout.read(MAX_ADAPTER_BYTES + 1)
@@ -225,6 +256,8 @@ def run_process(command, request, timeout, originals=None):
                "stderr_captured_bytes": len(diagnostic), "stdout_sha256": digest(output),
                "stdout_captured_bytes": len(output), "stdout_total_bytes": output_size,
                "stderr_total_bytes": diagnostic_size, "timed_out": timed_out is not None}
+    if cleanup_observation is not None:
+        receipt["cleanup_observation"] = cleanup_observation
     if originals is not None:
         originals = Path(originals)
         originals.mkdir(parents=True, exist_ok=False)
@@ -233,7 +266,12 @@ def run_process(command, request, timeout, originals=None):
         (originals / "stderr.captured").write_bytes(diagnostic)
         atomic_json(originals / "process.json", receipt)
     if cleanup_error is not None:
-        raise ValueError(cleanup_error)
+        failure = ValueError(cleanup_error)
+        if cleanup_observation is not None:
+            failure.cleanup_observation = cleanup_observation
+            if hasattr(failure, "add_note"):
+                failure.add_note("cleanup_observation=" + json.dumps(cleanup_observation, sort_keys=True))
+        raise failure
     if timed_out is not None:
         raise timed_out
     if result.returncode != 0:
