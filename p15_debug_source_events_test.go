@@ -228,6 +228,71 @@ func p15CheckScopedNumericListGraph(actions []ShortcutAction, event p15SourceEve
 	return result, nil
 }
 
+// A measured value deliberately logs its elapsed Number before the caller's
+// explicit log. Validate both real events and the exact single timer source;
+// never discard an event to satisfy the caller-value cardinality assertion.
+func p15CheckMeasuredSourceEvents(actions []ShortcutAction, shape string) (p15SourceEventGraph, error) {
+	var zero p15SourceEventGraph
+	events, err := p15CheckSourceEventGraph(actions)
+	if err != nil {
+		return zero, err
+	}
+	if len(events) != 2 || events[0].shape != "Number" || events[1].shape != shape ||
+		events[0].producer == events[1].producer || events[0].event >= events[1].raw {
+		return zero, fmt.Errorf("measure must retain one duration and one value event: %+v", events)
+	}
+	timer := -1
+	for i, action := range actions {
+		if action.WFWorkflowActionParameters["UUID"] == events[0].producer {
+			timer = i
+		}
+	}
+	if timer < 0 || timer >= events[0].raw ||
+		actions[timer].WFWorkflowActionIdentifier != "is.workflow.actions.gettimebetweendates" {
+		return zero, fmt.Errorf("duration event lost its original elapsed producer")
+	}
+	p := actions[timer].WFWorkflowActionParameters
+	if len(p) != 4 || p["WFTimeUntilUnit"] != "Seconds" {
+		return zero, fmt.Errorf("duration changed its original seconds contract")
+	}
+	dateReference := func(raw any) map[string]any {
+		token := debugParamMap(raw)
+		value := debugParamMap(token["Value"])
+		attachments := debugParamMap(value["attachmentsByRange"])
+		if len(token) != 2 || token["WFSerializationType"] != "WFTextTokenString" ||
+			len(value) != 2 || value["string"] != "\uFFFC" || len(attachments) != 1 {
+			return nil
+		}
+		return debugParamMap(attachments["{0, 1}"])
+	}
+	from, clock := dateReference(p["WFTimeUntilFromDate"]), dateReference(p["WFInput"])
+	timerName, okay := from["VariableName"].(string)
+	if !okay || len(from) != 2 || from["Type"] != "Variable" ||
+		!strings.HasPrefix(timerName, debugTimerVariablePrefix) ||
+		len(clock) != 1 || clock["Type"] != "CurrentDate" {
+		return zero, fmt.Errorf("duration lost the original timer/current-date pair")
+	}
+	starts := 0
+	for _, action := range actions[:timer] {
+		q := action.WFWorkflowActionParameters
+		if action.WFWorkflowActionIdentifier != "is.workflow.actions.setvariable" ||
+			q["WFVariableName"] != timerName {
+			continue
+		}
+		starts++
+		input := debugParamMap(q["WFInput"])
+		value := debugParamMap(input["Value"])
+		if len(q) != 2 || len(input) != 2 || input["WFSerializationType"] != "WFTextTokenAttachment" ||
+			len(value) != 1 || value["Type"] != "CurrentDate" {
+			return zero, fmt.Errorf("timer start gained an unrelated input or side effect")
+		}
+	}
+	if starts != 1 {
+		return zero, fmt.Errorf("duration source evaluated %d times", starts)
+	}
+	return events[1], nil
+}
+
 func TestP15DebugSourceEventsFlatListBothFrontends(t *testing.T) {
 	for _, legacy := range []bool{false, true} {
 		for _, tc := range []struct{ expression, shape string }{
@@ -242,11 +307,63 @@ func TestP15DebugSourceEventsFlatListBothFrontends(t *testing.T) {
 				source := "debugClearLogs()\n" + decl + " retained = " + tc.expression + "\ndebugLog(false,false,false,\"שלום 🍒 {literal}\")\n" +
 					decl + " exported = debugExport(\"json\",false,true,false,true)\ngetVariable(retained)\ngetVariable(exported)\n"
 				actions, events := p15SourceEventActions(t, source, legacy)
-				if len(events) != 1 || events[0].shape != tc.shape {
-					t.Fatalf("flat source list contract: %+v", events)
+				var event p15SourceEventGraph
+				if tc.shape == "List<Number>" {
+					var err error
+					event, err = p15CheckMeasuredSourceEvents(actions, tc.shape)
+					if err != nil {
+						t.Fatal(err)
+					}
+					timer := -1
+					for i, action := range actions {
+						if action.WFWorkflowActionParameters["UUID"] == events[0].producer {
+							timer = i
+						}
+					}
+					mutations := map[string]func([]ShortcutAction){
+						"duration units": func(a []ShortcutAction) {
+							a[timer].WFWorkflowActionParameters["WFTimeUntilUnit"] = "Minutes"
+						},
+						"duration producer": func(a []ShortcutAction) {
+							a[timer].WFWorkflowActionIdentifier = "is.workflow.actions.number"
+						},
+						"duration start": func(a []ShortcutAction) {
+							a[timer].WFWorkflowActionParameters["WFTimeUntilFromDate"] = debugDateFieldToken(Value{Type: "Variable", VariableName: debugTimerVariablePrefix + "foreign"})
+						},
+						"duration clock": func(a []ShortcutAction) {
+							a[timer].WFWorkflowActionParameters["WFInput"] = debugDateFieldToken(Value{Type: "ActionOutput", OutputUUID: "OTHER"})
+						},
+						"duration raw input": func(a []ShortcutAction) {
+							a[events[0].raw].WFWorkflowActionParameters["WFInput"] = debugOutputRef("OTHER")
+						},
+						"duration count input": func(a []ShortcutAction) {
+							a[events[0].raw+2].WFWorkflowActionParameters["Input"] = a[event.raw].WFWorkflowActionParameters["WFInput"]
+						},
+					}
+					for name, mutate := range mutations {
+						t.Run(name, func(t *testing.T) {
+							raw, err := json.Marshal(actions)
+							if err != nil {
+								t.Fatal(err)
+							}
+							var changed []ShortcutAction
+							if err = json.Unmarshal(raw, &changed); err != nil {
+								t.Fatal(err)
+							}
+							mutate(changed)
+							if _, err = p15CheckMeasuredSourceEvents(changed, tc.shape); err == nil {
+								t.Fatal("corrupted duration/list event composition accepted")
+							}
+						})
+					}
+				} else {
+					if len(events) != 1 || events[0].shape != tc.shape {
+						t.Fatalf("flat source list contract: %+v", events)
+					}
+					event = events[0]
 				}
 				if legacy && tc.shape == "List<Number>" {
-					graph, err := p15CheckScopedNumericListGraph(actions, events[0], []int{1, 2, 3})
+					graph, err := p15CheckScopedNumericListGraph(actions, event, []int{1, 2, 3})
 					if err != nil {
 						t.Fatal(err)
 					}
@@ -275,7 +392,7 @@ func TestP15DebugSourceEventsFlatListBothFrontends(t *testing.T) {
 								t.Fatal(err)
 							}
 							mutate(changed)
-							if _, err = p15CheckScopedNumericListGraph(changed, events[0], []int{1, 2, 3}); err == nil {
+							if _, err = p15CheckScopedNumericListGraph(changed, event, []int{1, 2, 3}); err == nil {
 								t.Fatal("corrupted numeric producer graph accepted")
 							}
 						})
@@ -306,19 +423,29 @@ func TestP15DebugSourceEventsEmptyOneThousandLists(t *testing.T) {
 						strings.Join(items, ",") + "]\n}\ngetVariable(retained)\ndebugLog()\ndebugExport()\n"
 				}
 				actions, events := p15SourceEventActions(t, source, legacy)
-				if len(events) != 1 {
-					t.Fatalf("one source event became %d native events", len(events))
-				}
 				want := "List<Number>"
 				if count == 0 {
 					want = "List<Unknown>"
 				}
-				if events[0].shape != want {
-					t.Fatalf("got %s want %s", events[0].shape, want)
+				var event p15SourceEventGraph
+				if legacy {
+					var err error
+					event, err = p15CheckMeasuredSourceEvents(actions, want)
+					if err != nil {
+						t.Fatal(err)
+					}
+				} else {
+					if len(events) != 1 {
+						t.Fatalf("one unmeasured source event became %d native events", len(events))
+					}
+					event = events[0]
+				}
+				if event.shape != want {
+					t.Fatalf("got %s want %s", event.shape, want)
 				}
 				// An empty source value still executes the same unconditional
 				// dictionary/append sequence. No per-source-element expansion.
-				if events[0].event-events[0].raw != 4 {
+				if event.event-event.raw != 4 {
 					t.Fatal("event emission depends on item count")
 				}
 				if !p15ExportMetadataStringContains(actions, "REDACTED") {
@@ -327,7 +454,7 @@ func TestP15DebugSourceEventsEmptyOneThousandLists(t *testing.T) {
 				if legacy {
 					// getVariable(retained) is one additional exact immutable
 					// forwarding action after measure's own two snapshots.
-					prior := events[0]
+					prior := event
 					for _, action := range actions {
 						if action.WFWorkflowActionParameters["UUID"] == prior.producer {
 							prior.producer = labelTestTokenUUID(action.WFWorkflowActionParameters["WFVariable"])

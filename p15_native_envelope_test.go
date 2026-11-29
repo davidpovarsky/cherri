@@ -12,7 +12,16 @@ import (
 
 func p15EnvelopeCall(t *testing.T, envelope map[string]any, legacy bool) string {
 	t.Helper()
-	record := NativeActionRecord{Identifier: envelope["WFWorkflowActionIdentifier"].(string), RawAction: envelope}
+	root := baseTestHeader()
+	root["WFWorkflowActions"] = []any{envelope}
+	document, decodeErr := DecodeNativeShortcutDocument(buildNativePlistBytes(t, root, plist.XMLFormat))
+	if decodeErr != nil {
+		t.Fatal(decodeErr)
+	}
+	if len(document.Actions) != 1 {
+		t.Fatal("native envelope fixture must decode to exactly one action")
+	}
+	record := document.Actions[0]
 	var source string
 	var err error
 	if legacy {

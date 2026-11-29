@@ -950,7 +950,7 @@ func collectVariable(constant bool) {
 }
 
 func collectVariableModifier(constant bool, varType *tokenType) {
-	advance()
+	skipInlineWhitespace()
 	switch {
 	case tokenAhead(AddTo):
 		*varType = AddTo
@@ -961,11 +961,14 @@ func collectVariableModifier(constant bool, varType *tokenType) {
 	case tokenAhead(DivideBy):
 		*varType = DivideBy
 	case tokenAhead(Set):
+	default:
+		parserError("Expected assignment operator (=, +=, -=, *= or /=).")
 	}
 	if *varType != Variable && constant {
 		parserError("Constants cannot be added to.")
 	}
-	advance()
+	// tokenAhead consumes the complete operator; only layout precedes the value.
+	skipWhitespace()
 }
 
 func collectControlFlowOutput(identifier *string, constant *bool) (identified bool) {

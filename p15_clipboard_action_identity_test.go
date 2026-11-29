@@ -331,6 +331,11 @@ func TestP15ClipboardGeneratedIdentityDerivedReplay(t *testing.T) {
 				declaration + " first=text(\"IDENTITY_REPLAY\")\nsetClipboard(first)\np15IdentityClipboard(first)\ngetVariable(first)\n"
 			first := compileDerivedUUID(t, source, "ClipboardIdentityReplay", true, legacy)
 			second := compileDerivedUUID(t, source, "ClipboardIdentityReplay", true, legacy)
+			spacedSource := strings.Replace(source, " first=text(", " first = text(", 1)
+			spaced := compileDerivedUUID(t, spacedSource, "ClipboardIdentityReplay", true, legacy)
+			if result := shortcutcompare.CompareDocumentsStrict(first, spaced); !result.Equal {
+				t.Fatalf("assignment spacing changed the native graph: %+v", result.Differences)
+			}
 			if !reflect.DeepEqual(first, second) {
 				t.Fatal("derived identities are not exactly repeatable")
 			}
@@ -408,15 +413,28 @@ func TestP15ClipboardGeneratedIdentityNativeExact(t *testing.T) {
 						}
 					}
 					rawSource += ")\n"
-					for _, source := range []string{rawSource, p15EnvelopeCall(t, envelope, legacy) + "\n"} {
-						actual := p15ClipboardRoot(t, source, legacy, profile)
+					envelopeLiteral, err := encodePlistValueToLiteral(envelope)
+					if err != nil {
+						t.Fatal(err)
+					}
+					quotedEnvelope := formatCherriDoubleQuotedString(envelopeLiteral)
+					exactEnvelopeSource := "native.action(\"" + generatedClipboardIdentifier + "\", envelope: native.plist(" + quotedEnvelope + "))\n"
+					if legacy {
+						exactEnvelopeSource = "rawAction(\"" + generatedClipboardIdentifier + "\", nil, rawPlist(" + quotedEnvelope + "))\n"
+					}
+					for _, fixture := range []struct{ name, source string }{
+						{"raw_parameters", rawSource},
+						{"decoded_record", p15EnvelopeCall(t, envelope, legacy) + "\n"},
+						{"exact_envelope", exactEnvelopeSource},
+					} {
+						actual := p15ClipboardRoot(t, fixture.source, legacy, profile)
 						want := []any{envelope}
 						if !legacy {
 							want = append(want, map[string]any{"WFWorkflowActionIdentifier": "is.workflow.actions.nothing"})
 						}
 						want = p15NormalizedNativeActions(t, want)
 						if !plistValuesStrictlyEqual(want, actual["WFWorkflowActions"]) {
-							t.Fatalf("raw/envelope action changed: %s", firstPlistDiffPath(want, actual["WFWorkflowActions"], "actions"))
+							t.Fatalf("%s action changed: %s", fixture.name, firstPlistDiffPath(want, actual["WFWorkflowActions"], "actions"))
 						}
 					}
 					root := baseTestHeader()
@@ -473,6 +491,16 @@ func TestP15ClipboardGeneratedIdentityNativeExact(t *testing.T) {
 					changedParams["UUID"] = "af4cadce-0b9d-412b-9de8-e8a6d738746e"
 					if p15NativePreservationError(document.RawRoot, changed) == nil {
 						t.Fatal("strict native preservation accepted a new or changed UUID")
+					}
+					presenceChanged := deepClonePlistMap(document.RawRoot)
+					presenceRow := presenceChanged["WFWorkflowActions"].([]any)[0].(map[string]any)
+					if present {
+						delete(presenceRow, "WFWorkflowActionParameters")
+					} else {
+						presenceRow["WFWorkflowActionParameters"] = map[string]any{}
+					}
+					if p15NativePreservationError(document.RawRoot, presenceChanged) == nil {
+						t.Fatal("strict native preservation accepted changed parameter presence")
 					}
 				})
 			}

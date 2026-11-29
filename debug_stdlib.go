@@ -927,7 +927,7 @@ func buildDebugStdlibActions(name string, params map[string]any, resultUUID, res
 		if resultName != "" {
 			paramsOut["CustomOutputName"] = resultName
 		}
-		return []ShortcutAction{
+		result := []ShortcutAction{
 			add("gettimebetweendates", map[string]any{
 				"WFTimeUntilFromDate": debugDateFieldToken(Value{Type: "Variable", VariableName: variableName}),
 				"WFInput":             debugDateFieldToken(Value{Type: "CurrentDate"}),
@@ -939,7 +939,15 @@ func buildDebugStdlibActions(name string, params map[string]any, resultUUID, res
 				"WFInput":        debugOutputRefNamed(elapsedID, "Time Between Dates"),
 			}),
 			add("getvariable", paramsOut),
-		}, nil
+		}
+		// The timer contract produces one elapsed Number and appends that
+		// same value once. Keep this source-owned proof at construction;
+		// unrelated native date/number actions retain Unknown provenance.
+		sourceType := debugLegacySourceType(Float)
+		debugMarkSourceProducer(&result[0], sourceType)
+		debugMarkSourceProducer(&result[2], sourceType)
+		debugMarkLogEvent(result, sourceType, "", false)
+		return result, nil
 	case "debugFinish":
 		return buildDebugStdlibActions("debugShowLogs", params, resultUUID, resultName)
 	case "debugLogPrevious":

@@ -165,7 +165,12 @@ func (l *Lowerer) lowerScopedBlockCall(call *syntax.CallExpr) (interface{}, erro
 		},
 		func(value *ir.AttachmentToken) bool { return value.Type == "ActionOutput" },
 		func(value *ir.AttachmentToken, final bool) (*ir.AttachmentToken, error) {
-			return l.emitBlockValueAlias(value), nil
+			alias := l.emitBlockValueAlias(value)
+			// Bind both immutable snapshots to the analyzed body result.
+			// The native Get Variable alone cannot recover source Bool/List
+			// distinctions, and a mutable environment is not provenance.
+			l.rememberDebugBinding(BindingRef{OutputUUID: alias.OutputUUID, Type: bodyType})
+			return alias, nil
 		},
 		input,
 	)
