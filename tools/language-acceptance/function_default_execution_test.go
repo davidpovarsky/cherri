@@ -32,7 +32,7 @@ func TestFunctionDefaultProducerInventory(t *testing.T) {
 		t.Fatal(err)
 	}
 	selected := functionDefaultSelectedContracts(t, all)
-	counts := map[string]int{"T01": 290, "FN04": 33}
+	counts := map[string]int{"T01": 290, "FN04": 39}
 	for _, row := range selected.Acceptance.Cases {
 		s := functionDefaultScenarios[row.ID]
 		if row.Group != s.Group || row.Requirement != s.Title || row.Expected != s.Expected || row.MinimumTestLevel != s.Level ||
