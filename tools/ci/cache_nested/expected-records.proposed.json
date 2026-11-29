@@ -1,0 +1,422 @@
+{
+  "causal_controls_planned": 17,
+  "derivation": {
+    "dynamic_case_source_sha256": "cca174651ec3e48d906f5d6881b16f4fc86450de5c68b8bf19fbbf76b2b0bee1",
+    "existing85_metadata_sha256": "1f10e5816d4aad5e5a465083860262958c6fc29878cb341edf7156aa16b7e465",
+    "model_or_helper_executed": false,
+    "original_action_hashes_not_reused": true
+  },
+  "historical": 27,
+  "model_graphs_planned": 55,
+  "model_modes_planned": 165,
+  "new": 74,
+  "qualification": "EXPECTED_INVENTORY_ONLY_NOT_RESULTS",
+  "records": {
+    "TestP15CacheComplexUnqualifiedShapes/map_optional": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheComplexUnqualifiedShapes_map_optional.json"
+    },
+    "TestP15CacheComplexUnqualifiedShapes/nested_date": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheComplexUnqualifiedShapes_nested_date.json"
+    },
+    "TestP15CacheComplexUnqualifiedShapes/nested_list": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheComplexUnqualifiedShapes_nested_list.json"
+    },
+    "TestP15CacheComplexUnqualifiedShapes/nested_null": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheComplexUnqualifiedShapes_nested_null.json"
+    },
+    "TestP15CacheComplexUnqualifiedShapes/optional": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheComplexUnqualifiedShapes_optional.json"
+    },
+    "TestP15CacheNestedListCapturedWrites/ttl=0/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListCapturedWrites_ttl=0_debug.json"
+    },
+    "TestP15CacheNestedListCapturedWrites/ttl=0/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListCapturedWrites_ttl=0_release.json"
+    },
+    "TestP15CacheNestedListCapturedWrites/ttl=300/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListCapturedWrites_ttl=300_debug.json"
+    },
+    "TestP15CacheNestedListCapturedWrites/ttl=300/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListCapturedWrites_ttl=300_release.json"
+    },
+    "TestP15CacheNestedListConsumers/index/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListConsumers_index_debug.json"
+    },
+    "TestP15CacheNestedListConsumers/index/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListConsumers_index_release.json"
+    },
+    "TestP15CacheNestedListConsumers/iteration/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListConsumers_iteration_debug.json"
+    },
+    "TestP15CacheNestedListConsumers/iteration/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListConsumers_iteration_release.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/bool/ttl=0/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_bool_ttl=0_debug.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/bool/ttl=0/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_bool_ttl=0_release.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/bool/ttl=300/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_bool_ttl=300_debug.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/bool/ttl=300/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_bool_ttl=300_release.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/child_cell/ttl=0/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_child_cell_ttl=0_debug.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/child_cell/ttl=0/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_child_cell_ttl=0_release.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/child_cell/ttl=300/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_child_cell_ttl=300_debug.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/child_cell/ttl=300/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_child_cell_ttl=300_release.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/number/ttl=0/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_number_ttl=0_debug.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/number/ttl=0/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_number_ttl=0_release.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/number/ttl=300/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_number_ttl=300_debug.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/number/ttl=300/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_number_ttl=300_release.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/text/ttl=0/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_text_ttl=0_debug.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/text/ttl=0/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_text_ttl=0_release.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/text/ttl=300/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_text_ttl=300_debug.json"
+    },
+    "TestP15CacheNestedListDynamicPayloads/text/ttl=300/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListDynamicPayloads_text_ttl=300_release.json"
+    },
+    "TestP15CacheNestedListGlobalNamespace/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGlobalNamespace_debug.json"
+    },
+    "TestP15CacheNestedListGlobalNamespace/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGlobalNamespace_release.json"
+    },
+    "TestP15CacheNestedListGraphs/bool_values/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_bool_values_debug.json"
+    },
+    "TestP15CacheNestedListGraphs/bool_values/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_bool_values_release.json"
+    },
+    "TestP15CacheNestedListGraphs/depth3_empty/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_depth3_empty_debug.json"
+    },
+    "TestP15CacheNestedListGraphs/depth3_empty/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_depth3_empty_release.json"
+    },
+    "TestP15CacheNestedListGraphs/depth4_empty/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_depth4_empty_debug.json"
+    },
+    "TestP15CacheNestedListGraphs/depth4_empty/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_depth4_empty_release.json"
+    },
+    "TestP15CacheNestedListGraphs/empty_siblings/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_empty_siblings_debug.json"
+    },
+    "TestP15CacheNestedListGraphs/empty_siblings/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_empty_siblings_release.json"
+    },
+    "TestP15CacheNestedListGraphs/inner_empty/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_inner_empty_debug.json"
+    },
+    "TestP15CacheNestedListGraphs/inner_empty/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_inner_empty_release.json"
+    },
+    "TestP15CacheNestedListGraphs/number_order/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_number_order_debug.json"
+    },
+    "TestP15CacheNestedListGraphs/number_order/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_number_order_release.json"
+    },
+    "TestP15CacheNestedListGraphs/number_single/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_number_single_debug.json"
+    },
+    "TestP15CacheNestedListGraphs/number_single/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_number_single_release.json"
+    },
+    "TestP15CacheNestedListGraphs/outer_empty/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_outer_empty_debug.json"
+    },
+    "TestP15CacheNestedListGraphs/outer_empty/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_outer_empty_release.json"
+    },
+    "TestP15CacheNestedListGraphs/text_unicode/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_text_unicode_debug.json"
+    },
+    "TestP15CacheNestedListGraphs/text_unicode/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListGraphs_text_unicode_release.json"
+    },
+    "TestP15CacheNestedListImplicitNativeBoundary/ttl=0/debug/explicit_new_input=false": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListImplicitNativeBoundary_ttl=0_debug_explicit_new_input=false.json"
+    },
+    "TestP15CacheNestedListImplicitNativeBoundary/ttl=0/debug/explicit_new_input=true": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListImplicitNativeBoundary_ttl=0_debug_explicit_new_input=true.json"
+    },
+    "TestP15CacheNestedListImplicitNativeBoundary/ttl=0/release/explicit_new_input=false": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListImplicitNativeBoundary_ttl=0_release_explicit_new_input=false.json"
+    },
+    "TestP15CacheNestedListImplicitNativeBoundary/ttl=0/release/explicit_new_input=true": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListImplicitNativeBoundary_ttl=0_release_explicit_new_input=true.json"
+    },
+    "TestP15CacheNestedListImplicitNativeBoundary/ttl=300/debug/explicit_new_input=false": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListImplicitNativeBoundary_ttl=300_debug_explicit_new_input=false.json"
+    },
+    "TestP15CacheNestedListImplicitNativeBoundary/ttl=300/debug/explicit_new_input=true": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListImplicitNativeBoundary_ttl=300_debug_explicit_new_input=true.json"
+    },
+    "TestP15CacheNestedListImplicitNativeBoundary/ttl=300/release/explicit_new_input=false": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListImplicitNativeBoundary_ttl=300_release_explicit_new_input=false.json"
+    },
+    "TestP15CacheNestedListImplicitNativeBoundary/ttl=300/release/explicit_new_input=true": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListImplicitNativeBoundary_ttl=300_release_explicit_new_input=true.json"
+    },
+    "TestP15CacheNestedListMutableSnapshot/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListMutableSnapshot_debug.json"
+    },
+    "TestP15CacheNestedListMutableSnapshot/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListMutableSnapshot_release.json"
+    },
+    "TestP15CacheNestedListPreservedControls/control_map_list": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListPreservedControls_control_map_list.json"
+    },
+    "TestP15CacheNestedListPreservedControls/control_null": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListPreservedControls_control_null.json"
+    },
+    "TestP15CacheNestedListPreservedControls/control_scalar_number": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListPreservedControls_control_scalar_number.json"
+    },
+    "TestP15CacheNestedListRejectedShapes/list_map_nested": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListRejectedShapes_list_map_nested.json"
+    },
+    "TestP15CacheNestedListRejectedShapes/map_of_nested": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListRejectedShapes_map_of_nested.json"
+    },
+    "TestP15CacheNestedListRejectedShapes/nested_date": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListRejectedShapes_nested_date.json"
+    },
+    "TestP15CacheNestedListRejectedShapes/nested_map": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListRejectedShapes_nested_map.json"
+    },
+    "TestP15CacheNestedListRejectedShapes/nested_null": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListRejectedShapes_nested_null.json"
+    },
+    "TestP15CacheNestedListRejectedShapes/nested_optional": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListRejectedShapes_nested_optional.json"
+    },
+    "TestP15CacheNestedListSourceFixture/debug": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListSourceFixture_debug.json"
+    },
+    "TestP15CacheNestedListSourceFixture/release": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListSourceFixture_release.json"
+    },
+    "TestP15CacheNestedListZeroTTL/bool_values": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListZeroTTL_bool_values.json"
+    },
+    "TestP15CacheNestedListZeroTTL/depth3_empty": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListZeroTTL_depth3_empty.json"
+    },
+    "TestP15CacheNestedListZeroTTL/depth4_empty": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListZeroTTL_depth4_empty.json"
+    },
+    "TestP15CacheNestedListZeroTTL/empty_siblings": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListZeroTTL_empty_siblings.json"
+    },
+    "TestP15CacheNestedListZeroTTL/inner_empty": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListZeroTTL_inner_empty.json"
+    },
+    "TestP15CacheNestedListZeroTTL/number_order": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListZeroTTL_number_order.json"
+    },
+    "TestP15CacheNestedListZeroTTL/number_single": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListZeroTTL_number_single.json"
+    },
+    "TestP15CacheNestedListZeroTTL/outer_empty": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListZeroTTL_outer_empty.json"
+    },
+    "TestP15CacheNestedListZeroTTL/text_unicode": {
+      "cohort": "new_nested_cache",
+      "filename": "TestP15CacheNestedListZeroTTL_text_unicode.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/empty_key/legacy=false": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_empty_key_legacy=false.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/empty_key/legacy=true": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_empty_key_legacy=true.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/native_file/legacy=false": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_native_file_legacy=false.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/native_file/legacy=true": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_native_file_legacy=true.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/negative_ttl/legacy=false": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_negative_ttl_legacy=false.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/negative_ttl/legacy=true": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_negative_ttl_legacy=true.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/nested_list_or_legacy_list/legacy=false": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_nested_list_or_legacy_list_legacy=false.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/nested_list_or_legacy_list/legacy=true": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_nested_list_or_legacy_list_legacy=true.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/nested_null_or_legacy_absence/legacy=false": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_nested_null_or_legacy_absence_legacy=false.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/nested_null_or_legacy_absence/legacy=true": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_nested_null_or_legacy_absence_legacy=true.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/optional_absence/legacy=false": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_optional_absence_legacy=false.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/optional_absence/legacy=true": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_optional_absence_legacy=true.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/optional_map_or_legacy_dictionary/legacy=false": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_optional_map_or_legacy_dictionary_legacy=false.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/optional_map_or_legacy_dictionary/legacy=true": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_optional_map_or_legacy_dictionary_legacy=true.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/sensitive_without_permission/legacy=false": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_sensitive_without_permission_legacy=false.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/sensitive_without_permission/legacy=true": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_sensitive_without_permission_legacy=true.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/unknown_option/legacy=false": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_unknown_option_legacy=false.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/unknown_option/legacy=true": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_unknown_option_legacy=true.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/void/legacy=false": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_void_legacy=false.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/void/legacy=true": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_void_legacy=true.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/wrong_global_type/legacy=false": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_wrong_global_type_legacy=false.json"
+    },
+    "TestP15CacheRejectsUnqualifiedPersistence/wrong_global_type/legacy=true": {
+      "cohort": "historical_excluded_from_new_model",
+      "filename": "TestP15CacheRejectsUnqualifiedPersistence_wrong_global_type_legacy=true.json"
+    }
+  },
+  "schema": "cherri.cache-nested-lists.hosted-expected-records.v1",
+  "total": 101
+}

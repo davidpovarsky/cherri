@@ -1,0 +1,116 @@
+{
+  "at": "2026-11-29T01:59:52.737367+00:00",
+  "base": "1c3a29f89a3c7eaa514bfba60d1391d526ca176a",
+  "base_tree": "9bed597bb6ce51ce50dd1e8d22f6067d136ca795",
+  "build_source_count": 1026,
+  "build_source_pins_sha256": "f9e61dec021071a7361e93a0a83a90a92dc1bd888ce8855d471fb1287ce6eded",
+  "candidate_tree": "4e3bdd18df27e2e4dd37cad031731878b4cd7e73",
+  "delta_from_previous_sha256": "50ac25ea79b10c599902a60780f0ae698e5db84771348abc48af14f7c64b019c",
+  "delta_scope": "Reviewed parse-free List-cell construction, compiler-owned typed-reference field hints, canonical typed-item routing and four dynamic cardinality fixtures; existing cache lifecycle and original nine cases unchanged.",
+  "files": {
+    "internal/language/analysis/cache_blocks.go": {
+      "bytes": 1344,
+      "sha256": "bb191a3cfa086918e63053124d4c2d9d789f8ce240f6c46dc826c81d7dac2afd"
+    },
+    "internal/language/backend/cache_value_contract.go": {
+      "bytes": 1914,
+      "sha256": "82fb69b28e140118319afc08388a957db2a98cc7c911a67e79e4fd22b59e81c2"
+    },
+    "internal/language/backend/contracts.go": {
+      "bytes": 8099,
+      "sha256": "c497dd2f4c3cd651556017fe636afd4b3df7ea7d4fd83773a0cde1020a26a9bf"
+    },
+    "internal/language/backend/scoped_cache_list_cells.go": {
+      "bytes": 1891,
+      "sha256": "c3965e51da8f14e5054f217ff10e15e936e38efd597b3f10340e964f9fe7a98c"
+    },
+    "internal/language/backend/scoped_cache_list_cells_test.go": {
+      "bytes": 2281,
+      "sha256": "adab35c31a2612d74a72d71ef05b4dd03de2d7d36d8dbc745e9440598151f857"
+    },
+    "internal/language/backend/scoped_cache_values.go": {
+      "bytes": 12790,
+      "sha256": "6b9da3c204a32b70af8ff9184ec2bb0a494d01608969b9b15acafc9bf4e17ce6"
+    },
+    "internal/language/lower/tagged_context.go": {
+      "bytes": 7577,
+      "sha256": "c6539f737acc6ad8ab96e8407ca857d2ad06e2c25d94cddd71fbee0db0352162"
+    },
+    "internal/language/lower/tagged_list_cells.go": {
+      "bytes": 7033,
+      "sha256": "95c8cf429a7b4db9452d96f8640c3e89a70c208676a7a4280547b9b558acebc6"
+    },
+    "internal/language/schema/cache.go": {
+      "bytes": 8075,
+      "sha256": "43aa9e271c21633b0fd188a45c78c76f756f4d347680b437bce84213343c932c"
+    },
+    "internal/language/schema/cache_nested_lists_test.go": {
+      "bytes": 1362,
+      "sha256": "24341bf4d79f4207fbb347c08b06704be15ac984021af785de8602d854a13386"
+    },
+    "internal/language/schema/cache_values.go": {
+      "bytes": 2848,
+      "sha256": "55ded5a4dc655f0ce8800cbf049f5712ce71b76a0afb9c2bd0761137c7fbbc95"
+    },
+    "internal/language/schema/cache_values_test.go": {
+      "bytes": 1990,
+      "sha256": "41589da0c79e1b66b03f52082e629ddb80812e5e997978df6923975ea9d886df"
+    },
+    "language_typed_literal_adapter.go": {
+      "bytes": 3567,
+      "sha256": "338e98666f9b8a5534345824b4c06625279b66e28c1b00fe21cab7388b425a80"
+    },
+    "p15_cache_complex_test.go": {
+      "bytes": 8569,
+      "sha256": "e44c4d0d4c5b0cf2b3208ddbd585cb4ab40ce8c0dc0730d00e9f9b8b4edc220d"
+    },
+    "p15_cache_nested_lists_test.go": {
+      "bytes": 10134,
+      "sha256": "43ebdcfb64d9a8b52eaa09cc9f12a42f13d4df9660ecc8a82e7741a03725b789"
+    },
+    "p15_cache_ttl_contract_test.go": {
+      "bytes": 8400,
+      "sha256": "2210ea5523f2b8fe450d61b41d0943775d4c30974cb13a334b5db688dd0851d9"
+    },
+    "testdata/p15-cache-nested-lists/cases.json": {
+      "bytes": 4659,
+      "sha256": "2ebfe0a948f5422387af08ff3eafe71cae5779bd3374def9a4e9622ca69a9503"
+    },
+    "testdata/p15-cache-nested-lists/controls.json": {
+      "bytes": 1967,
+      "sha256": "56daaa6d2affd1920252d8757c131263c260e5fa5432c0393e62ecd6da85d382"
+    },
+    "testdata/p15-cache-nested-lists/dynamic-cases.json": {
+      "bytes": 2717,
+      "sha256": "cca174651ec3e48d906f5d6881b16f4fc86450de5c68b8bf19fbbf76b2b0bee1"
+    },
+    "tests/language-v2/cache-nested-lists-v2.cherri": {
+      "bytes": 223,
+      "sha256": "adb4b0169ad056b500bc831f1cf9afed3bbc869b430a8feee88c945c5b6d9da9"
+    }
+  },
+  "go_version": "go version go1.27.4 linux/arm64",
+  "go_version_reused_from_freeze03": true,
+  "independent_source_review_sha256": "bee2aa01f9871a96ea50aac98b82057ba154838a7d1e94fd5be83916fbf8597e",
+  "owner": "/root/cache_resume",
+  "patch_sha256": "9131b873da9e658bb77bfe34c0ed43c62de135ebb952a5a0e819b88a43840fd4",
+  "previous_freeze_sha256": "8173db70299d43d24bcda15a637c7c874f7a29bccbb68db72a5ee15593909551",
+  "prior_go_receipt_sha256": "eab8adf77a83117a20f049ffc0087c3163ad876455dee795e176a00623768d9e",
+  "prior_model_result_sha256": "d39b6525a76edc9df1d5ac39cb973ea701bcb8e18e92b59b47541aba2aa7b346",
+  "prior_model_status": "FAILED",
+  "proposal_manifest_sha256": "19aa493f00979a4f1abc71d86cdd585d2c79afe1fc127f317846ab8732e93945",
+  "protected_unchanged": {
+    "internal/language/backend/scoped_cache.go": "fec5844287951b450d69c263d215687a81523586b12aad9d0f567381ec7deb3f",
+    "internal/language/backend/scoped_cache_value_text.go": "bbbcca93cd52e06880524b28fd610d8829cf2c7ead6696f6e8338ce4dc40b487",
+    "internal/language/lower/cache_blocks.go": "2ea7377690b9db1c405ae583608116df594bbc539df91a4aa2519de55ec4fea4",
+    "internal/language/lower/lower.go": "4a28c73289d811282aac7be7bdea5d06f50e51486d951ea685f4064fe77c9eef",
+    "scoped_blocks_legacy.go": "0cd77bb0ef8b491a53d1d7153f88902700d5af996d9d0996456a17446ed50d1d",
+    "tools/p10r15/verify_cache_complex_faults.py": "49932fb22b01c6333498ffd86e98d5c0e1733ec43f0cf417f5604a892aba587f",
+    "tools/p10r15/verify_cache_complex_graphs.py": "b4669e533dac58f79fd8a4b7d9dca98e96abe6fcbe378cdd6cf3455bd1ee14e9",
+    "tools/p10r15/verify_cache_graphs.py": "c8dfc2dc160aecbc9ebdba78d7bebbd20a0937bd0484696dc436a2f910f3252d"
+  },
+  "review_scope": "Production and focused Go fixtures only; new source has no compiler/model/native execution yet. Oracle ownership remains capacity_recovery.",
+  "root_source_review_sha256": "f5af267a671e90a9249dec2b718829c06e979091895fb35e1571808021a2c161",
+  "schema": "cherri.cache-nested-lists.source-freeze.v1",
+  "tests_run": false
+}
