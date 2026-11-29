@@ -65,13 +65,11 @@ func (a *Analyzer) analyzeScopedValueBodyInScope(body *syntax.BlockStmt, blockSc
 	previousValueBlock, previousYields := a.inValueBlk, a.yieldedTypes
 	a.inValueBlk, a.yieldedTypes = true, nil
 	defer func() { a.inValueBlk, a.yieldedTypes = previousValueBlock, previousYields }()
+	a.requireScopedYieldPositions(body)
 	result := syntax.BlockResultExpression(body)
 	for index, statement := range body.Statements {
 		if index == len(body.Statements)-1 && result != nil {
 			continue
-		}
-		if _, early := statement.(*syntax.YieldStmt); early {
-			a.error("E_BLOCK_EARLY_YIELD", statement.NodeSpan(), "yield does not exit a scoped block; put its result in the final statement")
 		}
 		a.analyzeStatement(statement, blockScope)
 	}
@@ -79,6 +77,11 @@ func (a *Analyzer) analyzeScopedValueBodyInScope(body *syntax.BlockStmt, blockSc
 		return types.Void
 	}
 	resultType := a.analyzeExpression(result, blockScope)
+	// Unreachable source is still analyzed, but it cannot supply the body's
+	// normal result after a nonlocal return.
+	if !statementMayContinue(body) {
+		return types.Void
+	}
 	resultType = a.scopedControlResultType(result, resultType)
 	a.exprTypes[result] = resultType
 	if resultType == nil {
@@ -94,20 +97,59 @@ func (a *Analyzer) analyzeScopedValueBodyInScope(body *syntax.BlockStmt, blockSc
 	return resultType
 }
 
+// Preserve scoped yield positioning before pruning nonlocal return paths.
+// Match blockAnyYield's Block/If/Menu boundary; loops and nested calls own
+// their result semantics and are deliberately not traversed here.
+func (a *Analyzer) requireScopedYieldPositions(body *syntax.BlockStmt) {
+	var visit func(syntax.Statement)
+	visit = func(statement syntax.Statement) {
+		switch node := statement.(type) {
+		case *syntax.BlockStmt:
+			if node == nil {
+				return
+			}
+			for index, child := range node.Statements {
+				if _, early := child.(*syntax.YieldStmt); early && index != len(node.Statements)-1 {
+					a.error("E_BLOCK_EARLY_YIELD", child.NodeSpan(), "yield does not exit a scoped block; put its result in the final statement")
+				}
+				visit(child)
+			}
+		case *syntax.IfStmt:
+			visit(node.ThenBlock)
+			visit(node.ElseBlock)
+		case *syntax.ExprStmt:
+			switch control := node.Expr.(type) {
+			case *syntax.IfStmt:
+				visit(control)
+			case *syntax.MenuStmt:
+				visit(control)
+			}
+		case *syntax.MenuStmt:
+			for _, item := range node.Cases {
+				visit(item.BodyBlock)
+			}
+		}
+	}
+	visit(body)
+}
+
 // Existing control expressions expose native results. Inside a typed scoped
 // block require an unambiguous final yield on each path, and retain all result
 // types rather than treating the first branch's type as proof of every branch.
 func (a *Analyzer) scopedControlResultType(expr syntax.Expression, fallback types.Type) types.Type {
+	if statement, okay := expr.(syntax.Statement); okay && !statementMayContinue(statement) {
+		return nil
+	}
 	if control, value := a.scopedControlValueContract(expr); control && !value {
 		return types.Void
 	}
 	switch control := expr.(type) {
 	case *syntax.IfStmt:
-		thenType := a.scopedBranchResultType(control.ThenBlock)
+		thenType := a.scopedNormalBranchResultType(control.ThenBlock)
 		var elseType types.Type
 		switch alternate := control.ElseBlock.(type) {
 		case *syntax.BlockStmt:
-			elseType = a.scopedBranchResultType(alternate)
+			elseType = a.scopedNormalBranchResultType(alternate)
 		case *syntax.IfStmt:
 			elseType = a.scopedControlResultType(alternate, types.Unknown)
 		default:
@@ -122,7 +164,7 @@ func (a *Analyzer) scopedControlResultType(expr syntax.Expression, fallback type
 	case *syntax.MenuStmt:
 		var results []types.Type
 		for _, item := range control.Cases {
-			results = append(results, a.scopedBranchResultType(item.BodyBlock))
+			results = append(results, a.scopedNormalBranchResultType(item.BodyBlock))
 		}
 		if len(results) == 0 {
 			a.error("E_BLOCK_CONTROL_RESULT", control.Span, "a measured menu result requires value-producing cases")
@@ -131,6 +173,15 @@ func (a *Analyzer) scopedControlResultType(expr syntax.Expression, fallback type
 		return types.NewUnion(results...)
 	}
 	return fallback
+}
+
+// A returning if/menu branch does not contribute a normal value. Loop bodies
+// retain their separate Repeat Results contract, including zero iterations.
+func (a *Analyzer) scopedNormalBranchResultType(body *syntax.BlockStmt) types.Type {
+	if body != nil && !statementMayContinue(body) {
+		return nil
+	}
+	return a.scopedBranchResultType(body)
 }
 
 func (a *Analyzer) scopedBranchResultType(body *syntax.BlockStmt) types.Type {
@@ -163,10 +214,10 @@ func (a *Analyzer) scopedBranchResultType(body *syntax.BlockStmt) types.Type {
 func (a *Analyzer) scopedControlValueContract(expr syntax.Expression) (control, value bool) {
 	switch node := expr.(type) {
 	case *syntax.IfStmt:
-		hasValue := a.scopedBodyValueContract(node.ThenBlock)
+		hasValue := a.scopedNormalBranchValueContract(node.ThenBlock)
 		switch alternate := node.ElseBlock.(type) {
 		case *syntax.BlockStmt:
-			hasValue = hasValue || a.scopedBodyValueContract(alternate)
+			hasValue = hasValue || a.scopedNormalBranchValueContract(alternate)
 		case *syntax.IfStmt:
 			_, nested := a.scopedControlValueContract(alternate)
 			hasValue = hasValue || nested
@@ -178,7 +229,7 @@ func (a *Analyzer) scopedControlValueContract(expr syntax.Expression) (control, 
 		return true, a.scopedBodyValueContract(node.BodyBlock)
 	case *syntax.MenuStmt:
 		for _, item := range node.Cases {
-			if a.scopedBodyValueContract(item.BodyBlock) {
+			if a.scopedNormalBranchValueContract(item.BodyBlock) {
 				return true, true
 			}
 		}
@@ -186,6 +237,13 @@ func (a *Analyzer) scopedControlValueContract(expr syntax.Expression) (control, 
 	default:
 		return false, false
 	}
+}
+
+func (a *Analyzer) scopedNormalBranchValueContract(body *syntax.BlockStmt) bool {
+	if body != nil && !statementMayContinue(body) {
+		return false
+	}
+	return a.scopedBodyValueContract(body)
 }
 
 func (a *Analyzer) scopedBodyValueContract(body *syntax.BlockStmt) bool {

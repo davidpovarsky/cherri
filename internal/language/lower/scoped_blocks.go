@@ -46,11 +46,15 @@ func (l *Lowerer) lowerScopedBlockCall(call *syntax.CallExpr) (interface{}, erro
 	sourceResult := syntax.BlockResultExpression(call.Block.Body)
 	bodyType := l.exprTypes[call]
 	voidBody := bodyType != nil && bodyType.Kind() == types.KindVoid
+	var completesNormally = syntax.MayCompleteNormally(call.Block.Body)
+	if !completesNormally && !voidBody {
+		return nil, fmt.Errorf("E_BLOCK_RESULT_TYPE at %s: a terminated scoped body cannot supply a normal value", call.Span)
+	}
 	if voidBody {
 		if l.currentBindingName != "" || !l.inExprStmt {
 			return nil, fmt.Errorf("E_BLOCK_VOID_VALUE at %s: a Void scoped body has no value to consume", call.Span)
 		}
-		if sourceResult != nil {
+		if sourceResult != nil && completesNormally {
 			resultType := l.exprTypes[sourceResult]
 			if resultType == nil || resultType.Kind() != types.KindVoid {
 				return nil, fmt.Errorf("E_BLOCK_RESULT_TYPE at %s: Void classification does not match the authored result", sourceResult.NodeSpan())

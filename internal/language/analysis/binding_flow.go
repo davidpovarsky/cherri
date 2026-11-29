@@ -95,32 +95,7 @@ func mergeBindingFlow(entry bindingFlow, paths ...bindingFlow) {
 }
 
 func statementMayContinue(statement syntax.Statement) bool {
-	switch node := statement.(type) {
-	case *syntax.ReturnStmt:
-		return false
-	case *syntax.BlockStmt:
-		if node == nil {
-			return true
-		}
-		for _, child := range node.Statements {
-			if !statementMayContinue(child) {
-				return false
-			}
-		}
-	case *syntax.IfStmt:
-		return statementMayContinue(node.ThenBlock) || node.ElseBlock == nil || statementMayContinue(node.ElseBlock)
-	case *syntax.MenuStmt:
-		if len(node.Cases) == 0 {
-			return true
-		}
-		for _, item := range node.Cases {
-			if statementMayContinue(item.BodyBlock) {
-				return true
-			}
-		}
-		return false
-	}
-	return true
+	return syntax.MayCompleteNormally(statement)
 }
 
 // Only a checked optional binding gains a non-optional read fact. Truthiness,

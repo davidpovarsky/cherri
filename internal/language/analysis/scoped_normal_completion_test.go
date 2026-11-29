@@ -83,10 +83,15 @@ func TestScopedTerminatedBodiesHaveNoNormalResult(t *testing.T) {
 
 func TestScopedNormalFlowRetainsValueAndYieldErrors(t *testing.T) {
 	for name, body := range map[string]string{
-		"continuing_branch_without_value":  "if flag { wait(0) } else { yield 2 }",
-		"continuing_else_if_without_value": "if flag { yield 2 } else if flag { return 7 } else { wait(0) }",
-		"early_yield_is_not_return":        "yield 2\nwait(0)",
-		"early_yield_before_return":        "yield 2\nreturn 7\nwait(0)",
+		"continuing_branch_without_value":                 "if flag { wait(0) } else { yield 2 }",
+		"continuing_else_if_without_value":                "if flag { yield 2 } else if flag { return 7 } else { wait(0) }",
+		"early_yield_is_not_return":                       "yield 2\nwait(0)",
+		"early_yield_before_return":                       "yield 2\nreturn 7\nwait(0)",
+		"returning_branch_with_early_yield":               "if flag { yield 2\nreturn 7 } else { yield 3 }",
+		"terminated_control_with_early_yield":             "if flag { yield 2\nreturn 7 } else { return 8 }",
+		"returning_else_if_with_early_yield":              "if flag { yield 2 } else if flag { yield 3\nreturn 7 } else { return 8 }",
+		"terminated_menu_with_early_yield":                "menu(\"Choice\") { case \"A\" { yield 2\nreturn 7 } case \"B\" { return 8 } }",
+		"parenthesized_returning_branch_with_early_yield": "(if flag { yield 2\nreturn 7 } else { yield 3 })",
 	} {
 		t.Run(name, func(t *testing.T) {
 			var text = "function chooseScopedReturn(flag: Bool) -> Number {\nmeasure(\"normal\") {\n" + body + "\n}\nreturn 9\n}\nlet actual = chooseScopedReturn(true)"
@@ -96,6 +101,40 @@ func TestScopedNormalFlowRetainsValueAndYieldErrors(t *testing.T) {
 				hasErrorCode(analyzer.Diagnostics(), CodeYieldContext)
 			if !rejected {
 				t.Fatalf("normal-result or non-exiting-yield requirement was lost: %v", analyzer.Diagnostics())
+			}
+		})
+	}
+}
+
+// Repeat Results keeps its own body contract; normal-return filtering only
+// applies to the if/menu branches inside a loop, not to the loop boundary.
+func TestScopedLoopResultPolicySurvivesNormalFlow(t *testing.T) {
+	for _, tc := range []struct {
+		name, body, errorCode string
+		result                types.Type
+	}{
+		{name: "zero_repeat", body: "repeat 0 { return 7 }", result: types.Void},
+		{name: "loop_yield_before_return", body: "repeat 1 { yield 2\nreturn 7 }", errorCode: "E_BLOCK_CONTROL_RESULT"},
+		{name: "nested_return_result", body: "repeat 2 { if flag { return 7 } else { yield 2 } }", result: types.NewList(types.Number)},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			text := "function scopedLoopOwner(flag: Bool) -> Number {\nmeasure(\"normal\") {\n" + tc.body + "\n}\nreturn 9\n}\nlet actual = scopedLoopOwner(true)"
+			program, analyzer := scopedNormalFlowProgram(t, text)
+			if tc.errorCode != "" {
+				if !hasErrorCode(analyzer.Diagnostics(), tc.errorCode) {
+					t.Fatalf("loop result requirement was lost: %v", analyzer.Diagnostics())
+				}
+				return
+			}
+			for _, diagnostic := range analyzer.Diagnostics() {
+				if diagnostic.Severity == SeverityError {
+					t.Fatal(diagnostic)
+				}
+			}
+			function := program.Declarations[0].(*syntax.FunctionDecl)
+			call := function.Body.Statements[0].(*syntax.ExprStmt).Expr.(*syntax.CallExpr)
+			if actual := analyzer.ExprTypes()[call]; actual == nil || !tc.result.Equals(actual) {
+				t.Fatalf("Repeat Results boundary changed: got %v, want %v", actual, tc.result)
 			}
 		})
 	}
