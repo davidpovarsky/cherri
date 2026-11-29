@@ -1,0 +1,952 @@
+#import "NativeEngineBridge.h"
+#import "NativeEngineValues.h"
+#import <UIKit/UIKit.h>
+#import <CoreFoundation/CoreFoundation.h>
+#import <TargetConditionals.h>
+#import <objc/message.h>
+#import <objc/runtime.h>
+#import <dlfcn.h>
+#import <mach-o/dyld.h>
+#import <mach-o/loader.h>
+#import <mach/machine.h>
+#import <fcntl.h>
+#import <unistd.h>
+#import <sys/stat.h>
+#import <errno.h>
+#import <math.h>
+
+// These hooks are optional only for programs that contain no QA provider action.
+extern BOOL CherriRegisterNativeTestActions(NSError **) __attribute__((weak_import));
+extern void CherriSetNativeTestActionObserver(void (^)(id,id,id,NSError *)) __attribute__((weak_import));
+extern NSDictionary *CherriNativeTestActionProviderEvidence(NSError **) __attribute__((weak_import));
+
+static NSString *stringOrEmpty(const char *value) {
+    return value ? [NSString stringWithUTF8String:value] : @"";
+}
+static NSDictionary *loadedImageMetadata(NSString *imagePath) {
+    uint32_t count = _dyld_image_count();
+    if (count > 20000) return @{@"matched":@NO, @"error":@"image-count-bound"};
+    for (uint32_t index = 0; index < count; index++) {
+        NSString *name = stringOrEmpty(_dyld_get_image_name(index));
+        if (![name isEqualToString:imagePath]) continue;
+        const struct mach_header *header = _dyld_get_image_header(index);
+        if (!header || header->magic != MH_MAGIC_64 || header->ncmds > 4096 ||
+            header->sizeofcmds > 4 * 1024 * 1024)
+            return @{@"matched":@YES, @"error":@"unobserved-image-layout", @"path":name};
+        const uint8_t *cursor = (const uint8_t *)header + sizeof(struct mach_header_64);
+        const uint8_t *end = cursor + header->sizeofcmds;
+        NSMutableArray *platforms = [NSMutableArray array];
+        NSMutableArray *uuids = [NSMutableArray array];
+        for (uint32_t commandIndex = 0; commandIndex < header->ncmds; commandIndex++) {
+            if (cursor + sizeof(struct load_command) > end)
+                return @{@"matched":@YES, @"error":@"load-command-bounds", @"path":name};
+            const struct load_command *command = (const struct load_command *)cursor;
+            if (command->cmdsize < sizeof(struct load_command) || cursor + command->cmdsize > end)
+                return @{@"matched":@YES, @"error":@"load-command-size", @"path":name};
+            if (command->cmd == LC_BUILD_VERSION && command->cmdsize >= sizeof(struct build_version_command)) {
+                const struct build_version_command *version = (const struct build_version_command *)command;
+                [platforms addObject:@{@"platform":@(version->platform),
+                    @"minimumOS":@(version->minos), @"sdk":@(version->sdk),
+                    @"isIOSSimulator":(version->platform == PLATFORM_IOSSIMULATOR ? @YES : @NO)}];
+            }
+            if (command->cmd == LC_UUID && command->cmdsize >= sizeof(struct uuid_command)) {
+                const struct uuid_command *uuid = (const struct uuid_command *)command;
+                [uuids addObject:[[NSUUID alloc] initWithUUIDBytes:uuid->uuid].UUIDString];
+            }
+            cursor += command->cmdsize;
+        }
+        return @{@"matched":@YES, @"path":name, @"cpuType":@(header->cputype),
+            @"cpuSubtype":@(header->cpusubtype), @"platforms":platforms, @"uuids":uuids};
+    }
+    return @{@"matched":@NO, @"path":imagePath};
+}
+
+static const NSUInteger CherriTraceByteLimit = 64 * 1024 * 1024;
+static const NSUInteger CherriTraceEventLimit = 16384;
+static char CherriChildControllerObservation;
+static char CherriDelegateObservation;
+
+static void CherriRequire(BOOL condition, NSString *code) {
+    if (!condition) @throw [NSException exceptionWithName:@"CherriStoredWorkflowObservation"
+                                                 reason:code userInfo:nil];
+}
+static NSError *CherriExceptionError(NSException *exception) {
+    return [NSError errorWithDomain:@"CherriStoredWorkflowObservation" code:1
+        userInfo:@{NSLocalizedDescriptionKey:exception.reason ?: exception.name}];
+}
+static id CherriErrorObject(NSError *error) {
+    return error ? @{@"nativeClass":NSStringFromClass(error.class), @"domain":error.domain,
+                     @"code":@(error.code), @"message":error.localizedDescription ?: @""} : NSNull.null;
+}
+static BOOL CherriMatches(NSString *value, NSString *pattern) {
+    return [value isKindOfClass:NSString.class] &&
+        [value rangeOfString:pattern options:NSRegularExpressionSearch].location != NSNotFound;
+}
+static void CherriObjectMethod(id object, SEL selector, NSUInteger argumentCount) {
+    CherriRequire(object != nil, @"MISSING_NATIVE_RECEIVER");
+    Method m = class_getInstanceMethod(object_getClass(object), selector);
+    CherriRequire(m && method_getNumberOfArguments(m) == argumentCount, @"NATIVE_METHOD_ARGUMENT_SHAPE");
+    char *result = method_copyReturnType(m);
+    BOOL valid = result && result[0] == '@';
+    free(result);
+    CherriRequire(valid, @"NATIVE_METHOD_RETURN_SHAPE");
+}
+static id CherriGet(id object, NSString *name) {
+    SEL selector = NSSelectorFromString(name);
+    CherriObjectMethod(object, selector, 2);
+    return ((id (*)(id,SEL))objc_msgSend)(object,selector);
+}
+static id CherriOne(id object, NSString *name, id value) {
+    SEL selector = NSSelectorFromString(name);
+    CherriObjectMethod(object,selector,3);
+    return ((id (*)(id,SEL,id))objc_msgSend)(object,selector,value);
+}
+static void CherriSet(id object, NSString *name, id value) {
+    SEL selector = NSSelectorFromString(name);
+    Method method = class_getInstanceMethod(object_getClass(object),selector);
+    CherriRequire(method && method_getNumberOfArguments(method)==3, @"NATIVE_SETTER_ARGUMENT_SHAPE");
+    char *type=method_copyReturnType(method);
+    BOOL valid=type && type[0]=='v'; free(type);
+    CherriRequire(valid, @"NATIVE_SETTER_RETURN_SHAPE");
+    ((void (*)(id,SEL,id))objc_msgSend)(object,selector,value);
+}
+static BOOL CherriBoolean(id object, NSString *name) {
+    SEL selector=NSSelectorFromString(name);
+    Method method=class_getInstanceMethod(object_getClass(object),selector);
+    CherriRequire(method && method_getNumberOfArguments(method)==2, @"NATIVE_BOOL_GETTER");
+    char *type=method_copyReturnType(method);
+    BOOL valid=type && (type[0]=='B' || type[0]=='c'); free(type);
+    CherriRequire(valid, @"NATIVE_BOOL_TYPE");
+    return ((BOOL (*)(id,SEL))objc_msgSend)(object,selector);
+}
+static void CherriVoid(id object, NSString *name) {
+    SEL selector=NSSelectorFromString(name);
+    Method method=class_getInstanceMethod(object_getClass(object),selector);
+    CherriRequire(method && method_getNumberOfArguments(method)==2, @"NATIVE_VOID_METHOD");
+    char *type=method_copyReturnType(method); BOOL valid=type && type[0]=='v';free(type);
+    CherriRequire(valid, @"NATIVE_VOID_TYPE");
+    ((void (*)(id,SEL))objc_msgSend)(object,selector);
+}
+static void CherriWriteFD(int fd, NSData *bytes) {
+    const uint8_t *buffer=bytes.bytes; NSUInteger offset=0;
+    while (offset<bytes.length) {
+        ssize_t n=write(fd,buffer+offset,bytes.length-offset);
+        if (n<0 && errno==EINTR) continue;
+        CherriRequire(n>0, @"ORIGINAL_STREAM_WRITE");
+        offset+=(NSUInteger)n;
+    }
+}
+static NSData *CherriJSON(id object) {
+    NSError *error=nil;
+    NSData *data=[NSJSONSerialization dataWithJSONObject:object options:NSJSONWritingSortedKeys error:&error];
+    CherriRequire(data != nil && data.length<=2*1024*1024, @"ORIGINAL_JSON_BYTES");
+    NSMutableData *line=[data mutableCopy];[line appendBytes:"\n" length:1];return line;
+}
+static void CherriWriteOriginal(NSURL *url, NSData *bytes) {
+    int fd=open(url.fileSystemRepresentation,O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0600);
+    CherriRequire(fd>=0, @"CREATE_ONLY_ORIGINAL");
+    @try { CherriWriteFD(fd,bytes);CherriRequire(fsync(fd)==0, @"SYNC_ORIGINAL"); }
+    @finally { close(fd); }
+}
+static NSData *CherriReadFile(NSURL *url, NSUInteger maximum) {
+    int fd=open(url.fileSystemRepresentation,O_RDONLY|O_NOFOLLOW);
+    CherriRequire(fd>=0, @"ORIGINAL_FILE_OPEN");
+    @try {
+        struct stat before,after;
+        CherriRequire(fstat(fd,&before)==0 && S_ISREG(before.st_mode) && before.st_nlink==1 &&
+                      before.st_size>=0 && (uint64_t)before.st_size<=maximum, @"ORIGINAL_FILE_BOUNDS");
+        NSMutableData *data=[NSMutableData dataWithLength:(NSUInteger)before.st_size];
+        uint8_t *buffer=data.mutableBytes;NSUInteger offset=0;
+        while (offset<data.length) {
+            ssize_t n=read(fd,buffer+offset,data.length-offset);
+            if (n<0 && errno==EINTR) continue;
+            CherriRequire(n>0, @"ORIGINAL_FILE_SHORT_READ");offset+=(NSUInteger)n;
+        }
+        CherriRequire(fstat(fd,&after)==0 && before.st_dev==after.st_dev &&
+            before.st_ino==after.st_ino && before.st_size==after.st_size &&
+            before.st_mtimespec.tv_sec==after.st_mtimespec.tv_sec &&
+            before.st_mtimespec.tv_nsec==after.st_mtimespec.tv_nsec &&
+            before.st_ctimespec.tv_sec==after.st_ctimespec.tv_sec &&
+            before.st_ctimespec.tv_nsec==after.st_ctimespec.tv_nsec, @"ORIGINAL_FILE_CHANGED");
+        return data;
+    } @finally { close(fd); }
+}
+static NSData *CherriReadPinned(NSDictionary *pin, NSURL *runDirectory, NSUInteger maximum) {
+    CherriRequire([pin isKindOfClass:NSDictionary.class] &&
+        [[NSSet setWithArray:pin.allKeys] isEqual:[NSSet setWithArray:@[@"path",@"bytes",@"sha256"]]],
+        @"EXACT_ORIGINAL_PIN_KEYS");
+    NSString *path=pin[@"path"];
+    CherriRequire([path isKindOfClass:NSString.class] && path.length>0 &&
+        [path isEqualToString:path.stringByStandardizingPath] && ![path.pathComponents containsObject:@".."],
+        @"ORIGINAL_PIN_PATH");
+    NSURL *url=path.isAbsolutePath ? [NSURL fileURLWithPath:path] :
+        [runDirectory URLByAppendingPathComponent:path];
+    NSString *prefix=[runDirectory.path stringByAppendingString:@"/"];
+    CherriRequire([url.path hasPrefix:prefix] &&
+        [url.path isEqualToString:url.URLByResolvingSymlinksInPath.path], @"ORIGINAL_PIN_CONTAINMENT");
+    CherriRequire(CherriMatches(pin[@"sha256"],@"^[0-9a-f]{64}$") &&
+        [pin[@"bytes"] isKindOfClass:NSNumber.class] &&
+        CFGetTypeID((__bridge CFTypeRef)pin[@"bytes"])!=CFBooleanGetTypeID(), @"ORIGINAL_PIN_TYPES");
+    NSData *bytes=CherriReadFile(url,maximum);
+    CherriRequire(bytes.length==[pin[@"bytes"] unsignedLongLongValue] &&
+        [CherriNativeSHA256(bytes) isEqual:pin[@"sha256"]], @"ORIGINAL_PIN_BYTES");
+    return bytes;
+}
+
+// Block descriptor layout is the Clang Apple Block ABI. The native block's
+// own signature decides how it is called; an unobserved signature is rejected.
+// https://clang.llvm.org/docs/Block-ABI-Apple.html
+static NSString *CherriBlockSignature(id block) {
+    struct CherriBlockLayout { void *isa; int flags; int reserved; void *invoke; const void *descriptor; };
+    const struct CherriBlockLayout *layout=(__bridge const void *)block;
+    CherriRequire(block && layout->descriptor && (layout->flags & (1<<30)), @"NATIVE_BLOCK_HAS_NO_SIGNATURE");
+    const uint8_t *descriptor=layout->descriptor;
+    descriptor+=2*sizeof(unsigned long);
+    if (layout->flags & (1<<25)) descriptor+=2*sizeof(void *);
+    const char *signature=*(const char * const *)descriptor;
+    CherriRequire(signature && strnlen(signature,1024)<1024, @"NATIVE_BLOCK_SIGNATURE_BOUND");
+    return [NSString stringWithUTF8String:signature];
+}
+static void CherriCompleteNormal(id completion) {
+    NSString *encoding=CherriBlockSignature(completion);
+    NSMethodSignature *signature=[NSMethodSignature signatureWithObjCTypes:encoding.UTF8String];
+    CherriRequire(signature && strcmp(signature.methodReturnType,"v")==0, @"UNSUPPORTED_NATIVE_COMPLETION_RETURN");
+    if (signature.numberOfArguments==1) {
+        ((void (^)(void))completion)();
+        return;
+    }
+    if (signature.numberOfArguments==2 &&
+        strcmp([signature getArgumentTypeAtIndex:1],"@\"NSError\"")==0) {
+        ((void (^)(NSError *))completion)(nil);
+        return;
+    }
+    CherriRequire(NO,[@"UNSUPPORTED_NATIVE_COMPLETION_SIGNATURE:" stringByAppendingString:encoding]);
+}
+
+@protocol CherriObservedNativeUIKitHost <NSObject>
+- (instancetype)initWithView:(UIView *)view viewController:(UIViewController *)controller;
+@end
+
+@class CherriNativeFrame;
+@interface CherriNativeStoredWorkflowEngine ()
+@property(nonatomic) NSDictionary *request;
+@property(nonatomic) NSDictionary *context;
+@property(nonatomic) NSURL *runDirectory;
+@property(nonatomic) NSURL *directory;
+@property(nonatomic) NSString *prefix;
+@property(nonatomic) NSArray *originalActions;
+@property(nonatomic) id database;
+@property(nonatomic) id rootController;
+@property(nonatomic) id nativeUserInterface;
+@property(nonatomic) NSDictionary *nativeUserInterfaceFacts;
+@property(nonatomic) NSMapTable *framesByController;
+@property(nonatomic) NSMutableArray<CherriNativeFrame *> *frames;
+@property(nonatomic) CherriNativeValueEncoder *encoder;
+@property(nonatomic) int traceFD;
+@property(nonatomic) int providerFD;
+@property(nonatomic) NSUInteger sequence;
+@property(nonatomic) NSUInteger traceBytes;
+@property(nonatomic) NSUInteger providerBytes;
+@property(nonatomic) NSUInteger invocationCounter;
+@property(nonatomic) BOOL terminal;
+@property(nonatomic) BOOL closing;
+@property(nonatomic) NSError *observationError;
+@property(nonatomic) NSDictionary *storedActionsPin;
+- (void)frameWillStart:(CherriNativeFrame *)frame;
+- (void)prepareAction:(id)action input:(id)input frame:(CherriNativeFrame *)frame;
+- (void)completeAction:(id)action error:(NSError *)error frame:(CherriNativeFrame *)frame;
+- (void)finishFrame:(CherriNativeFrame *)frame error:(NSError *)error cancelled:(BOOL)cancelled;
+- (void)attachChild:(id)controller parent:(CherriNativeFrame *)parent action:(id)action;
+- (void)observationFailed:(NSError *)error;
+@end
+
+@interface CherriNativeFrame : NSObject
+@property(nonatomic,weak) CherriNativeStoredWorkflowEngine *engine;
+@property(nonatomic) id controller;
+@property(nonatomic) id originalDelegate;
+@property(nonatomic) NSString *frameId;
+@property(nonatomic) NSString *parentFrameId;
+@property(nonatomic) NSString *parentInvocationId;
+@property(nonatomic) NSArray *actions;
+@property(nonatomic) NSMapTable *active;
+@property(nonatomic) NSHashTable *observedRunActions;
+@property(nonatomic) BOOL started;
+@property(nonatomic) BOOL finished;
+@property(nonatomic) BOOL observingDelegate;
+@property(nonatomic) BOOL restoringDelegate;
+- (void)install;
+- (NSArray<NSDictionary *> *)restore;
+@end
+
+@implementation CherriNativeFrame
+- (BOOL)respondsToSelector:(SEL)selector {
+    if (selector==NSSelectorFromString(@"userInterfaceForWorkflowController:"))
+        return self.engine.nativeUserInterface != nil || [self.originalDelegate respondsToSelector:selector];
+    return [super respondsToSelector:selector] || [self.originalDelegate respondsToSelector:selector];
+}
+- (id)forwardingTargetForSelector:(SEL)selector {
+    return [self.originalDelegate respondsToSelector:selector] ? self.originalDelegate :
+        [super forwardingTargetForSelector:selector];
+}
+- (void)install {
+    self.active=[NSMapTable mapTableWithKeyOptions:NSPointerFunctionsStrongMemory|NSPointerFunctionsObjectPointerPersonality
+                                    valueOptions:NSPointerFunctionsStrongMemory];
+    self.observedRunActions=[NSHashTable hashTableWithOptions:NSPointerFunctionsStrongMemory|NSPointerFunctionsObjectPointerPersonality];
+    self.originalDelegate=CherriGet(self.controller,@"delegate");
+    CherriRequire(self.originalDelegate!=self, @"DELEGATE_RECURSION");
+    [self.controller addObserver:self forKeyPath:@"delegate" options:NSKeyValueObservingOptionNew
+                        context:&CherriDelegateObservation];
+    self.observingDelegate=YES;self.restoringDelegate=YES;
+    CherriSet(self.controller,@"setDelegate:",self);
+    self.restoringDelegate=NO;
+}
+- (NSArray<NSDictionary *> *)restore {
+    self.restoringDelegate=YES;
+    NSMutableArray *errors=[NSMutableArray array];
+    for (id action in self.observedRunActions) {
+        @try {
+            [action removeObserver:self forKeyPath:@"workflowController" context:&CherriChildControllerObservation];
+        } @catch(NSException *exception) {
+            [errors addObject:@{@"operation":@"remove-child-controller-observer",
+                @"actualClass":NSStringFromClass([action class]),
+                @"error":CherriErrorObject(CherriExceptionError(exception))}];
+        }
+    }
+    [self.observedRunActions removeAllObjects];
+    if (self.observingDelegate) {
+        @try {
+            [self.controller removeObserver:self forKeyPath:@"delegate" context:&CherriDelegateObservation];
+            self.observingDelegate=NO;
+        } @catch(NSException *exception) {
+            [errors addObject:@{@"operation":@"remove-delegate-observer",
+                @"error":CherriErrorObject(CherriExceptionError(exception))}];
+        }
+    }
+    @try {
+        if (CherriGet(self.controller,@"delegate")==self)
+            CherriSet(self.controller,@"setDelegate:",self.originalDelegate);
+        CherriRequire(CherriGet(self.controller,@"delegate")==self.originalDelegate, @"ORIGINAL_DELEGATE_NOT_RESTORED");
+    } @catch(NSException *exception) {
+        [errors addObject:@{@"operation":@"restore-original-delegate",
+            @"error":CherriErrorObject(CherriExceptionError(exception))}];
+    }
+    return [errors copy];
+}
+- (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object
+                       change:(NSDictionary *)change context:(void *)context {
+    @try {
+        if (context==&CherriChildControllerObservation) {
+            id child=change[NSKeyValueChangeNewKey];
+            if (child && child!=NSNull.null) [self.engine attachChild:child parent:self action:object];
+        } else if (context==&CherriDelegateObservation) {
+            if (!self.restoringDelegate && !self.finished) {
+                id next=CherriGet(object,@"delegate");
+                if (next!=self) {
+                    self.originalDelegate=next;
+                    self.restoringDelegate=YES;
+                    CherriSet(object,@"setDelegate:",self);
+                    self.restoringDelegate=NO;
+                }
+            }
+        } else [super observeValueForKeyPath:keyPath ofObject:object change:change context:context];
+    } @catch (NSException *exception) { [self.engine observationFailed:CherriExceptionError(exception)]; }
+}
+- (void)workflowControllerWillRun:(id)controller {
+    @try {
+        CherriRequire(controller==self.controller, @"FRAME_CONTROLLER_IDENTITY");
+        [self.engine frameWillStart:self];
+        if ([self.originalDelegate respondsToSelector:_cmd])
+            ((void (*)(id,SEL,id))objc_msgSend)(self.originalDelegate,_cmd,controller);
+    } @catch (NSException *exception) { [self.engine observationFailed:CherriExceptionError(exception)]; }
+}
+- (void)workflowController:(id)controller prepareToRunAction:(id)action
+                 withInput:(id)input completionHandler:(id)completion {
+    @try {
+        CherriRequire(controller==self.controller, @"PREPARE_CONTROLLER_IDENTITY");
+        [self.engine prepareAction:action input:input frame:self];
+        if ([self.originalDelegate respondsToSelector:_cmd])
+            ((void (*)(id,SEL,id,id,id,id))objc_msgSend)(self.originalDelegate,_cmd,controller,action,input,completion);
+        else CherriCompleteNormal(completion);
+    } @catch (NSException *exception) { [self.engine observationFailed:CherriExceptionError(exception)]; }
+}
+- (void)workflowController:(id)controller didRunAction:(id)action error:(NSError *)error {
+    @try {
+        CherriRequire(controller==self.controller, @"COMPLETION_CONTROLLER_IDENTITY");
+        [self.engine completeAction:action error:error frame:self];
+        if ([self.originalDelegate respondsToSelector:_cmd])
+            ((void (*)(id,SEL,id,id,id))objc_msgSend)(self.originalDelegate,_cmd,controller,action,error);
+    } @catch (NSException *exception) { [self.engine observationFailed:CherriExceptionError(exception)]; }
+}
+- (void)workflowController:(id)controller didRunAction:(id)action error:(NSError *)error
+        completionHandler:(id)completion {
+    @try {
+        CherriRequire(controller==self.controller, @"COMPLETION_CONTROLLER_IDENTITY");
+        [self.engine completeAction:action error:error frame:self];
+        if ([self.originalDelegate respondsToSelector:_cmd]) {
+            ((void (*)(id,SEL,id,id,id,id))objc_msgSend)(self.originalDelegate,_cmd,controller,action,error,completion);
+        } else {
+            SEL simple=NSSelectorFromString(@"workflowController:didRunAction:error:");
+            if ([self.originalDelegate respondsToSelector:simple])
+                ((void (*)(id,SEL,id,id,id))objc_msgSend)(self.originalDelegate,simple,controller,action,error);
+            CherriCompleteNormal(completion);
+        }
+    } @catch (NSException *exception) { [self.engine observationFailed:CherriExceptionError(exception)]; }
+}
+- (void)workflowController:(id)controller didFinishRunningWithError:(NSError *)error cancelled:(BOOL)cancelled {
+    @try {
+        CherriRequire(controller==self.controller, @"FINISH_CONTROLLER_IDENTITY");
+        [self.engine finishFrame:self error:error cancelled:cancelled];
+        if ([self.originalDelegate respondsToSelector:_cmd])
+            ((void (*)(id,SEL,id,id,BOOL))objc_msgSend)(self.originalDelegate,_cmd,controller,error,cancelled);
+    } @catch (NSException *exception) { [self.engine observationFailed:CherriExceptionError(exception)]; }
+}
+- (id)userInterfaceForWorkflowController:(id)controller {
+    SEL selector=_cmd;
+    if ([self.originalDelegate respondsToSelector:selector])
+        return ((id (*)(id,SEL,id))objc_msgSend)(self.originalDelegate,selector,controller);
+    return self.engine.nativeUserInterface;
+}
+@end
+
+@implementation CherriNativeStoredWorkflowEngine
+
++ (void)startIfConfigured {
+    static CherriNativeStoredWorkflowEngine *retainedEngine;
+    NSDictionary *environment=NSProcessInfo.processInfo.environment;
+    NSString *path=environment[@"CHERRI_NATIVE_ENGINE_REQUEST"];
+    if (!path.length) return;
+    if (retainedEngine) return;
+    retainedEngine=[self new];
+    retainedEngine.traceFD=-1;retainedEngine.providerFD=-1;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        @try { [retainedEngine startRequestAtPath:path expectedSHA256:environment[@"CHERRI_NATIVE_ENGINE_REQUEST_SHA256"]]; }
+        @catch (NSException *exception) { [retainedEngine observationFailed:CherriExceptionError(exception)]; }
+    });
+}
+
+- (NSDictionary *)typed:(id)value {
+    NSError *error=nil;NSDictionary *node=[self.encoder encodeValue:value error:&error];
+    CherriRequire(node!=nil,error.localizedDescription ?: @"TYPED_VALUE_ENCODING_FAILED");
+    return node;
+}
+- (NSDictionary *)pinAtName:(NSString *)name maximum:(NSUInteger)maximum {
+    NSData *bytes=CherriReadFile([self.directory URLByAppendingPathComponent:name],maximum);
+    return @{@"path":[self.prefix stringByAppendingPathComponent:name],
+             @"bytes":@(bytes.length), @"sha256":CherriNativeSHA256(bytes)};
+}
+- (void)event:(NSString *)kind frame:(CherriNativeFrame *)frame detail:(NSDictionary *)detail {
+    CherriRequire(!self.terminal && self.traceFD>=0 && self.sequence<CherriTraceEventLimit,
+                  @"EVENT_AFTER_TERMINAL_OR_BOUND");
+    NSDictionary *event=@{@"schema":@"cherri-native-complete-value-events/2",
+        @"sequence":@(self.sequence),@"runNonce":self.context[@"runNonce"],
+        @"workflowUUID":self.context[@"workflowUUID"],@"unsignedSHA256":self.context[@"unsignedSHA256"],
+        @"uptime":@(NSProcessInfo.processInfo.systemUptime),@"frameId":frame.frameId,
+        @"kind":kind,@"detail":detail};
+    NSData *bytes=CherriJSON(event);
+    CherriRequire(self.traceBytes<=CherriTraceByteLimit-bytes.length, @"TRACE_BYTE_BOUND");
+    CherriWriteFD(self.traceFD,bytes);self.traceBytes+=bytes.length;self.sequence++;
+}
+- (void)progressState:(NSString *)state frame:(CherriNativeFrame *)frame action:(NSDictionary *)action
+     prepareSequence:(id)prepareSequence {
+    NSDictionary *progress=@{@"schema":@"cherri-native-complete-progress/1",
+        @"runNonce":self.context[@"runNonce"],@"shortcutName":self.context[@"name"],
+        @"deviceUdid":self.context[@"deviceUdid"],@"executionProtocol":self.context[@"executionProtocol"],
+        @"state":state,@"uptime":@(NSProcessInfo.processInfo.systemUptime),
+        @"frameId":frame.frameId ?: (id)NSNull.null,
+        @"invocationId":action[@"invocationId"] ?: (id)NSNull.null,
+        @"index":action[@"index"] ?: (id)NSNull.null,
+        @"identifier":action[@"identifier"] ?: (id)NSNull.null,
+        @"prepareSequence":prepareSequence ?: NSNull.null};
+    NSString *name=[NSString stringWithFormat:@"native-progress-%@.json",self.request[@"commandId"]];
+    NSURL *destination=[self.runDirectory URLByAppendingPathComponent:name];
+    NSURL *temporary=[self.runDirectory URLByAppendingPathComponent:
+        [NSString stringWithFormat:@".%@.%@.tmp",name,NSUUID.UUID.UUIDString]];
+    CherriWriteOriginal(temporary,CherriJSON(progress));
+    CherriRequire(rename(temporary.fileSystemRepresentation,destination.fileSystemRepresentation)==0,
+                  @"PROGRESS_ATOMIC_REPLACE");
+}
+- (void)validateWorkflow:(id)workflow {
+    CherriRequire(workflow && [CherriGet(workflow,@"workflowID") isEqual:self.context[@"workflowUUID"]] &&
+        [CherriGet(workflow,@"name") isEqual:self.context[@"name"]], @"ACTUAL_STORED_WORKFLOW_IDENTITY");
+    CherriRequire(CherriGet(workflow,@"database")!=nil && CherriGet(workflow,@"storageProvider")!=nil &&
+                  CherriGet(workflow,@"reference")!=nil, @"GENUINE_STORED_WORKFLOW_REQUIRED");
+    id record=CherriGet(workflow,@"record");id actions=CherriGet(record,@"actions");
+    NSError *error=nil;
+    CherriRequire([actions isKindOfClass:NSArray.class] &&
+        CherriNativePlistsEqual(actions,self.originalActions,&error),
+        error.localizedDescription ?: @"ENTIRE_STORED_ACTION_GRAPH_DIFFERS");
+}
+- (NSDictionary *)identityForAction:(id)action frame:(CherriNativeFrame *)frame {
+    NSUInteger index=[frame.actions indexOfObjectIdenticalTo:action];
+    CherriRequire(index!=NSNotFound && index<self.originalActions.count, @"ORIGINAL_ACTION_INDEX");
+    NSDictionary *stored=self.originalActions[index];
+    NSString *identifier=CherriGet(action,@"identifier");
+    id uuid=CherriGet(action,@"UUID");
+    CherriRequire([identifier isKindOfClass:NSString.class] &&
+                  [identifier isEqual:stored[@"WFWorkflowActionIdentifier"]], @"ORIGINAL_ACTION_IDENTIFIER");
+    id originalUUID=stored[@"WFWorkflowActionParameters"][@"UUID"];
+    if (originalUUID)
+        CherriRequire([originalUUID isKindOfClass:NSString.class] && [uuid isEqual:originalUUID],
+                      @"ORIGINAL_ACTION_UUID");
+    if (uuid) CherriRequire([uuid isKindOfClass:NSString.class] &&
+                            [[NSUUID alloc] initWithUUIDString:uuid]!=nil, @"ACTUAL_ACTION_UUID_TYPE");
+    return @{@"index":@(index),@"actualUUID":uuid ?: NSNull.null,
+             @"identifier":identifier,@"actualClass":NSStringFromClass([action class])};
+}
+- (CherriNativeFrame *)newFrame:(id)controller parent:(CherriNativeFrame *)parent invocation:(NSString *)invocation {
+    CherriRequire(self.frames.count<128 && [self.framesByController objectForKey:controller]==nil,
+                  @"FRAME_BOUND_OR_DUPLICATE_CONTROLLER");
+    CherriNativeFrame *frame=[CherriNativeFrame new];frame.engine=self;frame.controller=controller;
+    frame.frameId=[NSString stringWithFormat:@"frame-%lu",(unsigned long)self.frames.count];
+    frame.parentFrameId=parent.frameId;frame.parentInvocationId=invocation;
+    [self.frames addObject:frame];[self.framesByController setObject:frame forKey:controller];
+    [frame install];return frame;
+}
+- (NSDictionary *)nativeImageForClass:(Class)cls {
+    CherriRequire(cls!=Nil, @"ACTUAL_NATIVE_CLASS_REQUIRED");
+    NSDictionary *facts=loadedImageMetadata(stringOrEmpty(class_getImageName(cls)));
+    NSArray *platforms=facts[@"platforms"], *uuids=facts[@"uuids"];
+    CherriRequire(facts[@"matched"]==(__bridge id)kCFBooleanTrue && !facts[@"error"] &&
+        [facts[@"cpuType"] intValue]==CPU_TYPE_ARM64 && platforms.count==1 && uuids.count==1 &&
+        [platforms[0][@"platform"] unsignedIntegerValue]==PLATFORM_IOSSIMULATOR &&
+        [[NSUUID alloc] initWithUUIDString:uuids[0]]!=nil, @"ACTUAL_LOADED_IOS_SIMULATOR_CLASS_IMAGE");
+    return @{@"className":NSStringFromClass(cls),@"loadedImage":facts};
+}
+- (void)configureNativeUserInterface {
+    CherriRequire(NSThread.isMainThread, @"NATIVE_UI_MAIN_THREAD_REQUIRED");
+    CherriRequire(dlopen("/System/Library/PrivateFrameworks/WorkflowUICore.framework/WorkflowUICore",
+        RTLD_NOW|RTLD_LOCAL)!=NULL, @"ACTUAL_WORKFLOW_UI_CORE_LOAD");
+    Class cls=NSClassFromString(@"WFConcreteUIKitUserInterface");
+    Protocol *hostProtocol=objc_getProtocol("WFUserInterfaceHost");
+    Protocol *uikitProtocol=objc_getProtocol("WFUIKitUserInterface");
+    CherriRequire(cls && hostProtocol && uikitProtocol && class_conformsToProtocol(cls,hostProtocol) &&
+        class_conformsToProtocol(cls,uikitProtocol), @"ACTUAL_NATIVE_UI_PROTOCOLS");
+    Method initializer=class_getInstanceMethod(cls,NSSelectorFromString(@"initWithView:viewController:"));
+    CherriRequire(initializer && strcmp(method_getTypeEncoding(initializer),"@32@0:8@16@24")==0,
+        @"ACTUAL_NATIVE_UI_INITIALIZER_ABI");
+    NSMutableArray<UIWindow *> *windows=[NSMutableArray array];
+    for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
+        if (![scene isKindOfClass:UIWindowScene.class]) continue;
+        for (UIWindow *window in ((UIWindowScene *)scene).windows)
+            if (window.isKeyWindow && !window.hidden && window.rootViewController)
+                [windows addObject:window];
+    }
+    CherriRequire(windows.count==1, @"UNIQUE_CURRENT_RECEIVER_WINDOW");
+    UIWindow *window=windows.firstObject;
+    UIViewController *controller=window.rootViewController;
+    NSUInteger depth=0;
+    while (controller.presentedViewController) {
+        CherriRequire(++depth<=8 && !controller.presentedViewController.isBeingDismissed,
+            @"NATIVE_UI_PRESENTATION_CHAIN");
+        controller=controller.presentedViewController;
+    }
+    UIView *view=controller.view;
+    CherriRequire(view.window==window, @"ACTUAL_PRESENTING_VIEW_WINDOW");
+    self.nativeUserInterface=[(id<CherriObservedNativeUIKitHost>)[cls alloc] initWithView:view viewController:controller];
+    CherriRequire(self.nativeUserInterface && object_getClass(self.nativeUserInterface)==cls &&
+        CherriGet(self.nativeUserInterface,@"view")==view &&
+        CherriGet(self.nativeUserInterface,@"viewController")==controller, @"ACTUAL_NATIVE_UI_HOST_BINDING");
+    NSString *type=CherriGet(self.nativeUserInterface,@"userInterfaceType");
+    CherriRequire([type isKindOfClass:NSString.class] && type.length, @"ACTUAL_NATIVE_UI_TYPE");
+    self.nativeUserInterfaceFacts=@{@"schema":@"cherri-native-original-user-interface/1",
+        @"runNonce":self.context[@"runNonce"],@"deviceUdid":self.context[@"deviceUdid"],
+        @"hostImage":[self nativeImageForClass:cls],@"userInterfaceType":type,
+        @"viewClass":NSStringFromClass(view.class),@"viewControllerClass":NSStringFromClass(controller.class),
+        @"windowClass":NSStringFromClass(window.class),@"viewBoundToCurrentWindow":@YES,
+        @"isRunningWithExternalUI":CherriBoolean(self.nativeUserInterface,@"isRunningWithExternalUI") ? @YES : @NO,
+        @"isRunningWithSiriUI":CherriBoolean(self.nativeUserInterface,@"isRunningWithSiriUI") ? @YES : @NO,
+        @"isRunningWithToolKitClient":CherriBoolean(self.nativeUserInterface,@"isRunningWithToolKitClient") ? @YES : @NO};
+    CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"native-ui-host.original.json"],
+        CherriJSON(self.nativeUserInterfaceFacts));
+}
+- (void)startRequestAtPath:(NSString *)path expectedSHA256:(NSString *)digest {
+    CherriRequire(TARGET_OS_SIMULATOR && NSThread.isMainThread, @"IOS_SIMULATOR_MAIN_THREAD_REQUIRED");
+    NSArray *arguments=NSProcessInfo.processInfo.arguments;
+    CherriRequire(!NSProcessInfo.processInfo.environment[@"CHERRI_TRIGGER_SHORTCUT_URL"] &&
+        ![arguments containsObject:@"--trigger-shortcut-url"] &&
+        ![arguments containsObject:@"--trigger-self-callback"], @"EXCLUSIVE_NATIVE_ENGINE_LAUNCH");
+    CherriRequire(CherriMatches(digest,@"^[0-9a-f]{64}$") && path.isAbsolutePath, @"REQUEST_PIN_REQUIRED");
+    NSData *bytes=CherriReadFile([NSURL fileURLWithPath:path],2*1024*1024);
+    CherriRequire([CherriNativeSHA256(bytes) isEqual:digest], @"REQUEST_ORIGINAL_SHA256");
+    NSError *error=nil;
+    NSDictionary *request=[NSJSONSerialization JSONObjectWithData:bytes options:0 error:&error];
+    NSArray *keys=@[@"schema",@"runNonce",@"caseId",@"deviceUdid",@"compilerSource",@"controllerCommitSha",
+        @"commandId",@"workflowUUID",@"shortcutName",@"runDirectory",@"unsignedOriginal",
+        @"importReceiptOriginal",@"inputSeed",@"context"];
+    CherriRequire([request isKindOfClass:NSDictionary.class] &&
+        [[NSSet setWithArray:request.allKeys] isEqual:[NSSet setWithArray:keys]] &&
+        [request[@"schema"] isEqual:@"cherri-ios-stored-workflow-engine-request/1"], @"REQUEST_SCHEMA");
+    self.request=request;self.context=request[@"context"];
+    NSArray *contextKeys=@[@"compilerCommitSha",@"compilerTreeSha",@"sourceReceiptSHA256",@"builtHarnessCommitSha",
+        @"controllerCommitSha",@"runId",@"runNonce",@"deviceUdid",@"deviceRuntimeIdentifier",@"phaseId",
+        @"fixtureId",@"name",@"workflowUUID",@"unsignedSHA256",@"signedSHA256",@"storedGraphSHA256",
+        @"executionProtocol",@"platform",@"signedImportExercised",@"construction",@"macOSDiagnostic",@"receiverSelfTest"];
+    CherriRequire([self.context isKindOfClass:NSDictionary.class] &&
+        [[NSSet setWithArray:self.context.allKeys] isEqual:[NSSet setWithArray:contextKeys]], @"EXACT_CASE_CONTEXT");
+    NSDictionary *aliases=@{@"runNonce":@"runNonce",@"caseId":@"fixtureId",@"deviceUdid":@"deviceUdid",
+        @"compilerSource":@"compilerCommitSha",@"controllerCommitSha":@"controllerCommitSha",
+        @"workflowUUID":@"workflowUUID",@"shortcutName":@"name"};
+    for (NSString *key in aliases) CherriRequire([request[key] isEqual:self.context[aliases[key]]], @"REQUEST_CONTEXT_ALIAS");
+    CherriRequire(CherriMatches(self.context[@"runNonce"],@"^[0-9a-f]{32}$") &&
+        [request[@"commandId"] isEqual:[@"runtime-original-" stringByAppendingString:self.context[@"runNonce"]]],
+        @"RUN_NONCE_COMMAND_ID");
+    for (NSString *key in @[@"compilerCommitSha",@"compilerTreeSha",@"builtHarnessCommitSha",@"controllerCommitSha"])
+        CherriRequire(CherriMatches(self.context[key],@"^[0-9a-f]{40}$"), @"SOURCE_COMMIT_IDENTITY");
+    for (NSString *key in @[@"sourceReceiptSHA256",@"unsignedSHA256",@"signedSHA256",@"storedGraphSHA256"])
+        CherriRequire(CherriMatches(self.context[key],@"^[0-9a-f]{64}$"), @"SOURCE_BYTE_IDENTITY");
+    CherriRequire([self.context[@"platform"] isEqual:@"iOS"] &&
+        [self.context[@"executionProtocol"] isEqual:@"ios-imported-workflow-engine/1"] &&
+        [self.context[@"construction"] isEqual:@"actual-signed-imported-stored-workflow"] &&
+        self.context[@"signedImportExercised"]==(__bridge id)kCFBooleanTrue &&
+        self.context[@"macOSDiagnostic"]==(__bridge id)kCFBooleanFalse &&
+        self.context[@"receiverSelfTest"]==(__bridge id)kCFBooleanFalse, @"NATIVE_PROTOCOL_CONTEXT");
+    CherriRequire([NSProcessInfo.processInfo.environment[@"SIMULATOR_UDID"] isEqual:self.context[@"deviceUdid"]] &&
+        [NSBundle.mainBundle.bundleIdentifier isEqual:@"org.cherrilang.qa.Receiver"], @"ACTUAL_EXECUTOR_DEVICE");
+    NSString *directory=request[@"runDirectory"];
+    CherriRequire([directory isKindOfClass:NSString.class] && directory.isAbsolutePath &&
+                  [directory isEqual:directory.stringByStandardizingPath], @"RUN_DIRECTORY");
+    self.runDirectory=[NSURL fileURLWithPath:directory isDirectory:YES];
+    CherriRequire([self.runDirectory.path isEqual:self.runDirectory.URLByResolvingSymlinksInPath.path], @"RUN_DIRECTORY_SYMLINK");
+    BOOL isDirectory=NO;
+    CherriRequire([NSFileManager.defaultManager fileExistsAtPath:directory isDirectory:&isDirectory] && isDirectory, @"EXISTING_SHARED_RUN_DIRECTORY");
+    self.prefix=[@"native-engine-" stringByAppendingString:self.context[@"runNonce"]];
+    self.directory=[self.runDirectory URLByAppendingPathComponent:self.prefix isDirectory:YES];
+    CherriRequire([NSFileManager.defaultManager createDirectoryAtURL:self.directory withIntermediateDirectories:NO
+        attributes:@{NSFilePosixPermissions:@0700} error:&error], @"CREATE_ONLY_ENGINE_DIRECTORY");
+    CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"request.original.json"],bytes);
+    NSData *unsignedBytes=CherriReadPinned(request[@"unsignedOriginal"],self.runDirectory,16*1024*1024);
+    CherriRequire([CherriNativeSHA256(unsignedBytes) isEqual:self.context[@"unsignedSHA256"]], @"UNSIGNED_CONTEXT_PIN");
+    NSData *importBytes=CherriReadPinned(request[@"importReceiptOriginal"],self.runDirectory,2*1024*1024);
+    NSDictionary *importRecord=[NSJSONSerialization JSONObjectWithData:importBytes options:0 error:&error];
+    NSArray *importKeys=@[@"schema",@"context",@"nativeRecord",@"beforeObservationSHA256",@"afterObservationSHA256",
+        @"beforeExactNameAbsent",@"afterExactNameUnique",@"storedActionsMatchUnsigned",@"formalAcceptanceGranted",@"runtimeExecuted"];
+    CherriRequire([importRecord isKindOfClass:NSDictionary.class] &&
+        [[NSSet setWithArray:importRecord.allKeys] isEqual:[NSSet setWithArray:importKeys]] &&
+        [importRecord[@"schema"] isEqual:@"cherri-new-native-library-record/1"], @"ORIGINAL_IMPORT_RECEIPT_SCHEMA");
+    for (NSString *key in @[@"beforeExactNameAbsent",@"afterExactNameUnique",@"storedActionsMatchUnsigned"])
+        CherriRequire(importRecord[key]==(__bridge id)kCFBooleanTrue, @"ORIGINAL_IMPORT_NOT_UNIQUE");
+    for (NSString *key in @[@"formalAcceptanceGranted",@"runtimeExecuted"])
+        CherriRequire(importRecord[key]==(__bridge id)kCFBooleanFalse, @"IMPORT_IS_NOT_RUNTIME_ACCEPTANCE");
+    for (NSString *key in @[@"beforeObservationSHA256",@"afterObservationSHA256"])
+        CherriRequire(CherriMatches(importRecord[key],@"^[0-9a-f]{64}$"), @"ORIGINAL_IMPORT_OBSERVATION_PIN");
+    NSDictionary *importContext=importRecord[@"context"];
+    NSArray *importContextKeys=@[@"schema",@"runId",@"runNonce",@"deviceUdid",@"phaseId",@"expectedName",
+        @"compilerCommitSha",@"builtHarnessCommitSha",@"controllerCommitSha",@"unsignedSHA256",@"signedSHA256"];
+    CherriRequire([importContext isKindOfClass:NSDictionary.class] &&
+        [[NSSet setWithArray:importContext.allKeys] isEqual:[NSSet setWithArray:importContextKeys]] &&
+        [importContext[@"schema"] isEqual:@"cherri-simulator-library-import-context/1"], @"ORIGINAL_IMPORT_CONTEXT_SCHEMA");
+    for (NSString *key in importContextKeys) {
+        if ([key isEqual:@"schema"]) continue;
+        NSString *nativeKey=[key isEqual:@"expectedName"] ? @"name" : key;
+        CherriRequire([importContext[key] isEqual:self.context[nativeKey]], @"ORIGINAL_IMPORT_CONTEXT_JOIN");
+    }
+    NSDictionary *record=importRecord[@"nativeRecord"];
+    NSArray *recordKeys=@[@"rowId",@"name",@"workflowUUID",@"actionRowId",@"actionCount",@"hidden",@"tombstoned",
+        @"createdUTC",@"modifiedUTC",@"actionsBlobSHA256",@"actionsBlobBytes",@"actionsOriginalFile",
+        @"actionsTypedSHA256",@"actionsMatchUnsigned"];
+    CherriRequire([record isKindOfClass:NSDictionary.class] &&
+        [[NSSet setWithArray:record.allKeys] isEqual:[NSSet setWithArray:recordKeys]] &&
+        [record[@"name"] isEqual:self.context[@"name"]] &&
+        [record[@"workflowUUID"] isEqual:self.context[@"workflowUUID"]] &&
+        [record[@"actionsTypedSHA256"] isEqual:self.context[@"storedGraphSHA256"]] &&
+        record[@"actionsMatchUnsigned"]==(__bridge id)kCFBooleanTrue &&
+        record[@"hidden"]==(__bridge id)kCFBooleanFalse && record[@"tombstoned"]==(__bridge id)kCFBooleanFalse,
+        @"ORIGINAL_IMPORTED_RECORD_IDENTITY");
+    for (NSString *key in @[@"rowId",@"actionRowId",@"actionCount",@"actionsBlobBytes"])
+        CherriRequire([record[key] isKindOfClass:NSNumber.class] &&
+            CFGetTypeID((__bridge CFTypeRef)record[key])!=CFBooleanGetTypeID() &&
+            !CFNumberIsFloatType((__bridge CFNumberRef)record[key]) &&
+            [record[key] longLongValue]>0, @"ORIGINAL_IMPORTED_RECORD_INTEGER");
+    CherriRequire(CherriMatches(record[@"actionsBlobSHA256"],@"^[0-9a-f]{64}$"), @"ORIGINAL_IMPORTED_BLOB_PIN");
+    CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"native-import-binding.original.json"],importBytes);
+    id plist=[NSPropertyListSerialization propertyListWithData:unsignedBytes options:NSPropertyListImmutable format:NULL error:&error];
+    self.originalActions=[plist isKindOfClass:NSDictionary.class] ? plist[@"WFWorkflowActions"] : nil;
+    CherriRequire([self.originalActions isKindOfClass:NSArray.class] && self.originalActions.count>0 &&
+                  self.originalActions.count<=2048 &&
+                  [record[@"actionCount"] unsignedIntegerValue]==self.originalActions.count, @"ORIGINAL_ACTION_GRAPH");
+    self.encoder=[[CherriNativeValueEncoder alloc] initWithDirectory:self.directory memberPrefix:self.prefix];
+    CherriRequire(dlopen("/System/Library/PrivateFrameworks/WorkflowKit.framework/WorkflowKit",RTLD_NOW|RTLD_LOCAL)!=NULL,
+                  @"ACTUAL_WORKFLOWKIT_LOAD");
+    [self configureNativeUserInterface];
+    Protocol *protocol=objc_getProtocol("WFWorkflowControllerDelegate");
+    CherriRequire(protocol!=nil, @"ACTUAL_CONTROLLER_DELEGATE_PROTOCOL");
+    class_addProtocol(CherriNativeFrame.class,protocol);
+    BOOL needsProvider=NO;
+    for (NSDictionary *action in self.originalActions)
+        if ([action[@"WFWorkflowActionIdentifier"] hasPrefix:@"com.example."]) needsProvider=YES;
+    if (needsProvider) {
+        CherriRequire(CherriRegisterNativeTestActions!=NULL && CherriSetNativeTestActionObserver!=NULL &&
+                      CherriNativeTestActionProviderEvidence!=NULL, @"ACTUAL_QA_PROVIDER_IMPLEMENTATION_REQUIRED");
+        CherriRequire(CherriRegisterNativeTestActions(&error),error.localizedDescription ?: @"QA_PROVIDER_REGISTRATION");
+        NSDictionary *providerFacts=CherriNativeTestActionProviderEvidence(&error);
+        CherriRequire(providerFacts!=nil,error.localizedDescription ?: @"QA_PROVIDER_FACTS_REQUIRED");
+        CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"provider-registration.original.json"],
+                            CherriJSON(providerFacts));
+        self.providerFD=open([[self.directory URLByAppendingPathComponent:@"provider-invocations.original.jsonl"] fileSystemRepresentation],
+                            O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0600);
+        CherriRequire(self.providerFD>=0, @"PROVIDER_ORIGINAL_CREATE");
+        __weak typeof(self) weakSelf=self;
+        CherriSetNativeTestActionObserver(^(id action,id parameters,id output,NSError *providerError) {
+            [weakSelf observeProviderAction:action parameters:parameters output:output error:providerError];
+        });
+    }
+    self.database=CherriGet((id)NSClassFromString(@"WFDatabase"),@"defaultDatabase");
+    id reference=CherriOne(self.database,@"referenceForWorkflowID:",self.context[@"workflowUUID"]);
+    CherriRequire(reference!=nil, @"ACTUAL_IMPORTED_REFERENCE_NOT_FOUND");
+    Class workflowClass=NSClassFromString(@"WFWorkflow");
+    SEL load=NSSelectorFromString(@"workflowWithReference:database:error:");
+    CherriObjectMethod((id)workflowClass,load,5);
+    id workflow=((id (*)(id,SEL,id,id,NSError **))objc_msgSend)((id)workflowClass,load,reference,self.database,&error);
+    CherriRequire(workflow!=nil,error.localizedDescription ?: @"ACTUAL_STORED_WORKFLOW_LOAD");
+    [self validateWorkflow:workflow];
+    id stored=CherriGet(CherriGet(workflow,@"record"),@"actions");
+    NSData *storedBytes=[NSPropertyListSerialization dataWithPropertyList:stored format:NSPropertyListBinaryFormat_v1_0 options:0 error:&error];
+    CherriRequire(storedBytes!=nil && storedBytes.length<=16*1024*1024, @"ACTUAL_STORED_ACTIONS_SERIALIZATION");
+    CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"stored-actions.original.plist"],storedBytes);
+    self.storedActionsPin=[self pinAtName:@"stored-actions.original.plist" maximum:16*1024*1024];
+    NSDictionary *seed=request[@"inputSeed"];
+    CherriRequire([seed isKindOfClass:NSDictionary.class] &&
+        [[NSSet setWithArray:seed.allKeys] isEqual:[NSSet setWithArray:@[@"mode",@"original"]]], @"INPUT_SEED_SCHEMA");
+    id input=nil;
+    if ([seed[@"mode"] isEqual:@"none"]) {
+        CherriRequire(seed[@"original"]==NSNull.null, @"NONE_SEED_HAS_NO_ORIGINAL");
+    } else {
+        NSData *seedBytes=CherriReadPinned(seed[@"original"],self.runDirectory,16*1024*1024);
+        id value=nil;
+        if ([seed[@"mode"] isEqual:@"dictionary-json"]) {
+            value=[NSJSONSerialization JSONObjectWithData:seedBytes options:0 error:&error];
+            CherriRequire([value isKindOfClass:NSDictionary.class], @"CALLER_INPUT_IS_ACTUAL_DICTIONARY");
+        } else if ([seed[@"mode"] isEqual:@"png-image"]) {
+            value=[UIImage imageWithData:seedBytes];
+            CherriRequire([value isKindOfClass:UIImage.class] && [value CGImage]!=NULL, @"CALLER_INPUT_IS_ACTUAL_IMAGE");
+        } else CherriRequire(NO, @"UNSUPPORTED_INPUT_SEED");
+        input=[[NSClassFromString(@"WFContentCollection") alloc] init];
+        CherriSet(input,@"addObject:",value);
+    }
+    self.frames=[NSMutableArray array];
+    self.framesByController=[NSMapTable mapTableWithKeyOptions:NSPointerFunctionsStrongMemory|NSPointerFunctionsObjectPointerPersonality valueOptions:NSPointerFunctionsStrongMemory];
+    self.rootController=[[NSClassFromString(@"WFWorkflowController") alloc] init];
+    CherriRequire(self.rootController!=nil, @"ACTUAL_CONTROLLER_CONSTRUCTION");
+    CherriSet(self.rootController,@"setWorkflow:",workflow);
+    CherriSet(self.rootController,@"setInput:",input);
+    CherriRequire(!CherriBoolean(self.rootController,@"shouldDisablePrivacyPrompts"), @"NORMAL_PRIVACY_PROMPTS_REQUIRED");
+    [self newFrame:self.rootController parent:nil invocation:nil];
+    self.traceFD=open([[self.directory URLByAppendingPathComponent:@"native-values.original.jsonl"] fileSystemRepresentation],
+                      O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0600);
+    CherriRequire(self.traceFD>=0, @"NATIVE_TRACE_ORIGINAL_CREATE");
+    NSMutableArray *classImages=[NSMutableArray array];
+    for (NSString *name in @[@"WFDatabase",@"WFWorkflow",@"WFWorkflowController",@"WFContentCollection",@"WFConcreteUIKitUserInterface"])
+        [classImages addObject:[self nativeImageForClass:NSClassFromString(name)]];
+    NSDictionary *implementation=@{@"schema":@"cherri-native-engine-implementation-observation/1",
+        @"bundleIdentifier":NSBundle.mainBundle.bundleIdentifier ?: @"",
+        @"executableSHA256":CherriNativeSHA256(CherriReadFile(NSBundle.mainBundle.executableURL,64*1024*1024)),
+        @"systemVersion":UIDevice.currentDevice.systemVersion,
+        @"operatingSystemVersion":NSProcessInfo.processInfo.operatingSystemVersionString,
+        @"deviceUdid":NSProcessInfo.processInfo.environment[@"SIMULATOR_UDID"] ?: @"",
+        @"workflowClass":NSStringFromClass([workflow class]),
+        @"storageClass":NSStringFromClass([CherriGet(workflow,@"storageProvider") class]),
+        @"controllerClass":NSStringFromClass([self.rootController class]),
+        @"nativeClassImages":classImages,@"nativeUserInterfaceClass":NSStringFromClass([self.nativeUserInterface class])};
+    CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"implementation-observation.original.json"],CherriJSON(implementation));
+    __weak typeof(self) weakSelf=self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW,30*NSEC_PER_SEC),dispatch_get_main_queue(),^{
+        if (!weakSelf.terminal)
+            [weakSelf observationFailed:[NSError errorWithDomain:@"CherriStoredWorkflowObservation" code:30
+                userInfo:@{NSLocalizedDescriptionKey:@"ORIGINAL_NATIVE_CASE_DEADLINE"}]];
+    });
+    CherriVoid(self.rootController,@"run");
+}
+
+- (void)frameWillStart:(CherriNativeFrame *)frame {
+    @synchronized(self) {
+        CherriRequire(!frame.started && !frame.finished, @"FRAME_START_EXACTLY_ONCE");
+        id workflow=CherriGet(frame.controller,@"workflow");
+        [self validateWorkflow:workflow];
+        frame.actions=CherriGet(workflow,@"actions");
+        CherriRequire([frame.actions isKindOfClass:NSArray.class] &&
+                      frame.actions.count==self.originalActions.count, @"ACTUAL_ACTION_COUNT");
+        for (id action in frame.actions) [self identityForAction:action frame:frame];
+        frame.started=YES;
+        NSDictionary *input=[self typed:CherriGet(frame.controller,@"input")];
+        if (!frame.parentFrameId) {
+            CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"engine-start.original.json"],
+                CherriJSON(@{@"schema":@"cherri-native-stored-engine-start/1",@"context":self.context,
+                @"dispatchInvocationId":self.request[@"commandId"],@"storedWorkflowUUID":self.context[@"workflowUUID"],
+                @"storedGraphSHA256":self.context[@"storedGraphSHA256"],@"rootFrameId":frame.frameId,@"input":input}));
+        }
+        [self event:@"frame-start" frame:frame detail:@{@"parentFrameId":frame.parentFrameId ?: (id)NSNull.null,
+            @"parentInvocationId":frame.parentInvocationId ?: (id)NSNull.null,
+            @"storedWorkflowUUID":self.context[@"workflowUUID"],@"storedGraphSHA256":self.context[@"storedGraphSHA256"],
+            @"input":input}];
+    }
+}
+- (void)prepareAction:(id)action input:(id)input frame:(CherriNativeFrame *)frame {
+    @synchronized(self) {
+        CherriRequire(frame.started && !frame.finished && [frame.active objectForKey:action]==nil, @"ACTUAL_ACTION_PREPARE_ORDER");
+        NSMutableDictionary *identity=[[self identityForAction:action frame:frame] mutableCopy];
+        identity[@"invocationId"]=[NSString stringWithFormat:@"invocation-%lu",(unsigned long)self.invocationCounter++];
+        [frame.active setObject:identity forKey:action];
+        NSUInteger prepareSequence=self.sequence;
+        NSMutableDictionary *detail=[identity mutableCopy];detail[@"input"]=[self typed:input];
+        // This is the controller's actual resolved-parameter snapshot at prepare time.
+        detail[@"processedParameters"]=[self typed:CherriGet(frame.controller,@"pendingProcessedParameters")];
+        [self event:@"action-will-run" frame:frame detail:detail];
+        [self progressState:@"active" frame:frame action:identity prepareSequence:@(prepareSequence)];
+        Class nested=NSClassFromString(@"WFRunWorkflowAction");
+        if (nested && [action isKindOfClass:nested] && ![frame.observedRunActions containsObject:action]) {
+            [frame.observedRunActions addObject:action];
+            [action addObserver:frame forKeyPath:@"workflowController"
+                options:NSKeyValueObservingOptionNew|NSKeyValueObservingOptionInitial context:&CherriChildControllerObservation];
+        }
+    }
+}
+- (void)attachChild:(id)controller parent:(CherriNativeFrame *)parent action:(id)action {
+    @synchronized(self) {
+        NSDictionary *invocation=[parent.active objectForKey:action];
+        CherriRequire(parent.started && !parent.finished && invocation &&
+            [invocation[@"identifier"] isEqual:@"is.workflow.actions.runworkflow"], @"GENUINE_ACTIVE_RUN_WORKFLOW_PARENT");
+        CherriNativeFrame *existing=[self.framesByController objectForKey:controller];
+        if (existing) {
+            CherriRequire([existing.parentInvocationId isEqual:invocation[@"invocationId"]], @"CHILD_CONTROLLER_PARENT_CHANGED");
+            return;
+        }
+        CherriRequire(!CherriBoolean(controller,@"isRunning"), @"CHILD_OBSERVER_ATTACHED_TOO_LATE");
+        [self newFrame:controller parent:parent invocation:invocation[@"invocationId"]];
+    }
+}
+- (void)completeAction:(id)action error:(NSError *)error frame:(CherriNativeFrame *)frame {
+    @synchronized(self) {
+        NSDictionary *active=[frame.active objectForKey:action];
+        CherriRequire(frame.started && !frame.finished && active!=nil, @"ACTION_COMPLETION_WITHOUT_PREPARE");
+        NSDictionary *identity=[self identityForAction:action frame:frame];
+        for (NSString *key in identity) CherriRequire([identity[key] isEqual:active[key]], @"ACTION_IDENTITY_CHANGED");
+        NSMutableDictionary *detail=[active mutableCopy];detail[@"error"]=CherriErrorObject(error);
+        detail[@"inputAtCompletion"]=[self typed:CherriGet(action,@"input")];
+        detail[@"output"]=[self typed:CherriGet(action,@"output")];
+        detail[@"controllerPendingInput"]=[self typed:CherriGet(frame.controller,@"pendingActionInput")];
+        [self event:@"action-completed" frame:frame detail:detail];
+        [frame.active removeObjectForKey:action];
+    }
+}
+- (void)observeProviderAction:(id)action parameters:(id)parameters output:(id)output error:(NSError *)error {
+    @try {
+        @synchronized(self) {
+            CherriNativeFrame *found=nil;NSDictionary *invocation=nil;
+            for (CherriNativeFrame *frame in self.frames) {
+                NSDictionary *candidate=[frame.active objectForKey:action];
+                if (candidate) { CherriRequire(found==nil, @"PROVIDER_MULTIPLE_ACTIVE_FRAMES");found=frame;invocation=candidate; }
+            }
+            CherriRequire(found && self.providerFD>=0 && !self.terminal, @"PROVIDER_ACTUAL_INVOCATION_JOIN");
+            NSData *bytes=CherriJSON(@{@"schema":@"cherri-native-test-provider-invocation/1",
+                @"runNonce":self.context[@"runNonce"],@"frameId":found.frameId,
+                @"invocationId":invocation[@"invocationId"],@"actualAction":invocation,
+                @"uptime":@(NSProcessInfo.processInfo.systemUptime),@"processedParameters":[self typed:parameters],
+                @"output":[self typed:output],@"error":CherriErrorObject(error)});
+            CherriRequire(self.providerBytes<=CherriTraceByteLimit-bytes.length, @"PROVIDER_TRACE_BYTE_BOUND");
+            CherriWriteFD(self.providerFD,bytes);self.providerBytes+=bytes.length;
+        }
+    } @catch(NSException *exception) { [self observationFailed:CherriExceptionError(exception)]; }
+}
+- (void)finishFrame:(CherriNativeFrame *)frame error:(NSError *)error cancelled:(BOOL)cancelled {
+    @synchronized(self) {
+        CherriRequire(frame.started && !frame.finished, @"FRAME_FINISH_EXACTLY_ONCE");
+        [self event:@"frame-finished" frame:frame detail:@{@"cancelled":cancelled ? @YES : @NO,
+            @"error":CherriErrorObject(error),@"output":[self typed:CherriGet(frame.controller,@"output")],
+            @"actionOutputsAtFinish":[self typed:CherriGet(frame.controller,@"actionOutputs")]}];
+        frame.finished=YES;
+        [self.framesByController removeObjectForKey:frame.controller];
+        if (!frame.parentFrameId) [self closeTerminalWithError:error cancelled:cancelled];
+    }
+}
+- (void)closeTerminalWithError:(NSError *)error cancelled:(BOOL)cancelled {
+    CherriRequire(!self.terminal && !self.closing, @"TERMINAL_ALREADY_CLOSING_OR_WRITTEN");
+    self.closing=YES;
+    BOOL allClosed=YES;
+    for (CherriNativeFrame *frame in self.frames)
+        if (!frame.started || !frame.finished || frame.active.count) allClosed=NO;
+    NSMutableArray *cleanupErrors=[NSMutableArray array];
+    NSMutableArray *frameCleanup=[NSMutableArray array];
+    for (CherriNativeFrame *frame in self.frames) {
+        NSArray *errors=nil;
+        @try { errors=[frame restore]; }
+        @catch(NSException *exception) {
+            errors=@[@{@"operation":@"restore-frame", @"error":CherriErrorObject(CherriExceptionError(exception))}];
+        }
+        [frameCleanup addObject:@{@"frameId":frame.frameId,@"errors":errors ?: @[]}];
+        [cleanupErrors addObjectsFromArray:errors ?: @[]];
+    }
+    // Preserve current provider facts after execution, before releasing the
+    // copy-only observer. Neither failure may skip later cleanup.
+    if (self.providerFD>=0) {
+        @try {
+            NSError *providerError=nil;
+            NSDictionary *facts=CherriNativeTestActionProviderEvidence(&providerError);
+            CherriRequire(facts!=nil,providerError.localizedDescription ?: @"FINAL_PROVIDER_FACTS_REQUIRED");
+            CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"provider-final.original.json"],CherriJSON(facts));
+            CherriRequire([facts[@"observationErrors"] isKindOfClass:NSArray.class] &&
+                [facts[@"observationErrors"] count]==0 && [facts[@"observationErrorsDropped"] unsignedIntegerValue]==0,
+                @"PROVIDER_OBSERVATION_ERROR_RECORDED");
+        } @catch(NSException *exception) {
+            [cleanupErrors addObject:@{@"operation":@"retain-final-provider-facts",
+                @"error":CherriErrorObject(CherriExceptionError(exception))}];
+        }
+    }
+    @try {
+        if (CherriSetNativeTestActionObserver) CherriSetNativeTestActionObserver(nil);
+    } @catch(NSException *exception) {
+        [cleanupErrors addObject:@{@"operation":@"clear-provider-observer",
+            @"error":CherriErrorObject(CherriExceptionError(exception))}];
+    }
+    for (NSString *stream in @[@"native-trace",@"provider-trace"]) {
+        int fd=[stream isEqual:@"native-trace"] ? self.traceFD : self.providerFD;
+        if ([stream isEqual:@"native-trace"]) self.traceFD=-1; else self.providerFD=-1;
+        if (fd<0) continue;
+        if (fsync(fd)!=0)
+            [cleanupErrors addObject:@{@"operation":@"sync-original-stream",@"stream":stream,@"errno":@(errno)}];
+        if (close(fd)!=0)
+            [cleanupErrors addObject:@{@"operation":@"close-original-stream",@"stream":stream,@"errno":@(errno)}];
+    }
+    @try { [self progressState:@"finished" frame:nil action:nil prepareSequence:nil]; }
+    @catch(NSException *exception) {
+        [cleanupErrors addObject:@{@"operation":@"write-final-progress",
+            @"error":CherriErrorObject(CherriExceptionError(exception))}];
+    }
+    CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"engine-cleanup.original.json"],
+        CherriJSON(@{@"schema":@"cherri-native-stored-engine-cleanup/1",
+            @"runNonce":self.context[@"runNonce"],@"frames":frameCleanup,
+            @"errors":cleanupErrors,@"complete":cleanupErrors.count==0 ? @YES : @NO}));
+    NSError *terminalError=error ?: self.observationError;
+    if ((!allClosed || cleanupErrors.count) && !terminalError)
+        terminalError=[NSError errorWithDomain:@"CherriStoredWorkflowObservation" code:2
+            userInfo:@{NSLocalizedDescriptionKey:cleanupErrors.count ? @"NATIVE_OBSERVATION_CLEANUP_FAILED" :
+                @"NATIVE_FRAME_OR_INVOCATION_NOT_CLOSED"}];
+    NSDictionary *trace=self.sequence ? [self pinAtName:@"native-values.original.jsonl" maximum:CherriTraceByteLimit] : (id)NSNull.null;
+    NSDictionary *terminal=@{@"schema":@"cherri-native-stored-engine-terminal/1",@"context":self.context,
+        @"dispatchInvocationId":self.request[@"commandId"],@"rootFrameId":self.frames.firstObject.frameId ?: (id)NSNull.null,
+        @"outcome":(!terminalError && !cancelled && allClosed && !cleanupErrors.count) ? @"COMPLETED" : @"FAILED",
+        @"error":CherriErrorObject(terminalError),@"cancelled":cancelled ? @YES : @NO,
+        @"nativeTraceOriginal":trace,@"storedActionsOriginal":self.storedActionsPin ?: (id)NSNull.null,
+        @"finishedUptime":@(NSProcessInfo.processInfo.systemUptime)};
+    CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"engine-terminal.original.json"],CherriJSON(terminal));
+    self.terminal=YES;
+}
+- (void)observationFailed:(NSError *)error {
+    @synchronized(self) {
+        if (self.terminal) return;
+        if (!self.observationError) self.observationError=error;
+        if (self.closing) return;
+        @try {
+            if (self.rootController) {
+                SEL cancel=NSSelectorFromString(@"cancel");
+                if ([self.rootController respondsToSelector:cancel]) CherriVoid(self.rootController,@"cancel");
+                else if ([self.rootController respondsToSelector:NSSelectorFromString(@"stop")]) CherriVoid(self.rootController,@"stop");
+            }
+            if (self.directory && self.context && !self.terminal)
+                [self closeTerminalWithError:error cancelled:YES];
+        } @catch(NSException *exception) {
+            // A missing or incomplete terminal remains an actual failed observation.
+            NSLog(@"Cherri native observation stopped: %@",exception.reason);
+        }
+    }
+}
+@end

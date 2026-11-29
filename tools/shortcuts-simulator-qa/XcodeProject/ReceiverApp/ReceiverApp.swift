@@ -300,7 +300,11 @@ struct CherriSimulatorQAReceiverApp: App {
                 store.handleIncomingURL(url)
             }
             .onAppear {
-                handleLaunchArguments()
+                if ProcessInfo.processInfo.environment["CHERRI_NATIVE_ENGINE_REQUEST"] != nil {
+                    CherriNativeStoredWorkflowEngine.startIfConfigured()
+                } else {
+                    handleLaunchArguments()
+                }
             }
         }
     }
