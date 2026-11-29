@@ -123,7 +123,7 @@ func functionDefaultRequiredEvents(id string) []string {
 		add(s.Tests[1], nil)
 		add(s.Tests[2], nil)
 		for _, name := range []string{"nested_false", "nested_true"} {
-			faults := []string{"initial_snapshot_lost", "unguarded_envelope", "marker_key_wrong", "marker_value_wrong", "marker_truthiness", "restore_arguments", "restore_envelope", "body_reads_transport", "caller_reads_transport", "payload_loses_caller", "consumer_reads_transport", "call_uses_wrong_input"}
+			faults := []string{"initial_snapshot_lost", "unguarded_envelope", "marker_key_wrong", "marker_value_wrong", "marker_truthiness", "restore_arguments", "restore_envelope", "body_reads_transport", "caller_reads_transport", "payload_loses_caller", "consumer_reads_transport", "call_uses_wrong_input", "consumer_bypasses_text", "consumer_wrong_text", "text_producer_missing"}
 			if name == "nested_true" {
 				faults = append(faults, "nested_payload_loses_caller", "nested_body_reads_transport")
 			}

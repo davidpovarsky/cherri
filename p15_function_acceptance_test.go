@@ -172,6 +172,9 @@ func TestP15FN01ReturnAndContinuationNative(t *testing.T) {
 		})
 	}
 	actions := p15CompiledActions(t, p15FN01Source("7", "3"))
+	if err := p15FN01NativeError(actions, "7", "3"); err != nil {
+		t.Fatal(err)
+	}
 	for name, mutate := range map[string]func([]map[string]any){
 		"return_becomes_global_exit": func(a []map[string]any) { a[26]["WFWorkflowActionIdentifier"] = "is.workflow.actions.exit" },
 		"wrong_return_edge": func(a []map[string]any) {
@@ -188,10 +191,29 @@ func TestP15FN01ReturnAndContinuationNative(t *testing.T) {
 		},
 		"return_type_cast_lost":       func(a []map[string]any) { a[32]["WFWorkflowActionIdentifier"] = "is.workflow.actions.gettext" },
 		"caller_continuation_wrong":   func(a []map[string]any) { p15C01Params(a[33])["WFMathOperation"] = "-" },
-		"caller_observation_detached": func(a []map[string]any) { p15C01Params(a[34])["WFInput"] = p15FunctionText("21:22") },
+		"caller_observation_detached": func(a []map[string]any) { p15C01Params(a[35])["WFInput"] = p15FunctionText("21:22") },
 		"caller_entered_as_function":  func(a []map[string]any) { p15C01Params(a[29])["WFControlFlowMode"] = 2 },
 		"envelope_magic_wrong":        func(a []map[string]any) { p15C01Params(a[7])["WFConditionalActionString"] = "wrong" },
-		"duplicate_identity":          func(a []map[string]any) { p15C01Params(a[33])["UUID"] = p15C01Params(a[32])["UUID"] },
+		"consumer_bypasses_text": func(a []map[string]any) {
+			p15C01Params(a[35])["WFInput"] = p15C01Params(a[34])["WFTextActionText"]
+		},
+		"consumer_wrong_text": func(a []map[string]any) {
+			p15C01Params(a[35])["WFInput"] = p15FunctionEdge(p15C01Params(a[32])["UUID"].(string))
+		},
+		"text_producer_kind": func(a []map[string]any) {
+			a[34]["WFWorkflowActionIdentifier"] = "is.workflow.actions.number"
+		},
+		"text_payload_missing": func(a []map[string]any) {
+			delete(p15C01Params(a[34]), "WFTextActionText")
+		},
+		"text_attachment_lost": func(a []map[string]any) {
+			body := p15C01Params(a[34])["WFTextActionText"].(map[string]any)["Value"].(map[string]any)
+			delete(body["attachmentsByRange"].(map[string]any), "{0, 1}")
+		},
+		"consumer_output_name": func(a []map[string]any) {
+			p15C01Params(a[35])["WFInput"].(map[string]any)["Value"].(map[string]any)["OutputName"] = "wrong-name"
+		},
+		"duplicate_identity": func(a []map[string]any) { p15C01Params(a[33])["UUID"] = p15C01Params(a[32])["UUID"] },
 	} {
 		t.Run(name, func(t *testing.T) {
 			changed := p15C01Clone(t, actions)
@@ -268,8 +290,27 @@ func TestP15FN02PresenceDefaultsNative(t *testing.T) {
 		"body_uses_raw_argument": func(a []map[string]any) {
 			p15C01Params(a[41])["WFTextActionText"] = p15FunctionText("\ufffc:\ufffc:\ufffc", p15C01Params(a[23])["UUID"].(string), p15C01Params(a[34])["UUID"].(string), p15C01Params(a[40])["UUID"].(string))
 		},
+		"consumer_bypasses_text": func(a []map[string]any) {
+			p15C01Params(a[53])["WFInput"] = p15C01Params(a[52])["WFTextActionText"]
+		},
+		"consumer_wrong_text": func(a []map[string]any) {
+			p15C01Params(a[53])["WFInput"] = p15FunctionEdge(p15C01Params(a[47])["UUID"].(string))
+		},
+		"text_producer_kind": func(a []map[string]any) {
+			a[52]["WFWorkflowActionIdentifier"] = "is.workflow.actions.number"
+		},
+		"text_payload_missing": func(a []map[string]any) {
+			delete(p15C01Params(a[52]), "WFTextActionText")
+		},
+		"text_attachment_lost": func(a []map[string]any) {
+			body := p15C01Params(a[52])["WFTextActionText"].(map[string]any)["Value"].(map[string]any)
+			delete(body["attachmentsByRange"].(map[string]any), "{0, 1}")
+		},
+		"consumer_output_name": func(a []map[string]any) {
+			p15C01Params(a[53])["WFInput"].(map[string]any)["Value"].(map[string]any)["OutputName"] = "wrong-name"
+		},
 		"mixed_result_substituted": func(a []map[string]any) {
-			p15C01Params(a[52])["WFInput"] = p15FunctionText("\ufffc|\ufffc|\ufffc", p15C01Params(a[47])["UUID"].(string), p15C01Params(a[49])["UUID"].(string), p15C01Params(a[47])["UUID"].(string))
+			p15C01Params(a[52])["WFTextActionText"] = p15FunctionText("\ufffc|\ufffc|\ufffc", p15C01Params(a[47])["UUID"].(string), p15C01Params(a[49])["UUID"].(string), p15C01Params(a[47])["UUID"].(string))
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -343,6 +384,9 @@ func TestP15FN03TerminatingRecursionNative(t *testing.T) {
 		})
 	}
 	actions := p15CompiledActions(t, p15FN03Source("3"))
+	if err := p15FN03NativeError(actions, "3"); err != nil {
+		t.Fatal(err)
+	}
 	for name, mutate := range map[string]func([]map[string]any){
 		"base_predicate_changed":     func(a []map[string]any) { p15C01Params(a[23])["WFCondition"] = 4 },
 		"base_threshold_changed":     func(a []map[string]any) { p15C01Params(a[23])["WFNumberValue"] = 0 },
@@ -363,7 +407,26 @@ func TestP15FN03TerminatingRecursionNative(t *testing.T) {
 			p15C01Params(a[32])["WFOutput"] = p15FunctionText("\ufffc", p15C01Params(a[30])["UUID"].(string))
 		},
 		"initial_argument_changed": func(a []map[string]any) { p15FunctionPayloadRow(t, a, 36, "arg_0")["WFValue"] = p15FunctionText("4") },
-		"observed_result_literal":  func(a []map[string]any) { p15C01Params(a[39])["WFInput"] = p15FunctionText("6") },
+		"consumer_bypasses_text": func(a []map[string]any) {
+			p15C01Params(a[40])["WFInput"] = p15C01Params(a[39])["WFTextActionText"]
+		},
+		"consumer_wrong_text": func(a []map[string]any) {
+			p15C01Params(a[40])["WFInput"] = p15FunctionEdge(p15C01Params(a[38])["UUID"].(string))
+		},
+		"text_producer_kind": func(a []map[string]any) {
+			a[39]["WFWorkflowActionIdentifier"] = "is.workflow.actions.number"
+		},
+		"text_payload_missing": func(a []map[string]any) {
+			delete(p15C01Params(a[39]), "WFTextActionText")
+		},
+		"text_attachment_lost": func(a []map[string]any) {
+			body := p15C01Params(a[39])["WFTextActionText"].(map[string]any)["Value"].(map[string]any)
+			delete(body["attachmentsByRange"].(map[string]any), "{0, 1}")
+		},
+		"consumer_output_name": func(a []map[string]any) {
+			p15C01Params(a[40])["WFInput"].(map[string]any)["Value"].(map[string]any)["OutputName"] = "wrong-name"
+		},
+		"observed_result_literal": func(a []map[string]any) { p15C01Params(a[39])["WFTextActionText"] = p15FunctionText("6") },
 	} {
 		t.Run(name, func(t *testing.T) {
 			changed := p15C01Clone(t, actions)

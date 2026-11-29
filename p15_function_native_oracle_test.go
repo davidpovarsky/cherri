@@ -308,6 +308,25 @@ func (g *p15FunctionGraph) compare() error {
 	return nil
 }
 
+// The clipboard consumes exactly one materialized Text output. Its complete
+// original interpolation stays in that producer; the consumer cannot bypass
+// it or substitute an inline token string. All other native operations remain
+// subject to the existing whole-graph comparison.
+func (g *p15FunctionGraph) clipboardText(literal string, refs ...string) {
+	producer := len(g.expected)
+	uuid := g.value("gettext", map[string]any{"WFTextActionText": p15FunctionText(literal, refs...)})
+	consumer := len(g.expected)
+	g.emit("setclipboard", map[string]any{"WFInput": p15FunctionEdge(uuid)})
+	if producer >= len(g.actual) || consumer >= len(g.actual) {
+		return
+	}
+	name, okay := p15C01Params(g.actual[producer])["CustomOutputName"].(string)
+	want := p15FunctionAttachment(map[string]any{"Type": "ActionOutput", "OutputUUID": uuid, "OutputName": name})
+	if !okay || name == "" || !reflect.DeepEqual(p15C01Params(g.actual[consumer])["WFInput"], want) {
+		g.err = fmt.Errorf("clipboard lost the exact materialized Text output identity")
+	}
+}
+
 func p15FN01NativeError(actions []map[string]any, first, factor string) error {
 	g := &p15FunctionGraph{actual: actions, groups: map[string]bool{}}
 	envelope := g.header("multiply")
@@ -317,7 +336,7 @@ func p15FN01NativeError(actions []map[string]any, first, factor string) error {
 	g.caller()
 	result := g.numberCast(g.call(g.payload("multiply", p15FunctionNumber(first), p15FunctionNumber(factor))))
 	continued := g.math("+", result, 1)
-	g.emit("setclipboard", map[string]any{"WFInput": p15FunctionText("\ufffc:\ufffc", result, continued)})
+	g.clipboardText("\ufffc:\ufffc", result, continued)
 	return g.finish()
 }
 
@@ -347,7 +366,7 @@ func p15FN02NativeError(actions []map[string]any) error {
 	explicit := g.call(g.payload("defaults", p15FunctionNumber("0"), p15FunctionNumber("0"), p15FunctionString("")))
 	omitted := g.call(g.payload("defaults", p15FunctionArgument{}, p15FunctionArgument{}, p15FunctionArgument{}))
 	mixed := g.call(g.payload("defaults", p15FunctionNumber("0"), p15FunctionArgument{}, p15FunctionArgument{}))
-	g.emit("setclipboard", map[string]any{"WFInput": p15FunctionText("\ufffc|\ufffc|\ufffc", explicit, omitted, mixed)})
+	g.clipboardText("\ufffc|\ufffc|\ufffc", explicit, omitted, mixed)
 	return g.finish()
 }
 
@@ -364,6 +383,6 @@ func p15FN03NativeError(actions []map[string]any, argument string) error {
 	g.output(g.math("×", n, p15FunctionEdge(previous)))
 	g.caller()
 	result := g.numberCast(g.call(g.payload("fact", p15FunctionNumber(argument))))
-	g.emit("setclipboard", map[string]any{"WFInput": p15FunctionText("\ufffc", result)})
+	g.clipboardText("\ufffc", result)
 	return g.finish()
 }

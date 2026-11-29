@@ -10,7 +10,8 @@ import (
 // Legacy variable declaration otherwise opts into the same token contract as V2.
 func materializeLegacyContentInput(parameter parameterDefinition, argument actionArgument) actionArgument {
 	if parameter.validType != Variable || parameter.literal ||
-		currentAction.definition.makeParams != nil || isDebugStdlibMacro(currentAction.identifier) {
+		currentAction.definition.makeParams != nil || isDebugStdlibMacro(currentAction.identifier) ||
+		!canonicalParameterUsesAutomaticEncoding(currentAction.identifier, parameter) {
 		return argument
 	}
 	switch argument.valueType {
@@ -32,7 +33,15 @@ func materializeLegacyContentInput(parameter parameterDefinition, argument actio
 			}
 		}
 	}
-	if !backend.ParameterRequiresReference(codec, parameter.key, forms) {
+	// The parsed Legacy String grammar owns interpolation. RawString and all
+	// other scalar kinds cannot borrow the tokenString permission.
+	var composedText bool
+	if argument.valueType == String {
+		if value, okay := argument.value.(string); okay {
+			composedText = checkInlineVarRegex.MatchString(value)
+		}
+	}
+	if !backend.ParameterRequiresReference(codec, parameter.key, forms, composedText) {
 		return argument
 	}
 	// Conditions and content inputs require the same typed constant producer.

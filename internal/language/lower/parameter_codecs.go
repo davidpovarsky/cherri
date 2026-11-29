@@ -39,7 +39,7 @@ func (l *Lowerer) lowerCodecSemanticValue(expr syntax.Expression, codec, wireKey
 	if err != nil {
 		return backend.SemanticValue{}, err
 	}
-	if consumesRuntimeValue && backend.ParameterRequiresReference(codec, wireKey, forms) {
+	if consumesRuntimeValue && backend.ParameterRequiresReference(codec, wireKey, forms, value.Kind == backend.ValTextSegments) {
 		if token := l.materializeCodecScalar(value); token != nil {
 			return l.toSemanticValue(token), nil
 		}

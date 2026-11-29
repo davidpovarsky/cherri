@@ -8,9 +8,18 @@ import (
 	"howett.net/plist"
 )
 
+// Compile the authored programs through the existing real compiler helper.
+// Legacy standard actions require their original public includes.
+func p15ContentActions(src string, legacy bool) ([]ShortcutAction, error) {
+	if legacy {
+		src = "#include 'actions/sharing'\n#include 'actions/text'\n#include 'actions/contacts'\n" + src
+	}
+	return p15C03Actions(src, legacy)
+}
+
 func p15ContentPrefix(legacy bool) string {
 	if legacy {
-		return "const first=text(\"ONE\")\nconst second=text(\"TWO\")\n"
+		return "const first = text(\"ONE\")\nconst second = text(\"TWO\")\n"
 	}
 	return "let first=text(\"ONE\")\nlet second=text(\"TWO\")\n"
 }
@@ -99,7 +108,7 @@ func TestP15ContentInputInterpolation(t *testing.T) {
 					}
 					call = "p15Content(" + value + ")"
 				}
-				var actions, err = p15C03Actions(declaration+p15ContentPrefix(legacy)+call, legacy)
+				var actions, err = p15ContentActions(declaration+p15ContentPrefix(legacy)+call, legacy)
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -115,7 +124,7 @@ func TestP15ContentInputInterpolation(t *testing.T) {
 		{"custom_named", p15TokenDeclaration, "p15Token(value: " + p15ContentTemplate(false) + ")", "is.workflow.actions.detect.text"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			var actions, err = p15C03Actions(tc.declaration+p15ContentPrefix(false)+tc.call, false)
+			var actions, err = p15ContentActions(tc.declaration+p15ContentPrefix(false)+tc.call, false)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -130,7 +139,7 @@ func TestP15ContentInputScalarsAndReferences(t *testing.T) {
 	for _, legacy := range []bool{false, true} {
 		for _, value := range []string{"\"literal\"", "\"\"", "0", "2.5", "false", "true"} {
 			t.Run(fmt.Sprintf("legacy=%t/%s", legacy, value), func(t *testing.T) {
-				var actions, err = p15C03Actions("setClipboard("+value+")", legacy)
+				var actions, err = p15ContentActions("setClipboard("+value+")", legacy)
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -187,7 +196,7 @@ func TestP15ContentInputScalarsAndReferences(t *testing.T) {
 			})
 		}
 		t.Run(fmt.Sprintf("legacy=%t/reference", legacy), func(t *testing.T) {
-			var actions, err = p15C03Actions(p15ContentPrefix(legacy)+"setClipboard(first)", legacy)
+			var actions, err = p15ContentActions(p15ContentPrefix(legacy)+"setClipboard(first)", legacy)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -207,7 +216,7 @@ func TestP15ContentInputTextContracts(t *testing.T) {
 	for _, legacy := range []bool{false, true} {
 		for _, callable := range []string{"text", "getPhoneNumbers"} {
 			t.Run(fmt.Sprintf("legacy=%t/%s", legacy, callable), func(t *testing.T) {
-				var actions, err = p15C03Actions(p15ContentPrefix(legacy)+callable+"("+p15ContentTemplate(legacy)+")", legacy)
+				var actions, err = p15ContentActions(p15ContentPrefix(legacy)+callable+"("+p15ContentTemplate(legacy)+")", legacy)
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -228,7 +237,7 @@ func TestP15ContentInputTextContracts(t *testing.T) {
 	for _, codec := range []string{"text", "textToken"} {
 		t.Run("custom/"+codec, func(t *testing.T) {
 			var declaration = "action p15Text(value:Text)->Void {\nidentifier: \"com.example.p15.text\"\nbindings: {value: {key: \"WFInput\", codec: \"" + codec + "\"}}\n}\n"
-			var actions, err = p15C03Actions(declaration+p15ContentPrefix(false)+"p15Text("+p15ContentTemplate(false)+")", false)
+			var actions, err = p15ContentActions(declaration+p15ContentPrefix(false)+"p15Text("+p15ContentTemplate(false)+")", false)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -247,7 +256,7 @@ func TestP15ContentInputLiteralBytesAndProperties(t *testing.T) {
 			if legacy {
 				literal = "'JSON {unbound} שלום😀'"
 			}
-			var actions, err = p15C03Actions("setClipboard("+literal+")", legacy)
+			var actions, err = p15ContentActions("setClipboard("+literal+")", legacy)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -259,7 +268,7 @@ func TestP15ContentInputLiteralBytesAndProperties(t *testing.T) {
 			if legacy {
 				value = "\"😀{first.text}\""
 			}
-			actions, err = p15C03Actions(p15ContentPrefix(legacy)+"setClipboard("+value+")", legacy)
+			actions, err = p15ContentActions(p15ContentPrefix(legacy)+"setClipboard("+value+")", legacy)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -309,7 +318,7 @@ func TestP15ContentInputNativeImportAndRelease(t *testing.T) {
 
 func TestP15ContentInputGraphRejectsCorruption(t *testing.T) {
 	for _, legacy := range []bool{false, true} {
-		var original, err = p15C03Actions(p15ContentPrefix(legacy)+"setClipboard("+p15ContentTemplate(legacy)+")", legacy)
+		var original, err = p15ContentActions(p15ContentPrefix(legacy)+"setClipboard("+p15ContentTemplate(legacy)+")", legacy)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -348,10 +357,10 @@ func TestP15ContentInputWrittenOrder(t *testing.T) {
 			var source = "action p15Pair(first:AnyContent,second:AnyContent)->Void {\nidentifier: \"com.example.p15.pair\"\nbindings: {first: {key: \"WFInput\",codec: \"token\"},second: {key: \"Second\",codec: \"token\"}}\n}\n" +
 				"var snapshot=\"BEFORE\"\np15Pair(f\"{snapshot}\", if true { snapshot=\"AFTER\"\n\"TAIL\" } else { \"SKIPPED\" })\n"
 			if legacy {
-				source = "action 'com.example.p15.pair' p15Pair(variable first:'WFInput',variable second:'Second')\n" +
-					"@snapshot=\"BEFORE\"\np15Pair(\"{@snapshot}\", measure(\"later\") {\n@snapshot=\"AFTER\"\ntext(\"TAIL\")\n})\n"
+				source = "action 'com.example.p15.pair' p15Pair(variable first: 'WFInput', variable second: 'Second')\n" +
+					"@snapshot = \"BEFORE\"\np15Pair(\"{@snapshot}\", measure(\"later\") {\n@snapshot = \"AFTER\"\ntext(\"TAIL\")\n})\n"
 			}
-			var actions, err = p15C03Actions(source, legacy)
+			var actions, err = p15ContentActions(source, legacy)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -396,13 +405,129 @@ func TestP15ContentInputCustomMetadataIdentity(t *testing.T) {
 	// A source-local variable declaration may target an identifier whose
 	// canonical callable accepts literal text. Its own declaration still owns
 	// the token contract; an identifier-only metadata lookup would be wrong.
-	var source = "action 'detect.phonenumber' p15PhoneContent(variable input:'WFInput')\n" +
+	var source = "action 'detect.phonenumber' p15PhoneContent(variable input: 'WFInput')\n" +
 		p15ContentPrefix(true) + "p15PhoneContent(" + p15ContentTemplate(true) + ")"
-	var actions, err = p15C03Actions(source, true)
+	var actions, err = p15ContentActions(source, true)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := p15ContentGraphError(actions, true, "is.workflow.actions.detect.phonenumber", "WFInput"); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// A tokenString-only field accepts composed text, while its plain scalar still
+// needs the existing native value producer. These complete graphs also retain
+// the original setter modes and the literal/data distinction.
+func TestP15ContentInputAcceptedForms(t *testing.T) {
+	for _, action := range []string{"editEvent", "editReminder"} {
+		for _, tc := range []struct {
+			name, source, producer string
+			value                  any
+			composed               bool
+		}{
+			{"literal_remove", "\"Remove\"", "gettext", "Remove", false},
+			{"literal_empty", "\"\"", "gettext", "", false},
+			{"literal_braces", "\"JSON {unbound} שלום😀\"", "gettext", "JSON {unbound} שלום😀", false},
+			{"literal_fstring", "f\"Remove\"", "gettext", "Remove", false},
+			{"empty_fstring", "f\"\"", "gettext", "", false},
+			{"composed", "f\"שלום😀{data}\"", "", nil, true},
+		} {
+			for _, mode := range []string{"Set", "Remove"} {
+				t.Run(action+"/"+tc.name+"/"+mode, func(t *testing.T) {
+					source := "let target = \"PUBLIC_SYNTHETIC_TARGET\"\nlet data = \"DATA\"\n" +
+						action + "(target, detail: \"URL\", newValue: " + tc.source + ", mode: \"" + mode + "\")\n"
+					actions := p15CompiledActions(t, source)
+					g := &p15FunctionGraph{actual: actions, groups: map[string]bool{}}
+					target := g.value("gettext", map[string]any{"WFTextActionText": "PUBLIC_SYNTHETIC_TARGET"})
+					data := g.value("gettext", map[string]any{"WFTextActionText": "DATA"})
+					value := tc.value
+					if tc.composed {
+						value = map[string]any{"WFSerializationType": "WFTextTokenString", "Value": map[string]any{
+							"string":             "שלום😀\ufffc",
+							"attachmentsByRange": map[string]any{"{6, 1}": map[string]any{"Type": "ActionOutput", "OutputUUID": data}},
+						}}
+					} else if action == "editEvent" {
+						value = p15FunctionEdge(g.value(tc.producer, map[string]any{"WFTextActionText": tc.value}))
+					}
+					kind, key := "setters.calendarevents", "WFCalendarEventContentItemURL"
+					if action == "editReminder" {
+						kind, key = "setters.reminders", "WFReminderContentItemURL"
+					}
+					params := map[string]any{"WFInput": p15FunctionEdge(target), "WFContentItemPropertyName": "URL", "Mode": mode}
+					if mode == "Remove" {
+						key = "RemoveSpecifiedValue"
+					} else {
+						params["ValueLabel"] = true
+					}
+					params[key] = value
+					g.emit(kind, params)
+					g.emit("nothing", nil)
+					if err := g.compare(); err != nil {
+						t.Fatal(err)
+					}
+				})
+			}
+		}
+	}
+}
+
+// The existing Legacy raw-key declaration permits an empty wire key. Such an
+// argument is outside automatic encoding, but an authored nested action must
+// still execute once at its original argument position.
+func TestP15ContentInputAutomaticEncodingBoundary(t *testing.T) {
+	for _, tc := range []struct {
+		name, prefix, argument string
+		literals               []string
+		run                    bool
+	}{
+		{"literal", "", "\"UNWIRED\"", nil, false},
+		{"raw_literal", "", "'UNWIRED'", nil, false},
+		{"number", "", "7", nil, false},
+		{"interpolated", p15ContentPrefix(true), p15ContentTemplate(true), []string{"ONE", "TWO"}, false},
+		{"nested_effect", "", "run(\"P15_UNWIRED_ONCE\")", nil, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			source := "action 'is.workflow.actions.p15.nowire' p15NoWire(variable unused: '', text kept: 'Keep') {\"Marker\": \"BUILDER_LITERAL\"}\n" +
+				tc.prefix + "p15NoWire(" + tc.argument + ", \"WIRED\")\n"
+			actions, err := p15ContentActions(source, true)
+			if err != nil {
+				t.Fatal(err)
+			}
+			rows := make([]map[string]any, len(actions))
+			for i, action := range actions {
+				rows[i] = map[string]any{"WFWorkflowActionIdentifier": action.WFWorkflowActionIdentifier}
+				if len(action.WFWorkflowActionParameters) != 0 {
+					rows[i]["WFWorkflowActionParameters"] = action.WFWorkflowActionParameters
+				}
+			}
+			g := &p15FunctionGraph{actual: rows, groups: map[string]bool{}}
+			for _, literal := range tc.literals {
+				g.value("gettext", map[string]any{"WFTextActionText": literal})
+			}
+			if tc.run {
+				if len(actions) == 0 {
+					t.Fatal("unwired argument lost its authored effect")
+				}
+				workflow := debugParamMap(actions[0].WFWorkflowActionParameters["WFWorkflow"])
+				id, okay := workflow["workflowIdentifier"].(string)
+				if !okay || id == "" {
+					t.Fatal("authored Run Shortcut lost its native workflow identity")
+				}
+				g.value("runworkflow", map[string]any{
+					"WFWorkflowName": "P15_UNWIRED_ONCE",
+					"WFWorkflow": map[string]any{
+						"workflowIdentifier": id, "isSelf": false, "workflowName": "P15_UNWIRED_ONCE",
+					},
+				})
+			}
+			g.emit("p15.nowire", map[string]any{"Keep": "WIRED", "Marker": "BUILDER_LITERAL"})
+			if err := g.compare(); err != nil {
+				t.Fatal(err)
+			}
+			if err := p15LegacyInlineReferenceOracle(actions); err != nil {
+				t.Fatal(err)
+			}
+		})
 	}
 }

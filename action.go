@@ -437,6 +437,14 @@ func getActionParametersWithOrigins(arguments []actionArgument, observe func(int
 	return params
 }
 
+// Builder-owned values are consumed by their original appendParamsFunc. Share
+// this existing boundary with Legacy argument preparation so a mode/data field
+// is not changed before its builder distinguishes those meanings.
+func canonicalParameterUsesAutomaticEncoding(identifier string, parameter parameterDefinition) bool {
+	return parameter.key != "" &&
+		!((identifier == "editEvent" || identifier == "editReminder") && parameter.name == "newValue")
+}
+
 func makeActionParams(arguments []actionArgument, params map[string]any) {
 	makeActionParamsWithOrigins(arguments, params, nil)
 }
@@ -447,10 +455,10 @@ func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]a
 		if argumentsSize <= i {
 			return
 		}
-		if arguments[i].valueType == Nil || param.key == "" {
+		if arguments[i].valueType == Nil {
 			continue
 		}
-		if (currentAction.identifier == "editEvent" || currentAction.identifier == "editReminder") && param.name == "newValue" {
+		if !canonicalParameterUsesAutomaticEncoding(currentAction.identifier, param) {
 			continue
 		}
 		// A translated enum is not a direct source-to-wire preview edit origin.

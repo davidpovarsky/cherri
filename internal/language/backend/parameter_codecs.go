@@ -24,14 +24,15 @@ func IsRegisteredParameterCodec(name string) bool {
 }
 
 // ParameterRequiresReference applies the declared accepted-form contract before
-// a codec's default. Explicit text codecs and native token-string fields accept
-// composed text directly; token-only content inputs require a value producer.
-func ParameterRequiresReference(codec, wireKey string, acceptedForms []string) bool {
+// a codec's default. A tokenString form permits actual composed text; it does not
+// also permit a plain scalar in a field whose contract excludes literal values.
+// Explicit text codecs and literal-capable fields retain their own encoders.
+func ParameterRequiresReference(codec, wireKey string, acceptedForms []string, composedText bool) bool {
 	if codec == CodecText || codec == CodecTextToken {
 		return false
 	}
 	for _, form := range acceptedForms {
-		if form == "literal" || form == "tokenString" {
+		if form == "literal" || (form == "tokenString" && composedText) {
 			return false
 		}
 	}
