@@ -8564,7 +8564,7 @@ url(url: Text)
 
 ## Compiler macros
 
-**Compiler Macro Fingerprint:** `ce784c321463b31e50773d31ae44b660b5afad32e7a49e9435ade5d8b593cc7e`
+**Compiler Macro Fingerprint:** `f565fbbe42767708848bce038561d9b0dc6025c06d4cdcb326a9b84f78d41603`
 
 **Compiler Macros:** 16
 
@@ -8572,9 +8572,11 @@ These compiler expansions are listed separately from the native Apple catalog. S
 
 Build profile `--build-profile=debug|release` defaults to debug. Release removes explicitly diagnostic expansions, preserves body effects and semantic guards, and rejects consumed diagnostic outputs.
 
+Square brackets around a scoped body mark an optional body; omit the brackets when writing source. Block input names such as `input1` are examples; their ordered types come from the shared block signature.
+
 ### `cache`
 
-Scoped block with no block parameters. Lazy iOS27 Stored Content cache for present source-typed Text, Number, Bool and Date in Legacy/V2. V2 additionally admits source-proven Map<Text,T>/List<T> with recursive Text/Number/Bool leaves, excluding direct nested Lists, and definite JsonNull. Structural v2 archives validate full recursive type, counts and canonical text; nonempty path-free Unicode Map keys are supported, while an unsupported runtime key/leaf skips persistence and returns the original body value. JsonNull reconstructs its canonical private cell; Optional, mixed/unknown/private nested values, Record, Legacy containers and File remain unsupported. Date retains exact epoch-offset reconstruction guards. Literal key/ttl/scope, sensitive opt-in, ttl0 bypass, post-body expiry, rollback and policy misses are preserved. Native parser/conversion/storage errors, atomic compare-and-set and native/iPad acceptance remain outside this source implementation.
+Scoped block with no block parameters. Lazy iOS27 Stored Content cache for present source-typed Text, Number, Bool and Date in Legacy/V2. V2 additionally admits source-proven Map<Text,T>/List<T> with recursive Text/Number/Bool leaves and definite JsonNull. Direct nested Lists are supported as present homogeneous pure List chains with Text/Number/Bool leaves; their hits reconstruct and revalidate the complete typed structure. Structural v2 archives validate full recursive type, counts and canonical text; nonempty path-free Unicode Map keys are supported, while an unsupported runtime key/leaf skips persistence and returns the original body value. JsonNull reconstructs its canonical private cell; Optional/None, mixed/unknown values, Map-containing types with a List directly inside another List, null/Date/File collection leaves, Record, Legacy containers and File remain unsupported. Date retains exact epoch-offset reconstruction guards. Literal key/ttl/scope, sensitive opt-in, ttl0 bypass, post-body expiry, rollback and policy misses are preserved. Native parser/conversion/storage errors, atomic compare-and-set and native/iPad acceptance remain outside this source implementation.
 
 ```cherri
 cache(key: Text, ttl: Number, global?: Bool, sensitive?: Bool, allowSensitive?: Bool) { <#body#> } -> AnyContent
@@ -8760,7 +8762,7 @@ measure(label: text) { <#body#> } -> AnyContent
 Traverse native Dictionary page bodies with ordered Dictionary items and a body next marker. Default URL mode accepts same-origin absolute URLs or simple sibling filenames. Optional cursor/page/offset modes use a fixed authored URL and replace one configured query value; cursor Text is encoded and roundtrip-checked, numeric next markers are exact bounded integers. Query byte order and unrelated query values remain unchanged. Exact marker and resolved-URL hash cycles, absent/empty next and literal caps stop traversal; either zero cap emits no GET. Optional headers use the native HTTP Dictionary codec with runtime leaf values. An optional { page in ... } body receives the immutable native page Dictionary once per validated page, preserves lexical captured writes and must be Void; either zero cap skips it. Optional itemKey selects a required Dictionary field and itemType determines List<Dictionary>, List<Text>, List<Number> or List<Bool> with native singleton/type guards. Values keep their original native reference. Number and Boolean modes fail before any GET when native Boolean and Number witnesses are indistinguishable. Empty/absent values and standalone nested Lists are not declared lossless result shapes. Link parsing, HTTP status verification, retry and transport timeout remain separate contracts. Native runtime acceptance remains required.
 
 ```cherri
-paginate(startURL: Text, itemsKey?: Text = "items", nextKey?: Text = "next", maxPages?: Number = 20, maxItems?: Number = 1000, headers?: Map<Text, AnyContent>, mode?: Text = "url", queryKey?: Text, itemKey?: Text, itemType?: Text = "dictionary") { <#body#> } -> List<Map<Text, AnyContent>>
+paginate(startURL: Text, itemsKey?: Text = "items", nextKey?: Text = "next", maxPages?: Number = 20, maxItems?: Number = 1000, headers?: Map<Text, AnyContent>, mode?: Text = "url", queryKey?: Text, itemKey?: Text, itemType?: Text = "dictionary") [{ input1: Map<Text, AnyContent> in <#body#> }] -> List<Map<Text, AnyContent>>
 ```
 
 | Parameter | Type | Optional | Literal required | Default |
