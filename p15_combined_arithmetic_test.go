@@ -148,16 +148,20 @@ func (c *p15AMCursor) take(kind, name string, fields map[string]any, output bool
 	action := c.actions[c.index]
 	parameters := p15AMParams(action)
 	ref := map[string]any(nil)
-	if output {
+	if output || kind == "setclipboard" {
 		uuid, ok := parameters["UUID"].(string)
 		if !ok || !p15AMCanonicalUUID(uuid) {
-			c.err = fmt.Errorf("missing native %s output at %d", kind, c.index)
+			c.err = fmt.Errorf("missing native %s identity at %d", kind, c.index)
 			return nil
 		}
 		fields["UUID"] = uuid
-		ref = map[string]any{"Type": "ActionOutput", "OutputUUID": uuid}
-		if name != "" {
-			ref["OutputName"] = name
+		// Generated Set Clipboard has a native identity even when this
+		// statement's result is unused. Only an actual output creates an edge.
+		if output {
+			ref = map[string]any{"Type": "ActionOutput", "OutputUUID": uuid}
+			if name != "" {
+				ref["OutputName"] = name
+			}
 		}
 	}
 	if name != "" {
@@ -739,4 +743,46 @@ func TestP15RP17ComparisonsArithmeticNative(t *testing.T) {
 	}
 	p15AMCommonFaults(t, actions, view, "RP17")
 	t.Log("Fixed local arithmetic graph: false/true/false comparisons, division 2.5, modulus 1 and mixed expression 6.5. Semantic Bool is independent of native real 0/1 carriers. Actual Apple Bool/Number results and return transport remain pending.")
+}
+
+func TestP15NativeArithmeticClipboardIdentity(t *testing.T) {
+	actions := p15AMCompile(t, "RP15")
+	view, err := p15AMGraph(actions, "RP15")
+	if err != nil {
+		t.Fatal(err)
+	}
+	clipboard := view.marks["clipboard"]
+	params := p15AMParams(actions[clipboard])
+	uuid, ok := params["UUID"].(string)
+	if !ok || !p15AMCanonicalUUID(uuid) || len(params) != 2 {
+		t.Fatal("actual generated clipboard must retain exactly its UUID and original input")
+	}
+	for _, fault := range []string{"missing", "zero", "malformed", "wrong_type", "duplicate", "casefold_duplicate", "unexpected_field"} {
+		t.Run(fault, func(t *testing.T) {
+			bad := p15AMClone(t, actions)
+			changed := p15AMParams(bad[clipboard])
+			switch fault {
+			case "missing":
+				delete(changed, "UUID")
+			case "zero":
+				changed["UUID"] = "00000000-0000-0000-0000-000000000000"
+			case "malformed":
+				changed["UUID"] = "clipboard"
+			case "wrong_type":
+				changed["UUID"] = uint64(1)
+			case "duplicate":
+				changed["UUID"] = p15AMParams(bad[0])["UUID"]
+			case "casefold_duplicate":
+				changed["UUID"] = strings.ToLower(p15AMParams(bad[0])["UUID"].(string))
+			case "unexpected_field":
+				changed["NativeValue"] = "unmodeled"
+			}
+			p15AMRejectGraph(t, bad, "RP15")
+		})
+	}
+	t.Run("non_clipboard_statement_unchanged", func(t *testing.T) {
+		bad := p15AMClone(t, actions)
+		p15AMParams(bad[view.marks["output"]])["UUID"] = "AABBCCDD-1111-4222-8333-1234567890AB"
+		p15AMRejectGraph(t, bad, "RP15")
+	})
 }
