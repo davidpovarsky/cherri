@@ -174,3 +174,10 @@ state), trigger-input variable integration (native TriggerOutput /
 TriggerIdentifier witness established but no authored compiler integration),
 confirmed signed import, native runtime and full project/consumer integration.
 Do not claim complete project closure from focused compiler tests.
+
+Advanced revision signing gate: exact-file HubSign / Shortcuty Sign
+returned a 24057-byte AEA1 artifact for compiler revision 54131fde,
+unsigned SHA256 3a66523f6994bd3420e6d95b04cf695b4e4bc0b08c15de1ab3c55dd6a2d89003,
+signed SHA256 63b0607a6cada13a0e3adffc548eba635a6625f0bacc9b61686619b8e2f4c76f.
+See advanced-signing-manifest.json. This proves the remote signing
+service produced an AEA1 artifact, not confirmed device installation.
