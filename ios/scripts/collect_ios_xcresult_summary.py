@@ -916,13 +916,26 @@ def main(argv=None):
     observe_prepare("envelope")
     with envelope(15 if args.mode == "prepare" else 60):
         start = time.monotonic()
+        # Git acquisition is independent of native test selection. The workflow
+        # derives this route for ARM64 full suites, including ordinary pushes.
+        full_suite_git = os.environ.get("FULL_SUITE_VERIFIED_GIT", "false")
+        require(full_suite_git in ("true", "false"), "CONTEXT_REJECTED")
+        full_suite_git = full_suite_git == "true"
+        if full_suite_git:
+            require(args.owned_git_diagnostic and args.verified_homebrew_git
+                    and os.environ.get("RUNNER_ARCH") == "ARM64"
+                    and all(os.environ.get(name) == "false" for name in (
+                        "DOCUMENTATION_COMPONENT_ONLY", "STARTUP_OBSERVATION_ONLY",
+                        "WORKSPACE_PRESENTATION_ONLY", "JOINED_EDITOR_COMPONENT_ONLY",
+                        "RP39_DIAGNOSTIC_ONLY")), "CONTEXT_REJECTED")
+        rp39_git = (os.environ.get("RP39_DIAGNOSTIC_ONLY") == "true"
+                    and context["event"] == "workflow_dispatch")
         if args.verified_homebrew_git:
-            require(args.owned_git_diagnostic and os.environ.get("RP39_DIAGNOSTIC_ONLY") == "true"
-                    and context["event"] == "workflow_dispatch", "CONTEXT_REJECTED")
+            require(args.owned_git_diagnostic and (full_suite_git or rp39_git),
+                    "CONTEXT_REJECTED")
             _git_identity = select_verified_git(repo, start + (15 if args.mode == "prepare" else 60))
         if args.owned_git_diagnostic:
-            require(os.environ.get("RP39_DIAGNOSTIC_ONLY") == "true" and
-                    context["event"] == "workflow_dispatch", "CONTEXT_REJECTED")
+            require(full_suite_git or rp39_git, "CONTEXT_REJECTED")
             _owned_git = OwnedGitReads(repo, root.parent / (root.name + "-git-" + args.mode))
         if args.mode == "prepare":
             if _prepare_observation is not None:

@@ -686,5 +686,205 @@ class TestIOSXCResultPrepareFailureObservation(unittest.TestCase):
         self.assertEqual(calls, [])
 
 
+class TestIOSXCResultFullSuiteGit(unittest.TestCase):
+    """Real Git/source controls with an explicit synthetic runner/tool boundary."""
+    SELECTORS = ("DOCUMENTATION_COMPONENT_ONLY", "STARTUP_OBSERVATION_ONLY",
+                 "WORKSPACE_PRESENTATION_ONLY", "JOINED_EDITOR_COMPONENT_ONLY",
+                 "RP39_DIAGNOSTIC_ONLY")
+    FLAGS = ("--owned-git-diagnostic", "--verified-homebrew-git")
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="ios-full-git-control-")
+        self.addCleanup(self.temporary.cleanup)
+        self.parent = Path(self.temporary.name).resolve()
+        self.repo = self.parent / "empty-repo"
+        self.repo.mkdir()
+        self.output = self.parent / "step-output"
+        self.output.write_bytes(b"")
+
+    def environment(self, repo, source="a" * 40, event="workflow_dispatch"):
+        return {
+            **{key: "false" for key in self.SELECTORS},
+            "FULL_SUITE_VERIFIED_GIT": "true", "RUNNER_OS": "macOS", "RUNNER_ARCH": "ARM64",
+            "RUNNER_TEMP": str(self.parent), "PATH": "/usr/bin:/bin",
+            "GITHUB_RUN_ID": "12346", "GITHUB_RUN_ATTEMPT": "1",
+            "GITHUB_SHA": source, "GITHUB_WORKFLOW_SHA": source,
+            "GITHUB_REPOSITORY": subject.REPOSITORY, "GITHUB_WORKFLOW": subject.WORKFLOW_NAME,
+            "GITHUB_JOB": "ios-build", "GITHUB_EVENT_NAME": event,
+            "GITHUB_REF": "refs/heads/synthetic-full-git",
+            "GITHUB_WORKFLOW_REF": subject.REPOSITORY + "/" + subject.WORKFLOW +
+                "@refs/heads/synthetic-full-git",
+            "GITHUB_WORKSPACE": str(repo), "GITHUB_OUTPUT": str(self.output),
+        }
+
+    def assert_closed_reads(self, owner, count, executable):
+        self.assertEqual(len(owner.records), count)
+        for row in owner.records:
+            self.assertEqual(row["operation"], "git")
+            self.assertIn(str(executable), row["argv"])
+            self.assertEqual(row["observed"]["result"], "PASS")
+            self.assertIs(row["capture"]["cleanupParentReaped"], True)
+            self.assertEqual(row["capture"]["groupAfterCleanup"]["state"], "ABSENT")
+
+    def test_real_full_prepare_and_collect_keep_original_source_and_summary_contract(self):
+        # Linux controls use the unchanged identity verifier on real local Git.
+        # Only runner admission and the installed-tool selection are injected;
+        # all source reads, byte/metadata checks, reservation, capture and seal run.
+        identity_module = load("source_git_identity")
+        for event in ("push", "workflow_dispatch"):
+            with self.subTest(event=event):
+                parent = self.parent / event
+                parent.mkdir()
+                repo, context, _, sources, _ = fixture(parent)
+                context = dict(context, runId=12346, event=event)
+                env = self.environment(repo, context["sourceSha"], event)
+                env["RUNNER_TEMP"] = str(parent)
+                root = parent / subject.root_name(context)
+                selected = []
+
+                def select_real_git(_repo, deadline):
+                    self.assertEqual(_repo, repo)
+                    identity = identity_module.VerifiedGit(Path("/usr/bin/git"), deadline)
+                    identity.emit("admitted")
+                    selected.append(identity)
+                    return identity
+
+                self.output.write_bytes(b"")
+                with mock.patch.dict(os.environ, env, clear=True), \
+                        mock.patch.object(subject, "ci_context", return_value=context), \
+                        mock.patch.object(subject, "select_verified_git", side_effect=select_real_git), \
+                        mock.patch.object(subject, "_owned_git", None), \
+                        mock.patch.object(subject, "_git_identity", None), \
+                        mock.patch.object(subject, "_first_interruption", None), \
+                        contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    self.assertEqual(subject.main(["prepare", "--repo", str(repo), *self.FLAGS]), 0)
+                    self.assert_closed_reads(subject._owned_git, 5, selected[-1].path)
+                    marker_raw = (root / "private/reservation.json").read_bytes()
+                    marker = json.loads(marker_raw)
+                    self.assertEqual(marker["context"], context)
+                    self.assertEqual(marker["sources"], sources)
+                    reservation = subject.sha(marker_raw)
+                    self.assertEqual(self.output.read_text(),
+                                     "xcresult_reservation_sha256=" + reservation + "\n")
+                    complete_native(repo, root)  # Explicit synthetic exit65; no XCTest.
+                    with fake_xcrun(parent, "sys.stdout.write('{}\\n')"):
+                        self.assertEqual(subject.main(["collect", "--repo", str(repo),
+                            "--reservation-sha", reservation, *self.FLAGS]), 0)
+                    self.assert_closed_reads(subject._owned_git, 15, selected[-1].path)
+                    self.assertEqual(len(selected), 2)
+                    self.assertEqual(selected[0].metadata, selected[1].metadata)
+                    self.assertEqual(selected[0].sha256, selected[1].sha256)
+                receipt = json.loads((root / "public/receipt.json").read_bytes())
+                self.assertEqual(receipt["disposition"], "SEALED_COMPLETE")
+                self.assertEqual(receipt["context"], context)
+                self.assertEqual(receipt["sources"], sources)
+                self.assertEqual(receipt["nativeExitCode"], 65)
+                self.assertIs(receipt["formalAcceptanceGranted"], False)
+                with zipfile.ZipFile(root / "private/ios-xcresult-summary.zip") as archive:
+                    self.assertEqual(set(archive.namelist()), set(subject.MEMBERS))
+
+    def test_full_route_rejects_conflicts_missing_values_flags_and_context_before_git(self):
+        cases = []
+        for selector in self.SELECTORS:
+            for value in ("true", "", "True", "1", None):
+                cases.append((selector + ":" + str(value), {selector: value}, self.FLAGS, "darwin"))
+        for flags in ((), self.FLAGS[:1], self.FLAGS[1:]):
+            cases.append(("missing-flag:" + repr(flags), {}, flags, "darwin"))
+        for key, value in (
+                ("FULL_SUITE_VERIFIED_GIT", "invalid"), ("RUNNER_ARCH", "X64"),
+                ("RUNNER_ARCH", "arm64"), ("RUNNER_ARCH", None), ("RUNNER_OS", "Linux"),
+                ("GITHUB_EVENT_NAME", "pull_request"), ("GITHUB_EVENT_NAME", "schedule")):
+            cases.append((key + ":" + str(value), {key: value}, self.FLAGS, "darwin"))
+        cases.append(("actual-non-darwin-context", {}, self.FLAGS, "linux"))
+        for phase in ("prepare", "collect"):
+            for name, changed, flags, platform in cases:
+                with self.subTest(phase=phase, fault=name):
+                    env = self.environment(self.repo)
+                    for key, value in changed.items():
+                        if value is None:
+                            env.pop(key, None)
+                        else:
+                            env[key] = value
+                    with mock.patch.dict(os.environ, env, clear=True), \
+                            mock.patch.object(sys, "platform", platform), \
+                            mock.patch.object(subject, "select_verified_git") as select, \
+                            mock.patch.object(subject, "OwnedGitReads") as owned, \
+                            mock.patch.object(subject, "prepare") as prepare, \
+                            mock.patch.object(subject, "collect") as collect, \
+                            mock.patch.object(subprocess, "Popen") as child, \
+                            mock.patch.object(subprocess, "run") as run:
+                        with self.assertRaisesRegex(subject.Rejected, "CONTEXT_REJECTED"):
+                            subject.main([phase, "--repo", str(self.repo), *flags])
+                        for boundary in (select, owned, prepare, collect, child, run):
+                            boundary.assert_not_called()
+                    self.assertEqual(self.output.read_bytes(), b"")
+                    self.assertEqual(list(self.repo.iterdir()), [])
+
+    def test_full_route_cannot_bypass_original_installed_git_identity_failure(self):
+        for phase in ("prepare", "collect"):
+            with self.subTest(phase=phase), \
+                    mock.patch.dict(os.environ, self.environment(self.repo), clear=True), \
+                    mock.patch.object(sys, "platform", "darwin"), \
+                    mock.patch.object(subject, "select_verified_git",
+                                      side_effect=ValueError("SOURCE_GIT_CHANGED")) as select, \
+                    mock.patch.object(subject, "OwnedGitReads") as owned, \
+                    mock.patch.object(subject, "prepare") as prepare, \
+                    mock.patch.object(subject, "collect") as collect, \
+                    mock.patch.object(subprocess, "Popen") as child:
+                with self.assertRaisesRegex(ValueError, "SOURCE_GIT_CHANGED"):
+                    subject.main([phase, "--repo", str(self.repo), *self.FLAGS])
+                select.assert_called_once()
+                for boundary in (owned, prepare, collect, child):
+                    boundary.assert_not_called()
+        self.assertEqual(self.output.read_bytes(), b"")
+
+    def test_original_rp39_and_unselected_routes_remain_separate(self):
+        cases = [
+            ("push", "false", (), False, False),
+            ("workflow_dispatch", "false", (), False, False),
+            ("workflow_dispatch", "true", self.FLAGS[:1], False, True),
+            ("workflow_dispatch", "true", self.FLAGS, True, True),
+        ]
+        for event, rp39, flags, verifies, owns in cases:
+            for phase in ("prepare", "collect"):
+                with self.subTest(event=event, rp39=rp39, flags=flags, phase=phase):
+                    env = self.environment(self.repo, event=event)
+                    env.pop("FULL_SUITE_VERIFIED_GIT")
+                    env["RP39_DIAGNOSTIC_ONLY"] = rp39
+                    with mock.patch.dict(os.environ, env, clear=True), \
+                            mock.patch.object(sys, "platform", "darwin"), \
+                            mock.patch.object(subject, "select_verified_git") as select, \
+                            mock.patch.object(subject, "OwnedGitReads") as owned, \
+                            mock.patch.object(subject, "prepare", return_value="b" * 64) as prepare, \
+                            mock.patch.object(subject, "collect", return_value=(0, {"disposition": "SEALED_COMPLETE"})) as collect, \
+                            mock.patch.object(subject, "publish_step_output"), \
+                            mock.patch.object(subject, "_owned_git", None), \
+                            mock.patch.object(subject, "_git_identity", None), \
+                            contextlib.redirect_stdout(io.StringIO()):
+                        self.assertEqual(subject.main([phase, "--repo", str(self.repo), *flags]), 0)
+                        self.assertEqual(select.call_count, int(verifies))
+                        self.assertEqual(owned.call_count, int(owns))
+                        self.assertEqual(prepare.call_count, int(phase == "prepare"))
+                        self.assertEqual(collect.call_count, int(phase == "collect"))
+        # An explicit false route does not make either historical flag valid
+        # for an ordinary full run, or turn RP39 into an authorized push mode.
+        for event, rp39, flags in (
+                ("push", "false", self.FLAGS),
+                ("workflow_dispatch", "false", self.FLAGS),
+                ("push", "true", self.FLAGS[:1]),
+                ("workflow_dispatch", "true", self.FLAGS[1:])):
+            with self.subTest(event=event, rp39=rp39, flags=flags):
+                env = self.environment(self.repo, event=event)
+                env.update(FULL_SUITE_VERIFIED_GIT="false", RP39_DIAGNOSTIC_ONLY=rp39)
+                with mock.patch.dict(os.environ, env, clear=True), \
+                        mock.patch.object(sys, "platform", "darwin"), \
+                        mock.patch.object(subject, "select_verified_git") as select, \
+                        mock.patch.object(subject, "OwnedGitReads") as owned:
+                    with self.assertRaisesRegex(subject.Rejected, "CONTEXT_REJECTED"):
+                        subject.main(["prepare", "--repo", str(self.repo), *flags])
+                    select.assert_not_called()
+                    owned.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

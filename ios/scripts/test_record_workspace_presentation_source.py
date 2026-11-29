@@ -318,5 +318,117 @@ class WorkspacePresentationSourceTests(unittest.TestCase):
         self.assertEqual(len(source.METHODS), 3)
 
 
+    def test_full_suite_git_mode_rejects_every_component_and_non_boolean(self):
+        source.validate_mode("false", "false", "false", "false", "false", "true")
+        source.validate_mode("false", "false", "false", "false", "false", "false")
+        for index in range(5):
+            values = ["false"] * 5
+            values[index] = "true"
+            with self.subTest(component=index), self.assertRaisesRegex(ValueError, "COMPONENT_MODE_CONFLICT"):
+                source.validate_mode(*values, full_suite_verified_git="true")
+        for invalid in ("", "True", "1", True, None):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "COMPONENT_MODE_VALUE"):
+                source.validate_mode("false", "false", "false", "false", "false", invalid)
+
+    def test_full_suite_mode_is_validation_only_and_never_a_component_receipt(self):
+        environment = {name: "false" for name in (
+            "DOCUMENTATION_COMPONENT_ONLY", "STARTUP_OBSERVATION_ONLY",
+            "WORKSPACE_PRESENTATION_ONLY", "JOINED_EDITOR_COMPONENT_ONLY", "RP39_DIAGNOSTIC_ONLY")}
+        environment["FULL_SUITE_VERIFIED_GIT"] = "true"
+        with patch.dict(os.environ, environment, clear=True), \
+                patch("sys.argv", ["source-recorder", "mode"]), \
+                patch.object(source, "context_from_environment") as context, \
+                patch.object(source, "record") as record:
+            source.main()
+            context.assert_not_called()
+            record.assert_not_called()
+        for phase in ("mode", "before", "after"):
+            with self.subTest(phase=phase), \
+                    patch.dict(os.environ, dict(environment, RP39_DIAGNOSTIC_ONLY="true"), clear=True), \
+                    patch("sys.argv", ["source-recorder", phase]), \
+                    patch.object(source, "context_from_environment") as context, \
+                    patch.object(source, "record") as record:
+                with self.assertRaisesRegex(ValueError, "COMPONENT_MODE_CONFLICT"):
+                    source.main()
+                context.assert_not_called()
+                record.assert_not_called()
+        for phase in ("before", "after"):
+            with self.subTest(full_receipt=phase), \
+                    patch.dict(os.environ, environment, clear=True), \
+                    patch("sys.argv", ["source-recorder", phase]), \
+                    patch.object(source, "record") as record:
+                with self.assertRaisesRegex(ValueError, "COMPONENT_MODE_REQUIRED"):
+                    source.main()
+                record.assert_not_called()
+
+    def test_workflow_derives_same_full_git_pair_for_prepare_and_collect(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        derived = ("${{ runner.arch == 'ARM64' && inputs.documentation_component_only != true"
+                   " && inputs.startup_observation_only != true && inputs.workspace_presentation_only != true"
+                   " && inputs.joined_editor_component_only != true && inputs.rp39_diagnostic_only != true }}")
+        self.assertEqual(workflow.count("FULL_SUITE_VERIFIED_GIT: " + derived), 4)
+        # Derived job state is not a new dispatch choice or a new trigger.
+        triggers = workflow.split("\nconcurrency:", 1)[0]
+        self.assertNotIn("full_suite_verified_git:", triggers)
+        self.assertIn("on:\n  push:\n    branches:\n      - main\n  workflow_dispatch:", triggers)
+        self.assertIn("group: ios-build-${{ github.event.pull_request.number || github.ref }}", workflow)
+        self.assertIn("cancel-in-progress: true", workflow)
+        self.assertIn("permissions:\n  actions: read\n  contents: read", workflow)
+        selectors = {
+            "DOCUMENTATION_COMPONENT_ONLY": "documentation_component_only",
+            "STARTUP_OBSERVATION_ONLY": "startup_observation_only",
+            "WORKSPACE_PRESENTATION_ONLY": "workspace_presentation_only",
+            "JOINED_EDITOR_COMPONENT_ONLY": "joined_editor_component_only",
+            "RP39_DIAGNOSTIC_ONLY": "rp39_diagnostic_only",
+        }
+        for title in ("Run CherriCore in iOS Simulator", "Capture bounded iOS xcresult summary"):
+            step = workflow.split("      - name: " + title + "\n", 1)[1].split("\n      - name:", 1)[0]
+            for name, input_name in selectors.items():
+                self.assertIn(name + ": ${{ inputs." + input_name + " || false }}", step)
+            block = step.split("          OWNED_GIT_ARGS=()\n", 1)[1].split(
+                "\n          python3 -I -B scripts/collect_ios_xcresult_summary.py", 1)[0]
+            for arch, component in (
+                    ("ARM64", None), ("X64", None), ("ARM64", "RP39_DIAGNOSTIC_ONLY"),
+                    ("X64", "RP39_DIAGNOSTIC_ONLY"), ("ARM64", "STARTUP_OBSERVATION_ONLY"),
+                    ("ARM64", "WORKSPACE_PRESENTATION_ONLY"), ("ARM64", "JOINED_EDITOR_COMPONENT_ONLY")):
+                with self.subTest(phase=title, arch=arch, component=component):
+                    env = dict(os.environ, **{name: "false" for name in selectors})
+                    if component is not None:
+                        env[component] = "true"
+                    env["FULL_SUITE_VERIFIED_GIT"] = "true" if arch == "ARM64" and component is None else "false"
+                    shell = ("OWNED_GIT_ARGS=()\n" + block.replace("${{ runner.arch }}", arch)
+                             + "\nprintf '%s\\0' \"${OWNED_GIT_ARGS[@]}\"\n")
+                    result = subprocess.run(["/bin/bash", "-c", shell], env=env,
+                                            capture_output=True, timeout=5, check=True)
+                    expected = []
+                    if component == "RP39_DIAGNOSTIC_ONLY" or env["FULL_SUITE_VERIFIED_GIT"] == "true":
+                        expected = ["--owned-git-diagnostic"]
+                        if arch == "ARM64":
+                            expected.append("--verified-homebrew-git")
+                    self.assertEqual([v.decode() for v in result.stdout.split(b"\0") if v], expected)
+
+    def test_verified_full_suite_keeps_all_tests_and_formal_evidence(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        selection = workflow.split("          STARTUP_SELECTION=()\n", 1)[1].split(
+            "\n          defaults write com.apple.iphonesimulator", 1)[0]
+        diagnostic = workflow.split("          DIAGNOSTIC_ARGS=()\n", 1)[1].split(
+            "\n          python3 scripts/collect_ios_test_evidence.py", 1)[0]
+        env = dict(os.environ, FULL_SUITE_VERIFIED_GIT="true", **{name: "false" for name in (
+            "DOCUMENTATION_COMPONENT_ONLY", "STARTUP_OBSERVATION_ONLY",
+            "WORKSPACE_PRESENTATION_ONLY", "JOINED_EDITOR_COMPONENT_ONLY", "RP39_DIAGNOSTIC_ONLY")})
+        for variable, block in (("STARTUP_SELECTION", selection), ("DIAGNOSTIC_ARGS", diagnostic)):
+            result = subprocess.run(["/bin/bash", "-c", variable + "=()\n" + block
+                + "\nprintf '%s\\0' \"${" + variable + "[@]}\"\n"],
+                env=env, capture_output=True, timeout=5, check=True)
+            self.assertEqual([v for v in result.stdout.split(b"\0") if v], [])
+        native = workflow.split("      - name: Run CherriCore in iOS Simulator\n", 1)[1].split(
+            "\n      - name:", 1)[0]
+        self.assertIn('"${STARTUP_SELECTION[@]}" \\\n            test > xcodetest.log 2>&1', native)
+        self.assertNotIn("-skip-testing:", native)
+        self.assertEqual(workflow.count("timeout-minutes: 75"), 1)
+        self.assertIn('if: always() && inputs.rp39_diagnostic_only == true\n'
+                      '        working-directory: ios\n', workflow)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

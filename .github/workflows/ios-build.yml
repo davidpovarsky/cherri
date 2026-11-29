@@ -63,6 +63,7 @@ jobs:
           WORKSPACE_PRESENTATION_ONLY: ${{ inputs.workspace_presentation_only || false }}
           JOINED_EDITOR_COMPONENT_ONLY: ${{ inputs.joined_editor_component_only || false }}
           RP39_DIAGNOSTIC_ONLY: ${{ inputs.rp39_diagnostic_only || false }}
+          FULL_SUITE_VERIFIED_GIT: ${{ runner.arch == 'ARM64' && inputs.documentation_component_only != true && inputs.startup_observation_only != true && inputs.workspace_presentation_only != true && inputs.joined_editor_component_only != true && inputs.rp39_diagnostic_only != true }}
         run: python3 -I -B ios/scripts/record_workspace_presentation_source.py mode
       - name: Verify pinned documentation generator
         run: |
@@ -112,6 +113,7 @@ jobs:
           WORKSPACE_PRESENTATION_ONLY: ${{ inputs.workspace_presentation_only || false }}
           JOINED_EDITOR_COMPONENT_ONLY: ${{ inputs.joined_editor_component_only || false }}
           RP39_DIAGNOSTIC_ONLY: ${{ inputs.rp39_diagnostic_only || false }}
+          FULL_SUITE_VERIFIED_GIT: ${{ runner.arch == 'ARM64' && inputs.documentation_component_only != true && inputs.startup_observation_only != true && inputs.workspace_presentation_only != true && inputs.joined_editor_component_only != true && inputs.rp39_diagnostic_only != true }}
         run: python3 -I -B ios/scripts/record_workspace_presentation_source.py mode
 
       - name: Bind declared presentation component sources
@@ -327,10 +329,12 @@ jobs:
         id: ios_native_test
         working-directory: ios
         env:
-          STARTUP_OBSERVATION_ONLY: ${{ inputs.startup_observation_only }}
-          WORKSPACE_PRESENTATION_ONLY: ${{ inputs.workspace_presentation_only }}
-          JOINED_EDITOR_COMPONENT_ONLY: ${{ inputs.joined_editor_component_only }}
-          RP39_DIAGNOSTIC_ONLY: ${{ inputs.rp39_diagnostic_only }}
+          DOCUMENTATION_COMPONENT_ONLY: ${{ inputs.documentation_component_only || false }}
+          STARTUP_OBSERVATION_ONLY: ${{ inputs.startup_observation_only || false }}
+          WORKSPACE_PRESENTATION_ONLY: ${{ inputs.workspace_presentation_only || false }}
+          JOINED_EDITOR_COMPONENT_ONLY: ${{ inputs.joined_editor_component_only || false }}
+          RP39_DIAGNOSTIC_ONLY: ${{ inputs.rp39_diagnostic_only || false }}
+          FULL_SUITE_VERIFIED_GIT: ${{ runner.arch == 'ARM64' && inputs.documentation_component_only != true && inputs.startup_observation_only != true && inputs.workspace_presentation_only != true && inputs.joined_editor_component_only != true && inputs.rp39_diagnostic_only != true }}
         run: |
           if [ ! -d "CherriUITests" ]; then
             echo "CRITICAL: ios/CherriUITests target missing!" >&2
@@ -386,6 +390,8 @@ jobs:
             if [ "${{ runner.arch }}" = "ARM64" ]; then
               OWNED_GIT_ARGS+=(--verified-homebrew-git)
             fi
+          elif [ "$FULL_SUITE_VERIFIED_GIT" = "true" ]; then
+            OWNED_GIT_ARGS=(--owned-git-diagnostic --verified-homebrew-git)
           fi
           python3 -I -B scripts/collect_ios_xcresult_summary.py prepare --repo .. "${OWNED_GIT_ARGS[@]}"
 
@@ -441,7 +447,12 @@ jobs:
         working-directory: ios
         env:
           IOS_XCRESULT_RESERVATION_SHA: ${{ steps.ios_native_test.outputs.xcresult_reservation_sha256 }}
+          DOCUMENTATION_COMPONENT_ONLY: ${{ inputs.documentation_component_only || false }}
+          STARTUP_OBSERVATION_ONLY: ${{ inputs.startup_observation_only || false }}
+          WORKSPACE_PRESENTATION_ONLY: ${{ inputs.workspace_presentation_only || false }}
+          JOINED_EDITOR_COMPONENT_ONLY: ${{ inputs.joined_editor_component_only || false }}
           RP39_DIAGNOSTIC_ONLY: ${{ inputs.rp39_diagnostic_only || false }}
+          FULL_SUITE_VERIFIED_GIT: ${{ runner.arch == 'ARM64' && inputs.documentation_component_only != true && inputs.startup_observation_only != true && inputs.workspace_presentation_only != true && inputs.joined_editor_component_only != true && inputs.rp39_diagnostic_only != true }}
         run: |
           OWNED_GIT_ARGS=()
           if [ "$RP39_DIAGNOSTIC_ONLY" = "true" ]; then
@@ -449,6 +460,8 @@ jobs:
             if [ "${{ runner.arch }}" = "ARM64" ]; then
               OWNED_GIT_ARGS+=(--verified-homebrew-git)
             fi
+          elif [ "$FULL_SUITE_VERIFIED_GIT" = "true" ]; then
+            OWNED_GIT_ARGS=(--owned-git-diagnostic --verified-homebrew-git)
           fi
           python3 -I -B scripts/collect_ios_xcresult_summary.py collect --repo .. \
             --reservation-sha "$IOS_XCRESULT_RESERVATION_SHA" "${OWNED_GIT_ARGS[@]}"

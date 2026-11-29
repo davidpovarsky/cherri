@@ -76,14 +76,19 @@ def require(condition, code):
         raise ValueError(code)
 
 
-def validate_mode(documentation, startup, presentation, joined="false", rp39="false"):
-    require(all(value in ("true", "false") for value in (documentation, startup, presentation, joined, rp39)),
+def validate_mode(documentation, startup, presentation, joined="false", rp39="false",
+                  full_suite_verified_git="false"):
+    require(all(value in ("true", "false") for value in
+                (documentation, startup, presentation, joined, rp39, full_suite_verified_git)),
             "COMPONENT_MODE_VALUE")
     require(presentation != "true" or (documentation == "false" and startup == "false"),
             "COMPONENT_MODE_CONFLICT")
     require(joined != "true" or (documentation == startup == presentation == "false"),
             "COMPONENT_MODE_CONFLICT")
     require(rp39 != "true" or documentation == startup == presentation == joined == "false",
+            "COMPONENT_MODE_CONFLICT")
+    require(full_suite_verified_git != "true" or
+            documentation == startup == presentation == joined == rp39 == "false",
             "COMPONENT_MODE_CONFLICT")
 
 
@@ -270,7 +275,8 @@ def main():
                   os.environ.get("STARTUP_OBSERVATION_ONLY", "false"),
                   os.environ.get("WORKSPACE_PRESENTATION_ONLY", "false"),
                   os.environ.get("JOINED_EDITOR_COMPONENT_ONLY", "false"),
-                  os.environ.get("RP39_DIAGNOSTIC_ONLY", "false"))
+                  os.environ.get("RP39_DIAGNOSTIC_ONLY", "false"),
+                  os.environ.get("FULL_SUITE_VERIFIED_GIT", "false"))
     if args.phase == "mode":
         return
     joined = os.environ.get("JOINED_EDITOR_COMPONENT_ONLY", "false") == "true"
