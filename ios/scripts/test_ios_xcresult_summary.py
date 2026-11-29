@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import types
 import unittest
 from unittest import mock
 import zipfile
@@ -717,17 +718,56 @@ class TestIOSXCResultFullSuiteGit(unittest.TestCase):
             "GITHUB_WORKSPACE": str(repo), "GITHUB_OUTPUT": str(self.output),
         }
 
-    def assert_closed_reads(self, owner, count, executable):
-        self.assertEqual(len(owner.records), count)
+    def assert_closed_reads(self, owner, count, executable, source, environment):
+        self.assertIn(count, (5, 15))
+        env = {key: environment[key] for key in
+               ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "DEVELOPER_DIR")
+               if key in environment}
+        env.update(GIT_NO_REPLACE_OBJECTS="1", GIT_OPTIONAL_LOCKS="0",
+                   GIT_TERMINAL_PROMPT="0")
+        selects_developer = (sys.platform == "darwin" and
+                             str(executable) == "/usr/bin/git" and
+                             not env.get("DEVELOPER_DIR"))
+        prelude = ["selected_developer_directory"] if selects_developer else []
+        self.assertEqual([row["operation"] for row in owner.records],
+                         prelude + ["git"] * count)
+        if selects_developer:
+            self.assertEqual(owner.records[0]["argv"],
+                             ["/usr/bin/xcode-select", "--print-path"])
+            output = owner.output / "command-01/stdout.original"
+            self.assertGreater(output.stat().st_size, 0)
+            self.assertLessEqual(output.stat().st_size, 4097)
+            selected = output.read_bytes().decode("utf-8").removesuffix("\n")
+            self.assertGreater(len(selected.encode("utf-8")), 0)
+            self.assertLessEqual(len(selected.encode("utf-8")), 4096)
+            self.assertFalse(any(ord(char) < 32 or ord(char) == 127 for char in selected))
+            self.assertTrue(Path(selected).is_absolute() and Path(selected).is_dir())
+            self.assertEqual(owner.selected_developer_directory, selected)
+            env["DEVELOPER_DIR"] = selected
+        else:
+            self.assertIsNone(owner.selected_developer_directory)
+        sequence = [
+            ["rev-parse", "--verify", "HEAD"],
+            ["rev-parse", "--show-toplevel"],
+            ["rev-parse", "HEAD^{tree}"],
+            ["ls-tree", "-r", "-z", source, "--", *subject.SOURCE_FILES,
+             subject.ABSENT_SOURCE],
+            ["status", "--porcelain", "--untracked-files=no", "--",
+             *subject.SOURCE_FILES, subject.ABSENT_SOURCE],
+        ]
+        prefix = ["/usr/bin/env", "-i",
+                  *[key + "=" + value for key, value in sorted(env.items())],
+                  str(executable), "--no-replace-objects", "-C", str(owner.repo)]
+        self.assertEqual([row["argv"] for row in owner.records[len(prelude):]],
+                         [prefix + args for args in sequence * (count // 5)])
         for row in owner.records:
-            self.assertEqual(row["operation"], "git")
-            self.assertIn(str(executable), row["argv"])
             self.assertEqual(row["observed"]["result"], "PASS")
             self.assertIs(row["capture"]["cleanupParentReaped"], True)
             self.assertEqual(row["capture"]["groupAfterCleanup"]["state"], "ABSENT")
 
     def test_real_full_prepare_and_collect_keep_original_source_and_summary_contract(self):
-        # Linux controls use the unchanged identity verifier on real local Git.
+        # Use the unchanged identity verifier on real local system Git.
+        # Darwin may add its owned developer-directory selection before Git.
         # Only runner admission and the installed-tool selection are injected;
         # all source reads, byte/metadata checks, reservation, capture and seal run.
         identity_module = load("source_git_identity")
@@ -758,7 +798,8 @@ class TestIOSXCResultFullSuiteGit(unittest.TestCase):
                         mock.patch.object(subject, "_first_interruption", None), \
                         contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                     self.assertEqual(subject.main(["prepare", "--repo", str(repo), *self.FLAGS]), 0)
-                    self.assert_closed_reads(subject._owned_git, 5, selected[-1].path)
+                    self.assert_closed_reads(subject._owned_git, 5, selected[-1].path,
+                                             context["sourceSha"], env)
                     marker_raw = (root / "private/reservation.json").read_bytes()
                     marker = json.loads(marker_raw)
                     self.assertEqual(marker["context"], context)
@@ -770,7 +811,8 @@ class TestIOSXCResultFullSuiteGit(unittest.TestCase):
                     with fake_xcrun(parent, "sys.stdout.write('{}\\n')"):
                         self.assertEqual(subject.main(["collect", "--repo", str(repo),
                             "--reservation-sha", reservation, *self.FLAGS]), 0)
-                    self.assert_closed_reads(subject._owned_git, 15, selected[-1].path)
+                        self.assert_closed_reads(subject._owned_git, 15, selected[-1].path,
+                                                 context["sourceSha"], dict(os.environ))
                     self.assertEqual(len(selected), 2)
                     self.assertEqual(selected[0].metadata, selected[1].metadata)
                     self.assertEqual(selected[0].sha256, selected[1].sha256)
@@ -782,6 +824,110 @@ class TestIOSXCResultFullSuiteGit(unittest.TestCase):
                 self.assertIs(receipt["formalAcceptanceGranted"], False)
                 with zipfile.ZipFile(root / "private/ios-xcresult-summary.zip") as archive:
                     self.assertEqual(set(archive.namelist()), set(subject.MEMBERS))
+
+    def test_closed_read_oracle_requires_exact_git_sequence_and_owned_prelude(self):
+        source = "a" * 40
+        sequence = [
+            ["rev-parse", "--verify", "HEAD"],
+            ["rev-parse", "--show-toplevel"],
+            ["rev-parse", "HEAD^{tree}"],
+            ["ls-tree", "-r", "-z", source, "--", *subject.SOURCE_FILES,
+             subject.ABSENT_SOURCE],
+            ["status", "--porcelain", "--untracked-files=no", "--",
+             *subject.SOURCE_FILES, subject.ABSENT_SOURCE],
+        ]
+
+        def record(operation, argv):
+            return {"operation": operation, "argv": argv,
+                    "observed": {"result": "PASS"},
+                    "capture": {"cleanupParentReaped": True,
+                                "groupAfterCleanup": {"state": "ABSENT"}}}
+
+        def observed(label, platform, executable, count=5, developer=None):
+            environment = self.environment(self.repo, source)
+            if developer is not None:
+                environment["DEVELOPER_DIR"] = developer
+            output = self.parent / ("records-" + label)
+            output.mkdir()
+            env = {"PATH": "/usr/bin:/bin", "GIT_NO_REPLACE_OBJECTS": "1",
+                   "GIT_OPTIONAL_LOCKS": "0", "GIT_TERMINAL_PROMPT": "0"}
+            rows, selected = [], None
+            if developer is not None:
+                env["DEVELOPER_DIR"] = developer
+            if platform == "darwin" and executable == "/usr/bin/git" and not developer:
+                selected = str(self.parent)
+                env["DEVELOPER_DIR"] = selected
+                (output / "command-01").mkdir()
+                (output / "command-01/stdout.original").write_bytes((selected + "\n").encode())
+                rows.append(record("selected_developer_directory",
+                                   ["/usr/bin/xcode-select", "--print-path"]))
+            prefix = ["/usr/bin/env", "-i",
+                      *[key + "=" + value for key, value in sorted(env.items())],
+                      executable, "--no-replace-objects", "-C", str(self.repo)]
+            rows.extend(record("git", prefix + args) for args in sequence * (count // 5))
+            return types.SimpleNamespace(repo=self.repo, output=output, records=rows,
+                                         selected_developer_directory=selected), environment
+
+        cases = [
+            ("linux_prepare", "linux", "/usr/bin/git", 5, None),
+            ("linux_collect", "linux", "/usr/bin/git", 15, None),
+            ("darwin_prepare", "darwin", "/usr/bin/git", 5, None),
+            ("darwin_collect", "darwin", "/usr/bin/git", 15, None),
+            ("darwin_existing_developer", "darwin", "/usr/bin/git", 5, str(self.parent)),
+            ("darwin_verified_homebrew", "darwin", "/opt/homebrew/Cellar/git/fixture/bin/git", 5, None),
+        ]
+        for label, platform, executable, count, developer in cases:
+            owner, environment = observed(label, platform, executable, count, developer)
+            with self.subTest(valid=label), mock.patch.object(sys, "platform", platform):
+                self.assert_closed_reads(owner, count, executable, source, environment)
+
+        faults = (
+            "missing_prelude", "duplicate_prelude", "wrong_prelude_command",
+            "wrong_prelude_value", "missing_git", "duplicate_git", "reordered_git",
+            "wrong_git_source", "wrong_git_environment", "prelude_not_reaped",
+            "git_not_reaped", "prelude_group_live", "git_group_live",
+            "prelude_failed", "git_failed", "unexpected_prelude_context",
+        )
+        for fault in faults:
+            owner, environment = observed(fault, "darwin", "/usr/bin/git")
+            platform = "darwin"
+            if fault == "missing_prelude":
+                del owner.records[0]
+            elif fault == "duplicate_prelude":
+                owner.records.insert(0, copy.deepcopy(owner.records[0]))
+            elif fault == "wrong_prelude_command":
+                owner.records[0]["argv"] = ["/usr/bin/xcode-select", "--version"]
+            elif fault == "wrong_prelude_value":
+                owner.selected_developer_directory = str(self.repo)
+            elif fault == "missing_git":
+                owner.records.pop()
+            elif fault == "duplicate_git":
+                owner.records.append(copy.deepcopy(owner.records[-1]))
+            elif fault == "reordered_git":
+                owner.records[1], owner.records[2] = owner.records[2], owner.records[1]
+            elif fault == "wrong_git_source":
+                argv = owner.records[4]["argv"]
+                argv[argv.index(source)] = "b" * 40
+            elif fault == "wrong_git_environment":
+                argv = owner.records[1]["argv"]
+                position = next(i for i, value in enumerate(argv)
+                                if value.startswith("DEVELOPER_DIR="))
+                argv[position] = "DEVELOPER_DIR=" + str(self.repo)
+            elif fault in ("prelude_not_reaped", "git_not_reaped"):
+                owner.records[0 if fault.startswith("prelude") else 1]["capture"][
+                    "cleanupParentReaped"] = False
+            elif fault in ("prelude_group_live", "git_group_live"):
+                owner.records[0 if fault.startswith("prelude") else 1]["capture"][
+                    "groupAfterCleanup"]["state"] = "LIVE"
+            elif fault in ("prelude_failed", "git_failed"):
+                owner.records[0 if fault.startswith("prelude") else 1]["observed"][
+                    "result"] = "FAIL"
+            else:
+                self.assertEqual(fault, "unexpected_prelude_context")
+                platform = "linux"
+            with self.subTest(fault=fault), mock.patch.object(sys, "platform", platform):
+                with self.assertRaises(AssertionError):
+                    self.assert_closed_reads(owner, 5, "/usr/bin/git", source, environment)
 
     def test_full_route_rejects_conflicts_missing_values_flags_and_context_before_git(self):
         cases = []
