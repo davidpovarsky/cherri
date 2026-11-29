@@ -367,6 +367,8 @@ func (p *Parser) parseTriggerDecl() *TriggerDecl {
 						evTok := p.advance()
 						trig.Event = evTok.Text
 						trig.Parameters["event"] = evTok.Text
+					} else {
+						p.errorAt(p.curr.Span, "expected trigger parameter value for event")
 					}
 				case "level":
 					if p.curr.Type == TokenNumber {
@@ -376,6 +378,8 @@ func (p *Parser) parseTriggerDecl() *TriggerDecl {
 						trig.Level = lvl
 						trig.HasLevel = true
 						trig.Parameters["level"] = lvl
+					} else {
+						p.errorAt(p.curr.Span, "expected trigger parameter value for level")
 					}
 				case "locations":
 					if p.match(TokenLBracket) {
@@ -383,6 +387,8 @@ func (p *Parser) parseTriggerDecl() *TriggerDecl {
 							if p.curr.Type == TokenString || p.curr.Type == TokenIdent {
 								locTok := p.advance()
 								trig.Locations = append(trig.Locations, locTok.Text)
+							} else {
+								p.errorAt(p.curr.Span, "expected trigger location value")
 							}
 							if !p.match(TokenComma) {
 								break
@@ -390,6 +396,8 @@ func (p *Parser) parseTriggerDecl() *TriggerDecl {
 						}
 						p.expect(TokenRBracket)
 						trig.Parameters["locations"] = trig.Locations
+					} else {
+						p.errorAt(p.curr.Span, "expected trigger parameter value for locations")
 					}
 				default:
 					val := p.parseExpression(precNone)
@@ -397,10 +405,16 @@ func (p *Parser) parseTriggerDecl() *TriggerDecl {
 				}
 			} else if p.match(TokenDot) {
 				evTok, _ := p.expect(TokenIdent)
+				if _, exists := trig.Parameters["event"]; exists {
+					p.errorAt(evTok.Span, "duplicate trigger parameter event")
+				}
 				trig.Event = evTok.Text
 				trig.Parameters["event"] = evTok.Text
 			} else if p.curr.Type == TokenNumber {
 				numTok := p.advance()
+				if _, exists := trig.Parameters["level"]; exists {
+					p.errorAt(numTok.Span, "duplicate trigger parameter level")
+				}
 				var lvl float64
 				fmt.Sscanf(numTok.Text, "%f", &lvl)
 				trig.Level = lvl
@@ -412,6 +426,8 @@ func (p *Parser) parseTriggerDecl() *TriggerDecl {
 					if p.curr.Type == TokenString || p.curr.Type == TokenIdent {
 						locTok := p.advance()
 						trig.Locations = append(trig.Locations, locTok.Text)
+					} else {
+						p.errorAt(p.curr.Span, "expected trigger location value")
 					}
 					if !p.match(TokenComma) {
 						break
@@ -425,10 +441,14 @@ func (p *Parser) parseTriggerDecl() *TriggerDecl {
 					trig.Locations = append(trig.Locations, tok.Text)
 					trig.Parameters["locations"] = trig.Locations
 				} else {
+					if _, exists := trig.Parameters["event"]; exists {
+						p.errorAt(tok.Span, "duplicate trigger parameter event")
+					}
 					trig.Event = tok.Text
 					trig.Parameters["event"] = tok.Text
 				}
 			} else {
+				p.errorAt(p.curr.Span, "unexpected trigger argument")
 				p.advance()
 			}
 
