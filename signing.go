@@ -21,6 +21,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/electrikmilk/args-parser"
@@ -275,6 +277,74 @@ func requestSignedShortcutExplicit(service *SigningService, inPath, outPath stri
 
 var signingHTTPTimeout = 45 * time.Second
 
+// signingPOSTObservationLog is an internal, nil-by-default observation sink.
+// Only the explicitly enabled synthetic signing cohort installs one. It records
+// owned copies of the selected public request/response, never secret headers,
+// callbacks, transport replacements or values used by the signing result.
+type signingPOSTObservation struct {
+	TargetURL                string
+	RequestContentType       string
+	RequestBody              []byte
+	RequestBytes             int
+	ResponseStatus           int
+	ResponseContentType      string
+	ResponseBody             []byte
+	ResponseBytes            int
+	ResponseURLMatchesTarget bool
+	TLSVerified              bool
+	TLSServerName            string
+	ErrorType                string
+	DefaultTransport         bool
+	StartedUTC               time.Time
+	FinishedUTC              time.Time
+	BodiesComplete           bool
+}
+
+type signingPOSTObservationLog struct {
+	targetURL string
+	mu        sync.Mutex
+	rows      []signingPOSTObservation
+	dropped   int
+}
+
+var signingPOSTObserver atomic.Pointer[signingPOSTObservationLog]
+
+const signingObservationMaxRequest = 2 << 20
+const signingObservationMaxResponse = 16 << 20
+
+func (log *signingPOSTObservationLog) record(target, contentType string, requestBody []byte, response *http.Response, responseBody []byte, observedError error, defaultTransport bool, started time.Time) {
+	log.mu.Lock()
+	defer log.mu.Unlock()
+	if target != log.targetURL || len(log.rows) >= 2 {
+		log.dropped++
+		return
+	}
+	var row = signingPOSTObservation{
+		TargetURL: target, RequestContentType: contentType,
+		RequestBytes: len(requestBody), ResponseBytes: len(responseBody),
+		DefaultTransport: defaultTransport,
+		StartedUTC:       started, FinishedUTC: time.Now().UTC(),
+		BodiesComplete: len(requestBody) <= signingObservationMaxRequest && len(responseBody) <= signingObservationMaxResponse,
+	}
+	if row.BodiesComplete {
+		row.RequestBody = bytes.Clone(requestBody)
+		row.ResponseBody = bytes.Clone(responseBody)
+	}
+	if response != nil {
+		row.ResponseStatus = response.StatusCode
+		row.ResponseContentType = response.Header.Get("Content-Type")
+		row.ResponseURLMatchesTarget = response.Request != nil && response.Request.URL != nil && response.Request.URL.String() == target
+		if response.TLS != nil {
+			row.TLSVerified = response.TLS.HandshakeComplete && len(response.TLS.VerifiedChains) > 0
+			row.TLSServerName = response.TLS.ServerName
+		}
+	}
+	if observedError != nil {
+		row.ErrorType = fmt.Sprintf("%T", observedError)
+	}
+	log.rows = append(log.rows, row)
+}
+
 func classifySigningNetworkError(err error) error {
 	var netErr net.Error
 	if err != nil {
@@ -327,9 +397,20 @@ func classifyNonAEA1Payload(contentType string, body []byte) error {
 
 // doSigningPOST executes a signing POST request with automatic IPv4 fallback when CI runners lack IPv6 routing.
 func doSigningPOST(targetURL, contentType string, bodyBytes []byte) (*http.Response, []byte, error) {
+	var observer = signingPOSTObserver.Load()
 	runOnce := func(transport http.RoundTripper) (*http.Response, []byte, error) {
+		var observedResponse *http.Response
+		var observedBody []byte
+		var observedError error
+		if observer != nil && targetURL == observer.targetURL {
+			var started = time.Now().UTC()
+			defer func() {
+				observer.record(targetURL, contentType, bodyBytes, observedResponse, observedBody, observedError, transport == nil, started)
+			}()
+		}
 		request, httpErr := http.NewRequest("POST", targetURL, bytes.NewReader(bodyBytes))
 		if httpErr != nil {
+			observedError = httpErr
 			return nil, nil, fmt.Errorf("failed to create http request: %w", httpErr)
 		}
 		request.Header.Set("Content-Type", contentType)
@@ -339,11 +420,13 @@ func doSigningPOST(targetURL, contentType string, bodyBytes []byte) (*http.Respo
 			Transport: transport,
 		}
 		response, resErr := client.Do(request)
+		observedResponse, observedError = response, resErr
 		if resErr != nil {
 			return nil, nil, resErr
 		}
 		defer response.Body.Close()
 		body, readErr := io.ReadAll(response.Body)
+		observedBody, observedError = body, readErr
 		if readErr != nil {
 			return nil, nil, fmt.Errorf("failed to read response body: %w", readErr)
 		}
