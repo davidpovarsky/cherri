@@ -181,10 +181,11 @@ func TestP15D01ScopedMacroDialectAndBodyContract(t *testing.T) {
 		{"cache", []string{
 			"Scoped block with no block parameters.",
 			"present source-typed Text, Number, Bool and Date in Legacy/V2.",
-			"V2 additionally admits source-proven Map<Text,T>/List<T> with recursive Text/Number/Bool leaves, excluding direct nested Lists, and definite JsonNull.",
+			"V2 additionally admits source-proven Map<Text,T>/List<T> with recursive Text/Number/Bool leaves and definite JsonNull.",
+			"Direct nested Lists are supported as present homogeneous pure List chains with Text/Number/Bool leaves; their hits reconstruct and revalidate the complete typed structure.",
 			"Structural v2 archives validate full recursive type, counts and canonical text; nonempty path-free Unicode Map keys are supported",
 			"an unsupported runtime key/leaf skips persistence and returns the original body value.",
-			"Optional, mixed/unknown/private nested values, Record, Legacy containers and File remain unsupported.",
+			"JsonNull reconstructs its canonical private cell; Optional/None, mixed/unknown values, Map-containing types with a List directly inside another List, null/Date/File collection leaves, Record, Legacy containers and File remain unsupported.",
 			"Date retains exact epoch-offset reconstruction guards.",
 			"Literal key/ttl/scope, sensitive opt-in, ttl0 bypass, post-body expiry, rollback and policy misses are preserved.",
 			"Native parser/conversion/storage errors, atomic compare-and-set and native/iPad acceptance remain outside this source implementation.",
