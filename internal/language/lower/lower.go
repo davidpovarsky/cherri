@@ -5650,7 +5650,7 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 		if err := l.validateTaggedImplicitNativeInput(node); err != nil {
 			return nil, err
 		}
-		l.emitAction(node)
+		l.emitSourceDeclaredAction(node)
 		return &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: uuid}, nil
 	}
 

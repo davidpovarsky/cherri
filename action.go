@@ -364,7 +364,13 @@ func makeAction(arguments []actionArgument, reference *WFActionReference) {
 		exactActionParamsPresence[len(shortcut.WFWorkflowActions)] = hasExplicitRawPlist
 	}
 	// Additionally add the output name and UUID of this action if provided
-	addAction(ident, attachReferenceToParams(params, reference))
+	params = attachReferenceToParams(params, reference)
+	if !isRawAction {
+		if err := ensureGeneratedClipboardIdentity(ident, params, "", shortcut.WFWorkflowActions); err != nil {
+			exit(err.Error())
+		}
+	}
+	addAction(ident, params)
 	if !isRawAction {
 		last := len(shortcut.WFWorkflowActions) - 1
 		debugMarkLegacyAction(&shortcut.WFWorkflowActions[last], currentAction.identifier, currentAction.definition.outputType, arguments, shortcut.WFWorkflowActions[:last])

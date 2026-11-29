@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"reflect"
 	"strings"
 	"testing"
@@ -136,11 +137,102 @@ func TestP15DebugSourceEventsBoolAndNumberBothFrontends(t *testing.T) {
 	}
 }
 
+type p15ScopedNumericListGraph struct {
+	numbers           []int
+	snapshot, forward int
+}
+
+// Independently follow the real emitted snapshot/forwarding UUIDs to the
+// private array's reset and each native Number producer. A List<Number> label
+// alone is insufficient: the exact ordered numeric values must be retained.
+func p15CheckScopedNumericListGraph(actions []ShortcutAction, event p15SourceEventGraph, want []int) (p15ScopedNumericListGraph, error) {
+	result := p15ScopedNumericListGraph{snapshot: -1, forward: -1}
+	byID := map[string]int{}
+	for i, action := range actions {
+		if id, _ := action.WFWorkflowActionParameters["UUID"].(string); id != "" {
+			if _, exists := byID[id]; exists {
+				return result, fmt.Errorf("duplicate numeric graph UUID")
+			}
+			byID[id] = i
+		}
+	}
+	forward, okay := byID[event.producer]
+	if !okay || forward >= event.raw || actions[forward].WFWorkflowActionIdentifier != "is.workflow.actions.getvariable" {
+		return result, fmt.Errorf("numeric result has no immutable forward")
+	}
+	forwardInput := debugParamMap(actions[forward].WFWorkflowActionParameters["WFVariable"])
+	forwardValue := debugParamMap(forwardInput["Value"])
+	if forwardInput["WFSerializationType"] != "WFTextTokenAttachment" || forwardValue["Type"] != "ActionOutput" || forwardValue["Aggrandizements"] != nil {
+		return result, fmt.Errorf("numeric forwarding reference changed")
+	}
+	id, _ := forwardValue["OutputUUID"].(string)
+	snapshot, okay := byID[id]
+	if !okay || snapshot >= forward || actions[snapshot].WFWorkflowActionIdentifier != "is.workflow.actions.getvariable" {
+		return result, fmt.Errorf("numeric result lost its original snapshot")
+	}
+	snapshotInput := debugParamMap(actions[snapshot].WFWorkflowActionParameters["WFVariable"])
+	snapshotValue := debugParamMap(snapshotInput["Value"])
+	name, _ := snapshotValue["VariableName"].(string)
+	if snapshotInput["WFSerializationType"] != "WFTextTokenAttachment" || len(snapshotInput) != 2 ||
+		len(snapshotValue) != 2 || snapshotValue["Type"] != "Variable" ||
+		!strings.HasPrefix(name, "__cherri_block_") || !strings.HasSuffix(name, "_result") {
+		return result, fmt.Errorf("numeric snapshot is not the exact private array")
+	}
+	reset := -1
+	for i := 0; i < snapshot; i++ {
+		action := actions[i]
+		if action.WFWorkflowActionIdentifier == "is.workflow.actions.setvariable" && action.WFWorkflowActionParameters["WFVariableName"] == name {
+			if reset != -1 {
+				return result, fmt.Errorf("numeric array was reset more than once")
+			}
+			reset = i
+		}
+	}
+	if reset < 1 || actions[reset-1].WFWorkflowActionIdentifier != "is.workflow.actions.nothing" ||
+		actions[reset].WFWorkflowActionParameters["WFInput"] != nil {
+		return result, fmt.Errorf("numeric array has no original empty reset")
+	}
+	seen := map[string]bool{}
+	var values []string
+	for i := reset + 1; i < snapshot; i++ {
+		action := actions[i]
+		if action.WFWorkflowActionIdentifier != "is.workflow.actions.appendvariable" || action.WFWorkflowActionParameters["WFVariableName"] != name {
+			continue
+		}
+		input := debugParamMap(action.WFWorkflowActionParameters["WFInput"])
+		value := debugParamMap(input["Value"])
+		id, _ := value["OutputUUID"].(string)
+		producer, okay := byID[id]
+		if input["WFSerializationType"] != "WFTextTokenAttachment" || value["Type"] != "ActionOutput" ||
+			value["Aggrandizements"] != nil || !okay || seen[id] || producer <= reset || producer >= i ||
+			actions[producer].WFWorkflowActionIdentifier != "is.workflow.actions.number" {
+			return result, fmt.Errorf("numeric element lost its unique Number producer")
+		}
+		seen[id] = true
+		values = append(values, fmt.Sprint(actions[producer].WFWorkflowActionParameters["WFNumberActionNumber"]))
+		result.numbers = append(result.numbers, producer)
+	}
+	expected := make([]string, len(want))
+	for i, value := range want {
+		expected[i] = fmt.Sprint(value)
+	}
+	if len(values) != len(expected) {
+		return result, fmt.Errorf("numeric item count changed: %d != %d", len(values), len(expected))
+	}
+	for i := range expected {
+		if values[i] != expected[i] {
+			return result, fmt.Errorf("numeric value %d changed: %q != %q", i, values[i], expected[i])
+		}
+	}
+	result.snapshot, result.forward = snapshot, forward
+	return result, nil
+}
+
 func TestP15DebugSourceEventsFlatListBothFrontends(t *testing.T) {
 	for _, legacy := range []bool{false, true} {
 		for _, tc := range []struct{ expression, shape string }{
 			{"list(\"a\",\"b\")", "List<Text>"},
-			{"list(1,2,3)", "List<Number>"},
+			{"measure(\"numeric-list\") {\nyield [1,2,3]\n}", "List<Number>"},
 		} {
 			t.Run(fmt.Sprintf("%t/%s", legacy, tc.shape), func(t *testing.T) {
 				decl := "let"
@@ -149,9 +241,45 @@ func TestP15DebugSourceEventsFlatListBothFrontends(t *testing.T) {
 				}
 				source := "debugClearLogs()\n" + decl + " retained = " + tc.expression + "\ndebugLog(false,false,false,\"שלום 🍒 {literal}\")\n" +
 					decl + " exported = debugExport(\"json\",false,true,false,true)\ngetVariable(retained)\ngetVariable(exported)\n"
-				_, events := p15SourceEventActions(t, source, legacy)
+				actions, events := p15SourceEventActions(t, source, legacy)
 				if len(events) != 1 || events[0].shape != tc.shape {
 					t.Fatalf("flat source list contract: %+v", events)
+				}
+				if legacy && tc.shape == "List<Number>" {
+					graph, err := p15CheckScopedNumericListGraph(actions, events[0], []int{1, 2, 3})
+					if err != nil {
+						t.Fatal(err)
+					}
+					mutations := map[string]func([]ShortcutAction){
+						"numeric value": func(a []ShortcutAction) {
+							a[graph.numbers[1]].WFWorkflowActionParameters["WFNumberActionNumber"] = 99
+						},
+						"numeric producer kind": func(a []ShortcutAction) {
+							a[graph.numbers[0]].WFWorkflowActionIdentifier = "is.workflow.actions.gettext"
+						},
+						"private snapshot": func(a []ShortcutAction) {
+							a[graph.snapshot].WFWorkflowActionParameters["WFVariable"] = debugLogValueRef("unrelated_array")
+						},
+						"forwarding UUID": func(a []ShortcutAction) {
+							a[graph.forward].WFWorkflowActionParameters["WFVariable"] = debugOutputRef("OTHER")
+						},
+					}
+					for name, mutate := range mutations {
+						t.Run(name, func(t *testing.T) {
+							raw, err := json.Marshal(actions)
+							if err != nil {
+								t.Fatal(err)
+							}
+							var changed []ShortcutAction
+							if err = json.Unmarshal(raw, &changed); err != nil {
+								t.Fatal(err)
+							}
+							mutate(changed)
+							if _, err = p15CheckScopedNumericListGraph(changed, events[0], []int{1, 2, 3}); err == nil {
+								t.Fatal("corrupted numeric producer graph accepted")
+							}
+						})
+					}
 				}
 			})
 		}
@@ -159,33 +287,59 @@ func TestP15DebugSourceEventsFlatListBothFrontends(t *testing.T) {
 }
 
 func TestP15DebugSourceEventsEmptyOneThousandLists(t *testing.T) {
-	for _, count := range []int{0, 1, 1000} {
-		t.Run(fmt.Sprint(count), func(t *testing.T) {
-			items := make([]string, count)
-			for i := range items {
-				items[i] = fmt.Sprint(i + 1)
+	for _, legacy := range []bool{false, true} {
+		for _, count := range []int{0, 1, 1000} {
+			name := fmt.Sprint(count)
+			if legacy {
+				name = "legacy/" + name
 			}
-			source := "debugClearLogs()\nlet retained = [" + strings.Join(items, ",") + "]\ngetVariable(retained)\ndebugLog()\ndebugExport()\n"
-			actions, events := p15SourceEventActions(t, source, false)
-			if len(events) != 1 {
-				t.Fatalf("one source event became %d native events", len(events))
-			}
-			want := "List<Number>"
-			if count == 0 {
-				want = "List<Unknown>"
-			}
-			if events[0].shape != want {
-				t.Fatalf("got %s want %s", events[0].shape, want)
-			}
-			// An empty source value still executes the same unconditional
-			// dictionary/append sequence. No per-source-element expansion.
-			if events[0].event-events[0].raw != 4 {
-				t.Fatal("event emission depends on item count")
-			}
-			if !p15ExportMetadataStringContains(actions, "REDACTED") {
-				t.Fatal("default payload policy lost")
-			}
-		})
+			t.Run(name, func(t *testing.T) {
+				items := make([]string, count)
+				numbers := make([]int, count)
+				for i := range items {
+					items[i] = fmt.Sprint(i + 1)
+					numbers[i] = i + 1
+				}
+				source := "debugClearLogs()\nlet retained = [" + strings.Join(items, ",") + "]\ngetVariable(retained)\ndebugLog()\ndebugExport()\n"
+				if legacy {
+					source = "debugClearLogs()\nconst retained = measure(\"numeric-cardinality\") {\nyield [" +
+						strings.Join(items, ",") + "]\n}\ngetVariable(retained)\ndebugLog()\ndebugExport()\n"
+				}
+				actions, events := p15SourceEventActions(t, source, legacy)
+				if len(events) != 1 {
+					t.Fatalf("one source event became %d native events", len(events))
+				}
+				want := "List<Number>"
+				if count == 0 {
+					want = "List<Unknown>"
+				}
+				if events[0].shape != want {
+					t.Fatalf("got %s want %s", events[0].shape, want)
+				}
+				// An empty source value still executes the same unconditional
+				// dictionary/append sequence. No per-source-element expansion.
+				if events[0].event-events[0].raw != 4 {
+					t.Fatal("event emission depends on item count")
+				}
+				if !p15ExportMetadataStringContains(actions, "REDACTED") {
+					t.Fatal("default payload policy lost")
+				}
+				if legacy {
+					// getVariable(retained) is one additional exact immutable
+					// forwarding action after measure's own two snapshots.
+					prior := events[0]
+					for _, action := range actions {
+						if action.WFWorkflowActionParameters["UUID"] == prior.producer {
+							prior.producer = labelTestTokenUUID(action.WFWorkflowActionParameters["WFVariable"])
+							break
+						}
+					}
+					if _, err := p15CheckScopedNumericListGraph(actions, prior, numbers); err != nil {
+						t.Fatal(err)
+					}
+				}
+			})
+		}
 	}
 }
 
@@ -354,6 +508,107 @@ func TestP15DebugSourceProvenanceRejectsDriftAndNativeGuesses(t *testing.T) {
 	}}
 	if _, okay := debugExactSourceOutput(ref); okay {
 		t.Fatal("native conversion inherited the original source type")
+	}
+
+	// The text-only List action keeps its original contract. These are the
+	// invalid numeric expressions retained from the first actual failing run.
+	for _, legacy := range []bool{false, true} {
+		t.Run(fmt.Sprintf("text_list_rejects_numbers/%t", legacy), func(t *testing.T) {
+			decl := "let"
+			if legacy {
+				decl = "const"
+			}
+			_, err := compileBuildProfileFixture(t, decl+" values = list(1,2,3)\n", legacy, BuildProfileDebug)
+			if err == nil || !strings.Contains(strings.ToLower(fmt.Sprint(err)), "listitem") ||
+				!strings.Contains(strings.ToLower(fmt.Sprint(err)), "text") {
+				t.Fatalf("text-only list action contract changed: %v", err)
+			}
+		})
+	}
+	makeBlock := func(values []interface{}) *legacyScopedBlock {
+		return &legacyScopedBlock{prefix: "__cherri_block_source_proof", resultType: Arr,
+			result: actionArgument{valueType: Arr, value: values}}
+	}
+	for _, tc := range []struct {
+		name   string
+		values []interface{}
+		want   backend.DebugSourceType
+	}{
+		{"numeric", []interface{}{float64(1), float64(2)}, backend.DebugSourceType{Kind: "List", Element: "Number"}},
+		{"text", []interface{}{"a", "b"}, backend.DebugSourceType{Kind: "List", Element: "Text"}},
+		{"empty", []interface{}{}, backend.DebugSourceType{Kind: "List", Element: "Unknown"}},
+		{"mixed", []interface{}{float64(1), "2"}, backend.DebugSourceType{Kind: "UnsupportedList"}},
+		{"null", []interface{}{nil}, backend.DebugSourceType{Kind: "UnsupportedList"}},
+		{"nested", []interface{}{[]interface{}{float64(1)}}, backend.DebugSourceType{Kind: "UnsupportedList"}},
+		{"dictionary", []interface{}{map[string]interface{}{"x": float64(1)}}, backend.DebugSourceType{Kind: "UnsupportedList"}},
+		{"bool carrier unqualified", []interface{}{true}, backend.DebugSourceType{Kind: "UnsupportedList"}},
+		{"nonfinite", []interface{}{math.Inf(1)}, backend.DebugSourceType{Kind: "UnsupportedList"}},
+	} {
+		t.Run("scoped_literal/"+tc.name, func(t *testing.T) {
+			block := makeBlock(tc.values)
+			if got := debugLegacyScopedSnapshotType(block, debugLogValueRef(block.prefix+"_result"), nil); got != tc.want {
+				t.Fatalf("parsed literal proof: %+v != %+v", got, tc.want)
+			}
+		})
+	}
+	for name, mutate := range map[string]func(*legacyScopedBlock, *WFTextTokenAttachment){
+		"unrelated mutable": func(_ *legacyScopedBlock, ref *WFTextTokenAttachment) { ref.Value.VariableName = "user_array" },
+		"property retarget": func(_ *legacyScopedBlock, ref *WFTextTokenAttachment) {
+			ref.Value.Aggrandizements = []Aggrandizement{{Type: "WFPropertyVariableAggrandizement", PropertyName: "Count"}}
+		},
+		"coercion": func(_ *legacyScopedBlock, ref *WFTextTokenAttachment) {
+			ref.Value.Aggrandizements = []Aggrandizement{{Type: "WFCoercionVariableAggrandizement", CoercionItemClass: "WFStringContentItem"}}
+		},
+		"hidden payload":   func(_ *legacyScopedBlock, ref *WFTextTokenAttachment) { ref.Value.Value = "foreign" },
+		"wrong serializer": func(_ *legacyScopedBlock, ref *WFTextTokenAttachment) { ref.WFSerializationType = "Other" },
+		"wrong prefix":     func(block *legacyScopedBlock, _ *WFTextTokenAttachment) { block.prefix = "user_array" },
+		"nonliteral result": func(block *legacyScopedBlock, _ *WFTextTokenAttachment) {
+			block.result = actionArgument{valueType: Variable, value: varValue{value: "user_array"}}
+		},
+		"wrong result kind": func(block *legacyScopedBlock, _ *WFTextTokenAttachment) { block.resultType = String },
+		"callback result":   func(block *legacyScopedBlock, _ *WFTextTokenAttachment) { block.paginate = true },
+	} {
+		t.Run("scoped_capture_guard/"+name, func(t *testing.T) {
+			block := makeBlock([]interface{}{float64(1)})
+			ref := debugLogValueRef(block.prefix + "_result")
+			mutate(block, &ref)
+			if got := debugLegacyScopedSnapshotType(block, ref, nil); got.Kind != "Unknown" {
+				t.Fatalf("unproven mutable capture admitted: %+v", got)
+			}
+		})
+	}
+	block := makeBlock([]interface{}{float64(1), float64(2), float64(3)})
+	capture := debugLogValueRef(block.prefix + "_result")
+	snapshot := ShortcutAction{WFWorkflowActionIdentifier: "is.workflow.actions.getvariable",
+		WFWorkflowActionParameters: map[string]any{"UUID": "SCOPED_SNAPSHOT", "WFVariable": capture}}
+	debugMarkSourceProducer(&snapshot, debugLegacyScopedSnapshotType(block, capture, nil))
+	block.result.value = []interface{}{"later source environment"}
+	forward := debugOutputRef("SCOPED_SNAPSHOT")
+	wantList := backend.DebugSourceType{Kind: "List", Element: "Number"}
+	if got := debugLegacyScopedSnapshotType(block, forward, []ShortcutAction{snapshot}); got != wantList {
+		t.Fatalf("immutable snapshot retargeted to later source state: %+v", got)
+	}
+	for name, mutate := range map[string]func(*WFTextTokenAttachment){
+		"property": func(ref *WFTextTokenAttachment) {
+			ref.Value.Aggrandizements = []Aggrandizement{{Type: "WFPropertyVariableAggrandizement", PropertyName: "Count"}}
+		},
+		"hidden payload":    func(ref *WFTextTokenAttachment) { ref.Value.Value = "foreign" },
+		"variable retarget": func(ref *WFTextTokenAttachment) { ref.Value.VariableName = "foreign" },
+	} {
+		t.Run("scoped_forward_guard/"+name, func(t *testing.T) {
+			changed := forward
+			mutate(&changed)
+			if got := debugLegacyScopedSnapshotType(block, changed, []ShortcutAction{snapshot}); got.Kind != "Unknown" {
+				t.Fatalf("retargeted immutable forwarding admitted: %+v", got)
+			}
+		})
+	}
+	if got := debugLegacyScopedSnapshotType(block, forward, []ShortcutAction{snapshot, snapshot}); got.Kind != "Unknown" {
+		t.Fatalf("duplicate immutable producer admitted: %+v", got)
+	}
+	snapshot.WFWorkflowActionParameters["WFVariable"] = debugLogValueRef("other_array")
+	if got := debugLegacyScopedSnapshotType(block, forward, []ShortcutAction{snapshot}); got.Kind != "Unknown" {
+		t.Fatalf("changed producer kept its old provenance: %+v", got)
 	}
 }
 

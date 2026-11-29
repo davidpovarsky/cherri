@@ -288,6 +288,11 @@ func (s *CanonicalBackendSession) emitResolvedCallWithPageCallback(call backend.
 	if call.OutputName != "" {
 		params["CustomOutputName"] = call.OutputName
 	}
+	if ident != "rawAction" {
+		if err := ensureGeneratedClipboardIdentity(fullIdent, params, call.NodeID, s.shortcut.WFWorkflowActions); err != nil {
+			return "", err
+		}
+	}
 
 	action := ShortcutAction{
 		WFWorkflowActionIdentifier: fullIdent,

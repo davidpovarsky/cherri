@@ -196,3 +196,10 @@ type Session interface {
 	BindImportQuestion(questionName string, wireKey string, nodeID string) error
 	Finalize() ([]byte, error)
 }
+
+// SourceDeclaredActionSession distinguishes an authored action declaration
+// from an exact native escape. Implementations may complete compiler-owned
+// action metadata without changing the Session.EmitRawAction contract.
+type SourceDeclaredActionSession interface {
+	EmitSourceDeclaredAction(appleIdentifier string, params map[string]any, nodeID, outputUUID, outputName, groupingID string) error
+}

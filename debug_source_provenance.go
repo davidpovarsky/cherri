@@ -4,6 +4,8 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"math"
+	"reflect"
 	"strings"
 
 	"github.com/electrikmilk/cherri/internal/language/backend"
@@ -220,4 +222,51 @@ func debugMarkCanonicalProducer(action *ShortcutAction, canonicalName string, so
 		}
 	}
 	debugMarkSourceProducer(action, sourceType)
+}
+
+// debugLegacyScopedSnapshotType carries the result of the existing measure
+// snapshot. An exact immutable ActionOutput forwards its original proof. The
+// only mutable reference admitted here is the compiler's private result array,
+// immediately after a direct, parsed literal result created that array. No
+// parser environment, native item class, or arbitrary mutable value is read.
+func debugLegacyScopedSnapshotType(block *legacyScopedBlock, value WFTextTokenAttachment, prior []ShortcutAction) backend.DebugSourceType {
+	unknown := backend.DebugSourceType{Kind: "Unknown"}
+	if ref, okay := debugExactSourceOutput(value); okay {
+		exact := WFTextTokenAttachment{WFSerializationType: "WFTextTokenAttachment",
+			Value: Value{Type: "ActionOutput", OutputUUID: ref.OutputUUID, OutputName: ref.OutputName}}
+		if !reflect.DeepEqual(value, exact) {
+			return unknown
+		}
+		return debugSourceTypeForOutput(prior, ref.OutputUUID)
+	}
+	if block == nil || block.paginate || block.cache != nil ||
+		!strings.HasPrefix(block.prefix, "__cherri_block_") ||
+		block.resultType != Arr || block.result.valueType != Arr ||
+		!reflect.DeepEqual(value, debugLogValueRef(block.prefix+"_result")) {
+		return unknown
+	}
+	// collectArray has already validated this authored JSON and returns
+	// []interface{} with float64 numbers. These are source literal values,
+	// not decoded native parameters; unsupported layouts stay unqualified.
+	items, okay := block.result.value.([]interface{})
+	if !okay {
+		return unknown
+	}
+	elements := make([]backend.DebugSourceType, 0, len(items))
+	for _, item := range items {
+		switch item := item.(type) {
+		case float64:
+			if math.IsNaN(item) || math.IsInf(item, 0) {
+				return backend.DebugSourceType{Kind: "UnsupportedList"}
+			}
+			elements = append(elements, backend.DebugSourceType{Kind: "Number"})
+		case string:
+			elements = append(elements, backend.DebugSourceType{Kind: "Text"})
+		default:
+			// The existing Legacy array carrier does not admit Bool, null,
+			// nested arrays, or records as this qualified flat-list value.
+			return backend.DebugSourceType{Kind: "UnsupportedList"}
+		}
+	}
+	return backend.DebugFlatListSourceType(elements)
 }

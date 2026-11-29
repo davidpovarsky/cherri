@@ -683,10 +683,12 @@ func emitLegacyScopedBlock(block *legacyScopedBlock, reference *WFActionReferenc
 					name = reference.CustomOutputName
 				}
 			}
+			sourceType := debugLegacyScopedSnapshotType(block, value, shortcut.WFWorkflowActions)
 			addStdAction("getvariable", attachReferenceToParams(
 				map[string]any{"WFVariable": value},
 				&WFActionReference{UUID: id, CustomOutputName: name},
 			))
+			debugMarkSourceProducer(&shortcut.WFWorkflowActions[len(shortcut.WFWorkflowActions)-1], sourceType)
 			return EncodeReferenceAttachment(ReferenceDescriptor{Kind: "ActionOutput", OutputUUID: id, OutputName: name},
 				"WFTextTokenAttachment").(WFTextTokenAttachment), nil
 		},
