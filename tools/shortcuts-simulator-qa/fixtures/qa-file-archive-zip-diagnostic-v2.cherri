@@ -1,0 +1,75 @@
+comment("ANCHOR_CARD_01_TOP_HEADER")
+// Ordinary-route diagnostic wrapper; original carrier body follows byte-for-byte.
+// Internal content classes are not observable through this public Type/Count route.
+debugClearLogs()
+debugTraceEvent("before", "file-archive-zip")
+// BEGIN PINNED ARCHIVE BODY
+// Distinct linear carrier experiment: preserve the complete extracted collection.
+let original = text("{\n  \"z\": 1.0, \"a\": 1e0,\n  \"text\": \"שָׁלוֹם 🍒\",\n  \"escaped\": \"\\u05E9\\n\"\n}\n")
+let archive = native.action("is.workflow.actions.makezip", parameters: {"WFInput": native.ref(original), "WFArchiveFormat": "zip", "WFZIPName": "cherri-file-probe"})
+let extracted = extractArchive(archive)
+let extractedCount = count(extracted, "Items")
+let named = setName(extracted, "cherri-debug.json", false)
+let namedCount = count(named, "Items")
+let namedType = typeOf(named)
+let namedBytes64 = base64Encode(named, lineBreakMode: "None")
+let namedStem = getName(named)
+let namedExtension = getFileDetail(named, "File Extension")
+// END PINNED ARCHIVE BODY
+comment("ANCHOR_CARD_15_MID_CENTER")
+let extractedType = typeOf(extracted)
+let binaryWitness = base64Decode("AQ==")
+let textWitness = text("ARCHIVE_FILE_TEXT_WITNESS")
+let dictionaryWitness = {"probe": "ARCHIVE_FILE_DICTIONARY_WITNESS"}
+let binaryType = typeOf(binaryWitness)
+let textType = typeOf(textWitness)
+let dictionaryType = typeOf(dictionaryWitness)
+let binaryCount = count(binaryWitness, "Items")
+let textCount = count(textWitness, "Items")
+let dictionaryCount = count(dictionaryWitness, "Items")
+let fullName = text(f"{namedStem}.{namedExtension}")
+let dictionaryValue = getValue(dictionaryWitness, "probe")
+let extractedType64Raw = base64Encode(extractedType, lineBreakMode: "None")
+let extractedType64Length = count(extractedType64Raw, "Characters")
+var extractedType64 = "OVERSIZE"
+if extractedType64Length.number < 513 { extractedType64 = extractedType64Raw }
+let namedType64Raw = base64Encode(namedType, lineBreakMode: "None")
+let namedType64Length = count(namedType64Raw, "Characters")
+var namedType64 = "OVERSIZE"
+if namedType64Length.number < 513 { namedType64 = namedType64Raw }
+let binaryType64Raw = base64Encode(binaryType, lineBreakMode: "None")
+let binaryType64Length = count(binaryType64Raw, "Characters")
+var binaryType64 = "OVERSIZE"
+if binaryType64Length.number < 513 { binaryType64 = binaryType64Raw }
+let textType64Raw = base64Encode(textType, lineBreakMode: "None")
+let textType64Length = count(textType64Raw, "Characters")
+var textType64 = "OVERSIZE"
+if textType64Length.number < 513 { textType64 = textType64Raw }
+let dictionaryType64Raw = base64Encode(dictionaryType, lineBreakMode: "None")
+let dictionaryType64Length = count(dictionaryType64Raw, "Characters")
+var dictionaryType64 = "OVERSIZE"
+if dictionaryType64Length.number < 513 { dictionaryType64 = dictionaryType64Raw }
+let name64Raw = base64Encode(fullName, lineBreakMode: "None")
+let name64Length = count(name64Raw, "Characters")
+var name64 = "OVERSIZE"
+if name64Length.number < 513 { name64 = name64Raw }
+let binaryBytes64Raw = base64Encode(binaryWitness, lineBreakMode: "None")
+let binaryBytes64Length = count(binaryBytes64Raw, "Characters")
+var binaryBytes64 = "OVERSIZE"
+if binaryBytes64Length.number < 513 { binaryBytes64 = binaryBytes64Raw }
+let textBytes64Raw = base64Encode(textWitness, lineBreakMode: "None")
+let textBytes64Length = count(textBytes64Raw, "Characters")
+var textBytes64 = "OVERSIZE"
+if textBytes64Length.number < 513 { textBytes64 = textBytes64Raw }
+let dictionaryValue64Raw = base64Encode(dictionaryValue, lineBreakMode: "None")
+let dictionaryValue64Length = count(dictionaryValue64Raw, "Characters")
+var dictionaryValue64 = "OVERSIZE"
+if dictionaryValue64Length.number < 513 { dictionaryValue64 = dictionaryValue64Raw }
+let namedBytesBoundedLength = count(namedBytes64, "Characters")
+var namedBytesBounded = "OVERSIZE"
+if namedBytesBoundedLength.number < 513 { namedBytesBounded = namedBytes64 }
+debugTraceEvent("after", "file-archive-zip")
+let traceEnvelope = debugExportTrace(runId: "qa-file-archive-zip-diagnostic-v2")
+let finalSummary = text(f"CHERRI_QA_ARCHIVE_FILE_DIAG:EXTRACTED_COUNT={extractedCount}:NAMED_COUNT={namedCount}:EXTRACTED_TYPE64={extractedType64}:NAMED_TYPE64={namedType64}:NAMED_BYTES64={namedBytesBounded}:NAME64={name64}:BINARY_TYPE64={binaryType64}:TEXT_TYPE64={textType64}:DICTIONARY_TYPE64={dictionaryType64}:BINARY_COUNT={binaryCount}:TEXT_COUNT={textCount}:DICTIONARY_COUNT={dictionaryCount}:BINARY_BYTES64={binaryBytes64}:TEXT_BYTES64={textBytes64}:DICTIONARY_VALUE64={dictionaryValue64}\n{traceEnvelope}")
+comment("ANCHOR_CARD_28_BOTTOM_FOOTER")
+output(finalSummary)
