@@ -243,7 +243,7 @@ func p15NativeCompleteSupplementCases(t *testing.T) []p15NativeCompleteSupplemen
 				if err != nil {
 					return nil, err
 				}
-				return cursor.points, nil
+				return cursor.marks, nil
 			},
 		}
 		switch spec.name {
