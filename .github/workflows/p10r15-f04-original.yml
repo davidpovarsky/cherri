@@ -42,6 +42,26 @@ jobs:
           go-version: '1.24.13'
           cache-dependency-path: source/go.sum
 
+      - name: Prepare checksum-verified modules for offline execution
+        timeout-minutes: 3
+        working-directory: source
+        env:
+          GOTOOLCHAIN: local
+          GOENV: "off"
+          GOWORK: "off"
+          GOFLAGS: "-p=2 -mod=readonly"
+          GOPROXY: https://proxy.golang.org
+          GOSUMDB: sum.golang.org
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = "go1.24.13"
+          task_module_pins="$RUNNER_TEMP/cherri-module-inputs-$GITHUB_JOB.sha256"
+          sha256sum go.mod go.sum > "$task_module_pins"
+          go mod download -json
+          go mod verify
+          sha256sum --check "$task_module_pins"
+          git diff --exit-code -- go.mod go.sum
+
       - name: Run the exact focused Go tests once
         timeout-minutes: 6
         run: /usr/bin/python3 -I -B controller/tools/ci/f04_original/run.py
