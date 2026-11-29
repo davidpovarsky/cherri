@@ -5,7 +5,10 @@ import hashlib
 import json
 import subprocess
 from pathlib import Path
-from editor_publication_probe import region, successful, inspect_output, completion_types
+from editor_publication_probe import (
+    region, successful, inspect_output, completion_types,
+    REVIEWED_BUILD_DEBUG_OBSERVATIONS,
+)
 from editor_position_probe import inspect as inspect_position
 
 def digest(data):
@@ -72,7 +75,8 @@ def verify(repo, source, directory, kind, executed_repo, executed_directory):
         return files[name].decode("utf-8", errors="strict")
     item = completion_types(text("ios/CherriApp/Compiler/CherriCompiler.swift"))
     if kind == "publication":
-        build = region(text("ios/CherriApp/App/WorkspaceView.swift"), "    private func build(", "\n    @MainActor\n    private func refreshActionCatalog")
+        build = region(text("ios/CherriApp/App/WorkspaceView.swift"), "    private func build(", "\n    @MainActor\n    private func refreshActionCatalog",
+                       REVIEWED_BUILD_DEBUG_OBSERVATIONS)
         completion = region(text("ios/CherriApp/Editor/CherriEditorView.swift"), "    private func refreshContextualCompletions(", "\n    private func refreshDiagnostic")
         template = text("tools/p10r15/editor_publication_probe.swift")
         if any(template.count(marker) != 1 for marker in ("__ACTUAL_BUILD_METHOD__", "__ACTUAL_COMPLETION_METHOD__", "__ACTUAL_BUILD_REQUEST__")):

@@ -4,8 +4,10 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import editor_publication_probe as probe
+import editor_swift_intake as intake
 
 
 class EditorPublicationProbeIntakeTests(unittest.TestCase):
@@ -136,6 +138,72 @@ class EditorPublicationProbeIntakeTests(unittest.TestCase):
                             original.replace(marker, marker+"\n#if false\n", 1)):
                 with self.subTest(marker=marker, changed=changed[-80:]), self.assertRaises(ValueError):
                     probe.completion_types(changed)
+
+    def assert_intake_generation_boundary(self, files, generated, expected_error):
+        # Deliberately incomplete synthetic receipt: it has no compiler process
+        # or executable. It may only reach and then FAIL the process gate.
+        # Git is an explicit in-memory source adapter; no result is registered.
+        repo = Path(__file__).resolve().parents[2]
+        source = "a" * 40
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            generated_bytes = generated.encode("utf-8")
+            (output / "editor-publication-generated.swift").write_bytes(generated_bytes)
+            receipt = {
+                "schema_version": 1, "uiExecuted": False,
+                "formalRequirementsProved": [], "sources_unchanged": True,
+                "passed": True, "realCompilerExecuted": False,
+                "scope": "portable Swift control-flow only, controlled backend adapters",
+                "sources": [{"path": name, "bytes": len(raw), "sha256": probe.sha(raw)}
+                            for name, raw in sorted(files.items())],
+                "generated": {"path": "editor-publication-generated.swift",
+                              "bytes": len(generated_bytes),
+                              "sha256": probe.sha(generated_bytes)},
+            }
+            (output / "receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
+            def immutable_source(command, timeout):
+                self.assertEqual(timeout, 10)
+                self.assertEqual(command[:6], ["git", "--no-replace-objects", "-C", str(repo), "cat-file", "blob"])
+                self.assertTrue(command[6].startswith(source + ":"))
+                return files[command[6][len(source) + 1:]]
+            with mock.patch.object(intake.subprocess, "check_output", side_effect=immutable_source) as reads:
+                with self.assertRaisesRegex(ValueError, expected_error):
+                    intake.verify(repo, source, output, "publication", repo, output)
+                self.assertEqual(reads.call_count, len(files))
+            self.assertFalse((output / "editor-publication-probe").exists())
+
+    def test_independent_intake_preserves_reviewed_production_debug_body(self):
+        repo = Path(__file__).resolve().parents[2]
+        generated, files = probe.generate(repo)
+        for block in probe.REVIEWED_BUILD_DEBUG_OBSERVATIONS:
+            self.assertEqual(generated.count(block), 1)
+        # Old intake fails on the conditional instead. Correct intake proves
+        # the actual complete generated body before rejecting absent processes.
+        self.assert_intake_generation_boundary(
+            files, generated, "^failed or changed bounded Swift process$")
+
+    def test_independent_intake_rejects_missing_changed_and_unreviewed_debug_blocks(self):
+        repo = Path(__file__).resolve().parents[2]
+        generated, files = probe.generate(repo)
+        path = "ios/CherriApp/App/WorkspaceView.swift"
+        original = files[path].decode("utf-8")
+        for block in probe.REVIEWED_BUILD_DEBUG_OBSERVATIONS:
+            for label, changed in (
+                ("missing", original.replace(block, "", 1)),
+                ("duplicate", original.replace(block, block + "\n" + block, 1)),
+                ("changed_condition", original.replace(block, block.replace("#if DEBUG", "#if OTHER"), 1)),
+                ("changed_observer", original.replace(block, block.replace("shared?", "other?"), 1)),
+                ("unreviewed_else", original.replace(block, block.replace("#endif", "#else\nreturn\n#endif"), 1)),
+            ):
+                with self.subTest(label=label, block=block):
+                    self.assert_intake_generation_boundary(
+                        {**files, path: changed.encode("utf-8")}, generated,
+                        "^reviewed conditional ownership changed$")
+        start = "    private func build("
+        changed = original.replace(start, start + "\n#if OTHER\n", 1)
+        self.assert_intake_generation_boundary(
+            {**files, path: changed.encode("utf-8")}, generated,
+            "^conditional method ownership is not reviewed$")
 
 
 if __name__ == "__main__":
