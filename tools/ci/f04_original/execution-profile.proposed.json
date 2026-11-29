@@ -1,0 +1,141 @@
+{
+  "activation": {
+    "attempt": 1,
+    "authorized": true,
+    "oneCreateEvent": true,
+    "prerequisites": [
+      "actual final source/proof publication",
+      "actual matching three-product intake and independent readback",
+      "actual58+28 PASS",
+      "independent source and transport review",
+      "fresh complete head/source/config/ref fences",
+      "original capacity gates"
+    ],
+    "retry": false
+  },
+  "additionalExistingHostedAdmission": {
+    "availableProcessors": 2,
+    "memory": 4294967296,
+    "workspace": 8589934592
+  },
+  "additionalExistingHostedLiveFloor": {
+    "workspace": 3000000000
+  },
+  "buildSourceCount": 1059,
+  "cleanupSeconds": 8,
+  "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-json",
+    "-timeout=180s",
+    "-run",
+    "^(?:TestLoopResultCellsRequireNormalCompletion|TestLoopResultItemsCountPresenceDemand|TestLoopResultMutableAliasPlanKeepsClosedBoundaries|TestLoopResultMutableAliasPlanReachingOrigins|TestLoopResultMutableAssignmentIndependentLowerBoundary|TestLoopResultMutableBoundaryPreservesOrdinaryAssignment|TestP15F04CellPayloadContextBoundaries|TestP15F04ClosedItemsCountGraphCorruptions|TestP15F04ClosedItemsCountNativeGraphs|TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries|TestP15F04KnownListLoopResultsFailClosed|TestP15F04LocalCellAdmissionBoundaries|TestP15F04LocalCellBoundaryPromotions|TestP15F04LocalCellConsumerNativeGraphs|TestP15F04LocalCellGraphRejectsCorruption|TestP15F04LocalCellOptionalDemand|TestP15F04LocalCellScopeRestoration|TestP15F04LocalCellUnsupportedInterfaces|TestP15F04MutableLocalAliasGraphRejectsCorruption|TestP15F04MutableLocalAliasNativeGraphs|TestP15F04MutableLocalAliasSemanticTypeBoundaries|TestP15F04NormalContinuationKeepsShapeBoundary|TestP15F04OptionalLoopBoundaryPreservesPresentResults|TestP15F04OptionalLoopPresentScalarGraphs|TestP15F04OptionalLoopResultsFailClosed|TestP15F04ReturnOnlyLoopBoundaries|TestP15F04SupportedLoopResultsRemainAvailable)$",
+    ".",
+    "./internal/language/lower",
+    "./internal/language/schema"
+  ],
+  "controllerBranch": "probe/cherri-p10r15-f04-original330-662c26d-20261129",
+  "current346InventorySHA256": "30ae8907120d6c85c7d7d28de32f35a0226194c407f6726deeccca7f712e7a5d",
+  "environment": {
+    "GOFLAGS": "-p=2 -mod=readonly",
+    "GOMAXPROCS": "2",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local"
+  },
+  "execution_authorized": true,
+  "explicitCGOOverride": null,
+  "explicitGOMEMLIMIT": null,
+  "goSeconds": 180,
+  "isolation": {
+    "basis": "Existing dedicated GitHub-hosted ubuntu-24.04-arm single-job contract, joined again to actual provider run/job identity.",
+    "originalObserver": "The Oracle-only shared-host observer remains retained in original owner/config evidence and is not invoked or claimed on GitHub-hosted Linux.",
+    "ownedProcess": "Byte-identical qualified helper467 closes every Go descendant/process group; original240/180/20 budgets retained.",
+    "publicDisclosure": "Proposed hosted transport, not a claim of replaying the original Oracle host-specific observer or absolute toolchain/cache paths."
+  },
+  "original330InventorySHA256": "e13092e2a74d0a41d050d3191e7d1439156c2e27b11785e45b053529c3e2674c",
+  "originalAdmission": {
+    "memory": 3221225472,
+    "root": 939524096,
+    "shm": 402653184,
+    "workspace": 1073741824
+  },
+  "originalConfigSHA256": "292ed6147b955bf82c77845f752d012f261efdb41e5615cfb27e6aa1f310582b",
+  "originalLiveFloor": {
+    "memory": 2147483648,
+    "root": 805306368,
+    "shm": 201326592,
+    "workspace": 805306368
+  },
+  "originalOwnerSHA256": "5ad9898d80b298c61482c60164eb1f98e4d49e8c340c8f032095c3263b01b658",
+  "originalRequiredIdentities": 330,
+  "parents": [
+    "755df09ecf6f68dd9692e8b7a5c291ebeffbfc89"
+  ],
+  "parentsByPackage": {
+    "github.com/electrikmilk/cherri": [
+      "TestP15F04CellPayloadContextBoundaries",
+      "TestP15F04ClosedItemsCountGraphCorruptions",
+      "TestP15F04ClosedItemsCountNativeGraphs",
+      "TestP15F04ClosedItemsCountPreservesUnsupportedBoundaries",
+      "TestP15F04KnownListLoopResultsFailClosed",
+      "TestP15F04LocalCellAdmissionBoundaries",
+      "TestP15F04LocalCellBoundaryPromotions",
+      "TestP15F04LocalCellConsumerNativeGraphs",
+      "TestP15F04LocalCellGraphRejectsCorruption",
+      "TestP15F04LocalCellOptionalDemand",
+      "TestP15F04LocalCellScopeRestoration",
+      "TestP15F04LocalCellUnsupportedInterfaces",
+      "TestP15F04MutableLocalAliasGraphRejectsCorruption",
+      "TestP15F04MutableLocalAliasNativeGraphs",
+      "TestP15F04MutableLocalAliasSemanticTypeBoundaries",
+      "TestP15F04NormalContinuationKeepsShapeBoundary",
+      "TestP15F04OptionalLoopBoundaryPreservesPresentResults",
+      "TestP15F04OptionalLoopPresentScalarGraphs",
+      "TestP15F04OptionalLoopResultsFailClosed",
+      "TestP15F04ReturnOnlyLoopBoundaries",
+      "TestP15F04SupportedLoopResultsRemainAvailable"
+    ],
+    "github.com/electrikmilk/cherri/internal/language/lower": [
+      "TestLoopResultCellsRequireNormalCompletion",
+      "TestLoopResultItemsCountPresenceDemand",
+      "TestLoopResultMutableAssignmentIndependentLowerBoundary",
+      "TestLoopResultMutableBoundaryPreservesOrdinaryAssignment"
+    ],
+    "github.com/electrikmilk/cherri/internal/language/schema": [
+      "TestLoopResultMutableAliasPlanKeepsClosedBoundaries",
+      "TestLoopResultMutableAliasPlanReachingOrigins"
+    ]
+  },
+  "pathMapping": "Original development working-volume reserve applies to actual hosted GITHUB_WORKSPACE; original root and shared-memory thresholds remain explicit. No original Oracle admission is reduced.",
+  "postProcessReserveSeconds": 20,
+  "producerStepMinutes": 6,
+  "qualifiedProcessHelperSHA256": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85",
+  "retainedNewDescendants": 16,
+  "schema": "cherri.f04-original.hosted-transport-proposal.v1",
+  "scope": "Focused current-source F04 only. The unchanged original330 identities and every current descendant must start and pass exactly once, with all27 parents and all3 packages; no skip/fail/duplicate/truncated stream accepted. Alias/native4 added parents remain in separate58. Full30-package/release/native gates remain pending.",
+  "source": "662c26dcebdc01fc7b26a55ba745bf0dede20be0",
+  "sourceFileCount": 8210,
+  "sourceProofBranch": "proof/cherri-p10r15-alias-native-integration-20261129",
+  "toolchain": "go version go1.24.13 linux/arm64",
+  "totalRequiredNamedIdentities": 346,
+  "transportBase": {
+    "C166Executed": false,
+    "path": "/var/cache/cherri-cache-integrated-b241ecb-20261129/controller-proposal-01/files/tools/ci/cache_nested/run.py",
+    "retainedExactFunctions": [
+      "require",
+      "sha",
+      "run",
+      "git",
+      "stable",
+      "snapshot"
+    ],
+    "sha256": "73b7cb908ce6530f0530452156f1934787b0740acddd4e25e60e5aff33322144",
+    "workflowPath": "/var/cache/cherri-cache-integrated-b241ecb-20261129/controller-proposal-01/files/.github/workflows/p10r15-cache-nested.yml",
+    "workflowSHA256": "7bb6b21dad6922fc623ead34fed42c15e06a370f31487bcec150cad8fb40cba7"
+  },
+  "tree": "eba7f4efd399a8f741c5c252852737456988e167",
+  "wholeSeconds": 240,
+  "workflowMinutes": 25
+}
