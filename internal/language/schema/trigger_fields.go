@@ -1,0 +1,492 @@
+package schema
+
+import (
+	"encoding/json"
+	"fmt"
+	"math"
+	"net/mail"
+	"regexp"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/google/uuid"
+)
+
+// All these field codecs are backed by the native iOS 27.2 parameter-state
+// witnesses in docs/apple-runtime/triggers-27. They do not fetch private picker
+// entries, enroll device resources, or enable any automation.
+type triggerFieldCodec func(any) (any, error)
+type triggerField struct {
+	alias, wire string
+	encode      triggerFieldCodec
+}
+
+type triggerRecordField struct {
+	key      string
+	encode   triggerFieldCodec
+	optional bool
+}
+
+func triggerText(v any) (any, error) {
+	if s, ok := v.(string); ok && strings.TrimSpace(s) != "" {
+		return s, nil
+	}
+	return nil, fmt.Errorf("expected nonempty literal text")
+}
+func triggerOptionalText(v any) (any, error) {
+	if s, ok := v.(string); ok {
+		return s, nil
+	}
+	return nil, fmt.Errorf("expected literal text")
+}
+func triggerBool(v any) (any, error) {
+	if b, ok := v.(bool); ok {
+		return b, nil
+	}
+	return nil, fmt.Errorf("expected boolean")
+}
+func triggerIntRange(min, max int64) triggerFieldCodec {
+	return func(v any) (any, error) {
+		var n int64
+		switch x := v.(type) {
+		case int:
+			n = int64(x)
+		case int64:
+			n = x
+		case uint64:
+			if x > math.MaxInt64 {
+				return nil, fmt.Errorf("integer too large")
+			}
+			n = int64(x)
+		case json.Number:
+			var err error
+			n, err = x.Int64()
+			if err != nil {
+				return nil, fmt.Errorf("expected integer")
+			}
+		default:
+			return nil, fmt.Errorf("expected integer")
+		}
+		if n < min || n > max {
+			return nil, fmt.Errorf("integer outside [%d,%d]", min, max)
+		}
+		return n, nil
+	}
+}
+func triggerNumberRange(min, max float64) triggerFieldCodec {
+	return func(v any) (any, error) {
+		var f float64
+		switch x := v.(type) {
+		case int:
+			f = float64(x)
+		case int64:
+			f = float64(x)
+		case float64:
+			f = x
+		case json.Number:
+			var err error
+			f, err = x.Float64()
+			if err != nil {
+				return nil, fmt.Errorf("expected number")
+			}
+		default:
+			return nil, fmt.Errorf("expected number")
+		}
+		if math.IsNaN(f) || math.IsInf(f, 0) || f < min || f > max {
+			return nil, fmt.Errorf("number outside [%g,%g]", min, max)
+		}
+		return f, nil
+	}
+}
+func triggerEnum(choices ...string) triggerFieldCodec {
+	return func(v any) (any, error) {
+		s, ok := v.(string)
+		if ok {
+			for _, choice := range choices {
+				if s == choice {
+					return s, nil
+				}
+			}
+		}
+		return nil, fmt.Errorf("expected one of %s", strings.Join(choices, ", "))
+	}
+}
+func triggerUUID(v any) (any, error) {
+	s, ok := v.(string)
+	if !ok {
+		return nil, fmt.Errorf("expected UUID")
+	}
+	u, err := uuid.Parse(s)
+	if err != nil || len(s) != 36 || u.String() != strings.ToLower(s) {
+		return nil, fmt.Errorf("expected canonical UUID")
+	}
+	return strings.ToUpper(u.String()), nil
+}
+func triggerRecord(fields ...triggerRecordField) triggerFieldCodec {
+	return func(v any) (any, error) {
+		input, ok := v.(map[string]any)
+		if !ok {
+			return nil, fmt.Errorf("expected record")
+		}
+		out := map[string]any{}
+		for _, f := range fields {
+			raw, present := input[f.key]
+			if !present {
+				if f.optional {
+					continue
+				}
+				return nil, fmt.Errorf("missing %s", f.key)
+			}
+			value, err := f.encode(raw)
+			if err != nil {
+				return nil, fmt.Errorf("%s: %w", f.key, err)
+			}
+			out[f.key] = value
+		}
+		if len(out) != len(input) {
+			return nil, fmt.Errorf("unexpected record field")
+		}
+		return out, nil
+	}
+}
+func triggerValues(v any) []any {
+	switch a := v.(type) {
+	case []any:
+		return a
+	case []string:
+		out := make([]any, len(a))
+		for i, item := range a {
+			out[i] = item
+		}
+		return out
+	default:
+		return []any{v}
+	}
+}
+
+// Apple's picker states collapse a singleton into the serialized item itself.
+func triggerPicker(codec triggerFieldCodec) triggerFieldCodec {
+	return func(v any) (any, error) {
+		values := triggerValues(v)
+		if len(values) == 0 {
+			return nil, fmt.Errorf("empty selection; omit the field or explicitly choose all")
+		}
+		out := make([]any, 0, len(values))
+		seen := map[string]bool{}
+		for _, item := range values {
+			x, err := codec(item)
+			if err != nil {
+				return nil, err
+			}
+			key, err := json.Marshal(x)
+			if err != nil {
+				return nil, err
+			}
+			if seen[string(key)] {
+				return nil, fmt.Errorf("duplicate picker selection")
+			}
+			seen[string(key)] = true
+			out = append(out, x)
+		}
+		if len(out) == 1 {
+			return out[0], nil
+		}
+		return out, nil
+	}
+}
+func triggerNumberPicker(key string) triggerFieldCodec {
+	return triggerPicker(func(v any) (any, error) {
+		n, err := triggerIntRange(1, math.MaxInt32)(v)
+		if err != nil {
+			return nil, err
+		}
+		return map[string]any{key: n}, nil
+	})
+}
+func triggerINObject(v any) (any, error) {
+	r, err := triggerRecord(triggerRecordField{"identifier", triggerText, false}, triggerRecordField{"name", triggerText, false})(v)
+	if err != nil {
+		return nil, err
+	}
+	m := r.(map[string]any)
+	return map[string]any{"Identifier": m["identifier"], "DisplayString": m["name"]}, nil
+}
+
+var phoneHandlePattern = regexp.MustCompile(`^\+?[0-9]{3,20}$`)
+
+func triggerContactHandles(email bool) triggerFieldCodec {
+	return func(v any) (any, error) {
+		values := triggerValues(v)
+		if len(values) == 0 {
+			return nil, fmt.Errorf("empty contact filter")
+		}
+		entries := make([]any, 0, len(values))
+		seen := map[string]bool{}
+		for _, item := range values {
+			raw, err := triggerText(item)
+			if err != nil {
+				return nil, err
+			}
+			s := raw.(string)
+			var kind int64
+			var key string
+			if email || strings.Contains(s, "@") {
+				a, err := mail.ParseAddress(s)
+				if err != nil || a.Address != s || a.Name != "" {
+					return nil, fmt.Errorf("expected literal email address")
+				}
+				kind, key = 2, "link.contentkit.emailaddress"
+			} else {
+				if !phoneHandlePattern.MatchString(s) {
+					return nil, fmt.Errorf("expected phone number or email address")
+				}
+				kind, key = 1, "link.contentkit.phonenumber"
+			}
+			if seen[s] {
+				return nil, fmt.Errorf("duplicate contact filter")
+			}
+			seen[s] = true
+			entries = append(entries, map[string]any{"EntryType": kind, "SerializedEntry": map[string]any{key: s}})
+		}
+		return map[string]any{"WFSerializationType": "WFContactFieldValue", "Value": map[string]any{"WFContactFieldValues": entries}}, nil
+	}
+}
+func triggerClock(v any) (any, error) {
+	s, ok := v.(string)
+	if !ok {
+		return nil, fmt.Errorf("expected HH:MM")
+	}
+	t, err := time.Parse("15:04", s)
+	if err != nil || len(s) != 5 {
+		return nil, fmt.Errorf("expected 24-hour HH:MM")
+	}
+	return map[string]any{"hour": int64(t.Hour()), "minute": int64(t.Minute())}, nil
+}
+func triggerRecurrence(v any) (any, error) {
+	// Numeric Foundation recurrence frequencies 3/4/5 and interval were
+	// accepted by the native serializer. More elaborate recurrence states
+	// retain exact native.workflow fallback rather than guessed weekday wire.
+	return triggerRecord(triggerRecordField{"frequency", triggerIntRange(3, 5), false}, triggerRecordField{"interval", triggerIntRange(1, 366), false})(v)
+}
+func triggerLocation(v any) (any, error) {
+	r, err := triggerRecord(triggerRecordField{"name", triggerText, false}, triggerRecordField{"latitude", triggerNumberRange(-90, 90), false}, triggerRecordField{"longitude", triggerNumberRange(-180, 180), false})(v)
+	if err != nil {
+		return nil, err
+	}
+	m := r.(map[string]any)
+	return map[string]any{"locationName": m["name"], "placemark": map[string]any{"location": map[string]any{
+		"latitude": m["latitude"], "longitude": m["longitude"], "altitude": float64(0), "horizontalAccuracy": float64(0),
+		"verticalAccuracy": float64(-1), "course": float64(-1), "speed": float64(-1), "timestamp": time.Unix(0, 0).UTC(),
+	}}}, nil
+}
+func triggerPredicate(v any) (any, error) {
+	// This is the explicit native predicate-table form, not a second filter
+	// compiler. Only literal plist-compatible values are allowed.
+	m, ok := v.(map[string]any)
+	if !ok || m["WFSerializationType"] != "WFContentPredicateTableTemplate" || len(m) != 2 {
+		return nil, fmt.Errorf("expected native WFContentPredicateTableTemplate record")
+	}
+	body, ok := m["Value"].(map[string]any)
+	if !ok || len(body) != 3 {
+		return nil, fmt.Errorf("invalid native predicate body")
+	}
+	prefix, err := triggerIntRange(0, 1)(body["WFActionParameterFilterPrefix"])
+	if err != nil {
+		return nil, err
+	}
+	bounded, err := triggerBool(body["WFContentPredicateBoundedDate"])
+	if err != nil {
+		return nil, err
+	}
+	rows, ok := body["WFActionParameterFilterTemplates"].([]any)
+	if !ok {
+		return nil, fmt.Errorf("expected predicate rows")
+	}
+	// Nonempty rows have subject-specific property/operator codecs. They
+	// must be preserved from a real native export through native.workflow.
+	if len(rows) != 0 {
+		return nil, fmt.Errorf("nonempty predicate rows require exact native.workflow import; use named text/contact filters for authoring")
+	}
+	return map[string]any{"WFSerializationType": "WFContentPredicateTableTemplate", "Value": map[string]any{"WFActionParameterFilterPrefix": prefix, "WFContentPredicateBoundedDate": bounded, "WFActionParameterFilterTemplates": []any{}}}, nil
+}
+
+var extendedTriggerFields = map[string][]triggerField{
+	"alarm": {{"alarms", "WFAlarms", triggerPicker(triggerRecord(
+		triggerRecordField{"alarmID", triggerUUID, false}, triggerRecordField{"cachedDescription", triggerText, false}, triggerRecordField{"isSleepAlarm", triggerBool, false},
+	))}},
+	"workout": {{"types", "WFWorkoutTypes", triggerNumberPicker("activityType")}},
+	"wallet": {
+		{"cards", "WFWalletCards", triggerPicker(triggerRecord(triggerRecordField{"passUniqueID", triggerText, false}, triggerRecordField{"cachedDescription", triggerText, false}))},
+		{"merchantTypes", "WFWalletMerchantTypes", triggerNumberPicker("merchantType")},
+		{"merchants", "WFWalletMerchants", triggerPicker(triggerRecord(triggerRecordField{"displayName", triggerText, false}, triggerRecordField{"uniqueIdentifier", triggerText, false}, triggerRecordField{"logoURL", triggerOptionalText, false}, triggerRecordField{"merchantType", triggerIntRange(1, math.MaxInt32), false}))},
+	},
+	"email": {
+		{"senders", "WFEmailSender", triggerContactHandles(true)}, {"recipients", "WFEmailRecipient", triggerContactHandles(true)},
+		{"subject", "WFEmailSubjectContains", triggerText},
+		{"accounts", "WFEmailAccount", triggerPicker(triggerRecord(triggerRecordField{"accountIdentifier", triggerText, false}, triggerRecordField{"cachedDescription", triggerText, false}))},
+	},
+	"message":          {{"senders", "WFMessageSender", triggerContactHandles(false)}, {"contains", "WFMessageContains", triggerText}},
+	"notification":     {{"title", "Title", triggerText}, {"subtitle", "Subtitle", triggerText}, {"body", "Body", triggerText}, {"conditions", "Conditions", triggerPredicate}},
+	"nfc":              {{"tag", "WFNFCTag", triggerINObject}},
+	"focus":            {{"mode", "WFFocusMode", triggerINObject}},
+	"soundrecognition": {{"sounds", "WFSounds", triggerPicker(triggerText)}},
+	"timeofday": {
+		{"time", "WFTimeComponents", triggerClock},
+		{"offset", "WFTimeOffset", triggerEnum("4_hours_before", "3_hours_before", "2_hours_before", "1_hour_before", "45_mins_before", "30_mins_before", "15_mins_before", "at_time", "15_mins_after", "30_mins_after", "45_mins_after", "1_hour_after", "2_hours_after", "3_hours_after", "4_hours_after")},
+		{"recurrence", "WFRecurrence", triggerRecurrence},
+	},
+	"arrive": {{"location", "WFArriveLocation", triggerLocation}, {"start", "WFArriveStartTimeComponents", triggerClock}, {"end", "WFArriveEndTimeComponents", triggerClock}},
+	"leave":  {{"location", "WFLeaveLocation", triggerLocation}, {"start", "WFLeaveStartTimeComponents", triggerClock}, {"end", "WFLeaveEndTimeComponents", triggerClock}},
+}
+
+func encodeExtendedTriggerFields(family string, args, params map[string]any) error {
+	f := strings.ToLower(family)
+	// The OS keeps local bookmark / legacy trigger data in its own database.
+	// A shared shortcut may carry an unconfigured trigger header but not a
+	// fabricated, transferable security-scoped bookmark.
+	if f == "file" || f == "folder" || f == "diskmount" {
+		if len(args) != 1 || args["configureOnDevice"] != true {
+			return fmt.Errorf("trigger %q requires configureOnDevice: true; select the resource in Shortcuts", family)
+		}
+		return nil
+	}
+	if f == "wallet" {
+		if v, ok := args["all"]; ok {
+			if v != true || len(args) != 1 {
+				return fmt.Errorf("wallet all: true is exclusive with specific selections")
+			}
+			return nil
+		}
+	}
+	for _, field := range extendedTriggerFields[f] {
+		if value, ok := args[field.alias]; ok {
+			encoded, err := field.encode(value)
+			if err != nil {
+				return fmt.Errorf("trigger %q parameter %q: %w", family, field.alias, err)
+			}
+			params[field.wire] = encoded
+			delete(args, field.alias)
+		}
+	}
+	for key := range args {
+		return fmt.Errorf("unsupported parameter %q for trigger %q", key, family)
+	}
+	switch f {
+	case "email", "message", "wallet":
+		if len(params) == 0 {
+			return fmt.Errorf("trigger %q requires at least one filter (wallet may explicitly use all: true)", family)
+		}
+	case "nfc":
+		if params["WFNFCTag"] == nil {
+			return fmt.Errorf("nfc requires tag identifier and name")
+		}
+	case "focus":
+		if params["WFFocusMode"] == nil {
+			return fmt.Errorf("focus requires mode identifier and name")
+		}
+	case "soundrecognition":
+		if params["WFSounds"] == nil {
+			return fmt.Errorf("soundRecognition requires at least one sound")
+		}
+	case "timeofday":
+		if params["WFTimeEvent"] == "time" {
+			if params["WFTimeComponents"] == nil || params["WFTimeOffset"] != nil {
+				return fmt.Errorf("timeOfDay time requires HH:MM and does not accept solar offset")
+			}
+		} else if params["WFTimeComponents"] != nil {
+			return fmt.Errorf("solar timeOfDay does not accept a clock time")
+		}
+		if params["WFRecurrence"] == nil {
+			params["WFRecurrence"] = map[string]any{"frequency": int64(3), "interval": int64(1)}
+		}
+	case "arrive", "leave":
+		prefix := "WFArrive"
+		if f == "leave" {
+			prefix = "WFLeave"
+		}
+		if params[prefix+"Location"] == nil {
+			return fmt.Errorf("%s requires a named coordinate location", family)
+		}
+		start, end := params[prefix+"StartTimeComponents"] != nil, params[prefix+"EndTimeComponents"] != nil
+		if start != end {
+			return fmt.Errorf("%s time range requires both start and end", family)
+		}
+		params[prefix+"TimeRange"] = start
+	}
+	return nil
+}
+
+// Apple emits the date-components trigger minimum separately from workflow
+// minimum-version metadata (captured on iOS 27.2 / build 24B8117).
+func NativeTriggerMinimumClientVersion(params map[string]any) string {
+	for _, key := range []string{"WFTimeComponents", "WFArriveStartTimeComponents", "WFArriveEndTimeComponents", "WFLeaveStartTimeComponents", "WFLeaveEndTimeComponents"} {
+		if params[key] != nil {
+			return "5114"
+		}
+	}
+	return ""
+}
+
+// Reject duplicate nested JSON keys as well as dynamic/nonliteral syntax.
+func decodeTriggerJSONValue(d *json.Decoder, depth int) (any, error) {
+	if depth > 32 {
+		return nil, fmt.Errorf("trigger argument nesting too deep")
+	}
+	token, err := d.Token()
+	if err != nil {
+		return nil, err
+	}
+	switch token {
+	case json.Delim('{'):
+		out := map[string]any{}
+		for d.More() {
+			k, err := d.Token()
+			if err != nil {
+				return nil, err
+			}
+			key, ok := k.(string)
+			if !ok {
+				return nil, fmt.Errorf("invalid record key")
+			}
+			if _, ok := out[key]; ok {
+				return nil, fmt.Errorf("duplicate record key %q", key)
+			}
+			v, err := decodeTriggerJSONValue(d, depth+1)
+			if err != nil {
+				return nil, err
+			}
+			out[key] = v
+		}
+		end, err := d.Token()
+		if err != nil || end != json.Delim('}') {
+			return nil, fmt.Errorf("unterminated record")
+		}
+		return out, nil
+	case json.Delim('['):
+		out := []any{}
+		for d.More() {
+			v, err := decodeTriggerJSONValue(d, depth+1)
+			if err != nil {
+				return nil, err
+			}
+			out = append(out, v)
+		}
+		end, err := d.Token()
+		if err != nil || end != json.Delim(']') {
+			return nil, fmt.Errorf("unterminated list")
+		}
+		return out, nil
+	default:
+		switch v := token.(type) {
+		case string, bool:
+			return v, nil
+		case json.Number:
+			if _, err := strconv.ParseFloat(v.String(), 64); err != nil {
+				return nil, fmt.Errorf("invalid number")
+			}
+			return v, nil
+		}
+		return nil, fmt.Errorf("unsupported literal trigger value")
+	}
+}

@@ -12,6 +12,7 @@ type AutomationTrigger struct {
 	WFTriggerIdentifier           string
 	WFTriggerSerializedParameters map[string]any
 	WFTriggerUUID                 string
+	WFTriggerMinimumClientVersion string `plist:",omitempty"`
 }
 
 var automationTriggers []AutomationTrigger
@@ -95,6 +96,7 @@ func collectTrigger() {
 		WFTriggerIdentifier:           triggerIdentifiers[collectIdentifier],
 		WFTriggerSerializedParameters: triggerParams,
 		WFTriggerUUID:                 triggerUUID,
+		WFTriggerMinimumClientVersion: schema.NativeTriggerMinimumClientVersion(triggerParams),
 	})
 }
 

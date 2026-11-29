@@ -1,0 +1,578 @@
+{
+  "platform": "iOS 27.2 24B8117",
+  "scope": "Actual compiler-generated synthetic fixture, native parameter-state reconstruction and export; not signed installation or event firing",
+  "rows": [
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFAlarmTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFAlarmTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFAlarms": {
+            "alarmID": "10000000-0000-4000-8000-000000000001",
+            "cachedDescription": "Synthetic",
+            "isSleepAlarm": false
+          },
+          "WFAlarmState": "stopped"
+        },
+        "WFTriggerUUID": "4625f3e1-6821-49f3-a922-31cd752fbe68"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFAlarmTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFAlarms": {
+            "alarmID": "10000000-0000-4000-8000-000000000001",
+            "cachedDescription": "Synthetic",
+            "isSleepAlarm": false
+          },
+          "WFAlarmState": "stopped"
+        },
+        "WFTriggerUUID": "4625f3e1-6821-49f3-a922-31cd752fbe68"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFArriveLocationTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFArriveLocationTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFArriveLocation": {
+            "locationName": "Synthetic",
+            "placemark": {
+              "location": {
+                "altitude": 0,
+                "course": -1,
+                "horizontalAccuracy": 0,
+                "latitude": 0,
+                "longitude": 0,
+                "speed": -1,
+                "timestamp": {
+                  "$date": 0
+                },
+                "verticalAccuracy": -1
+              }
+            }
+          },
+          "WFArriveTimeRange": false
+        },
+        "WFTriggerUUID": "24f14063-36ee-47a4-bdea-fa73f2815430"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFArriveLocationTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFArriveLocation": {
+            "locationName": "Synthetic",
+            "placemark": {
+              "location": {
+                "altitude": 0,
+                "course": -1,
+                "horizontalAccuracy": 0,
+                "latitude": 0,
+                "longitude": 0,
+                "speed": -1,
+                "timestamp": {
+                  "$date": 0
+                },
+                "verticalAccuracy": -1
+              }
+            }
+          },
+          "WFArriveTimeRange": false
+        },
+        "WFTriggerUUID": "24f14063-36ee-47a4-bdea-fa73f2815430"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFLeaveLocationTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFLeaveLocationTrigger",
+        "WFTriggerMinimumClientVersion": "5114",
+        "WFTriggerSerializedParameters": {
+          "WFLeaveEndTimeComponents": {
+            "hour": 17,
+            "minute": 0
+          },
+          "WFLeaveLocation": {
+            "locationName": "Synthetic",
+            "placemark": {
+              "location": {
+                "altitude": 0,
+                "course": -1,
+                "horizontalAccuracy": 0,
+                "latitude": 0,
+                "longitude": 0,
+                "speed": -1,
+                "timestamp": {
+                  "$date": 0
+                },
+                "verticalAccuracy": -1
+              }
+            }
+          },
+          "WFLeaveStartTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFLeaveTimeRange": true
+        },
+        "WFTriggerUUID": "ff97023d-2765-4eba-988d-a2249b81a8f8"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFLeaveLocationTrigger",
+        "WFTriggerMinimumClientVersion": "5114",
+        "WFTriggerSerializedParameters": {
+          "WFLeaveEndTimeComponents": {
+            "hour": 17,
+            "minute": 0
+          },
+          "WFLeaveLocation": {
+            "locationName": "Synthetic",
+            "placemark": {
+              "location": {
+                "altitude": 0,
+                "course": -1,
+                "horizontalAccuracy": 0,
+                "latitude": 0,
+                "longitude": 0,
+                "speed": -1,
+                "timestamp": {
+                  "$date": 0
+                },
+                "verticalAccuracy": -1
+              }
+            }
+          },
+          "WFLeaveStartTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFLeaveTimeRange": true
+        },
+        "WFTriggerUUID": "ff97023d-2765-4eba-988d-a2249b81a8f8"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFEmailTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFEmailTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFEmailAccount": {
+            "accountIdentifier": "synthetic",
+            "cachedDescription": "Synthetic"
+          },
+          "WFEmailSender": {
+            "Value": {
+              "WFContactFieldValues": [
+                {
+                  "EntryType": 2,
+                  "SerializedEntry": {
+                    "link.contentkit.emailaddress": "test@example.invalid"
+                  }
+                }
+              ]
+            },
+            "WFSerializationType": "WFContactFieldValue"
+          },
+          "WFEmailSubjectContains": "Synthetic"
+        },
+        "WFTriggerUUID": "2780f046-5ab5-418f-b41c-a320d8971859"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFEmailTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFEmailAccount": {
+            "accountIdentifier": "synthetic",
+            "cachedDescription": "Synthetic"
+          },
+          "WFEmailSender": {
+            "Value": {
+              "WFContactFieldValues": [
+                {
+                  "EntryType": 2,
+                  "SerializedEntry": {
+                    "link.contentkit.emailaddress": "test@example.invalid"
+                  }
+                }
+              ]
+            },
+            "WFSerializationType": "WFContactFieldValue"
+          },
+          "WFEmailSubjectContains": "Synthetic"
+        },
+        "WFTriggerUUID": "2780f046-5ab5-418f-b41c-a320d8971859"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFMessageTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFMessageTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFMessageContains": "Synthetic",
+          "WFMessageSender": {
+            "Value": {
+              "WFContactFieldValues": [
+                {
+                  "EntryType": 1,
+                  "SerializedEntry": {
+                    "link.contentkit.phonenumber": "+12025550100"
+                  }
+                }
+              ]
+            },
+            "WFSerializationType": "WFContactFieldValue"
+          }
+        },
+        "WFTriggerUUID": "9937a00b-16b3-4d04-b42c-76ea6594b6fe"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFMessageTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFMessageContains": "Synthetic",
+          "WFMessageSender": {
+            "Value": {
+              "WFContactFieldValues": [
+                {
+                  "EntryType": 1,
+                  "SerializedEntry": {
+                    "link.contentkit.phonenumber": "+12025550100"
+                  }
+                }
+              ]
+            },
+            "WFSerializationType": "WFContactFieldValue"
+          }
+        },
+        "WFTriggerUUID": "9937a00b-16b3-4d04-b42c-76ea6594b6fe"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFNFCTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFNFCTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFNFCTag": {
+            "DisplayString": "Synthetic",
+            "Identifier": "synthetic-test"
+          }
+        },
+        "WFTriggerUUID": "16991522-1992-4390-acc9-4bc037490d20"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFNFCTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFNFCTag": {
+            "DisplayString": "Synthetic",
+            "Identifier": "synthetic-test"
+          }
+        },
+        "WFTriggerUUID": "16991522-1992-4390-acc9-4bc037490d20"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFUserFocusActivityTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFUserFocusActivityTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFFocusEvent": "both",
+          "WFFocusMode": {
+            "DisplayString": "Synthetic",
+            "Identifier": "synthetic-test"
+          }
+        },
+        "WFTriggerUUID": "78a34c7b-16ce-43b1-b30e-2b848171aad5"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFUserFocusActivityTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFFocusEvent": "both",
+          "WFFocusMode": {
+            "DisplayString": "Synthetic",
+            "Identifier": "synthetic-test"
+          }
+        },
+        "WFTriggerUUID": "78a34c7b-16ce-43b1-b30e-2b848171aad5"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFSoundRecognitionTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFSoundRecognitionTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFSounds": [
+            "dog",
+            "doorbell"
+          ]
+        },
+        "WFTriggerUUID": "f12f7ea6-dbed-4b82-aa02-b189926d07d5"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFSoundRecognitionTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFSounds": [
+            "dog",
+            "doorbell"
+          ]
+        },
+        "WFTriggerUUID": "f12f7ea6-dbed-4b82-aa02-b189926d07d5"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFTimeOfDayTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFTimeOfDayTrigger",
+        "WFTriggerMinimumClientVersion": "5114",
+        "WFTriggerSerializedParameters": {
+          "WFRecurrence": {
+            "frequency": 3,
+            "interval": 1
+          },
+          "WFTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFTimeEvent": "time"
+        },
+        "WFTriggerUUID": "60a919bd-209d-42e6-846e-95c82e2b407d"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFTimeOfDayTrigger",
+        "WFTriggerMinimumClientVersion": "5114",
+        "WFTriggerSerializedParameters": {
+          "WFRecurrence": {
+            "calendar": {
+              "$data": "eyJjdXJyZW50IjoxLCJmaXJzdFdlZWtkYXkiOjIsImlkZW50aWZpZXIiOiJncmVnb3JpYW4iLCJsb2NhbGUiOnsiY3VycmVudCI6MSwiaWRlbnRpZmllciI6ImVuX0ZSIiwicHJlZmVyZW5jZXMiOnsibGFuZ3MiOlsiZW4tRlIiXSwibG9jYWxlIjoiZW5fRlIifX0sIm1pbmltdW1EYXlzSW5GaXJzdFdlZWsiOjQsInRpbWVab25lIjp7ImlkZW50aWZpZXIiOiJFdXJvcGVcL1BhcmlzIn19"
+            },
+            "daysOfTheMonth": [],
+            "daysOfTheYear": [],
+            "frequency": 3,
+            "hours": [],
+            "interval": 1,
+            "matchingPolicy": "nextTimePreservingSmallerComponents",
+            "minutes": [],
+            "months": [],
+            "repeatedTimePolicy": "first",
+            "seconds": [],
+            "setPositions": [],
+            "weekdays": [],
+            "weeks": []
+          },
+          "WFTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFTimeEvent": "time"
+        },
+        "WFTriggerUUID": "60a919bd-209d-42e6-846e-95c82e2b407d"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFWalletTransactionTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFWalletTransactionTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFWalletCards": {
+            "cachedDescription": "Synthetic",
+            "passUniqueID": "synthetic"
+          },
+          "WFWalletMerchants": {
+            "displayName": "Synthetic",
+            "logoURL": "",
+            "merchantType": 1,
+            "uniqueIdentifier": "synthetic"
+          },
+          "WFWalletMerchantTypes": {
+            "merchantType": 1
+          }
+        },
+        "WFTriggerUUID": "0f333a72-2a10-4689-9867-5a367a30d745"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFWalletTransactionTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFWalletCards": {
+            "cachedDescription": "Synthetic",
+            "passUniqueID": "synthetic"
+          },
+          "WFWalletMerchants": {
+            "displayName": "Synthetic",
+            "logoURL": "",
+            "merchantType": 1,
+            "uniqueIdentifier": "synthetic"
+          },
+          "WFWalletMerchantTypes": {
+            "merchantType": 1
+          }
+        },
+        "WFTriggerUUID": "0f333a72-2a10-4689-9867-5a367a30d745"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFWorkoutTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFWorkoutTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFWorkoutEvent": "both",
+          "WFWorkoutTypes": [
+            {
+              "activityType": 13
+            },
+            {
+              "activityType": 37
+            }
+          ]
+        },
+        "WFTriggerUUID": "1422d2df-0bbc-4356-8f17-0a33ee248997"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFWorkoutTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFWorkoutEvent": "both",
+          "WFWorkoutTypes": [
+            {
+              "activityType": 13
+            },
+            {
+              "activityType": 37
+            }
+          ]
+        },
+        "WFTriggerUUID": "1422d2df-0bbc-4356-8f17-0a33ee248997"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFFileTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFFileTrigger",
+        "WFTriggerSerializedParameters": {},
+        "WFTriggerUUID": "68f8f8f9-2aac-49e7-9c58-2bbe5d27e9fe"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFFileTrigger",
+        "WFTriggerSerializedParameters": {},
+        "WFTriggerUUID": "68f8f8f9-2aac-49e7-9c58-2bbe5d27e9fe"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFFolderTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFFolderTrigger",
+        "WFTriggerSerializedParameters": {},
+        "WFTriggerUUID": "f48a0b99-7347-4365-ad26-ee0317c6f152"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFFolderTrigger",
+        "WFTriggerSerializedParameters": {},
+        "WFTriggerUUID": "f48a0b99-7347-4365-ad26-ee0317c6f152"
+      }
+    },
+    {
+      "error": "",
+      "exportSucceeded": 1,
+      "id": "WFDiskMountTrigger",
+      "input": {
+        "WFTriggerIdentifier": "WFDiskMountTrigger",
+        "WFTriggerSerializedParameters": {},
+        "WFTriggerUUID": "96d92512-fb69-4bbe-a1f8-fc03e20ab6c6"
+      },
+      "lost": [],
+      "minimumVersionPreserved": true,
+      "ok": true,
+      "sameIdentifier": true,
+      "sameUUID": true,
+      "serialized": {
+        "WFTriggerIdentifier": "WFDiskMountTrigger",
+        "WFTriggerSerializedParameters": {},
+        "WFTriggerUUID": "96d92512-fb69-4bbe-a1f8-fc03e20ab6c6"
+      }
+    }
+  ]
+}

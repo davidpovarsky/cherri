@@ -10,8 +10,8 @@ import (
 )
 
 // NativeTriggerSpec describes an observed WorkflowKit trigger. Authorable
-// definitions have codecs proven by native parameter-state inspection;
-// discovery-only definitions deliberately do not imply usable authoring.
+// definitions have a typed codec or explicit local-configuration grammar.
+// Authoring availability does not assert on-device event execution.
 type NativeTriggerSpec struct {
 	Identifier     string
 	EventKey       string
@@ -32,20 +32,20 @@ var NativeTriggerSpecs = map[string]NativeTriggerSpec{
 	"carPlay":          {Identifier: "WFCarPlayConnectionTrigger", EventKey: "WFCarPlayConnectionType", Events: []string{"connect", "disconnect", "both"}, Authorable: true},
 	"keyboard":         {Identifier: "WFKeyboardTrigger", EventKey: "WFConnectionType", Events: []string{"connect", "disconnect", "both"}, Authorable: true},
 	"sleep":            {Identifier: "WFSleepTrigger", EventKey: "WFSleepMode", Events: []string{"wind_down", "bedtime", "wake_up"}, Authorable: true},
-	"alarm":            {Identifier: "WFAlarmTrigger", EventKey: "WFAlarmState", Events: []string{"firing", "snoozed", "stopped"}, DiscoveredKeys: []string{"WFAlarms"}},
-	"arrive":           {Identifier: "WFArriveLocationTrigger", DiscoveredKeys: []string{"WFArriveLocation", "WFArriveTimeRange", "WFArriveStartTimeComponents", "WFArriveEndTimeComponents"}},
-	"leave":            {Identifier: "WFLeaveLocationTrigger", DiscoveredKeys: []string{"WFLeaveLocation", "WFLeaveTimeRange", "WFLeaveStartTimeComponents", "WFLeaveEndTimeComponents"}},
-	"email":            {Identifier: "WFEmailTrigger", DiscoveredKeys: []string{"WFEmailConditions", "WFEmailSender", "WFEmailSubjectContains", "WFEmailAccount", "WFEmailRecipient"}},
-	"message":          {Identifier: "WFMessageTrigger", DiscoveredKeys: []string{"WFMessageConditions", "WFMessageSender", "WFMessageContains"}},
-	"nfc":              {Identifier: "WFNFCTrigger", DiscoveredKeys: []string{"WFNFCTag"}},
-	"focus":            {Identifier: "WFUserFocusActivityTrigger", EventKey: "WFFocusEvent", Events: []string{"enable", "disable", "both"}, DiscoveredKeys: []string{"WFFocusMode"}},
-	"soundRecognition": {Identifier: "WFSoundRecognitionTrigger", DiscoveredKeys: []string{"WFSounds"}},
-	"timeOfDay":        {Identifier: "WFTimeOfDayTrigger", EventKey: "WFTimeEvent", Events: []string{"time", "sunrise", "sunset"}, DiscoveredKeys: []string{"WFTimeComponents", "WFTimeOffset", "WFRecurrence"}},
-	"wallet":           {Identifier: "WFWalletTransactionTrigger", DiscoveredKeys: []string{"WFWalletCards", "WFWalletMerchantTypes", "WFWalletMerchants"}},
-	"workout":          {Identifier: "WFWorkoutTrigger", EventKey: "WFWorkoutEvent", Events: []string{"start", "end", "both"}, DiscoveredKeys: []string{"WFWorkoutTypes"}},
-	"file":             {Identifier: "WFFileTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}},
-	"folder":           {Identifier: "WFFolderTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}},
-	"diskMount":        {Identifier: "WFDiskMountTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}},
+	"alarm":            {Identifier: "WFAlarmTrigger", EventKey: "WFAlarmState", Events: []string{"firing", "snoozed", "stopped"}, DiscoveredKeys: []string{"WFAlarms"}, Authorable: true},
+	"arrive":           {Identifier: "WFArriveLocationTrigger", DiscoveredKeys: []string{"WFArriveLocation", "WFArriveTimeRange", "WFArriveStartTimeComponents", "WFArriveEndTimeComponents"}, Authorable: true},
+	"leave":            {Identifier: "WFLeaveLocationTrigger", DiscoveredKeys: []string{"WFLeaveLocation", "WFLeaveTimeRange", "WFLeaveStartTimeComponents", "WFLeaveEndTimeComponents"}, Authorable: true},
+	"email":            {Identifier: "WFEmailTrigger", DiscoveredKeys: []string{"WFEmailConditions", "WFEmailSender", "WFEmailSubjectContains", "WFEmailAccount", "WFEmailRecipient"}, Authorable: true},
+	"message":          {Identifier: "WFMessageTrigger", DiscoveredKeys: []string{"WFMessageConditions", "WFMessageSender", "WFMessageContains"}, Authorable: true},
+	"nfc":              {Identifier: "WFNFCTrigger", DiscoveredKeys: []string{"WFNFCTag"}, Authorable: true},
+	"focus":            {Identifier: "WFUserFocusActivityTrigger", EventKey: "WFFocusEvent", Events: []string{"enable", "disable", "both"}, DiscoveredKeys: []string{"WFFocusMode"}, Authorable: true},
+	"soundRecognition": {Identifier: "WFSoundRecognitionTrigger", DiscoveredKeys: []string{"WFSounds"}, Authorable: true},
+	"timeOfDay":        {Identifier: "WFTimeOfDayTrigger", EventKey: "WFTimeEvent", Events: []string{"time", "sunrise", "sunset"}, DiscoveredKeys: []string{"WFTimeComponents", "WFTimeOffset", "WFRecurrence"}, Authorable: true},
+	"wallet":           {Identifier: "WFWalletTransactionTrigger", DiscoveredKeys: []string{"WFWalletCards", "WFWalletMerchantTypes", "WFWalletMerchants"}, Authorable: true},
+	"workout":          {Identifier: "WFWorkoutTrigger", EventKey: "WFWorkoutEvent", Events: []string{"start", "end", "both"}, DiscoveredKeys: []string{"WFWorkoutTypes"}, Authorable: true},
+	"file":             {Identifier: "WFFileTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true},
+	"folder":           {Identifier: "WFFolderTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true},
+	"diskMount":        {Identifier: "WFDiskMountTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true},
 }
 
 func init() {
@@ -89,11 +89,12 @@ func BuildNativeTriggerParameters(family string, args map[string]any) (map[strin
 	if !ok || !spec.Authorable {
 		return nil, fmt.Errorf("unsupported trigger family %q (native codec not verified)", family)
 	}
-	for key := range args {
+	extra := map[string]any{}
+	for key, value := range args {
 		if (key == "event" && spec.EventKey != "") || (key == "apps" && spec.AppKey != "") {
 			continue
 		}
-		return nil, fmt.Errorf("unsupported parameter %q for trigger %q", key, family)
+		extra[key] = value
 	}
 	params := map[string]any{}
 	if spec.EventKey != "" {
@@ -150,6 +151,9 @@ func BuildNativeTriggerParameters(family string, args map[string]any) (map[strin
 			params[spec.AppKey] = descriptors
 		}
 	}
+	if err := encodeExtendedTriggerFields(family, extra, params); err != nil {
+		return nil, err
+	}
 	return params, nil
 }
 
@@ -157,6 +161,7 @@ func BuildNativeTriggerParameters(family string, args map[string]any) (map[strin
 // is deliberately limited to literal configuration (no runtime evaluation).
 func DecodeNativeTriggerArguments(family, input string) (map[string]any, error) {
 	d := json.NewDecoder(strings.NewReader(input))
+	d.UseNumber()
 	open, err := d.Token()
 	if err != nil || open != json.Delim('{') {
 		return nil, fmt.Errorf("trigger %q expects a JSON object", family)
@@ -174,8 +179,8 @@ func DecodeNativeTriggerArguments(family, input string) (map[string]any, error) 
 		if _, exists := args[key]; exists {
 			return nil, fmt.Errorf("duplicate trigger argument %q", key)
 		}
-		var value any
-		if err := d.Decode(&value); err != nil {
+		value, err := decodeTriggerJSONValue(d, 0)
+		if err != nil {
 			return nil, err
 		}
 		args[key] = value

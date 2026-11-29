@@ -51,3 +51,66 @@ All six named groups PASS (10.406s). The import oracle tests exact XML/binary hy
 14 of 28 families are named-authorable; 14 are inventory-only: alarm, arrive, leave, email, message, nfc, focus, soundRecognition, timeOfDay, wallet, workout, file, folder, diskMount. Rich picker codecs and notification conditions, target availability, enablement and input binding remain open. The seven old families are not newly certified for every native parameter. The existing lossless importer preserves arbitrary trigger metadata, not a named authoring/runtime guarantee.
 
 Integrate through the primary Cherri branch owner after the outstanding native, full-suite, cross-platform, mobile/consumer, and release gates. No package publication, live deployment, signed shortcut distribution or change to Notebook automation in this branch.
+
+## Follow-up: all 28 families have named syntax
+
+The initial checkpoint above is historical. The follow-up adds 14 additional
+named families to the same registry. 25 of the 28 now have typed parameter
+authoring; file, folder and diskMount have explicit configureOnDevice
+declarations. Local security-scoped bookmarks and legacy trigger state live
+in the Apple database, so the compiler does not fabricate portable resource
+bindings. These three declarations are deliberately unconfigured; resource
+selection and device authorization are still required.
+
+Examples (V2, inside a shortcut header):
+```cherri
+trigger alarm(event: .stopped, alarms: {alarmID:"10000000-0000-4000-8000-000000000001", cachedDescription:"Synthetic", isSleepAlarm:false})
+trigger arrive(location: {name:"Synthetic", latitude:0, longitude:0})
+trigger leave(location: {name:"Synthetic", latitude:0, longitude:0}, start:"08:30", end:"17:00")
+trigger email(senders:["test@example.invalid"], subject:"Synthetic")
+trigger message(senders:["+12025550100"], contains:"Synthetic")
+trigger nfc(tag:{identifier:"synthetic-test", name:"Synthetic"})
+trigger focus(event:.both, mode:{identifier:"synthetic-test",name:"Synthetic"})
+trigger soundRecognition(sounds:["dog","doorbell"])
+trigger timeOfDay(event:.time, time:"08:30", recurrence:{frequency:3,interval:1})
+trigger wallet(merchantTypes:[1])
+trigger workout(event:.both, types:[13,37])
+trigger file(configureOnDevice:true)
+trigger folder(configureOnDevice:true)
+trigger diskMount(configureOnDevice:true)
+```
+Legacy uses the same aliases and equivalent literal JSON arguments after
+the #trigger family directive. Migration preserves the literal types.
+The schema shares the field codecs, contact envelopes, one/many selection
+shape, coordinate/clock range checks, recurrence frequency/interval, and
+per-trigger minimum client version 5114 for date components. No runtime
+action is generated for trigger configuration. Complex imported native
+predicate rows and recurrence/picker representations outside the verified
+authoring subset remain available through the existing exact native.workflow
+path; no guessed codecs are advertised. The older seven authored families
+retain their M05 compatibility and are not newly certified for every parameter.
+Native evidence is iOS 27.2; platform-specific availability and macOS date
+variants are not an execution guarantee.
+
+Evidence:
+- parameter-witness.json: native synthetic picker, NFC/focus, sound and time samples.
+- location-contact-witness.json: Apple-generated location and contact-field values.
+- extra-witness.json: deterministic coordinate date, email account, recurrence,
+  and empty notification predicate shape.
+- compiled-remaining-witness.json: actual compiled 14-row synthetic shortcut
+  loaded into WFNewTrigger and exported on iOS 27.2 (24B8117): 14/14 returned
+  successfully, every authored parameter key retained, every identifier,
+  UUID and minimum version retained. Resource placeholders have no bindings.
+- remaining-test.log: eight named focused Go test groups, 20.121s,
+  PASS; Legacy, V2, migration, formatting, positive and negative tests,
+  exact binary/XML hybrid/lossless round trips; original seven-family M05
+  regression. First attempt caught contextual keyword contains in a trigger
+  label, fixed in the parser and rerun.
+- unsigned fixture SHA256 d944227f3be4f17f3a0bc1bae90fd4afa0b0c6b819572b5e5f397cb1d6ee011d.
+- native macOS shortcuts sign failed with explicit iCloud sign-in requirement.
+  No signed install, physical trigger firing, associated notification content,
+  or complete project release gate is inferred from native export success.
+
+The 28 family registry/authoring coverage is complete at the named compiler
+surface. Advanced native fields, physical/device-dependent behavior and
+consumer/integration release gates are tracked separately and remain open.

@@ -821,6 +821,9 @@ func (l *Lowerer) lowerTrigger(trig *syntax.TriggerDecl) error {
 		"Parameters": params,
 		"UUID":       triggerUUID,
 	}
+	if version := schema.NativeTriggerMinimumClientVersion(params); version != "" {
+		triggerData["MinimumClientVersion"] = version
+	}
 	l.workflow.Triggers = append(l.workflow.Triggers, triggerData)
 	if l.session != nil {
 		l.session.SetMetadata("trigger", triggerData)

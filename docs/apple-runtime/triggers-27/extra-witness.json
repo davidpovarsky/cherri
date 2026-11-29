@@ -1,0 +1,370 @@
+{
+  "platform": "iOS 27.2 24B8117",
+  "scope": "Synthetic native wire shapes",
+  "rows": [
+    {
+      "error": "",
+      "id": "WFArriveLocationTrigger",
+      "input": {
+        "WFArriveLocation": {
+          "locationName": "Synthetic",
+          "placemark": {
+            "location": {
+              "altitude": 0,
+              "course": -1,
+              "horizontalAccuracy": 0,
+              "latitude": 0,
+              "longitude": 0,
+              "speed": -1,
+              "timestamp": {
+                "$date": 0
+              },
+              "verticalAccuracy": -1
+            }
+          }
+        },
+        "WFArriveTimeRange": false
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFArriveLocationTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFArriveLocation": {
+            "locationName": "Synthetic",
+            "placemark": {
+              "location": {
+                "altitude": 0,
+                "course": -1,
+                "horizontalAccuracy": 0,
+                "latitude": 0,
+                "longitude": 0,
+                "speed": -1,
+                "timestamp": {
+                  "$date": 0
+                },
+                "verticalAccuracy": -1
+              }
+            }
+          },
+          "WFArriveTimeRange": false
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "WFArriveLocation": {
+          "locationName": "Synthetic",
+          "placemark": {
+            "location": {
+              "altitude": 0,
+              "course": -1,
+              "horizontalAccuracy": 0,
+              "latitude": 0,
+              "longitude": 0,
+              "speed": -1,
+              "timestamp": {
+                "$date": 0
+              },
+              "verticalAccuracy": -1
+            }
+          }
+        },
+        "WFArriveTimeRange": false
+      }
+    },
+    {
+      "error": "",
+      "id": "WFEmailTrigger",
+      "input": {
+        "WFEmailAccount": {
+          "accountIdentifier": "synthetic",
+          "cachedDescription": "Synthetic"
+        },
+        "WFEmailSubjectContains": "Synthetic"
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFEmailTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFEmailAccount": {
+            "accountIdentifier": "synthetic",
+            "cachedDescription": "Synthetic"
+          },
+          "WFEmailSubjectContains": "Synthetic"
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "WFEmailAccount": {
+          "accountIdentifier": "synthetic",
+          "cachedDescription": "Synthetic"
+        },
+        "WFEmailSubjectContains": "Synthetic"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFTimeOfDayTrigger",
+      "input": {
+        "WFRecurrence": {
+          "frequency": 3,
+          "interval": 1
+        },
+        "WFTimeComponents": {
+          "hour": 8,
+          "minute": 30
+        },
+        "WFTimeEvent": "time"
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFTimeOfDayTrigger",
+        "WFTriggerMinimumClientVersion": "5114",
+        "WFTriggerSerializedParameters": {
+          "WFRecurrence": {
+            "calendar": {
+              "$data": "eyJjdXJyZW50IjoxLCJmaXJzdFdlZWtkYXkiOjIsImlkZW50aWZpZXIiOiJncmVnb3JpYW4iLCJsb2NhbGUiOnsiY3VycmVudCI6MSwiaWRlbnRpZmllciI6ImVuX0ZSIiwicHJlZmVyZW5jZXMiOnsibGFuZ3MiOlsiZW4tRlIiXSwibG9jYWxlIjoiZW5fRlIifX0sIm1pbmltdW1EYXlzSW5GaXJzdFdlZWsiOjQsInRpbWVab25lIjp7ImlkZW50aWZpZXIiOiJFdXJvcGVcL1BhcmlzIn19"
+            },
+            "daysOfTheMonth": [],
+            "daysOfTheYear": [],
+            "frequency": 3,
+            "hours": [],
+            "interval": 1,
+            "matchingPolicy": "nextTimePreservingSmallerComponents",
+            "minutes": [],
+            "months": [],
+            "repeatedTimePolicy": "first",
+            "seconds": [],
+            "setPositions": [],
+            "weekdays": [],
+            "weeks": []
+          },
+          "WFTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFTimeEvent": "time"
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "WFRecurrence": {
+          "calendar": {
+            "$data": "eyJjdXJyZW50IjoxLCJmaXJzdFdlZWtkYXkiOjIsImlkZW50aWZpZXIiOiJncmVnb3JpYW4iLCJsb2NhbGUiOnsiY3VycmVudCI6MSwiaWRlbnRpZmllciI6ImVuX0ZSIiwicHJlZmVyZW5jZXMiOnsibGFuZ3MiOlsiZW4tRlIiXSwibG9jYWxlIjoiZW5fRlIifX0sIm1pbmltdW1EYXlzSW5GaXJzdFdlZWsiOjQsInRpbWVab25lIjp7ImlkZW50aWZpZXIiOiJFdXJvcGVcL1BhcmlzIn19"
+          },
+          "daysOfTheMonth": [],
+          "daysOfTheYear": [],
+          "frequency": 3,
+          "hours": [],
+          "interval": 1,
+          "matchingPolicy": "nextTimePreservingSmallerComponents",
+          "minutes": [],
+          "months": [],
+          "repeatedTimePolicy": "first",
+          "seconds": [],
+          "setPositions": [],
+          "weekdays": [],
+          "weeks": []
+        },
+        "WFTimeComponents": {
+          "hour": 8,
+          "minute": 30
+        },
+        "WFTimeEvent": "time"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFTimeOfDayTrigger",
+      "input": {
+        "WFRecurrence": {
+          "frequency": 4,
+          "interval": 1
+        },
+        "WFTimeComponents": {
+          "hour": 8,
+          "minute": 30
+        },
+        "WFTimeEvent": "time"
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFTimeOfDayTrigger",
+        "WFTriggerMinimumClientVersion": "5114",
+        "WFTriggerSerializedParameters": {
+          "WFRecurrence": {
+            "calendar": {
+              "$data": "eyJjdXJyZW50IjoxLCJmaXJzdFdlZWtkYXkiOjIsImlkZW50aWZpZXIiOiJncmVnb3JpYW4iLCJsb2NhbGUiOnsiY3VycmVudCI6MSwiaWRlbnRpZmllciI6ImVuX0ZSIiwicHJlZmVyZW5jZXMiOnsibGFuZ3MiOlsiZW4tRlIiXSwibG9jYWxlIjoiZW5fRlIifX0sIm1pbmltdW1EYXlzSW5GaXJzdFdlZWsiOjQsInRpbWVab25lIjp7ImlkZW50aWZpZXIiOiJFdXJvcGVcL1BhcmlzIn19"
+            },
+            "daysOfTheMonth": [],
+            "daysOfTheYear": [],
+            "frequency": 4,
+            "hours": [],
+            "interval": 1,
+            "matchingPolicy": "nextTimePreservingSmallerComponents",
+            "minutes": [],
+            "months": [],
+            "repeatedTimePolicy": "first",
+            "seconds": [],
+            "setPositions": [],
+            "weekdays": [],
+            "weeks": []
+          },
+          "WFTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFTimeEvent": "time"
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "WFRecurrence": {
+          "calendar": {
+            "$data": "eyJjdXJyZW50IjoxLCJmaXJzdFdlZWtkYXkiOjIsImlkZW50aWZpZXIiOiJncmVnb3JpYW4iLCJsb2NhbGUiOnsiY3VycmVudCI6MSwiaWRlbnRpZmllciI6ImVuX0ZSIiwicHJlZmVyZW5jZXMiOnsibGFuZ3MiOlsiZW4tRlIiXSwibG9jYWxlIjoiZW5fRlIifX0sIm1pbmltdW1EYXlzSW5GaXJzdFdlZWsiOjQsInRpbWVab25lIjp7ImlkZW50aWZpZXIiOiJFdXJvcGVcL1BhcmlzIn19"
+          },
+          "daysOfTheMonth": [],
+          "daysOfTheYear": [],
+          "frequency": 4,
+          "hours": [],
+          "interval": 1,
+          "matchingPolicy": "nextTimePreservingSmallerComponents",
+          "minutes": [],
+          "months": [],
+          "repeatedTimePolicy": "first",
+          "seconds": [],
+          "setPositions": [],
+          "weekdays": [],
+          "weeks": []
+        },
+        "WFTimeComponents": {
+          "hour": 8,
+          "minute": 30
+        },
+        "WFTimeEvent": "time"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFTimeOfDayTrigger",
+      "input": {
+        "WFRecurrence": {
+          "frequency": 5,
+          "interval": 1
+        },
+        "WFTimeComponents": {
+          "hour": 8,
+          "minute": 30
+        },
+        "WFTimeEvent": "time"
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFTimeOfDayTrigger",
+        "WFTriggerMinimumClientVersion": "5114",
+        "WFTriggerSerializedParameters": {
+          "WFRecurrence": {
+            "calendar": {
+              "$data": "eyJjdXJyZW50IjoxLCJmaXJzdFdlZWtkYXkiOjIsImlkZW50aWZpZXIiOiJncmVnb3JpYW4iLCJsb2NhbGUiOnsiY3VycmVudCI6MSwiaWRlbnRpZmllciI6ImVuX0ZSIiwicHJlZmVyZW5jZXMiOnsibGFuZ3MiOlsiZW4tRlIiXSwibG9jYWxlIjoiZW5fRlIifX0sIm1pbmltdW1EYXlzSW5GaXJzdFdlZWsiOjQsInRpbWVab25lIjp7ImlkZW50aWZpZXIiOiJFdXJvcGVcL1BhcmlzIn19"
+            },
+            "daysOfTheMonth": [],
+            "daysOfTheYear": [],
+            "frequency": 5,
+            "hours": [],
+            "interval": 1,
+            "matchingPolicy": "nextTimePreservingSmallerComponents",
+            "minutes": [],
+            "months": [],
+            "repeatedTimePolicy": "first",
+            "seconds": [],
+            "setPositions": [],
+            "weekdays": [],
+            "weeks": []
+          },
+          "WFTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFTimeEvent": "time"
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "WFRecurrence": {
+          "calendar": {
+            "$data": "eyJjdXJyZW50IjoxLCJmaXJzdFdlZWtkYXkiOjIsImlkZW50aWZpZXIiOiJncmVnb3JpYW4iLCJsb2NhbGUiOnsiY3VycmVudCI6MSwiaWRlbnRpZmllciI6ImVuX0ZSIiwicHJlZmVyZW5jZXMiOnsibGFuZ3MiOlsiZW4tRlIiXSwibG9jYWxlIjoiZW5fRlIifX0sIm1pbmltdW1EYXlzSW5GaXJzdFdlZWsiOjQsInRpbWVab25lIjp7ImlkZW50aWZpZXIiOiJFdXJvcGVcL1BhcmlzIn19"
+          },
+          "daysOfTheMonth": [],
+          "daysOfTheYear": [],
+          "frequency": 5,
+          "hours": [],
+          "interval": 1,
+          "matchingPolicy": "nextTimePreservingSmallerComponents",
+          "minutes": [],
+          "months": [],
+          "repeatedTimePolicy": "first",
+          "seconds": [],
+          "setPositions": [],
+          "weekdays": [],
+          "weeks": []
+        },
+        "WFTimeComponents": {
+          "hour": 8,
+          "minute": 30
+        },
+        "WFTimeEvent": "time"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFNotificationTrigger",
+      "input": {
+        "Conditions": {
+          "Value": {
+            "WFActionParameterFilterPrefix": 1,
+            "WFActionParameterFilterTemplates": [],
+            "WFContentPredicateBoundedDate": false
+          },
+          "WFSerializationType": "WFContentPredicateTableTemplate"
+        },
+        "SelectedApps": {
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew"
+        }
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFNotificationTrigger",
+        "WFTriggerSerializedParameters": {
+          "Conditions": {
+            "Value": {
+              "WFActionParameterFilterPrefix": 1,
+              "WFActionParameterFilterTemplates": [],
+              "WFContentPredicateBoundedDate": false
+            },
+            "WFSerializationType": "WFContentPredicateTableTemplate"
+          },
+          "SelectedApps": {
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew",
+            "Name": "Notebook Hebrew",
+            "TeamIdentifier": "None"
+          }
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "Conditions": {
+          "Value": {
+            "WFActionParameterFilterPrefix": 1,
+            "WFActionParameterFilterTemplates": [],
+            "WFContentPredicateBoundedDate": false
+          },
+          "WFSerializationType": "WFContentPredicateTableTemplate"
+        },
+        "SelectedApps": {
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew",
+          "Name": "Notebook Hebrew",
+          "TeamIdentifier": "None"
+        }
+      }
+    }
+  ]
+}

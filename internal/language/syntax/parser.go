@@ -349,7 +349,8 @@ func (p *Parser) parseTriggerDecl() *TriggerDecl {
 	}
 	if p.match(TokenLParen) {
 		for p.curr.Type != TokenRParen && p.curr.Type != TokenEOF {
-			if p.curr.Type == TokenIdent && p.peek.Type == TokenColon {
+			// contains is a contextual trigger argument label, not a comparison here.
+			if (p.curr.Type == TokenIdent || p.curr.Type == TokenContains) && p.peek.Type == TokenColon {
 				paramNameTok := p.advance()
 				p.advance() // colon
 				paramName := paramNameTok.Text

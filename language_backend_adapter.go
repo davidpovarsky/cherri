@@ -1042,10 +1042,12 @@ func (s *CanonicalBackendSession) SetMetadata(name string, value any) {
 			ident, _ := m["Identifier"].(string)
 			params, _ := m["Parameters"].(map[string]any)
 			u, _ := m["UUID"].(string)
+			minVersion, _ := m["MinimumClientVersion"].(string)
 			s.shortcut.WFWorkflowTriggers = append(s.shortcut.WFWorkflowTriggers, AutomationTrigger{
 				WFTriggerIdentifier:           ident,
 				WFTriggerSerializedParameters: params,
 				WFTriggerUUID:                 u,
+				WFTriggerMinimumClientVersion: minVersion,
 			})
 		}
 	case "iconGlyph":

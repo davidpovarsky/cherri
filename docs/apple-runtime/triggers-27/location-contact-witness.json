@@ -1,0 +1,437 @@
+{
+  "platform": "iOS 27.2 24B8117",
+  "scope": "Synthetic location and contact parameter state construction; not physical event",
+  "rows": [
+    {
+      "error": "",
+      "id": "WFEmailTrigger",
+      "input": {
+        "WFEmailSender": {
+          "Value": {
+            "WFContactFieldValues": [
+              {
+                "EntryType": 2,
+                "SerializedEntry": {
+                  "link.contentkit.emailaddress": "test@example.invalid"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFContactFieldValue"
+        }
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFEmailTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFEmailSender": {
+            "Value": {
+              "WFContactFieldValues": [
+                {
+                  "EntryType": 2,
+                  "SerializedEntry": {
+                    "link.contentkit.emailaddress": "test@example.invalid"
+                  }
+                }
+              ]
+            },
+            "WFSerializationType": "WFContactFieldValue"
+          }
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "WFEmailSender": {
+          "Value": {
+            "WFContactFieldValues": [
+              {
+                "EntryType": 2,
+                "SerializedEntry": {
+                  "link.contentkit.emailaddress": "test@example.invalid"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFContactFieldValue"
+        }
+      }
+    },
+    {
+      "error": "",
+      "id": "WFEmailTrigger",
+      "input": {
+        "WFEmailRecipient": {
+          "Value": {
+            "WFContactFieldValues": [
+              {
+                "EntryType": 2,
+                "SerializedEntry": {
+                  "link.contentkit.emailaddress": "test@example.invalid"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFContactFieldValue"
+        },
+        "WFEmailSubjectContains": "Synthetic"
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFEmailTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFEmailRecipient": {
+            "Value": {
+              "WFContactFieldValues": [
+                {
+                  "EntryType": 2,
+                  "SerializedEntry": {
+                    "link.contentkit.emailaddress": "test@example.invalid"
+                  }
+                }
+              ]
+            },
+            "WFSerializationType": "WFContactFieldValue"
+          },
+          "WFEmailSubjectContains": "Synthetic"
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "WFEmailRecipient": {
+          "Value": {
+            "WFContactFieldValues": [
+              {
+                "EntryType": 2,
+                "SerializedEntry": {
+                  "link.contentkit.emailaddress": "test@example.invalid"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFContactFieldValue"
+        },
+        "WFEmailSubjectContains": "Synthetic"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFMessageTrigger",
+      "input": {
+        "WFMessageSender": {
+          "Value": {
+            "WFContactFieldValues": [
+              {
+                "EntryType": 1,
+                "SerializedEntry": {
+                  "link.contentkit.phonenumber": "+12025550100"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFContactFieldValue"
+        }
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFMessageTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFMessageSender": {
+            "Value": {
+              "WFContactFieldValues": [
+                {
+                  "EntryType": 1,
+                  "SerializedEntry": {
+                    "link.contentkit.phonenumber": "+12025550100"
+                  }
+                }
+              ]
+            },
+            "WFSerializationType": "WFContactFieldValue"
+          }
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "WFMessageSender": {
+          "Value": {
+            "WFContactFieldValues": [
+              {
+                "EntryType": 1,
+                "SerializedEntry": {
+                  "link.contentkit.phonenumber": "+12025550100"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFContactFieldValue"
+        }
+      }
+    },
+    {
+      "locationRepresentation": {
+        "locationName": "Synthetic"
+      }
+    },
+    {
+      "error": "",
+      "id": "WFArriveLocationTrigger",
+      "input": {
+        "WFArriveLocation": {
+          "locationName": "Synthetic"
+        },
+        "WFArriveTimeRange": false
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFArriveLocationTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFArriveLocation": {
+            "locationName": "Synthetic"
+          },
+          "WFArriveTimeRange": false
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "WFArriveLocation": {
+          "locationName": "Synthetic"
+        },
+        "WFArriveTimeRange": false
+      }
+    },
+    {
+      "error": "",
+      "id": "WFLeaveLocationTrigger",
+      "input": {
+        "WFLeaveEndTimeComponents": {
+          "hour": 17,
+          "minute": 0
+        },
+        "WFLeaveLocation": {
+          "locationName": "Synthetic"
+        },
+        "WFLeaveStartTimeComponents": {
+          "hour": 8,
+          "minute": 30
+        },
+        "WFLeaveTimeRange": true
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFLeaveLocationTrigger",
+        "WFTriggerMinimumClientVersion": "5114",
+        "WFTriggerSerializedParameters": {
+          "WFLeaveEndTimeComponents": {
+            "hour": 17,
+            "minute": 0
+          },
+          "WFLeaveLocation": {
+            "locationName": "Synthetic"
+          },
+          "WFLeaveStartTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFLeaveTimeRange": true
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "WFLeaveEndTimeComponents": {
+          "hour": 17,
+          "minute": 0
+        },
+        "WFLeaveLocation": {
+          "locationName": "Synthetic"
+        },
+        "WFLeaveStartTimeComponents": {
+          "hour": 8,
+          "minute": 30
+        },
+        "WFLeaveTimeRange": true
+      }
+    },
+    {
+      "locationRepresentation": {
+        "locationName": "Synthetic",
+        "placemark": {
+          "location": {
+            "altitude": 0,
+            "course": -1,
+            "horizontalAccuracy": 0,
+            "latitude": 0,
+            "longitude": 0,
+            "speed": -1,
+            "timestamp": {
+              "$date": 1795992029.022194
+            },
+            "verticalAccuracy": -1
+          }
+        }
+      }
+    },
+    {
+      "error": "",
+      "id": "WFArriveLocationTrigger",
+      "input": {
+        "WFArriveLocation": {
+          "locationName": "Synthetic",
+          "placemark": {
+            "location": {
+              "altitude": 0,
+              "course": -1,
+              "horizontalAccuracy": 0,
+              "latitude": 0,
+              "longitude": 0,
+              "speed": -1,
+              "timestamp": {
+                "$date": 1795992029.022194
+              },
+              "verticalAccuracy": -1
+            }
+          }
+        },
+        "WFArriveTimeRange": false
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFArriveLocationTrigger",
+        "WFTriggerSerializedParameters": {
+          "WFArriveLocation": {
+            "locationName": "Synthetic",
+            "placemark": {
+              "location": {
+                "altitude": 0,
+                "course": -1,
+                "horizontalAccuracy": 0,
+                "latitude": 0,
+                "longitude": 0,
+                "speed": -1,
+                "timestamp": {
+                  "$date": 1795992029.022194
+                },
+                "verticalAccuracy": -1
+              }
+            }
+          },
+          "WFArriveTimeRange": false
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "WFArriveLocation": {
+          "locationName": "Synthetic",
+          "placemark": {
+            "location": {
+              "altitude": 0,
+              "course": -1,
+              "horizontalAccuracy": 0,
+              "latitude": 0,
+              "longitude": 0,
+              "speed": -1,
+              "timestamp": {
+                "$date": 1795992029.022194
+              },
+              "verticalAccuracy": -1
+            }
+          }
+        },
+        "WFArriveTimeRange": false
+      }
+    },
+    {
+      "error": "",
+      "id": "WFLeaveLocationTrigger",
+      "input": {
+        "WFLeaveEndTimeComponents": {
+          "hour": 17,
+          "minute": 0
+        },
+        "WFLeaveLocation": {
+          "locationName": "Synthetic",
+          "placemark": {
+            "location": {
+              "altitude": 0,
+              "course": -1,
+              "horizontalAccuracy": 0,
+              "latitude": 0,
+              "longitude": 0,
+              "speed": -1,
+              "timestamp": {
+                "$date": 1795992029.022194
+              },
+              "verticalAccuracy": -1
+            }
+          }
+        },
+        "WFLeaveStartTimeComponents": {
+          "hour": 8,
+          "minute": 30
+        },
+        "WFLeaveTimeRange": true
+      },
+      "ok": 1,
+      "serialized": {
+        "WFTriggerIdentifier": "WFLeaveLocationTrigger",
+        "WFTriggerMinimumClientVersion": "5114",
+        "WFTriggerSerializedParameters": {
+          "WFLeaveEndTimeComponents": {
+            "hour": 17,
+            "minute": 0
+          },
+          "WFLeaveLocation": {
+            "locationName": "Synthetic",
+            "placemark": {
+              "location": {
+                "altitude": 0,
+                "course": -1,
+                "horizontalAccuracy": 0,
+                "latitude": 0,
+                "longitude": 0,
+                "speed": -1,
+                "timestamp": {
+                  "$date": 1795992029.022194
+                },
+                "verticalAccuracy": -1
+              }
+            }
+          },
+          "WFLeaveStartTimeComponents": {
+            "hour": 8,
+            "minute": 30
+          },
+          "WFLeaveTimeRange": true
+        },
+        "WFTriggerUUID": "10000000-0000-4000-8000-000000000001"
+      },
+      "states": {
+        "WFLeaveEndTimeComponents": {
+          "hour": 17,
+          "minute": 0
+        },
+        "WFLeaveLocation": {
+          "locationName": "Synthetic",
+          "placemark": {
+            "location": {
+              "altitude": 0,
+              "course": -1,
+              "horizontalAccuracy": 0,
+              "latitude": 0,
+              "longitude": 0,
+              "speed": -1,
+              "timestamp": {
+                "$date": 1795992029.022194
+              },
+              "verticalAccuracy": -1
+            }
+          }
+        },
+        "WFLeaveStartTimeComponents": {
+          "hour": 8,
+          "minute": 30
+        },
+        "WFLeaveTimeRange": true
+      }
+    }
+  ]
+}
