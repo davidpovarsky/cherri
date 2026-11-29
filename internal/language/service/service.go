@@ -280,7 +280,7 @@ func (s *Service) Complete(uri string, line, col int) []CompletionItem {
 		items = append(items, CompletionItem{
 			Label:         a.CallableName,
 			Kind:          CompletionKindFunction,
-			Detail:        fmt.Sprintf("action %s(...) -> %s", a.CallableName, a.OutputTypeName),
+			Detail:        fmt.Sprintf("action %s(...)%s -> %s", a.CallableName, scopedBlockDisplaySuffix(a), a.OutputTypeName),
 			Documentation: a.Docs.Description,
 			InsertText:    a.Docs.InsertionSnippet,
 		})
@@ -462,7 +462,7 @@ func (s *Service) SignatureHelp(uri string, line, col int) *SignatureHelpResult 
 			ret = inferred.Name()
 		}
 		return &SignatureHelpResult{
-			Label:           fmt.Sprintf("%s(%s) -> %s", act.CallableName, strings.Join(params, ", "), ret),
+			Label:           fmt.Sprintf("%s(%s)%s -> %s", act.CallableName, strings.Join(params, ", "), scopedBlockDisplaySuffix(act), ret),
 			Documentation:   act.Docs.Description,
 			Parameters:      params,
 			ActiveParameter: activeParam,
@@ -497,6 +497,7 @@ func collectScopesAndRefs(file *source.File, prog *syntax.Program) ([]scopedDecl
 	// Tokenize file to locate exact identifier token spans for declaration sites
 	lexer := syntax.NewLexer(file)
 	var identTokens []syntax.Token
+	var blockInputTokens []syntax.Token
 	for {
 		tok := lexer.NextToken()
 		if tok.Type == syntax.TokenEOF {
@@ -504,6 +505,9 @@ func collectScopesAndRefs(file *source.File, prog *syntax.Program) ([]scopedDecl
 		}
 		if tok.Type == syntax.TokenIdent {
 			identTokens = append(identTokens, tok)
+		}
+		if tok.Type == syntax.TokenIn {
+			blockInputTokens = append(blockInputTokens, tok)
 		}
 	}
 
@@ -557,6 +561,9 @@ func collectScopesAndRefs(file *source.File, prog *syntax.Program) ([]scopedDecl
 				walkExpr(arg.Value)
 			}
 			if e.Block != nil && e.Block.Body != nil {
+				parameters, parameterRefs := scopedBlockSymbols(file, e.Block, blockInputTokens)
+				decls = append(decls, parameters...)
+				refs = append(refs, parameterRefs...)
 				walkStmt(e.Block.Body, e.Block.Body.Span)
 			}
 		case *syntax.MemberExpr:
