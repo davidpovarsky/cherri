@@ -441,5 +441,7 @@ Before starting work, load and follow:
 - `docs/ai-team/ASANA_POLICY.md` — Authorized evidence-based task coordination and execution modes
 - `.agents/roles/<role>.md` — Role-specific scope and handoff rules
 
+When reading UTF-8 repository text with PowerShell 7 in the Windows Codex sandbox, use `Get-Content -Raw -Encoding UTF8 -LiteralPath <literal-paths> | ConvertTo-Json -Compress -EscapeHandling EscapeNonAscii`. The ASCII JSON carrier preserves the original Unicode characters through the shell output boundary. Interpret `\uXXXX` escapes as JSON and verify complete decoded source content before relying on instruction-loading evidence. Bound each read so the full JSON string or array survives output limits. In ConstrainedLanguage, use this cmdlet pipeline without console encoding assignments or `Text.UTF8Encoding` construction; keep the normal profile, language mode, sandbox, execution policy, and file encoding unchanged.
+
 Apply the current owner authorization above when older linked guidance requests
 repeat approval. Preserve the technical acceptance and compatibility requirements.

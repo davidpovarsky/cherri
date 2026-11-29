@@ -1566,7 +1566,14 @@
         "p15_content_input_test.go",
         "p15_function_caller_input_test.go",
         "p15_native_contract_caller_packets_test.go",
-        "docs/language-v2/native-content-input-materialization-20261129.md"
+        "docs/language-v2/native-content-input-materialization-20261129.md",
+        "action.go",
+        "generated_action_identity.go",
+        "language_backend_adapter.go",
+        "internal/language/backend/contracts.go",
+        "internal/language/lower/source_declared_action.go",
+        "p15_clipboard_action_identity_test.go",
+        "docs/language-v2/p15-generated-clipboard-identity-20261129.md"
       ],
       "firstForkCommit": "825db2849ec3a07c746bad2fb405a8dfa4c52281",
       "change": "Materialize authored scalar/interpolated content values once when the existing parameter declaration requires an attachment; pass the exact producer ActionOutput in both dialects. Preserve declared inline Text forms, existing references, custom makeParams and explicit raw/native values.",
@@ -1577,7 +1584,15 @@
         "Non-circular metadata follows implementation825db2849ec3a07c746bad2fb405a8dfa4c52281; no historical native pass is assigned to it."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [
+        {
+          "milestone": "P10R15 generated Copy to Clipboard identity",
+          "commit": "a682155103cf717ba025903706e227cf29cd5062",
+          "change": "Complete a missing native UUID only for compiler-generated setClipboard calls, including authored custom declarations, in Legacy/V2 and Debug/Release. Preserve an existing UUID, exact raw/native/import routes, the Unknown output schema, original output bindings and one evaluation/effect order.",
+          "reason": "Two original Apple-native packets independently differed only by a newly persisted setclipboard action UUID. Generated action identity is distinct from a source result binding; this evidence does not justify changing other statement actions or normalizing imported data.",
+          "evidence": "docs/language-v2/p15-generated-clipboard-identity-20261129.md; actual implementation adoption 3b76c617da0bb7959ae12023ae2b8166538d788ec3d0f7fcc4ee1210de069eec. Original whole native failures 44807889cbbb4627bab459c1974fd2cfe015718bd0bb3859b5d9fa74e4653330 and 686727821a248397c0ff90bdf6462fa78476c4a2d156be3feb17bfe5a5c798a5 remain failed. New graph tests and source-bound signed native qualification are pending; no acceptance is credited by this metadata."
+        }
+      ]
     },
     {
       "name": "getText",

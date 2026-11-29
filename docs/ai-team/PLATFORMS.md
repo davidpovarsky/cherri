@@ -18,7 +18,10 @@ Antigravity automatically discovers and activates the named team via:
 ## 3. Codex Integration
 Codex operates with identical role definitions via:
 - **Repository Entrypoint:** Root `AGENTS.md`.
-- **Agent Definitions:** `.codex/agents/<name>.toml` with valid TOML syntax.
+- **Agent Definitions:** Standalone `.codex/agents/<name>.toml` files with `name`, `description`, and `developer_instructions`. The `name` field is the native agent type; keep the existing shared role instructions.
+- **Project Trust:** The canonical repository root must be trusted by the existing Codex client before its project-local `.codex/` layer loads. In Codex 0.167.0, trusting only a parent directory did not activate this repository. Configure trust for this repository only, preserving all other settings; do not substitute a session-only role definition.
+- **Loader Evidence:** Before the TEAM smoke, inspect the actual client configuration layers and confirm that the repository project layer has no `disabledReason`. Then require the native `roni` agent type, a real child thread, complete shared instruction reads, and the returned child result. File presence or a successful TOML parse alone does not prove native registration.
+- **Windows UTF-8 Reads:** Use the PowerShell 7 ASCII JSON read form in `AGENTS.md` within the existing Codex sandbox. Require complete JSON decoding and original source equality when validating instruction loading. Preserve the current user profile, language mode, sandbox, and execution policy; ordinary-shell encoding success does not establish sandbox behavior.
 - **Shared Contracts:** `docs/ai-team/TEAM.md`, `PROJECT_ASSIGNMENTS.md`, and `ASANA_POLICY.md`.
 
 ## 4. Precedence & Boundaries

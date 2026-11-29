@@ -25,6 +25,16 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+### 2026-11-29 — Generated clipboard identity and exact native imports
+
+Two original native packets acquired only a missing UUID on Copy to Clipboard;
+the later 33-action dispatch preserved its already-identified action blob.
+Generated action identity and a language result binding are separate concerns.
+The shared repair in implementation `a682155103cf717ba025903706e227cf29cd5062`
+preserves exact raw/imported UUID data and requires
+a new signed runtime result under the unchanged graph guard. Historical whole
+native failures remain failed. See [the scoped evidence and qualification boundary](docs/language-v2/p15-generated-clipboard-identity-20261129.md).
+
 ### 2026-11-23 — Migration fidelity and combined editor evidence at K16
 
 The accepted continuation chain is published K15 daf5d84 → core1079e9b → editor133eac3. Core checks preserve comparison modes through migration (genuine RED, focused25 PASS), strengthen only the supported Dictionary-in-List oracle (49 PASS), and verify affected families (82 named PASS; modules build-only, zero named skips). Their precommit attribution remains explicit.
