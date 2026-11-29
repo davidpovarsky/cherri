@@ -1,0 +1,66 @@
+name: Exact Current Language Docs Package
+
+"on": create
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cherri-language-docs-package-0e55a85-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  actual-language-docs-package:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-language-docs-package-0e55a85-20261129' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - name: Check out the exact controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the fixed compiler source
+        uses: actions/checkout@v6
+        with:
+          ref: 0e55a8542e061947faf8c3b701a5199e04ba366c
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select the existing qualified Go version
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache-dependency-path: source/go.sum
+
+      - name: Prepare exact public modules under the original prerequisite owner
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/language_docs_package/module_prerequisite.py
+
+      - name: Execute every language-docs package test
+        timeout-minutes: 21
+        run: /usr/bin/python3 -I -B controller/tools/ci/language_docs_package/run.py
+
+      - name: Retain the exact prerequisite originals
+        if: always()
+        timeout-minutes: 2
+        run: /usr/bin/python3 -I -B controller/tools/ci/language_docs_package/module_prerequisite.py --retain
+
+      - name: Retain original language-docs processes and JSON events
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-language-docs-package-0e55a85-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-language-docs-package-0e55a85
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
