@@ -146,10 +146,26 @@ class RP39SourceGitFailureRetentionTests(unittest.TestCase):
             base._owned_git = base.OwnedGitReads(self.repo, output)
             with self.assertRaisesRegex(ValueError, "SOURCE_CHANGED"):
                 base.local_git(self.repo, ["rev-parse", "--verify", "HEAD"], time.monotonic() + 15)
-        row = base._owned_git.records[0]
+        # Darwin may first capture the selected developer directory. Bind the
+        # failed original to its declared operation, not its position in the journal.
+        rows = base._owned_git.records
+        self.retain(output)
+        git_rows = [(index, row) for index, row in enumerate(rows) if row["operation"] == "git"]
+        self.assertEqual(len(git_rows), 1)
+        git_index, row = git_rows[0]
+        self.assertEqual(git_index, len(rows) - 1)
+        self.assertIn(git_index, (0, 1))
+        self.assertEqual(row["argv"][-3:], ["rev-parse", "--verify", "HEAD"])
         self.assertEqual(row["observed"]["result"], "EXIT_NONZERO")
         self.assertTrue(row["capture"]["cleanupParentReaped"])
         self.assertEqual(row["capture"]["groupAfterCleanup"]["state"], "ABSENT")
+        self.failed_git_command = "command-%02d" % (git_index + 1)
+        for prerequisite in rows[:git_index]:
+            self.assertEqual(prerequisite["operation"], "selected_developer_directory")
+            self.assertEqual(prerequisite["argv"], ["/usr/bin/xcode-select", "--print-path"])
+            self.assertEqual(prerequisite["observed"]["result"], "PASS")
+            self.assertTrue(prerequisite["capture"]["cleanupParentReaped"])
+            self.assertEqual(prerequisite["capture"]["groupAfterCleanup"]["state"], "ABSENT")
         with mock.patch.dict(os.environ, self.env), contextlib.redirect_stdout(io.StringIO()):
             with self.assertRaisesRegex(ValueError, "COMPONENT_GIT_READ"):
                 profile.record(self.repo, "after", profile.context_from_environment(self.env), rp39=True)
@@ -187,8 +203,9 @@ class RP39SourceGitFailureRetentionTests(unittest.TestCase):
         self.assertNotIn(private_canary.strip(), public)
         with zipfile.ZipFile(output / "private/rp39-originals.zip") as archive:
             self.assertEqual(archive.read("sources/after-failure.original.json"), failure.read_bytes())
-            self.assertEqual(archive.read("source-reads/prepare/command-01/stderr.original"),
-                             (commands / "command-01/stderr.original").read_bytes())
+            failed_stderr = self.failed_git_command + "/stderr.original"
+            self.assertEqual(archive.read("source-reads/prepare/" + failed_stderr),
+                             (commands / failed_stderr).read_bytes())
             self.assertEqual(archive.read("source-reads/prepare/control-canary.original"), private_canary)
             self.assertNotIn("sources/after.original.json", archive.namelist())
             self.assertEqual(json.loads(archive.read("manifest.original.json"))["schema"], receipt["schema"])
