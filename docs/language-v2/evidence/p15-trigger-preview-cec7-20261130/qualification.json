@@ -1,0 +1,108 @@
+{
+  "schema": "cherri-trigger-preview-qualification/2",
+  "observedUTC": "2026-11-30T09:08:42.829110+00:00",
+  "version": "v2.3.1-p10r15-trigger-preview.1",
+  "compilerSource": "cec7e9d597bae4291cdbb2f02e3ab89c00979eb0",
+  "documentationSource": "b6578b2a3227e5b7dddfcf4620d289555b45580f",
+  "sourceChain": {
+    "rawMeasurement": "cec7e9d597bae4291cdbb2f02e3ab89c00979eb0",
+    "C0": "5719394fd744ac65198e5952049ff3aa9d730d3f",
+    "C1": "983d4e8be0044a1cdaf64b7485063d6ad0bd244e",
+    "C2": "50f40c36b6d3a579a2c0988eb68487af4166a45f",
+    "C3": "4c4c215dc70045aab490d3f9ecec165b0bf1acdc"
+  },
+  "raw": {
+    "actualSource": "cec7e9d597bae4291cdbb2f02e3ab89c00979eb0",
+    "entries": 505,
+    "callable": 497,
+    "construct": 8,
+    "sevenExecutionCounters": [
+      505,
+      505,
+      505,
+      505,
+      505,
+      505,
+      505
+    ],
+    "parameterEligiblePassCounts": [
+      347,
+      347,
+      202,
+      98,
+      397,
+      65
+    ],
+    "inputFiles": 926,
+    "dependencyFiles": 912,
+    "dependencyFingerprint": "092fe31c21421f21cdbb699f41b30e7cbe992a311a6ed74308354749b1cf93c9",
+    "independentIntakeSHA256": "0df4fa36d543fa2d1bb6d37239df062a5438c987a050245302ec231e0f80ed1d",
+    "nativeOrAppleRuntimeCount": 0
+  },
+  "gates": {
+    "actualSource": "50f40c36b6d3a579a2c0988eb68487af4166a45f",
+    "total": 56,
+    "pass": 55,
+    "fail": 0,
+    "blocked": {
+      "R22": "BLOCKED_PLATFORM"
+    },
+    "verdict": "PARTIAL_WITH_EXTERNAL_BLOCKERS",
+    "independentIntakeSHA256": "53a0e14c664f4dd2ba07f7c3763867c684e3f9b454d1190a24800434812116f2"
+  },
+  "macro": {
+    "actualSource": "4c4c215dc70045aab490d3f9ecec165b0bf1acdc",
+    "compilePassed": 22,
+    "causalMutationChecks": 98,
+    "labelCompilePassed": 12,
+    "labelMutationChecks": 410,
+    "verifierPassed": 61,
+    "fullRequirementsOpen": 11,
+    "fullRequirementsClosed": 0,
+    "nativeExecution": false,
+    "independentIntakeSHA256": "eea2f097d00e3b5af1f4fb35f9415fac96148f0680b93908c639f1f59c6ca3d8"
+  },
+  "docs": {
+    "runId": 46372745759,
+    "result": "success",
+    "snippets": {
+      "runnable": 50,
+      "diagnostic": 3,
+      "referenceOnly": 525
+    },
+    "triggerFamilies": 28,
+    "actions": 505,
+    "macros": 16,
+    "goIdentities": 17,
+    "referenceControls": 20,
+    "cacheAndNegativeControls": 14,
+    "renderedSiteControls": 9,
+    "localLinks": 111,
+    "siteDeploymentClaimed": false,
+    "independentIntakeSHA256": "512c1007afb0b6a01187050b1e122fe404a7c37cfdd7c5bb4b43a3c1fd930ed7"
+  },
+  "releaseBinaries": {
+    "platform": "linux/arm64",
+    "compilerSHA256": "a7dd8f6dec5cac9b42dcaf7b869665c2a0d580f0662bdaee6c36f772f78ea4a8",
+    "migratorSHA256": "464845e768679dc2f5cf2a0686edc39179fbfbee27891600209e19f591abd3db",
+    "independentIntakeSHA256": "614e5726bfa14ec2b6dc4d2a00e953bfeb993ab607b8a1744dc35154e1144924"
+  },
+  "nativeSeparatePackets": {
+    "qaSource": "26898d1e451a548036040cb38baf89c36a3a1b54",
+    "signedFixtureManifestSHA256": "6a428a851d49b71ee0159492f17f27fb4835cc06d5ba3be164dad7668cfbdbc9",
+    "v2AdmissionManifestSHA256": "477c00cbac1a3830e63237126741ad53d8ca67ad70e4f56046dbc53f303e18c8",
+    "v2EventManifestSHA256": "457b3e6f54df723b73ccd08054d1cbc860c9fe82cafae6f5157f34acb4e3dda0",
+    "legacyAdmissionManifestSHA256": "3a0445ccab371aebd8e380434e43f075084c867332eed858712234997e193897",
+    "independentEventIntakes": "PENDING_AT_SOURCE_CHECKPOINT",
+    "fullDeviceLogsIncluded": false,
+    "all28FamiliesRuntimeAccepted": false
+  },
+  "mainMerged": false,
+  "releasePublished": false,
+  "remotePromoted": false,
+  "stage1Complete": false,
+  "final179Complete": false,
+  "fullHostedCI": "PENDING_ON_FINAL_CONSUMER_SOURCE",
+  "originalsManifestSHA256": "f3fc4b595c66ba4bf21918c5a76efd7c19fc9e12a26e2d644d413387bcef3120",
+  "originalsArchiveSHA256": "ac06be0909973ec8e8f691e44c2dc6be90c171a3821ccab9122cf1b010f340bd"
+}

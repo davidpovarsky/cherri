@@ -151,3 +151,60 @@ This retained checkpoint does not certify subsequent automatic-event work.
 Full hosted CI, applicable native events, installed consumers, public release
 and rollback remain required. The source-dependent evidence chain is complete;
 Stage1 and the historical179 remain open at their actual scope.
+
+## Current CEC7 successor checkpoint
+
+The current compiler qualification source is
+`cec7e9d597bae4291cdbb2f02e3ab89c00979eb0`; its documentation source is
+`b6578b2a3227e5b7dddfcf4620d289555b45580f`.
+The earlier sections and the ed1c packet above are historical observations and
+retain their original source identities and failures.
+
+[The CEC7 packet](evidence/p15-trigger-preview-cec7-20261130/README.md)
+contains the new original measurements and independent intakes. Its source
+chain is C_CODE CEC7, C0 metadata consumer 5719394f, C1 983d4e8b, C2 50f40c36,
+and C3 4c4c215d. The raw run was performed on CEC7; C0 adoption reused its exact
+deterministic output bytes without manufacturing a no-op evidence commit.
+
+All seven local catalog counters are 505, with 497 callable actions and eight
+constructs. The new closure contains 926 raw inputs and 912 dependencies,
+fingerprint `092fe31c21421f21cdbb699f41b30e7cbe992a311a6ed74308354749b1cf93c9`.
+The seven derived ledgers, three canonical contract outputs, canonical
+verification, and actual56 results were independently accepted. All 56 gates
+ran on C2 in 170.02 seconds: 55 PASS, zero FAIL, and R22 BLOCKED_PLATFORM on
+Linux. The blocked native gate is not counted as a pass. C3 metadata verification
+passed with the original ancestry and fingerprint rules.
+
+The macro gate ran all three original steps on clean C3: 22 compiles,
+98 causal controls, 12 LABEL graphs, 410 LABEL controls, and 61 verifier cases
+passed. Independent intake accepted all 34 joins. This structural result leaves
+the 11 full macro requirements OPEN and supplies no Apple runtime credit.
+
+The CEC7 Linux/arm64 compiler SHA-256 is
+`a7dd8f6dec5cac9b42dcaf7b869665c2a0d580f0662bdaee6c36f772f78ea4a8`;
+the migration tool is
+`464845e768679dc2f5cf2a0686edc39179fbfbee27891600209e19f591abd3db`.
+Both have the actual clean CEC7 build provenance. The Skill manifest pins CEC7,
+D2, and their measured schema, codec, and macro fingerprints. The trigger
+catalog is bound by the exact compiler source.
+
+The exact D2 pair passed
+[hosted run46372745759](https://github.com/davidpovarsky/cherrilang.org/actions/runs/46372745759):
+50 runnable and three diagnostic snippets, 17 Go identities, 20 reference
+controls, 14 cache/negative controls, nine rendered-site controls, and 111 links.
+The catalog remains 505 actions, 16 macros, and 28 trigger families. Reference-only
+fragments receive no execution credit.
+
+Fresh signed S2 notification fixtures have separate actual Apple import/event
+packets for V2 and Legacy. The public owned AppEntity observations carry the
+exact 781-byte PNG; their independent causal intake remains a distinct release
+input. Stored/native action graphs, cached-count discrepancies, normal Apple
+permissions, original failed observations, and cleanup are preserved separately.
+These fixtures do not prove runtime coverage for all 28 families.
+
+At this source checkpoint, no main merge, release, live remote promotion,
+website deployment, or TestFlight delivery is asserted. Full hosted CI on the
+final consumer source and actual installed-consumer/rollback qualification
+remain necessary. The approved execution plan permits an honestly labeled
+isolated preview while unrelated main or physical-device gates remain blocked;
+it does not permit reducing those gates or claiming full Stage 1 or final179.
