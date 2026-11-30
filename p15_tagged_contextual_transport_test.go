@@ -13,14 +13,16 @@ func p15TaggedContextualGraph(actions []map[string]any, depth int, dictionary bo
 	g := &p15FunctionGraph{actual: actions, groups: map[string]bool{}}
 	cell := p15TaggedCellGraph(g, "bool", p15OptionalJoinValue("false"))
 	if dictionary {
-		array := p15F04ArrayValue(p15FunctionArgument{true, 0, p15FunctionEdge(cell)})
+		array := p15F04ArrayValue(p15FunctionArgument{true, 1, p15FunctionEdge(cell)})
 		p15S01Dictionary(g, p15S01ContainerRow(p15FunctionText("slot"), array.kind, array.value))
 		one := g.value("number", map[string]any{"WFNumberActionNumber": 1})
 		g.output(one)
 		return g.compare()
 	}
+	// Dictionary-array fields retain the cell as a Dictionary; the native
+	// List rows below keep their distinct uncoerced attachment representation.
 	for i := 1; i < depth; i++ {
-		cell = p15TaggedCellGraph(g, "list", p15F04ArrayValue(p15FunctionArgument{true, 0, p15FunctionEdge(cell)}))
+		cell = p15TaggedCellGraph(g, "list", p15F04ArrayValue(p15FunctionArgument{true, 1, p15FunctionEdge(cell)}))
 	}
 	list := g.value("list", map[string]any{"WFItems": []any{
 		map[string]any{"WFItemType": 0, "WFValue": p15FunctionEdge(cell)},
@@ -119,7 +121,7 @@ func p15TaggedDefaultGraph(actions []map[string]any, dictionary bool) error {
 	g := &p15FunctionGraph{actual: region, groups: map[string]bool{}}
 	cell := p15TaggedCellGraph(g, "bool", p15OptionalJoinValue("false"))
 	if dictionary {
-		p15S01Dictionary(g, p15S01ContainerRow(p15FunctionText("flag"), 0, p15FunctionEdge(cell)))
+		p15S01Dictionary(g, p15S01ContainerRow(p15FunctionText("flag"), 1, p15FunctionEdge(cell)))
 	} else {
 		g.value("list", map[string]any{"WFItems": []any{map[string]any{"WFItemType": 0, "WFValue": p15FunctionEdge(cell)}}})
 	}
