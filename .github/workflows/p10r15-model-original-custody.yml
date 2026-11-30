@@ -1,0 +1,215 @@
+name: P10R15 original selector model failure custody
+"on": create
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cherri-pagination150-model-originals-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-bytes:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-pagination150-model-originals-20261130' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Preserve original selector failure metadata without test replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,json,os,signal,sys,time,urllib.request,urllib.error,urllib.parse,io,zipfile,stat,shutil
+          from pathlib import Path
+          START=time.monotonic()
+          SOURCE="20dd728c8574db77335863b18f374cfdd1304c27"
+          COMPILER="10fb71d70414509aceeeaf12c0e26f26992c5b8e"
+          RUN=46534346172
+          ARTIFACT=15434100368
+          EXPECTED_BYTES=31556125
+          EXPECTED_SHA="81d2e2c404b6c411a96932d2cbd888bc997ac58ae837a8fe8d103d456be3db0c"
+          REPO="davidpovarsky/cherri"
+          DESTINATION=Path(os.environ["RUNNER_TEMP"])/"cherri-pagination150-model-originals-46534346172"
+          EXPECTED_MEMBERS=633
+          SELECTED_PREFIX="commands/016-verify-paginate-selector-graphs"
+          RESULT_BYTES=864959
+          RESULT_SHA="a82b000ff02074fe80db993626cdb82bde3fcfd489cd03720db4b8240636a08e"
+          stage="admission"
+          def require(ok,code):
+              if not ok: raise RuntimeError(code)
+          def alarm(signum,frame):
+              raise TimeoutError("CUSTODY_WHOLE90")
+          signal.signal(signal.SIGALRM,alarm);signal.alarm(90)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          token=os.environ.pop("GH_TOKEN")
+          def api(path,cap=262144):
+              require(time.monotonic()-START<75,"NETWORK_FINAL_RESERVE")
+              url="https://api.github.com/repos/"+REPO+path
+              req=urllib.request.Request(url,headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"cherri-original-artifact-custody"})
+              with opener.open(req,timeout=15) as response:
+                  require(response.status==200,"API_STATUS")
+                  raw=response.read(cap+1)
+              require(len(raw)<=cap,"API_BODY_CAP")
+              return json.loads(raw),raw
+          try:
+              require(os.environ["GITHUB_REPOSITORY"]==REPO and os.environ["GITHUB_EVENT_NAME"]=="create","REAL_GITHUB_REPOSITORY_EVENT")
+              with open(os.environ["GITHUB_EVENT_PATH"],encoding="utf-8") as stream:event=json.load(stream)
+              require(event.get("ref_type")=="branch" and event.get("ref")=="probe/cherri-p10r15-pagination150-model-originals-20261130","EXACT_CREATE_REF")
+              require(not DESTINATION.exists() and not DESTINATION.is_symlink(),"FRESH_METADATA_CUSTODY_OUTPUT")
+              require(shutil.disk_usage(DESTINATION.parent).free>=8*1024**3,"ARTIFACT_CUSTODY_DISK_ADMISSION")
+              stage="original-run-metadata"
+              run,run_raw=api("/actions/runs/"+str(RUN))
+              require(run["id"]==RUN and run["head_sha"]==SOURCE and run["run_attempt"]==1 and run["status"]=="completed" and run["conclusion"]=="failure" and run["event"]=="create","EXACT_ORIGINAL_FAILED_RUN")
+              require(run["repository"]["full_name"]==REPO,"ORIGINAL_REPOSITORY")
+              stage="original-artifact-metadata"
+              artifact,artifact_raw=api("/actions/artifacts/"+str(ARTIFACT))
+              require(artifact["id"]==ARTIFACT and artifact["name"]=="pagination150-models-10fb71d-46534346172-1" and artifact["size_in_bytes"]==EXPECTED_BYTES and artifact["digest"]=="sha256:"+EXPECTED_SHA and artifact["expired"]is False,"EXACT_ORIGINAL_ARTIFACT")
+              require(artifact["workflow_run"]["id"]==RUN and artifact["workflow_run"]["head_sha"]==SOURCE,"ARTIFACT_RUN_JOIN")
+              stage="artifact-download-location"
+              req=urllib.request.Request("https://api.github.com/repos/"+REPO+"/actions/artifacts/"+str(ARTIFACT)+"/zip",headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
+              require(time.monotonic()-START<75,"NETWORK_FINAL_RESERVE")
+              try:
+                  response=opener.open(req,timeout=15)
+              except urllib.error.HTTPError as error:
+                  require(error.code in (301,302,303,307,308),"ARTIFACT_REDIRECT_STATUS")
+                  location=error.headers.get("Location","");error.close()
+              else:
+                  response.close();raise RuntimeError("EXPECTED_SIGNED_ARTIFACT_REDIRECT")
+              del req,token
+              parsed=urllib.parse.urlsplit(location)
+              require(parsed.scheme=="https" and not parsed.username and not parsed.password and parsed.port in (None,443),"SIGNED_HTTPS_ARTIFACT_LOCATION")
+              require(parsed.hostname and any(parsed.hostname.endswith(suffix) for suffix in (".blob.core.windows.net",".actions.githubusercontent.com",".githubusercontent.com",".amazonaws.com")),"KNOWN_ARTIFACT_STORAGE_ORIGIN")
+              stage="original-zip-bytes"
+              # No GitHub Authorization header follows the provider's cross-origin URL.
+              require(time.monotonic()-START<75,"NETWORK_FINAL_RESERVE")
+              with opener.open(urllib.request.Request(location,headers={"User-Agent":"cherri-original-artifact-custody"}),timeout=15) as response:
+                  require(response.status==200,"ZIP_RESPONSE_STATUS")
+                  raw=response.read(EXPECTED_BYTES+1)
+              del location
+              require(len(raw)==EXPECTED_BYTES and hashlib.sha256(raw).hexdigest()==EXPECTED_SHA,"COMPLETE_ORIGINAL_ZIP_BYTES")
+              stage="complete-zip-inventory"
+              retained={}
+              inventory=[]
+              total=0
+              selected={SELECTED_PREFIX+suffix for suffix in (".stdout.original",".stderr.original",".process.original.json",".start.original.json")}
+              wanted=selected|{"result.original.json"}
+              with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                  infos=archive.infolist()
+                  require(len(infos)==EXPECTED_MEMBERS and len({item.filename for item in infos})==len(infos),"EXACT_UNIQUE_ORIGINAL_633_MEMBERS")
+                  for item in infos:
+                      parts=item.filename.split("/")
+                      require(item.filename and not item.filename.startswith("/") and "\\" not in item.filename and
+                              "\x00" not in item.filename and all(part not in ("",".","..") for part in parts) and
+                              not any(":" in part for part in parts),"SAFE_ORIGINAL_MEMBER_NAME")
+                      require(not item.is_dir() and not item.flag_bits&1 and
+                              stat.S_IFMT(item.external_attr>>16) in (0,stat.S_IFREG) and
+                              item.compress_type in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED) and
+                              0<=item.file_size<=64*1024**2,"REGULAR_BOUNDED_ORIGINAL_MEMBER")
+                      total+=item.file_size;require(total<=512*1024**2,"ORIGINAL_EXPANDED_TOTAL_CAP")
+                      digest=hashlib.sha256();count=0;chunks=[]
+                      with archive.open(item) as stream:
+                          while True:
+                              chunk=stream.read(1024**2)
+                              if not chunk:break
+                              count+=len(chunk);require(count<=item.file_size,"ORIGINAL_MEMBER_SIZE")
+                              digest.update(chunk)
+                              if item.filename in wanted:chunks.append(chunk)
+                      require(count==item.file_size,"COMPLETE_ORIGINAL_MEMBER_CRC_AND_SIZE")
+                      row={"member":item.filename,"bytes":count,"sha256":digest.hexdigest(),"crc32":item.CRC,
+                           "compressedBytes":item.compress_size,"externalAttributes":item.external_attr}
+                      inventory.append(row)
+                      if item.filename in wanted:retained[item.filename]=b"".join(chunks)
+              require(set(retained)==wanted,"EXACT_FOUR_RAW_SELECTOR_ORIGINALS_AND_RESULT")
+              result_raw=retained.pop("result.original.json")
+              require(len(result_raw)==RESULT_BYTES and hashlib.sha256(result_raw).hexdigest()==RESULT_SHA,"ACTUAL_ORIGINAL_FAILED_RESULT_BYTES")
+              result=json.loads(result_raw)
+              require(result["schema"]=="cherri-hosted-pagination150-retained-go-four-model-continuation/1" and
+                      result["status"]=="FAILED" and result["source"]==COMPILER and result["controller"]==SOURCE and
+                      result["runId"]==RUN and result["attempt"]==1 and result["currentGoInvocations"]==0,
+                      "EXACT_ORIGINAL_MODEL_FAILURE_SCOPE")
+              process=json.loads(retained[SELECTED_PREFIX+".process.original.json"])
+              start=json.loads(retained[SELECTED_PREFIX+".start.original.json"])
+              require(process["name"]=="016-verify-paginate-selector-graphs" and
+                      all(start[key]==process[key] for key in ("name","argv","pid","pgid","sid")) and
+                      start["ownershipVerified"] is True,"ORIGINAL_SELECTOR_START_AND_PROCESS_IDENTITY")
+              require(process["exitCode"]!=0 and process["status"] in ("EXIT_NONZERO","FAILED") and
+                      process["cleanup"]["parentReaped"] is True and process["cleanup"]["after"]["state"]=="ABSENT",
+                      "ACTUAL_FAILED_SELECTOR_CHILD_CLOSED")
+              require([row for row in result["processes"] if row["name"]==process["name"]]==[process],
+                      "ORIGINAL_RESULT_AND_RAW_FAILED_PROCESS_EQUAL")
+              for stream in ("stdout","stderr"):
+                  body=retained[SELECTED_PREFIX+"."+stream+".original"]
+                  require(process[stream]["complete"] is True and process[stream]["bytes"]==len(body) and
+                          process[stream]["sha256"]==hashlib.sha256(body).hexdigest(),"ORIGINAL_SELECTOR_STREAM_BYTES")
+              projection={key:result[key] for key in ("schema","status","source","tree","controller","runId","attempt",
+                  "failures","models","currentGoInvocations","currentFormattingInvocations","currentModuleProducerInvocations",
+                  "originalGoRunId","originalGoController","wholeSeconds","modelChildSeconds","cleanupSeconds","finalReserveSeconds",
+                  "closedGroups","elapsedSeconds")}
+              projection["derivedProjectionOnly"]=True
+              projection["originalResult"]={"member":"result.original.json","bytes":RESULT_BYTES,"sha256":RESULT_SHA}
+              projection["originalGoIntake"]=result.get("originalGoIntake")
+              projection["originalArtifact"]=result.get("originalArtifact")
+              projection["reusedGoCommands"]=len(result["reusedGoTests"])
+              projection["sourceUnchanged"]=result.get("sourceUnchanged")
+              projection["qualificationComplete"]=result.get("qualificationComplete",False)
+              projection["processOutcomes"]=[{key:row.get(key) for key in ("name","status","exitCode","timedOut","cancelled","elapsedSeconds")} for row in result["processes"]]
+              def encoded_json(value):return (json.dumps(value,sort_keys=True,indent=2)+"\n").encode()
+              retained["result-projection.derived.json"]=encoded_json(projection)
+              retained["member-inventory.derived.json"]=encoded_json({"schema":"cherri-model-failure-original-member-inventory/1",
+                  "artifactId":ARTIFACT,"zipBytes":EXPECTED_BYTES,"zipSHA256":EXPECTED_SHA,"members":inventory,"logicalBytes":total})
+              require(sum(map(len,retained.values()))<=4*1024**2,"BOUNDED_SELECTED_METADATA_RELAY")
+              stage="retain-original-custody"
+              DESTINATION.mkdir(mode=0o700)
+              def save(name,body):
+                  path=DESTINATION/name;path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+                  with path.open("xb") as output:output.write(body);output.flush();os.fsync(output.fileno())
+                  require(path.stat().st_size==len(body),"RETAINED_ORIGINAL_SIZE")
+                  return {"member":name,"bytes":len(body),"sha256":hashlib.sha256(body).hexdigest()}
+              save("artifact.original.zip",raw)
+              save("original-run.provider.original.json",run_raw)
+              save("original-artifact.provider.original.json",artifact_raw)
+              save("qualification-result.original.json",result_raw)
+              selection=[]
+              for name,body in sorted(retained.items()):selection.append(save(name,body))
+              header={"schema":"cherri-original-model-failure-metadata-custody/1","status":"PASS_SELECTED_ORIGINAL_BYTES_ONLY",
+                  "source":COMPILER,"sourceController":SOURCE,"sourceRun":RUN,"sourceAttempt":1,"artifactId":ARTIFACT,
+                  "bytes":EXPECTED_BYTES,"sha256":EXPECTED_SHA,"memberCount":len(inventory),"logicalBytes":total,
+                  "relayRun":os.environ["GITHUB_RUN_ID"],"relayAttempt":os.environ["GITHUB_RUN_ATTEMPT"],
+                  "relayHead":os.environ["GITHUB_SHA"],"runMetadataSHA256":hashlib.sha256(run_raw).hexdigest(),
+                  "artifactMetadataSHA256":hashlib.sha256(artifact_raw).hexdigest(),"selected":selection,
+                  "testExecutions":0,"modelExecutions":0,"runtimeExecutions":0,"fullOriginalZIPRetained":True}
+              save("selected-custody.original.json",encoded_json(header))
+              stage="emit-bounded-original-metadata"
+              print("CHERRI_MODEL_ORIGINALS_V1_HEADER "+json.dumps(header,sort_keys=True),flush=True)
+              for entry in selection:
+                  body=retained[entry["member"]];encoded=base64.b64encode(body).decode("ascii")
+                  chunks=[encoded[i:i+4096] for i in range(0,len(encoded),4096)]
+                  print("CHERRI_MODEL_ORIGINALS_V1_MEMBER "+json.dumps({**entry,"chunks":len(chunks),"base64Bytes":len(encoded)},sort_keys=True),flush=True)
+                  for index,chunk in enumerate(chunks):
+                      print("CHERRI_MODEL_ORIGINALS_V1_CHUNK "+json.dumps({"member":entry["member"],"index":index,"data":chunk},sort_keys=True),flush=True)
+                  print("CHERRI_MODEL_ORIGINALS_V1_MEMBER_END "+json.dumps(entry,sort_keys=True),flush=True)
+              print("CHERRI_MODEL_ORIGINALS_V1_FOOTER "+json.dumps({"status":"PASS_SELECTED_ORIGINAL_BYTES_ONLY",
+                  "sha256":EXPECTED_SHA,"bytes":EXPECTED_BYTES,"members":len(selection),"elapsedSeconds":time.monotonic()-START},sort_keys=True),flush=True)
+              signal.alarm(0)
+          except BaseException as error:
+              signal.alarm(0)
+              # Signed storage URLs and credentials are deliberately absent from errors.
+              print("CHERRI_MODEL_ORIGINALS_V1_FAILURE "+json.dumps({"status":"FAIL","stage":stage,"type":type(error).__name__,"httpStatus":getattr(error,"code",None),"elapsedSeconds":time.monotonic()-START},sort_keys=True),flush=True)
+              raise SystemExit(1)
+          
+          PY
+      - name: Retain exact complete ZIP and raw selected originals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pagination150-model-originals-46534346172-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-pagination150-model-originals-46534346172
+          if-no-files-found: warn
+          retention-days: 30
+          include-hidden-files: true
