@@ -194,6 +194,11 @@ jobs:
         set -euo pipefail
         TMPDIR="$(cd -- "${RUNNER_TEMP:?}" && pwd -P)"
         export TMPDIR
+        # Bind the installed OpenSSL 3 CLI required by the unchanged Ed25519 controls.
+        CHERRI_AI_EVAL_OPENSSL="$(brew --prefix openssl@3)/bin/openssl"
+        test -x "$CHERRI_AI_EVAL_OPENSSL"
+        export CHERRI_AI_EVAL_OPENSSL
+        "$CHERRI_AI_EVAL_OPENSSL" version
         python3 -B -m unittest discover -s tools/language-ai-eval -p 'test_*.py' -v
 
     - name: Mandatory WorkflowKit REQUIRED Encoding Gate
