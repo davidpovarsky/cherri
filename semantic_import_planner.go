@@ -16,6 +16,7 @@ import (
 
 	"github.com/electrikmilk/args-parser"
 	"github.com/electrikmilk/cherri/internal/language/analysis"
+	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/source"
 	"github.com/electrikmilk/cherri/internal/language/syntax"
 	"howett.net/plist"
@@ -90,6 +91,9 @@ var reservedDualSyntaxIdents = func() map[string]bool {
 	for i := 2; i <= 10; i++ {
 		m[fmt.Sprintf("RepeatItem%d", i)] = true
 		m[fmt.Sprintf("RepeatIndex%d", i)] = true
+	}
+	for _, input := range schema.NativeTriggerInputs() {
+		m[input.Name] = true
 	}
 	for k, v := range cherriKeywords {
 		if v {
@@ -1751,6 +1755,13 @@ func (ctx *semanticImportContext) renderAttachmentBodyPairEx(att map[string]any,
 			legBase = "@" + sym
 			v2Base = sym
 		}
+	case "TriggerOutput":
+		var supported bool
+		legBase, supported = nativeTriggerInputName(att)
+		if !supported || isUnrepresentableTriggerInput(att) {
+			return semanticExprPair{}, false
+		}
+		v2Base = legBase
 	case "ExtensionInput":
 		legBase = "ShortcutInput"
 		v2Base = "ShortcutInput"
@@ -2003,6 +2014,8 @@ func (ctx *semanticImportContext) attachmentBaseValueType(att map[string]any) st
 		return "Date"
 	case "DeviceDetails":
 		return "DeviceDetails"
+	case "TriggerOutput":
+		return "TriggerOutput"
 	}
 	return ""
 }
@@ -2093,7 +2106,7 @@ func (ctx *semanticImportContext) applyAggrandizementSuffixes(legBase, v2Base st
 				return "", "", false, false
 			}
 			sawIndexOrProp = true
-			if isDevice || allowCoerceFirstNonDict {
+			if isDevice || allowCoerceFirstNonDict || baseVT == "TriggerOutput" {
 				v2Expr = fmt.Sprintf("%s[%s]", v2Expr, formatCherriDoubleQuotedString(ag.PropertyName))
 			} else if isSimpleIdent(ag.PropertyName) && !contentItemClassesLower()[strings.ToLower(ag.PropertyName)] {
 				v2Expr = fmt.Sprintf("%s.%s", v2Expr, ag.PropertyName)

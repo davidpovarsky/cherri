@@ -18,6 +18,7 @@ import (
 	"strings"
 
 	"github.com/electrikmilk/args-parser"
+	"github.com/electrikmilk/cherri/internal/language/schema"
 	"howett.net/plist"
 )
 
@@ -2042,6 +2043,15 @@ func decompValueObject(value map[string]interface{}) string {
 		}
 
 		return fmt.Sprintf("Ask: \"%s\"", value["Prompt"])
+	case "TriggerOutput":
+		if name, supported := nativeTriggerInputName(value); supported && !isUnrepresentableTriggerInput(value) {
+			var aggrs []Aggrandizement
+			if value["Aggrandizements"] != nil {
+				mapToStruct(value["Aggrandizements"], &aggrs)
+				decompAggrandizements(&name, aggrs)
+			}
+			return name
+		}
 	case globals[ShortcutInput].variableType:
 		return ShortcutInput
 	default:
@@ -2258,7 +2268,9 @@ func decompAttachmentString(attachmentString *string, attachments map[string]int
 		if variableName == "" && attachment.Type == globals[ShortcutInput].variableType {
 			variableName = ShortcutInput
 		}
-		if attachment.Type != "Variable" {
+		if attachment.Type == "TriggerOutput" {
+			variableName, _ = schema.NativeTriggerInputName(attachment.TriggerIdentifier)
+		} else if attachment.Type != "Variable" {
 			for name, global := range globals {
 				if global.variableType == attachment.Type {
 					variableName = name
@@ -2663,9 +2675,12 @@ func hasUnrepresentableTextTokenRaw(v any, allowTopLevelRaw bool) bool {
 		}
 		return false
 	}
+	if isUnrepresentableTriggerInput(m) {
+		return true
+	}
 	if m["WFSerializationType"] == "WFTextTokenAttachment" {
 		valMap, ok := m["Value"].(map[string]any)
-		return ok && isOrphanedActionOutput(valMap)
+		return ok && (isOrphanedActionOutput(valMap) || isUnrepresentableTriggerInput(valMap))
 	}
 	if m["WFSerializationType"] == "WFTextTokenString" {
 		valMap, ok := m["Value"].(map[string]any)
@@ -2676,7 +2691,7 @@ func hasUnrepresentableTextTokenRaw(v any, allowTopLevelRaw bool) bool {
 		if atts, ok := valMap["attachmentsByRange"].(map[string]any); ok {
 			for _, a := range atts {
 				if attMap, ok := a.(map[string]any); ok {
-					if isOrphanedActionOutput(attMap) {
+					if isOrphanedActionOutput(attMap) || isUnrepresentableTriggerInput(attMap) {
 						return true
 					}
 				}

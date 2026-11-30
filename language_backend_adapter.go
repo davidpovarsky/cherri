@@ -508,9 +508,10 @@ func sanitizeRawParamValueContext(v any, inAttachmentsByRange bool) any {
 			return nil
 		}
 		desc := ReferenceDescriptor{
-			Kind:       tok.Type,
-			OutputUUID: tok.OutputUUID,
-			OutputName: tok.OutputName,
+			Kind:              tok.Type,
+			TriggerIdentifier: tok.TriggerIdentifier,
+			OutputUUID:        tok.OutputUUID,
+			OutputName:        tok.OutputName,
 		}
 		if tok.Type == "Variable" {
 			desc.VariableName = tok.OutputName

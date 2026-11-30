@@ -252,11 +252,14 @@ func transformIRParamValueContext(v any, inAttachmentsByRange bool) any {
 		if tok.OutputUUID != "" {
 			valMap["OutputUUID"] = tok.OutputUUID
 		}
+		if tok.Type == "TriggerOutput" {
+			valMap["TriggerIdentifier"] = tok.TriggerIdentifier
+		}
 		if tok.Type == "Variable" {
 			valMap["VariableName"] = tok.OutputName
 		} else if tok.Type == "Ask" && tok.OutputName != "" {
 			valMap["Prompt"] = tok.OutputName
-		} else if tok.OutputName != "" && tok.Type != "ExtensionInput" && tok.Type != "CurrentDate" && tok.Type != "Clipboard" && tok.Type != "DeviceDetails" {
+		} else if tok.OutputName != "" && tok.Type != "ExtensionInput" && tok.Type != "CurrentDate" && tok.Type != "Clipboard" && tok.Type != "DeviceDetails" && tok.Type != "TriggerOutput" {
 			valMap["OutputName"] = tok.OutputName
 		}
 		if len(tok.Aggrandizements) > 0 {

@@ -19,6 +19,9 @@ type NativeTriggerSpec struct {
 	AppKey         string
 	DiscoveredKeys []string
 	Authorable     bool
+	// Input identity is separate from trigger UUID and requires native evidence.
+	InputName             string
+	InputContentItemClass string
 }
 
 // NativeTriggerSpecs is the common registry for both dialects. Keep the seven
@@ -28,12 +31,12 @@ var NativeTriggerSpecs = map[string]NativeTriggerSpec{
 	"bluetooth":        {Identifier: "WFBluetoothTrigger", EventKey: "WFBluetoothConnectionType", Events: []string{"connect", "disconnect", "both"}, DiscoveredKeys: []string{"WFSelectedDevices"}, Authorable: true},
 	"wifi":             {Identifier: "WFWifiTrigger", EventKey: "WFConnectionType", Events: []string{"joined", "disconnected", "both"}, DiscoveredKeys: []string{"WFNetworks", "WFRunAfterConnectionInterruption"}, Authorable: true},
 	"stageManager":     {Identifier: "WFStageManagerTrigger", EventKey: "WFStageManagerType", Events: []string{"on", "off", "both"}, Authorable: true},
-	"display":          {Identifier: "WFExternalDisplayTrigger", EventKey: "WFConnectionType", Events: []string{"connect", "disconnect", "both"}, Authorable: true},
+	"display":          {Identifier: "WFExternalDisplayTrigger", EventKey: "WFConnectionType", Events: []string{"connect", "disconnect", "both"}, Authorable: true, InputName: "DisplayInput", InputContentItemClass: "WFDisplayContentItem"},
 	"charging":         {Identifier: "WFPlugInTrigger", EventKey: "WFConnectionType", Events: []string{"connect", "disconnect", "both"}, Authorable: true},
-	"screenshot":       {Identifier: "WFScreenshotTrigger", DiscoveredKeys: []string{"ScreenshotLocations"}, Authorable: true},
+	"screenshot":       {Identifier: "WFScreenshotTrigger", DiscoveredKeys: []string{"ScreenshotLocations"}, Authorable: true, InputName: "ScreenshotInput", InputContentItemClass: "WFImageContentItem"},
 	"battery":          {Identifier: "WFBatteryLevelTrigger", DiscoveredKeys: []string{"WFBatteryLevel", "WFBatteryLevelComparison"}, Authorable: true},
-	"app":              {Identifier: "WFAppInFocusTrigger", EventKey: "WFAppState", Events: []string{"opened", "closed", "both"}, AppKey: "WFSelectedApps", Authorable: true},
-	"notification":     {Identifier: "WFNotificationTrigger", AppKey: "SelectedApps", DiscoveredKeys: []string{"Conditions", "Title", "Subtitle", "Body"}, Authorable: true},
+	"app":              {Identifier: "WFAppInFocusTrigger", EventKey: "WFAppState", Events: []string{"opened", "closed", "both"}, AppKey: "WFSelectedApps", Authorable: true, InputName: "AppInput", InputContentItemClass: "WFAppContentItem"},
+	"notification":     {Identifier: "WFNotificationTrigger", AppKey: "SelectedApps", DiscoveredKeys: []string{"Conditions", "Title", "Subtitle", "Body"}, Authorable: true, InputName: "NotificationInput", InputContentItemClass: "WFNotificationContentItem"},
 	"airplaneMode":     {Identifier: "WFAirplaneModeTrigger", EventKey: "WFAirplaneModeType", Events: []string{"on", "off", "both"}, Authorable: true},
 	"lowPowerMode":     {Identifier: "WFLowPowerModeTrigger", EventKey: "WFLowPowerModeType", Events: []string{"on", "off", "both"}, Authorable: true},
 	"carPlay":          {Identifier: "WFCarPlayConnectionTrigger", EventKey: "WFCarPlayConnectionType", Events: []string{"connect", "disconnect", "both"}, Authorable: true},
@@ -42,17 +45,17 @@ var NativeTriggerSpecs = map[string]NativeTriggerSpec{
 	"alarm":            {Identifier: "WFAlarmTrigger", EventKey: "WFAlarmState", Events: []string{"firing", "snoozed", "stopped"}, DiscoveredKeys: []string{"WFAlarms"}, Authorable: true},
 	"arrive":           {Identifier: "WFArriveLocationTrigger", DiscoveredKeys: []string{"WFArriveLocation", "WFArriveTimeRange", "WFArriveStartTimeComponents", "WFArriveEndTimeComponents"}, Authorable: true},
 	"leave":            {Identifier: "WFLeaveLocationTrigger", DiscoveredKeys: []string{"WFLeaveLocation", "WFLeaveTimeRange", "WFLeaveStartTimeComponents", "WFLeaveEndTimeComponents"}, Authorable: true},
-	"email":            {Identifier: "WFEmailTrigger", DiscoveredKeys: []string{"WFEmailConditions", "WFEmailSender", "WFEmailSubjectContains", "WFEmailAccount", "WFEmailRecipient"}, Authorable: true},
-	"message":          {Identifier: "WFMessageTrigger", DiscoveredKeys: []string{"WFMessageConditions", "WFMessageSender", "WFMessageContains"}, Authorable: true},
+	"email":            {Identifier: "WFEmailTrigger", DiscoveredKeys: []string{"WFEmailConditions", "WFEmailSender", "WFEmailSubjectContains", "WFEmailAccount", "WFEmailRecipient"}, Authorable: true, InputName: "EmailInput", InputContentItemClass: "WFEmailContentItem"},
+	"message":          {Identifier: "WFMessageTrigger", DiscoveredKeys: []string{"WFMessageConditions", "WFMessageSender", "WFMessageContains"}, Authorable: true, InputName: "MessageInput", InputContentItemClass: "WFMessageContentItem"},
 	"nfc":              {Identifier: "WFNFCTrigger", DiscoveredKeys: []string{"WFNFCTag"}, Authorable: true},
 	"focus":            {Identifier: "WFUserFocusActivityTrigger", EventKey: "WFFocusEvent", Events: []string{"enable", "disable", "both"}, DiscoveredKeys: []string{"WFFocusMode"}, Authorable: true},
 	"soundRecognition": {Identifier: "WFSoundRecognitionTrigger", DiscoveredKeys: []string{"WFSounds"}, Authorable: true},
 	"timeOfDay":        {Identifier: "WFTimeOfDayTrigger", EventKey: "WFTimeEvent", Events: []string{"time", "sunrise", "sunset"}, DiscoveredKeys: []string{"WFTimeComponents", "WFTimeOffset", "WFRecurrence"}, Authorable: true},
-	"wallet":           {Identifier: "WFWalletTransactionTrigger", DiscoveredKeys: []string{"WFWalletCards", "WFWalletMerchantTypes", "WFWalletMerchants"}, Authorable: true},
+	"wallet":           {Identifier: "WFWalletTransactionTrigger", DiscoveredKeys: []string{"WFWalletCards", "WFWalletMerchantTypes", "WFWalletMerchants"}, Authorable: true, InputName: "WalletInput", InputContentItemClass: "WFWalletTransactionContentItem"},
 	"workout":          {Identifier: "WFWorkoutTrigger", EventKey: "WFWorkoutEvent", Events: []string{"start", "end", "both"}, DiscoveredKeys: []string{"WFWorkoutTypes"}, Authorable: true},
-	"file":             {Identifier: "WFFileTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true},
+	"file":             {Identifier: "WFFileTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true, InputName: "FileInput", InputContentItemClass: "WFGenericFileContentItem"},
 	"folder":           {Identifier: "WFFolderTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true},
-	"diskMount":        {Identifier: "WFDiskMountTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true},
+	"diskMount":        {Identifier: "WFDiskMountTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true, InputName: "DiskMountInput", InputContentItemClass: "WFDiskContentItem"},
 }
 
 func init() {

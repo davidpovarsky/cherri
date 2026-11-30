@@ -534,6 +534,9 @@ func inputValue(name string, varUUID string) WFTextTokenAttachment {
 	} else if global, found := globals[name]; found {
 		isInputVariable(name)
 		value.Type = global.variableType
+		if value.Type == "TriggerOutput" {
+			value = EncodeReferenceValue(ReferenceDescriptor{Kind: value.Type, TriggerIdentifier: nativeTriggerInputIdentifier(name)})
+		}
 	} else {
 		value.OutputName = resolveLegacyOutputName(name)
 		value.Type = "ActionOutput"
@@ -572,6 +575,10 @@ func resolveDescriptorVar(v varValue) ReferenceDescriptor {
 	if global, found := globals[identifier]; found {
 		isInputVariable(identifier)
 		switch global.variableType {
+		case "TriggerOutput":
+			desc.Kind = global.variableType
+			desc.TriggerIdentifier = nativeTriggerInputIdentifier(identifier)
+			return desc
 		case "ExtensionInput", "CurrentDate", "Clipboard", "DeviceDetails":
 			desc.Kind = global.variableType
 			return desc
@@ -690,6 +697,9 @@ func variableValueWithSerialization(variable varValue, serializationType string)
 		desc.OutputUUID = uuids[identifier]
 	} else {
 		desc.Kind = varType
+		if varType == "TriggerOutput" {
+			desc.TriggerIdentifier = nativeTriggerInputIdentifier(identifier)
+		}
 		if _, isGlobal := globals[identifier]; isGlobal {
 			desc.VariableName = identifier
 		} else {
@@ -835,6 +845,9 @@ func makeAttachmentValues() {
 		var desc ReferenceDescriptor
 		if !varValue.constant {
 			desc.Kind = varType
+			if varType == "TriggerOutput" {
+				desc.TriggerIdentifier = nativeTriggerInputIdentifier(inlineVar.identifier)
+			}
 			varName := globalDisplayName(inlineVar.identifier, *varValue)
 			if _, isGlobal := globals[inlineVar.identifier]; !isGlobal {
 				varName = resolveLegacyVariableName(varName)
@@ -1135,7 +1148,7 @@ func makeDictionaryItem(key string, value any) WFDictionaryFieldValueItem {
 			wfValue = v
 			break
 		}
-		if t, ok := v["Type"].(string); ok && (t == "ActionOutput" || t == "Variable" || t == "ExtensionInput" || t == "Ask") {
+		if t, ok := v["Type"].(string); ok && (t == "ActionOutput" || t == "Variable" || t == "ExtensionInput" || t == "Ask" || t == "TriggerOutput") {
 			itemType = itemTypeText
 			valObj := Value{
 				Type: t,
@@ -1145,6 +1158,9 @@ func makeDictionaryItem(key string, value any) WFDictionaryFieldValueItem {
 			}
 			if n, ok := v["OutputName"].(string); ok {
 				valObj.OutputName = n
+			}
+			if id, ok := v["TriggerIdentifier"].(string); ok {
+				valObj.TriggerIdentifier = id
 			}
 			if vn, ok := v["VariableName"].(string); ok {
 				valObj.VariableName = vn

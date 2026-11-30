@@ -48,6 +48,7 @@ type ShortcutAction struct {
 }
 
 type Value struct {
+	TriggerIdentifier           string                       `plist:",omitempty"`
 	Type                        string                       `plist:",omitempty"`
 	VariableName                string                       `plist:",omitempty"`
 	OutputUUID                  string                       `plist:",omitempty"`

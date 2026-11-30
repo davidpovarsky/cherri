@@ -22,6 +22,7 @@ type ReferenceDescriptor struct {
 	OutputName         string
 	ExplicitOutputName bool
 	VariableName       string
+	TriggerIdentifier  string
 	Prompt             string
 	Aggrandizements    []Aggrandizement
 }
@@ -40,6 +41,8 @@ func EncodeReferenceValue(desc ReferenceDescriptor) Value {
 		val.OutputName = desc.OutputName
 	case "Variable":
 		val.VariableName = desc.VariableName
+	case "TriggerOutput":
+		val.TriggerIdentifier = desc.TriggerIdentifier
 	case "ExtensionInput", "CurrentDate", "Clipboard", "DeviceDetails":
 		// Apple Shortcuts global attachments do not carry VariableName.
 	case "Ask":
@@ -106,6 +109,9 @@ func ReferenceToDescriptor(ref *backend.Reference) ReferenceDescriptor {
 		if desc.VariableName == "" {
 			desc.VariableName = ref.ProducerID
 		}
+	case backend.RefTriggerOutput:
+		desc.Kind = "TriggerOutput"
+		desc.TriggerIdentifier = ref.TriggerIdentifier
 	case backend.RefExtensionInput:
 		desc.Kind = "ExtensionInput"
 	case backend.RefSystemValue:

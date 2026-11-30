@@ -35,6 +35,7 @@ type BindingRef struct {
 	OutputUUID             string // for action output
 	OutputName             string
 	VariableName           string // for setvariable
+	TriggerIdentifier      string // native trigger family input
 	Aggrandizements        []map[string]interface{}
 	Type                   types.Type
 	PolymorphicLookup      bool
@@ -1836,14 +1837,15 @@ func (l *Lowerer) lowerBindingNamed(source *syntax.BindingStmt, name string) err
 			}
 		} else if ref, ok := val.(*ir.AttachmentToken); ok && ref.Type == "Clipboard" {
 			l.bindings[b.Name] = l.captureClipboardBinding(b.Name, ref)
-		} else if ref, ok := val.(*ir.AttachmentToken); ok && (ref.Type == "DeviceDetails" || ref.Type == "CurrentDate" || ref.Type == "ExtensionInput" || ref.Type == "Ask") {
+		} else if ref, ok := val.(*ir.AttachmentToken); ok && (ref.Type == "DeviceDetails" || ref.Type == "CurrentDate" || ref.Type == "ExtensionInput" || ref.Type == "Ask" || ref.Type == "TriggerOutput") {
 			l.bindings[b.Name] = BindingRef{
-				IsVariable:      false,
-				TokenType:       ref.Type,
-				OutputUUID:      ref.OutputUUID,
-				OutputName:      ref.OutputName,
-				Aggrandizements: ref.Aggrandizements,
-				ExplicitNative:  ref.ExplicitNative,
+				IsVariable:        false,
+				TokenType:         ref.Type,
+				TriggerIdentifier: ref.TriggerIdentifier,
+				OutputUUID:        ref.OutputUUID,
+				OutputName:        ref.OutputName,
+				Aggrandizements:   ref.Aggrandizements,
+				ExplicitNative:    ref.ExplicitNative,
 			}
 		} else {
 			// Materialize literal or computed value based on its semantic type
@@ -2701,10 +2703,11 @@ func (l *Lowerer) ensureConditionalInputCoercion(expr syntax.Expression, inputTo
 		return inputTok
 	}
 	cloned := &ir.AttachmentToken{
-		Type:            inputTok.Type,
-		OutputUUID:      inputTok.OutputUUID,
-		OutputName:      inputTok.OutputName,
-		Aggrandizements: make([]map[string]interface{}, len(inputTok.Aggrandizements), len(inputTok.Aggrandizements)+1),
+		Type:              inputTok.Type,
+		OutputUUID:        inputTok.OutputUUID,
+		OutputName:        inputTok.OutputName,
+		TriggerIdentifier: inputTok.TriggerIdentifier,
+		Aggrandizements:   make([]map[string]interface{}, len(inputTok.Aggrandizements), len(inputTok.Aggrandizements)+1),
 	}
 	copy(cloned.Aggrandizements, inputTok.Aggrandizements)
 	cloned.Aggrandizements = append(cloned.Aggrandizements, map[string]interface{}{
@@ -3854,10 +3857,11 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 				tokType = "ActionOutput"
 			}
 			tok := &ir.AttachmentToken{
-				Type:           tokType,
-				ExplicitNative: ref.ExplicitNative,
-				OutputUUID:     ref.OutputUUID,
-				OutputName:     ref.OutputName,
+				Type:              tokType,
+				ExplicitNative:    ref.ExplicitNative,
+				OutputUUID:        ref.OutputUUID,
+				OutputName:        ref.OutputName,
+				TriggerIdentifier: ref.TriggerIdentifier,
 			}
 			if len(ref.Aggrandizements) > 0 {
 				tok.Aggrandizements = make([]map[string]interface{}, len(ref.Aggrandizements))
@@ -3867,6 +3871,9 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 		}
 		if q, isQ := l.setupQuestions[e.Name]; isQ {
 			return q.DefaultValue, nil
+		}
+		if input, found := schema.LookupNativeTriggerInput(e.Name); found {
+			return &ir.AttachmentToken{Type: "TriggerOutput", TriggerIdentifier: input.Identifier}, nil
 		}
 		// Built-in / system checks
 		if e.Name == "clipboard" || e.Name == "Clipboard" {
@@ -4088,14 +4095,17 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 				}
 				if tok, ok := targetVal.(*ir.AttachmentToken); ok {
 					newTok := &ir.AttachmentToken{
-						Type:            tok.Type,
-						OutputUUID:      tok.OutputUUID,
-						OutputName:      tok.OutputName,
-						Aggrandizements: make([]map[string]interface{}, len(tok.Aggrandizements)),
-						ExplicitNative:  tok.ExplicitNative,
+						Type:              tok.Type,
+						OutputUUID:        tok.OutputUUID,
+						OutputName:        tok.OutputName,
+						TriggerIdentifier: tok.TriggerIdentifier,
+						Aggrandizements:   make([]map[string]interface{}, len(tok.Aggrandizements)),
+						ExplicitNative:    tok.ExplicitNative,
 					}
 					copy(newTok.Aggrandizements, tok.Aggrandizements)
-					isCoercedPropertyTarget := false
+					// A trigger input has a native content class. Its first bracket
+					// selects a content property; .dictionary explicitly selects keys.
+					isCoercedPropertyTarget := tok.Type == "TriggerOutput" && len(tok.Aggrandizements) == 0
 					if len(newTok.Aggrandizements) > 0 {
 						last := newTok.Aggrandizements[len(newTok.Aggrandizements)-1]
 						if last["Type"] == "WFCoercionVariableAggrandizement" && last["CoercionItemClass"] != "WFDictionaryContentItem" {
@@ -4389,11 +4399,12 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 		}
 		if tok, ok := targetVal.(*ir.AttachmentToken); ok {
 			newTok := &ir.AttachmentToken{
-				Type:            tok.Type,
-				OutputUUID:      tok.OutputUUID,
-				OutputName:      tok.OutputName,
-				Aggrandizements: make([]map[string]interface{}, len(tok.Aggrandizements)),
-				ExplicitNative:  tok.ExplicitNative,
+				Type:              tok.Type,
+				OutputUUID:        tok.OutputUUID,
+				OutputName:        tok.OutputName,
+				TriggerIdentifier: tok.TriggerIdentifier,
+				Aggrandizements:   make([]map[string]interface{}, len(tok.Aggrandizements)),
+				ExplicitNative:    tok.ExplicitNative,
 			}
 			copy(newTok.Aggrandizements, tok.Aggrandizements)
 			if itemClass, ok := lookupContentItemClass(e.Property); ok {
@@ -4748,11 +4759,14 @@ func (l *Lowerer) lowerFString(f *syntax.FStringExpr) (interface{}, error) {
 			if tok.OutputUUID != "" {
 				att["OutputUUID"] = tok.OutputUUID
 			}
+			if tok.Type == "TriggerOutput" {
+				att["TriggerIdentifier"] = tok.TriggerIdentifier
+			}
 			if tok.Type == "Variable" {
 				att["VariableName"] = tok.OutputName
 			} else if tok.Type == "Ask" && tok.OutputName != "" {
 				att["Prompt"] = tok.OutputName
-			} else if tok.OutputName != "" && tok.Type != "ExtensionInput" && tok.Type != "CurrentDate" && tok.Type != "Clipboard" && tok.Type != "DeviceDetails" {
+			} else if tok.OutputName != "" && tok.Type != "ExtensionInput" && tok.Type != "CurrentDate" && tok.Type != "Clipboard" && tok.Type != "DeviceDetails" && tok.Type != "TriggerOutput" {
 				att["OutputName"] = tok.OutputName
 			}
 			if len(tok.Aggrandizements) > 0 {
@@ -4912,6 +4926,8 @@ func (l *Lowerer) toSemanticValue(val interface{}) backend.SemanticValue {
 			kind = backend.RefActionResult
 		case "Variable":
 			kind = backend.RefMutableBinding
+		case "TriggerOutput":
+			kind = backend.RefTriggerOutput
 		case "ExtensionInput":
 			kind = backend.RefExtensionInput
 			v.OutputName = ""
@@ -4963,12 +4979,13 @@ func (l *Lowerer) toSemanticValue(val interface{}) backend.SemanticValue {
 		return backend.SemanticValue{
 			Kind: backend.ValReference,
 			Ref: &backend.Reference{
-				Kind:            kind,
-				ExplicitNative:  v.ExplicitNative,
-				ProducerID:      v.OutputUUID,
-				ProducerName:    v.OutputName,
-				OmitOutputName:  v.Type == "ActionOutput" && v.OutputName == "",
-				Transformations: transforms,
+				Kind:              kind,
+				ExplicitNative:    v.ExplicitNative,
+				ProducerID:        v.OutputUUID,
+				ProducerName:      v.OutputName,
+				TriggerIdentifier: v.TriggerIdentifier,
+				OmitOutputName:    v.Type == "ActionOutput" && v.OutputName == "",
+				Transformations:   transforms,
 			},
 		}
 	case *backend.Reference:
@@ -5341,11 +5358,12 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 				outName = outputName
 			}
 			return &ir.AttachmentToken{
-				Type:            baseTok.Type,
-				ExplicitNative:  true,
-				OutputUUID:      outUUID,
-				OutputName:      outName,
-				Aggrandizements: combinedAggrs,
+				Type:              baseTok.Type,
+				TriggerIdentifier: baseTok.TriggerIdentifier,
+				ExplicitNative:    true,
+				OutputUUID:        outUUID,
+				OutputName:        outName,
+				Aggrandizements:   combinedAggrs,
 			}, nil
 		}
 
