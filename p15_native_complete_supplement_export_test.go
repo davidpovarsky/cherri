@@ -24,7 +24,7 @@ const p15NativeCompleteSupplementInputSHA = "daaf59cfe0961598548c8d6f7756cd9adb1
 
 var p15NativeCompleteSupplementAuthorities = map[string]string{
 	"build_profile.go":                                     "c2fcfa5f7a46eda8a16ce3fe7ea8aa6ced74191b38bdb8019aa9623d53aa60ae",
-	"language_emit_adapter.go":                             "3d5b6845843e352322cc3849d751ba3292943c597b436ce25e5dbcd905e2e4b9",
+	"language_emit_adapter.go":                             "4b94b127c5c6544325fa71fa90dc1d154642fdc49882fc41ee9363687bcc5ab7",
 	"p15_binding_defaults_acceptance_test.go":              "284b630f0745d668e24d3a1fe43789116430ffd84ca547ed25e2518d03655c7b",
 	"p15_brg15_joined_transport_test.go":                   "9057c6665be907cbedc3de764a3dac1da949c094cce01ddef1489c356510f0f8",
 	"p15_call_order_test.go":                               "4dfe0da5d869269c435933f622423a47b74d02c6ff5667f7b40a8211b0d17c06",
