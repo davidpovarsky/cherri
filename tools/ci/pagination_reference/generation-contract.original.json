@@ -1,0 +1,92 @@
+{
+  "actualOutputAndFingerprints": null,
+  "admission": {
+    "disk": 8589934592,
+    "memory": 4294967296,
+    "shm": 402653184
+  },
+  "argvAuthority": {
+    "commands": [
+      [
+        "go",
+        "build",
+        "-o",
+        "__FRESH_BUILT_GENERATOR__",
+        "."
+      ],
+      [
+        "__FRESH_BUILT_GENERATOR__",
+        "__FRESH_REFERENCE__"
+      ],
+      [
+        "__FRESH_BUILT_GENERATOR__",
+        "--check",
+        "__FRESH_REFERENCE__"
+      ]
+    ],
+    "cwd": "source/tools/language-docs",
+    "function": "TestP15D01CheckGateProducesAndRejectsFaults",
+    "gitBlob": "12c8300051acb2d0e227a8129a4ab492ed8bd995",
+    "oldFaultControlsExecutedHere": false,
+    "path": "tools/language-docs/p15_contract_test.go",
+    "pathBindings": [
+      "absolute already-qualified Go executable",
+      "fresh built generator",
+      "fresh generated reference"
+    ],
+    "sha256": "32e1c7ad9a122850e2c46b6b866f58ab2b69dbc9d8ad3b64984e45d7a6c4185e",
+    "source": "2677faf2da0d11873cd2646331eb52cb5bf8a34c"
+  },
+  "buildCount": 1,
+  "checkCount": 1,
+  "commandProfileSource": "Qualified cache-focused900/600/180/8/60 primitives; NEW generator-only orchestration",
+  "expectedCompilerMacros": 17,
+  "expectedNativeActions": 505,
+  "formatter": false,
+  "fullProjectAcceptance": false,
+  "generationCount": 1,
+  "goTests": false,
+  "graphModels": false,
+  "groupInventory": {
+    "afterSourceAndController": 8,
+    "beforeSourceAndController": 8,
+    "generatorBuildGenerateCheck": 3,
+    "goEnvironment": 1,
+    "orderedParentChecks": 2
+  },
+  "live": {
+    "disk": 2147483648,
+    "memory": 2147483648,
+    "shm": 201326592
+  },
+  "modulePrerequisite": {
+    "cleanupSeconds": 8,
+    "downloadSeconds": 120,
+    "finalReserveSeconds": 25,
+    "ownedGroups": 22,
+    "retentionCleanupSeconds": 8,
+    "retentionReserveSeconds": 5,
+    "retentionWholeSeconds": 60,
+    "verifySeconds": 60,
+    "wholeSeconds": 360
+  },
+  "nativeAcceptance": false,
+  "originalOracleVolumeIdentityClaimed": false,
+  "profile": {
+    "buildChildSeconds": 600,
+    "cleanupSeconds": 8,
+    "finalReserveSeconds": 60,
+    "generatedReferenceCapBytes": 8388608,
+    "generatorChildSeconds": 180,
+    "goEnvironmentSeconds": 30,
+    "outputCapBytes": 536870912,
+    "ownedMetadataCommandSeconds": 20,
+    "wholeSeconds": 900
+  },
+  "referenceAdoption": false,
+  "schema": "cherri-new-hosted-pagination-reference-contract/1",
+  "sourceOutputPolicy": "Existing checked-in reference is authenticated but not required current; generate outside both checkouts, then original --check verifies full bytes.",
+  "sourceWrites": false,
+  "status": "SOURCE_REVIEW_ONLY_ACTUAL_SOURCE_BINDING_REQUIRED",
+  "successfulOwnedGroupCount": 22
+}

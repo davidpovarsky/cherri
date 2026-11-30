@@ -1,0 +1,50 @@
+name: P10R15 exact pagination reference generation
+on:
+  create:
+permissions:
+  contents: read
+concurrency:
+  group: p10r15-pagination-reference-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  actual-reference:
+    if: ${{ github.repository == 'davidpovarsky/cherri' && github.event_name == 'create' && github.event.ref_type == 'branch' && github.event.ref == 'probe/cherri-p10r15-pagination-reference-f5b7d2f-20261130' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: f5b7d2f0dd5cc43aaa199756215e7ba6a1388f43
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache-dependency-path: source/go.sum
+      - name: Original separately owned public-module prerequisite
+        timeout-minutes: 7
+        run: python3 -B controller/tools/ci/pagination_reference/module_prerequisite.py
+      - name: One actual generator build, generation, and complete check
+        timeout-minutes: 16
+        run: python3 -B controller/tools/ci/pagination_reference/run.py
+      - name: Retain original prerequisite evidence
+        if: ${{ always() }}
+        timeout-minutes: 2
+        run: python3 -B controller/tools/ci/pagination_reference/module_prerequisite.py --retain
+      - name: Preserve every original result and generated output
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        timeout-minutes: 3
+        with:
+          name: pagination-reference-f5b7d2f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-pagination-reference-f5b7d2f
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: error
