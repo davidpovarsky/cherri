@@ -28,7 +28,7 @@ func TestP15PaginateTypedSelectorIntegratedCache(t *testing.T) {
 				if tc.legacy {
 					decl = "const"
 				}
-				text := decl + " cached=cache(\"typed-selector\"," + fmt.Sprint(ttl) + ") {\ntext(\"P15_CACHE_BODY_ONCE\")\n" + decl + " rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " { item in\nyield item\n}\n" + tc.tail + "}\ngetVariable(count(cached))\n"
+				text := decl + " cached=" + p15TypedSelectorCacheCall("typed-selector", ttl, tc.legacy) + " {\ntext(\"P15_CACHE_BODY_ONCE\")\n" + decl + " rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " { item in\nyield item\n}\n" + tc.tail + "}\ngetVariable(count(cached))\n"
 				actions, err := p15TypedSelectorCompile(t, text, tc.legacy, BuildProfileDebug)
 				if err != nil {
 					t.Fatal(err)
@@ -56,7 +56,7 @@ func TestP15PaginateTypedSelectorStableCacheContract(t *testing.T) {
 			if tc.name == "number_alias_chain" || tc.name == "optional_alias_chain" {
 				tail = "let first=annotated\nlet second=first\nyield second\n"
 			}
-			text := "let cached=cache(\"typed-selector\",300) {\nlet rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " { item in\nyield " + tc.value + "\n}\nlet annotated:List<" + tc.annotation + ">=rows\n" + tail + "}\nreturn count(cached)\n"
+			text := "let cached=cache(key:\"typed-selector\",ttl:300) {\nlet rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " { item in\nyield " + tc.value + "\n}\nlet annotated:List<" + tc.annotation + ">=rows\n" + tail + "}\nreturn count(cached)\n"
 			program, analyzed := p15F03Analysis(t, text)
 			if errors := p15F03Errors(analyzed); len(errors) != 0 {
 				t.Fatal(errors)
@@ -72,7 +72,7 @@ func TestP15PaginateTypedSelectorStableCacheContract(t *testing.T) {
 		})
 	}
 	t.Run("ordinary_list_keeps_native_layout", func(t *testing.T) {
-		program, analyzed := p15F03Analysis(t, "let cached=cache(\"ordinary\",300) {let value:List<Number>=[0,1]\nyield value}\nreturn count(cached)")
+		program, analyzed := p15F03Analysis(t, "let cached=cache(key:\"ordinary\",ttl:300) {let value:List<Number>=[0,1]\nyield value}\nreturn count(cached)")
 		if errors := p15F03Errors(analyzed); len(errors) != 0 {
 			t.Fatal(errors)
 		}
@@ -105,7 +105,7 @@ func TestP15PaginateTypedSelectorOptionalCache(t *testing.T) {
 				if tc.legacy {
 					decl = "const"
 				}
-				text := decl + " cached=cache(\"typed-selector\"," + fmt.Sprint(ttl) + ") {\ntext(\"P15_CACHE_BODY_ONCE\")\n" + decl + " rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " { item in\nyield " + tc.value + "\n}\n" + tc.tail + "}\ngetVariable(count(cached))\n"
+				text := decl + " cached=" + p15TypedSelectorCacheCall("typed-selector", ttl, tc.legacy) + " {\ntext(\"P15_CACHE_BODY_ONCE\")\n" + decl + " rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " { item in\nyield " + tc.value + "\n}\n" + tc.tail + "}\ngetVariable(count(cached))\n"
 				actions, err := p15TypedSelectorCompile(t, text, tc.legacy, BuildProfileDebug)
 				if err != nil {
 					t.Fatal(err)
@@ -133,7 +133,7 @@ func TestP15PaginateTypedSelectorMixedCacheLayoutRejected(t *testing.T) {
 				if alias {
 					tail = "let saved=mixed\nlet next=saved\nyield next\n"
 				}
-				text := "let cached=cache(\"mixed-layout\",300) {\nlet rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " {item in\nyield item\n}\nlet mixed:List<Number>=if true {yield " + left + "}else{yield " + right + "}\n" + tail + "}\nreturn count(cached)\n"
+				text := "let cached=cache(key:\"mixed-layout\",ttl:300) {\nlet rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " {item in\nyield item\n}\nlet mixed:List<Number>=if true {yield " + left + "}else{yield " + right + "}\n" + tail + "}\nreturn count(cached)\n"
 				_, err := compileBuildProfileFixture(t, text, false, BuildProfileDebug)
 				if err == nil || !strings.Contains(err.Error(), "E_CACHE_VALUE_TYPE") {
 					t.Fatalf("ambiguous List storage did not fail its existing codec boundary: %v", err)

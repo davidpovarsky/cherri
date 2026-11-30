@@ -80,6 +80,14 @@ func p15TypedSelectorCall(mode, input string, pages, items int) string {
 	return fmt.Sprintf("paginateSelect(%q,\"items\",\"next\",%d,%d,{},%q,nil,nil,%q)", url, pages, items, mode, input)
 }
 
+// Cache's V2 options are named; Legacy retains its positional spelling.
+func p15TypedSelectorCacheCall(key string, ttl int, legacy bool) string {
+	if legacy {
+		return fmt.Sprintf("cache(%q,%d)", key, ttl)
+	}
+	return fmt.Sprintf("cache(key:%q,ttl:%d)", key, ttl)
+}
+
 func p15TypedSelectorSource(tc p15TypedSelectorCase, legacy bool, mode string, pages, items int) string {
 	decl := "let"
 	if legacy {
@@ -335,7 +343,7 @@ func TestP15PaginateTypedSelectorCache(t *testing.T) {
 				if legacy {
 					decl = "const"
 				}
-				text := decl + " cached=cache(\"typed-selector\"," + fmt.Sprint(ttl) + ") {\ntext(\"P15_CACHE_BODY_ONCE\")\n" + decl + " rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " { item in\nyield item\n}\nyield rows\n}\ngetVariable(count(cached))\n"
+				text := decl + " cached=" + p15TypedSelectorCacheCall("typed-selector", ttl, legacy) + " {\ntext(\"P15_CACHE_BODY_ONCE\")\n" + decl + " rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " { item in\nyield item\n}\nyield rows\n}\ngetVariable(count(cached))\n"
 				actions, err := p15TypedSelectorCompile(t, text, legacy, BuildProfileDebug)
 				if err != nil {
 					t.Fatal(err)
