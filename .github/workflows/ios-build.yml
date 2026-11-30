@@ -395,6 +395,12 @@ jobs:
           fi
           python3 -I -B scripts/collect_ios_xcresult_summary.py prepare --repo .. "${OWNED_GIT_ARGS[@]}"
 
+          # Explicit warm app/browser fixture for the Intel diagnostic only.
+          # The original RP39 method, one Create tap and all deadlines follow unchanged.
+          if [ "$RP39_DIAGNOSTIC_ONLY" = "true" ] && [ "${{ inputs.runner_label }}" = "macos-15-intel" ]; then
+            python3 -I -B scripts/run_document_browser_fixture.py --repo .. --udid "$SIMULATOR_UDID" || exit $?
+          fi
+
           set +e
           python3 scripts/prepare_editor_dependency.py --check-only || exit $?
           xcodebuild \

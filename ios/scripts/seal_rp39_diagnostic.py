@@ -173,6 +173,12 @@ def member_inventory(repo, root, receipts, directories=None):
         path = repo / "ios" / name
         if path.exists() or path.is_symlink():
             add(name, path)
+    # The new warm-browser fixture is separate from the original native result.
+    # Keep its complete process/log/xcresult originals under the same unchanged
+    # aggregate limits and recipient encryption, including failed preconditions.
+    fixture = root / "document-browser-fixture"
+    if fixture.exists() or fixture.is_symlink():
+        tree("document-browser-fixture", fixture)
     bundle = root / "tests.xcresult"
     if bundle.exists() or bundle.is_symlink():
         tree("tests.xcresult", bundle)
