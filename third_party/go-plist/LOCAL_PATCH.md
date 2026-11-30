@@ -22,7 +22,7 @@ and rejects an authored instant that the finite binary representation cannot
 preserve. No tolerance or approximate equality is used by that admission check.
 
 Actual Foundation 27.0 evidence is tracked under
-docs/apple-runtime/triggers-27/date-plist-probe.jsonl: Apple's XML parser rejects
+docs/apple-runtime/triggers-27/native-foundation-date-wire-witness.jsonl: Apple's XML parser rejects
 fractional Date text and its XML writer removes the fraction; native binary
 serialization preserves the witnessed fraction. See the source-specific receipt
 for exact versions and hashes. Whole-second XML Dates remain valid.

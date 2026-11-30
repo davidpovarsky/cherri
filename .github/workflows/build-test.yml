@@ -51,6 +51,9 @@ jobs:
         go build -v ./...
         go build -o cherri .
 
+    - name: Preserved plist dependency tests
+      run: go test -count=1 -timeout=5m howett.net/plist
+
     - name: Reserve current-run state race and editor evidence
       id: reserve_current_run_evidence
       env:
@@ -144,6 +147,7 @@ jobs:
       run: |
         git fetch origin apple-actions-pack-pure-core-20261022
         go run ./tools/language-schema --verify-generated
+        go run ./tools/language-docs --triggers --check
         python3 tools/p10r3/verify_or_generate_pack.py --verify-generated
         python3 tools/p10r3/verify_ledger_consistency.py
         python3 tools/p10r3/verify_ledger_consistency.py --mutate-check
@@ -227,6 +231,9 @@ jobs:
         go build -v ./...
         go build -o cherri .
 
+    - name: Preserved plist dependency tests
+      run: go test -count=1 -timeout=5m howett.net/plist
+
     - name: Full Go Test Suite
       env:
         CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-editor-contract-evidence
@@ -291,6 +298,7 @@ jobs:
       run: |
         git fetch origin apple-actions-pack-pure-core-20261022
         go run ./tools/language-schema --verify-generated
+        go run ./tools/language-docs --triggers --check
         python3 tools/p10r3/verify_or_generate_pack.py --verify-generated
         python3 tools/p10r3/verify_ledger_consistency.py
         python3 tools/p10r3/verify_ledger_consistency.py --mutate-check
