@@ -25,15 +25,16 @@ COMPILER_ORIGIN = "https://github.com/davidpovarsky/cherri.git"
 DOCS_ORIGIN = "https://github.com/davidpovarsky/cherrilang.org.git"
 SITE = "https://davidpovarsky.github.io/cherrilang.org/"
 SOURCE_PATHS = ("fork-language/index.md", "fork-language/guide.md",
-                "fork-language/actions.md", "fork-language/migration.md")
-SKILL_PATHS = ("scripts/search-docs.sh", "scripts/common.sh", "compatibility-manifest.json")
-SOURCE_ARTIFACTS = ("docs-index.md", "docs-guide.md", "docs-actions.md", "docs-migration.md")
-SKILL_ARTIFACTS = ("installed-search-docs.sh.txt", "installed-common.sh.txt",
+                "fork-language/actions.md", "fork-language/migration.md", "fork-language/triggers.md")
+SKILL_PATHS = ("scripts/search-docs.sh", "scripts/common.sh", "scripts/json-object.awk", "compatibility-manifest.json")
+SOURCE_ARTIFACTS = ("docs-index.md", "docs-guide.md", "docs-actions.md", "docs-migration.md", "docs-triggers.md")
+SKILL_ARTIFACTS = ("installed-search-docs.sh.txt", "installed-common.sh.txt", "installed-json-object.awk.txt",
                    "documentation-compatibility-manifest.json")
 ROUTES = (("", "published-home.html"), ("fork-language/", "published-index.html"),
           ("fork-language/guide", "published-guide.html"),
           ("fork-language/actions", "published-actions.html"),
           ("fork-language/migration", "published-migration.html"),
+          ("fork-language/triggers", "published-triggers.html"),
           ("assets/js/search-data.json", "published-search-data.json"),
           ("assets/preview.js", "published-preview.js"))
 CONTROL_NAMES = (
@@ -43,6 +44,9 @@ CONTROL_NAMES = (
     "missing-home-authoring-entry",
     "missing-home-image",
     "damaged-canonical-action-fingerprint",
+    "damaged-canonical-trigger-fingerprint",
+    "missing-rendered-trigger-family",
+    "missing-search-trigger-family",
 )
 ABSENT_QUERY = "CHERRI_D03_NO_MATCH_6ce5e096b6a7"
 MISSING_QUERY = "CHERRI_D03_HISTORICAL_SENTINEL_49CE"
@@ -107,7 +111,17 @@ def validate_pins(pins):
                 "Invalid immutable pin: " + key)
 
 
-def validate_site_build(build, controls, deployment, pins, actions):
+
+def trigger_reference_metadata(raw):
+    text = raw.decode("utf-8")
+    fingerprints = re.findall(r"^\*\*Trigger Fingerprint:\*\* ([0-9a-f]{64})$", text, re.MULTILINE)
+    families = re.findall(r"^## ([A-Za-z][A-Za-z0-9]*)$", text, re.MULTILINE)
+    require(len(fingerprints) == 1 and families and families == sorted(set(families)),
+            "Pinned trigger reference metadata is incomplete")
+    return fingerprints[0], len(families)
+
+
+def validate_site_build(build, controls, deployment, pins, actions, triggers):
     require(type(build.get("formatVersion")) is int and build.get("formatVersion") == 2 and build.get("baseUrl") == "/cherrilang.org"
             and build.get("publicationOrigin") == "https://davidpovarsky.github.io",
             "Wrong site build origin/base")
@@ -123,11 +137,18 @@ def validate_site_build(build, controls, deployment, pins, actions):
             sorted((pins["schemaFingerprint"], pins["macroFingerprint"])), "Site fingerprint drift")
     expected_routes = ["/cherrilang.org", "/cherrilang.org/fork-language",
                        "/cherrilang.org/fork-language/actions", "/cherrilang.org/fork-language/guide",
-                       "/cherrilang.org/fork-language/migration"]
+                       "/cherrilang.org/fork-language/migration", "/cherrilang.org/fork-language/triggers"]
     require(build.get("currentSearchRoutes") == expected_routes, "Site current routes differ")
+    trigger_fingerprint, trigger_count = trigger_reference_metadata(triggers)
+    require(build.get("sourceTriggerReferenceSha256") == digest(triggers)
+            and build.get("triggerFingerprint") == trigger_fingerprint
+            and type(build.get("triggerFamilyCount")) is int and build["triggerFamilyCount"] == trigger_count
+            and build.get("renderedTriggerPage") == "fork-language/triggers.html"
+            and type(build.get("triggerSearchEntries")) is int and build["triggerSearchEntries"] > 0,
+            "Site trigger reference differs from the pinned source")
     require(controls.get("formatVersion") == 1 and controls.get("docsCommit") == pins["docsCommit"]
             and controls.get("compilerCommit") == pins["compilerCommit"]
-            and type(controls.get("passed")) is int and controls["passed"] == 6
+            and type(controls.get("passed")) is int and controls["passed"] == len(CONTROL_NAMES)
             and type(controls.get("failed")) is int and controls["failed"] == 0
             and type(controls.get("skipped")) is int and controls["skipped"] == 0
             and controls.get("artifactsRestoredExactly") is True, "Incomplete site causal controls")
@@ -192,12 +213,12 @@ def public_get(route):
         return data, headers
 
 
-def validate_search_index(data, count):
+def validate_search_index(data, count, trigger_count):
     entries = load_json(data)
     require(len(entries) == count and count > 0, "Published search entry count differs from its build")
     allowed = {"", "/fork-language", "/fork-language/actions", "/fork-language/guide",
-               "/fork-language/migration"}
-    action_rows = 0
+               "/fork-language/migration", "/fork-language/triggers"}
+    action_rows = trigger_rows = 0
     for row in entries.values():
         require(isinstance(row, dict) and all(isinstance(row.get(key), str)
                 for key in ("doc", "title", "content", "url", "relUrl")), "Malformed search result")
@@ -208,6 +229,9 @@ def validate_search_index(data, count):
         require(row["url"] == "/cherrilang.org" + relative, "Unbased default search result")
         if parsed.path.rstrip("/") == "/fork-language/actions":
             action_rows += 1
+        if parsed.path.rstrip("/") == "/fork-language/triggers":
+            trigger_rows += 1
+    require(trigger_rows == trigger_count and trigger_rows > 0, "Published trigger search differs from its build")
     require(action_rows > 0, "Published search omits the current generated actions")
 
 
@@ -249,13 +273,16 @@ def inspect_search(name, arguments, skill, docs, home, store, execute=execute_ow
     if name in ("active-empty", "legacy-empty"):
         require(exit_code == 0 and not stderr and text == (active if name == "active-empty" else historical) + "\n",
                 "Default/explicit scope does not select its exact documentation tree")
-    elif name in ("active-show", "legacy-query", "restored-active"):
+    elif name in ("active-show", "active-trigger", "legacy-query", "restored-active"):
         prefix = active if name != "legacy-query" else historical
         lines = text.splitlines()
         require(exit_code == 0 and not stderr and lines and
                 all(re.match(re.escape(prefix) + r"/[^:\n]+:[1-9][0-9]*:", line) for line in lines),
                 "Search results escape the selected tree or are empty")
-        if name != "legacy-query":
+        if name == "active-trigger":
+            require(any(line.startswith(active + "/triggers.md:") and "WFNotificationTrigger" in line for line in lines),
+                    "Current trigger search does not reach generated trigger documentation")
+        elif name != "legacy-query":
             require(any(line.startswith(active + "/actions.md:") and "show" in line.lower() for line in lines),
                     "Current action search does not reach generated action documentation")
     elif name == "absent-query":
@@ -303,7 +330,8 @@ def collect(source, skill, docs, implementation, site_build, site_controls, depl
         before["skill/" + name] = sha
     build_bytes, controls_bytes, deployment_bytes = map(regular_bytes, (site_build, site_controls, deployment))
     build, controls, deploy = map(load_json, (build_bytes, controls_bytes, deployment_bytes))
-    validate_site_build(build, controls, deploy, pins, regular_bytes(docs / "fork-language/actions.md"))
+    validate_site_build(build, controls, deploy, pins, regular_bytes(docs / "fork-language/actions.md"),
+                        regular_bytes(docs / "fork-language/triggers.md"))
     digests = {
         "siteBuildSHA256": store.write("documentation-site-build.json", build_bytes),
         "siteControlsSHA256": store.write("documentation-site-controls.json", controls_bytes),
@@ -314,7 +342,7 @@ def collect(source, skill, docs, implementation, site_build, site_controls, depl
         home = Path(temporary) / "home"
         home.mkdir()
         for name, arguments in (
-                ("active-empty", []), ("active-show", ["show"]),
+                ("active-empty", []), ("active-show", ["show"]), ("active-trigger", ["WFNotificationTrigger"]),
                 ("legacy-empty", ["--legacy-reference"]),
                 ("legacy-query", ["--legacy-reference", "action"]),
                 ("absent-query", [ABSENT_QUERY]), ("invalid-regex", ["["])):
@@ -337,9 +365,11 @@ def collect(source, skill, docs, implementation, site_build, site_controls, depl
                              "bytes": len(body), "sha256": sha, "artifact": artifact, "headers": headers})
         if route == "fork-language/actions":
             require(sha == build["renderedActionPageSha256"], "Live action page differs from pinned deployment build")
+        if route == "fork-language/triggers":
+            require(sha == build["renderedTriggerPageSha256"], "Live trigger page differs from pinned deployment build")
         if route == "assets/js/search-data.json":
             require(sha == build["searchIndexSha256"], "Live search bytes differ from pinned deployment build")
-            validate_search_index(body, build["searchEntries"])
+            validate_search_index(body, build["searchEntries"], build["triggerSearchEntries"])
     after = {**{"docs/" + name: digest(regular_bytes(docs / name)) for name in SOURCE_PATHS},
              **{"skill/" + name: digest(regular_bytes(skill / name)) for name in SKILL_PATHS}}
     require(after == before, "Installed Skill or pinned docs changed during read-only verification")

@@ -107,6 +107,8 @@ func newDocumentationIntakeModel(t *testing.T) *documentationIntakeModel {
 				fmt.Fprintf(&body, "## Synthetic section %d\n\nSynthetic public action prose %d.\n\n", number, number)
 			}
 			markdown = body.String()
+		case "fork-language/triggers.md":
+			markdown = "---\ntitle: Synthetic triggers\n---\n\n**Trigger Fingerprint:** " + strings.Repeat("4", 64) + "\n\n## notification\n\nNative identifier: `WFNotificationTrigger`.\n"
 		case "fork-language/migration.md":
 			markdown = "---\ntitle: Synthetic migration\n---\n\n# Explicit migration\n\n```cherri-legacy\nsynthetic historical code\n```\n"
 		}
@@ -183,7 +185,7 @@ func newDocumentationIntakeModel(t *testing.T) *documentationIntakeModel {
 	model.appBytes["documentation-index.json"] = indexBytes
 	model.appBytes["documentation-compatibility-manifest.json"] = manifestBytes
 	model.appBytes["documentation-receipt.json"] = documentationModelJSON(t, documentationGenerationReceipt{
-		DocsCommit: pins.DocsCommit, CompilerCommit: pins.CompilerCommit, SourceFiles: 4, Sections: len(index.Sections),
+		DocsCommit: pins.DocsCommit, CompilerCommit: pins.CompilerCommit, SourceFiles: len(documentationSourcePaths), Sections: len(index.Sections),
 		Bytes: len(indexBytes), SHA256: nativeEncodingDigest(indexBytes)})
 	var zero = 0
 	var receipt = documentationAppReceipt{SchemaVersion: "1.0", DocsCommit: pins.DocsCommit,
@@ -247,6 +249,9 @@ func newDocumentationIntakeModel(t *testing.T) *documentationIntakeModel {
 		case "active-show", "restored-active":
 			row.Command = append(row.Command, "show")
 			stdout = []byte("/synthetic/docs/fork-language/actions.md:2:show(\"public model\")\n")
+		case "active-trigger":
+			row.Command = append(row.Command, "WFNotificationTrigger")
+			stdout = []byte("/synthetic/docs/fork-language/triggers.md:8:Native identifier: `WFNotificationTrigger`.\n")
 		case "legacy-empty":
 			row.Command = append(row.Command, "--legacy-reference")
 			stdout = []byte("/synthetic/docs/language\n")
@@ -276,7 +281,9 @@ func newDocumentationIntakeModel(t *testing.T) *documentationIntakeModel {
 		if route.route == "assets/js/search-data.json" {
 			raw = documentationModelJSON(t, map[string]any{"0": map[string]string{
 				"doc": "Synthetic action", "title": "show", "content": "Current documentation",
-				"url": "/cherrilang.org/fork-language/actions#show", "relUrl": "/fork-language/actions#show"}})
+				"url": "/cherrilang.org/fork-language/actions#show", "relUrl": "/fork-language/actions#show"},
+				"1": map[string]string{"doc": "Synthetic trigger", "title": "notification", "content": "WFNotificationTrigger",
+					"url": "/cherrilang.org/fork-language/triggers#notification", "relUrl": "/fork-language/triggers#notification"}})
 		}
 		model.docBytes[route.artifact] = raw
 		var contentType = "text/html"
@@ -292,27 +299,33 @@ func newDocumentationIntakeModel(t *testing.T) *documentationIntakeModel {
 	}
 	var notPublished = false
 	var build = documentationSiteBuild{FormatVersion: 2, BaseURL: "/cherrilang.org", PublicationOrigin: "https://davidpovarsky.github.io",
-		CurrentSearchRoutes: []string{"/cherrilang.org", "/cherrilang.org/fork-language", "/cherrilang.org/fork-language/actions", "/cherrilang.org/fork-language/guide", "/cherrilang.org/fork-language/migration"},
+		CurrentSearchRoutes: []string{"/cherrilang.org", "/cherrilang.org/fork-language", "/cherrilang.org/fork-language/actions", "/cherrilang.org/fork-language/guide", "/cherrilang.org/fork-language/migration", "/cherrilang.org/fork-language/triggers"},
 		VerifiedLocalLinks:  5, HistoricalSearchEntries: &zero, DocsCommit: pins.DocsCommit, CompilerCommit: pins.CompilerCommit,
 		SourceTreeClean: true, SourceReferenceSHA256: nativeEncodingDigest(model.docBytes["docs-actions.md"]),
 		RenderedActionPage: "fork-language/actions.html", RenderedActionPageSHA256: nativeEncodingDigest(model.docBytes["published-actions.html"]),
 		SearchIndexSHA256:  nativeEncodingDigest(model.docBytes["published-search-data.json"]),
 		SchemaFingerprints: []string{pins.SchemaFingerprint, pins.MacroFingerprint}, NativeActionCount: 1,
-		RenderedReferenceSignatures: 1, SearchEntries: 1, ActionSearchEntries: 1, SitePublished: &notPublished}
+		RenderedReferenceSignatures: 1, SearchEntries: 2, ActionSearchEntries: 1, SitePublished: &notPublished,
+		SourceTriggerReferenceSHA256: nativeEncodingDigest(model.docBytes["docs-triggers.md"]),
+		RenderedTriggerPage:          "fork-language/triggers.html", RenderedTriggerPageSHA256: nativeEncodingDigest(model.docBytes["published-triggers.html"]),
+		TriggerFingerprint: strings.Repeat("4", 64), TriggerFamilyCount: 1, TriggerSearchEntries: 1}
 	model.docBytes["documentation-site-build.json"] = documentationModelJSON(t, build)
 	var controlNames = []string{"historical-route-in-default-search", "search-result-without-project-base",
 		"client-search-request-without-project-base", "missing-home-authoring-entry",
-		"missing-home-image", "damaged-canonical-action-fingerprint"}
+		"missing-home-image", "damaged-canonical-action-fingerprint",
+		"damaged-canonical-trigger-fingerprint", "missing-rendered-trigger-family", "missing-search-trigger-family"}
 	var diagnostics = []string{"Default search includes a historical route: /language/old", "Search result URL does not match its project-base route",
 		"Search client does not load current URLs", "Home page lacks its unique current-guide entry",
-		"Built site is missing a unique page: /assets/missing.png", "rendered action page lost canonical metadata: fingerprints=[]"}
+		"Built site is missing a unique page: /assets/missing.png", "rendered action page lost canonical metadata: fingerprints=[]",
+		"rendered trigger page lost canonical trigger metadata", "rendered trigger page lost canonical trigger metadata",
+		"trigger search index lost canonical trigger metadata"}
 	var controls []map[string]any
 	for i, name := range controlNames {
 		controls = append(controls, map[string]any{"name": name, "rejected": true, "diagnostic": diagnostics[i]})
 	}
 	model.docBytes["documentation-site-controls.json"] = documentationModelJSON(t, map[string]any{
 		"formatVersion": 1, "docsCommit": pins.DocsCommit, "compilerCommit": pins.CompilerCommit,
-		"passed": 6, "failed": 0, "skipped": 0, "artifactsRestoredExactly": true, "controls": controls})
+		"passed": 9, "failed": 0, "skipped": 0, "artifactsRestoredExactly": true, "controls": controls})
 	model.docBytes["documentation-site-deployment.json"] = documentationModelJSON(t, map[string]any{
 		"headSha": pins.DocsCommit, "conclusion": "success", "status": "completed",
 		"url":  "https://github.com/davidpovarsky/cherrilang.org/actions/runs/789012",
@@ -501,7 +514,14 @@ func TestDocumentationConsumerIntakeCausalContracts(t *testing.T) {
 		{"wrong_query_command", "documentation-consumers.json", func(v map[string]any) {
 			v["searchCases"].([]any)[1].(map[string]any)["command"] = []string{"/bin/sh", "/synthetic/installed/scripts/search-docs.sh", "--legacy-reference", "show"}
 		}},
-		{"swallowed_search_error", "documentation-consumers.json", func(v map[string]any) { v["searchCases"].([]any)[5].(map[string]any)["exitCode"] = 0 }},
+		{"swallowed_search_error", "documentation-consumers.json", func(v map[string]any) {
+			for _, value := range v["searchCases"].([]any) {
+				var row = value.(map[string]any)
+				if row["name"] == "invalid-regex" {
+					row["exitCode"] = 0
+				}
+			}
+		}},
 		{"missing_live_route", "documentation-consumers.json", func(v map[string]any) { v["httpObservations"] = v["httpObservations"].([]any)[:6] }},
 		{"redirected_live_route", "documentation-consumers.json", func(v map[string]any) {
 			v["httpObservations"].([]any)[3].(map[string]any)["url"] = "https://example.invalid/actions"
@@ -510,6 +530,11 @@ func TestDocumentationConsumerIntakeCausalContracts(t *testing.T) {
 		{"historical_search_build", "documentation-site-build.json", func(v map[string]any) { v["historicalSearchEntries"] = 1 }},
 		{"stale_build", "documentation-site-build.json", func(v map[string]any) { v["docsCommit"] = strings.Repeat("f", 40) }},
 		{"wrong_site_macro", "documentation-site-build.json", func(v map[string]any) { v["schemaFingerprints"] = []string{model.pins.SchemaFingerprint} }},
+		{"missing_trigger_source", "documentation-site-build.json", func(v map[string]any) { delete(v, "sourceTriggerReferenceSha256") }},
+		{"wrong_trigger_fingerprint", "documentation-site-build.json", func(v map[string]any) { v["triggerFingerprint"] = strings.Repeat("f", 64) }},
+		{"missing_trigger_family", "documentation-site-build.json", func(v map[string]any) { v["triggerFamilyCount"] = 0 }},
+		{"missing_trigger_search", "documentation-site-build.json", func(v map[string]any) { v["triggerSearchEntries"] = 0 }},
+		{"wrong_trigger_route", "documentation-site-build.json", func(v map[string]any) { v["renderedTriggerPage"] = "language/old.html" }},
 		{"site_controls_summary_only", "documentation-site-controls.json", func(v map[string]any) { v["controls"] = []any{} }},
 		{"site_controls_without_diagnostic", "documentation-site-controls.json", func(v map[string]any) { v["controls"].([]any)[0].(map[string]any)["diagnostic"] = "" }},
 		{"failed_deployment", "documentation-site-deployment.json", func(v map[string]any) { v["conclusion"] = "failure" }},

@@ -12,6 +12,8 @@ final class DocumentationIndexTests: XCTestCase {
         let bundleSHA256 = SHA256.hash(data: bundleBytes).map { String(format: "%02x", $0) }.joined()
         XCTAssertGreaterThan(index.sections.count, 500)
         XCTAssertEqual(Set(index.sourceFiles.map(\.path)), DocumentationIndex.sourcePaths)
+        let triggers = index.search("WFNotificationTrigger")
+        XCTAssertTrue(triggers.contains { $0.sourcePath == "fork-language/triggers.md" && $0.title == "notification" })
         let exact = index.search("show")
         XCTAssertEqual(exact.first?.title, "show")
         XCTAssertEqual(exact.first?.sourcePath, "fork-language/actions.md")
@@ -55,6 +57,10 @@ final class DocumentationIndexTests: XCTestCase {
         XCTAssertThrowsError(try DocumentationIndex.decode(JSONSerialization.data(withJSONObject: original)))
         original = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
         original["docsCommit"] = "main"
+        XCTAssertThrowsError(try DocumentationIndex.decode(JSONSerialization.data(withJSONObject: original)))
+        original = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+        let sources = try XCTUnwrap(original["sourceFiles"] as? [[String: Any]])
+        original["sourceFiles"] = sources.filter { ($0["path"] as? String) != "fork-language/triggers.md" }
         XCTAssertThrowsError(try DocumentationIndex.decode(JSONSerialization.data(withJSONObject: original)))
         original = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
         sections = try XCTUnwrap(original["sections"] as? [[String: Any]])

@@ -37,6 +37,9 @@ class DocumentationCollectorTests(unittest.TestCase):
             target = self.docs / name
             target.parent.mkdir(exist_ok=True)
             target.write_text("# Current documentation\nshow(\"synthetic public control\")\n")
+        (self.docs / "fork-language/triggers.md").write_text(
+            "# Cherri native trigger reference\n\n**Trigger Fingerprint:** " + "4" * 64 +
+            "\n\n## notification\n\nNative identifier: `WFNotificationTrigger`.\n")
         (self.docs / "language").mkdir()
         (self.docs / "language/raw-actions.md").write_text("# Historical reference\naction rawAction\n")
         self.docs_commit = self.commit(self.docs)
@@ -45,7 +48,9 @@ class DocumentationCollectorTests(unittest.TestCase):
                      "compilerCommit": "a" * 40, "docsCommit": self.docs_commit,
                      "schemaFingerprint": "1" * 64, "codecFingerprint": "2" * 64, "macroFingerprint": "3" * 64}
         original = HERE.parents[1] / "skills/cherri-shortcuts"
-        for name in ("scripts/search-docs.sh", "scripts/common.sh"):
+        for name in GATE.SKILL_PATHS:
+            if name == "compatibility-manifest.json":
+                continue
             target = self.source / "skills/cherri-shortcuts" / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((original / name).read_bytes())
@@ -55,18 +60,22 @@ class DocumentationCollectorTests(unittest.TestCase):
         shutil.copytree(self.source / "skills/cherri-shortcuts", self.skill)
         self.bodies = {route: ("Synthetic fixture for " + route).encode() for route, _ in GATE.ROUTES}
         self.bodies["fork-language/actions"] = b"<html>Current generated show action</html>"
+        self.bodies["fork-language/triggers"] = b"<html>Current generated notification trigger</html>"
         self.bodies["assets/js/search-data.json"] = self.encode({
             "0": {"doc": "Actions", "title": "show", "content": "Current V2 show",
                   "url": "/cherrilang.org/fork-language/actions#show",
                   "relUrl": "/fork-language/actions#show"},
             "1": {"doc": "Guide", "title": "Current guide", "content": "Current V2 guide",
                   "url": "/cherrilang.org/fork-language/guide", "relUrl": "/fork-language/guide"},
+            "2": {"doc": "Triggers", "title": "notification", "content": "WFNotificationTrigger",
+                  "url": "/cherrilang.org/fork-language/triggers#notification",
+                  "relUrl": "/fork-language/triggers#notification"},
         })
         self.build = {
             "formatVersion": 2, "baseUrl": "/cherrilang.org", "publicationOrigin": "https://davidpovarsky.github.io",
             "currentSearchRoutes": ["/cherrilang.org", "/cherrilang.org/fork-language",
                                     "/cherrilang.org/fork-language/actions", "/cherrilang.org/fork-language/guide",
-                                    "/cherrilang.org/fork-language/migration"],
+                                    "/cherrilang.org/fork-language/migration", "/cherrilang.org/fork-language/triggers"],
             "verifiedLocalLinks": 5, "historicalSearchEntries": 0,
             "docsCommit": self.docs_commit, "compilerCommit": self.pins["compilerCommit"],
             "sourceTreeClean": True, "sourceReferenceSha256": GATE.digest((self.docs / "fork-language/actions.md").read_bytes()),
@@ -75,7 +84,11 @@ class DocumentationCollectorTests(unittest.TestCase):
             "searchIndexSha256": GATE.digest(self.bodies["assets/js/search-data.json"]),
             "schemaFingerprints": [self.pins["schemaFingerprint"], self.pins["macroFingerprint"]],
             "nativeActionCount": 1, "renderedReferenceSignatures": 1,
-            "searchEntries": 2, "actionSearchEntries": 1, "sitePublished": False,
+            "searchEntries": 3, "actionSearchEntries": 1, "sitePublished": False,
+            "sourceTriggerReferenceSha256": GATE.digest((self.docs / "fork-language/triggers.md").read_bytes()),
+            "renderedTriggerPage": "fork-language/triggers.html",
+            "renderedTriggerPageSha256": GATE.digest(self.bodies["fork-language/triggers"]),
+            "triggerFingerprint": "4" * 64, "triggerFamilyCount": 1, "triggerSearchEntries": 1,
         }
         diagnostics = (
             "Default search includes a historical route: /language/obsolete",
@@ -84,10 +97,13 @@ class DocumentationCollectorTests(unittest.TestCase):
             "Home page lacks its unique current-guide entry point",
             "Built site is missing a unique page: /assets/missing-control.png",
             "rendered action page lost canonical metadata: fingerprints=[]",
+            "rendered trigger page lost canonical trigger metadata",
+            "rendered trigger page lost canonical trigger metadata",
+            "trigger search index lost canonical trigger metadata",
         )
         self.controls = {"formatVersion": 1, "docsCommit": self.docs_commit,
                          "compilerCommit": self.pins["compilerCommit"],
-                         "passed": 6, "failed": 0, "skipped": 0, "artifactsRestoredExactly": True,
+                         "passed": 9, "failed": 0, "skipped": 0, "artifactsRestoredExactly": True,
                          "controls": [{"name": name, "rejected": True, "diagnostic": diagnostic}
                                       for name, diagnostic in zip(GATE.CONTROL_NAMES, diagnostics)]}
         self.deployment = {"headSha": self.docs_commit, "conclusion": "success", "status": "completed",
@@ -129,9 +145,9 @@ class DocumentationCollectorTests(unittest.TestCase):
 
     def test_actual_installed_shell_matrix_with_explicitly_modeled_http(self):
         report, record = self.collect()
-        self.assertEqual(len(report["searchCases"]), 8)
-        self.assertEqual(len(report["httpObservations"]), 7)
-        self.assertEqual(len(record["artifacts"]), 34)
+        self.assertEqual(len(report["searchCases"]), 9)
+        self.assertEqual(len(report["httpObservations"]), 8)
+        self.assertEqual(len(record["artifacts"]), 39)
         self.assertEqual(record["requirements"], ["D03"])
         self.assertEqual(record["tier"], "docs")
         self.assertEqual(report["before"], report["after"])
@@ -140,10 +156,15 @@ class DocumentationCollectorTests(unittest.TestCase):
         self.assertNotIn("appIntegration", record["assertions"])
 
     def test_installed_wrapper_drift_is_rejected_before_execution(self):
-        path = self.skill / "scripts/search-docs.sh"
-        path.write_bytes(path.read_bytes() + b"\n# drift\n")
-        with self.assertRaisesRegex(ValueError, "Installed Skill bytes differ"):
-            self.collect()
+        for name in ("scripts/search-docs.sh", "scripts/common.sh", "scripts/json-object.awk"):
+            path = self.skill / name
+            original = path.read_bytes()
+            try:
+                path.write_bytes(original + b"\n# drift\n")
+                with self.subTest(path=name), self.assertRaisesRegex(ValueError, "Installed Skill bytes differ"):
+                    self.collect("drift-" + path.name)
+            finally:
+                path.write_bytes(original)
 
     def test_repository_copy_cannot_claim_installed_consumer(self):
         self.skill = self.source / "skills/cherri-shortcuts"
@@ -200,6 +221,40 @@ class DocumentationCollectorTests(unittest.TestCase):
                 self.write_metadata()
                 with self.assertRaisesRegex(ValueError, "Historical|Unbased"):
                     self.collect(name)
+
+    def test_trigger_source_metadata_and_live_bytes_are_bound(self):
+        original = copy.deepcopy(self.build)
+        for key, value in (("sourceTriggerReferenceSha256", "0" * 64),
+                           ("triggerFingerprint", "0" * 64), ("triggerFamilyCount", 0),
+                           ("triggerSearchEntries", 0)):
+            self.build = copy.deepcopy(original)
+            self.build[key] = value
+            self.write_metadata()
+            with self.subTest(field=key), self.assertRaisesRegex(ValueError, "trigger reference differs"):
+                self.collect("trigger-" + key)
+        self.build = original
+        self.write_metadata()
+        self.bodies["fork-language/triggers"] += b"changed"
+        with self.assertRaisesRegex(ValueError, "Live trigger page differs"):
+            self.collect("trigger-live-drift")
+
+    def test_missing_trigger_search_is_rejected_after_rehash(self):
+        data = json.loads(self.bodies["assets/js/search-data.json"])
+        del data["2"]
+        self.bodies["assets/js/search-data.json"] = self.encode(data)
+        self.build["searchIndexSha256"] = GATE.digest(self.bodies["assets/js/search-data.json"])
+        self.build["searchEntries"] = len(data)
+        self.write_metadata()
+        with self.assertRaisesRegex(ValueError, "trigger search differs"):
+            self.collect()
+
+    def test_installed_trigger_query_requires_generated_trigger_hit(self):
+        def hidden(command, env, cwd):
+            if command[2:] == ["WFNotificationTrigger"]:
+                return 0, (str(self.docs / "fork-language/guide.md") + ":1:WFNotificationTrigger\n").encode(), b"", False
+            return GATE.execute_owned(command, env, cwd)
+        with self.assertRaisesRegex(ValueError, "trigger search does not reach"):
+            self.collect(execute=hidden)
 
     def test_failed_stale_duplicate_or_incomplete_publication_is_rejected(self):
         original = copy.deepcopy(self.deployment)

@@ -37,7 +37,7 @@ struct DocumentationIndex: Decodable {
 
     static let sourcePaths: Set<String> = [
         "fork-language/index.md", "fork-language/guide.md",
-        "fork-language/actions.md", "fork-language/migration.md"
+        "fork-language/actions.md", "fork-language/migration.md", "fork-language/triggers.md"
     ]
 
     static func load(bundle: Bundle = .main) throws -> DocumentationIndex {

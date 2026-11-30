@@ -9,7 +9,7 @@ import subprocess
 
 DOCS_REPO = "https://github.com/davidpovarsky/cherrilang.org.git"
 SOURCES = ("fork-language/index.md", "fork-language/guide.md",
-           "fork-language/actions.md", "fork-language/migration.md")
+           "fork-language/actions.md", "fork-language/migration.md", "fork-language/triggers.md")
 
 
 def require(ok, message):
@@ -148,7 +148,7 @@ def sections_for(path, raw, commit):
 
 
 def build_index_from_sources(sources, manifest):
-    """Build canonical content from four verified Git blobs, without filesystem I/O."""
+    """Build canonical content from five verified Git blobs, without filesystem I/O."""
     require(isinstance(sources, dict) and set(sources) == set(SOURCES),
             "Documentation source scope mismatch")
     require(all(isinstance(sources[path], bytes) for path in SOURCES),

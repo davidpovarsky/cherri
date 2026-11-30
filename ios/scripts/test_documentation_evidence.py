@@ -50,7 +50,7 @@ class DocumentationEvidenceTests(unittest.TestCase):
         (self.root / "manifest.json").write_bytes(self.manifest_bytes)
         self.generation = {"docsCommit": self.index["docsCommit"],
                            "compilerCommit": self.index["compilerCommit"],
-                           "sourceFiles": 4, "sections": len(self.index["sections"]),
+                           "sourceFiles": len(docs.SOURCE_PATHS), "sections": len(self.index["sections"]),
                            "bytes": len(self.index_bytes),
                            "sha256": hashlib.sha256(self.index_bytes).hexdigest()}
         self.generation_bytes = (json.dumps(self.generation) + "\n").encode()

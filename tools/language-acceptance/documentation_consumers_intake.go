@@ -17,17 +17,17 @@ import (
 
 const documentationSite = "https://davidpovarsky.github.io/cherrilang.org/"
 
-var documentationSourceArtifacts = []string{"docs-index.md", "docs-guide.md", "docs-actions.md", "docs-migration.md"}
-var documentationSkillPaths = []string{"scripts/search-docs.sh", "scripts/common.sh", "compatibility-manifest.json"}
-var documentationSkillArtifacts = []string{"installed-search-docs.sh.txt", "installed-common.sh.txt", "documentation-compatibility-manifest.json"}
+var documentationSourceArtifacts = []string{"docs-index.md", "docs-guide.md", "docs-actions.md", "docs-migration.md", "docs-triggers.md"}
+var documentationSkillPaths = []string{"scripts/search-docs.sh", "scripts/common.sh", "scripts/json-object.awk", "compatibility-manifest.json"}
+var documentationSkillArtifacts = []string{"installed-search-docs.sh.txt", "installed-common.sh.txt", "installed-json-object.awk.txt", "documentation-compatibility-manifest.json"}
 var documentationSearchCases = []string{
-	"active-empty", "active-show", "legacy-empty", "legacy-query",
+	"active-empty", "active-show", "active-trigger", "legacy-empty", "legacy-query",
 	"absent-query", "invalid-regex", "missing-current", "restored-active",
 }
 var documentationHTTPRoutes = []struct{ route, artifact string }{
 	{"", "published-home.html"}, {"fork-language/", "published-index.html"},
 	{"fork-language/guide", "published-guide.html"}, {"fork-language/actions", "published-actions.html"},
-	{"fork-language/migration", "published-migration.html"},
+	{"fork-language/migration", "published-migration.html"}, {"fork-language/triggers", "published-triggers.html"},
 	{"assets/js/search-data.json", "published-search-data.json"}, {"assets/preview.js", "published-preview.js"},
 }
 
@@ -82,25 +82,31 @@ type documentationConsumerReport struct {
 }
 
 type documentationSiteBuild struct {
-	FormatVersion               int      `json:"formatVersion"`
-	BaseURL                     string   `json:"baseUrl"`
-	PublicationOrigin           string   `json:"publicationOrigin"`
-	CurrentSearchRoutes         []string `json:"currentSearchRoutes"`
-	VerifiedLocalLinks          int      `json:"verifiedLocalLinks"`
-	HistoricalSearchEntries     *int     `json:"historicalSearchEntries"`
-	DocsCommit                  string   `json:"docsCommit"`
-	CompilerCommit              string   `json:"compilerCommit"`
-	SourceTreeClean             bool     `json:"sourceTreeClean"`
-	SourceReferenceSHA256       string   `json:"sourceReferenceSha256"`
-	RenderedActionPage          string   `json:"renderedActionPage"`
-	RenderedActionPageSHA256    string   `json:"renderedActionPageSha256"`
-	SearchIndexSHA256           string   `json:"searchIndexSha256"`
-	SchemaFingerprints          []string `json:"schemaFingerprints"`
-	NativeActionCount           int      `json:"nativeActionCount"`
-	RenderedReferenceSignatures int      `json:"renderedReferenceSignatures"`
-	SearchEntries               int      `json:"searchEntries"`
-	ActionSearchEntries         int      `json:"actionSearchEntries"`
-	SitePublished               *bool    `json:"sitePublished"`
+	FormatVersion                int      `json:"formatVersion"`
+	BaseURL                      string   `json:"baseUrl"`
+	PublicationOrigin            string   `json:"publicationOrigin"`
+	CurrentSearchRoutes          []string `json:"currentSearchRoutes"`
+	VerifiedLocalLinks           int      `json:"verifiedLocalLinks"`
+	HistoricalSearchEntries      *int     `json:"historicalSearchEntries"`
+	DocsCommit                   string   `json:"docsCommit"`
+	CompilerCommit               string   `json:"compilerCommit"`
+	SourceTreeClean              bool     `json:"sourceTreeClean"`
+	SourceReferenceSHA256        string   `json:"sourceReferenceSha256"`
+	RenderedActionPage           string   `json:"renderedActionPage"`
+	RenderedActionPageSHA256     string   `json:"renderedActionPageSha256"`
+	SearchIndexSHA256            string   `json:"searchIndexSha256"`
+	SchemaFingerprints           []string `json:"schemaFingerprints"`
+	NativeActionCount            int      `json:"nativeActionCount"`
+	RenderedReferenceSignatures  int      `json:"renderedReferenceSignatures"`
+	SearchEntries                int      `json:"searchEntries"`
+	ActionSearchEntries          int      `json:"actionSearchEntries"`
+	SitePublished                *bool    `json:"sitePublished"`
+	SourceTriggerReferenceSHA256 string   `json:"sourceTriggerReferenceSha256"`
+	RenderedTriggerPage          string   `json:"renderedTriggerPage"`
+	RenderedTriggerPageSHA256    string   `json:"renderedTriggerPageSha256"`
+	TriggerFingerprint           string   `json:"triggerFingerprint"`
+	TriggerFamilyCount           int      `json:"triggerFamilyCount"`
+	TriggerSearchEntries         int      `json:"triggerSearchEntries"`
 }
 
 func documentationDocsRepository(pins documentationPins) (string, error) {
@@ -126,7 +132,7 @@ func validateDocumentationSearch(row documentationSearchCase, expectedName strin
 		return fmt.Errorf("D03 actual installed search process metadata is absent or inconsistent")
 	}
 	var arguments = map[string][]string{
-		"active-empty": {}, "active-show": {"show"}, "legacy-empty": {"--legacy-reference"},
+		"active-empty": {}, "active-show": {"show"}, "active-trigger": {"WFNotificationTrigger"}, "legacy-empty": {"--legacy-reference"},
 		"legacy-query": {"--legacy-reference", "action"}, "absent-query": {"CHERRI_D03_NO_MATCH_6ce5e096b6a7"},
 		"invalid-regex": {"["}, "missing-current": {"CHERRI_D03_HISTORICAL_SENTINEL_49CE"}, "restored-active": {"show"},
 	}
@@ -159,7 +165,7 @@ func validateDocumentationSearch(row documentationSearchCase, expectedName strin
 		if *row.ExitCode != 0 || len(stderr) != 0 || string(stdout) != expected+"\n" {
 			return fmt.Errorf("D03 empty search did not select the exact current/explicit historical subtree")
 		}
-	case "active-show", "legacy-query", "restored-active":
+	case "active-show", "active-trigger", "legacy-query", "restored-active":
 		var prefix = active
 		if row.Name == "legacy-query" {
 			prefix = historical
@@ -168,7 +174,7 @@ func validateDocumentationSearch(row documentationSearchCase, expectedName strin
 			return fmt.Errorf("D03 healthy search failed or produced no actual result")
 		}
 		var linePattern = regexp.MustCompile("^" + regexp.QuoteMeta(prefix) + "/[^:\n]+:[1-9][0-9]*:")
-		var actionFound bool
+		var actionFound, triggerFound bool
 		for _, line := range strings.Split(strings.TrimSuffix(string(stdout), "\n"), "\n") {
 			if !linePattern.MatchString(line) {
 				return fmt.Errorf("D03 search emitted a historical or out-of-tree result")
@@ -176,8 +182,14 @@ func validateDocumentationSearch(row documentationSearchCase, expectedName strin
 			if strings.HasPrefix(line, active+"/actions.md:") && strings.Contains(strings.ToLower(line), "show") {
 				actionFound = true
 			}
+			if strings.HasPrefix(line, active+"/triggers.md:") && strings.Contains(line, "WFNotificationTrigger") {
+				triggerFound = true
+			}
 		}
-		if row.Name != "legacy-query" && !actionFound {
+		if row.Name == "active-trigger" && !triggerFound {
+			return fmt.Errorf("D03 search did not select the generated current trigger reference")
+		}
+		if row.Name != "legacy-query" && row.Name != "active-trigger" && !actionFound {
 			return fmt.Errorf("D03 search did not select the generated current action reference")
 		}
 	case "absent-query":
@@ -208,7 +220,7 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 		return fmt.Errorf("D03 invalid site build receipt: %w", err)
 	}
 	var routes = []string{"/cherrilang.org", "/cherrilang.org/fork-language", "/cherrilang.org/fork-language/actions",
-		"/cherrilang.org/fork-language/guide", "/cherrilang.org/fork-language/migration"}
+		"/cherrilang.org/fork-language/guide", "/cherrilang.org/fork-language/migration", "/cherrilang.org/fork-language/triggers"}
 	if build.FormatVersion != 2 || build.BaseURL != "/cherrilang.org" || build.PublicationOrigin != "https://davidpovarsky.github.io" ||
 		!reflect.DeepEqual(build.CurrentSearchRoutes, routes) || build.VerifiedLocalLinks <= 0 ||
 		build.HistoricalSearchEntries == nil || *build.HistoricalSearchEntries != 0 ||
@@ -217,6 +229,19 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 		build.RenderedActionPage != "fork-language/actions.html" || build.SitePublished == nil || *build.SitePublished ||
 		build.NativeActionCount <= 0 || build.RenderedReferenceSignatures <= 0 || build.SearchEntries <= 0 || build.ActionSearchEntries <= 0 {
 		return fmt.Errorf("D03 build receipt is stale or does not establish the current canonical site")
+	}
+	var triggerFingerprints = regexp.MustCompile(`(?m)^\*\*Trigger Fingerprint:\*\* ([0-9a-f]{64})$`).FindAllSubmatch(artifacts["docs-triggers.md"], -1)
+	var triggerFamilies = regexp.MustCompile(`(?m)^## ([A-Za-z][A-Za-z0-9]*)$`).FindAllSubmatch(artifacts["docs-triggers.md"], -1)
+	if len(triggerFingerprints) != 1 || len(triggerFamilies) == 0 ||
+		build.SourceTriggerReferenceSHA256 != sources["fork-language/triggers.md"] ||
+		build.TriggerFingerprint != string(triggerFingerprints[0][1]) || build.TriggerFamilyCount != len(triggerFamilies) ||
+		build.RenderedTriggerPage != "fork-language/triggers.html" || build.TriggerSearchEntries <= 0 {
+		return fmt.Errorf("D03 trigger build metadata differs from the pinned reference")
+	}
+	for i := 1; i < len(triggerFamilies); i++ {
+		if string(triggerFamilies[i-1][1]) >= string(triggerFamilies[i][1]) {
+			return fmt.Errorf("D03 trigger reference families are duplicated or unordered")
+		}
 	}
 	var fingerprints = map[string]string{}
 	for _, value := range build.SchemaFingerprints {
@@ -241,8 +266,8 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 	}
 	if err := decodeDocumentationJSON(artifacts["documentation-site-controls.json"], &controls); err != nil ||
 		controls.FormatVersion != 1 || controls.DocsCommit != pins.DocsCommit || controls.CompilerCommit != pins.CompilerCommit ||
-		controls.Passed != 6 || controls.Failed == nil || *controls.Failed != 0 || controls.Skipped == nil || *controls.Skipped != 0 ||
-		!controls.ArtifactsRestoredExactly || len(controls.Controls) != 6 {
+		controls.Passed != 9 || controls.Failed == nil || *controls.Failed != 0 || controls.Skipped == nil || *controls.Skipped != 0 ||
+		!controls.ArtifactsRestoredExactly || len(controls.Controls) != 9 {
 		return fmt.Errorf("D03 site causal control receipt is incomplete")
 	}
 	var requiredControls = []struct{ name, diagnostic string }{
@@ -252,6 +277,9 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 		{"missing-home-authoring-entry", "Home page lacks its unique current-guide"},
 		{"missing-home-image", "Built site is missing a unique page:"},
 		{"damaged-canonical-action-fingerprint", "rendered action page lost canonical metadata:"},
+		{"damaged-canonical-trigger-fingerprint", "rendered trigger page lost canonical trigger metadata"},
+		{"missing-rendered-trigger-family", "rendered trigger page lost canonical trigger metadata"},
+		{"missing-search-trigger-family", "trigger search index lost canonical trigger metadata"},
 	}
 	for i, expected := range requiredControls {
 		var actual = controls.Controls[i]
@@ -313,6 +341,7 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 		}
 	}
 	if identities["published-actions.html"].SHA256 != build.RenderedActionPageSHA256 ||
+		identities["published-triggers.html"].SHA256 != build.RenderedTriggerPageSHA256 ||
 		identities["published-search-data.json"].SHA256 != build.SearchIndexSHA256 {
 		return fmt.Errorf("D03 live action/search bytes differ from the pinned deployment build")
 	}
@@ -321,8 +350,8 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 		return fmt.Errorf("D03 published default search count differs from its build")
 	}
 	var allowed = map[string]bool{"": true, "/fork-language": true, "/fork-language/actions": true,
-		"/fork-language/guide": true, "/fork-language/migration": true}
-	var actionRows int
+		"/fork-language/guide": true, "/fork-language/migration": true, "/fork-language/triggers": true}
+	var actionRows, triggerRows int
 	for _, value := range search {
 		var row, ok = value.(map[string]any)
 		if !ok {
@@ -341,16 +370,19 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 		if route == "/fork-language/actions" {
 			actionRows++
 		}
+		if route == "/fork-language/triggers" {
+			triggerRows++
+		}
 	}
-	if actionRows != build.ActionSearchEntries {
+	if actionRows != build.ActionSearchEntries || triggerRows != build.TriggerSearchEntries {
 		return fmt.Errorf("D03 published generated-action search count differs")
 	}
 	return nil
 }
 
 func validateDocumentationConsumers(record EvidenceRecord, artifacts map[string][]byte, identities map[string]EvidenceArtifact, pins documentationPins) error {
-	if len(artifacts) != 34 {
-		return fmt.Errorf("D03 docs proof requires the complete 34 real consumer artifacts")
+	if len(artifacts) != 39 {
+		return fmt.Errorf("D03 docs proof requires the complete 39 real consumer artifacts")
 	}
 	var report documentationConsumerReport
 	if err := decodeDocumentationJSON(artifacts["documentation-consumers.json"], &report); err != nil {
@@ -403,7 +435,7 @@ func validateDocumentationConsumers(record EvidenceRecord, artifacts map[string]
 		}
 		before["docs/"+name] = sources[name]
 	}
-	if len(report.SkillFiles) != 3 {
+	if len(report.SkillFiles) != len(documentationSkillPaths) {
 		return fmt.Errorf("D03 installed wrapper/common/manifest source identities are missing")
 	}
 	for i, name := range documentationSkillPaths {

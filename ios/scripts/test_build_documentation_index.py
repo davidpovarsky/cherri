@@ -63,6 +63,25 @@ class DocumentationIndexTests(unittest.TestCase):
             self.assertEqual(row["sha256"], hashlib.sha256((self.root / row["path"]).read_bytes()).hexdigest())
         self.assertEqual(index["docsCommit"], self.manifest["docsCommit"])
 
+    def testTriggerReferenceIsBundledAndLinksToItsPinnedSource(self):
+        self.write("fork-language/triggers.md", self.read("fork-language/triggers.md") +
+                   "\n## notification\n\nNative identifier: `WFNotificationTrigger`.\n")
+        self.write("fork-language/guide.md", self.read("fork-language/guide.md") +
+                   "\nSee [triggers]({{ '/fork-language/triggers' | relative_url }}).\n")
+        self.commit()
+        index = self.build()
+        self.assertEqual(len(index["sourceFiles"]), 5)
+        self.assertTrue(any(row["sourcePath"] == "fork-language/triggers.md"
+                            and row["title"] == "notification" for row in index["sections"]))
+        expected = "https://github.com/davidpovarsky/cherrilang.org/blob/" + self.manifest["docsCommit"] + "/fork-language/triggers.md"
+        self.assertIn(expected, json.dumps(index))
+
+    def testMissingTriggerSourceFailsClosed(self):
+        sources = {path: self.git("show", "HEAD:" + path) for path in docs.SOURCES}
+        del sources["fork-language/triggers.md"]
+        with self.assertRaisesRegex(ValueError, "source scope mismatch"):
+            docs.build_index_from_sources(sources, self.manifest)
+
     def testHistoricalDocumentsNeverEnterCurrentIndex(self):
         self.assertNotIn("OBSOLETE_ONLY_SENTINEL", json.dumps(self.build()))
 
@@ -168,7 +187,7 @@ class DocumentationIndexTests(unittest.TestCase):
         receipt.write_bytes(json.dumps({"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
                                         "docsCommit": self.manifest["docsCommit"],
                                         "compilerCommit": self.manifest["compilerCommit"],
-                                        "sourceFiles": 4, "sections": len(self.build()["sections"])}).encode())
+                                        "sourceFiles": len(docs.SOURCES), "sections": len(self.build()["sections"])}).encode())
         self.assertEqual(docs.verify_output(output, receipt, self.manifest)["status"],
                          "VERIFIED_BUNDLED_DOCUMENTATION")
         changed = dict(self.manifest, compilerCommit="f" * 40)
