@@ -2,8 +2,10 @@
 """Check retained actual cache graphs using the existing bounded action model.
 
 This adds authored presence/shape expectations, independent archive inputs and
-causal faults. It does not replace any action semantics, enlarge the original
-model bounds or claim Apple/native persistence evidence.
+causal faults. The shared action model and its bounds remain unchanged. A local
+Legacy adapter adds ordered Append Variable content and binds the result through
+the original captured input and final producer/consumer edges. This remains a
+declared action model, not Apple/native persistence evidence.
 """
 from pathlib import Path
 import copy
@@ -77,6 +79,121 @@ MODES = (
     {"empty_items": 1, "alias_bool": True, "collapse_one": True,
      "drop_split_empty": True, "compact_numbers": False, "pretty": False},
 )
+
+
+# These are the five original authored Legacy fixtures, independent of the
+# compiler's private-name allocator. The exact source join prevents this model
+# from accepting an unrelated block merely because its name ends in _result.
+LEGACY_LITERALS = {
+    "list": "[0,-2.5,7]",
+    "map": '{"false":false,"true":true}',
+    "map_lists": '{"empty":[],"one":[0]}',
+    "map_nested": '{"empty":[],"lists":[[],[0],[]]}',
+    "list_maps": '[{"x":0},{}]',
+}
+
+
+def legacy_result_binding(record):
+    test = record["test"].split("/")
+    assert len(test) == 3 and test[0] == "TestP15CacheLegacyLiteralShapes"
+    assert test[1] in LEGACY_LITERALS and test[2] in PROFILES
+    assert record["legacy"] is True and record["profile"] == test[2]
+    expected_source = (
+        '#define name Cache Legacy literal\n#define version 27\n'
+        'const cached=cache("P15_COMPLEX_KEY",300,false){\n'
+        'text("P15_CACHE_BODY_ONCE")\nyield ' + LEGACY_LITERALS[test[1]] + '\n}\n'
+    )
+    assert record["source"] == expected_source, "exact authored Legacy source"
+    actions = record["actions"]
+    capture_contract(record)
+    captured = params(actions[0])["WFVariableName"]
+    assert re.fullmatch(r"__cherri_block_[0-9a-f]{32}_input", captured)
+    prefix = captured[:-len("_input")]
+    result = prefix + "_result"
+    result_names = {params(action).get("WFVariableName") for action in actions
+                    if action_name(action) in ("setvariable", "appendvariable")
+                    and re.fullmatch(r"__cherri_block_[0-9a-f]{32}_result",
+                                     str(params(action).get("WFVariableName", "")))}
+    assert result_names == {result}, ("one source-owned Legacy cache result", result_names)
+    assert len(actions) >= 2
+    final, consumer = actions[-2:]
+    assert action_name(final) == action_name(consumer) == "getvariable"
+    output, consumed = params(final), params(consumer)
+    assert set(output) == set(consumed) == {"WFVariable", "UUID", "CustomOutputName"}
+    assert output["CustomOutputName"] == prefix + "_" + output["UUID"]
+    assert output["WFVariable"] == {
+        "WFSerializationType": "WFTextTokenAttachment",
+        "Value": {"Type": "Variable", "VariableName": result},
+    }, "Legacy final snapshot is not the captured call's result"
+    assert consumed["CustomOutputName"] == "cached"
+    assert consumed["WFVariable"] == {
+        "WFSerializationType": "WFTextTokenAttachment",
+        "Value": {"Type": "ActionOutput", "OutputUUID": output["UUID"],
+                  "OutputName": output["CustomOutputName"]},
+    }, "authored cached binding lost its exact final producer"
+    prior = {}
+    for action in actions:
+        p = params(action)
+        if action_name(action) == "appendvariable":
+            # The retained Apple action metadata declares WFVariableName as a
+            # WFVariableFieldParameter and WFInput as a WFVariablePickerParameter.
+            # Only the explicit producer-bound form emitted by these fixtures is
+            # supported here; no implicit input or guessed Text coercion.
+            assert set(p) == {"WFVariableName", "WFInput"}
+            assert p["WFVariableName"] == result
+            token = p["WFInput"]
+            assert type(token) is dict and set(token) == {"Value", "WFSerializationType"}
+            assert token["WFSerializationType"] == "WFTextTokenAttachment"
+            identity = token["Value"]
+            assert type(identity) is dict and set(identity) == {"Type", "OutputUUID", "OutputName"}
+            assert identity["Type"] == "ActionOutput" and identity["OutputUUID"] in prior
+            assert identity["OutputName"] == prior[identity["OutputUUID"]]
+        if p.get("UUID"):
+            assert p["UUID"] not in prior, "duplicate Legacy producer"
+            prior[p["UUID"]] = p.get("CustomOutputName")
+    return {"variable": result, "snapshot": output["UUID"], "consumer": consumed["UUID"]}
+
+
+class LegacyPresenceGraph(ComplexGraph):
+    """Only add the original fixtures' explicit ordered-content append form."""
+
+    def __init__(self, actions, *, result_variable, **options):
+        self.result_variable = result_variable
+        super().__init__(actions, **options)
+
+    def execute(self, start=0, end=None):
+        if end is None:
+            end = len(self.a)
+        i = start
+        while i < end:
+            action = self.a[i]
+            p = params(action)
+            name = action_name(action)
+            if name == "appendvariable":
+                assert set(p) == {"WFVariableName", "WFInput"}
+                variable = p["WFVariableName"]
+                assert variable == self.result_variable and variable in self.variables
+                incoming = self.resolve(p["WFInput"])
+                # Apple documents Add to Variable as ordered content accumulation.
+                # Nothing contributes no content, a Dictionary remains one item,
+                # and the existing sequence rule handles list/scalar carriers.
+                # Allocate a new sequence: a previously captured ActionOutput must
+                # not change when this mutable variable receives a later append.
+                result = copy.deepcopy(self.sequence(self.variables[variable]) + self.sequence(incoming))
+                assert len(result) <= 1000, "original content-item bound"
+                self.steps += 1
+                assert self.steps <= 20000, "original structural-step bound"
+                self.variables[variable] = result
+                self.last = result
+                i += 1
+                continue
+            stop = self.ends[i] + 1 if p.get("WFControlFlowMode") == 0 else i + 1
+            assert stop <= end, "native group escaped its original frame"
+            super().execute(i, stop)
+            if name == "output":
+                return self.last
+            i = stop
+        return self.last
 
 
 def metadata(cell, kind, present):
@@ -216,6 +333,7 @@ def check(record, mode):
     assert test in EXPECTED_TESTS and not record.get("error")
     kind, value, global_value, consumer = selected(test)
     assert record["legacy"] is test.startswith("TestP15CacheLegacyLiteralShapes/")
+    legacy = legacy_result_binding(record) if record["legacy"] else None
     validate_native_carriers(record["actions"])
     if not test.startswith("TestP15CachePresenceUnusedResult/"):
         capture_contract(record)
@@ -225,7 +343,10 @@ def check(record, mode):
 
     def run(label, archive=None, want=value, now=1100, miss=False, scope="shortcut-A", abort=False):
         storage = {} if archive is None else {slot: archive if type(archive) is str else json_text(archive)}
-        graph = ComplexGraph(copy.deepcopy(record["actions"]), storage, clock=(now, now + 10), scope=scope, **mode)
+        model = LegacyPresenceGraph if legacy else ComplexGraph
+        options = {"result_variable": legacy["variable"]} if legacy else {}
+        graph = model(copy.deepcopy(record["actions"]), storage=storage,
+                      clock=(now, now + 10), scope=scope, **mode, **options)
         failed = False
         try:
             graph.execute()
@@ -233,7 +354,14 @@ def check(record, mode):
             failed = True
         assert failed is abort, (test, label, "native abort", failed, abort)
         if not abort:
-            equal(kind, cached_value(graph), want, restored=not miss)
+            actual = graph.variables[legacy["variable"]] if legacy else cached_value(graph)
+            equal(kind, actual, want, restored=not miss)
+            if legacy:
+                # Keep both the source-owned result and its actual authored
+                # consumer under the original independent typed oracle.
+                equal(kind, graph.outputs[legacy["snapshot"]], want, restored=not miss)
+                equal(kind, graph.outputs[legacy["consumer"]], want, restored=not miss)
+                equal(kind, graph.last, want, restored=not miss)
             assert (graph.effects, graph.reads, graph.writes) == (int(miss), 1, int(miss)), (test, label, "lifecycle", graph.effects, graph.reads, graph.writes)
             if consumer:
                 assert type(graph.last) in (int, float) and graph.last == int(want is not None), (test, label, "independent presence consumer", graph.last, want)
@@ -470,6 +598,85 @@ def late_snapshot_lookup(actions, label):
     actions.insert(sites["cleared"] + 1, late)
 
 
+def legacy_causal_fault(record, fault):
+    actions = record["actions"]
+    binding = legacy_result_binding(record)
+    if fault == "result_from_wrong_declared_variable":
+        # The hit flag is a real earlier-declared variable, not an unresolved ref.
+        params(actions[-2])["WFVariable"]["Value"]["VariableName"] = binding["variable"][:-len("result")] + "hit"
+    elif fault == "consumer_from_wrong_existing_producer":
+        other = next(params(action) for action in actions[:-2]
+                     if action_name(action) == "number" and params(action).get("UUID"))
+        params(actions[-1])["WFVariable"]["Value"] = {
+            "Type": "ActionOutput", "OutputUUID": other["UUID"],
+            "OutputName": other["CustomOutputName"],
+        }
+    elif fault == "second_private_result_slot":
+        prefix = "__cherri_block_" + ("f" * 32 if "f" * 32 not in binding["variable"] else "e" * 32)
+        actions.insert(len(actions) - 1, {
+            "WFWorkflowActionIdentifier": "is.workflow.actions.setvariable",
+            "WFWorkflowActionParameters": {
+                "WFVariableName": prefix + "_result",
+                "WFInput": copy.deepcopy(params(actions[-1])["WFVariable"]),
+            },
+        })
+    else:
+        indices = [i for i, action in enumerate(actions) if action_name(action) == "appendvariable"]
+        assert len(indices) >= 2
+        first, last = indices[0], indices[-1]
+        if fault == "append_item_lost":
+            actions[first] = {"WFWorkflowActionIdentifier": "is.workflow.actions.nothing",
+                              "WFWorkflowActionParameters": {}}
+        elif fault == "append_items_reordered":
+            # Move each producer together with its append. All UUID edges remain
+            # backward and resolvable, so order is checked semantically.
+            before = copy.deepcopy(actions[first - 1:first + 1])
+            after = copy.deepcopy(actions[last - 1:last + 1])
+            actions[first - 1:first + 1] = after
+            actions[last - 1:last + 1] = before
+        elif fault == "append_item_duplicated":
+            params(actions[last])["WFInput"] = copy.deepcopy(params(actions[first])["WFInput"])
+        elif fault == "append_replaced_by_set":
+            actions[last]["WFWorkflowActionIdentifier"] = "is.workflow.actions.setvariable"
+        else:
+            raise AssertionError(("unknown Legacy causal fault", fault))
+
+
+def legacy_fault_checks(records, checked):
+    faults, failures = [], []
+    for test, (original, digest) in sorted(records.items()):
+        if not test.startswith("TestP15CacheLegacyLiteralShapes/"):
+            continue
+        labels = ["result_from_wrong_declared_variable", "consumer_from_wrong_existing_producer",
+                  "second_private_result_slot"]
+        if test.split("/")[1] in ("list", "list_maps"):
+            labels += ["append_item_lost", "append_items_reordered", "append_item_duplicated",
+                       "append_replaced_by_set"]
+        if not any(row["test"] == test and row["mode"] == MODES[1] for row in checked):
+            failures.append({"test": test, "causalFixture": "Legacy positive did not pass"})
+            continue
+        for label in labels:
+            record = copy.deepcopy(original)
+            try:
+                legacy_causal_fault(record, label)
+                validate_native_carriers(record["actions"])
+                # Constructor-only validation retains the original strict UUID
+                # and native control-envelope checks before semantic rejection.
+                ComplexGraph(record["actions"], **MODES[1])
+                rejected = False
+                try:
+                    check(record, MODES[1])
+                except (AssertionError, NativeAbort, KeyError, ValueError, TypeError):
+                    rejected = True
+                faults.append({"test": test, "graphSHA256": digest, "name": label,
+                               "originalPositivePassed": True,
+                               "nativeCarriersAndReferencesPreserved": True, "rejected": rejected})
+            except (AssertionError, NativeAbort, KeyError, ValueError, TypeError) as error:
+                failures.append({"test": test, "causalFixture": label, "error": repr(error)})
+    assert len(faults) <= 46
+    return faults, failures
+
+
 def main(directory):
     records = {}
     for path in sorted(Path(directory).glob("*.json")):
@@ -513,11 +720,15 @@ def main(directory):
                 rejected = True
             faults.append({"name": "snapshot_late_" + label + "_ttl=" + str(ttl),
                            "nativeCarriersAndSourceWritesPreserved": True, "rejected": rejected})
-    okay = not failures and all(row["rejected"] for row in faults)
+    legacy_faults, legacy_failures = legacy_fault_checks(records, checked)
+    failures.extend(legacy_failures)
+    okay = (not failures and all(row["rejected"] for row in faults)
+            and len(legacy_faults) == 46 and all(row["rejected"] for row in legacy_faults))
     result = {"status": "PASS" if okay else "FAIL", "nativeRuntimeExecuted": False,
-              "scope": "Independent actual emitted graph model; original bounded action semantics unchanged; no Apple/native acceptance.",
+              "scope": "Independent actual emitted graph model; shared bounded semantics unchanged; explicit Legacy ordered-append/result-binding extension; no Apple/native acceptance.",
               "graphs": len(records), "modelRuns": len(checked), "checks": checked,
               "failures": failures, "causalFaults": faults,
+              "legacyCausalFaults": legacy_faults,
               "nativeCarrierMetadataSHA256": native_carrier_contract()[1]}
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if okay else 1
