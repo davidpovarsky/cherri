@@ -1,0 +1,73 @@
+{
+  "admission": {
+    "disk": 8589934592,
+    "memory": 4294967296,
+    "shm": 402653184
+  },
+  "cleanupSeconds": 8,
+  "compilationInclusiveChildSeconds": 600,
+  "diagnosticOnly": true,
+  "finalReserveSeconds": 60,
+  "formatOwnedGroupCount": 20,
+  "fullLanguagePackages": 0,
+  "fullProjectAcceptance": false,
+  "goCommandCount": 1,
+  "goTestSeconds": 180,
+  "liveFloors": {
+    "disk": 2147483648,
+    "memory": 2147483648,
+    "shm": 201326592
+  },
+  "models": 0,
+  "namedEvents": 219,
+  "nativeExecution": false,
+  "operationChange": "One original root-parent diagnostic using unchanged compiled Go/resource/process bounds and original graph-retention hook.",
+  "originalOracleProfileIsPreservedSeparately": {
+    "admission": {
+      "development": 1073741824,
+      "memoryAvailable": 3221225472,
+      "root": 1073741824,
+      "shm": 402653184
+    },
+    "cleanupSeconds": 8,
+    "compilationInclusiveChildSeconds": 600,
+    "evidenceCeilingIsNotAFreeSpaceGuarantee": true,
+    "finalReserveSeconds": 60,
+    "fullProjectAcceptance": false,
+    "goTestSeconds": 180,
+    "graphRepeatItemsUnchanged": 1000,
+    "graphStepsUnchanged": 20000,
+    "liveFloors": {
+      "development": 805306368,
+      "memoryAvailable": 2147483648,
+      "root": 805306368,
+      "shm": 201326592
+    },
+    "modelChildSeconds": 180,
+    "nativeExecution": false,
+    "resourceEnvironment": {
+      "GOFLAGS": "-p=1 -mod=readonly",
+      "GOMAXPROCS": "1",
+      "GOMEMLIMIT": "1GiB"
+    },
+    "retainedEvidenceMaximumBytes": 536870912,
+    "schema": "cherri-new-cache-focused-qualification-profile/1",
+    "singleGoStreamMaximumBytes": 67108864,
+    "singleGraphMaximumBytes": 67108864,
+    "sourceAllocationMaximumBytes": 33554432,
+    "wholeSeconds": 900
+  },
+  "packageParentCount": 11,
+  "prerequisiteOwnedGroupCount": 22,
+  "resourceEnvironment": {
+    "GOFLAGS": "-p=1 -mod=readonly",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "1GiB"
+  },
+  "retainedEvidenceMaximumBytes": 536870912,
+  "rootTests": 11,
+  "schema": "cherri-original-optional-eleven-hosted-diagnostic-profile/1",
+  "singleGoStreamMaximumBytes": 67108864,
+  "successfulOwnedGroupCount": 20,
+  "wholeSeconds": 900
+}
