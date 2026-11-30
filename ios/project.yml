@@ -119,7 +119,31 @@ targets:
     dependencies:
       - target: Cherri
 
+  CherriDocumentBrowserFixtureTests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: SimulatorFixtureTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriDocumentBrowserFixtureTests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
 schemes:
+  CherriDocumentBrowserFixture:
+    build:
+      targets:
+        Cherri: all
+        CherriDocumentBrowserFixtureTests: [test]
+    test:
+      targets:
+        - CherriDocumentBrowserFixtureTests
+    run:
+      config: Debug
   Cherri:
     build:
       targets:

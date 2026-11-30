@@ -65,6 +65,8 @@ RP39_SOURCE_FILES = JOINED_SOURCE_FILES + (
     "ios/CherriUITests/CherriEditorUITests.swift",
     "ios/CherriTests/CherriEditorInputTests.swift",
     "ios/CherriUITests/EditorStartupDeadline.swift",
+    "ios/SimulatorFixtureTests/CherriDocumentBrowserFixtureTests.swift",
+    "ios/scripts/run_document_browser_fixture.py",
 )
 GIT_IDENTITY_FILE = "ios/scripts/source_git_identity.py"
 GIT_IDENTITY_PIN = {"bytes": 4676, "sha256": "ffa29a47f2f8502619253ef77c82df37ae8e79c1b90f8ec44e0fe5fdc713affd"}
