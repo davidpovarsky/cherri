@@ -1,0 +1,38 @@
+{
+  "start": 1796000983.6874917,
+  "head": "85763ba36eb44ca40faf80bf57e743b7a0ffd549",
+  "changes": {
+    "native_trigger_date_serialization_test.go": "8e482f849d3cbc3bab8c121e9610cb4523ba6997ac31c05ca8a893dcfba4afea",
+    "plist_format.go": "32437a0f6d5b121007a55894292d0a77acb8c962ca179173247e41986d9e100c",
+    "decompile.go": "ffddda8ffb8b07327b3b3bdb5a9bac55962d89ee2a43634ac37bb78ca99b567b",
+    "derived_uuid_test.go": "818bed8e5c4f9b9004a7d74931fc412b59c728843a61b97c6ebe22ac3799aeb7",
+    "hybrid_import.go": "57501c8d6372ca4dfb7f21bb8eccfbe1f6e44a4af5f03d250070d9fecb843fcb",
+    "import_fidelity.go": "374ddef2a0e715af9e0f9864ebd389264b495ab07e1ec3ba7b05094837f14fbc",
+    "language_backend_adapter.go": "afdfe0c9a9af793533a72c5806e1e56e1402894bf9d7793a8cf119a3a718e690",
+    "main.go": "0e521dad82d2ccff5c8e03ecb1a8f9020349d3674e87696a294de4fd134f67a6",
+    "mobile_compiler.go": "8eceebcb24e065560249ecfd0ecd54a26a270c7b56c81aefe4a8844167034003",
+    "native_trigger_decompile_test.go": "fa216954307c3d8865a21fbf87cf77a00d1d9da4215de86676f47579368cacda",
+    "output.go": "6f00de316ac41ec22fb2f0b09972953e3dd15785d91d361fcb075155ac1dcaa7",
+    "semantic_import_planner.go": "e6a8600f07bc3fc8c41c5e94cfaf322138cdd237347d5ff1c604f2a52c40e66c",
+    "signing.go": "12593a43eaae8de70612fa09c00985e1257b4d55c30659d6286a7abc1b785b24"
+  },
+  "command": [
+    "/mnt/development/tooling/cherri-go/mod/golang.org/toolchain@v0.0.1-go1.24.13.linux-arm64/bin/go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=7m",
+    "-run",
+    "^TestNative(TriggerDateProductionSerialization|DateSerializedPrivateCarriers|DateCanonicalComparison|DateUnsupportedBinaryPrecision)$",
+    "."
+  ],
+  "end": 1796001029.0627873,
+  "exit": 1,
+  "log_sha256": "447c8812d0e9c1d8b3b5ed506b52a8d87f64ea04679b41db90d971e50527ed84",
+  "outcomes": {
+    "pass": 7,
+    "fail": 10,
+    "skip": 0
+  },
+  "top_level_pass": 1
+}

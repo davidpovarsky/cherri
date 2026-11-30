@@ -1,0 +1,18 @@
+{
+  "source_head": "7a193ac89d663dabd748711302cdc5aadd7ed1f5",
+  "baseline_parent": "85763ba36eb44ca40faf80bf57e743b7a0ffd549",
+  "root_file_hashes_before": {
+    "go.mod": "34c29861931deaf11572abd63be752e5edbad045fad721f9d7c7b33dce016f53",
+    "go.sum": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c",
+    "flake.nix": "14e4e955ab759992395a45366b8a3548d47dfdb6e6c9589ea5bb494c10839d9a",
+    "flake.lock": "d683958ec4efd99aa78c477724d0b2a132154d09a4d5a4b49fcd64fab030e2d5"
+  },
+  "root_vendor_exists_before": false,
+  "nixpkgs_revision": "418468ac9527e799809c900eda37cbff999199b6",
+  "nixpkgs_recipe_sha256": "900c27d06ceda969ebabddef5564f68f26d7267997ca270d4b76ca44671962a7",
+  "expected_baseline_hash": "sha256-5hACp6B2eO82pv470E/dIMbKAO1Z/PI978pSzOB7Wtk=",
+  "go": "go1.24.13 linux/arm64",
+  "output": "/mnt/development/projects/caches/cherri-nix-vendorhash-20261130/vendor",
+  "baseline_mod_sha256": "a7c75fd79aaf8691d08ad70fdb03fdeb024bc324d18bd36ddc99ee28059d948c",
+  "baseline_sum_sha256": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c"
+}

@@ -1,0 +1,42 @@
+{
+  "command": [
+    "runuser",
+    "-u",
+    "ubuntu",
+    "--",
+    "env",
+    "GOTOOLCHAIN=local",
+    "GOWORK=off",
+    "GOPROXY=off",
+    "GOSUMDB=off",
+    "GOFLAGS=",
+    "GOMAXPROCS=2",
+    "GOCACHE=/mnt/development/tooling/cherri-go/runtime-persistent-20261123/build-cache-restored-20261125",
+    "GOMODCACHE=/mnt/development/tooling/cherri-go/mod",
+    "GOTMPDIR=/mnt/development/projects/caches/cherri-staged-go-tmp-20261130",
+    "/mnt/development/tooling/cherri-go/mod/golang.org/toolchain@v0.0.1-go1.24.13.linux-arm64/bin/go",
+    "mod",
+    "vendor",
+    "-modfile=/mnt/development/projects/caches/cherri-nix-vendorhash-20261130/baseline.mod",
+    "-o",
+    "/mnt/development/projects/caches/cherri-nix-vendorhash-20261130/vendor"
+  ],
+  "returncode": 0,
+  "duration_seconds": 3.786,
+  "root_before": {
+    "go.mod": "34c29861931deaf11572abd63be752e5edbad045fad721f9d7c7b33dce016f53",
+    "go.sum": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c"
+  },
+  "root_after": {
+    "go.mod": "34c29861931deaf11572abd63be752e5edbad045fad721f9d7c7b33dce016f53",
+    "go.sum": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c"
+  },
+  "unchanged": true,
+  "root_vendor_exists": false,
+  "nar_sha256": "e61002a7a07678ef36a6fe3bd04fdd20c6ca00ed59fcf23defca52cce07b5ad9",
+  "vendorHash": "sha256-5hACp6B2eO82pv470E/dIMbKAO1Z/PI978pSzOB7Wtk=",
+  "nar_bytes": 151975664,
+  "files": 2337,
+  "file_bytes": 151467165,
+  "baseline_hash_matches": true
+}

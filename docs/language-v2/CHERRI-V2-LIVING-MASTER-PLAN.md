@@ -2,7 +2,7 @@
 
 > **Purpose:** Canonical, continuously maintained project briefing for the owner, future ChatGPT Project conversations, and coding agents. This is a **living execution plan**, not an assertion that v2 is finished. Keep its source-controlled copy updated after every meaningful development milestone.
 >
-> **Plan version:** 2.9.18 | **Current audit:** 2026-11-26 | **Status:** P10R15 IN_PROGRESS. Latest complete local A report is **117/179 PASSED, 2 FAILED, 16 NOT_RUN, 43 PENDING_EXTERNAL, 1 AI_EVAL_NOT_RUN**, **closure_complete=false**. Chapter39 records its actual source, five private S4 passes on Q and remaining external boundaries. Chapter 38 records integration M, qualified root CI repairs on **88c6fe0**, the actual complete structured cohort, and outstanding integration/native/provider/release work. The new full179 attempt on M stopped on capacity before producing a report. Earlier chapters retain their historical cutoffs.
+> **Plan version:** 2.9.19 | **Current audit:** 2026-11-30 | **Status:** P10R15 IN_PROGRESS under the approved staged-release plan. Chapter40 records the current native-trigger implementation and actual component/Apple evidence, with release and automatic-event gates still open. The latest complete historical local A report remains **117/179 PASSED, 2 FAILED, 16 NOT_RUN, 43 PENDING_EXTERNAL, 1 AI_EVAL_NOT_RUN**, **closure_complete=false**, on the source recorded in chapter39; it is not current-release acceptance.
 >
 > **Canonical repository location after adoption:** `docs/language-v2/CHERRI-V2-LIVING-MASTER-PLAN.md`. This downloadable copy is a snapshot. A separate ChatGPT Project upload does **not** automatically update when GitHub changes: re-upload the updated copy or retrieve the canonical GitHub version in later conversations.
 
@@ -2893,3 +2893,76 @@ re-executed with the existing compatible Python3.12 after the unchanged receipt
 helper proved the Python3.9 cross-process clock-order failure. The failed
 native attempt remains retained. UI/runtime, final source-bound CI and179,
 consumer promotion, main/release, physical iPad and TestFlight remain open.
+
+## 40. Approved staged releases and native trigger integration — 2026-11-30
+
+### Current source and milestone board
+
+The owner-approved execution/release plan is Asana task1220916729383835,
+under master1220635996500993. Work proceeds through infrastructure, triggers,
+compiler, macros/storage, catalog, natural decompiler, consumers and final179,
+with a verified release and consumer update after each completed stage.
+An isolated preview must state its actual verified scope; it does not close
+the complete stage. Existing acceptance gates are unchanged.
+
+Current implementation checkpoint is
+`addddc9592d11b572b7b5e32c59e385f81b61877` on
+`agent/cherri-staged-release-20261130`, not main. Intended preview version:
+`v2.3.1-p10r15-trigger-preview.1`, not yet published. The shared compiler
+now expresses all28 named trigger families, nine witnessed input families,
+typed native parameters/conditions/recurrence, explicit macOS Dates and
+natural trigger import. See
+[native trigger component qualification](native-trigger-preview-qualification-20261130.md)
+for exact implementation commits, receipt hashes and boundaries.
+
+Infrastructure cleanup has preserved inactive completed source branches and
+verified bundle backups before retiring their duplicate worktrees. Active
+sources, shared Git objects and original test/native evidence remain.
+Additional data-volume capacity is required by the unchanged2GiB admission
+for fresh505 evidence. Other projects' active caches are not reclaimed merely
+because no process happens to hold them at an instant.
+
+### Acceptance matrix and evidence log
+
+| Item | Actual observation | Remaining boundary |
+|---|---|---|
+| Integrated trigger/metadata/Date/LANG002 gate |Clean7a193ac8:56groups,406PASS,0FAIL,0SKIP|Focused compiler component only; later source needs its own qualification|
+| Date root-cause repair |OriginalRED7PASS/10FAIL; sharedGREEN21PASS; dependency25groups/484PASS with exact original changed-file witnesses|No restamping onto later commits; hosted full dependency/Nix lanes pending|
+| Fingerprint closure |Local replacement Go/module inputs now included; actual seven RED failures then four focused GREEN tests|Newraw505/C0/C1/C2/56 chain pending|
+| Native UI Text control |Actual ordinary UI-created shortcut returned exact38-byte payload|Does not certify compiler-created trigger events|
+| Native source notification |Ordinary Apple consent and delivery of one synthetic notification/attachment observed|Automatic Shortcuts firing and Associated Content receipt remain open|
+| New signed compiler fixtures |Exact7a source, unsigned and signed bytes verified on Mac; plain fixture genuinely added and unique library UI passed|Stored graph gate FAIL: cachedcount0 versus actual typed-equal1-action array; no strict runtime dispatched|
+| Native QA contract/navigation |Three strict contract tests passed on1f0aaa39; reviewed selector follow-up four-test preparation passed on deddc1a5|Separate from failed stored-graph admission and actual event execution|
+| Documentation/Skill consumers |Trigger reference added to five-page contract;39required artifacts; exact helper dependency included; five new guide examples actually compile|Final compiler/docs/Skill pins, hosted/public/installed proofs and promotion pending|
+
+The historical full179 report in chapter39 remains source-bound to its original
+run. This checkpoint does not recalculate or improve its acceptance totals.
+
+### Open defects
+
+The current signed no-trigger fixture reproduces a cached native action-count
+discrepancy also seen in the prior advanced-trigger fixture. The original strict
+failure is retained. The Mac owner is comparing native Apple export behavior
+and may collect separately labeled ordinary UI execution evidence; no gate is
+weakened to make the import pass. Local-resource triggers continue to require
+native target-device selection and Apple permissions.
+
+Full current-source CI, refreshed catalog/gate receipts, real automatic events,
+physical-device cases, external AI credit, missing original Authoring Patterns
+source material and Apple account/TestFlight prerequisites remain open at
+their existing proof levels. No public release or remote-service promotion is
+asserted.
+
+### Decisions and next work
+
+Maintain one shared compiler/schema/serializer, separate Pure Original and
+separate compatibility import. The pinned plist dependency is corrected at its
+existing binary Date boundary; all compiler paths share the same serialization
+decision. Catalog metadata and documentation are generated from that registry.
+
+Complete safe capacity recovery, freeze S, execute the unchanged original
+raw505→C0→C1→C2→56/C3 chain and required CI on the correct identities.
+Finish the native import/event diagnosis. Join actual compiler/docs/Skill
+commits, verify installed/public consumers, package/sign, publish the accepted
+staged subset and execute promotion/rollback/reapply before reporting it usable.
+Continue the later stages under the owner's existing authorization.

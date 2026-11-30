@@ -1,0 +1,18 @@
+{
+  "commit": "24421e5d71a73cef522c03635977687fecfc0a1a",
+  "tree": "abd6a74a13cda9f08102e5df1457faa221b7257d",
+  "parent": "32d827ca98c04f999422d6a78ddda52755719be0",
+  "source_clean": true,
+  "source_scope": [
+    "tools/p10r3/generate_catalog_and_pack_ledgers.py",
+    "tools/p10r3/generate_action_contract_coverage.py",
+    "tools/p10r3/test_coverage_and_gates.py",
+    "tools/p10r3/test_action_contract_coverage.py"
+  ],
+  "red_receipt_sha256": "ffd96d74145d1463568938d1f9be51fd6bdc615b697a0329b6bef088ce1d1596",
+  "green_receipt_sha256": "658b3874147ef9e3df2cbcdb78edbbe6be2e2fe6aa43b8ee0a000d7741416025",
+  "green_tests": 4,
+  "green_failed": 0,
+  "green_skipped": 0,
+  "scope": "Fingerprint causal controls only; old receipts unchanged; root owns actual producer refresh, independent review, and integration."
+}
