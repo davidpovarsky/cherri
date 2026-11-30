@@ -9,20 +9,15 @@ import (
 func triggerScreenshotLocations(v any) (any, error) {
 	values := triggerValues(v)
 	if len(values) == 0 {
-		return nil, fmt.Errorf("empty screenshot locations")
+		return []string{"photos"}, nil
 	}
 	out := []string{}
-	seen := map[string]bool{}
 	for _, value := range values {
 		v, e := triggerEnum("photos", "files", "clipboard")(value)
 		if e != nil {
 			return nil, e
 		}
 		s := v.(string)
-		if seen[s] {
-			return nil, fmt.Errorf("duplicate screenshot location")
-		}
-		seen[s] = true
 		out = append(out, s)
 	}
 	return out, nil

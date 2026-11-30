@@ -116,7 +116,7 @@ func TestNativeTriggerAdvancedRejectsWrongFields(t *testing.T) {
 		`trigger bluetooth(devices:["not-uuid"])`,
 		`trigger battery(level:101,comparison:"equals")`,
 		`trigger battery(comparison:"equals")`,
-		`trigger screenshot(locations:["photos","photos"])`,
+		`trigger screenshot(locations:["photos","unknown"])`,
 		`trigger notification(apps:["com.example.app"],conditions:{match:"all",rows:[{field:"sender",value:"X"}]})`,
 		`trigger message(conditions:{match:"all",rows:[{field:"message",value:"X"}]},contains:"Y")`,
 		`trigger email(conditions:{match:"all",rows:[{field:"account",value:"X"}]})`,

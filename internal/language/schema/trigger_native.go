@@ -105,8 +105,14 @@ func BuildNativeTriggerParameters(family string, args map[string]any) (map[strin
 	if !ok || !spec.Authorable {
 		return nil, fmt.Errorf("unsupported trigger family %q (native codec not verified)", family)
 	}
+	if _, err := NativeTriggerUUID(args); err != nil {
+		return nil, err
+	}
 	extra := map[string]any{}
 	for key, value := range args {
+		if key == "uuid" {
+			continue
+		}
 		if (key == "event" && spec.EventKey != "") || (key == "apps" && spec.AppKey != "") {
 			continue
 		}
@@ -121,6 +127,11 @@ func BuildNativeTriggerParameters(family string, args map[string]any) (map[strin
 			if !valid {
 				return nil, fmt.Errorf("trigger %q event must be a string", family)
 			}
+		}
+		// Empty events in the original seven families historically selected the
+		// default. Preserve that contract at the shared frontend boundary.
+		if event == "" && IsLegacyShorthandTriggerFamily(family) {
+			event = spec.Events[0]
 		}
 		found := false
 		for _, item := range spec.Events {
@@ -171,6 +182,19 @@ func BuildNativeTriggerParameters(family string, args map[string]any) (map[strin
 		return nil, err
 	}
 	return params, nil
+}
+
+// NativeTriggerUUID validates an optional authored identity without changing
+// its spelling. Imported trigger identity is metadata, not a parameter value.
+func NativeTriggerUUID(args map[string]any) (string, error) {
+	var value, present = args["uuid"]
+	if !present {
+		return "", nil
+	}
+	if _, err := triggerUUID(value); err != nil {
+		return "", fmt.Errorf("trigger uuid: %w", err)
+	}
+	return value.(string), nil
 }
 
 // DecodeNativeTriggerArguments is the shared Legacy/migration grammar. JSON
