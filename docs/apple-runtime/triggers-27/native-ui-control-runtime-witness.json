@@ -1,0 +1,37 @@
+{
+  "scope": "native UI created Text control, no compiler artifact",
+  "nativeImportInvoked": false,
+  "nativeRuntimeInvoked": true,
+  "callback": {
+    "eventSource": "shortcuts-x-callback",
+    "expectedShortcutName": "cherri-native-text-control-20261130",
+    "fixtureId": "native-text-control",
+    "host": "success",
+    "receiverSelfTest": false,
+    "resultShape": {
+      "collectorMarkerCount": 0,
+      "inlineMarkerCount": 0,
+      "nonemptyLineCount": 1,
+      "sentinelLineCount": 0,
+      "utf8ByteCount": 38,
+      "utf8SHA256": "6bda550c54028f12e65fad65196e1353dc0c6b7571c497847b37293377e732f6"
+    },
+    "resultSummary": "CHERRI_QA_NATIVE_TEXT_CONTROL_20261130",
+    "runId": "nativecontrol-5cbd52f5074a4f34add0d7274d796984",
+    "schemaVersion": "1.4",
+    "status": "SUCCESS",
+    "timestampISO8601": "2026-11-30T01:14:38.399Z"
+  },
+  "runtimeUIReceipt": {
+    "consentTaps": [
+      "Open",
+      "Always Allow"
+    ],
+    "id": "runtime-5b8fd90c9ec745ddb7b2b90efec3b4bd",
+    "operation": "runtime",
+    "outcome": "CALLBACK_OBSERVED_BY_HOST",
+    "timestamp": "2026-11-30T01:14:39Z"
+  },
+  "status": "PASS",
+  "xctestExit": 0
+}

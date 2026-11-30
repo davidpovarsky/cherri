@@ -53,3 +53,25 @@ Apple documents shortcuts://create-shortcut and shortcuts://open-shortcut?name= 
 https://support.apple.com/en-gb/guide/shortcuts/apda283236d7/ios
 
 These entry points and native XCTest controls are used for subsequent controls and configuration. Permission prompts and device-local activation remain Apple's own UI operations.
+
+
+## Real native control runtime and notification-source preflight
+
+A separate control was created entirely in the native Shortcuts editor using one Text action. Its unique name is `cherri-native-text-control-20261130`. The native library displayed one action and the existing query-only helper confirmed the stored one-action graph and matching action count. This differs from the prior signed advanced fixture, whose stored action graph was present but whose count stayed zero.
+
+The native control executed through Apple's documented Shortcuts x-callback interface. The existing QA receiver recorded a real `shortcuts-x-callback` success with `receiverSelfTest=false`, the exact unique name and nonce, and the expected 38-byte UTF-8 marker `CHERRI_QA_NATIVE_TEXT_CONTROL_20261130`. The existing strict classifier passed its marker, byte count, and SHA-256 checks. Apple's Open and Always Allow consent controls were observed and tapped by the existing runtime UI harness. This establishes the simulator runtime and callback control; it does not validate a compiler-generated trigger event.
+
+The same QA receiver requested normal notification authorization using UNUserNotificationCenter. XCTest recorded the native permission alert naming Cherri QA Receiver and tapped its unique Allow button. The receiver observed authorization status 2, scheduled exactly one synthetic notification, and moved to the home screen. A later native getDeliveredNotifications call found exactly the same request identifier, title, body, and one PNG attachment. The delivery timestamp was 2026-11-30T01:21:05Z. The 781-byte generated attachment has SHA-256 d8c55e88690d6d4fe54f23a4b818129064c2075051a56b98aa069daa1891dfa8.
+
+The notification test's completed xcresult reports one passed test and zero failures. Its outer SSH wrapper expired before the native test finished; the completed native result and log were read after verifying no running xcodebuild remained. The test was not repeated or reclassified from timing alone.
+
+The committed native-ui-control-manifest.json binds the exact runtime, consent, native delivery, and XCTest result originals. Every notification-source receipt explicitly keeps shortcutsEventVerified=false. Notification delivery is a source prerequisite; current-source signed import, native trigger configuration, and actual associated-content execution remain separate gates.
+
+
+## Automation-event receiver contract
+
+The existing synthetic QA receiver has a separate `cherriqa://automation-event` endpoint for a test shortcut's authored output URL. It never enters the ordinary x-callback result store. Before a run, launch the receiver with `--trigger-event-nonce <32 lowercase hex>` and `--trigger-event-shortcut <unique cherri- name>`. It preserves a context file and arms that exact context. Do not open the endpoint manually with the real run nonce: parser tests use isolated in-memory inputs and write no event receipts.
+
+Required query fields are `nonce`, `shortcut`, `title`, `body`, `associatedType`, and `associatedCount`. The only optional field is `associatedSHA256`. Every native value must be URL-encoded by the authored shortcut. The title must equal `CHERRI_QA_TRIGGER_TITLE_<nonce>` and the body must equal `CHERRI_QA_TRIGGER_BODY_<nonce>`. Duplicate, unknown, absent, or mismatching fields are rejected. The count is a bounded unsigned decimal; the optional hash is exactly 64 lowercase hexadecimal characters. The output file is `Documents/trigger-automation-event-<nonce>.json`, created once; replay does not overwrite it.
+
+A syntactically valid receipt records the actual type, count, and optional hash. One attachment is expected for this synthetic fixture, and count/hash agreement is recorded separately so a wrong payload remains visible. The receipt explicitly records `xCallbackVerified=false`, `callerIdentityVerified=false`, and `automaticTriggerVerified=false`: a custom URL alone cannot prove caller identity or automatic firing. Acceptance also needs the native configuration, source notification delivery, event timing, and observed Shortcuts execution. The endpoint does not grant permissions, enable triggers, or write Shortcuts storage.

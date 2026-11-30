@@ -287,6 +287,8 @@ struct CherriSimulatorQAReceiverApp: App {
             }
             .padding(24)
             .onOpenURL { url in
+                if TriggerNotificationFixture.handle(url) { return }
+                if TriggerAutomationEventReceiver.handle(url) { return }
                 if url.scheme?.lowercased() == "cherriqa",
                    url.host?.lowercased() == "trigger",
                    let comps = URLComponents(url: url, resolvingAgainstBaseURL: false),
@@ -342,6 +344,10 @@ struct CherriSimulatorQAReceiverApp: App {
 
     private func handleLaunchArguments() {
         let args = ProcessInfo.processInfo.arguments
+        TriggerAutomationEventReceiver.armFromLaunchArguments(args)
+        if let index = args.firstIndex(of: "--trigger-notification-fixture"), index + 1 < args.count {
+            TriggerNotificationFixture.schedule(args[index + 1])
+        }
         let envTrigger = ProcessInfo.processInfo.environment["CHERRI_TRIGGER_SHORTCUT_URL"]
         let hasArgTrigger = args.contains("--trigger-shortcut-url")
         store.logTrigger("onAppear argsCount=\(args.count) hasArgTrigger=\(hasArgTrigger) hasEnvTrigger=\(envTrigger != nil && !(envTrigger?.isEmpty ?? true))")

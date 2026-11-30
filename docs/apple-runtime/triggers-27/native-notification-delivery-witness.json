@@ -1,0 +1,32 @@
+{
+  "attachmentBytes" : 781,
+  "attachmentCount" : 1,
+  "attachmentSHA256" : "d8c55e88690d6d4fe54f23a4b818129064c2075051a56b98aa069daa1891dfa8",
+  "authorizationGranted" : true,
+  "authorizationStatus" : 2,
+  "body" : "CHERRI_QA_TRIGGER_BODY_d4304882bea245a691a169314a39c042",
+  "delivered" : [
+    {
+      "attachmentCount" : 1,
+      "body" : "CHERRI_QA_TRIGGER_BODY_d4304882bea245a691a169314a39c042",
+      "date" : "2026-11-30T01:21:05Z",
+      "identifier" : "CHERRI_QA_TRIGGER_d4304882bea245a691a169314a39c042",
+      "title" : "CHERRI_QA_TRIGGER_TITLE_d4304882bea245a691a169314a39c042"
+    }
+  ],
+  "deliveredMatches" : 1,
+  "deliveryDelaySeconds" : 30,
+  "errorCode" : 0,
+  "errorDomain" : "",
+  "nonce" : "d4304882bea245a691a169314a39c042",
+  "notificationDelivered" : true,
+  "notificationScheduled" : true,
+  "requestIdentifier" : "CHERRI_QA_TRIGGER_d4304882bea245a691a169314a39c042",
+  "schema" : "cherri-native-notification-fixture\/1",
+  "shortcutsEventVerified" : false,
+  "sourceBundle" : "org.cherrilang.qa.Receiver",
+  "state" : "DELIVERY_OBSERVED",
+  "subtitle" : "CHERRI_QA_TRIGGER_SUBTITLE_d4304882bea245a691a169314a39c042",
+  "title" : "CHERRI_QA_TRIGGER_TITLE_d4304882bea245a691a169314a39c042",
+  "updatedUTC" : "2026-11-30T01:21:40Z"
+}
