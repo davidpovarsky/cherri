@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
-  "sourceCommit": "550777dee1295ecdac7fdcca2bc9947389937ffc",
-  "inputDependencyFingerprint": "543952865377d726a57744a976c0f9d37cb24922ab3334a9689ea7eeae22f182",
+  "sourceCommit": "ed1c242afe3c9150ae667d85297c7df1eac6cd9d",
+  "inputDependencyFingerprint": "8bc1496e3f3c782b27819aa2d3d22af132efd2cf583f9797aa7b44f11ca1cf6a",
   "totalCatalogEntries": 505,
   "summary": {
     "totalEntries": 505,
@@ -17275,7 +17275,7 @@
       "packSupportKind": "PACK_DECLARATIVE_MODULE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[getType]; p15_cache_ttl_contract_test.go; p15_gettype_contract_test.go; p15_legacy_inline_test.go",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[getType]; native_trigger_input_test.go; p15_cache_ttl_contract_test.go; p15_gettype_contract_test.go",
       "emittedParameterKeys": [
         "WFInput"
       ],
@@ -19685,7 +19685,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[location]; fork_provenance_test.go; fork_roundtrip_test.go; p15_actions_app_descriptor_test.go",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[location]; fork_provenance_test.go; fork_roundtrip_test.go; native_trigger_admission_test.go",
       "emittedParameterKeys": [
         "WFLocation"
       ],
@@ -34758,7 +34758,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[sleep]; p10r9_hybrid_test.go",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[sleep]; native_trigger_acceptance_test.go; p10r9_hybrid_test.go",
       "emittedParameterKeys": [],
       "knownLimitations": "None"
     },
@@ -40463,7 +40463,7 @@
       "packSupportKind": "UPSTREAM_CORE",
       "evidenceTier": "STRUCTURAL_ROUNDTRIP_VERIFIED",
       "runtimeVerificationState": "MACOS27_STATIC_EXTRACTED_AND_COMPILED",
-      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[setVariable]; p11_wire_fidelity_test.go",
+      "unitTestRef": "p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[setVariable]; p11_wire_fidelity_test.go; p15_native_complete_packet_test.go",
       "emittedParameterKeys": [
         "WFInput",
         "WFSerializationType",
