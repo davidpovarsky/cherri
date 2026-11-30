@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "baseline": "76d722502e20db977e84a095444d0172442655b8",
-  "reviewedCommit": "57dd62d77f5cc1470d9fecd677efc7ba0ff6f2ae",
-  "reason": "Owner-requested diagnostic-only E07 startup observation after the actual full iOS startup failure. Add the exact E07 test identity to the existing nonce-owned observer allowlist; preserve every original test body, fixture, assertion, checkpoint, readiness and pane deadline. Both immutable baseline snapshots and protected paths remain unchanged. No native execution or acceptance credit is granted.",
+  "reviewedCommit": "9b70a23f769fde8bbcc2f8d7e93d883f7186786c",
+  "reason": "Owner-requested review of the exact E07 wait-helper evolution since 57dd and the startup polling fix in actual source C2. Preserve all nine immutable baseline methods, all thirteen current editor methods, all nineteen UI and all ninety-four native method definitions, fixtures, assertions, checkpoints, uniqueness and hittability checks, original startup/pane/rename deadlines, both protected paths and baseline snapshots. The six-file startup source has independent review and 199 actual portable Swift controls; the original C1 startup failure remains failed. Exact source preservation only; native execution and acceptance remain independent requirements.",
   "reviewEvidence": "docs/apple-runtime/p10/r23-protected-ios-review.md",
   "files": [
     {
@@ -23,8 +23,8 @@
         ]
       },
       "reviewed": {
-        "blob": "438d1f0b95ea2cef5c05a58ffb61af1cb01cecb5",
-        "sha256": "ab590ce01f41e0b5ffb11247a984ff9a5ebeae7309a5f98ae2177d5c88a936ab",
+        "blob": "88eabbceb7307e327d3af232930a1980eeb71144",
+        "sha256": "e251c6580d325e41deb6e9162401f76677c9ce80fe31f78acfec1ad56c9af6f8",
         "tests": [
           "testBRG27EditorRealWorldWorkflowUI",
           "testD03CurrentDocumentationSearchUI",

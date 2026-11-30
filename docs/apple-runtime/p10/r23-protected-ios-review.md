@@ -6,7 +6,7 @@ on 2026-11-25 while retaining all tests and the purpose of the protection.
 ## Exact scope
 
 - Historical baseline: 76d722502e20db977e84a095444d0172442655b8.
-- Reviewed source: 57dd62d77f5cc1470d9fecd677efc7ba0ff6f2ae.
+- Reviewed source: 9b70a23f769fde8bbcc2f8d7e93d883f7186786c.
 - Protected paths remain ios/CherriUITests/CherriEditorUITests.swift and
   ios/CherriApp/Views/CodeEditorView.swift.
 - The editor UI suite retains all nine original XCTest methods and adds four.
@@ -187,3 +187,98 @@ SHA-256 b39f2a1b2544ded82fe89472881a0302e8493f1959017ddf3bc14d76a1999a5a.
 The historical baseline result remains FAIL. This review concerns exact source
 retention only. Swift compilation and actual observation of these additions
 remain requirements of the next complete integrated iOS workflow.
+
+## Review of the 2026-11-30 startup polling source
+
+Reviewed source C2 is `9b70a23f769fde8bbcc2f8d7e93d883f7186786c`, with tree
+`7cb510f15ffec3c1e18d84c0c92a7a380abfe3fb` and sole parent C1
+`0cb0522870afac40b22daf00ad618a8e7dd66638`. The review metadata is a later child of C2;
+it does not name its own future commit. The immutable baseline, both protected
+paths, the full gate implementation, and the real-Git adversarial controls remain
+unchanged. The protected editor blob is
+`88eabbceb7307e327d3af232930a1980eeb71144`, with SHA-256
+`e251c6580d325e41deb6e9162401f76677c9ce80fe31f78acfec1ad56c9af6f8`. All thirteen current editor
+methods, including all nine immutable baseline methods, remain present. The other
+protected path remains absent.
+
+### Complete intervening protected-source change
+
+The previous review pinned `57dd62d77f5cc1470d9fecd677efc7ba0ff6f2ae`. A complete
+byte comparison from that source to C1 finds one change inside the existing
+private `selectE07Pane` helper: its nested `wait` function calls
+`CherriDeadlinePredicateWait.evaluate` to observe readiness immediately before
+using the existing XCTest predicate fallback. The same absolute three-second
+deadline and all E07 observations, unique-control and hittability checks, tap
+conditions, selected-target verification, assertions, fixture bytes and checkpoint
+remain exact. Reversing that single helper substitution reproduces the entire
+previous protected file. The full 985-byte diff is retained at
+`apple_ui_startup_r23_qualification-01/reviewed57dd-to-currentC1.patch`, SHA-256
+`7a3d37ba631cd219162c75e93d340eb15e3f41538fcc831941332e30ddec24be`. No earlier R23 result is
+relabelled: the stale review's protected blob differs from C1, which the unchanged
+gate rejects. This is a source-rule finding, not a newly executed gate result.
+
+### Observed failure and reviewed correction
+
+The original [C1 diagnostic run 46374703365/1](https://github.com/davidpovarsky/cherri/actions/runs/46374703365)
+failed its startup document-readiness query before the RP39 rename guard. The
+original AX diagnostic says the query was interrupted by the waiter. The retained
+native result has one failure, zero passes, zero skips and exit code 65. It ran on
+iOS 18.5 Simulator, build 22F77; it is not evidence of a new iOS 27 execution.
+The complete failed-run intake is retained under
+`apple_rp39_c1_actual_intake-01/final-failed-run-intake-01/result.original.json`,
+SHA-256 `63ac8b37baf2c356d0bcfb06a15bdc21bba5947e7fe3bb844b1fe9caaa86d251`.
+The original 1,041 private members and 35 source inputs remain preserved. The C1
+rename fix has not acquired native success from that failed startup run.
+
+C2 replaces the two nested startup predicate waiters in each of the four UI test
+classes with the shared `CherriEditorStartupPollingWait` helper. It performs the
+same synchronous, scoped AX observations outside an XCTest predicate waiter,
+using monotonic time and checking before and immediately after each observation.
+Late, non-finite or reversed observations fail; predicate errors propagate.
+Each requested RunLoop pause is capped to the smaller of 0.1 seconds and the
+remaining allowance. The helper does not guarantee that a synchronous AX call or
+RunLoop call returns within its requested allowance. Original outer XCTest and
+owned-process bounds remain necessary; a late result cannot be retained for use.
+
+The original 28-second startup allowance, 10-second window cap, six-second
+document cap, E07 three-second pane deadline and RP39 two-second rename guard are
+unchanged. Foreground checks, unique/hittable controls, one document-creation tap,
+retained control observations and all failure paths remain. All nineteen UI test
+method bodies and the remaining seventy-five native method definitions are
+unchanged by the startup source delta. There is no new native test, filter, skip,
+retry, login action or signed-runtime substitute. The complete six-file source
+delta has twelve exact reversible operations. ROOT's independent source review
+is `root_apple_startup_review-01/result.original.json`, SHA-256
+`5ee25e56492a0fb6bae02bf16dd6d20bab04310f0f915a97ef8e7bc88f10990d`.
+
+### Actual portable qualification and its limits
+
+The existing 169 portable controls are retained and thirty causal controls are
+added. One actual controls invocation passed all 199 on Oracle's observed Swift
+6.4.3 aarch64 toolchain. It used the exact helper, one LF and exact control source,
+with isolated temporary/module-cache directories. The explicit new profile is
+120 seconds whole, 60 seconds for controls, 10 seconds for the version command,
+eight seconds for cleanup and twenty seconds final reserve. This profile is not
+presented as a recovered historical profile. The first attempt stopped after the
+version command because the qualification owner incorrectly expected x86_64; it
+never invoked the controls. That original failure is preserved. The successor
+uses the observed aarch64 target and changes no candidate source or bound.
+
+The successful controls child completed in 3.771553 seconds; the complete owner
+completed in 4.754892 seconds. Both original owned groups were reaped and absent,
+both stderr streams were empty, and full source/tool before-and-after bytes were
+equal. The original terminal receipt is
+`/mnt/development/projects/preserved/cherri-ui-startup-portable-20261130-01/attempt-02/result.original.json`,
+SHA-256 `2e4f98f4292bc9bab04c53c7d0cd8e73251972f2acb0ea8cd2be3680e5374051`.
+The complete forty-original intake is
+`apple_ui_startup_r23_qualification-01/portable-original-intake-01/result.original.json`,
+SHA-256 `2df1e3bb5b44a53376cf6ba6da5e66cc53480585b85cabc7e062d37ec53036e8`.
+
+These controls qualify the portable helper and preserve actual source provenance.
+They do not execute XCTest, Xcode, Apple UI, the compiler core, signing or a
+workflow. The reviewed source metadata grants no native or full94 acceptance.
+The unchanged R23 gate must still run on the actual committed metadata child,
+verify baseline/reviewed/HEAD ancestry and protected snapshots, and require a
+clean protected working tree. The historical baseline comparison remains a
+separate retained result. The next native diagnostic and complete native suite
+must supply their own original outcomes on the actual selected source.
