@@ -30,6 +30,7 @@ if __name__ == "__main__":
         raise SystemExit(0)
 
 import argparse
+import errno
 import hashlib
 import math
 import os
@@ -134,6 +135,13 @@ def posix_group_absent(group, deadline):
             raise ValueError("adapter process-group cleanup deadline expired")
         return True
     except OSError as error:
+        # Darwin's killpg probe can return EPERM for a group containing only
+        # zombies. This is not absence: require the independent, bounded ps
+        # observation below to identify every owned row as non-executing.
+        # A real permission failure with live or unobservable members must
+        # still fail within the unchanged cleanup deadline.
+        if sys.platform == "darwin" and error.errno == errno.EPERM:
+            return False
         raise ProcessGroupObservationError("kernel_probe_os_error", error=error) from None
     return False
 
