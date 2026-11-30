@@ -1,0 +1,43 @@
+{
+  "admission": {
+    "disk": 8589934592,
+    "memory": 4294967296,
+    "shm": 402653184
+  },
+  "childSeconds": 25,
+  "cleanupSeconds": 8,
+  "commands": [
+    "gofmt -l <exact26>",
+    "gofmt -d <same26>"
+  ],
+  "completeCandidatePins": 30,
+  "finalReserveSeconds": 60,
+  "inputGoFiles": 26,
+  "liveFloors": {
+    "disk": 2147483648,
+    "memory": 2147483648,
+    "shm": 201326592
+  },
+  "originalOracleProfile": {
+    "GoBuilds": 0,
+    "GoTests": 0,
+    "OracleSourceOrRefWrites": 0,
+    "cleanupSeconds": 8,
+    "finalReserveSeconds": 60,
+    "formatterChildSeconds": 25,
+    "memoryLiveBytes": 2147483648,
+    "originalEstimatedGrowthReserveBytes": 67108864,
+    "outputMaximumBytes": 2097152,
+    "resultReserveBytes": 65536,
+    "rootAdmissionBytes": 939524096,
+    "rootLiveBytes": 805306368,
+    "schema": "cherri-new-off-tree-cache-format-profile/1",
+    "shmLiveBytes": 201326592,
+    "wholeSeconds": 240
+  },
+  "outputMaximumBytes": 2097152,
+  "resultReserveBytes": 65536,
+  "schema": "cherri-new-hosted-cache-format-observation/1",
+  "sourceWrites": false,
+  "wholeSeconds": 240
+}
