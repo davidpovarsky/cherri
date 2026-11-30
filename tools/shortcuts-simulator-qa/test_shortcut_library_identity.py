@@ -414,6 +414,11 @@ class ShortcutLibraryIdentityTests(unittest.TestCase):
                   "executablePath": str(self.probe_binary), "executableSHA256": build["executableSHA256"],
                   "buildReceiptPath": str(self.probe_build),
                   "buildReceiptSHA256": identity.sha(self.probe_build.read_bytes())}
+        if getattr(self, "native_config_version", 1) == 2:
+            config.update(schema="cherri-native-action-model-probe-config/2",
+                          modelSchema="cherri-native-action-model/2",
+                          resourceProfile={"schema": "cherri-actionkit-initialization-budget/1",
+                                           "nativeProbeSeconds": 12, "observationSeconds": 16})
         self.probe_config = probe / "config.json"
         self.probe_config.write_bytes(identity.canonical(config))
         self.expected[identity.NATIVE_PROBE_CONTEXT_KEY] = identity.sha(self.probe_config.read_bytes())
@@ -746,6 +751,7 @@ class ShortcutLibraryIdentityTests(unittest.TestCase):
 
 
     def prepare_nothing_graph(self, original_parameters=None, *, include_parameters=False):
+        self.native_config_version = 2
         # A comment followed by Nothing; these are synthetic typed fixtures.
         # The only candidate representation addition is at index 1.
         self.actions = [
@@ -1000,6 +1006,332 @@ class ShortcutLibraryIdentityTests(unittest.TestCase):
         row = after["records"][0]
         with self.assertRaisesRegex(ValueError, "NATIVE_MODEL_STORED_GRAPH"):
             identity.validate_native_model_stdout(proof["stdout"].encode(), row, self.expected)
+
+    def select_native_resource_profile(self, version):
+        path = self.native_configuration()
+        config = identity.strict_json(path.read_bytes())
+        if version == 1:
+            config["schema"] = "cherri-native-action-model-probe-config/1"
+            config.pop("modelSchema", None)
+            config.pop("resourceProfile", None)
+        else:
+            self.assertEqual(version, 2)
+            config.update(schema="cherri-native-action-model-probe-config/2",
+                          modelSchema="cherri-native-action-model/2",
+                          resourceProfile={"schema": "cherri-actionkit-initialization-budget/1",
+                                           "nativeProbeSeconds": 12, "observationSeconds": 16})
+        path.write_bytes(identity.canonical(config))
+        self.expected[identity.NATIVE_PROBE_CONTEXT_KEY] = identity.sha(path.read_bytes())
+        return path
+
+    def direct_native_probe(self, label, version):
+        config = self.select_native_resource_profile(version)
+        output = self.root / label
+        output.mkdir()
+        def original(name, raw):
+            with (output / name).open("xb") as stream:
+                stream.write(raw)
+            return name
+        # Synthetic constructor double only; the owned timeout child below runs on the real host.
+        with mock.patch.object(identity.sys, "platform", "darwin"):
+            probe = identity.NativeActionModelProbe(self.expected, config, output, self.unsigned, original)
+        measured = identity.read_library(self.database, self.expected["expectedName"], self.unsigned,
+            save_blob=lambda number, raw: original("record-" + str(number) + "-actions.original.plist", raw))
+        row = measured["records"][0]
+        row["actionIdentifiers"] = identity.native_action_identifiers(self.actions)
+        blob = (output / row["actionsOriginalFile"]).read_bytes()
+        return probe, row, blob, output
+
+    @staticmethod
+    def exact_native_v2(value, argv):
+        value.update(schema="cherri-native-action-model/2", nativeRecordActionsEqualStored=True,
+                     representationDifferences=[])
+
+    def test_versioned_resource_limits_are_selected_before_native_output(self):
+        self.add()
+        for version, probe_seconds, observation_seconds in ((1, 6, 8), (2, 12, 16)):
+            with self.subTest(configVersion=version):
+                probe, row, blob, output = self.direct_native_probe("fixed-budget-" + str(version), version)
+                self.assertEqual((probe.probe_seconds, probe.observation_seconds),
+                                 (probe_seconds, observation_seconds))
+                def run(argv, *, stdout, stderr, timeout, check):
+                    self.assertEqual(timeout, probe_seconds)
+                    self.assertFalse(check)
+                    value = self.synthetic_native_output(argv)
+                    if version == 2:
+                        self.exact_native_v2(value, argv)
+                    stdout.write(identity.canonical(value))
+                    return identity.subprocess.CompletedProcess(argv, 0)
+                with mock.patch.object(identity.subprocess, "run", side_effect=run) as called:
+                    proof = probe.verify(row, blob, self.actions, 1000)
+                self.assertEqual(called.call_count, 1)
+                self.assertEqual(proof["schema"], "cherri-native-action-model-evidence/" + str(version))
+                process = identity.strict_json((output / "record-1-native-model.process.original.json").read_bytes())
+                self.assertEqual(process["timeoutSeconds"], probe_seconds)
+                self.assertEqual(process["configuredModelSchema"], "cherri-native-action-model/" + str(version))
+                self.assertFalse(process["deadlineExceeded"])
+                self.assertTrue(process["parentReaped"])
+                if version == 2:
+                    self.assertEqual(proof["probeTimeoutSeconds"], 12)
+                    self.assertGreaterEqual(proof["probeElapsedSeconds"], 0)
+                    self.assertLessEqual(proof["probeElapsedSeconds"], 12)
+
+    def test_versioned_resource_profile_rejects_arbitrary_budgets_and_schema_confusion(self):
+        path = self.select_native_resource_profile(2)
+        original = identity.strict_json(path.read_bytes())
+        build = self.probe_build.read_bytes()
+        valid = identity.native_probe_configuration(path.read_bytes(), build)
+        self.assertEqual(identity.native_probe_limits(valid), ("cherri-native-action-model/2", 12, 16))
+        mutations = [
+            ("schema-one-with-profile", lambda value: value.update(schema="cherri-native-action-model-probe-config/1")),
+            ("unknown-schema", lambda value: value.update(schema="cherri-native-action-model-probe-config/3")),
+            ("missing-model", lambda value: value.pop("modelSchema")),
+            ("wrong-model", lambda value: value.update(modelSchema="cherri-native-action-model/1")),
+            ("missing-profile", lambda value: value.pop("resourceProfile")),
+            ("null-profile", lambda value: value.update(resourceProfile=None)),
+            ("extra-profile-field", lambda value: value["resourceProfile"].update(otherAllowance=100)),
+            ("unknown-profile", lambda value: value["resourceProfile"].update(schema="cherri-actionkit-initialization-budget/2")),
+            ("missing-profile-schema", lambda value: value["resourceProfile"].pop("schema")),
+        ]
+        for key, fixed in (("nativeProbeSeconds", 12), ("observationSeconds", 16)):
+            for replacement in (fixed + 1, fixed - 1, 999999, 0, -1, float(fixed), True, False, str(fixed), None):
+                mutations.append((key + "-" + repr(replacement),
+                    lambda value, key=key, replacement=replacement: value["resourceProfile"].update({key: replacement})))
+            mutations.append((key + "-missing", lambda value, key=key: value["resourceProfile"].pop(key)))
+        for label, mutate in mutations:
+            with self.subTest(profileMutation=label):
+                value = copy.deepcopy(original)
+                mutate(value)
+                with self.assertRaises(ValueError):
+                    identity.native_probe_configuration(identity.canonical(value), build)
+        self.select_native_resource_profile(1)
+        legacy = identity.native_probe_configuration(path.read_bytes(), build)
+        self.assertEqual(identity.native_probe_limits(legacy), ("cherri-native-action-model/1", 6, 8))
+        legacy["schema"] = "cherri-native-action-model-probe-config/2"
+        with self.assertRaisesRegex(ValueError, "NATIVE_PROBE_CONFIG_FIELDS"):
+            identity.native_probe_configuration(identity.canonical(legacy), build)
+
+    def test_native_output_cannot_select_or_upgrade_its_own_resource_profile(self):
+        self.add()
+        self.cached_count(0)
+        for version in (1, 2):
+            with self.subTest(configVersion=version):
+                self.select_native_resource_profile(version)
+                mutate = self.exact_native_v2 if version == 1 else None
+                result, calls = self.native_observation("after", "wrong-output-model-" + str(version), mutate=mutate)
+                self.assertEqual(result["status"], "FAILED")
+                self.assertEqual(result["error"], "NATIVE_MODEL_CONFIG_SCHEMA")
+                self.assertEqual(calls, 1)
+                self.assertNotIn("records", result)
+                original = identity.strict_json((self.root / ("wrong-output-model-" + str(version)) /
+                    "record-1-native-model.process.original.json").read_bytes())
+                self.assertEqual(original["timeoutSeconds"], 6 if version == 1 else 12)
+                self.assertEqual(original["configuredModelSchema"], "cherri-native-action-model/" + str(version))
+
+    def test_late_successful_native_child_is_rejected_with_original_exit_and_reaping(self):
+        self.add()
+        for version, limit in ((1, 6), (2, 12)):
+            with self.subTest(configVersion=version):
+                probe, row, blob, output = self.direct_native_probe("late-native-" + str(version), version)
+                def run(argv, *, stdout, stderr, timeout, check):
+                    self.assertEqual(timeout, limit)
+                    stdout.write(b'{"late":true}\n')
+                    return identity.subprocess.CompletedProcess(argv, 0)
+                with mock.patch.object(identity.subprocess, "run", side_effect=run), \
+                        mock.patch.object(identity.time, "monotonic", side_effect=(100.0, 100.0 + limit + 0.25)):
+                    with self.assertRaisesRegex(ValueError, "NATIVE_PROBE_DEADLINE"):
+                        probe.verify(row, blob, self.actions, 1000)
+                process = identity.strict_json((output / "record-1-native-model.process.original.json").read_bytes())
+                self.assertEqual(process["exitCode"], 0)
+                self.assertFalse(process["timedOut"])
+                self.assertTrue(process["parentReaped"])
+                self.assertTrue(process["deadlineExceeded"])
+                self.assertEqual(process["elapsedSeconds"], limit + 0.25)
+                self.assertEqual((output / "record-1-native-model.stdout.original").read_bytes(), b'{"late":true}\n')
+
+    def test_remaining_observation_time_caps_native_probe_allowance(self):
+        self.add()
+        probe, row, blob, output = self.direct_native_probe("remaining-budget", 2)
+        def run(argv, *, stdout, stderr, timeout, check):
+            self.assertEqual(timeout, 0.75)
+            value = self.synthetic_native_output(argv)
+            self.exact_native_v2(value, argv)
+            stdout.write(identity.canonical(value))
+            return identity.subprocess.CompletedProcess(argv, 0)
+        with mock.patch.object(identity.subprocess, "run", side_effect=run):
+            proof = probe.verify(row, blob, self.actions, 0.75)
+        self.assertEqual(proof["probeTimeoutSeconds"], 0.75)
+        self.assertLess(proof["probeElapsedSeconds"], 0.75)
+        for invalid in (0, -1, True, float("nan"), float("inf")):
+            with self.subTest(remaining=repr(invalid)), self.assertRaisesRegex(ValueError, "LIBRARY_READ_DEADLINE"):
+                probe.verify(row, blob, self.actions, invalid)
+
+    def test_hung_owned_host_child_is_killed_reaped_and_retains_timeout_original(self):
+        self.add()
+        probe, row, blob, output = self.direct_native_probe("owned-host-timeout", 2)
+        pid_path = output / "owned-child.pid"
+        real_run = identity.subprocess.run
+        def run(argv, *, stdout, stderr, timeout, check):
+            # This is an owned host Python child, never an Apple process or Shortcut.
+            self.assertEqual(argv[:4], ["/usr/bin/xcrun", "simctl", "spawn", self.udid])
+            self.assertEqual(timeout, 0.3)
+            return real_run([sys.executable, "-c",
+                "import os,sys,time; from pathlib import Path; Path(sys.argv[1]).write_text(str(os.getpid())); time.sleep(60)",
+                str(pid_path)], stdout=stdout, stderr=stderr, timeout=timeout, check=check)
+        with mock.patch.object(identity.subprocess, "run", side_effect=run):
+            with self.assertRaisesRegex(ValueError, "NATIVE_PROBE_TIMEOUT"):
+                probe.verify(row, blob, self.actions, 0.3)
+        pid = int(pid_path.read_text())
+        with self.assertRaises(ChildProcessError):
+            identity.os.waitpid(pid, identity.os.WNOHANG)
+        with self.assertRaises(ProcessLookupError):
+            identity.os.kill(pid, 0)
+        process = identity.strict_json((output / "record-1-native-model.process.original.json").read_bytes())
+        self.assertIsNone(process["exitCode"])
+        self.assertTrue(process["timedOut"])
+        self.assertTrue(process["parentReaped"])
+        self.assertTrue(process["deadlineExceeded"])
+        self.assertEqual(process["timeoutSeconds"], 0.3)
+        self.assertLess(process["elapsedSeconds"], 3)
+
+    def test_v2_observation_profile_is_bound_even_when_absence_launches_no_probe(self):
+        self.select_native_resource_profile(2)
+        before, calls = self.native_observation("before", "budget-bound-absence")
+        self.assertEqual(before["schema"], "cherri-simulator-library-identity/2")
+        self.assertEqual(calls, 0)
+        resource = before["nativeModelResources"]
+        self.assertEqual(resource["observationSeconds"], 16)
+        self.assertEqual(identity.sha(resource["configOriginal"].encode()),
+                         self.expected["nativeProbeConfigSHA256"])
+        self.assertEqual(identity.admit_absence(before, self.expected)["admission"], "ABSENT_BEFORE_IMPORT")
+        mutations = {
+            "missing-resources": lambda value: value.pop("nativeModelResources"),
+            "null-resources": lambda value: value.update(nativeModelResources=None),
+            "unknown-resource-version": lambda value: value["nativeModelResources"].update(schema="unknown"),
+            "unknown-resource-field": lambda value: value["nativeModelResources"].update(extra=16),
+            "unbound-config": lambda value: value["nativeModelResources"].update(configOriginal=resource["configOriginal"] + "\n"),
+            "unbound-build": lambda value: value["nativeModelResources"].update(buildReceiptOriginal=resource["buildReceiptOriginal"] + "\n"),
+            "wrong-limit": lambda value: value["nativeModelResources"].update(observationSeconds=17),
+            "float-limit": lambda value: value["nativeModelResources"].update(observationSeconds=16.0),
+            "bool-limit": lambda value: value["nativeModelResources"].update(observationSeconds=True),
+            "late-observation": lambda value: value["nativeModelResources"].update(elapsedSeconds=16.001),
+            "negative-elapsed": lambda value: value["nativeModelResources"].update(elapsedSeconds=-1),
+            "bool-elapsed": lambda value: value["nativeModelResources"].update(elapsedSeconds=False),
+            "nan-elapsed": lambda value: value["nativeModelResources"].update(elapsedSeconds=float("nan")),
+            "infinite-elapsed": lambda value: value["nativeModelResources"].update(elapsedSeconds=float("inf")),
+            "late-read": lambda value: value.update(readSeconds=16.001),
+            "bool-read": lambda value: value.update(readSeconds=False),
+            "late-wall-clock": lambda value: value.update(readCompletedUTC=(
+                identity.instant(value["readStartedUTC"]) + datetime.timedelta(seconds=17)).isoformat()),
+            "v1-with-resources": lambda value: value.update(schema="cherri-simulator-library-identity/1"),
+        }
+        for label, mutate in mutations.items():
+            with self.subTest(observationMutation=label):
+                changed = copy.deepcopy(before)
+                mutate(changed)
+                with self.assertRaises(ValueError):
+                    identity.admit_absence(changed, self.expected)
+
+    def test_v2_binding_rechecks_deadlines_and_prevents_profile_downgrade(self):
+        before, after, dispatch = self.nothing_native_pair("profile-binding")
+        identity.bind_new_record(before, after, self.expected, dispatch)
+        mutations = {
+            "missing-timeout": lambda proof: proof.pop("probeTimeoutSeconds"),
+            "oversized-timeout": lambda proof: proof.update(probeTimeoutSeconds=12.001),
+            "zero-timeout": lambda proof: proof.update(probeTimeoutSeconds=0),
+            "bool-timeout": lambda proof: proof.update(probeTimeoutSeconds=True),
+            "nonfinite-timeout": lambda proof: proof.update(probeTimeoutSeconds=float("inf")),
+            "negative-elapsed": lambda proof: proof.update(probeElapsedSeconds=-0.001),
+            "late-elapsed": lambda proof: proof.update(probeElapsedSeconds=13),
+            "bool-elapsed": lambda proof: proof.update(probeElapsedSeconds=False),
+            "nonfinite-elapsed": lambda proof: proof.update(probeElapsedSeconds=float("nan")),
+            "late-wall-clock": lambda proof: proof.update(completedUTC=(
+                identity.instant(proof["startedUTC"]) + datetime.timedelta(seconds=13)).isoformat()),
+        }
+        for label, mutate in mutations.items():
+            with self.subTest(proofMutation=label):
+                changed = copy.deepcopy(after)
+                mutate(changed["records"][0]["nativeActionModel"])
+                with self.assertRaises(ValueError):
+                    identity.bind_new_record(before, changed, self.expected, dispatch)
+        for stages in (("before",), ("after",), ("before", "after")):
+            with self.subTest(downgradedStages=stages):
+                first, last = copy.deepcopy(before), copy.deepcopy(after)
+                for stage, value in (("before", first), ("after", last)):
+                    if stage in stages:
+                        value["schema"] = "cherri-simulator-library-identity/1"
+                        value.pop("nativeModelResources")
+                with self.assertRaises(ValueError):
+                    identity.bind_new_record(first, last, self.expected, dispatch)
+
+    def test_enclosing_v2_deadline_includes_configuration_and_post_read_work(self):
+        config = self.select_native_resource_profile(2)
+        real_read = identity.read_library
+        for label, seconds, expected_error in (
+                ("setup-exhausted", 17, "LIBRARY_READ_DEADLINE"),
+                ("postread-exhausted", 17, "LIBRARY_OBSERVATION_DEADLINE")):
+            with self.subTest(expiredDuring=label):
+                clock = [100.0]
+                def read_library(*args, **kwargs):
+                    self.assertEqual(kwargs["deadline"], 116.0)
+                    if label == "setup-exhausted":
+                        clock[0] += seconds
+                    measured = real_read(*args, **kwargs)
+                    if label == "postread-exhausted":
+                        clock[0] += seconds
+                    return measured
+                with mock.patch.object(identity.sys, "platform", "darwin"), \
+                        mock.patch.object(identity.time, "monotonic", side_effect=lambda: clock[0]), \
+                        mock.patch.object(identity, "read_library", side_effect=read_library), \
+                        mock.patch.object(identity.subprocess, "run") as native:
+                    result = identity.observe(self.data, self.expected, "before", self.unsigned_path,
+                        self.signed_path, self.root / label, native_probe_config=config)
+                self.assertEqual(result["status"], "FAILED")
+                self.assertEqual(result["error"], expected_error)
+                self.assertEqual(result["nativeModelResources"]["elapsedSeconds"], 17)
+                self.assertEqual(result["nativeActionModelProbeInvocationCount"], 0)
+                native.assert_not_called()
+
+    def test_read_deadline_cannot_be_expanded_by_a_caller(self):
+        self.add()
+        for supplied in (None, 1000.0):
+            with self.subTest(deadline=supplied):
+                with mock.patch.object(identity.time, "monotonic", side_effect=(100.0, 108.001)):
+                    with self.assertRaisesRegex(ValueError, "LIBRARY_READ_DEADLINE"):
+                        identity.read_library(self.database, self.expected["expectedName"], self.unsigned,
+                                              deadline=supplied)
+
+
+    def test_v1_representation_rejections_still_reach_semantics_under_legacy_profile(self):
+        # Preserve the original three /1 representation controls at the /1
+        # semantic boundary, independently of the newer model/config mismatch gate.
+        self.prepare_nothing_graph()
+        self.select_native_resource_profile(1)
+        self.add()
+        self.cached_count(0)
+        for number, change in enumerate(("keep-extra-fields", "remove-extra-fields", "lie-about-equality")):
+            with self.subTest(change=change):
+                def mutate(value, argv):
+                    self.synthetic_nothing_v2(value, argv)
+                    value["schema"] = "cherri-native-action-model/1"
+                    if change != "keep-extra-fields":
+                        value.pop("nativeRecordActionsEqualStored")
+                        value.pop("representationDifferences")
+                    if change == "lie-about-equality":
+                        value["nativeSerializedActionsEqualStored"] = True
+                        value["nativeActions"][1]["serializedEqualToStored"] = True
+                label = "v1-fixed-profile-semantics-" + str(number)
+                result, calls = self.native_observation("after", label, mutate=mutate)
+                self.assertEqual(result["status"], "FAILED")
+                self.assertNotEqual(result["error"], "NATIVE_MODEL_CONFIG_SCHEMA")
+                self.assertTrue(result["error"].startswith("NATIVE_MODEL_"), result)
+                self.assertNotIn("records", result)
+                self.assertEqual(calls, 1)
+                process = identity.strict_json((self.root / label /
+                    "record-1-native-model.process.original.json").read_bytes())
+                self.assertEqual(process["timeoutSeconds"], 6)
+                self.assertEqual(process["configuredModelSchema"], "cherri-native-action-model/1")
+
 
 if __name__ == "__main__":
     unittest.main()

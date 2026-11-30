@@ -17,9 +17,9 @@ final class TriggerNotificationPermissionUITests: XCTestCase {
         let receiver = XCUIApplication(bundleIdentifier: "org.cherrilang.qa.Receiver")
         receiver.launchArguments = [annotateEntity ? "--trigger-notification-entity-fixture" : "--trigger-notification-fixture", nonce]
         if annotateEntity {
-            XCTAssertEqual(nonce, "1960c28d511b40d495a8299716b5fc9a")
+            XCTAssertEqual(nonce, "a021bb81591d41c7940c1959e496ce5f")
             receiver.launchArguments += ["--trigger-event-nonce", nonce,
-                "--trigger-event-shortcut", "cherri-stage1-entity-ed1c242a-20261130"]
+                "--trigger-event-shortcut", "cherri-stage1-legacy-entity-ed1c242a-20261130"]
         }
         receiver.launch()
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -61,13 +61,43 @@ final class TriggerNotificationPermissionUITests: XCTestCase {
                        "The native notification request must be accepted after real authorization")
         receipt["notificationScheduledObserved"] = true
         try save("scheduled")
-        XCUIDevice.shared.press(.home)
-        let backgroundDeadline = Date().addingTimeInterval(10)
-        while receiver.state == .runningForeground && Date() < backgroundDeadline {
-            Thread.sleep(forTimeInterval: 0.2)
+        var homeObserved = false
+        var timelyBackgroundObserved = false
+        let homeStarted = Date()
+        let backgroundDeadline = homeStarted.addingTimeInterval(10)
+        for attempt in 0..<2 {
+            guard Date() < backgroundDeadline else { break }
+            if attempt > 0 {
+                // A retry is permitted only while this owned source UI is still
+                // visibly foreground. It never schedules another notification.
+                guard receiver.state == .runningForeground,
+                      status.exists && status.isHittable else { break }
+            }
+            XCUIDevice.shared.press(.home)
+            let observationDeadline = attempt == 0
+                ? min(Date().addingTimeInterval(4), backgroundDeadline) : backgroundDeadline
+            while receiver.state == .runningForeground && Date() < observationDeadline {
+                Thread.sleep(forTimeInterval: 0.2)
+            }
+            let icons = springboard.icons.matching(NSPredicate(format: "label == 'Cherri QA Receiver'"))
+                .allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+            homeObserved = icons.count == 1
+            timelyBackgroundObserved = receiver.state != .runningForeground && homeObserved && Date() <= backgroundDeadline
+            receipt["homeBudgetSeconds"] = 10
+            receipt["homeElapsedSeconds"] = Date().timeIntervalSince(homeStarted)
+            receipt["timelyBackgroundObserved"] = timelyBackgroundObserved
+            receipt["homePressed"] = true
+            receipt["homePressAttempt"] = attempt + 1
+            receipt["receiverStateAfterHome"] = receiver.state.rawValue
+            receipt["freshReceiverStateAfterHome"] = XCUIApplication(bundleIdentifier: "org.cherrilang.qa.Receiver").state.rawValue
+            receipt["springboardStateAfterHome"] = springboard.state.rawValue
+            receipt["visibleOwnedReceiverHomeIconCount"] = icons.count
+            try save("after-home-attempt-" + String(attempt + 1))
+            if timelyBackgroundObserved { break }
         }
         XCTAssertNotEqual(receiver.state, .runningForeground)
-        receipt["homePressed"] = true
+        XCTAssertTrue(homeObserved, "A visible owned Home icon must confirm the native Home surface")
+        XCTAssertTrue(timelyBackgroundObserved, "All attempts share the original ten-second background budget")
         try save("backgrounded")
     }
 
@@ -160,29 +190,32 @@ final class TriggerNotificationPermissionUITests: XCTestCase {
     }
 
 
-    /// One fresh annotated source event. The retained native-model import failure
-    /// stays separate; neither a UI test pass nor an entity query grants acceptance.
+    /// One fresh annotated Legacy source event, bound to its actual strict import.
+    /// Event evidence remains separate; a UI pass or entity query does not grant acceptance.
     func testScheduleAndObserveAnnotatedEntityNotificationEvent() throws {
         continueAfterFailure = false
         executionTimeAllowance = 240
         let environment = ProcessInfo.processInfo.environment
         let nonce = try XCTUnwrap(environment["CHERRI_TRIGGER_NOTIFICATION_NONCE"])
-        XCTAssertEqual(nonce, "1960c28d511b40d495a8299716b5fc9a")
-        let name = "cherri-stage1-entity-ed1c242a-20261130"
+        XCTAssertEqual(nonce, "a021bb81591d41c7940c1959e496ce5f")
+        let name = "cherri-stage1-legacy-entity-ed1c242a-20261130"
         let proofURL = URL(fileURLWithPath: try XCTUnwrap(environment["CHERRI_TRIGGER_ACTIVATION_PRECONDITION"]))
         let proof = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: proofURL)) as? [String: Any])
         XCTAssertEqual(proof["name"] as? String, name)
         XCTAssertEqual(proof["compilerSource"] as? String, "ed1c242afe3c9150ae667d85297c7df1eac6cd9d")
-        XCTAssertEqual(proof["workflowUUID"] as? String, "AD644182-971A-4C22-8681-5B09B848210A")
-        XCTAssertEqual(proof["rowId"] as? Int, 11)
-        XCTAssertEqual(proof["storedActionCount"] as? Int, 8)
+        XCTAssertEqual(proof["workflowUUID"] as? String, "CBA0F5AD-8323-4A29-B302-1821A2FAA3CA")
+        XCTAssertEqual(proof["rowId"] as? Int, 12)
+        XCTAssertEqual(proof["storedActionCount"] as? Int, 10)
         XCTAssertEqual(proof["actionsEqualUnsigned"] as? Bool, true)
         XCTAssertEqual(proof["exactNameUnique"] as? Bool, true)
         XCTAssertEqual(proof["queryOnly"] as? Bool, true)
         XCTAssertEqual(proof["sourceSQLWrites"] as? Int, 0)
-        XCTAssertEqual(proof["unsignedSHA256"] as? String, "39d458f22f88ebc0d98cd4bdee01eb3a6d8c01fe36e4c95c4c33f6a35b4f33a5")
-        XCTAssertEqual(proof["signedSHA256"] as? String, "c2d918f1824f4ed8b762cb19321f0aa731a413d354085158f8cbd0a758877917")
-        XCTAssertEqual(proof["retainedNativeImportError"] as? String, "NATIVE_PROBE_PROCESS")
+        XCTAssertEqual(proof["unsignedSHA256"] as? String, "dd2a13ce472a9e0232be1c951d0aa97ce4846c066e2dff245a978b68b5522334")
+        XCTAssertEqual(proof["signedSHA256"] as? String, "057101d7942fde6faafa7be0adc490904c895e0f742e1ee33650eb37a50da63a")
+        XCTAssertEqual(proof["nativeImportStatus"] as? String, "IMPORTED_BOUND")
+        XCTAssertEqual(proof["nativeImportBindingSHA256"] as? String, "ffc14a41847f87e8a5a499815ef42744df9b4ad4dc5d9c551a5fefd78abad0e2")
+        XCTAssertEqual(proof["nativeProbeConfigSHA256"] as? String, "c1b8d46d1af4cfc38fdde1027294264c0f60a3eeda985d379b6a56b663e26a29")
+        XCTAssertEqual(proof["nativeModelSchema"] as? String, "cherri-native-action-model/2")
         XCTAssertEqual(proof["formalAcceptanceGranted"] as? Bool, false)
         let observed = try XCTUnwrap(ISO8601DateFormatter().date(from: try XCTUnwrap(proof["observedUTC"] as? String)))
         XCTAssertTrue((0...120).contains(Date().timeIntervalSince(observed)))
@@ -254,6 +287,7 @@ final class TriggerNotificationPermissionUITests: XCTestCase {
         }
         let off = [
             ("cherri-stage1-input-ed1c242a-20261130", "When I get a notification from Cherri QA Receiver, "),
+            ("cherri-stage1-entity-ed1c242a-20261130", "When I get a notification from Cherri QA Receiver, "),
             ("cherri-stage1-app-open-ed1c242a-20261130", "When Cherri QA Receiver is opened, "),
             ("cherri-stage1-app-close-ed1c242a-20261130", "When Cherri QA Receiver is closed, ")
         ]
@@ -286,7 +320,8 @@ final class TriggerNotificationPermissionUITests: XCTestCase {
         try save(["name": name, "nonce": nonce, "manualShortcutRunRequested": false,
             "automationEventURLDispatchedByTest": false, "runtimeConsentTapCount": 0,
             "hostMustResolveCurrentDataContainerAfterRun": true,
-            "originalNativeImportFailurePreserved": true, "automaticTriggerVerified": false,
+            "priorNativeImportFailuresPreserved": true, "nativeImportBound": true,
+            "automaticTriggerVerified": false,
             "formalAcceptanceGranted": false, "completedUTC": ISO8601DateFormatter().string(from: Date())],
             "observation-result.json")
     }

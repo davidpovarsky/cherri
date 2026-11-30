@@ -739,13 +739,16 @@ final class TriggerImportedShortcutInspectionUITests: XCTestCase {
     func testDisableCompletedEntityNotificationAutomation() throws {
         continueAfterFailure = false
         let environment = ProcessInfo.processInfo.environment
-        let name = "cherri-stage1-entity-ed1c242a-20261130"
+        let name = "cherri-stage1-legacy-entity-ed1c242a-20261130"
         let proof = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
             URL(fileURLWithPath: try XCTUnwrap(environment["CHERRI_TRIGGER_ACTIVATION_PRECONDITION"])))) as? [String: Any])
         XCTAssertEqual(proof["name"] as? String, name)
         XCTAssertEqual(proof["compilerSource"] as? String, "ed1c242afe3c9150ae667d85297c7df1eac6cd9d")
-        XCTAssertEqual(proof["rowId"] as? Int, 11)
-        XCTAssertEqual(proof["workflowUUID"] as? String, "AD644182-971A-4C22-8681-5B09B848210A")
+        XCTAssertEqual(proof["rowId"] as? Int, 12)
+        XCTAssertEqual(proof["workflowUUID"] as? String, "CBA0F5AD-8323-4A29-B302-1821A2FAA3CA")
+        XCTAssertEqual(proof["storedActionCount"] as? Int, 10)
+        XCTAssertEqual(proof["unsignedSHA256"] as? String, "dd2a13ce472a9e0232be1c951d0aa97ce4846c066e2dff245a978b68b5522334")
+        XCTAssertEqual(proof["nativeImportBindingSHA256"] as? String, "ffc14a41847f87e8a5a499815ef42744df9b4ad4dc5d9c551a5fefd78abad0e2")
         XCTAssertEqual(proof["actionsEqualUnsigned"] as? Bool, true)
         XCTAssertEqual(proof["queryOnly"] as? Bool, true)
         XCTAssertEqual(proof["sourceSQLWrites"] as? Int, 0)

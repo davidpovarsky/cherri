@@ -25,6 +25,7 @@ import uuid
 import plistlib
 
 SCHEMA = "cherri-simulator-library-identity/1"
+SCHEMA_V2 = "cherri-simulator-library-identity/2"
 CONTEXT_SCHEMA = "cherri-simulator-library-import-context/1"
 CONTEXT_KEYS = {"schema", "runId", "runNonce", "deviceUdid", "phaseId", "expectedName",
                 "compilerCommitSha", "builtHarnessCommitSha", "controllerCommitSha",
@@ -171,8 +172,14 @@ def instant(value):
 
 NATIVE_PROBE_CONTEXT_KEY = "nativeProbeConfigSHA256"
 NATIVE_PROBE_CONFIG_SCHEMA = "cherri-native-action-model-probe-config/1"
+NATIVE_PROBE_CONFIG_SCHEMA_V2 = "cherri-native-action-model-probe-config/2"
+NATIVE_PROBE_RESOURCE_PROFILE_V2 = {
+    "schema": "cherri-actionkit-initialization-budget/1",
+    "nativeProbeSeconds": 12, "observationSeconds": 16,
+}
 NATIVE_PROBE_CONFIG_KEYS = {"schema", "executablePath", "executableSHA256", "sourcePath",
                             "sourceSHA256", "sourceCommitSha", "buildReceiptPath", "buildReceiptSHA256"}
+NATIVE_PROBE_CONFIG_KEYS_V2 = NATIVE_PROBE_CONFIG_KEYS | {"modelSchema", "resourceProfile"}
 NATIVE_PROBE_BUILD_SCHEMA = "cherri-native-action-model-probe-build/1"
 NATIVE_PROBE_BUILD_KEYS = {"schema", "sourceCommitSha", "sourceSHA256", "executableSHA256",
                            "platform", "argv", "sdkPath", "exitCode"}
@@ -191,15 +198,23 @@ NATIVE_EVIDENCE_KEYS = {"schema", "context", "rowId", "workflowUUID", "actionsBl
                         "buildReceiptOriginal", "configSHA256", "argv", "startedUTC", "completedUTC",
                         "exitCode", "timedOut", "parentReaped", "stdout", "stderr", "stdoutSHA256",
                         "stderrSHA256", "stdoutFile", "stderrFile", "actionsFile", "unsignedFile"}
-NATIVE_EVIDENCE_KEYS_V2 = NATIVE_EVIDENCE_KEYS | {"actionsPlistBase64"}
+NATIVE_EVIDENCE_KEYS_V2 = NATIVE_EVIDENCE_KEYS | {
+    "actionsPlistBase64", "probeTimeoutSeconds", "probeElapsedSeconds",
+}
 NATIVE_PROBE_SECONDS = 6
 NATIVE_PROBE_MAX_OUTPUT = 16 * 1024 * 1024
 
 
 def native_probe_configuration(config_raw, build_raw):
     config = strict_json(config_raw)
-    require(type(config) is dict and set(config) == NATIVE_PROBE_CONFIG_KEYS
-            and config["schema"] == NATIVE_PROBE_CONFIG_SCHEMA, "NATIVE_PROBE_CONFIG_FIELDS")
+    version2 = type(config) is dict and config.get("schema") == NATIVE_PROBE_CONFIG_SCHEMA_V2
+    require(type(config) is dict
+            and ((set(config) == NATIVE_PROBE_CONFIG_KEYS and config["schema"] == NATIVE_PROBE_CONFIG_SCHEMA)
+                 or (set(config) == NATIVE_PROBE_CONFIG_KEYS_V2 and version2)), "NATIVE_PROBE_CONFIG_FIELDS")
+    if version2:
+        require(config["modelSchema"] == NATIVE_MODEL_SCHEMA_V2, "NATIVE_PROBE_CONFIG_MODEL")
+        require(canonical(config["resourceProfile"]) == canonical(NATIVE_PROBE_RESOURCE_PROFILE_V2),
+                "NATIVE_PROBE_RESOURCE_PROFILE")
     for field in ("executablePath", "sourcePath", "buildReceiptPath"):
         value = config[field]
         require(type(value) is str and 0 < len(value) <= 4096 and "\0" not in value
@@ -229,6 +244,41 @@ def native_probe_configuration(config_raw, build_raw):
             and argv.index("-isysroot") + 1 < len(argv)
             and argv[argv.index("-isysroot") + 1] == build["sdkPath"], "NATIVE_PROBE_BUILD_OUTPUTS")
     return config
+
+
+def native_probe_limits(config):
+    """The configuration is validated before selecting this fixed profile."""
+    if config["schema"] == NATIVE_PROBE_CONFIG_SCHEMA:
+        return NATIVE_MODEL_SCHEMA, NATIVE_PROBE_SECONDS, READ_SECONDS
+    require(config["schema"] == NATIVE_PROBE_CONFIG_SCHEMA_V2, "NATIVE_PROBE_CONFIG_FIELDS")
+    return config["modelSchema"], config["resourceProfile"]["nativeProbeSeconds"], config["resourceProfile"]["observationSeconds"]
+
+
+def native_observation_resources(value, expected):
+    if value["schema"] == SCHEMA:
+        require("nativeModelResources" not in value, "LIBRARY_RESOURCE_PROFILE")
+        return NATIVE_MODEL_SCHEMA
+    resources = value.get("nativeModelResources")
+    require(type(resources) is dict and set(resources) == {
+        "schema", "configOriginal", "buildReceiptOriginal", "observationSeconds", "elapsedSeconds",
+    } and resources["schema"] == "cherri-native-model-observation-budget/1",
+        "LIBRARY_RESOURCE_PROFILE")
+    require(type(resources["configOriginal"]) is str and type(resources["buildReceiptOriginal"]) is str,
+            "LIBRARY_RESOURCE_PROFILE")
+    config_raw, build_raw = resources["configOriginal"].encode("utf-8"), resources["buildReceiptOriginal"].encode("utf-8")
+    require(len(config_raw) <= 65536 and len(build_raw) <= 65536
+            and sha(config_raw) == expected.get(NATIVE_PROBE_CONTEXT_KEY), "LIBRARY_RESOURCE_CONTEXT")
+    config = native_probe_configuration(config_raw, build_raw)
+    require(config["schema"] == NATIVE_PROBE_CONFIG_SCHEMA_V2, "LIBRARY_RESOURCE_PROFILE")
+    model, _, allowance = native_probe_limits(config)
+    require(type(resources["observationSeconds"]) is int and resources["observationSeconds"] == allowance
+            and type(resources["elapsedSeconds"]) in (int, float) and math.isfinite(resources["elapsedSeconds"])
+            and 0 <= resources["elapsedSeconds"] <= allowance, "LIBRARY_OBSERVATION_DEADLINE")
+    require(type(value.get("readSeconds")) in (int, float) and math.isfinite(value["readSeconds"])
+            and 0 <= value["readSeconds"] <= allowance
+            and 0 <= (instant(value["readCompletedUTC"]) - instant(value["readStartedUTC"])).total_seconds() <= allowance,
+            "LIBRARY_OBSERVATION_DEADLINE")
+    return model
 
 
 def native_action_identifiers(actions):
@@ -351,11 +401,21 @@ def validate_native_model_evidence(value, row, expected):
     require(len(config_raw) <= 65536 and len(build_raw) <= 65536
             and sha(config_raw) == value["configSHA256"], "NATIVE_MODEL_EVIDENCE_CONFIG_HASH")
     config = native_probe_configuration(config_raw, build_raw)
+    model_schema, probe_limit, _ = native_probe_limits(config)
+    require(version2 is (config["schema"] == NATIVE_PROBE_CONFIG_SCHEMA_V2), "NATIVE_MODEL_CONFIG_SCHEMA")
     for field in ("rowId", "workflowUUID", "actionsBlobSHA256", "actionsBlobBytes", "actionsTypedSHA256"):
         require(type(value[field]) is type(row[field]) and value[field] == row[field], "NATIVE_MODEL_EVIDENCE_ROW")
     require(type(value["exitCode"]) is int and value["exitCode"] == 0
             and value["timedOut"] is False and value["parentReaped"] is True, "NATIVE_MODEL_EVIDENCE_PROCESS")
     require(instant(value["startedUTC"]) <= instant(value["completedUTC"]), "NATIVE_MODEL_EVIDENCE_CLOCK")
+    if version2:
+        require(type(value["probeTimeoutSeconds"]) in (int, float)
+                and math.isfinite(value["probeTimeoutSeconds"]) and 0 < value["probeTimeoutSeconds"] <= probe_limit
+                and type(value["probeElapsedSeconds"]) in (int, float)
+                and math.isfinite(value["probeElapsedSeconds"])
+                and 0 <= value["probeElapsedSeconds"] <= value["probeTimeoutSeconds"]
+                and (instant(value["completedUTC"]) - instant(value["startedUTC"])).total_seconds()
+                    <= value["probeTimeoutSeconds"], "NATIVE_MODEL_EVIDENCE_DEADLINE")
     for field in ("stdout", "stderr"):
         require(type(value[field]) is str
                 and len(value[field].encode("utf-8")) <= NATIVE_PROBE_MAX_OUTPUT
@@ -378,7 +438,7 @@ def validate_native_model_evidence(value, row, expected):
                 "NATIVE_MODEL_STORED_BLOB")
         stored_actions = plistlib.loads(stored_raw)
     result = validate_native_model_stdout(value["stdout"].encode("utf-8"), row, expected, stored_actions)
-    require((result["schema"] == NATIVE_MODEL_SCHEMA_V2) is version2, "NATIVE_MODEL_EVIDENCE_SCHEMA")
+    require(result["schema"] == model_schema, "NATIVE_MODEL_EVIDENCE_SCHEMA")
     return result
 
 
@@ -393,10 +453,12 @@ class NativeActionModelProbe:
         self.config_raw = self.pinned_read(self.config_path, 65536)
         require(sha(self.config_raw) == expected.get(NATIVE_PROBE_CONTEXT_KEY), "NATIVE_PROBE_CONTEXT_HASH")
         provisional = strict_json(self.config_raw)
-        require(type(provisional) is dict and set(provisional) == NATIVE_PROBE_CONFIG_KEYS,
+        require(type(provisional) is dict
+                and set(provisional) in (NATIVE_PROBE_CONFIG_KEYS, NATIVE_PROBE_CONFIG_KEYS_V2),
                 "NATIVE_PROBE_CONFIG_FIELDS")
         self.build_raw = self.pinned_read(provisional["buildReceiptPath"], 65536)
         self.config = native_probe_configuration(self.config_raw, self.build_raw)
+        self.model_schema, self.probe_seconds, self.observation_seconds = native_probe_limits(self.config)
         self.source_raw = self.pinned_read(self.config["sourcePath"])
         self.executable_raw = self.pinned_read(self.config["executablePath"])
         require(sha(self.source_raw) == self.config["sourceSHA256"]
@@ -420,7 +482,7 @@ class NativeActionModelProbe:
         return read(path, limit)
 
     def verify(self, row, blob, actions, seconds):
-        require(type(seconds) in (int, float) and seconds > 0, "LIBRARY_READ_DEADLINE")
+        require(type(seconds) in (int, float) and math.isfinite(seconds) and seconds > 0, "LIBRARY_READ_DEADLINE")
         actions_path = self.output / row["actionsOriginalFile"]
         require(read(actions_path) == blob and read(self.unsigned_path) == self.unsigned_raw,
                 "NATIVE_PROBE_COPIED_INPUT")
@@ -429,20 +491,26 @@ class NativeActionModelProbe:
         prefix = "record-" + str(row["rowId"])
         stdout_path = self.output / (prefix + "-native-model.stdout.original")
         stderr_path = self.output / (prefix + "-native-model.stderr.original")
+        timeout_seconds = min(self.probe_seconds, seconds)
         process = {"schema": "cherri-native-action-model-process/1", "argv": argv, "startedUTC": now(),
-                   "exitCode": None, "timedOut": False, "parentReaped": False}
+                   "exitCode": None, "timedOut": False, "parentReaped": False,
+                   "timeoutSeconds": timeout_seconds, "configuredModelSchema": self.model_schema}
+        probe_started = time.monotonic()
         self.invocations += 1
         try:
             with stdout_path.open("xb") as stdout, stderr_path.open("xb") as stderr:
                 completed = subprocess.run(argv, stdout=stdout, stderr=stderr,
-                                           timeout=min(NATIVE_PROBE_SECONDS, seconds), check=False)
+                                           timeout=timeout_seconds, check=False)
             process.update(exitCode=completed.returncode, parentReaped=True)
         except subprocess.TimeoutExpired:
             process.update(timedOut=True, parentReaped=True)
             raise ValueError("NATIVE_PROBE_TIMEOUT")
         finally:
             process["completedUTC"] = now()
+            process["elapsedSeconds"] = time.monotonic() - probe_started
+            process["deadlineExceeded"] = process["elapsedSeconds"] > timeout_seconds
             self.original(prefix + "-native-model.process.original.json", canonical(process) + b"\n")
+        require(not process["deadlineExceeded"], "NATIVE_PROBE_DEADLINE")
         require(type(process["exitCode"]) is int and process["exitCode"] == 0, "NATIVE_PROBE_PROCESS")
         stdout_raw, stderr_raw = read(stdout_path, NATIVE_PROBE_MAX_OUTPUT), read(stderr_path, NATIVE_PROBE_MAX_OUTPUT)
         require(self.pinned_read(self.config_path, 65536) == self.config_raw
@@ -463,23 +531,30 @@ class NativeActionModelProbe:
                  "stderrSHA256": sha(stderr_raw), "stdoutFile": str(stdout_path), "stderrFile": str(stderr_path),
                  "actionsFile": str(actions_path), "unsignedFile": str(self.unsigned_path)}
         output_value = strict_json(stdout_raw)
-        if type(output_value) is dict and output_value.get("schema") == NATIVE_MODEL_SCHEMA_V2:
-            proof.update(schema=NATIVE_EVIDENCE_SCHEMA_V2, actionsPlistBase64=base64.b64encode(blob).decode("ascii"))
+        require(type(output_value) is dict and output_value.get("schema") == self.model_schema, "NATIVE_MODEL_CONFIG_SCHEMA")
+        if self.model_schema == NATIVE_MODEL_SCHEMA_V2:
+            proof.update(schema=NATIVE_EVIDENCE_SCHEMA_V2, actionsPlistBase64=base64.b64encode(blob).decode("ascii"),
+                         probeTimeoutSeconds=process["timeoutSeconds"], probeElapsedSeconds=process["elapsedSeconds"])
         validate_native_model_evidence(proof, row, self.expected)
         return proof
 
 
-def read_library(database, expected_name, unsigned_raw, *, save_blob=None, native_model=None):
+def read_library(database, expected_name, unsigned_raw, *, save_blob=None, native_model=None, deadline=None):
     """One actual read transaction, exact-name scope, no record modifications."""
     database = Path(database)
     require(database.is_absolute() and database.is_file() and not database.is_symlink(), "DATABASE_FILE")
     expected_actions, expected_digest = action_input(unsigned_raw)
     begin = time.monotonic()
+    allowance = native_model.observation_seconds if type(native_model) is NativeActionModelProbe else READ_SECONDS
+    if deadline is not None:
+        require(type(deadline) in (int, float) and math.isfinite(deadline), "LIBRARY_READ_DEADLINE")
+    deadline = min(deadline, begin + allowance) if deadline is not None else begin + allowance
+    require(begin < deadline, "LIBRARY_READ_DEADLINE")
     connection = sqlite3.connect(database.as_uri() + "?mode=ro", uri=True, timeout=2)
     try:
         connection.execute("PRAGMA query_only=ON")
         require(connection.execute("PRAGMA query_only").fetchone() == (1,), "SQLITE_QUERY_ONLY")
-        connection.set_progress_handler(lambda: int(time.monotonic() - begin > READ_SECONDS), 512)
+        connection.set_progress_handler(lambda: int(time.monotonic() > deadline), 512)
         connection.execute("BEGIN")
         columns = {row[1]: row[2].upper() for row in connection.execute("PRAGMA table_info(ZSHORTCUT)")}
         require(all(key in columns for key in COLUMNS), "LIBRARY_SCHEMA")
@@ -490,7 +565,7 @@ def read_library(database, expected_name, unsigned_raw, *, save_blob=None, nativ
         require(len(rows) <= MAX_ROWS, "LIBRARY_MATCH_BOUNDS")
         records = []
         for row in rows:
-            require(time.monotonic() - begin < READ_SECONDS, "LIBRARY_READ_DEADLINE")
+            require(time.monotonic() < deadline, "LIBRARY_READ_DEADLINE")
             value = dict(row)
             require(type(value["Z_PK"]) is int and value["Z_PK"] > 0 and
                     type(value["ZACTIONS"]) is int and value["ZACTIONS"] > 0, "LIBRARY_RECORD_KEY")
@@ -533,9 +608,9 @@ def read_library(database, expected_name, unsigned_raw, *, save_blob=None, nativ
                         "NATIVE_MODEL_EXPECTED_GRAPH")
                 require(save_blob is not None and "actionsOriginalFile" in item, "NATIVE_MODEL_ORIGINAL_REQUIRED")
                 item["actionIdentifiers"] = native_action_identifiers(parsed)
-                item["nativeActionModel"] = native_model.verify(item, blob, parsed, READ_SECONDS - (time.monotonic() - begin))
+                item["nativeActionModel"] = native_model.verify(item, blob, parsed, deadline - time.monotonic())
                 item["countValidation"] = "NATIVE_ACTION_MODEL_CONFIRMED_METADATA_DISCREPANCY"
-            require(time.monotonic() - begin < READ_SECONDS, "LIBRARY_READ_DEADLINE")
+            require(time.monotonic() < deadline, "LIBRARY_READ_DEADLINE")
             records.append(item)
         require(len({item["rowId"] for item in records}) == len(records)
                 and len({item["workflowUUID"] for item in records}) == len(records), "LIBRARY_RECORD_IDENTITY_DUPLICATE")
@@ -551,8 +626,9 @@ def read_library(database, expected_name, unsigned_raw, *, save_blob=None, nativ
 
 def validate_observation(value, expected, stage):
     expected = context(expected)
-    require(type(value) is dict and value.get("schema") == SCHEMA and value.get("status") == "OBSERVED"
+    require(type(value) is dict and value.get("schema") in (SCHEMA, SCHEMA_V2) and value.get("status") == "OBSERVED"
             and value.get("stage") == stage and value.get("context") == expected, "LIBRARY_OBSERVATION_CONTEXT")
+    model_schema = native_observation_resources(value, expected)
     require(value.get("unsignedSHA256") == expected["unsignedSHA256"] and
             value.get("signedSHA256") == expected["signedSHA256"], "LIBRARY_OBSERVATION_ARTIFACTS")
     require(value.get("actualPlatform") == "darwin" and value.get("queryOnly") is True and
@@ -590,7 +666,8 @@ def validate_observation(value, expected, stage):
                     and row.get("actionsTypedSHA256") == value.get("expectedActionsTypedSHA256"),
                     "LIBRARY_NATIVE_COUNT_EVIDENCE")
             proof = row.get("nativeActionModel")
-            validate_native_model_evidence(proof, row, expected)
+            model = validate_native_model_evidence(proof, row, expected)
+            require(model["schema"] == model_schema, "LIBRARY_RESOURCE_PROFILE")
             require(instant(value["readStartedUTC"]) <= instant(proof["startedUTC"])
                     <= instant(proof["completedUTC"]) <= instant(value["readCompletedUTC"]),
                     "LIBRARY_NATIVE_PROBE_TIMELINE")
@@ -609,6 +686,7 @@ def admit_absence(before, expected):
 def bind_new_record(before, after, expected, dispatch):
     admit_absence(before, expected)
     active = validate_observation(after, expected, "after")
+    require(before["schema"] == after["schema"], "LIBRARY_OBSERVATION_PROFILE")
     require(len(active) == 1, "NO_UNIQUE_NEW_LIBRARY_RECORD")
     row = active[0]
     require(row.get("hidden") is False and row.get("actionsMatchUnsigned") is True and
@@ -640,6 +718,7 @@ def observe(device_data_path, expected, stage, unsigned, signed, output, *, nati
     output = Path(output)
     require(output.is_absolute() and not output.exists(), "LIBRARY_OUTPUT_CREATE_ONLY")
     output.mkdir(mode=0o700)
+    observation_started = time.monotonic()
     result = {"schema": SCHEMA, "status": "FAILED", "stage": stage, "context": expected,
               "readStartedUTC": now(), "actualPlatform": sys.platform, "sourceSQLWrites": 0,
               "formalAcceptanceGranted": False, "nativeInvocationCount": 0}
@@ -661,9 +740,19 @@ def observe(device_data_path, expected, stage, unsigned, signed, output, *, nati
             native_model = NativeActionModelProbe(expected, native_probe_config, output, unsigned_raw, original)
         else:
             require(NATIVE_PROBE_CONTEXT_KEY not in expected, "NATIVE_PROBE_CONFIG_REQUIRED")
+        observation_deadline = None
+        if native_model is not None and native_model.config["schema"] == NATIVE_PROBE_CONFIG_SCHEMA_V2:
+            result["schema"] = SCHEMA_V2
+            result["nativeModelResources"] = {
+                "schema": "cherri-native-model-observation-budget/1",
+                "configOriginal": native_model.config_raw.decode("utf-8"),
+                "buildReceiptOriginal": native_model.build_raw.decode("utf-8"),
+                "observationSeconds": native_model.observation_seconds,
+            }
+            observation_deadline = observation_started + native_model.observation_seconds
         result.update(read_library(database, expected["expectedName"], unsigned_raw,
             save_blob=lambda row, raw: original("record-" + str(row) + "-actions.original.plist", raw),
-            native_model=native_model))
+            native_model=native_model, deadline=observation_deadline))
         require(read(unsigned) == unsigned_raw and read(signed) == signed_raw, "LIBRARY_INPUT_CHANGED")
         result["status"] = "OBSERVED"
     except Exception as error:
@@ -671,6 +760,11 @@ def observe(device_data_path, expected, stage, unsigned, signed, output, *, nati
     finally:
         result["nativeActionModelProbeInvocationCount"] = native_model.invocations if native_model is not None else 0
         result["readCompletedUTC"] = now()
+        if "nativeModelResources" in result:
+            elapsed = time.monotonic() - observation_started
+            result["nativeModelResources"]["elapsedSeconds"] = elapsed
+            if result["status"] == "OBSERVED" and elapsed > native_model.observation_seconds:
+                result.update(status="FAILED", errorType="ValueError", error="LIBRARY_OBSERVATION_DEADLINE")
         original("result.original.json", canonical(result) + b"\n")
     return result
 
