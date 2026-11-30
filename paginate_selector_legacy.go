@@ -544,10 +544,13 @@ func emitLegacySelectedOperation(operation *legacySelectedOperation, reference *
 	switch operation.Kind {
 	case "item":
 		params["WFItemSpecifier"] = "Item At Index"
-		params["WFItemIndex"] = argumentValue(operation.Arguments, 0)
+		// Admission has already checked the canonical Number parameter. Selected
+		// operations bypass setCurrentAction, so encode from that known type
+		// rather than an unrelated ambient action definition.
+		params["WFItemIndex"] = paramValue(operation.Arguments[0], Integer)
 	case "range":
 		params["WFItemSpecifier"] = "Items in Range"
-		params["WFItemRangeStart"], params["WFItemRangeEnd"] = argumentValue(operation.Arguments, 0), argumentValue(operation.Arguments, 1)
+		params["WFItemRangeStart"], params["WFItemRangeEnd"] = paramValue(operation.Arguments[0], Integer), paramValue(operation.Arguments[1], Integer)
 	default:
 		exit("E_PAGINATE_SELECTOR_SOURCE: unknown selected operation")
 	}
