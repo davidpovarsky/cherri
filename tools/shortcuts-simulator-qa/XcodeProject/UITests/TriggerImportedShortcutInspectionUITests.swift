@@ -275,4 +275,28 @@ final class TriggerImportedShortcutInspectionUITests: XCTestCase {
         _ = try capture("native-file-share-destinations", shortcuts: shortcuts, directory: directory, name: name)
     }
 
+    func testReturnFromNativeControlShareToLibrary() throws {
+        continueAfterFailure = false
+        let name = "cherri-native-text-control-20261130"
+        let directory = URL(fileURLWithPath: try XCTUnwrap(ProcessInfo.processInfo.environment["CHERRI_TRIGGER_INSPECT_OUTPUT"]))
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
+        shortcuts.activate()
+        XCTAssertTrue(shortcuts.wait(for: .runningForeground, timeout: 10))
+        _ = try capture("native-share-before-dismiss", shortcuts: shortcuts, directory: directory, name: name)
+        let dismiss = shortcuts.descendants(matching: .any).matching(identifier: "PopoverDismissRegion").allElementsBoundByIndex
+            .filter { $0.exists && $0.isHittable }
+        XCTAssertEqual(dismiss.count, 1)
+        try XCTUnwrap(dismiss.first).tap()
+        let bars = shortcuts.navigationBars.matching(identifier: name).allElementsBoundByIndex
+        XCTAssertEqual(bars.count, 1)
+        let back = try XCTUnwrap(bars.first).buttons.matching(identifier: "BackButton").allElementsBoundByIndex
+        XCTAssertEqual(back.count, 1)
+        try XCTUnwrap(back.first).tap()
+        let cell = shortcuts.cells.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", name, name + ", "))
+        XCTAssertTrue(cell.firstMatch.waitForExistence(timeout: 10))
+        XCTAssertEqual(cell.count, 1)
+        _ = try capture("native-library-before-compiled-fixtures", shortcuts: shortcuts, directory: directory, name: name)
+    }
+
 }
