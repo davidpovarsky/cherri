@@ -22,8 +22,25 @@ func legacySelectedBranchYield(block *legacyScopedBlock, step *legacyScopedStep,
 		parserError("E_PAGINATE_SELECTOR_RESULT: a branch result requires an authenticated value and recursive layout")
 	}
 	output := &legacySelectedValue{Type: result, Cell: true, Owner: block}
-	call := action{ident: "__selected_branch_yield", def: &actionDefinition{outputType: Dict},
-		selected: &legacySelectedOperation{Kind: "encode", Source: argument, Output: output}}
+	kind, outputType := "encode", Dict
+	if !block.selector {
+		// A cache branch may forward only an already-authenticated sequence.
+		// Native arrays, marker-looking Dictionaries and individual cells do
+		// not acquire the selector's layout from their apparent contents.
+		info := legacySelectedInfo(argument, step.vars)
+		var list types.ListType
+		var sequence bool
+		if info != nil {
+			list, sequence = info.Type.(types.ListType)
+		}
+		if block.cache == nil || info == nil || info.Cell || info.Owner == nil || !sequence || !list.ExplicitValueCells() {
+			parserError("E_BLOCK_EARLY_YIELD: Legacy yield must be the final value of this scoped body")
+		}
+		output = &legacySelectedValue{Type: list, Owner: block}
+		kind, outputType = "sequence", Arr
+	}
+	call := action{ident: "__selected_branch_yield", def: &actionDefinition{outputType: outputType},
+		selected: &legacySelectedOperation{Kind: kind, Source: argument, Output: output}}
 	tokens = append(tokens, token{typeof: Action, valueType: Action, value: call})
 	for char != -1 {
 		if char == ' ' || char == '\t' || char == '\n' {
@@ -76,7 +93,7 @@ func legacySelectedControlResult(block *legacyScopedBlock, closing *legacyScoped
 					last.branches = append(last.branches, last.tail)
 					var results []types.Type
 					for _, branch := range last.branches {
-						if branch == nil || !branch.Cell || branch.Owner != block {
+						if branch == nil || branch.Cell != block.selector || branch.Owner != block {
 							valid = false
 							continue
 						}
@@ -89,7 +106,21 @@ func legacySelectedControlResult(block *legacyScopedBlock, closing *legacyScoped
 					if !legacySelectedResultAllowed(result) {
 						parserError("E_PAGINATE_SELECTOR_RESULT: unsupported branch result union")
 					}
-					selected = &legacySelectedValue{Type: result, Cell: true, Owner: block}
+					if !block.selector {
+						// A declaration joins one actual sequence layout. Distinct
+						// element types or storage alternatives need another codec;
+						// semantic assignability alone cannot select either branch.
+						list, sequence := result.(types.ListType)
+						if block.cache == nil || !sequence || !list.ExplicitValueCells() {
+							parserError("E_CACHE_VALUE_TYPE: selected sequence branches require one exact List type and layout")
+						}
+						for _, branch := range last.branches {
+							if !result.Equals(branch.Type) || !types.SameValueCellLayout(result, branch.Type) {
+								parserError("E_CACHE_VALUE_TYPE: selected sequence branches require one exact List type and layout")
+							}
+						}
+					}
+					selected = &legacySelectedValue{Type: result, Cell: block.selector, Owner: block}
 				}
 				if item.ident == target {
 					return selected
@@ -137,7 +168,7 @@ func legacySelectedControlResult(block *legacyScopedBlock, closing *legacyScoped
 			last := stack[len(stack)-1]
 			last.tail = nil
 			if item.typeof == Action && item.valueType == Action {
-				if call, okay := item.value.(action); okay && call.selected != nil && call.selected.Kind == "encode" {
+				if call, okay := item.value.(action); okay && call.selected != nil && (call.selected.Kind == "encode" || call.selected.Kind == "sequence") {
 					last.tail = call.selected.Output
 					last.selected = true
 				}

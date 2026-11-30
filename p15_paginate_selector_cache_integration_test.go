@@ -96,8 +96,8 @@ func TestP15PaginateTypedSelectorOptionalCache(t *testing.T) {
 			{"annotated_optional", "if item==1 {yield none}else{yield false}", "let saved:List<Optional<Bool>>=rows\nyield saved\n", false},
 			{"alias_optional", "if item==1 {yield none}else{yield false}", "let saved:List<Optional<Bool>>=rows\nlet first=saved\nlet second=first\nyield second\n", false},
 			{"branch_optional", "if item==1 {yield none}else{yield false}", "let saved:List<Optional<Bool>>=rows\nif true {yield saved}else{yield rows}\n", false},
-			{"legacy_alias_optional", "if item==1 {\nyield none\n}else{\nyield false\n}", "const saved=rows\nconst first=saved\nconst second=first\nyield second\n", true},
-			{"legacy_branch_optional", "if item==1 {\nyield none\n}else{\nyield false\n}", "const saved=rows\nconst selected=if true {\nyield saved\n}else{\nyield rows\n}\nyield selected\n", true},
+			{"legacy_alias_optional", "const chosen=if item == 1 {\nyield nil\n}else{\nyield false\n}\nyield chosen\n", "const saved=rows\nconst first=saved\nconst second=first\nyield second\n", true},
+			{"legacy_branch_optional", "const chosen=if item == 1 {\nyield nil\n}else{\nyield false\n}\nyield chosen\n", "const saved=rows\nconst selected=if true {\nyield saved\n}else{\nyield rows\n}\nyield selected\n", true},
 			{"widen_present_bool", "false", "let saved:List<Optional<Bool>>=rows\nlet first=saved\nyield first\n", false},
 		} {
 			t.Run(fmt.Sprintf("ttl=%d/%s/legacy=%t", ttl, tc.name, tc.legacy), func(t *testing.T) {
@@ -105,7 +105,11 @@ func TestP15PaginateTypedSelectorOptionalCache(t *testing.T) {
 				if tc.legacy {
 					decl = "const"
 				}
-				text := decl + " cached=" + p15TypedSelectorCacheCall("typed-selector", ttl, tc.legacy) + " {\ntext(\"P15_CACHE_BODY_ONCE\")\n" + decl + " rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " { item in\nyield " + tc.value + "\n}\n" + tc.tail + "}\ngetVariable(count(cached))\n"
+				body := "yield " + tc.value + "\n"
+				if tc.legacy {
+					body = tc.value
+				}
+				text := decl + " cached=" + p15TypedSelectorCacheCall("typed-selector", ttl, tc.legacy) + " {\ntext(\"P15_CACHE_BODY_ONCE\")\n" + decl + " rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " { item in\n" + body + "}\n" + tc.tail + "}\ngetVariable(count(cached))\n"
 				actions, err := p15TypedSelectorCompile(t, text, tc.legacy, BuildProfileDebug)
 				if err != nil {
 					t.Fatal(err)

@@ -124,7 +124,7 @@ func legacyScopedCloseControlScope(depth int, step *legacyScopedStep) {
 	}
 	binding, declared := state.controls[depth]
 	var selected *legacySelectedValue
-	if state.block.selector {
+	if state.block.selector || state.block.cache != nil {
 		selected = legacySelectedControlResult(state.block, step, controlFlowGroups[depth].uuid)
 	}
 	var definition varValue
@@ -357,7 +357,7 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 			if pageCallback && !selector {
 				parserError("E_PAGINATE_BODY_VOID: page callbacks cannot yield a value")
 			}
-			if depth != state.baseDepth && selector {
+			if depth != state.baseDepth && (selector || cacheOptions != nil) {
 				legacySelectedBranchYield(block, &step, start, depth)
 				continue
 			}

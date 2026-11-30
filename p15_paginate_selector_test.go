@@ -30,20 +30,23 @@ func p15TypedSelectorCases(legacy bool) []p15TypedSelectorCase {
 	nested := decl + " value:List<List<Number>>=[[],[0,2],[]]\n"
 	mapped := decl + " value:Map<Text,List<Bool>>={\"empty\":[],\"values\":[false,true]}\n"
 	lookalike := decl + " value:Map<Text,Text>={\"_cherri_value_cell_v1\":\"1\",\"kind\":\"none\",\"has_value\":\"0\"}\n"
+	noneValue, one := "none", decl+" value=[false]\n"
+	emptyBody, oneBody, nestedBody := "yield value\n", "yield value\n", "yield value\n"
 	branch := "yield if item==1 {yield none}else{yield false}\n"
 	reverse := "yield if item==1 {yield false}else{yield none}\n"
 	mixed := "yield if item==1 {yield 0}else{yield \"\"}\n"
 	menu := "yield menu(\"Pick\"){case \"A\"{yield false}case \"B\"{yield none}}\n"
 	if legacy {
-		empty = "const value=[]\n"
+		empty, one, nested = "", "", ""
+		noneValue = "nil"
+		emptyBody, oneBody, nestedBody = "yield []\n", "yield [false]\n", "yield [[],[0,2],[]]\n"
 		emptyMap = "const value={}\n"
-		nested = "const value=[[],[0,2],[]]\n"
 		mapped = "const value={\"empty\":[],\"values\":[false,true]}\n"
 		lookalike = "const value={\"_cherri_value_cell_v1\":\"1\",\"kind\":\"none\",\"has_value\":\"0\"}\n"
-		branch = "const chosen=if item==1 {\nyield none\n}else{\nyield false\n}\nyield chosen\n"
-		reverse = "const chosen=if item==1 {\nyield false\n}else{\nyield none\n}\nyield chosen\n"
-		mixed = "const chosen=if item==1 {\nyield 0\n}else{\nyield \"\"\n}\nyield chosen\n"
-		menu = "const chosen=menu \"Pick\" {\nitem \"A\":\nyield false\nitem \"B\":\nyield none\n}\nyield chosen\n"
+		branch = "const chosen=if item == 1 {\nyield nil\n}else{\nyield false\n}\nyield chosen\n"
+		reverse = "const chosen=if item == 1 {\nyield false\n}else{\nyield nil\n}\nyield chosen\n"
+		mixed = "const chosen=if item == 1 {\nyield 0\n}else{\nyield \"\"\n}\nyield chosen\n"
+		menu = "const chosen=menu \"Pick\" {\nitem \"A\":\nyield false\nitem \"B\":\nyield nil\n}\nyield chosen\n"
 	}
 	return []p15TypedSelectorCase{
 		{"dictionary_input", "dictionary", "", "yield item\n", ""},
@@ -53,10 +56,10 @@ func p15TypedSelectorCases(legacy bool) []p15TypedSelectorCase {
 		{"false", "dictionary", "", "yield false\n", ""},
 		{"zero", "dictionary", "", "yield 0\n", ""},
 		{"empty_text", "dictionary", "", "yield \"\"\n", ""},
-		{"none", "dictionary", "", "yield none\n", ""},
-		{"empty_list", "dictionary", empty, "yield value\n", ""},
-		{"one_list", "dictionary", decl + " value=[false]\n", "yield value\n", ""},
-		{"nested_list", "dictionary", nested, "yield value\n", ""},
+		{"none", "dictionary", "", "yield " + noneValue + "\n", ""},
+		{"empty_list", "dictionary", empty, emptyBody, ""},
+		{"one_list", "dictionary", one, oneBody, ""},
+		{"nested_list", "dictionary", nested, nestedBody, ""},
 		{"map_list", "dictionary", mapped, "yield value\n", ""},
 		{"cell_lookalike", "dictionary", lookalike, "yield value\n", ""},
 		{"false_or_none", "number", "", branch, ""},
@@ -273,8 +276,10 @@ func TestP15PaginateTypedSelectorModesAndCaps(t *testing.T) {
 func TestP15PaginateTypedSelectorConsumers(t *testing.T) {
 	for _, legacy := range []bool{false, true} {
 		decl, setup, write, observed := "let", "var observed=0\n", "observed+=1\n", "observed"
+		unequalNone, equalNone := "!=none", "==none"
 		if legacy {
 			decl, setup, write, observed = "const", "@observed=0\n", "@observed+=1\n", "@observed"
+			unequalNone, equalNone = " != nil", " == nil"
 		}
 		for _, name := range []string{"index_presence", "range", "foreach_presence", "alias", "annotation"} {
 			if legacy && name == "annotation" {
@@ -285,11 +290,11 @@ func TestP15PaginateTypedSelectorConsumers(t *testing.T) {
 				body := setup + decl + " rows=" + p15TypedSelectorCall("url", "number", 3, 6) + " {item in\n" + tc.body + "}\n"
 				switch name {
 				case "index_presence":
-					body += decl + " first=getListItem(rows,1)\n" + decl + " missing=getListItem(rows,2)\nif first!=none {\n" + write + "}\nif missing==none {\n" + write + "}\ngetVariable(" + observed + ")\n"
+					body += decl + " first=getListItem(rows,1)\n" + decl + " missing=getListItem(rows,2)\nif first" + unequalNone + " {\n" + write + "}\nif missing" + equalNone + " {\n" + write + "}\ngetVariable(" + observed + ")\n"
 				case "range":
 					body += decl + " middle=getListItems(rows,2,3)\ngetVariable(count(middle))\n"
 				case "foreach_presence":
-					body += "for selected in rows {\nif selected!=none {\n" + write + "}\n}\ngetVariable(" + observed + ")\n"
+					body += "for selected in rows {\nif selected" + unequalNone + " {\n" + write + "}\n}\ngetVariable(" + observed + ")\n"
 				case "alias":
 					body += decl + " alias=rows\n" + decl + " selected=getListItem(alias,1)\ngetVariable(selected)\n"
 				case "annotation":

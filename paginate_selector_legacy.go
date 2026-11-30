@@ -532,7 +532,7 @@ func emitLegacySelectedOperation(operation *legacySelectedOperation, reference *
 		addStdAction("conditional", params)
 		return
 	}
-	if operation.Kind == "repeat" {
+	if operation.Kind == "repeat" || operation.Kind == "sequence" {
 		legacySelectedAlias(source, reference)
 		return
 	}

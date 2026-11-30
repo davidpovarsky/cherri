@@ -2025,7 +2025,39 @@ func collectRawString() string {
 }
 
 func collectArray() (array interface{}) {
-	var rawJSON = "{\"array\":[" + collectUntilIgnoreStrings(']') + "]}"
+	// Keep the original JSON decoder and delimiter ownership. A closing
+	// bracket terminates this literal only outside strings and nested arrays;
+	// object-contained arrays and escaped quotes follow the same JSON rules.
+	var contents strings.Builder
+	depth, quoted, escaped := 0, false, false
+	for char != -1 {
+		if quoted {
+			if escaped {
+				escaped = false
+			} else if char == '\\' {
+				escaped = true
+			} else if char == '"' {
+				quoted = false
+			}
+		} else {
+			if char == ']' {
+				if depth == 0 {
+					break
+				}
+				depth--
+			} else if char == '[' {
+				depth++
+			} else if char == '"' {
+				quoted = true
+			}
+		}
+		contents.WriteRune(char)
+		advance()
+	}
+	if char == -1 {
+		parserError("JSON array error: unterminated array literal")
+	}
+	var rawJSON = "{\"array\":[" + contents.String() + "]}"
 	if err := json.Unmarshal([]byte(rawJSON), &array); err != nil {
 		if args.Using("debug") {
 			fmt.Println(ansi("\n### COLLECTED ARRAY ###", bold))
