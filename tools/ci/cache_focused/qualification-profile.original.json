@@ -1,0 +1,88 @@
+{
+  "additionalPackageCommandCount": 3,
+  "admission": {
+    "disk": 8589934592,
+    "memory": 4294967296,
+    "shm": 402653184
+  },
+  "causalFaults": 7,
+  "cleanupSeconds": 8,
+  "compilationInclusiveChildSeconds": 600,
+  "existingStructureRootParentsAdded": 5,
+  "finalReserveSeconds": 60,
+  "fullProjectAcceptance": false,
+  "goCommandCount": 5,
+  "goTestSeconds": 180,
+  "graphRepeatItemsUnchanged": 1000,
+  "graphStepsUnchanged": 20000,
+  "hostedDifferences": [
+    "ordinary detached full physical source plus separate additive controller",
+    "unprivileged Linux ARM64 Actions runner; no Oracle host/UID/worktree or shared-volume claim",
+    "original360/8/25 module prerequisite,120s download60s verify; test/model environment offline",
+    "exact published repair component; nonmutating gofmt-l/d observes original26 plus reviewed repair Go paths",
+    "twentyseven actual qualification groups on full success, plus twenty separate format observations and22 prerequisites; same900 whole/600 child/180 Go test/180 model/8 cleanup/60 reserve"
+  ],
+  "liveFloors": {
+    "disk": 2147483648,
+    "memory": 2147483648,
+    "shm": 201326592
+  },
+  "modelChildSeconds": 180,
+  "modelGraphs": 52,
+  "modelModes": 3,
+  "nativeExecution": false,
+  "newNamedEvents": 133,
+  "newParentCount": 13,
+  "originalOracleProfileIsPreservedSeparately": {
+    "admission": {
+      "development": 1073741824,
+      "memoryAvailable": 3221225472,
+      "root": 1073741824,
+      "shm": 402653184
+    },
+    "cleanupSeconds": 8,
+    "compilationInclusiveChildSeconds": 600,
+    "evidenceCeilingIsNotAFreeSpaceGuarantee": true,
+    "finalReserveSeconds": 60,
+    "fullProjectAcceptance": false,
+    "goTestSeconds": 180,
+    "graphRepeatItemsUnchanged": 1000,
+    "graphStepsUnchanged": 20000,
+    "liveFloors": {
+      "development": 805306368,
+      "memoryAvailable": 2147483648,
+      "root": 805306368,
+      "shm": 201326592
+    },
+    "modelChildSeconds": 180,
+    "nativeExecution": false,
+    "resourceEnvironment": {
+      "GOFLAGS": "-p=1 -mod=readonly",
+      "GOMAXPROCS": "1",
+      "GOMEMLIMIT": "1GiB"
+    },
+    "retainedEvidenceMaximumBytes": 536870912,
+    "schema": "cherri-new-cache-focused-qualification-profile/1",
+    "singleGoStreamMaximumBytes": 67108864,
+    "singleGraphMaximumBytes": 67108864,
+    "sourceAllocationMaximumBytes": 33554432,
+    "wholeSeconds": 900
+  },
+  "preservedRootParents": 80,
+  "repairNewNamedEvents": 56,
+  "repairNewPackageNamedEvents": 11,
+  "repairNewPackageParents": 1,
+  "repairNewRootParents": 9,
+  "resourceEnvironment": {
+    "GOFLAGS": "-p=1 -mod=readonly",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "1GiB"
+  },
+  "retainedEvidenceMaximumBytes": 536870912,
+  "rootParentCount": 94,
+  "schema": "cherri-hosted-cache-repair-focused-profile/1",
+  "singleGoStreamMaximumBytes": 67108864,
+  "singleGraphMaximumBytes": 67108864,
+  "successfulOwnedGroupCount": 27,
+  "wholeSeconds": 900
+}
