@@ -13,12 +13,14 @@ import (
 // definitions have a typed codec or explicit local-configuration grammar.
 // Authoring availability does not assert on-device event execution.
 type NativeTriggerSpec struct {
-	Identifier     string
-	EventKey       string
-	Events         []string
-	AppKey         string
-	DiscoveredKeys []string
-	Authorable     bool
+	Identifier                    string
+	EventKey                      string
+	Events                        []string
+	AppKey                        string
+	DiscoveredKeys                []string
+	Authorable                    bool
+	RequiresOnDeviceConfiguration bool
+	AllowsUnfilteredSelection     bool
 	// Input identity is separate from trigger UUID and requires native evidence.
 	InputName             string
 	InputContentItemClass string
@@ -51,11 +53,11 @@ var NativeTriggerSpecs = map[string]NativeTriggerSpec{
 	"focus":            {Identifier: "WFUserFocusActivityTrigger", EventKey: "WFFocusEvent", Events: []string{"enable", "disable", "both"}, DiscoveredKeys: []string{"WFFocusMode"}, Authorable: true},
 	"soundRecognition": {Identifier: "WFSoundRecognitionTrigger", DiscoveredKeys: []string{"WFSounds"}, Authorable: true},
 	"timeOfDay":        {Identifier: "WFTimeOfDayTrigger", EventKey: "WFTimeEvent", Events: []string{"time", "sunrise", "sunset"}, DiscoveredKeys: []string{"WFTimeComponents", "WFTimeOffset", "WFRecurrence"}, Authorable: true},
-	"wallet":           {Identifier: "WFWalletTransactionTrigger", DiscoveredKeys: []string{"WFWalletCards", "WFWalletMerchantTypes", "WFWalletMerchants"}, Authorable: true, InputName: "WalletInput", InputContentItemClass: "WFWalletTransactionContentItem"},
+	"wallet":           {Identifier: "WFWalletTransactionTrigger", DiscoveredKeys: []string{"WFWalletCards", "WFWalletMerchantTypes", "WFWalletMerchants"}, Authorable: true, AllowsUnfilteredSelection: true, InputName: "WalletInput", InputContentItemClass: "WFWalletTransactionContentItem"},
 	"workout":          {Identifier: "WFWorkoutTrigger", EventKey: "WFWorkoutEvent", Events: []string{"start", "end", "both"}, DiscoveredKeys: []string{"WFWorkoutTypes"}, Authorable: true},
-	"file":             {Identifier: "WFFileTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true, InputName: "FileInput", InputContentItemClass: "WFGenericFileContentItem"},
-	"folder":           {Identifier: "WFFolderTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true},
-	"diskMount":        {Identifier: "WFDiskMountTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true, InputName: "DiskMountInput", InputContentItemClass: "WFDiskContentItem"},
+	"file":             {Identifier: "WFFileTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true, RequiresOnDeviceConfiguration: true, InputName: "FileInput", InputContentItemClass: "WFGenericFileContentItem"},
+	"folder":           {Identifier: "WFFolderTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true, RequiresOnDeviceConfiguration: true},
+	"diskMount":        {Identifier: "WFDiskMountTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true, RequiresOnDeviceConfiguration: true, InputName: "DiskMountInput", InputContentItemClass: "WFDiskContentItem"},
 }
 
 func init() {

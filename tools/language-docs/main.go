@@ -107,6 +107,7 @@ func renderReference(reg *schema.Registry) string {
 
 func main() {
 	check := flag.Bool("check", false, "verify the complete existing reference without writing")
+	triggers := flag.Bool("triggers", false, "render the shared native trigger reference")
 	flag.Parse()
 	if flag.NArg() > 1 {
 		fmt.Fprintln(os.Stderr, "usage: language-docs [--check] [reference-path]")
@@ -115,6 +116,10 @@ func main() {
 	reg := schema.DefaultRegistry()
 	reference := renderReference(reg)
 	outPath := filepath.Join("docs", "language-v2", "actions-reference.md")
+	if *triggers {
+		reference = renderTriggerReference()
+		outPath = filepath.Join("docs", "language-v2", "triggers-reference.md")
+	}
 	if flag.NArg() == 1 {
 		outPath = flag.Arg(0)
 	}
@@ -127,14 +132,22 @@ func main() {
 			}
 			os.Exit(1)
 		}
-		fmt.Printf("Verified complete reference %s (%d native definitions; %d compiler macros).\n", outPath, len(reg.AllActions()), len(reg.CompilerMacros()))
+		if *triggers {
+			fmt.Printf("Verified complete reference %s (%d trigger families).\n", outPath, len(schema.NativeTriggerCatalog()))
+		} else {
+			fmt.Printf("Verified complete reference %s (%d native definitions; %d compiler macros).\n", outPath, len(reg.AllActions()), len(reg.CompilerMacros()))
+		}
 		return
 	}
 	if err := os.WriteFile(outPath, []byte(reference), 0644); err != nil {
 		fmt.Fprintf(os.Stderr, "Error writing actions reference: %v\n", err)
 		os.Exit(1)
 	}
-	fmt.Printf("Generated %s successfully (%d actions).\n", outPath, len(reg.AllActions()))
+	if *triggers {
+		fmt.Printf("Generated %s successfully (%d trigger families).\n", outPath, len(schema.NativeTriggerCatalog()))
+	} else {
+		fmt.Printf("Generated %s successfully (%d actions).\n", outPath, len(reg.AllActions()))
+	}
 }
 
 func buildSignature(a *schema.ActionSchema) string {

@@ -313,7 +313,8 @@ func encodeExtendedTriggerFields(family, platform string, args, params map[strin
 	// The OS keeps local bookmark / legacy trigger data in its own database.
 	// A shared shortcut may carry an unconfigured trigger header but not a
 	// fabricated, transferable security-scoped bookmark.
-	if f == "file" || f == "folder" || f == "diskmount" {
+	spec, _ := lookupNativeTriggerSpec(family)
+	if spec.RequiresOnDeviceConfiguration {
 		if len(args) != 1 || args["configureOnDevice"] != true {
 			return fmt.Errorf("trigger %q requires configureOnDevice: true; select the resource in Shortcuts", family)
 		}
@@ -326,7 +327,7 @@ func encodeExtendedTriggerFields(family, platform string, args, params map[strin
 			}
 		}
 	}
-	if f == "wallet" {
+	if spec.AllowsUnfilteredSelection {
 		if v, ok := args["all"]; ok {
 			if v != true || len(args) != 1 {
 				return fmt.Errorf("wallet all: true is exclusive with specific selections")
