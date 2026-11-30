@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import plistlib
 import sqlite3
+import struct
 import sys
 import tempfile
 import unittest
@@ -386,6 +387,619 @@ class ShortcutLibraryIdentityTests(unittest.TestCase):
             identity.observe(self.data, self.expected, "before", self.unsigned_path, self.signed_path, output)
         self.assertEqual((output/"keep").read_bytes(), b"original")
 
+
+    def native_configuration(self):
+        """Synthetic pinned files; subprocess is always mocked in these controls."""
+        if hasattr(self, "probe_config"):
+            return self.probe_config
+        probe = self.root / "model-probe"
+        probe.mkdir()
+        self.probe_source = probe / "probe.m"
+        self.probe_binary = probe / "probe"
+        self.probe_source.write_bytes(b"synthetic source; never compiled or run\n")
+        self.probe_binary.write_bytes(bytes.fromhex("cffaedfe0c000001") + b"synthetic executable; never run")
+        self.probe_binary.chmod(0o700)
+        sdk = probe / "iPhoneSimulator.sdk"
+        sdk.mkdir()
+        build = {"schema": identity.NATIVE_PROBE_BUILD_SCHEMA, "sourceCommitSha": "a" * 40,
+                 "sourceSHA256": identity.sha(self.probe_source.read_bytes()),
+                 "executableSHA256": identity.sha(self.probe_binary.read_bytes()),
+                 "platform": "darwin", "exitCode": 0, "sdkPath": str(sdk),
+                 "argv": ["/usr/bin/xcrun", "--sdk", "iphonesimulator", "clang", "-isysroot", str(sdk),
+                          str(self.probe_source), "-o", str(self.probe_binary)]}
+        self.probe_build = probe / "build.json"
+        self.probe_build.write_bytes(identity.canonical(build))
+        config = {"schema": identity.NATIVE_PROBE_CONFIG_SCHEMA, "sourceCommitSha": build["sourceCommitSha"],
+                  "sourcePath": str(self.probe_source), "sourceSHA256": build["sourceSHA256"],
+                  "executablePath": str(self.probe_binary), "executableSHA256": build["executableSHA256"],
+                  "buildReceiptPath": str(self.probe_build),
+                  "buildReceiptSHA256": identity.sha(self.probe_build.read_bytes())}
+        self.probe_config = probe / "config.json"
+        self.probe_config.write_bytes(identity.canonical(config))
+        self.expected[identity.NATIVE_PROBE_CONTEXT_KEY] = identity.sha(self.probe_config.read_bytes())
+        return self.probe_config
+
+    def synthetic_native_output(self, argv):
+        self.assertEqual(argv[:4], ["/usr/bin/xcrun", "simctl", "spawn", self.udid])
+        self.assertEqual(argv[4], str(self.probe_binary))
+        self.assertEqual(argv[7], self.expected["expectedName"])
+        stored, unsigned = Path(argv[5]).read_bytes(), Path(argv[6]).read_bytes()
+        actions = plistlib.loads(stored)
+        serialized = identity.base64.b64encode(plistlib.dumps(actions, fmt=plistlib.FMT_BINARY)).decode("ascii")
+        return {"schema": identity.NATIVE_MODEL_SCHEMA, "actionsBlobSHA256": identity.sha(stored),
+                "unsignedSHA256": identity.sha(unsigned), "nativeDecodedActionCount": len(actions),
+                "nativeActions": [{"class": "WFCommentAction", "identifier": action["WFWorkflowActionIdentifier"],
+                                   "serializedEqualToStored": True} for action in actions],
+                "nativeSerializedActionsEqualStored": True, "nativeFileActionCount": len(actions),
+                "nativeRecordPayloadCount": len(actions), "nativeSerializedActionsPlistBase64": serialized,
+                "nativeRecordActionsPlistBase64": serialized, "deviceUdid": self.udid,
+                "operatingSystemVersion": "synthetic non-native unit-test double"}
+
+    def native_observation(self, stage, output, *, mutate=None, exit_code=0, timeout=False):
+        config = self.native_configuration()
+        def run(argv, *, stdout, stderr, timeout, check):
+            result = self.synthetic_native_output(argv)
+            if mutate:
+                mutate(result, argv)
+            stdout.write(identity.canonical(result) + b"\n")
+            stderr.write(b"synthetic mocked native-model producer; no Apple execution\n")
+            if timed_out:
+                raise identity.subprocess.TimeoutExpired(argv, timeout)
+            return identity.subprocess.CompletedProcess(argv, exit_code)
+        timed_out = timeout
+        with mock.patch.object(identity.sys, "platform", "darwin"), \
+                mock.patch.object(identity.subprocess, "run", side_effect=run) as invoked:
+            result = identity.observe(self.data, self.expected, stage, self.unsigned_path,
+                                      self.signed_path, self.root / output, native_probe_config=config)
+        return result, invoked.call_count
+
+    def cached_count(self, value):
+        with sqlite3.connect(self.database) as connection:
+            connection.execute("UPDATE ZSHORTCUT SET ZACTIONCOUNT=?", (value,))
+
+    def native_pair(self):
+        self.native_configuration()
+        before, calls = self.native_observation("before", "before-native")
+        self.assertEqual(calls, 0)
+        started = identity.now()
+        created = (datetime.datetime.now(datetime.timezone.utc) -
+                   datetime.datetime(2001, 1, 1, tzinfo=datetime.timezone.utc)).total_seconds()
+        self.add(created=created, modified=created)
+        self.cached_count(0)
+        ended = identity.now()
+        after, calls = self.native_observation("after", "after-native")
+        self.assertEqual(calls, 1)
+        dispatch = {"outcome": "EXITED", "timedOut": False, "exitCode": 0, "parentReaped": True,
+                    "startedUTC": started, "completedUTC": ended}
+        return before, after, dispatch
+
+    def test_cached_count_mismatch_keeps_original_failure_without_native_opt_in(self):
+        self.add()
+        self.cached_count(0)
+        raw_before = self.database.read_bytes()
+        with self.assertRaisesRegex(ValueError, "LIBRARY_STORED_ACTIONS"):
+            self.read()
+        with mock.patch.object(identity.sys, "platform", "darwin"):
+            result = identity.observe(self.data, self.expected, "after", self.unsigned_path,
+                                      self.signed_path, self.root / "count-failure")
+        self.assertEqual(result["error"], "LIBRARY_STORED_ACTIONS")
+        self.assertEqual(result["nativeActionModelProbeInvocationCount"], 0)
+        self.assertTrue((self.root / "count-failure/record-1-actions.original.plist").is_file())
+        self.assertEqual(self.database.read_bytes(), raw_before)
+
+    def test_native_probe_pin_without_configuration_cannot_downgrade(self):
+        self.native_configuration()
+        with mock.patch.object(identity.sys, "platform", "darwin"):
+            result = identity.observe(self.data, self.expected, "before", self.unsigned_path,
+                                      self.signed_path, self.root / "missing-config")
+        self.assertEqual(result["error"], "NATIVE_PROBE_CONFIG_REQUIRED")
+        self.assertEqual(result["nativeActionModelProbeInvocationCount"], 0)
+
+    def test_opt_in_native_model_qualifies_exact_metadata_discrepancy_only(self):
+        before, after, dispatch = self.native_pair()
+        self.assertEqual(after["status"], "OBSERVED")
+        row = after["records"][0]
+        self.assertEqual((row["actionCount"], row["cachedActionCount"], row["storedActionCount"],
+                          row["expectedActionCount"]), (0, 0, 1, 1))
+        self.assertFalse(row["cachedActionCountMatchesStored"])
+        self.assertEqual(row["countValidation"], "NATIVE_ACTION_MODEL_CONFIRMED_METADATA_DISCREPANCY")
+        self.assertEqual(after["nativeInvocationCount"], 0)
+        self.assertEqual(after["nativeActionModelProbeInvocationCount"], 1)
+        self.assertEqual(after["sourceSQLWrites"], 0)
+        proof = row["nativeActionModel"]
+        self.assertEqual(proof["actionsBlobSHA256"],
+                         identity.sha(Path(proof["actionsFile"]).read_bytes()))
+        self.assertEqual(proof["stdoutSHA256"], identity.sha(Path(proof["stdoutFile"]).read_bytes()))
+        binding = identity.bind_new_record(before, after, self.expected, dispatch)
+        self.assertEqual(binding["nativeRecord"]["cachedActionCount"], 0)
+        self.assertFalse(binding["runtimeExecuted"])
+        self.assertFalse(binding["formalAcceptanceGranted"])
+
+    def test_cached_equal_route_does_not_launch_a_probe(self):
+        self.add()
+        result, calls = self.native_observation("after", "matching-count")
+        self.assertEqual(result["status"], "OBSERVED")
+        self.assertEqual(calls, 0)
+        self.assertEqual(result["records"][0]["countValidation"], "CACHED_MATCHES_STORED")
+        self.assertNotIn("nativeActionModel", result["records"][0])
+
+    def test_mismatched_expected_graph_never_reaches_native_probe(self):
+        changed = copy.deepcopy(self.actions)
+        changed[0]["WFWorkflowActionParameters"]["number"] = False
+        self.add(actions=changed)
+        self.cached_count(0)
+        result, calls = self.native_observation("after", "different-graph")
+        self.assertEqual(result["error"], "NATIVE_MODEL_EXPECTED_GRAPH")
+        self.assertEqual(calls, 0)
+        self.assertEqual(result["nativeActionModelProbeInvocationCount"], 0)
+
+    def test_native_model_corruption_fails_closed_with_original_streams(self):
+        self.add()
+        self.cached_count(0)
+        mutations = {
+            "unknown field": lambda value: value.update(unknown=True),
+            "wrong schema": lambda value: value.update(schema="unknown"),
+            "wrong device": lambda value: value.update(deviceUdid=str(uuid.UUID(int=99)).upper()),
+            "wrong stored blob": lambda value: value.update(actionsBlobSHA256="0" * 64),
+            "wrong unsigned": lambda value: value.update(unsignedSHA256="0" * 64),
+            "boolean decoded count": lambda value: value.update(nativeDecodedActionCount=True),
+            "zero native file count": lambda value: value.update(nativeFileActionCount=0),
+            "wrong record payload count": lambda value: value.update(nativeRecordPayloadCount=2),
+            "serialization not equal": lambda value: value.update(nativeSerializedActionsEqualStored=False),
+            "missing action": lambda value: value["nativeActions"][0].update({"class": "WFMissingAction"}),
+            "abstract action": lambda value: value["nativeActions"][0].update({"class": "WFAction"}),
+            "unknown action identifier": lambda value: value["nativeActions"][0].update(identifier="unknown"),
+            "row serialization changed": lambda value: value["nativeActions"][0].update(serializedEqualToStored=False),
+            "unknown row field": lambda value: value["nativeActions"][0].update(unknown=True),
+            "no decoded actions": lambda value: value.update(nativeActions=[]),
+            "invalid base64": lambda value: value.update(nativeSerializedActionsPlistBase64="%%%not-base64"),
+            "xml instead of native binary": lambda value: value.update(
+                nativeRecordActionsPlistBase64=identity.base64.b64encode(plistlib.dumps(self.actions)).decode("ascii")),
+        }
+        for number, (title, mutate) in enumerate(mutations.items()):
+            with self.subTest(corruption=title):
+                result, calls = self.native_observation("after", "native-corrupt-" + str(number),
+                                                       mutate=lambda value, argv: mutate(value))
+                self.assertEqual(result["status"], "FAILED")
+                self.assertEqual(calls, 1)
+                self.assertEqual(result["nativeActionModelProbeInvocationCount"], 1)
+                self.assertTrue((self.root / ("native-corrupt-" + str(number)) /
+                                 "record-1-native-model.stdout.original").is_file())
+                self.assertNotIn("records", result)
+
+    def test_actual_serialized_native_values_keep_bool_int_uid_types(self):
+        self.add()
+        self.cached_count(0)
+        for number, replacement in enumerate((False, 0.0, plistlib.UID(0), "0")):
+            with self.subTest(replacement=repr(replacement)):
+                def mutate(value, argv):
+                    changed = copy.deepcopy(self.actions)
+                    changed[0]["WFWorkflowActionParameters"]["number"] = replacement
+                    value["nativeSerializedActionsPlistBase64"] = identity.base64.b64encode(
+                        plistlib.dumps(changed, fmt=plistlib.FMT_BINARY)).decode("ascii")
+                result, calls = self.native_observation("after", "native-type-" + str(number), mutate=mutate)
+                self.assertEqual(result["error"], "NATIVE_MODEL_TYPED_GRAPH")
+                self.assertEqual(calls, 1)
+
+    def test_typed_digest_retains_mixed_signed_zero_and_native_scalar_types(self):
+        mixed, positive = [0.0, -0.0], [0.0, 0.0]
+        # Causal reproduction of the old serializer's interning collision.
+        self.assertEqual(plistlib.dumps(mixed, fmt=plistlib.FMT_BINARY),
+                         plistlib.dumps(positive, fmt=plistlib.FMT_BINARY))
+        self.assertNotEqual(identity.typed_tree(mixed), identity.typed_tree(positive))
+        self.assertNotEqual(identity.typed_tree(positive), identity.typed_tree(mixed))
+        self.assertNotEqual(identity.typed_tree([-0.0, 0.0]), identity.typed_tree([-0.0, -0.0]))
+        for left, right in ((0, False), (1, True), (0, 0.0), (0, plistlib.UID(0)),
+                            (b"x", "x"), (datetime.datetime(2026, 1, 1), "2026-01-01T00:00:00.000000")):
+            with self.subTest(left=repr(left), right=repr(right)):
+                self.assertNotEqual(identity.typed_tree([left]), identity.typed_tree([right]))
+        self.assertEqual(identity.typed_tree({"second": 2, "first": 1}),
+                         identity.typed_tree({"first": 1, "second": 2}))
+        for invalid in (float("inf"), float("nan"), 1 << 64, -(1 << 63) - 1):
+            with self.subTest(invalid=repr(invalid)), self.assertRaises(ValueError):
+                identity.typed_tree([invalid])
+
+    def test_native_signed_zero_change_is_rejected_in_both_payloads(self):
+        def binary(actions, negative_zero):
+            value = copy.deepcopy(actions)
+            # Keep distinct object-table slots before replacing the -1.0 bytes.
+            value[0]["WFWorkflowActionParameters"]["zeroPair"] = [0.0, -1.0 if negative_zero else 0.0]
+            raw = plistlib.dumps(value, fmt=plistlib.FMT_BINARY)
+            if negative_zero:
+                marker = b"\x23" + struct.pack(">d", -1.0)
+                self.assertEqual(raw.count(marker), 1)
+                raw = raw.replace(marker, b"\x23" + struct.pack(">d", -0.0), 1)
+            return raw
+        for negative in (False, True):
+            for field in ("nativeSerializedActionsPlistBase64", "nativeRecordActionsPlistBase64"):
+                with self.subTest(expectedNegativeZero=negative, field=field):
+                    self.actions[0]["WFWorkflowActionParameters"]["zeroPair"] = [0.0, -0.0 if negative else 0.0]
+                    self.unsigned = plistlib.dumps({"WFWorkflowActions": self.actions})
+                    self.unsigned_path.write_bytes(self.unsigned)
+                    self.expected["unsignedSHA256"] = identity.sha(self.unsigned)
+                    stored, changed = binary(self.actions, negative), binary(self.actions, not negative)
+                    self.assertNotEqual(identity.typed_tree(plistlib.loads(stored)),
+                                        identity.typed_tree(plistlib.loads(changed)))
+                    with sqlite3.connect(self.database) as connection:
+                        connection.execute("DELETE FROM ZSHORTCUT")
+                        connection.execute("DELETE FROM ZSHORTCUTACTIONS")
+                    self.add()
+                    with sqlite3.connect(self.database) as connection:
+                        connection.execute("UPDATE ZSHORTCUTACTIONS SET ZDATA=?", (stored,))
+                    self.cached_count(0)
+                    def mutate(value, argv):
+                        for key in ("nativeSerializedActionsPlistBase64", "nativeRecordActionsPlistBase64"):
+                            value[key] = identity.base64.b64encode(stored).decode("ascii")
+                        value[field] = identity.base64.b64encode(changed).decode("ascii")
+                    result, calls = self.native_observation(
+                        "after", "native-zero-" + str(negative) + "-" + field, mutate=mutate)
+                    self.assertEqual(result["error"], "NATIVE_MODEL_TYPED_GRAPH")
+                    self.assertEqual(calls, 1)
+
+    def test_native_process_nonzero_and_timeout_never_admit(self):
+        self.add()
+        self.cached_count(0)
+        for title, code, timed_out in (("nonzero", 7, False), ("timeout", 0, True)):
+            with self.subTest(process=title):
+                result, calls = self.native_observation("after", title, exit_code=code, timeout=timed_out)
+                self.assertEqual(result["status"], "FAILED")
+                self.assertEqual(result["error"], "NATIVE_PROBE_TIMEOUT" if timed_out else "NATIVE_PROBE_PROCESS")
+                self.assertEqual(calls, 1)
+                self.assertEqual(result["nativeActionModelProbeInvocationCount"], 1)
+                original = identity.strict_json((self.root / title /
+                    "record-1-native-model.process.original.json").read_bytes())
+                self.assertEqual(original["timedOut"], timed_out)
+                self.assertTrue(original["parentReaped"])
+
+    def test_probe_source_change_during_process_is_rejected(self):
+        self.add()
+        self.cached_count(0)
+        def mutate(value, argv):
+            self.probe_source.write_bytes(b"changed after native process start")
+        result, calls = self.native_observation("after", "changed-probe", mutate=mutate)
+        self.assertEqual(result["error"], "NATIVE_PROBE_CHANGED")
+        self.assertEqual(calls, 1)
+
+    def test_configuration_context_unknowns_and_symlinks_are_rejected(self):
+        path = self.native_configuration()
+        original = path.read_bytes()
+        path.write_bytes(original + b"\n")
+        with mock.patch.object(identity.sys, "platform", "darwin"), \
+                mock.patch.object(identity.subprocess, "run") as run:
+            result = identity.observe(self.data, self.expected, "before", self.unsigned_path,
+                                      self.signed_path, self.root / "config-changed", native_probe_config=path)
+        self.assertEqual(result["error"], "NATIVE_PROBE_CONTEXT_HASH")
+        run.assert_not_called()
+        path.write_bytes(original)
+        alias = self.root / "probe-alias.json"
+        alias.symlink_to(path)
+        with mock.patch.object(identity.sys, "platform", "darwin"):
+            result = identity.observe(self.data, self.expected, "before", self.unsigned_path,
+                                      self.signed_path, self.root / "config-alias", native_probe_config=alias)
+        self.assertEqual(result["error"], "NATIVE_PROBE_PATH_SYMLINK")
+        with self.assertRaisesRegex(ValueError, "CONTEXT_NATIVE_PROBE"):
+            identity.context({**self.expected, identity.NATIVE_PROBE_CONTEXT_KEY: True})
+
+    def test_binding_revalidates_native_model_context_process_and_typed_bytes(self):
+        before, after, dispatch = self.native_pair()
+        mutations = {
+            "row identity": lambda row, proof: proof.update(rowId=2),
+            "row bool identity": lambda row, proof: proof.update(rowId=True),
+            "UUID": lambda row, proof: proof.update(workflowUUID=str(uuid.UUID(int=99)).upper()),
+            "source context": lambda row, proof: proof["context"].update(compilerCommitSha="f" * 40),
+            "config pin": lambda row, proof: proof.update(configSHA256="0" * 64),
+            "binary argv": lambda row, proof: proof["argv"].__setitem__(4, "/unapproved-probe"),
+            "simulator argv": lambda row, proof: proof["argv"].__setitem__(3, str(uuid.UUID(int=9)).upper()),
+            "extra argv": lambda row, proof: proof["argv"].append("--write"),
+            "exit boolean": lambda row, proof: proof.update(exitCode=False),
+            "timeout": lambda row, proof: proof.update(timedOut=True),
+            "unreaped process": lambda row, proof: proof.update(parentReaped=False),
+            "stream altered": lambda row, proof: proof.update(stdout=proof["stdout"] + " "),
+            "claim cached equality": lambda row, proof: row.update(cachedActionCountMatchesStored=True),
+            "dropped model": lambda row, proof: row.pop("nativeActionModel"),
+            "empty stored graph count": lambda row, proof: row.update(storedActionCount=0),
+        }
+        for title, mutate in mutations.items():
+            with self.subTest(corruption=title):
+                changed = copy.deepcopy(after)
+                row = changed["records"][0]
+                mutate(row, row["nativeActionModel"])
+                with self.assertRaises(ValueError):
+                    identity.bind_new_record(before, changed, self.expected, dispatch)
+
+    def test_native_model_does_not_override_import_process_or_creation_time(self):
+        before, after, dispatch = self.native_pair()
+        failed = {**dispatch, "exitCode": 1}
+        with self.assertRaisesRegex(ValueError, "LIBRARY_IMPORT_PROCESS"):
+            identity.bind_new_record(before, after, self.expected, failed)
+        stale = copy.deepcopy(after)
+        stale["records"][0]["createdUTC"] = "2026-01-01T00:00:00+00:00"
+        with self.assertRaisesRegex(ValueError, "NEW_RECORD_CREATION_TIMELINE"):
+            identity.bind_new_record(before, stale, self.expected, dispatch)
+
+
+
+    def test_native_serialized_action_order_must_match_with_same_identifiers(self):
+        second = copy.deepcopy(self.actions[0])
+        second["WFWorkflowActionParameters"]["WFCommentActionText"] = "second distinct action"
+        self.actions.append(second)
+        self.unsigned = plistlib.dumps({"WFWorkflowActions": self.actions})
+        self.unsigned_path.write_bytes(self.unsigned)
+        self.expected["unsignedSHA256"] = identity.sha(self.unsigned)
+        self.add()
+        self.cached_count(0)
+        def mutate(value, argv):
+            value["nativeSerializedActionsPlistBase64"] = identity.base64.b64encode(
+                plistlib.dumps(list(reversed(self.actions)), fmt=plistlib.FMT_BINARY)).decode("ascii")
+        result, calls = self.native_observation("after", "native-order", mutate=mutate)
+        self.assertEqual(result["error"], "NATIVE_MODEL_TYPED_GRAPH")
+        self.assertEqual(calls, 1)
+
+    def test_native_probe_invocation_count_is_not_a_self_reported_override(self):
+        before, after, dispatch = self.native_pair()
+        for count in (0, 2, True):
+            with self.subTest(count=count):
+                changed = copy.deepcopy(after)
+                changed["nativeActionModelProbeInvocationCount"] = count
+                with self.assertRaisesRegex(ValueError, "LIBRARY_NATIVE_PROBE_COUNT"):
+                    identity.bind_new_record(before, changed, self.expected, dispatch)
+
+
+    def prepare_nothing_graph(self, original_parameters=None, *, include_parameters=False):
+        # A comment followed by Nothing; these are synthetic typed fixtures.
+        # The only candidate representation addition is at index 1.
+        self.actions = [
+            {"WFWorkflowActionIdentifier": "is.workflow.actions.comment",
+             "WFWorkflowActionParameters": {"WFCommentActionText": "preserve exact other row",
+                                            "number": 0, "flag": False}},
+            {"WFWorkflowActionIdentifier": "is.workflow.actions.nothing"},
+        ]
+        if include_parameters:
+            self.actions[1]["WFWorkflowActionParameters"] = original_parameters
+        self.unsigned = plistlib.dumps({"WFWorkflowActions": self.actions}, fmt=plistlib.FMT_BINARY)
+        self.unsigned_path.write_bytes(self.unsigned)
+        self.expected["unsignedSHA256"] = identity.sha(self.unsigned)
+        with sqlite3.connect(self.database) as connection:
+            connection.execute("DELETE FROM ZSHORTCUT")
+            connection.execute("DELETE FROM ZSHORTCUTACTIONS")
+
+    def synthetic_nothing_v2(self, value, argv, surfaces=("nativeSerializedActions", "nativeRecordActions")):
+        original = plistlib.loads(Path(argv[5]).read_bytes())
+        native = copy.deepcopy(original)
+        native[1]["WFWorkflowActionParameters"] = {}
+        value.update(schema="cherri-native-action-model/2", representationDifferences=[])
+        value["nativeActions"][1]["class"] = "WFNothingAction"
+        value["nativeActions"][1]["serializedEqualToStored"] = "nativeSerializedActions" not in surfaces
+        for surface, field, equality in (
+                ("nativeSerializedActions", "nativeSerializedActionsPlistBase64", "nativeSerializedActionsEqualStored"),
+                ("nativeRecordActions", "nativeRecordActionsPlistBase64", "nativeRecordActionsEqualStored")):
+            changed = surface in surfaces
+            value[field] = identity.base64.b64encode(plistlib.dumps(
+                native if changed else original, fmt=plistlib.FMT_BINARY)).decode("ascii")
+            value[equality] = not changed
+            if changed:
+                value["representationDifferences"].append({
+                    "surface": surface, "index": 1, "rule": "wf-nothing-absent-parameters-to-empty/1"})
+        value["representationDifferences"].sort(key=lambda item: (item["surface"], item["index"]))
+
+    def nothing_native_pair(self, label, *, surfaces=("nativeSerializedActions", "nativeRecordActions")):
+        self.prepare_nothing_graph()
+        self.native_configuration()
+        before, calls = self.native_observation("before", label + "-before")
+        self.assertEqual(calls, 0)
+        started = identity.now()
+        created = (datetime.datetime.now(datetime.timezone.utc) -
+                   datetime.datetime(2001, 1, 1, tzinfo=datetime.timezone.utc)).total_seconds()
+        self.add(created=created, modified=created)
+        self.cached_count(0)
+        ended = identity.now()
+        after, calls = self.native_observation(
+            "after", label + "-after", mutate=lambda value, argv: self.synthetic_nothing_v2(value, argv, surfaces))
+        self.assertEqual(calls, 1)
+        dispatch = {"outcome": "EXITED", "timedOut": False, "exitCode": 0, "parentReaped": True,
+                    "startedUTC": started, "completedUTC": ended}
+        return before, after, dispatch
+
+    def test_native_v2_retains_raw_nothing_differences_on_each_surface(self):
+        for number, surfaces in enumerate((("nativeSerializedActions", "nativeRecordActions"),
+                                           ("nativeSerializedActions",), ("nativeRecordActions",), ())):
+            with self.subTest(surfaces=surfaces):
+                before, after, dispatch = self.nothing_native_pair("v2-positive-" + str(number), surfaces=surfaces)
+                self.assertEqual(after["status"], "OBSERVED")
+                row = after["records"][0]
+                self.assertEqual((row["cachedActionCount"], row["storedActionCount"]), (0, 2))
+                self.assertFalse(row["cachedActionCountMatchesStored"])
+                proof = row["nativeActionModel"]
+                self.assertEqual(proof["schema"], "cherri-native-action-model-evidence/2")
+                stored = identity.base64.b64decode(proof["actionsPlistBase64"], validate=True)
+                self.assertEqual(stored, Path(proof["actionsFile"]).read_bytes())
+                self.assertEqual(identity.sha(stored), row["actionsBlobSHA256"])
+                self.assertNotIn("WFWorkflowActionParameters", plistlib.loads(stored)[1])
+                output = identity.strict_json(proof["stdout"].encode())
+                self.assertIs(output["nativeSerializedActionsEqualStored"], "nativeSerializedActions" not in surfaces)
+                self.assertIs(output["nativeRecordActionsEqualStored"], "nativeRecordActions" not in surfaces)
+                self.assertEqual(output["representationDifferences"], [
+                    {"surface": surface, "index": 1, "rule": "wf-nothing-absent-parameters-to-empty/1"}
+                    for surface in sorted(surfaces)])
+                binding = identity.bind_new_record(before, after, self.expected, dispatch)
+                self.assertFalse(binding["runtimeExecuted"])
+                self.assertFalse(binding["formalAcceptanceGranted"])
+                self.assertEqual(after["nativeInvocationCount"], 0)
+                self.assertEqual(after["sourceSQLWrites"], 0)
+
+    def test_native_v1_cannot_use_v2_representation_equivalence(self):
+        self.prepare_nothing_graph()
+        self.add()
+        self.cached_count(0)
+        for number, change in enumerate(("keep-extra-fields", "remove-extra-fields", "lie-about-equality")):
+            with self.subTest(change=change):
+                def mutate(value, argv):
+                    self.synthetic_nothing_v2(value, argv)
+                    value["schema"] = "cherri-native-action-model/1"
+                    if change != "keep-extra-fields":
+                        value.pop("nativeRecordActionsEqualStored")
+                        value.pop("representationDifferences")
+                    if change == "lie-about-equality":
+                        value["nativeSerializedActionsEqualStored"] = True
+                        value["nativeActions"][1]["serializedEqualToStored"] = True
+                result, calls = self.native_observation("after", "v1-no-rule-" + str(number), mutate=mutate)
+                self.assertEqual(result["status"], "FAILED")
+                self.assertNotIn("records", result)
+                self.assertEqual(calls, 1)
+
+    def test_native_v2_rejects_nonempty_wrong_type_and_other_nothing_fields(self):
+        self.prepare_nothing_graph()
+        self.add()
+        self.cached_count(0)
+        replacements = [{"unexpected": "value"}, [], False, 0, "", plistlib.UID(0)]
+        mutations = [("parameters-" + str(index),
+                      lambda action, replacement=replacement: action.update(WFWorkflowActionParameters=replacement))
+                     for index, replacement in enumerate(replacements)]
+        mutations += [
+            ("missing-parameters", lambda action: action.pop("WFWorkflowActionParameters")),
+            ("extra-UUID", lambda action: action.update(UUID="11111111-1111-1111-1111-111111111111")),
+            ("extra-top-level-field", lambda action: action.update(Unexpected=False)),
+            ("wrong-native-id", lambda action: action.update(WFWorkflowActionIdentifier="is.workflow.actions.comment")),
+        ]
+        for field in ("nativeSerializedActionsPlistBase64", "nativeRecordActionsPlistBase64"):
+            for number, (title, corrupt) in enumerate(mutations):
+                with self.subTest(surface=field, corruption=title):
+                    def mutate(value, argv):
+                        self.synthetic_nothing_v2(value, argv)
+                        native = plistlib.loads(identity.base64.b64decode(value[field]))
+                        corrupt(native[1])
+                        value[field] = identity.base64.b64encode(
+                            plistlib.dumps(native, fmt=plistlib.FMT_BINARY)).decode("ascii")
+                    result, calls = self.native_observation(
+                        "after", "v2-param-" + field + "-" + str(number), mutate=mutate)
+                    self.assertEqual(result["status"], "FAILED")
+                    self.assertNotIn("records", result)
+                    self.assertEqual(calls, 1)
+        for number, actual_class in enumerate(("WFCommentAction", "WFNothingActionSubclass", "WFMissingAction")):
+            with self.subTest(actualClass=actual_class):
+                def mutate(value, argv):
+                    self.synthetic_nothing_v2(value, argv)
+                    value["nativeActions"][1]["class"] = actual_class
+                result, calls = self.native_observation("after", "v2-class-" + str(number), mutate=mutate)
+                self.assertEqual(result["status"], "FAILED")
+                self.assertEqual(calls, 1)
+
+    def test_native_v2_rejects_original_parameters_and_hidden_other_row_changes(self):
+        for number, original in enumerate(({}, {"original": "must remain"}, False, [], "empty", 0)):
+            with self.subTest(originalParameters=repr(original)):
+                self.prepare_nothing_graph(original, include_parameters=True)
+                self.add()
+                self.cached_count(0)
+                result, calls = self.native_observation("after", "v2-original-" + str(number),
+                                                       mutate=self.synthetic_nothing_v2)
+                self.assertEqual(result["status"], "FAILED")
+                self.assertEqual(calls, 1)
+        self.prepare_nothing_graph()
+        self.add()
+        self.cached_count(0)
+        for field in ("nativeSerializedActionsPlistBase64", "nativeRecordActionsPlistBase64"):
+            for number, replacement in enumerate((False, 0.0, plistlib.UID(0), "0", -0.0)):
+                with self.subTest(surface=field, hiddenReplacement=repr(replacement)):
+                    def mutate(value, argv):
+                        self.synthetic_nothing_v2(value, argv)
+                        native = plistlib.loads(identity.base64.b64decode(value[field]))
+                        native[0]["WFWorkflowActionParameters"]["number"] = replacement
+                        value[field] = identity.base64.b64encode(
+                            plistlib.dumps(native, fmt=plistlib.FMT_BINARY)).decode("ascii")
+                        if field == "nativeSerializedActionsPlistBase64":
+                            # Truthful flags cannot authorize this hidden difference.
+                            value["nativeActions"][0]["serializedEqualToStored"] = False
+                    result, calls = self.native_observation(
+                        "after", "v2-hidden-" + field + "-" + str(number), mutate=mutate)
+                    self.assertEqual(result["error"], "NATIVE_MODEL_TYPED_GRAPH")
+                    self.assertEqual(calls, 1)
+
+    def test_native_v2_requires_exact_ordered_typed_difference_inventory(self):
+        self.prepare_nothing_graph()
+        self.add()
+        self.cached_count(0)
+        mutations = {
+            "empty": lambda value: value.update(representationDifferences=[]),
+            "missing-surface": lambda value: value["representationDifferences"].pop(),
+            "duplicate-row": lambda value: value["representationDifferences"].append(
+                copy.deepcopy(value["representationDifferences"][0])),
+            "reversed": lambda value: value["representationDifferences"].reverse(),
+            "wrong-index": lambda value: value["representationDifferences"][0].update(index=0),
+            "extra-index": lambda value: value["representationDifferences"].append(
+                {"surface": "nativeRecordActions", "index": 0, "rule": "wf-nothing-absent-parameters-to-empty/1"}),
+            "outside-index": lambda value: value["representationDifferences"][0].update(index=2),
+            "negative-index": lambda value: value["representationDifferences"][0].update(index=-1),
+            "boolean-index": lambda value: value["representationDifferences"][0].update(index=True),
+            "real-index": lambda value: value["representationDifferences"][0].update(index=1.0),
+            "unknown-rule": lambda value: value["representationDifferences"][0].update(rule="ignore-empty/1"),
+            "unknown-surface": lambda value: value["representationDifferences"][0].update(surface="unsigned"),
+            "unknown-entry-key": lambda value: value["representationDifferences"][0].update(ignoreUUID=True),
+            "missing-entry-key": lambda value: value["representationDifferences"][0].pop("rule"),
+            "wrong-inventory-kind": lambda value: value.update(representationDifferences={}),
+        }
+        for number, (title, corrupt) in enumerate(mutations.items()):
+            with self.subTest(corruption=title):
+                def mutate(value, argv):
+                    self.synthetic_nothing_v2(value, argv)
+                    corrupt(value)
+                result, calls = self.native_observation("after", "v2-inventory-" + str(number), mutate=mutate)
+                self.assertEqual(result["error"], "NATIVE_MODEL_REPRESENTATION_INVENTORY")
+                self.assertEqual(calls, 1)
+
+    def test_native_v2_requires_truthful_raw_equality_flags(self):
+        self.prepare_nothing_graph()
+        self.add()
+        self.cached_count(0)
+        mutations = {
+            "array-lie": lambda value: value.update(nativeSerializedActionsEqualStored=True),
+            "record-lie": lambda value: value.update(nativeRecordActionsEqualStored=True),
+            "array-zero": lambda value: value.update(nativeSerializedActionsEqualStored=0),
+            "record-zero": lambda value: value.update(nativeRecordActionsEqualStored=0),
+            "row-lie": lambda value: value["nativeActions"][1].update(serializedEqualToStored=True),
+            "row-zero": lambda value: value["nativeActions"][1].update(serializedEqualToStored=0),
+            "unchanged-row-lie": lambda value: value["nativeActions"][0].update(serializedEqualToStored=False),
+        }
+        for number, (title, corrupt) in enumerate(mutations.items()):
+            with self.subTest(corruption=title):
+                def mutate(value, argv):
+                    self.synthetic_nothing_v2(value, argv)
+                    corrupt(value)
+                result, calls = self.native_observation("after", "v2-raw-flag-" + str(number), mutate=mutate)
+                self.assertEqual(result["status"], "FAILED")
+                self.assertEqual(calls, 1)
+        def claim_difference_on_equal_record(value, argv):
+            self.synthetic_nothing_v2(value, argv, surfaces=("nativeSerializedActions",))
+            value["nativeRecordActionsEqualStored"] = False
+        result, calls = self.native_observation("after", "v2-equal-record-flag", mutate=claim_difference_on_equal_record)
+        self.assertEqual(result["error"], "NATIVE_MODEL_RAW_EQUALITY")
+        self.assertEqual(calls, 1)
+
+    def test_native_v2_binding_rechecks_original_blob_and_evidence_schema(self):
+        before, after, dispatch = self.nothing_native_pair("v2-binding")
+        self.assertEqual(after["status"], "OBSERVED")
+        proof = after["records"][0]["nativeActionModel"]
+        raw = identity.base64.b64decode(proof["actionsPlistBase64"])
+        changed = plistlib.loads(raw)
+        changed[1]["WFWorkflowActionParameters"] = {}
+        mutations = {
+            "drop-original": lambda item: item.pop("actionsPlistBase64"),
+            "unknown-proof-field": lambda item: item.update(ignoredFields=["UUID"]),
+            "invalid-original-base64": lambda item: item.update(actionsPlistBase64="not-base64"),
+            "changed-original-bytes": lambda item: item.update(actionsPlistBase64=identity.base64.b64encode(
+                raw + b"\n").decode("ascii")),
+            "changed-original-graph": lambda item: item.update(actionsPlistBase64=identity.base64.b64encode(
+                plistlib.dumps(changed, fmt=plistlib.FMT_BINARY)).decode("ascii")),
+            "wrong-evidence-version": lambda item: item.update(schema="cherri-native-action-model-evidence/1"),
+        }
+        for title, corrupt in mutations.items():
+            with self.subTest(corruption=title):
+                mutated = copy.deepcopy(after)
+                corrupt(mutated["records"][0]["nativeActionModel"])
+                with self.assertRaises(ValueError):
+                    identity.bind_new_record(before, mutated, self.expected, dispatch)
+        row = after["records"][0]
+        with self.assertRaisesRegex(ValueError, "NATIVE_MODEL_STORED_GRAPH"):
+            identity.validate_native_model_stdout(proof["stdout"].encode(), row, self.expected)
 
 if __name__ == "__main__":
     unittest.main()

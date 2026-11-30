@@ -345,8 +345,17 @@ struct CherriSimulatorQAReceiverApp: App {
     private func handleLaunchArguments() {
         let args = ProcessInfo.processInfo.arguments
         TriggerAutomationEventReceiver.armFromLaunchArguments(args)
-        if let index = args.firstIndex(of: "--trigger-notification-fixture"), index + 1 < args.count {
-            TriggerNotificationFixture.schedule(args[index + 1])
+        let notificationFlags = ["--trigger-notification-fixture", "--trigger-notification-entity-fixture"]
+        let presentNotificationFlags = args.filter { notificationFlags.contains($0) }
+        if !presentNotificationFlags.isEmpty {
+            guard presentNotificationFlags.count == 1,
+                  let flag = presentNotificationFlags.first,
+                  let index = args.firstIndex(of: flag), index + 1 < args.count else {
+                store.logTrigger("CHERRI_QA_NOTIFICATION_INVALID_LAUNCH")
+                return
+            }
+            TriggerNotificationFixture.schedule(args[index + 1],
+                annotateEntity: flag == "--trigger-notification-entity-fixture")
         }
         let envTrigger = ProcessInfo.processInfo.environment["CHERRI_TRIGGER_SHORTCUT_URL"]
         let hasArgTrigger = args.contains("--trigger-shortcut-url")
