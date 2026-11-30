@@ -27,6 +27,8 @@ DIMENSIONS = ("legacyNamedCompile", "v2NamedCompile", "nativeIdentifier",
               "nativeSpecimen", "losslessImport", "hybridImport", "editIsolation",
               "signedEditor", "signedRuntime", "physicalIPad", "installedProvider")
 SOURCE_GLOBS = ("*.go", "go.mod", "go.sum", "actions/*.cherri",
+                "third_party/go-plist/**/*.go",
+                "third_party/go-plist/go.mod", "third_party/go-plist/go.sum",
                 "internal/**/*.go", "tests/**/*.cherri", "testdata/**/*",
                 "tools/p10r3/*.py")
 
