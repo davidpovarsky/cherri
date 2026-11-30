@@ -443,6 +443,318 @@ def packet_name(key: str, token: str) -> str:
     return "CherriNative_" + sha(key.encode())[:20] + "_" + token
 
 
+EMPTY_PRIVATE_NAME = re.compile(
+    r"(__cherri_scope_[1-9][0-9]*_emptyList_)([0-9A-Fa-f-]{36})\Z")
+MEASURE_INPUT_NAME = re.compile(r"(__cherri_block_[0-9A-F]{32})_input\Z")
+MEASURE_LOCAL_SUFFIX = re.compile(r"_([1-9][0-9]*)_([A-Za-z_][A-Za-z_0-9]*)\Z")
+
+
+def _private_source_measures(source: bytes) -> list[dict[str, Any]] | None:
+    """A conservative source-ownership proof, not another Cherri compiler.
+
+    Quoted data and comments are opaque. Only an actual unqualified measure
+    token, literal JSON string label, and balanced body authorize a scope.
+    Native/import/provenance syntax and authored private namespaces retain
+    literal comparison. Unsupported source forms cannot acquire a name map.
+    """
+    text = source.decode("utf-8", errors="strict")
+    tokens: list[tuple[str, str]] = []
+    i = 0
+    forbidden = {"native", "rawAction", "rawWorkflow", "rawParameters",
+                 "include", "import", "setVariable", "appendVariable"}
+    while i < len(text):
+        c = text[i]
+        if c in " \t\n\r\v\f":
+            i += 1
+            continue
+        if text.startswith("//", i):
+            end = text.find("\n", i + 2)
+            i = len(text) if end < 0 else end + 1
+            continue
+        if text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            if end < 0:
+                return None
+            i = end + 2
+            continue
+        if c == '"':
+            end, escaped = i + 1, False
+            while end < len(text):
+                if not escaped and text[end] == '"':
+                    break
+                if not escaped and text[end] == "\\":
+                    escaped = True
+                else:
+                    escaped = False
+                end += 1
+            if end == len(text):
+                return None
+            try:
+                value = json.loads(text[i:end + 1])
+            except (ValueError, TypeError):
+                return None
+            if type(value) is not str or "__cherri" in value.lower() or "is.workflow.actions." in value:
+                return None
+            tokens.append(("string", value))
+            i = end + 1
+            continue
+        if c.isascii() and (c.isalpha() or c == "_"):
+            end = i + 1
+            while end < len(text) and text[end].isascii() and (text[end].isalnum() or text[end] == "_"):
+                end += 1
+            value = text[i:end]
+            if value in forbidden or value.lower().startswith("__cherri"):
+                return None
+            tokens.append(("word", value))
+            i = end
+            continue
+        if c in "#@'" or ord(c) == 96 or not c.isascii():
+            return None
+        tokens.append(("punct", c))
+        i += 1
+
+    stack: list[tuple[str, int]] = []
+    closing: dict[int, int] = {}
+    for index, (kind, value) in enumerate(tokens):
+        if kind != "punct":
+            continue
+        if value in "({[":
+            stack.append((value, index))
+        elif value in ")}]":
+            if not stack or "({["[")}]".index(value)] != stack[-1][0]:
+                return None
+            _, opening = stack.pop()
+            closing[opening] = index
+    if stack:
+        return None
+    measures = []
+    for index, token in enumerate(tokens):
+        if token != ("word", "measure"):
+            continue
+        if index and tokens[index - 1][1] in (".", "function", "action"):
+            return None
+        cursor = index + 1
+        if cursor >= len(tokens) or tokens[cursor] != ("punct", "("):
+            return None
+        cursor += 1
+        if tokens[cursor:cursor + 2] == [("word", "label"), ("punct", ":")]:
+            cursor += 2
+        if cursor >= len(tokens) or tokens[cursor][0] != "string" or not tokens[cursor][1].strip():
+            return None
+        label = tokens[cursor][1]
+        cursor += 1
+        if tokens[cursor:cursor + 2] != [("punct", ")"), ("punct", "{")]:
+            return None
+        opening = cursor + 1
+        end = closing.get(opening)
+        if end is None:
+            return None
+        names = set()
+        for local in range(opening + 1, end):
+            if tokens[local] in (("word", "var"), ("word", "let")):
+                if local + 1 >= end or tokens[local + 1][0] != "word":
+                    return None
+                names.add(tokens[local + 1][1])
+        measures.append({"label": label, "locals": names})
+    return measures
+
+
+def _private_graph_binding(left: list[Any], right: list[Any], source: bytes,
+                           native_ids: dict[str, str], control_ids: dict[str, str]) -> dict[str, Any]:
+    proof: dict[str, Any] = {"variables": {}, "scopes": {}, "outputs": {}}
+    measures = _private_source_measures(source)
+    if measures is None:
+        return proof
+    authored = source.decode("utf-8", errors="strict").lower()
+    inverse: dict[str, str] = {}
+    used_measures: set[int] = set()
+    local_names: set[str] = set()
+
+    def params(action: Any, identifier: str) -> dict[str, Any]:
+        require(type(action) is dict
+                and set(action) == {"WFWorkflowActionIdentifier", "WFWorkflowActionParameters"}
+                and action["WFWorkflowActionIdentifier"] == "is.workflow.actions." + identifier
+                and type(action["WFWorkflowActionParameters"]) is dict,
+                "PACKET_PRIVATE_ACTION_RECIPE")
+        return action["WFWorkflowActionParameters"]
+
+    def variable(name: str) -> dict[str, Any]:
+        return {"WFSerializationType": "WFTextTokenAttachment",
+                "Value": {"Type": "Variable", "VariableName": name}}
+
+    def output(identity: str) -> dict[str, Any]:
+        return {"WFSerializationType": "WFTextTokenAttachment",
+                "Value": {"Type": "ActionOutput", "OutputUUID": identity,
+                          "OutputName": "Time Between Dates"}}
+
+    def date_text(value: dict[str, Any]) -> dict[str, Any]:
+        return {"WFSerializationType": "WFTextTokenString",
+                "Value": {"string": "\ufffc", "attachmentsByRange": {"{0, 1}": value}}}
+
+    def bind(before: str, after: Any) -> None:
+        require(type(after) is str and before and after
+                and before.lower() not in authored and after.lower() not in authored,
+                "PACKET_PRIVATE_SOURCE_EXCLUSION")
+        require(proof["variables"].get(before, after) == after
+                and inverse.get(after, before) == before, "PACKET_PRIVATE_VARIABLE_BIJECTION")
+        proof["variables"][before] = after
+        inverse[after] = before
+
+    def definitions(actions: list[Any], name: str) -> list[int]:
+        return [index for index, action in enumerate(actions)
+                if type(action) is dict
+                and action.get("WFWorkflowActionIdentifier") in
+                ("is.workflow.actions.setvariable", "is.workflow.actions.appendvariable")
+                and type(action.get("WFWorkflowActionParameters")) is dict
+                and action["WFWorkflowActionParameters"].get("WFVariableName") == name]
+
+    for index, action in enumerate(left):
+        if type(action) is not dict or action.get("WFWorkflowActionIdentifier") != "is.workflow.actions.setvariable":
+            continue
+        original = action.get("WFWorkflowActionParameters")
+        if type(original) is not dict or type(original.get("WFVariableName")) is not str:
+            continue
+        name = original["WFVariableName"]
+        match = EMPTY_PRIVATE_NAME.fullmatch(name)
+        if match:
+            require(0 < index < len(left) - 1 and NATIVE_UUID.fullmatch(match[2]) is not None,
+                    "PACKET_PRIVATE_EMPTY_POSITION")
+            for actions, expected_name, identity in (
+                    (left, name, match[2]),
+                    (right, match[1] + str(native_ids.get(match[2], "")), native_ids.get(match[2]))):
+                require(actions[index - 1] == {"WFWorkflowActionIdentifier": "is.workflow.actions.nothing"},
+                        "PACKET_PRIVATE_EMPTY_CLEAR")
+                require(exact(params(actions[index], "setvariable"), {"WFVariableName": expected_name}),
+                        "PACKET_PRIVATE_EMPTY_STORE")
+                read = params(actions[index + 1], "getvariable")
+                require(set(read) in ({"UUID", "WFVariable"}, {"UUID", "WFVariable", "CustomOutputName"})
+                        and type(identity) is str and read.get("UUID") == identity
+                        and exact(read.get("WFVariable"), variable(expected_name))
+                        and definitions(actions, expected_name) == [index],
+                        "PACKET_PRIVATE_EMPTY_PRODUCER_LINK")
+            bind(name, match[1] + native_ids[match[2]])
+            continue
+
+        match = MEASURE_INPUT_NAME.fullmatch(name)
+        if not match:
+            continue
+        require(index + 2 < len(left), "PACKET_PRIVATE_MEASURE_POSITION")
+        fresh = params(right[index], "setvariable").get("WFVariableName")
+        fresh_match = MEASURE_INPUT_NAME.fullmatch(fresh) if type(fresh) is str else None
+        require(fresh_match is not None, "PACKET_PRIVATE_MEASURE_SCOPE")
+        prefix, next_prefix = match[1], fresh_match[1]
+        require(prefix not in proof["scopes"] and next_prefix not in proof["scopes"].values(),
+                "PACKET_PRIVATE_SCOPE_BIJECTION")
+        for scope, identities in ((prefix, set(native_ids) | set(control_ids)),
+                                  (next_prefix, set(native_ids.values()) | set(control_ids.values()))):
+            compact = scope[len("__cherri_block_"):].lower()
+            require(compact != "0" * 32
+                    and compact not in {identity.replace("-", "").lower() for identity in identities},
+                    "PACKET_PRIVATE_SCOPE_IDENTITY_COLLISION")
+        timer = params(left[index + 1], "setvariable").get("WFVariableName")
+        chosen = next((ordinal for ordinal, measure in enumerate(measures)
+                       if ordinal not in used_measures and
+                       timer == "__cherri_debug_timer_" +
+                       sha((measure["label"] + ":" + prefix).encode())[:16]), None)
+        require(chosen is not None, "PACKET_PRIVATE_SOURCE_LABEL_AND_TIMER")
+        measure = measures[chosen]
+        next_timer = "__cherri_debug_timer_" + sha((measure["label"] + ":" + next_prefix).encode())[:16]
+        stop_indices = []
+        timer_token = date_text({"Type": "Variable", "VariableName": timer})
+        for stop_index in range(index + 3, len(left)):
+            candidate = left[stop_index]
+            if (type(candidate) is dict and
+                    candidate.get("WFWorkflowActionIdentifier") == "is.workflow.actions.gettimebetweendates"
+                    and type(candidate.get("WFWorkflowActionParameters")) is dict
+                    and exact(candidate["WFWorkflowActionParameters"].get("WFTimeUntilFromDate"), timer_token)):
+                stop_indices.append(stop_index)
+        require(len(stop_indices) == 1 and stop_indices[0] + 2 < len(left),
+                "PACKET_PRIVATE_TIMER_STOP_INVENTORY")
+        stop_index = stop_indices[0]
+        for actions, input_name, timer_name in ((left, name, timer), (right, fresh, next_timer)):
+            require(exact(params(actions[index], "setvariable"), {"WFVariableName": input_name})
+                    and exact(params(actions[index + 1], "setvariable"),
+                              {"WFVariableName": timer_name,
+                               "WFInput": {"WFSerializationType": "WFTextTokenAttachment",
+                                           "Value": {"Type": "CurrentDate"}}}),
+                    "PACKET_PRIVATE_CAPTURE_AND_TIMER_START")
+            restore = params(actions[index + 2], "getvariable")
+            require(set(restore) == {"UUID", "WFVariable"}
+                    and exact(restore["WFVariable"], variable(input_name))
+                    and definitions(actions, input_name) == [index]
+                    and definitions(actions, timer_name) == [index + 1],
+                    "PACKET_PRIVATE_INPUT_RESTORE")
+            stop = params(actions[stop_index], "gettimebetweendates")
+            require(set(stop) == {"UUID", "WFInput", "WFTimeUntilFromDate", "WFTimeUntilUnit"}
+                    and stop["WFTimeUntilUnit"] == "Seconds"
+                    and exact(stop["WFInput"], date_text({"Type": "CurrentDate"}))
+                    and exact(stop["WFTimeUntilFromDate"],
+                              date_text({"Type": "Variable", "VariableName": timer_name})),
+                    "PACKET_PRIVATE_TIMER_STOP")
+            require(exact(params(actions[stop_index + 1], "appendvariable"),
+                          {"WFVariableName": "__cherri_debug_log", "WFInput": output(stop["UUID"])}),
+                    "PACKET_PRIVATE_TIMER_LOG_EDGE")
+            timer_result = params(actions[stop_index + 2], "getvariable")
+            require(set(timer_result) == {"UUID", "WFVariable"}
+                    and exact(timer_result["WFVariable"], output(stop["UUID"])),
+                    "PACKET_PRIVATE_TIMER_RESULT_EDGE")
+        used_measures.add(chosen)
+        proof["scopes"][prefix] = next_prefix
+        bind(name, fresh)
+        bind(timer, next_timer)
+        for local_index, local in enumerate(left):
+            if (type(local) is not dict or local.get("WFWorkflowActionIdentifier") not in
+                    ("is.workflow.actions.setvariable", "is.workflow.actions.appendvariable")):
+                continue
+            lp = local.get("WFWorkflowActionParameters")
+            local_name = lp.get("WFVariableName") if type(lp) is dict else None
+            if type(local_name) is not str or not local_name.startswith(prefix + "_") or local_name == name:
+                continue
+            suffix = local_name[len(prefix):]
+            declaration = MEASURE_LOCAL_SUFFIX.fullmatch(suffix)
+            require(declaration is not None and declaration[2] in measure["locals"]
+                    and index + 2 < local_index < stop_index,
+                    "PACKET_PRIVATE_LOCAL_SOURCE_AND_SCOPE")
+            rp = right[local_index].get("WFWorkflowActionParameters", {})
+            expected_name = next_prefix + suffix
+            require(rp.get("WFVariableName") == expected_name, "PACKET_PRIVATE_LOCAL_ORDINAL")
+            bind(local_name, expected_name)
+            local_names.add(local_name)
+
+    if proof["scopes"]:
+        require(len(used_measures) == len(measures), "PACKET_PRIVATE_MEASURE_SOURCE_INVENTORY")
+
+    # An OutputName can follow a private local only through its real producer.
+    # A coincidentally equal string on an unrelated action or in user data does
+    # not acquire an alias. Producer order makes forwarding ancestry explicit.
+    for action in left:
+        if type(action) is not dict or type(action.get("WFWorkflowActionParameters")) is not dict:
+            continue
+        ap = action["WFWorkflowActionParameters"]
+        identity = ap.get("UUID")
+        if type(identity) is not str:
+            continue
+        explicit = ap.get("CustomOutputName")
+        if type(explicit) is str and explicit in local_names:
+            proof["outputs"][identity] = explicit
+        if action.get("WFWorkflowActionIdentifier") != "is.workflow.actions.getvariable":
+            continue
+        token = ap.get("WFVariable")
+        if (type(token) is not dict or set(token) != {"WFSerializationType", "Value"}
+                or token["WFSerializationType"] != "WFTextTokenAttachment"
+                or type(token["Value"]) is not dict):
+            continue
+        value = token["Value"]
+        if (value.get("Type") == "Variable" and type(value.get("VariableName")) is str
+                and value["VariableName"] in local_names):
+            proof["outputs"][identity] = value["VariableName"]
+        elif (value.get("Type") == "ActionOutput"
+              and type(value.get("OutputName")) is str and type(value.get("OutputUUID")) is str
+              and proof["outputs"].get(value["OutputUUID"]) == value["OutputName"]):
+            proof["outputs"][identity] = value["OutputName"]
+    return proof
+
+
 def complete_graph_binding(canonical_raw: bytes, candidate_raw: bytes, *,
                            source: bytes, old_name: str, new_name: str) -> dict[str, Any]:
     """Replay the exact generated-identity/name boundary over both complete plists."""
@@ -458,7 +770,7 @@ def complete_graph_binding(canonical_raw: bytes, candidate_raw: bytes, *,
     left, right = before["WFWorkflowActions"], after["WFWorkflowActions"]
     require(type(old_name) is str and old_name and type(new_name) is str and new_name
             and 0 < len(left) == len(right) <= 10000, "PACKET_ACTION_CARDINALITY")
-    result = {"nativeUUIDs": {}, "controlGroups": {}, "selfCalls": 0,
+    result = {"nativeUUIDs": {}, "controlGroups": {}, "privateVariables": {}, "measureScopes": {}, "selfCalls": 0,
               "rootNameChanged": False, "actionCount": len(left)}
     old_ids: set[str] = set()
     new_ids: set[str] = set()
@@ -499,12 +811,25 @@ def complete_graph_binding(canonical_raw: bytes, candidate_raw: bytes, *,
                 require(exact(ap[key], bp[key]), "PACKET_NONCONTROL_GROUP_DATA")
                 continue
             bind(ap[key], bp[key], key == "GroupingIdentifier")
+    private = _private_graph_binding(left, right, source, result["nativeUUIDs"], result["controlGroups"])
+    result["privateVariables"], result["measureScopes"] = private["variables"], private["scopes"]
     # Decoded comparison copies only; original byte payloads are retained.
     for a, b in zip(left, right):
         ap = a.get("WFWorkflowActionParameters")
         if ap is None:
             continue
         bp = b["WFWorkflowActionParameters"]
+        name = ap.get("WFVariableName")
+        if (a["WFWorkflowActionIdentifier"] in ("is.workflow.actions.setvariable", "is.workflow.actions.appendvariable")
+                and type(name) is str and name in private["variables"]):
+            require(bp.get("WFVariableName") == private["variables"][name], "PACKET_PRIVATE_DEFINITION_EDGE")
+            ap["WFVariableName"] = private["variables"][name]
+        output_name = ap.get("CustomOutputName")
+        if type(output_name) is str and output_name in private["variables"]:
+            require(type(ap.get("UUID")) is str and private["outputs"].get(ap["UUID"]) == output_name
+                    and bp.get("CustomOutputName") == private["variables"][output_name],
+                    "PACKET_PRIVATE_CUSTOM_OUTPUT_PRODUCER")
+            ap["CustomOutputName"] = private["variables"][output_name]
         if "UUID" in ap:
             ap["UUID"] = result["nativeUUIDs"][ap["UUID"]]
         if ap.get("GroupingIdentifier") in result["controlGroups"]:
@@ -540,6 +865,15 @@ def complete_graph_binding(canonical_raw: bytes, candidate_raw: bytes, *,
                     require(type(value) is str and result["nativeUUIDs"].get(value) == b[key],
                             "PACKET_ACTION_OUTPUT_EDGE")
                     continue
+                if state == 1 and ((key == "VariableName" and a.get("Type") == "Variable")
+                                   or (key == "OutputName" and a.get("Type") == "ActionOutput")):
+                    if type(value) is str and value in private["variables"]:
+                        if key == "OutputName":
+                            require(type(a.get("OutputUUID")) is str
+                                    and private["outputs"].get(a["OutputUUID"]) == value,
+                                    "PACKET_PRIVATE_OUTPUT_NAME_PRODUCER")
+                        require(b[key] == private["variables"][value], "PACKET_PRIVATE_TYPED_NAME_EDGE")
+                        continue
                 child_state = 0
                 in_parameters = path.startswith("root.WFWorkflowActions[") and "].WFWorkflowActionParameters" in path
                 if in_parameters and key == "Value":

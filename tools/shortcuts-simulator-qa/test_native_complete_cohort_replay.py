@@ -571,5 +571,276 @@ class CompleteReplayRegressionControls(unittest.TestCase):
                     semantics.validate_semantics(*args)
 
 
+
+# Actual public canonical graph specimens, retained byte-for-byte; these
+# synthetic control copies are not a native or packet execution.
+_PRIVATE_PACKET_ORIGINALS = {'empty': {'canonicalExportSHA256': '2742144b98d358dcdef7930d2a42a387e1b99a74003609d113672b7d9ea378df',
+           'canonicalGoStreamSHA256': '1ef6091d31638977b644cc4cef822c62126efeae73ae7dab7c565bf6cd40d7ca',
+           'case': 'RP21/static_empty',
+           'compileFilename': 'combined-rp21-static_empty.cherri',
+           'measureLabel': None,
+           'source': 'let items: List<Text> = []\nlet observed = items[0]\nreturn observed\n',
+           'sourceSHA256': '61fcb8f795ad9750a8873a3d600628cc597c6e91b7d0c0d8faaa46c183dc8a59',
+           'unsignedBytes': 10636,
+           'unsignedSHA256': '6078249b6ae1b759abfad6434446f3075f1e2c54a104e63fbdf33ecbf7a33d6e',
+           'unsignedZlibBase64': 'eNrtWttu4zYQfe5+hevXlpZkXSwV3iyo29ZAsuuunQR9ChiZiYVIokDRyaZF/6xAP6m/UMryTbJkKXGcbLZ5smGfGQ5n5gxnJPY/fA2D1i2miU+i922pI7ZbOPLIxI+u37dPxy7Q2x+O3vV/tD9b49+HTisO/IS1hqfm8cBqtYEgwDgOsCDYY7s1PB6Mxi2uQxCcT+1We8pY/Isg3N3ddVCK6ngkTIGJMKQkxpTdH3NlgAt0JmzS5stk2nPmHL37oT/xPcY/f+jf4Pujc/ec0JurgNxBj3FY0hfSn9O/EaVo/m0tUiE0mOCI+Vc+pitpjkwY5fs+8pPO3QLdQdkanYiwKf+vLyww80WE1SpPvl6C2S2iProMcG7NcvVDRFGIGffbpvq1TUups4XKTxy9gVxZcnHhTTGl/kXi8QBdSBc4jLMoXciarmuaowBLsWyg9FwITFPsAdvsWZJpqUYP9gqWbrjngJ66PoCnrFnCSPh5xuIZq/KVz3CY5FfMhE9PB3aZwMM9WAxbTuuGzRnuDAWzHCSPyUDj+ziPWZl3VurEtfLyzDlQ7uRSZu2IEeZWBP4fKA3l1laWlpy7Y/yVjckNjiBjyJuGPKWKnt1Q/0yJGiI2fbIMrUwyR5GhYclAtNweUKChAF01VSBbmqYYutpVDbs8yQYRT/acSj9i+BrTI7EvLL/mJE74hj7zOo6iSU6OYhQcSX1h/lkukW60zPyfXqSEeGRWTJA9QrPtyMdRtbz87C5AOdFijuxVimrrR+aibOUXJHMNPaxeV9csDUhQ14DSTekhGjqwJc3RDFU2u4pUTg8rzZGilUu1g+1QfE9FxVS6sNd1ukC0TQMotioDyDMF9BTDsgxblrs6bFpU9uHCjoR+eFxfV0JXV9sDOfTh58irdWjVYQRe6DCKJn76FQVPRuyPlMxirqjUmJU1oiQ6pq7awHAhJ5Hs8FMBak5Kc1OXOMF0R64qjgubS/sHuaJ/sNY7PcbXyLu3SBjzPjMhkYmn6NYneTMZnWFhSwWjJHC5P07IBD+ofWlQmypzrqpZzvXKdRzcJmoBtZuq+3G1iqyN2FqgazO+PoiwBcaW0PfTLLzEdMuHJd3nd09cx3UlB9oykB1dBorUlYFu8XNQUnVLUQ2oQ9N4I+63R9xH9FXfO3HFFyDuNWbpLHVFSZg+fzx4O22brikrXQuYOpR42CUN6Dq0gc7HL85gRxFN5Tna6bfR8nGNYzrtDaIJ/vrWhz+VO0cx9iqPtxTQgqy18Pn/qiff62ivPWGlwgn7TO587pcpry98lc+vREeSLUMFPb0LgaJbIoC2LQFLc6CoW2a3J7qPT4fuy6TDK51439h1uPA1eQFHLhNMb/GkLECHDX8VO6Eqma7LOal2Dd7PK64CoGG7QJdlSxdVqMKqN3zfMDtJSZ+w10voZeOxd++EVl1GYt5/QdF1g5nsT/HnlvRXcXLKA3f3yLUJWD//7ZMwuybAZiPg1gxYMhJmIuXt47///H2YrnG0WPRhL2r7wuraRyEtrcDnuXGW3SZZ3xJZqFdFudcRO1LOwQUNv6Ikc6KLguASeTdrLVcoSLKHGtsyoymhzJux+bi2fKiQNJAdeJuGrje7jfoY3MfTbJJeu3VVKjRJUQpPT0p0jBiizCIBKVMhi7KkiT1d7OX0bPi9oDCM+aZ/m+Gk6lJOdaDmfkpLIA9X2uxbAUoSXH6xZ5U28Axy0KZY/sRbA+O4EWjECMXNwJT5XoDrgSYhAUZRPTBF8ILbDLgbYVsnKE6O/eimARaxBruw/Xk5QfS+HuuEyA/gZEJxktSjXRJMMK3HfcQRLyae6zdx+iBE1w1gx8SbV6Z6ZEazetzQbhCe4ZREuKnGL743TctjPXKErnidOceXw0abz0ptPe70y3E9yB/PIpwMKZnMKlO4mvwnfuSHs7CiWC9LjyHm61kDJaP8Gba0d66psuKn59TuwoOYN61wxKYSfgbwujbCiObha0csS2lfmF97PPoPsa40bA=='},
+ 'local': {'canonicalExportSHA256': 'bc08b0302dd979abe06b28f5235fabfb5be7244c32c25b60944049cba1f5543d',
+           'canonicalGoStreamSHA256': 'd7b6a0b2ba01cf1c0853ad6d8826f930d9f9ae5d6d0252d4ef885e8fe1f12575',
+           'case': 'RP12/snapshot_boundaries/bodies[0]',
+           'compileFilename': 'p15-short-circuit.cherri',
+           'measureLabel': 'local',
+           'source': 'function c01Pair(a:Text,b:Text)->Text{return a}\n'
+                     'var value=text("outer")\n'
+                     'var other=text("other")\n'
+                     'c01Pair(a:value,b:measure("local"){var '
+                     'value=text("local");value=text("changed");value})',
+           'sourceSHA256': '7e874415a02b27d0db4d72dcfea13d5405b4b9098b05ba8bef9b655af152934a',
+           'unsignedBytes': 36724,
+           'unsignedSHA256': 'c8a39f01f71aff690cf1c3ff16dbbfe7a5b496a0f47e6e9d2af61bff70a2119e',
+           'unsignedZlibBase64': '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'},
+ 'measure': {'canonicalExportSHA256': '32c412c367c92e42b4bdec03b0b967a21bdf76001d7fcff2d7205d31972d0b72',
+             'canonicalGoStreamSHA256': 'd7b6a0b2ba01cf1c0853ad6d8826f930d9f9ae5d6d0252d4ef885e8fe1f12575',
+             'case': 'RP12/scalar_snapshots/custom',
+             'compileFilename': 'p15-short-circuit.cherri',
+             'measureLabel': 'change',
+             'source': 'action c01Native(a: Text, b: Text) -> Text {\n'
+                       'identifier: "com.example.c01.order"\n'
+                       'primary: "b"\n'
+                       'bindings: {a: {key: "A", codec: "text"}, b: {key: "B", codec: "text"}}\n'
+                       '}\n'
+                       'var value=text("P15_C01_INITIAL")\n'
+                       'c01Native(a:value,b:measure("change"){value=text("P15_C01_NEW");value})',
+             'sourceSHA256': '56608585d123b77e7b047dbdc3c7907598a57a37ebb4d7b0837af88107131f0c',
+             'unsignedBytes': 10637,
+             'unsignedSHA256': 'e98b4694294af39e7deace69e4d641c730c3aa67b1ef6d2032d783bf45a6fad0',
+             'unsignedZlibBase64': 'eNrtWtlu4zYUfZ75CtfPpUUt1FJ4MpBEaWrAk3HHdoI+GbTE2EK0QaInkxb9swL9pP5CaSveZCsSsg2c5snbuYfkvYeHV5a6H79HYesbzfIgiT+0xQ5st2jsJX4Qzz60xyMX6O2PZ++7P+Ev9uj3gdNKwyBnrcHY6vfsVhsIgpmmIRUEPMKtQb83HLU4hyA45+1We85Y+osg3NzcdMgS1fGSaAnMhUGWpDRjt31OBnhAx2d+mw9TsO9N5+z9u64feIy/vute09uzS/cyya6vwuTG9BiH5V1h+fXyZ5JlZPVuG1IR1PNpzIKrgGabaI7MWcbXfRbknZs7dIcUY3RmlDH6nXWFO0w19YBkJKKMr2GXejufImo87uGd3zdjGwaSJUvSgOq4ClAcBQMTqyawdEczRUt0TSjtT2I9ixGfXjGD0Wqih9wDEU1sKE56571Rz+yX1iJsprj79qnzmFP2jWQBmYb0yXJ56fbidLG/5B1MAbog4YLuQvYxBejLgnGicz7mHnKzotGBBPYjy1V9VF3vmEe3acVsihwVI5djd2q4TdOQ8syHwR9kpZIy75q2kNIouaaxyRjx5hGvcVlzwmERLu7qWk7fmvdbUYEfILrZM4iuagPrkmJboq4AiZcbKLy8wBSxBJAiK5bmmjJS8PENfLGZ4qN1XK2Zi6N52JIfL+G9RXxRsZ20TdXtkMnEm9MsCybTMPGuJ1gyIZQMx0aOqkiaayHT0GRkQ1lX+RfuJIgPdv6bjd8rf3uRZXypmDB6Ao650YNPp4vZhAURzSbU9xTR8CWDkqlCFPXVO6qBdEdEmgM0yUZAkbALTIgxkBSMDIQtB+mn7KhPsOlfowO/VMOtqrKMDBECV5chUExoA8syHCCJqmvrNhaRaz624T53Lt9c+gWb7QfU9K3ZPsWjQcMSL6XKm22EZX40KIgfDQq/qkKyKIu2yoVgvTXbp2D1vLWZUnZDaezz3ix/duWIrox0FxoAK5BfpkkQAsPBNlCgKaq6oyJ+TX5cOU9lf2RTgdy6/UriWVkEeyFFzJ/w55b41z6uDKwSZaMmuCyvg49LxiLkuGT//efv5xHs8G7QWmcccSmNuQBDN0uiYo0nXKtKC6k1kUddRrwuJYzj4Gh/NqReEvv5DzkmSZpyrzvl9oxnt2UVnt3Ch6bdtFl7gBO/tmattEHDZPbqOzcoy9hSJRPYuoaBooo20HUVAWzoUBcdZMsQPXvn9ibxE2oRX06aim0YhqgC2bU0oCgmBiaSdICQa8mSq+q2Jv1waR69NGimxgdcNP2P1eglUYd+J9Hq/jUUO0nmL3FPpEHzyaRSXe8H3JE6rQPWettvr9v944TNyy3/dryusHnuozScHQZ8pIvicZLtYyJ3LAjKWgd2RG2Xt8TwK8mLJLskDKfEu96yXJEwp8LxmOE8yZi3YKtefH0q5A1ie97uRLcZPUR9Cm/T+fkimu5msRvEjM5odqaKigK7wvpjBceQkYzZSZgco5ChLKpQ06G2x7OT9xJhlPJF/7agedVTOdWFWuXJTvgoMesxGtkhyXN6/MmejVTNC5ODdsP2BbIFpmkj0JAlGW0GzljghbQeaCVJSElcD1wiuNybAe9HYPszSfN+EF83wPKmtgEqWG1Ekt3WY52IBKHp+xnN83q0m4T8OK3HfaIxNzDPDZokvReRWQNYP/FWbliPLLZZPW6AG5RnME9i2pTxa+DNl5ZcjxySK+4zl3Q6aLT44k+Uetz4a78eFIwWMc0HWeIvKiVcvfk/B3EQLaIKs15bjwH3/awByXD/36nN/eQlU6XjL8/G+42HMG9ekYhdEn4GcF8bUpLtw7eJWFtpV1g993j2H6QZKMI='}}
+
+
+class CompletePrivateIdentityControls(unittest.TestCase):
+    """Synthetic mutations of byte-pinned original public graph specimens."""
+
+    def private_fixture(self, name, seed=1):
+        import base64
+        import zlib
+        row = _PRIVATE_PACKET_ORIGINALS[name]
+        compressed = base64.b64decode(row["unsignedZlibBase64"], validate=True)
+        stream = zlib.decompressobj()
+        raw = stream.decompress(compressed, 128 * 1024 + 1)
+        self.assertTrue(stream.eof)
+        self.assertEqual(stream.unused_data, b"")
+        self.assertEqual(stream.unconsumed_tail, b"")
+        self.assertEqual(len(raw), row["unsignedBytes"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), row["unsignedSHA256"])
+        source = row["source"].encode()
+        self.assertEqual(hashlib.sha256(source).hexdigest(), row["sourceSHA256"])
+        original = plistlib.loads(raw)
+        fresh = copy.deepcopy(original)
+        actions = original["WFWorkflowActions"]
+        replacements = {}
+        counter = 0
+        for action in actions:
+            p = action.get("WFWorkflowActionParameters", {})
+            for field in ("UUID", "GroupingIdentifier"):
+                value = p.get(field)
+                if isinstance(value, str) and value not in replacements:
+                    counter += 1
+                    replacements[value] = "EEEEEEEE-0000-4000-8000-" + format(seed * 1000 + counter, "012X")
+        prefixes = []
+        for action in actions:
+            p = action.get("WFWorkflowActionParameters", {})
+            name_value = p.get("WFVariableName")
+            if type(name_value) is str and name_value.startswith("__cherri_block_") and name_value.endswith("_input"):
+                prefixes.append(name_value[:-6])
+        for index, prefix in enumerate(prefixes):
+            next_prefix = "__cherri_block_" + format(seed * 1000 + index + 0xFA0000, "032X")
+            replacements[prefix] = next_prefix
+            label = row["measureLabel"]
+            before_timer = "__cherri_debug_timer_" + hashlib.sha256((label + ":" + prefix).encode()).hexdigest()[:16]
+            after_timer = "__cherri_debug_timer_" + hashlib.sha256((label + ":" + next_prefix).encode()).hexdigest()[:16]
+            replacements[before_timer] = after_timer
+
+        def replace(value):
+            if type(value) is str:
+                for before, after in replacements.items():
+                    value = value.replace(before, after)
+                return value
+            if type(value) is dict:
+                return {key: replace(item) for key, item in value.items()}
+            if type(value) is list:
+                return [replace(item) for item in value]
+            return value
+
+        fresh = replace(fresh)
+        old_name = Path(row["compileFilename"]).stem
+        new_name = "Private_Control_" + str(seed)
+        for action in fresh["WFWorkflowActions"]:
+            p = action.get("WFWorkflowActionParameters", {})
+            if action["WFWorkflowActionIdentifier"] == "is.workflow.actions.runworkflow" and p.get("WFWorkflowName") == old_name:
+                p["WFWorkflowName"] = new_name
+                if "WFWorkflow" in p:
+                    self.assertEqual(p["WFWorkflow"], {"isSelf": True, "workflowName": old_name})
+                    p["WFWorkflow"]["workflowName"] = new_name
+        if fresh.get("WFWorkflowName") == old_name:
+            fresh["WFWorkflowName"] = new_name
+        return original, fresh, source, old_name, new_name
+
+    def compare_private(self, fixture):
+        original, fresh, source, old_name, new_name = fixture
+        return cohorts.complete_graph_binding(plistlib.dumps(original), plistlib.dumps(fresh),
+                                             source=source, old_name=old_name, new_name=new_name)
+
+    def replace_private(self, value, before, after):
+        if type(value) is str:
+            return value.replace(before, after)
+        if type(value) is dict:
+            for key in value:
+                value[key] = self.replace_private(value[key], before, after)
+        elif type(value) is list:
+            for index in range(len(value)):
+                value[index] = self.replace_private(value[index], before, after)
+        return value
+
+    def private_set(self, document, kind):
+        for index, action in enumerate(document["WFWorkflowActions"]):
+            if action["WFWorkflowActionIdentifier"] != "is.workflow.actions.setvariable":
+                continue
+            name = action.get("WFWorkflowActionParameters", {}).get("WFVariableName", "")
+            if ((kind == "empty" and "_emptyList_" in name)
+                    or (kind == "input" and name.startswith("__cherri_block_") and name.endswith("_input"))
+                    or (kind == "local" and name.startswith("__cherri_block_") and name.endswith("_value"))):
+                return index, name
+        self.fail("required actual original private construction is missing")
+
+    def test_actual_empty_private_name_requires_ordinal_clear_and_producer_uuid(self):
+        fixture = self.private_fixture("empty")
+        binding = self.compare_private(fixture)
+        self.assertEqual(len(binding["privateVariables"]), 1)
+        self.assertEqual(binding["measureScopes"], {})
+        for fault in ("wrong_producer", "wrong_ordinal", "input_added", "broken_read", "clear_replaced"):
+            row = list(self.private_fixture("empty"))
+            index, name = self.private_set(row[1], "empty")
+            actions = row[1]["WFWorkflowActions"]
+            if fault == "wrong_producer":
+                self.replace_private(row[1], name, "__cherri_scope_1_emptyList_00000000-0000-4000-8000-000000000099")
+            elif fault == "wrong_ordinal":
+                self.replace_private(row[1], name, name.replace("__cherri_scope_1_", "__cherri_scope_2_", 1))
+            elif fault == "input_added":
+                actions[index]["WFWorkflowActionParameters"]["WFInput"] = "injected"
+            elif fault == "broken_read":
+                actions[index + 1]["WFWorkflowActionParameters"]["WFVariable"]["Value"]["VariableName"] = "unrelated"
+            else:
+                actions[index - 1]["WFWorkflowActionIdentifier"] = "is.workflow.actions.gettext"
+            with self.subTest(fault=fault), self.assertRaises(observation.FixtureRejected):
+                self.compare_private(row)
+
+    def test_actual_measure_requires_capture_restore_source_label_and_timer_recipe(self):
+        self.assertEqual(len(self.compare_private(self.private_fixture("measure"))["measureScopes"]), 1)
+        for fault in ("capture_input", "restore_name", "timer_hash", "timer_label",
+                      "stop_missing", "timer_log_edge", "timer_result_edge"):
+            row = list(self.private_fixture("measure"))
+            index, name = self.private_set(row[1], "input")
+            actions = row[1]["WFWorkflowActions"]
+            timer = actions[index + 1]["WFWorkflowActionParameters"]["WFVariableName"]
+            stop = next(i for i, a in enumerate(actions)
+                        if a["WFWorkflowActionIdentifier"] == "is.workflow.actions.gettimebetweendates")
+            if fault == "capture_input":
+                actions[index]["WFWorkflowActionParameters"]["WFInput"] = "injected"
+            elif fault == "restore_name":
+                actions[index + 2]["WFWorkflowActionParameters"]["WFVariable"]["Value"]["VariableName"] = "unrelated"
+            elif fault in ("timer_hash", "timer_label"):
+                replacement = ("__cherri_debug_timer_0000000000000000" if fault == "timer_hash" else
+                               "__cherri_debug_timer_" + hashlib.sha256(("different-label:" + name[:-6]).encode()).hexdigest()[:16])
+                self.replace_private(row[1], timer, replacement)
+            elif fault == "stop_missing":
+                del actions[stop]["WFWorkflowActionParameters"]["WFTimeUntilFromDate"]
+            elif fault == "timer_log_edge":
+                actions[stop + 1]["WFWorkflowActionParameters"]["WFInput"]["Value"]["OutputUUID"] = "00000000-0000-4000-8000-000000000099"
+            else:
+                actions[stop + 2]["WFWorkflowActionParameters"]["WFVariable"]["Value"]["OutputUUID"] = "00000000-0000-4000-8000-000000000099"
+            with self.subTest(fault=fault), self.assertRaises(observation.FixtureRejected):
+                self.compare_private(row)
+
+    def test_actual_local_scope_keeps_ordinal_source_name_and_output_ancestry(self):
+        self.assertEqual(len(self.compare_private(self.private_fixture("local"))["privateVariables"]), 3)
+        for fault in ("ordinal", "source_name", "output_name", "output_producer"):
+            row = list(self.private_fixture("local"))
+            _, name = self.private_set(row[1], "local")
+            if fault in ("ordinal", "source_name"):
+                prefix = name[:len("__cherri_block_") + 32]
+                replacement = prefix + "_999_value" if fault == "ordinal" else name[:-len("value")] + "undeclared"
+                self.replace_private(row[1], name, replacement)
+            else:
+                changed = False
+
+                def mutate(value):
+                    nonlocal changed
+                    if type(value) is dict:
+                        if not changed and value.get("Type") == "ActionOutput" and value.get("OutputName") == name:
+                            value["OutputName" if fault == "output_name" else "OutputUUID"] = (
+                                "unrelated_output" if fault == "output_name" else "00000000-0000-4000-8000-000000000099")
+                            changed = True
+                        for child in value.values():
+                            mutate(child)
+                    elif type(value) is list:
+                        for child in value:
+                            mutate(child)
+
+                mutate(row[1])
+                self.assertTrue(changed)
+            with self.subTest(fault=fault), self.assertRaises(observation.FixtureRejected):
+                self.compare_private(row)
+
+    def test_authored_imported_unknown_and_opaque_names_cannot_acquire_aliases(self):
+        for fault in ("authored_private", "imported", "ordinary_variable", "opaque_dictionary", "unknown_private"):
+            row = list(self.private_fixture("local"))
+            _, old_name = self.private_set(row[0], "local")
+            _, new_name = self.private_set(row[1], "local")
+            if fault == "authored_private":
+                row[2] += ("\n// retained authored identity " + old_name).encode()
+            elif fault == "imported":
+                row[2] = b'#include "native-original"\n' + row[2]
+            elif fault == "ordinary_variable":
+                # The original outer Variable "other" is source-owned.
+                self.replace_private(row[1], "other", "renamed_other")
+            elif fault == "unknown_private":
+                self.replace_private(row[1], new_name, new_name[:-len("value")] + "unknown")
+            else:
+                row[0]["OpaqueAuthoredDictionary"] = {"VariableName": old_name, "OutputName": old_name, "WFVariableName": old_name}
+                row[1]["OpaqueAuthoredDictionary"] = {"VariableName": new_name, "OutputName": new_name, "WFVariableName": new_name}
+            with self.subTest(fault=fault), self.assertRaises(observation.FixtureRejected):
+                self.compare_private(row)
+
+    def test_measure_scope_bijection_rejects_a_coherent_duplicate_scope(self):
+        first = list(self.private_fixture("measure", 1))
+        second_original = self.private_fixture("measure", 2)[1]
+        second_fresh = self.private_fixture("measure", 3)[1]
+        # A synthetic two-scope comparison assembled from independently renamed
+        # copies of the one original specimen. This is not native execution.
+        first[0]["WFWorkflowActions"] += second_original["WFWorkflowActions"]
+        first[1]["WFWorkflowActions"] += second_fresh["WFWorkflowActions"]
+        first[2] += b'\nc01Native(a:value,b:measure("change"){value=text("P15_C01_NEW");value})'
+        result = self.compare_private(first)
+        self.assertEqual(len(result["measureScopes"]), 2)
+        prefixes = list(result["measureScopes"].values())
+        before_timer = "__cherri_debug_timer_" + hashlib.sha256(("change:" + prefixes[1]).encode()).hexdigest()[:16]
+        after_timer = "__cherri_debug_timer_" + hashlib.sha256(("change:" + prefixes[0]).encode()).hexdigest()[:16]
+        self.replace_private(first[1], prefixes[1], prefixes[0])
+        self.replace_private(first[1], before_timer, after_timer)
+        with self.assertRaises(observation.FixtureRejected):
+            self.compare_private(first)
+
+    def test_measure_ownership_ignores_quoted_comments_and_rejects_member_substitution(self):
+        source = _PRIVATE_PACKET_ORIGINALS["measure"]["source"].encode()
+        owned = cohorts._private_source_measures(source)
+        self.assertIsNotNone(owned)
+        self.assertEqual([row["label"] for row in owned], ["change"])
+        for suffix in (b'\n// measure("invented"){var forged=1;forged}',
+                       b'\n/* measure("invented"){var forged=1;forged} */',
+                       b'\ntext("measure(\\"invented\\"){var forged=1;forged}")'):
+            self.assertEqual(cohorts._private_source_measures(source + suffix), owned)
+        self.assertIsNone(cohorts._private_source_measures(source.replace(b'measure("change")', b'borrowed.measure("change")')))
+        self.assertIsNone(cohorts._private_source_measures(source.replace(b'measure("change")', b'measure(value)')))
+
+
 if __name__ == "__main__":
     unittest.main()
