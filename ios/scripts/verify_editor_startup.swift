@@ -377,4 +377,150 @@ do {
     check(true, "waiter error propagates without acceptance")
 }
 
+// The C1 native failure interrupted a synchronous AX enumeration inside the
+// document predicate waiter. These synthetic clocks exercise only the new
+// startup wait policy; they do not reproduce or claim Apple accessibility speed.
+let pollingClock = StartupTestClock()
+var pollingReads = 0
+var pollingPauses: [TimeInterval] = []
+let pollingDocument = CherriEditorStartupWaitObservation<String>(phase: .document)
+let pollingCompleted = CherriEditorStartupPollingWait.evaluate(deadline: 6,
+    now: { pollingClock.value }, pause: { duration in
+        pollingPauses.append(duration)
+        pollingClock.value += duration
+    }, predicate: {
+        pollingReads += 1
+        pollingClock.value = 5.5
+        return pollingDocument.record("bound-creation", state: creationState)
+    })
+check(pollingCompleted && pollingReads == 1 && pollingPauses.isEmpty,
+      "startup evaluates synchronous observations immediately without a nested waiter")
+check(pollingDocument.takeCompleted(waitCompleted: pollingCompleted) == "bound-creation",
+      "timely completed polling retains its own observed element")
+check(pollingDocument.takeCompleted(waitCompleted: true) == nil,
+      "a polled observation remains consumable only once")
+
+pollingClock.value = 0
+pollingReads = 0
+pollingPauses = []
+let laterDocument = CherriEditorStartupWaitObservation<String>(phase: .document)
+let laterCompleted = CherriEditorStartupPollingWait.evaluate(deadline: 6,
+    now: { pollingClock.value }, pause: { duration in
+        pollingPauses.append(duration)
+        pollingClock.value += duration
+    }, predicate: {
+        pollingReads += 1
+        pollingClock.value += 0.4
+        return laterDocument.record("current-\(pollingReads)",
+            state: pollingReads == 2 ? creationState : pendingCreation)
+    })
+check(laterCompleted && pollingReads == 2 && pollingPauses == [0.1],
+      "not-ready polling waits briefly then requires a new actual predicate")
+check(laterDocument.takeCompleted(waitCompleted: laterCompleted) == "current-2",
+      "polling cannot borrow a failed earlier observation")
+
+pollingClock.value = 0
+pollingReads = 0
+pollingPauses = []
+let lateDocument = CherriEditorStartupWaitObservation<String>(phase: .document)
+let lateCompleted = CherriEditorStartupPollingWait.evaluate(deadline: 6,
+    now: { pollingClock.value }, pause: { duration in pollingPauses.append(duration) },
+    predicate: {
+        pollingReads += 1
+        pollingClock.value = 6.001
+        return lateDocument.record("late-bound-creation", state: creationState)
+    })
+check(!lateCompleted && pollingReads == 1 && pollingPauses.isEmpty,
+      "an AX predicate finishing after the six-second allowance remains a failure")
+check(lateDocument.takeCompleted(waitCompleted: lateCompleted) == nil,
+      "late positive polling cannot authorize a fallback document tap")
+check(lateDocument.takeCompleted(waitCompleted: true) == nil,
+      "a rejected late observation cannot be recovered by a later completion flag")
+
+pollingClock.value = 0
+check(CherriEditorStartupPollingWait.evaluate(deadline: 6,
+    now: { pollingClock.value }, pause: { _ in fatalError("unexpected pause") },
+    predicate: { pollingClock.value = 6; return true }),
+    "a complete observation exactly at the original deadline remains admissible")
+pollingReads = 0
+check(!CherriEditorStartupPollingWait.evaluate(deadline: 6,
+    now: { pollingClock.value }, pause: { _ in fatalError("expired pause") },
+    predicate: { pollingReads += 1; return true }) && pollingReads == 0,
+    "expired entry performs no accessibility query")
+
+pollingClock.value = 0
+pollingReads = 0
+pollingPauses = []
+check(!CherriEditorStartupPollingWait.evaluate(deadline: 6,
+    now: { pollingClock.value }, pause: { duration in
+        pollingPauses.append(duration)
+        pollingClock.value = 6
+    }, predicate: { pollingReads += 1; pollingClock.value = 5.95; return false }),
+    "a never-ready predicate still fails at the original deadline")
+check(pollingReads == 1 && pollingPauses.count == 1 &&
+      pollingPauses[0] > 0 && pollingPauses[0] <= 0.051,
+      "pause is capped to the remaining allowance and expiry prevents another query")
+
+pollingClock.value = 0
+pollingReads = 0
+check(!CherriEditorStartupPollingWait.evaluate(deadline: 6,
+    now: { pollingClock.value }, pause: { _ in pollingClock.value = 6.001 },
+    predicate: { pollingReads += 1; return false }) && pollingReads == 1,
+    "an overshooting pause cannot admit another predicate")
+for invalidTime in [TimeInterval(-1), .nan, .infinity] {
+    pollingClock.value = 0
+    check(!CherriEditorStartupPollingWait.evaluate(deadline: 6,
+        now: { pollingClock.value }, pause: { _ in fatalError("invalid predicate pause") },
+        predicate: { pollingClock.value = invalidTime; return true }),
+        "reversed or nonfinite predicate clocks fail closed")
+    pollingClock.value = 0
+    check(!CherriEditorStartupPollingWait.evaluate(deadline: 6,
+        now: { pollingClock.value }, pause: { _ in pollingClock.value = invalidTime },
+        predicate: { false }), "reversed or nonfinite pause clocks fail closed")
+}
+pollingClock.value = 0
+check(!CherriEditorStartupPollingWait.evaluate(deadline: 6,
+    now: { pollingClock.value }, pause: { _ in }, predicate: { false }),
+    "a pause with no clock progress cannot spin indefinitely")
+for invalidTime in [TimeInterval.nan, .infinity, -.infinity] {
+    pollingClock.value = 0
+    check(!CherriEditorStartupPollingWait.evaluate(deadline: invalidTime,
+        now: { pollingClock.value }, pause: { _ in fatalError("invalid deadline pause") },
+        predicate: { fatalError("invalid deadline query") }),
+        "a nonfinite polling deadline cannot start observation")
+    pollingClock.value = invalidTime
+    check(!CherriEditorStartupPollingWait.evaluate(deadline: 6,
+        now: { pollingClock.value }, pause: { _ in fatalError("invalid entry pause") },
+        predicate: { fatalError("invalid entry query") }),
+        "a nonfinite entry clock cannot start observation")
+}
+
+pollingClock.value = 0
+let pollingBudget = CherriEditorStartupDeadline(now: { pollingClock.value })
+pollingClock.value = 27.5
+let pollingEnd = pollingClock.value + pollingBudget.remaining(maximum: 6)
+check(pollingEnd == 28, "the document allowance cannot reset or extend the original total budget")
+check(!CherriEditorStartupPollingWait.evaluate(deadline: pollingEnd,
+    now: { pollingClock.value }, pause: { _ in fatalError("late overall pause") },
+    predicate: { pollingClock.value = 28.001; return true }),
+    "a polling result after the overall startup deadline is rejected")
+
+pollingClock.value = 0
+do {
+    _ = try CherriEditorStartupPollingWait.evaluate(deadline: 6,
+        now: { pollingClock.value }, pause: { _ in fatalError("error pause") },
+        predicate: { throw PaneObservationError.unavailable })
+    fatalError("FAIL: startup observation error was swallowed")
+} catch PaneObservationError.unavailable {
+    check(true, "startup observation errors propagate without acceptance")
+}
+do {
+    _ = try CherriEditorStartupPollingWait.evaluate(deadline: 6,
+        now: { pollingClock.value }, pause: { _ in throw PaneObservationError.unavailable },
+        predicate: { false })
+    fatalError("FAIL: startup pause error was swallowed")
+} catch PaneObservationError.unavailable {
+    check(true, "startup pause errors propagate without acceptance")
+}
+
 print("PASS_LOCAL_STARTUP_DEADLINE_CONTROLS: \(checked); Apple UI NOT_RUN")

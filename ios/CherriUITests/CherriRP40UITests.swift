@@ -84,13 +84,12 @@ final class CherriRP40UITests: XCTestCase {
             var controls = first
             if deadline.needsDocumentWait(first.state) {
                 let observations = CherriEditorStartupWaitObservation<Controls>(phase: .document)
-                let expectation = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                let completed = CherriEditorStartupPollingWait.evaluate(
+                    deadline: ProcessInfo.processInfo.systemUptime + deadline.remaining(maximum: 6)
+                ) {
                     let observed = self.startupControls(.documentAndEditor)
                     return observations.record(observed, state: observed.state)
-                }, object: app.buttons["Create Document"])
-                let completed = XCTWaiter.wait(
-                    for: [expectation], timeout: deadline.remaining(maximum: 6)
-                ) == .completed
+                }
                 guard let observed = observations.takeCompleted(waitCompleted: completed) else {
                     XCTFail("RP40 document readiness did not complete within the original allowance")
                     throw Stop.failed
@@ -104,11 +103,12 @@ final class CherriRP40UITests: XCTestCase {
         let editor = app.textViews["cherriCodeEditor"]
         let scope: CherriEditorStartupControlScope = deadline.documentCreationIssued ? .editorOnly : .documentAndEditor
         let observations = CherriEditorStartupWaitObservation<Controls>(phase: .editor)
-        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+        let completed = CherriEditorStartupPollingWait.evaluate(
+            deadline: ProcessInfo.processInfo.systemUptime + deadline.remaining()
+        ) {
             let observed = self.startupControls(scope)
             return observations.record(observed, state: observed.state)
-        }, object: editor)
-        let completed = XCTWaiter.wait(for: [expectation], timeout: deadline.remaining()) == .completed
+        }
         guard let observed = observations.takeCompleted(waitCompleted: completed),
               deadline.accepts(observed.state.recheckingForeground(app.state == .runningForeground),
                                waitCompleted: completed) else {

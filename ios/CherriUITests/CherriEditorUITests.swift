@@ -300,18 +300,17 @@ final class CherriEditorUITests: XCTestCase {
         }
 
         if !windowState.editorExists, deadline.remaining() > 0 {
-            let createDoc = app.buttons["Create Document"]
             var creationControls = windowControls
             var creationAuthorized = true
             if deadline.needsDocumentWait(windowState) {
                 let observations = CherriEditorStartupWaitObservation<ObservedStartupControls>(phase: .document)
-                let controlReady = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                trace.mark(.documentWait, .entered, value: true)
+                let waitCompleted = CherriEditorStartupPollingWait.evaluate(
+                    deadline: ProcessInfo.processInfo.systemUptime + deadline.remaining(maximum: 6)
+                ) {
                     let current = self.observeStartupControls(trace: trace, phase: .documentWait)
                     return observations.record(current, state: current.state)
-                }, object: createDoc)
-                trace.mark(.documentWait, .entered, value: true)
-                let waitCompleted = XCTWaiter.wait(for: [controlReady],
-                    timeout: deadline.remaining(maximum: 6)) == .completed
+                }
                 trace.mark(.documentWait, .returned, value: waitCompleted)
                 // The successful predicate already observed both controls and
                 // bound the exact creation element. Do not repeat its full AX
@@ -345,12 +344,13 @@ final class CherriEditorUITests: XCTestCase {
         // stages leave their unused time for the actual document-to-editor transition.
         let controlScope: CherriEditorStartupControlScope = deadline.documentCreationIssued ? .editorOnly : .documentAndEditor
         let observations = CherriEditorStartupWaitObservation<ObservedStartupControls>(phase: .editor)
-        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+        trace.mark(.editorWait, .entered, value: true)
+        let waitCompleted = CherriEditorStartupPollingWait.evaluate(
+            deadline: ProcessInfo.processInfo.systemUptime + deadline.remaining()
+        ) {
             let current = self.observeStartupControls(trace: trace, phase: .editorWait, controlScope: controlScope)
             return observations.record(current, state: current.state)
-        }, object: editor)
-        trace.mark(.editorWait, .entered, value: true)
-        let waitCompleted = XCTWaiter.wait(for: [ready], timeout: deadline.remaining()) == .completed
+        }
         trace.mark(.editorWait, .returned, value: waitCompleted)
         let completed = observations.takeCompleted(waitCompleted: waitCompleted)
         let finalState: CherriEditorStartupObservation

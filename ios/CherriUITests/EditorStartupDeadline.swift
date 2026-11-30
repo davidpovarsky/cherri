@@ -82,7 +82,7 @@ struct CherriEditorStartupObservation {
     }
 }
 
-/// Retain only the last predicate evaluation in one actual XCTest wait. The
+/// Retain only the last predicate evaluation in one bounded readiness wait. The
 /// successful evaluation already queried every required control; querying the
 /// same controls again can consume the remaining startup allowance. This is not
 /// a readiness cache across waits: failure clears the candidate and completion
@@ -195,5 +195,40 @@ enum CherriDeadlinePredicateWait {
         let completed = try waiting(remaining)
         let finished = now()
         return completed && finished.isFinite && finished >= observed && finished <= deadline
+    }
+}
+
+/// Evaluate synchronous startup accessibility observations outside an XCTest
+/// predicate waiter. A waiter can cancel an in-flight AX query when its timer
+/// expires. This loop never converts that cancellation into a readiness result.
+/// It admits only observations completed by the same absolute deadline; an AX
+/// call may still block past that deadline and must then fail. The outer test
+/// and process timeouts remain responsible for execution bounds.
+enum CherriEditorStartupPollingWait {
+    static func evaluate(
+        deadline: TimeInterval,
+        now: () -> TimeInterval = { ProcessInfo.processInfo.systemUptime },
+        pause: (TimeInterval) throws -> Void = {
+            RunLoop.current.run(until: Date(timeIntervalSinceNow: $0))
+        },
+        predicate: () throws -> Bool
+    ) rethrows -> Bool {
+        var previous = now()
+        guard deadline.isFinite, previous.isFinite, previous < deadline else { return false }
+        while previous < deadline {
+            let started = now()
+            guard started.isFinite, started >= previous, started < deadline else { return false }
+            let ready = try predicate()
+            let observed = now()
+            guard observed.isFinite, observed >= started, observed <= deadline else { return false }
+            if ready { return true }
+            let remaining = deadline - observed
+            guard remaining.isFinite, remaining > 0 else { return false }
+            try pause(min(0.1, remaining))
+            let resumed = now()
+            guard resumed.isFinite, resumed > observed, resumed <= deadline else { return false }
+            previous = resumed
+        }
+        return false
     }
 }
