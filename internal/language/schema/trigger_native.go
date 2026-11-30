@@ -108,9 +108,13 @@ func BuildNativeTriggerParameters(family string, args map[string]any) (map[strin
 	if _, err := NativeTriggerUUID(args); err != nil {
 		return nil, err
 	}
+	platform, err := nativeTriggerPlatform(args)
+	if err != nil {
+		return nil, err
+	}
 	extra := map[string]any{}
 	for key, value := range args {
-		if key == "uuid" {
+		if key == "uuid" || key == "platform" {
 			continue
 		}
 		if (key == "event" && spec.EventKey != "") || (key == "apps" && spec.AppKey != "") {
@@ -178,7 +182,7 @@ func BuildNativeTriggerParameters(family string, args map[string]any) (map[strin
 			params[spec.AppKey] = descriptors
 		}
 	}
-	if err := encodeExtendedTriggerFields(family, extra, params); err != nil {
+	if err := encodeExtendedTriggerFields(family, platform, extra, params); err != nil {
 		return nil, err
 	}
 	return params, nil

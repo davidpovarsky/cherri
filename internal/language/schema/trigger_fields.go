@@ -308,7 +308,7 @@ var extendedTriggerFields = map[string][]triggerField{
 	"leave":  {{"location", "WFLeaveLocation", triggerLocation}, {"start", "WFLeaveStartTimeComponents", triggerClock}, {"end", "WFLeaveEndTimeComponents", triggerClock}},
 }
 
-func encodeExtendedTriggerFields(family string, args, params map[string]any) error {
+func encodeExtendedTriggerFields(family, platform string, args, params map[string]any) error {
 	f := strings.ToLower(family)
 	// The OS keeps local bookmark / legacy trigger data in its own database.
 	// A shared shortcut may carry an unconfigured trigger header but not a
@@ -334,7 +334,7 @@ func encodeExtendedTriggerFields(family string, args, params map[string]any) err
 			return nil
 		}
 	}
-	for _, field := range extendedTriggerFields[f] {
+	for _, field := range nativeTriggerFields(family, platform) {
 		if value, ok := args[field.alias]; ok {
 			encoded, err := field.encode(value)
 			if err != nil {
@@ -386,14 +386,15 @@ func encodeExtendedTriggerFields(family string, args, params map[string]any) err
 			return fmt.Errorf("soundRecognition requires at least one sound")
 		}
 	case "timeofday":
+		timeKey := nativeTriggerFieldKey(family, platform, "time")
 		if params["WFTimeEvent"] == "time" {
-			if params["WFTimeComponents"] == nil || params["WFTimeOffset"] != nil {
+			if params[timeKey] == nil || params["WFTimeOffset"] != nil {
 				return fmt.Errorf("timeOfDay time requires HH:MM and does not accept solar offset")
 			}
-		} else if params["WFTimeComponents"] != nil {
+		} else if params[timeKey] != nil {
 			return fmt.Errorf("solar timeOfDay does not accept a clock time")
 		}
-		if params["WFRecurrence"] == nil {
+		if params["WFRecurrence"] == nil && platform == "ios" {
 			params["WFRecurrence"] = map[string]any{"frequency": int64(3), "interval": int64(1)}
 		}
 	case "arrive", "leave":
@@ -404,7 +405,7 @@ func encodeExtendedTriggerFields(family string, args, params map[string]any) err
 		if params[prefix+"Location"] == nil {
 			return fmt.Errorf("%s requires a named coordinate location", family)
 		}
-		start, end := params[prefix+"StartTimeComponents"] != nil, params[prefix+"EndTimeComponents"] != nil
+		start, end := params[nativeTriggerFieldKey(family, platform, "start")] != nil, params[nativeTriggerFieldKey(family, platform, "end")] != nil
 		if start != end {
 			return fmt.Errorf("%s time range requires both start and end", family)
 		}
