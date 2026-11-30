@@ -135,6 +135,48 @@ def fixture_mode(fid):
     raise ValueError("DEBUG_LABEL_CONTRACT: unknown mode")
 
 
+# Both frontends materialize the File seed's Base64 literal as a real Text action.
+# Legacy's explicit Map and List sources account for the remaining 2 + 6 actions.
+ACTION_COUNTS = {"plain":171, "dated":177, "typed":203, "dated-typed":212,
+                 "text":204, "dated-text":212}
+BASE_MUTATIONS = (
+    "raw_object_redirected", "original_output_name_lost", "boxed_raw_metadata",
+    "metadata_label_replaced", "cardinality_from_other_object",
+    "range_subtraction_reversed", "range_start_zero", "metadata_append_uses_raw_object",
+    "restore_previous_output_redirected", "clear_has_input", "metadata_clear_has_input",
+    "constant_success_text", "raw_list_item_shifted", "file_bytes_borrow_source",
+    "file_name_borrow_source", "empty_label_key_observation_changed", "wrong_fixed_date",
+    "arbitrary_unowned_nothing", "network_effect",
+)
+FILE_SOURCE_MUTATIONS = (
+    "file_source_literal_changed", "file_source_uuid_missing",
+    "file_source_reference_redirected", "file_source_output_name_lost",
+    "file_source_carrier_reordered", "file_source_literal_inlined",
+    "file_source_reference_type_changed", "extra_unobserved_text_action",
+)
+DATE_MUTATIONS = ("late_creation_date_capture", "different_date_property")
+PREVIEW_MUTATIONS = (
+    "outer_item_not_snapshotted", "outer_index_not_snapshotted", "range_first_reads_last",
+    "range_comparison_inverted", "metadata_loop_owner_changed", "preview_row_name_is_constant",
+    "preview_reads_raw_buffer_directly",
+)
+LEGACY_MUTATIONS = (
+    "authored_legacy_list_clear_has_input", "authored_legacy_list_order_changed",
+    "authored_legacy_list_append_redirected",
+)
+
+
+def expected_action_count(fid):
+    return ACTION_COUNTS[fixture_mode(fid)] + (8 if fid.endswith("-legacy") else 0)
+
+
+def expected_causal_mutation_names(fid):
+    dates, typed, as_text = MODES[fixture_mode(fid)]
+    return (BASE_MUTATIONS + FILE_SOURCE_MUTATIONS + (DATE_MUTATIONS if dates else ()) +
+            (PREVIEW_MUTATIONS if typed or as_text else ()) +
+            (LEGACY_MUTATIONS if fid.endswith("-legacy") else ()))
+
+
 def expected_summary(fid):
     return "CHERRI_QA_DEBUG_LABEL:MODE=" + fixture_mode(fid) + "".join(":" + key + "=" + expected for key, _, expected in FIELDS)
 
@@ -297,6 +339,20 @@ def verify_preview(g, start, end, dates, as_text):
     g.inline.update(range(start,end))
 
 
+def verify_file_seed(g):
+    seed = g.get("fileSeed", "base64encode")
+    decoded = params(g.actions[seed])
+    require(decoded.get("WFEncodeMode") == "Decode", "binary File producer")
+    carrier = g.at(seed - 1, "gettext")
+    literal(carrier.get("WFTextActionText"), "AQIDBA==")
+    require(set(carrier) == {"UUID", "CustomOutputName", "WFTextActionText"} and
+            isinstance(carrier.get("UUID"), str) and carrier["UUID"] and
+            g.uuids.get(carrier["UUID"]) == seed - 1, "binary source witness")
+    name = carrier["CustomOutputName"]
+    require(isinstance(name, str) and name, "binary source output name")
+    g.ref(decoded.get("WFInput"), seed - 1, name)
+
+
 def verify_graph(fid, actions):
     if fid not in SOURCE_HASHES:
         return None
@@ -338,11 +394,7 @@ def verify_graph(fid, actions):
         require(item.get("WFItemType")==tpe,"Map source value type");literal(item.get("WFKey"),key);literal(item.get("WFValue"),value)
     if not legacy:
         require(source_container("listInput","listSeed","list").get("WFItems")==[{"WFItemType":0,"WFValue":"left"},{"WFItemType":0,"WFValue":"right"}],"List source elements and order")
-    p=g.at(g.get("fileSeed"),"base64encode");require(p.get("WFEncodeMode")=="Decode","binary File producer")
-    try: literal(p.get("WFInput"),"AQIDBA==")
-    except ValueError:
-        t=token(p.get("WFInput"));i=g.uuids.get(t.get("OutputUUID"));require(i is not None,"binary source witness")
-        literal(g.at(i,"gettext").get("WFTextActionText"),"AQIDBA==")
+    verify_file_seed(g)
     p=g.linked("fileInput","setitemname","fileSeed");literal(p.get("WFName"),"label-source.bin");require(p.get("WFDontIncludeFileExtension") is False,"File extension contract")
     clears=[i-1 for i,a in enumerate(actions) if kind(a)=="setvariable" and params(a).get("WFVariableName")==LOG]
     require(len(clears)==2 and clears[0]==1,"two owned raw-buffer clears")
@@ -445,8 +497,7 @@ def verify_graph(fid, actions):
     require(all(kind(a) in allowed for a in actions),"unreviewed effect")
     require(not g.inline.intersection(g.collector),"disjoint instrumentation classes")
     require(all(i in g.inline|g.authored_nothing for i,a in enumerate(actions) if kind(a)=="nothing"),"unowned Nothing action")
-    expected_count={"plain":171,"dated":177,"typed":203,"dated-typed":212,"text":204,"dated-text":212}[mode]
-    require(len(actions)==expected_count+(7 if legacy else 0),"unexpected action count")
+    require(len(actions)==expected_action_count(fid),"unexpected action count")
     return {"mode":mode,"sourceSha256":SOURCE_HASHES[fid],"labels":6,"rawBufferExpectedItems":7,
             "metadataContainsRawObjects":False,"originalUUIDAndOutputNamesPreserved":True,
             "nativeValueAndCardinality":"NOT_RUN","datePrecision":"Seconds",
@@ -486,6 +537,17 @@ def verify_causal_mutations(fid, actions):
                   ("wrong_fixed_date",param(g.get("dateInput"),"WFDateActionDate","2002-02-03T04:05:06Z")),
                   ("arbitrary_unowned_nothing",lambda a:a.append({"WFWorkflowActionIdentifier":"is.workflow.actions.nothing","WFWorkflowActionParameters":{}})),
                   ("network_effect",lambda a:a.append({"WFWorkflowActionIdentifier":"is.workflow.actions.downloadurl","WFWorkflowActionParameters":{}}))]
+    file_seed=g.get("fileSeed");file_text=file_seed-1
+    mutations += [
+        ("file_source_literal_changed",param(file_text,"WFTextActionText","AQIDBQ==")),
+        ("file_source_uuid_missing",lambda a:params(a[file_text]).pop("UUID")),
+        ("file_source_reference_redirected",param(file_seed,"WFInput",other)),
+        ("file_source_output_name_lost",lambda a:params(a[file_seed])["WFInput"]["Value"].__setitem__("OutputName","WRONG_FILE_CARRIER")),
+        ("file_source_carrier_reordered",lambda a:a.__setitem__(slice(file_text,file_seed+1),[a[file_seed],a[file_text]])),
+        ("file_source_literal_inlined",param(file_seed,"WFInput","AQIDBA==")),
+        ("file_source_reference_type_changed",lambda a:params(a[file_seed])["WFInput"]["Value"].__setitem__("Type","Variable")),
+        ("extra_unobserved_text_action",lambda a:a.insert(len(a)-1,{"WFWorkflowActionIdentifier":"is.workflow.actions.gettext","WFWorkflowActionParameters":{"WFTextActionText":"unobserved"}})),
+    ]
     if dates:
         mutations += [("late_creation_date_capture",lambda a:a.__setitem__(slice(raw-1,raw+1),[a[raw],a[raw-1]])),
                       ("different_date_property",lambda a:params(a[raw-1])["WFInput"]["Value"]["Aggrandizements"][0].__setitem__("PropertyUserInfo","WFFileModificationDate"))]
@@ -503,6 +565,7 @@ def verify_causal_mutations(fid, actions):
         mutations += [("authored_legacy_list_clear_has_input",param(start+1,"WFInput",other)),
                       ("authored_legacy_list_order_changed",param(start+2,"WFTextActionText","right")),
                       ("authored_legacy_list_append_redirected",param(start+3,"WFInput",other))]
+    require(tuple(name for name,_ in mutations)==expected_causal_mutation_names(fid),"causal mutation inventory")
     rejected=[]
     for name,mutate in mutations:
         damaged=copy.deepcopy(actions);mutate(damaged)
