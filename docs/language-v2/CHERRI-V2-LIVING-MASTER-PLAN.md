@@ -2,7 +2,7 @@
 
 > **Purpose:** Canonical, continuously maintained project briefing for the owner, future ChatGPT Project conversations, and coding agents. This is a **living execution plan**, not an assertion that v2 is finished. Keep its source-controlled copy updated after every meaningful development milestone.
 >
-> **Plan version:** 2.9.19 | **Current audit:** 2026-11-30 | **Status:** P10R15 IN_PROGRESS under the approved staged-release plan. Chapter40 records the current native-trigger implementation and actual component/Apple evidence, with release and automatic-event gates still open. The latest complete historical local A report remains **117/179 PASSED, 2 FAILED, 16 NOT_RUN, 43 PENDING_EXTERNAL, 1 AI_EVAL_NOT_RUN**, **closure_complete=false**, on the source recorded in chapter39; it is not current-release acceptance.
+> **Plan version:** 2.9.20 | **Current audit:** 2026-11-30 | **Status:** P10R15 IN_PROGRESS under the approved staged-release plan. Chapter41 records the frozen compiler, accepted raw505/C0/C1/C2/56 evidence and exact Docs/Skill tuple. Full hosted CI, installed publication and automatic-event gates remain open. The latest complete historical local A report remains **117/179 PASSED, 2 FAILED, 16 NOT_RUN, 43 PENDING_EXTERNAL, 1 AI_EVAL_NOT_RUN**, **closure_complete=false**, on the source recorded in chapter39; it is not current-release acceptance.
 >
 > **Canonical repository location after adoption:** `docs/language-v2/CHERRI-V2-LIVING-MASTER-PLAN.md`. This downloadable copy is a snapshot. A separate ChatGPT Project upload does **not** automatically update when GitHub changes: re-upload the updated copy or retrieve the canonical GitHub version in later conversations.
 
@@ -2966,3 +2966,49 @@ Finish the native import/event diagnosis. Join actual compiler/docs/Skill
 commits, verify installed/public consumers, package/sign, publish the accepted
 staged subset and execute promotion/rollback/reapply before reporting it usable.
 Continue the later stages under the owner's existing authorization.
+
+
+## 41. Frozen trigger preview source and accepted evidence chain — 2026-11-30
+
+C_CODE/C0 is ed1c242afe3c9150ae667d85297c7df1eac6cd9d, with clean
+stamped compiler and migration binaries. Fresh raw505 was executed once and
+independently accepted; equal output bytes do not require a no-op commit.
+C1 8ee7c6ae3b8098c86e1a652fd3e53ebe8719e10a adopts seven actual derived
+ledgers; C2 8f942a14511c0606d99880fc1ab537237258aeff adopts the actual
+canonical contract refresh. C3 192179cd678e11f0ed9064e0cd083c9757b22dce
+records56 gates executed on clean C2:55PASS,R22 BLOCKED_PLATFORM,zeroFAIL.
+The original metadata verifier passed after adoption. Original raw, process,
+source, stream and independent-intake bytes are retained in the
+[exact-source evidence packet](evidence/p15-trigger-preview-ed1c-20261130/manifest.json).
+
+The core evidence covers505 entries (497 callables and8 constructs), seven
+local execution counters at505, six parameter dimensions,925 raw inputs and
+911 dependency files. It grants no Apple event or physical-device credit.
+The C1 additional intake's mistaken full-line signature assumption and its
+narrow source-backed correction are both retained; production code and
+generator output were unchanged. R23 preserves its historical failed baseline
+separately from the current reviewed-source PASS.
+
+D_DOCS d0b97964c05f26ed851fc29d03d38c02e65fc02f passed the complete
+[hosted Docs workflow46342645822](https://github.com/davidpovarsky/cherrilang.org/actions/runs/46342645822)
+against C_CODE, including53 runnable/diagnostic snippets, reference and
+render/search controls,28 trigger families and505 actions plus16 macros.
+The source Skill manifest pins C_CODE/D_DOCS and their actual fingerprints;
+installed/public consumer delivery remains a distinct acceptance step.
+
+The exact C_CODE plain shortcut genuinely ran through official Apple
+x-callback and returned32 expected bytes. Its strict cached-count failure
+remains retained. The notification example's incorrect Get File of Type call
+was replaced with existing typeOf in a fresh signed specimen; automatic
+activation/event observations are collected separately. No private database
+write, invented enable/count parameter, permission bypass or reconstructed
+Apple export is accepted. The iCloud export sign-in wall remains an actual
+external boundary.
+
+The intended release is still the isolated
+v2.3.1-p10r15-trigger-preview.1 candidate. Current full hosted CI, relevant
+native cases, package/install/use, remote activation/rollback/reapply and
+public delivery remain gates. Active and rollback remote tuples are preserved.
+The source/Docs pins do not claim a deployed release, Stage1 completion or
+changed original179 totals. Continue under the approved staged plan; retain
+the original179,physical-device,AI and account boundaries.

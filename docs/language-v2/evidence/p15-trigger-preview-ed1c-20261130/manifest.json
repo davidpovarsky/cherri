@@ -1,0 +1,1016 @@
+{
+  "schema": "cherri-trigger-preview-originals/1",
+  "compilerSource": "ed1c242afe3c9150ae667d85297c7df1eac6cd9d",
+  "gateConsumerSource": "8f942a14511c0606d99880fc1ab537237258aeff",
+  "adoptionSource": "192179cd678e11f0ed9064e0cd083c9757b22dce",
+  "archive": {
+    "path": "originals.zip",
+    "bytes": 1301177,
+    "sha256": "58ba496648982bfc94732298e9d6d4fa7b2ea3d07eb1ae2fe083262d9af1c3e0",
+    "memberCount": 143
+  },
+  "files": [
+    {
+      "path": "raw-producer/artifacts/p10-505-execution-evidence.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/artifacts/p10-505-execution-evidence.json",
+      "bytes": 717893,
+      "sha256": "ba24723f8a6f39212a959aaf6930a69e798a07f662d012d72df6643f541aa342",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/artifacts/p10-505-parameter-contract-evidence.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/artifacts/p10-505-parameter-contract-evidence.json",
+      "bytes": 1814832,
+      "sha256": "1227a09eaa4de8ff8ce2daa8f9bf24d34ef48295cb48a3029ae1e0ec1707a6d1",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/go-env.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/go-env.original.json",
+      "bytes": 683,
+      "sha256": "9e3df34fbb04cca243c9a5e214460f652c31161e24c2ff9459f9bf54778719d3",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/input-witness-after.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/input-witness-after.original.json",
+      "bytes": 242909,
+      "sha256": "141975e938e1b71a7652215f55f112ce49f51bd444531cb954cc9966d2ce0b92",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/input-witness-before.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/input-witness-before.original.json",
+      "bytes": 242909,
+      "sha256": "141975e938e1b71a7652215f55f112ce49f51bd444531cb954cc9966d2ce0b92",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/intent.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/intent.original.json",
+      "bytes": 2189,
+      "sha256": "752a973b4a4386219d2c503fe93aaf6694a50caee63dd45a47c128c266109b5d",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/invocation-pins.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/invocation-pins.original.json",
+      "bytes": 592,
+      "sha256": "ab59944b58d1a8fdc8be3922c90411a33fcc45732601083893124ed8bccffc27",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/originals-manifest.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/originals-manifest.json",
+      "bytes": 3131,
+      "sha256": "b7f4cca732ec96efa367b41b4e037791b203c54512b097ddfc7f6b61b205954a",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/process-start.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/process-start.original.json",
+      "bytes": 74,
+      "sha256": "add51343da42939dcd6c257ba398520eeda24ee75a62a94d9dfa8c647318f706",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/process-terminal.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/process-terminal.original.json",
+      "bytes": 1065,
+      "sha256": "a5e873aebedc4dbfe42bd39e8332abc76f2e9e22b211cfe7aed31fdc714972e6",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/process.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/process.original.json",
+      "bytes": 4136,
+      "sha256": "8ab8bc78c1d91066f49fccaaa2a19a2bcc06f951649e5716f4811b7406f73251",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/raw-input-witness-after.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/raw-input-witness-after.original.json",
+      "bytes": 254537,
+      "sha256": "6b86db70f1b2e026a46090c44e36f94d8f65e64b00322286921e776d926502a2",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/raw-input-witness-before.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/raw-input-witness-before.original.json",
+      "bytes": 254537,
+      "sha256": "6b86db70f1b2e026a46090c44e36f94d8f65e64b00322286921e776d926502a2",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/raw-inputs.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/raw-inputs.original.json",
+      "bytes": 145869,
+      "sha256": "1110e14eaae1661bd305eb996d74c2c59c2ec2c3c305ece898d2ec974ea56e33",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/source-after.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/source-after.original.json",
+      "bytes": 291,
+      "sha256": "7d9cace06e965ccc2dd3b43b63f2fce1d4ba4e6bc81e96dc6e7eca872a978051",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/source-before.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/source-before.original.json",
+      "bytes": 291,
+      "sha256": "7d9cace06e965ccc2dd3b43b63f2fce1d4ba4e6bc81e96dc6e7eca872a978051",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/stderr.original",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/stderr.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/stdout.original.jsonl",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/stdout.original.jsonl",
+      "bytes": 23283,
+      "sha256": "aa38a294ad7d088da23e7b4f1b0235afdb47366f56ed15d96917dea0286d2802",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/submitted-supervisor.py",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/submitted-supervisor.py",
+      "bytes": 22305,
+      "sha256": "c9b1e6a7986a0875d0cf2d29802f1ed4cf33fcf077490e593e24bc95ce7a3fb0",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-producer/toolchain.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/raw-attempt-01/toolchain.original.json",
+      "bytes": 689,
+      "sha256": "57209cb395e4fac615259c42232ab8d556662fb37253f8d5e9145f176b70a26b",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-intake/actual-raw-input-witness.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/independent-intake-01/actual-raw-input-witness.original.json",
+      "bytes": 239495,
+      "sha256": "866e4c12e0a65553307cf28aee6597ec619bc3b52db97037d35fbb78c382b60b",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-intake/input-equivalence.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/independent-intake-01/input-equivalence.original.json",
+      "bytes": 1527,
+      "sha256": "5053ae58fe70d8177a342337d3217b698c8f90f4707e0c66bf3414defc3b1f14",
+      "mode": "0o644"
+    },
+    {
+      "path": "raw-intake/result.original.json",
+      "sourcePath": "/mnt/development/projects/evidence/cherri-stage1-raw505-ed1c242afe3c-20261130/independent-intake-01/result.original.json",
+      "bytes": 8990,
+      "sha256": "09cd8ba87764b56d549f1baba35881f87b12ef0e22b9eb307c0d546854e9ac7a",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/derived/apple-discovered-not-supported.md",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/derived/apple-discovered-not-supported.md",
+      "bytes": 13618,
+      "sha256": "bf8e3601a976f101568b1364cfc0472bd8f47e415448128827b051f476e2b772",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/derived/baseline-state.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/derived/baseline-state.json",
+      "bytes": 2845,
+      "sha256": "bd53b708b47e3d35fe7c8a152fb1fff1200fdca38bb87576d9626cbc656f5c90",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/derived/catalog-supported-by-compiler.md",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/derived/catalog-supported-by-compiler.md",
+      "bytes": 101181,
+      "sha256": "5ebe989ec9fb328ef5eb542d0654b927a86cfd184c05ef9d61593aee49f7fbaf",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/derived/p10-505-catalog-coverage-matrix.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/derived/p10-505-catalog-coverage-matrix.json",
+      "bytes": 1408514,
+      "sha256": "6d009d9264f18c959aa67ad7f65c06176508526f7364c47ebedb5e5710b87915",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/derived/p10-apple-cherri-crosswalk.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/derived/p10-apple-cherri-crosswalk.json",
+      "bytes": 14529,
+      "sha256": "e39f81480e945bb89884794d662e8b4948d03f2f407d3d5d2bc6064b3d53402d",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/derived/p10-pack-15-go-only-audit.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/derived/p10-pack-15-go-only-audit.json",
+      "bytes": 23458,
+      "sha256": "6246fe33a46a497f63819500c472dcb3f4cba1d64ad76d24ee52d14711053ef6",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/derived/pure-pack-portability.md",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/derived/pure-pack-portability.md",
+      "bytes": 3723,
+      "sha256": "e0ae642ca0f886f978512103f5567562b06d67cc174717649301a56edc11ee3f",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/derived-after.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/derived-after.original.json",
+      "bytes": 1252,
+      "sha256": "ec384d6106e57f08f7316db83c0a2fb60c2369af221c0e32c1b7a0acf91c3522",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/derived-before.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/derived-before.original.json",
+      "bytes": 1252,
+      "sha256": "ce8e072fd9f4f7c8fba8980671e34ae0c9e809f3d0861af9a78ac2fe3e091289",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/go-env.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/go-env.original.json",
+      "bytes": 444,
+      "sha256": "83ef7b209a66f82fcadcb5ae0ba8a3977f17f8087c3c302e38e130ed78bf9826",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/input-witness-after.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/input-witness-after.original.json",
+      "bytes": 242909,
+      "sha256": "141975e938e1b71a7652215f55f112ce49f51bd444531cb954cc9966d2ce0b92",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/input-witness-before.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/input-witness-before.original.json",
+      "bytes": 242909,
+      "sha256": "141975e938e1b71a7652215f55f112ce49f51bd444531cb954cc9966d2ce0b92",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/intent.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/intent.original.json",
+      "bytes": 2260,
+      "sha256": "d7f682480ffa3e5483098df17fb6549f4ccdc9475c37a5b0239a217fe5731951",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/invocation-pins.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/invocation-pins.original.json",
+      "bytes": 808,
+      "sha256": "9686c6d9ea8707c11fc5176074b1dee5a2e5317f35f99f7a1f638eb75576a142",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/originals-manifest.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/originals-manifest.json",
+      "bytes": 3973,
+      "sha256": "529d5b5f6f0ce93c42fcebf94a0444d756075ac286adb4657fa25b7141d6ceab",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/process-start.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/process-start.original.json",
+      "bytes": 74,
+      "sha256": "2c7c8c052a2aa1561e52b07ba9a2795864439fbe60ef8a03f2939584816a244c",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/process-terminal.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/process-terminal.original.json",
+      "bytes": 732,
+      "sha256": "390c5d1e71dd5ae5e7c2a490addd72332f22a936d51c79085a9caaceb902fc75",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/process.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/process.original.json",
+      "bytes": 5884,
+      "sha256": "c12bb2d8a6922aaa652d85fe0a41a118b526718b486321a1ed32fdcb1e89a12e",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/raw-equivalence-after.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/raw-equivalence-after.original.json",
+      "bytes": 254739,
+      "sha256": "92ff443ee120512f0f79413458c1be482f6f5d3efabf36329c0832afe5d3fbcd",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/raw-equivalence-before.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/raw-equivalence-before.original.json",
+      "bytes": 254739,
+      "sha256": "92ff443ee120512f0f79413458c1be482f6f5d3efabf36329c0832afe5d3fbcd",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/source-after.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/source-after.original.json",
+      "bytes": 580,
+      "sha256": "adfb47ca89aaba4f9f4dfd2a519af31fe7cfc0209ecfc03dd666f00f654716ea",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/source-before.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/source-before.original.json",
+      "bytes": 179,
+      "sha256": "d485de51728902b5835039a69ddb1def8426473975f45098767ea0548d9e9353",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/stderr.original",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/stderr.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/stdout.original",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/stdout.original",
+      "bytes": 505,
+      "sha256": "143cc6e03de88cf2c21dfcd7da225bb3a602262aacacc0123438f06de7988558",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-producer/submitted-supervisor.py",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/actual-01/submitted-supervisor.py",
+      "bytes": 17105,
+      "sha256": "5273190460d66d1f3afeb9b1fd6ebef28b97227e91c7acb31c347ce3c1a3ab1f",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-intake-red/result.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/independent-intake-01/result.original.json",
+      "bytes": 10390,
+      "sha256": "21f4c0b38e9527adb7a49d0fe6cd0a05509cb228f9a3db9ac365866734800b53",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-intake-corrected/result.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/derived-evidence-ed1c242a/independent-intake-02/result.original.json",
+      "bytes": 12999,
+      "sha256": "064d8f48989d863417f54beea7322c25dd76a451ed84e02137fe7d09c1834ca3",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/catalog-contract-execution.original.log",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/catalog-contract-execution.original.log",
+      "bytes": 2417,
+      "sha256": "7f5cce9f1f906897bd30bf4796d2e1442eec057f6ad285bda93e4d5d66f52c28",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/derived-receipt.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/derived-receipt.original.json",
+      "bytes": 5884,
+      "sha256": "c12bb2d8a6922aaa652d85fe0a41a118b526718b486321a1ed32fdcb1e89a12e",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/go-env.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/go-env.original.json",
+      "bytes": 303,
+      "sha256": "a62de68ebc98c3c71233126da5ee41e9fffabe765b0732685106ab6b2dc5dd38",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/input-witness-after.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/input-witness-after.original.json",
+      "bytes": 242909,
+      "sha256": "141975e938e1b71a7652215f55f112ce49f51bd444531cb954cc9966d2ce0b92",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/input-witness-before.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/input-witness-before.original.json",
+      "bytes": 242909,
+      "sha256": "141975e938e1b71a7652215f55f112ce49f51bd444531cb954cc9966d2ce0b92",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/intent.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/intent.original.json",
+      "bytes": 1488,
+      "sha256": "b96a4fe9b9021f59b09bfc2713401e49ae24119c71d9939851fd2a6ad41a987f",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/originals-manifest.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/originals-manifest.json",
+      "bytes": 2943,
+      "sha256": "8be5f634bd601ee837f7bf3a0b335cd6db897e67936e5a6637908c2c7dffab3c",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/outputs/action-contract-coverage.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/outputs/action-contract-coverage.json",
+      "bytes": 1530476,
+      "sha256": "fafb0aaaa1e7159216e14d6d09ddc1f344cf5529dc6d723134d9e03a0e1e03df",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/outputs/action-contract-coverage.md",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/outputs/action-contract-coverage.md",
+      "bytes": 60259,
+      "sha256": "a22272b2369ba3aa6e4361260daba2754e29fe9541903191588d1c97376f361a",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/outputs/action-contract-execution.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/outputs/action-contract-execution.json",
+      "bytes": 748,
+      "sha256": "7d107ecf0ec0d5399200d90e80089662a04b6171ce4c8b5d1e34cd31db419e43",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/outputs-before.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/outputs-before.original.json",
+      "bytes": 485,
+      "sha256": "bf582d200b35f0a4632dccfe17e3f2f7e1bd52f604a715fe0fdc7e63bf78b0b7",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/process-start.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/process-start.original.json",
+      "bytes": 73,
+      "sha256": "e697502b3938f3971da4051cd5124f384f73425f5b1babd969237d1df476b260",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/process-terminal.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/process-terminal.original.json",
+      "bytes": 681,
+      "sha256": "1338d3749c6412db4bb7fa6a42ee530cec5ae3e5d6687b0d06f04581d8b70a59",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/process.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/process.original.json",
+      "bytes": 2361,
+      "sha256": "6aba91eeed63f2beac3784917095cf4cd97326659f6c725347b8fb967e496954",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/source-after.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/source-after.original.json",
+      "bytes": 358,
+      "sha256": "e82d652d55ee1028dafb1fea40b4ceb3a8a4db0100c7d7d81b18fec8ee9b4d0e",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/source-before.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/source-before.original.json",
+      "bytes": 179,
+      "sha256": "530e79091f369407267bb0967667ddfacf2b2934955d198f33271246cf235b34",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/stderr.original",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/stderr.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/stdout.original",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/stdout.original",
+      "bytes": 239,
+      "sha256": "3389866f6b45a8dd12d5ac4a8a23fdade9a1eaaac9223b43a1d5b48924d980f2",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-producer/submitted-supervisor.py",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/actual-01/submitted-supervisor.py",
+      "bytes": 8382,
+      "sha256": "65c82d3d873dd8bad34d46435b26bd7072530297bcddb40577d78510cb388ba7",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-intake/result.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/independent-intake-01/result.original.json",
+      "bytes": 4252,
+      "sha256": "f32b007e60834276f6db553718d5c2cd4850be46616b9ebfdecaf8e5d4502d1b",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-verify/intent.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/verify-after-C2-01/intent.original.json",
+      "bytes": 871,
+      "sha256": "f6c9868f2285f21744122051f8a8bfbf19a2eff83bfdf93ffdb380ee6c23f1e7",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-verify/result.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/verify-after-C2-01/result.original.json",
+      "bytes": 1176,
+      "sha256": "f9586885343b0471e5f510b25eb490d315e2c0ba524310893a7a42ea222704ef",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-verify/stderr.original",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/verify-after-C2-01/stderr.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "contract-verify/stdout.original",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/contract-evidence-ed1c242a/verify-after-C2-01/stdout.original",
+      "bytes": 239,
+      "sha256": "3389866f6b45a8dd12d5ac4a8a23fdade9a1eaaac9223b43a1d5b48924d980f2",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/execution-result.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/execution-result.original.json",
+      "bytes": 7382,
+      "sha256": "e7ee1aaac0e1fd8400c9e1388c7a610af9792cee90b5e1b466dc0004b2754cb6",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/execution-start.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/execution-start.original.json",
+      "bytes": 2288,
+      "sha256": "28aed6b4d24121c70436a7249010a689ea863d16acc5b2cb538b7a53c7549777",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/gate-results.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/gate-results.original.json",
+      "bytes": 34184,
+      "sha256": "74ba2f9444609c3ad763540eb79c6a67efac1ca76b41f0b496e277b6eeb4318e",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/go-env.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/go-env.original.json",
+      "bytes": 444,
+      "sha256": "83ef7b209a66f82fcadcb5ae0ba8a3977f17f8087c3c302e38e130ed78bf9826",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/input-witness-after.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/input-witness-after.original.json",
+      "bytes": 242909,
+      "sha256": "141975e938e1b71a7652215f55f112ce49f51bd444531cb954cc9966d2ce0b92",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/input-witness-before.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/input-witness-before.original.json",
+      "bytes": 242909,
+      "sha256": "141975e938e1b71a7652215f55f112ce49f51bd444531cb954cc9966d2ce0b92",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/originals-manifest.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/originals-manifest.json",
+      "bytes": 2272,
+      "sha256": "7008ce9ca4ea89c13ac417d506ec2c01f430b2e37256a6ea147b941045fb6674",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/process-start.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/process-start.original.json",
+      "bytes": 73,
+      "sha256": "fd316981c3b103aa7a6dde1506b99d972d73cedd0062ce8e7e8e94bdac966b69",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/process-terminal.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/process-terminal.original.json",
+      "bytes": 810,
+      "sha256": "f983fbdd7d2467b74176641b2944409a1260af90360d43cd40cdf0ef2b34a5f6",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/registry-before.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/registry-before.original.json",
+      "bytes": 24045,
+      "sha256": "50a50d9f0b405aacea7246ebd3f3565e79d30cdd110c9d4947ba528c64e1f9a4",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/source-after.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/source-after.original.json",
+      "bytes": 179,
+      "sha256": "0793498294b689e9546390572e3ba77258990bf53c5991b1925a09793ba4c9cf",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/source-before.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/source-before.original.json",
+      "bytes": 179,
+      "sha256": "0793498294b689e9546390572e3ba77258990bf53c5991b1925a09793ba4c9cf",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/stderr.original",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/stderr.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/stdout.original",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/stdout.original",
+      "bytes": 4415,
+      "sha256": "23d3e1940944e53b37876f8fa326c4a3095455bd1e7ba05a41fb09b63d4b3eb3",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-producer/submitted-supervisor.py",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/actual-01/submitted-supervisor.py",
+      "bytes": 13132,
+      "sha256": "4709a7bc9c302509eb682944c519c82d10ed4f8e47be4dadedc7cc8f18c4d688",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-intake/result.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/independent-intake-01/result.original.json",
+      "bytes": 6692,
+      "sha256": "bd21d204e3b1106fcc1bac97ae2617017644b38f83d095216e5cf5285f137ea7",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-verify/intent.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/verify-after-C3-01/intent.original.json",
+      "bytes": 436,
+      "sha256": "1dff6ba3db31c4aebd755f7ab6f821ce4af9778d7eefd5e99a883a616b711c0a",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-verify/result.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/verify-after-C3-01/result.original.json",
+      "bytes": 740,
+      "sha256": "024e7b571f53afe342b389a158fb1cd25cb2b68d5a0a1e3074d260745a0f6847",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-verify/stderr.original",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/verify-after-C3-01/stderr.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "gates-verify/stdout.original",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/actual56-evidence-ed1c242a/verify-after-C3-01/stdout.original",
+      "bytes": 226,
+      "sha256": "33290c5863e8f8e5eeddbab338d3325efe499ded61c6a02f12baf8f63d222c30",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/manifest.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/manifest.json",
+      "bytes": 7611,
+      "sha256": "99e9e433e593b6c50b66aae38afbd95804be07d5c3ee2f09f1df0102a2208038",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/notification-import-context.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/notification-import-context.json",
+      "bytes": 735,
+      "sha256": "e24d68fa8749efa2a03265b1b08ed53cb7f436307e493d4412593e978f8acbaa",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/notification-import__absence-admission.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/notification-import__absence-admission.json",
+      "bytes": 961,
+      "sha256": "831d14073d25e19e5ce19db9d64ca7969169ceabaa294137d4958acafd148b0a",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/notification-import__library-after__result.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/notification-import__library-after__result.original.json",
+      "bytes": 1413,
+      "sha256": "efb44ac4b46200db5501943b82ea6fcfd767bd162b60d22264155db8def6f261",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/notification-import__library-before__result.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/notification-import__library-before__result.original.json",
+      "bytes": 1844,
+      "sha256": "3a15c9c4a6516a404df8f1318e5dfa5b3e3a11e147a49b19c59c2d55e7dd89ae",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/notification-import__post-import-record-diagnostic.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/notification-import__post-import-record-diagnostic.json",
+      "bytes": 1608,
+      "sha256": "b438b6af09cbddfd103b4edab04e08f19a1ed8d2464190eaa30466021d931d0c",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/notification-import__result.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/notification-import__result.json",
+      "bytes": 3967,
+      "sha256": "643c558c299b6f3bf619a73f30b5cd605dea53450bdaebf42bec406369527ae2",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/plain-import-context.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/plain-import-context.json",
+      "bytes": 728,
+      "sha256": "92d150c28124cb146d25a4ff36ada4c8e1feed4f62d7e9800bc189312988b7bf",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/plain-import__absence-admission.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/plain-import__absence-admission.json",
+      "bytes": 954,
+      "sha256": "6ea9572892367d689d2a4453d62f18c4bc05e9b2bbe50c65562b5e5c078669d7",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/plain-import__library-after__result.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/plain-import__library-after__result.original.json",
+      "bytes": 1406,
+      "sha256": "52a99aeadf755da9edd67a8e2bf96118641d45f6e331783d7a057d8c0591a0c9",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/plain-import__library-before__result.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/plain-import__library-before__result.original.json",
+      "bytes": 1836,
+      "sha256": "ba6b3d62a879c1f78b2529c306ac68aaf4666704799f292d62b48763d52b1ed9",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/plain-import__post-import-record-diagnostic.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/plain-import__post-import-record-diagnostic.json",
+      "bytes": 1601,
+      "sha256": "614e783c0826fe58945b3a032c1d126070f83d743bbed13c353ca545a4035cf4",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/plain-import__result.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/plain-import__result.json",
+      "bytes": 3967,
+      "sha256": "77aa7c56f717b89bccbfc90d32e8f7eac6e4e79978a61a50ebdde5d87e282909",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/plain-xcallback-diagnostic-installed__diagnostic-record-precondition.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/plain-xcallback-diagnostic-installed__diagnostic-record-precondition.json",
+      "bytes": 334,
+      "sha256": "638a88137ac20d6966c5c1ea5c80aaf972b76eb3a5375ad43ef19daebb63e53b",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/plain-xcallback-diagnostic-installed__receiver-image-identity.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/plain-xcallback-diagnostic-installed__receiver-image-identity.json",
+      "bytes": 2366,
+      "sha256": "c9e773008879e06449dab285625b01b4a914f7358898e9708af1e964b812f4bc",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/plain-xcallback-diagnostic-installed__receiver-launch.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/plain-xcallback-diagnostic-installed__receiver-launch.json",
+      "bytes": 371,
+      "sha256": "718622a851b7209fe91a2a7d29161505edc83d98e0aeae65550297bb67ee3cf2",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/plain-xcallback-diagnostic-installed__result.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/plain-xcallback-diagnostic-installed__result.json",
+      "bytes": 1563,
+      "sha256": "fe1971a78734e1644e2f2c44d4123e447c103aafb9b020da9dd9ac8bc2b262c1",
+      "mode": "0o644"
+    },
+    {
+      "path": "native-exact-S/transfer-manifest.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-evidence/current-ed1c242a/import-runtime/transfer-manifest.json",
+      "bytes": 8272,
+      "sha256": "2cd425e08ca15b037147045e4808dd1e257302dc3733de1c1de7f9f920bb5af4",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/cherri-stage1-input-ed1c242a-20261130.cherri",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/cherri-stage1-input-ed1c242a-20261130.cherri",
+      "bytes": 879,
+      "sha256": "e1269419d8e9814e449494e4b7c5d773a4ec94d9619f8621a01a4cc1df28cbf1",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/cherri-stage1-input-ed1c242a-20261130.compile.stderr",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/cherri-stage1-input-ed1c242a-20261130.compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/cherri-stage1-input-ed1c242a-20261130.compile.stdout",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/cherri-stage1-input-ed1c242a-20261130.compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/cherri-stage1-input-ed1c242a-20261130.sign.stderr",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/cherri-stage1-input-ed1c242a-20261130.sign.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/cherri-stage1-input-ed1c242a-20261130.sign.stdout",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/cherri-stage1-input-ed1c242a-20261130.sign.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/cherri-stage1-input-ed1c242a-20261130.unsigned.shortcut",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/cherri-stage1-input-ed1c242a-20261130.unsigned.shortcut",
+      "bytes": 11471,
+      "sha256": "7faeac58da2a47f2d1617f92935261a1f29a6d5f3596ba77504b0e8c2208e2ab",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/cherri-stage1-plain-ed1c242a-20261130.cherri",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/cherri-stage1-plain-ed1c242a-20261130.cherri",
+      "bytes": 95,
+      "sha256": "b03944014fefc9c34ba73c5327f4b9b67359535d9bd4862bf52155487b3eeb3c",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/cherri-stage1-plain-ed1c242a-20261130.compile.stderr",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/cherri-stage1-plain-ed1c242a-20261130.compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/cherri-stage1-plain-ed1c242a-20261130.compile.stdout",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/cherri-stage1-plain-ed1c242a-20261130.compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/cherri-stage1-plain-ed1c242a-20261130.sign.stderr",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/cherri-stage1-plain-ed1c242a-20261130.sign.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/cherri-stage1-plain-ed1c242a-20261130.sign.stdout",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/cherri-stage1-plain-ed1c242a-20261130.sign.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/cherri-stage1-plain-ed1c242a-20261130.unsigned.shortcut",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/cherri-stage1-plain-ed1c242a-20261130.unsigned.shortcut",
+      "bytes": 2208,
+      "sha256": "8ab9d98ce858b3a232ea993649fff522dbddd848eba4b088fd1dad0bdf2bbccb",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/fixture-manifest.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/fixture-manifest.json",
+      "bytes": 10318,
+      "sha256": "5ace35b13783a8e86f49cb5f65f45b8fdb7c7b68c6c3adc26affbff585b1101c",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/signed/cherri-stage1-input-ed1c242a-20261130.manifest.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/signed/cherri-stage1-input-ed1c242a-20261130.manifest.json",
+      "bytes": 863,
+      "sha256": "de23b4b67b984ceb57f836598131006bc2eb838fe7e370ac38bcaf6165f8d4d0",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/signed/cherri-stage1-input-ed1c242a-20261130.shortcut",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/signed/cherri-stage1-input-ed1c242a-20261130.shortcut",
+      "bytes": 23509,
+      "sha256": "e2a34e797815d22171d2cf3fc7e4e42ec64f69bb77b3a8098820b5ceb77d293b",
+      "mode": "0o600"
+    },
+    {
+      "path": "fixtures-exact-S/signed/cherri-stage1-plain-ed1c242a-20261130.manifest.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/signed/cherri-stage1-plain-ed1c242a-20261130.manifest.json",
+      "bytes": 862,
+      "sha256": "e39f69b8bcb351863112a4d99ee9f3a8bb35a1a9663e73afdbb4acc1138e542c",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures-exact-S/signed/cherri-stage1-plain-ed1c242a-20261130.shortcut",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/native-fixtures-ed1c242a/signed/cherri-stage1-plain-ed1c242a-20261130.shortcut",
+      "bytes": 21926,
+      "sha256": "39d177c3c5498d8c6c498fdde1e1972cbb3905c64d189083f79535c9e2ad7c06",
+      "mode": "0o600"
+    },
+    {
+      "path": "compiler/compiler-receipt.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/compiler-cache-ed1c242a/compiler-receipt.json",
+      "bytes": 270,
+      "sha256": "24922449efecf15db4d2c3ca487d5e232c122f9855ebefe90e66ddfae030cf6b",
+      "mode": "0o644"
+    },
+    {
+      "path": "compiler/build-evidence.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/compiler-cache-ed1c242a/build-evidence.json",
+      "bytes": 2474,
+      "sha256": "7a1785092da18537fe409f8d5d5372f372dc0dff3dec985947d9a681de8e3677",
+      "mode": "0o644"
+    },
+    {
+      "path": "compiler/compiler-capabilities.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/compiler-cache-ed1c242a/compiler-capabilities.json",
+      "bytes": 63282,
+      "sha256": "4b21bed7dfbfc36c60b3ed0cb9ed6fd1ace0fb8a083272001336421aaa2bbc33",
+      "mode": "0o644"
+    },
+    {
+      "path": "compiler/cherri.build-info.original",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/compiler-cache-ed1c242a/cherri.build-info.original",
+      "bytes": 3242,
+      "sha256": "8c6f0d4a2eeb779fdbbb83b9cc5c9dcedf656f581ad89fc522cdeb0faca1ff3f",
+      "mode": "0o644"
+    },
+    {
+      "path": "compiler/cherri-migrate.build-info.original",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/compiler-cache-ed1c242a/cherri-migrate.build-info.original",
+      "bytes": 652,
+      "sha256": "d828301f7810af0a8e20b3f45055ebb724a47393a12ccc454b686aebc9acaef5",
+      "mode": "0o644"
+    },
+    {
+      "path": "documentation/intake.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/docs-ci-d0b97964-46342645822/intake.original.json",
+      "bytes": 2871,
+      "sha256": "bcc04c7969367f87f6d475ad32db73b936baeec25f541fe969244276d73440bd",
+      "mode": "0o644"
+    },
+    {
+      "path": "documentation/workflow-run-api.original.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/docs-ci-d0b97964-46342645822/workflow-run-api.original.json",
+      "bytes": 13173,
+      "sha256": "d0c4376434de91e4b65b170820ac3b276fb81605acffe29eebc51b14d232236d",
+      "mode": "0o644"
+    },
+    {
+      "path": "documentation/job-141597641136.original.log",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/docs-ci-d0b97964-46342645822/job-141597641136.original.log",
+      "bytes": 59270,
+      "sha256": "7059986059842d0bbff4831bfe7114ecb4b74fbc55a1aa96bc67678f857fb40d",
+      "mode": "0o644"
+    },
+    {
+      "path": "documentation/job-141597641359.original.log",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/docs-ci-d0b97964-46342645822/job-141597641359.original.log",
+      "bytes": 28768,
+      "sha256": "4252928205001217fa23d7a4135554e11dd7f03804587fe6d39c64d8eaf91359",
+      "mode": "0o644"
+    },
+    {
+      "path": "root/c0-settlement.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/c0-settlement.json",
+      "bytes": 991,
+      "sha256": "2f0ac17e774fd328294c52c411cbb1e3d49ace8a6285c7eda9238e5b17a75e38",
+      "mode": "0o644"
+    },
+    {
+      "path": "root/c1-adoption.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/c1-adoption.json",
+      "bytes": 1044,
+      "sha256": "c64147b9de04ed1a80c749d9f1763d844e4202d18d708ddab9a9fc7635268979",
+      "mode": "0o644"
+    },
+    {
+      "path": "root/c2-adoption.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/c2-adoption.json",
+      "bytes": 767,
+      "sha256": "ee98fdb15fca1fe8615f8ad5d4a66fb0e5b94a4a49965b6668a08b308855136e",
+      "mode": "0o644"
+    },
+    {
+      "path": "root/c3-adoption.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/c3-adoption.json",
+      "bytes": 1040,
+      "sha256": "df211cdcfd0bf7d262e5877caa83d2254549cc99df4a717e32d5e3f8ff58d41b",
+      "mode": "0o644"
+    },
+    {
+      "path": "root/source-S-publication-connector.json",
+      "sourcePath": "/var/cache/cherri-staged-release-20261130/source-S-publication-connector.json",
+      "bytes": 1394,
+      "sha256": "b212f80f415501c57905eac55b4a6233f2ac2138f8d97d7ecbe1098cdd7451df",
+      "mode": "0o644"
+    }
+  ],
+  "scope": "Byte-exact original measurements and independent intakes, including retained failures. Packaging grants no new test or native-event credit."
+}
