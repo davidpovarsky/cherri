@@ -17,6 +17,7 @@ def main():
     p = argparse.ArgumentParser()
     for key in ("signed", "unsigned", "context", "device-data-path", "name", "simulator", "harness", "derived", "output"):
         p.add_argument("--" + key, required=True)
+    p.add_argument("--native-probe-config")
     args = p.parse_args()
     signed = Path(args.signed).resolve()
     data = signed.read_bytes()
@@ -53,7 +54,7 @@ def main():
     with (out / "xctest.log").open("w") as log:
         try:
             before = observe(args.device_data_path, expected, "before", args.unsigned,
-                             args.signed, out / "library-before")
+                             args.signed, out / "library-before", native_probe_config=args.native_probe_config)
             atomic_json(out / "absence-admission.json", admit_absence(before, expected))
             process = subprocess.Popen(cli, stdout=log, stderr=subprocess.STDOUT,
                                        env=env, start_new_session=True)
@@ -69,7 +70,7 @@ def main():
             result["importReceipt"] = wait_file(out / ("ack-" + import_id + ".json"), 90, process)
             result["status"] = result["importReceipt"]["outcome"]
             after = observe(args.device_data_path, expected, "after", args.unsigned,
-                            args.signed, out / "library-after")
+                            args.signed, out / "library-after", native_probe_config=args.native_probe_config)
             binding = bind_new_record(before, after, expected, load_json(receipt, {}))
             atomic_json(out / "new-library-record.json", binding)
             result["storedGraphBound"] = True

@@ -22,7 +22,7 @@ func TestScopedCacheStructuralShapeBoundary(t *testing.T) {
 		{"top_scalar", number, ""},
 		{"cycle", cycle, ""},
 		{"nested_list", &CacheValueShape{Kind: "list", Element: list}, ""},
-		{"nested_null", &CacheValueShape{Kind: "map", Element: &CacheValueShape{Kind: "null"}}, ""},
+		{"nested_null", &CacheValueShape{Kind: "map", Element: &CacheValueShape{Kind: "null"}}, "map<null>"},
 		{"unknown", &CacheValueShape{Kind: "map", Element: &CacheValueShape{Kind: "unknown"}}, ""},
 		{"file", &CacheValueShape{Kind: "map", Element: &CacheValueShape{Kind: "file"}}, ""},
 	} {

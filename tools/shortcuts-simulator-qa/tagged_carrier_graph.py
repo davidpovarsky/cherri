@@ -18,6 +18,7 @@ SOURCE_SHA256 = "8abc203ba48ba97e6c3c28240dd861e3a6b8b4a0b5ac91f7e82334ca528a46e
 CONTRACT_SHA256 = "d1d4ce31aefae34870ccf4316d1cde11af08d2751597df8876f6811d0290fb4c"
 PLACEHOLDER = "\ufffc"
 ACTION_PREFIX = "is.workflow.actions."
+TYPED_LIST_GRAPH = "typed-list-cardinality/1"
 UUID_PATTERN = r"[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}"
 
 
@@ -223,7 +224,7 @@ class ExpectedProgram:
         self.roles["trace_" + stage] = event
 
 
-def expected_program():
+def expected_program(*, typed_list_cells=False):
     p = ExpectedProgram()
     p.emit("comment", WFCommentActionText="ANCHOR_CARD_01_TOP_HEADER")
     p.emit("nothing")
@@ -237,7 +238,31 @@ def expected_program():
     text_witness = p.text("TYPE_WITNESS")
     text_type = p.typeof(output(text_witness))
     text_type64 = p.encode(output(text_type))
-    first_cell = p.cell("list", "1", output(original))
+    if typed_list_cells:
+        # A referenced List is captured once. Its empty, singleton, and multiple
+        # representations must all remain typed List payloads in the value cell.
+        capture = p.emit("getvariable", WFVariable=output(original))
+        cardinality = p.count(output(capture), explicit=True)
+        empty_group = p.begin(output(cardinality), 4, 0.0)
+        dynamic_empty = p.cell("list", "1", {
+            "WFSerializationType": "WFArrayParameterState", "Value": []}, 2)
+        p.otherwise(empty_group)
+        single_group = p.begin(output(cardinality), 4, 1.0)
+        item = p.emit("getitemfromlist", WFInput=output(capture),
+                      WFItemSpecifier="Item At Index", WFItemIndex=1)
+        dynamic_single = p.cell("list", "1", {
+            "WFSerializationType": "WFArrayParameterState", "Value": [
+                {"WFItemType": 3, "WFValue": text_state(PLACEHOLDER, [output(item)])}]}, 2)
+        p.otherwise(single_group)
+        dynamic_many = p.cell("list", "1", output(capture), 2)
+        p.end(single_group)
+        first_cell = p.end(empty_group)
+        p.roles["dynamicListCell"] = {
+            "capture": capture, "count": cardinality, "empty": empty_group,
+            "single": single_group, "item": item, "emptyCell": dynamic_empty,
+            "singleCell": dynamic_single, "multipleCell": dynamic_many, "result": first_cell}
+    else:
+        first_cell = p.cell("list", "1", output(original))
     empty_cell = p.cell("list", "1",
                         {"WFSerializationType": "WFArrayParameterState", "Value": []}, 2)
     cells = p.list([output(first_cell), output(empty_cell)])
@@ -340,7 +365,7 @@ def expected_program():
         mapCell=map_cell, absentCell=absent_cell, cells=cells, mapCells=map_cells,
         mapKeys=keys, mapAlpha=alpha, mapBeta=beta, mapTypeGuardEnd=type_guard_end,
         semantic=semantic, traceEnvelope=trace_envelope, final=final)
-    require(len(p.actions) == 225, "EXPECTED_ACTION_INVENTORY")
+    require(len(p.actions) == (236 if typed_list_cells else 225), "EXPECTED_ACTION_INVENTORY")
     return p
 
 
@@ -452,7 +477,8 @@ def difference(actual, expected, path=""):
 
 
 def validate_actions(actions):
-    expected = expected_program()
+    typed_list_cells = isinstance(actions, list) and len(actions) == 236
+    expected = expected_program(typed_list_cells=typed_list_cells)
     normalized = normalized_actions(actions, expected)
     mismatch = difference(normalized, expected.actions)
     require(mismatch is None, "FULL_ACTION_CONTRACT:" + str(mismatch))
@@ -460,7 +486,7 @@ def validate_actions(actions):
     verify_equality_region(
         actions, region["start"], region["guard"], actions[region["left"]],
         right_source=actions[region["right"]], require=require)
-    return {
+    result = {
         "status": "ENGINEERING_SOURCE_GRAPH_VERIFIED", "actionCount": len(actions),
         "checkedCellIndices": 4, "typeWitnesses": 5,
         "normalization": ["producer/control UUID alpha identity",
@@ -473,6 +499,9 @@ def validate_actions(actions):
         "mapTypeGuardEnd": expected.roles["mapTypeGuardEnd"],
         "nativeCarrierPreservationVerified": False, "appleExecutionAuthenticated": False,
         "formalAcceptanceGranted": False}
+    if typed_list_cells:
+        result["graphModel"] = TYPED_LIST_GRAPH
+    return result
 
 
 def validate_compiled(source, contract, native):

@@ -6,6 +6,7 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/ir"
 	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/syntax"
+	"github.com/electrikmilk/cherri/internal/language/types"
 	"strings"
 )
 
@@ -29,8 +30,9 @@ func (l *Lowerer) lowerCacheBlock(call *syntax.CallExpr) (any, error) {
 	}
 	resultExpr := syntax.BlockResultExpression(body)
 	kind := schema.CacheValueKind(l.exprTypes[call])
+	shape := schema.CacheValueShape(l.exprTypes[call])
 	if resultExpr == nil || kind == "" || schema.CacheValueKind(l.exprTypes[resultExpr]) != kind {
-		return nil, fmt.Errorf("E_CACHE_VALUE_TYPE: cache result requires a matching present persistent source type")
+		return nil, fmt.Errorf("E_CACHE_VALUE_TYPE: cache result requires a matching persistent source type and layout")
 	}
 	previousBinding, previousStatement := l.currentBindingName, l.inExprStmt
 	l.currentBindingName, l.inExprStmt = "", false
@@ -42,7 +44,7 @@ func (l *Lowerer) lowerCacheBlock(call *syntax.CallExpr) (any, error) {
 	}
 	defer restore()
 	result, err := backend.EmitScopedCache(
-		backend.ScopedCacheConfig{Namespace: options.Namespace(kind), Kind: kind, TTL: options.TTL, Global: options.Global, Shape: schema.CacheValueShape(l.exprTypes[call])},
+		backend.ScopedCacheConfig{Namespace: options.Namespace(kind), Kind: kind, TTL: options.TTL, Global: options.Global, Shape: shape},
 		prefix, l.GenerateUUID,
 		func(id string, params map[string]any, uuid, name string) error {
 			nodeID := uuid
@@ -61,7 +63,13 @@ func (l *Lowerer) lowerCacheBlock(call *syntax.CallExpr) (any, error) {
 					return nil, err
 				}
 			}
-			value, err := l.lowerExpression(resultExpr)
+			var value any
+			var err error
+			if types.MayBeAbsent(l.exprTypes[call]) {
+				value, err = l.lowerTypedValueCell(resultExpr, l.exprTypes[call])
+			} else {
+				value, err = l.lowerExpression(resultExpr)
+			}
 			if err != nil {
 				return nil, err
 			}
@@ -81,6 +89,11 @@ func (l *Lowerer) lowerCacheBlock(call *syntax.CallExpr) (any, error) {
 	)
 	if err != nil {
 		return nil, err
+	}
+	if types.MayBeAbsent(l.exprTypes[call]) {
+		value, presence := l.decodeValueCell(result.ProducerID, l.exprTypes[call])
+		l.rememberCellIndexPresence(call, &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: presence})
+		return &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: value}, nil
 	}
 	return &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: result.ProducerID, OutputName: result.ProducerName}, nil
 }

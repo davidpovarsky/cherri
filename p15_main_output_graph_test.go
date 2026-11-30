@@ -93,6 +93,12 @@ func p15M02GraphCases() []p15M02GraphCase {
 		}},
 		{"raw_nothing_then_resolved_text", "native.action(\"is.workflow.actions.nothing\", parameters: native.plist({}))\ntext(\"M02_AFTER_NOTHING\")", func(g *p15FunctionGraph) {
 			g.emit("nothing", nil)
+			// native.plist explicitly authors this empty dictionary. It is not
+			// the absent parameter envelope of the compiler's terminal Nothing.
+			g.expected[0]["WFWorkflowActionParameters"] = map[string]any{}
+			if len(g.actual) > 0 && !reflect.DeepEqual(g.actual[0], g.expected[0]) {
+				g.err = fmt.Errorf("authored native empty parameter envelope changed")
+			}
 			g.emit("gettext", map[string]any{"WFTextActionText": "M02_AFTER_NOTHING"})
 			clear(g)
 		}},
@@ -317,5 +323,51 @@ func TestP15M02MigratedEntryOutput(t *testing.T) {
 				t.Fatal(err)
 			}
 		})
+	}
+}
+
+func TestP15M02AuthoredEmptyParameterEnvelope(t *testing.T) {
+	var selected *p15M02GraphCase
+	for _, spec := range p15M02GraphCases() {
+		if spec.name == "raw_nothing_then_resolved_text" {
+			copy := spec
+			selected = &copy
+		}
+	}
+	if selected == nil {
+		t.Fatal("missing original authored empty-parameter fixture")
+	}
+	actions, _ := p15NoneActions(t, selected.source)
+	if err := p15M02GraphError(actions, *selected); err != nil {
+		t.Fatal("original exact empty-parameter graph", err)
+	}
+	for _, fault := range []string{"absent", "null", "list", "bool", "nonempty", "extra_identity", "extra_envelope_field", "implicit_terminal_empty"} {
+		t.Run(fault, func(t *testing.T) {
+			bad := p15ContainerCloneNative(t, actions)
+			switch fault {
+			case "absent":
+				delete(bad[0], "WFWorkflowActionParameters")
+			case "null":
+				bad[0]["WFWorkflowActionParameters"] = nil
+			case "list":
+				bad[0]["WFWorkflowActionParameters"] = []any{}
+			case "bool":
+				bad[0]["WFWorkflowActionParameters"] = false
+			case "nonempty":
+				bad[0]["WFWorkflowActionParameters"] = map[string]any{"unexpected": false}
+			case "extra_identity":
+				bad[0]["WFWorkflowActionParameters"] = map[string]any{"UUID": "ABCDEF01-2345-4678-89AB-CDEF01234567"}
+			case "extra_envelope_field":
+				bad[0]["unexpected"] = false
+			case "implicit_terminal_empty":
+				bad[len(bad)-1]["WFWorkflowActionParameters"] = map[string]any{}
+			}
+			if err := p15M02GraphError(bad, *selected); err == nil {
+				t.Fatal("changed authored/implicit parameter presence accepted", fault)
+			}
+		})
+	}
+	if err := p15M02GraphError(actions, *selected); err != nil {
+		t.Fatal("controls changed original graph", err)
 	}
 }

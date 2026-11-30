@@ -53,8 +53,11 @@ func editorScopeTypes(scope *Scope) map[string]types.Type {
 				continue
 			}
 			seen[name] = true
-			if symbol == nil || !symbol.Initialized || symbol.Span.Start.Line == 0 ||
-				symbol.Function != nil || symbol.Module != nil || symbol.Setup != nil || symbol.EnumDeclaration {
+			if symbol == nil || !symbol.Initialized || symbol.Function != nil ||
+				symbol.Module != nil || symbol.Setup != nil || symbol.EnumDeclaration {
+				continue
+			}
+			if symbol.Span.Start.Line == 0 && !symbol.nativeTriggerInput {
 				continue
 			}
 			result[name] = symbol.readType()

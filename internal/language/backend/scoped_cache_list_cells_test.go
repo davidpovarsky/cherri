@@ -22,9 +22,9 @@ func TestScopedCacheNestedListShapeBoundary(t *testing.T) {
 		{"cell_on_null", &CacheValueShape{Kind: "null", CellElements: true}, ""},
 		{"cell_on_map", &CacheValueShape{Kind: "map", Element: list, CellElements: true}, ""},
 		{"missing_element", &CacheValueShape{Kind: "list", CellElements: true}, ""},
-		{"map_with_nested", &CacheValueShape{Kind: "map", Element: nested}, ""},
-		{"list_map_with_nested", &CacheValueShape{Kind: "list", Element: &CacheValueShape{Kind: "map", Element: nested}}, ""},
-		{"nested_map", &CacheValueShape{Kind: "list", Element: &CacheValueShape{Kind: "list", Element: &CacheValueShape{Kind: "map", Element: leaf}}, CellElements: true}, ""},
+		{"map_with_nested", &CacheValueShape{Kind: "map", Element: nested}, "map<list<cell<list<number>>>>"},
+		{"list_map_with_nested", &CacheValueShape{Kind: "list", Element: &CacheValueShape{Kind: "map", Element: nested}}, "list<map<list<cell<list<number>>>>>"},
+		{"nested_map", &CacheValueShape{Kind: "list", Element: &CacheValueShape{Kind: "list", Element: &CacheValueShape{Kind: "map", Element: leaf}}, CellElements: true}, "list<cell<list<map<number>>>>"},
 		{"cycle", cycle, ""},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

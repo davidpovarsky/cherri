@@ -20,6 +20,8 @@ MODE = "TAGGED_CARRIER_ENGINEERING_OBSERVATION_ONLY"
 DIAGNOSTIC = "runtime/tagged-carrier-observation.json"
 ENROLLMENT = "tools/shortcuts-simulator-qa/fixtures/" + FIXTURE + ".enrollment.json"
 ENROLLMENT_SHA256 = "8597fbb0d690fb1a894cfdd8d492e61f293722bca83d5d56f1a50e1ae6c296a9"
+TYPED_LIST_ENROLLMENT = "tools/shortcuts-simulator-qa/fixtures/" + FIXTURE + ".typed-list.enrollment.json"
+TYPED_LIST_ENROLLMENT_SHA256 = "a0562c126c17ea8c49a8c95503b905948fd9d17bd7a93736ab7c02b2eae9d942"
 MAX_CALLBACK = 256 * 1024
 MAX_PLIST = 2 * 1024 * 1024
 
@@ -49,32 +51,46 @@ def strict_json(raw):
     return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid)
 
 
-def enrollment(repo):
-    raw = read(repo, ENROLLMENT, 16 * 1024)
-    require(sha(raw) == ENROLLMENT_SHA256, "ENROLLMENT_SOURCE")
+def enrollment_binding(graph_proof=None):
+    require(graph_proof is None or type(graph_proof) is dict, "ENROLLMENT_GRAPH")
+    if graph_proof is None or "graphModel" not in graph_proof:
+        require(graph_proof is None or (type(graph_proof.get("actionCount")) is int
+                and graph_proof["actionCount"] == 225), "ENROLLMENT_GRAPH")
+        return ENROLLMENT, ENROLLMENT_SHA256
+    require(graph_proof.get("graphModel") == graph.TYPED_LIST_GRAPH
+            and type(graph_proof.get("actionCount")) is int
+            and graph_proof["actionCount"] == 236, "ENROLLMENT_GRAPH")
+    return TYPED_LIST_ENROLLMENT, TYPED_LIST_ENROLLMENT_SHA256
+
+
+def enrollment(repo, graph_proof=None):
+    path, digest = enrollment_binding(graph_proof)
+    raw = read(repo, path, 16 * 1024)
+    require(sha(raw) == digest, "ENROLLMENT_SOURCE")
     return strict_json(raw)
 
 
 def prepared(repo, fixture, source, unsigned):
     if fixture != FIXTURE:
         return None
-    enrolled = enrollment(repo)
     contract = read(repo, "tools/shortcuts-simulator-qa/fixtures/" + FIXTURE + ".expected.json", 8192)
     try:
         proof = graph.validate_compiled(source, contract, unsigned)
     except ExpatError as exc:
         raise ValueError("TAGGED_RUNTIME_UNSIGNED_PLIST") from exc
+    enrolled = enrollment(repo, proof)
+    _, enrollment_sha = enrollment_binding(proof)
     require(proof["actionCount"] == enrolled["nativeActionCount"], "ACTION_COUNT")
     return {
         "fixtureId": FIXTURE, "sourceSha256": graph.SOURCE_SHA256,
         "expectedContractSha256": graph.CONTRACT_SHA256,
-        "enrollmentSha256": ENROLLMENT_SHA256, "unsignedPlistSha256": sha(unsigned),
+        "enrollmentSha256": enrollment_sha, "unsignedPlistSha256": sha(unsigned),
         "graph": proof, "diagnosticOnly": True,
         "nativeCarrierPreservationVerified": False, "formalAcceptanceGranted": False,
     }
 
 
-def provenance(repo, root, fixture, commit):
+def provenance(repo, root, fixture, commit, *, with_prepared=False):
     require(fixture == FIXTURE and isinstance(commit, str)
             and re.fullmatch(r"[0-9a-f]{40}", commit), "SOURCE_IDENTITY")
     paths = {"compilerManifest": "compiler-manifest.json",
@@ -98,7 +114,7 @@ def provenance(repo, root, fixture, commit):
                 "runtimeTraceExpectation": "REQUIRED_NDJSON",
                 "sourceSha256": graph.SOURCE_SHA256,
                 "unsignedPlistSha256": proof["unsignedPlistSha256"],
-                "nativeActionCount": 225, "taggedCarrierProbe": proof}
+                "nativeActionCount": proof["graph"]["actionCount"], "taggedCarrierProbe": proof}
     for key, value in expected.items():
         require(same(selected[0].get(key), value), "PREPARED_" + key)
     signing = strict_json(raw["signingProvenance"])
@@ -115,16 +131,20 @@ def provenance(repo, root, fixture, commit):
     expected_signing = {
         "compilerCommitSha": commit, "sourceSha256": graph.SOURCE_SHA256,
         "unsignedPlistSha256": sha(raw["unsignedShortcut"]),
-        "unsignedByteSize": len(raw["unsignedShortcut"]), "nativeActionCount": 225,
+        "unsignedByteSize": len(raw["unsignedShortcut"]), "nativeActionCount": proof["graph"]["actionCount"],
         "signedArtifactSha256": sha(signed), "signedByteSize": len(signed), "headerMagic": "AEA1",
     }
     for key, value in expected_signing.items():
         require(same(target.get(key), value), "SIGNED_" + key)
-    return {key: {"path": paths[key], "bytes": len(data), "sha256": sha(data)}
-            for key, data in raw.items()}
+    bindings = {key: {"path": paths[key], "bytes": len(data), "sha256": sha(data)}
+                for key, data in raw.items()}
+    return (bindings, proof) if with_prepared else bindings
 
 
-def trace_records(text):
+def trace_records(text, *, graph_proof=None):
+    enrollment_path, _ = enrollment_binding(graph_proof)
+    after_sequence = graph.expected_program(
+        typed_list_cells=enrollment_path == TYPED_LIST_ENROLLMENT).roles["trace_after"]
     require(isinstance(text, str) and 0 < len(text.encode("utf-8")) <= 8192, "TRACE_SIZE")
     lines = text.splitlines()
     require(len(lines) == 4 and all(line.strip() for line in lines), "TRACE_FOUR_EVENTS")
@@ -135,7 +155,7 @@ def trace_records(text):
                     "collectorSentinel": "===CHERRI_QA_TRACE_NDJSON_V14==="}
         require(same(records[index], expected), "TRACE_COLLECTOR")
     for index, stage, sequence, action in ((1, "before", 3, "setvariable"),
-                                          (2, "after", 218, "comment")):
+                                          (2, "after", after_sequence, "comment")):
         record = records[index]
         require(isinstance(record, dict), "TRACE_RECORD")
         stamp = record.get("timestamp")
@@ -166,7 +186,8 @@ def evaluate(repo, root, fixture, commit, nonce, expected_output):
     try:
         require(fixture == FIXTURE and expected_output == "", "DIAGNOSTIC_MODE")
         require(isinstance(nonce, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,180}", nonce), "FRESH_NONCE")
-        result["inputBindings"] = provenance(repo, root, fixture, commit)
+        result["inputBindings"], proof = provenance(repo, root, fixture, commit, with_prepared=True)
+        result["enrollmentSha256"] = proof["enrollmentSha256"]
         result["unsignedPlistSha256"] = result["inputBindings"]["unsignedShortcut"]["sha256"]
         raw = read(root, "runtime/callback-events.json", MAX_CALLBACK)
         result["inputBindings"]["callbackEvents"] = {
@@ -185,7 +206,7 @@ def evaluate(repo, root, fixture, commit, nonce, expected_output):
         require(status == "SUCCESS", "CALLBACK_SUCCESS")
         result["observation"] = observation.validate_summary(event.get("resultSummary"))
         result["runGate"] = "PASS"
-        records = trace_records(event.get("tracePayload"))
+        records = trace_records(event.get("tracePayload"), graph_proof=proof["graph"])
         result["traceRecords"] = records
         result["tracePayloadSha256"] = sha(event["tracePayload"].encode("utf-8"))
         result["normalizedTraceSha256"] = sha(trace_bytes(records))
@@ -240,7 +261,7 @@ def apply_assertions(assertions, oracle, repo, root, commit, expected_output):
         runtimeContractMode=MODE, diagnosticOnly=True, semanticContractVerified=False,
         appleExecutionAuthenticated=False, formalAcceptanceGranted=False,
         expectedSemanticOutput="", expectedContractSha256=graph.CONTRACT_SHA256,
-        enrollmentSha256=ENROLLMENT_SHA256, nativeCarrierGoalsMatched=document["nativeCarrierGoalsMatched"],
+        enrollmentSha256=fresh["enrollmentSha256"], nativeCarrierGoalsMatched=document["nativeCarrierGoalsMatched"],
         runtimeContractVerified=verified, runtimeObservationVerified=verified,
         compiledShortcutCallbackVerified=verified, compiledShortcutRuntimeExecuted=verified,
         traceObserved="NDJSON_VERIFIED" if verified else "UNVERIFIED",
@@ -269,7 +290,7 @@ def validate_public_diagnostic(value, root):
         "compiledShortcutCallbackVerified": verified, "compiledShortcutRuntimeExecuted": verified,
         "nativeCarrierGoalsMatched": expected["nativeCarrierGoalsMatched"],
         "expectedSemanticOutput": "", "expectedContractSha256": graph.CONTRACT_SHA256,
-        "enrollmentSha256": ENROLLMENT_SHA256,
+        "enrollmentSha256": expected["enrollmentSha256"],
     }.items():
         require(same(assertions.get(key), wanted), "PUBLIC_ASSERTION_" + key)
     if verified:

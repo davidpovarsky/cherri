@@ -1,0 +1,14 @@
+shortcut "Cache independent presence" {
+    version: "27"
+}
+
+let cached = cache(key: "presence-shapes-example", ttl: 300, global: false) {
+    let value: Optional<List<Optional<Bool>>> = [none, false, true]
+    yield value
+}
+
+var countValue = -1
+if cached != none {
+    countValue = count(cached)
+}
+return countValue

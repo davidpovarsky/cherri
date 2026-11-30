@@ -27,6 +27,7 @@ type legacyScopedBlock struct {
 	pageTarget        string
 	paginateArguments []actionArgument
 	cache             *schema.CacheOptions
+	cacheShape        *backend.CacheValueShape
 	label             string
 	prefix            string
 	next              int
@@ -413,7 +414,10 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 		block.resultType = Nil
 	}
 	if cacheOptions != nil && legacyCacheKind(block.resultType) == "" {
-		parserError("E_CACHE_VALUE_TYPE: cache supports present Text, Number, Bool or Date; complex and other native objects require a qualified persistence codec")
+		block.cacheShape = legacyCacheValueShape(block.result, block.resultStep.vars)
+		if block.cacheShape == nil {
+			parserError("E_CACHE_VALUE_TYPE: cache requires a scalar or immutable source-proven homogeneous literal container; Legacy absence, native/mutable container shapes and File require a qualified type/codec contract")
+		}
 	}
 	definition.outputType = block.resultType
 	if pageCallback {

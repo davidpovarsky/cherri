@@ -40,6 +40,9 @@ __pycache__/
 *.plist
 *.xml
 
+# Preserve the local plist dependency's upstream test fixtures.
+!/third_party/go-plist/testdata/**/*.plist
+
 # Packages
 /packages/
 

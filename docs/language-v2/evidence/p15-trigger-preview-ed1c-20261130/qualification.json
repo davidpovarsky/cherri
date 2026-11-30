@@ -1,0 +1,94 @@
+{
+  "schema": "cherri-trigger-preview-qualification/1",
+  "observedUTC": "2026-11-30T03:56:51.072129+00:00",
+  "version": "v2.3.1-p10r15-trigger-preview.1",
+  "compilerSource": "ed1c242afe3c9150ae667d85297c7df1eac6cd9d",
+  "documentationSource": "d0b97964c05f26ed851fc29d03d38c02e65fc02f",
+  "sourceChain": {
+    "C0": "ed1c242afe3c9150ae667d85297c7df1eac6cd9d",
+    "C1": "8ee7c6ae3b8098c86e1a652fd3e53ebe8719e10a",
+    "C2": "8f942a14511c0606d99880fc1ab537237258aeff",
+    "C3": "192179cd678e11f0ed9064e0cd083c9757b22dce"
+  },
+  "raw": {
+    "actualSource": "ed1c242afe3c9150ae667d85297c7df1eac6cd9d",
+    "entries": 505,
+    "callable": 497,
+    "construct": 8,
+    "sevenExecutionCounters": [
+      505,
+      505,
+      505,
+      505,
+      505,
+      505,
+      505
+    ],
+    "parameterEligiblePassCounts": [
+      347,
+      347,
+      202,
+      98,
+      397,
+      65
+    ],
+    "inputFiles": 925,
+    "dependencyFiles": 911,
+    "independentIntakeSHA256": "09cd8ba87764b56d549f1baba35881f87b12ef0e22b9eb307c0d546854e9ac7a",
+    "nativeOrAppleRuntimeCount": 0
+  },
+  "gates": {
+    "actualSource": "8f942a14511c0606d99880fc1ab537237258aeff",
+    "total": 56,
+    "pass": 55,
+    "fail": 0,
+    "blocked": {
+      "R22": "BLOCKED_PLATFORM"
+    },
+    "verdict": "PARTIAL_WITH_EXTERNAL_BLOCKERS",
+    "independentIntakeSHA256": "bd21d204e3b1106fcc1bac97ae2617017644b38f83d095216e5cf5285f137ea7"
+  },
+  "docs": {
+    "runId": 46342645822,
+    "result": "success",
+    "snippets": {
+      "runnable": 50,
+      "diagnostic": 3,
+      "referenceOnly": 525
+    },
+    "triggerFamilies": 28,
+    "actions": 505,
+    "macros": 16,
+    "goIdentities": 17,
+    "referenceControls": 20,
+    "cacheAndNegativeControls": 14,
+    "renderedSiteControls": 9,
+    "localLinks": 111,
+    "siteDeploymentClaimed": false
+  },
+  "nativeRetainedCheckpoint": {
+    "compilerSource": "ed1c242afe3c9150ae667d85297c7df1eac6cd9d",
+    "qaSource": "052f06cf95909447ad061543bd8998257ad016b4",
+    "genuineAddObserved": [
+      "cherri-stage1-plain-ed1c242a-20261130",
+      "cherri-stage1-input-ed1c242a-20261130"
+    ],
+    "plainOfficialXCallback": {
+      "result": "PASS",
+      "bytes": 32,
+      "sha256": "0075fa83590ab40ab5c1e0e4c422ca565658a4e9a8198f31a9e9eb64beab50a9",
+      "receiverSelfTest": false
+    },
+    "originalStrictImportGate": "FAIL_LIBRARY_STORED_ACTIONS",
+    "automaticTriggerVerified": false,
+    "formalAcceptanceGranted": false,
+    "boundary": "Closed original import/plain-runtime checkpoint; subsequent activation work is separate."
+  },
+  "mainMerged": false,
+  "releasePublished": false,
+  "remotePromoted": false,
+  "stage1Complete": false,
+  "final179Complete": false,
+  "fullHostedCI": "PENDING_ON_RELEASE_CANDIDATE",
+  "originalsManifestSHA256": "0d6b03ed643399b3b9d8f7131585fc3f2ece15aa8b9ea14ab795c1f781521b66"
+}

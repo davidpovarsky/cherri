@@ -73,7 +73,19 @@ func (l *Lowerer) emitValueCell(kind string, value, presence any) *ir.Attachment
 		if present {
 			flag = "1"
 			if kind != "null" {
-				fields[valueCellPayload] = l.functionEnvelopeValue(value)
+				var payload = l.toSemanticValue(l.functionEnvelopeValue(value))
+				if payload.Kind == backend.ValReference {
+					switch kind {
+					case "number":
+						payload.ReferenceFieldKind = backend.ReferenceFieldNumber
+					case "bool":
+						payload = l.toSemanticValue(l.listCellBooleanNumber(payload))
+						payload.ReferenceFieldKind = backend.ReferenceFieldNumber
+					case "map":
+						payload.ReferenceFieldKind = backend.ReferenceFieldDictionary
+					}
+				}
+				fields[valueCellPayload] = payload
 			}
 		} else {
 			fields[valueCellKind] = "none"

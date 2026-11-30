@@ -16,6 +16,10 @@ func (b *scopedCacheEmitter) encodeValueNode(shape *CacheValueShape, value *Refe
 			b.set(out, b.valueText("c2|", shape.childIdentity(), "|", count, "|", payload))
 		})
 	}
+	if shape.Kind == "optional" {
+		b.encodeOptionalNode(shape, value, node)
+		return b.get(out)
+	}
 	if shape.Kind == "list" || shape.Kind == "map" {
 		var values = value
 		if shape.Kind == "map" {
@@ -169,6 +173,8 @@ func (b *scopedCacheEmitter) decodeValueNode(shape *CacheValueShape, text *Refer
 				b.valueLiteral(payload, "null")
 				// The top-level caller reconstructs the private cell directly.
 				b.set(out, b.valueText("null"))
+			case "optional":
+				b.decodeOptionalNode(shape, payload, out)
 			case "list", "map":
 				b.decodeValueCollection(shape, count, payload, out)
 			}
@@ -227,6 +233,8 @@ func (b *scopedCacheEmitter) decodeValueCollection(shape *CacheValueShape, count
 								var fragment = decoded.json
 								if shape.CellElements {
 									fragment = b.listCellJSON(fragment)
+								} else if shape.Element.Kind == "null" {
+									fragment = b.cacheCellJSON("null", nil)
 								}
 								if keyJSON != nil {
 									fragment = b.valueText(keyJSON, ":", fragment)
@@ -295,7 +303,7 @@ func (b *scopedCacheEmitter) readStructuralEnvelope(envelope, now *Reference) {
 								})
 							})
 						}
-						if b.config.Shape.CellElements {
+						if b.config.Shape.requiresReconstructionCheck() {
 							// Native reconstruction must preserve every cell and payload,
 							// including empty inner Lists, before this can become a hit.
 							b.valueValid(func() {

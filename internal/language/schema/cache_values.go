@@ -5,22 +5,14 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/types"
 )
 
-// CacheValueShape admits only present source-proven layouts. The archive does
-// not infer optional presence, recover an untagged union, or persist opaque
-// private container cells as if they were ordinary native content.
+// Presence is supplied by the checked Optional cell, never inferred from native
+// content. Inline Dictionary arrays and native Lists retain their own layouts.
+// File, Date collection leaves, untagged unions and unknown native values still
+// require an independent codec/provenance contract.
 func CacheValueShape(value types.Type) *backend.CacheValueShape {
-	if value == nil || types.MayBeAbsent(value) {
-		return nil
-	}
-	if shape := cacheNestedListShape(value); shape != nil {
-		return shape
-	}
-	if types.JsonNull.Equals(value) {
-		return &backend.CacheValueShape{Kind: "null"}
-	}
-	var child func(types.Type) *backend.CacheValueShape
-	child = func(value types.Type) *backend.CacheValueShape {
-		if value == nil || types.MayBeAbsent(value) {
+	var child func(types.Type, bool) *backend.CacheValueShape
+	child = func(value types.Type, inline bool) *backend.CacheValueShape {
+		if value == nil {
 			return nil
 		}
 		switch {
@@ -30,66 +22,36 @@ func CacheValueShape(value types.Type) *backend.CacheValueShape {
 			return &backend.CacheValueShape{Kind: "number"}
 		case types.Bool.Equals(value):
 			return &backend.CacheValueShape{Kind: "bool"}
+		case types.JsonNull.Equals(value):
+			return &backend.CacheValueShape{Kind: "null"}
 		}
-		switch value := value.(type) {
+		switch typed := value.(type) {
+		case types.OptionalType:
+			var element = child(typed.Inner, false)
+			if element != nil {
+				return &backend.CacheValueShape{Kind: "optional", Element: element}
+			}
 		case types.ListType:
-			var element = child(value.Element)
-			if element == nil || element.Kind == "list" {
-				return nil
+			// Absence/null-bearing inline lists use the shared cell constructors.
+			// A cell payload starts a native, rather than inline, layout.
+			var cells = types.TaggedListElements(typed) && (!inline || types.InlineDataNeedsCells(typed))
+			var element = child(typed.Element, inline && !cells)
+			if element != nil {
+				return &backend.CacheValueShape{Kind: "list", Element: element,
+					CellElements: cells && element.Kind == "list", Inline: !cells && element.Kind == "list"}
 			}
-			return &backend.CacheValueShape{Kind: "list", Element: element}
 		case types.MapType:
-			if !types.Text.Equals(value.Key) {
+			if !types.Text.Equals(typed.Key) {
 				return nil
 			}
-			var element = child(value.Value)
-			if element == nil {
-				return nil
+			var element = child(typed.Value, !types.TaggedMapValues(typed))
+			if element != nil {
+				return &backend.CacheValueShape{Kind: "map", Element: element}
 			}
-			return &backend.CacheValueShape{Kind: "map", Element: element}
 		}
 		return nil
 	}
-	var shape = child(value)
-	if shape == nil || shape.Identity() == "" {
-		return nil
-	}
-	return shape
-}
-
-// Native List-in-List values use cells at every direct List edge. Keep this
-// admission separate from inline Map arrays, whose existing layout is unchanged.
-func cacheNestedListShape(value types.Type) *backend.CacheValueShape {
-	var root, ok = value.(types.ListType)
-	if !ok {
-		return nil
-	}
-	if _, nested := root.Element.(types.ListType); !nested {
-		return nil
-	}
-	var chain func(types.Type) *backend.CacheValueShape
-	chain = func(value types.Type) *backend.CacheValueShape {
-		if value == nil || types.MayBeAbsent(value) {
-			return nil
-		}
-		if list, ok := value.(types.ListType); ok {
-			var element = chain(list.Element)
-			if element == nil {
-				return nil
-			}
-			return &backend.CacheValueShape{Kind: "list", Element: element, CellElements: element.Kind == "list"}
-		}
-		switch {
-		case types.Text.Equals(value):
-			return &backend.CacheValueShape{Kind: "text"}
-		case types.Number.Equals(value):
-			return &backend.CacheValueShape{Kind: "number"}
-		case types.Bool.Equals(value):
-			return &backend.CacheValueShape{Kind: "bool"}
-		}
-		return nil
-	}
-	var shape = chain(value)
+	var shape = child(value, false)
 	if shape == nil || shape.Identity() == "" {
 		return nil
 	}

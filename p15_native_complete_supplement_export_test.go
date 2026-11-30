@@ -18,13 +18,17 @@ import (
 	"howett.net/plist"
 )
 
-const p15NativeCompleteSupplementSchema = "cherri-native-complete-supplement-fixture/1"
+const p15NativeCompleteSupplementHistoricalSchema = "cherri-native-complete-supplement-fixture/1"
+const p15NativeCompleteSupplementSchema = "cherri-native-complete-supplement-fixture/2"
+const p15NativeCompleteSupplementAuthorityProfile = "cherri-native-supplement-trigger-input/1"
 const p15NativeCompleteSupplementInputPath = "tests/language-v2/rp26-partial-marker-inputs.json"
 const p15NativeCompleteSupplementInputSHA = "daaf59cfe0961598548c8d6f7756cd9adb1f118b0161e029ab337b6c8dbd8433"
 
-var p15NativeCompleteSupplementAuthorities = map[string]string{
+// Historical export records retain this literal map and their original schema.
+// Current records carry an explicit successor profile, never revised old bytes.
+var p15NativeCompleteSupplementHistoricalAuthorities = map[string]string{
 	"build_profile.go":                                     "c2fcfa5f7a46eda8a16ce3fe7ea8aa6ced74191b38bdb8019aa9623d53aa60ae",
-	"language_emit_adapter.go":                             "4b94b127c5c6544325fa71fa90dc1d154642fdc49882fc41ee9363687bcc5ab7",
+	"language_emit_adapter.go":                             "3d5b6845843e352322cc3849d751ba3292943c597b436ce25e5dbcd905e2e4b9",
 	"p15_binding_defaults_acceptance_test.go":              "284b630f0745d668e24d3a1fe43789116430ffd84ca547ed25e2518d03655c7b",
 	"p15_brg15_joined_transport_test.go":                   "9057c6665be907cbedc3de764a3dac1da949c094cce01ddef1489c356510f0f8",
 	"p15_call_order_test.go":                               "4dfe0da5d869269c435933f622423a47b74d02c6ff5667f7b40a8211b0d17c06",
@@ -40,6 +44,17 @@ var p15NativeCompleteSupplementAuthorities = map[string]string{
 	"tests/language-v2/v2-rp26-caller-input-void.cherri":   "05468279cb487a100815d5eb0d4068b381a5958c6a19d90c6f8c1a46db41c10e",
 	"tests/runtime_poc/CherriBindingCapturePOC.cherri":     "4c649f8d53ed164b73a0324b7941999e5c9e849d28670655fafc13c87cee5558",
 }
+
+// The only reviewed authority delta is TriggerOutput support in the existing
+// adapter. Source/oracle/event authorities keep their original exact byte pins.
+var p15NativeCompleteSupplementAuthorities = func() map[string]string {
+	var current = make(map[string]string, len(p15NativeCompleteSupplementHistoricalAuthorities))
+	for path, digest := range p15NativeCompleteSupplementHistoricalAuthorities {
+		current[path] = digest
+	}
+	current["language_emit_adapter.go"] = "4b94b127c5c6544325fa71fa90dc1d154642fdc49882fc41ee9363687bcc5ab7"
+	return current
+}()
 
 type p15NativeCompleteSupplementCase struct {
 	requirement, name, source, filename string
@@ -442,7 +457,8 @@ func p15NativeCompleteSupplementRecord(spec p15NativeCompleteSupplementCase, raw
 		"schema": p15NativeCompleteSupplementSchema, "requirement": spec.requirement, "caseId": spec.name,
 		"dialect": "v2", "buildProfile": string(profile),
 		"originalProductionTests": spec.productionTests, "originalSourceHelper": spec.sourceHelper, "originalGraphOracle": spec.oracle,
-		"sourceAuthorityPath": spec.authority, "sourceAuthoritySha256": p15NativeCompleteSupplementAuthorities[spec.authority],
+		"sourceAuthorityProfile": p15NativeCompleteSupplementAuthorityProfile,
+		"sourceAuthorityPath":    spec.authority, "sourceAuthoritySha256": p15NativeCompleteSupplementAuthorities[spec.authority],
 		"sourceAuthorities": p15NativeCompleteSupplementAuthorities, "compileFilename": spec.filename,
 		"sourceBase64": base64.StdEncoding.EncodeToString(source), "sourceSha256": p15NativeCompleteSupplementSHA(source), "sourceBytes": len(source),
 		"unsignedBase64": base64.StdEncoding.EncodeToString(raw), "unsignedSha256": p15NativeCompleteSupplementSHA(raw), "unsignedBytes": len(raw),
@@ -508,6 +524,11 @@ func TestP15NativeCompleteSupplementExportGuards(t *testing.T) {
 			unsigned, err := base64.StdEncoding.DecodeString(fixture["unsignedBase64"].(string))
 			if err != nil || !bytes.Equal(unsigned, raw) || p15NativeCompleteSupplementSHA(unsigned) != fixture["unsignedSha256"] {
 				t.Fatal("export unsigned bytes differ", err)
+			}
+			if fixture["schema"] != p15NativeCompleteSupplementSchema ||
+				fixture["sourceAuthorityProfile"] != p15NativeCompleteSupplementAuthorityProfile ||
+				!reflect.DeepEqual(fixture["sourceAuthorities"], p15NativeCompleteSupplementAuthorities) {
+				t.Fatal("current export lost its exact source authority profile")
 			}
 			for _, key := range []string{"nativeExecuted", "rawNativeTypesObserved", "rawNativeValuesObserved", "formalAcceptanceGranted"} {
 				if value, present := fixture[key]; !present || value != false {

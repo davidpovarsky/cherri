@@ -6,17 +6,21 @@ type CacheValueShape struct {
 	Kind         string
 	Element      *CacheValueShape
 	CellElements bool
+	Inline       bool
 }
 
 func (shape *CacheValueShape) Identity() string {
 	var seen = map[*CacheValueShape]bool{}
-	var hasCells, hasMap bool
 	var identity func(*CacheValueShape, bool) string
 	identity = func(value *CacheValueShape, root bool) string {
 		if value == nil || seen[value] {
 			return ""
 		}
+		if value.Inline && (value.Kind != "list" || value.Element == nil || value.Element.Kind != "list") {
+			return ""
+		}
 		seen[value] = true
+		defer delete(seen, value)
 		if value.CellElements && (value.Kind != "list" || value.Element == nil || value.Element.Kind != "list") {
 			return ""
 		}
@@ -26,15 +30,21 @@ func (shape *CacheValueShape) Identity() string {
 				return value.Kind
 			}
 		case "null":
-			if root && value.Element == nil {
+			if value.Element == nil && !value.CellElements && !value.Inline {
 				return "null"
 			}
-		case "list", "map":
-			if value.Element == nil || value.Kind == "list" && (value.Element.Kind == "list") != value.CellElements {
+		case "optional":
+			if value.CellElements || value.Inline || value.Element == nil || value.Element.Kind == "optional" {
 				return ""
 			}
-			hasCells = hasCells || value.CellElements
-			hasMap = hasMap || value.Kind == "map"
+			if child := identity(value.Element, false); child != "" {
+				return "optional<" + child + ">"
+			}
+		case "list", "map":
+			if value.Element == nil || value.Kind == "map" && value.Inline ||
+				value.Kind == "list" && (value.Element.Kind == "list" && !value.Inline) != value.CellElements {
+				return ""
+			}
 			var child = identity(value.Element, false)
 			if child != "" {
 				if value.CellElements {
@@ -45,13 +55,14 @@ func (shape *CacheValueShape) Identity() string {
 		}
 		return ""
 	}
-	var result = identity(shape, true)
-	// Inline Dictionary arrays have a different recursive storage layout. Only
-	// pure List chains own the new native List-cell reconstruction contract.
-	if hasCells && hasMap {
-		return ""
-	}
-	return result
+	return identity(shape, true)
+}
+
+// Cells at any depth must survive native reconstruction before a hit can be
+// published. Inline arrays retain their distinct source-selected layout.
+func (shape *CacheValueShape) requiresReconstructionCheck() bool {
+	return shape != nil && (shape.CellElements || shape.Inline || shape.Kind == "optional" ||
+		shape.Element != nil && (shape.Element.Kind == "null" || shape.Element.requiresReconstructionCheck()))
 }
 
 // childIdentity is used only after the complete root contract was validated.

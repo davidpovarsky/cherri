@@ -22,13 +22,13 @@ func TestCacheStructuralAdmission(t *testing.T) {
 		{types.NewList(types.NewMap(types.Text, types.NewList(types.Number))), "list<map<list<number>>>"},
 		{types.JsonNull, "null"},
 		{types.NewList(types.NewList(types.Number)), "list<cell<list<number>>>"},
-		{types.NewList(types.NewOptional(types.Bool)), ""},
-		{types.NewMap(types.Text, types.JsonNull), ""},
+		{types.NewList(types.NewOptional(types.Bool)), "list<optional<bool>>"},
+		{types.NewMap(types.Text, types.JsonNull), "map<null>"},
 		{types.NewMap(types.Number, types.Text), ""},
 		{types.NewList(types.Date), ""},
 		{types.NewList(types.File), ""},
 		{types.NewList(types.Unknown), ""},
-		{types.NewOptional(types.JsonNull), ""},
+		{types.NewOptional(types.JsonNull), "optional<null>"},
 	} {
 		t.Run(tc.value.String(), func(t *testing.T) {
 			if got := CacheValueKind(tc.value); got != tc.kind {

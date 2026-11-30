@@ -1,0 +1,142 @@
+"""Source/profile negatives only; these controls confer no native authority."""
+from __future__ import annotations
+
+import ast
+import copy
+import hashlib
+import json
+from pathlib import Path
+import unittest
+from unittest import mock
+
+import native_complete_supplement_fixtures as supplement
+from native_go_fixture_stream import FixtureRejected
+
+
+class SupplementAuthorityProfileTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(supplement.__file__).resolve().parents[2]
+        self.value = {
+            "schema": supplement.EXPORT_SCHEMA,
+            "sourceAuthorityProfile": supplement.AUTHORITY_PROFILE,
+            "sourceAuthorities": copy.deepcopy(supplement.AUTHORITIES),
+        }
+
+    def test_current_profile_preserves_the_complete_historical_authority_map(self):
+        supplement.validate_authority_profile(self.value)
+        self.assertEqual(self.value["schema"], "cherri-native-complete-supplement-fixture/2")
+        self.assertEqual(self.value["sourceAuthorityProfile"], "cherri-native-supplement-trigger-input/1")
+        self.assertEqual(len(supplement.HISTORICAL_AUTHORITIES), 16)
+        self.assertEqual(supplement.HISTORICAL_AUTHORITIES["language_emit_adapter.go"],
+                         "3d5b6845843e352322cc3849d751ba3292943c597b436ce25e5dbcd905e2e4b9")
+        self.assertEqual(supplement.AUTHORITIES["language_emit_adapter.go"],
+                         "4b94b127c5c6544325fa71fa90dc1d154642fdc49882fc41ee9363687bcc5ab7")
+        differences = {key for key in supplement.HISTORICAL_AUTHORITIES
+                       if supplement.HISTORICAL_AUTHORITIES[key] != supplement.AUTHORITIES[key]}
+        self.assertEqual(differences, {"language_emit_adapter.go"})
+        self.assertEqual(set(supplement.HISTORICAL_AUTHORITIES), set(supplement.AUTHORITIES))
+        self.assertIsNot(supplement.HISTORICAL_AUTHORITIES, supplement.AUTHORITIES)
+
+    def test_unknown_or_relabelled_historical_profiles_are_rejected_without_mutation(self):
+        mutations = {
+            "old_schema": lambda v: v.update(schema=supplement.HISTORICAL_EXPORT_SCHEMA),
+            "missing_schema": lambda v: v.pop("schema"),
+            "missing_profile": lambda v: v.pop("sourceAuthorityProfile"),
+            "boolean_profile": lambda v: v.update(sourceAuthorityProfile=True),
+            "unknown_profile": lambda v: v.update(sourceAuthorityProfile="cherri-native-supplement-trigger-input/2"),
+            "empty_profile": lambda v: v.update(sourceAuthorityProfile=""),
+            "historical_map_under_current_profile": lambda v: v.update(
+                sourceAuthorities=copy.deepcopy(supplement.HISTORICAL_AUTHORITIES)),
+            "arbitrary_adapter": lambda v: v["sourceAuthorities"].update(language_emit_adapter_go="0" * 64),
+            "missing_authorities": lambda v: v.pop("sourceAuthorities"),
+            "list_authorities": lambda v: v.update(sourceAuthorities=list(supplement.AUTHORITIES)),
+            "null_authorities": lambda v: v.update(sourceAuthorities=None),
+        }
+        for label, mutate in mutations.items():
+            with self.subTest(corruption=label):
+                value = copy.deepcopy(self.value)
+                mutate(value)
+                original = json.dumps(value, sort_keys=True)
+                with self.assertRaisesRegex(FixtureRejected, "SUPPLEMENT_SOURCE_AUTHORITY_PROFILE"):
+                    supplement.validate_authority_profile(value)
+                self.assertEqual(json.dumps(value, sort_keys=True), original)
+
+    def test_every_current_authority_requires_exact_path_value_and_type(self):
+        for path in supplement.AUTHORITIES:
+            for value in (None, True, 0, "0" * 64):
+                with self.subTest(path=path, replacement=value):
+                    changed = copy.deepcopy(self.value)
+                    changed["sourceAuthorities"][path] = value
+                    with self.assertRaisesRegex(FixtureRejected, "SUPPLEMENT_SOURCE_AUTHORITY_PROFILE"):
+                        supplement.validate_authority_profile(changed)
+            with self.subTest(missing=path):
+                changed = copy.deepcopy(self.value)
+                del changed["sourceAuthorities"][path]
+                with self.assertRaisesRegex(FixtureRejected, "SUPPLEMENT_SOURCE_AUTHORITY_PROFILE"):
+                    supplement.validate_authority_profile(changed)
+
+    def test_fixture_boundary_checks_profile_before_any_graph_credit(self):
+        case = next(value for value in supplement.CASES if value["requirement"] != "RP26")
+        stub = {key: None for key in supplement.KEYS}
+        stub.update(self.value)
+        # A profile alone never supplies the required original source or graph.
+        with self.assertRaisesRegex(FixtureRejected, "SUPPLEMENT_ORIGINAL_CASE_BINDING"):
+            supplement.validate_fixture(stub, case)
+        stub["sourceAuthorities"] = copy.deepcopy(supplement.HISTORICAL_AUTHORITIES)
+        with self.assertRaisesRegex(FixtureRejected, "SUPPLEMENT_SOURCE_AUTHORITY_PROFILE"):
+            supplement.validate_fixture(stub, case)
+        stub["sourceAuthorities"] = copy.deepcopy(supplement.AUTHORITIES)
+        del stub["sourceAuthorityProfile"]
+        with self.assertRaisesRegex(FixtureRejected, "SUPPLEMENT_EXPORT_SCHEMA"):
+            supplement.validate_fixture(stub, case)
+
+    def test_historical_record_shape_cannot_be_rewritten_as_a_current_record(self):
+        case = next(value for value in supplement.CASES if value["requirement"] != "RP26")
+        historical = {key: None for key in supplement.KEYS if key != "sourceAuthorityProfile"}
+        historical.update(schema=supplement.HISTORICAL_EXPORT_SCHEMA,
+                          sourceAuthorities=copy.deepcopy(supplement.HISTORICAL_AUTHORITIES))
+        before = json.dumps(historical, sort_keys=True).encode()
+        with self.assertRaisesRegex(FixtureRejected, "SUPPLEMENT_EXPORT_SCHEMA"):
+            supplement.validate_fixture(historical, case)
+        self.assertEqual(json.dumps(historical, sort_keys=True).encode(), before)
+        self.assertNotIn("sourceAuthorityProfile", historical)
+
+    def test_all_physical_source_authority_changes_fail_before_collection(self):
+        original_read = Path.read_bytes
+        for path in supplement.AUTHORITIES:
+            with self.subTest(changedSource=path):
+                target = self.root / path
+                def changed_read(actual, target=target):
+                    raw = original_read(actual)
+                    return raw + b"\n" if actual == target else raw
+                with mock.patch.object(Path, "read_bytes", autospec=True, side_effect=changed_read):
+                    with self.assertRaisesRegex(FixtureRejected, "ORIGINAL_SUPPLEMENT_SOURCE_CHANGED"):
+                        supplement.original_events()
+
+    def test_all_three_event_authorities_remain_bound(self):
+        self.assertEqual(len(supplement.PROTOCOL["eventAuthorities"]), 3)
+        original_read = Path.read_bytes
+        for path in supplement.PROTOCOL["eventAuthorities"]:
+            with self.subTest(changedEventAuthority=path):
+                target = self.root / path
+                def changed_read(actual, target=target):
+                    raw = original_read(actual)
+                    return raw + b"\n" if actual == target else raw
+                with mock.patch.object(Path, "read_bytes", autospec=True, side_effect=changed_read):
+                    with self.assertRaisesRegex(FixtureRejected, "ORIGINAL_SUPPLEMENT_EVENT_AUTHORITY"):
+                        supplement.original_events()
+
+    def test_original_protocol_bytes_and_all_456_events_are_preserved(self):
+        tree = ast.parse(Path(supplement.__file__).read_text())
+        literals = [ast.literal_eval(node.value.args[0]) for node in tree.body
+                    if isinstance(node, ast.Assign)
+                    and any(isinstance(target, ast.Name) and target.id == "PROTOCOL" for target in node.targets)]
+        self.assertEqual(len(literals), 1)
+        self.assertEqual(hashlib.sha256(literals[0].encode()).hexdigest(), "66b2555fdb61b44e901132cfd3407e397ae915e0a719178fa58d2b217eec4b28")
+        self.assertEqual(len(supplement.original_events()), 456)
+        self.assertEqual(len({name.split("/")[0] for name in supplement.REQUIRED_EVENTS}), 14)
+        self.assertEqual(len(supplement.CASES), 13)
+
+
+if __name__ == "__main__":
+    unittest.main()

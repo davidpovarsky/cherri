@@ -9,22 +9,28 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/types"
 )
 
-// Only a direct present List chain owns this representation. Optional, union,
-// Map and other layouts continue through their existing constructors.
+// A checked List payload keeps its entire native cardinality, including inside
+// an Optional cell. Its nested cells and Maps have explicit Dictionary fields.
 func presentListCellTarget(value types.Type) (types.ListType, bool) {
-	var list, okay = value.(types.ListType)
+	var list, okay = presentType(value).(types.ListType)
 	if !okay {
 		return types.ListType{}, false
 	}
-	var leaf = list.Element
-	for {
-		var child, nested = leaf.(types.ListType)
-		if !nested {
-			break
+	var supported func(types.Type) bool
+	supported = func(value types.Type) bool {
+		value = presentType(value)
+		if value == nil {
+			return false
 		}
-		leaf = child.Element
+		switch typed := value.(type) {
+		case types.ListType:
+			return supported(typed.Element)
+		case types.MapType:
+			return types.Text.Equals(typed.Key) && supported(typed.Value)
+		}
+		return value.Equals(types.Text) || value.Equals(types.Number) || value.Equals(types.Bool) || value.Equals(types.JsonNull)
 	}
-	return list, leaf != nil && (leaf.Equals(types.Text) || leaf.Equals(types.Number) || leaf.Equals(types.Bool))
+	return list, supported(list.Element)
 }
 
 func (l *Lowerer) finishTypedListCell(expr syntax.Expression, value any, target types.ListType) (*ir.AttachmentToken, error) {
@@ -85,7 +91,7 @@ func (l *Lowerer) listCellItemValue(value backend.SemanticValue, element types.T
 	if value.Kind != backend.ValReference {
 		return value
 	}
-	if _, nested := element.(types.ListType); nested {
+	if types.RequiresValueCell(element) || presentType(element).Kind() == types.KindMap {
 		value.ReferenceFieldKind = backend.ReferenceFieldDictionary
 	} else if element.Equals(types.Bool) {
 		value = l.toSemanticValue(l.listCellBooleanNumber(value))

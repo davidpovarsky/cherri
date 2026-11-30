@@ -67,14 +67,14 @@ func (options CacheOptions) Namespace(kind string) string {
 	if options.Global {
 		scope = "global"
 	}
-	if kind == "null" || strings.HasPrefix(kind, "list<") || strings.HasPrefix(kind, "map<") {
+	if kind == "null" || strings.HasPrefix(kind, "list<") || strings.HasPrefix(kind, "map<") || strings.HasPrefix(kind, "optional<") {
 		var shape = sha256.Sum256([]byte(kind))
 		return "cherri.cache.v2." + scope + "." + hex.EncodeToString(shape[:]) + "." + hex.EncodeToString(sum[:])
 	}
 	return "cherri.cache.v1." + scope + "." + kind + "." + hex.EncodeToString(sum[:])
 }
 func CacheValueKind(value types.Type) string {
-	if value == nil || types.MayBeAbsent(value) {
+	if value == nil {
 		return ""
 	}
 	switch {
@@ -150,7 +150,7 @@ func init() {
 			parameter("global", types.Bool, true), parameter("sensitive", types.Bool, true), parameter("allowSensitive", types.Bool, true)},
 		EvidenceStatus: EvidenceInferred, Docs: ActionDocs{
 			Title: "Cache Typed Value with TTL", Category: "storage",
-			Description:      "Scoped block with no block parameters. Lazy iOS27 Stored Content cache for present source-typed Text, Number, Bool and Date in Legacy/V2. V2 additionally admits source-proven Map<Text,T>/List<T> with recursive Text/Number/Bool leaves and definite JsonNull. Direct nested Lists are supported as present homogeneous pure List chains with Text/Number/Bool leaves; their hits reconstruct and revalidate the complete typed structure. Structural v2 archives validate full recursive type, counts and canonical text; nonempty path-free Unicode Map keys are supported, while an unsupported runtime key/leaf skips persistence and returns the original body value. JsonNull reconstructs its canonical private cell; Optional/None, mixed/unknown values, Map-containing types with a List directly inside another List, null/Date/File collection leaves, Record, Legacy containers and File remain unsupported. Date retains exact epoch-offset reconstruction guards. Literal key/ttl/scope, sensitive opt-in, ttl0 bypass, post-body expiry, rollback and policy misses are preserved. Native parser/conversion/storage errors, atomic compare-and-set and native/iPad acceptance remain outside this source implementation.",
+			Description:      "Scoped value body with lazy iOS27 Stored Content persistence. Existing v1 scalar/Date and v2 structural archives retain their exact type/scope/TTL identities. V2 admits source-proven recursive Map<Text,T>/List<T>, Optional<T> and JsonNull with Text/Number/Bool/JsonNull leaves. Optional presence is independent from false, zero and empty values, including typed None; private cells are granted by source types, not marker-looking user Maps. Native List cells and inline Dictionary arrays retain distinct recursive layouts and complete reconstruction checks. Legacy admits scalar/Date plus homogeneous immutable literal containers with fully inferred leaves, but cannot manufacture Optional/native-cell provenance from coarse array/dictionary types. File, Date collection leaves, untyped None, unions, Record and unknown native values remain explicit boundaries. Path-free nonempty Unicode Map keys, captured input, once-only lazy body, ttl0 bypass, post-body expiry, privacy, rollback and policy misses are preserved. Unsupported runtime keys/leaves skip persistence and return the body value. Native conversion/storage failures, atomicity and signed Apple/iPad runtime acceptance remain separate requirements.",
 			InsertionSnippet: "cache(key:\"key\", ttl:300) { <#typed value#> }",
 		},
 	}

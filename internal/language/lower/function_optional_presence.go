@@ -139,6 +139,9 @@ func (l *Lowerer) hasOptionalPresence(expr syntax.Expression) bool {
 		name = callee.TypeName + "." + callee.Member
 	}
 	fn := l.functions[name]
+	if fn == nil && name == "cache" && call.Block != nil && types.MayBeAbsent(l.exprTypes[call]) {
+		return true
+	}
 	return fn != nil && l.optionalFunctionParameter(fn.ReturnType)
 }
 

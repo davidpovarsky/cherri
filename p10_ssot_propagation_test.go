@@ -538,6 +538,7 @@ func copyIsolatedSSoTWorkspace(t *testing.T) string {
 
 	copyDir("actions")
 	copyDir("internal")
+	copyDir("third_party/go-plist")
 	copyDir("tools/language-schema")
 	copyFile("docs/apple-runtime/macos-27/parameter-encodings.json")
 	copyFile("docs/apple-runtime/p10/p10-505-catalog-coverage-matrix.json")

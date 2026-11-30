@@ -16,6 +16,9 @@ func p15N01GraphResult(actions []map[string]any) (float64, error) {
 	if err := p15M02MainVoidBoundaryError(actions); err != nil {
 		return 0, err
 	}
+	if err := p15ClipboardIdentityError(actions, 1); err != nil {
+		return 0, err
+	}
 	var outputs = map[string]float64{}
 	var variables = map[string]float64{}
 	var read func(any) (float64, error)
@@ -62,7 +65,7 @@ func p15N01GraphResult(actions []map[string]any) (float64, error) {
 		"number":       {"UUID", "CustomOutputName", "WFNumberActionNumber"},
 		"math":         {"UUID", "CustomOutputName", "WFInput", "WFMathOperation", "WFMathOperand"},
 		"setvariable":  {"WFInput", "WFVariableName"},
-		"setclipboard": {"WFInput"},
+		"setclipboard": {"UUID", "WFInput"},
 		"nothing":      {},
 	}
 	var result float64
@@ -250,4 +253,18 @@ func TestP15N01NumericConstraints(t *testing.T) {
 	if actual, err := p15N01GraphResult(p15CompiledActions(t, valid)); err != nil || actual != 2.5 {
 		t.Fatalf("healthy compiler did not recover after numeric errors: %g %v", actual, err)
 	}
+}
+
+func TestP15N01ClipboardIdentityControls(t *testing.T) {
+	actions := p15CompiledActions(t, "let result = 5 / 2\nsetClipboard(result)\n")
+	p15ClipboardOracleIdentityControls(t, actions, func(candidate []map[string]any) error {
+		result, err := p15N01GraphResult(candidate)
+		if err != nil {
+			return err
+		}
+		if result != 2.5 {
+			return fmt.Errorf("native fractional result changed to %g", result)
+		}
+		return nil
+	})
 }

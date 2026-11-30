@@ -36,21 +36,22 @@ def pin(name, raw):
     return {"path": name, "bytes": len(raw), "sha256": runtime.sha(raw)}
 
 
-def verify_context(repo, fixture, commit, run_id, attempt):
+def verify_context(repo, fixture, commit, run_id, attempt, *, graph_proof=None):
     identity(commit, run_id, attempt)
     require(fixture == FIXTURE, "UNREVIEWED_FIXTURE")
     require(git_bytes(repo, "rev-parse", "HEAD").decode().strip() == commit, "CHECKOUT_SOURCE")
+    enrollment_path, enrollment_sha = runtime.enrollment_binding(graph_proof)
     inputs = (
         ("tools/shortcuts-simulator-qa/fixtures/" + fixture + ".cherri", graph.SOURCE_SHA256, MAX_SOURCE),
         ("tools/shortcuts-simulator-qa/fixtures/" + fixture + ".expected.json", graph.CONTRACT_SHA256, 8192),
-        (runtime.ENROLLMENT, runtime.ENROLLMENT_SHA256, 16 * 1024),
+        (enrollment_path, enrollment_sha, 16 * 1024),
     )
     for name, expected, maximum in inputs:
         raw = read_contained(repo, name)
         require(0 < len(raw) <= maximum and runtime.sha(raw) == expected, "FIXED_SOURCE_BYTES")
         require(git_bytes(repo, "show", commit + ":" + name) == raw, "COMMITTED_SOURCE_BYTES")
         read_text_data(raw, name)
-    runtime.enrollment(repo)
+    runtime.enrollment(repo, graph_proof)
 
 
 def original_paths(fixture):
@@ -74,12 +75,13 @@ def raw_payloads(root, fixture):
     return payloads
 
 
-def receipt_for(bindings, payloads, public, fixture, commit, run_id, attempt):
+def receipt_for(bindings, payloads, public, fixture, commit, run_id, attempt, *, prepared=None):
     return {
         "schemaVersion": "1", "policy": POLICY, "syntheticOnly": True,
         "implementationSha": commit, "runId": run_id, "runAttempt": attempt,
         "fixtureId": fixture, "sourceSha256": graph.SOURCE_SHA256,
-        "contractSha256": graph.CONTRACT_SHA256, "enrollmentSha256": runtime.ENROLLMENT_SHA256,
+        "contractSha256": graph.CONTRACT_SHA256,
+        "enrollmentSha256": prepared["enrollmentSha256"] if prepared else runtime.ENROLLMENT_SHA256,
         "artifactName": "cherri-tagged-carrier-public-originals-" + run_id + "-" + attempt,
         "publicTextPublication": pin("publication-manifest.json", public["publication-manifest.json"]),
         "inputBindings": bindings,
@@ -95,7 +97,8 @@ def stage(repo, root, public_root, output, fixture, commit, run_id, attempt):
     verify_context(repo, fixture, commit, run_id, attempt)
     public = public_payloads(repo, public_root, commit, run_id)
     payloads = raw_payloads(root, fixture)
-    bindings = runtime.provenance(repo, root, fixture, commit)
+    bindings, proof = runtime.provenance(repo, root, fixture, commit, with_prepared=True)
+    verify_context(repo, fixture, commit, run_id, attempt, graph_proof=proof["graph"])
     require(set(bindings) == {"compilerManifest", "compiledSource", "unsignedShortcut",
                               "signedShortcut", "signingProvenance"}, "PROVENANCE_KEYS")
     for role in ("compilerManifest", "signingProvenance"):
@@ -105,7 +108,7 @@ def stage(repo, root, public_root, output, fixture, commit, run_id, attempt):
     for role in ("compiledSource", "unsignedShortcut", "signedShortcut"):
         name = bindings[role]["path"]
         require(runtime.same(bindings[role], pin(name, payloads[name])), "RAW_ORIGINAL_JOIN")
-    receipt = receipt_for(bindings, payloads, public, fixture, commit, run_id, attempt)
+    receipt = receipt_for(bindings, payloads, public, fixture, commit, run_id, attempt, prepared=proof)
     output = new_output(output, (root, public_root))
     temporary = Path(tempfile.mkdtemp(prefix=".tagged-public-", dir=output.parent))
     try:
@@ -133,8 +136,9 @@ def collect(repo, bundle, public_root, output, fixture, commit, run_id, attempt)
     temporary = Path(tempfile.mkdtemp(prefix=".tagged-collect-", dir=output.parent))
     try:
         write_payloads(temporary, {**public, **payloads, RECEIPT: raw_receipt})
-        bindings = runtime.provenance(repo, temporary, fixture, commit)
-        expected = receipt_for(bindings, payloads, public, fixture, commit, run_id, attempt)
+        bindings, proof = runtime.provenance(repo, temporary, fixture, commit, with_prepared=True)
+        verify_context(repo, fixture, commit, run_id, attempt, graph_proof=proof["graph"])
+        expected = receipt_for(bindings, payloads, public, fixture, commit, run_id, attempt, prepared=proof)
         require(runtime.same(receipt, expected), "BUNDLE_RECEIPT_JOIN")
         diagnostic_present = runtime.DIAGNOSTIC in public
         observed = False

@@ -223,7 +223,16 @@ func TestP15CacheNestedListRejectedShapes(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			var source = "shortcut \"nested boundary\" {version:\"27\"}\nlet cached=cache(key:\"k\",ttl:300){" + tc.value + "\nyield value}\nreturn 1\n"
-			var _, err = p15CacheCompileRecord(t, source, false, BuildProfileDebug)
+			var actions, err = p15CacheCompileRecord(t, source, false, BuildProfileDebug)
+			if tc.name != "nested_date" {
+				if err != nil {
+					t.Fatal("source-proven recursive/presence shape rejected", err)
+				}
+				if err := p15CacheNativeWireError(actions); err != nil {
+					t.Fatal(err)
+				}
+				return
+			}
 			if err == nil || !strings.Contains(err.Error(), "E_CACHE_VALUE_TYPE") {
 				t.Fatalf("unqualified nested layout acquired persistence: %v", err)
 			}

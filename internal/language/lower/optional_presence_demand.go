@@ -15,6 +15,7 @@ import (
 // The result is keyed by the original AST binding, so generated/renamed nodes
 // conservatively retain their existing behavior.
 func (l *Lowerer) prepareOptionalPresenceDemand(program *syntax.Program) {
+	cacheBodies := l.cacheOptionalPresenceBodies(program)
 	roots := []any{program}
 	for _, function := range l.functions {
 		roots = append(roots, function)
@@ -123,6 +124,11 @@ func (l *Lowerer) prepareOptionalPresenceDemand(program *syntax.Program) {
 				// result is not subsequently returned or compared with None.
 				seed(value.PrimaryArg)
 			}
+			if bodyResult := cacheBodies[value]; bodyResult != nil {
+				// The cache cell consumes presence even if the authored cache
+				// result is unused or only its payload reaches a native action.
+				seed(bodyResult)
+			}
 			if functions[name] {
 				// Include every written argument of a user-function call.
 				// Ordinary canonical action inputs do not consume this flag.
@@ -172,6 +178,57 @@ func (l *Lowerer) prepareOptionalPresenceDemand(program *syntax.Program) {
 	for binding, name := range bindings {
 		l.optionalPresenceDemand[binding] = needed[name]
 	}
+}
+
+// A conservative name inventory may keep an extra flag, but it cannot decide
+// whether a built-in is shadowed. In particular, dep.cache must not remove the
+// flag consumed by an unrelated bare cache call. Bind each original call to its
+// resolved module scope, just as scoped-block lowering does when that module is
+// entered. No AST names, source identities or lowerer scope are changed here.
+func (l *Lowerer) cacheOptionalPresenceBodies(program *syntax.Program) map[*syntax.CallExpr]syntax.Expression {
+	var bodies = map[*syntax.CallExpr]syntax.Expression{}
+	var collect = func(program *syntax.Program, functions map[string]*syntax.FunctionDecl, registry *schema.Registry) {
+		if program == nil || registry == nil || functions["cache"] != nil {
+			return
+		}
+		var action, found = registry.LookupAction("cache")
+		if !found || !schema.CanonicalScopedBlockSignature(action) {
+			return
+		}
+		optionalDemandWalk(program, func(node syntax.Node) {
+			var call, okay = node.(*syntax.CallExpr)
+			if !okay || call.Block == nil || call.Block.Body == nil || !types.MayBeAbsent(l.exprTypes[call]) {
+				return
+			}
+			var name, simple = call.Callee.(*syntax.IdentExpr)
+			if simple && name.Name == "cache" {
+				bodies[call] = syntax.BlockResultExpression(call.Block.Body)
+			}
+		})
+	}
+	if l.moduleGraph != nil {
+		for _, module := range l.moduleGraph.Modules {
+			if scope := l.moduleScopes[module]; scope != nil {
+				collect(module.Program, scope.functions, scope.registry)
+			}
+		}
+		return bodies
+	}
+	// Direct demand-analysis callers have no resolved module graph. Their own
+	// declarations and exact function keys are the only available shadow scope.
+	var functions = map[string]*syntax.FunctionDecl{}
+	for name, function := range l.functions {
+		functions[name] = function
+	}
+	if program != nil {
+		for _, declaration := range program.Declarations {
+			if function, okay := declaration.(*syntax.FunctionDecl); okay {
+				functions[function.Name] = function
+			}
+		}
+	}
+	collect(program, functions, l.registry)
+	return bodies
 }
 
 func (l *Lowerer) importedOptionalPresenceNeeded(name string) bool {

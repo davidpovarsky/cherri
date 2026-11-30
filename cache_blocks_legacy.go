@@ -57,6 +57,9 @@ func legacyCacheKind(value tokenType) string {
 func emitLegacyCacheBlock(block *legacyScopedBlock, reference *WFActionReference) {
 	options := *block.cache
 	kind := legacyCacheKind(block.resultType)
+	if block.cacheShape != nil {
+		kind = block.cacheShape.Identity()
+	}
 	counter := 0
 	nextID := func() string {
 		counter++
@@ -64,7 +67,7 @@ func emitLegacyCacheBlock(block *legacyScopedBlock, reference *WFActionReference
 		return createUUID(&salt)
 	}
 	result, err := backend.EmitScopedCache(
-		backend.ScopedCacheConfig{Namespace: options.Namespace(kind), Kind: kind, TTL: options.TTL, Global: options.Global},
+		backend.ScopedCacheConfig{Namespace: options.Namespace(kind), Kind: kind, TTL: options.TTL, Global: options.Global, Shape: block.cacheShape},
 		block.prefix,
 		nextID,
 		func(id string, params map[string]any, uuid, name string) error {

@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -86,6 +87,9 @@ func TestP15RP43EncodingFailureReturnsNoPartialBytes(t *testing.T) {
 			var data, err = compileSourceToPlistWithSession("encoding.cherri", source, CompileOptions{}, factory(true))
 			if err == nil || len(data) != 0 || injected != 1 || !strings.Contains(err.Error(), "plist encoding error") {
 				t.Fatalf("real final encoding fault was swallowed or exposed partial bytes: injected=%d bytes=%d err=%v", injected, len(data), err)
+			}
+			if cause := errors.Unwrap(err); cause == nil || !strings.Contains(cause.Error(), "chan int") {
+				t.Fatalf("final encoding diagnostic lost its original typed cause: %v", err)
 			}
 			data, err = compileSourceToPlistWithSession("encoding.cherri", source, CompileOptions{}, factory(false))
 			if err != nil {
