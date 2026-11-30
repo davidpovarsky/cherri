@@ -16,6 +16,10 @@ On macOS, WFArriveStartTime, WFArriveEndTime, WFLeaveStartTime, WFLeaveEndTime, 
 
 Native default-state observation found enabled defaults true but actual unconfigured state false. No activation, notification, or confirmation toggles were authored by the probes. Native export returning WFProgramFunctionCallNode is an export witness, not event execution.
 
+## Native Foundation fractional-date gate
+
+A separate Foundation-only probe tested the actual plist wire format on macOS 27.0. The parser accepted whole-second UTC XML dates, but rejected fractional .125 and .123456789 timestamps and a +02:00 offset (NSCocoaErrorDomain 3840). Apple's own XML writer truncated an NSDate carrying .125 seconds; the subsequent native value was not equal. The native binary plist writer and parser preserved that same .125-second value exactly. Use the binary path for a representable fractional NSDate; accepting a source timestamp in a language parser does not prove that Apple's XML reader accepts it. See native-foundation-date-wire-witness.jsonl and trigger_date_plist_probe.m.
+
 ## Evidence files and sources
 
 - native-date-state-witness.jsonl — five date states, four native trigger restoration/export rows, and native XML.

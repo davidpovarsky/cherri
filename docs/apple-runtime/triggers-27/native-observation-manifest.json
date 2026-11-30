@@ -20,6 +20,10 @@
     "native-notification-property-metadata.jsonl": {
       "sha256": "4c52a9cfa553faee89a8edd5a184d630b3a863106c56e6cb2ac2d9e793599600",
       "bytes": 15858
+    },
+    "native-foundation-date-wire-witness.jsonl": {
+      "sha256": "e588e91a33d2bd00213a35ac6b371ad3a23edbd64acf2f314e238dc2027b6f3a",
+      "bytes": 1682
     }
   },
   "sources": {
@@ -38,6 +42,10 @@
     "trigger_platform_probe.m": {
       "sha256": "648589f51784cc4c501946ecc26f998700daf63d2ec1c7563f63f72ba74e7b90",
       "bytes": 4119
+    },
+    "trigger_date_plist_probe.m": {
+      "sha256": "82c7a433d05019fe326f5158a2b9b3332d886edb83116162b5fe07c270d2faaa",
+      "bytes": 2261
     }
   },
   "nativeInputStateGate": {
@@ -47,5 +55,11 @@
   "nativeDateStateGate": {
     "triggerRows": 4,
     "allRoundTripEqual": true
+  },
+  "foundationFractionalDateGate": {
+    "xmlFractionRejected": true,
+    "nativeXMLWriterFractionLost": true,
+    "nativeBinaryFractionPreserved": true,
+    "runtime": "macOS27.0(26A428)"
   }
 }
