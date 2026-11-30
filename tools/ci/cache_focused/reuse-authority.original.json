@@ -1,0 +1,115 @@
+{
+  "schema": "cherri-full150-original-reuse-authority/1",
+  "source": "10fb71d70414509aceeeaf12c0e26f26992c5b8e",
+  "tree": "a5aeff6a54591643e0495fb5af7fcafa9a444896",
+  "sourceParents": [
+    "cb123984ed91f99a8e26e7e3d25adb77c40cc0f4"
+  ],
+  "controller": "45c6947781bdbf9fc49acdda5cfe73f75ad05b15",
+  "controllerTree": "ee823e6d8a0f44852ea685104fcd864d6f950a36",
+  "runId": 46521077309,
+  "attempt": 1,
+  "jobId": 142209699208,
+  "artifactId": 15428001685,
+  "artifactName": "pagination150-10fb71d-46521077309-1",
+  "artifactBytes": 17447867,
+  "artifactSHA256": "eb17f85c5563fef36605b921fd4d51dec00e250d3a836fdccb3f48316cd272ae",
+  "members": 829,
+  "archiveMemberMaximumBytes": 67108864,
+  "archiveTotalMaximumBytes": 536870912,
+  "memberRoot": "cherri-pagination150-10fb71d-20261130",
+  "formatMemberRoot": "cherri-pagination150-10fb71d-20261130-format",
+  "qualifierResultSHA256": "ffc979a030e892140e9f19c79bd4531dbe60d5af73022606d9fcae88e6499094",
+  "formatResultSHA256": "fd9ce77a05a014c866e80b76f1ad71a14ef308db8eda77471240dd912d4be3bd",
+  "moduleResultSHA256": "3f230ec852396a8730362fb6e95b169385266ce880147e657535efd7624c3495",
+  "originalFailureMessage": "ORIGINAL_GRAPH_FILENAME",
+  "originalQualifierGroups": 24,
+  "originalFormatGroups": 20,
+  "originalPrerequisiteGroups": 22,
+  "originalGoCommands": 5,
+  "originalModelCommandsNotRun": 4,
+  "originalControllerFiles": {
+    ".github/workflows/p10r15-cache-focused.yml": {
+      "bytes": 2598,
+      "sha256": "c45e8b0b69d4423985fbe01c17041933432367a65fd8c7ef3d5a280fcca417eb",
+      "blob": "ed5b184a47c9eb53b316ccda55bb60bce2971ed6",
+      "mode": "100644"
+    },
+    "tools/ci/cache_focused/dependency-binding.original.json": {
+      "bytes": 624,
+      "sha256": "097f2718781446d7660f4bdbf4954e116686fa54f459e66c6576642f34c2099f",
+      "blob": "5e14f550a0f7432e48d440c8575ce1f9f92f2e95",
+      "mode": "100644"
+    },
+    "tools/ci/cache_focused/format-profile.original.json": {
+      "bytes": 8909,
+      "sha256": "69491645faaedf63bf9a55feec83eba366de0245079d3dba7238a90901f4b5aa",
+      "blob": "10b71d8068900ad62460b93e9f42208c0b3197e2",
+      "mode": "100644"
+    },
+    "tools/ci/cache_focused/format.py": {
+      "bytes": 7004,
+      "sha256": "e95bc5b59940ff2fbcc024bc180484152b31e674102c890775ff8e39cfc87643",
+      "blob": "0cf74ac479efd16739621f1fc31728b4a4f2450b",
+      "mode": "100644"
+    },
+    "tools/ci/cache_focused/hosted_source.py": {
+      "bytes": 16505,
+      "sha256": "e9994002f84f652c0c4d95732f504fcdb7231ded00ee572fd91326f5180c199e",
+      "blob": "681f12798c51b72b82e5c5e6bb352ccbcfa98e35",
+      "mode": "100644"
+    },
+    "tools/ci/cache_focused/module_prerequisite.py": {
+      "bytes": 36261,
+      "sha256": "331e127158ca2ebc2b6b52e7fefc691c264cebfa962662ecb335bfcdc736b66c",
+      "blob": "642031a644cc05bcbfeeb020b47057ab46a0f97e",
+      "mode": "100644"
+    },
+    "tools/ci/cache_focused/owned_source_process.py": {
+      "bytes": 13465,
+      "sha256": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85",
+      "blob": "1b9eb163cbf01bedf7087a896ebaf37a6568249c",
+      "mode": "100644"
+    },
+    "tools/ci/cache_focused/qualification-profile.original.json": {
+      "bytes": 4491,
+      "sha256": "6f24b13957f0dbadcbab0f376e785354e3b3b3addeb1c02590d8f21d669d40e0",
+      "blob": "9b764731db96c757c40019a38cd2afd81e4af589",
+      "mode": "100644"
+    },
+    "tools/ci/cache_focused/qualification_contract.py": {
+      "bytes": 13192,
+      "sha256": "a98bee9835b3d3b24e43ee37bdf3b9e523fc94bbb8d7dcf77adbbbb5417ac91c",
+      "blob": "aa74f0ad06519560536c0d104cea9c062be1d02a",
+      "mode": "100644"
+    },
+    "tools/ci/cache_focused/run.py": {
+      "bytes": 25991,
+      "sha256": "e5869a01bdcb21768e82cf71a68e4a6aef5814049da2244d81968814251310bd",
+      "blob": "05edfefc88674e7a5e7bd22037ac672488420a72",
+      "mode": "100644"
+    },
+    "tools/ci/cache_focused/source-authorities.original.json": {
+      "bytes": 481710,
+      "sha256": "3cbd029d1500f361aa19dce3f4692fa9b89675cea680e92893492f420dd74218",
+      "blob": "18eb5193eb44a0d86ad87f6ed706eeb5d9f18920",
+      "mode": "100644"
+    },
+    "tools/ci/cache_focused/test-inventory.original.json": {
+      "bytes": 143273,
+      "sha256": "6ccf05fad782737b560f2ca531165ef0909c1284e94a52d0cbd53f54a8cdfb91",
+      "blob": "3939f810ff71cdc7eb8fc0557e1b8d84637e1eb4",
+      "mode": "100644"
+    }
+  },
+  "priorReader": {
+    "bytes": 24101,
+    "sha256": "0262302dbbb4193b9ee40158e986df79a982827874195a706e09eeb1c22b9d36"
+  },
+  "providerOriginalsSHA256": "a076341f593d29da4052d2408f261f88f71e7bdd2f46bdb0622f94c9f4197d5f",
+  "originalControllerBundleSHA256": "275920801b1a1abed9fbe6523547e35869b6cdfa45b3da1b55f7fdc9bf94e252",
+  "priorPublication": {
+    "bytes": 10154,
+    "sha256": "1412d1187bc1aeea0af274ea78410e261ee9638431cb8bf1415fc26ab91193f9"
+  }
+}

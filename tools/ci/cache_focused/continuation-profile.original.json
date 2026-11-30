@@ -1,0 +1,45 @@
+{
+  "schema": "cherri-full150-retained-go-four-model-continuation-profile/1",
+  "newTransport": true,
+  "wholeSeconds": 900,
+  "acquisitionChildSeconds": 180,
+  "intakeChildSeconds": 180,
+  "modelChildSeconds": 180,
+  "cleanupSeconds": 8,
+  "finalReserveSeconds": 60,
+  "successfulOwnedGroupCount": 24,
+  "originalPriorGroups": 66,
+  "currentGoInvocations": 0,
+  "currentFormatterInvocations": 0,
+  "currentModuleProducerInvocations": 0,
+  "models": 4,
+  "paginationGraphs": 151,
+  "paginationModes": 4,
+  "paginationModelRuns": 604,
+  "cacheModelGraphs": 52,
+  "cacheModelModes": 3,
+  "originalModelBounds": {
+    "steps": 20000,
+    "repeatItems": 1000
+  },
+  "admission": {
+    "disk": 8589934592,
+    "memory": 4294967296,
+    "shm": 402653184
+  },
+  "liveFloors": {
+    "disk": 2147483648,
+    "memory": 2147483648,
+    "shm": 201326592
+  },
+  "outputMaximumBytes": 536870912,
+  "originalZIPMembers": 829,
+  "originalZIPBytes": 17447867,
+  "source": "10fb71d70414509aceeeaf12c0e26f26992c5b8e",
+  "originalRunId": 46521077309,
+  "originalController": "45c6947781bdbf9fc49acdda5cfe73f75ad05b15",
+  "originalGoScope": "All150 root parents, five full language packages, three original direct package selections and every declared named event; verified from actual raw streams",
+  "formalAcceptance": false,
+  "nativeExecution": false,
+  "originalQualifierProfileRetainedSeparately": true
+}

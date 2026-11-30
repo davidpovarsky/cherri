@@ -1,0 +1,54 @@
+name: Retained Full150 Go Originals and Four Model Continuation
+
+"on": create
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pagination150-models-10fb71d-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  cache-focused:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-pagination150-models-10fb71d-20261130' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact reviewed continuation controller
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out exact unchanged source of the original Go successes
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: 10fb71d70414509aceeeaf12c0e26f26992c5b8e
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Intake exact original artifact and run four original models without Go replay
+        timeout-minutes: 16
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 -I -B controller/tools/ci/cache_focused/run.py
+      - name: Retain original ZIP, independent custody, model streams and source closure
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: pagination150-models-10fb71d-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-pagination150-model-continuation-10fb71d-20261130
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
