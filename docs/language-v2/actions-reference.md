@@ -8564,9 +8564,9 @@ url(url: Text)
 
 ## Compiler macros
 
-**Compiler Macro Fingerprint:** `f565fbbe42767708848bce038561d9b0dc6025c06d4cdcb326a9b84f78d41603`
+**Compiler Macro Fingerprint:** `3fad0d0043c6a91e57d440e1dae4f9a2419701a99ff0aad6b6a632c6b766509b`
 
-**Compiler Macros:** 16
+**Compiler Macros:** 17
 
 These compiler expansions are listed separately from the native Apple catalog. Signatures below describe V2 named arguments; Legacy uses its existing positional forms. Each scoped construct describes its supported dialects and body result below. A metadata entry does not certify Apple runtime behavior.
 
@@ -8576,7 +8576,7 @@ Square brackets around a scoped body mark an optional body; omit the brackets wh
 
 ### `cache`
 
-Scoped block with no block parameters. Its value body uses lazy iOS27 Stored Content persistence. Existing v1 scalar/Date and v2 structural archives retain their exact type/scope/TTL identities. V2 admits source-proven recursive Map<Text,T>/List<T>, Optional<T> and JsonNull with Text/Number/Bool/JsonNull leaves. Optional presence is independent from false, zero and empty values, including typed None; private cells are granted by source types, not marker-looking user Maps. Persistent type identity follows declared source contracts and captured aliases, independently of path-local presence narrowing. Native List cells and inline Dictionary arrays retain distinct recursive layouts and complete reconstruction checks. Legacy admits scalar/Date plus homogeneous immutable literal containers with fully inferred leaves, but cannot manufacture Optional/native-cell provenance from coarse array/dictionary types. File, Date collection leaves, untyped None, unions, Record and unknown native values remain explicit boundaries. Path-free nonempty Unicode Map keys, captured input, once-only lazy body, ttl0 bypass, post-body expiry, privacy, rollback and policy misses are preserved. Unsupported runtime keys/leaves skip persistence and return the body value. Date retains exact epoch-offset reconstruction guards. Native parser/conversion/storage errors, atomic compare-and-set and native/iPad acceptance remain outside this source implementation.
+Scoped block with no block parameters. Its value body uses lazy iOS27 Stored Content persistence. Existing v1 scalar/Date and v2 structural archives retain their exact type/scope/TTL identities. V2 admits source-proven recursive Map<Text,T>/List<T>, Optional<T> and JsonNull with Text/Number/Bool/JsonNull leaves. Optional presence is independent from false, zero and empty values, including typed None; private cells are granted by source types, not marker-looking user Maps. Persistent type identity follows declared source contracts and captured aliases, independently of path-local presence narrowing. Native List cells and inline Dictionary arrays retain distinct recursive layouts and complete reconstruction checks. Legacy admits scalar/Date plus homogeneous immutable literal containers with fully inferred leaves, but cannot manufacture Optional/native-cell provenance from coarse array/dictionary types. Legacy also consumes source-owned paginateSelect results through their authenticated typed carrier; coarse container types alone grant no selector layout. File, Date collection leaves, untyped None, unions, Record and unknown native values remain explicit boundaries. Path-free nonempty Unicode Map keys, captured input, once-only lazy body, ttl0 bypass, post-body expiry, privacy, rollback and policy misses are preserved. Unsupported runtime keys/leaves skip persistence and return the body value. Date retains exact epoch-offset reconstruction guards. Native parser/conversion/storage errors, atomic compare-and-set and native/iPad acceptance remain outside this source implementation.
 
 ```cherri
 cache(key: Text, ttl: Number, global?: Bool, sensitive?: Bool, allowSensitive?: Bool) { <#body#> } -> AnyContent
@@ -8763,6 +8763,27 @@ Traverse native Dictionary page bodies with ordered Dictionary items and a body 
 
 ```cherri
 paginate(startURL: Text, itemsKey?: Text = "items", nextKey?: Text = "next", maxPages?: Number = 20, maxItems?: Number = 1000, headers?: Map<Text, AnyContent>, mode?: Text = "url", queryKey?: Text, itemKey?: Text, itemType?: Text = "dictionary") [{ input1: Map<Text, AnyContent> in <#body#> }] -> List<Map<Text, AnyContent>>
+```
+
+| Parameter | Type | Optional | Literal required | Default |
+|---|---|---|---|---|
+| `startURL` | `Text` | false | true | - |
+| `itemsKey` | `Text` | true | true | items |
+| `nextKey` | `Text` | true | true | next |
+| `maxPages` | `Number` | true | true | 20 |
+| `maxItems` | `Number` | true | true | 1000 |
+| `headers` | `Map<Text, AnyContent>` | true | true | - |
+| `mode` | `Text` | true | true | url |
+| `queryKey` | `Text` | true | true | - |
+| `itemKey` | `Text` | true | true | - |
+| `itemType` | `Text` | true | true | dictionary |
+
+### `paginateSelect`
+
+Legacy and V2 scoped block with one immutable validated item parameter and a required { item in ... yield value } selector. Reuse the original bounded GET traversal, input guards and four traversal modes; either zero cap emits no GET and evaluates no selector. Each admitted item evaluates the selector exactly once and retains one logical result, including None, false, zero, empty Text and nested empty Lists. The result is List<T>, with T inferred from the authored selector; compiler-owned value cells preserve presence and recursive layout without changing logical element types. Authored nested loops retain their effects and parameter shadowing; a selector cannot return from its enclosing invocation or escape its parameter. Supported List consumers and cache codecs must retain the actual source-owned layout; ambiguous mixed layouts do not acquire a codec through an annotation. Arbitrary native, File and escaping-closure conversion require a separate contract. The optional Void page callback belongs to paginate and is unchanged. Link parsing, HTTP status verification, retry and transport timeout remain separate contracts. Native runtime acceptance remains required.
+
+```cherri
+paginateSelect(startURL: Text, itemsKey?: Text = "items", nextKey?: Text = "next", maxPages?: Number = 20, maxItems?: Number = 1000, headers?: Map<Text, AnyContent>, mode?: Text = "url", queryKey?: Text, itemKey?: Text, itemType?: Text = "dictionary") { input1: Map<Text, AnyContent> in <#body#> } -> List<Unknown>
 ```
 
 | Parameter | Type | Optional | Literal required | Default |
