@@ -57,4 +57,29 @@ final class TriggerAutomationEventContractTests: XCTestCase {
             XCTAssertThrowsError(try QATriggerAutomationEventContract.parse(bad, context: context))
         }
     }
+    func testNotificationSourceRejectsNewlinesAndDecoratedEndpoints() throws {
+        let nonce = String(repeating: "a", count: 32)
+        for operation in ["notification-fixture", "notification-status"] {
+            let valid = try XCTUnwrap(URL(string: "cherriqa://" + operation + "?nonce=" + nonce))
+            XCTAssertEqual(try QANotificationFixtureRequest.parse(valid).nonce, nonce)
+            for invalid in [
+                "cherriqa://" + operation + "?nonce=" + nonce + "%0A",
+                "cherriqa://" + operation + "?nonce=" + nonce + "%0D",
+                "cherriqa://" + operation + "/?nonce=" + nonce,
+                "cherriqa://" + operation + ":443?nonce=" + nonce,
+                "cherriqa://user@" + operation + "?nonce=" + nonce,
+                "cherriqa://" + operation + "?nonce=" + nonce + "#fragment",
+                "cherriqa://" + operation + "?nonce=" + nonce + "&extra=1",
+                "cherriqa://" + operation + "?nonce=" + nonce + "&nonce=" + nonce,
+                "cherriqa://" + operation + "?nonce",
+                "cherriqa://" + operation + "?nonce=" + nonce.uppercased()
+            ] {
+                XCTAssertThrowsError(try QANotificationFixtureRequest.parse(
+                    try XCTUnwrap(URL(string: invalid))), invalid)
+            }
+        }
+        XCTAssertFalse(QATriggerAutomationEventContract.isValidNonce(nonce + "\n"))
+        XCTAssertFalse(QATriggerAutomationEventContract.isValidNonce(nonce + "\r"))
+    }
+
 }

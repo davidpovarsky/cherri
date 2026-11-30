@@ -8,7 +8,7 @@ struct QATriggerAutomationEventContract {
         let shortcut: String
 
         func validate() throws {
-            try require(nonce.range(of: "^[a-f0-9]{32}$", options: .regularExpression) == (nonce.startIndex..<nonce.endIndex), "CONTEXT_NONCE")
+            try require(isValidNonce(nonce), "CONTEXT_NONCE")
             try require(shortcut.range(of: "^cherri-[a-z0-9-]{1,120}$", options: .regularExpression) == (shortcut.startIndex..<shortcut.endIndex), "CONTEXT_SHORTCUT")
         }
 
@@ -29,6 +29,10 @@ struct QATriggerAutomationEventContract {
     struct Failure: Error, CustomStringConvertible {
         let code: String
         var description: String { code }
+    }
+
+    static func isValidNonce(_ value: String) -> Bool {
+        value.range(of: "^[a-f0-9]{32}$", options: .regularExpression) == (value.startIndex..<value.endIndex)
     }
 
     private static func require(_ condition: Bool, _ code: String) throws {
@@ -75,5 +79,29 @@ struct QATriggerAutomationEventContract {
                        title: context.expectedTitle, body: context.expectedBody,
                        associatedType: type, associatedCount: count,
                        associatedSHA256: values["associatedSHA256"])
+    }
+}
+
+
+/// One synthetic source operation, with no decorated authority or extra query data.
+struct QANotificationFixtureRequest {
+    let operation: String
+    let nonce: String
+
+    static func parse(_ url: URL) throws -> QANotificationFixtureRequest {
+        guard url.absoluteString.utf8.count <= 8192,
+              let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              parts.scheme?.lowercased() == "cherriqa",
+              let operation = parts.host?.lowercased(),
+              ["notification-fixture", "notification-status"].contains(operation),
+              parts.user == nil, parts.password == nil, parts.port == nil,
+              parts.path.isEmpty, parts.fragment == nil else {
+            throw QATriggerAutomationEventContract.Failure(code: "NOTIFICATION_ENDPOINT")
+        }
+        guard let items = parts.queryItems, items.count == 1, items[0].name == "nonce",
+              let nonce = items[0].value, QATriggerAutomationEventContract.isValidNonce(nonce) else {
+            throw QATriggerAutomationEventContract.Failure(code: "NOTIFICATION_QUERY")
+        }
+        return QANotificationFixtureRequest(operation: operation, nonce: nonce)
     }
 }

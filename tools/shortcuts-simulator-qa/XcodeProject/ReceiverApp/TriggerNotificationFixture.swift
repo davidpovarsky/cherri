@@ -13,15 +13,12 @@ enum TriggerNotificationFixture {
         guard url.scheme?.lowercased() == "cherriqa",
               let host = url.host?.lowercased(),
               ["notification-fixture", "notification-status"].contains(host) else { return false }
-        guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
-              let items = parts.queryItems, items.count == 1, items[0].name == "nonce",
-              let nonce = items[0].value,
-              nonce.range(of: "^[a-f0-9]{32}$", options: .regularExpression) != nil else {
+        guard let request = try? QANotificationFixtureRequest.parse(url) else {
             CallbackEventStore.shared.logTrigger("CHERRI_QA_NOTIFICATION_INVALID_REQUEST")
             return true
         }
-        if host == "notification-status" { observeDelivery(nonce) }
-        else { schedule(nonce) }
+        if request.operation == "notification-status" { observeDelivery(request.nonce) }
+        else { schedule(request.nonce) }
         return true
     }
 
@@ -53,7 +50,7 @@ enum TriggerNotificationFixture {
     }
 
     static func schedule(_ nonce: String) {
-        guard nonce.range(of: "^[a-f0-9]{32}$", options: .regularExpression) != nil,
+        guard QATriggerAutomationEventContract.isValidNonce(nonce),
               !FileManager.default.fileExists(atPath: receiptURL(nonce).path) else { return }
         update(nonce, fields: ["state": "AUTHORIZATION_REQUESTED", "notificationScheduled": false,
                               "notificationDelivered": false])
