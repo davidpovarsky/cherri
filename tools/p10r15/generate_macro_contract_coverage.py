@@ -27,25 +27,8 @@ MASTER = "1220544599390563"
 NATIVE_PREFIX = "is.workflow.actions."
 MARKER = "P15 ledger original \u05e9\u05dc\u05d5\u05dd \U0001f352"
 LABEL_HELPER = "tools/shortcuts-simulator-qa/debug_label_acceptance.py"
-# Reviewed fixture/control inventory, not callable signatures or an action registry.
-LABEL_ACTION_COUNTS = {"plain": 171, "dated": 177, "typed": 203,
-                       "dated-typed": 212, "text": 204, "dated-text": 212}
-LABEL_BASE_MUTATIONS = (
-    "raw_object_redirected", "original_output_name_lost", "boxed_raw_metadata",
-    "metadata_label_replaced", "cardinality_from_other_object", "range_subtraction_reversed",
-    "range_start_zero", "metadata_append_uses_raw_object", "restore_previous_output_redirected",
-    "clear_has_input", "metadata_clear_has_input", "constant_success_text", "raw_list_item_shifted",
-    "file_bytes_borrow_source", "file_name_borrow_source", "empty_label_key_observation_changed",
-    "wrong_fixed_date", "arbitrary_unowned_nothing", "network_effect",
-)
-LABEL_DATE_MUTATIONS = ("late_creation_date_capture", "different_date_property")
-LABEL_PREVIEW_MUTATIONS = (
-    "outer_item_not_snapshotted", "outer_index_not_snapshotted", "range_first_reads_last",
-    "range_comparison_inverted", "metadata_loop_owner_changed", "preview_row_name_is_constant",
-    "preview_reads_raw_buffer_directly",
-)
-LABEL_LEGACY_MUTATIONS = ("authored_legacy_list_clear_has_input", "authored_legacy_list_order_changed",
-                          "authored_legacy_list_append_redirected")
+# Reviewed family identities only; counts and causal names belong to LABEL_HELPER.
+LABEL_MODES = ("plain", "dated", "typed", "dated-typed", "text", "dated-text")
 
 # Requirements and evidence links only. Callable signatures are never defined here.
 REQUIREMENTS = (
@@ -56,7 +39,7 @@ REQUIREMENTS = (
     ("label", "1220544718902445", "debugLog labels", ("debugLog",),
      "Stable per-entry labels without replacing the original raw object or its downstream UUID.",
      "PARTIAL_IMPLEMENTATION", ("Native file/object identity and six-mode label acceptance",),
-     ("Per-entry metadata and bounded source contracts are implemented; signed File-carrier byte identity still requires repair and acceptance.",)),
+     ("Per-entry metadata and bounded source contracts are implemented; signed native File-carrier byte identity still requires acceptance.",)),
     ("export", "1220544665232213", "Local debugExport", ("debugExport",),
      "Local returned file; typed JSON/text or explicit opaque placeholders; safe escaping and default redaction.",
      "PARTIAL_IMPLEMENTATION", ("Apple returned-file/UTF-8/cardinality runtime evidence",),
@@ -64,7 +47,7 @@ REQUIREMENTS = (
     ("blocks", "1220544718901241", "Shared typed block facility", ("measure",),
      "Scoped typed block/IR, one evaluation, shadowing, value/void, nesting and explicit unavailable-dialect diagnostics.",
      "PARTIAL_IMPLEMENTATION", (),
-     ("V2 and Legacy share once-only typed-value and Void measure bodies with explicit empty-result boundaries. General parameterized blocks, control-result declarations and full early-error/cancellation semantics remain open.",)),
+     ("V2 and Legacy share once-only typed-value and Void measure bodies with explicit empty-result boundaries. The exact historical Legacy if/yield control result is checked in both profiles. General parameterized blocks and full early-error/cancellation semantics remain open.",)),
     ("measure", "1220544665232149", "Measure typed value", ("measure",),
      "Evaluate the body once, preserve its native result and remove only timing instrumentation in Release.",
      "PARTIAL_IMPLEMENTATION", ("Apple timing accuracy and error/cancel observation",),
@@ -76,7 +59,7 @@ REQUIREMENTS = (
     ("cache", "1220544665232085", "Persistent TTL cache", ("cache",),
      "Explicit namespace/scope/TTL and honest serialization, invalidation, clock and permission behavior.",
      "IMPLEMENTATION_GAP_AND_NATIVE_PREREQUISITE", ("Stored Content cross-run/restart/global-local readback", "Physical iPad persistence/background proof"),
-     ("Shared source supports Text/Number/Bool and guarded Date epoch-offset archives. Dictionary/List/Optional/JsonNull/File persistence remains unsupported. This ledger does not exercise persistence, payload round trips, expiry, invalidation or native error behavior; invalid numeric Date archives may abort in native Adjust Date before reconstruction guards.",)),
+     ("Both dialects support Text/Number/Bool and guarded Date epoch-offset archives. V2 also supports source-proven Map<Text,T>/List<T> with recursive Text/Number/Bool leaves, definite JsonNull and present homogeneous pure nested List chains. Legacy containers, Optional/None, mixed/unknown values, Map-containing layouts with a direct List-in-List edge, null/Date/File collection leaves, Record and File remain unsupported. This ledger does not exercise persistence, payload round trips, expiry, invalidation or native error behavior; invalid numeric Date archives may abort in native Adjust Date before reconstruction guards.",)),
     ("retry", "1220544651247273", "Bounded retry", ("retry",),
      "Bounded attempts/backoff with actual transport/status/permission/cancel classification and idempotence safeguards.",
      "IMPLEMENTATION_GAP_AND_NATIVE_PREREQUISITE", ("Recoverable native error/status contract and signed synthetic endpoint probes",),
@@ -84,7 +67,7 @@ REQUIREMENTS = (
     ("paginate", "1220544665232021", "Bounded pagination", ("paginate",),
      "Explicit limits/cursor termination, typed aggregation and malformed/error/rate-limit/credential safeguards.",
      "BOUNDED_GET_IMPLEMENTATION", ("Signed synthetic multi-page HTTP/schema/error observation",),
-     ("The shared bounded GET implementation has page/item limits, cycle guards, page callbacks and literal Dictionary/Text/Number/Bool item selection with optional key projection. These ledger cases exercise the default Dictionary route only; separate typed-selection tests do not establish native list shape. Response headers/status, transport recovery, redirect limits and generic retry remain outside its proven contract.",)),
+     ("The shared bounded GET implementation supports URL/cursor/page/offset modes, request headers, validated-page Void callbacks, page/item limits, cycle guards and Dictionary/Text/Number/Bool item selection with optional key projection. These ledger cases exercise the default Dictionary URL route only; separate mode/header/callback/typed-selection tests do not establish native list shape. Nested List/Optional/JsonNull/mixed item storage, Link-header parsing, response headers/status, transport recovery/timeouts, redirect limits and generic retry remain outside its proven contract.",)),
     ("profiles", "1220544607463126", "Debug and Release", ("debugLog", "require", "measure"),
      "Compile-time diagnostic removal while retaining semantic require checks and original native producers.",
      "PARTIAL_IMPLEMENTATION", ("Native result equivalence and debug-mode acceptance",),
@@ -118,8 +101,8 @@ def label_helper(repo):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     expected = {"qa-debug-label-" + mode + "-" + dialect
-                for mode in LABEL_ACTION_COUNTS for dialect in ("v2", "legacy")}
-    if set(module.MODES) != set(LABEL_ACTION_COUNTS) or set(module.SOURCE_HASHES) != expected:
+                for mode in LABEL_MODES for dialect in ("v2", "legacy")}
+    if set(module.MODES) != set(LABEL_MODES) or set(module.SOURCE_HASHES) != expected:
         raise ValueError("MACRO_LABEL_HELPER_INVENTORY_MISMATCH")
     return module
 
@@ -174,7 +157,7 @@ def verify_label_controls(report, repo):
             raise ValueError("MACRO_LABEL_SOURCE_MISMATCH")
         if not re.fullmatch(r"[0-9a-f]{64}", row["unsignedPlistSha256"]):
             raise ValueError("MACRO_LABEL_UNSIGNED_HASH_MISSING")
-        count = LABEL_ACTION_COUNTS[mode] + (7 if fixture.endswith("-legacy") else 0)
+        count = helper.expected_action_count(fixture)
         graph = row["graph"]
         expected_graph = {"mode": mode, "sourceSha256": helper.SOURCE_HASHES[fixture], "labels": 6,
                           "rawBufferExpectedItems": 7, "metadataContainsRawObjects": False,
@@ -192,17 +175,14 @@ def verify_label_controls(report, repo):
                 for indices in partition.values()) or
             sorted(i for indices in partition.values() for i in indices) != list(range(count))):
             raise ValueError("MACRO_LABEL_GRAPH_CONTRACT_MISMATCH")
-        dates, typed, as_text = helper.MODES[mode]
-        mutations = (LABEL_BASE_MUTATIONS + (LABEL_DATE_MUTATIONS if dates else ()) +
-                     (LABEL_PREVIEW_MUTATIONS if typed or as_text else ()) +
-                     (LABEL_LEGACY_MUTATIONS if fixture.endswith("-legacy") else ()))
+        mutations = helper.expected_causal_mutation_names(fixture)
         expected_mutations = {"rejected": list(mutations), "count": len(mutations), "nativeExecution": "NOT_RUN"}
         if canonical(row["causalMutations"]) != canonical(expected_mutations):
             raise ValueError("MACRO_LABEL_MUTATION_INVENTORY_MISMATCH")
         total_mutations += len(mutations)
     if (type(controls["actualCompileCount"]) is not int or controls["actualCompileCount"] != 12 or
         type(controls["rejectedMutationCount"]) is not int or controls["rejectedMutationCount"] != total_mutations or
-        total_mutations != 314):
+        total_mutations != sum(len(helper.expected_causal_mutation_names(fid)) for fid in helper.SOURCE_HASHES)):
         raise ValueError("MACRO_LABEL_EXECUTION_COUNT_MISMATCH")
 
 
@@ -352,6 +332,161 @@ def empty_measure_void_graph_matches(actions, profile, dialect):
     return actions == expected
 
 
+def legacy_control_measure_graph_matches(actions, profile, dialect):
+    # Exact historical if/yield fixture, using the same native wrapper contract
+    # as p15LegacyControlGraphError. This is not an arbitrary control-flow
+    # interpreter: every authored action/field, scalar type and UUID edge stays.
+    if (dialect != "legacy" or profile not in ("debug", "release") or
+        type(actions) is not list or len(actions) != (11 if profile == "debug" else 5) or
+        any(type(a) is not dict or type(a.get("WFWorkflowActionParameters")) is not dict for a in actions)):
+        return False
+    offset = 3 if profile == "debug" else 0
+    number, start, body, end = actions[offset:offset + 4]
+    final = actions[-1]
+    forward_name = params(final).get("CustomOutputName")
+    if type(forward_name) is not str:
+        return False
+    scope_match = re.fullmatch(r"(__cherri_block_[0-9a-fA-F]{32})_forward", forward_name)
+    if scope_match is None:
+        return False
+    scope = scope_match.group(1)
+    number_id, end_id, result_id = (params(a).get("UUID") for a in (number, end, final))
+    group = params(start).get("GroupingIdentifier")
+    identities = [number_id, end_id, result_id, group]
+    if profile == "debug":
+        restored, elapsed, elapsed_forward = (params(actions[i]).get("UUID") for i in (2, 7, 9))
+        identities.extend((restored, elapsed, elapsed_forward))
+        timer = params(actions[1]).get("WFVariableName")
+        if type(timer) is not str or re.fullmatch(r"__cherri_debug_timer_[0-9a-f]{16}", timer) is None:
+            return False
+    uuid_pattern = r"[0-9A-Fa-f]{8}-(?:[0-9A-Fa-f]{4}-){3}[0-9A-Fa-f]{12}"
+    if (any(type(value) is not str or re.fullmatch(uuid_pattern, value) is None for value in identities) or
+        len({value.lower() for value in identities}) != len(identities)):
+        return False
+    def attachment(value):
+        return {"WFSerializationType": "WFTextTokenAttachment", "Value": value}
+    def action(suffix, parameters):
+        return {"WFWorkflowActionIdentifier": NATIVE_PREFIX + suffix, "WFWorkflowActionParameters": parameters}
+    def output(identity, label):
+        return {"Type": "ActionOutput", "OutputUUID": identity, "OutputName": label}
+    def date_string(value):
+        return {"WFSerializationType": "WFTextTokenString", "Value": {
+            "string": "\ufffc", "attachmentsByRange": {"{0, 1}": value}}}
+    expected_body = [
+        action("number", {"CustomOutputName": scope + "_2", "UUID": number_id, "WFNumberActionNumber": 1}),
+        action("conditional", {"GroupingIdentifier": group, "WFCondition": 4, "WFControlFlowMode": 0,
+            "WFInput": {"Type": "Variable", "Variable": attachment(output(number_id, scope + "_2"))},
+            "WFNumberValue": 1}),
+        action("gettext", {"WFTextActionText": "body"}),
+        action("conditional", {"GroupingIdentifier": group, "UUID": end_id, "WFControlFlowMode": 2}),
+    ]
+    expected_final = action("getvariable", {"CustomOutputName": scope + "_forward", "UUID": result_id,
+        "WFVariable": attachment(output(end_id, scope + "_1"))})
+    expected = expected_body + [expected_final]
+    if profile == "debug":
+        elapsed_ref = output(elapsed, "Time Between Dates")
+        expected = [
+            action("setvariable", {"WFVariableName": scope + "_input"}),
+            action("setvariable", {"WFVariableName": timer, "WFInput": attachment({"Type": "CurrentDate"})}),
+            action("getvariable", {"UUID": restored,
+                "WFVariable": attachment({"Type": "Variable", "VariableName": scope + "_input"})}),
+        ] + expected_body + [
+            action("gettimebetweendates", {"UUID": elapsed, "WFTimeUntilUnit": "Seconds",
+                "WFTimeUntilFromDate": date_string({"Type": "Variable", "VariableName": timer}),
+                "WFInput": date_string({"Type": "CurrentDate"})}),
+            action("appendvariable", {"WFVariableName": "__cherri_debug_log", "WFInput": attachment(elapsed_ref)}),
+            action("getvariable", {"UUID": elapsed_forward, "WFVariable": attachment(elapsed_ref)}),
+            expected_final,
+        ]
+    # JSON preserves the distinct native bool/int/real representations used by
+    # this closed fixture. A UID/data/date or unsupported extra native value
+    # cannot equal an expected scalar and fails closed rather than normalizing.
+    try:
+        return canonical(actions) == canonical(expected)
+    except (TypeError, ValueError):
+        return False
+
+
+CONTROL_VALUE_MUTATIONS = (
+    "control_drop_end", "control_duplicate_branch", "control_changed_body",
+    "control_foreign_result", "control_wrong_existing_result", "control_group_mismatch",
+    "control_public_result_label", "control_extra_parameter", "control_duplicate_uuid",
+    "control_mode_bool", "control_number_real", "control_input_coercion",
+    "control_result_coercion", "control_forward_name", "control_missing_forward_uuid",
+)
+CONTROL_VALUE_DEBUG_MUTATIONS = (
+    "control_capture_has_input", "control_capture_after_timer", "control_restore_foreign_slot",
+    "control_restore_coercion", "control_restore_duplicate_uuid", "control_start_clock",
+    "control_stop_origin", "control_stop_clock", "control_elapsed_unit",
+    "control_elapsed_log_origin", "control_elapsed_forward_origin",
+)
+
+
+def mutate_legacy_control_measure(actions, profile, mutation):
+    # Called only after the complete positive graph has passed.
+    offset = 3 if profile == "debug" else 0
+    number, start, body, end = actions[offset:offset + 4]
+    final = actions[-1]
+    result = params(final)["WFVariable"]["Value"]
+    if mutation == "control_drop_end":
+        del actions[offset + 3]
+    elif mutation == "control_duplicate_branch":
+        actions.insert(offset + 2, copy.deepcopy(body))
+    elif mutation == "control_changed_body":
+        params(body)["WFTextActionText"] = "CHANGED"
+    elif mutation == "control_foreign_result":
+        result["OutputUUID"] = "unowned-producer"
+    elif mutation == "control_wrong_existing_result":
+        result["OutputUUID"] = params(number)["UUID"]
+    elif mutation == "control_group_mismatch":
+        params(end)["GroupingIdentifier"] = params(number)["UUID"]
+    elif mutation == "control_public_result_label":
+        result["OutputName"] = "value"
+    elif mutation == "control_extra_parameter":
+        params(start)["UnexpectedNativeParameter"] = "unowned"
+    elif mutation == "control_duplicate_uuid":
+        params(end)["UUID"] = params(number)["UUID"]
+    elif mutation == "control_mode_bool":
+        params(start)["WFControlFlowMode"] = False
+    elif mutation == "control_number_real":
+        params(number)["WFNumberActionNumber"] = 1.0
+    elif mutation in ("control_input_coercion", "control_result_coercion"):
+        ref = params(start)["WFInput"]["Variable"]["Value"] if mutation == "control_input_coercion" else result
+        ref["Aggrandizements"] = [{"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": "WFStringContentItem"}]
+    elif mutation == "control_forward_name":
+        params(final)["CustomOutputName"] = "value"
+    elif mutation == "control_missing_forward_uuid":
+        del params(final)["UUID"]
+    elif mutation == "control_capture_has_input":
+        params(actions[0])["WFInput"] = {"Value": {"Type": "Clipboard"}, "WFSerializationType": "WFTextTokenAttachment"}
+    elif mutation == "control_capture_after_timer":
+        actions[0], actions[1] = actions[1], actions[0]
+    elif mutation == "control_restore_foreign_slot":
+        params(actions[2])["WFVariable"]["Value"]["VariableName"] += "_unowned"
+    elif mutation == "control_restore_coercion":
+        params(actions[2])["WFVariable"]["Value"]["Aggrandizements"] = [
+            {"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": "WFStringContentItem"}]
+    elif mutation == "control_restore_duplicate_uuid":
+        params(actions[2])["UUID"] = params(end)["UUID"]
+    elif mutation == "control_start_clock":
+        params(actions[1])["WFInput"]["Value"]["Type"] = "Clipboard"
+    elif mutation == "control_stop_origin":
+        params(actions[7])["WFTimeUntilFromDate"]["Value"]["attachmentsByRange"]["{0, 1}"]["VariableName"] += "_unowned"
+    elif mutation == "control_stop_clock":
+        params(actions[7])["WFInput"]["Value"]["attachmentsByRange"]["{0, 1}"]["Type"] = "Clipboard"
+    elif mutation == "control_elapsed_unit":
+        params(actions[7])["WFTimeUntilUnit"] = "Minutes"
+    elif mutation == "control_elapsed_log_origin":
+        params(actions[8])["WFInput"]["Value"]["OutputUUID"] = params(end)["UUID"]
+    elif mutation == "control_elapsed_forward_origin":
+        params(actions[9])["WFVariable"]["Value"]["OutputUUID"] = params(end)["UUID"]
+    elif mutation == "control_release_timer":
+        actions.insert(0, {"WFWorkflowActionIdentifier": NATIVE_PREFIX + "gettimebetweendates",
+                           "WFWorkflowActionParameters": {}})
+    else:
+        raise ValueError("MACRO_CONTROL_MUTATION_UNKNOWN")
+
+
 def negative_result_matches(spec, exit_code, log, artifact_exists):
     if exit_code == 0 or artifact_exists or spec["diagnostic"] not in log:
         return False
@@ -376,6 +511,8 @@ def structural_checks(kind, profile, actions, dialect):
         checks["noTextNumberCoercion"] = not named(actions, "gettext") and not named(actions, "number")
         checks["timerProfile"] = len(named(actions, "gettimebetweendates")) == (1 if profile == "debug" else 0)
         checks["releaseNoDiagnosticAppend"] = profile != "release" or not named(actions, "appendvariable")
+    elif kind == "measure-control":
+        checks["legacyControlWholeGraph"] = legacy_control_measure_graph_matches(actions, profile, dialect)
     elif kind == "measure-void":
         checks["emptyVoidWholeGraph"] = empty_measure_void_graph_matches(actions, profile, dialect)
     elif kind == "collect":
@@ -430,8 +567,10 @@ def fixture_specs():
         {"id": "measure_legacy_empty_rejected", "kind": "measure-void", "dialect": "legacy", "profile": "debug",
          "source": 'measure("empty") {}\n',
          "historicalIDNote": "Original rejected suffix retained; exact source is now checked as a legal Void statement."},
-        {"id": "measure_legacy_control_value_rejected", "kind": "negative", "dialect": "legacy", "profile": "debug",
-         "source": 'measure("control") {\nconst value = if 1 == 1 {\ntext("body")\n}\nyield value\n}\n', "diagnostic": "E_BLOCK_LEGACY_CONTROL_VALUE"},
+        {"id": "measure_legacy_control_value_rejected", "kind": "measure-control", "dialect": "legacy", "profile": "debug",
+         "source": 'measure("control") {\nconst value = if 1 == 1 {\ntext("body")\n}\nyield value\n}\n',
+         "historicalDiagnostic": "E_BLOCK_LEGACY_CONTROL_VALUE",
+         "historicalIDNote": "Original rejected suffix, source and former E_BLOCK_LEGACY_CONTROL_VALUE expectation retained. Supported control results now require the complete typed native body, once-only execution graph, input boundary, timer lifecycle and original control-End result."},
         {"id": "measure_v2_empty_rejected", "kind": "negative", "dialect": "v2", "profile": "debug",
          "source": 'let result = measure("empty") {}\n', "diagnostic": "E_BLOCK_VOID_VALUE",
          "diagnosticExact": "Compilation error: semantic error [E_BLOCK_VOID_VALUE]: a void scoped block cannot initialize a binding; end the block with an explicit value at <synthetic-fixtures>/measure_v2_empty_rejected/source.cherri:1:14-1:33\n"},
@@ -441,6 +580,9 @@ def fixture_specs():
          "source": 'const result = measure("empty") {\n}\n', "diagnostic": "E_BLOCK_VOID_VALUE",
          "diagnosticExact": "\nError: E_BLOCK_VOID_VALUE: a Void scoped body has no value to bind or consume\n\n"},
     ))
+    historical_control = next(spec for spec in result if spec["id"] == "measure_legacy_control_value_rejected")
+    result.append({"id": "measure_legacy_control_value_release", "kind": "measure-control",
+                   "dialect": "legacy", "profile": "release", "source": historical_control["source"]})
     for dialect in ("v2", "legacy"):
         for kind, pages in (("paginate", 3), ("paginate-zero", 0)):
             result.append({"id": kind + "_" + dialect, "kind": kind, "dialect": dialect,
@@ -463,8 +605,9 @@ def compile_case(spec, binary, repo, work):
            "command": ["<freshly-built-compiler>"] + [str(a).replace(str(work), "<synthetic-fixtures>") for a in args[1:]],
            "exitCode": process.returncode, "diagnosticTail": log[-1200:],
            "signedRuntime": "NOT_EXECUTED", "physicalDevice": "NOT_EXECUTED"}
-    if "historicalIDNote" in spec:
-        row["historicalIDNote"] = spec["historicalIDNote"]
+    for field in ("historicalIDNote", "historicalDiagnostic"):
+        if field in spec:
+            row[field] = spec[field]
     if spec["kind"] == "negative":
         row["expectedDiagnostic"] = spec["diagnostic"]
         if "diagnosticExact" in spec:
@@ -531,7 +674,11 @@ MUTATION_SCENARIOS = (
         "void_input_capture_has_input", "void_input_capture_order", "void_missing_input_capture",
         "void_input_restore_wrong_slot", "void_input_restore_coercion", "void_input_restore_order",
         "void_input_restore_missing_id", "void_input_restore_duplicate_id", "void_missing_input_restore",
-    ))
+    )) + tuple((case, mutation, "legacyControlWholeGraph")
+    for case, profile in (("measure_legacy_control_value_rejected", "debug"),
+                          ("measure_legacy_control_value_release", "release"))
+    for mutation in CONTROL_VALUE_MUTATIONS + (
+        CONTROL_VALUE_DEBUG_MUTATIONS if profile == "debug" else ("control_release_timer",)))
 
 
 def check_mutations(outputs):
@@ -555,7 +702,9 @@ def check_mutations(outputs):
             # The complete positive oracle above establishes these exact roles
             # and boundaries before any causal corruption is attempted.
             captured, timer, restored, elapsed, logged, forwarded, boundary = changed
-        if mutation == "void_input_capture_has_input":
+        if spec["kind"] == "measure-control":
+            mutate_legacy_control_measure(changed, spec["profile"], mutation)
+        elif mutation == "void_input_capture_has_input":
             params(captured)["WFInput"] = {"WFSerializationType": "WFTextTokenAttachment", "Value": {"Type": "Clipboard"}}
         elif mutation == "void_input_capture_order":
             changed[0], changed[1] = timer, captured
@@ -645,11 +794,11 @@ def build_rows(macros, cases, label_controls=None):
     links = {
         "require": ["require_v2_debug", "require_v2_release", "require_legacy_debug", "require_legacy_release"],
         "label": label_cases,
-        "blocks": ["measure_v2_debug", "measure_v2_release", "measure_legacy_debug", "measure_legacy_release", "measure_legacy_empty_rejected", "measure_legacy_control_value_rejected", "measure_v2_empty_rejected", "measure_v2_empty_statement", "measure_legacy_empty_binding_rejected"],
-        "measure": ["measure_v2_debug", "measure_v2_release", "measure_legacy_debug", "measure_legacy_release", "measure_legacy_empty_rejected", "measure_v2_empty_rejected", "measure_v2_empty_statement", "measure_legacy_empty_binding_rejected"],
+        "blocks": ["measure_v2_debug", "measure_v2_release", "measure_legacy_debug", "measure_legacy_release", "measure_legacy_empty_rejected", "measure_legacy_control_value_rejected", "measure_legacy_control_value_release", "measure_v2_empty_rejected", "measure_v2_empty_statement", "measure_legacy_empty_binding_rejected"],
+        "measure": ["measure_v2_debug", "measure_v2_release", "measure_legacy_debug", "measure_legacy_release", "measure_legacy_control_value_rejected", "measure_legacy_control_value_release", "measure_legacy_empty_rejected", "measure_v2_empty_rejected", "measure_v2_empty_statement", "measure_legacy_empty_binding_rejected"],
         "collect": ["collect_v2_0", "collect_v2_1", "collect_v2_100", "collect_v2_dictionary"],
         "paginate": ["paginate_v2", "paginate_legacy", "paginate-zero_v2", "paginate-zero_legacy"],
-        "profiles": ["require_v2_debug", "require_v2_release", "require_legacy_debug", "require_legacy_release", "measure_v2_debug", "measure_v2_release", "measure_legacy_debug", "measure_legacy_release"],
+        "profiles": ["require_v2_debug", "require_v2_release", "require_legacy_debug", "require_legacy_release", "measure_v2_debug", "measure_v2_release", "measure_legacy_debug", "measure_legacy_release", "measure_legacy_control_value_rejected", "measure_legacy_control_value_release"],
         "qa": [c["id"] for c in cases] + label_cases,
     }
     for key, task, title, wanted, requirement, state, external, limitations in REQUIREMENTS:
@@ -747,8 +896,8 @@ def refresh(repo, compiler_output=None):
                  "numericInputActionCounts": numeric_inputs, "typedNumericInputCountsMatch": numeric_inputs == [0, 1, 100],
                  "requireGuardCountsDebugRelease": profile_counts}
         # Reuse the owning fresh compiler and the existing twelve-source producer.
-        # Its sixty-second CLI bounds, real graph checks and 314 causal mutations
-        # are unchanged. These cases are separate from the original 19/14 ledger.
+        # Its CLI bounds and closed graph/mutation inventory remain owned by
+        # the helper. These twelve cases stay separate from the macro ledger.
         helper = label_helper(repo)
         label_controls = helper.compile_controls(repo, binary)
         label_controls["sourceInputs"] = label_source_inputs(repo, helper)
@@ -819,7 +968,7 @@ def markdown(report):
         if "historicalIDNote" in row:
             lines.extend(["", row["id"] + ": " + row["historicalIDNote"]])
     lines.extend(["", "## Separate label CLI component", "",
-                  "These twelve reviewed fixtures use the same freshly built compiler. Their existing helper verifies real graphs and 314 causal mutations. They are separate from the " + str(report["summary"]["compileChecks"]) + " cases and " + str(report["summary"]["causalMutationChecks"]) + " mutations above; no label roundtrip, signed execution or native value/cardinality result is claimed. Native execution remains NOT_RUN and formal acceptance remains false.", "",
+                  "These twelve reviewed fixtures use the same freshly built compiler. Their existing helper verifies real graphs and " + str(report["summary"]["labelMutationChecks"]) + " causal mutations. They are separate from the " + str(report["summary"]["compileChecks"]) + " cases and " + str(report["summary"]["causalMutationChecks"]) + " mutations above; no label roundtrip, signed execution or native value/cardinality result is claimed. Native execution remains NOT_RUN and formal acceptance remains false.", "",
                   "| Reviewed fixture | Native actions in unsigned graph | Rejected causal mutations | Native execution |",
                   "|---|---:|---:|---|"])
     for row in report["labelControls"]["fixtures"]:
@@ -863,6 +1012,8 @@ def verify(report, repo):
             raise ValueError("MACRO_FIXTURE_IDENTITY_MISMATCH")
         if case["sourceSHA256"] != sha(case["source"].encode("utf-8")):
             raise ValueError("MACRO_FIXTURE_HASH_MISMATCH")
+        if any(case.get(field) != spec.get(field) for field in ("historicalIDNote", "historicalDiagnostic")):
+            raise ValueError("MACRO_FIXTURE_HISTORY_MISMATCH")
         if case["kind"] == "negative":
             if (case["expectedDiagnostic"] != spec["diagnostic"] or
                 case.get("expectedDiagnosticExact") != spec.get("diagnosticExact") or
@@ -891,7 +1042,10 @@ def verify(report, repo):
     expected_rows = build_rows(report["compilerMacros"], report["compiles"], report["labelControls"])
     if canonical(report["requirements"]) != canonical(expected_rows):
         raise ValueError("MACRO_LABEL_REQUIREMENT_LINK_MISMATCH")
-    if summary.get("labelCompileChecks") != 12 or summary.get("labelMutationChecks") != 314:
+    helper = label_helper(repo)
+    if (summary.get("labelCompileChecks") != len(helper.SOURCE_HASHES) or
+        summary.get("labelMutationChecks") != sum(
+            len(helper.expected_causal_mutation_names(fid)) for fid in helper.SOURCE_HASHES)):
         raise ValueError("MACRO_LABEL_SUMMARY_MISMATCH")
 
 

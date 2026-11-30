@@ -119,8 +119,11 @@ final class CherriJoinedContractUITests: XCTestCase {
     }
 
     private func wait(_ seconds: TimeInterval = 5, _ predicate: @escaping () -> Bool) -> Bool {
-        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in predicate() }, object: nil)
-        return XCTWaiter.wait(for: [expectation], timeout: seconds) == .completed
+        let deadline = ProcessInfo.processInfo.systemUptime + seconds
+        return CherriDeadlinePredicateWait.evaluate(deadline: deadline, predicate: predicate) { remaining in
+            let expectation = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in predicate() }, object: nil)
+            return XCTWaiter.wait(for: [expectation], timeout: remaining) == .completed
+        }
     }
 
     private func require(_ condition: Bool, _ message: String) throws {

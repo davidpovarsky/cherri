@@ -5,6 +5,7 @@ These synthetic controls do not establish Apple runtime or visual acceptance.
 """
 import ast
 import base64
+import copy
 import json
 import os
 from pathlib import Path
@@ -133,6 +134,76 @@ class DebugLabelAcceptanceContracts(unittest.TestCase):
         for change in ({"status": "ERROR"}, {"status": "CANCELLED"}, {"receiverSelfTest": True},
                        {"fixtureId": "qa-debug-label-typed-legacy"}):
             self.assertEqual(self.oracle.verify([{**event, **change}], fid, expected)["runGate"], "FAIL_RUNTIME")
+
+
+class DebugLabelFileSeedContracts(unittest.TestCase):
+    def seed(self, name="Text"):
+        return [
+            {"WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+             "WFWorkflowActionParameters": {"UUID": "carrier-uuid", "CustomOutputName": name,
+                                             "WFTextActionText": "AQIDBA=="}},
+            {"WFWorkflowActionIdentifier": "is.workflow.actions.base64encode",
+             "WFWorkflowActionParameters": {
+                 "UUID": "decode-uuid", "CustomOutputName": "fileSeed", "WFEncodeMode": "Decode",
+                 "WFInput": {"WFSerializationType": "WFTextTokenAttachment", "Value": {
+                     "Type": "ActionOutput", "OutputUUID": "carrier-uuid", "OutputName": name}}}},
+        ]
+
+    def test_exact_carrier_and_reference_allow_each_frontend_output_name(self):
+        for name in ("Text", "__cherri_inline_58ff04290e8148e5af130b3b4152dffc"):
+            with self.subTest(name=name):
+                labels.verify_file_seed(labels.Graph(self.seed(name)))
+
+    def test_carrier_bytes_identity_order_and_native_reference_are_required(self):
+        def carrier(actions):
+            return labels.params(actions[0])
+        def decoded(actions):
+            return labels.params(actions[1])
+        changes = {
+            "bytes": lambda a: carrier(a).__setitem__("WFTextActionText", "AQIDBQ=="),
+            "missing_uuid": lambda a: carrier(a).pop("UUID"),
+            "different_uuid": lambda a: carrier(a).__setitem__("UUID", "other-uuid"),
+            "missing_name": lambda a: carrier(a).pop("CustomOutputName"),
+            "empty_name": lambda a: carrier(a).__setitem__("CustomOutputName", ""),
+            "different_output_name": lambda a: decoded(a)["WFInput"]["Value"].__setitem__("OutputName", "other"),
+            "different_reference": lambda a: decoded(a)["WFInput"]["Value"].__setitem__("OutputUUID", "other-uuid"),
+            "non_output_reference": lambda a: decoded(a)["WFInput"]["Value"].__setitem__("Type", "Variable"),
+            "aggrandized_reference": lambda a: decoded(a)["WFInput"]["Value"].__setitem__("Aggrandizements", []),
+            "direct_literal": lambda a: decoded(a).__setitem__("WFInput", "AQIDBA=="),
+            "wrong_operation": lambda a: decoded(a).__setitem__("WFEncodeMode", "Encode"),
+            "reversed_order": lambda a: a.reverse(),
+            "missing_carrier": lambda a: a.pop(0),
+            "intervening_action": lambda a: a.insert(1, {"WFWorkflowActionIdentifier": "is.workflow.actions.comment"}),
+        }
+        for name, mutate in changes.items():
+            with self.subTest(change=name):
+                actions = copy.deepcopy(self.seed())
+                mutate(actions)
+                with self.assertRaisesRegex(ValueError, "DEBUG_LABEL_CONTRACT"):
+                    labels.verify_file_seed(labels.Graph(actions))
+
+    def test_exact_twelve_action_counts_share_the_real_file_carrier(self):
+        counts = {"plain": (171, 179), "dated": (177, 185), "typed": (203, 211),
+                  "dated-typed": (212, 220), "text": (204, 212), "dated-text": (212, 220)}
+        for mode, values in counts.items():
+            for dialect, expected in zip(("v2", "legacy"), values):
+                with self.subTest(mode=mode, dialect=dialect):
+                    self.assertEqual(labels.expected_action_count(f"qa-debug-label-{mode}-{dialect}"), expected)
+        with self.assertRaisesRegex(ValueError, "unreviewed fixture"):
+            labels.expected_action_count("qa-debug-label-private")
+
+    def test_all_original_314_controls_and_96_file_carrier_controls_remain(self):
+        original_total = new_total = 0
+        for fid in labels.SOURCE_HASHES:
+            names = labels.expected_causal_mutation_names(fid)
+            self.assertEqual(len(names), len(set(names)))
+            self.assertTrue(set(labels.FILE_SOURCE_MUTATIONS) <= set(names))
+            new_total += len(labels.FILE_SOURCE_MUTATIONS)
+            original_total += len(names) - len(labels.FILE_SOURCE_MUTATIONS)
+        self.assertEqual(original_total, 314)
+        self.assertEqual(new_total, 96)
+        with self.assertRaisesRegex(ValueError, "unreviewed fixture"):
+            labels.expected_causal_mutation_names("qa-debug-label-private")
 
 
 if __name__ == "__main__":

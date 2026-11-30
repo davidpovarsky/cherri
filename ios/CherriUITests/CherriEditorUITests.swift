@@ -862,12 +862,11 @@ final class CherriEditorUITests: XCTestCase {
         }
 
         func wait(_ predicate: @escaping () -> Bool) -> Bool {
-            let remaining = deadline - ProcessInfo.processInfo.systemUptime
-            guard remaining > 0 else { return false }
-            let expectation = XCTNSPredicateExpectation(
-                predicate: NSPredicate { _, _ in predicate() }, object: app)
-            return XCTWaiter.wait(for: [expectation], timeout: remaining) == .completed
-                && ProcessInfo.processInfo.systemUptime <= deadline
+            CherriDeadlinePredicateWait.evaluate(deadline: deadline, predicate: predicate) { remaining in
+                let expectation = XCTNSPredicateExpectation(
+                    predicate: NSPredicate { _, _ in predicate() }, object: app)
+                return XCTWaiter.wait(for: [expectation], timeout: remaining) == .completed
+            }
         }
 
         func record(_ phase: String, tapIssued: Bool) {
