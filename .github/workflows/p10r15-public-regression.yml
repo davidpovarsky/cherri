@@ -1,0 +1,83 @@
+name: Exact Public Regression80 and Docs28
+
+"on": create
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cherri-public-regression80-787dead-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  public-regression:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-public-regression80-787dead-20261130' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 55
+    steps:
+      - name: Check out the exact controller
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the exact published compiler source
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: 787deadd633de5c1be1c20d5cb38a100c00c8cca
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Restore the independently qualified public3 artifact
+        timeout-minutes: 5
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '15338013904'
+          path: ${{ runner.temp }}/cherri-public-regression80-787dead-public3-input
+          github-token: ${{ github.token }}
+          repository: davidpovarsky/cherri
+          run-id: '46332098227'
+          merge-multiple: true
+
+      - name: Select the original qualified Go version for unchanged nested helpers
+        timeout-minutes: 4
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache: false
+
+      - name: Prepare exact public modules with the original prerequisite owner
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/public_regression80/module_prerequisite.py
+
+      - name: Execute exact public80 and original docs28 once
+        timeout-minutes: 31
+        run: /usr/bin/python3 -I -B controller/tools/ci/public_regression80/run.py
+
+      - name: Retain every original prerequisite outcome
+        if: always()
+        timeout-minutes: 2
+        run: /usr/bin/python3 -I -B controller/tools/ci/public_regression80/module_prerequisite.py --retain
+
+      - name: Retain original source, product, command and closure evidence
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-regression80-docs28-787dead-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-public-regression80-787dead
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
+

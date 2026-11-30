@@ -1,0 +1,18 @@
+{
+  "controllerBranch": "probe/cherri-p10r15-public-regression80-787dead-20261130",
+  "goModSHA256": "a7c75fd79aaf8691d08ad70fdb03fdeb024bc324d18bd36ddc99ee28059d948c",
+  "goSumSHA256": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c",
+  "outputName": "cherri-public-regression80-787dead",
+  "parents": [
+    "e67db2d1e0daf1d9d46bdc82ba369be7746db52b",
+    "8ad6fdb06e5829776161809b0222047c6d895e05",
+    "ea346039a0852a83ff61d591d43c1b1be6c0f2c1",
+    "e8504106f9a1e5dc290cbf0f6d1774df4cff9ae3"
+  ],
+  "role": "public_regression80",
+  "schema": "cherri.hosted-public-module-prerequisite-binding/1",
+  "source": "787deadd633de5c1be1c20d5cb38a100c00c8cca",
+  "sourceFileCount": 8259,
+  "status": "BOUND",
+  "tree": "997b7b54377890a0a159368cf9985d9119a02547"
+}

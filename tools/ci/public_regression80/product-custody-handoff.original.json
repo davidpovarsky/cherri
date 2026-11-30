@@ -1,0 +1,311 @@
+{
+  "S4Executed": false,
+  "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+  "archiveBytes": 41609136,
+  "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+  "artifactId": 15338013904,
+  "componentProducerMethodsExecuted": false,
+  "consumerRestorationStillRequired": true,
+  "controller": "3cd974f84e6943acfed5284125cc73ec991f4d64",
+  "controllerTree": "8c49aa8823eda3b04c96613bae44bd1cb1a0c3df",
+  "executableInvocations": 0,
+  "executablesRestored": false,
+  "final179Accepted": false,
+  "goTestExecutionStatus": "NOT_RUN_BUILD_ONLY",
+  "independentOraclePhysicalWitness": false,
+  "inputs": {
+    "acquisition": {
+      "bytes": 7054,
+      "path": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/result.original.json",
+      "sha256": "3887215c245bc230f9559c36ff4519948e9da4e4e7b1be0eddfc0f0a3a531eca"
+    },
+    "handoff": {
+      "bytes": 9728,
+      "path": "/var/cache/cherri-public-products-787dead-20261130/hosted-independent-intake-01/products-handoff.original.json",
+      "sha256": "8036b0c63fbf36d2786d44b8f5140e49acc4bce4e31121184d3d18455bf2cd9d"
+    },
+    "intake": {
+      "bytes": 10342,
+      "path": "/var/cache/cherri-public-products-787dead-20261130/hosted-independent-intake-01/result.original.json",
+      "sha256": "6459d67fcafc33af18f495c26544c6e64864f82bf16c602cbf13a6dd60cf1540"
+    }
+  },
+  "nativeRuntimeExecuted": false,
+  "oracleSourceFenceProcessCount": 0,
+  "originals": {
+    "commands/011-go-environment.stdout.original": {
+      "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+      "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+      "bytes": 293,
+      "member": "commands/011-go-environment.stdout.original",
+      "sha256": "34f13ff3904aa712f13edc3d62d0e3df8cfce0e3153add3b2f894db722381501"
+    },
+    "controller-after.original.json": {
+      "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+      "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+      "bytes": 858,
+      "member": "controller-after.original.json",
+      "sha256": "cb242efc44a0c392481eb47f05d434c2e5ad01e68f1dcc0ef9446aad281c96a4"
+    },
+    "controller-before.original.json": {
+      "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+      "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+      "bytes": 858,
+      "member": "controller-before.original.json",
+      "sha256": "cb242efc44a0c392481eb47f05d434c2e5ad01e68f1dcc0ef9446aad281c96a4"
+    },
+    "result.original.json": {
+      "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+      "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+      "bytes": 45878,
+      "member": "result.original.json",
+      "sha256": "dc84bdf500b4cf2d349168bb4889a883c935550506becf7e5404d43e78f32b90"
+    },
+    "source-after.original.json": {
+      "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+      "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+      "bytes": 2310301,
+      "member": "source-after.original.json",
+      "sha256": "3069c70dcb6570e85df123740a228850e581e272794d6cb335091519de28f8b3"
+    },
+    "source-before.original.json": {
+      "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+      "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+      "bytes": 2310301,
+      "member": "source-before.original.json",
+      "sha256": "3069c70dcb6570e85df123740a228850e581e272794d6cb335091519de28f8b3"
+    }
+  },
+  "products": {
+    "cherri": {
+      "blob": "a9d51dbc9c7f652bda0d8a58f61bf15e768e5784",
+      "buildInfo": {
+        "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+        "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+        "bytes": 3250,
+        "member": "commands/016-build-info-cherri.stdout.original",
+        "sha256": "9cd858ac3c3d2e1268cf10960cc8c8519f18100d79f899d576856a12d32ab7fb"
+      },
+      "buildProcess": {
+        "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+        "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+        "bytes": 1486,
+        "member": "commands/013-build-cherri.process.original.json",
+        "sha256": "c127aadf3bfacb70043a24110437db1d5a039eed61054434f42f1bf494c557e3"
+      },
+      "buildSettings": {
+        "-buildmode": "exe",
+        "-compiler": "gc",
+        "-trimpath": "true",
+        "CGO_ENABLED": "0",
+        "GOARCH": "arm64",
+        "GOARM64": "v8.0",
+        "GOOS": "linux",
+        "vcs": "git",
+        "vcs.modified": "false",
+        "vcs.revision": "787deadd633de5c1be1c20d5cb38a100c00c8cca",
+        "vcs.time": "2026-11-30T00:34:34Z"
+      },
+      "bytes": 25669565,
+      "completeEmbeddedBodyEqualsOriginalHostedBuildInfo": true,
+      "embeddedModule": {
+        "bytes": 3124,
+        "path": "/var/cache/cherri-public-products-787dead-20261130/archived-embedded-readback-01/embedded/cherri.module-info.derived.txt",
+        "sha256": "e56f77e604ed1b37efe21e57884a352a228af49e70646253853e22d238e36826"
+      },
+      "executableInvocations": 0,
+      "goVersion": "go1.24.13",
+      "mode": 493,
+      "original": {
+        "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+        "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+        "bytes": 25669565,
+        "member": "products/cherri",
+        "sha256": "812dda14126370a774a1bc7c69f60f23dcf31aca7cef40f617712f8c7b321d61"
+      },
+      "originalHostedBuildInfo": {
+        "bytes": 3250,
+        "original": {
+          "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+          "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+          "bytes": 3250,
+          "member": "commands/016-build-info-cherri.stdout.original",
+          "sha256": "9cd858ac3c3d2e1268cf10960cc8c8519f18100d79f899d576856a12d32ab7fb"
+        },
+        "retainedCopy": "/var/cache/cherri-public-products-787dead-20261130/archived-embedded-readback-01/hosted/cherri.build-info.stdout.original",
+        "sha256": "9cd858ac3c3d2e1268cf10960cc8c8519f18100d79f899d576856a12d32ab7fb"
+      },
+      "package": "github.com/electrikmilk/cherri",
+      "restoredExecutable": false,
+      "section": {
+        "bytes": 3200,
+        "offset": 17432576,
+        "virtualAddress": 17498112
+      },
+      "sha256": "812dda14126370a774a1bc7c69f60f23dcf31aca7cef40f617712f8c7b321d61"
+    },
+    "cherri-migrate": {
+      "blob": "9ef6ca238add73af09fa9d030eaf13ad6feaa783",
+      "buildInfo": {
+        "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+        "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+        "bytes": 660,
+        "member": "commands/017-build-info-cherri-migrate.stdout.original",
+        "sha256": "356c9a8e0d3229985731a27575cdde37375435b76d358849e6890b8ca9ee8a6b"
+      },
+      "buildProcess": {
+        "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+        "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+        "bytes": 1516,
+        "member": "commands/014-build-cherri-migrate.process.original.json",
+        "sha256": "6288b43f7cfdd8a481709115ae15882d5e3e87d113493a1aa0c574c31a285599"
+      },
+      "buildSettings": {
+        "-buildmode": "exe",
+        "-compiler": "gc",
+        "-trimpath": "true",
+        "CGO_ENABLED": "0",
+        "GOARCH": "arm64",
+        "GOARM64": "v8.0",
+        "GOOS": "linux",
+        "vcs": "git",
+        "vcs.modified": "false",
+        "vcs.revision": "787deadd633de5c1be1c20d5cb38a100c00c8cca",
+        "vcs.time": "2026-11-30T00:34:34Z"
+      },
+      "bytes": 8112053,
+      "completeEmbeddedBodyEqualsOriginalHostedBuildInfo": true,
+      "embeddedModule": {
+        "bytes": 555,
+        "path": "/var/cache/cherri-public-products-787dead-20261130/archived-embedded-readback-01/embedded/cherri-migrate.module-info.derived.txt",
+        "sha256": "7efb5476451b1f5ab5e8ec834c945f92395a03858e174b2c147b29594369e976"
+      },
+      "executableInvocations": 0,
+      "goVersion": "go1.24.13",
+      "mode": 493,
+      "original": {
+        "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+        "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+        "bytes": 8112053,
+        "member": "products/cherri-migrate",
+        "sha256": "63310641852024ed38b3c9c65de80823a7bc9e3959b8a95988927b519c149cac"
+      },
+      "originalHostedBuildInfo": {
+        "bytes": 660,
+        "original": {
+          "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+          "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+          "bytes": 660,
+          "member": "commands/017-build-info-cherri-migrate.stdout.original",
+          "sha256": "356c9a8e0d3229985731a27575cdde37375435b76d358849e6890b8ca9ee8a6b"
+        },
+        "retainedCopy": "/var/cache/cherri-public-products-787dead-20261130/archived-embedded-readback-01/hosted/cherri-migrate.build-info.stdout.original",
+        "sha256": "356c9a8e0d3229985731a27575cdde37375435b76d358849e6890b8ca9ee8a6b"
+      },
+      "package": "github.com/electrikmilk/cherri/cmd/cherri-migrate",
+      "restoredExecutable": false,
+      "section": {
+        "bytes": 640,
+        "offset": 5767168,
+        "virtualAddress": 5832704
+      },
+      "sha256": "63310641852024ed38b3c9c65de80823a7bc9e3959b8a95988927b519c149cac"
+    },
+    "cherri.test": {
+      "blob": "0e24a71114a7bb33bf549381028505d1cd400526",
+      "buildInfo": {
+        "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+        "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+        "bytes": 3314,
+        "member": "commands/015-build-info-cherri.test.stdout.original",
+        "sha256": "8aa6b1f0ce2c19a88db9112c00cf757ccf101e07a8e6bb875bd056d17340e533"
+      },
+      "buildProcess": {
+        "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+        "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+        "bytes": 1497,
+        "member": "commands/012-compile-original-test-package.process.original.json",
+        "sha256": "1562da1084f491cf229e7618bc2ab19a15145138d322f0c2db3da9df33fe7010"
+      },
+      "buildSettings": {
+        "-buildmode": "exe",
+        "-compiler": "gc",
+        "CGO_CFLAGS": "",
+        "CGO_CPPFLAGS": "",
+        "CGO_CXXFLAGS": "",
+        "CGO_ENABLED": "1",
+        "CGO_LDFLAGS": "",
+        "GOARCH": "arm64",
+        "GOARM64": "v8.0",
+        "GOOS": "linux",
+        "vcs": "git",
+        "vcs.modified": "false",
+        "vcs.revision": "787deadd633de5c1be1c20d5cb38a100c00c8cca",
+        "vcs.time": "2026-11-30T00:34:34Z"
+      },
+      "bytes": 43428146,
+      "completeEmbeddedBodyEqualsOriginalHostedBuildInfo": true,
+      "embeddedModule": {
+        "bytes": 3180,
+        "path": "/var/cache/cherri-public-products-787dead-20261130/archived-embedded-readback-01/embedded/cherri.test.module-info.derived.txt",
+        "sha256": "b6c7670689722c4f49a5c8bd469bf85e67b7331d08bacce090afacd06723bfd3"
+      },
+      "executableInvocations": 0,
+      "goVersion": "go1.24.13",
+      "mode": 493,
+      "original": {
+        "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+        "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+        "bytes": 43428146,
+        "member": "products/cherri.test",
+        "sha256": "a30e7d82c9e8c4cc6fc1e7f760da5b31aa992956f2b13c8b87418ce7998c0e18"
+      },
+      "originalHostedBuildInfo": {
+        "bytes": 3314,
+        "original": {
+          "archive": "/var/cache/cherri-public-products-787dead-20261130/hosted-acquisition-01/commands/001-artifact-15338013904.stdout.original",
+          "archiveSHA256": "81f98c6facef53517654f4910e7588983caf92658f1479a0034b02b655044095",
+          "bytes": 3314,
+          "member": "commands/015-build-info-cherri.test.stdout.original",
+          "sha256": "8aa6b1f0ce2c19a88db9112c00cf757ccf101e07a8e6bb875bd056d17340e533"
+        },
+        "retainedCopy": "/var/cache/cherri-public-products-787dead-20261130/archived-embedded-readback-01/hosted/cherri.test.build-info.stdout.original",
+        "sha256": "8aa6b1f0ce2c19a88db9112c00cf757ccf101e07a8e6bb875bd056d17340e533"
+      },
+      "package": "github.com/electrikmilk/cherri",
+      "restoredExecutable": false,
+      "section": {
+        "bytes": 3264,
+        "offset": 30867456,
+        "virtualAddress": 30932992
+      },
+      "sha256": "a30e7d82c9e8c4cc6fc1e7f760da5b31aa992956f2b13c8b87418ce7998c0e18"
+    }
+  },
+  "providerContext": {
+    "bytes": 500304,
+    "helper": {
+      "path": "/var/cache/cherri-public-products-787dead-20261130/oracle-adapter-proposal-01/provider_context.py",
+      "sha256": "e975d69c4404592cb81cd1334f699b8ad707bec1980d6b41c53874dadc12bbda"
+    },
+    "independentOraclePhysicalWitness": false,
+    "kind": "github-published-source-and-authenticated-hosted-physical-witness/1",
+    "oracleSourceFenceProcessCount": 0,
+    "path": "/var/cache/cherri-public-products-787dead-20261130/oracle-adapter-proposal-01/provider-context.original.json.gz",
+    "sha256": "5def1834bbf9e1aab287f483c7416f151ca514ce427cb15b9ad8cad2d0394cde"
+  },
+  "raw505Executed": false,
+  "runId": 46332098227,
+  "schema": "cherri-current-public-products-consumer-handoff/1",
+  "source": "787deadd633de5c1be1c20d5cb38a100c00c8cca",
+  "sourceClosure": "All8259 authenticated hosted physical before/after byte/blob/mode rows match the complete independently reconstructed published Git source tree. Full SHA256 rows are original producer observations. The three controller files equal independently reviewed API originals. No independent Oracle physical source witness or Oracle publication process groups are asserted.",
+  "sourceContextJoin": {
+    "files": 8259,
+    "independentOraclePhysicalWitness": false,
+    "sha256Origin": "original reviewed hosted physical source snapshot authenticated by the exact provider artifact digest",
+    "tree": "997b7b54377890a0a159368cf9985d9119a02547"
+  },
+  "sourceContextKind": "github-published-source-and-authenticated-hosted-physical-witness/1",
+  "status": "PASS_SOURCE_BOUND_ARCHIVED_PRODUCTS_AND_EMBEDDED_BUILDINFO",
+  "tree": "997b7b54377890a0a159368cf9985d9119a02547"
+}
