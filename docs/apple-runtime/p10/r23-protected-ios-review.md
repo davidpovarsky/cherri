@@ -6,7 +6,7 @@ on 2026-11-25 while retaining all tests and the purpose of the protection.
 ## Exact scope
 
 - Historical baseline: 76d722502e20db977e84a095444d0172442655b8.
-- Reviewed source: 9b70a23f769fde8bbcc2f8d7e93d883f7186786c.
+- Reviewed source: ab0d767cb0e8231d0791ecb086548eb23e0678a9.
 - Protected paths remain ios/CherriUITests/CherriEditorUITests.swift and
   ios/CherriApp/Views/CodeEditorView.swift.
 - The editor UI suite retains all nine original XCTest methods and adds four.
@@ -282,3 +282,92 @@ verify baseline/reviewed/HEAD ancestry and protected snapshots, and require a
 clean protected working tree. The historical baseline comparison remains a
 separate retained result. The next native diagnostic and complete native suite
 must supply their own original outcomes on the actual selected source.
+
+## Review of the 2026-11-30 default-pause overload correction
+
+Actual source C4 is `ab0d767cb0e8231d0791ecb086548eb23e0678a9`, tree
+`9937367145f1e98d7738cbf41a596cb688412e31`, with sole parent C3
+`d3747fa08036bf80e759d588242297be6f6ed89a`. This review is carried by a later metadata-only
+child of C4 and does not refer to its own future commit. The immutable baseline,
+both protected paths, their complete baseline/reviewed snapshots, the gate source,
+and its real-Git adversarial controls are unchanged. The protected editor remains
+blob `88eabbceb7307e327d3af232930a1980eeb71144`, SHA-256
+`e251c6580d325e41deb6e9162401f76677c9ce80fe31f78acfec1ad56c9af6f8`.
+All thirteen editor methods and all nine historical methods remain present. The
+second protected path remains absent. The historical review sections above are
+preserved verbatim apart from the current reviewed-source line at the top.
+
+### Original C3 build failure
+
+The single [C3 diagnostic run 46392715342/1](https://github.com/davidpovarsky/cherri/actions/runs/46392715342)
+failed while compiling the UI test target. The retained compiler log has four
+errors at `CherriPreviewDocumentUITests.swift:85:33` and `:104:25`, and
+`CherriRP40UITests.swift:87:33` and `:106:25`: a call could throw but was not marked
+with `try`. Each accompanying note identifies a defaulted argument function that
+can throw. Source inspection finds eight existing omitted-pause call sites across
+the four UI files; this is distinct from the four observed compiler diagnostics.
+The default `pause` parameter was typed as throwing, although its RunLoop body is
+nonthrowing. The previous portable controls supplied explicit pause closures and
+did not compile this omitted-pause call surface.
+
+The complete original intake is
+`apple_rp39_c3_actual_intake-01/final-failed-run-intake-01/result.original.json`,
+SHA-256 `d8a51441953fbd6c765a3adcf5a37056dff144f1e1803b645fb34caa11197d67`.
+It joins the five acquired diagnostic artifacts, all 145 private members, 24
+directory metadata rows, 35 source inputs and 20 closed source Git groups. The
+unchanged summary verifier confirms the complete six-member summary diagnostic
+with exit code 65 and zero XCTest results. No executed test device is inferred
+from an empty device inventory. Neither startup nor RP39 rename receives native
+validation from this failed build. The earlier C1 failure also remains unchanged.
+
+### Exact source correction and actual portable qualification
+
+C4 changes only `ios/CherriUITests/EditorStartupDeadline.swift` and
+`ios/scripts/verify_editor_startup.swift`. A new default-call overload passes the
+original nonthrowing RunLoop closure explicitly to the existing injectable
+`rethrows` core. That core now requires an explicit `pause` argument; its complete
+loop body is unchanged. The overload is nonthrowing when its predicate is
+nonthrowing and still propagates a throwing predicate. The existing injectable
+throwing-predicate and throwing-pause paths remain covered.
+
+All four UI files, all eight existing call sites, all 94 native method
+definitions, original assertions, fixtures and checkpoints are byte-identical.
+The 28-second startup allowance, 10-second window cap, six-second document cap,
+E07 three-second pane deadline and RP39 two-second rename guard remain unchanged.
+This correction adds no retry, skip, timeout extension, login action or native
+selection. It does not claim a synchronous AX or RunLoop call always returns
+within its requested allowance; unchanged late-observation rejection and outer
+XCTest/process limits still apply.
+
+The complete two-file source delta has three reversible operations and independent
+review `docs_startup_default_pause_review-01/result.original.json`, SHA-256
+`9917514672d0b5abbf340032e06f6b50b85df80da7d1bccd313be3ecd88b128c`.
+The original 199 controls are byte-preserved and four causal controls are added:
+an omitted-pause call compiled without `try`, an expired deadline that cannot
+evaluate its predicate, the actual default pause followed by a second observation,
+and propagation of a predicate error through the default overload.
+
+One actual invocation passed all 203 controls on Oracle's observed Swift 6.4.3
+aarch64 toolchain. It retained the qualified 120-second whole, 60-second controls,
+10-second version, eight-second cleanup and twenty-second final-reserve profile,
+with the same resource floors, isolated temporary/module caches and exact
+helper-plus-one-LF-plus-controls concatenation. The controls child completed in
+5.290528 seconds; the owner completed in 14.014839 seconds. Both original groups
+were reaped and absent, stdout/stderr were complete, stderr was empty, and all
+source/tool bytes matched before and after. The original receipt is
+`/mnt/development/projects/preserved/cherri-ui-startup-default-pause-portable-20261130-01/attempt-01/result.original.json`,
+SHA-256 `54bdf77aa1d087b9f71c2dd18f2c115d79f3eec3197d3d656fbd754df1a415e6`.
+The complete 25-original intake is
+`apple_startup203_actual-01/portable-original-intake-01/result.original.json`,
+SHA-256 `a427f44d662c0d0cf3f5b6738e3fdc1d5efd279f6cd237cef71c40d6c4d6984e`.
+Its first file-only reader misread sequential patch offsets as offsets in the
+initial file and stopped before producing a result; that reader and failure are
+retained. The one-line reader correction changed no candidate or executed owner,
+and no Swift or native run was repeated.
+
+This source review and portable result grant no Xcode, XCTest, native UI or full94
+acceptance. The unchanged R23 gate still must verify actual baseline/reviewed/HEAD
+ancestry, committed review bytes, both protected snapshots and a clean protected
+working tree on the selected integrated source. The historical baseline result
+remains separate. The next diagnostic and complete native suite must retain
+their own genuine selected-source, process and outcome originals.

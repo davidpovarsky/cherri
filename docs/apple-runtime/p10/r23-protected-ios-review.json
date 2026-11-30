@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "baseline": "76d722502e20db977e84a095444d0172442655b8",
-  "reviewedCommit": "9b70a23f769fde8bbcc2f8d7e93d883f7186786c",
-  "reason": "Owner-requested review of the exact E07 wait-helper evolution since 57dd and the startup polling fix in actual source C2. Preserve all nine immutable baseline methods, all thirteen current editor methods, all nineteen UI and all ninety-four native method definitions, fixtures, assertions, checkpoints, uniqueness and hittability checks, original startup/pane/rename deadlines, both protected paths and baseline snapshots. The six-file startup source has independent review and 199 actual portable Swift controls; the original C1 startup failure remains failed. Exact source preservation only; native execution and acceptance remain independent requirements.",
+  "reviewedCommit": "ab0d767cb0e8231d0791ecb086548eb23e0678a9",
+  "reason": "Owner-requested exact source review of the default-pause overload correction in actual C4, retaining the complete earlier E07 and C2 review history. Both protected paths and all baseline/reviewed snapshots remain unchanged; all nine immutable baseline methods, thirteen current editor methods, nineteen UI methods and ninety-four native method definitions, fixtures, assertions, checkpoints, uniqueness/hittability checks and original deadlines remain. The unchanged injectable polling core now receives its original nonthrowing RunLoop pause through an explicit overload. All 199 prior portable controls plus four causal default-call controls passed once (203 total); the original C1 native startup failure and C3 zero-test compiler failure remain failed. Exact source preservation only; actual R23 ancestry verification and native/full-suite acceptance remain independent requirements.",
   "reviewEvidence": "docs/apple-runtime/p10/r23-protected-ios-review.md",
   "files": [
     {
