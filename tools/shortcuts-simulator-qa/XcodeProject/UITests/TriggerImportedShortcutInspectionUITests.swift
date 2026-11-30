@@ -739,19 +739,29 @@ final class TriggerImportedShortcutInspectionUITests: XCTestCase {
     func testDisableCompletedEntityNotificationAutomation() throws {
         continueAfterFailure = false
         let environment = ProcessInfo.processInfo.environment
-        let name = "cherri-stage1-legacy-entity-ed1c242a-20261130"
+        let profile = try TriggerEntityFixtureProfile.load(environment: environment)
+        let name = profile.name
         let proof = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf:
             URL(fileURLWithPath: try XCTUnwrap(environment["CHERRI_TRIGGER_ACTIVATION_PRECONDITION"])))) as? [String: Any])
         XCTAssertEqual(proof["name"] as? String, name)
-        XCTAssertEqual(proof["compilerSource"] as? String, "ed1c242afe3c9150ae667d85297c7df1eac6cd9d")
-        XCTAssertEqual(proof["rowId"] as? Int, 12)
-        XCTAssertEqual(proof["workflowUUID"] as? String, "CBA0F5AD-8323-4A29-B302-1821A2FAA3CA")
-        XCTAssertEqual(proof["storedActionCount"] as? Int, 10)
-        XCTAssertEqual(proof["unsignedSHA256"] as? String, "dd2a13ce472a9e0232be1c951d0aa97ce4846c066e2dff245a978b68b5522334")
-        XCTAssertEqual(proof["nativeImportBindingSHA256"] as? String, "ffc14a41847f87e8a5a499815ef42744df9b4ad4dc5d9c551a5fefd78abad0e2")
+        XCTAssertEqual(proof["compilerSource"] as? String, profile.compilerSource)
+        XCTAssertEqual(proof["rowId"] as? Int, profile.rowId)
+        XCTAssertEqual(proof["workflowUUID"] as? String, profile.workflowUUID)
+        XCTAssertEqual(proof["storedActionCount"] as? Int, profile.storedActionCount)
+        XCTAssertEqual(proof["unsignedSHA256"] as? String, profile.unsignedSHA256)
+        XCTAssertEqual(proof["nativeImportBindingSHA256"] as? String, profile.nativeImportBindingSHA256)
         XCTAssertEqual(proof["actionsEqualUnsigned"] as? Bool, true)
         XCTAssertEqual(proof["queryOnly"] as? Bool, true)
         XCTAssertEqual(proof["sourceSQLWrites"] as? Int, 0)
+        try profile.requireManifestBinding(proof)
+        if profile.isS2 {
+            XCTAssertEqual(proof["signedSHA256"] as? String, profile.signedSHA256)
+            XCTAssertEqual(proof["exactNameUnique"] as? Bool, true)
+            XCTAssertEqual(proof["nativeImportStatus"] as? String, "IMPORTED_BOUND")
+            XCTAssertEqual(proof["nativeProbeConfigSHA256"] as? String, profile.nativeProbeConfigSHA256)
+            XCTAssertEqual(proof["nativeModelSchema"] as? String, "cherri-native-action-model/2")
+            XCTAssertEqual(proof["formalAcceptanceGranted"] as? Bool, false)
+        }
         let observed = try XCTUnwrap(ISO8601DateFormatter().date(from: try XCTUnwrap(proof["observedUTC"] as? String)))
         XCTAssertTrue((0...120).contains(Date().timeIntervalSince(observed)))
         let directory = URL(fileURLWithPath: try XCTUnwrap(environment["CHERRI_TRIGGER_INSPECT_OUTPUT"]))

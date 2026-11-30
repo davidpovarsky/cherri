@@ -17,9 +17,10 @@ final class TriggerNotificationPermissionUITests: XCTestCase {
         let receiver = XCUIApplication(bundleIdentifier: "org.cherrilang.qa.Receiver")
         receiver.launchArguments = [annotateEntity ? "--trigger-notification-entity-fixture" : "--trigger-notification-fixture", nonce]
         if annotateEntity {
-            XCTAssertEqual(nonce, "a021bb81591d41c7940c1959e496ce5f")
+            let profile = try TriggerEntityFixtureProfile.load(environment: environment)
+            XCTAssertEqual(nonce, profile.nonce)
             receiver.launchArguments += ["--trigger-event-nonce", nonce,
-                "--trigger-event-shortcut", "cherri-stage1-legacy-entity-ed1c242a-20261130"]
+                "--trigger-event-shortcut", profile.name]
         }
         receiver.launch()
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -190,33 +191,35 @@ final class TriggerNotificationPermissionUITests: XCTestCase {
     }
 
 
-    /// One fresh annotated Legacy source event, bound to its actual strict import.
+    /// One fresh annotated source event, bound to its actual strict import.
     /// Event evidence remains separate; a UI pass or entity query does not grant acceptance.
     func testScheduleAndObserveAnnotatedEntityNotificationEvent() throws {
         continueAfterFailure = false
         executionTimeAllowance = 240
         let environment = ProcessInfo.processInfo.environment
         let nonce = try XCTUnwrap(environment["CHERRI_TRIGGER_NOTIFICATION_NONCE"])
-        XCTAssertEqual(nonce, "a021bb81591d41c7940c1959e496ce5f")
-        let name = "cherri-stage1-legacy-entity-ed1c242a-20261130"
+        let profile = try TriggerEntityFixtureProfile.load(environment: environment)
+        XCTAssertEqual(nonce, profile.nonce)
+        let name = profile.name
         let proofURL = URL(fileURLWithPath: try XCTUnwrap(environment["CHERRI_TRIGGER_ACTIVATION_PRECONDITION"]))
         let proof = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: proofURL)) as? [String: Any])
         XCTAssertEqual(proof["name"] as? String, name)
-        XCTAssertEqual(proof["compilerSource"] as? String, "ed1c242afe3c9150ae667d85297c7df1eac6cd9d")
-        XCTAssertEqual(proof["workflowUUID"] as? String, "CBA0F5AD-8323-4A29-B302-1821A2FAA3CA")
-        XCTAssertEqual(proof["rowId"] as? Int, 12)
-        XCTAssertEqual(proof["storedActionCount"] as? Int, 10)
+        XCTAssertEqual(proof["compilerSource"] as? String, profile.compilerSource)
+        XCTAssertEqual(proof["workflowUUID"] as? String, profile.workflowUUID)
+        XCTAssertEqual(proof["rowId"] as? Int, profile.rowId)
+        XCTAssertEqual(proof["storedActionCount"] as? Int, profile.storedActionCount)
         XCTAssertEqual(proof["actionsEqualUnsigned"] as? Bool, true)
         XCTAssertEqual(proof["exactNameUnique"] as? Bool, true)
         XCTAssertEqual(proof["queryOnly"] as? Bool, true)
         XCTAssertEqual(proof["sourceSQLWrites"] as? Int, 0)
-        XCTAssertEqual(proof["unsignedSHA256"] as? String, "dd2a13ce472a9e0232be1c951d0aa97ce4846c066e2dff245a978b68b5522334")
-        XCTAssertEqual(proof["signedSHA256"] as? String, "057101d7942fde6faafa7be0adc490904c895e0f742e1ee33650eb37a50da63a")
+        XCTAssertEqual(proof["unsignedSHA256"] as? String, profile.unsignedSHA256)
+        XCTAssertEqual(proof["signedSHA256"] as? String, profile.signedSHA256)
         XCTAssertEqual(proof["nativeImportStatus"] as? String, "IMPORTED_BOUND")
-        XCTAssertEqual(proof["nativeImportBindingSHA256"] as? String, "ffc14a41847f87e8a5a499815ef42744df9b4ad4dc5d9c551a5fefd78abad0e2")
-        XCTAssertEqual(proof["nativeProbeConfigSHA256"] as? String, "c1b8d46d1af4cfc38fdde1027294264c0f60a3eeda985d379b6a56b663e26a29")
+        XCTAssertEqual(proof["nativeImportBindingSHA256"] as? String, profile.nativeImportBindingSHA256)
+        XCTAssertEqual(proof["nativeProbeConfigSHA256"] as? String, profile.nativeProbeConfigSHA256)
         XCTAssertEqual(proof["nativeModelSchema"] as? String, "cherri-native-action-model/2")
         XCTAssertEqual(proof["formalAcceptanceGranted"] as? Bool, false)
+        try profile.requireManifestBinding(proof)
         let observed = try XCTUnwrap(ISO8601DateFormatter().date(from: try XCTUnwrap(proof["observedUTC"] as? String)))
         XCTAssertTrue((0...120).contains(Date().timeIntervalSince(observed)))
         let directory = URL(fileURLWithPath: try XCTUnwrap(environment["CHERRI_TRIGGER_EVENT_OUTPUT"]))
@@ -285,12 +288,7 @@ final class TriggerNotificationPermissionUITests: XCTestCase {
             XCTFail("Exact owned automation control was not visible")
             throw NSError(domain: "CherriEntityTriggerUI", code: 1)
         }
-        let off = [
-            ("cherri-stage1-input-ed1c242a-20261130", "When I get a notification from Cherri QA Receiver, "),
-            ("cherri-stage1-entity-ed1c242a-20261130", "When I get a notification from Cherri QA Receiver, "),
-            ("cherri-stage1-app-open-ed1c242a-20261130", "When Cherri QA Receiver is opened, "),
-            ("cherri-stage1-app-close-ed1c242a-20261130", "When Cherri QA Receiver is closed, ")
-        ]
+        let off = profile.requiredOffAutomations
         for (index, row) in off.enumerated() {
             _ = try toggle(row.0, row.1 + row.0, "0", "other-owned-off-" + String(index))
         }
@@ -317,7 +315,9 @@ final class TriggerNotificationPermissionUITests: XCTestCase {
             ordinal += 1
             Thread.sleep(forTimeInterval: 3)
         }
-        try save(["name": name, "nonce": nonce, "manualShortcutRunRequested": false,
+        try save(["name": name, "nonce": nonce, "compilerSource": profile.compilerSource,
+            "entityProfileSHA256": environment["CHERRI_TRIGGER_ENTITY_PROFILE_SHA256"] ?? "historical",
+            "manualShortcutRunRequested": false,
             "automationEventURLDispatchedByTest": false, "runtimeConsentTapCount": 0,
             "hostMustResolveCurrentDataContainerAfterRun": true,
             "priorNativeImportFailuresPreserved": true, "nativeImportBound": true,
