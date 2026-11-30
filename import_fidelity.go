@@ -566,7 +566,7 @@ func mergeWorkflowHeaderMap(
 	exactParamsPresence map[int]bool,
 	fallback Shortcut,
 	fillMissingDefaults bool,
-) map[string]any {
+) (map[string]any, error) {
 	return mergeWorkflowHeaderMapWithDialect("", rawHeader, actions, exactParamsPresence, fallback, fillMissingDefaults)
 }
 
@@ -577,7 +577,7 @@ func mergeWorkflowHeaderMapWithDialect(
 	exactParamsPresence map[int]bool,
 	fallback Shortcut,
 	fillMissingDefaults bool,
-) map[string]any {
+) (map[string]any, error) {
 	compiledActions := make([]any, 0, len(actions))
 	for i, act := range actions {
 		actMap := deepClonePlistMap(act.rawNativeEnvelope)
@@ -621,18 +621,20 @@ func mergeWorkflowHeaderMapWithDialect(
 		if _, present := merged["WFWorkflowTriggers"]; !present && len(fallback.WFWorkflowTriggers) > 0 {
 			merged["WFWorkflowTriggers"] = fallback.WFWorkflowTriggers
 		}
-		return merged
+		return merged, nil
 	}
 
 	merged := make(map[string]any, len(rawHeader)+12)
-	var sBuf bytes.Buffer
-	if err := plist.NewEncoder(&sBuf).Encode(fallback); err == nil {
-		var sMap map[string]any
-		if _, err := plist.Unmarshal(sBuf.Bytes(), &sMap); err == nil {
-			for k, v := range sMap {
-				merged[k] = v
-			}
-		}
+	var fallbackBytes, err = marshalPlistPreserving(fallback, "")
+	if err != nil {
+		return nil, fmt.Errorf("encode workflow header defaults: %w", err)
+	}
+	var sMap map[string]any
+	if _, err := plist.Unmarshal(fallbackBytes, &sMap); err != nil {
+		return nil, fmt.Errorf("decode workflow header defaults: %w", err)
+	}
+	for k, v := range sMap {
+		merged[k] = v
 	}
 	for k, v := range rawHeader {
 		if k == "WFWorkflowActions" {
@@ -659,7 +661,7 @@ func mergeWorkflowHeaderMapWithDialect(
 			merged["WFWorkflowTypes"] = fallback.WFWorkflowTypes
 		}
 	}
-	return merged
+	return merged, nil
 }
 
 func encodePlistValueToLiteral(v map[string]any) (string, error) {
@@ -684,12 +686,11 @@ func encodePlistValueToLiteral(v map[string]any) (string, error) {
 		}
 	}
 
-	var binBuf bytes.Buffer
-	binEnc := plist.NewEncoderForFormat(&binBuf, plist.BinaryFormat)
-	if err := binEnc.Encode(v); err != nil {
+	var binBytes, err = marshalBinaryPlistPreserving(v)
+	if err != nil {
 		return "", fmt.Errorf("binary plist encode failed: %w", err)
 	}
-	return "b64:" + base64.StdEncoding.EncodeToString(binBuf.Bytes()), nil
+	return "b64:" + base64.StdEncoding.EncodeToString(binBytes), nil
 }
 
 func decodeRawPlistValueString(raw string) (map[string]any, error) {

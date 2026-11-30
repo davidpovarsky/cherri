@@ -262,14 +262,20 @@ func TestNativeTriggerNaturalAuthoredIdentity(t *testing.T) {
 
 func TestNativeTriggerNaturalExactHeaderOwnership(t *testing.T) {
 	var plain = map[string]any{"SyntheticHeader": "kept"}
-	var empty = mergeWorkflowHeaderMapWithDialect("legacy", plain, nil, nil, Shortcut{}, false)
+	var empty, mergeErr = mergeWorkflowHeaderMapWithDialect("legacy", plain, nil, nil, Shortcut{}, false)
+	if mergeErr != nil {
+		t.Fatal(mergeErr)
+	}
 	if _, added := empty["WFWorkflowTriggers"]; added || empty["SyntheticHeader"] != "kept" {
 		t.Fatal("header without authored triggers changed")
 	}
 	var trigger = AutomationTrigger{WFTriggerIdentifier: "WFWifiTrigger", WFTriggerUUID: "10000000-0000-4000-8000-000000000001", WFTriggerSerializedParameters: map[string]any{"WFConnectionType": "joined"}}
 	for _, raw := range []any{"", []any{}, map[string]any{"Future": true}, []any{map[string]any{"Future": true}}} {
 		var header = map[string]any{"WFWorkflowTriggers": raw}
-		var result = mergeWorkflowHeaderMapWithDialect("legacy", header, nil, nil, Shortcut{WFWorkflowTriggers: []AutomationTrigger{trigger}}, false)
+		var result, mergeErr = mergeWorkflowHeaderMapWithDialect("legacy", header, nil, nil, Shortcut{WFWorkflowTriggers: []AutomationTrigger{trigger}}, false)
+		if mergeErr != nil {
+			t.Fatal(mergeErr)
+		}
 		if !plistValuesStrictlyEqual(raw, result["WFWorkflowTriggers"]) {
 			t.Fatal("present unknown or empty raw trigger header was overwritten")
 		}

@@ -3321,8 +3321,8 @@ func plistCanonicalEqual(expected, actual any) bool {
 	if plistValuesMatch(expected, actual) {
 		return true
 	}
-	bExp, errExp := plist.Marshal(expected, plist.XMLFormat)
-	bAct, errAct := plist.Marshal(actual, plist.XMLFormat)
+	bExp, errExp := marshalPlistPreserving(expected, "")
+	bAct, errAct := marshalPlistPreserving(actual, "")
 	if errExp != nil || errAct != nil {
 		return false
 	}

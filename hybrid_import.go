@@ -495,7 +495,7 @@ func compileLegacySourceToRawMapInMemoryWithProfile(src string, profile BuildPro
 	initParse()
 	generateShortcutWithProfile(profile)
 
-	merged := mergeWorkflowHeaderMapWithDialect(
+	merged, mergeErr := mergeWorkflowHeaderMapWithDialect(
 		"legacy",
 		importedWorkflowHeader,
 		shortcut.WFWorkflowActions,
@@ -503,20 +503,23 @@ func compileLegacySourceToRawMapInMemoryWithProfile(src string, profile BuildPro
 		shortcut,
 		false,
 	)
-	format := plist.XMLFormat
-	if plistValueHasXMLUnsafeStringChar(merged) {
-		format = plist.BinaryFormat
+	if mergeErr != nil {
+		return nil, mergeErr
+	}
+	format, formatErr := preferredPlistFormat(merged)
+	if formatErr != nil {
+		return nil, formatErr
 	}
 	plistBytes, mErr := plist.Marshal(merged, format)
 	if format == plist.XMLFormat && (mErr != nil || hasUnsafePlistStringBytes(plistBytes) || bytes.Contains(plistBytes, []byte("\r"))) {
-		plistBytes, mErr = plist.Marshal(merged, plist.BinaryFormat)
+		plistBytes, mErr = marshalBinaryPlistPreserving(merged)
 	}
 	if mErr != nil {
 		return nil, fmt.Errorf("marshal legacy compiled plist: %w", mErr)
 	}
 	decoded, dErr := decodeShortcutRawMap(plistBytes)
 	if dErr != nil {
-		if binBytes, bErr := plist.Marshal(merged, plist.BinaryFormat); bErr == nil {
+		if binBytes, bErr := marshalBinaryPlistPreserving(merged); bErr == nil {
 			if binDecoded, binDecErr := decodeShortcutRawMap(binBytes); binDecErr == nil {
 				return binDecoded, nil
 			}

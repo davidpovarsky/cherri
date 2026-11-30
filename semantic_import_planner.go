@@ -201,13 +201,13 @@ func defaultFallbackReason(doc *NativeShortcutDocument, reg *ReverseActionRegist
 func buildSemanticImportContext(doc *NativeShortcutDocument, reg *ReverseActionRegistry, useCache bool) (*semanticImportContext, error) {
 	// Capture clean plist bytes from doc.RawRoot so .json, .plist, and .shortcut decode uniformly.
 	// Fall back to binary plist when XML-unsafe control bytes or bare CR would invalidate or mutate XML parsing.
-	format := plist.XMLFormat
-	if plistValueHasXMLUnsafeStringChar(doc.RawRoot) {
-		format = plist.BinaryFormat
+	format, formatErr := preferredPlistFormat(doc.RawRoot)
+	if formatErr != nil {
+		return nil, formatErr
 	}
 	xmlBytes, err := plist.Marshal(doc.RawRoot, format)
 	if format == plist.XMLFormat && (err != nil || hasUnsafePlistStringBytes(xmlBytes) || bytes.Contains(xmlBytes, []byte("\r"))) {
-		xmlBytes, err = plist.Marshal(doc.RawRoot, plist.BinaryFormat)
+		xmlBytes, err = marshalBinaryPlistPreserving(doc.RawRoot)
 	}
 	if err != nil {
 		return nil, fmt.Errorf("marshal normalized shortcut for decompile analysis: %w", err)

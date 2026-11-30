@@ -5,7 +5,6 @@
 package main
 
 import (
-	"bytes"
 	"fmt"
 	"os"
 	"os/exec"
@@ -13,7 +12,6 @@ import (
 	"strings"
 
 	"github.com/electrikmilk/args-parser"
-	"howett.net/plist"
 )
 
 func hasExplicitOutput() bool {
@@ -88,21 +86,23 @@ func writeShortcut(path string, debug string) error {
 		fmt.Printf("Writing to %s...", debug)
 	}
 
-	var encoded bytes.Buffer
-	var plistEncoder = plist.NewEncoder(&encoded)
-	if args.Using("debug") {
-		plistEncoder.Indent("\t")
-	}
-
 	var payload any = shortcut
 	if len(importedWorkflowHeader) > 0 {
-		payload = mergeWorkflowHeaderMapWithDialect("legacy", importedWorkflowHeader, shortcut.WFWorkflowActions, exactActionParamsPresence, shortcut, false)
+		var mergeErr error
+		payload, mergeErr = mergeWorkflowHeaderMapWithDialect("legacy", importedWorkflowHeader, shortcut.WFWorkflowActions, exactActionParamsPresence, shortcut, false)
+		if mergeErr != nil {
+			return mergeErr
+		}
 	}
-
-	if err := plistEncoder.Encode(payload); err != nil {
-		return fmt.Errorf("plist encoding error: %w", err)
+	var indent string
+	if args.Using("debug") {
+		indent = "\t"
 	}
-	if err := atomicWriteFile(path, encoded.Bytes(), 0644); err != nil {
+	var encodedBytes, encodingErr = marshalPlistPreserving(payload, indent)
+	if encodingErr != nil {
+		return fmt.Errorf("plist encoding error: %w", encodingErr)
+	}
+	if err := atomicWriteFile(path, encodedBytes, 0644); err != nil {
 		return err
 	}
 
