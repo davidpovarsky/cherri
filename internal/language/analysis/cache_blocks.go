@@ -22,11 +22,17 @@ func (a *Analyzer) analyzeCacheBlock(call *syntax.CallExpr, scope *Scope, contra
 		return types.Unknown
 	}
 	result := a.analyzeScopedValueBody(call.Block.Body, scope)
+	var bodyResult = syntax.BlockResultExpression(call.Block.Body)
+	if !isVoidValue(result) {
+		if stored := a.cacheSourceType(bodyResult); stored != nil {
+			result = stored
+			a.exprTypes[bodyResult] = stored
+		}
+	}
 	if schema.CacheValueKind(result) == "" {
 		a.error("E_CACHE_VALUE_TYPE", call.Span, "cache requires a source-proven scalar, JsonNull, Optional<T>, or recursive Map<Text,T>/List<T> with Text/Number/Bool/JsonNull leaves; untyped None, File, Date collection leaves, unions and unknown native layouts require a separately qualified codec")
 	}
 	if types.MayBeAbsent(result) {
-		var bodyResult = syntax.BlockResultExpression(call.Block.Body)
 		a.requireCompilerPresence(bodyResult, "cache Optional body")
 		// The persistent cell preserves the body's independent flag. A type
 		// annotation alone cannot grant presence to an opaque native result.

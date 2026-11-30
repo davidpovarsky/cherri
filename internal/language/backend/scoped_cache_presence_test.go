@@ -8,9 +8,9 @@ func TestScopedCachePresenceShapeAuthority(t *testing.T) {
 	var cycle = &CacheValueShape{Kind: "optional"}
 	cycle.Element = &CacheValueShape{Kind: "list", Element: cycle}
 	for _, tc := range []struct {
-		name string
+		name  string
 		shape *CacheValueShape
-		want string
+		want  string
 	}{
 		{"optional", optional, "optional<number>"},
 		{"list_optional", &CacheValueShape{Kind: "list", Element: optional}, "list<optional<number>>"},
@@ -32,7 +32,10 @@ func TestScopedCachePresenceShapeAuthority(t *testing.T) {
 			if tc.want == "" {
 				var _, err = EmitScopedCache(ScopedCacheConfig{Namespace: "x", Kind: "optional<number>", Shape: tc.shape, TTL: 300}, "private",
 					func() string { t.Fatal("invalid shape acquired producer identity"); return "" },
-					func(string, map[string]any, string, string) error { t.Fatal("invalid shape emitted native work"); return nil },
+					func(string, map[string]any, string, string) error {
+						t.Fatal("invalid shape emitted native work")
+						return nil
+					},
 					func() (*Reference, error) { t.Fatal("invalid shape executed body compiler"); return nil, nil })
 				if err == nil {
 					t.Fatal("invalid shape admitted")

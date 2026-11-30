@@ -30,6 +30,7 @@ type Symbol struct {
 	EnumDeclaration       bool
 	EnumType              string
 	flowType              types.Type
+	cacheType             types.Type // stable source contract, independent of flow narrowing
 	optionalPresence      bool
 	knownAbsent           bool
 	dictionaryOrigin      *syntax.MapExpr
@@ -105,6 +106,7 @@ type Analyzer struct {
 	moduleScope            *Scope
 	isMacTarget            *bool
 	exprTypes              map[syntax.Expression]types.Type
+	exprCacheTypes         map[syntax.Expression]types.Type
 	exprPresence           map[syntax.Expression]bool
 	exprAbsent             map[syntax.Expression]bool
 	dictionaryOrigins      map[syntax.Expression]*syntax.MapExpr
@@ -373,6 +375,7 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 	}
 	a.typeAnnotations = make(map[syntax.TypeAnnotation]types.Type)
 	a.exprPresence = make(map[syntax.Expression]bool)
+	a.exprCacheTypes = make(map[syntax.Expression]types.Type)
 	a.exprAbsent = make(map[syntax.Expression]bool)
 	a.dictionaryOrigins = make(map[syntax.Expression]*syntax.MapExpr)
 	a.dictionaryIndexes = make(map[syntax.Expression]bool)
@@ -864,6 +867,12 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 			Initialized:           s.Value != nil,
 			Span:                  s.Span,
 		}
+		symbol.cacheType = declType
+		if s.TypeExpr == nil {
+			if stored := a.cacheSourceType(s.Value); stored != nil {
+				symbol.cacheType = stored
+			}
+		}
 		if types.PrivateValueTransport(declType) {
 			symbol.taggedTransport = declType
 		} else if actual := a.taggedExpressionType(s.Value, scope); types.PrivateValueTransport(actual) {
@@ -1233,6 +1242,7 @@ func (a *Analyzer) analyzeExpression(expr syntax.Expression, scope *Scope) types
 	if a.exprTypes != nil {
 		a.exprTypes[expr] = t
 	}
+	a.recordCacheSourceType(expr, t, scope)
 	if !a.hasErrorsSince(diagnosticStart) {
 		a.checkTaggedExpressionBoundary(expr, t, scope)
 	}

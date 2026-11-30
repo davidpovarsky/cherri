@@ -11,8 +11,8 @@ func TestLegacyCacheSourceShapeAuthority(t *testing.T) {
 		t.Fatal("immutable literal lost its recursive shape", shape)
 	}
 	for _, tc := range []struct {
-		name string
-		argument actionArgument
+		name        string
+		argument    actionArgument
 		environment map[string]varValue
 	}{
 		{"mutable", reference, map[string]varValue{"source": {valueType: Dict, value: literal}}},

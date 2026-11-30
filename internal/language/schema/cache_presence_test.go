@@ -8,9 +8,9 @@ import (
 
 func TestCacheIndependentPresenceShapeIdentity(t *testing.T) {
 	for _, tc := range []struct {
-		name string
+		name  string
 		value types.Type
-		want string
+		want  string
 	}{
 		{"number", types.Number, "number"},
 		{"optional_number", types.NewOptional(types.Number), "optional<number>"},

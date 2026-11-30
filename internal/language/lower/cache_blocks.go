@@ -66,7 +66,7 @@ func (l *Lowerer) lowerCacheBlock(call *syntax.CallExpr) (any, error) {
 			var value any
 			var err error
 			if types.MayBeAbsent(l.exprTypes[call]) {
-				value, err = l.lowerTypedValueCell(resultExpr, l.exprTypes[call])
+				value, err = l.lowerCacheValueCell(resultExpr, l.exprTypes[call])
 			} else {
 				value, err = l.lowerExpression(resultExpr)
 			}

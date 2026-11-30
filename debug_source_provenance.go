@@ -130,6 +130,8 @@ func debugLegacySourceType(valueType tokenType) backend.DebugSourceType {
 		return backend.DebugSourceType{Kind: "Number"}
 	case String, RawString:
 		return backend.DebugSourceType{Kind: "Text"}
+	case Date:
+		return backend.DebugSourceType{Kind: "Date"}
 	case Dict:
 		return backend.DebugSourceType{Kind: "Dictionary"}
 	case Arr:
@@ -150,15 +152,10 @@ func debugMarkLegacyAction(action *ShortcutAction, name string, outputType token
 		sourceType = backend.DebugFlatListSourceType(elements)
 	}
 	if name == "getVariable" {
-		// Only an exact immutable producer reference may carry a source
-		// claim here. A mutable variable's final parser environment is not
-		// evidence of the type at this program point or loop iteration.
-		if ref, ok := debugExactSourceOutput(action.WFWorkflowActionParameters["WFVariable"]); ok &&
-			ref.Type == "ActionOutput" && len(ref.Aggrandizements) == 0 {
-			sourceType = debugSourceTypeForOutput(prior, ref.OutputUUID)
-		} else {
-			sourceType = backend.DebugSourceType{Kind: "Unknown"}
-		}
+		// Forward an exact immutable producer or the typed CurrentDate
+		// builtin. A mutable variable's final parser environment cannot
+		// establish its type at this program point or loop iteration.
+		sourceType = debugGetVariableSourceType(action.WFWorkflowActionParameters["WFVariable"], prior)
 	}
 	debugMarkSourceProducer(action, sourceType)
 }
@@ -208,17 +205,44 @@ func debugExactSourceOutput(raw any) (Value, bool) {
 	return Value{}, false
 }
 
+// CurrentDate already has a Date source contract in the builtin registry.
+// Require its complete untransformed reference; a native property, coercion,
+// mutable variable or lookalike payload must not inherit that contract.
+func debugExactCurrentDateSource(raw any) bool {
+	var expected = WFTextTokenAttachment{
+		WFSerializationType: "WFTextTokenAttachment",
+		Value:               Value{Type: "CurrentDate"},
+	}
+	switch ref := raw.(type) {
+	case WFTextTokenAttachment:
+		return reflect.DeepEqual(ref, expected)
+	case *WFTextTokenAttachment:
+		return ref != nil && reflect.DeepEqual(*ref, expected)
+	case map[string]any:
+		return reflect.DeepEqual(ref, debugCurrentDateRef())
+	}
+	return false
+}
+
+func debugGetVariableSourceType(raw any, prior []ShortcutAction) backend.DebugSourceType {
+	if debugExactCurrentDateSource(raw) {
+		return debugLegacySourceType(globals["CurrentDate"].valueType)
+	}
+	if ref, okay := debugExactSourceOutput(raw); okay {
+		return debugSourceTypeForOutput(prior, ref.OutputUUID)
+	}
+	return backend.DebugSourceType{Kind: "Unknown"}
+}
+
 func debugBroadSourceType(sourceType backend.DebugSourceType) bool {
 	return sourceType.Kind == "Unknown" || (sourceType.Kind == "List" && sourceType.Element == "Unknown")
 }
 
 func debugMarkCanonicalProducer(action *ShortcutAction, canonicalName string, sourceType backend.DebugSourceType, prior []ShortcutAction) {
 	if canonicalName == "getVariable" && debugBroadSourceType(sourceType) {
-		if ref, ok := debugExactSourceOutput(action.WFWorkflowActionParameters["WFVariable"]); ok {
-			original := debugSourceTypeForOutput(prior, ref.OutputUUID)
-			if original.ExactCardinality() >= -1 && (sourceType.Kind == "Unknown" || original.Kind == "List") {
-				sourceType = original
-			}
+		var original = debugGetVariableSourceType(action.WFWorkflowActionParameters["WFVariable"], prior)
+		if original.ExactCardinality() >= -1 && (sourceType.Kind == "Unknown" || original.Kind == "List") {
+			sourceType = original
 		}
 	}
 	debugMarkSourceProducer(action, sourceType)

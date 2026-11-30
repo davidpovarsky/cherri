@@ -4,11 +4,15 @@ import (
 	"encoding/json"
 	"fmt"
 	"math"
+	"os"
+	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
 
 	"github.com/electrikmilk/cherri/internal/language/backend"
+	"github.com/electrikmilk/cherri/internal/language/migrate"
+	"github.com/electrikmilk/cherri/internal/shortcutcompare"
 )
 
 type p15SourceEventGraph struct {
@@ -807,5 +811,137 @@ func TestP15DebugSourceEventsPrivacyAndFormatControls(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+func TestP15DebugSourceCurrentDateBothFrontends(t *testing.T) {
+	for _, legacy := range []bool{false, true} {
+		t.Run(fmt.Sprint(legacy), func(t *testing.T) {
+			var decl = "let"
+			if legacy {
+				decl = "const"
+			}
+			// The Bool enrolls the event consumer; both reads must retain the
+			// builtin Date contract through an actual immutable snapshot.
+			var source = "debugClearLogs()\n" + decl + " flag = true\ndebugLog()\n" +
+				decl + " captured = getVariable(CurrentDate)\ndebugLog()\n" +
+				"getVariable(captured)\ndebugLogPrevious()\n" +
+				"debugExport(\"json\",true,true,false)\n"
+			var actions, events = p15SourceEventActions(t, source, legacy)
+			var shapes []string
+			for _, event := range events {
+				shapes = append(shapes, event.shape)
+			}
+			if !reflect.DeepEqual(shapes, []string{"Bool", "Date", "Date"}) {
+				t.Fatalf("CurrentDate source contract lost: %v", shapes)
+			}
+			if !p15ExportMetadataStringContains(actions, "SOURCE_EVENT_COVERAGE_VERIFIED") {
+				t.Fatal("source event consumer missing")
+			}
+			// A known scalar Date alone must not enroll an Unknown event.
+			actions = compileDebugFixture(t, "getVariable(CurrentDate)\ndebugLog()\ndebugExport()\n", legacy)
+			for _, action := range actions {
+				if action.WFWorkflowActionParameters["WFVariableName"] == debugSourceEventVariableName {
+					t.Fatal("known CurrentDate enrolled an unproven source event")
+				}
+			}
+		})
+	}
+}
+
+func TestP15DebugSourceCurrentDateReferenceGuards(t *testing.T) {
+	var exact = WFTextTokenAttachment{WFSerializationType: "WFTextTokenAttachment", Value: Value{Type: "CurrentDate"}}
+	for _, ref := range []any{exact, &exact, debugCurrentDateRef()} {
+		for _, legacy := range []bool{false, true} {
+			var action = ShortcutAction{WFWorkflowActionIdentifier: "is.workflow.actions.getvariable",
+				WFWorkflowActionParameters: map[string]any{"UUID": "DATE", "WFVariable": ref}}
+			if legacy {
+				debugMarkLegacyAction(&action, "getVariable", Variable, nil, nil)
+			} else {
+				debugMarkCanonicalProducer(&action, "getVariable", backend.DebugSourceType{Kind: "Unknown"}, nil)
+			}
+			if got := debugCheckedProducerType(action); got.Kind != "Date" {
+				t.Fatalf("exact builtin reference lost Date (legacy=%t): %+v", legacy, got)
+			}
+			action.WFWorkflowActionParameters["WFVariable"] = debugLogValueRef("changed")
+			if got := debugCheckedProducerType(action); got.Kind != "Unknown" {
+				t.Fatalf("retargeted producer retained Date proof: %+v", got)
+			}
+		}
+	}
+	for name, mutate := range map[string]func(*WFTextTokenAttachment){
+		"clipboard":         func(ref *WFTextTokenAttachment) { ref.Value.Type = "Clipboard" },
+		"mutable name":      func(ref *WFTextTokenAttachment) { ref.Value = Value{Type: "Variable", VariableName: "CurrentDate"} },
+		"serializer":        func(ref *WFTextTokenAttachment) { ref.WFSerializationType = "Other" },
+		"output identity":   func(ref *WFTextTokenAttachment) { ref.Value.OutputUUID = "foreign" },
+		"variable identity": func(ref *WFTextTokenAttachment) { ref.Value.VariableName = "foreign" },
+		"hidden payload":    func(ref *WFTextTokenAttachment) { ref.Value.Value = "foreign" },
+		"property": func(ref *WFTextTokenAttachment) {
+			ref.Value.Aggrandizements = []Aggrandizement{{Type: "WFPropertyVariableAggrandizement", PropertyName: "Name"}}
+		},
+		"coercion": func(ref *WFTextTokenAttachment) {
+			ref.Value.Aggrandizements = []Aggrandizement{{Type: "WFCoercionVariableAggrandizement", CoercionItemClass: "WFStringContentItem"}}
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			var changed = exact
+			mutate(&changed)
+			if got := debugGetVariableSourceType(changed, nil); got.Kind != "Unknown" {
+				t.Fatalf("unproven or transformed reference admitted: %+v", got)
+			}
+		})
+	}
+	var altered = debugCurrentDateRef()
+	altered["extra"] = "foreign"
+	if got := debugGetVariableSourceType(altered, nil); got.Kind != "Unknown" {
+		t.Fatalf("extra native payload admitted: %+v", got)
+	}
+	var nilRef *WFTextTokenAttachment
+	if got := debugGetVariableSourceType(nilRef, nil); got.Kind != "Unknown" {
+		t.Fatalf("nil reference admitted: %+v", got)
+	}
+	var raw = ShortcutAction{WFWorkflowActionIdentifier: "is.workflow.actions.getvariable",
+		WFWorkflowActionParameters: map[string]any{"UUID": "RAW", "WFVariable": exact},
+		rawNativeEnvelope:          map[string]any{"opaque": true}}
+	debugMarkLegacyAction(&raw, "getVariable", Variable, nil, nil)
+	if got := debugCheckedProducerType(raw); got.Kind != "Unknown" {
+		t.Fatalf("raw native action acquired source proof: %+v", got)
+	}
+}
+
+func TestP15DebugSourceCurrentDateRepositoryFixtureParity(t *testing.T) {
+	var path, err = filepath.Abs(filepath.Join("tests", "debug-export-payload-diagnostics.cherri"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var source []byte
+	source, err = os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var legacy map[string]any
+	legacy, err = compileLegacySourceToRawMapInMemory(string(source))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var migrated string
+	var diagnostics []migrate.MigrationDiagnostic
+	migrated, diagnostics, err = migrate.MigrateSourceWithDiagnosticsAtPath(string(source), path)
+	if err != nil || len(diagnostics) != 0 {
+		t.Fatalf("original fixture migration: %v %v", err, diagnostics)
+	}
+	var data []byte
+	data, err = CompileSourceToPlist(path+".v2.cherri", migrated)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var v2 map[string]any
+	v2, err = decodeShortcutRawMap(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var comparison = shortcutcompare.CompareDocumentsNormalized(legacy, v2)
+	if !comparison.Equal {
+		t.Fatalf("unchanged public fixture differs after migration: %+v", comparison.Differences)
 	}
 }

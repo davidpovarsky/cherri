@@ -282,7 +282,10 @@ func TestP15CacheLegacyLiteralShapes(t *testing.T) {
 }
 
 func TestP15CachePresenceSourceFixtures(t *testing.T) {
-	for _, tc := range []struct{ name, path string; legacy bool }{
+	for _, tc := range []struct {
+		name, path string
+		legacy     bool
+	}{
 		{"v2", "tests/language-v2/cache-presence-shapes-v2.cherri", false},
 		{"legacy", "tests/cache-presence-shapes.cherri", true},
 	} {

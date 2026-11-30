@@ -101,6 +101,7 @@ func TestP15BRG32InstalledAIHarness(t *testing.T) {
 		"tools/language-ai-eval/test_evaluation_intake.py",
 		"tools/language-ai-eval/test_graph_validator.py",
 		"tools/language-ai-eval/test_process_group_cleanup.py",
+		"tools/language-ai-eval/test_process_group_darwin.py",
 		"tools/language-ai-eval/test_runner.py",
 		"tools/language-ai-eval/test_sealed_runner.py",
 		"tools/language-ai-eval/testdata/reviewed-guides/legacy.md",
