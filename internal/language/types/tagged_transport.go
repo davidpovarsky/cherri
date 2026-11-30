@@ -162,12 +162,14 @@ func WithValueCellLayout(logical, storage Type) Type {
 	}
 	if optional, okay := storage.(OptionalType); okay {
 		if value, optionalRead := logical.(OptionalType); optionalRead {
-			return NewOptional(WithValueCellLayout(value.Inner, optional.Inner))
+			value.Inner = WithValueCellLayout(value.Inner, optional.Inner)
+			return value
 		}
 		return WithValueCellLayout(logical, optional.Inner)
 	}
 	if value, okay := logical.(OptionalType); okay {
-		return NewOptional(WithValueCellLayout(value.Inner, storage))
+		value.Inner = WithValueCellLayout(value.Inner, storage)
+		return value
 	}
 	if value, okay := logical.(UnionType); okay {
 		var members []Type
