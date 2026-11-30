@@ -67,13 +67,16 @@ func (l *Lowerer) lowerTypedRuntimeValue(expr syntax.Expression, target types.Ty
 }
 
 func (l *Lowerer) emitValueCell(kind string, value, presence any) *ir.AttachmentToken {
+	presence = l.snapshotCarrierReference(presence)
 	emit := func(present bool) *ir.AttachmentToken {
 		flag := "0"
 		fields := map[string]any{valueCellMarker: "1", valueCellKind: kind}
 		if present {
 			flag = "1"
 			if kind != "null" {
-				var payload = l.toSemanticValue(l.functionEnvelopeValue(value))
+				// Snapshot before typed validation; absent values never read
+				// their payload, and later writes cannot change this cell.
+				var payload = l.toSemanticValue(l.functionEnvelopeValue(l.snapshotCarrierReference(value)))
 				if payload.Kind == backend.ValReference {
 					switch kind {
 					case "number":

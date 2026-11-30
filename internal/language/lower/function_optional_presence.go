@@ -49,9 +49,16 @@ func (l *Lowerer) newMutableOptionalPresence(presence interface{}) *ir.Attachmen
 // An immutable value snapshot must freeze its presence too. A deferred
 // mutable flag would otherwise observe a later assignment to the source.
 func (l *Lowerer) snapshotOptionalPresence(presence interface{}) interface{} {
-	token, variable := presence.(*ir.AttachmentToken)
+	return l.snapshotCarrierReference(presence)
+}
+
+// Compiler-owned carriers freeze a mutable reference at their construction
+// boundary. The Get Variable action reads the original typed token once;
+// its output retains that value even if the source variable changes later.
+func (l *Lowerer) snapshotCarrierReference(value interface{}) interface{} {
+	token, variable := value.(*ir.AttachmentToken)
 	if !variable || token.Type != "Variable" {
-		return presence
+		return value
 	}
 	uuid := l.GenerateUUID()
 	l.emitAction(&ir.NativeActionNode{
@@ -253,6 +260,7 @@ func (l *Lowerer) optionalValuePresence(expr syntax.Expression, value interface{
 }
 
 func (l *Lowerer) optionalCarrier(value, presence interface{}, presenceKey, valueKey, marker string) *ir.AttachmentToken {
+	presence = l.snapshotCarrierReference(presence)
 	emit := func(present bool) *ir.AttachmentToken {
 		flag := "0"
 		if present {
@@ -263,7 +271,8 @@ func (l *Lowerer) optionalCarrier(value, presence interface{}, presenceKey, valu
 			fields[marker] = "1"
 		}
 		if present {
-			fields[valueKey] = l.functionEnvelopeValue(value)
+			// Read the payload only on the independently present branch.
+			fields[valueKey] = l.functionEnvelopeValue(l.snapshotCarrierReference(value))
 		}
 		uuid := l.GenerateUUID()
 		l.emitAction(&ir.NativeActionNode{
