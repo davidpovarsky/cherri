@@ -75,8 +75,10 @@ func p15TaggedCountContextGraph(actual []map[string]any, name string) (map[strin
 	case "absence_inside_array":
 		positions["nested_cell"] = len(g.expected)
 		absent := p15TaggedAbsentCellGraph(g)
+		// The typed List cell stores its absent inner cell as a Dictionary.
+		// Keep the surrounding closed-Count payload's existing context exact.
 		outer := p15TaggedCellGraph(g, "list", p15F04ArrayValue(
-			p15FunctionArgument{true, 0, p15FunctionEdge(absent)}))
+			p15FunctionArgument{true, 1, p15FunctionEdge(absent)}))
 		payload = p15F04ArrayValue(p15FunctionArgument{true, 0, p15FunctionEdge(outer)})
 	default:
 		return nil, fmt.Errorf("unregistered exact Count specimen %q", name)
@@ -103,8 +105,32 @@ func p15CheckTaggedCountContext(t *testing.T, tc p15TaggedCountContextCase) []ma
 		}
 	}
 	actual := p15CompiledActions(t, tc.source)
-	if _, err := p15TaggedCountContextGraph(actual, tc.name); err != nil {
+	positions, err := p15TaggedCountContextGraph(actual, tc.name)
+	if err != nil {
 		t.Fatal(err)
+	}
+	if tc.name == "absence_inside_array" {
+		bad := p15TaggedClone(t, actual)
+		fields, err := p15ContainerFields(p15Param(bad[positions["nested_cell"]+1])["WFItems"])
+		if err != nil {
+			t.Fatal(err)
+		}
+		array, okay := fields["value"]["WFValue"].(map[string]any)
+		if !okay {
+			t.Fatal("typed nested cell payload is not an array field")
+		}
+		items, okay := array["Value"].([]any)
+		if !okay || len(items) != 1 {
+			t.Fatal("typed nested cell payload lost its sole absent cell")
+		}
+		item, okay := items[0].(map[string]any)
+		if !okay || p15Int(item["WFItemType"]) != 1 {
+			t.Fatal("typed nested absent cell is not a Dictionary field")
+		}
+		item["WFItemType"] = 0
+		if _, err := p15TaggedCountContextGraph(bad, tc.name); err == nil {
+			t.Fatal("text-coerced nested absent cell retained whole-graph acceptance")
+		}
 	}
 	return actual
 }

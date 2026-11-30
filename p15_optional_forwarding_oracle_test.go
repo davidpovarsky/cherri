@@ -6,11 +6,32 @@ import (
 	"testing"
 )
 
+// The expected source edge, never the observed graph, determines whether a
+// carrier must freeze a mutable reference. Its action output is an alpha name
+// at the required Get Variable position; literals and earlier outputs stay exact.
+func p15OptionalCarrierSnapshotGraph(g *p15FunctionGraph, value any) any {
+	attachment, okay := value.(map[string]any)
+	if !okay || attachment["WFSerializationType"] != "WFTextTokenAttachment" {
+		return value
+	}
+	descriptor, okay := attachment["Value"].(map[string]any)
+	if !okay || descriptor["Type"] != "Variable" {
+		return value
+	}
+	return p15FunctionEdge(g.value("getvariable", map[string]any{"WFVariable": value}))
+}
+
 func p15ForwardCarrierGraph(g *p15FunctionGraph, marker string, value p15FunctionArgument, presence any) string {
+	presence = p15OptionalCarrierSnapshotGraph(g, presence)
 	if flag, known := presence.(string); known {
+		if flag == "1" {
+			value.value = p15OptionalCarrierSnapshotGraph(g, value.value)
+		}
 		return p15OptionalCarrierGraph(g, "has_value", "value", marker, flag == "1", value)
 	}
 	group := g.conditional(4, presence, "WFConditionalActionString", "1")
+	// A possibly absent payload is read only inside the present branch.
+	value.value = p15OptionalCarrierSnapshotGraph(g, value.value)
 	p15OptionalCarrierGraph(g, "has_value", "value", marker, true, value)
 	g.boundary(group, 1, false)
 	p15OptionalCarrierGraph(g, "has_value", "value", marker, false, p15FunctionArgument{})
@@ -162,8 +183,14 @@ func p15OptionalForwardingGraphError(actions []map[string]any, name string) erro
 func TestP15OptionalForwardingCompleteNativeGraph(t *testing.T) {
 	for _, tc := range p15OptionalForwardingCases() {
 		t.Run(tc.name, func(t *testing.T) {
-			if err := p15OptionalForwardingGraphError(p15CompiledActions(t, tc.source), tc.name); err != nil {
+			actions := p15CompiledActions(t, tc.source)
+			if err := p15OptionalForwardingGraphError(actions, tc.name); err != nil {
 				t.Fatal(err)
+			}
+			if tc.name == "mutable_none" || tc.name == "former_function_mutable" {
+				p15MutableCarrierSnapshotControls(t, actions, func(candidate []map[string]any) error {
+					return p15OptionalForwardingGraphError(candidate, tc.name)
+				})
 			}
 		})
 	}

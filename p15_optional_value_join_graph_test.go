@@ -62,7 +62,9 @@ func p15OptionalJoinCarrierGraph(g *p15FunctionGraph, present bool, value p15Fun
 }
 
 func p15OptionalJoinDynamicCarrier(g *p15FunctionGraph, marker string, value p15FunctionArgument, presence any) string {
+	presence = p15OptionalCarrierSnapshotGraph(g, presence)
 	group := g.conditional(4, presence, "WFConditionalActionString", "1")
+	value.value = p15OptionalCarrierSnapshotGraph(g, value.value)
 	p15OptionalCarrierGraph(g, "has_value", "value", marker, true, value)
 	g.boundary(group, 1, false)
 	p15OptionalCarrierGraph(g, "has_value", "value", marker, false, p15FunctionArgument{})

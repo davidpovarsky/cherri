@@ -93,7 +93,7 @@ func p15OptionalOwnedSelectionGraph(actual []map[string]any, name string) (map[s
 		dictionary := g.value("dictionary", map[string]any{"WFItems": map[string]any{
 			"WFSerializationType": "WFDictionaryFieldValue",
 			"Value": map[string]any{"WFDictionaryFieldValueItems": []any{
-				map[string]any{"WFKey": p15FunctionText("key"), "WFItemType": 0, "WFValue": p15FunctionEdge(cell)},
+				map[string]any{"WFKey": p15FunctionText("key"), "WFItemType": 1, "WFValue": p15FunctionEdge(cell)},
 			}},
 		}})
 		key := g.value("gettext", map[string]any{"WFTextActionText": "key"})
@@ -180,7 +180,7 @@ func p15CheckOriginalOwnedOptionalSelection(t *testing.T, tc p15OptionalIndexNeg
 	faults := []string{"wrong_presence", "wrong_kind", "unexpected_payload", "foreign_container_cell",
 		"wrong_selection", "wrong_decoder_presence", "truthiness_decode", "unguarded_payload", "extra_action"}
 	if tc.name == "optional_entry" {
-		faults = append(faults, "key_presence_is_payload_presence", "case_insensitive_key")
+		faults = append(faults, "key_presence_is_payload_presence", "case_insensitive_key", "text_typed_container_cell")
 	}
 	if tc.name == "optional_result_element" {
 		faults = append(faults, "function_absence_relabel", "function_payload_relabel")
@@ -207,6 +207,15 @@ func p15CheckOriginalOwnedOptionalSelection(t *testing.T, tc p15OptionalIndexNeg
 				}
 				fields[key]["WFValue"] = p15FunctionText(value)
 			}
+		case "text_typed_container_cell":
+			fields, err := p15ContainerFields(p15Param(bad[pos["container"]])["WFItems"])
+			if err != nil {
+				t.Fatal(err)
+			}
+			if p15Int(fields["key"]["WFItemType"]) != 1 {
+				t.Fatal("checked Optional cell is not a Dictionary field")
+			}
+			fields["key"]["WFItemType"] = 0
 		case "foreign_container_cell":
 			if tc.name == "optional_entry" {
 				fields, err := p15ContainerFields(p15Param(bad[pos["container"]])["WFItems"])
