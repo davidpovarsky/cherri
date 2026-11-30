@@ -92,9 +92,11 @@ func (l *Lowerer) emitValueCell(kind string, value, presence any) *ir.Attachment
 		}
 		fields[valueCellPresence] = flag
 		id := l.GenerateUUID()
+		// Keep the enclosing compiler-owned Dictionary semantic so the
+		// typed payload field survives canonical parameter sanitization.
 		l.emitAction(&ir.NativeActionNode{NodeID: id,
 			AppleIdentifier: "is.workflow.actions.dictionary", OutputUUID: id,
-			OutputName: "ValueCell", Parameters: map[string]any{"WFItems": fields}})
+			OutputName: "ValueCell", Parameters: map[string]any{"WFItems": l.toSemanticValue(fields)}})
 		result := &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: id, OutputName: "ValueCell"}
 		l.rememberTaggedRuntimeValue(result, types.JsonValue)
 		return result

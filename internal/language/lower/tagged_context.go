@@ -113,6 +113,12 @@ func (l *Lowerer) lowerTypedList(expr *syntax.ListExpr, target types.ListType, i
 		var err error
 		if cellElements {
 			value, err = l.lowerTypedValueCell(element, target.Element)
+			if err == nil && inline {
+				// Static Dictionary arrays coerce field 0 to Text. These
+				// references come from our typed cell constructor; retain
+				// their Dictionary identity without changing native List rows.
+				value = l.listCellItemValue(l.toSemanticValue(value), target.Element)
+			}
 		} else {
 			if err = l.requirePresentTransport(element, "List element"); err != nil {
 				return nil, err
@@ -157,6 +163,9 @@ func (l *Lowerer) lowerTypedMapSemantic(expr *syntax.MapExpr, target types.MapTy
 				return backend.SemanticValue{}, cellErr
 			}
 			value = l.toSemanticValue(cell)
+			// The producer is the checked cell above, not an arbitrary
+			// user reference. Preserve its Dictionary type in this field.
+			value.ReferenceFieldKind = backend.ReferenceFieldDictionary
 		} else {
 			if err = l.requirePresentTransport(entry.Value, "Dictionary value"); err != nil {
 				return backend.SemanticValue{}, err
