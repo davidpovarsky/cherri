@@ -1,0 +1,421 @@
+name: Complete Canonical Native Fixture Exports
+
+"on": create
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cherri-native-canonical122-3d2be73-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  canonical-flow:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-native-canonical122-3d2be73-20261130' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out the exact controller
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the fixed compiler source
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: 3d2be73f531ff6816b2f12a751885d0a113b1c64
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select the existing qualified Go version
+        timeout-minutes: 4
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache-dependency-path: source/go.sum
+
+      - name: Prepare exact public modules under the original prerequisite owner
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_flow/module_prerequisite.py
+
+      - name: Execute the original canonical fixture export
+        timeout-minutes: 16
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_flow/run.py
+
+      - name: Retain the exact prerequisite originals
+        if: always()
+        timeout-minutes: 2
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_flow/module_prerequisite.py --retain
+
+      - name: Retain original source streams and unsigned fixtures
+        timeout-minutes: 3
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-native-canonical-flow-3d2be73-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-native-canonical-flow-3d2be73
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
+
+  canonical-loops:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-native-canonical122-3d2be73-20261130' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out the exact controller
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the fixed compiler source
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: 3d2be73f531ff6816b2f12a751885d0a113b1c64
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select the existing qualified Go version
+        timeout-minutes: 4
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache-dependency-path: source/go.sum
+
+      - name: Prepare exact public modules under the original prerequisite owner
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_loops/module_prerequisite.py
+
+      - name: Execute the original canonical fixture export
+        timeout-minutes: 16
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_loops/run.py
+
+      - name: Retain the exact prerequisite originals
+        if: always()
+        timeout-minutes: 2
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_loops/module_prerequisite.py --retain
+
+      - name: Retain original source streams and unsigned fixtures
+        timeout-minutes: 3
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-native-canonical-loops-3d2be73-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-native-canonical-loops-3d2be73
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
+
+  canonical-numeric:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-native-canonical122-3d2be73-20261130' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out the exact controller
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the fixed compiler source
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: 3d2be73f531ff6816b2f12a751885d0a113b1c64
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select the existing qualified Go version
+        timeout-minutes: 4
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache-dependency-path: source/go.sum
+
+      - name: Prepare exact public modules under the original prerequisite owner
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_numeric/module_prerequisite.py
+
+      - name: Execute the original canonical fixture export
+        timeout-minutes: 16
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_numeric/run.py
+
+      - name: Retain the exact prerequisite originals
+        if: always()
+        timeout-minutes: 2
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_numeric/module_prerequisite.py --retain
+
+      - name: Retain original source streams and unsigned fixtures
+        timeout-minutes: 3
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-native-canonical-numeric-3d2be73-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-native-canonical-numeric-3d2be73
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
+
+  canonical-typed:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-native-canonical122-3d2be73-20261130' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out the exact controller
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the fixed compiler source
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: 3d2be73f531ff6816b2f12a751885d0a113b1c64
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select the existing qualified Go version
+        timeout-minutes: 4
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache-dependency-path: source/go.sum
+
+      - name: Prepare exact public modules under the original prerequisite owner
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_typed/module_prerequisite.py
+
+      - name: Execute the original canonical fixture export
+        timeout-minutes: 16
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_typed/run.py
+
+      - name: Retain the exact prerequisite originals
+        if: always()
+        timeout-minutes: 2
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_typed/module_prerequisite.py --retain
+
+      - name: Retain original source streams and unsigned fixtures
+        timeout-minutes: 3
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-native-canonical-typed-3d2be73-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-native-canonical-typed-3d2be73
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
+
+  canonical-rp12:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-native-canonical122-3d2be73-20261130' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out the exact controller
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the fixed compiler source
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: 3d2be73f531ff6816b2f12a751885d0a113b1c64
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select the existing qualified Go version
+        timeout-minutes: 4
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache-dependency-path: source/go.sum
+
+      - name: Prepare exact public modules under the original prerequisite owner
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_rp12/module_prerequisite.py
+
+      - name: Execute the original canonical fixture export
+        timeout-minutes: 16
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_rp12/run.py
+
+      - name: Retain the exact prerequisite originals
+        if: always()
+        timeout-minutes: 2
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_rp12/module_prerequisite.py --retain
+
+      - name: Retain original source streams and unsigned fixtures
+        timeout-minutes: 3
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-native-canonical-rp12-3d2be73-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-native-canonical-rp12-3d2be73
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
+
+  canonical-signing:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-native-canonical122-3d2be73-20261130' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out the exact controller
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the fixed compiler source
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: 3d2be73f531ff6816b2f12a751885d0a113b1c64
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select the existing qualified Go version
+        timeout-minutes: 4
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache-dependency-path: source/go.sum
+
+      - name: Prepare exact public modules under the original prerequisite owner
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_signing/module_prerequisite.py
+
+      - name: Execute the original canonical fixture export
+        timeout-minutes: 16
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_signing/run.py
+
+      - name: Retain the exact prerequisite originals
+        if: always()
+        timeout-minutes: 2
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_signing/module_prerequisite.py --retain
+
+      - name: Retain original source streams and unsigned fixtures
+        timeout-minutes: 3
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-native-canonical-signing-3d2be73-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-native-canonical-signing-3d2be73
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
+
+  canonical-supplement:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-native-canonical122-3d2be73-20261130' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - name: Check out the exact controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the fixed compiler source
+        uses: actions/checkout@v6
+        with:
+          ref: 3d2be73f531ff6816b2f12a751885d0a113b1c64
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select the existing qualified Go version
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache-dependency-path: source/go.sum
+
+      - name: Prepare exact public modules under the original prerequisite owner
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_supplement/module_prerequisite.py
+
+      - name: Execute all14 selected parents and456 named controls
+        timeout-minutes: 21
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_supplement/run.py
+
+      - name: Retain the exact prerequisite originals
+        if: always()
+        timeout-minutes: 2
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_canonical_supplement/module_prerequisite.py --retain
+
+      - name: Retain original supplement processes, JSON events and13 exports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-native-canonical-supplement-3d2be73-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-native-canonical-supplement-3d2be73
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
+
