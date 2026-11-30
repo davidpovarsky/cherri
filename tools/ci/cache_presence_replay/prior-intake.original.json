@@ -1,0 +1,808 @@
+{
+  "additionalPackagesExecution": "ALL_THREE_ORIGINAL_COMMANDS_PASS",
+  "additionalRepairRows": 22,
+  "archive": {
+    "allCRCVerified": true,
+    "bytes": 15568072,
+    "logicalBytes": 212061784,
+    "members": 690,
+    "sha256": "845c1b73a96168b3b72918a72d090da8ae4365bd31b47892aa0d874cc71372a9"
+  },
+  "attempt": 1,
+  "candidateImports": false,
+  "candidateRows": 30,
+  "checks": 23797,
+  "controller": "6720d49572bb2e6b8f7774b698287e21daea723f",
+  "controllerRows": 12,
+  "controllerTree": "b64508a557c9ec1a6739806a283740e0849cd142",
+  "dependencyRows": 66,
+  "elapsedSeconds": 2.5517286480026087,
+  "finishedUTC": "2026-11-30T17:27:22.380404+00:00",
+  "formalAcceptance": false,
+  "format": {
+    "bytes": 47346,
+    "compressedBytes": 3961,
+    "crc32": 2743788298,
+    "sha256": "c313262ed18beb3253868a2cd97f59e8cc672683b9c8689227edd88537b838e7"
+  },
+  "formatPatch": {
+    "GoInputs": 45,
+    "alreadyFormatted": true,
+    "applied": false,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "go": {
+    "012-original-packages": {
+      "failedNames": [],
+      "fails": 0,
+      "packageTerminals": [
+        {
+          "Action": "pass",
+          "Elapsed": 0.011,
+          "Package": "github.com/electrikmilk/cherri/internal/language/backend",
+          "Time": "2026-11-30T17:17:04.576610108Z"
+        },
+        {
+          "Action": "pass",
+          "Elapsed": 0.02,
+          "Package": "github.com/electrikmilk/cherri/internal/language/schema",
+          "Time": "2026-11-30T17:17:09.964451018Z"
+        },
+        {
+          "Action": "pass",
+          "Elapsed": 1.107,
+          "Package": "github.com/electrikmilk/cherri/internal/language/analysis",
+          "Time": "2026-11-30T17:17:12.93238373Z"
+        },
+        {
+          "Action": "pass",
+          "Elapsed": 0.565,
+          "Package": "github.com/electrikmilk/cherri/internal/language/lower",
+          "Time": "2026-11-30T17:17:15.559802251Z"
+        }
+      ],
+      "parents": 160,
+      "passes": 864,
+      "runs": 864,
+      "skips": 0,
+      "stdout": {
+        "bytes": 835747,
+        "compressedBytes": 50443,
+        "crc32": 2338655788,
+        "sha256": "0efbea115a8e75a0a29efc0cdcd8e553ea5654424dde0aa9b648cb9045f1e64f"
+      }
+    },
+    "013-cache-and-shared-presence": {
+      "failedNames": [],
+      "fails": 0,
+      "packageTerminals": [
+        {
+          "Action": "pass",
+          "Elapsed": 26.473,
+          "Package": "github.com/electrikmilk/cherri",
+          "Time": "2026-11-30T17:19:00.577325956Z"
+        }
+      ],
+      "parents": 95,
+      "passes": 1021,
+      "runs": 1021,
+      "skips": 0,
+      "stdout": {
+        "bytes": 1178425,
+        "compressedBytes": 89100,
+        "crc32": 928464238,
+        "sha256": "0d0f307ab73291d6fe4c801a382938ed2a925fc8aa50af46b9dcffb2f1d4b292"
+      }
+    },
+    "014-repair-language-docs": {
+      "failedNames": [],
+      "fails": 0,
+      "packageTerminals": [
+        {
+          "Action": "pass",
+          "Elapsed": 0.043,
+          "Package": "github.com/electrikmilk/cherri/tools/language-docs",
+          "Time": "2026-11-30T17:19:01.113510113Z"
+        }
+      ],
+      "parents": 2,
+      "passes": 5,
+      "runs": 5,
+      "skips": 0,
+      "stdout": {
+        "bytes": 5015,
+        "compressedBytes": 568,
+        "crc32": 3483997312,
+        "sha256": "510aabe8272ec19b1636cff8b0b827b3b877cd7cd8a160e68a0a6ebbec178801"
+      }
+    },
+    "015-repair-legacy-parity": {
+      "failedNames": [],
+      "fails": 0,
+      "packageTerminals": [
+        {
+          "Action": "pass",
+          "Elapsed": 0.003,
+          "Package": "github.com/electrikmilk/cherri/tools/legacy-parity",
+          "Time": "2026-11-30T17:19:01.535718113Z"
+        }
+      ],
+      "parents": 1,
+      "passes": 1,
+      "runs": 1,
+      "skips": 0,
+      "stdout": {
+        "bytes": 1404,
+        "compressedBytes": 312,
+        "crc32": 4034591114,
+        "sha256": "de9b72d9440922f20f1326de5aca825c219cfc4ec4c991a798c8c4818f563d04"
+      }
+    },
+    "016-repair-language-acceptance": {
+      "failedNames": [],
+      "fails": 0,
+      "packageTerminals": [
+        {
+          "Action": "pass",
+          "Elapsed": 3.453,
+          "Package": "github.com/electrikmilk/cherri/tools/language-acceptance",
+          "Time": "2026-11-30T17:19:15.581831501Z"
+        }
+      ],
+      "parents": 1,
+      "passes": 1,
+      "runs": 1,
+      "skips": 0,
+      "stdout": {
+        "bytes": 9901,
+        "compressedBytes": 2279,
+        "crc32": 4107360978,
+        "sha256": "6ffba6cea5b1ed6641f51fc81f5785387cfdbe65c92ba08150b79fc1fe907a41"
+      }
+    }
+  },
+  "goAndRootModuleRows": 1149,
+  "graphOriginals": {
+    "after": {
+      "bytes": 171932,
+      "compressedBytes": 39436,
+      "crc32": 3540641183,
+      "sha256": "7330f016c66f444be4e24209e39d3f1f9addfe973aa3c358626457bde652e216"
+    },
+    "allUnchanged": true,
+    "before": {
+      "bytes": 171932,
+      "compressedBytes": 39436,
+      "crc32": 3540641183,
+      "sha256": "7330f016c66f444be4e24209e39d3f1f9addfe973aa3c358626457bde652e216"
+    },
+    "count": 346,
+    "failed": {
+      "TestP15CacheLegacyLiteralShapes/list/debug": {
+        "bytes": 736950,
+        "error": null,
+        "gitBlob": "8cc9e04f43c7e46ae74c247968a4cc28d46065b9",
+        "legacy": true,
+        "mode": "100644",
+        "path": "TestP15CacheLegacyLiteralShapes_list_debug.json",
+        "profile": "debug",
+        "sha256": "f89c40b7be95b0acd26334ea72297fbe1bab7f36018309c2a4b415514c5782fa",
+        "sourceSHA256": "0390fcea12dcf441ff7ca1378197dcdf51fabe04d0f5c2dc07e22d886124bee4"
+      },
+      "TestP15CacheLegacyLiteralShapes/list/release": {
+        "bytes": 736954,
+        "error": null,
+        "gitBlob": "7f8bdfc5ff8553133e388124e4ea5bd070aa1e2f",
+        "legacy": true,
+        "mode": "100644",
+        "path": "TestP15CacheLegacyLiteralShapes_list_release.json",
+        "profile": "release",
+        "sha256": "2980ea410fea3534c3824b1593e6f6655d33aafa64c3f9bfac2466f1b1e588aa",
+        "sourceSHA256": "0390fcea12dcf441ff7ca1378197dcdf51fabe04d0f5c2dc07e22d886124bee4"
+      },
+      "TestP15CacheLegacyLiteralShapes/list_maps/debug": {
+        "bytes": 972322,
+        "error": null,
+        "gitBlob": "e41bcde90ac60afb44a3c1ea7ed00de9dadd0088",
+        "legacy": true,
+        "mode": "100644",
+        "path": "TestP15CacheLegacyLiteralShapes_list_maps_debug.json",
+        "profile": "debug",
+        "sha256": "d663300439381f406a9e015e7162200110c6cd7b5d07175520f3b04e184017fd",
+        "sourceSHA256": "1cd9612972c3c69d48c585bb8c42011e890185abbf7db3a4a4c298a6881fcb40"
+      },
+      "TestP15CacheLegacyLiteralShapes/list_maps/release": {
+        "bytes": 972326,
+        "error": null,
+        "gitBlob": "43d47ec0b1e364f5b6c5152da908ab969894297d",
+        "legacy": true,
+        "mode": "100644",
+        "path": "TestP15CacheLegacyLiteralShapes_list_maps_release.json",
+        "profile": "release",
+        "sha256": "11e475d5806dc2b19d784934a276b6ba1b22b3b509a028dfa2740e512cba3fd7",
+        "sourceSHA256": "1cd9612972c3c69d48c585bb8c42011e890185abbf7db3a4a4c298a6881fcb40"
+      },
+      "TestP15CacheLegacyLiteralShapes/map/debug": {
+        "bytes": 716955,
+        "error": null,
+        "gitBlob": "06e205c52531b2ce9fecd6140a7f7c6f5cf62aba",
+        "legacy": true,
+        "mode": "100644",
+        "path": "TestP15CacheLegacyLiteralShapes_map_debug.json",
+        "profile": "debug",
+        "sha256": "623e2ea4f15f40cc62672ff3099dbebd21e4074bd95a2f19089ed4ff29021de5",
+        "sourceSHA256": "5f8a34004e6463daa582f84b43dcc7b86c5a788452465f5296f16c9c587a9a14"
+      },
+      "TestP15CacheLegacyLiteralShapes/map/release": {
+        "bytes": 716959,
+        "error": null,
+        "gitBlob": "eb0ab864af6f333527a0f7ebadf52e4a2c8f8bd9",
+        "legacy": true,
+        "mode": "100644",
+        "path": "TestP15CacheLegacyLiteralShapes_map_release.json",
+        "profile": "release",
+        "sha256": "9bb344e99565c2c073bfbce2c9f338b78cbfb756e14f69dcb352a6dac9847042",
+        "sourceSHA256": "5f8a34004e6463daa582f84b43dcc7b86c5a788452465f5296f16c9c587a9a14"
+      },
+      "TestP15CacheLegacyLiteralShapes/map_lists/debug": {
+        "bytes": 980030,
+        "error": null,
+        "gitBlob": "cb854dc9ad4036d59b5fe11f33f39717441a4182",
+        "legacy": true,
+        "mode": "100644",
+        "path": "TestP15CacheLegacyLiteralShapes_map_lists_debug.json",
+        "profile": "debug",
+        "sha256": "a486fca75de2da6868f07af429e7adb6e2d76e127ebefacfa54b86d4d4272b6e",
+        "sourceSHA256": "7de9e250c1955955c4e46f3eb73f6223e6acfdcb6dd1f4a9c0c8ea305e432f7a"
+      },
+      "TestP15CacheLegacyLiteralShapes/map_lists/release": {
+        "bytes": 980034,
+        "error": null,
+        "gitBlob": "b4929923d10409658989ea2c87ebcc3b57af7b31",
+        "legacy": true,
+        "mode": "100644",
+        "path": "TestP15CacheLegacyLiteralShapes_map_lists_release.json",
+        "profile": "release",
+        "sha256": "2a533e3e4ff552938c169e0ab4e37eeb6c55f36097d59cae72f728525c12bd9b",
+        "sourceSHA256": "7de9e250c1955955c4e46f3eb73f6223e6acfdcb6dd1f4a9c0c8ea305e432f7a"
+      },
+      "TestP15CacheLegacyLiteralShapes/map_nested/debug": {
+        "bytes": 1338109,
+        "error": null,
+        "gitBlob": "c4ab224300f7dd59a0e41b7fb7dd7e731122854b",
+        "legacy": true,
+        "mode": "100644",
+        "path": "TestP15CacheLegacyLiteralShapes_map_nested_debug.json",
+        "profile": "debug",
+        "sha256": "789471c55bfcc04e307eb9058d36a1a9bc83dc8fb610eb50f3281cbaf07a1d07",
+        "sourceSHA256": "82aed97f72f39bd7e9970d36adba0a0cee5388a9b9d04e7feb3b732cf425b53b"
+      },
+      "TestP15CacheLegacyLiteralShapes/map_nested/release": {
+        "bytes": 1338113,
+        "error": null,
+        "gitBlob": "9471cf55f433dba6034231bfe978ffe9206b903a",
+        "legacy": true,
+        "mode": "100644",
+        "path": "TestP15CacheLegacyLiteralShapes_map_nested_release.json",
+        "profile": "release",
+        "sha256": "143c5af6af4f822950f20b2bbbcc0bfdc4616bf354d728cdb4421945f2b9e92b",
+        "sourceSHA256": "82aed97f72f39bd7e9970d36adba0a0cee5388a9b9d04e7feb3b732cf425b53b"
+      }
+    }
+  },
+  "inputs": {
+    "bytes": 1847,
+    "path": "/workspace/scratch/01e52f52d8f4/ci_cache95_optional_actual-01/independent-intake-01/input-pins.original.json",
+    "sha256": "c7cae1903111163e3f5dc4532852254e4de36b325ca86d332d2e02241dbfc405"
+  },
+  "memberInventory": {
+    "bytes": 174103,
+    "path": "/workspace/scratch/01e52f52d8f4/ci_cache95_optional_actual-01/independent-intake-01/member-inventory.original.json",
+    "sha256": "11728c09b4968c6c35edb067a27d5b0bb7179698bbadca3df07edc71a4e9340e"
+  },
+  "modelExecution": "ALL_THREE_EXECUTED_TWO_PASS_PRESENCE_FAIL",
+  "models": {
+    "complex": {
+      "graphs": 62,
+      "modeRuns": 186,
+      "scenarios": 4185,
+      "status": "PASS"
+    },
+    "complexFaults": {
+      "controls": 5,
+      "rejectedMutations": 20,
+      "status": "PASS"
+    },
+    "presence": {
+      "causalFaultsRejected": 7,
+      "failedGraphs": [
+        "TestP15CacheLegacyLiteralShapes/list/debug",
+        "TestP15CacheLegacyLiteralShapes/list/release",
+        "TestP15CacheLegacyLiteralShapes/list_maps/debug",
+        "TestP15CacheLegacyLiteralShapes/list_maps/release",
+        "TestP15CacheLegacyLiteralShapes/map/debug",
+        "TestP15CacheLegacyLiteralShapes/map/release",
+        "TestP15CacheLegacyLiteralShapes/map_lists/debug",
+        "TestP15CacheLegacyLiteralShapes/map_lists/release",
+        "TestP15CacheLegacyLiteralShapes/map_nested/debug",
+        "TestP15CacheLegacyLiteralShapes/map_nested/release"
+      ],
+      "failedModeRuns": 30,
+      "failures": [
+        {
+          "error": "AssertionError(('unsupported actual native action', 'appendvariable'))",
+          "graphSHA256": "f89c40b7be95b0acd26334ea72297fbe1bab7f36018309c2a4b415514c5782fa",
+          "mode": {
+            "alias_bool": false,
+            "collapse_one": false,
+            "compact_numbers": true,
+            "drop_split_empty": false,
+            "empty_items": 0,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/list/debug"
+        },
+        {
+          "error": "AssertionError(('unsupported actual native action', 'appendvariable'))",
+          "graphSHA256": "f89c40b7be95b0acd26334ea72297fbe1bab7f36018309c2a4b415514c5782fa",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": true,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": true
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/list/debug"
+        },
+        {
+          "error": "AssertionError(('unsupported actual native action', 'appendvariable'))",
+          "graphSHA256": "f89c40b7be95b0acd26334ea72297fbe1bab7f36018309c2a4b415514c5782fa",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": false,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/list/debug"
+        },
+        {
+          "error": "AssertionError(('unsupported actual native action', 'appendvariable'))",
+          "graphSHA256": "2980ea410fea3534c3824b1593e6f6655d33aafa64c3f9bfac2466f1b1e588aa",
+          "mode": {
+            "alias_bool": false,
+            "collapse_one": false,
+            "compact_numbers": true,
+            "drop_split_empty": false,
+            "empty_items": 0,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/list/release"
+        },
+        {
+          "error": "AssertionError(('unsupported actual native action', 'appendvariable'))",
+          "graphSHA256": "2980ea410fea3534c3824b1593e6f6655d33aafa64c3f9bfac2466f1b1e588aa",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": true,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": true
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/list/release"
+        },
+        {
+          "error": "AssertionError(('unsupported actual native action', 'appendvariable'))",
+          "graphSHA256": "2980ea410fea3534c3824b1593e6f6655d33aafa64c3f9bfac2466f1b1e588aa",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": false,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/list/release"
+        },
+        {
+          "error": "AssertionError(('unsupported actual native action', 'appendvariable'))",
+          "graphSHA256": "d663300439381f406a9e015e7162200110c6cd7b5d07175520f3b04e184017fd",
+          "mode": {
+            "alias_bool": false,
+            "collapse_one": false,
+            "compact_numbers": true,
+            "drop_split_empty": false,
+            "empty_items": 0,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/list_maps/debug"
+        },
+        {
+          "error": "AssertionError(('unsupported actual native action', 'appendvariable'))",
+          "graphSHA256": "d663300439381f406a9e015e7162200110c6cd7b5d07175520f3b04e184017fd",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": true,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": true
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/list_maps/debug"
+        },
+        {
+          "error": "AssertionError(('unsupported actual native action', 'appendvariable'))",
+          "graphSHA256": "d663300439381f406a9e015e7162200110c6cd7b5d07175520f3b04e184017fd",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": false,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/list_maps/debug"
+        },
+        {
+          "error": "AssertionError(('unsupported actual native action', 'appendvariable'))",
+          "graphSHA256": "11e475d5806dc2b19d784934a276b6ba1b22b3b509a028dfa2740e512cba3fd7",
+          "mode": {
+            "alias_bool": false,
+            "collapse_one": false,
+            "compact_numbers": true,
+            "drop_split_empty": false,
+            "empty_items": 0,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/list_maps/release"
+        },
+        {
+          "error": "AssertionError(('unsupported actual native action', 'appendvariable'))",
+          "graphSHA256": "11e475d5806dc2b19d784934a276b6ba1b22b3b509a028dfa2740e512cba3fd7",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": true,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": true
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/list_maps/release"
+        },
+        {
+          "error": "AssertionError(('unsupported actual native action', 'appendvariable'))",
+          "graphSHA256": "11e475d5806dc2b19d784934a276b6ba1b22b3b509a028dfa2740e512cba3fd7",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": false,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/list_maps/release"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "623e2ea4f15f40cc62672ff3099dbebd21e4074bd95a2f19089ed4ff29021de5",
+          "mode": {
+            "alias_bool": false,
+            "collapse_one": false,
+            "compact_numbers": true,
+            "drop_split_empty": false,
+            "empty_items": 0,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map/debug"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "623e2ea4f15f40cc62672ff3099dbebd21e4074bd95a2f19089ed4ff29021de5",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": true,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": true
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map/debug"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "623e2ea4f15f40cc62672ff3099dbebd21e4074bd95a2f19089ed4ff29021de5",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": false,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map/debug"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "9bb344e99565c2c073bfbce2c9f338b78cbfb756e14f69dcb352a6dac9847042",
+          "mode": {
+            "alias_bool": false,
+            "collapse_one": false,
+            "compact_numbers": true,
+            "drop_split_empty": false,
+            "empty_items": 0,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map/release"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "9bb344e99565c2c073bfbce2c9f338b78cbfb756e14f69dcb352a6dac9847042",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": true,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": true
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map/release"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "9bb344e99565c2c073bfbce2c9f338b78cbfb756e14f69dcb352a6dac9847042",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": false,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map/release"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "a486fca75de2da6868f07af429e7adb6e2d76e127ebefacfa54b86d4d4272b6e",
+          "mode": {
+            "alias_bool": false,
+            "collapse_one": false,
+            "compact_numbers": true,
+            "drop_split_empty": false,
+            "empty_items": 0,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map_lists/debug"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "a486fca75de2da6868f07af429e7adb6e2d76e127ebefacfa54b86d4d4272b6e",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": true,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": true
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map_lists/debug"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "a486fca75de2da6868f07af429e7adb6e2d76e127ebefacfa54b86d4d4272b6e",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": false,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map_lists/debug"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "2a533e3e4ff552938c169e0ab4e37eeb6c55f36097d59cae72f728525c12bd9b",
+          "mode": {
+            "alias_bool": false,
+            "collapse_one": false,
+            "compact_numbers": true,
+            "drop_split_empty": false,
+            "empty_items": 0,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map_lists/release"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "2a533e3e4ff552938c169e0ab4e37eeb6c55f36097d59cae72f728525c12bd9b",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": true,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": true
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map_lists/release"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "2a533e3e4ff552938c169e0ab4e37eeb6c55f36097d59cae72f728525c12bd9b",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": false,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map_lists/release"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "789471c55bfcc04e307eb9058d36a1a9bc83dc8fb610eb50f3281cbaf07a1d07",
+          "mode": {
+            "alias_bool": false,
+            "collapse_one": false,
+            "compact_numbers": true,
+            "drop_split_empty": false,
+            "empty_items": 0,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map_nested/debug"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "789471c55bfcc04e307eb9058d36a1a9bc83dc8fb610eb50f3281cbaf07a1d07",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": true,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": true
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map_nested/debug"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "789471c55bfcc04e307eb9058d36a1a9bc83dc8fb610eb50f3281cbaf07a1d07",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": false,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map_nested/debug"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "143c5af6af4f822950f20b2bbbcc0bfdc4616bf354d728cdb4421945f2b9e92b",
+          "mode": {
+            "alias_bool": false,
+            "collapse_one": false,
+            "compact_numbers": true,
+            "drop_split_empty": false,
+            "empty_items": 0,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map_nested/release"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "143c5af6af4f822950f20b2bbbcc0bfdc4616bf354d728cdb4421945f2b9e92b",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": true,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": true
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map_nested/release"
+        },
+        {
+          "error": "AssertionError(('one cache result', 0))",
+          "graphSHA256": "143c5af6af4f822950f20b2bbbcc0bfdc4616bf354d728cdb4421945f2b9e92b",
+          "mode": {
+            "alias_bool": true,
+            "collapse_one": true,
+            "compact_numbers": false,
+            "drop_split_empty": true,
+            "empty_items": 1,
+            "pretty": false
+          },
+          "test": "TestP15CacheLegacyLiteralShapes/map_nested/release"
+        }
+      ],
+      "graphs": 52,
+      "status": "FAIL",
+      "successfulModeRuns": 126
+    }
+  },
+  "module": {
+    "bytes": 41029,
+    "compressedBytes": 3839,
+    "crc32": 2147693007,
+    "sha256": "f81f05a2b5c0540ad046c88d7f68e120cddc65ce62c01f028dbee91d93ed546e"
+  },
+  "newCurrentDateOraclePasses": [
+    "TestP15DebugSourceCurrentDateParityOracle",
+    "TestP15DebugSourceCurrentDateParityOracle/absent_label",
+    "TestP15DebugSourceCurrentDateParityOracle/action_order",
+    "TestP15DebugSourceCurrentDateParityOracle/aggrandizement",
+    "TestP15DebugSourceCurrentDateParityOracle/date_token",
+    "TestP15DebugSourceCurrentDateParityOracle/duplicate_producer",
+    "TestP15DebugSourceCurrentDateParityOracle/explicit_empty_label",
+    "TestP15DebugSourceCurrentDateParityOracle/extra_header",
+    "TestP15DebugSourceCurrentDateParityOracle/extra_parameter",
+    "TestP15DebugSourceCurrentDateParityOracle/generated_identifiers_and_inline_labels",
+    "TestP15DebugSourceCurrentDateParityOracle/literal_payload",
+    "TestP15DebugSourceCurrentDateParityOracle/reference_label",
+    "TestP15DebugSourceCurrentDateParityOracle/retargeted_reference",
+    "TestP15DebugSourceCurrentDateParityOracle/undeclared_reference",
+    "TestP15DebugSourceCurrentDateParityOracle/uuid_looking_payload"
+  ],
+  "newLowerCasesPassed": 11,
+  "newNamedCasesObserved": 133,
+  "newRepairRootCasesObserved": 71,
+  "oracleMutation": false,
+  "originalGroups": {
+    "all": 69,
+    "format": 20,
+    "module": 22,
+    "producer": 27
+  },
+  "previousCacheFailureChildrenNowPassed": 5,
+  "previousOptionalFailureNamesNowPassed": [
+    "TestP15OptionalMutableBindingsKeepPresence",
+    "TestP15OptionalMutableBindingsKeepPresence/empty_list",
+    "TestP15OptionalMutableBindingsKeepPresence/empty_map",
+    "TestP15OptionalMutableBindingsKeepPresence/empty_text",
+    "TestP15OptionalMutableBindingsKeepPresence/false",
+    "TestP15OptionalMutableBindingsKeepPresence/none",
+    "TestP15OptionalMutableBindingsKeepPresence/zero",
+    "TestP15OptionalMutableCompoundKeepsNarrowedPresence",
+    "TestP15OptionalMutableCompoundKeepsNarrowedPresence/narrowed_none",
+    "TestP15OptionalMutableCompoundKeepsNarrowedPresence/narrowed_zero",
+    "TestP15OptionalMutableCompoundKeepsNarrowedPresence/present_literal"
+  ],
+  "producer": {
+    "bytes": 621975,
+    "compressedBytes": 38792,
+    "crc32": 1784610112,
+    "sha256": "c81eea3a17c969332a62a839e42093b04f223fb640b4384aa4a4fcdfd6fa4f35"
+  },
+  "providerConclusion": "failure",
+  "qualificationAcceptance": false,
+  "qualificationOutcome": "FAILED_PRESENCE_MODEL_ONLY",
+  "runId": 46471327819,
+  "schema": "cherri-focused-cache-repair-original-failure-intake/1",
+  "selectedMaterializationRows": 1589,
+  "selectedRootParents": 95,
+  "source": "7d16b28b6f70804058e213adfe05524959a87d65",
+  "sourceAfter": {
+    "bytes": 2355162,
+    "compressedBytes": 596368,
+    "crc32": 3548411785,
+    "sha256": "6002d51d290400fbde569cd29c4b45738b5a29a4b7c47572edcd84510be1e9f4"
+  },
+  "sourceBefore": {
+    "bytes": 2355162,
+    "compressedBytes": 596368,
+    "crc32": 3548411785,
+    "sha256": "6002d51d290400fbde569cd29c4b45738b5a29a4b7c47572edcd84510be1e9f4"
+  },
+  "sourceRows": 8436,
+  "startedUTC": "2026-11-30T17:27:19.828628+00:00",
+  "status": "PASS_ORIGINAL_FAILURE_CUSTODY_ONLY",
+  "testReplay": false,
+  "tree": "66b20988b20ba4043a2591e03ce8b1a684250ecc",
+  "wholeSourceBytesUnchanged": true
+}

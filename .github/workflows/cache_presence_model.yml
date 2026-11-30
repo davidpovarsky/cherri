@@ -1,0 +1,34 @@
+name: Exact Retained Cache Presence Model
+on: [create]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cache-presence-model-7d16b28-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  model:
+    if: github.event.ref_type == 'branch' && github.event.ref == 'probe/cherri-p10r15-cache-presence-model-7d16b28-20261130'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Replay exact retained presence graphs once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 -B tools/ci/cache_presence_replay/run.py
+      - name: Preserve original replay custody
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cache-presence-model-7d16b28-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/cherri-cache-presence-model-only-7d16b28/
+            !${{ runner.temp }}/cherri-cache-presence-model-only-7d16b28/inputs/graphs/
+          if-no-files-found: error
+          retention-days: 30

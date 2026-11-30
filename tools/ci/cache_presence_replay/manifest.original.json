@@ -1,0 +1,575 @@
+{
+  "branch": "probe/cherri-p10r15-cache-presence-model-7d16b28-20261130",
+  "bundle": {
+    "bytes": 3017224,
+    "sha256": "95b1c74be63a41a7bd782d3a95bc2baef238e53cf189a73c4bae4381908459ca"
+  },
+  "candidateSHA256": "0c0f9efa879522f098c973e72d969e285eb694e7ecad6b07b15bcf36711a63a4",
+  "compilerExecutions": 0,
+  "files": {
+    "graphs/TestP15CacheLegacyLiteralShapes_list_debug.json": {
+      "bytes": 736950,
+      "sha256": "f89c40b7be95b0acd26334ea72297fbe1bab7f36018309c2a4b415514c5782fa"
+    },
+    "graphs/TestP15CacheLegacyLiteralShapes_list_maps_debug.json": {
+      "bytes": 972322,
+      "sha256": "d663300439381f406a9e015e7162200110c6cd7b5d07175520f3b04e184017fd"
+    },
+    "graphs/TestP15CacheLegacyLiteralShapes_list_maps_release.json": {
+      "bytes": 972326,
+      "sha256": "11e475d5806dc2b19d784934a276b6ba1b22b3b509a028dfa2740e512cba3fd7"
+    },
+    "graphs/TestP15CacheLegacyLiteralShapes_list_release.json": {
+      "bytes": 736954,
+      "sha256": "2980ea410fea3534c3824b1593e6f6655d33aafa64c3f9bfac2466f1b1e588aa"
+    },
+    "graphs/TestP15CacheLegacyLiteralShapes_map_debug.json": {
+      "bytes": 716955,
+      "sha256": "623e2ea4f15f40cc62672ff3099dbebd21e4074bd95a2f19089ed4ff29021de5"
+    },
+    "graphs/TestP15CacheLegacyLiteralShapes_map_lists_debug.json": {
+      "bytes": 980030,
+      "sha256": "a486fca75de2da6868f07af429e7adb6e2d76e127ebefacfa54b86d4d4272b6e"
+    },
+    "graphs/TestP15CacheLegacyLiteralShapes_map_lists_release.json": {
+      "bytes": 980034,
+      "sha256": "2a533e3e4ff552938c169e0ab4e37eeb6c55f36097d59cae72f728525c12bd9b"
+    },
+    "graphs/TestP15CacheLegacyLiteralShapes_map_nested_debug.json": {
+      "bytes": 1338109,
+      "sha256": "789471c55bfcc04e307eb9058d36a1a9bc83dc8fb610eb50f3281cbaf07a1d07"
+    },
+    "graphs/TestP15CacheLegacyLiteralShapes_map_nested_release.json": {
+      "bytes": 1338113,
+      "sha256": "143c5af6af4f822950f20b2bbbcc0bfdc4616bf354d728cdb4421945f2b9e92b"
+    },
+    "graphs/TestP15CacheLegacyLiteralShapes_map_release.json": {
+      "bytes": 716959,
+      "sha256": "9bb344e99565c2c073bfbce2c9f338b78cbfb756e14f69dcb352a6dac9847042"
+    },
+    "graphs/TestP15CachePresenceCapturedSnapshot_ttl=0.json": {
+      "bytes": 20966,
+      "sha256": "24e00ab6d51757beff0382502874feb2bc95fff0d50a23c23bfe17f83e20b0ee"
+    },
+    "graphs/TestP15CachePresenceCapturedSnapshot_ttl=300.json": {
+      "bytes": 802082,
+      "sha256": "23f2127c35492c6093fa47aa5d85f469ae39852c2902a817c7fa0bf73ef88c7a"
+    },
+    "graphs/TestP15CachePresenceGlobalNamespace_debug.json": {
+      "bytes": 793693,
+      "sha256": "c4c207798abd4d784f0fe8ae945b1164ae8e8e0f5c299e2610843517d68a77ee"
+    },
+    "graphs/TestP15CachePresenceGlobalNamespace_release.json": {
+      "bytes": 793697,
+      "sha256": "df6818ff575a6b39d7d98bf5f75f032bde8a1923ecd02fdfaffcfe6d2524849b"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_cell_lookalike_debug.json": {
+      "bytes": 748634,
+      "sha256": "d5955ad28fd6a3c25a732fa02be3b901a41f59f3b3f0e0468e67205f5b2dcdcf"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_cell_lookalike_release.json": {
+      "bytes": 748638,
+      "sha256": "1ef54f65bd055832ba76cf780906653958042efc4c87e39b3e7cf1b8b76e1caa"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_list_null_debug.json": {
+      "bytes": 778774,
+      "sha256": "fd11019d455e8e1d71cb6c86dea1eac6603adf27776859b9170a0118d874b115"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_list_null_release.json": {
+      "bytes": 778778,
+      "sha256": "3f89ac68e21c22b8bbee355b8b9ec6e6d8dae82154a272ef5aa2a20023eb09c9"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_list_optional_debug.json": {
+      "bytes": 971851,
+      "sha256": "7b70a51583cb45f9223a79eade70da3ec41d3726d17245891431a01fcdcd8a48"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_list_optional_release.json": {
+      "bytes": 971855,
+      "sha256": "3c335200ccf923464f63716e27c5d438345b3ceb166db5d68ecf7c97d8590cdb"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_map_nested_debug.json": {
+      "bytes": 1338283,
+      "sha256": "422f22f366f152ef54a5d6b2b00ec744149338a1bcbcf727700a2f7a0a63c2e1"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_map_nested_release.json": {
+      "bytes": 1338287,
+      "sha256": "bfbfee128d8a0b6fdbdcbc31bf48e34bc9a576ed73224d0c5ec0aef70d877486"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_map_null_debug.json": {
+      "bytes": 901746,
+      "sha256": "1d9e016560d422ac81cef4257a24701fbd8a9d0a4e959e861498c2589100c3d9"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_map_null_release.json": {
+      "bytes": 901750,
+      "sha256": "3c4e8535ee069834614ab5fa7285e6a7f989d32f32ab6c5b2d0849bc23840ba2"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_map_optional_debug.json": {
+      "bytes": 1092520,
+      "sha256": "da437a6a3d366efb06e9681d09af171542d098e39575e7594d5329291ecda524"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_map_optional_list_debug.json": {
+      "bytes": 1447784,
+      "sha256": "35c8c926a823e49c135e179b954ba52dc5e8b0beebacb566e07429556f8065a5"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_map_optional_list_release.json": {
+      "bytes": 1447788,
+      "sha256": "37b8a3dd50f49d87203f0bb9161f1797f6c18e2a2b2c9228fa28f5113d143776"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_map_optional_release.json": {
+      "bytes": 1092524,
+      "sha256": "b6fae1d8de7a5fb948efd73ea47a3c50b56a3315dbb5f225559e9bebb8247876"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_nested_map_debug.json": {
+      "bytes": 1491501,
+      "sha256": "08b3d9528ff95e1fcded902c20a24b70da723e068499a2c87bdc3ffffcb59282"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_nested_map_release.json": {
+      "bytes": 1491505,
+      "sha256": "42edb63a4417bfc5f91b6036b008a2077da0424227593b668055ba53297d71b6"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_nested_optional_debug.json": {
+      "bytes": 1311030,
+      "sha256": "bc758a2745317c0458882b48e4e93bca3fe5734029521af105746ff19cf48218"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_nested_optional_release.json": {
+      "bytes": 1311034,
+      "sha256": "a0027c661f23e1e3bc70295fd7d585de38513dfdf779c51c7c99535ce3760426"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_empty_list_debug.json": {
+      "bytes": 1151616,
+      "sha256": "0da7bad98181877496241e05eded654ddc41dcaddb55373e4243823e137fb29d"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_empty_list_release.json": {
+      "bytes": 1151620,
+      "sha256": "917412ebaf263c82601ca886a2ddea2d17b9654e014bc8d3c602149df0d1f3bc"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_empty_map_debug.json": {
+      "bytes": 1258342,
+      "sha256": "ac159e2f248fd7ae0d148de33a2fe9c9008a4808a88a153a0d8f7e22885a1454"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_empty_map_release.json": {
+      "bytes": 1258346,
+      "sha256": "f5ba3502bf96b61def43235ba50ab3914bebe22e9a9f988c708e177c98a44571"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_empty_text_debug.json": {
+      "bytes": 813047,
+      "sha256": "e74a345e32c019341c491142efd1cc6480c9405fa8a2739f182c073ec1b77bee"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_empty_text_release.json": {
+      "bytes": 813051,
+      "sha256": "8fbd9bb77f5ad7aad67e03b9161fcac15efc559361321508070217e3bf7d0a2d"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_false_debug.json": {
+      "bytes": 793703,
+      "sha256": "c74f4d125af2489c192d2891295e7698e61eaeef55563f78e4abff38bd8dea1b"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_false_release.json": {
+      "bytes": 793707,
+      "sha256": "951aedcfa2429bc97fae9465f2fc1a40ad3a21a6e9c3abfc4d1b9f9cc86f922e"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_none_debug.json": {
+      "bytes": 962242,
+      "sha256": "74d7580c807ed7c8fbb66c8f5f7d217cd86159ba870ab312e060c864412a4de4"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_none_release.json": {
+      "bytes": 962246,
+      "sha256": "a1f86369ef377cbe61e9f5fdcd52a2c661f0e0a66fcbb4ea9bac0a31578bce05"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_null_absent_debug.json": {
+      "bytes": 881440,
+      "sha256": "ad2d1e75a99d297fdcf4fd2cbddb65f780344f9e02abea0bb2a6839c51a76722"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_null_absent_release.json": {
+      "bytes": 881444,
+      "sha256": "a508b204da303d24154dba2ee3e2dad15848a6c473be664b235e0edd3da24cff"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_null_debug.json": {
+      "bytes": 879301,
+      "sha256": "36a858bcca1620f4261eaded26a433d981edccb27ea8927c86a75b97a9d14f39"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_null_release.json": {
+      "bytes": 879305,
+      "sha256": "bd676262c0c2b369032beb6df075ecefbf40453d8f2e29c710b54d4fbb46b387"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_one_list_debug.json": {
+      "bytes": 981735,
+      "sha256": "11a852eb00d5714daec8ce1f40820fa3d5d14895b8d58b7fd5ab2f3b2d38f677"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_one_list_release.json": {
+      "bytes": 981739,
+      "sha256": "466015f90cb0b67b76bfca50c746ec076a2ba89f539b931e4d389bdd1ebce025"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_zero_debug.json": {
+      "bytes": 963010,
+      "sha256": "d5d4c2c07536b2b7ee98b87dac1dc848eb0b146e89df5e24f0eefdc3c2a15f84"
+    },
+    "graphs/TestP15CachePresenceShapeGraphs_optional_zero_release.json": {
+      "bytes": 963014,
+      "sha256": "35fa481191a853ad787dc5b87521359161793e7459e5daf9c3096737e665ec0e"
+    },
+    "graphs/TestP15CachePresenceUnusedResult_false.json": {
+      "bytes": 796371,
+      "sha256": "0b2f50faced9feff072b4b45c896c3329ed0f1c35ae1ccfbb7a5681e710f113c"
+    },
+    "graphs/TestP15CachePresenceUnusedResult_none.json": {
+      "bytes": 792433,
+      "sha256": "eacfb9761fa7046f41bfee34e6d56029957b2ea81eb8f02547540c77a05208c9"
+    },
+    "source/docs/apple-runtime/macos-27/encoding-table.json": {
+      "bytes": 31463,
+      "sha256": "b9dd843f63ba90e24739027017178cbf09ef602538b1f9337d92e4407d5138fc"
+    },
+    "source/docs/apple-runtime/macos-27/parameter-encodings.json": {
+      "bytes": 520474,
+      "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+    },
+    "source/tools/p10r15/verify_cache_complex_faults.py": {
+      "bytes": 10568,
+      "sha256": "49932fb22b01c6333498ffd86e98d5c0e1733ec43f0cf417f5604a892aba587f"
+    },
+    "source/tools/p10r15/verify_cache_complex_graphs.py": {
+      "bytes": 28377,
+      "sha256": "b4669e533dac58f79fd8a4b7d9dca98e96abe6fcbe378cdd6cf3455bd1ee14e9"
+    },
+    "source/tools/p10r15/verify_cache_graphs.py": {
+      "bytes": 17898,
+      "sha256": "c8dfc2dc160aecbc9ebdba78d7bebbd20a0937bd0484696dc436a2f910f3252d"
+    },
+    "source/tools/p10r15/verify_cache_presence_graphs.py": {
+      "bytes": 38073,
+      "sha256": "0c0f9efa879522f098c973e72d969e285eb694e7ecad6b07b15bcf36711a63a4"
+    }
+  },
+  "helperSHA256": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85",
+  "logicalBytes": 51668037,
+  "nativeExecutions": 0,
+  "originalArchiveLogicalBytes": 212061784,
+  "originalArchiveMembers": 690,
+  "originalArtifact": 15401834320,
+  "originalArtifactBytes": 15568072,
+  "originalArtifactSHA256": "845c1b73a96168b3b72918a72d090da8ae4365bd31b47892aa0d874cc71372a9",
+  "originalIntakeSHA256": "c6d97140a92e9325861fc5e132f6c12c088fd176ffd60538090f673ce7ff4eed",
+  "originalRun": 46471327819,
+  "priorArtifactName": "cache-repair-focused-7d16b28-46471327819-1",
+  "priorController": "6720d49572bb2e6b8f7774b698287e21daea723f",
+  "priorIntakeSHA256": "c6d97140a92e9325861fc5e132f6c12c088fd176ffd60538090f673ce7ff4eed",
+  "schema": "cherri-exact-retained-presence-model-replay-inputs/1",
+  "source": "7d16b28b6f70804058e213adfe05524959a87d65",
+  "sourceOnlyMaterialization": true,
+  "tests": {
+    "TestP15CacheLegacyLiteralShapes/list/debug": {
+      "bytes": 736950,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CacheLegacyLiteralShapes_list_debug.json",
+      "path": "graphs/TestP15CacheLegacyLiteralShapes_list_debug.json",
+      "sha256": "f89c40b7be95b0acd26334ea72297fbe1bab7f36018309c2a4b415514c5782fa"
+    },
+    "TestP15CacheLegacyLiteralShapes/list/release": {
+      "bytes": 736954,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CacheLegacyLiteralShapes_list_release.json",
+      "path": "graphs/TestP15CacheLegacyLiteralShapes_list_release.json",
+      "sha256": "2980ea410fea3534c3824b1593e6f6655d33aafa64c3f9bfac2466f1b1e588aa"
+    },
+    "TestP15CacheLegacyLiteralShapes/list_maps/debug": {
+      "bytes": 972322,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CacheLegacyLiteralShapes_list_maps_debug.json",
+      "path": "graphs/TestP15CacheLegacyLiteralShapes_list_maps_debug.json",
+      "sha256": "d663300439381f406a9e015e7162200110c6cd7b5d07175520f3b04e184017fd"
+    },
+    "TestP15CacheLegacyLiteralShapes/list_maps/release": {
+      "bytes": 972326,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CacheLegacyLiteralShapes_list_maps_release.json",
+      "path": "graphs/TestP15CacheLegacyLiteralShapes_list_maps_release.json",
+      "sha256": "11e475d5806dc2b19d784934a276b6ba1b22b3b509a028dfa2740e512cba3fd7"
+    },
+    "TestP15CacheLegacyLiteralShapes/map/debug": {
+      "bytes": 716955,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CacheLegacyLiteralShapes_map_debug.json",
+      "path": "graphs/TestP15CacheLegacyLiteralShapes_map_debug.json",
+      "sha256": "623e2ea4f15f40cc62672ff3099dbebd21e4074bd95a2f19089ed4ff29021de5"
+    },
+    "TestP15CacheLegacyLiteralShapes/map/release": {
+      "bytes": 716959,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CacheLegacyLiteralShapes_map_release.json",
+      "path": "graphs/TestP15CacheLegacyLiteralShapes_map_release.json",
+      "sha256": "9bb344e99565c2c073bfbce2c9f338b78cbfb756e14f69dcb352a6dac9847042"
+    },
+    "TestP15CacheLegacyLiteralShapes/map_lists/debug": {
+      "bytes": 980030,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CacheLegacyLiteralShapes_map_lists_debug.json",
+      "path": "graphs/TestP15CacheLegacyLiteralShapes_map_lists_debug.json",
+      "sha256": "a486fca75de2da6868f07af429e7adb6e2d76e127ebefacfa54b86d4d4272b6e"
+    },
+    "TestP15CacheLegacyLiteralShapes/map_lists/release": {
+      "bytes": 980034,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CacheLegacyLiteralShapes_map_lists_release.json",
+      "path": "graphs/TestP15CacheLegacyLiteralShapes_map_lists_release.json",
+      "sha256": "2a533e3e4ff552938c169e0ab4e37eeb6c55f36097d59cae72f728525c12bd9b"
+    },
+    "TestP15CacheLegacyLiteralShapes/map_nested/debug": {
+      "bytes": 1338109,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CacheLegacyLiteralShapes_map_nested_debug.json",
+      "path": "graphs/TestP15CacheLegacyLiteralShapes_map_nested_debug.json",
+      "sha256": "789471c55bfcc04e307eb9058d36a1a9bc83dc8fb610eb50f3281cbaf07a1d07"
+    },
+    "TestP15CacheLegacyLiteralShapes/map_nested/release": {
+      "bytes": 1338113,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CacheLegacyLiteralShapes_map_nested_release.json",
+      "path": "graphs/TestP15CacheLegacyLiteralShapes_map_nested_release.json",
+      "sha256": "143c5af6af4f822950f20b2bbbcc0bfdc4616bf354d728cdb4421945f2b9e92b"
+    },
+    "TestP15CachePresenceCapturedSnapshot/ttl=0": {
+      "bytes": 20966,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceCapturedSnapshot_ttl=0.json",
+      "path": "graphs/TestP15CachePresenceCapturedSnapshot_ttl=0.json",
+      "sha256": "24e00ab6d51757beff0382502874feb2bc95fff0d50a23c23bfe17f83e20b0ee"
+    },
+    "TestP15CachePresenceCapturedSnapshot/ttl=300": {
+      "bytes": 802082,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceCapturedSnapshot_ttl=300.json",
+      "path": "graphs/TestP15CachePresenceCapturedSnapshot_ttl=300.json",
+      "sha256": "23f2127c35492c6093fa47aa5d85f469ae39852c2902a817c7fa0bf73ef88c7a"
+    },
+    "TestP15CachePresenceGlobalNamespace/debug": {
+      "bytes": 793693,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceGlobalNamespace_debug.json",
+      "path": "graphs/TestP15CachePresenceGlobalNamespace_debug.json",
+      "sha256": "c4c207798abd4d784f0fe8ae945b1164ae8e8e0f5c299e2610843517d68a77ee"
+    },
+    "TestP15CachePresenceGlobalNamespace/release": {
+      "bytes": 793697,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceGlobalNamespace_release.json",
+      "path": "graphs/TestP15CachePresenceGlobalNamespace_release.json",
+      "sha256": "df6818ff575a6b39d7d98bf5f75f032bde8a1923ecd02fdfaffcfe6d2524849b"
+    },
+    "TestP15CachePresenceShapeGraphs/cell_lookalike/debug": {
+      "bytes": 748634,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_cell_lookalike_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_cell_lookalike_debug.json",
+      "sha256": "d5955ad28fd6a3c25a732fa02be3b901a41f59f3b3f0e0468e67205f5b2dcdcf"
+    },
+    "TestP15CachePresenceShapeGraphs/cell_lookalike/release": {
+      "bytes": 748638,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_cell_lookalike_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_cell_lookalike_release.json",
+      "sha256": "1ef54f65bd055832ba76cf780906653958042efc4c87e39b3e7cf1b8b76e1caa"
+    },
+    "TestP15CachePresenceShapeGraphs/list_null/debug": {
+      "bytes": 778774,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_list_null_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_list_null_debug.json",
+      "sha256": "fd11019d455e8e1d71cb6c86dea1eac6603adf27776859b9170a0118d874b115"
+    },
+    "TestP15CachePresenceShapeGraphs/list_null/release": {
+      "bytes": 778778,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_list_null_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_list_null_release.json",
+      "sha256": "3f89ac68e21c22b8bbee355b8b9ec6e6d8dae82154a272ef5aa2a20023eb09c9"
+    },
+    "TestP15CachePresenceShapeGraphs/list_optional/debug": {
+      "bytes": 971851,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_list_optional_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_list_optional_debug.json",
+      "sha256": "7b70a51583cb45f9223a79eade70da3ec41d3726d17245891431a01fcdcd8a48"
+    },
+    "TestP15CachePresenceShapeGraphs/list_optional/release": {
+      "bytes": 971855,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_list_optional_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_list_optional_release.json",
+      "sha256": "3c335200ccf923464f63716e27c5d438345b3ceb166db5d68ecf7c97d8590cdb"
+    },
+    "TestP15CachePresenceShapeGraphs/map_nested/debug": {
+      "bytes": 1338283,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_map_nested_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_map_nested_debug.json",
+      "sha256": "422f22f366f152ef54a5d6b2b00ec744149338a1bcbcf727700a2f7a0a63c2e1"
+    },
+    "TestP15CachePresenceShapeGraphs/map_nested/release": {
+      "bytes": 1338287,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_map_nested_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_map_nested_release.json",
+      "sha256": "bfbfee128d8a0b6fdbdcbc31bf48e34bc9a576ed73224d0c5ec0aef70d877486"
+    },
+    "TestP15CachePresenceShapeGraphs/map_null/debug": {
+      "bytes": 901746,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_map_null_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_map_null_debug.json",
+      "sha256": "1d9e016560d422ac81cef4257a24701fbd8a9d0a4e959e861498c2589100c3d9"
+    },
+    "TestP15CachePresenceShapeGraphs/map_null/release": {
+      "bytes": 901750,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_map_null_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_map_null_release.json",
+      "sha256": "3c4e8535ee069834614ab5fa7285e6a7f989d32f32ab6c5b2d0849bc23840ba2"
+    },
+    "TestP15CachePresenceShapeGraphs/map_optional/debug": {
+      "bytes": 1092520,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_map_optional_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_map_optional_debug.json",
+      "sha256": "da437a6a3d366efb06e9681d09af171542d098e39575e7594d5329291ecda524"
+    },
+    "TestP15CachePresenceShapeGraphs/map_optional/release": {
+      "bytes": 1092524,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_map_optional_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_map_optional_release.json",
+      "sha256": "b6fae1d8de7a5fb948efd73ea47a3c50b56a3315dbb5f225559e9bebb8247876"
+    },
+    "TestP15CachePresenceShapeGraphs/map_optional_list/debug": {
+      "bytes": 1447784,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_map_optional_list_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_map_optional_list_debug.json",
+      "sha256": "35c8c926a823e49c135e179b954ba52dc5e8b0beebacb566e07429556f8065a5"
+    },
+    "TestP15CachePresenceShapeGraphs/map_optional_list/release": {
+      "bytes": 1447788,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_map_optional_list_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_map_optional_list_release.json",
+      "sha256": "37b8a3dd50f49d87203f0bb9161f1797f6c18e2a2b2c9228fa28f5113d143776"
+    },
+    "TestP15CachePresenceShapeGraphs/nested_map/debug": {
+      "bytes": 1491501,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_nested_map_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_nested_map_debug.json",
+      "sha256": "08b3d9528ff95e1fcded902c20a24b70da723e068499a2c87bdc3ffffcb59282"
+    },
+    "TestP15CachePresenceShapeGraphs/nested_map/release": {
+      "bytes": 1491505,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_nested_map_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_nested_map_release.json",
+      "sha256": "42edb63a4417bfc5f91b6036b008a2077da0424227593b668055ba53297d71b6"
+    },
+    "TestP15CachePresenceShapeGraphs/nested_optional/debug": {
+      "bytes": 1311030,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_nested_optional_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_nested_optional_debug.json",
+      "sha256": "bc758a2745317c0458882b48e4e93bca3fe5734029521af105746ff19cf48218"
+    },
+    "TestP15CachePresenceShapeGraphs/nested_optional/release": {
+      "bytes": 1311034,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_nested_optional_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_nested_optional_release.json",
+      "sha256": "a0027c661f23e1e3bc70295fd7d585de38513dfdf779c51c7c99535ce3760426"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_empty_list/debug": {
+      "bytes": 1151616,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_empty_list_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_empty_list_debug.json",
+      "sha256": "0da7bad98181877496241e05eded654ddc41dcaddb55373e4243823e137fb29d"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_empty_list/release": {
+      "bytes": 1151620,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_empty_list_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_empty_list_release.json",
+      "sha256": "917412ebaf263c82601ca886a2ddea2d17b9654e014bc8d3c602149df0d1f3bc"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_empty_map/debug": {
+      "bytes": 1258342,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_empty_map_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_empty_map_debug.json",
+      "sha256": "ac159e2f248fd7ae0d148de33a2fe9c9008a4808a88a153a0d8f7e22885a1454"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_empty_map/release": {
+      "bytes": 1258346,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_empty_map_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_empty_map_release.json",
+      "sha256": "f5ba3502bf96b61def43235ba50ab3914bebe22e9a9f988c708e177c98a44571"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_empty_text/debug": {
+      "bytes": 813047,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_empty_text_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_empty_text_debug.json",
+      "sha256": "e74a345e32c019341c491142efd1cc6480c9405fa8a2739f182c073ec1b77bee"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_empty_text/release": {
+      "bytes": 813051,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_empty_text_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_empty_text_release.json",
+      "sha256": "8fbd9bb77f5ad7aad67e03b9161fcac15efc559361321508070217e3bf7d0a2d"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_false/debug": {
+      "bytes": 793703,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_false_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_false_debug.json",
+      "sha256": "c74f4d125af2489c192d2891295e7698e61eaeef55563f78e4abff38bd8dea1b"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_false/release": {
+      "bytes": 793707,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_false_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_false_release.json",
+      "sha256": "951aedcfa2429bc97fae9465f2fc1a40ad3a21a6e9c3abfc4d1b9f9cc86f922e"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_none/debug": {
+      "bytes": 962242,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_none_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_none_debug.json",
+      "sha256": "74d7580c807ed7c8fbb66c8f5f7d217cd86159ba870ab312e060c864412a4de4"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_none/release": {
+      "bytes": 962246,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_none_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_none_release.json",
+      "sha256": "a1f86369ef377cbe61e9f5fdcd52a2c661f0e0a66fcbb4ea9bac0a31578bce05"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_null/debug": {
+      "bytes": 879301,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_null_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_null_debug.json",
+      "sha256": "36a858bcca1620f4261eaded26a433d981edccb27ea8927c86a75b97a9d14f39"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_null/release": {
+      "bytes": 879305,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_null_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_null_release.json",
+      "sha256": "bd676262c0c2b369032beb6df075ecefbf40453d8f2e29c710b54d4fbb46b387"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_null_absent/debug": {
+      "bytes": 881440,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_null_absent_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_null_absent_debug.json",
+      "sha256": "ad2d1e75a99d297fdcf4fd2cbddb65f780344f9e02abea0bb2a6839c51a76722"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_null_absent/release": {
+      "bytes": 881444,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_null_absent_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_null_absent_release.json",
+      "sha256": "a508b204da303d24154dba2ee3e2dad15848a6c473be664b235e0edd3da24cff"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_one_list/debug": {
+      "bytes": 981735,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_one_list_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_one_list_debug.json",
+      "sha256": "11a852eb00d5714daec8ce1f40820fa3d5d14895b8d58b7fd5ab2f3b2d38f677"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_one_list/release": {
+      "bytes": 981739,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_one_list_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_one_list_release.json",
+      "sha256": "466015f90cb0b67b76bfca50c746ec076a2ba89f539b931e4d389bdd1ebce025"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_zero/debug": {
+      "bytes": 963010,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_zero_debug.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_zero_debug.json",
+      "sha256": "d5d4c2c07536b2b7ee98b87dac1dc848eb0b146e89df5e24f0eefdc3c2a15f84"
+    },
+    "TestP15CachePresenceShapeGraphs/optional_zero/release": {
+      "bytes": 963014,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceShapeGraphs_optional_zero_release.json",
+      "path": "graphs/TestP15CachePresenceShapeGraphs_optional_zero_release.json",
+      "sha256": "35fa481191a853ad787dc5b87521359161793e7459e5daf9c3096737e665ec0e"
+    },
+    "TestP15CachePresenceUnusedResult/false": {
+      "bytes": 796371,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceUnusedResult_false.json",
+      "path": "graphs/TestP15CachePresenceUnusedResult_false.json",
+      "sha256": "0b2f50faced9feff072b4b45c896c3329ed0f1c35ae1ccfbb7a5681e710f113c"
+    },
+    "TestP15CachePresenceUnusedResult/none": {
+      "bytes": 792433,
+      "originalMember": "cherri-cache-focused-7d16b28/graphs/TestP15CachePresenceUnusedResult_none.json",
+      "path": "graphs/TestP15CachePresenceUnusedResult_none.json",
+      "sha256": "eacfb9761fa7046f41bfee34e6d56029957b2ea81eb8f02547540c77a05208c9"
+    }
+  },
+  "transport": "GitHub Actions read-only original artifact restoration; one metadata GET and one ZIP GET",
+  "tree": "66b20988b20ba4043a2591e03ce8b1a684250ecc"
+}

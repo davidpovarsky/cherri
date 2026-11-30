@@ -1,0 +1,34 @@
+{
+  "admission": {
+    "disk": 8589934592,
+    "memory": 4294967296,
+    "shm": 402653184
+  },
+  "archiveGETSeconds": 90,
+  "archiveMaximum": 33554432,
+  "cleanupSeconds": 8,
+  "compilerSource": "7d16b28b6f70804058e213adfe05524959a87d65",
+  "finalReserveSeconds": 60,
+  "fullProjectAcceptance": false,
+  "gitSeconds": 10,
+  "goCommands": 0,
+  "live": {
+    "disk": 2147483648,
+    "memory": 2147483648,
+    "shm": 201326592
+  },
+  "metadataGETSeconds": 30,
+  "modelSeconds": 180,
+  "modelStdoutMaximum": 8388608,
+  "modes": 3,
+  "nativeExecution": false,
+  "newFaults": 46,
+  "oldFaults": 7,
+  "original52Graphs": true,
+  "ownedRSSMaximum": 805306368,
+  "retainedEvidenceMaximum": 67108864,
+  "schema": "cherri-new-hosted-cache-presence-model-only-replay/1",
+  "scope": "One corrected Python model over exact retained outputs, with unchanged shared model/metadata inputs. No compiler, full Go suite, Oracle physical source or native acceptance.",
+  "stderrMaximum": 1048576,
+  "wholeSeconds": 900
+}
