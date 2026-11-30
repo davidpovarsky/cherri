@@ -20,6 +20,8 @@ have passed. Complete and verify the required gates before release promotion.
 
 This file is the operating contract for coding agents working in this repository.
 
+Agents must co-author their commits with a Co-Authored-By trailer identifying the model that wrote the changes.
+
 Read `CONTRIBUTING.md` at the start of every session. Then read this file before making changes.
 For Cherri v2 language work, also read the living master plan at `docs/language-v2/CHERRI-V2-LIVING-MASTER-PLAN.md` before editing.
 
