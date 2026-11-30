@@ -64,8 +64,10 @@ def cell_value(index, row, value):
                        "WFDictionaryFieldValueItems", row, "WFValue", "Value", "string"], value)
 
 
-def fault_inventory():
-    r = graph.expected_program().roles
+def fault_inventory(*, typed_list_cells=False):
+    program = graph.expected_program(typed_list_cells=typed_list_cells)
+    r = program.roles
+    first_cell = r.get("dynamicListCell", {}).get("multipleCell", r["firstCell"])
     first, empty, mapping, absent = (r[k] for k in ("first", "empty", "map", "absent"))
     equality = r["typeEquality"]
     faults = {}
@@ -86,7 +88,7 @@ def fault_inventory():
     add("missing_registered_nothing_parameter_map",
         lambda a: a[1].pop("WFWorkflowActionParameters"))
     add("extra_parameterless_nothing_parameter_map",
-        lambda a: a[27].update(WFWorkflowActionParameters={}))
+        lambda a: a[program.slots[0]["valueSet"] - 1].update(WFWorkflowActionParameters={}))
     add("duplicate_producer_uuid", lambda a: p(a, 8).update(UUID=output_id(a, 7)))
     add("unknown_producer_uuid", set_parameter(8, "WFInput", {
         "WFSerializationType": "WFTextTokenAttachment",
@@ -100,10 +102,10 @@ def fault_inventory():
     add("original_number_changed_to_boolean", set_parameter(5, "WFNumberActionNumber", True))
     add("original_list_reversed", lambda a: p(a, r["originalList"])["WFItems"].reverse())
     add("list_cell_payload_redirected_to_text", lambda a:
-        p(a, r["firstCell"])["WFItems"]["Value"]["WFDictionaryFieldValueItems"][3].update(
+        p(a, first_cell)["WFItems"]["Value"]["WFDictionaryFieldValueItems"][3].update(
             WFValue=edge_to(a, 10)))
-    add("list_cell_wrong_kind", cell_value(r["firstCell"], 2, "text"))
-    add("list_cell_wrong_marker", cell_value(r["firstCell"], 0, "2"))
+    add("list_cell_wrong_kind", cell_value(first_cell, 2, "text"))
+    add("list_cell_wrong_marker", cell_value(first_cell, 0, "2"))
     add("empty_list_cell_marked_absent", cell_value(r["emptyCell"], 1, "0"))
     add("empty_list_cell_changed_to_text", changed_at([
         r["emptyCell"], "WFWorkflowActionParameters", "WFItems", "Value",
@@ -182,7 +184,7 @@ def fault_inventory():
     add("final_summary_omits_trace", lambda a:
         p(a, r["final"]).update(WFTextActionText=graph.text_state("\ufffc", [edge_to(a, r["semantic"])])))
     add("return_is_original_list", lambda a:
-        p(a, 224)["WFOutput"]["Value"]["attachmentsByRange"]["{0, 1}"].update(
+        p(a, len(program.actions) - 1)["WFOutput"]["Value"]["attachmentsByRange"]["{0, 1}"].update(
             OutputUUID=output_id(a, r["originalList"])))
     return faults
 
@@ -263,9 +265,9 @@ class CarrierGraphControls(unittest.TestCase):
                 ORIGINAL.read_bytes())
 
 
-def make_fault_test(name, mutation):
+def make_fault_test(name, mutation, actions_factory=original_actions):
     def test(self):
-        actions = original_actions()
+        actions = actions_factory()
         before = copy.deepcopy(actions)
         mutation(actions)
         self.assertNotEqual(

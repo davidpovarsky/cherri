@@ -689,6 +689,7 @@ func copyCompilerWorkspaceForMutation(t *testing.T) string {
 	}
 	copyDir("actions")
 	copyDir("internal")
+	copyDir("third_party/go-plist")
 
 	return dstRoot
 }
