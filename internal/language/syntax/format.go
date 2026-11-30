@@ -104,11 +104,13 @@ func (f *Formatter) formatDeclaration(decl Declaration) {
 			var args []string
 			if trig.Event != "" {
 				args = append(args, fmt.Sprintf("event: .%s", trig.Event))
+			} else if _, present := trig.Parameters["event"]; present {
+				args = append(args, "event: "+quoteStringLiteral(trig.Event))
 			}
 			if trig.HasLevel {
 				args = append(args, fmt.Sprintf("level: %g", trig.Level))
 			}
-			if len(trig.Locations) > 0 {
+			if _, present := trig.Parameters["locations"]; len(trig.Locations) > 0 || present {
 				var locStrs []string
 				for _, loc := range trig.Locations {
 					locStrs = append(locStrs, quoteStringLiteral(loc))
@@ -130,11 +132,13 @@ func (f *Formatter) formatDeclaration(decl Declaration) {
 		var args []string
 		if d.Event != "" {
 			args = append(args, fmt.Sprintf("event: .%s", d.Event))
+		} else if _, present := d.Parameters["event"]; present {
+			args = append(args, "event: "+quoteStringLiteral(d.Event))
 		}
 		if d.HasLevel {
 			args = append(args, fmt.Sprintf("level: %g", d.Level))
 		}
-		if len(d.Locations) > 0 {
+		if _, present := d.Parameters["locations"]; len(d.Locations) > 0 || present {
 			var locStrs []string
 			for _, loc := range d.Locations {
 				locStrs = append(locStrs, quoteStringLiteral(loc))

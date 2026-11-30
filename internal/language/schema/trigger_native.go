@@ -122,6 +122,11 @@ func BuildNativeTriggerParameters(family string, args map[string]any) (map[strin
 				return nil, fmt.Errorf("trigger %q event must be a string", family)
 			}
 		}
+		// The original event families treat an explicit empty string as their
+		// default. Keep this compatibility local; new families still reject it.
+		if event == "" && IsLegacyShorthandTriggerFamily(family) {
+			event = spec.Events[0]
+		}
 		found := false
 		for _, item := range spec.Events {
 			if item == event {

@@ -8,22 +8,20 @@ import (
 
 func triggerScreenshotLocations(v any) (any, error) {
 	values := triggerValues(v)
+	// The original screenshot syntax defaults an empty list to photos.
+	// triggerValues keeps nil and non-list values distinct from an empty list.
 	if len(values) == 0 {
-		return nil, fmt.Errorf("empty screenshot locations")
+		return []string{"photos"}, nil
 	}
 	out := []string{}
-	seen := map[string]bool{}
 	for _, value := range values {
 		v, e := triggerEnum("photos", "files", "clipboard")(value)
 		if e != nil {
 			return nil, e
 		}
-		s := v.(string)
-		if seen[s] {
-			return nil, fmt.Errorf("duplicate screenshot location")
-		}
-		seen[s] = true
-		out = append(out, s)
+		// Preserve the authored order and repeated locations accepted by both
+		// original frontends; this is not a set-valued picker field.
+		out = append(out, v.(string))
 	}
 	return out, nil
 }
