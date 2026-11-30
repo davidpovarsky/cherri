@@ -616,6 +616,11 @@ func mergeWorkflowHeaderMapWithDialect(
 		}
 		maybeApplyImportProvenanceToCompiledActions(prov, compiledActions)
 		merged["WFWorkflowActions"] = compiledActions
+		// Natural trigger declarations own this metadata only when the exact
+		// header omitted it. Unsupported raw trigger headers remain untouched.
+		if _, present := merged["WFWorkflowTriggers"]; !present && len(fallback.WFWorkflowTriggers) > 0 {
+			merged["WFWorkflowTriggers"] = fallback.WFWorkflowTriggers
+		}
 		return merged
 	}
 

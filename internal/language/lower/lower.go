@@ -761,11 +761,13 @@ func (l *Lowerer) lowerTrigger(trig *syntax.TriggerDecl) error {
 	if appleID == "" {
 		return fmt.Errorf("unsupported trigger family %q; supported triggers are: %s", trig.Family, schema.SupportedTriggerFamilies())
 	}
-	params, err := nativeTriggerParameters(trig)
+	params, triggerUUID, err := nativeTriggerParameters(trig)
 	if err != nil {
 		return err
 	}
-	triggerUUID := l.GenerateUUID()
+	if triggerUUID == "" {
+		triggerUUID = l.GenerateUUID()
+	}
 	triggerData := map[string]any{
 		"Identifier": appleID,
 		"Parameters": params,

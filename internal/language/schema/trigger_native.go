@@ -153,37 +153,11 @@ func BuildNativeTriggerParameters(family string, args map[string]any) (map[strin
 		params[spec.EventKey] = event
 	}
 	if spec.AppKey != "" {
-		var values []any
-		switch v := args["apps"].(type) {
-		case string:
-			values = []any{v}
-		case []any:
-			values = v
-		case []string:
-			for _, app := range v {
-				values = append(values, app)
-			}
-		default:
-			return nil, fmt.Errorf("trigger %q requires apps: bundle identifier or list of identifiers", family)
+		var apps, err = buildNativeTriggerApps(args["apps"])
+		if err != nil {
+			return nil, fmt.Errorf("trigger %q apps: %w", family, err)
 		}
-		if len(values) == 0 {
-			return nil, fmt.Errorf("trigger %q requires at least one app", family)
-		}
-		var descriptors []any
-		seen := map[string]bool{}
-		for _, v := range values {
-			id, ok := v.(string)
-			if !ok || !triggerBundleID.MatchString(id) || seen[id] {
-				return nil, fmt.Errorf("trigger %q invalid or duplicate app bundle identifier %v", family, v)
-			}
-			seen[id] = true
-			descriptors = append(descriptors, map[string]any{"BundleIdentifier": id})
-		}
-		if len(descriptors) == 1 {
-			params[spec.AppKey] = descriptors[0]
-		} else {
-			params[spec.AppKey] = descriptors
-		}
+		params[spec.AppKey] = apps
 	}
 	if err := encodeExtendedTriggerFields(family, platform, extra, params); err != nil {
 		return nil, err

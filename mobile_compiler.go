@@ -476,7 +476,11 @@ func decompileForMobile(plistBytes []byte, requestedName string) (response mobil
 	mapControlFlowOutputs()
 	defineName()
 	decompileIcon()
-	decompileWorkflowMetadata()
+	rawDocument, documentErr := DecodeNativeShortcutDocument(plistBytes)
+	if documentErr != nil {
+		panic(embeddedCompilerPanic{message: documentErr.Error()})
+	}
+	decompileWorkflowMetadata(rawDocument.Header)
 	decompileActions()
 
 	return mobileCompileResponse{

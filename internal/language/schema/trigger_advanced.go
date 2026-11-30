@@ -217,7 +217,7 @@ func triggerRecurrenceEnd(v any) (any, error) {
 	return nil, fmt.Errorf("recurrence end requires count or date")
 }
 func triggerRecurrenceCalendar(v any) (any, error) {
-	r, e := triggerRecord(triggerRecordField{"timezone", triggerText, false}, triggerRecordField{"identifier", triggerEnum("gregorian", "buddhist", "chinese", "coptic", "ethiopic", "ethiopicAmeteAlem", "hebrew", "iso8601", "indian", "islamic", "islamicCivil", "japanese", "persian", "republicOfChina", "islamicTabular", "islamicUmmAlQura"), true}, triggerRecordField{"locale", triggerText, true}, triggerRecordField{"firstWeekday", triggerIntRange(1, 7), true}, triggerRecordField{"minimumDaysInFirstWeek", triggerIntRange(1, 7), true})(v)
+	r, e := triggerRecord(triggerRecordField{"timezone", triggerText, false}, triggerRecordField{"identifier", triggerEnum("gregorian", "buddhist", "chinese", "coptic", "ethiopic", "ethiopicAmeteAlem", "hebrew", "iso8601", "indian", "islamic", "islamicCivil", "japanese", "persian", "republicOfChina", "islamicTabular", "islamicUmmAlQura"), true}, triggerRecordField{"locale", triggerText, true}, triggerRecordField{"firstWeekday", triggerIntRange(1, 7), true}, triggerRecordField{"minimumDaysInFirstWeek", triggerIntRange(1, 7), true}, triggerRecordField{"current", triggerBool, true}, triggerRecordField{"localeCurrent", triggerBool, true}, triggerRecordField{"localePreferences", triggerCalendarPreferences, true})(v)
 	if e != nil {
 		return nil, e
 	}
@@ -241,7 +241,9 @@ func triggerRecurrenceCalendar(v any) (any, error) {
 	if x, ok := m["minimumDaysInFirstWeek"]; ok {
 		minDays = x
 	}
-	return json.Marshal(map[string]any{"current": 0, "identifier": id, "locale": map[string]any{"current": 0, "identifier": locale}, "firstWeekday": weekday, "minimumDaysInFirstWeek": minDays, "timeZone": map[string]any{"identifier": m["timezone"]}})
+	var current, _ = m["current"].(bool)
+	var localeCurrent, _ = m["localeCurrent"].(bool)
+	return encodeNativeTriggerCalendar(current, localeCurrent, id, locale, weekday, minDays, m["timezone"], m["localePreferences"])
 }
 
 // The LNRecurrenceRuleBridge emits the typed native wire form; users author

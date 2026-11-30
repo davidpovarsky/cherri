@@ -238,7 +238,9 @@ func decompile(b []byte) {
 
 	defineName()
 	decompileIcon()
-	decompileWorkflowMetadata()
+	rawDocument, documentErr := DecodeNativeShortcutDocument(b)
+	handle(documentErr)
+	decompileWorkflowMetadata(rawDocument.Header)
 
 	decompileActions()
 
@@ -862,7 +864,7 @@ func defineColors(icon ShortcutIcon, colors map[string]int) {
 
 var importQuestionByActionParam map[int]map[string]string
 
-func decompileWorkflowMetadata() {
+func decompileWorkflowMetadata(rawHeader map[string]any) {
 	importQuestionByActionParam = make(map[int]map[string]string)
 
 	workflowOrder := []string{"menubar", "quickactions", "sharesheet", "notifications", "sleepmode", "watch", "onscreen", "search", "spotlight"}
@@ -872,6 +874,12 @@ func decompileWorkflowMetadata() {
 	quick := metadataDefinitionValues(shortcut.WFQuickActionSurfaces, quickActions, quickActionOrder)
 
 	wroteDefinition := false
+	triggerSource, triggerErr := semanticNativeTriggerSource(rawHeader)
+	handle(triggerErr)
+	if triggerSource != "" {
+		newCodeLine(triggerSource)
+		wroteDefinition = true
+	}
 
 	if len(from) != 0 {
 		newCodeLine(fmt.Sprintf("#define from %s\n", strings.Join(from, ", ")))

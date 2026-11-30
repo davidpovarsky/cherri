@@ -3897,14 +3897,12 @@ func (ctx *semanticImportContext) testPlanCompiles(plan *HybridImportPlan, legac
 
 func (ctx *semanticImportContext) mapSourceLinesToActions(plan *HybridImportPlan, legacy bool) (string, map[int]int, error) {
 	var out strings.Builder
+	preamble, err := hybridWorkflowPreamble(ctx.Doc, plan, legacy)
+	if err != nil {
+		return "", nil, err
+	}
+	out.WriteString(preamble)
 	if legacy {
-		hdr, err := encodePlistValueToLiteral(headerWithImportProvenanceWithSymbols(ctx.Doc.Header, ctx.Doc.Actions, effectiveSymbolsForPlan(plan)))
-		if err != nil {
-			return "", nil, err
-		}
-		out.WriteString("#workflowheader ")
-		out.WriteString(formatCherriDoubleQuotedString(hdr))
-		out.WriteByte('\n')
 		incSet := make(map[string]struct{})
 		for _, dec := range plan.Decisions {
 			if isHybridNaturalClassification(dec.Classification) && dec.IncludeCategory != "" {
@@ -3921,14 +3919,6 @@ func (ctx *semanticImportContext) mapSourceLinesToActions(plan *HybridImportPlan
 				out.WriteString(fmt.Sprintf("#include 'actions/%s'\n", inc))
 			}
 		}
-	} else {
-		hdr, err := encodePlistValueToLiteral(headerWithImportProvenanceWithSymbols(ctx.Doc.Header, ctx.Doc.Actions, effectiveSymbolsForPlan(plan)))
-		if err != nil {
-			return "", nil, err
-		}
-		out.WriteString("native.workflow(native.plist(")
-		out.WriteString(formatCherriDoubleQuotedString(hdr))
-		out.WriteString("), exact: true)\n")
 	}
 
 	lineToIdx := make(map[int]int, len(plan.Decisions)*2)

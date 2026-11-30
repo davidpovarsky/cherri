@@ -98,14 +98,19 @@ func nativeTriggerLiteral(value any) (any, error) {
 	return nil, fmt.Errorf("trigger arguments must be literal strings, numbers, booleans, lists or records")
 }
 
-func nativeTriggerParameters(trig *syntax.TriggerDecl) (map[string]any, error) {
+func nativeTriggerParameters(trig *syntax.TriggerDecl) (map[string]any, string, error) {
 	args := map[string]any{}
 	for key, value := range trig.Parameters {
 		v, err := nativeTriggerLiteral(value)
 		if err != nil {
-			return nil, fmt.Errorf("%s: %w", key, err)
+			return nil, "", fmt.Errorf("%s: %w", key, err)
 		}
 		args[key] = v
 	}
-	return schema.BuildNativeTriggerParameters(trig.Family, args)
+	var identity, err = schema.NativeTriggerUUID(args)
+	if err != nil {
+		return nil, "", err
+	}
+	var parameters, parameterErr = schema.BuildNativeTriggerParameters(trig.Family, args)
+	return parameters, identity, parameterErr
 }

@@ -48,8 +48,14 @@ func collectTrigger() {
 	advance()
 
 	var triggerParams = make(map[string]any)
+	var authoredUUID string
 	if !schema.IsLegacyShorthandTriggerFamily(collectIdentifier) || strings.HasPrefix(strings.TrimSpace(lookAheadUntil('\n')), "{") {
 		args, err := schema.DecodeNativeTriggerArguments(collectIdentifier, strings.TrimSpace(collectUntil('\n')))
+		if err != nil {
+			parserError(err.Error())
+			return
+		}
+		authoredUUID, err = schema.NativeTriggerUUID(args)
 		if err != nil {
 			parserError(err.Error())
 			return
@@ -90,7 +96,10 @@ func collectTrigger() {
 		}
 
 	}
-	var triggerUUID = createUUID(&collectIdentifier)
+	var triggerUUID = authoredUUID
+	if triggerUUID == "" {
+		triggerUUID = createUUID(&collectIdentifier)
+	}
 
 	automationTriggers = append(automationTriggers, AutomationTrigger{
 		WFTriggerIdentifier:           triggerIdentifiers[collectIdentifier],

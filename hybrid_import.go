@@ -686,15 +686,13 @@ func effectiveSymbolsForPlan(plan *HybridImportPlan) map[string]map[string]any {
 }
 
 func formatHybridLegacySource(doc *NativeShortcutDocument, plan *HybridImportPlan) (string, error) {
-	headerLit, err := encodePlistValueToLiteral(headerWithImportProvenanceWithSymbols(doc.Header, doc.Actions, effectiveSymbolsForPlan(plan)))
+	preamble, err := hybridWorkflowPreamble(doc, plan, true)
 	if err != nil {
-		return "", fmt.Errorf("encode workflow header: %w", err)
+		return "", err
 	}
 
 	var out strings.Builder
-	out.WriteString("#workflowheader ")
-	out.WriteString(formatCherriDoubleQuotedString(headerLit))
-	out.WriteByte('\n')
+	out.WriteString(preamble)
 
 	incSet := make(map[string]struct{})
 	for _, dec := range plan.Decisions {
@@ -719,15 +717,13 @@ func formatHybridLegacySource(doc *NativeShortcutDocument, plan *HybridImportPla
 }
 
 func formatHybridV2Source(doc *NativeShortcutDocument, plan *HybridImportPlan) (string, error) {
-	headerLit, err := encodePlistValueToLiteral(headerWithImportProvenanceWithSymbols(doc.Header, doc.Actions, effectiveSymbolsForPlan(plan)))
+	preamble, err := hybridWorkflowPreamble(doc, plan, false)
 	if err != nil {
-		return "", fmt.Errorf("encode workflow header: %w", err)
+		return "", err
 	}
 
 	var out strings.Builder
-	out.WriteString("native.workflow(native.plist(")
-	out.WriteString(formatCherriDoubleQuotedString(headerLit))
-	out.WriteString("), exact: true)\n")
+	out.WriteString(preamble)
 
 	writeIndentedHybridDecisions(&out, plan.Decisions, false)
 
