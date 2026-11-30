@@ -1,0 +1,51 @@
+{
+  "schema": "cherri-native-observation/1",
+  "baseCommit": "2f4ccefbf458082084db4e7e177880494bc3bd65",
+  "iosRuntime": "27.2 (24B8117)",
+  "simulatorSDK": "27.0",
+  "architecture": "arm64",
+  "macOS": "27.0 (26A428)",
+  "eventRuntimeVerified": false,
+  "permissionChanges": 0,
+  "databaseWrites": 0,
+  "files": {
+    "native-date-state-witness.jsonl": {
+      "sha256": "b16480b5f0342818185f2ab78e515e45e887589dfb9ca8b29ebb2a5a7513c193",
+      "bytes": 6749
+    },
+    "native-input-state-witness.jsonl": {
+      "sha256": "898ccea9dbbc9fb931219af2a9de457eaaaa426fdaaa031d1bea0688bd0ab086",
+      "bytes": 8175
+    },
+    "native-notification-property-metadata.jsonl": {
+      "sha256": "4c52a9cfa553faee89a8edd5a184d630b3a863106c56e6cb2ac2d9e793599600",
+      "bytes": 15858
+    }
+  },
+  "sources": {
+    "trigger_input_probe.m": {
+      "sha256": "f8ca6f3f6b8b2a22e0e2885673fa106dbb3d86ebeb251dbe5a6c5b4b53866f34",
+      "bytes": 3905
+    },
+    "trigger_input_property_probe.m": {
+      "sha256": "dfcbea5d1f3da8cb5d0709eeb3a3ef9618333375c32418c7f8c08ac57e3954f8",
+      "bytes": 4627
+    },
+    "trigger_input_state_probe.m": {
+      "sha256": "5e094f96c4f78783726157f4ca50706fae09925f997edb5b704e411befc03ae0",
+      "bytes": 6000
+    },
+    "trigger_platform_probe.m": {
+      "sha256": "648589f51784cc4c501946ecc26f998700daf63d2ec1c7563f63f72ba74e7b90",
+      "bytes": 4119
+    }
+  },
+  "nativeInputStateGate": {
+    "cases": 6,
+    "allRoundTripEqual": true
+  },
+  "nativeDateStateGate": {
+    "triggerRows": 4,
+    "allRoundTripEqual": true
+  }
+}
