@@ -34,6 +34,7 @@ type Symbol struct {
 	knownAbsent           bool
 	dictionaryOrigin      *syntax.MapExpr
 	nativeReferenceTarget bool
+	nativeTriggerInput    bool // declaration-owned provenance for editor type facts
 	nativeAppendVariable  bool
 	nativeListValue       bool
 	loopResultElement     types.Type // source-owned local cell sequence element
@@ -399,7 +400,7 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 	scope.Define(&Symbol{Name: "Clipboard", Type: types.AnyContent, Initialized: true, nativeReferenceTarget: true})
 	scope.Define(&Symbol{Name: "ShortcutInput", Type: types.AnyContent, Initialized: true, nativeReferenceTarget: true})
 	for _, input := range schema.NativeTriggerInputs() {
-		scope.Define(&Symbol{Name: input.Name, Type: types.AnyContent, Initialized: true, nativeReferenceTarget: true})
+		scope.Define(&Symbol{Name: input.Name, Type: types.AnyContent, Initialized: true, nativeReferenceTarget: true, nativeTriggerInput: true})
 	}
 	scope.Define(&Symbol{Name: "Ask", Type: types.Unknown, Initialized: true, nativeReferenceTarget: true})
 	scope.Define(&Symbol{Name: "Device", Type: types.NewMap(types.Text, types.AnyContent), Initialized: true, nativeReferenceTarget: true})

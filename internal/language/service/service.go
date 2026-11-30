@@ -237,7 +237,8 @@ func (s *Service) Complete(uri string, line, col int) []CompletionItem {
 		return items
 	}
 
-	_, context := enumCompletionTokens(doc.File, byteOffsetAtLineCol(doc.File, line, col))
+	var offset = byteOffsetAtLineCol(doc.File, line, col)
+	tokens, context := enumCompletionTokens(doc.File, offset)
 	// Parameter ownership and types come from the same analyzed call as variables.
 	items = append(items, s.contextualParameterCompletions(doc, context)...)
 
@@ -248,9 +249,8 @@ func (s *Service) Complete(uri string, line, col int) []CompletionItem {
 
 	// 3. Use the same lexical resolution as definition and rename. A binding
 	// becomes visible after its initializer and never leaks beyond its block.
+	declarations, references := collectScopesAndRefs(doc.File, doc.Program)
 	if doc.Program != nil {
-		declarations, _ := collectScopesAndRefs(doc.File, doc.Program)
-		offset := byteOffsetAtLineCol(doc.File, line, col)
 		seen := make(map[string]bool)
 		for _, candidate := range declarations {
 			if seen[candidate.name] {
@@ -275,7 +275,11 @@ func (s *Service) Complete(uri string, line, col int) []CompletionItem {
 		}
 	}
 
+	var triggerInputs = nativeTriggerCompletionContext(doc.Program, declarations, references, tokens, offset)
 	for _, input := range schema.NativeTriggerInputs() {
+		if !triggerInputs[input.Name] {
+			continue
+		}
 		if typedContext {
 			if _, proven := compatible[input.Name]; !proven {
 				continue

@@ -42,3 +42,41 @@ func TestNativeTriggerInputAnalysisAndCompletion(t *testing.T) {
 		}
 	}
 }
+
+func TestNativeTriggerInputCompletionContext(t *testing.T) {
+	var cases = []struct {
+		name   string
+		source string
+		want   []string
+	}{
+		{"ordinary_broad_input", "let value = 7\nnumber(|)", nil},
+		{"declared_notification", "trigger notification(apps: [\"org.cherrilang.qa.Receiver\"])\nnumber(|)", []string{"NotificationInput"}},
+		{"case_insensitive_family", "trigger NOTIFICATION(apps: [\"org.cherrilang.qa.Receiver\"])\nnumber(|)", []string{"NotificationInput"}},
+		{"shortcut_declared_family", "shortcut \"Event\" { trigger screenshot }\nnumber(|)", []string{"ScreenshotInput"}},
+		{"family_without_event_input", "trigger charging(event: .connect)\nnumber(|)", nil},
+		{"referenced_external_automation", "let event = NotificationInput\nnumber(|)", []string{"NotificationInput"}},
+		{"explicit_identifier_prefix", "let event = Noti|", []string{"NotificationInput"}},
+		{"member_prefix_is_not_global", "native.Noti|", nil},
+		{"quoted_and_commented_names", "let label = \"NotificationInput\"\n// EmailInput\nnumber(|)", nil},
+		{"shadowed_parameter", "function f(NotificationInput: Text) -> Text { return NotificationInput }\nnumber(|)", nil},
+		{"active_family_shadow_uses_local_type", "trigger notification(apps: [\"org.cherrilang.qa.Receiver\"])\nfunction needText(value: Text) -> Text { return value }\nfunction f(NotificationInput: Number) -> Text { return needText(|) }", nil},
+		{"typed_parameter_still_filters", "trigger notification(apps: [\"org.cherrilang.qa.Receiver\"])\nfunction needNumber(value: Number) -> Number { return value }\nneedNumber(|)", nil},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			var svc = NewService(schema.DefaultRegistry())
+			var uri = "file:///trigger-completion-context.cherri"
+			code, line, column := p15EditorCursor(t, tc.source)
+			svc.OpenDocument(uri, 1, code)
+			var actual []CompletionItem
+			for _, item := range svc.Complete(uri, line, column) {
+				if _, native := schema.LookupNativeTriggerInput(item.Label); native {
+					actual = append(actual, item)
+				}
+			}
+			if err := p15E01VariableSetError(actual, tc.want); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+}
