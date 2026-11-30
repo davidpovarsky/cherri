@@ -1115,6 +1115,7 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 	if err := validateReleaseMacroReferences(s.shortcut.WFWorkflowActions, s.buildProfile); err != nil {
 		return nil, err
 	}
+	var payload any
 	// Exact action parameter presence is independent of a workflow header.
 	// The struct encoder omits an empty map, so reuse the exact merge path
 	// whenever an action explicitly owns that distinction.
@@ -1138,17 +1139,22 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 		if mergeErr != nil {
 			return nil, mergeErr
 		}
-		return marshalPlistPreserving(merged, "\t")
+		payload = merged
+	} else {
+		if len(s.shortcut.WFWorkflowTypes) == 0 {
+			s.shortcut.WFWorkflowTypes = schema.DefaultWorkflowTypes()
+		}
+		if len(s.shortcut.WFWorkflowInputContentItemClasses) == 0 {
+			s.shortcut.WFWorkflowInputContentItemClasses = schema.DefaultInputContentItemClasses()
+		}
+		payload = s.shortcut
 	}
 
-	if len(s.shortcut.WFWorkflowTypes) == 0 {
-		s.shortcut.WFWorkflowTypes = schema.DefaultWorkflowTypes()
+	var encoded, encodingErr = marshalPlistPreserving(payload, "\t")
+	if encodingErr != nil {
+		return nil, fmt.Errorf("plist encoding error: %w", encodingErr)
 	}
-	if len(s.shortcut.WFWorkflowInputContentItemClasses) == 0 {
-		s.shortcut.WFWorkflowInputContentItemClasses = schema.DefaultInputContentItemClasses()
-	}
-
-	return marshalPlistPreserving(s.shortcut, "\t")
+	return encoded, nil
 }
 
 func toExplicitDictionaryFieldValue(v WFDictionaryFieldValue) WFDictionaryFieldValue {
