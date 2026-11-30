@@ -30,8 +30,10 @@ func p15MutableOptionalReturnError(actions []map[string]any, tc p15FunctionOptio
 	flag := p15MutablePresenceName(g)
 	g.emit("setvariable", map[string]any{"WFVariableName": flag, "WFInput": p15FunctionEdge(presence)})
 	g.emit("setvariable", map[string]any{"WFVariableName": "candidate", "WFInput": p15FunctionEdge(value)})
-	resultGroup := g.conditional(4, p15FunctionVariable(flag), "WFConditionalActionString", "1")
-	p15OptionalCarrierGraph(g, "has_value", "value", "_cherri_optional_result_v1", true, p15FunctionArgument{true, 0, p15FunctionVariable("candidate")})
+	savedPresence := g.value("getvariable", map[string]any{"WFVariable": p15FunctionVariable(flag)})
+	resultGroup := g.conditional(4, p15FunctionEdge(savedPresence), "WFConditionalActionString", "1")
+	savedValue := g.value("getvariable", map[string]any{"WFVariable": p15FunctionVariable("candidate")})
+	p15OptionalCarrierGraph(g, "has_value", "value", "_cherri_optional_result_v1", true, p15FunctionArgument{true, 0, p15FunctionEdge(savedValue)})
 	g.boundary(resultGroup, 1, false)
 	p15OptionalCarrierGraph(g, "has_value", "value", "_cherri_optional_result_v1", false, p15FunctionArgument{})
 	g.output(g.boundary(resultGroup, 2, true))
@@ -49,9 +51,13 @@ func TestP15OptionalMutableBindingsKeepPresence(t *testing.T) {
 			if diagnostics := p15TypeDiagnostics(t, source); len(diagnostics) != 0 {
 				t.Fatal(diagnostics)
 			}
-			if err := p15MutableOptionalReturnError(p15CompiledActions(t, source), tc); err != nil {
+			actions := p15CompiledActions(t, source)
+			if err := p15MutableOptionalReturnError(actions, tc); err != nil {
 				t.Fatal(err)
 			}
+			p15MutableCarrierSnapshotControls(t, actions, func(candidate []map[string]any) error {
+				return p15MutableOptionalReturnError(candidate, tc)
+			})
 		})
 	}
 }
@@ -262,8 +268,10 @@ func p15MutableOptionalCompoundError(actions []map[string]any, narrowed bool, tc
 	if narrowed {
 		g.boundary(guard, 2, false)
 	}
-	resultGroup := g.conditional(4, p15FunctionVariable(flag), "WFConditionalActionString", "1")
-	p15OptionalCarrierGraph(g, "has_value", "value", "_cherri_optional_result_v1", true, p15FunctionArgument{true, 0, p15FunctionVariable("candidate")})
+	savedPresence := g.value("getvariable", map[string]any{"WFVariable": p15FunctionVariable(flag)})
+	resultGroup := g.conditional(4, p15FunctionEdge(savedPresence), "WFConditionalActionString", "1")
+	savedValue := g.value("getvariable", map[string]any{"WFVariable": p15FunctionVariable("candidate")})
+	p15OptionalCarrierGraph(g, "has_value", "value", "_cherri_optional_result_v1", true, p15FunctionArgument{true, 0, p15FunctionEdge(savedValue)})
 	g.boundary(resultGroup, 1, false)
 	p15OptionalCarrierGraph(g, "has_value", "value", "_cherri_optional_result_v1", false, p15FunctionArgument{})
 	g.output(g.boundary(resultGroup, 2, true))
@@ -295,10 +303,102 @@ func TestP15OptionalMutableCompoundKeepsNarrowedPresence(t *testing.T) {
 			if diagnostics := p15TypeDiagnostics(t, source); len(diagnostics) != 0 {
 				t.Fatal(diagnostics)
 			}
-			if err := p15MutableOptionalCompoundError(p15CompiledActions(t, source), narrowed, tc); err != nil {
+			actions := p15CompiledActions(t, source)
+			if err := p15MutableOptionalCompoundError(actions, narrowed, tc); err != nil {
 				t.Fatal(err)
 			}
+			p15MutableCarrierSnapshotControls(t, actions, func(candidate []map[string]any) error {
+				return p15MutableOptionalCompoundError(candidate, narrowed, tc)
+			})
 		})
+	}
+}
+
+// A return carrier must freeze its independent presence before branching and
+// read its payload only inside the present branch. These controls retain the
+// complete graph comparison and reject delayed reads, aliased flags, and invalid
+// producer edges; they do not accept both the old and new carrier layouts.
+func p15MutableCarrierSnapshotControls(t *testing.T, actions []map[string]any, oracle func([]map[string]any) error) {
+	t.Helper()
+	presenceIndex, valueIndex := -1, -1
+	flag := ""
+	for index, action := range actions {
+		if action["WFWorkflowActionIdentifier"] != "is.workflow.actions.getvariable" {
+			continue
+		}
+		attachment, _ := p15Param(action)["WFVariable"].(map[string]any)
+		descriptor, _ := attachment["Value"].(map[string]any)
+		if descriptor["Type"] != "Variable" {
+			continue
+		}
+		name, _ := descriptor["VariableName"].(string)
+		switch {
+		case strings.HasPrefix(name, "_cherri_optional_presence_"):
+			if presenceIndex >= 0 {
+				t.Fatal("multiple mutable presence snapshots")
+			}
+			presenceIndex, flag = index, name
+		case name == "candidate":
+			if valueIndex >= 0 {
+				t.Fatal("multiple mutable payload snapshots")
+			}
+			valueIndex = index
+		}
+	}
+	if presenceIndex < 0 || valueIndex != presenceIndex+2 || valueIndex+1 >= len(actions) {
+		t.Fatalf("missing independently guarded carrier snapshots: presence=%d value=%d", presenceIndex, valueIndex)
+	}
+	if err := oracle(p15ContainerCloneNative(t, actions)); err != nil {
+		t.Fatal("unchanged typed clone must pass", err)
+	}
+	for _, damage := range []string{"missing_presence", "aliased_presence", "deferred_presence", "wrong_payload", "unguarded_payload", "deferred_payload", "duplicate_producer", "forward_payload"} {
+		bad := p15ContainerCloneNative(t, actions)
+		switch damage {
+		case "missing_presence":
+			bad = append(bad[:presenceIndex], bad[presenceIndex+1:]...)
+		case "aliased_presence":
+			p15Param(bad[presenceIndex])["WFVariable"] = p15FunctionVariable("candidate")
+		case "deferred_presence":
+			p15Param(bad[presenceIndex+1])["WFInput"] = map[string]any{"Type": "Variable", "Variable": p15FunctionVariable(flag)}
+		case "wrong_payload":
+			p15Param(bad[valueIndex])["WFVariable"] = p15FunctionVariable(flag)
+		case "unguarded_payload":
+			bad[presenceIndex+1], bad[valueIndex] = bad[valueIndex], bad[presenceIndex+1]
+		case "deferred_payload":
+			uuid, _ := p15Param(bad[valueIndex])["UUID"].(string)
+			replaced := 0
+			var replace func(any)
+			replace = func(value any) {
+				switch item := value.(type) {
+				case map[string]any:
+					if item["Type"] == "ActionOutput" && item["OutputUUID"] == uuid {
+						item["Type"], item["VariableName"] = "Variable", "candidate"
+						delete(item, "OutputUUID")
+						delete(item, "OutputName")
+						replaced++
+					}
+					for _, child := range item {
+						replace(child)
+					}
+				case []any:
+					for _, child := range item {
+						replace(child)
+					}
+				}
+			}
+			replace(bad[valueIndex+1])
+			if replaced != 1 {
+				t.Fatalf("payload edge control changed %d fields", replaced)
+			}
+		case "duplicate_producer":
+			p15Param(bad[valueIndex])["UUID"] = p15Param(bad[presenceIndex])["UUID"]
+		case "forward_payload":
+			uuid, _ := p15Param(bad[valueIndex+1])["UUID"].(string)
+			p15Param(bad[valueIndex])["WFVariable"] = p15FunctionEdge(uuid)
+		}
+		if oracle(bad) == nil {
+			t.Fatalf("damaged mutable carrier accepted: %s", damage)
+		}
 	}
 }
 
