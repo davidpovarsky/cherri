@@ -332,6 +332,9 @@ func p15CoverageGraphError(actions []map[string]any) error {
 	if err := p15M02MainVoidBoundaryError(actions); err != nil {
 		return err
 	}
+	if err := p15ClipboardIdentityError(actions, 1); err != nil {
+		return err
+	}
 	var roots, err = p15CoverageTree(actions)
 	if err != nil {
 		return err
@@ -522,7 +525,7 @@ func p15CoverageGraphError(actions []map[string]any) error {
 		return err
 	}
 	var clipboard = resultNodes[len(scenarios)+2]
-	if len(clipboard.params()) != 1 {
+	if len(clipboard.params()) != 2 {
 		return fmt.Errorf("clipboard observation parameters changed")
 	}
 	return p15CoverageAttachmentError(clipboard.params()["WFInput"], p15CoverageOutput(named["finalResult"]))
@@ -721,4 +724,86 @@ func TestP15S01F01CoverageMainBoundaryRejectsCausalMutations(t *testing.T) {
 			}
 		})
 	}
+}
+
+// Both complete oracles retain their own arithmetic/Unicode/control checks;
+// these shared controls prove the same existing clipboard identity contract.
+func p15ClipboardOracleIdentityControls(t *testing.T, actions []map[string]any, verify func([]map[string]any) error) {
+	t.Helper()
+	if err := verify(actions); err != nil {
+		t.Fatal("healthy original clipboard graph", err)
+	}
+	clipboard, producer := -1, -1
+	for index, action := range actions {
+		if action["WFWorkflowActionIdentifier"] == generatedClipboardIdentifier {
+			if clipboard >= 0 {
+				t.Fatal("multiple original clipboard controls")
+			}
+			clipboard = index
+		} else if id, okay := p15C01Params(action)["UUID"].(string); okay && id != "" && producer < 0 {
+			producer = index
+		}
+	}
+	if clipboard < 0 || producer < 0 {
+		t.Fatal("missing original clipboard/producer identity control")
+	}
+	for _, fault := range []string{"missing", "zero", "malformed", "wrong_type", "duplicate", "casefold_duplicate", "unexpected_field", "missing_clipboard", "extra_clipboard"} {
+		t.Run(fault, func(t *testing.T) {
+			bad := p15C01Clone(t, actions)
+			params := p15C01Params(bad[clipboard])
+			expected := "clipboard"
+			switch fault {
+			case "missing":
+				delete(params, "UUID")
+			case "zero":
+				params["UUID"] = "00000000-0000-0000-0000-000000000000"
+			case "malformed":
+				params["UUID"] = "clipboard"
+			case "wrong_type":
+				params["UUID"] = uint64(1)
+			case "duplicate":
+				params["UUID"] = p15C01Params(bad[producer])["UUID"]
+				expected = "share a native identity"
+			case "casefold_duplicate":
+				before := p15C01Params(bad[producer])["UUID"].(string)
+				replacement := "ABCDEF01-2345-4678-89AB-CDEF01234567"
+				for _, action := range bad {
+					p15VBRewrite(action, before, replacement, false)
+				}
+				params["UUID"] = strings.ToLower(replacement)
+				expected = "share a native identity"
+			case "unexpected_field":
+				params["unexpected"] = false
+				// The two independent wire-field oracles use different errors.
+				expected = ""
+			case "missing_clipboard":
+				bad = append(bad[:clipboard], bad[clipboard+1:]...)
+				expected = "clipboard action count"
+			case "extra_clipboard":
+				extra := p15C01Clone(t, actions)[clipboard]
+				p15C01Params(extra)["UUID"] = "AABBCCDD-1111-4222-8333-1234567890AB"
+				bad = append(bad[:clipboard], append([]map[string]any{extra}, bad[clipboard:]...)...)
+				expected = "clipboard action count"
+			}
+			if err := verify(bad); err == nil || !strings.Contains(err.Error(), expected) {
+				t.Fatalf("clipboard control missed %q boundary: %v", fault, err)
+			}
+		})
+	}
+	t.Run("canonical_unused_identity", func(t *testing.T) {
+		renamed := p15C01Clone(t, actions)
+		p15C01Params(renamed[clipboard])["UUID"] = "AABBCCDD-1111-4222-8333-1234567890AB"
+		if err := verify(renamed); err != nil {
+			t.Fatal("canonical unused clipboard identity rejected", err)
+		}
+	})
+	if err := verify(actions); err != nil {
+		t.Fatal("clipboard controls changed original graph", err)
+	}
+}
+
+func TestP15S01F01ClipboardIdentityControls(t *testing.T) {
+	source, _ := p15CoverageLoad(t)
+	actions := p15CompiledActions(t, string(source))
+	p15ClipboardOracleIdentityControls(t, actions, p15CoverageGraphError)
 }
