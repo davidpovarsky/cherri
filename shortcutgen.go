@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"github.com/electrikmilk/args-parser"
+	"github.com/electrikmilk/cherri/internal/language/types"
 )
 
 // BuildWorkflowHeader creates an authoritative default Shortcut struct
@@ -142,6 +143,15 @@ func generateActions() {
 			makeCommentAction(t.value.(string))
 		case Action:
 			var tokenAction = t.value.(action)
+			if tokenAction.selected != nil {
+				emitLegacySelectedOperation(tokenAction.selected, &WFActionReference{})
+				// Internal branch yields intentionally feed their original control
+				// result. An authored discarded cell consumer has a Void boundary.
+				if !strings.HasPrefix(tokenAction.ident, "__selected_") && (tokenAction.selected.Output.Cell || types.PrivateValueTransport(tokenAction.selected.Output.Type)) {
+					addStdAction("nothing", map[string]any{})
+				}
+				continue
+			}
 			if tokenAction.block != nil {
 				emitLegacyScopedBlock(tokenAction.block, &WFActionReference{})
 				continue
@@ -338,6 +348,10 @@ func makeVariableValue(reference *WFActionReference, valueType tokenType, value 
 	case Action:
 		var valuePtr = *value
 		var action = valuePtr.(action)
+		if action.selected != nil {
+			emitLegacySelectedOperation(action.selected, reference)
+			return
+		}
 		if action.block != nil {
 			emitLegacyScopedBlock(action.block, reference)
 			return
@@ -800,6 +814,7 @@ func appendInlineAggrandizements(aggrs []Aggrandizement, inlineVar inlineVariabl
 
 func makeAttachmentValues() {
 	for _, inlineVar := range inlineVariables {
+		legacySelectedInterpolationBoundary(inlineVar.identifier)
 		var varValue, found = getVariableValue(inlineVar.identifier)
 		if !found {
 			if !importedSymbolIsVariable[inlineVar.identifier] {

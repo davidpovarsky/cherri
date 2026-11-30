@@ -49,16 +49,25 @@ func registerPaginateMacro() {
 			return out
 		},
 	}
+	// Share the exact ten-option binder and bounded native traversal. The
+	// selector's body/result contract is admitted separately by each frontend.
+	selector := *actions["paginate"]
+	selector.doc = selfDoc{
+		title: "Paginate With a Typed Item Selector", category: "web",
+		description: "Run a required inline item selector once for each selected item and retain one logical result per item, including None, false, zero, empty Text and nested empty Lists. The original bounded GET, caps, four next-marker modes and native input guards remain in force. Private result cells require compiler-owned consumers; File provenance, HTTP status and retry are separate contracts. Native acceptance remains required.",
+	}
+	actions["paginateSelect"] = &selector
 }
 
 type paginateExpansion struct {
-	actions  []ShortcutAction
-	prefix   string
-	options  schema.PaginateOptions
-	zero     WFTextTokenAttachment
-	one      WFTextTokenAttachment
-	callback *backend.ScopedPageCallback
-	err      error
+	actions   []ShortcutAction
+	prefix    string
+	options   schema.PaginateOptions
+	zero      WFTextTokenAttachment
+	one       WFTextTokenAttachment
+	callback  *backend.ScopedPageCallback
+	itemDepth int
+	err       error
 }
 
 func (b *paginateExpansion) add(id string, params map[string]any) {
@@ -137,6 +146,7 @@ func (b *paginateExpansion) digest(input any) WFTextTokenAttachment {
 }
 
 func (b *paginateExpansion) each(input any) string {
+	b.itemDepth++
 	group := strings.ToUpper(nextGeneratedUUID("paginate"))
 	b.add("repeat.each", backend.BuildRepeatEachStart(group, input))
 	return group
@@ -144,11 +154,21 @@ func (b *paginateExpansion) each(input any) string {
 
 func (b *paginateExpansion) eachEnd(group string) {
 	b.add("repeat.each", backend.BuildLoopEnd(group, ""))
+	b.itemDepth--
 }
 
 func (b *paginateExpansion) repeatItem() WFTextTokenAttachment {
 	// Capture Repeat Item before another loop can change the magic variable.
-	return b.produce("getvariable", map[string]any{"WFVariable": debugLogValueRef("Repeat Item")})
+	name := "Repeat Item"
+	if b.callback != nil && b.callback.Select != nil {
+		// One page Repeat encloses these item/key loops. Keep old paginate
+		// output bytes unchanged; the typed selector has explicit nesting.
+		depth := b.callback.RepeatDepth + 1 + b.itemDepth
+		if depth > 1 {
+			name += " " + strconv.Itoa(depth)
+		}
+	}
+	return b.produce("getvariable", map[string]any{"WFVariable": debugLogValueRef(name)})
 }
 
 func (b *paginateExpansion) requireCategory(input, witness WFTextTokenAttachment, diagnostic string) {
@@ -301,9 +321,14 @@ func buildScopedPaginateMacroActions(params map[string]any, resultUUID, resultNa
 	item := b.repeatItem()
 	item = b.selectItem(item, dictionaryType, itemKeyHash)
 	b.requireSelectedItem(item, itemWitness)
-	// Append the selected original native reference, never a conversion or
-	// a wrapper which could erase its type or nested fields.
-	b.append("results", item)
+	if b.callback != nil && b.callback.Select != nil {
+		// Exactly one Dictionary cell crosses this append boundary, regardless
+		// of whether its logical payload is absent, empty, scalar or nested.
+		b.emitItemSelector(item)
+	} else {
+		// The original paginator still appends its original native reference.
+		b.append("results", item)
+	}
 	b.end(room)
 	b.eachEnd(itemLoop)
 	b.end(nonempty)

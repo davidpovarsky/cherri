@@ -157,4 +157,5 @@ func init() {
 		},
 		Builtin: true, EvidenceStatus: EvidenceInferred,
 	}
+	registerPaginateSelectorSchema(compilerMacroSchemas["paginate"])
 }

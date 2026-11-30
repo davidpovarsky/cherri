@@ -22,6 +22,9 @@ func (a *Analyzer) analyzeScopedBlockCall(call *syntax.CallExpr, scope *Scope) t
 	if name.Name == "paginate" {
 		return a.analyzePaginateBlock(call, scope, contract)
 	}
+	if name.Name == "paginateSelect" {
+		return a.analyzePaginateSelector(call, scope, contract)
+	}
 	if _, okay := a.scopedParameterScope(call, scope, contract); !okay {
 		return types.Unknown
 	}

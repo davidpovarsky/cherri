@@ -49,6 +49,16 @@ func (a *Analyzer) hasErrorsSince(start int) bool {
 // before the service/CLI advertises a compilable program. Lowering retains its
 // independent fail-closed checks for callers that bypass checked analysis.
 func (a *Analyzer) checkTaggedExpressionBoundary(expr syntax.Expression, value types.Type, scope *Scope) {
+	if joined, okay := value.(types.UnionType); okay {
+		for i, left := range joined.Members {
+			for _, right := range joined.Members[i+1:] {
+				if left.Equals(right) && !types.SameValueCellLayout(left, right) {
+					a.error(CodeTargetValueShape, expr.NodeSpan(), "a control join cannot merge native and selector-cell List storage without an explicit conversion")
+					return
+				}
+			}
+		}
+	}
 	switch node := expr.(type) {
 	case *syntax.CallExpr:
 		if node.Block != nil {
@@ -68,6 +78,16 @@ func (a *Analyzer) checkTaggedExpressionBoundary(expr syntax.Expression, value t
 		action := a.resolvedActions[node]
 		if action == nil {
 			return // User functions have their own typed envelope boundary.
+		}
+		if _, inputs, accepted := schema.PaginateSelectorListConsumer(node, action); accepted {
+			if list, typed := a.taggedExpressionType(inputs["WFInput"], scope).(types.ListType); typed && list.ExplicitValueCells() {
+				for key, argument := range inputs {
+					if key != "WFInput" && types.PrivateValueTransport(a.taggedExpressionType(argument, scope)) {
+						a.error(CodeTargetValueShape, argument.NodeSpan(), "a native selected-list index cannot consume private container storage")
+					}
+				}
+				return
+			}
 		}
 		name := action.CallableName
 		if identifier, ok := node.Callee.(*syntax.IdentExpr); ok {

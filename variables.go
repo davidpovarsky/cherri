@@ -28,6 +28,7 @@ type varValue struct {
 	repeatItem   bool
 	prompt       string
 	descriptor   *ReferenceDescriptor
+	selected     *legacySelectedValue
 }
 
 var globals = map[string]varValue{

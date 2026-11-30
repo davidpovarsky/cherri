@@ -118,6 +118,7 @@ type Lowerer struct {
 	importedOptionalPresenceDemand map[string]bool
 	optionalJoinDemand             map[syntax.Expression]bool
 	optionalJoinYields             map[*syntax.YieldStmt]bool
+	selectorCellYields             map[*syntax.YieldStmt]types.Type
 	loopResultFrames               map[syntax.Expression]*loopResultFrame
 	loopResultYields               map[*syntax.YieldStmt]*loopResultFrame
 	loopResultLocalPlan            *schema.LoopResultLocalPlan
@@ -1535,6 +1536,10 @@ func (l *Lowerer) lowerStatement(stmt syntax.Statement) error {
 	case *syntax.MenuStmt:
 		return l.lowerMenu(s)
 	case *syntax.YieldStmt:
+		if expected := l.selectorCellYields[s]; expected != nil {
+			_, err := l.lowerPaginateSelectorCell(s.Value, expected)
+			return err
+		}
 		if frame := l.loopResultYields[s]; frame != nil {
 			return l.lowerLoopResultYield(s, frame)
 		}
@@ -5030,6 +5035,22 @@ func (l *Lowerer) toSemanticValue(val interface{}) backend.SemanticValue {
 func (l *Lowerer) lowerCall(call *syntax.CallExpr) (interface{}, error) {
 	if call.Block != nil {
 		return l.lowerScopedBlockCall(call)
+	}
+	if kind, _, list, accepted := l.paginateSelectorConsumer(call); accepted {
+		previous := l.inExprStmt
+		l.inExprStmt = false // The item cell is needed even when its logical value is discarded.
+		value, err := l.lowerCallArguments(call, nil)
+		l.inExprStmt = previous
+		if err != nil || kind == "range" {
+			return value, err
+		}
+		cell := l.materializeToAttachment(value)
+		if cell == nil || cell.Type != "ActionOutput" || cell.OutputUUID == "" {
+			return nil, fmt.Errorf("E_PAGINATE_SELECTOR_CELL: native item lookup lost its original cell output")
+		}
+		payload, presence := l.decodeValueCell(cell.OutputUUID, list.Element)
+		l.rememberCellIndexPresence(call, &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: presence})
+		return &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: payload}, nil
 	}
 	if name, ok := call.Callee.(*syntax.IdentExpr); ok {
 		if action, found := l.registry.LookupAction(name.Name); found && action.ScopedBlock && !action.ScopedBlockOptional && l.functions[name.Name] == nil {

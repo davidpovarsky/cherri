@@ -43,6 +43,9 @@ func (b *scopedCacheEmitter) encodeValueNode(shape *CacheValueShape, value *Refe
 				if shape.CellElements {
 					child = b.readPresentListCell(item)
 				}
+				if shape.ValueCells && shape.Element.Kind != "optional" && shape.Element.Kind != "null" {
+					child = b.readSelectedValueCell(item, shape.Element.Kind)
+				}
 				var key *Reference
 				if shape.Kind == "map" {
 					key = item
@@ -233,6 +236,8 @@ func (b *scopedCacheEmitter) decodeValueCollection(shape *CacheValueShape, count
 								var fragment = decoded.json
 								if shape.CellElements {
 									fragment = b.listCellJSON(fragment)
+								} else if shape.ValueCells && shape.Element.Kind != "optional" {
+									fragment = b.cacheCellJSON(shape.Element.Kind, fragment)
 								} else if shape.Element.Kind == "null" {
 									fragment = b.cacheCellJSON("null", nil)
 								}

@@ -59,7 +59,8 @@ func cloneActionSchema(action *ActionSchema) *ActionSchema {
 func cloneRegistryType(value types.Type) types.Type {
 	switch value := value.(type) {
 	case types.ListType:
-		return types.NewList(cloneRegistryType(value.Element))
+		value.Element = cloneRegistryType(value.Element)
+		return value
 	case types.MapType:
 		return types.NewMap(cloneRegistryType(value.Key), cloneRegistryType(value.Value))
 	case types.OptionalType:

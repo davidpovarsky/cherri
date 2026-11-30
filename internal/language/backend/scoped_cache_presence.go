@@ -43,6 +43,21 @@ func (b *scopedCacheEmitter) optionalCellMetadata(cell *Reference) map[string]*R
 	return fields
 }
 
+// The reviewed selector edge, not a key pattern, grants ownership. A present
+// scalar/container must retain the complete four-field cell and exact kind.
+// Optional and JsonNull edges continue through their existing complete readers.
+func (b *scopedCacheEmitter) readSelectedValueCell(cell *Reference, kind string) *Reference {
+	fields := b.optionalCellMetadata(cell)
+	var payload *Reference
+	b.valueValid(func() {
+		b.rejectIf(fields["key_count"], 5, 4, OperandNumber)
+		b.valueLiteral(fields["has_value"], "1")
+		b.valueLiteral(fields["kind"], kind)
+		b.valueValid(func() { payload = b.lookup(cell, "value") })
+	})
+	return payload
+}
+
 func (b *scopedCacheEmitter) encodeOptionalNode(shape *CacheValueShape, value *Reference, node func(*Reference, *Reference)) {
 	var fields = b.optionalCellMetadata(value)
 	b.valueValid(func() {

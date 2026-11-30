@@ -77,7 +77,7 @@ func TestP15D01AllGeneratedSignaturesAndCategories(t *testing.T) {
 	wantMacros := []string{
 		"cache", "debugAssert", "debugClearLogs", "debugExport", "debugExportTrace",
 		"debugFinish", "debugLog", "debugLogPrevious", "debugShowLogs", "debugStartTimer",
-		"debugStopTimer", "debugTrace", "debugTraceEvent", "measure", "paginate", "require",
+		"debugStopTimer", "debugTrace", "debugTraceEvent", "measure", "paginate", "paginateSelect", "require",
 	}
 	var macroNames []string
 	for _, macro := range reg.CompilerMacros() {
@@ -188,6 +188,8 @@ func TestP15D01ScopedMacroDialectAndBodyContract(t *testing.T) {
 			"Native List cells and inline Dictionary arrays retain distinct recursive layouts and complete reconstruction checks.",
 			"Legacy admits scalar/Date plus homogeneous immutable literal containers with fully inferred leaves,",
 			"cannot manufacture Optional/native-cell provenance from coarse array/dictionary types.",
+			"Legacy also consumes source-owned paginateSelect results through their authenticated typed carrier;",
+			"coarse container types alone grant no selector layout.",
 			"File, Date collection leaves, untyped None, unions, Record and unknown native values remain explicit boundaries.",
 			"Path-free nonempty Unicode Map keys, captured input, once-only lazy body, ttl0 bypass, post-body expiry, privacy, rollback and policy misses are preserved.",
 			"Unsupported runtime keys/leaves skip persistence and return the body value.",
@@ -207,10 +209,33 @@ func TestP15D01ScopedMacroDialectAndBodyContract(t *testing.T) {
 			"Native runtime acceptance remains required.",
 			") [{ input1: Map<Text, AnyContent> in <#body#> }] -> List<Map<Text, AnyContent>>",
 		}},
+		{"paginateSelect", []string{
+			"Legacy and V2 scoped block with one immutable validated item parameter",
+			"a required { item in ... yield value } selector.",
+			"four traversal modes; either zero cap emits no GET and evaluates no selector.",
+			"Each admitted item evaluates the selector exactly once and retains one logical result,",
+			"including None, false, zero, empty Text and nested empty Lists.",
+			"The result is List<T>, with T inferred from the authored selector;",
+			"compiler-owned value cells preserve presence and recursive layout without changing logical element types.",
+			"Authored nested loops retain their effects and parameter shadowing;",
+			"a selector cannot return from its enclosing invocation or escape its parameter.",
+			"ambiguous mixed layouts do not acquire a codec through an annotation.",
+			"Arbitrary native, File and escaping-closure conversion require a separate contract.",
+			"The optional Void page callback belongs to paginate and is unchanged.",
+			"Link parsing, HTTP status verification, retry and transport timeout remain separate contracts.",
+			"Native runtime acceptance remains required.",
+			") { input1: Map<Text, AnyContent> in <#body#> } -> List<Unknown>",
+		}},
 	}
 	paginate, found := reg.LookupAction("paginate")
 	if !found || !paginate.CompilerConstruct || !paginate.ScopedBlock || !paginate.ScopedBlockOptional {
 		t.Fatal("paginate must retain its optional compiler-owned page callback")
+	}
+	selector, found := reg.LookupAction("paginateSelect")
+	if !found || !selector.CompilerConstruct || !selector.ScopedBlock || selector.ScopedBlockOptional ||
+		selector.BlockSignature == nil || selector.BlockSignature.Invocation != "once-per-selected-item" ||
+		selector.BlockSignature.Result != "typed-value" || len(selector.BlockSignature.Inputs) != 1 {
+		t.Fatal("paginateSelect must retain its required typed item selector, distinct from the old Void page callback")
 	}
 	var scopedNames []string
 	for _, action := range reg.CompilerMacros() {
@@ -218,7 +243,7 @@ func TestP15D01ScopedMacroDialectAndBodyContract(t *testing.T) {
 			scopedNames = append(scopedNames, action.CallableName)
 		}
 	}
-	if strings.Join(scopedNames, ",") != "cache,measure,paginate" {
+	if strings.Join(scopedNames, ",") != "cache,measure,paginate,paginateSelect" {
 		t.Fatalf("review dialect/body contracts for changed scoped-macro inventory: %v", scopedNames)
 	}
 	for _, contract := range contracts {
@@ -263,6 +288,8 @@ func TestP15D01CheckGateProducesAndRejectsFaults(t *testing.T) {
 		{"block_header", "{ input1: Map<Text, AnyContent> in <#body#> }", "{ <#body#> }"},
 		{"block_input_type", "input1: Map<Text, AnyContent> in <#body#>", "input1: Text in <#body#>"},
 		{"block_optionality", "[{ input1: Map<Text, AnyContent> in <#body#> }]", "{ input1: Map<Text, AnyContent> in <#body#> }"},
+		{"selector_cardinality", "Each admitted item evaluates the selector exactly once and retains one logical result", "A selected item may disappear or run twice"},
+		{"selector_dialect", "Legacy and V2 scoped block with one immutable validated item parameter", "V2-only item selector"},
 		{"missing_category", "## Module: General", "## Absent: General"},
 		{"extra_section", "## Compiler macros", "### `duplicate`\n\n## Compiler macros"},
 	}

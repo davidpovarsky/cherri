@@ -37,6 +37,9 @@ func CacheValueShape(value types.Type) *backend.CacheValueShape {
 			var cells = types.TaggedListElements(typed) && (!inline || types.InlineDataNeedsCells(typed))
 			var element = child(typed.Element, inline && !cells)
 			if element != nil {
+				if typed.ExplicitValueCells() {
+					return &backend.CacheValueShape{Kind: "list", Element: element, ValueCells: true}
+				}
 				return &backend.CacheValueShape{Kind: "list", Element: element,
 					CellElements: cells && element.Kind == "list", Inline: !cells && element.Kind == "list"}
 			}

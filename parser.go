@@ -916,6 +916,9 @@ func collectVariable(constant bool) {
 		legacyScopedAppendBinding(identifier, varType, valueType, value, constant)
 		return
 	}
+	selectedArgument := legacySelectedAssignmentArgument(identifier, varType, actionArgument{valueType: valueType, value: value}, variables)
+	valueType, value = selectedArgument.valueType, selectedArgument.value
+	selected := legacySelectedBinding(identifier, varType, selectedArgument, variables)
 
 	if constant && valueType == Variable {
 		if vv, ok := value.(varValue); ok && vv.descriptor != nil {
@@ -945,6 +948,7 @@ func collectVariable(constant bool) {
 			valueType:    valueType,
 			value:        value,
 			constant:     constant,
+			selected:     selected,
 		}
 	}
 }
@@ -1344,6 +1348,8 @@ func collectRepeatEach(identifier string) {
 	var iterableType tokenType
 	var iterableValue any
 	collectValue(&iterableType, &iterableValue, '{')
+	iterable, selectedItem, selectedType := legacySelectedLoop(actionArgument{valueType: iterableType, value: iterableValue}, fmt.Sprintf("Repeat Item%s", index))
+	iterableType, iterableValue = iterable.valueType, iterable.value
 	advanceTimes(2)
 
 	tokens = append(tokens,
@@ -1365,6 +1371,9 @@ func collectRepeatEach(identifier string) {
 				value:     fmt.Sprintf("Repeat Item%s", index),
 			},
 		})
+		if selectedItem != nil {
+			tokens[len(tokens)-1].valueType, tokens[len(tokens)-1].value = Action, *selectedItem
+		}
 	}
 
 	if repeatItemIdentifier != "_" {
@@ -1373,6 +1382,7 @@ func collectRepeatEach(identifier string) {
 			valueType:    String,
 			value:        repeatItemIdentifier,
 			repeatItem:   true,
+			selected:     selectedType,
 		}
 	}
 
@@ -1471,6 +1481,7 @@ func convertFilterPrefix(filterPrefix int) string {
 }
 
 func collectConditional() (conditional condition) {
+	defer func() { conditional = normalizeLegacySelectedCondition(conditional) }()
 	if consumeFuncPrefix("isTrue") {
 		conditional.condition = conditions[Is]
 		for char == ' ' || char == '\t' {
@@ -2180,13 +2191,22 @@ func collectAction(identifier *string) (value action) {
 		}
 	}
 
+	arguments, selected := prepareLegacySelectedCall(*identifier, arguments)
+	currentAction.arguments = arguments
 	checkAction()
 	value = makeActionValue(*identifier, arguments)
+	if selected != nil {
+		definition := *value.def
+		definition.outputType = legacySelectedTokenType(selected.Output.Type)
+		value.def, value.selected = &definition, selected
+	}
 
 	advance()
-	if *identifier == "paginate" && legacyPaginateBodyAhead() {
+	if (*identifier == "paginate" || *identifier == "paginateSelect") && legacyPaginateBodyAhead() {
 		skipInlineWhitespace()
 		value = collectLegacyScopedBody(*identifier, value.def, value.args, nil, "paginate", true)
+	} else if *identifier == "paginateSelect" {
+		parserError("E_PAGINATE_SELECTOR_REQUIRED: paginateSelect requires its original inline selector")
 	}
 	return
 }

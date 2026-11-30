@@ -117,7 +117,7 @@ func (l *Lowerer) lowerTypedList(expr *syntax.ListExpr, target types.ListType, i
 				// Static Dictionary arrays coerce field 0 to Text. These
 				// references come from our typed cell constructor; retain
 				// their Dictionary identity without changing native List rows.
-				value = l.listCellItemValue(l.toSemanticValue(value), target.Element)
+				value = l.listCellItemValue(l.toSemanticValue(value), target)
 			}
 		} else {
 			if err = l.requirePresentTransport(element, "List element"); err != nil {

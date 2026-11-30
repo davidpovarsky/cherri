@@ -30,7 +30,8 @@ func materializeLegacyActionArgument(argument actionArgument) actionArgument {
 	} else {
 		name = legacyInlineArgumentName(call)
 	}
-	definition := varValue{variableType: "Variable", valueType: Action, value: call, constant: true}
+	definition := varValue{variableType: "Variable", valueType: Action, value: call, constant: true,
+		selected: legacySelectedInfo(argument, variables)}
 	variables[name] = definition
 	if legacyScopedParsing != nil {
 		legacyScopedParsing.step.vars[name] = definition
@@ -124,7 +125,7 @@ func legacyInlineSnapshotAction(argument actionArgument) action {
 		parameters: []parameterDefinition{{name: "variable", validType: Variable, key: "WFVariable"}},
 		outputType: legacyScopedValueType(argument, variables, nil),
 	}
-	return action{ident: "getVariable", def: definition, args: []actionArgument{argument}}
+	return action{ident: "getVariable", def: definition, args: []actionArgument{argument}, selectedValue: legacySelectedInfo(argument, variables)}
 }
 
 func legacyInlineMutableReference(reference varValue) bool {

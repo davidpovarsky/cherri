@@ -69,7 +69,9 @@ type action struct {
 	// args are each of the arguments collected between the actions' parenthesis.
 	args []actionArgument
 	// block carries an already parsed inline body for compiler constructs.
-	block *legacyScopedBlock
+	block         *legacyScopedBlock
+	selected      *legacySelectedOperation
+	selectedValue *legacySelectedValue
 	// Exact authorized bytes captured while the source origin is still known.
 	embeddedAsset *assets.Snapshot
 }

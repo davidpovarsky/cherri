@@ -18,6 +18,9 @@ func (a *Analyzer) recordCacheSourceType(expr syntax.Expression, value types.Typ
 			if symbol.cacheType != nil {
 				value = symbol.cacheType
 			}
+			// Retain the stable logical contract and its independently
+			// authenticated selector layout across annotations/aliases.
+			value = types.WithValueCellLayout(value, symbol.taggedTransport)
 		}
 	}
 	a.exprCacheTypes[expr] = value

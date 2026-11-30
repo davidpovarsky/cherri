@@ -51,11 +51,11 @@ func (l *Lowerer) finishTypedListCell(expr syntax.Expression, value any, target 
 		case backend.ValList:
 			payload.ListVal = append([]backend.SemanticValue(nil), payload.ListVal...)
 			for index := range payload.ListVal {
-				payload.ListVal[index] = l.listCellItemValue(payload.ListVal[index], target.Element)
+				payload.ListVal[index] = l.listCellItemValue(payload.ListVal[index], target)
 			}
 			return l.emitTypedListCell(payload), nil
 		case backend.ValReference:
-			return l.emitDynamicListCell(payload, target.Element), nil
+			return l.emitDynamicListCell(payload, target), nil
 		default:
 			return nil, fmt.Errorf("E_TARGET_VALUE_SHAPE: checked List cell has no native List payload at %s", expr.NodeSpan())
 		}
@@ -94,11 +94,12 @@ func (l *Lowerer) emitTypedListCell(payload backend.SemanticValue) *ir.Attachmen
 	return cell
 }
 
-func (l *Lowerer) listCellItemValue(value backend.SemanticValue, element types.Type) backend.SemanticValue {
+func (l *Lowerer) listCellItemValue(value backend.SemanticValue, target types.ListType) backend.SemanticValue {
 	if value.Kind != backend.ValReference {
 		return value
 	}
-	if types.RequiresValueCell(element) || presentType(element).Kind() == types.KindMap {
+	element := target.Element
+	if types.TaggedListElements(target) || element.Kind() == types.KindMap || element.Kind() == types.KindRecord {
 		value.ReferenceFieldKind = backend.ReferenceFieldDictionary
 	} else if element.Equals(types.Bool) {
 		value = l.toSemanticValue(l.listCellBooleanNumber(value))
@@ -132,7 +133,7 @@ func (l *Lowerer) listCellBooleanNumber(value backend.SemanticValue) *ir.Attachm
 // precedes later siblings. Empty and singleton native action results may collapse;
 // store explicit array data for those cases. A larger source remains an array,
 // so its whole captured value can occupy one Array field without a wrapper row.
-func (l *Lowerer) emitDynamicListCell(value backend.SemanticValue, element types.Type) *ir.AttachmentToken {
+func (l *Lowerer) emitDynamicListCell(value backend.SemanticValue, target types.ListType) *ir.AttachmentToken {
 	var snapshot = l.captureCallReference(value)
 	var source = l.toSemanticValue(snapshot)
 	var countID = l.GenerateUUID()
@@ -151,7 +152,7 @@ func (l *Lowerer) emitDynamicListCell(value backend.SemanticValue, element types
 		OutputUUID: itemID, OutputName: "ListCellItem",
 		Parameters: map[string]any{"WFInput": source, "WFItemSpecifier": "Item At Index", "WFItemIndex": 1}})
 	var item = l.listCellItemValue(l.toSemanticValue(&ir.AttachmentToken{Type: "ActionOutput",
-		OutputUUID: itemID, OutputName: "ListCellItem"}), element)
+		OutputUUID: itemID, OutputName: "ListCellItem"}), target)
 	l.emitTypedListCell(backend.SemanticValue{Kind: backend.ValList, ListVal: []backend.SemanticValue{item}})
 	l.emitIfElse(singleGroup)
 	source.ReferenceFieldKind = backend.ReferenceFieldList

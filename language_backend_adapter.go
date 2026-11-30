@@ -226,11 +226,16 @@ func (s *CanonicalBackendSession) emitResolvedCallWithPageCallback(call backend.
 	params := getActionParametersWithOrigins(args, observeParameter)
 
 	if pageCallback != nil {
-		if ident != "paginate" || pageCallback.EmitAction == nil || pageCallback.Body == nil || pageCallback.InputName == "" {
+		page := ident == "paginate" && pageCallback.Body != nil && pageCallback.Select == nil
+		selector := ident == "paginateSelect" && pageCallback.Select != nil && pageCallback.Body == nil
+		if (!page && !selector) || pageCallback.EmitAction == nil || pageCallback.InputName == "" {
 			return "", fmt.Errorf("E_PAGINATE_BACKEND: callback requires the canonical paginator and complete emission contract")
 		}
 		_, err := buildScopedPaginateMacroActions(params, call.OutputUUID, call.OutputName, pageCallback)
 		return call.OutputUUID, err
+	}
+	if ident == "paginateSelect" {
+		return "", fmt.Errorf("E_PAGINATE_SELECTOR_REQUIRED: typed pagination requires its original inline selector")
 	}
 	if isDebugStdlibMacro(ident) {
 		if ident == "require" {

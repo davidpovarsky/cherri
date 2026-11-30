@@ -24,6 +24,10 @@ type legacyScopedStep struct {
 
 type legacyScopedBlock struct {
 	paginate          bool
+	selector          bool
+	selectorType      types.Type
+	selectorDepth     int
+	selectedResult    *legacySelectedValue
 	pageTarget        string
 	paginateArguments []actionArgument
 	cache             *schema.CacheOptions
@@ -55,6 +59,9 @@ type legacyScopedParseState struct {
 	frames    map[int]legacyScopedFrame
 	controls  map[int]legacyScopedControlBinding
 	step      *legacyScopedStep
+	// Selector page/item loops are emitted by the shared macro and are not
+	// parser control groups. Count them when resolving nested native aliases.
+	nativeLoopExtra int
 }
 
 var legacyScopedParsing *legacyScopedParseState
@@ -116,6 +123,10 @@ func legacyScopedCloseControlScope(depth int, step *legacyScopedStep) {
 		parserError("E_BLOCK_CONTROL_SCOPE: scoped control environment is missing")
 	}
 	binding, declared := state.controls[depth]
+	var selected *legacySelectedValue
+	if state.block.selector {
+		selected = legacySelectedControlResult(state.block, step, controlFlowGroups[depth].uuid)
+	}
 	var definition varValue
 	if declared {
 		// The ordinary end collector owns the constant and native output UUID.
@@ -134,6 +145,10 @@ func legacyScopedCloseControlScope(depth int, step *legacyScopedStep) {
 		definition, found = variables[binding.target]
 		if !found || !definition.constant {
 			parserError("E_BLOCK_CONTROL_SCOPE: a scoped control declaration has no original constant")
+		}
+		if selected != nil {
+			definition.selected = selected
+			definition.valueType = legacySelectedTokenType(selected.Type)
 		}
 	}
 	variables, state.bindings, state.declared = maps.Clone(frame.vars), maps.Clone(frame.bindings), maps.Clone(frame.declared)
@@ -164,6 +179,11 @@ func legacyScopedAppendBinding(name string, operation, valueType tokenType, valu
 	} else if old.constant {
 		parserError("E_BLOCK_CONSTANT_ASSIGNMENT: a captured constant cannot be reassigned")
 	}
+	// A new const can shadow an outer selected binding. Its RHS still resolves
+	// in the original environment; only the fresh target owns the new layout.
+	argument := legacySelectedAssignmentArgument(target, operation, actionArgument{valueType: valueType, value: value}, variables)
+	valueType, value = argument.valueType, argument.value
+	selected := legacySelectedBinding(target, operation, argument, variables)
 	// A scoped const reference snapshots the existing typed object. Retaining a
 	// textual alias would accidentally retarget it after a later declaration.
 	if constant && valueType == Variable {
@@ -171,10 +191,10 @@ func legacyScopedAppendBinding(name string, operation, valueType tokenType, valu
 		definition := *actions["getVariable"]
 		definition.outputType = kind
 		value = action{ident: "getVariable", def: &definition,
-			args: []actionArgument{{valueType: valueType, value: value}}}
+			args: []actionArgument{{valueType: valueType, value: value}}, selectedValue: selected}
 		valueType = Action
 	}
-	definition := varValue{variableType: "Variable", valueType: valueType, value: value, constant: constant}
+	definition := varValue{variableType: "Variable", valueType: valueType, value: value, constant: constant, selected: selected}
 	tokens = append(tokens, token{typeof: operation, ident: target, valueType: valueType, value: value})
 	// The target's definition is available during generation, but the source
 	// name still resolves through the pre-declaration environment for its RHS.
@@ -240,7 +260,20 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 	definitionCopy := *definition
 	definition = &definitionCopy
 	salt := fmt.Sprintf("%s:%d:%d:%s", name, lineIdx, idx, label)
-	block := &legacyScopedBlock{cache: cacheOptions, label: label, prefix: "__cherri_block_" + strings.ReplaceAll(createUUID(&salt), "-", ""), paginate: pageCallback, paginateArguments: arguments}
+	selector := name == "paginateSelect"
+	block := &legacyScopedBlock{cache: cacheOptions, label: label, prefix: "__cherri_block_" + strings.ReplaceAll(createUUID(&salt), "-", ""), paginate: pageCallback && !selector, selector: selector, paginateArguments: arguments}
+	var suppliedType types.Type = types.NewMap(types.Text, types.AnyContent)
+	parentLoopExtra := 0
+	if legacyScopedParsing != nil {
+		parentLoopExtra = legacyScopedParsing.nativeLoopExtra
+	}
+	if selector {
+		suppliedType = legacySelectorInputType(arguments)
+		block.selectorDepth = legacySelectedOpenLoopDepth() + parentLoopExtra
+		previousItem, previousIndex := repeatItemIndex, repeatIndexDepth
+		repeatItemIndex, repeatIndexDepth = block.selectorDepth+3, block.selectorDepth+3
+		defer func() { repeatItemIndex, repeatIndexDepth = previousItem, previousIndex }()
+	}
 	advance()
 	var pageName string
 	if pageCallback {
@@ -256,8 +289,12 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 			var annotated tokenType
 			var ignored any
 			collectType(&annotated, &ignored, ' ')
-			if annotated != Dict || unicode.IsLetter(char) || unicode.IsDigit(char) || char == '_' {
-				parserError("E_BLOCK_PARAMETER_TYPE: the page input is a dictionary")
+			expected := Dict
+			if selector {
+				expected = legacySelectedTokenType(suppliedType)
+			}
+			if annotated != expected && !(expected == Float && annotated == Integer) || unicode.IsLetter(char) || unicode.IsDigit(char) || char == '_' {
+				parserError("E_BLOCK_PARAMETER_TYPE: the annotation must match the validated native input")
 			}
 			skipInlineWhitespace()
 		}
@@ -266,6 +303,9 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 		}
 		availableIdentifierWithShadow(&pageName, true)
 		block.pageTarget = block.prefix + "_callback_input"
+		if selector {
+			block.pageTarget = block.prefix + "_selector_input"
+		}
 	}
 	previousTokens, previousVars, previousState := tokens, variables, legacyScopedParsing
 	tokens = nil
@@ -273,10 +313,18 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 	state := &legacyScopedParseState{
 		block: block, baseDepth: groupingIdx, bindings: map[string]string{},
 		declared: map[string]bool{}, frames: map[int]legacyScopedFrame{},
-		controls: map[int]legacyScopedControlBinding{},
+		controls:        map[int]legacyScopedControlBinding{},
+		nativeLoopExtra: parentLoopExtra,
+	}
+	if selector {
+		state.nativeLoopExtra += 2
 	}
 	if pageCallback {
 		page := varValue{variableType: "ActionOutput", valueType: Dict, value: block.pageTarget, constant: true}
+		if selector {
+			page.valueType = legacySelectedTokenType(suppliedType)
+			page.selected = &legacySelectedValue{Type: suppliedType, Owner: block}
+		}
 		variables[pageName], variables[block.pageTarget] = page, page
 		state.bindings[pageName], state.declared[pageName] = block.pageTarget, true
 	}
@@ -306,8 +354,12 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 			parserError("E_PAGINATE_BODY_VOID: page callbacks cannot return a value")
 		}
 		if consumeKeyword("yield") {
-			if pageCallback {
+			if pageCallback && !selector {
 				parserError("E_PAGINATE_BODY_VOID: page callbacks cannot yield a value")
+			}
+			if depth != state.baseDepth && selector {
+				legacySelectedBranchYield(block, &step, start, depth)
+				continue
 			}
 			if depth != state.baseDepth {
 				parserError("E_BLOCK_EARLY_YIELD: Legacy yield must be the final value of this scoped body")
@@ -367,6 +419,7 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 		if len(step.tokens) != 0 {
 			block.steps = append(block.steps, step)
 		}
+		legacySelectedRefreshRepeatCounters(state)
 	}
 	if char != '}' || groupingIdx != state.baseDepth || len(state.controls) != 0 {
 		parserError("E_BLOCK_UNTERMINATED: scoped body or nested control region is not closed")
@@ -386,7 +439,7 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 			lastStep := &block.steps[stepIndex]
 			lastToken := &lastStep.tokens[tokenIndex]
 			if lastToken.valueType == EndClosure && legacyScopedControlHasValue(block, lastToken.ident) {
-				if pageCallback {
+				if pageCallback && !selector {
 					parserError("E_PAGINATE_BODY_VOID: a page callback cannot discard a control result")
 				}
 				parserError("E_BLOCK_CONTROL_RESULT: an implicit control value requires an explicit scoped result; it cannot be discarded as Void")
@@ -407,20 +460,38 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 	}
 	if hasResult {
 		block.resultType = legacyScopedValueType(block.result, block.resultStep.vars, nil)
-		if block.resultType == Nil || block.result.value == nil {
+		if (block.resultType == Nil || block.result.value == nil) && !selector {
 			parserError("E_BLOCK_VALUE_REQUIRED: an explicit scoped result cannot be a void action or nil")
 		}
 	} else {
 		block.resultType = Nil
 	}
-	if cacheOptions != nil && legacyCacheKind(block.resultType) == "" {
+	if hasResult {
+		block.selectedResult = legacySelectedInfo(block.result, block.resultStep.vars)
+	}
+	if cacheOptions != nil && block.selectedResult != nil && (block.selectedResult.Cell || types.PrivateValueTransport(block.selectedResult.Type)) {
+		block.cacheShape = schema.CacheValueShape(block.selectedResult.Type)
+		if block.cacheShape == nil || block.selectedResult.Cell && block.cacheShape.Kind != "optional" && block.cacheShape.Kind != "null" {
+			parserError("E_CACHE_VALUE_TYPE: the selected result requires an exact recursive cache shape; an untyped or mixed cell cannot be persisted")
+		}
+	}
+	if cacheOptions != nil && block.cacheShape == nil && legacyCacheKind(block.resultType) == "" {
 		block.cacheShape = legacyCacheValueShape(block.result, block.resultStep.vars)
 		if block.cacheShape == nil {
 			parserError("E_CACHE_VALUE_TYPE: cache requires a scalar or immutable source-proven homogeneous literal container; Legacy absence, native/mutable container shapes and File require a qualified type/codec contract")
 		}
 	}
 	definition.outputType = block.resultType
-	if pageCallback {
+	if selector {
+		if !hasResult {
+			parserError("E_PAGINATE_SELECTOR_RESULT: a selector requires a final yield value")
+		}
+		block.selectorType = legacySelectedResultType(block.result, block.resultStep.vars)
+		if !legacySelectedResultAllowed(block.selectorType) {
+			parserError("E_PAGINATE_SELECTOR_RESULT: result has no source-proven scalar, recursive container or presence contract")
+		}
+		definition.outputType = Arr
+	} else if pageCallback {
 		if block.resultType != Nil {
 			parserError("E_PAGINATE_BODY_VOID: a page callback performs effects and cannot discard a typed result")
 		}
@@ -509,7 +580,7 @@ func legacyScopedValueType(argument actionArgument, environment map[string]varVa
 			return Nil
 		}
 		if call.block != nil {
-			if call.block.paginate {
+			if call.block.paginate || call.block.selector {
 				return Arr
 			}
 			return call.block.resultType
@@ -611,6 +682,10 @@ func withLegacyScopedEnvironment(step legacyScopedStep, emit func()) {
 }
 
 func emitLegacyScopedBlock(block *legacyScopedBlock, reference *WFActionReference) {
+	if block.selector {
+		emitLegacyPaginateSelector(block, reference)
+		return
+	}
 	if block.paginate {
 		emitLegacyPaginateBlock(block, reference)
 		return

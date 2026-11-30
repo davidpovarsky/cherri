@@ -409,6 +409,14 @@ func (l *Lowerer) validateTaggedNativeBoundary(name string, call *syntax.CallExp
 	if l.functions[name] != nil {
 		return nil
 	}
+	if _, inputs, _, accepted := l.paginateSelectorConsumer(call); accepted {
+		for key, argument := range inputs {
+			if key != "WFInput" && types.PrivateValueTransport(l.transportType(argument)) {
+				return fmt.Errorf("E_TARGET_VALUE_SHAPE: native selected-list index requires a scalar argument at %s", argument.NodeSpan())
+			}
+		}
+		return nil
+	}
 	// Provenance is never a file-wide permission for new authored cells.
 	if (name == "debugLog" || name == "debugLogPrevious") && l.actions[name] == nil {
 		if l.resolvedCallConsumesRuntimeArguments(backend.ResolvedCall{DefinitionID: name}) {
@@ -448,7 +456,7 @@ func (l *Lowerer) validateTaggedNativeBoundary(name string, call *syntax.CallExp
 			return fmt.Errorf("E_TARGET_VALUE_SHAPE: %s requires an explicit native/JSON conversion for structured values at %s", name, argument.NodeSpan())
 		}
 	}
-	if types.PrivateValueTransport(l.exprTypes[call]) {
+	if types.PrivateValueTransport(l.exprTypes[call]) && !l.paginateSelectorOwnsResult(call) {
 		return fmt.Errorf("E_TARGET_VALUE_SHAPE: native %s cannot manufacture a compiler-owned structured result at %s", name, call.Span)
 	}
 	return nil

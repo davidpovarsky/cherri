@@ -188,20 +188,27 @@ func (l *Lowerer) prepareOptionalPresenceDemand(program *syntax.Program) {
 func (l *Lowerer) cacheOptionalPresenceBodies(program *syntax.Program) map[*syntax.CallExpr]syntax.Expression {
 	var bodies = map[*syntax.CallExpr]syntax.Expression{}
 	var collect = func(program *syntax.Program, functions map[string]*syntax.FunctionDecl, registry *schema.Registry) {
-		if program == nil || registry == nil || functions["cache"] != nil {
-			return
-		}
-		var action, found = registry.LookupAction("cache")
-		if !found || !schema.CanonicalScopedBlockSignature(action) {
+		if program == nil || registry == nil {
 			return
 		}
 		optionalDemandWalk(program, func(node syntax.Node) {
 			var call, okay = node.(*syntax.CallExpr)
-			if !okay || call.Block == nil || call.Block.Body == nil || !types.MayBeAbsent(l.exprTypes[call]) {
+			if !okay || call.Block == nil || call.Block.Body == nil {
 				return
 			}
 			var name, simple = call.Callee.(*syntax.IdentExpr)
-			if simple && name.Name == "cache" {
+			if !simple || functions[name.Name] != nil {
+				return
+			}
+			var action, found = registry.LookupAction(name.Name)
+			if !found || !schema.CanonicalScopedBlockSignature(action) {
+				return
+			}
+			if name.Name == "cache" && types.MayBeAbsent(l.exprTypes[call]) ||
+				name.Name == "paginateSelect" && schema.PaginateSelectorBody(call, action) != nil {
+				// A selector cell consumes its result's independent presence even
+				// when the outer List is unused or only counted. Resolve the exact
+				// module call, never a conservative function-name suffix inventory.
 				bodies[call] = syntax.BlockResultExpression(call.Block.Body)
 			}
 		})

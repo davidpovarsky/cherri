@@ -15,6 +15,7 @@ import (
 type LoopResultLocalPlan struct {
 	ScopedBodies      map[*syntax.CallExpr]*syntax.BlockStmt
 	PageCallbacks     map[*syntax.CallExpr]PageCallbackSource
+	ItemSelectors     map[*syntax.CallExpr]PageCallbackSource
 	BindingValues     map[syntax.Expression]bool
 	AllowedValues     map[syntax.Expression]bool
 	Bodies            map[*syntax.BlockStmt]bool
@@ -48,6 +49,7 @@ func PlanLoopResultLocals(program *syntax.Program, registry *Registry) *LoopResu
 	var plan = &LoopResultLocalPlan{
 		ScopedBodies:      map[*syntax.CallExpr]*syntax.BlockStmt{},
 		PageCallbacks:     map[*syntax.CallExpr]PageCallbackSource{},
+		ItemSelectors:     map[*syntax.CallExpr]PageCallbackSource{},
 		BindingValues:     map[syntax.Expression]bool{},
 		AllowedValues:     map[syntax.Expression]bool{},
 		Bodies:            map[*syntax.BlockStmt]bool{},
@@ -200,8 +202,11 @@ func PlanLoopResultLocals(program *syntax.Program, registry *Registry) *LoopResu
 				return nil, false
 			}
 			action, found := registry.LookupAction(name.Name)
-			if found && name.Name == "paginate" {
+			if found && (name.Name == "paginate" || name.Name == "paginateSelect") {
 				body := LoopResultScopedPaginateBody(value, action)
+				if name.Name == "paginateSelect" {
+					body = PaginateSelectorBody(value, action)
+				}
 				if body == nil {
 					return nil, false
 				}
@@ -215,7 +220,12 @@ func PlanLoopResultLocals(program *syntax.Program, registry *Registry) *LoopResu
 				}
 				parameter := PaginatePageParameter(value)
 				plan.ScopedBodies[value] = body
-				plan.PageCallbacks[value] = PageCallbackSource{Block: value.Block, Body: body, Parameter: parameter, Name: parameter.Name, Annotation: parameter.TypeExpr}
+				original := PageCallbackSource{Block: value.Block, Body: body, Parameter: parameter, Name: parameter.Name, Annotation: parameter.TypeExpr}
+				if name.Name == "paginateSelect" {
+					plan.ItemSelectors[value] = original
+				} else {
+					plan.PageCallbacks[value] = original
+				}
 				// The page binding is local and immutable; captured mutable
 				// declarations join zero pages and every actual page backedge.
 				entry, head := scope.clone(), scope.clone()

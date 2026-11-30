@@ -25,6 +25,9 @@ func (l *Lowerer) lowerScopedBlockCall(call *syntax.CallExpr) (interface{}, erro
 	if simple && name.Name == "paginate" {
 		return l.lowerPaginateBlock(call)
 	}
+	if simple && name.Name == "paginateSelect" {
+		return l.lowerPaginateSelector(call)
+	}
 	if call.Block != nil && len(call.Block.Parameters) != 0 {
 		return nil, fmt.Errorf("E_BLOCK_PARAMETERS at %s: this scoped construct does not accept block parameters", call.Span)
 	}

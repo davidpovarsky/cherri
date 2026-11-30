@@ -237,6 +237,9 @@ func (o OptionalType) AssignableTo(target Type) bool {
 // ListType represents List<T>.
 type ListType struct {
 	Element Type
+	// valueCells is transport authority, not a different source-language type.
+	// Only compiler-owned producers use NewCellList; NewList keeps the old layout.
+	valueCells bool
 }
 
 func NewList(element Type) ListType {
@@ -245,6 +248,18 @@ func NewList(element Type) ListType {
 	}
 	return ListType{Element: element}
 }
+
+// NewCellList preserves List<T> while recording one private cell per element.
+// In particular, this does not turn a present T into Optional<T> to obtain a
+// carrier. Equality/assignability remain semantic; storage joins also compare
+// the explicit layout through TaggedListElements.
+func NewCellList(element Type) ListType {
+	list := NewList(element)
+	list.valueCells = true
+	return list
+}
+
+func (l ListType) ExplicitValueCells() bool { return l.valueCells }
 
 func (l ListType) Kind() TypeKind { return KindList }
 func (l ListType) Name() string   { return fmt.Sprintf("List<%s>", l.Element.Name()) }
@@ -428,7 +443,7 @@ func NewUnion(members ...Type) Type {
 	for _, m := range flattened {
 		dup := false
 		for _, u := range unique {
-			if u.Equals(m) {
+			if u.Equals(m) && SameValueCellLayout(u, m) {
 				dup = true
 				break
 			}

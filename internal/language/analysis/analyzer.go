@@ -874,7 +874,7 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 			}
 		}
 		if types.PrivateValueTransport(declType) {
-			symbol.taggedTransport = declType
+			symbol.taggedTransport = types.WithValueCellLayout(declType, a.taggedExpressionType(s.Value, scope))
 		} else if actual := a.taggedExpressionType(s.Value, scope); types.PrivateValueTransport(actual) {
 			symbol.taggedTransport = actual
 		}
@@ -1334,7 +1334,7 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		if !sym.Initialized {
 			a.error(CodeReadBeforeInit, e.Span, fmt.Sprintf("variable %q read before initialization", e.Name))
 		}
-		return sym.readType()
+		return types.WithValueCellLayout(sym.readType(), sym.taggedTransport)
 
 	case *syntax.MemberExpr:
 		targetType := a.analyzeExpression(e.Target, scope)
@@ -1925,8 +1925,19 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 	if actionSchema.CallableName == "require" && actionSchema.CompilerConstruct {
 		return a.requireOutputType(call, boundArguments)
 	}
-	if actionSchema.CallableName == "paginate" && actionSchema.CompilerConstruct {
+	if (actionSchema.CallableName == "paginate" || actionSchema.CallableName == "paginateSelect") && actionSchema.CompilerConstruct {
 		return a.checkPaginateArguments(call, boundArguments)
+	}
+	if kind, inputs, accepted := schema.PaginateSelectorListConsumer(call, actionSchema); accepted {
+		if list, typed := a.taggedExpressionType(inputs["WFInput"], scope).(types.ListType); typed && list.ExplicitValueCells() {
+			if kind == "range" {
+				return list
+			}
+			// The native one-based lookup retains its original out-of-range
+			// behavior. An admitted item carries an independent cell flag.
+			a.exprPresence[call] = true
+			return list.Element
+		}
 	}
 	if result, specialized := a.variantOutputType(actionSchema, boundArguments); specialized {
 		return result
