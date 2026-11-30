@@ -142,7 +142,35 @@ func p15RP20Graph(actual []map[string]any) (map[string]int, error) {
 		}
 		return g.value("list", map[string]any{"WFItems": rows})
 	}
-	edgeValue := func(id string) p15FunctionArgument { return p15FunctionArgument{true, 0, p15FunctionEdge(id)} }
+	dictionaryValue := func(id string) p15FunctionArgument { return p15FunctionArgument{true, 1, p15FunctionEdge(id)} }
+	// A List action can collapse empty/singleton output. Independently
+	// require one snapshot, Items count, explicit zero/one array data,
+	// and the whole captured array for the many-item branch.
+	dynamicCell := func(prefix, source string) string {
+		at(prefix + "_snapshot")
+		snapshot := g.value("getvariable", map[string]any{"WFVariable": p15FunctionEdge(source)})
+		at(prefix + "_count")
+		count := g.value("count", map[string]any{"Input": p15FunctionEdge(snapshot), "WFCountType": "Items"})
+		at(prefix + "_empty_start")
+		empty := g.conditional(4, p15FunctionEdge(count), "WFNumberValue", 0)
+		at(prefix + "_empty_cell")
+		p15TaggedCellGraph(g, "list", p15F04ArrayValue())
+		g.boundary(empty, 1, false)
+		at(prefix + "_single_start")
+		single := g.conditional(4, p15FunctionEdge(count), "WFNumberValue", 1)
+		at(prefix + "_single_item")
+		item := g.value("getitemfromlist", map[string]any{"WFInput": p15FunctionEdge(snapshot), "WFItemSpecifier": "Item At Index", "WFItemIndex": 1})
+		at(prefix + "_single_cell")
+		p15TaggedCellGraph(g, "list", p15F04ArrayValue(dictionaryValue(item)))
+		g.boundary(single, 1, false)
+		// Preserve the original causal-fault position for the selected
+		// many-item Dictionary payload, not either control terminator.
+		at(prefix + "_cell")
+		p15TaggedCellGraph(g, "list", p15FunctionArgument{true, 2, p15FunctionEdge(snapshot)})
+		g.boundary(single, 2, true)
+		at(prefix + "_result")
+		return g.boundary(empty, 2, true)
+	}
 	at("none")
 	absent := p15TaggedAbsentCellGraph(g)
 	at("false")
@@ -156,7 +184,7 @@ func p15RP20Graph(actual []map[string]any) (map[string]int, error) {
 	at("empty_map")
 	emptyMap := g.value("dictionary", map[string]any{"WFItems": p15OptionalJoinValue("empty_map").value})
 	at("map_cell")
-	dictionary := p15TaggedCellGraph(g, "map", edgeValue(emptyMap))
+	dictionary := p15TaggedCellGraph(g, "map", dictionaryValue(emptyMap))
 	at("null")
 	null := p15TaggedNullCell(g)
 	at("items")
@@ -166,28 +194,26 @@ func p15RP20Graph(actual []map[string]any) (map[string]int, error) {
 	at("row_none")
 	rowNone := p15TaggedAbsentCellGraph(g)
 	at("row_first")
-	first := p15TaggedCellGraph(g, "list", p15F04ArrayValue(edgeValue(rowFalse), edgeValue(rowNone)))
+	first := p15TaggedCellGraph(g, "list", p15F04ArrayValue(dictionaryValue(rowFalse), dictionaryValue(rowNone)))
 	at("row_empty")
 	second := p15TaggedCellGraph(g, "list", p15F04ArrayValue())
 	at("row_true")
 	rowTrue := p15TaggedCellGraph(g, "bool", p15FunctionArgument{true, 4, map[string]any{"WFSerializationType": "WFNumberSubstitutableState", "Value": true}})
 	at("row_last")
-	third := p15TaggedCellGraph(g, "list", p15F04ArrayValue(edgeValue(rowTrue)))
+	third := p15TaggedCellGraph(g, "list", p15F04ArrayValue(dictionaryValue(rowTrue)))
 	at("rows")
 	rows := cellList(first, second, third)
 	at("explicit_json")
 	json := p15TaggedNullCell(g)
-	at("items_join_cell")
-	itemsCell := p15TaggedCellGraph(g, "list", edgeValue(items))
-	at("rows_join_cell")
-	rowsCell := p15TaggedCellGraph(g, "list", edgeValue(rows))
+	itemsCell := dynamicCell("items_join", items)
+	rowsCell := dynamicCell("rows_join", rows)
 	at("joined")
 	joined := g.value("dictionary", map[string]any{"WFItems": map[string]any{
 		"WFSerializationType": "WFDictionaryFieldValue",
 		"Value": map[string]any{"WFDictionaryFieldValueItems": []any{
-			map[string]any{"WFKey": p15FunctionText("items"), "WFItemType": 0, "WFValue": p15FunctionEdge(itemsCell)},
-			map[string]any{"WFKey": p15FunctionText("json"), "WFItemType": 0, "WFValue": p15FunctionEdge(json)},
-			map[string]any{"WFKey": p15FunctionText("rows"), "WFItemType": 0, "WFValue": p15FunctionEdge(rowsCell)},
+			map[string]any{"WFKey": p15FunctionText("items"), "WFItemType": 1, "WFValue": p15FunctionEdge(itemsCell)},
+			map[string]any{"WFKey": p15FunctionText("json"), "WFItemType": 1, "WFValue": p15FunctionEdge(json)},
+			map[string]any{"WFKey": p15FunctionText("rows"), "WFItemType": 1, "WFValue": p15FunctionEdge(rowsCell)},
 		}},
 	}})
 	at("count")

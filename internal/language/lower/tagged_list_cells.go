@@ -16,6 +16,13 @@ func presentListCellTarget(value types.Type) (types.ListType, bool) {
 	if !okay {
 		return types.ListType{}, false
 	}
+	// A checked cell List already owns one Dictionary per element. Its
+	// heterogeneous payloads need no scalar coercion here: preserve the
+	// same native List cardinality and Dictionary cell layout. This does
+	// not grant a cache codec to unions, File or opaque native values.
+	if types.TaggedListElements(list) {
+		return list, true
+	}
 	var supported func(types.Type) bool
 	supported = func(value types.Type) bool {
 		value = presentType(value)
