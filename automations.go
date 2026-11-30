@@ -101,6 +101,16 @@ func collectTrigger() {
 		triggerUUID = createUUID(&collectIdentifier)
 	}
 
+	var identities = make([]string, 0, len(automationTriggers)+1)
+	for _, trigger := range automationTriggers {
+		identities = append(identities, trigger.WFTriggerUUID)
+	}
+	identities = append(identities, triggerUUID)
+	if err := schema.ValidateNativeTriggerIdentities(identities); err != nil {
+		parserError(err.Error())
+		return
+	}
+
 	automationTriggers = append(automationTriggers, AutomationTrigger{
 		WFTriggerIdentifier:           triggerIdentifiers[collectIdentifier],
 		WFTriggerSerializedParameters: triggerParams,

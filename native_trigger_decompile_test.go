@@ -4,6 +4,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"math"
 	"os"
 	"strings"
 	"testing"
@@ -167,6 +168,10 @@ func TestNativeTriggerNaturalUnknownsFailClosed(t *testing.T) {
 		{"coordinate_metadata", func(rows []any) {
 			var p = rows[15].(map[string]any)["WFTriggerSerializedParameters"].(map[string]any)
 			p["WFArriveLocation"].(map[string]any)["placemark"].(map[string]any)["location"].(map[string]any)["altitude"] = float64(10)
+		}},
+		{"negative_zero_location_metadata", func(rows []any) {
+			var p = rows[15].(map[string]any)["WFTriggerSerializedParameters"].(map[string]any)
+			p["WFArriveLocation"].(map[string]any)["placemark"].(map[string]any)["location"].(map[string]any)["altitude"] = math.Copysign(0, -1)
 		}},
 		{"integer_instead_of_real", func(rows []any) {
 			rows[6].(map[string]any)["WFTriggerSerializedParameters"].(map[string]any)["WFBatteryLevel"] = int64(65)

@@ -26,7 +26,7 @@ func decodeNaturalTriggerDeclarations(header map[string]any) ([]naturalTriggerDe
 		return nil, fmt.Errorf("trigger metadata is not an array")
 	}
 	var declarations = make([]naturalTriggerDeclaration, 0, len(rows))
-	var identities = map[string]bool{}
+	var identities = make([]string, 0, len(rows))
 	for index, rawRow := range rows {
 		var row, rowOK = rawRow.(map[string]any)
 		if !rowOK {
@@ -49,17 +49,20 @@ func decodeNaturalTriggerDeclarations(header map[string]any) ([]naturalTriggerDe
 			return nil, fmt.Errorf("trigger %d: %w", index, err)
 		}
 		args["uuid"] = row["WFTriggerUUID"]
-		var identity, identityErr = schema.NativeTriggerUUID(args)
-		if identityErr != nil || identity == "" || identities[strings.ToUpper(identity)] {
-			return nil, fmt.Errorf("trigger %d has an unsupported or duplicate identity", index)
+		var identity, identityOK = row["WFTriggerUUID"].(string)
+		if !identityOK {
+			return nil, fmt.Errorf("trigger %d has an unsupported identity", index)
 		}
-		identities[strings.ToUpper(identity)] = true
+		identities = append(identities, identity)
 		var minimum = schema.NativeTriggerMinimumClientVersion(params)
 		var nativeMinimum, hasMinimum = row["WFTriggerMinimumClientVersion"]
 		if hasMinimum != (minimum != "") || (hasMinimum && nativeMinimum != minimum) {
 			return nil, fmt.Errorf("trigger %d has an unrepresentable minimum client version", index)
 		}
 		declarations = append(declarations, naturalTriggerDeclaration{family: family, args: args})
+	}
+	if err := schema.ValidateNativeTriggerIdentities(identities); err != nil {
+		return nil, err
 	}
 	return declarations, nil
 }

@@ -768,6 +768,15 @@ func (l *Lowerer) lowerTrigger(trig *syntax.TriggerDecl) error {
 	if triggerUUID == "" {
 		triggerUUID = l.GenerateUUID()
 	}
+	var identities = make([]string, 0, len(l.workflow.Triggers)+1)
+	for _, trigger := range l.workflow.Triggers {
+		var identity, _ = trigger["UUID"].(string)
+		identities = append(identities, identity)
+	}
+	identities = append(identities, triggerUUID)
+	if err := schema.ValidateNativeTriggerIdentities(identities); err != nil {
+		return err
+	}
 	triggerData := map[string]any{
 		"Identifier": appleID,
 		"Parameters": params,

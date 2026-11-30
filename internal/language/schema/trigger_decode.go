@@ -1,12 +1,12 @@
 package schema
 
 import (
+	"bytes"
 	"fmt"
 	"math"
 	"reflect"
 	"strings"
-
-	"howett.net/plist"
+	"time"
 )
 
 // DecodeNativeTrigger reverses the shared authoring codecs. A successful decode
@@ -25,7 +25,14 @@ func DecodeNativeTrigger(identifier string, params map[string]any) (string, map[
 	if family == "" || params == nil {
 		return "", nil, fmt.Errorf("trigger has no verified natural parameter codec")
 	}
+	var platform, platformErr = nativeTriggerPlatformForParameters(family, params)
+	if platformErr != nil {
+		return "", nil, platformErr
+	}
 	var args = map[string]any{}
+	if platform == "macos" {
+		args["platform"] = platform
+	}
 	if spec.EventKey != "" {
 		if event, present := params[spec.EventKey]; present {
 			args["event"] = event
@@ -38,12 +45,12 @@ func DecodeNativeTrigger(identifier string, params map[string]any) (string, map[
 		}
 		args["apps"] = apps
 	}
-	for _, field := range extendedTriggerFields[strings.ToLower(family)] {
+	for _, field := range nativeTriggerFields(family, platform) {
 		var raw, present = params[field.wire]
 		if !present {
 			continue
 		}
-		var value, err = decodeNativeTriggerField(strings.ToLower(family), field, raw)
+		var value, err = decodeNativeTriggerField(strings.ToLower(family), platform, field, raw)
 		if err != nil {
 			return "", nil, fmt.Errorf("trigger %s parameter %s: %w", family, field.alias, err)
 		}
@@ -77,7 +84,7 @@ func DecodeNativeTrigger(identifier string, params map[string]any) (string, map[
 	return family, args, nil
 }
 
-func decodeNativeTriggerField(family string, field triggerField, raw any) (any, error) {
+func decodeNativeTriggerField(family, platform string, field triggerField, raw any) (any, error) {
 	// Most fields already have the same source and native shape. Reuse their
 	// forward validators before considering the few transformed native types.
 	if encoded, err := field.encode(raw); err == nil && nativeTriggerPlistEqual(encoded, raw) {
@@ -87,6 +94,9 @@ func decodeNativeTriggerField(family string, field triggerField, raw any) (any, 
 	case "senders", "recipients":
 		return decodeTriggerContactHandles(raw)
 	case "time", "start", "end":
+		if platform == "macos" {
+			return decodeMacTriggerClock(raw)
+		}
 		return decodeTriggerClock(raw)
 	case "location":
 		return decodeTriggerLocation(raw)
@@ -183,19 +193,95 @@ func decodeTriggerLocation(raw any) (any, error) {
 	return map[string]any{"name": outer["locationName"], "latitude": location["latitude"], "longitude": location["longitude"]}, nil
 }
 
-// Compare through the production plist codec so integer Go widths and slice
-// carriers normalize as they do during compilation. Plist real, integer, bool,
-// date and data types remain distinct; no JSON or workflow normalization occurs.
+// Normalize Go integer widths and slice carriers, not plist scalar values.
+// Binary encoding itself can round a Date, and reflect.DeepEqual equates real
+// negative and positive zero; neither is a sufficient natural-import gate.
 func nativeTriggerPlistEqual(a, b any) bool {
-	var normalized [2]any
-	for i, value := range []any{a, b} {
-		var encoded, err = plist.Marshal(value, plist.BinaryFormat)
-		if err != nil {
-			return false
-		}
-		if _, err = plist.Unmarshal(encoded, &normalized[i]); err != nil {
-			return false
-		}
+	if av, anegative, ainteger := nativeTriggerInteger(a); ainteger {
+		var bv, bnegative, binteger = nativeTriggerInteger(b)
+		return binteger && av == bv && anegative == bnegative
 	}
-	return reflect.DeepEqual(normalized[0], normalized[1])
+	switch x := a.(type) {
+	case nil:
+		return b == nil
+	case bool:
+		var y, ok = b.(bool)
+		return ok && x == y
+	case string:
+		var y, ok = b.(string)
+		return ok && x == y
+	case float32:
+		return nativeTriggerPlistEqual(float64(x), b)
+	case float64:
+		var y float64
+		switch value := b.(type) {
+		case float32:
+			y = float64(value)
+		case float64:
+			y = value
+		default:
+			return false
+		}
+		return x == y && math.Signbit(x) == math.Signbit(y)
+	case time.Time:
+		var y, ok = b.(time.Time)
+		return ok && x.Equal(y)
+	case []byte:
+		var y, ok = b.([]byte)
+		return ok && bytes.Equal(x, y)
+	case map[string]any:
+		var y, ok = b.(map[string]any)
+		if !ok || len(x) != len(y) {
+			return false
+		}
+		for key, value := range x {
+			var other, present = y[key]
+			if !present || !nativeTriggerPlistEqual(value, other) {
+				return false
+			}
+		}
+		return true
+	case []any, []string:
+		var left, _ = nativeTriggerArray(a)
+		var right, ok = nativeTriggerArray(b)
+		if !ok || len(left) != len(right) {
+			return false
+		}
+		for index, value := range left {
+			if !nativeTriggerPlistEqual(value, right[index]) {
+				return false
+			}
+		}
+		return true
+	}
+	return false
+}
+
+func nativeTriggerInteger(value any) (uint64, bool, bool) {
+	var reflected = reflect.ValueOf(value)
+	if !reflected.IsValid() {
+		return 0, false, false
+	}
+	switch reflected.Kind() {
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		var number = reflected.Int()
+		return uint64(number), number < 0, true
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		return reflected.Uint(), false, true
+	}
+	return 0, false, false
+}
+
+func nativeTriggerArray(value any) ([]any, bool) {
+	switch array := value.(type) {
+	case []any:
+		return array, true
+	case []string:
+		var result = make([]any, len(array))
+		for index, item := range array {
+			result[index] = item
+		}
+		return result, true
+	}
+	return nil, false
 }
