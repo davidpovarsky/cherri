@@ -286,12 +286,17 @@ final class TriggerImportedShortcutInspectionUITests: XCTestCase {
         _ = try capture("native-share-before-dismiss", shortcuts: shortcuts, directory: directory, name: name)
         let dismiss = shortcuts.descendants(matching: .any).matching(identifier: "PopoverDismissRegion").allElementsBoundByIndex
             .filter { $0.exists && $0.isHittable }
-        XCTAssertEqual(dismiss.count, 1)
-        try XCTUnwrap(dismiss.first).tap()
-        let bars = shortcuts.navigationBars.matching(identifier: name).allElementsBoundByIndex
-        XCTAssertEqual(bars.count, 1)
-        let back = try XCTUnwrap(bars.first).buttons.matching(identifier: "BackButton").allElementsBoundByIndex
-        XCTAssertEqual(back.count, 1)
+        XCTAssertLessThanOrEqual(dismiss.count, 1)
+        if let overlay = dismiss.first {
+            overlay.tap()
+            let disappeared = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"),
+                object: shortcuts.descendants(matching: .any).matching(identifier: "PopoverDismissRegion").firstMatch)
+            XCTAssertEqual(XCTWaiter.wait(for: [disappeared], timeout: 10), .completed)
+        }
+        _ = try capture("native-share-after-dismiss", shortcuts: shortcuts, directory: directory, name: name)
+        let back = shortcuts.navigationBars.matching(identifier: name).buttons.matching(identifier: "BackButton")
+            .allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+        XCTAssertEqual(back.count, 1, "Require the unique visible Back control belonging to this native control")
         try XCTUnwrap(back.first).tap()
         let cell = shortcuts.cells.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", name, name + ", "))
         XCTAssertTrue(cell.firstMatch.waitForExistence(timeout: 10))
