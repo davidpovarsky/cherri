@@ -272,4 +272,109 @@ check(!scopeBudget.accepts(scopedCompleted, waitCompleted: true),
 check(scopedEditorWait.takeCompleted(waitCompleted: true) == nil,
       "scoped observation still permits only one consumption")
 
+
+// E07 calls the same real bounded helper as these controls. The clock and
+// waiter are injected only here; no control supplies an actual UI result.
+let paneClock = StartupTestClock()
+var paneReads = 0
+var paneWaits = 0
+check(CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value }, predicate: {
+    paneReads += 1
+    paneClock.value = 0.4
+    return true
+}, waiting: { _ in paneWaits += 1; return false }), "current ready state avoids a polling delay")
+check(paneReads == 1 && paneWaits == 0, "early readiness uses exactly one real predicate and no waiter")
+
+paneClock.value = 0
+var remainingAllowance: TimeInterval?
+var laterReady = false
+let panePredicate = { () -> Bool in
+    paneReads += 1
+    paneClock.value += 0.7
+    return laterReady
+}
+check(CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value },
+    predicate: panePredicate, waiting: { remaining in
+        paneWaits += 1
+        remainingAllowance = remaining
+        laterReady = true
+        return panePredicate()
+    }), "later readiness still requires a completed real predicate wait")
+check(remainingAllowance == 2.3 && paneClock.value == 1.4,
+      "initial predicate cost is subtracted from the same three second deadline")
+
+paneClock.value = 0
+var forbiddenWaits = 0
+check(!CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value },
+    predicate: { paneClock.value = 3.001; return true },
+    waiting: { _ in forbiddenWaits += 1; return true }),
+    "an immediate predicate returning late cannot authorize success")
+check(forbiddenWaits == 0, "late immediate result cannot start another wait")
+
+paneClock.value = 0
+check(CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value },
+    predicate: { paneClock.value = 3; return true }, waiting: { _ in false }),
+    "exact original deadline remains inclusive for a completed observation")
+
+paneClock.value = 3
+let readsBeforeExpired = paneReads
+check(!CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value },
+    predicate: { paneReads += 1; return true }, waiting: { _ in true }),
+    "expired entry cannot query or wait")
+check(paneReads == readsBeforeExpired, "expired entry does not issue an extra accessibility read")
+
+paneClock.value = 0
+check(!CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value },
+    predicate: { paneClock.value = 0.5; return false },
+    waiting: { remaining in
+        check(remaining == 2.5, "never-ready wait receives only the remaining allowance")
+        paneClock.value = 3
+        return false
+    }), "never-ready wait remains a failure at the original deadline")
+
+paneClock.value = 0
+var falseWaitReads = 0
+check(!CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value },
+    predicate: { falseWaitReads += 1; return false }, waiting: { _ in false }),
+    "incomplete waiter cannot claim success")
+check(falseWaitReads == 1, "failure is not repaired by a post-timeout predicate reread")
+
+paneClock.value = 0
+check(!CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value },
+    predicate: { false }, waiting: { _ in paneClock.value = 3.001; return true }),
+    "late completed waiter cannot exceed three seconds")
+paneClock.value = 1
+check(!CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value },
+    predicate: { paneClock.value = 0.5; return true }, waiting: { _ in true }),
+    "clock reversal during the immediate read fails closed")
+paneClock.value = 1
+check(!CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value },
+    predicate: { false }, waiting: { _ in paneClock.value = 0.5; return true }),
+    "clock reversal during waiting fails closed")
+for invalid in [TimeInterval.nan, TimeInterval.infinity, -TimeInterval.infinity] {
+    paneClock.value = 0
+    check(!CherriDeadlinePredicateWait.evaluate(deadline: invalid, now: { paneClock.value },
+        predicate: { true }, waiting: { _ in true }), "nonfinite deadline cannot authorize readiness")
+    paneClock.value = invalid
+    check(!CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value },
+        predicate: { true }, waiting: { _ in true }), "nonfinite clock cannot authorize readiness")
+}
+
+enum PaneObservationError: Error { case unavailable }
+paneClock.value = 0
+do {
+    _ = try CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value },
+        predicate: { throw PaneObservationError.unavailable }, waiting: { _ in true })
+    fatalError("FAIL: immediate observation error was swallowed")
+} catch PaneObservationError.unavailable {
+    check(true, "immediate observation error propagates without acceptance")
+}
+do {
+    _ = try CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { paneClock.value },
+        predicate: { false }, waiting: { _ in throw PaneObservationError.unavailable })
+    fatalError("FAIL: waiter error was swallowed")
+} catch PaneObservationError.unavailable {
+    check(true, "waiter error propagates without acceptance")
+}
+
 print("PASS_LOCAL_STARTUP_DEADLINE_CONTROLS: \(checked); Apple UI NOT_RUN")

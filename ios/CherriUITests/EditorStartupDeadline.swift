@@ -173,3 +173,27 @@ struct CherriEditorStartupDeadline {
         return waitCompleted && state.interactiveEditor
     }
 }
+
+
+/// Evaluate current UI state before paying the predicate expectation's polling
+/// delay. The same absolute deadline includes both this read and any later wait.
+enum CherriDeadlinePredicateWait {
+    static func evaluate(
+        deadline: TimeInterval,
+        now: () -> TimeInterval = { ProcessInfo.processInfo.systemUptime },
+        predicate: () throws -> Bool,
+        waiting: (TimeInterval) throws -> Bool
+    ) rethrows -> Bool {
+        let started = now()
+        guard deadline.isFinite, started.isFinite, started < deadline else { return false }
+        let ready = try predicate()
+        let observed = now()
+        guard observed.isFinite, observed >= started, observed <= deadline else { return false }
+        if ready { return true }
+        let remaining = deadline - observed
+        guard remaining.isFinite, remaining > 0 else { return false }
+        let completed = try waiting(remaining)
+        let finished = now()
+        return completed && finished.isFinite && finished >= observed && finished <= deadline
+    }
+}
