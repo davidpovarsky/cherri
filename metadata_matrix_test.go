@@ -298,7 +298,11 @@ func lang002CompileNormalizedGraph(t *testing.T, filename, source string) []Shor
 	}
 	// Snapshot the graph and release the global backend transaction before
 	// compiling the independent control. Never nest canonical sessions.
-	return lang002NormalizedGraph(actions)
+	normalized, err := lang002NormalizedGraph(actions)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return normalized
 }
 
 func lang002QuickLookStringGraph(actions []ShortcutAction, expected string) error {
@@ -343,7 +347,22 @@ func lang002CloneActions(actions []ShortcutAction) []ShortcutAction {
 	return cloned
 }
 
-func lang002NormalizedGraph(actions []ShortcutAction) []ShortcutAction {
+func lang002NormalizedGraph(actions []ShortcutAction) ([]ShortcutAction, error) {
+	if len(actions) < 2 || actions[1].WFWorkflowActionIdentifier != "is.workflow.actions.previewdocument" || actions[1].debugSource == nil {
+		return nil, fmt.Errorf("expected Quick Look private source proof before normalization")
+	}
+	// Private provenance binds the original parameter graph, including generated
+	// reference UUIDs. Validate that proof before changing those same UUIDs.
+	for i, action := range actions {
+		if proof := action.debugSource; proof != nil {
+			id, _ := action.WFWorkflowActionParameters["UUID"].(string)
+			if proof.identifier != action.WFWorkflowActionIdentifier || proof.parameters == "" ||
+				proof.parameters != debugSourceParameters(action) ||
+				(proof.outputUUID != "" && proof.outputUUID != id) || !proof.sourceType.Valid() {
+				return nil, fmt.Errorf("invalid private source proof for action %d", i)
+			}
+		}
+	}
 	normalized := lang002CloneActions(actions)
 	for i := range normalized {
 		if _, present := normalized[i].WFWorkflowActionParameters["UUID"]; present {
@@ -353,7 +372,63 @@ func lang002NormalizedGraph(actions []ShortcutAction) []ShortcutAction {
 	input := normalized[1].WFWorkflowActionParameters["WFInput"].(WFTextTokenAttachment)
 	input.Value.OutputUUID = "LANG002_ACTION_0"
 	normalized[1].WFWorkflowActionParameters["WFInput"] = input
-	return normalized
+	for i := range normalized {
+		if proof := normalized[i].debugSource; proof != nil {
+			copy := *proof
+			if copy.outputUUID != "" {
+				copy.outputUUID, _ = normalized[i].WFWorkflowActionParameters["UUID"].(string)
+			}
+			copy.parameters = debugSourceParameters(normalized[i])
+			normalized[i].debugSource = &copy
+		}
+	}
+	return normalized, nil
+}
+
+func TestLANG002PrivateSourceProofRejectsCorruption(t *testing.T) {
+	session := compileMetaSourceToSession(t, "lang002_private_proof", lang002EnumSource)
+	defer session.Close()
+	actual := session.shortcut.WFWorkflowActions
+	if actual[1].debugSource == nil {
+		t.Fatal("expected actual Quick Look private source proof")
+	}
+	var missing = lang002CloneActions(actual)
+	missing[1].debugSource = nil
+	if normalized, err := lang002NormalizedGraph(missing); err == nil || normalized != nil {
+		t.Fatal("missing private proof was accepted before normalization")
+	}
+	for _, fingerprint := range []string{"", strings.Repeat("0", 64)} {
+		damaged := lang002CloneActions(actual)
+		proof := *damaged[1].debugSource
+		proof.parameters = fingerprint
+		damaged[1].debugSource = &proof
+		if _, err := lang002NormalizedGraph(damaged); err == nil {
+			t.Fatal("corrupted private fingerprint was accepted before normalization")
+		}
+	}
+}
+
+func TestLANG002NormalizationPreservesOriginalProof(t *testing.T) {
+	session := compileMetaSourceToSession(t, "lang002_private_snapshot", lang002EnumSource)
+	defer session.Close()
+	actual := session.shortcut.WFWorkflowActions
+	if actual[1].debugSource == nil {
+		t.Fatal("expected actual Quick Look private source proof")
+	}
+	before := *actual[1].debugSource
+	normalized, err := lang002NormalizedGraph(actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(*actual[1].debugSource, before) ||
+		actual[1].debugSource.parameters != debugSourceParameters(actual[1]) {
+		t.Fatal("normalization changed the original compiler proof")
+	}
+	proof := normalized[1].debugSource
+	if proof == actual[1].debugSource || proof.identifier != before.identifier ||
+		proof.sourceType != before.sourceType || proof.parameters != debugSourceParameters(normalized[1]) {
+		t.Fatal("normalized proof must retain its original type and bind only the normalized graph")
+	}
 }
 
 func TestLANG002ScalarReferenceOracleRejectsCorruption(t *testing.T) {

@@ -3677,6 +3677,111 @@
       "reason": "Original cache task 1220544665232085 required closing the direct nested-List gap. The change adds a bounded archive and reconstruction contract without deriving source types from native values or widening general Optional, mixed Map/cell, File or Legacy-container semantics.",
       "evidence": "Frozen CACHE source be7b2417036a402813a9bb54be4d14d5aa634015, tree 4e3bdd18df27e2e4dd37cad031731878b4cd7e73: original hosted compiler run https://github.com/davidpovarsky/cherri/actions/runs/46225614020 passed 166 named events in 3 packages and retained 101 emitted records. Accepted primary declared-action model: 55 graphs / 165 mode runs / 4,824 scenarios; result SHA256 aaafe8eb43102457564aa2e2c8f8dcd27d0530257ef930cd7ad55e48599edcab. Causal result SHA256 a58d22214e133270b1f8a9db9f92beb3d1282bf533e75bb2f696bdf12785f6b6 contains 17 control groups: 15 with 3 declared-mode entries each and 2 static carrier checks; 45 mode entries are not the total underlying execution count. Peer causal acceptance SHA256 3f785b0565307dfa0d5c6c89315713d7614e9798fd44576a3608b09d02660a71 and ROOT acceptance SHA256 66f9968b55b34a1e56b337c97c031dac33f6e3b12e06181e300dda5b6d35a170 bind the original controls. Final handoff02 SHA256 4e3340fecf4c500d1ee0ca0c476cf06dfe1c6c5a1fd8d2456a7e6e734015f0c2. PRIMARY implementation d15225652032d2f2ac6ff66ca9e7957c1ac603d5, tree c7b6a01dfce333d24b43a450b35b0edc92e4401d, contains 21 changed paths: 20 component paths and the exact public synthetic fixture gitignore exception; 8,207 tracked files. Source-only adoption receipt SHA256 af9a432324c2c4472c17d5a37f60f7bf6507bfa9384c0d8409a6f83edec59f6b records 18 closed groups and zero Go, test or native executions. Matching integrated-source qualification remains pending.",
       "note": "This separate non-circular metadata row anchors the actual implementation commit without amending it. The historical source-proven recursive cache row, firstForkCommit 83f1e9ac97901a2739bb3663273c7df1fa9c020a, carrier 458d9cc20766deafdf30e2c7aa1e32955d80d829, original counts and failures remain unchanged. The initial integration packaging failure SHA256 5ebcd311d78c5fd15167b3b4a1ca7509c19a5f282f9744799f9a5e45614e7e87 remains preserved; the continuation used the single public-fixture exception and ordinary Git add, without widening private-file ignores. Compiler and model results belong to their original CACHE source and are not restamped onto PRIMARY. The model's DictionaryKey projection correction is not Apple runtime proof. Typed causal comparator rejections are not relabeled as production-guard rejections. Matching integrated-source compiler/reference/consumer qualification and signed native persistence, missing-key, clock, parser/storage error, physical iPad and cross-run behavior remain separate. No general Optional/None, Map-containing direct nested List, null/Date/File collection leaf, Record/Legacy-container, full macro/179 or release acceptance is granted."
+    },
+    {
+      "name": "P10R15 shared native automation trigger registry and typed codecs",
+      "locations": [
+        "internal/language/schema/trigger_native.go",
+        "internal/language/schema/trigger_fields.go",
+        "internal/language/schema/trigger_advanced.go",
+        "internal/language/schema/trigger_platform.go",
+        "internal/language/lower/native_trigger.go"
+      ],
+      "firstForkCommit": "410b412dd90b992c525d12de4734856b52ef0241",
+      "change": "Add one native trigger registry for both Legacy and V2, with all 28 named families, typed original fields/conditions/recurrence, validated identities and explicit iOS/macOS Date shapes. Preserve the original seven valid family defaults and require native on-device configuration for local resources.",
+      "reason": "Approved P10R15 Stage 1 and task1220997629973240 require genuine shared-core native parameters rather than raw preservation as an implementation substitute.",
+      "evidence": "docs/language-v2/native-trigger-preview-qualification-20261130.md; initial registry410b412d, all28 e4ce1568, advanced54131fde, admissionb06d80b9/8de965e1 and explicitMac0e586938. Clean integrated7a193ac8 executed56groups/406PASS,0FAIL,0SKIP.",
+      "note": "Compiler/discovery/component scope only. Apple discovery and typed plist roundtrip are not automatic-event execution. Stage1/full179, current release gates, hardware and promotion remain separate."
+    },
+    {
+      "name": "P10R15 native automation input and associated-content binding",
+      "locations": [
+        "internal/language/schema/trigger_inputs.go",
+        "native_trigger_input.go",
+        "native_trigger_input_test.go",
+        "internal/language/service/trigger_input_test.go"
+      ],
+      "firstForkCommit": "f9c0181cb8f90a97840d86b2194218ed530f283b",
+      "change": "Bind native trigger output references, aliases, interpolation and property aggrandizements through the existing compiler pipeline for nine witnessed input families. Expose notification Associated Content as native content; keep explicit dictionary selection distinct.",
+      "reason": "The approved trigger stage requires native input/output variables and notification-associated input without reducing native content to raw dictionary payloads.",
+      "evidence": "docs/language-v2/native-trigger-preview-qualification-20261130.md; native input/property witnesses in docs/apple-runtime/triggers-27; included in exact7a193ac8 integrated406PASS component gate.",
+      "note": "Native property witnesses and emitted graphs do not prove automatic delivery. Signed current notification fixture has been transferred; end-to-end event/input verification remains open."
+    },
+    {
+      "name": "P10R15 natural trigger import and strict typed fidelity",
+      "locations": [
+        "native_trigger_decompile.go",
+        "internal/language/schema/trigger_decode.go",
+        "internal/language/schema/trigger_decode_advanced.go",
+        "internal/language/schema/trigger_native_metadata.go",
+        "internal/language/schema/trigger_identity.go"
+      ],
+      "firstForkCommit": "31d6aedfc0946b1cb6b8c9b9908c222e55f046d4",
+      "change": "Decode supported native trigger lists into editable named Cherri declarations using the shared schema. Preserve typed app/calendar metadata, original UUIDs, macOS Dates and strict scalar/Data/UID distinctions. Reject duplicate identities and retain unknown whole-list data only in the separate compatibility path.",
+      "reason": "Natural decompilation must be editable and type-preserving; a lossless envelope cannot replace native trigger support.",
+      "evidence": "docs/language-v2/native-trigger-preview-qualification-20261130.md; follow-up68023151 and6fcbddb6; all28 natural and advanced cases plus original migration contracts in clean7a193ac8 component gate.",
+      "note": "Atomic compatibility fallback is explicitly separate from a successful natural conversion. No arbitrary unseen native shape or Apple event runtime acceptance is implied."
+    },
+    {
+      "name": "P10R15 exact native Date serialization in the shared plist path",
+      "locations": [
+        "plist_format.go",
+        "third_party/go-plist/bplist_generator.go",
+        "third_party/go-plist/bplist_parser.go",
+        "third_party/go-plist/LOCAL_PATCH.md",
+        "native_trigger_date_serialization_test.go"
+      ],
+      "firstForkCommit": "363978c530550b639447d2bc58b6c6e6f9e518e2",
+      "change": "Select XML or binary from actual marshaled values across the existing Legacy/V2/import/signing paths, preserving representable fractional Dates and rejecting loss. Correct the pinned upstream binary Date integer/epoch conversion, finite/range guards and nearest-nanosecond decoding in the existing dependency.",
+      "reason": "Native macOS trigger Date values exposed both Apple XML fractional-Date limits and upstream binary Date rounding/UnixNano overflow. Fixing only trigger metadata would leave shared serialization paths inconsistent.",
+      "evidence": "docs/language-v2/native-trigger-preview-qualification-20261130.md; originalRED7PASS/10FAIL, rootGREEN21PASS and finaldependency484PASS receipts retain source plus changed-file hashes; integrated7a193ac8 gate retests production Dates; native Foundation wire witness SHAe588e91a33d2bd00213a35ac6b371ad3a23edbd64acf2f314e238dc2027b6f3a.",
+      "note": "No tolerance or second serializer is introduced. Intrinsically unrepresentable Date precision remains an error. DependencyCI and Nix hash are updated in32d827ca; actual full hosted/Nix validation remains required."
+    },
+    {
+      "name": "P10R15 generated native trigger discovery and consumer reference",
+      "locations": [
+        "internal/language/schema/trigger_catalog.go",
+        "internal/language/protocol/trigger_metadata_test.go",
+        "tools/language-docs/triggers.go",
+        "docs/language-v2/triggers-reference.md",
+        "ios/CherriApp/Documentation/DocumentationIndex.swift",
+        "tools/p10r15/verify_documentation_consumers.py",
+        "skills/cherri-shortcuts/SKILL.md"
+      ],
+      "firstForkCommit": "85763ba36eb44ca40faf80bf57e743b7a0ffd549",
+      "change": "Expose trigger catalog/fingerprint from the same registry and generate its reference. Bind the additional trigger page into the existing iOS/documentation/Skill contract and retain required json-object.awk helper. Document validated installation resolution and native automation authoring.",
+      "reason": "The catalog, compiler, editor, documentation and Skill must consume one current source of truth and exact compiler/docs release tuple.",
+      "evidence": "docs/language-v2/native-trigger-preview-qualification-20261130.md; consumer contracts58fb26e6 and authoring instructionsaddddc95. Exact component tests and five actual new guide example compilations are separately retained; published tuple is pending.",
+      "note": "triggerFingerprint identifies discovery metadata, not every codec semantic. No personal ChatGPT Skill installation, public docs deployment, installed iOS proof or remote promotion is claimed by source edits."
+    },
+    {
+      "name": "P10R15 local plist dependency acceptance fingerprint closure",
+      "locations": [
+        "tools/p10r3/generate_catalog_and_pack_ledgers.py",
+        "tools/p10r3/generate_action_contract_coverage.py",
+        "tools/p10r3/test_coverage_and_gates.py",
+        "tools/p10r3/test_action_contract_coverage.py"
+      ],
+      "firstForkCommit": "f1f45ac06d89078bd8dac195e3f2d9b3c9ee4beb",
+      "change": "Include recursive local plist Go inputs and its module files in both existing acceptance fingerprint engines; preserve conservative test-file inclusion and invalidate receipts on dependency add/change/remove.",
+      "reason": "A go.mod replace target is an actual compiler input even when the root module files do not change; omitting it permits stale source evidence.",
+      "evidence": "docs/apple-runtime/triggers-27/candidate-component-20261130/manifest.json; original24421e5d RED exposed7 failures and GREEN ran4 focused tests with0fail/skip, receipt SHA658b3874147ef9e3df2cbcdb78edbbe6be2e2fe6aa43b8ee0a000d7741416025.",
+      "note": "This closes input ownership only. Original505/C0/C1/C2/56 reports must be regenerated from a new frozen source; historical receipts are not restamped."
+    },
+    {
+      "name": "P10R15 native trigger event evidence and signed-import binding",
+      "locations": [
+        "tools/shortcut-runtime/trigger_signed_import.py",
+        "tools/shortcuts-simulator-qa/XcodeProject/Shared/QATriggerAutomationEventContract.swift",
+        "tools/shortcuts-simulator-qa/XcodeProject/ReceiverApp/TriggerAutomationEventReceiver.swift",
+        "tools/shortcuts-simulator-qa/XcodeProject/ReceiverApp/TriggerNotificationFixture.swift",
+        "tools/shortcuts-simulator-qa/XcodeProject/UITests/TriggerImportedShortcutInspectionUITests.swift"
+      ],
+      "firstForkCommit": "c52a77a5251233976218dc14269e3fae6121e77a",
+      "change": "Add a prearmed synthetic notification/event contract separate from x-callback, normal Apple permission/delivery probes, and signed-file import control bound to actual native before/after stored graphs. Reject malformed endpoint/nonces and ambiguous imported identities.",
+      "reason": "A signed file, parsed plist or rendered card is insufficient evidence of native trigger execution and associated input. The shared QA must retain exact source/file/event identity and genuine permission chronology.",
+      "evidence": "docs/language-v2/native-trigger-preview-qualification-20261130.md; committed original native UI Text output and notification consent/delivery witnesses. Follow-ups4fd66131/b30f7a0c/aaf30560 preserve original strict gates; exact1f0aaa39 contract tests3PASS.",
+      "note": "Receipt automaticTriggerVerified and callerIdentityVerified remain false until independent native evidence qualifies them. Historical control/delivery results do not certify the pending newly compiled fixture or all28 automatic events."
     }
   ]
 }

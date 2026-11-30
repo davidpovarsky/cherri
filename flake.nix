@@ -32,7 +32,11 @@
 
             src = ./.;
 
-            vendorHash = "sha256-5hACp6B2eO82pv470E/dIMbKAO1Z/PI978pSzOB7Wtk=";
+            vendorHash = "sha256-vMNKveNbPSTNh0tUh2AzGY6aoDucHhr0fUrGSFjoZI8=";
+
+            # The pinned plist dependency is its own Go module. Test it through
+            # the parent module replacement, not as an installable Cherri tool.
+            excludedPackages = [ "third_party/go-plist" ];
 
             # Only run tests that don't require network access
             # TestDecomp is excluded due to a pre-existing bug

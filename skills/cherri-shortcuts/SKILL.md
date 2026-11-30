@@ -1,6 +1,6 @@
 ---
 name: cherri-shortcuts
-description: Create, inspect, compile, sign, import, decompile and repair Apple Shortcuts with the real Cherri CLI. Use when building a Shortcut, editing an existing shared plist or unsigned .shortcut, translating requirements into Cherri, discovering actions or glyphs, diagnosing compiler errors, or preparing a signed deliverable. Includes the preserved-original import, edit, compare and sign workflow. Intended for Open Minis, iSH, Alpine or POSIX agent environments.
+description: Create, inspect, compile, sign, import, decompile and repair Apple Shortcuts with the real Cherri CLI. Use when building a Shortcut or native automation trigger, editing an existing shared plist or unsigned .shortcut, translating requirements into Cherri, discovering actions or glyphs, diagnosing compiler errors, or preparing a signed deliverable. Includes the preserved-original import, edit, compare and sign workflow. Intended for Open Minis, iSH, Alpine or POSIX agent environments.
 ---
 
 # Cherri Shortcuts
@@ -23,6 +23,20 @@ sh "$SKILL_DIR/scripts/setup.sh"
 ```
 
 `setup.sh` prefers a bundled Linux/ARM64 Cherri binary when present. Otherwise it installs the minimal Alpine build dependencies, clones Cherri, builds it once, and caches it under `/var/minis/cherri/`.
+
+After doctor or setup succeeds, resolve the validated installation in the current
+shell before using the direct CLI examples below:
+
+```sh
+. "$SKILL_DIR/scripts/common.sh"
+. "$SKILL_DIR/scripts/installation.sh"
+CHERRI_BIN=$(resolve_cherri_installation)
+export CHERRI_BIN
+```
+
+The resolver verifies the compiler and migration tool against the pinned
+compatibility manifest and their byte receipts; a missing or mismatched pair
+must be repaired by setup before authoring.
 
 ## Create a new Shortcut
 
@@ -72,6 +86,43 @@ sh "$SKILL_DIR/scripts/build.sh" source.cherri output.shortcut --signed
 
 9. Verify a signed result starts with `AEA1`. The build wrapper performs this format check automatically; it does not establish successful Apple import or execution.
 10. Return both the `.cherri` source and final `.shortcut` when practical so the workflow remains editable and reproducible.
+
+## Native automation triggers
+
+For an automation request, inspect the pinned compiler's capabilities and search
+the generated trigger reference before choosing a family, event or parameter:
+
+```sh
+"$CHERRI_BIN" --capabilities-json
+sh "$SKILL_DIR/scripts/search-docs.sh" WFNotificationTrigger
+```
+
+Read the `triggers` entries and `triggerFingerprint` from that same compiler.
+Use the named `trigger` declaration and typed parameter forms in the current
+guide; do not substitute `native.workflow`, `rawPlist` or a preservation envelope
+for a supported trigger parameter.
+
+Use the family's witnessed native input only when the capabilities expose one.
+For notification attachments, use `NotificationInput["Associated Content"]`
+and keep the native content value until the requested action consumes it. Bare
+property selection and explicit `.dictionary[...]` selection have different
+meanings. Consult the generated reference for other native notification
+properties instead of inventing names.
+
+Select `platform: "macos"` explicitly for the documented macOS Date fields;
+the host running the compiler does not select the target wire format. Preserve
+an imported trigger's explicit UUID when editing it. Unsupported precision,
+unknown fields and duplicate identities must remain errors or a separately
+identified compatibility fallback, not a successful natural conversion.
+
+When the user requests Legacy source, use the documented typed `#trigger`
+directive with the real CLI's explicit `--mode=legacy` route. The standard
+authoring/build wrapper remains V2 by default.
+
+Complete local file, folder or disk selection in Apple Shortcuts on the target
+device. Preserve Apple's consent and enablement steps. A signed AEA1 file, a
+decoded plist or a rendered trigger card does not establish event execution;
+verify the actual event and input separately before reporting runtime success.
 
 ## Edit an existing Shortcut (first-class workflow)
 

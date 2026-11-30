@@ -1,0 +1,78 @@
+{
+  "schema": "cherri-native-ui-control-evidence/1",
+  "observedUTC": "2026-11-30T01:26:52.047415+00:00",
+  "simulatorUdid": "7DED8116-041A-4AE5-A7F9-41681C5A0333",
+  "runtime": "iOS 27.2 24B8117",
+  "nativeTextControl": "created and run through native Shortcuts UI and official x-callback URL; no compiler artifact",
+  "notificationSource": "ordinary native authorization and getDeliveredNotifications exact request/attachment evidence",
+  "compilerTriggerEventVerified": false,
+  "notificationUIWrapperNote": "Sentinel SSH wrapper reached its 20-second deadline; remote Xcode test completed independently, confirmed by the completed xcresult (1 passed test) and native log TEST SUCCEEDED. No rerun.",
+  "files": [
+    {
+      "path": "native-ui-control-runtime-witness.json",
+      "sha256": "68ed5cdd1cb1a9a6a5160cbd9ccfa477d24d7aa8d1b46cca4581836a0b3b7ff5",
+      "bytes": 1151,
+      "originalMacPath": "/Users/m1/builds/cherri-trigger-native-stage1-20261130/native-text-control-runtime/result.json"
+    },
+    {
+      "path": "native-notification-delivery-witness.json",
+      "sha256": "e1be794a292ad258bddbd8b37ddb92fc6d70997527600902463724a34d133597",
+      "bytes": 1259,
+      "originalMacPath": "/Users/m1/builds/cherri-trigger-native-stage1-20261130/notification-consent-d4304882bea245a691a169314a39c042/native-delivery-receipt.json"
+    },
+    {
+      "path": "native-notification-consent-witness.json",
+      "sha256": "0e138aa4487baa36de1937b458dea6da48498ffbd01cb527daecd4c91ef82430",
+      "bytes": 1110,
+      "originalMacPath": "/Users/m1/builds/cherri-trigger-native-stage1-20261130/notification-consent-d4304882bea245a691a169314a39c042/backgrounded.json"
+    },
+    {
+      "path": "native-notification-consent-test-result.json",
+      "sha256": "8f897c35af34795c39d98eacc0295a94f77d9c14f8a44ac169dafa42f0a95979",
+      "bytes": 1045,
+      "originalMacPath": "/Users/m1/builds/cherri-trigger-native-stage1-20261130/notification-consent-d4304882bea245a691a169314a39c042/xcresult-summary.json"
+    },
+    {
+      "path": "native-event-contract-test-result.json",
+      "sha256": "ae65ef8b72459888da322909539b69de57f1c563efcb59eab214ae7c9142fbc4",
+      "bytes": 1045,
+      "originalMacPath": "/Users/m1/builds/cherri-trigger-native-stage1-20261130/automation-event-contract-tests-v2.xcresult",
+      "scope": "2 pure in-memory contract tests and 1 native File export selector test; no automation-event URL opened"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "tools/shortcut-runtime/trigger_signed_import.py",
+      "sha256": "f82f760e9e99dba7b700ab2a2a47aae5339b3f05c20ed7fab1a4b15fcaf58969"
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/XcodeProject/ReceiverApp/ReceiverApp.swift",
+      "sha256": "bd9df5a1431211fd1635613fa5bb42ee0f67bc32dd0924549f5f2afe019a6543"
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/XcodeProject/ReceiverApp/TriggerNotificationFixture.swift",
+      "sha256": "3d0c17a9ca95930eea84740157b3d47fd02e3b8e65cc2689b7c5caf34a93ec94"
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/XcodeProject/ReceiverApp/TriggerAutomationEventReceiver.swift",
+      "sha256": "673daaa901898bdd2c97e94f8624d02c8a428da27bd0376d1df9adff7e4f9be7"
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/XcodeProject/Shared/QATriggerAutomationEventContract.swift",
+      "sha256": "4b5f42dc3fa35b36aab4f98d886a87ba2f395395e4e9c5a425cc900d9c3c51b0"
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/XcodeProject/UITests/TriggerImportedShortcutInspectionUITests.swift",
+      "sha256": "46c763c5af0958a7a17be3aeb23e59f0a57d91cd0e14055c6d148616f9bbbe41"
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/XcodeProject/UITests/TriggerNotificationPermissionUITests.swift",
+      "sha256": "5da0dbfc33b1a38d374eb6a8379293f254401383983e555aba60203a1a2574a4"
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/XcodeProject/UITests/TriggerAutomationEventContractTests.swift",
+      "sha256": "abbaa2244aaf163296a3300c4ca4321f57783f2f086bf110c3cd2fab9c72622e"
+    }
+  ],
+  "sourceCommitSha": "7eded13c9ae74b4fc084b61146a130d56ffce184"
+}

@@ -1,0 +1,29 @@
+{
+  "start": 1796002232.0098064,
+  "head": "7a193ac89d663dabd748711302cdc5aadd7ed1f5",
+  "changes": {},
+  "command": [
+    "/mnt/development/tooling/cherri-go/mod/golang.org/toolchain@v0.0.1-go1.24.13.linux-arm64/bin/go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=7m",
+    "-run",
+    "(Trigger|^TestLANG002|^TestMETA|^TestNativeDate)",
+    ".",
+    "./internal/language/schema",
+    "./internal/language/protocol",
+    "./internal/language/service",
+    "./internal/language/migrate",
+    "./internal/language/lower"
+  ],
+  "end": 1796002309.270907,
+  "exit": 0,
+  "log_sha256": "d6593efb17c15925e69ff7c98010da98b20c816c9109440eb047e7cfa1cd5da5",
+  "outcomes": {
+    "pass": 406,
+    "fail": 0,
+    "skip": 0
+  },
+  "top_level_pass": 56
+}

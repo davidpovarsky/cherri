@@ -398,6 +398,9 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 	scope.Define(&Symbol{Name: "builtin", Type: types.Unknown, Initialized: true})
 	scope.Define(&Symbol{Name: "Clipboard", Type: types.AnyContent, Initialized: true, nativeReferenceTarget: true})
 	scope.Define(&Symbol{Name: "ShortcutInput", Type: types.AnyContent, Initialized: true, nativeReferenceTarget: true})
+	for _, input := range schema.NativeTriggerInputs() {
+		scope.Define(&Symbol{Name: input.Name, Type: types.AnyContent, Initialized: true, nativeReferenceTarget: true})
+	}
 	scope.Define(&Symbol{Name: "Ask", Type: types.Unknown, Initialized: true, nativeReferenceTarget: true})
 	scope.Define(&Symbol{Name: "Device", Type: types.NewMap(types.Text, types.AnyContent), Initialized: true, nativeReferenceTarget: true})
 	scope.Define(&Symbol{Name: "CurrentDate", Type: types.Date, Initialized: true, nativeReferenceTarget: true})

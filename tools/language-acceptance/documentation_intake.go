@@ -22,7 +22,7 @@ const documentationReceiptPrefix = "[CHERRI_DOCS_RECEIPT] "
 
 var documentationSourcePaths = []string{
 	"fork-language/index.md", "fork-language/guide.md",
-	"fork-language/actions.md", "fork-language/migration.md",
+	"fork-language/actions.md", "fork-language/migration.md", "fork-language/triggers.md",
 }
 
 var documentationAppTests = []string{
@@ -186,7 +186,7 @@ func documentationSourceMap(files []documentationSourceFile) (map[string]string,
 	}
 	var result = make(map[string]string)
 	if len(files) != len(expected) {
-		return nil, fmt.Errorf("documentation source count differs from four canonical paths")
+		return nil, fmt.Errorf("documentation source count differs from five canonical paths")
 	}
 	for _, file := range files {
 		if !expected[file.Path] || result[file.Path] != "" || !documentationHash(file.SHA256, 64) {
@@ -380,7 +380,7 @@ func validateDocumentationApp(record EvidenceRecord, manifest *EvidenceManifest,
 	var generated documentationGenerationReceipt
 	if err := decodeDocumentationJSON(artifacts["documentation-receipt.json"], &generated); err != nil ||
 		generated.DocsCommit != pins.DocsCommit || generated.CompilerCommit != pins.CompilerCommit ||
-		generated.SourceFiles != 4 || generated.Sections != len(index.Sections) ||
+		generated.SourceFiles != len(documentationSourcePaths) || generated.Sections != len(index.Sections) ||
 		generated.Bytes != len(artifacts["documentation-index.json"]) ||
 		generated.SHA256 != identities["documentation-index.json"].SHA256 {
 		return fmt.Errorf("D03 canonical generation receipt does not bind the exact bundle")

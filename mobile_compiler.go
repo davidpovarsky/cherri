@@ -5,7 +5,6 @@
 package main
 
 import (
-	"bytes"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
@@ -306,20 +305,18 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 	initParse()
 	generateShortcutWithProfile(profile)
 
-	var buf bytes.Buffer
-	enc := plist.NewEncoder(&buf)
-	enc.Indent("\t")
+	var payload any = shortcut
 	if importedWorkflowHeader != nil {
-		merged := mergeWorkflowHeaderMapWithDialect("legacy", importedWorkflowHeader, shortcut.WFWorkflowActions, exactActionParamsPresence, shortcut, false)
-		if err := enc.Encode(merged); err != nil {
-			panic(err)
-		}
-	} else {
-		if err := enc.Encode(shortcut); err != nil {
-			panic(err)
+		var mergeErr error
+		payload, mergeErr = mergeWorkflowHeaderMapWithDialect("legacy", importedWorkflowHeader, shortcut.WFWorkflowActions, exactActionParamsPresence, shortcut, false)
+		if mergeErr != nil {
+			panic(mergeErr)
 		}
 	}
-	legacyBytes := buf.Bytes()
+	legacyBytes, encodingErr := marshalPlistPreserving(payload, "\t")
+	if encodingErr != nil {
+		panic(encodingErr)
+	}
 
 	response = mobileCompileResponse{
 		OK:          true,
@@ -476,7 +473,11 @@ func decompileForMobile(plistBytes []byte, requestedName string) (response mobil
 	mapControlFlowOutputs()
 	defineName()
 	decompileIcon()
-	decompileWorkflowMetadata()
+	rawDocument, documentErr := DecodeNativeShortcutDocument(plistBytes)
+	if documentErr != nil {
+		panic(embeddedCompilerPanic{message: documentErr.Error()})
+	}
+	decompileWorkflowMetadata(rawDocument.Header)
 	decompileActions()
 
 	return mobileCompileResponse{

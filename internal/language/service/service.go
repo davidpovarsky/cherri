@@ -275,6 +275,18 @@ func (s *Service) Complete(uri string, line, col int) []CompletionItem {
 		}
 	}
 
+	for _, input := range schema.NativeTriggerInputs() {
+		if typedContext {
+			if _, proven := compatible[input.Name]; !proven {
+				continue
+			}
+		}
+		items = append(items, CompletionItem{
+			Label: input.Name, Kind: CompletionKindVariable, Detail: "AnyContent (trigger input)",
+			Documentation: "Content supplied by the " + input.Family + " automation; requires the native trigger context.",
+		})
+	}
+
 	// 4. Action completions
 	for _, a := range append(s.documentRegistry(doc).AllActions(), s.documentRegistry(doc).CompilerMacros()...) {
 		items = append(items, CompletionItem{

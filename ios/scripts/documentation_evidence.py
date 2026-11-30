@@ -22,7 +22,7 @@ UI_STATE_BOOLS = frozenset(("syntheticSourceResetVerified", "searchExists", "que
                             "keyboardExists", "noResultsExists", "migrationButtonExists",
                             "migrationElementExists"))
 SOURCE_PATHS = frozenset("fork-language/" + name + ".md" for name in
-                         ("index", "guide", "actions", "migration"))
+                         ("index", "guide", "actions", "migration", "triggers"))
 PINS = {"docsCommit": 40, "compilerCommit": 40,
         "schemaFingerprint": 64, "macroFingerprint": 64}
 RECEIPT_KEYS = frozenset(("schemaVersion", "bundleSHA256", *PINS,
@@ -84,7 +84,7 @@ def parse_ui_state(line, active_test):
 
 def source_map(paths, hashes):
     require(isinstance(paths, list) and isinstance(hashes, list)
-            and len(paths) == len(hashes) == 4
+            and len(paths) == len(hashes) == len(SOURCE_PATHS)
             and all(isinstance(path, str) for path in paths)
             and set(paths) == SOURCE_PATHS
             and all(is_hex(value, 64) for value in hashes), "INVALID_SOURCE_PAIRS")
@@ -177,7 +177,7 @@ def load_artifacts(index_path, manifest_path, generation_path=None):
             and all(index.get(key) == manifest[key] for key in PINS),
             "INDEX_MANIFEST_MISMATCH")
     sources = index.get("sourceFiles")
-    require(isinstance(sources, list) and len(sources) == 4
+    require(isinstance(sources, list) and len(sources) == len(SOURCE_PATHS)
             and all(isinstance(row, dict) and set(row) == {"path", "sha256"}
                     for row in sources), "INVALID_INDEX_SOURCES")
     source_map([row["path"] for row in sources], [row["sha256"] for row in sources])
@@ -218,7 +218,7 @@ def load_artifacts(index_path, manifest_path, generation_path=None):
                 and set(generation) == {"docsCommit", "compilerCommit", "sourceFiles", "sections", "bytes", "sha256"}
                 and all(generation.get(key) == index[key] for key in ("docsCommit", "compilerCommit"))
                 and all(type(generation.get(key)) is int for key in ("sourceFiles", "sections", "bytes"))
-                and generation["sourceFiles"] == 4
+                and generation["sourceFiles"] == len(SOURCE_PATHS)
                 and generation["sections"] == len(sections)
                 and generation["bytes"] == len(index_bytes)
                 and generation["sha256"] == hashlib.sha256(index_bytes).hexdigest(),

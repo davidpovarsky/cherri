@@ -44,7 +44,10 @@ func compileDerivedUUIDLegacy(t *testing.T, source, name string, derive, reset b
 	filename, workflowName, contents = name+".cherri", name, source
 	initParse()
 	generateShortcut()
-	var merged = mergeWorkflowHeaderMapWithDialect("legacy", importedWorkflowHeader, shortcut.WFWorkflowActions, exactActionParamsPresence, shortcut, false)
+	var merged, mergeErr = mergeWorkflowHeaderMapWithDialect("legacy", importedWorkflowHeader, shortcut.WFWorkflowActions, exactActionParamsPresence, shortcut, false)
+	if mergeErr != nil {
+		t.Fatal(mergeErr)
+	}
 	data, err := plist.Marshal(merged, plist.XMLFormat)
 	if err != nil {
 		t.Fatal(err)

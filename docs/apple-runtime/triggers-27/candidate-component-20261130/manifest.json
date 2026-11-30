@@ -1,0 +1,112 @@
+{
+  "scope": "Original component evidence; historical source/file identities retained. Not a final release or native event acceptance.",
+  "files": [
+    {
+      "path": "stage1-integrated-attempt01.json",
+      "bytes": 752,
+      "sha256": "0a7d9e3c902abd8d558fe784cbc1eea3a87949d68c73e693396afd2ffbdf910f"
+    },
+    {
+      "path": "stage1-integrated-attempt01.jsonl.gz",
+      "bytes": 26704,
+      "sha256": "9eef8478e3d514a385cdc7b2447d6f4d9b7d4f1d0c21eb06b58a047a26dcd618",
+      "originalBytes": 402661,
+      "originalSHA256": "d6593efb17c15925e69ff7c98010da98b20c816c9109440eb047e7cfa1cd5da5"
+    },
+    {
+      "path": "date-serialization-attempt02.json",
+      "bytes": 1904,
+      "sha256": "c76a0d216524346054db26e6c7430a77b50fb2dc9787b1f825ad3cc3eb2e8a2b"
+    },
+    {
+      "path": "date-serialization-attempt02.jsonl.gz",
+      "bytes": 1816,
+      "sha256": "8e94d11688d60e33aacdae346ba2fb94d1a011c31874cf461d2410f40f48c8ac",
+      "originalBytes": 20019,
+      "originalSHA256": "447c8812d0e9c1d8b3b5ed506b52a8d87f64ea04679b41db90d971e50527ed84"
+    },
+    {
+      "path": "date-serialization-attempt03.json",
+      "bytes": 7869,
+      "sha256": "2ccc06e7a0c2cc31c398e48bbd0a2d74347cdc4d70fd3e6e6493bbece7dcc934"
+    },
+    {
+      "path": "date-serialization-attempt03.jsonl.gz",
+      "bytes": 1560,
+      "sha256": "2b67d4ce0c22a1f5f3a68a363aa87c11c2f6fd12fd5ac6614c33c58c93cec90f",
+      "originalBytes": 19744,
+      "originalSHA256": "630aa61ff90e154a92b7bdd1470f4f872e1765252c00a1cf19e9f76950602f23"
+    },
+    {
+      "path": "date-upstream-regression-attempt03.json",
+      "bytes": 7850,
+      "sha256": "a78f1442e32fa5c0a4ee7e5fa8df7b3ea313a65839db8ba7812093030a771809"
+    },
+    {
+      "path": "date-upstream-regression-attempt03.jsonl.gz",
+      "bytes": 25183,
+      "sha256": "3617c8b84519cd848a4f60a6515793e1f0046a2d10116c66eb0183b1cb1821e4",
+      "originalBytes": 375374,
+      "originalSHA256": "a754ab94d3f1079605180aa72f207bda05301804a196e1acd14e473e4519f4d1"
+    },
+    {
+      "path": "nix-vendorhash-evidence/baseline-result.json",
+      "bytes": 1483,
+      "sha256": "ca94c732eccb47d56c9ab8a180fea94d495024715857e1070b7b78a8382d8eeb"
+    },
+    {
+      "path": "nix-vendorhash-evidence/refresh-result.json",
+      "bytes": 2289,
+      "sha256": "02d0d01d55bb455fe75406b43991e8e3c9dda084f1002d751f74ff9646d58540"
+    },
+    {
+      "path": "nix-vendorhash-evidence/source-receipt.json",
+      "bytes": 1086,
+      "sha256": "38346270632d3caa28b045fb427d5be62e10441782bce2b1bc6f572aefaaa44e"
+    },
+    {
+      "path": "nix-vendorhash-evidence/baseline-computation.py",
+      "bytes": 3716,
+      "sha256": "2171aad49671b67155160ce0684b2286814e51723970d5c930afcaef30238380"
+    },
+    {
+      "path": "nix-vendorhash-evidence/refresh-computation.py",
+      "bytes": 5036,
+      "sha256": "9e9dbdd7c6ac8b7ec5557d38f28f6ebe647b7e1cf53e1e178d18bf490b162901"
+    },
+    {
+      "path": "nix-vendorhash-evidence/pinned-nixpkgs-module.nix",
+      "bytes": 13836,
+      "sha256": "900c27d06ceda969ebabddef5564f68f26d7267997ca270d4b76ca44671962a7"
+    },
+    {
+      "path": "plist-fingerprint-evidence/red-01-result.json",
+      "bytes": 1898,
+      "sha256": "ffd96d74145d1463568938d1f9be51fd6bdc615b697a0329b6bef088ce1d1596"
+    },
+    {
+      "path": "plist-fingerprint-evidence/red-01.stderr.original.gz",
+      "bytes": 663,
+      "sha256": "c37782678ac9f6f3fd25479447ea4e085e39dac7d9149f6ee78be9dc8247872a",
+      "originalBytes": 7903,
+      "originalSHA256": "32b334b24760de6175e90acd1b0e149def6002a589a26e3ec1277067852e34e8"
+    },
+    {
+      "path": "plist-fingerprint-evidence/green-01-result.json",
+      "bytes": 2240,
+      "sha256": "658b3874147ef9e3df2cbcdb78edbbe6be2e2fe6aa43b8ee0a000d7741416025"
+    },
+    {
+      "path": "plist-fingerprint-evidence/green-01.stderr.original.gz",
+      "bytes": 276,
+      "sha256": "ccf39ab81d964832d5b5b774b39c35bf45518648a223c5044ffe8955c189c84a",
+      "originalBytes": 800,
+      "originalSHA256": "31be7affb5c757cea2a9bac6f8bfa2d13de58a83967b09de8940186100660407"
+    },
+    {
+      "path": "plist-fingerprint-evidence/handoff.json",
+      "bytes": 820,
+      "sha256": "fabdf5a0b4a5bdb5c3c53e60a21632035a4c5945dc613731d96290f1bab519f5"
+    }
+  ]
+}

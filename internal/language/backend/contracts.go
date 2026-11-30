@@ -13,7 +13,7 @@ import (
 // CodecFingerprint returns the deterministic SHA256 fingerprint of the canonical backend codec contract.
 func CodecFingerprint() string {
 	const codecDescriptor = "cherri-canonical-codec:v2.2\n" +
-		"refs:ActionResult,MutableBinding,SystemValue,LoopItem,LoopIndex,LoopResult,ExtensionInput,AskEachTime\n" +
+		"refs:ActionResult,MutableBinding,SystemValue,LoopItem,LoopIndex,LoopResult,ExtensionInput,AskEachTime,TriggerOutput:TriggerIdentifier\n" +
 		"values:Nil,Bool,Int,Float,String,Reference,TextSegments,List,Dict,RawNative\n" +
 		"controls:If,Repeat,For,Menu:modes=0,1,2\n" +
 		"tokens:WFTextTokenAttachment,WFTextTokenString,WFDictionaryFieldValueItem,WFNumberSubstitutableState\n" +
@@ -41,6 +41,7 @@ const (
 	RefLoopResult
 	RefExtensionInput
 	RefAskEachTime
+	RefTriggerOutput
 )
 
 // Transformation represents an aggrandizement (property, coercion, dict key, etc.)
@@ -61,10 +62,11 @@ type Transformation struct {
 // Reference is a structured symbolic reference.
 type Reference struct {
 	// ExplicitNative retains an explicit native.ref origin without serializing it.
-	ExplicitNative bool `json:"-" plist:"-"`
-	Kind           ReferenceKind
-	ProducerID     string // action UUID or variable name
-	ProducerName   string // display / binding name
+	ExplicitNative    bool `json:"-" plist:"-"`
+	Kind              ReferenceKind
+	ProducerID        string // action UUID or variable name
+	ProducerName      string // display / binding name
+	TriggerIdentifier string // native trigger family; never an action UUID
 	// OmitOutputName preserves an explicitly nameless native ActionOutput.
 	// Ordinary generated references retain their historical ID-name default.
 	OmitOutputName  bool

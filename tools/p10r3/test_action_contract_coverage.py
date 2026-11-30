@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Adversarial evidence tests; no compiler, network, or private corpus needed."""
 import copy
+from pathlib import Path
+import tempfile
 import unittest
 import generate_action_contract_coverage as contracts
 
@@ -97,6 +99,36 @@ class ContractEvidenceTests(unittest.TestCase):
                 broken = {**receipt, field: value}
                 self.assertRaisesRegex(ValueError, message, contracts.validate_receipt,
                                        broken, "b" * 64, "c" * 64)
+
+    def test_local_plist_changes_invalidate_source_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            before = contracts.source_fingerprint(root)
+            receipt = {**self.receipt, "sourceFingerprint": before, "exitCode": 0,
+                       "command": contracts.TEST_COMMAND,
+                       "testExecuted": "TestP10_VerifyAndRecord505CatalogExecution"}
+            contracts.validate_receipt(receipt, before, "c" * 64)
+            for relative in ("third_party/go-plist/bplist_generator.go",
+                             "third_party/go-plist/bplist_parser.go",
+                             "third_party/go-plist/bplist_date_precision_test.go",
+                             "third_party/go-plist/internal/helper.go",
+                             "third_party/go-plist/go.mod", "third_party/go-plist/go.sum"):
+                with self.subTest(path=relative):
+                    source = root / relative
+                    source.parent.mkdir(parents=True, exist_ok=True)
+                    source.write_bytes(b"original local dependency input\n")
+                    added = contracts.source_fingerprint(root)
+                    self.assertNotEqual(before, added, relative + " was absent from fingerprint")
+                    self.assertRaisesRegex(ValueError, "STALE_SOURCE_EVIDENCE",
+                                           contracts.validate_receipt, receipt, added, "c" * 64)
+                    source.write_bytes(b"changed local dependency input\n")
+                    changed = contracts.source_fingerprint(root)
+                    self.assertNotEqual(added, changed, relative + " mutation was ignored")
+                    self.assertRaisesRegex(ValueError, "STALE_SOURCE_EVIDENCE",
+                                           contracts.validate_receipt, receipt, changed, "c" * 64)
+                    source.unlink()
+                    self.assertEqual(before, contracts.source_fingerprint(root))
+                    contracts.validate_receipt(receipt, before, "c" * 64)
 
     def test_boolean_strings_do_not_count_as_pass(self):
         self.evidence["entries"][0]["legacySupported"] = "true"

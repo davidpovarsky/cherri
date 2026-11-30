@@ -17,7 +17,7 @@ func documentationPython() (string, error) {
 }
 
 // The canonical generator comes from the same immutable K that ran the app.
-// Its pure helper consumes the exact four D Git blobs already checked above;
+// Its pure helper consumes the exact five D Git blobs already checked above;
 // declared source hashes alone cannot authorize invented or relabeled content.
 // This adapter deliberately contains no Markdown parser or second serializer.
 func canonicalDocumentationIndex(repository, implementation string, manifest []byte, sources map[string][]byte) ([]byte, error) {
@@ -26,7 +26,7 @@ func canonicalDocumentationIndex(repository, implementation string, manifest []b
 		return nil, fmt.Errorf("canonical documentation generator is unavailable at K: %w", sourceErr)
 	}
 	if len(sources) != len(documentationSourcePaths) {
-		return nil, fmt.Errorf("canonical documentation verification needs exactly four D blobs")
+		return nil, fmt.Errorf("canonical documentation verification needs exactly five D blobs")
 	}
 	var python, pythonErr = documentationPython()
 	if pythonErr != nil {

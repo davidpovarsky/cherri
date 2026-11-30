@@ -1,0 +1,63 @@
+{
+  "command": [
+    "runuser",
+    "-u",
+    "ubuntu",
+    "--",
+    "env",
+    "GOTOOLCHAIN=local",
+    "GOWORK=off",
+    "GOPROXY=off",
+    "GOSUMDB=off",
+    "GOFLAGS=",
+    "GOMAXPROCS=2",
+    "GOCACHE=/mnt/development/tooling/cherri-go/runtime-persistent-20261123/build-cache-restored-20261125",
+    "GOMODCACHE=/mnt/development/tooling/cherri-go/mod",
+    "GOTMPDIR=/mnt/development/projects/caches/cherri-staged-go-tmp-20261130",
+    "/mnt/development/tooling/cherri-go/mod/golang.org/toolchain@v0.0.1-go1.24.13.linux-arm64/bin/go",
+    "mod",
+    "vendor",
+    "-o",
+    "/mnt/development/projects/caches/cherri-nix-vendorhash-20261130/vendor"
+  ],
+  "returncode": 0,
+  "duration_seconds": 4.379,
+  "root_before": {
+    "go.mod": "34c29861931deaf11572abd63be752e5edbad045fad721f9d7c7b33dce016f53",
+    "go.sum": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c"
+  },
+  "root_after": {
+    "go.mod": "34c29861931deaf11572abd63be752e5edbad045fad721f9d7c7b33dce016f53",
+    "go.sum": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c"
+  },
+  "unchanged": true,
+  "root_vendor_exists": false,
+  "nar_sha256": "bcc34abde35b3d24cd874b54876033198e9aa03b9c1e1af47d4ac64858e8648f",
+  "vendorHash": "sha256-vMNKveNbPSTNh0tUh2AzGY6aoDucHhr0fUrGSFjoZI8=",
+  "nar_bytes": 151984720,
+  "files": 2339,
+  "file_bytes": 151475822,
+  "source_head": "7a193ac89d663dabd748711302cdc5aadd7ed1f5",
+  "previous_verified_current_hash": "sha256-kLZsty3Ya5lx4tQTvSmZCwznySeey9ZE9ISi0zgf+5U=",
+  "previous_current_receipt_sha256": "4a53f35d962e4b9133cb7eacd8f9fdda9d30efb3f3d0054bd1d463cc6bfe0acb",
+  "validated_baseline_hash": "sha256-5hACp6B2eO82pv470E/dIMbKAO1Z/PI978pSzOB7Wtk=",
+  "vendor_changes": [
+    {
+      "path": "howett.net/plist/LOCAL_PATCH.md",
+      "before": {
+        "path": "howett.net/plist/LOCAL_PATCH.md",
+        "bytes": 1880,
+        "executable": false,
+        "sha256": "b4142dd6589ad3891c174aa7bcea4ee1acd7261f850127b7b9ccde92ce4e4a93"
+      },
+      "after": {
+        "path": "howett.net/plist/LOCAL_PATCH.md",
+        "bytes": 1899,
+        "executable": false,
+        "sha256": "09432c5ffdc4d88b1cfd8d4ba60b498c904ef5c70d2a6d736941176a1327ece2"
+      }
+    }
+  ],
+  "only_expected_changed_path": true,
+  "own_vendor_output_removed": true
+}

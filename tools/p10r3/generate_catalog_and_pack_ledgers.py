@@ -31,6 +31,10 @@ DEPENDENCY_GLOBS = [
     "*.go",
     "go.mod",
     "go.sum",
+    # Local replacements are build inputs even when the root go.mod is unchanged.
+    "third_party/go-plist/**/*.go",
+    "third_party/go-plist/go.mod",
+    "third_party/go-plist/go.sum",
     "internal/**/*.go",
     "tools/language-schema/*.go",
     "tools/p10r3/generate_catalog_and_pack_ledgers.py",

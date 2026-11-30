@@ -112,15 +112,17 @@ type SourceEditResponse struct {
 
 // CapabilitiesResponse is emitted by `cherri --capabilities-json`.
 type CapabilitiesResponse struct {
-	MacroFingerprint     string                 `json:"macroFingerprint"`
-	CompilerMacros       []*schema.ActionSchema `json:"compilerMacros"`
-	LanguageVersion      string                 `json:"languageVersion"`
-	CatalogSchemaVersion string                 `json:"catalogSchemaVersion"`
-	ProtocolVersion      string                 `json:"protocolVersion"`
-	SchemaFingerprint    string                 `json:"schemaFingerprint"`
-	CodecFingerprint     string                 `json:"codecFingerprint"`
-	ActionCount          int                    `json:"actionCount"`
-	Features             []string               `json:"features"`
+	Triggers             []schema.NativeTriggerCatalogEntry `json:"triggers"`
+	TriggerFingerprint   string                             `json:"triggerFingerprint"`
+	MacroFingerprint     string                             `json:"macroFingerprint"`
+	CompilerMacros       []*schema.ActionSchema             `json:"compilerMacros"`
+	LanguageVersion      string                             `json:"languageVersion"`
+	CatalogSchemaVersion string                             `json:"catalogSchemaVersion"`
+	ProtocolVersion      string                             `json:"protocolVersion"`
+	SchemaFingerprint    string                             `json:"schemaFingerprint"`
+	CodecFingerprint     string                             `json:"codecFingerprint"`
+	ActionCount          int                                `json:"actionCount"`
+	Features             []string                           `json:"features"`
 }
 
 // ToDiagnosticItem converts an internal Diagnostic to a wire protocol DiagnosticItem.
@@ -159,6 +161,8 @@ func BuildCapabilities(reg *schema.Registry) CapabilitiesResponse {
 		reg = schema.DefaultRegistry()
 	}
 	return CapabilitiesResponse{
+		Triggers:             schema.NativeTriggerCatalog(),
+		TriggerFingerprint:   schema.NativeTriggerFingerprint(),
 		LanguageVersion:      schema.LanguageVersion,
 		CatalogSchemaVersion: schema.CatalogSchemaVersion,
 		ProtocolVersion:      ProtocolVersion,
@@ -180,6 +184,9 @@ func BuildCapabilities(reg *schema.Registry) CapabilitiesResponse {
 			"zero_based_indexing",
 			"compiler_macro_metadata",
 			"compile_time_build_profiles",
+			"native_trigger_authoring",
+			"native_trigger_inputs",
+			"natural_trigger_import",
 		},
 	}
 }

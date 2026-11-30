@@ -473,18 +473,16 @@ func mapToStruct(data any, structure any) {
 		return
 	}
 	normalized := normalizePlistNumbers(data)
-	var plistBytes, marshalErr = plist.Marshal(normalized, plist.XMLFormat)
+	var plistBytes, marshalErr = marshalPlistPreserving(normalized, "")
 	if marshalErr != nil {
-		if args.Using("debug") {
-			fmt.Fprintf(os.Stderr, "mapToStruct marshal error: %v\n", marshalErr)
-		}
+		exit(fmt.Sprintf("cannot convert native plist value: %v", marshalErr))
 		return
 	}
 
 	var _, unmarshalErr = plist.Unmarshal(plistBytes, structure)
 	if unmarshalErr != nil {
 		// Attempt fallback using Binary plist format
-		if binBytes, binErr := plist.Marshal(normalized, plist.BinaryFormat); binErr == nil {
+		if binBytes, binErr := marshalBinaryPlistPreserving(normalized); binErr == nil {
 			_, _ = plist.Unmarshal(binBytes, structure)
 		} else if args.Using("debug") {
 			fmt.Fprintf(os.Stderr, "mapToStruct unmarshal error: %v\n", unmarshalErr)

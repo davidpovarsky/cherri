@@ -248,7 +248,7 @@ func requestSignedShortcutExplicit(service *SigningService, inPath, outPath stri
 		}
 		xmlData = raw
 	} else if len(shortcut.WFWorkflowActions) > 0 {
-		xmlData, marshalErr = plist.Marshal(shortcut, plist.XMLFormat)
+		xmlData, marshalErr = marshalPlistPreserving(shortcut, "")
 		if marshalErr != nil {
 			return nil, fmt.Errorf("failed to marshal shortcut plist: %w", marshalErr)
 		}

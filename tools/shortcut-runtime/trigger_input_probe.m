@@ -1,0 +1,19 @@
+// Synthetic read-only trigger variable metadata probe. No Shortcut database access.
+// Identifiers are generated from the shared schema and supplied as a JSON file.
+#import <Foundation/Foundation.h>
+#import <objc/runtime.h>
+#import <objc/message.h>
+#import <dlfcn.h>
+static id get0(id o,const char *name){SEL s=sel_registerName(name);return [o respondsToSelector:s]?((id(*)(id,SEL))objc_msgSend)(o,s):nil;}
+static id safe(id value){if(!value)return NSNull.null;if([value isKindOfClass:NSString.class]||[value isKindOfClass:NSNumber.class]||value==NSNull.null)return value;if([value isKindOfClass:NSArray.class]){NSMutableArray*a=[NSMutableArray array];for(id x in value)[a addObject:safe(x)];return a;}if([value isKindOfClass:NSDictionary.class]){NSMutableDictionary*d=[NSMutableDictionary dictionary];for(id k in value)d[[k description]]=safe(value[k]);return d;}if([value isKindOfClass:NSDate.class])return @{@"date":@([value timeIntervalSince1970])};if([value isKindOfClass:NSData.class])return @{@"dataBase64":[value base64EncodedStringWithOptions:0]};return @{@"class":NSStringFromClass([value class])};}
+static void out(id value){NSError*e=nil;NSData*d=[NSJSONSerialization dataWithJSONObject:safe(value) options:NSJSONWritingSortedKeys error:&e];if(!d){fprintf(stderr,"JSON: %s\n",e.description.UTF8String);return;}puts([[NSString alloc]initWithData:d encoding:NSUTF8StringEncoding].UTF8String);}
+static NSArray *methods(Class c){unsigned n=0;Method*m=class_copyMethodList(c,&n);NSMutableArray*r=[NSMutableArray array];for(unsigned i=0;i<n;i++){[r addObject:@{@"selector":NSStringFromSelector(method_getName(m[i])),@"encoding":@(method_getTypeEncoding(m[i]))}];}free(m);return r;}
+int main(int argc,char**argv){@autoreleasepool{
+if(argc!=2)return 1;
+NSData*d=[NSData dataWithContentsOfFile:@(argv[1])];NSError*e=nil;NSArray*ids=[NSJSONSerialization JSONObjectWithData:d options:0 error:&e];if(![ids isKindOfClass:NSArray.class])return 2;
+if(!dlopen("/System/Library/PrivateFrameworks/WorkflowKit.framework/WorkflowKit",RTLD_LAZY|RTLD_LOCAL)){fprintf(stderr,"%s\n",dlerror());return 3;}
+Class cls=NSClassFromString(@"WFTriggerInputVariable");if(!cls)return 4;
+out(@{@"kind":@"environment",@"os":[NSProcessInfo processInfo].operatingSystemVersionString,@"registryCount":@(ids.count)});
+for(NSDictionary *entry in ids){NSString*i=entry[@"identifier"];@try{Class content=((Class(*)(id,SEL,id))objc_msgSend)(cls,sel_registerName("contentItemClassForTriggerWithIdentifier:"),i);id variable=((id(*)(id,SEL,id,id,id))objc_msgSend)([cls alloc],sel_registerName("initWithVariableProvider:triggerIdentifier:aggrandizements:"),nil,i,@[]);out(@{@"kind":@"triggerInput",@"family":entry[@"family"],@"identifier":i,@"contentClass":content?NSStringFromClass(content):NSNull.null,@"variableClass":variable?NSStringFromClass([variable class]):NSNull.null,@"serialized":get0(variable,"serializedRepresentation")?:NSNull.null});}@catch(NSException*x){out(@{@"kind":@"exception",@"family":entry[@"family"],@"name":x.name,@"reason":x.reason?:@""});}}
+for(NSString*name in @[@"WFTriggerInputVariable",@"WFNotificationContentItem",@"WFPropertyVariableAggrandizement",@"WFCoercionVariableAggrandizement",@"WFVariableAggrandizement"]){Class c=NSClassFromString(name);if(!c){out(@{@"kind":@"classAbsent",@"name":name});continue;}out(@{@"kind":@"classMethods",@"name":name,@"methods":methods(object_getClass(c))});out(@{@"kind":@"instanceMethods",@"name":name,@"methods":methods(c)});if([name isEqualToString:@"WFNotificationContentItem"]){for(NSString*s in @[@"properties",@"propertyDefinitions",@"defaultProperty",@"defaultPropertyName",@"propertyNames"]){@try{if([c respondsToSelector:NSSelectorFromString(s)])out(@{@"kind":@"notificationPropertyMetadata",@"selector":s,@"value":safe(get0(c,s.UTF8String))});}@catch(NSException*x){out(@{@"kind":@"metadataException",@"selector":s,@"reason":x.reason?:@""});}}}}
+}return 0;}

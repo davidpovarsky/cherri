@@ -6,7 +6,6 @@
 package main
 
 import (
-	"bytes"
 	"fmt"
 	"strings"
 
@@ -14,7 +13,6 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/backend"
 	"github.com/electrikmilk/cherri/internal/language/ir"
 	"github.com/electrikmilk/cherri/internal/language/schema"
-	"howett.net/plist"
 )
 
 type CanonicalBackendSession struct {
@@ -508,9 +506,10 @@ func sanitizeRawParamValueContext(v any, inAttachmentsByRange bool) any {
 			return nil
 		}
 		desc := ReferenceDescriptor{
-			Kind:       tok.Type,
-			OutputUUID: tok.OutputUUID,
-			OutputName: tok.OutputName,
+			Kind:              tok.Type,
+			TriggerIdentifier: tok.TriggerIdentifier,
+			OutputUUID:        tok.OutputUUID,
+			OutputName:        tok.OutputName,
 		}
 		if tok.Type == "Variable" {
 			desc.VariableName = tok.OutputName
@@ -1128,7 +1127,7 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 				s.shortcut.WFWorkflowInputContentItemClasses = schema.DefaultInputContentItemClasses()
 			}
 		}
-		merged := mergeWorkflowHeaderMapWithDialect(
+		merged, mergeErr := mergeWorkflowHeaderMapWithDialect(
 			"v2",
 			s.rawWorkflow,
 			s.shortcut.WFWorkflowActions,
@@ -1136,19 +1135,10 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 			s.shortcut,
 			!s.rawWorkflowExact,
 		)
-		var buf bytes.Buffer
-		format := plist.XMLFormat
-		if plistValueHasXMLUnsafeStringChar(merged) {
-			format = plist.BinaryFormat
+		if mergeErr != nil {
+			return nil, mergeErr
 		}
-		enc := plist.NewEncoderForFormat(&buf, format)
-		if format == plist.XMLFormat {
-			enc.Indent("\t")
-		}
-		if err := enc.Encode(merged); err != nil {
-			return nil, fmt.Errorf("plist encoding error: %w", err)
-		}
-		return buf.Bytes(), nil
+		return marshalPlistPreserving(merged, "\t")
 	}
 
 	if len(s.shortcut.WFWorkflowTypes) == 0 {
@@ -1158,13 +1148,7 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 		s.shortcut.WFWorkflowInputContentItemClasses = schema.DefaultInputContentItemClasses()
 	}
 
-	var buf bytes.Buffer
-	enc := plist.NewEncoder(&buf)
-	enc.Indent("\t")
-	if err := enc.Encode(s.shortcut); err != nil {
-		return nil, fmt.Errorf("plist encoding error: %w", err)
-	}
-	return buf.Bytes(), nil
+	return marshalPlistPreserving(s.shortcut, "\t")
 }
 
 func toExplicitDictionaryFieldValue(v WFDictionaryFieldValue) WFDictionaryFieldValue {

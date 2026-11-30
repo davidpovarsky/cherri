@@ -359,7 +359,12 @@ class TestP10CoverageAndGates(unittest.TestCase):
             before = gen.compute_input_dependency_fingerprint(root)
             for relative in ("build_profile.go", "internal/language/lower/short_circuit.go",
                              "internal/language/analysis/new_guard.go", "go.sum",
-                             "tools/p10r3/run_release_gates.py"):
+                             "tools/p10r3/run_release_gates.py",
+                             "third_party/go-plist/bplist_generator.go",
+                             "third_party/go-plist/bplist_parser.go",
+                             "third_party/go-plist/bplist_date_precision_test.go",
+                             "third_party/go-plist/internal/helper.go",
+                             "third_party/go-plist/go.mod", "third_party/go-plist/go.sum"):
                 source = root / relative
                 source.parent.mkdir(parents=True, exist_ok=True)
                 source.write_bytes(b"original compiler input\n")

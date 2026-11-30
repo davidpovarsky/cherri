@@ -41,3 +41,6 @@ require (
 	modernc.org/memory v1.7.2 // indirect
 	modernc.org/sqlite v1.28.0 // indirect
 )
+
+// v1.0.1 with the isolated native Date precision correction; see LOCAL_PATCH.md.
+replace howett.net/plist => ./third_party/go-plist

@@ -1,0 +1,38 @@
+{
+  "source_base": "32d827ca98c04f999422d6a78ddda52755719be0",
+  "command": [
+    "runuser",
+    "-u",
+    "ubuntu",
+    "--",
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_coverage_and_gates.TestP10CoverageAndGates.test_c5_fingerprint_covers_new_compiler_and_lowering_files",
+    "test_action_contract_coverage.ContractEvidenceTests.test_local_plist_changes_invalidate_source_receipt"
+  ],
+  "cwd": "/mnt/development/projects/agent-workspaces/cherri-plist-fingerprint-20261130/tools/p10r3",
+  "started_utc": "2026-11-30T01:47:45.416783+00:00",
+  "finished_utc": "2026-11-30T01:47:45.632759+00:00",
+  "elapsed_seconds": 0.21596836298704147,
+  "exit_code": 1,
+  "timeout_seconds": 30,
+  "before": {
+    "tools/p10r3/generate_catalog_and_pack_ledgers.py": "213153c9db35eb069c93e03acaa4f71f008f51bd078fcaf3ff11e2a95adbf418",
+    "tools/p10r3/generate_action_contract_coverage.py": "99c33e84117cd9e048ef701aba24d1b95e75598479c50474e563cb8ead41e392",
+    "tools/p10r3/test_coverage_and_gates.py": "28da3c06d04ff72a503a160e6d8b15cdba3db4f83a5c029334e050451040c735",
+    "tools/p10r3/test_action_contract_coverage.py": "dac416406987ba3c563496e5a4c92a984b6a779bfd007926b380702a223b968f"
+  },
+  "after": {
+    "tools/p10r3/generate_catalog_and_pack_ledgers.py": "213153c9db35eb069c93e03acaa4f71f008f51bd078fcaf3ff11e2a95adbf418",
+    "tools/p10r3/generate_action_contract_coverage.py": "99c33e84117cd9e048ef701aba24d1b95e75598479c50474e563cb8ead41e392",
+    "tools/p10r3/test_coverage_and_gates.py": "28da3c06d04ff72a503a160e6d8b15cdba3db4f83a5c029334e050451040c735",
+    "tools/p10r3/test_action_contract_coverage.py": "dac416406987ba3c563496e5a4c92a984b6a779bfd007926b380702a223b968f"
+  },
+  "source_unchanged": true,
+  "scope": "New causal fingerprint controls against unchanged production lists; no compiler or producer execution."
+}
