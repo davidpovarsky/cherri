@@ -348,6 +348,9 @@ func lang002CloneActions(actions []ShortcutAction) []ShortcutAction {
 }
 
 func lang002NormalizedGraph(actions []ShortcutAction) ([]ShortcutAction, error) {
+	if len(actions) < 2 || actions[1].WFWorkflowActionIdentifier != "is.workflow.actions.previewdocument" || actions[1].debugSource == nil {
+		return nil, fmt.Errorf("expected Quick Look private source proof before normalization")
+	}
 	// Private provenance binds the original parameter graph, including generated
 	// reference UUIDs. Validate that proof before changing those same UUIDs.
 	for i, action := range actions {
@@ -388,6 +391,11 @@ func TestLANG002PrivateSourceProofRejectsCorruption(t *testing.T) {
 	actual := session.shortcut.WFWorkflowActions
 	if actual[1].debugSource == nil {
 		t.Fatal("expected actual Quick Look private source proof")
+	}
+	var missing = lang002CloneActions(actual)
+	missing[1].debugSource = nil
+	if normalized, err := lang002NormalizedGraph(missing); err == nil || normalized != nil {
+		t.Fatal("missing private proof was accepted before normalization")
 	}
 	for _, fingerprint := range []string{"", strings.Repeat("0", 64)} {
 		damaged := lang002CloneActions(actual)
