@@ -59,7 +59,14 @@ func TestPaginateSelectorCanonicalContract(t *testing.T) {
 			case "output":
 				changed.OutputType = types.NewList(types.Unknown)
 			case "native":
-				changed.AppleIdentifier = "is.workflow.actions.getvariable"
+				native, found := registry.LookupAction("getListItem")
+				if !found || native.CompilerConstruct || native.AppleIdentifier == selector.AppleIdentifier {
+					t.Fatal("native override control requires a distinct canonical action")
+				}
+				changed.AppleIdentifier = native.AppleIdentifier
+			}
+			if reflect.DeepEqual(changed, selector) {
+				t.Fatal("authority corruption must change the original descriptor")
 			}
 			if PaginateSelectorBody(call, changed) != nil {
 				t.Fatal("altered descriptor acquired selector authority")
@@ -137,11 +144,13 @@ func TestPaginateSelectorValueDomainAndCacheABI(t *testing.T) {
 		accepted bool
 	}{
 		{"false", types.Bool, true}, {"zero", types.Number, true}, {"text", types.Text, true},
-		{"none", types.NewOptional(types.Unknown), true}, {"nullable", types.NewOptional(types.Bool), true},
+		{"none", types.OptionalType{Inner: types.Unknown}, true}, {"nullable", types.NewOptional(types.Bool), true},
 		{"nested_list", types.NewList(types.NewList(types.Number)), true}, {"map_list", types.NewMap(types.Text, types.NewList(types.Bool)), true},
 		{"opaque_native_dictionary", types.NewMap(types.Text, types.AnyContent), true},
 		{"file", types.File, false}, {"nested_file", types.NewList(types.File), false}, {"optional_file", types.NewOptional(types.File), false},
 		{"untyped_native", types.AnyContent, false}, {"unknown", types.Unknown, false}, {"void", types.Void, false},
+		{"unqualified_optional_unknown", types.NewOptional(types.Unknown), false},
+		{"unqualified_optional_native", types.NewOptional(types.AnyContent), false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			if PaginateSelectorValueType(tc.value) != tc.accepted {
