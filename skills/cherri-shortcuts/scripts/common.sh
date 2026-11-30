@@ -19,7 +19,7 @@ json_file_is_valid_object() {
   [ "$_json_size" -le 8388608 ] || return 1
   _json_without_nul=$(LC_ALL=C tr -d '\000' < "$_json_file" | wc -c) || return 1
   [ "$_json_size" -eq "$_json_without_nul" ] || return 1
-  json_parse_object < "$_json_file"
+  json_parse_object "${2:-}" "${3:-}" < "$_json_file"
 }
 
 json_extract_string() {
@@ -193,17 +193,20 @@ validate_cherri_bin() (
     echo "Cherri binary failed --capabilities-json: $_cand" >&2
     return 1
   fi
-  if ! json_file_is_valid_object "$_cap_file"; then
+  # Parse the complete original capability document once. Preserve raw values
+  # and absence/types in a small projection for the existing field checks.
+  if ! _cap_contract=$(json_file_is_valid_object "$_cap_file" \
+      'languageVersion,catalogSchemaVersion,protocolVersion,schemaFingerprint,codecFingerprint,macroFingerprint' project); then
     echo "Cherri binary returned malformed JSON from --capabilities-json: $_cand" >&2
     return 1
   fi
 
-  _actual_lang=$(json_parse_object languageVersion < "$_cap_file")
-  _actual_cat=$(json_parse_object catalogSchemaVersion < "$_cap_file")
-  _actual_protocol=$(json_parse_object protocolVersion < "$_cap_file")
-  _actual_fp=$(json_parse_object schemaFingerprint < "$_cap_file")
-  _actual_codec_fp=$(json_parse_object codecFingerprint < "$_cap_file")
-  _actual_macro_fp=$(json_parse_object macroFingerprint < "$_cap_file")
+  _actual_lang=$(json_extract_string "$_cap_contract" languageVersion)
+  _actual_cat=$(json_extract_string "$_cap_contract" catalogSchemaVersion)
+  _actual_protocol=$(json_extract_string "$_cap_contract" protocolVersion)
+  _actual_fp=$(json_extract_string "$_cap_contract" schemaFingerprint)
+  _actual_codec_fp=$(json_extract_string "$_cap_contract" codecFingerprint)
+  _actual_macro_fp=$(json_extract_string "$_cap_contract" macroFingerprint)
 
   if [ "$_actual_lang" != "$MANIFEST_LANG_VERSION" ]; then
     echo "Cherri languageVersion mismatch in $_cand: expected $MANIFEST_LANG_VERSION, got ${_actual_lang:-<missing>}" >&2
