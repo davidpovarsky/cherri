@@ -205,12 +205,23 @@ enum CherriDeadlinePredicateWait {
 /// call may still block past that deadline and must then fail. The outer test
 /// and process timeouts remain responsible for execution bounds.
 enum CherriEditorStartupPollingWait {
+    /// Keep the native default call nonthrowing when its predicate is nonthrowing.
+    /// Passing this literal pause explicitly lets rethrows depend on the predicate;
+    /// a default argument typed as throwing would make every omitted-pause call throw.
     static func evaluate(
         deadline: TimeInterval,
         now: () -> TimeInterval = { ProcessInfo.processInfo.systemUptime },
-        pause: (TimeInterval) throws -> Void = {
+        predicate: () throws -> Bool
+    ) rethrows -> Bool {
+        try evaluate(deadline: deadline, now: now, pause: {
             RunLoop.current.run(until: Date(timeIntervalSinceNow: $0))
-        },
+        }, predicate: predicate)
+    }
+
+    static func evaluate(
+        deadline: TimeInterval,
+        now: () -> TimeInterval = { ProcessInfo.processInfo.systemUptime },
+        pause: (TimeInterval) throws -> Void,
         predicate: () throws -> Bool
     ) rethrows -> Bool {
         var previous = now()

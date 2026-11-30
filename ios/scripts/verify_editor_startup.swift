@@ -523,4 +523,38 @@ do {
     check(true, "startup pause errors propagate without acceptance")
 }
 
+// Compile the exact omitted-pause native call surface without try. The original
+// default-typed throwing pause fails compilation here even for a plain predicate.
+let defaultImmediate = CherriEditorStartupPollingWait.evaluate(
+    deadline: ProcessInfo.processInfo.systemUptime + 6
+) { true }
+check(defaultImmediate, "the native default call accepts a current nonthrowing observation")
+
+var defaultExpiredReads = 0
+let defaultExpired = CherriEditorStartupPollingWait.evaluate(deadline: -1) {
+    defaultExpiredReads += 1
+    return true
+}
+check(!defaultExpired && defaultExpiredReads == 0,
+      "the default call cannot evaluate a predicate after its deadline")
+
+var defaultPollingReads = 0
+let defaultPolling = CherriEditorStartupPollingWait.evaluate(
+    deadline: ProcessInfo.processInfo.systemUptime + 6
+) {
+    defaultPollingReads += 1
+    return defaultPollingReads == 2
+}
+check(defaultPolling && defaultPollingReads == 2,
+      "the default RunLoop pause forwards to the unchanged bounded polling core")
+
+do {
+    _ = try CherriEditorStartupPollingWait.evaluate(
+        deadline: ProcessInfo.processInfo.systemUptime + 6
+    ) { throw PaneObservationError.unavailable }
+    fatalError("FAIL: the default call swallowed an observation error")
+} catch PaneObservationError.unavailable {
+    check(true, "the default call propagates its predicate error without acceptance")
+}
+
 print("PASS_LOCAL_STARTUP_DEADLINE_CONTROLS: \(checked); Apple UI NOT_RUN")
