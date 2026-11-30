@@ -126,6 +126,29 @@ final class CherriJoinedContractUITests: XCTestCase {
         }
     }
 
+    /// Resolve the matching set once per bounded readiness observation.
+    /// Keep the sole accessibility-bound element that actually passed hit testing;
+    /// a late, failed or ambiguous observation never authorizes an interaction.
+    private func requireUniqueHittableElement(_ query: XCUIElementQuery,
+                                              timeout: TimeInterval = 5,
+                                              message: String) throws -> XCUIElement {
+        var observed: XCUIElement?
+        let completed = wait(timeout) {
+            observed = nil
+            let matches = query.allElementsBoundByAccessibilityElement
+            guard matches.count == 1 else { return false }
+            let candidate = matches[0]
+            guard candidate.isHittable else { return false }
+            observed = candidate
+            return true
+        }
+        guard completed, let observed else {
+            XCTFail(message)
+            throw Stop.failed
+        }
+        return observed
+    }
+
     private func require(_ condition: Bool, _ message: String) throws {
         guard condition else {
             XCTFail(message)
@@ -393,10 +416,10 @@ final class CherriJoinedContractUITests: XCTestCase {
         try require(alert.waitForExistence(timeout: 5), "The actual Rename dialog must appear")
         let fields = alert.textFields.matching(NSPredicate(
             format: "identifier == %@ OR placeholderValue == %@", "renameTextField", "New Name"))
-        try require(wait { fields.count == 1 && fields.element(boundBy: 0).isHittable },
-                    "Exactly one real Rename field is required")
-        fields.element(boundBy: 0).tap()
-        fields.element(boundBy: 0).typeText("renamedValue")
+        let field = try requireUniqueHittableElement(
+            fields, message: "Exactly one real Rename field is required")
+        field.tap()
+        field.typeText("renamedValue")
         try require(wait {
             fields.count == 1 && (fields.element(boundBy: 0).value as? String) == "renamedValue"
         }, "The actual Rename field must contain the exact requested identifier")
@@ -581,10 +604,8 @@ final class CherriJoinedContractUITests: XCTestCase {
         try require(alert.waitForExistence(timeout: 5), "RP39 requires the native Rename dialog")
         let fields = alert.textFields.matching(NSPredicate(
             format: "identifier == %@ OR placeholderValue == %@", "renameTextField", "New Name"))
-        try require(wait(2) {
-            fields.count == 1 && fields.element(boundBy: 0).isHittable
-        }, "RP39 requires the actual rename input")
-        let field = fields.element(boundBy: 0)
+        let field = try requireUniqueHittableElement(
+            fields, timeout: 2, message: "RP39 requires the actual rename input")
         field.tap()
         field.typeText(name)
         let confirmations = alert.buttons.matching(NSPredicate(format: "label == %@", "Rename"))
