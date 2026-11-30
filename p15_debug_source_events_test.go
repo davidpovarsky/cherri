@@ -12,7 +12,6 @@ import (
 
 	"github.com/electrikmilk/cherri/internal/language/backend"
 	"github.com/electrikmilk/cherri/internal/language/migrate"
-	"github.com/electrikmilk/cherri/internal/shortcutcompare"
 )
 
 type p15SourceEventGraph struct {
@@ -931,7 +930,7 @@ func TestP15DebugSourceCurrentDateRepositoryFixtureParity(t *testing.T) {
 		t.Fatalf("original fixture migration: %v %v", err, diagnostics)
 	}
 	var data []byte
-	data, err = CompileSourceToPlist(path+".v2.cherri", migrated)
+	data, err = compileSourceToPlistWithSession(path+".v2.cherri", migrated, CompileOptions{}, p15CurrentDateRawSession)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -940,8 +939,7 @@ func TestP15DebugSourceCurrentDateRepositoryFixtureParity(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var comparison = shortcutcompare.CompareDocumentsNormalized(legacy, v2)
-	if !comparison.Equal {
-		t.Fatalf("unchanged public fixture differs after migration: %+v", comparison.Differences)
+	if err := p15CurrentDateFixtureParityError(legacy, v2); err != nil {
+		t.Fatalf("unchanged public fixture differs after migration: %v", err)
 	}
 }
