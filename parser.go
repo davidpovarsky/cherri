@@ -1849,20 +1849,25 @@ func collectMenuItem() {
 }
 
 func collectEndStatement() {
-	advance()
+	// parse already consumed the closing brace. Only whitespace belongs to
+	// this boundary; the next token may be else, another brace or a statement.
+	skipWhitespace()
 
-	if tokenAhead(Else) {
-		advance()
-		if _, ok := controlFlowGroups[groupingIdx]; !ok {
+	if consumeKeyword("else") {
+		var group, ok = controlFlowGroups[groupingIdx]
+		if !ok || group.groupType != Conditional {
 			parserError("Else has no starting if statement.")
+		}
+		skipWhitespace()
+		if !tokenAhead(LeftBrace) {
+			parserError("Expected '{' after else.")
 		}
 		tokens = append(tokens, token{
 			typeof:    Conditional,
-			ident:     controlFlowGroups[groupingIdx].uuid,
+			ident:     group.uuid,
 			valueType: Else,
 			value:     nil,
 		})
-		tokenAhead(LeftBrace)
 		return
 	}
 
