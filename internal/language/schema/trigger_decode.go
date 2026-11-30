@@ -7,6 +7,8 @@ import (
 	"reflect"
 	"strings"
 	"time"
+
+	"howett.net/plist"
 )
 
 // DecodeNativeTrigger reverses the shared authoring codecs. A successful decode
@@ -204,6 +206,9 @@ func nativeTriggerPlistEqual(a, b any) bool {
 	switch x := a.(type) {
 	case nil:
 		return b == nil
+	case plist.UID:
+		var y, ok = b.(plist.UID)
+		return ok && x == y
 	case bool:
 		var y, ok = b.(bool)
 		return ok && x == y
@@ -258,6 +263,11 @@ func nativeTriggerPlistEqual(a, b any) bool {
 }
 
 func nativeTriggerInteger(value any) (uint64, bool, bool) {
+	// A binary plist UID is a tagged reference, not an Integer despite its
+	// uint64 Go representation. Never normalize away that native type.
+	if _, uid := value.(plist.UID); uid {
+		return 0, false, false
+	}
 	var reflected = reflect.ValueOf(value)
 	if !reflected.IsValid() {
 		return 0, false, false

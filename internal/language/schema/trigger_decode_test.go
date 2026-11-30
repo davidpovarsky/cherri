@@ -4,6 +4,8 @@ import (
 	"math"
 	"testing"
 	"time"
+
+	"howett.net/plist"
 )
 
 func TestNativeTriggerNaturalStrictPlistScalars(t *testing.T) {
@@ -30,4 +32,41 @@ func TestNativeTriggerNaturalStrictPlistScalars(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestNativeTriggerNaturalUIDKinds(t *testing.T) {
+	t.Run("scalar_identity", func(t *testing.T) {
+		if nativeTriggerPlistEqual(plist.UID(2), uint64(2)) || nativeTriggerPlistEqual(int64(2), plist.UID(2)) {
+			t.Fatal("native UID was equated with an ordinary plist integer")
+		}
+		if !nativeTriggerPlistEqual(plist.UID(2), plist.UID(2)) || nativeTriggerPlistEqual(plist.UID(2), plist.UID(3)) {
+			t.Fatal("UID-to-UID equality must retain the tagged value")
+		}
+	})
+	t.Run("contact_entry", func(t *testing.T) {
+		var native, err = BuildNativeTriggerParameters("email", map[string]any{"senders": []any{"sender@example.invalid"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var contact = native["WFEmailSender"].(map[string]any)["Value"].(map[string]any)["WFContactFieldValues"].([]any)
+		contact[0].(map[string]any)["EntryType"] = plist.UID(2)
+		if _, args, err := DecodeNativeTrigger("WFEmailTrigger", native); err == nil || args != nil {
+			t.Fatal("tagged contact entry UID was silently re-encoded as Integer")
+		}
+	})
+	t.Run("condition_operator", func(t *testing.T) {
+		var native, err = BuildNativeTriggerParameters("notification", map[string]any{
+			"apps": "com.example.app", "conditions": map[string]any{"match": "all", "rows": []any{
+				map[string]any{"field": "title", "value": "Synthetic"},
+			}},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var rows = native["Conditions"].(map[string]any)["Value"].(map[string]any)["WFActionParameterFilterTemplates"].([]any)
+		rows[0].(map[string]any)["Operator"] = plist.UID(0)
+		if _, args, err := DecodeNativeTrigger("WFNotificationTrigger", native); err == nil || args != nil {
+			t.Fatal("tagged condition operator UID was silently re-encoded as Integer")
+		}
+	})
 }
