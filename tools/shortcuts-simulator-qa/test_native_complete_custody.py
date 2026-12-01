@@ -138,7 +138,7 @@ class CompleteCustodyControls(unittest.TestCase):
 
     def test_outer_debits_actual_launcher_time_without_extending_profile(self):
         plan=self.root/"invocation.json"; plan.write_bytes(b'{"kind":"case"}')
-        with patch.object(job.time,"monotonic",return_value=100.0), patch("signal.setitimer"), \
+        with patch.object(job.time,"monotonic",return_value=100.0), patch.object(job.time,"clock_gettime",return_value=100.0), patch("signal.setitimer"), \
              patch("signal.getitimer", return_value=(0.,0.)), patch("signal.signal"), \
              patch.object(job,"invoke",return_value=0) as invoked:
             self.assertEqual(job.main(["--plan",str(plan),"--launcher-started-monotonic","95.0"]),0)
@@ -149,7 +149,7 @@ class CompleteCustodyControls(unittest.TestCase):
     def test_outer_rejects_expired_future_or_nonfinite_launcher_epoch(self):
         plan=self.root/"invocation.json"; plan.write_bytes(b'{"kind":"case"}')
         for value in ("90", "100.1", "nan", "inf", "-inf"):
-            with self.subTest(value=value), patch.object(job.time,"monotonic",return_value=100.0), \
+            with self.subTest(value=value), patch.object(job.time,"monotonic",return_value=100.0), patch.object(job.time,"clock_gettime",return_value=100.0), \
                  patch("signal.setitimer"), patch("signal.getitimer", return_value=(0.,0.)), \
                  patch("signal.signal"), patch.object(job,"invoke") as invoked, self.assertRaises(ValueError):
                 job.main(["--plan",str(plan),"--launcher-started-monotonic="+value])

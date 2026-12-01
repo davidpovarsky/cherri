@@ -112,7 +112,7 @@ def drop_to_mac_owner():
 
 def launch(raw=SELECTION_JSON):
     require(signal.getitimer(signal.ITIMER_REAL) == (0., 0.), "NO_FOREIGN_LAUNCH_TIMER")
-    started = time.monotonic()
+    started = time.clock_gettime(time.CLOCK_MONOTONIC)
     old = signal.getsignal(signal.SIGALRM)
     def interrupted(sig, frame): raise TimeoutError("LAUNCH_PREFLIGHT_DEADLINE")
     signal.signal(signal.SIGALRM, interrupted)
@@ -139,7 +139,7 @@ def launch(raw=SELECTION_JSON):
         require(all(file_identity(Path(pin["path"]).stat()) == before for pin, before in (
                     (value["invocationPlanFile"], plan_stat), (value["outerSource"], outer_stat),
                     (value["pythonExecutable"], python_stat))), "LAUNCH_FINAL_INPUT_IDENTITIES")
-        require(math.isfinite(started) and 0 <= time.monotonic()-started < PREFLIGHT_SECONDS,
+        require(math.isfinite(started) and 0 <= time.clock_gettime(time.CLOCK_MONOTONIC)-started < PREFLIGHT_SECONDS,
                 "LAUNCH_PREFLIGHT_AVAILABLE")
         argv = [python, "-B", value["outerSource"]["path"], "--plan", value["invocationPlanFile"]["path"],
                 "--launcher-started-monotonic", repr(started)]

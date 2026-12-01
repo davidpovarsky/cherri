@@ -10,7 +10,7 @@ import (
 	"unicode/utf16"
 )
 
-const completeNativeLauncherTemplateSHA256 = "27106d30e8c2227ce259396fd8545d7c64c7e3f6a97aabad467114d828d49841"
+const completeNativeLauncherTemplateSHA256 = "97c098caa32bae98b4419520d4a09663d3ff898299b001b1aa1f1b59f1edf4ba"
 
 // These additional selections are external authority. The template is the
 // reviewed, unbound source file; InvocationPlanPath is the actual Mac input

@@ -159,8 +159,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     require(signal.getitimer(signal.ITIMER_REAL) == (0., 0.), "NO_FOREIGN_INVOCATION_TIMER")
     entered = time.monotonic()
-    started = entered if args.launcher_started_monotonic is None else args.launcher_started_monotonic
-    require(math.isfinite(started) and 0 <= entered-started < 10, "BOUNDED_LAUNCHER_PREFLIGHT")
+    # The provider and selected interpreter may have different Python monotonic epochs.
+    # Sample local time first, then debit the complete shared-kernel elapsed interval.
+    launcher_elapsed = (0. if args.launcher_started_monotonic is None else
+                        time.clock_gettime(time.CLOCK_MONOTONIC)-args.launcher_started_monotonic)
+    started = entered-launcher_elapsed
+    require(math.isfinite(started) and math.isfinite(launcher_elapsed) and
+            0 <= launcher_elapsed < 10, "BOUNDED_LAUNCHER_PREFLIGHT")
     latch = {"reason": None}
     previous = {sig: signal.getsignal(sig) for sig in (signal.SIGALRM, signal.SIGTERM, signal.SIGINT)}
     def interrupt(sig, frame):
