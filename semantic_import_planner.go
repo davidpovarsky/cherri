@@ -1402,7 +1402,9 @@ func (ctx *semanticImportContext) synthesizeDefinitionArgs(rec NativeActionRecor
 		}
 		rawVal, exists := rec.Parameters[paramKey]
 		if !exists {
-			if !p.optional {
+			// A declared default is omittable just as it is in the forward
+			// catalogue. The dual verifier still requires its wire absence.
+			if !p.optional && p.defaultValue == nil {
 				return nil, nil, false
 			}
 			continue
@@ -2716,8 +2718,14 @@ func (ctx *semanticImportContext) unwrapWFDictionaryTypedValue(itemType int, raw
 }
 
 func (ctx *semanticImportContext) renderQuantityPair(m map[string]any) (semanticExprPair, bool) {
+	// The shared qty builder emits exactly this wrapper, with a string magnitude
+	// for literals and a bare attachment for references. Other wire shapes must
+	// remain exact fallbacks rather than being normalized by natural import.
+	if len(m) != 2 || m["WFSerializationType"] != "WFQuantityFieldValue" {
+		return semanticExprPair{}, false
+	}
 	valMap, ok := m["Value"].(map[string]any)
-	if !ok {
+	if !ok || len(valMap) != 2 {
 		return semanticExprPair{}, false
 	}
 	unit, okU := valMap["Unit"].(string)
@@ -2725,13 +2733,36 @@ func (ctx *semanticImportContext) renderQuantityPair(m map[string]any) (semantic
 	if !okU || !hasMag || unit == "" {
 		return semanticExprPair{}, false
 	}
-	magLit, okM := ctx.renderNumberOrAttachmentPair(mag)
+	unitLit, okU := ctx.renderStringPair(unit)
+	if !okU {
+		return semanticExprPair{}, false
+	}
+
+	var magLit semanticExprPair
+	var okM bool
+	switch magnitude := mag.(type) {
+	case string:
+		// makeQuantityFieldValue serializes literals with fmt.Sprintf("%v").
+		// Require that exact spelling: qty(2.0, ...) would emit "2", so an
+		// imported "2.0" (or "02", "+2", whitespace, NaN, etc.) is not natural.
+		if n, err := strconv.ParseInt(magnitude, 10, 64); err == nil && strconv.FormatInt(n, 10) == magnitude {
+			magLit, okM = ctx.renderNumberLiteralPair(n)
+		} else if n, err := strconv.ParseFloat(magnitude, 64); err == nil && fmt.Sprintf("%v", n) == magnitude {
+			magLit, okM = ctx.renderNumberLiteralPair(n)
+		}
+	case map[string]any:
+		if _, wrapped := magnitude["WFSerializationType"]; wrapped {
+			return semanticExprPair{}, false
+		}
+		magLit, okM = ctx.renderAttachmentBodyPair(magnitude, false)
+	}
 	if !okM {
 		return semanticExprPair{}, false
 	}
-	// Measurement literal syntax qty(mag, "unit") or mag "unit"? Verify carefully via compiler if used.
-	_ = magLit
-	return semanticExprPair{}, false
+	return semanticExprPair{
+		Legacy: "qty(" + magLit.Legacy + ", " + unitLit.Legacy + ")",
+		V2:     "qty(" + magLit.V2 + ", " + unitLit.V2 + ")",
+	}, true
 }
 
 // ---------- Control-flow region synthesis (paired Legacy + V2 from one AST construct) ----------

@@ -2,6 +2,7 @@ package schema
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"math"
 	"reflect"
@@ -192,7 +193,33 @@ func decodeTriggerLocation(raw any) (any, error) {
 	if !ok || !placemarkOK || !locationOK {
 		return nil, fmt.Errorf("unsupported coordinate location")
 	}
-	return map[string]any{"name": outer["locationName"], "latitude": location["latitude"], "longitude": location["longitude"]}, nil
+	var args = map[string]any{
+		"name":      outer["locationName"],
+		"latitude":  decodeTriggerLocationNumber(location["latitude"]),
+		"longitude": decodeTriggerLocationNumber(location["longitude"]),
+	}
+	for _, field := range triggerLocationNumbers {
+		if value := location[field.key]; !nativeTriggerPlistEqual(value, field.defaultValue) {
+			args[field.key] = decodeTriggerLocationNumber(value)
+		}
+	}
+	var timestamp, timestampOK = location["timestamp"].(time.Time)
+	if !timestampOK {
+		return nil, fmt.Errorf("unsupported location timestamp")
+	}
+	if !timestamp.Equal(time.Unix(0, 0).UTC()) {
+		args["timestamp"] = timestamp.UTC().Format(time.RFC3339Nano)
+	}
+	return args, nil
+}
+
+// A JSON integer token "-0" loses its sign during V2 migration. Retain the
+// explicit real spelling through both renderers without relaxing plist types.
+func decodeTriggerLocationNumber(raw any) any {
+	if value, ok := raw.(float64); ok && value == 0 && math.Signbit(value) {
+		return json.Number("-0.0")
+	}
+	return raw
 }
 
 // Normalize Go integer widths and slice carriers, not plist scalar values.

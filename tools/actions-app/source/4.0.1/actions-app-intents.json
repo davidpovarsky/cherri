@@ -1,0 +1,6452 @@
+[
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.AskForDurationIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "AskForDurationIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Ask for Duration",
+    "description": "Lets you pick a duration using the system duration picker.\n\nIf you provide a timeout, the action will return empty after the given timeout if no duration was picked.\n\nNOTE: On iOS, you need to pick a duration within 25 seconds, otherwise the action times out and returns empty (iOS limitation).",
+    "discoverable": true,
+    "openAppWhenRun": true,
+    "parameters": [
+      {
+        "name": "title",
+        "title": "Title",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "message",
+        "title": "Message",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "mode",
+        "title": "Mode",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "DurationPickerMode_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "initialDuration",
+        "title": "Initial Duration",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "minimumDuration",
+        "title": "Minimum Duration",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "maxiumDuration",
+        "title": "Maximum Duration",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "showCancelButton",
+        "title": "Show Cancel Button",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.AskForInputWithDialog",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "AskForInputWithDialog",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Ask for Input with Dialog",
+    "description": "Shows a dialog with a text field and multiple buttons. Returns both the entered text and which button was tapped.\n\nThe result has the following properties:\n- The entered text\n- The tapped button title\n- Whether the dialog timed out\n\nUse the \u201cShow Content\u201d action to inspect them.\n\nYou can hide the text field to use this as a confirmation dialog with custom buttons.\n\nOn iOS & visionOS, it needs to momentarily open the Actions app to be able to present the dialog. Afterwards, it goes back to the Shortcuts app. If you were running the shortcut in the background, there is unfortunately no way to go back to the previous app you were in, other than opening the app again from the shortcut.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "title",
+        "title": "Title",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "message",
+        "title": "Message",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "placeholder",
+        "title": "Placeholder",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "defaultText",
+        "title": "Default Text",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "icon",
+        "title": "Icon (macOS-only)",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "showTextField",
+        "title": "Show Text Field",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "image",
+        "title": "Image",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "buttonTitles",
+        "title": "Button Titles",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "defaultButtonIndex",
+        "title": "Default Button Index",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "destructiveButtonIndices",
+        "title": "Destructive Button Indices",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "isCritical",
+        "title": "Is Critical (macOS-only)",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.AskForText",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "AskForText",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Ask for Text with Timeout",
+    "description": "Displays a dialog prompting the user to enter some text.\n\nIf you provide a timeout, the action will cancel after the given timeout as long as the user has not started writing anything.\n\nIMPORTANT: The result is copied to the clipboard. Add the \u201cWait to Return\u201d and \u201cGet Clipboard\u201d actions after this one.",
+    "discoverable": true,
+    "openAppWhenRun": true,
+    "parameters": [
+      {
+        "name": "prompt",
+        "title": "Prompt",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "type",
+        "title": "Type",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "InputTypeAppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "message",
+        "title": "Message",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "defaultAnswer",
+        "title": "Default Answer",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeoutReturnValue",
+        "title": "Return Value on Timeout",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "showCancelButton",
+        "title": "Show Cancel Button",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.Authenticate",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "Authenticate",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Authenticate (Legacy)",
+    "description": "Authenticate the user using Face ID or Touch ID.\n\nIMPORTANT: Use the \u201cAuthenticate\u201d action instead.\n\nIMPORTANT: The result is copied to the clipboard as the text \u201ctrue\u201d or \u201cfalse\u201d. Add the \u201cWait to Return\u201d and \u201cGet Clipboard\u201d actions after this one. Use the \u201cIf\u201d action to decide what to do with the result.\n\nQ: Why can't it return the value directly?\nA: The system authentication feature can only be triggered from an app, so the action has to send you to the Actions app, which shows it, and then sends you back to the shortcut.",
+    "discoverable": true,
+    "openAppWhenRun": true,
+    "parameters": [
+      {
+        "name": "openURL",
+        "title": "Open When Finished",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 11
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout (seconds)",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.Authenticate2",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "Authenticate2",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Authenticate",
+    "description": "Authenticate the user using Face ID or Touch ID.\n\nUnlike the old authenticate action, this one directly returns a boolean for whether the authentication succeeded.\n\nOn iOS & visionOS, it needs to momentarily open the Actions app to be able to present the authentication prompt. Afterwards, it goes back to the Shortcuts app. If you were running the shortcut in the background, there is unfortunately no way to go back to the previous app you were in, other than opening the app again from the shortcut.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "openURL",
+        "title": "Open When Authenticated",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 11
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout (seconds)",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.BlurImages",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "BlurImages",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Blur Images",
+    "description": "Apply gaussian blur to the input images.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "images",
+        "title": "Images",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "intents": {
+                  "wrapper": {
+                    "typeIdentifier": 12
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "amount",
+        "title": "Amount",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.ChooseFromListExtendedIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "ChooseFromListExtendedIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Choose from List (Extended)",
+    "description": "Presents a searchable list where you can select one or multiple items.\n\nIt also supports setting a timeout and interactively adding custom items.\n\nThis is an extended version of the built-in \u201cChoose from List\u201d action.\n\nYou can also pass menu items created with \u201cCreate Menu Item\u201d to show icons and subtitles.\n\nIMPORTANT: Use either \u201cList\u201d or \u201cMenu Items\u201d, not both.\n\nIMPORTANT: Add the \u201cWait to Return\u201d and \u201cGet Clipboard\u201d actions after this one.\n\nTIP: To use a dictionary, use the \u201cGet Dictionary Value\u201d action with \u201cAll Keys\u201d and \u201cAll Values\u201d to get the keys and values arrays, then pass them to the \u201cList\u201d and \u201cValues\u201d parameters respectively. When a key is selected, the corresponding value is returned. The search will also match values. Optionally, enable \u201cShow Values as Subtitles\u201d to display the values below each key.\n\nNOTE: It will convert each input into a string, so some types may not work properly.\n\nNOTE: If you get the error \u201cThe operation failed because Shortcuts couldn't convert from Text to NSString.\u201d, just change the preview to show a list view instead. This is a bug in the Shortcuts app.",
+    "discoverable": true,
+    "openAppWhenRun": true,
+    "parameters": [
+      {
+        "name": "list",
+        "title": "List",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "menuItems",
+        "title": "Menu Items",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "entity": {
+                  "wrapper": {
+                    "typeName": "MenuItem"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "values",
+        "title": "Values",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "showValuesAsSubtitles",
+        "title": "Show Values as Subtitles",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "prompt",
+        "title": "Prompt",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "message",
+        "title": "Message",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "selectMultiple",
+        "title": "Select Multiple",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "selectAllInitially",
+        "title": "Select All Initially",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "preSelectedItems",
+        "title": "Pre-Selected Items",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "allowCustomItems",
+        "title": "Allow Custom Items",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "useTimeout",
+        "title": "Use Timeout",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeoutReturnValue",
+        "title": "Return Value on Timeout",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "ChooseFromListTimeoutValueAppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "focusSearch",
+        "title": "Focus Search Field",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.CombineAudioFilesIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "CombineAudioFilesIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Combine Audio Files",
+    "description": "Combine audio files into a single file.\n\nWorks with inputs of different formats (for example, MP3 + WAV). The output is always re-encoded to M4A (AAC) for broad compatibility and reliable processing.\n\nNOTE: On iOS & visionOS, shortcut actions only get 30 seconds to run, so if the audio is very long, it may not finish.\n\nRelated: See the \u201cCombine Videos\u201d action for video concatenation.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "audioFiles",
+        "title": "Audio Files",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "intents": {
+                  "wrapper": {
+                    "typeIdentifier": 12
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.CombineVideosIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "CombineVideosIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Combine Videos",
+    "description": "Combine videos into a single video.\n\nIMPORTANT: The videos must have the same size and orientation.\n\nThis can be useful for combining Live Photos.\n\nIt uses passthrough whenever possible to prevent unnecessary transcoding, preserving original video quality.\n\nNOTE: On iOS & visionOS, shortcut actions only get 30 seconds to run, so if the videos are very long, it may not work.\n\nRelated: See the \u201cCombine Audio Files\u201d action for audio concatenation.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "videos",
+        "title": "Videos",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "intents": {
+                  "wrapper": {
+                    "typeIdentifier": 12
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.ConvertTextFileEncodingIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "ConvertTextFileEncodingIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Convert Text File Encoding",
+    "description": "Converts text files from one character encoding to another.\n\nThis is useful for:\n- Converting Japanese CSV files (Shift-JIS, EUC-JP) to UTF-8 for use with other actions.\n- Converting legacy Windows files (Windows-1252) to UTF-8.\n- Converting between different Unicode formats.\n- Processing files from different regional systems.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "inputFile",
+        "title": "Input File",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "inputEncoding",
+        "title": "Input Encoding",
+        "optional": true,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "CharacterEncoding"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "outputEncoding",
+        "title": "Output Encoding",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "CharacterEncoding"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "allowLossyConversion",
+        "title": "Allow Lossy Conversion",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.CounterClearAllIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "CounterClearAllIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Counter - Clear All",
+    "description": "Permanently deletes all counters made with the \u201cCounter\u201d action.\n\nTip: To clear a single key, just set its value to 0 in the \u201cCounter\u201d action.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.CounterIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "CounterIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Counter",
+    "description": "Gets or updates an integer counter stored locally on this device.\n\nThis counter is not synced with iCloud. Updates are atomic on this device.\n\nCounters never go below zero. Decrements clamp at zero.\n\nMissing counters default to 0.\n\nUse cases:\n- Avoid races in concurrent automations. Use the returned updated value instead of doing a separate \u201cGet\u201d after updating.\n- Rate-limit automations: increment on run, stop when the counter hits a limit.\n- Coordinate multi-step Shortcuts: store progress (\u201cstep-3\u201d), resume later.\n- Track how many times you did something today (coffee, workouts, breaks).",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "action",
+        "title": "Action",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "CounterAction_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "key",
+        "title": "Key",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "value",
+        "title": "Value",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.CreateColorImageIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "CreateColorImageIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Create Color Image",
+    "description": "Creates a solid color image.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "color",
+        "title": "Hex Color",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "width",
+        "title": "Width",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "height",
+        "title": "Height",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "opacity",
+        "title": "Opacity",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.CreateGradientColorImageIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "CreateGradientColorImageIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Create Gradient Color Image",
+    "description": "Creates a gradient color image.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "startColor",
+        "title": "Start Color",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "endColor",
+        "title": "End Color",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "width",
+        "title": "Width",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "height",
+        "title": "Height",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "direction",
+        "title": "Direction",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "GradientDirection_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "startColorOpacity",
+        "title": "Start Color Opacity",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "endColorOpacity",
+        "title": "End Color Opacity",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.CreateMenuItem",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "CreateMenuItem",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Create Menu Item",
+    "description": "Create a menu item with a title, subtitle, and icon.\n\nYou can later use one or more of these menu items in a \u201cChoose from List\u201d or \u201cChoose from List (Extended)\u201d action.\n\nAdd an \u201cAdd to Variable\u201d action below this one to populate a list and then use that variable in the \u201cChoose From List\u201d action.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "menuTitle",
+        "title": "Title",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "sfSymbolName",
+        "title": "SF Symbol",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "emoji",
+        "title": "Emoji",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "subtitle",
+        "title": "Subtitle",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "iconType",
+        "title": "Icon Type",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "MenuItemIconType"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "foreground",
+        "title": "Foreground Color",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "MenuItemStyle"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "customForegroundColor",
+        "title": "Custom Foreground Color (Hex)",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "background",
+        "title": "Background Color",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "MenuItemStyle"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "customBackgroundColor",
+        "title": "Custom Background Color (Hex)",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "backgroundShape",
+        "title": "Background Style",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "MenuItemBackgroundShape"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "data",
+        "title": "Data",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.CreateNotificationActionIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "CreateNotificationActionIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Create Notification Action",
+    "description": "Creates a notification action to be used in the \u201cActions\u201d parameter of Action\u2019s \u201cShow Notification\u201d action.\n\nNote: This does not work with the built-in \u201cShow Notification\u201d action.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "title",
+        "title": "Title",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "url",
+        "title": "URL to Open",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 11
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "icon",
+        "title": "Icon (SF Symbol)",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "isDestructive",
+        "title": "Is Destructive",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.DebugIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "DebugIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Debug (Internal)",
+    "description": "This is meant for debugging problems with actions.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.EncryptFile",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "EncryptFile",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Encrypt File",
+    "description": "Encrypts/decrypts a file/data securely using the given key.\n\nIMPORTANT: Don't store the key in the shortcut if you intend to share the shortcut. Instead, read it from a local file.\n\nSee the \u201cEncrypt Text\u201d action to encrypt text.\n\nThe encryption/decryption is performed on-device. Nothing leaves the device.\n\nIt uses AES-256-GCM encryption with a randomly generated 12-byte nonce. The encrypted data consists of the nonce (12 bytes), the ciphertext, and the authentication tag (16 bytes), concatenated together in that order. This combined data is then Base64-encoded. There is no padding used in AES-GCM.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "shouldEncrypt",
+        "title": "Action",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "file",
+        "title": "File",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "key",
+        "title": "Key",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "decryptedType",
+        "title": "Decrypted Type",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.EncryptText",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "EncryptText",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Encrypt Text",
+    "description": "Encrypts/decrypts text securely using the given key.\n\nThe encrypted text is returned as Base64-encoded text.\n\nIMPORTANT: Don't store the key in the shortcut if you intend to share the shortcut. Instead, read it from a local file.\n\nSee the \u201cEncrypt File\u201d action to encrypt things like files and images.\n\nThe encryption/decryption is performed on-device. Nothing leaves the device.\n\nIt uses AES-256-GCM encryption with a randomly generated 12-byte nonce. The encrypted data consists of the nonce (12 bytes), the ciphertext, and the authentication tag (16 bytes), concatenated together in that order. This combined data is then Base64-encoded. There is no padding used in AES-GCM.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "shouldEncrypt",
+        "title": "Action",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "text",
+        "title": "Text",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "key",
+        "title": "Key",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GenerateCSVIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GenerateCSVIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Generate CSV",
+    "description": "Generates a CSV file from a list of dictionaries.\n\nThe keys of the dictionaries are the CSV headers.\n\nThe dictionaries must have the same shape.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "dictionaries",
+        "title": "Dictionaries",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "intents": {
+                  "wrapper": {
+                    "typeIdentifier": 12
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "keys",
+        "title": "Keys",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "delimiter",
+        "title": "Delimiter",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "CSVDelimiterAppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "customDelimiter",
+        "title": "Custom Delimiter",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GenerateEmojisIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GenerateEmojisIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Generate Emojis",
+    "description": "Generate emojis that match the given description.\n\nThis action requires A\u200bpple Intelligence to be enabled on the device.\n\nSupported languages: English, Chinese, French, German, Italian, Japanese, Korean, Portuguese, and Spanish.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "description",
+        "title": "Description",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "allowCombinations",
+        "title": "Allow Combinations",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "maxCount",
+        "title": "Max Count",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GenerateRandomData",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GenerateRandomData",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Generate Random Data",
+    "description": "Generates cryptographically secure random data as Hex, Base64, or binary.\n\nExample use-cases: Generating keys, secrets, nonces, OTP, passwords, PINs, secure tokens, etc.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "size",
+        "title": "Size",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "outputType",
+        "title": "Output Type",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "GenerateRandomDataOutputTypeAppEnum"
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetAllSystemColorsIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetAllSystemColorsIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get All System Colors",
+    "description": "Returns a list of all system colors (excluding white, black, and gray).\n\nThese are the standard colors used throughout the system. You can choose whether to get the light or dark mode version of the colors.\n\nUse cases:\n\u2022 Get a random system color by passing the result to the \u201cGet Item from List\u201d action\n\u2022 Use colors that are consistent with native apps\n\nTip: Use the \u201cGet System Color\u201d action if you want a specific color.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "appearance",
+        "title": "Appearance",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "ColorAppearance_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetAverageColorOfImage",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetAverageColorOfImage",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Average Color of Image",
+    "description": "Returns the average color of the image.\n\nAverage color is all the colors in an image mixed into one, while dominant color is the most seen color in an image.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "image",
+        "title": "Image",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetBluetoothDevice",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetBluetoothDevice",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Bluetooth Device",
+    "description": "Returns the Bluetooth device with the given identifier if it's in range and discoverable.\n\nThis can be useful to check if a certain Bluetooth device is connected or in range and perform a specific action based on that.\n\nUse the \u201cGet Bluetooth Devices\u201d action to discover devices and their identifiers.\n\nNOTE: You need to allow the Bluetooth permission in the main app before using this action.\n\nNOTE: You need to have been connected to the device at least once before.\n\nNOTE: It only works for BLE (Bluetooth Low Energy) peripherals, not legacy Bluetooth peripherals.\n\nNOTE: Bluetooth has a lot of limitations on iOS and if this action doesn't work for you, it's unfortunately unlikely there is anything I can do about it.\n\nNOTE: The `transmitPowerLevel` property is not provided for this action.\n\nNOTE: The \u201cconnected\u201d status is best-effort and excludes temporary connections created by this action.\n\nNOTE: The RSSI and signal strength are available for only one of the two AirPods. If it shows RSSI of 0, try the identifier of the other AirPods device.\n\n\n> Can you support disconnecting from a device?\n  Third-party apps like Actions cannot disconnect Bluetooth devices. This is an iOS limitation.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "deviceIdentifier",
+        "title": "Device Identifier",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout (seconds)",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetBluetoothDevices",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetBluetoothDevices",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Bluetooth Devices",
+    "description": "Returns the Bluetooth devices in range.\n\nDO NOT COPY THE IDENTIFIER FROM THE PREVIEW. Shortcuts sometimes adds an extra dash. Instead, fetch the \"identifier\" property.\n\nOn iOS & visionOS, it has to open the main app while scanning because they do not allow scanning for arbitrary devices in the background.\n\nUse the \u201cGet Bluetooth Device\u201d action to check for a specific device.\n\nNOTE: You need to allow the Bluetooth permission in the main app before using this action.\n\nNOTE: The \u201cconnected\u201d status may not be correct. For a correct connection status, use the \u201cGet Bluetooth Device\u201d action.\n\nNOTE: The \u201cServices\u201d field is only available in the \u201cGet Bluetooth Device\u201d action.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "scanDuration",
+        "title": "Scan Duration (seconds)",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "includeUnnamedDevices",
+        "title": "Include Unnamed Devices",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetCompassHeading",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetCompassHeading",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Compass Heading",
+    "description": "Returns the current compass heading, in magnetic or true north format.\n\nThe returned value is in degrees. The value 0 means the device is pointed toward north, 90 means it is pointed due east, 180 means it is pointed due south, and so on.\n\nMagnetic heading aligns with traditional compasses and maps, while true north is crucial for accurate astronomical alignments and specific surveying tasks.\n\nNOTE: Does not work on visionOS.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "headingType",
+        "title": "Heading Type",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "CompassHeadingType_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameMACOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetContentsOfURLExtendedIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetContentsOfURLExtendedIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Contents of URL (Extended)",
+    "description": "Performs an HTTP request and returns a detailed response with status code, headers, body, final URL, MIME type, and more.\n\nBenefits over the built-in \u201cGet Contents of URL\u201d action:\n\u2022 Returns complete response details (status code, headers, metadata) instead of just the body\n\u2022 Timeout parameter\n\u2022 Follows redirects by default\n\nIMPORTANT: Before reporting issues with this action, ensure it works with the \u201cGet Contents of URL\u201d action. Most issues are generally with the config, server, or your connection, not this action.\n\nTip: Use the built-in \u201cShow Content\u201d action to inspect the individual properties.\n\nNote: Not ideal for large uploads on iOS because third-party actions are limited to 25 seconds.\n\nNote: Response header names are normalized to lowercase for consistent, case\u2011insensitive lookups (HTTP header names are case\u2011insensitive).\n\nRedirect behavior:\n\u2022 When following redirects: \u201cwasRedirected\u201d indicates actual hops occurred, \u201credirectCount\u201d shows how many, \u201credirectChain\u201d contains all intermediate URLs visited.\n\u2022 When not following: \u201cwasRedirected\u201d is false, \u201credirectChain\u201d is empty (no path was taken), \u201credirectLocation\u201d shows where the server wanted you to go (if it's a redirect response).",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "url",
+        "title": "URL",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 11
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "method",
+        "title": "Method",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "HTTPMethod_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "body",
+        "title": "Body",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "headers",
+        "title": "Headers (dictionary)",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "headersList",
+        "title": "Headers (list)",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout (seconds)",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "followRedirects",
+        "title": "Follow Redirects",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "username",
+        "title": "Username",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "password",
+        "title": "Password",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "bearerToken",
+        "title": "Bearer Token",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "userAgent",
+        "title": "User-Agent",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetDefaultPrinter",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetDefaultPrinter",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Default Printer",
+    "description": "Returns the default printer.\n\nSee also: \u201cSet Default Printer\u201d",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameIOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetDominantColorsOfImage",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetDominantColorsOfImage",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Dominant Colors of Image",
+    "description": "Returns the dominant colors of the image.\n\nYou could use this to make a palette of the main colors in an image.\n\nDominant color is the most seen color in an image, while average color is all the colors in an image mixed into one.\n\nNote: The Shortcuts output preview is buggy and shows the colors in random order. Switch to the list view for a stable order in the preview.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "image",
+        "title": "Image",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "count",
+        "title": "Count",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "excludeWhite",
+        "title": "Exclude White",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "excludeBlack",
+        "title": "Exclude Black",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetImageCaptureDate",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetImageCaptureDate",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Image/Video Capture Date",
+    "description": "Returns the original capture date and time of the input image or video from metadata, if any.\n\nSupported video formats: MOV and MP4.\n\nSee the \u201cSet Image/Video Capture Date\u201d action for the inverse.\n\nRelated actions:\n- Get Image/Video Location",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "image",
+        "title": "Media File",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "fallBackToFileCreationDate",
+        "title": "Fall Back to File Creation Date",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetImageLocation",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetImageLocation",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Image/Video Location",
+    "description": "Returns the capture location of the image or video from metadata, if any.\n\nSupported video formats: MOV and MP4.\n\nThe return value is in the format \u201c38.8951, -77.0364\u201d (latitude,longitude).\n\nSee the \u201cSet Image/Video Location\u201d action for the inverse.\n\nRelated actions:\n- Get Image/Video Capture Date",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "image",
+        "title": "Media File",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetImageURLsFromWebPageIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetImageURLsFromWebPageIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Image URLs from Web Page",
+    "description": "Extracts image URLs from a web page and returns them without downloading.\n\nThis is faster and better for time-limited environments where downloading many images can time out.\n\nRelated:\n- Get Images from Web Page",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "url",
+        "title": "URL",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 11
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "maximumImages",
+        "title": "Maximum Images",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "sortBy",
+        "title": "Sort By",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "ImageSortOrder_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "minimumSideLength",
+        "title": "Minimum Side Length",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "maximumSideLength",
+        "title": "Maximum Side Length",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "includeBackgroundImages",
+        "title": "Include Background Images",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "includeMetaImages",
+        "title": "Include Meta Images",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "includeVideoPosterImages",
+        "title": "Include Video Poster Images",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "waitAfterLoad",
+        "title": "Wait After Load",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetImagesFromWebPageIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetImagesFromWebPageIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Images from Web Page",
+    "description": "Extracts images from a web page and returns them as files.\n\nUnlike static HTML parsing, this action renders the page first, so it can better handle lazy-loaded and script-generated images.\n\n- Note: On iOS, third-party actions are limited to 30 seconds, so if you plan to download many images, consider using the \u201cGet Image URLs from Web Page\u201d action instead and then use \u201cGet Contents of URL\u201d to download them.\n\nRelated:\n- Get Image URLs from Web Page\n\n\n- Note: In some cases, when you run the actions multiple times on the same website, Shortcuts can return empty images. This is a Shortcuts bug and not caused by this action.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "url",
+        "title": "URL",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 11
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "maximumImages",
+        "title": "Maximum Images",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "sortBy",
+        "title": "Sort By",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "ImageSortOrder_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "minimumSideLength",
+        "title": "Minimum Side Length",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "maximumSideLength",
+        "title": "Maximum Side Length",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "includeBackgroundImages",
+        "title": "Include Background Images",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "includeMetaImages",
+        "title": "Include Meta Images",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "includeVideoPosterImages",
+        "title": "Include Video Poster Images",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "waitAfterLoad",
+        "title": "Wait After Load",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "failOnDownloadError",
+        "title": "Fail On Download Error",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetMapImageOfLocation",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetMapImageOfLocation",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Map Image of Location",
+    "description": "Returns an image with the given location marked and centered on a map.\n\nOn iOS & visionOS, it has to momentarily open the Actions app because the map image can only be generated by a foreground app. Afterwards, it goes back to the Shortcuts app. If you were running the shortcut in the background, there is unfortunately no way to go back to the previous app you were in, other than opening the app again from the shortcut.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "location",
+        "title": "Location",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 10
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "radius",
+        "title": "Visible Radius",
+        "optional": false,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "width",
+        "title": "Width",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "height",
+        "title": "Height",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "showPlacemark",
+        "title": "Show Placemark",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "mapType",
+        "title": "Map Type",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "MapTypeAppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "appearance",
+        "title": "Appearance",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "AppearanceAppEnum"
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetMediaMetadataIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetMediaMetadataIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Media Metadata",
+    "description": "Returns the metadata value for a selected [`AVMetadataIdentifier`](http://bit.ly/4raA0lb).\n\nReturns only the value of the first matching metadata item.\n\nNon-text values are converted as follows:\n- Boolean and numbers are returned as text.\n- Dictionaries/lists are returned as compact JSON text.\n- Non-plist binary data is returned as Base64 text.\n\nRelated actions:\n- Get Raw Media Metadata",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "file",
+        "title": "Media File",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "metadataIdentifier",
+        "title": "Metadata Identifier",
+        "optional": false,
+        "valueType": {
+          "entity": {
+            "wrapper": {
+              "typeName": "AVMetadataIdentifierAppEntity"
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetMetaTagsOfURLIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetMetaTagsOfURLIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Meta Tags of URL",
+    "description": "Extracts meta tags from a webpage and returns them as a dictionary.\n\nFor example:\n- <meta property=\"og:description\" content=\"Tweet content\"> becomes [\"og:description\": \"Tweet content\"]\n- <meta name=\"description\" content=\"Page description\"> becomes [\"description\": \"Page description\"]\n\nPerfect for extracting Twitter/X post details, Open Graph data, and other webpage metadata without needing API access.\n\nTip: Use the built-in \u201cGet Dictionary Value\u201d action to get specific values.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "url",
+        "title": "URL",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 11
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout (seconds)",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetPrinters",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetPrinters",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Printers",
+    "description": "Returns the available printers.\n\nTip: Use the built-in \u201cShow Content\u201d action to inspect the individual properties.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameIOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetRawMediaMetadataIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetRawMediaMetadataIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Raw Media Metadata",
+    "description": "Returns the raw metadata of the input audio or video file as a dictionary.\n\nEach entry is returned as one key and one value.\n\nThe key is the tag name from the media file.\n\nIf the same key appears multiple times, only the first value is kept.\n\nKey names are parsed using the system metadata key parser (for example `itsk/%A9nam` becomes `itsk/\u00a9nam`). If a key cannot be parsed, the original key string is kept.\n\nProperty list metadata payloads are deserialized to dictionaries/lists. Other binary metadata values (like artwork) are returned as Base64-encoded strings.\n\nTip: Use the built-in \u201cGet Dictionary Value\u201d action to get specific values.\n\nTip: Use the \u201cGet Media Metadata\u201d action to fetch a value by a specific `AVMetadataIdentifier`.\n\nRelated actions:\n- Get Media Metadata\n- Get/Set Image/Video Capture Date",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "file",
+        "title": "Media File",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetRunningAppsIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetRunningAppsIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Running Apps",
+    "description": "IMPORTANT: Prefer the built-in \u201cFind Apps\u201d action. This one will be deprecated at some point.\n\nReturns the currently running apps, including various metadata about them.\n\nTip: Use the built-in \u201cShow Content\u201d action to inspect the individual properties.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameIOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetSystemColorIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetSystemColorIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get System Color",
+    "description": "Returns a specific system color.\n\nThese are the standard colors used throughout the system. You can choose whether to get the light or dark mode version of the color.\n\nTip: Use the \u201cGet All System Colors\u201d action if you want to get all colors.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "color",
+        "title": "Color Name",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "SystemColor_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "appearance",
+        "title": "Appearance",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "ColorAppearance_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetTitleOfURLIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetTitleOfURLIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Title of URL",
+    "description": "Returns the title of the given website, or nothing if it failed to get the title.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "url",
+        "title": "URL",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 11
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetUniformTypeIdentifierIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetUniformTypeIdentifierIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Uniform Type Identifier",
+    "description": "Returns the Uniform Type Identifier (UTI) of the input file.\n\nFor example, a JPEG file would return \u201cpublic.jpeg\u201d.\n\nRelated actions:\n- Set Uniform Type Identifier\n- Is Conforming to Uniform Type Identifier",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "file",
+        "title": "File",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetUnsplashImageIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetUnsplashImageIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Unsplash Image",
+    "description": "Returns a random image from Unsplash.\n\nFor example, use it together with the built-in \u201cSet Wallpaper\u201d action.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "keywords",
+        "title": "Keywords",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "onlyFeaturedImages",
+        "title": "Only Featured Images",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "size",
+        "title": "Size",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "UnsplashImageSizeAppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "sizeWidth",
+        "title": "Width",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "sizeHeight",
+        "title": "Height",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GetValuesUsingJSONPathIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GetValuesUsingJSONPathIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get Values Using JSONPath",
+    "description": "Returns values from a dictionary or JSON file using a JSONPath expression.\n\nSupports the RFC 9535 JSONPath standard for consistent query behavior.\n\nTip: To pass in a dictionary, long-tap (iOS) or right-click (macOS) the \u201cJSON File\u201d parameter and select a variable to a dictionary.\n\nNote: The expression must start with the \u201c$\u201d prefix. For example, \u201c$.users[0].name\u201d.\n\n\nEXAMPLE\n\nInput:  {\"users\":[{\"name\":\"John\",\"age\":30},{\"name\":\"Jane\",\"age\":25}]}\nPath:   $.users[*].name\nResult: John, Jane",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "jsonFile",
+        "title": "JSON File",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "jsonPath",
+        "title": "JSONPath",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GlobalVariableDelete",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GlobalVariableDelete",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Global Variable: Delete",
+    "description": "Delete global variables.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "deleteAll",
+        "title": "Delete All",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "keys",
+        "title": "Variables",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GlobalVariableGetAll",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GlobalVariableGetAll",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Global Variable: Get All",
+    "description": "Returns all the global variables as a dictionary.\n\nTip: Use the built-in \u201cGet Dictionary Value\u201d action to access all keys.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GlobalVariableGetBoolean",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GlobalVariableGetBoolean",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Global Variable: Get Boolean",
+    "description": "Returns the global variable with the given key if any.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "key",
+        "title": "Key",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GlobalVariableGetNumber",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GlobalVariableGetNumber",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Global Variable: Get Number",
+    "description": "Returns the global variable with the given key if any.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "key",
+        "title": "Key",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GlobalVariableGetText",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GlobalVariableGetText",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Global Variable: Get Text",
+    "description": "Returns the global variable with the given key if any.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "key",
+        "title": "Key",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GlobalVariableSetBoolean",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GlobalVariableSetBoolean",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Global Variable: Set Boolean",
+    "description": "Sets a global variable with the given boolean.\n\nYou can also toggle a boolean.\n\nNote: Toggle is not atomic. Concurrent shortcuts can overwrite each other.\n\nGlobal variables persist across your shortcuts and devices, with a limit of 1000 variables and a total storage capacity of 1 MB. Avoid using this for large amounts of data. For large data, use iCloud Drive, Notes, or Data Jar.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "shouldToggle",
+        "title": "Action",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "key",
+        "title": "Key",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "value",
+        "title": "Value",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GlobalVariableSetNumber",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GlobalVariableSetNumber",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Global Variable: Set Number",
+    "description": "Sets a global variable with the given number.\n\nYou can also increment or decrement a number.\n\nNote: Increment and decrement are not atomic. Concurrent shortcuts can overwrite each other.\n\nGlobal variables persist across your shortcuts and devices, with a limit of 1000 variables and a total storage capacity of 1 MB. Avoid using this for large amounts of data. For large data, use iCloud Drive, Notes, or Data Jar.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "action",
+        "title": "Action",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "GlobalVariableSetNumberAction_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "key",
+        "title": "Key",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "value",
+        "title": "Value",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.GlobalVariableSetText",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "GlobalVariableSetText",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Global Variable: Set Text",
+    "description": "Sets a global variable with the given text.\n\nTip: You can store a dictionary of string/boolean/number values by passing it in as a variable. To get the persisted dictionary back, pass the output of the \u201cGlobal Variables: Get Text\u201d action to the \u201cGet Dictionary from Input\u201d action.\n\nGlobal variables persist across your shortcuts and devices, with a limit of 1000 variables and a total storage capacity of 1 MB. Avoid using this for large amounts of data. For large data, use iCloud Drive, Notes, or Data Jar.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "key",
+        "title": "Key",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "value",
+        "title": "Value",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.HapticFeedbackIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "HapticFeedbackIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Generate Haptic Feedback",
+    "description": "Generate haptic feedback (vibrate).\n\nThe action has to momentarily open the main app as haptic feedback can only be generated from the app.\n\nNot supported on i\u200bPad. Requires i\u200bPhone 8 or later.\n\nOn macOS and visionOS, it does nothing.",
+    "discoverable": true,
+    "openAppWhenRun": true,
+    "parameters": [
+      {
+        "name": "type",
+        "title": "Type",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "HapticFeedbackTypeAppEnum"
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.HexEncode",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "HexEncode",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Hex Encode",
+    "description": "Encodes or decodes text or files using Hex encoding.\n\nExample: Hi \u2192 4869\n\nNote: Use Base64 encoding whenever possible as it's more space efficient.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "input",
+        "title": "Input",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "action",
+        "title": "Action",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "HexEncodeActionAppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "decodeContentType",
+        "title": "Uniform Type Identifier",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.HideShortcutsAppIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "HideShortcutsAppIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Hide Shortcuts App",
+    "description": "Hides the Shortcuts app.\n\nThis is useful for making cross-platform shortcuts. If you just target iOS, use the built-in \u201cGo to Home Screen\u201d action instead.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.InvertImages",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "InvertImages",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Invert Images",
+    "description": "Invert the colors of the input images.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "images",
+        "title": "Images",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "intents": {
+                  "wrapper": {
+                    "typeIdentifier": 12
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.IsAccessibilityFeatureOn",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "IsAccessibilityFeatureOn",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Is Accessibility Feature On",
+    "description": "Returns whether a certain accessibility feature is enabled.\n\nOn macOS, only the following are available. The rest always return false.\n- Reduce Motion\n- Reduce Transparency\n- Invert Colors\n- Increase Contrast\n- Differentiate without Color\n- VoiceOver\n- Switch Control\n\nIt's unfortunately not possible to check for \u201cAssistive Touch\u201d, \u201cGuided Access\u201d, or anything else. This action exposes what the system provides.\n\nIf any of the values are incorrect, there is nothing this action can do about it. It simply fetches the values from the system.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "feature",
+        "title": "Feature",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "AccessibilityFeature_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.IsDarkModeIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "IsDarkModeIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Is Dark Mode On (Legacy)",
+    "description": "Returns whether dark mode is enabled on the device.\n\nNOTE: You can now get this using the built-in \u201cGet Device Details\u201d action. This action will be deprecated at some point.\n\nNOTE: Always returns \u201cfalse\u201d on visionOS.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.IsDeviceLocked",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "IsDeviceLocked",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Is Device Locked (Legacy)",
+    "description": "Returns whether the device is currently locked.\n\nNOTE: You can now get this using the built-in \u201cGet Device Details\u201d action (since iOS 18.3 and macOS 15.3). This action will be deprecated at some point.\n\nLimitations:\n- It takes about 10 seconds from when you lock the screen until the device is actually locked.\n- This will not work if you don't have any authentication (passcode, Face ID, or Touch ID) for the device.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.IsHostReachable",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "IsHostReachable",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Is Host Reachable",
+    "description": "Returns whether the host at the given domain or IP address is reachable.\n\nUse the \u201cIs Web Server Reachable\u201d action if the host is a web server.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "host",
+        "title": "Host",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "port",
+        "title": "Port",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout (seconds)",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "debugMode",
+        "title": "Debug",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.IsLocationServicesEnabledIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "IsLocationServicesEnabledIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Is Location Services Enabled",
+    "description": "Returns whether location services are enabled on the device.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.IsMicrophoneOnIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "IsMicrophoneOnIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Is Microphone On",
+    "description": "Returns whether any microphone on the computer is on.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameIOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.IsReachableIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "IsReachableIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Is Web Server Reachable",
+    "description": "Returns whether the web server at the given host or URL is reachable.\n\nUse the \u201cIs Online\u201d action if you just want to check whether your computer is online.\n\nUse the \u201cIs Host Reachable\u201d action if you want to check reachability with a host that is not a web server.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "host",
+        "title": "Host",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout (seconds)",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "requireSuccessStatusCode",
+        "title": "Require success (2xx) status code",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "useGetMethod",
+        "title": "Use GET instead of HEAD",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "debugMode",
+        "title": "Debug",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.IsScreenLockedIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "IsScreenLockedIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Is Screen Locked",
+    "description": "Returns whether the screen is locked.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameIOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.JoinWiFiIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "JoinWiFiIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Join Wi-Fi",
+    "description": "Joins a specific Wi-Fi network.\n\nNOTE: It is not possible to join a Wi-Fi network without the join prompt.\n\nNOTE: The prompt to join a Wi-Fi network can only be presented in an app, so the action has to open the Actions app momentarily and then it switches back to the Shortcuts app. If you're running the shortcut in the background, you may want to add the \u201cGo to Home Screen\u201d action after this one.\n\nFAQ: Can you add the inverse, a way to disconnect Wi-Fi? That is not possible.\n\nTip: For macOS support, see my Shortcutie app.",
+    "discoverable": true,
+    "openAppWhenRun": true,
+    "parameters": [
+      {
+        "name": "ssid",
+        "title": "Name (SSID)",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "password",
+        "title": "Password",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "waitForConnection",
+        "title": "Wait for Connection",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "isWEP",
+        "title": "Is WEP",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "isHidden",
+        "title": "Is Hidden",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameMACOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.KeychainDeleteIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "KeychainDeleteIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Keychain: Delete",
+    "description": "Delete keychain items.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "deleteAll",
+        "title": "Delete All",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "keys",
+        "title": "Keys",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.KeychainGetAllKeysIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "KeychainGetAllKeysIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Keychain: Get All Keys",
+    "description": "Returns all keys stored in the keychain.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.KeychainGetIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "KeychainGetIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Keychain: Get",
+    "description": "Returns the securely stored [keychain](https://bit.ly/4bwX7ld) value for the given key, if any.\n\nReturns nothing if the key does not exist. Checks both local and iCloud-synced values.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "key",
+        "title": "Key",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.KeychainHasKeyIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "KeychainHasKeyIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Keychain: Has Key",
+    "description": "Returns whether a value exists in the keychain for the given key. Checks both local and iCloud-synced values.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "key",
+        "title": "Key",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.KeychainSetIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "KeychainSetIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Keychain: Set",
+    "description": "Securely stores a value in the device [keychain](https://bit.ly/4bwX7ld) under the given key.\n\nUse this to store sensitive data like API keys, tokens, and passwords.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "key",
+        "title": "Key",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "value",
+        "title": "Value",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "iCloud",
+        "title": "Sync to iCloud",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.MakeLivePhotoFromVideoIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "MakeLivePhotoFromVideoIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Make Live Photo from Video",
+    "description": "Makes a Live Photo from a video and saves it to your photo library.\n\nIt extracts a still frame from the video at the specified time and pairs it with the video to create a Live Photo. The original video's frame rate is preserved, and no compression is applied.\n\nThe Live Photo is saved directly to the photo library because Shortcuts cannot pass Live Photos between actions.\n\nNOTE: On iOS & visionOS, shortcut actions only get 30 seconds to run, so if the video is very long, it may not work.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "video",
+        "title": "Video",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "keyFrameTime",
+        "title": "Key Frame Time",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.MakeMarkdownTableIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "MakeMarkdownTableIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Make Markdown Table",
+    "description": "Makes a Markdown table from a list of dictionaries.\n\nThe keys of the dictionaries are the table headers.\n\nFor example, you can chain \u201cParse CSV\u201d with this action to convert CSV to a Markdown table.\n\nNewlines are encoded as `<br>`.\n\nSee \u201cParse Markdown Table\u201d for the reverse.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "dictionaries",
+        "title": "Dictionaries",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "intents": {
+                  "wrapper": {
+                    "typeIdentifier": 12
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "keys",
+        "title": "Keys",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "alignColumns",
+        "title": "Align Columns",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.MergeDictionariesIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "MergeDictionariesIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Merge Dictionaries",
+    "description": "Merges two or more dictionaries into one dictionary.\n\nSupports up to 10 dictionaries.\n\nIt does shallow merging.\n\nTap and hold a dictionary parameter to select a variable to a dictionary. Don't quick tap it.\n\nIn Shortcuts, dictionaries are just JSON, so you can use this to merge JSON (file or text) too.\n\n\nImplementation note: It uses 10 parameters instead of simply a list of dictionaries because the Shortcuts app crashes if the latter is used.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "dictionary1",
+        "title": "Dictionary 1",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "dictionary2",
+        "title": "Dictionary 2",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "dictionary3",
+        "title": "Dictionary 3",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "dictionary4",
+        "title": "Dictionary 4",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "dictionary5",
+        "title": "Dictionary 5",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "dictionary6",
+        "title": "Dictionary 6",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "dictionary7",
+        "title": "Dictionary 7",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "dictionary8",
+        "title": "Dictionary 8",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "dictionary9",
+        "title": "Dictionary 9",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "dictionary10",
+        "title": "Dictionary 10",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.NamedClipboardClearIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "NamedClipboardClearIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Named Clipboard: Clear",
+    "description": "Clears a named clipboard.\n\nA named clipboard is a semi-private clipboard only accessible if you know the name. It can be useful to share data between shortcuts without cluttering the main clipboard.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "name",
+        "title": "Name",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameIOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.NamedClipboardGetDataIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "NamedClipboardGetDataIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Named Clipboard: Get Data",
+    "description": "Returns one or more items from a named clipboard.\n\nA named clipboard is a semi-private clipboard only accessible if you know the name. It can be useful to share data between shortcuts without cluttering the main clipboard.\n\nSee the \u201cSet Data from Named Clipboard\u201d action to set items.\nSee the \u201cGet Text from Named Clipboard\u201d action to get text.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "name",
+        "title": "Name",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "type",
+        "title": "Type",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameIOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.NamedClipboardGetTextIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "NamedClipboardGetTextIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Named Clipboard: Get Text",
+    "description": "Returns one or more text items from a named clipboard.\n\nA named clipboard is a semi-private clipboard only accessible if you know the name. It can be useful to share data between shortcuts without cluttering the main clipboard.\n\nSee the \u201cSet Text from Named Clipboard\u201d action to set items.\nSee the \u201cGet Data from Named Clipboard\u201d action to get other things like images.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "name",
+        "title": "Name",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameIOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.NamedClipboardSetDataIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "NamedClipboardSetDataIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Named Clipboard: Set Data",
+    "description": "Sets one or more items on a named clipboard.\n\nA named clipboard is a semi-private clipboard only accessible if you know the name. It can be useful to share data between shortcuts without cluttering the main clipboard.\n\nSee the \u201cGet Data from Named Clipboard\u201d action to get items.\nSee the \u201cSet Text from Named Clipboard\u201d action to set text.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "name",
+        "title": "Name",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "items",
+        "title": "Items",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "intents": {
+                  "wrapper": {
+                    "typeIdentifier": 12
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameIOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.NamedClipboardSetTextIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "NamedClipboardSetTextIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Named Clipboard: Set Text",
+    "description": "Sets one or more text items on a named clipboard.\n\nA named clipboard is a semi-private clipboard only accessible if you know the name. It can be useful to share data between shortcuts without cluttering the main clipboard.\n\nSee the \u201cGet Text from Named Clipboard\u201d action to get items.\nSee the \u201cSet Data from Named Clipboard\u201d action to set other things like images.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "name",
+        "title": "Name",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "items",
+        "title": "Text Items",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameIOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.OverlayImageExtendedIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "OverlayImageExtendedIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Overlay Image (Extended)",
+    "description": "Overlay an image on top of another image with advanced options.\n\nThis is an enhanced version of the built-in \u201cOverlay Image\u201d action with support for blend modes, opacity, rotation, flipping, and precise X/Y positioning.\n\nSize and offset each have their own unit setting. Size percent is relative to the overlay's original dimensions. Offset percent is relative to the base image dimensions.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "baseImage",
+        "title": "Base Image",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "overlayImage",
+        "title": "Overlay Image",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "position",
+        "title": "Position",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "OverlayPosition_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "sizeUnit",
+        "title": "Size Unit",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "OverlayUnit_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "width",
+        "title": "Width",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "height",
+        "title": "Height",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "offsetUnit",
+        "title": "Offset Unit",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "OverlayUnit_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "xOffset",
+        "title": "X Offset",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "yOffset",
+        "title": "Y Offset",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "rotation",
+        "title": "Rotation",
+        "optional": false,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 9
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "flipHorizontal",
+        "title": "Flip Horizontal",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "flipVertical",
+        "title": "Flip Vertical",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "opacity",
+        "title": "Opacity",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "blendMode",
+        "title": "Blend Mode",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "OverlayBlendMode_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.OverwriteFile",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "OverwriteFile",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Overwrite File",
+    "description": "Overwrites the given destination file with the given source file.\n\nReturns the new destination file.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "source",
+        "title": "Source",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "destination",
+        "title": "Destination",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.ParseCSVIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "ParseCSVIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Parse CSV",
+    "description": "Parses CSV into a list of dictionaries.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "file",
+        "title": "CSV",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "hasHeader",
+        "title": "First Row Is Header",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "consistentStructure",
+        "title": "Consistent Structure",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "delimiter",
+        "title": "Delimiter",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "CSVDelimiterAppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "customDelimiter",
+        "title": "Custom Delimiter",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.ParseJSON5Intent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "ParseJSON5Intent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Parse JSON5",
+    "description": "Parses JSON5 into a dictionary.\n\nJSON5 is a more human-friendly version of JSON. It can handle comments, single-quotes, and more.\n\nThe built-in \u201cGet Dictionary from Input\u201d action does not support JSON5.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "file",
+        "title": "JSON5",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.ParseMarkdownTableIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "ParseMarkdownTableIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Parse Markdown Table",
+    "description": "Parses a Markdown table into a list of dictionaries.\n\nThe table headers become the dictionary keys.\n\nFor example, use it to convert a Markdown table into CSV via the \u201cGenerate CSV\u201d action.\n\n`<br>` is treated as a newline.\n\nSee \u201cMake Markdown Table\u201d for the reverse.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "markdownTable",
+        "title": "Markdown Table",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.PickColorIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "PickColorIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Pick Color",
+    "description": "Lets you pick a color using the system color picker.\n\nOptionally pick a color from an image.\n\nNOTE: On iOS, you need to pick a color within 25 seconds, otherwise the action times out (iOS limitation).",
+    "discoverable": true,
+    "openAppWhenRun": true,
+    "parameters": [
+      {
+        "name": "initialColor",
+        "title": "Initial Color",
+        "optional": true,
+        "valueType": {
+          "entity": {
+            "wrapper": {
+              "typeName": "ColorAppEntity"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "referenceImage",
+        "title": "Reference Image",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.RemoveDuplicatesFromListIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "RemoveDuplicatesFromListIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Remove Duplicates from List",
+    "description": "Removes duplicates from the input list.\n\nNote: If you get the error \u201cThe operation failed because Shortcuts couldn't convert from Text to NSString.\u201d, just change the preview to show a list view instead. This is a bug in the Shortcuts app.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "list",
+        "title": "List",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "intents": {
+                  "wrapper": {
+                    "typeIdentifier": 12
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.RemoveNotificationsIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "RemoveNotificationsIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Remove Notifications",
+    "description": "Removes either specific, all, pending, or delivered notifications created by Actions' \u201cShow Notification\u201d action.\n\nNote: This does not work with notifications created by the built-in \u201cShow Notification\u201d action.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "action",
+        "title": "Action",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "RemoveNotificationsAction"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "notifications",
+        "title": "Notifications",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "entity": {
+                  "wrapper": {
+                    "typeName": "Notification_AppEntity"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.ScanBarcodesInImageIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "ScanBarcodesInImageIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Scan Barcodes in Image",
+    "description": "Returns the barcodes found in the input image.\n\nEach barcode includes its value and type (e.g., \"EAN-13\", \"Code 128\", \"QR\").\n\nThe barcodes are sorted by their physical size in descending order (largest first).\n\nTip: Use the built-in \u201cShow Content\u201d action to inspect the individual properties.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "image",
+        "title": "Image",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.ScanDocumentsIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "ScanDocumentsIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Scan Documents",
+    "description": "Scans one or more documents using the system document scanner.\n\nIMPORTANT: The resulting images are copied to the clipboard. Add the \u201cWait to Return\u201d and \u201cGet Clipboard\u201d actions after this one.\n\nNOTE: In contrast to the built-in \u201cScan Document\u201d action, this one makes it possible to use the scanned document in the shortcut.",
+    "discoverable": true,
+    "openAppWhenRun": true,
+    "parameters": [
+      {
+        "name": "usePDF",
+        "title": "Use PDF",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameMACOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.ScanQRCodesInImageIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "ScanQRCodesInImageIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Scan QR Codes in Image",
+    "description": "Returns the messages of the QR codes in the input image.\n\nBy default, it only returns the message for the first QR code.\n\nThe messages are sorted by the physical size of their QR code in descending order (largest first).",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "image",
+        "title": "Image",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "multiple",
+        "title": "Scan Multiple",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.SetDefaultPrinter",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "SetDefaultPrinter",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Set Default Printer",
+    "description": "Sets the default printer.\n\nSee also: \u201cGet Default Printer\u201d",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "printer",
+        "title": "Printer",
+        "optional": false,
+        "valueType": {
+          "entity": {
+            "wrapper": {
+              "typeName": "PrinterAppEntity"
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameIOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.SetImageCaptureDate",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "SetImageCaptureDate",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Set Image/Video Capture Date",
+    "description": "Sets the capture date and time metadata of the input images and videos.\n\nSupported video formats: MOV and MP4.\n\nNote: It only modifies the media in the workflow, not the original files.\n\nSee the \u201cGet Image/Video Capture Date\u201d action for the inverse.\n\nRelated actions:\n- Set Image/Video Location\n- Set Creation and Modification Date of File",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "captureDate",
+        "title": "Capture Date and Time",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 8
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "images",
+        "title": "Media Files",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "intents": {
+                  "wrapper": {
+                    "typeIdentifier": 12
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.SetImageLocation",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "SetImageLocation",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Set Image/Video Location",
+    "description": "Sets the capture location metadata of the input images and videos.\n\nSupported video formats: MOV and MP4.\n\nNote: It only modifies the media in the workflow, not the original files.\n\nSee the \u201cGet Image/Video Location\u201d action for the inverse.\n\nNote: For images, it should work for JPEG, PNG, HEIC, and TIFF. It does not support WebP images.\n\nRelated actions:\n- Set Image/Video Capture Date",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "coordinateString",
+        "title": "Latitude & Longitude",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "images",
+        "title": "Media Files",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "intents": {
+                  "wrapper": {
+                    "typeIdentifier": 12
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.SetUniformTypeIdentifier",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "SetUniformTypeIdentifier",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Set Uniform Type Identifier",
+    "description": "Sets the Uniform Type Identifier (UTI) of the input files.\n\nThis can be useful when the previous shortcut action returned some data without a specific type.\n\nRelated actions:\n- Get Uniform Type Identifier\n- Is Conforming to Uniform Type Identifier",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "file",
+        "title": "Files",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "intents": {
+                  "wrapper": {
+                    "typeIdentifier": 12
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "typeIdentifier",
+        "title": "Type Identifier",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.ShowBlackScreenIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "ShowBlackScreenIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Show Black Screen",
+    "description": "Displays a completely black screen while keeping the device unlocked and awake.\n\nThis is useful when you want to keep the device unlocked but have the screen appear off, for example, when running automations that the need the device unlocked.\n\nThe screen stays completely black (pixels are turned off on OLED displays) until you tap it.\n\nIMPORTANT: Add the \u201cWait to Return\u201d action after this one if you want the shortcut to wait until the black screen is dismissed.",
+    "discoverable": true,
+    "openAppWhenRun": true,
+    "parameters": [
+      {
+        "name": "tapActionURL",
+        "title": "Tap Action URL",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 11
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameMACOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameVISIONOS": {
+        "obsoletedVersion": "*"
+      },
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.ShowNotificationIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "ShowNotificationIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Show Notification",
+    "description": "Displays a system notification.\n\nReturns the notification.\n\nUse the \u201cFind Notification\u201d action to list pending and delivered notifications.\n\nUse the \u201cRemove Notifications\u201d action to remove one or more notifications.\n\nFAQ: Can it support more advanced repeat patterns or multiple triggers? No, notifications do not support that. You can instead schedule multiple notifications. You could also use Shortcuts automations to schedule notifications.\n\nNote: The system allows up to 64 scheduled notifications at a time from this action. When exceeded, the system automatically removes the oldest scheduled notifications to accommodate new ones.\n\nNote: A notification cannot have an expiration date. You could set up an automation that removes the notification using the \u201cRemove Notifications\u201d action.\n\nNote: If notifications are not appearing during Downtime or a Focus, Screen Time may be hiding them. Add Actions app to \u201cAlways Allowed\u201d in Screen Time to ensure they show.\n\nNote: Notifications cannot be shown in CarPlay due to A\u200bpple's strict app requirements. This app wouldn't be approved for it.\n\nNote: It's not possible to customize the icon in the notification.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "title",
+        "title": "Title",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "subtitle",
+        "title": "Subtitle",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "body",
+        "title": "Body",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "attachment",
+        "title": "Attachment",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "timing",
+        "title": "When",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "NotificationTiming_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "time",
+        "title": "Show at Time",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 8
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "duration",
+        "title": "Show after Duration",
+        "optional": true,
+        "valueType": {
+          "measurement": {
+            "wrapper": {
+              "unitType": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "location",
+        "title": "Location",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 10
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "locationRadius",
+        "title": "Location Radius",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 7
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "repeats",
+        "title": "Repeats",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "isTimeSensitive",
+        "title": "Is Time Sensitive",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "notificationIdentifier",
+        "title": "Identifier",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "threadIdentifier",
+        "title": "Thread Identifier",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "sound",
+        "title": "Sound",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "NotificationSound_AppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "customSound",
+        "title": "Custom Sound",
+        "optional": true,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "openURL",
+        "title": "Open URL on Tap",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 11
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "actions",
+        "title": "Actions",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "entity": {
+                  "wrapper": {
+                    "typeName": "NotificationAction_AppEntity"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "data",
+        "title": "Data",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.SymbolImageIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "SymbolImageIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Get SF Symbol Image",
+    "description": "Returns a SF Symbols symbol as an image.\n\nFor example, \u201ccheckmark.circle.fill\u201d.\n\nUse the [SF Symbols](http://bit.ly/4pKMTlB) app to find the symbol you want.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "symbolName",
+        "title": "Symbol Name",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "size",
+        "title": "Size",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 2
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "rendering",
+        "title": "Rendering",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "SymbolImageRenderingAppEnum"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "color",
+        "title": "Hex Color",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "paletteColors",
+        "title": "Hex Color",
+        "optional": false,
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "primitive": {
+                  "wrapper": {
+                    "typeIdentifier": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "weight",
+        "title": "Weight",
+        "optional": false,
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "SymbolWeightAppEnum"
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.TranscribeAudioIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "TranscribeAudioIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Transcribe Audio (Legacy)",
+    "description": "Converts the speech in the input audio file to text.\n\nNote: Prefer the built-in \u201cTranscribe Audio\u201d action. This action will be deprecated at some point.\n\nNote: On iOS & visionOS, the transcription only works if the audio takes less than 30 seconds to process. This usually means about 1 minute of transcription. This is because third-party actions only get 30 seconds to execute.\n\nTip: Check out my app Aiko on the App Store. It has higher quality transcription, unlimited duration, and supports 100 languages.\n\nSee the built-in \u201cDictate Text\u201d action if you need to transcribe in real-time.\n\nImportant: If you have permission issues even after granting access, try removing the action from your shortcut, force quit Shortcuts and Actions, and then add the action again.",
+    "discoverable": true,
+    "openAppWhenRun": false,
+    "parameters": [
+      {
+        "name": "file",
+        "title": "Audio File",
+        "optional": false,
+        "valueType": {
+          "intents": {
+            "wrapper": {
+              "typeIdentifier": 12
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "locale",
+        "title": "Custom Locale (Many of the locales do not work because of a system bug)",
+        "optional": false,
+        "valueType": {
+          "entity": {
+            "wrapper": {
+              "typeName": "SFLocaleAppEntity"
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "offline",
+        "title": "Perform Offline (Buggy, don't use)",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  },
+  {
+    "app": "Actions",
+    "bundleIdentifier": "com.sindresorhus.Actions",
+    "shortcutActionIdentifier": "com.sindresorhus.Actions.WriteTextIntent",
+    "appIntentDescriptor": {
+      "TeamIdentifier": "YG56YK5RN5",
+      "BundleIdentifier": "com.sindresorhus.Actions",
+      "Name": "Actions",
+      "AppIntentIdentifier": "WriteTextIntent",
+      "ActionRequiresAppInstallation": true
+    },
+    "title": "Write or Edit Text",
+    "description": "Opens a text editor where you can write or edit text.\n\nIMPORTANT: The result is copied to the clipboard. Add the \u201cWait to Return\u201d and \u201cGet Clipboard\u201d actions after this one.",
+    "discoverable": true,
+    "openAppWhenRun": true,
+    "parameters": [
+      {
+        "name": "text",
+        "title": "Text",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "shouldEdit",
+        "title": "Edit",
+        "optional": false,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 1
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "editorTitle",
+        "title": "Editor Title",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      },
+      {
+        "name": "editorSubtitle",
+        "title": "Editor Subtitle",
+        "optional": true,
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        },
+        "isInput": false
+      }
+    ],
+    "availability": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    }
+  }
+]

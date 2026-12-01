@@ -63,6 +63,67 @@ class EditorInspectorTests(unittest.TestCase):
         source[0]["WFWorkflowActions"].reverse()
         self.assertEqual(self.result(source)["summary"]["statusCounts"]["MISMATCH"], 2)
 
+    def test_reordered_identical_actions_need_instance_identity(self):
+        source = specimen()
+        source[0]["WFWorkflowActions"].reverse()
+        for node in source[1]:
+            node.pop("nativeUUIDDigests", None)
+        report = self.result(source)
+        self.assertNotEqual(report["status"], "PASS")
+        self.assertEqual(report["summary"]["statusCounts"]["AX_UNEXPOSED"], 2)
+        for row in report["actions"]:
+            self.assertTrue(all(p["status"] != "MATCH" for p in row["visibleParameters"]))
+
+    def test_unique_native_identifier_can_match_without_uuid(self):
+        source = specimen(("only action",))
+        for node in source[1]:
+            node.pop("nativeUUIDDigests", None)
+        self.assertEqual(self.result(source)["status"], "PASS")
+
+    def test_multiple_native_uuids_on_one_card_are_ambiguous(self):
+        source = specimen()
+        source[1][1]["nativeUUIDDigests"].extend(source[1][3]["nativeUUIDDigests"])
+        report = self.result(source)
+        self.assertNotEqual(report["status"], "PASS")
+        row = report["actions"][0]
+        self.assertEqual(row["status"], "AMBIGUOUS")
+        self.assertEqual(report["summary"]["ambiguousObserved"], 1)
+        self.assertTrue(all(p["status"] != "MATCH" for p in row["visibleParameters"]))
+
+    def test_conflicting_native_identifiers_cannot_verify_a_card(self):
+        for retain_uuid in (True, False):
+            with self.subTest(retain_uuid=retain_uuid):
+                source = specimen(("only action",))
+                source[1][2]["nativeActionIdentifier"] = "is.workflow.actions.number"
+                if not retain_uuid:
+                    for node in source[1]:
+                        node.pop("nativeUUIDDigests", None)
+                report = self.result(source)
+                self.assertNotEqual(report["status"], "PASS")
+                self.assertEqual(report["actions"][0]["status"], "AMBIGUOUS")
+                self.assertEqual(report["summary"]["ambiguousObserved"], 1)
+                self.assertTrue(all(p["status"] != "MATCH"
+                                    for p in report["actions"][0]["visibleParameters"]))
+
+    def test_scroll_overlap_keeps_conflicting_descendant_identity(self):
+        source = specimen(("only action",), pages=3)
+        source[1][-1]["nativeActionIdentifier"] = "is.workflow.actions.number"
+        report = self.result(source)
+        self.assertEqual(report["observedCardCount"], 1)
+        self.assertEqual(report["actions"][0]["status"], "AMBIGUOUS")
+        self.assertNotEqual(report["status"], "PASS")
+
+    def test_scroll_overlap_does_not_resolve_ambiguous_identity(self):
+        source = specimen(pages=3)
+        for node in source[1]:
+            if node.get("nativeUUIDDigests"):
+                node["nativeUUIDDigests"].append(digest("another-action"))
+        report = self.result(source)
+        self.assertEqual(report["observedCardCount"], 2)
+        self.assertNotEqual(report["status"], "PASS")
+        self.assertEqual(report["summary"]["statusCounts"]["AMBIGUOUS"], 2)
+        self.assertEqual(report["summary"]["ambiguousObserved"], 2)
+
     def test_duplicate_missing_card_cannot_pass(self):
         source = specimen()
         source[1][:] = [n for n in source[1] if n["nodeIndex"] not in (3, 4)]

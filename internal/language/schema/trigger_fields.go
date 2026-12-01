@@ -263,16 +263,62 @@ func triggerClock(v any) (any, error) {
 	}
 	return map[string]any{"hour": int64(t.Hour()), "minute": int64(t.Minute())}, nil
 }
+
+// These native CLLocation scalars are present in the Apple location-contact
+// witness. Keep their old defaults for concise authored locations, but preserve
+// selected-location metadata instead of forcing an exact import into fallback.
+var triggerLocationNumbers = []struct {
+	key          string
+	defaultValue float64
+}{
+	{"altitude", 0},
+	{"horizontalAccuracy", 0},
+	{"verticalAccuracy", -1},
+	{"course", -1},
+	{"speed", -1},
+}
+
+func triggerLocationTimestamp(v any) (any, error) {
+	var value, ok = v.(string)
+	if !ok {
+		return nil, fmt.Errorf("expected RFC3339 timestamp")
+	}
+	var timestamp, err = time.Parse(time.RFC3339Nano, value)
+	if err != nil {
+		return nil, fmt.Errorf("expected RFC3339 timestamp: %w", err)
+	}
+	return timestamp.UTC(), nil
+}
+
 func triggerLocation(v any) (any, error) {
-	r, err := triggerRecord(triggerRecordField{"name", triggerText, false}, triggerRecordField{"latitude", triggerNumberRange(-90, 90), false}, triggerRecordField{"longitude", triggerNumberRange(-180, 180), false})(v)
+	var fields = []triggerRecordField{
+		{"name", triggerText, false},
+		{"latitude", triggerNumberRange(-90, 90), false},
+		{"longitude", triggerNumberRange(-180, 180), false},
+		{"timestamp", triggerLocationTimestamp, true},
+	}
+	for _, field := range triggerLocationNumbers {
+		fields = append(fields, triggerRecordField{field.key, triggerNumberRange(-math.MaxFloat64, math.MaxFloat64), true})
+	}
+	var r, err = triggerRecord(fields...)(v)
 	if err != nil {
 		return nil, err
 	}
-	m := r.(map[string]any)
-	return map[string]any{"locationName": m["name"], "placemark": map[string]any{"location": map[string]any{
-		"latitude": m["latitude"], "longitude": m["longitude"], "altitude": float64(0), "horizontalAccuracy": float64(0),
-		"verticalAccuracy": float64(-1), "course": float64(-1), "speed": float64(-1), "timestamp": time.Unix(0, 0).UTC(),
-	}}}, nil
+	var m = r.(map[string]any)
+	var location = map[string]any{
+		"latitude": m["latitude"], "longitude": m["longitude"],
+		"timestamp": time.Unix(0, 0).UTC(),
+	}
+	for _, field := range triggerLocationNumbers {
+		location[field.key] = field.defaultValue
+		if value, present := m[field.key]; present {
+			location[field.key] = value
+		}
+	}
+	if value, present := m["timestamp"]; present {
+		location["timestamp"] = value
+	}
+	return map[string]any{"locationName": m["name"], "placemark": map[string]any{"location": location}}, nil
 }
 
 var extendedTriggerFields = map[string][]triggerField{
