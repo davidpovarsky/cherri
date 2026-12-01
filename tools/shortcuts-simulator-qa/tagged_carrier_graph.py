@@ -19,6 +19,12 @@ CONTRACT_SHA256 = "d1d4ce31aefae34870ccf4316d1cde11af08d2751597df8876f6811d0290f
 PLACEHOLDER = "\ufffc"
 ACTION_PREFIX = "is.workflow.actions."
 TYPED_LIST_GRAPH = "typed-list-cardinality/1"
+TYPED_MAP_GRAPH = "typed-list-map-fields/1"
+# These are retained historical observations, not alternative current encodings.
+HISTORICAL_NATIVE_GRAPHS = {
+    "dabf4b0869396585e315a0fbc397945fcdc1efc7defbf64763b274e75b85c2ea": (225, None),
+    "d00f1682730f5ea65aad8eebb376e29367b277697160bc9ebb7d5aa1b7638fca": (236, TYPED_LIST_GRAPH),
+}
 UUID_PATTERN = r"[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}"
 
 
@@ -224,7 +230,9 @@ class ExpectedProgram:
         self.roles["trace_" + stage] = event
 
 
-def expected_program(*, typed_list_cells=False):
+def expected_program(*, typed_list_cells=False, typed_map_cells=False):
+    require(type(typed_list_cells) is bool and type(typed_map_cells) is bool
+            and (not typed_map_cells or typed_list_cells), "EXPECTED_MODEL")
     p = ExpectedProgram()
     p.emit("comment", WFCommentActionText="ANCHOR_CARD_01_TOP_HEADER")
     p.emit("nothing")
@@ -300,7 +308,9 @@ def expected_program(*, typed_list_cells=False):
         ("alpha", 0, text_state("LEFT")), ("beta", 0, text_state("RIGHT"))]))
     original_map_type = p.typeof(output(original_map))
     original_map_type64 = p.encode(output(original_map_type))
-    map_cell = p.cell("map", "1", output(original_map))
+    # A referenced Map is a typed Dictionary field in the current lowerer.
+    # The two historical graph models retain their original Text field exactly.
+    map_cell = p.cell("map", "1", output(original_map), 1 if typed_map_cells else 0)
     absent_cell = p.cell("none", "0")
     map_cells = p.list([output(map_cell), output(absent_cell)])
     map_outer_count = p.count(output(map_cells))
@@ -476,9 +486,14 @@ def difference(actual, expected, path=""):
     return None if actual == expected else path
 
 
-def validate_actions(actions):
-    typed_list_cells = isinstance(actions, list) and len(actions) == 236
-    expected = expected_program(typed_list_cells=typed_list_cells)
+def validate_actions(actions, *, graph_model=None):
+    # The default remains the historical action-only oracle used by retained
+    # causal controls. Current acquisition selects TYPED_MAP_GRAPH explicitly.
+    require(graph_model is None or (type(graph_model) is str
+            and graph_model == TYPED_MAP_GRAPH), "MODEL")
+    typed_map_cells = graph_model == TYPED_MAP_GRAPH
+    typed_list_cells = typed_map_cells or (isinstance(actions, list) and len(actions) == 236)
+    expected = expected_program(typed_list_cells=typed_list_cells, typed_map_cells=typed_map_cells)
     normalized = normalized_actions(actions, expected)
     mismatch = difference(normalized, expected.actions)
     require(mismatch is None, "FULL_ACTION_CONTRACT:" + str(mismatch))
@@ -499,7 +514,9 @@ def validate_actions(actions):
         "mapTypeGuardEnd": expected.roles["mapTypeGuardEnd"],
         "nativeCarrierPreservationVerified": False, "appleExecutionAuthenticated": False,
         "formalAcceptanceGranted": False}
-    if typed_list_cells:
+    if typed_map_cells:
+        result["graphModel"] = TYPED_MAP_GRAPH
+    elif typed_list_cells:
         result["graphModel"] = TYPED_LIST_GRAPH
     return result
 
@@ -515,7 +532,15 @@ def validate_compiled(source, contract, native):
     except (ValueError, TypeError, plistlib.InvalidFileException) as error:
         raise ValueError("TAGGED_CARRIER_GRAPH_NATIVE_PLIST") from error
     require(isinstance(document, dict), "WORKFLOW")
-    result = validate_actions(document.get("WFWorkflowActions"))
+    # Only the exact retained unsigned byte strings select a historical model.
+    # Re-encoded, modified, or newly compiled inputs must satisfy the complete
+    # current typed-Map graph; action count or a Text field cannot opt out.
+    historical = HISTORICAL_NATIVE_GRAPHS.get(hashlib.sha256(native).hexdigest())
+    result = validate_actions(document.get("WFWorkflowActions"),
+                              graph_model=None if historical is not None else TYPED_MAP_GRAPH)
+    if historical is not None:
+        require((result["actionCount"], result.get("graphModel")) == historical,
+                "HISTORICAL_IDENTITY")
     result.update(
         sourceAuthenticated=True, sourceSha256=SOURCE_SHA256,
         expectedContractSha256=CONTRACT_SHA256,

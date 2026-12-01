@@ -25,6 +25,9 @@ ROLES = {"compiler": "davidpovarsky/cherri", "documentation": "davidpovarsky/che
 ZERO = "0" * 40
 MAX_FILE = 16 * 1024 * 1024
 MAX_BACKUPS = 64 * 1024 * 1024
+MAX_SOURCE_FILE = 32 * 1024 * 1024
+MAX_SOURCE_TOTAL = 512 * 1024 * 1024
+SOURCE_CHUNK = 1024 * 1024
 SCOPE = "Actual dual-repository takeover, private unpublished backups and create-only local recovery refs; no other acceptance or release credit"
 
 class Rejected(ValueError):
@@ -62,6 +65,33 @@ def read_regular(path, limit=MAX_FILE):
     need(len(data) == st.st_size and (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns) ==
          (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns), "FILE_CHANGED")
     return data
+
+def source_file(path, remaining):
+    """Hash source bytes in bounded chunks; artifact and backup limits stay separate."""
+    path = Path(path)
+    st = path.lstat()
+    need(stat.S_ISREG(st.st_mode) and not path.is_symlink(), "NONREGULAR_OR_REDIRECTED_FILE")
+    need(0 <= st.st_size <= MAX_SOURCE_FILE, "SOURCE_FILE_SIZE_LIMIT")
+    need(type(remaining) is int and 0 <= remaining <= MAX_SOURCE_TOTAL and
+         st.st_size <= remaining, "SOURCE_TOTAL_LIMIT")
+    def identity(value):
+        return (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns,
+                value.st_ctime_ns, value.st_mode)
+    total, hashed = 0, hashlib.sha256()
+    with path.open("rb") as stream:
+        need(identity(os.fstat(stream.fileno())) == identity(st), "FILE_IDENTITY_CHANGED")
+        while True:
+            # The extra byte detects growth without reading an unbounded stream.
+            data = stream.read(min(SOURCE_CHUNK, st.st_size - total + 1))
+            if not data:
+                break
+            total += len(data)
+            need(total <= st.st_size, "FILE_CHANGED")
+            hashed.update(data)
+        need(identity(os.fstat(stream.fileno())) == identity(st), "FILE_CHANGED")
+    after = path.lstat()
+    need(total == st.st_size and identity(after) == identity(st), "FILE_CHANGED")
+    return {"sha256": hashed.hexdigest(), "bytes": total, "mode": stat.S_IMODE(st.st_mode)}
 
 def absolute(path):
     p = Path(path)
@@ -164,7 +194,7 @@ def snapshot(repo, phase, capture):
     need(not (set(tracked) & set(untracked)) and len(tracked) + len(untracked) <= 20000, "SOURCE_INVENTORY")
     changed = sorted(set(filter(None, changed)))
     need(len(set(tracked + untracked + changed)) <= 20000, "SOURCE_INVENTORY")
-    files = {}
+    files, source_bytes = {}, 0
     for name in sorted(set(tracked + untracked + changed)):
         path = root / relative(name)
         if not path.exists() and not path.is_symlink():
@@ -173,9 +203,8 @@ def snapshot(repo, phase, capture):
             continue
         need(not path.is_symlink(), "NONREGULAR_OR_REDIRECTED_FILE")
         absolute(path)
-        data = read_regular(path)
-        st = path.stat()
-        files[name] = {"sha256": digest(data), "bytes": len(data), "mode": stat.S_IMODE(st.st_mode)}
+        files[name] = source_file(path, MAX_SOURCE_TOTAL - source_bytes)
+        source_bytes += files[name]["bytes"]
     need(head == repo["head"] and branch == repo["branch"] and refs.get(branch) == head, "SOURCE_IDENTITY")
     return {"head": head, "tree": tree, "branch": branch, "origin": origin, "refs": refs,
             "repositoryIdentitySHA256": digest(identity), "indexFlagsSHA256": digest(index_flags),

@@ -22,6 +22,8 @@ ENROLLMENT = "tools/shortcuts-simulator-qa/fixtures/" + FIXTURE + ".enrollment.j
 ENROLLMENT_SHA256 = "8597fbb0d690fb1a894cfdd8d492e61f293722bca83d5d56f1a50e1ae6c296a9"
 TYPED_LIST_ENROLLMENT = "tools/shortcuts-simulator-qa/fixtures/" + FIXTURE + ".typed-list.enrollment.json"
 TYPED_LIST_ENROLLMENT_SHA256 = "a0562c126c17ea8c49a8c95503b905948fd9d17bd7a93736ab7c02b2eae9d942"
+TYPED_MAP_ENROLLMENT = "tools/shortcuts-simulator-qa/fixtures/" + FIXTURE + ".typed-map.enrollment.json"
+TYPED_MAP_ENROLLMENT_SHA256 = "add8817573bcd28950e814c27d419e84c663cea5909e98bc371ba4cc835dc336"
 MAX_CALLBACK = 256 * 1024
 MAX_PLIST = 2 * 1024 * 1024
 
@@ -57,6 +59,10 @@ def enrollment_binding(graph_proof=None):
         require(graph_proof is None or (type(graph_proof.get("actionCount")) is int
                 and graph_proof["actionCount"] == 225), "ENROLLMENT_GRAPH")
         return ENROLLMENT, ENROLLMENT_SHA256
+    if graph_proof.get("graphModel") == graph.TYPED_MAP_GRAPH:
+        require(type(graph_proof.get("actionCount")) is int
+                and graph_proof["actionCount"] == 236, "ENROLLMENT_GRAPH")
+        return TYPED_MAP_ENROLLMENT, TYPED_MAP_ENROLLMENT_SHA256
     require(graph_proof.get("graphModel") == graph.TYPED_LIST_GRAPH
             and type(graph_proof.get("actionCount")) is int
             and graph_proof["actionCount"] == 236, "ENROLLMENT_GRAPH")
@@ -144,7 +150,8 @@ def provenance(repo, root, fixture, commit, *, with_prepared=False):
 def trace_records(text, *, graph_proof=None):
     enrollment_path, _ = enrollment_binding(graph_proof)
     after_sequence = graph.expected_program(
-        typed_list_cells=enrollment_path == TYPED_LIST_ENROLLMENT).roles["trace_after"]
+        typed_list_cells=enrollment_path in (TYPED_LIST_ENROLLMENT, TYPED_MAP_ENROLLMENT),
+        typed_map_cells=enrollment_path == TYPED_MAP_ENROLLMENT).roles["trace_after"]
     require(isinstance(text, str) and 0 < len(text.encode("utf-8")) <= 8192, "TRACE_SIZE")
     lines = text.splitlines()
     require(len(lines) == 4 and all(line.strip() for line in lines), "TRACE_FOUR_EVENTS")

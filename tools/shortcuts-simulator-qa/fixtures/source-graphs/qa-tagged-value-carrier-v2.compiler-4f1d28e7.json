@@ -1,0 +1,25 @@
+{
+  "schema": "cherri-public-original-compiler-fixture/1",
+  "compilerSource": "4f1d28e7d62593d23bbd203809368e3986597f86",
+  "compilerBinarySha256": "a3947f846cc560443767369093c8d6249bd595c1b150019100459943faa00c26",
+  "sourceSha256": "8abc203ba48ba97e6c3c28240dd861e3a6b8b4a0b5ac91f7e82334ca528a46ec",
+  "unsignedSha256": "a950c240e4bac50c265f19a6b6ebba384fc85c3067172d59a174cfdb3aab6d34",
+  "unsignedBytes": 166750,
+  "buildProfile": "debug",
+  "graphModel": "typed-list-map-fields/1",
+  "originalCompileReceiptPath": "/mnt/development/projects/evidence/cherri-root-native-complete-intake-20261201/G-tagged-carrier-current-graph-diagnosis-01/commands/007-compile-debug.process.original.json",
+  "originalCompileReceiptSha256": "d3fdacfe22c010615ff2656df1a8498c0821ed2015547832e1f0c03037e2e1ba",
+  "diagnosticOwnerReceiptPath": "/mnt/development/projects/evidence/cherri-root-native-complete-intake-20261201/G-tagged-carrier-current-graph-diagnosis-01/result.original.json",
+  "diagnosticOwnerReceiptSha256": "780e1121658144cbcc5621d5b0e71d9fe8ffa50f73bebda3f46edded4746eac2",
+  "diagnosticOwnerStatus": "FAILED",
+  "compilerProvider": {
+    "repository": "davidpovarsky/cherri",
+    "workflowRunId": "46676808913",
+    "runAttempt": 1,
+    "artifactId": "15504305848",
+    "artifactSha256": "5f221ec57f298d8284ad2bdf68efd8b42b967daf1a310b304ba2e42460cd2ce8"
+  },
+  "purpose": "Mutation controls for the current typed Dictionary Map field. Exact actual clean-G compiler output is retained; both historical cb23a754 and ed1c242a fixtures remain unchanged. The owner failure is preserved because the subsequent release compile correctly rejected consumed debugExportTrace output.",
+  "nativeExecuted": false,
+  "formalAcceptanceGranted": false
+}
