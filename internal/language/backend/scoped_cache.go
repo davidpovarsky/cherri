@@ -11,6 +11,8 @@ type ScopedCacheConfig struct {
 	TTL             float64
 	Global          bool
 	Shape           *CacheValueShape
+	// RepeatDepth counts the enclosing native loops at the authored call.
+	RepeatDepth int
 }
 type ScopedCacheEmitter func(identifier string, parameters map[string]any, outputUUID, outputName string) error
 
@@ -20,6 +22,9 @@ type ScopedCacheEmitter func(identifier string, parameters map[string]any, outpu
 func EmitScopedCache(config ScopedCacheConfig, prefix string, nextID func() string, emit ScopedCacheEmitter, body func() (*Reference, error)) (*Reference, error) {
 	if config.Namespace == "" || prefix == "" || nextID == nil || emit == nil || body == nil {
 		return nil, fmt.Errorf("E_CACHE_CONTRACT: incomplete native lifecycle")
+	}
+	if config.RepeatDepth < 0 {
+		return nil, fmt.Errorf("E_CACHE_CONTRACT: invalid enclosing repeat depth")
 	}
 	if math.IsNaN(config.TTL) || math.IsInf(config.TTL, 0) || config.TTL < 0 {
 		return nil, fmt.Errorf("E_CACHE_TTL: invalid native lifecycle TTL")
@@ -31,7 +36,7 @@ func EmitScopedCache(config ScopedCacheConfig, prefix string, nextID func() stri
 	} else if config.Kind != "text" && config.Kind != "number" && config.Kind != "bool" && config.Kind != "date" {
 		return nil, fmt.Errorf("E_CACHE_VALUE_TYPE: unsupported archive type")
 	}
-	b := &scopedCacheEmitter{config: config, prefix: prefix, nextID: nextID, emit: emit}
+	b := &scopedCacheEmitter{config: config, prefix: prefix, nextID: nextID, emit: emit, repeatDepth: config.RepeatDepth}
 	if config.TTL == 0 {
 		value, err := body()
 		if err != nil {
@@ -108,6 +113,7 @@ type scopedCacheEmitter struct {
 	zero, one, textType, numberType, dictionaryType, dateType, epoch *Reference
 	booleanType                                                      *Reference
 	valueSerial                                                      int
+	repeatDepth                                                      int
 }
 
 func cacheReference(value *Reference) SemanticValue {
@@ -190,18 +196,16 @@ func (b *scopedCacheEmitter) readEnvelope(envelope, now *Reference) {
 	keys := b.produce("getvalueforkey", map[string]any{"WFInput": cacheReference(envelope), "WFGetDictionaryValueType": "All Keys"})
 	b.when(b.count(keys), 4, 7, OperandNumber, func() {
 		b.set("keys", b.zero)
-		group := b.nextID()
-		b.add("repeat.each", BuildRepeatEachStart(group, cacheReference(keys)))
-		item := b.produce("getvariable", map[string]any{"WFVariable": cacheVariable("Repeat Item")})
-		digest := b.hash(item)
-		for _, key := range []string{"version", "typeTag", "created", "expires", "ttl", "value", "namespace"} {
-			literal := b.produce("gettext", map[string]any{"WFTextActionText": key})
-			b.when(digest, 4, cacheText(b.hash(literal)), OperandString, func() {
-				b.set("keys", b.math(b.get("keys"), "+", 1))
-			})
-		}
-		b.add("nothing", map[string]any{})
-		b.add("repeat.each", BuildLoopEnd(group, ""))
+		b.repeatEach(keys, func(item *Reference) {
+			digest := b.hash(item)
+			for _, key := range []string{"version", "typeTag", "created", "expires", "ttl", "value", "namespace"} {
+				literal := b.produce("gettext", map[string]any{"WFTextActionText": key})
+				b.when(digest, 4, cacheText(b.hash(literal)), OperandString, func() {
+					b.set("keys", b.math(b.get("keys"), "+", 1))
+				})
+			}
+			b.add("nothing", map[string]any{})
+		})
 		b.when(b.get("keys"), 4, 7, OperandNumber, func() { b.readKnownEnvelope(envelope, now) })
 	})
 }

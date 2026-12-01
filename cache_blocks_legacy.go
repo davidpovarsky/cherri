@@ -67,7 +67,7 @@ func emitLegacyCacheBlock(block *legacyScopedBlock, reference *WFActionReference
 		return createUUID(&salt)
 	}
 	result, err := backend.EmitScopedCache(
-		backend.ScopedCacheConfig{Namespace: options.Namespace(kind), Kind: kind, TTL: options.TTL, Global: options.Global, Shape: block.cacheShape},
+		backend.ScopedCacheConfig{Namespace: options.Namespace(kind), Kind: kind, TTL: options.TTL, Global: options.Global, Shape: block.cacheShape, RepeatDepth: block.repeatDepth},
 		block.prefix,
 		nextID,
 		func(id string, params map[string]any, uuid, name string) error {

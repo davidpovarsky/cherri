@@ -190,7 +190,7 @@ func legacySelectedOpenLoopDepth() int {
 	depth := 0
 	for index := 1; index <= groupingIdx; index++ {
 		group := controlFlowGroups[index]
-		if group.groupType == Repeat || group.groupType == RepeatWithEach {
+		if !group.pendingLoopHeader && (group.groupType == Repeat || group.groupType == RepeatWithEach) {
 			depth++
 		}
 	}
@@ -201,7 +201,7 @@ func legacySelectedRefreshRepeatCounters(state *legacyScopedParseState) {
 	if state == nil || state.nativeLoopExtra == 0 {
 		return
 	}
-	// This affects only source inside the new selector-owned macro region.
+	// This affects only source inside a shared page or selector macro region.
 	// Both original aliases address the same actual open native loop depth.
 	next := legacySelectedOpenLoopDepth() + state.nativeLoopExtra + 1
 	repeatItemIndex, repeatIndexDepth = next, next

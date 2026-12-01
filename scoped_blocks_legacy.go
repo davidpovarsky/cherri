@@ -27,6 +27,7 @@ type legacyScopedBlock struct {
 	selector          bool
 	selectorType      types.Type
 	selectorDepth     int
+	repeatDepth       int
 	selectedResult    *legacySelectedValue
 	pageTarget        string
 	paginateArguments []actionArgument
@@ -59,7 +60,7 @@ type legacyScopedParseState struct {
 	frames    map[int]legacyScopedFrame
 	controls  map[int]legacyScopedControlBinding
 	step      *legacyScopedStep
-	// Selector page/item loops are emitted by the shared macro and are not
+	// Page and selector loops are emitted by the shared macro and are not
 	// parser control groups. Count them when resolving nested native aliases.
 	nativeLoopExtra int
 }
@@ -267,11 +268,22 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 	if legacyScopedParsing != nil {
 		parentLoopExtra = legacyScopedParsing.nativeLoopExtra
 	}
+	// Capture the call context while parser groups still exist. A loop header
+	// operand runs before its pending loop and is excluded by this helper.
+	block.repeatDepth = legacySelectedOpenLoopDepth() + parentLoopExtra
+	hiddenLoops := 0
+	if pageCallback {
+		hiddenLoops = 1
+	}
 	if selector {
 		suppliedType = legacySelectorInputType(arguments)
-		block.selectorDepth = legacySelectedOpenLoopDepth() + parentLoopExtra
+		block.selectorDepth = block.repeatDepth
+		hiddenLoops = 2
+	}
+	if pageCallback {
 		previousItem, previousIndex := repeatItemIndex, repeatIndexDepth
-		repeatItemIndex, repeatIndexDepth = block.selectorDepth+3, block.selectorDepth+3
+		next := block.repeatDepth + hiddenLoops + 1
+		repeatItemIndex, repeatIndexDepth = next, next
 		defer func() { repeatItemIndex, repeatIndexDepth = previousItem, previousIndex }()
 	}
 	advance()
@@ -314,10 +326,7 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 		block: block, baseDepth: groupingIdx, bindings: map[string]string{},
 		declared: map[string]bool{}, frames: map[int]legacyScopedFrame{},
 		controls:        map[int]legacyScopedControlBinding{},
-		nativeLoopExtra: parentLoopExtra,
-	}
-	if selector {
-		state.nativeLoopExtra += 2
+		nativeLoopExtra: parentLoopExtra + hiddenLoops,
 	}
 	if pageCallback {
 		page := varValue{variableType: "ActionOutput", valueType: Dict, value: block.pageTarget, constant: true}

@@ -29,6 +29,8 @@ type controlFlowGroup struct {
 	identifier string
 	groupType  tokenType
 	uuid       string
+	// The operand is evaluated before this loop becomes a native parent.
+	pendingLoopHeader bool
 }
 
 var controlFlowGroups map[int]controlFlowGroup
@@ -1303,6 +1305,8 @@ func collectRepeat(identifier string) {
 			value:     timesValue,
 		},
 	)
+	group.pendingLoopHeader = false
+	controlFlowGroups[groupingIdx] = group
 
 	if repeatIndexIdentifier != "_" {
 		tokens = append(tokens, token{
@@ -1360,6 +1364,8 @@ func collectRepeatEach(identifier string) {
 			value:     iterableValue,
 		},
 	)
+	group.pendingLoopHeader = false
+	controlFlowGroups[groupingIdx] = group
 
 	if repeatItemIdentifier != "_" {
 		tokens = append(tokens, token{
@@ -1907,9 +1913,10 @@ func collectEndStatement() {
 func groupStatement(groupType tokenType, identifier *string) controlFlowGroup {
 	groupingIdx++
 	controlFlowGroups[groupingIdx] = controlFlowGroup{
-		uuid:       createUUID(identifier),
-		identifier: *identifier,
-		groupType:  groupType,
+		uuid:              createUUID(identifier),
+		identifier:        *identifier,
+		groupType:         groupType,
+		pendingLoopHeader: groupType == Repeat || groupType == RepeatWithEach,
 	}
 
 	return controlFlowGroups[groupingIdx]

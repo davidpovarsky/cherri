@@ -87,6 +87,9 @@ func (l *Lowerer) lowerPaginateBlock(call *syntax.CallExpr) (interface{}, error)
 				ExplicitNative: true, OutputUUID: page.ProducerID, OutputName: page.ProducerName,
 				Type: bindings[0].Type,
 			}
+			// The item loop has closed, but the shared page Repeat remains open.
+			l.repeatDepth++
+			defer func() { l.repeatDepth-- }()
 			for _, statement := range body.Statements {
 				if err := l.lowerStatement(statement); err != nil {
 					return err

@@ -76,12 +76,26 @@ func (b *scopedCacheEmitter) valueAppend(name string, value *Reference, separato
 	})
 	b.set(name, b.valueText(b.get(name), value))
 }
-func (b *scopedCacheEmitter) valueEach(value *Reference, body func(*Reference)) {
+
+// repeatEach captures the innermost native item before any nested codec loop.
+// Caller loops and recursive value/key loops share the same scoped depth.
+func (b *scopedCacheEmitter) repeatEach(value *Reference, body func(*Reference)) {
 	var group = b.nextID()
 	b.add("repeat.each", BuildRepeatEachStart(group, cacheReference(value)))
-	var item = b.produce("getvariable", map[string]any{"WFVariable": cacheVariable("Repeat Item")})
-	b.valueValid(func() { body(item) })
+	b.repeatDepth++
+	defer func() { b.repeatDepth-- }()
+	name := "Repeat Item"
+	if b.repeatDepth > 1 {
+		name += " " + strconv.Itoa(b.repeatDepth)
+	}
+	item := b.produce("getvariable", map[string]any{"WFVariable": cacheVariable(name)})
+	body(item)
 	b.add("repeat.each", BuildLoopEnd(group, ""))
+}
+func (b *scopedCacheEmitter) valueEach(value *Reference, body func(*Reference)) {
+	b.repeatEach(value, func(item *Reference) {
+		b.valueValid(func() { body(item) })
+	})
 }
 func (b *scopedCacheEmitter) valueDictionary(fields []any) *Reference {
 	return b.produce("dictionary", map[string]any{"WFItems": map[string]any{
