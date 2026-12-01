@@ -173,7 +173,7 @@ func completeNativeOuterInvocation(archive *completeNativeArchive, selection com
 		path.Dir(childRoot) == childRoot {
 		return nil, fmt.Errorf("COMPLETE_NATIVE_CHILD_ROOT")
 	}
-	if selection.Kind == "case" {
+	if selection.Kind == "case" || selection.Kind == "dedicated53" {
 		if finalProvenanceString(childPlan, "controllerCommitSha") != selection.SourceCommitSHA ||
 			finalProvenanceString(childPlan, "runId") != selection.RunID ||
 			finalProvenanceString(childPlan, "runNonce") != selection.RunNonce {

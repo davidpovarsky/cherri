@@ -75,7 +75,7 @@ func completeNativeProviderOriginals(archive *completeNativeArchive, selection c
 	whole := int64(1240)
 	if selection.Kind == "build" {
 		whole = 820
-	} else if selection.Kind != "case" {
+	} else if selection.Kind != "case" && selection.Kind != "dedicated53" {
 		return nil, fmt.Errorf("COMPLETE_NATIVE_INVOCATION_KIND")
 	}
 	if selection.HostID != "host_4b47bdb65d00e49d" ||
@@ -191,6 +191,8 @@ func completeNativeProviderOriginals(archive *completeNativeArchive, selection c
 	ownerName := "native_complete_cohort_owner.py"
 	if selection.Kind == "build" {
 		ownerName = "native_complete_harness_build.py"
+	} else if selection.Kind == "dedicated53" {
+		ownerName = "native_dedicated53_case_owner.py"
 	}
 	owner := finalProvenanceObject(plan, "ownerSource")
 	helper := finalProvenanceObject(plan, "helperSource")

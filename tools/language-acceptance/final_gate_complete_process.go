@@ -48,21 +48,38 @@ func completeNativeAbsent(value any) bool {
 func completeNativeCapturedProcess(archive *completeNativeArchive, observation, process map[string]any,
 	startOriginal, finishOriginal, stdoutOriginal, stderrOriginal completeNativeOriginal,
 	lower, upper time.Time, maximumSeconds, streamLimit int64) (*completeNativeProcessObservation, error) {
+	return completeNativeCapturedProcessCore(archive, observation, process,
+		startOriginal, finishOriginal, stdoutOriginal, stderrOriginal,
+		lower, upper, maximumSeconds, streamLimit, false)
+}
+
+// Positive exits are admitted only through the two explicit cleanup policies.
+// The default API above retains every original PASS-only condition.
+func completeNativeCapturedProcessCore(archive *completeNativeArchive, observation, process map[string]any,
+	startOriginal, finishOriginal, stdoutOriginal, stderrOriginal completeNativeOriginal,
+	lower, upper time.Time, maximumSeconds, streamLimit int64, allowPositiveExit bool) (*completeNativeProcessObservation, error) {
 	exit, exitOkay := finalProvenanceNumber(observation, "exitCode")
 	elapsed, elapsedOkay := finalProvenanceNumber(observation, "elapsedMs")
 	pid, pidOkay := finalProvenanceNumber(process, "pid")
 	returned, returnedOkay := finalProvenanceNumber(process, "returnCodeObserved")
+	positiveExit := allowPositiveExit && finalProvenanceString(observation, "result") == "EXIT_NONZERO" &&
+		exitOkay && exit > 0 && exit <= 255
+	groupBeforeClosed := completeNativeAbsent(process["groupBeforeCleanup"])
+	if positiveExit {
+		// Actual capture() samples this field only on its PASS path.
+		groupBeforeClosed = completeNativeNull(process, "groupBeforeCleanup")
+	}
 	if !completeNativeKeys(observation, "result", "exitCode", "elapsedMs") ||
-		finalProvenanceString(observation, "result") != "PASS" || !exitOkay || exit != 0 ||
+		(!positiveExit && (finalProvenanceString(observation, "result") != "PASS" || !exitOkay || exit != 0)) ||
 		!elapsedOkay || elapsed < 0 || elapsed > maximumSeconds*1000 ||
 		!completeNativeKeys(process, "startedAt", "stdin", "pid", "returnCodeObserved",
 			"cleanupGroupSignalSent", "cleanupParentReaped", "groupPresentAfterCleanup",
 			"groupBeforeCleanup", "groupAfterCleanup", "cleanupGroupSignal", "stdout", "stderr", "finishedAt") ||
-		!pidOkay || pid <= 1 || pid > 1<<31-1 || !returnedOkay || returned != 0 ||
+		!pidOkay || pid <= 1 || pid > 1<<31-1 || !returnedOkay || returned != exit ||
 		finalProvenanceString(process, "stdin") != "DEVNULL" ||
 		!finalProvenanceBool(process, "cleanupParentReaped", true) ||
 		!finalProvenanceBool(process, "groupPresentAfterCleanup", false) ||
-		!completeNativeAbsent(process["groupBeforeCleanup"]) ||
+		!groupBeforeClosed ||
 		!completeNativeAbsent(process["groupAfterCleanup"]) {
 		return nil, fmt.Errorf("COMPLETE_NATIVE_CAPTURE_CLOSURE")
 	}
@@ -71,7 +88,8 @@ func completeNativeCapturedProcess(archive *completeNativeArchive, observation, 
 	if !completeNativeKeys(signal, "state", "signalSent", "errno") || !completeNativeNull(signal, "errno") ||
 		(state != "SENT" && state != "ABSENT") ||
 		!finalProvenanceBool(signal, "signalSent", state == "SENT") ||
-		!finalProvenanceBool(process, "cleanupGroupSignalSent", state == "SENT") {
+		!finalProvenanceBool(process, "cleanupGroupSignalSent", state == "SENT") ||
+		(positiveExit && state != "ABSENT") {
 		return nil, fmt.Errorf("COMPLETE_NATIVE_CAPTURE_GROUP_SIGNAL")
 	}
 	started, err1 := finalProvenanceTime(finalProvenanceString(process, "startedAt"))
