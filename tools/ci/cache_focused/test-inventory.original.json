@@ -1,0 +1,196 @@
+{
+  "actualOriginalGraphTestsChanged": false,
+  "exactExpectedNamedEvents": {
+    "github.com/electrikmilk/cherri": [
+      "TestP15Dedicated53NativePackets",
+      "TestP15Dedicated53NativePackets/FN04",
+      "TestP15Dedicated53NativePackets/FN04/nested_false",
+      "TestP15Dedicated53NativePackets/FN04/nested_true",
+      "TestP15Dedicated53NativePackets/FN04/without_functions",
+      "TestP15Dedicated53NativePackets/M02",
+      "TestP15Dedicated53NativePackets/M02/exact_native/actions_0",
+      "TestP15Dedicated53NativePackets/M02/exact_native/actions_1",
+      "TestP15Dedicated53NativePackets/M02/main/authored_native_output",
+      "TestP15Dedicated53NativePackets/M02/main/authored_native_stop",
+      "TestP15Dedicated53NativePackets/M02/main/both_branches_return",
+      "TestP15Dedicated53NativePackets/M02/main/child_bare_return_parent_continues",
+      "TestP15Dedicated53NativePackets/M02/main/child_return_parent_falls_through",
+      "TestP15Dedicated53NativePackets/M02/main/empty_input_boundary",
+      "TestP15Dedicated53NativePackets/M02/main/explicit_mode_clears_incidental_result",
+      "TestP15Dedicated53NativePackets/M02/main/legacy_mode_preserves_incidental_result",
+      "TestP15Dedicated53NativePackets/M02/main/native_word_is_only_text",
+      "TestP15Dedicated53NativePackets/M02/main/parent_explicit_return_after_child",
+      "TestP15Dedicated53NativePackets/M02/main/partial_early_return",
+      "TestP15Dedicated53NativePackets/M02/main/raw_nothing_then_resolved_text",
+      "TestP15Dedicated53NativePackets/M02/main/return_empty_",
+      "TestP15Dedicated53NativePackets/M02/main/return_empty_none",
+      "TestP15Dedicated53NativePackets/M02/main/return_empty_text",
+      "TestP15Dedicated53NativePackets/M02/main/return_false",
+      "TestP15Dedicated53NativePackets/M02/main/return_text",
+      "TestP15Dedicated53NativePackets/M02/main/return_zero",
+      "TestP15Dedicated53NativePackets/M02/main/unused_number_binding",
+      "TestP15Dedicated53NativePackets/M02/main/unused_text",
+      "TestP15Dedicated53NativePackets/M02/main/void_action_after_value",
+      "TestP15Dedicated53NativePackets/M02/main/zero_iteration_return",
+      "TestP15Dedicated53NativePackets/M02/migration/source_0",
+      "TestP15Dedicated53NativePackets/M02/migration/source_20",
+      "TestP15Dedicated53NativePackets/M02/migration/source_51",
+      "TestP15Dedicated53NativePackets/T01",
+      "TestP15Dedicated53NativePackets/T01/effects/optional_false",
+      "TestP15Dedicated53NativePackets/T01/effects/optional_true",
+      "TestP15Dedicated53NativePackets/T01/optional/empty/empty",
+      "TestP15Dedicated53NativePackets/T01/optional/empty/none",
+      "TestP15Dedicated53NativePackets/T01/optional/empty/omitted",
+      "TestP15Dedicated53NativePackets/T01/optional/literal_braces/empty",
+      "TestP15Dedicated53NativePackets/T01/optional/literal_braces/none",
+      "TestP15Dedicated53NativePackets/T01/optional/literal_braces/omitted",
+      "TestP15Dedicated53NativePackets/T01/optional/nested_empty/empty",
+      "TestP15Dedicated53NativePackets/T01/optional/nested_empty/none",
+      "TestP15Dedicated53NativePackets/T01/optional/nested_empty/omitted",
+      "TestP15Dedicated53NativePackets/T01/optional/reserved/empty",
+      "TestP15Dedicated53NativePackets/T01/optional/reserved/none",
+      "TestP15Dedicated53NativePackets/T01/optional/reserved/omitted",
+      "TestP15Dedicated53NativePackets/T01/typed/empty_list",
+      "TestP15Dedicated53NativePackets/T01/typed/empty_list_default",
+      "TestP15Dedicated53NativePackets/T01/typed/empty_map",
+      "TestP15Dedicated53NativePackets/T01/typed/empty_map_default",
+      "TestP15Dedicated53NativePackets/T01/typed/empty_text",
+      "TestP15Dedicated53NativePackets/T01/typed/false",
+      "TestP15Dedicated53NativePackets/T01/typed/nested_empty_default",
+      "TestP15Dedicated53NativePackets/T01/typed/reserved_map_default",
+      "TestP15Dedicated53NativePackets/T01/typed/zero"
+    ]
+  },
+  "expectedNamedEventCount": 57,
+  "externalGraphHookEnabled": false,
+  "fullPackagesExecuted": 0,
+  "goCommandCount": 1,
+  "graphAssertions": "All53 original canonical source factories and complete graph oracles execute inside the additive packet parent. The original53 test body is preserved under the documented parent/emitter renaming. Strict packet parser checks every original byte and only the reviewed fresh-name transport.",
+  "modelsExecuted": 0,
+  "original53CaseIds": [
+    "FN04/nested_false",
+    "FN04/nested_true",
+    "FN04/without_functions",
+    "M02/exact_native/actions_0",
+    "M02/exact_native/actions_1",
+    "M02/main/authored_native_output",
+    "M02/main/authored_native_stop",
+    "M02/main/both_branches_return",
+    "M02/main/child_bare_return_parent_continues",
+    "M02/main/child_return_parent_falls_through",
+    "M02/main/empty_input_boundary",
+    "M02/main/explicit_mode_clears_incidental_result",
+    "M02/main/legacy_mode_preserves_incidental_result",
+    "M02/main/native_word_is_only_text",
+    "M02/main/parent_explicit_return_after_child",
+    "M02/main/partial_early_return",
+    "M02/main/raw_nothing_then_resolved_text",
+    "M02/main/return_empty_",
+    "M02/main/return_empty_none",
+    "M02/main/return_empty_text",
+    "M02/main/return_false",
+    "M02/main/return_text",
+    "M02/main/return_zero",
+    "M02/main/unused_number_binding",
+    "M02/main/unused_text",
+    "M02/main/void_action_after_value",
+    "M02/main/zero_iteration_return",
+    "M02/migration/source_0",
+    "M02/migration/source_20",
+    "M02/migration/source_51",
+    "T01/effects/optional_false",
+    "T01/effects/optional_true",
+    "T01/optional/empty/empty",
+    "T01/optional/empty/none",
+    "T01/optional/empty/omitted",
+    "T01/optional/literal_braces/empty",
+    "T01/optional/literal_braces/none",
+    "T01/optional/literal_braces/omitted",
+    "T01/optional/nested_empty/empty",
+    "T01/optional/nested_empty/none",
+    "T01/optional/nested_empty/omitted",
+    "T01/optional/reserved/empty",
+    "T01/optional/reserved/none",
+    "T01/optional/reserved/omitted",
+    "T01/typed/empty_list",
+    "T01/typed/empty_list_default",
+    "T01/typed/empty_map",
+    "T01/typed/empty_map_default",
+    "T01/typed/empty_text",
+    "T01/typed/false",
+    "T01/typed/nested_empty_default",
+    "T01/typed/reserved_map_default",
+    "T01/typed/zero"
+  ],
+  "originalCatalog": {
+    "bytes": 14838,
+    "path": "/mnt/development/projects/evidence/cherri-dedicated53-native-20261201/source-proposal-01/originals/tools/shortcuts-simulator-qa/native_contract_fixtures.py",
+    "sha256": "6dbce046f266e16eac4a09a1d59c70050cc13c049d233cbb3f1f94ae029fdb60"
+  },
+  "originalTestSourceFiles": {
+    "p15_dedicated53_native_packets_test.go": {
+      "bytes": 16851,
+      "gitBlob": "4673f21a24f3e6e389d2b5d62ccabf5d5996e159",
+      "sha256": "8f3a1992899061433c83dc22ff3c09077ca0f1ffe91942dd61df41743d8e5dbc"
+    }
+  },
+  "packageParents": {
+    "github.com/electrikmilk/cherri": [
+      "TestP15Dedicated53NativePackets"
+    ]
+  },
+  "packetCount": 53,
+  "packetReader": {
+    "bytes": 12927,
+    "path": "/mnt/development/projects/evidence/cherri-dedicated53-native-20261201/formatted-source-proposal-01/candidate/tools/shortcuts-simulator-qa/dedicated53_packets.py",
+    "sha256": "5c89a52bb0a784c87b2ba2e239e1243b59471076cae9770c93b8c65177a1d6d7"
+  },
+  "packetReaderSourcePins": {
+    "dedicated53_packets": {
+      "blob": "1b730a37f388241787390547a2cd2e9bc8dd883c",
+      "bytes": 12927,
+      "sha256": "5c89a52bb0a784c87b2ba2e239e1243b59471076cae9770c93b8c65177a1d6d7"
+    },
+    "native_complete_cohort_observation": {
+      "blob": "4153a3e0c27cf0733eb6030f22ab6d9f53403d39",
+      "bytes": 39204,
+      "sha256": "bce4aa679fc9dedd0741df43598941dee04e1f604230487049d330139d563f5d"
+    },
+    "native_contract_fixtures": {
+      "blob": "e602ebb41594f136dd91f87141664e8c2ec28128",
+      "bytes": 14838,
+      "sha256": "6dbce046f266e16eac4a09a1d59c70050cc13c049d233cbb3f1f94ae029fdb60"
+    },
+    "native_go_fixture_stream": {
+      "blob": "15c31830a0d0d28e31c2a9e5d331ab59e3b8a743",
+      "bytes": 6395,
+      "sha256": "71b843d5272ff0bed52b2ad89674959c55e041d7b2c6b0e1ad72fe65071e02d2"
+    }
+  },
+  "packetToken": "11bcc308d1b0888b2ee0f58480b82b37",
+  "parentCount": 1,
+  "parentFiles": {
+    "TestP15Dedicated53NativePackets": "p15_dedicated53_native_packets_test.go"
+  },
+  "requirements": {
+    "FN04": 3,
+    "M02": 27,
+    "T01": 23
+  },
+  "rootParents": [
+    "TestP15Dedicated53NativePackets"
+  ],
+  "schema": "cherri-dedicated53-go-packet-selection/1",
+  "source": "8c77ba5d34f1813c7f2c86adb05bc7b2b9ba17c5",
+  "sourceDefinition": {
+    "bytes": 16851,
+    "path": "/mnt/development/projects/evidence/cherri-dedicated53-native-20261201/formatted-source-proposal-01/candidate/p15_dedicated53_native_packets_test.go",
+    "sha256": "8f3a1992899061433c83dc22ff3c09077ca0f1ffe91942dd61df41743d8e5dbc"
+  },
+  "sourceDerivedOnlyUntilActualRun": true,
+  "sourceScope": "Published six-file8c77 component on8da; no native acceptance, no original149 mutation.",
+  "status": "BOUND",
+  "successfulOwnedGroupCount": 20,
+  "tree": "fcf16839521c3b259ebd64c46e46d8e3b12801c1",
+  "unsignedWorkflowCount": 80
+}

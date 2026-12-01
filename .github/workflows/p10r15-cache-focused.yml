@@ -1,0 +1,69 @@
+name: Dedicated53 Original Native Packet Export
+
+"on": create
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dedicated53-packets-8c77ba5-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  cache-focused:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-dedicated53-packets-8c77ba5-20261201' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact reviewed controller
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out exact published repair component
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: 8c77ba5d34f1813c7f2c86adb05bc7b2b9ba17c5
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select original qualified public Go
+        timeout-minutes: 4
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache-dependency-path: source/go.sum
+      - name: Observe original26 plus exact repair gofmt list and diff without writing source
+        timeout-minutes: 5
+        run: /usr/bin/python3 -I -B controller/tools/ci/cache_focused/format.py
+      - name: Prepare original isolated public module prerequisite
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/cache_focused/module_prerequisite.py
+      - name: Export all53 original contracts and require all57 named outcomes
+        timeout-minutes: 16
+        run: /usr/bin/python3 -I -B controller/tools/ci/cache_focused/run.py
+      - name: Retain original public module custody
+        if: always()
+        timeout-minutes: 2
+        run: /usr/bin/python3 -I -B controller/tools/ci/cache_focused/module_prerequisite.py --retain
+      - name: Retain complete original packets, streams and formatting patch
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: dedicated53-packets-8c77ba5-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/cherri-dedicated53-packets-8c77ba5-20261201
+            ${{ runner.temp }}/cherri-dedicated53-packets-8c77ba5-20261201-format
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
