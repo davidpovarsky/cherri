@@ -3,20 +3,50 @@ package main
 import (
 	"fmt"
 	"strings"
+	"unicode"
 
 	"github.com/electrikmilk/cherri/internal/language/backend"
 )
 
 // Inspect without advancing the ordinary call cursor: default pagination must
 // keep the same source-order/UUID behavior when no callback is authored.
-func legacyPaginateBodyAhead() bool {
-	for offset := 0; ; offset++ {
-		value := next(offset)
-		if value == ' ' || value == '\t' || value == '\r' {
-			continue
-		}
-		return value == '{'
+func legacyPaginateBodyAhead(controlBody bool) bool {
+	offset := 0
+	for next(offset) == ' ' || next(offset) == '\t' || next(offset) == '\r' {
+		offset++
 	}
+	if next(offset) != '{' {
+		return false
+	}
+	if !controlBody {
+		return true
+	}
+	// In a control header, the next brace can belong to the control itself.
+	// Only an explicit callback parameter claims it for optional paginate.
+	// Mandatory selectors and ordinary calls keep their original diagnostics.
+	offset++
+	for next(offset) == ' ' || next(offset) == '\t' || next(offset) == '\r' {
+		offset++
+	}
+	start := offset
+	for unicode.IsLetter(next(offset)) || unicode.IsDigit(next(offset)) || next(offset) == '_' {
+		offset++
+	}
+	if offset == start {
+		return false
+	}
+	for next(offset) == ' ' || next(offset) == '\t' || next(offset) == '\r' {
+		offset++
+	}
+	// Let the original callback parser validate any authored annotation.
+	if next(offset) == ':' {
+		return true
+	}
+	if next(offset) != 'i' || next(offset+1) != 'n' {
+		return false
+	}
+	boundary := next(offset + 2)
+	return !unicode.IsLetter(boundary) && !unicode.IsDigit(boundary) && boundary != '_'
 }
 
 func emitLegacyPaginateBlock(block *legacyScopedBlock, reference *WFActionReference) {

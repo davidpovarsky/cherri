@@ -469,7 +469,7 @@ func collectValue(valueType *tokenType, value *any, until rune) {
 		*valueType = Nil
 		advanceUntil(until)
 	case isActionCallAhead(ahead):
-		collectActionValue(valueType, value)
+		collectActionValue(valueType, value, until)
 	default:
 		collectReference(valueType, value, &until, false)
 	}
@@ -570,7 +570,7 @@ func collectStringValue(valueType *tokenType, value *any) {
 	}
 }
 
-func collectActionValue(valueType *tokenType, value *any) {
+func collectActionValue(valueType *tokenType, value *any, until rune) {
 	*valueType = Action
 	var identifier = collectIdentifier()
 
@@ -579,7 +579,7 @@ func collectActionValue(valueType *tokenType, value *any) {
 		return
 	}
 
-	*value = collectAction(&identifier)
+	*value = collectAction(&identifier, until)
 }
 
 var checkInlineVarRegex = regexp.MustCompile(`\{(@?[a-zA-Z_][a-zA-Z0-9_]*)(?:\['(.*?)'])?(?:\.(.*?))?}`)
@@ -2158,7 +2158,7 @@ func collectActionCall() {
 		return
 	}
 
-	var value = collectAction(&identifier)
+	var value = collectAction(&identifier, '\n')
 
 	if identifier == "comment" && usingFunctions && isFirstCommentAction {
 		isFirstCommentAction = false
@@ -2180,7 +2180,7 @@ func collectActionCall() {
 	actionIndex++
 }
 
-func collectAction(identifier *string) (value action) {
+func collectAction(identifier *string, until rune) (value action) {
 	// Nested arguments have their own action context. Restore the actual
 	// parent's definition before checking the parent's remaining arguments.
 	previousAction, previousSaved := currentAction, savedAction
@@ -2251,7 +2251,7 @@ func collectAction(identifier *string) (value action) {
 	}
 
 	advance()
-	if (*identifier == "paginate" || *identifier == "paginateSelect") && legacyPaginateBodyAhead() {
+	if (*identifier == "paginate" || *identifier == "paginateSelect") && legacyPaginateBodyAhead(*identifier == "paginate" && until == '{') {
 		skipInlineWhitespace()
 		value = collectLegacyScopedBody(*identifier, value.def, value.args, nil, "paginate", true)
 	} else if *identifier == "paginateSelect" {

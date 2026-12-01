@@ -136,9 +136,15 @@ func p15PaginateRepeatSource(context, mode string, legacy bool) string {
 		}
 		body = decl + " selected=" + p15TypedSelectorCall("url", "number", 3, 6) +
 			" { item in\n" + inside + "yield 0\n}\n"
-	case "each_header", "each_header_outer":
+	case "each_header", "each_header_outer", "each_header_page", "each_header_page_outer":
+		if strings.Contains(context, "_page") {
+			call += " { page in\ngetVariable(page)\nwait(0)\n}"
+			if !legacy {
+				call = "(" + call + ")"
+			}
+		}
 		body = "for inner in " + call + " {\ngetVariable(inner)\nwait(0)\n}\n"
-		if context == "each_header_outer" {
+		if strings.HasSuffix(context, "_outer") {
 			body = "repeat outer for 2 {\n" + body + "}\n"
 		}
 	case "count_header", "count_header_outer":
@@ -187,6 +193,8 @@ func TestP15PaginateRepeatContextGraphs(t *testing.T) {
 		{"selector_repeat", "url", 6, 3},
 		{"each_header", "url", 3, 2},
 		{"each_header_outer", "url", 4, 2},
+		{"each_header_page", "url", 3, 2},
+		{"each_header_page_outer", "url", 4, 2},
 		{"count_header", "url", 3, 2},
 		{"count_header_outer", "url", 4, 2},
 		{"top", "cursor", 3, 2},
