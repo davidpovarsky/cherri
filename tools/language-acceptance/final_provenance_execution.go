@@ -32,6 +32,8 @@ var finalProvenanceSources = []string{
 	"tools/language-acceptance/docs_publication_execution_test.go",
 	"tools/language-acceptance/final_provenance_execution.go",
 	"tools/language-acceptance/final_provenance_execution_test.go",
+	"tools/language-acceptance/github_publication_execution.go",
+	"tools/language-acceptance/github_publication_execution_test.go",
 	"tools/language-acceptance/ci_identity_execution.go",
 	"tools/language-acceptance/ci_identity_execution_test.go",
 	"tools/language-acceptance/main.go", "tools/language-acceptance/evidence_map.go",
@@ -579,6 +581,8 @@ func finalProvenanceValidatePublication(in *finalProvenanceInputs, role string) 
 	}
 	readback := s.SHA + "\t" + s.PublishedRef
 	switch p.Format {
+	case githubCreateOnlyFormat:
+		return finalProvenanceGitHubPublication(in, p, s, o)
 	case "oracle-atomic-create-only/1":
 		return finalProvenanceOraclePublication(in, p, s, o)
 	case "windows-create-only-reconciled/1":

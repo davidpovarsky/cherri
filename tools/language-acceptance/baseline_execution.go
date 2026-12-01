@@ -8,7 +8,6 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
-	"strings"
 	"time"
 )
 
@@ -20,6 +19,8 @@ const baselineTimeout = 120 * time.Second
 var baselineSources = []string{
 	"tools/language-acceptance/baseline_execution.go",
 	"tools/language-acceptance/baseline_execution_test.go",
+	"tools/language-acceptance/github_publication_execution.go",
+	"tools/language-acceptance/github_publication_execution_test.go",
 	"tools/language-acceptance/final_provenance_execution.go",
 	"tools/language-acceptance/main.go", "tools/language-acceptance/evidence_map.go",
 	"tools/language-acceptance/execution_audit.go", "tools/language-acceptance/assertion_scope.go",
@@ -80,10 +81,7 @@ func baselineLoad(config finalProvenanceConfig, output string) (*finalProvenance
 	if expected.Schema != "cherri-baseline-expected/1" || !finalProvenanceHex(expected.ManifestSHA256, 64) ||
 		!finalProvenanceHex(expected.BaseSHA, 40) || expected.BaseSHA == s.SHA ||
 		s.Repository != "davidpovarsky/cherri" || !finalProvenanceHex(s.SHA, 40) || !finalProvenanceHex(s.Tree, 40) ||
-		!strings.HasPrefix(s.LocalRef, "refs/heads/agent/") ||
-		!strings.HasPrefix(s.PublishedRef, "refs/heads/agent/") ||
-		expected.Publication.Format != "oracle-atomic-create-only/1" ||
-		expected.Publication.PublisherRef != s.LocalRef || len(expected.Files) != 64 {
+		!ownedBaselinePublicationContext(expected) {
 		return nil, expected, manifest, fmt.Errorf("B01_EXPECTED_SOURCE_OR_PUBLICATION_SCOPE")
 	}
 	if err := finalProvenanceReadContext(config.ManifestPath, expected.ManifestSHA256, &manifest); err != nil {
