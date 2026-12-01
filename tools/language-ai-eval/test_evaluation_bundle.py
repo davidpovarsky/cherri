@@ -398,14 +398,16 @@ class ProvenanceControls(unittest.TestCase):
         repository = Path(eb.__file__).resolve().parents[2]
         version = profile.rsplit("/", 1)[1]
         # These profiles freeze their public guides independently of evolving
-        # documentation. Supply exact historical bytes only in this existing
-        # synthetic source/compiled-binary control; never repin production.
+        # documentation. V1 retains its historical guide; V2 has an independently
+        # reviewed correction. Never derive approved pins from working docs.
         original_read = eb.read_regular
+        guide_hashes = eb.reviewed_profile(profile)["guide_sha256"]
         frozen = {}
         for arm, relative in eb.GUIDE_FILES.items():
-            fixture = Path(__file__).with_name("testdata") / "reviewed-guides" / (arm + ".md")
+            filename = "v2-reviewed-20261201.md" if profile == eb.V2_PROFILE and arm == "v2" else arm + ".md"
+            fixture = Path(__file__).with_name("testdata") / "reviewed-guides" / filename
             raw = original_read(fixture)
-            self.assertEqual(eb.digest(raw), eb.GUIDE_HASHES[arm])
+            self.assertEqual(eb.digest(raw), guide_hashes[arm])
             frozen[repository / relative] = raw
         if changed_guide is not None:
             self.assertIn(changed_guide, eb.GUIDE_FILES)
@@ -444,7 +446,12 @@ class ProvenanceControls(unittest.TestCase):
              mock.patch.object(eb, "V2_COMPILER_SHA256", compiler_hash), \
              mock.patch.object(eb.secrets, "token_bytes", return_value=bytes(range(32))) as seed, \
              mock.patch.object(eb.subprocess, "check_output", side_effect=git_control):
-            eb.create_bundle(output, repository, compiler, receipt, response, profile=profile)
+            try:
+                eb.create_bundle(output, repository, compiler, receipt, response, profile=profile)
+            finally:
+                if changed_guide is not None:
+                    seed.assert_not_called()
+                    self.assertFalse(output.exists())
             seed.assert_called_once_with(32)
             yield eb.load_bundle(output, require_anchor=False)
 
@@ -465,6 +472,10 @@ class ProvenanceControls(unittest.TestCase):
         self.assertEqual(original["provider"]["settings"], {"thinking": {"type": "disabled"}, "stream": False})
         original["provider"]["settings"]["thinking"]["type"] = "mutated"
         self.assertEqual(eb.PROVIDER["settings"]["thinking"], {"type": "disabled"})
+        self.assertEqual(original["guide_sha256"]["v2"],
+                         "e2bda24b3431c62c6307cd4a817edd553e7c2efbbb69600c63d43cbaf5c028b3")
+        original["guide_sha256"]["v2"] = "mutated"
+        self.assertEqual(eb.reviewed_profile(eb.PROFILE)["guide_sha256"], eb.GUIDE_HASHES)
         with self.assertRaisesRegex(eb.BundleError, "BUNDLE_PROFILE"):
             eb.reviewed_profile("unreviewed-profile")
 
@@ -489,6 +500,7 @@ class ProvenanceControls(unittest.TestCase):
                 manifest = bundle["manifest"]
                 self.assertEqual(manifest["profile"], profile)
                 self.assertEqual(manifest["provider"], eb.reviewed_profile(profile)["provider"])
+                self.assertEqual(manifest["guide_sha256"], eb.reviewed_profile(profile)["guide_sha256"])
                 self.assertEqual(manifest["budget"], {"max_input_tokens": 12000, "max_output_tokens": 2000})
                 self.assertEqual(manifest["expected_outcomes"], 12)
                 self.assertEqual(manifest["retry_limit"], 0)
@@ -515,6 +527,7 @@ class ProvenanceControls(unittest.TestCase):
                 ("output cap", lambda m: m["budget"].update(max_output_tokens=2001), "EQUAL_BUDGET"),
                 ("retries", lambda m: m.update(retry_limit=1), "OUTCOME_POLICY"),
                 ("outcomes", lambda m: m.update(expected_outcomes=11), "OUTCOME_POLICY"),
+                ("historical v1 guide", lambda m: m.update(guide_sha256=dict(eb.GUIDE_HASHES)), "UNREVIEWED_GUIDE_IDENTITY"),
                 ("compiler source", lambda m: m["compiler"].update(source_sha=eb.COMPILER_SOURCE), "COMPILER_IDENTITY"),
                 ("retired R7 compiler source", lambda m: m["compiler"].update(source_sha="ca316a3dee252456c4bec751594cf249c709b331"), "COMPILER_IDENTITY"),
                 ("compiler binary", lambda m: m["compiler"].update(binary_sha256="0"*64), "COMPILER_IDENTITY"),

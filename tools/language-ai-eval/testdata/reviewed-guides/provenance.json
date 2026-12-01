@@ -20,5 +20,19 @@
       "gitBlob": "aa9211ca102f3f9a822f072909cf94c07bcae119"
     }
   },
-  "scope": "Exact public guide inputs for synthetic offline v1/v2 unit controls only. Production GUIDE_HASHES, code-root reads, Git equality, provider profiles and acceptance gates are unchanged. These fixtures do not qualify current evolving documentation or any real evaluation bundle."
+  "scope": "Exact public guide inputs for synthetic offline v1/v2 unit controls only. Production GUIDE_HASHES, code-root reads, Git equality, provider profiles and acceptance gates are unchanged. These fixtures do not qualify current evolving documentation or any real evaluation bundle.",
+  "reviewedPinRefreshes": [
+    {
+      "profile": "fresh-six-exact-instances/v2",
+      "reviewedOn": "2026-12-01",
+      "sourceCommit": "992729d9fbd56bf811e7905916c07f8944e2d1f7",
+      "originalPath": "docs/language-v2/language-guide.md",
+      "fixture": "v2-reviewed-20261201.md",
+      "bytes": 9716,
+      "sha256": "495c3161a82751a38aceb23346d15bf26286ad4fb54e4589bdb5382d4344fd39",
+      "gitBlob": "c9bddd5db8c6322a91ba730db565f4d7cd193611",
+      "previousSha256": "e2bda24b3431c62c6307cd4a817edd553e7c2efbbb69600c63d43cbaf5c028b3",
+      "scope": "One existing Legacy raw-string table row correction, independently checked against the pinned compiler source. The historical fixture and V1 policy are retained unchanged. This new immutable fixture supplies synthetic offline V2 controls only; it does not create a real seed, calibration, provider outcome or acceptance result."
+    }
+  ]
 }

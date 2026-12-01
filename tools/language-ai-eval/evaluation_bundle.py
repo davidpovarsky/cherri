@@ -57,6 +57,12 @@ PROVIDER = {"model": MODEL, "api_version": API_VERSION,
 V2_PROFILE = "fresh-six-exact-instances/v2"
 V2_COMPILER_SOURCE = "57b6d919757e1d0262993c6f11c6dc1cd17d6177"
 V2_COMPILER_SHA256 = "5a1c0922925a8f3fb001052c7077f3a1df242c4cb8f04609d06f432d84683f5a"
+# Reviewed pre-cohort correction: the Legacy raw-string table row in the V2
+# guide. Keep the historical V1 guide policy and its retained fixtures intact.
+V2_GUIDE_HASHES = {
+    **GUIDE_HASHES,
+    "v2": "495c3161a82751a38aceb23346d15bf26286ad4fb54e4589bdb5382d4344fd39",
+}
 V2_PROVIDER = {"model": MODEL, "api_version": API_VERSION,
                "settings": {"thinking": {"type": "between_tools"},
                             "output_config": {"effort": "high"}, "stream": False}}
@@ -103,6 +109,7 @@ def reviewed_profile(name, *, require_compiler=False):
     return {"provider": unique_json(canonical(V2_PROVIDER if current else PROVIDER)),
             "producer_files": V2_PRODUCER_FILES if current else PRODUCER_FILES,
             "compiler": compiler,
+            "guide_sha256": dict(V2_GUIDE_HASHES if current else GUIDE_HASHES),
             "compiler_environment_profile": "isolated-defaults-linux/v2" if current else "isolated-defaults/v1"}
 
 
@@ -445,8 +452,8 @@ def load_bundle(path, require_anchor=True):
     for name, expected in producer_hashes.items():
         require(digest(read_regular(Path(__file__).with_name(name))) == expected, "PRODUCER_CHANGED")
     guides = {}
-    require(manifest.get("guide_sha256") == GUIDE_HASHES, "UNREVIEWED_GUIDE_IDENTITY")
-    for arm, expected in GUIDE_HASHES.items():
+    require(manifest.get("guide_sha256") == profile["guide_sha256"], "UNREVIEWED_GUIDE_IDENTITY")
+    for arm, expected in profile["guide_sha256"].items():
         guide = read_regular(root / (arm + "-guide.md"))
         require(digest(guide) == expected, "GUIDE_HASH")
         guides[arm] = guide.decode("utf-8")
@@ -588,6 +595,11 @@ def create_bundle(output, code_root, compiler, model_receipt, model_response, *,
     validate_model_metadata(metadata)
     model_raw = read_regular(model_response)
     require(digest(model_raw) == metadata.get("responseSha256") and len(model_raw) == metadata.get("responseBytes"), "MODEL_METADATA_ORIGINAL_BINDING")
+    guides = {}
+    for arm, relative in GUIDE_FILES.items():
+        guide = read_regular(code_root / relative)
+        require(digest(guide) == selected["guide_sha256"][arm] and guide == git("show", head + ":" + relative), "UNREVIEWED_GUIDE")
+        guides[arm] = guide
     output.mkdir()
     private = output / "private"
     private.mkdir(mode=0o700)
@@ -601,9 +613,7 @@ def create_bundle(output, code_root, compiler, model_receipt, model_response, *,
         (output / "compiler.exe").chmod(0o700)
     write_new(output / "model-metadata-receipt.json", metadata_raw)
     write_new(output / "model-metadata-response.original.body", model_raw)
-    for arm, relative in GUIDE_FILES.items():
-        guide = read_regular(code_root / relative)
-        require(digest(guide) == GUIDE_HASHES[arm] and guide == git("show", head + ":" + relative), "UNREVIEWED_GUIDE")
+    for arm, guide in guides.items():
         write_new(output / (arm + "-guide.md"), guide)
     crypto("genpkey", "-algorithm", "ED25519", "-out", private / "signing-key.pem")
     crypto("pkey", "-in", private / "signing-key.pem", "-pubout", "-out", output / "public-key.pem")
@@ -618,7 +628,7 @@ def create_bundle(output, code_root, compiler, model_receipt, model_response, *,
                 "budget": {"max_input_tokens": 12000, "max_output_tokens": 2000},
                 "http_timeout_seconds": HTTP_TIMEOUTS,
                 "process_timeout_seconds": 120, "order_seed": int.from_bytes(derive(seed, "order")[:8], "big") % 2**63,
-                "guide_sha256": GUIDE_HASHES, "compiler": selected["compiler"],
+                "guide_sha256": selected["guide_sha256"], "compiler": selected["compiler"],
                 "compiler_environment_profile": selected["compiler_environment_profile"],
                 "task_ids": list(TASK_IDS), "expected_outcomes": 12, "retry_limit": 0,
                 "provenance_scope": "fresh_exact_instances_after_code_and_model_freeze",
