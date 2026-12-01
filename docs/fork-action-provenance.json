@@ -3782,6 +3782,68 @@
       "reason": "A signed file, parsed plist or rendered card is insufficient evidence of native trigger execution and associated input. The shared QA must retain exact source/file/event identity and genuine permission chronology.",
       "evidence": "docs/language-v2/native-trigger-preview-qualification-20261130.md; committed original native UI Text output and notification consent/delivery witnesses. Follow-ups4fd66131/b30f7a0c/aaf30560 preserve original strict gates; exact1f0aaa39 contract tests3PASS.",
       "note": "Receipt automaticTriggerVerified and callerIdentityVerified remain false until independent native evidence qualifies them. Historical control/delivery results do not certify the pending newly compiled fixture or all28 automatic events."
+    },
+    {
+      "name": "P10R15 exact natural trigger location metadata",
+      "locations": [
+        "internal/language/schema/trigger_fields.go",
+        "internal/language/schema/trigger_decode.go"
+      ],
+      "firstForkCommit": "bd72e1f82c1b4422cd30467d68518c7dec342460",
+      "change": "Preserve witnessed CLLocation altitude, horizontal/vertical accuracy, course, speed and Date timestamp in shared editable Legacy/V2 trigger records. Use an explicit real source token for negative zero in all seven location numeric fields while retaining original omitted-field defaults and exact scalar, unknown-field and wire-Date rejection gates.",
+      "reason": "Task 1220997629973240 requires natural native parameter roundtrip; the existing Apple location witness's non-epoch timestamp previously forced compatibility preservation.",
+      "evidence": "docs/apple-runtime/triggers-27/location-metadata-20261201.md; immutable green6 source-bound receipt: 16 named top-level groups (5 schema, 11 root), 0 FAIL, 0 SKIP. Original 8-case red baseline, both frontends, Legacy migration, whole-workflow hybrid equality, mutation isolation and prior Apple JSON witness reconstruction retained.",
+      "note": "Infrastructure only, not an action definition or a separate compiler. Scoped source/compiled proof; no new signing, import, automatic event execution, native runtime or physical-device certification. Immutable local component 884de3b2022d7b272a4556922d1647a97e4a1cbb is preserved; authenticated publication has identical source bytes."
+    },
+    {
+      "name": "P10R15 opt-in Actions provider authoring from recovered 4.0.1 metadata",
+      "locations": [
+        "tools/actions-app/actions_app.py",
+        "tools/actions-app/source/4.0.1/actions-app-intents.json",
+        "tools/actions-app/tests/test_actions_app.py"
+      ],
+      "firstForkCommit": "bd72e1f82c1b4422cd30467d68518c7dec342460",
+      "change": "Restore the hash-pinned 99-intent metadata and expose opt-in discovery plus 13 parameterless named external calls through the existing Legacy/V2 compiler. Validate target provider identity, version and availability, exact emitted descriptors, atomic output preservation and stable compiler identity.",
+      "reason": "Accepted descriptor transport and the previous nine-intent diagnostic registry did not provide callable external-provider authoring or the full original metadata. Parameter wire encodings must remain evidence based.",
+      "evidence": "tools/actions-app/qualification-20261201.md; original qualification-04 receipt and logs: 15 tests, 0 failures, 0 skips; 26 positive descriptor compiles, 2 result-consumer compiles, 1 expected metadata mutation rejection. Original 28 input/unsigned-output/receipt fixture sets retained.",
+      "note": "86 parameterized intents remain NEEDS_PARAMETER_WIRE_EVIDENCE. Native iOS consumer integration and external natural decompilation remain open. No signed/imported/executed/native/physical claim; tests use explicitly synthetic provider inventory. The integration owner reported BLOCKED_PROVIDER on the current Mac/simulator target and BLOCKED_DEVICE for physical-device verification. Immutable local component a4f4370a0caa6e46d298c9361b37e50ff75d1a32 is preserved; authenticated publication has identical source bytes."
+    },
+    {
+      "name": "P10R15 natural quantity import and declared-default omission",
+      "locations": [
+        "semantic_import_planner.go",
+        "natural_quantity_import_test.go",
+        "docs/language-v2/natural-quantity-import-audit-20261201.md"
+      ],
+      "firstForkCommit": "bd72e1f82c1b4422cd30467d68518c7dec342460",
+      "change": "Reverse canonical WFQuantityFieldValue string magnitudes and bare references to the existing qty constructor in Legacy and V2. Preserve distinct or unknown wire shapes as exact fallback. Treat absent parameters with declared defaults as omittable using the existing catalog criterion, while retaining required-without-default rejection and the exact dual-dialect semantic verifier.",
+      "reason": "On frozen G 4f1d28e7d62593d23bbd203809368e3986597f86, successful static and dynamic quantity compilations imported only as fallback because renderQuantityPair unconditionally failed and did not recognize canonical string magnitudes. The first focused run also exposed seek.behavior being rejected when its declared default was correctly omitted from the native plist.",
+      "evidence": "docs/language-v2/natural-quantity-import-audit-20261201.md; GCP /mnt/development/projects/agent-workspaces/cherri-pro02-20261201/evidence/decompiler/{baseline-cli-02/result.json,focused-01.result.json,seek-default-baseline/result.json,prepare-tests-02.result.json,focused-02.result.json,focused-02.jsonl}. Final 34 top-level tests and 98 pass events including subtests, zero failures/skips; full strict Legacy/V2 plist equality, pre-overlay semantics, all four catalog quantity parameters, negative wire cases, required-field rejection, and magnitude/unit edit isolation. Original failures remain retained. Final JSONL SHA256 059ff714d999224ba8d18369d06b81ae4a4473f1aabc4ef4a5251264fdc3b472.",
+      "note": "Pure Original, canonical quantity serialization, action definitions, parser and lowerer are unchanged. Existing raw505/C0/C1/C2 and private38 S4 receipts are reused, not recounted. The independent V2 seek route: ShortcutInput E_LITERAL_REQUIRED boundary retains exact fallback. This source/compiler evidence grants no signing, Apple import, native execution, physical-device or release acceptance. Separate non-circular provenance metadata follows this immutable implementation. Immutable local component 98125762995a6e33b114e9264090ae008dd1ed60 is preserved; authenticated publication has identical source bytes."
+    },
+    {
+      "name": "P10R15 signing authentication and access denial diagnostics",
+      "locations": [
+        "signing.go",
+        "signing_test.go"
+      ],
+      "firstForkCommit": "bd72e1f82c1b4422cd30467d68518c7dec342460",
+      "change": "Distinguish HTTP401 authentication failure from HTTP403 signing-service access denial while retaining existing signature and output-verification behavior.",
+      "reason": "An ordinary403 response from the existing service must not be misdiagnosed as a missing authentication token.",
+      "evidence": "Local implementation6e43223a98520f46ba248125b2049b5216637a39; original TestP10_A1_RemoteSigningContractAndFailureInjection and TestP10_F05_SigningVerificationTiersAndTruncatedAEA1Rejection passed24subcases plus2top-level groups.",
+      "note": "Mock contract evidence only. Ordinary live primary health/capabilities requests returned403; K05 remains PENDING_EXTERNAL. No bypass or external permission change."
+    },
+    {
+      "name": "P10R15 native editor identity ambiguity rejection",
+      "locations": [
+        "tools/shortcuts-simulator-qa/editor_inspector.py",
+        "tools/shortcuts-simulator-qa/test_editor_inspector.py"
+      ],
+      "firstForkCommit": "bd72e1f82c1b4422cd30467d68518c7dec342460",
+      "change": "Require instance UUIDs for repeated action kinds, reject multiple UUIDs and contradictory descendant native identifiers, and preserve ambiguity across overlapping editor pages.",
+      "reason": "Native-card text and an action-kind identifier cannot prove the exact repeated action occurrence or override conflicting identity evidence.",
+      "evidence": "Local implementation29849775f3380cbcd8679011b79430ad47df9d91 integrates102f448e4cbd3db0e9f5fcddf90b3ec439cb413d plus independent root counterexamples.46 AX/Inspector/OCR tests pass; original failing cases retained.",
+      "note": "Source/tooling verification only. This strict Inspector change does not itself certify a native editor, shortcut execution or physical device."
     }
   ]
 }
