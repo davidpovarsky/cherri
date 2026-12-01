@@ -2,6 +2,7 @@ package main
 
 import (
 	"compress/gzip"
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -195,10 +196,15 @@ func p15SelectionGraphError(actions []ShortcutAction, key, kind string) error {
 	if selectedIndex < 0 {
 		return fmt.Errorf("append has no selected producer")
 	}
+	var resultScope, scopeErr = p15PaginateItemScopeAt(actions, resultAppend)
+	if scopeErr != nil {
+		return scopeErr
+	}
 	var source = actions[selectedIndex]
 	if key == "" {
 		var variable, e = p15SelectionRef(source.WFWorkflowActionParameters["WFVariable"], "Variable")
-		if e != nil || source.WFWorkflowActionIdentifier != "is.workflow.actions.getvariable" || variable != "Repeat Item" {
+		var itemScope, itemErr = p15PaginateItemScopeAt(actions, selectedIndex)
+		if e != nil || itemErr != nil || itemScope != resultScope || source.WFWorkflowActionIdentifier != "is.workflow.actions.getvariable" || variable != itemScope.name {
 			return fmt.Errorf("original item was replaced or coerced")
 		}
 	} else {
@@ -212,14 +218,17 @@ func p15SelectionGraphError(actions []ShortcutAction, key, kind string) error {
 			return e
 		}
 		var found = false
-		for _, prior := range actions[:selectedIndex] {
+		var owners = 0
+		for priorIndex, prior := range actions[:selectedIndex] {
 			if prior.WFWorkflowActionParameters["UUID"] != input {
 				continue
 			}
+			owners++
 			var variable, e = p15SelectionRef(prior.WFWorkflowActionParameters["WFVariable"], "Variable")
-			found = e == nil && variable == "Repeat Item" && prior.WFWorkflowActionIdentifier == "is.workflow.actions.getvariable"
+			var itemScope, itemErr = p15PaginateItemScopeAt(actions, priorIndex)
+			found = e == nil && itemErr == nil && itemScope == resultScope && variable == itemScope.name && prior.WFWorkflowActionIdentifier == "is.workflow.actions.getvariable"
 		}
-		if !found {
+		if !found || owners != 1 {
 			return fmt.Errorf("selector is detached from original Dictionary item")
 		}
 		var guarded = false
@@ -319,6 +328,58 @@ func TestP15PaginateSelectionDownstreamTypes(t *testing.T) {
 	}
 }
 
+// Preserve both immutable pre-implementation snapshots. The native Count/Each
+// observations require exactly these three immediate captures to name Item 2.
+// Derive a byte-pinned successor expectation, never normalize the actual graph.
+func p15PaginateNativeLoopSnapshot(before []byte, legacy bool) ([]byte, error) {
+	beforeBytes, afterBytes := 63708, 63714
+	beforeSHA := "0d5f4d54a18af447f852a646e9a9f689878ba6790d2ba33a09248a0b0b7a75a6"
+	afterSHA := "a1302c18e86f73580110594afb0aca570c32d74a150a679712ec94a240c05672"
+	if legacy {
+		beforeBytes, afterBytes = 63557, 63563
+		beforeSHA = "c41eba060d8e2f6d37739ee21ff5388568015fa5ebb43b582c6ae6c4c543de9a"
+		afterSHA = "c1f2a2246861d2317082e214a71ab1731b0401cd315664e9842baf30ff74d55f"
+	}
+	if len(before) != beforeBytes || fmt.Sprintf("%x", sha256.Sum256(before)) != beforeSHA {
+		return nil, fmt.Errorf("historical pagination snapshot bytes changed")
+	}
+	var rows []map[string]any
+	if err := json.Unmarshal(before, &rows); err != nil {
+		return nil, err
+	}
+	var actions []ShortcutAction
+	if err := json.Unmarshal(before, &actions); err != nil {
+		return nil, err
+	}
+	for _, change := range []struct {
+		action, opening int
+		group           string
+	}{{23, 22, "group-22"}, {47, 46, "group-46"}, {75, 71, "group-71"}} {
+		scope, err := p15PaginateItemScopeAt(actions, change.action)
+		if err != nil || scope != (p15PaginateNativeItemScope{"Repeat Item 2", change.group, change.opening}) {
+			return nil, fmt.Errorf("historical native Count/Each capture changed at %d: %v", change.action, err)
+		}
+		params := debugParamMap(rows[change.action]["WFWorkflowActionParameters"])
+		token := debugParamMap(params["WFVariable"])
+		value := debugParamMap(token["Value"])
+		if rows[change.action]["WFWorkflowActionIdentifier"] != "is.workflow.actions.getvariable" ||
+			len(token) != 2 || token["WFSerializationType"] != "WFTextTokenAttachment" ||
+			len(value) != 2 || value["Type"] != "Variable" || value["VariableName"] != "Repeat Item" {
+			return nil, fmt.Errorf("historical immediate Item reference changed at %d", change.action)
+		}
+		value["VariableName"] = "Repeat Item 2"
+	}
+	raw, err := json.MarshalIndent(rows, "", "  ")
+	if err != nil {
+		return nil, err
+	}
+	after := append(raw, '\n')
+	if len(after) != afterBytes || fmt.Sprintf("%x", sha256.Sum256(after)) != afterSHA {
+		return nil, fmt.Errorf("pagination snapshot delta changed more than its three native Item ordinals")
+	}
+	return after, nil
+}
+
 func TestP15PaginateSelectionDefaultSnapshot(t *testing.T) {
 	for _, legacy := range []bool{false, true} {
 		var declaration = "let"
@@ -339,6 +400,7 @@ func TestP15PaginateSelectionDefaultSnapshot(t *testing.T) {
 			t.Fatal(e2)
 		}
 		var before []byte
+		var frozen bool
 		if dir := os.Getenv("P15_SELECTION_BASELINE"); dir != "" {
 			var path = filepath.Join(dir, fmt.Sprintf("default-legacy-%t.json", legacy))
 			if os.Getenv("P15_SELECTION_CAPTURE") == "1" {
@@ -349,8 +411,10 @@ func TestP15PaginateSelectionDefaultSnapshot(t *testing.T) {
 			}
 			before, e = os.ReadFile(path)
 		} else {
-			// Ordinary CI always compares the immutable pre-implementation
-			// graph. Capture writes require an explicit external override.
+			frozen = true
+			// Ordinary CI retains the immutable pre-implementation graph and
+			// applies only its separately pinned native-loop reference delta.
+			// Capture writes still require an explicit external override.
 			var name = "default-v2-before.original.json.gz"
 			if legacy {
 				name = "default-legacy-before.original.json.gz"
@@ -370,8 +434,14 @@ func TestP15PaginateSelectionDefaultSnapshot(t *testing.T) {
 		if e != nil {
 			t.Fatal(e)
 		}
+		if frozen {
+			before, e = p15PaginateNativeLoopSnapshot(before, legacy)
+			if e != nil {
+				t.Fatal(e)
+			}
+		}
 		if !reflect.DeepEqual(append(raw, '\n'), before) {
-			t.Fatal("default native graph differs from frozen pre-implementation source")
+			t.Fatal("default native graph differs from frozen source and its exact native-loop delta")
 		}
 	}
 }
@@ -419,7 +489,7 @@ func TestP15PaginateSelectionOracleControls(t *testing.T) {
 	if err := p15SelectionGraphError(actions, "payload", "text"); err != nil {
 		t.Fatal(err)
 	}
-	for _, fault := range []string{"foreign_append", "changed_key", "missing_key_guard", "missing_type_guard", "missing_count_guard", "type_guard_predicate", "count_guard_predicate", "type_guard_exit", "count_guard_exit", "foreign_type_witness"} {
+	for _, fault := range []string{"foreign_append", "changed_key", "missing_key_guard", "missing_type_guard", "missing_count_guard", "type_guard_predicate", "count_guard_predicate", "type_guard_exit", "count_guard_exit", "foreign_type_witness", "native_item_bare", "native_item_wrong_depth", "native_item_foreign_loop", "native_item_owned_by_count"} {
 		t.Run(fault, func(t *testing.T) {
 			var raw, e = json.Marshal(actions)
 			if e != nil {
@@ -431,6 +501,10 @@ func TestP15PaginateSelectionOracleControls(t *testing.T) {
 			}
 			var changed = false
 			for index := range broken {
+				if index == 0 && strings.HasPrefix(fault, "native_item_") {
+					changed = p15PaginateNativeItemFault(broken, fault)
+					break
+				}
 				var action = &broken[index]
 				var p = action.WFWorkflowActionParameters
 				var id = action.WFWorkflowActionIdentifier
