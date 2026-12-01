@@ -1,0 +1,33 @@
+{
+  "source_commit": "1dcc8f5deb03ed53a001fa2759ddff209f4c63b6",
+  "origin_directory": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/final-r1-01/official-artifacts",
+  "purpose": "Unchanged original official parity failure; the additional Legacy terminal forwarding action must remain observable. No compiler rerun or graph edit.",
+  "legacy_raw_action_count": 1617,
+  "v2_raw_action_count": 1616,
+  "official_normalized_action_counts": {
+    "legacy": 1615,
+    "v2": 1614
+  },
+  "files": [
+    {
+      "path": "cache-presence-shapes_legacy.shortcut",
+      "bytes": 1090939,
+      "sha256": "e2d5df3525aaaf7471c0f3af9f993411950a9050d84a38c117cd9ad5ca697dc1"
+    },
+    {
+      "path": "cache-presence-shapes_v2.shortcut",
+      "bytes": 1368885,
+      "sha256": "34e25efbb0676bdba0cba31b06c38a8e559f4076e084128fdacaacec16c901e1"
+    },
+    {
+      "path": "cache-presence-shapes.cherri",
+      "bytes": 178,
+      "sha256": "d3940a974c17c81c1dd49fbc458acb78d57b02b3a1e5d44f6d7b44a5f17d407c"
+    },
+    {
+      "path": "cache-presence-shapes_v2.cherri",
+      "bytes": 213,
+      "sha256": "c245be1c95270c1c459911844f3b7451f4bddd567e34860a7d521353d8da2783"
+    }
+  ]
+}

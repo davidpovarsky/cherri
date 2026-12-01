@@ -1,0 +1,7 @@
+shortcut "Cache scalar output binding" {
+version:27
+outputMode:"legacy"
+}
+let cached=cache("binding-scalar",ttl:300,global:false){
+yield 0
+}
