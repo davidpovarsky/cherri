@@ -23,7 +23,17 @@ type nativeActionResultBinding struct {
 }
 
 func (s *CanonicalBackendSession) BindNativeActionResult(referenceUUID, defaultUUID string, exact, explicitUUID bool, requestedUUID string) error {
-	return s.bindNativeActionResultAt(len(s.shortcut.WFWorkflowActions)-1, referenceUUID, defaultUUID, exact, explicitUUID, requestedUUID)
+	index := len(s.shortcut.WFWorkflowActions) - 1
+	if err := s.bindNativeActionResultAt(index, referenceUUID, defaultUUID, exact, explicitUUID, requestedUUID); err != nil {
+		return err
+	}
+	// This public boundary belongs to source-authored native actions. Their
+	// private result binding preserves identity, but cannot establish a typed
+	// compiler producer for require. Internal literal carriers use the helper
+	// directly and retain their original source provenance.
+	s.shortcut.WFWorkflowActions[index].requireNumberOpaque = true
+	s.shortcut.WFWorkflowActions[index].requireNumberSourceOwned = false
+	return nil
 }
 
 func (s *CanonicalBackendSession) bindNativeActionResultAt(index int, referenceUUID, defaultUUID string, exact, explicitUUID bool, requestedUUID string) error {

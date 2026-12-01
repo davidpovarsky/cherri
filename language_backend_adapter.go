@@ -243,6 +243,8 @@ func (s *CanonicalBackendSession) emitResolvedCallWithPageCallback(call backend.
 				if argument.ParameterID == "WFInput" || (argument.ParameterID == "" && argument.Position == 0) {
 					params[requireSourceTypeKey] = argument.StaticType
 					params[requireConditionTypeKey] = argument.StaticType
+					params[requireNumberStaticKey] = argument.StaticType
+					params[requireNumberOpaqueInputKey] = requireNumberExplicitReference(call.Arguments)
 					break
 				}
 			}
@@ -298,6 +300,7 @@ func (s *CanonicalBackendSession) emitResolvedCallWithPageCallback(call backend.
 	}
 
 	action := ShortcutAction{
+		requireNumberOpaque:        requireNumberExplicitReference(call.Arguments),
 		WFWorkflowActionIdentifier: fullIdent,
 		WFWorkflowActionParameters: params,
 	}
@@ -431,6 +434,7 @@ func (s *CanonicalBackendSession) BeginControl(region backend.ControlRegion) err
 	}
 
 	s.shortcut.WFWorkflowActions = append(s.shortcut.WFWorkflowActions, ShortcutAction{
+		requireNumberOpaque:        requireNumberExplicitReference(region.ConditionInput),
 		WFWorkflowActionIdentifier: ident,
 		WFWorkflowActionParameters: params,
 	})
@@ -489,6 +493,7 @@ func (s *CanonicalBackendSession) EmitExactRawAction(appleIdentifier string, par
 
 	s.rememberExactNativeParameters(clonedParams)
 	s.shortcut.WFWorkflowActions = append(s.shortcut.WFWorkflowActions, ShortcutAction{
+		requireNumberOpaque:        true,
 		WFWorkflowActionIdentifier: appleIdentifier,
 		WFWorkflowActionParameters: clonedParams,
 	})
@@ -951,6 +956,8 @@ func (s *CanonicalBackendSession) emitRaw(appleIdentifier string, params map[str
 		cleanParams["WFContentItemLimitEnabled"] = true
 	}
 	s.shortcut.WFWorkflowActions = append(s.shortcut.WFWorkflowActions, ShortcutAction{
+		requireNumberOpaque:        requireNumberExplicitReference(params),
+		requireNumberSourceOwned:   true,
 		WFWorkflowActionIdentifier: appleIdentifier,
 		WFWorkflowActionParameters: cleanParams,
 	})
@@ -1105,6 +1112,7 @@ func (s *CanonicalBackendSession) AddImportQuestion(q map[string]any) {
 }
 
 func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
+	finalizeRequireNumberComparisons(s.shortcut.WFWorkflowActions, s.exactActionParams)
 	withEvents, positions, sourceEventErr := finalizeDebugSourceEvents(s.shortcut.WFWorkflowActions)
 	if sourceEventErr != nil {
 		return nil, sourceEventErr
