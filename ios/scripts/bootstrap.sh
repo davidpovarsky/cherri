@@ -15,9 +15,12 @@ fi
   npm run build
 )
 
-CHERRI_DOCS_COMMIT="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["docsCommit"])' "$ROOT_DIR/skills/cherri-shortcuts/compatibility-manifest.json")"
+# An explicit empty or missing override must fail instead of using a stale tuple.
+DOCUMENTATION_MANIFEST="${CHERRI_DOCUMENTATION_MANIFEST-$ROOT_DIR/skills/cherri-shortcuts/compatibility-manifest.json}"
+CHERRI_DOCS_COMMIT="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["docsCommit"])' "$DOCUMENTATION_MANIFEST")"
 mkdir -p "$IOS_DIR/.build"
 python3 "$IOS_DIR/scripts/build_documentation_index.py" \
+  --manifest "$DOCUMENTATION_MANIFEST" \
   --docs "$IOS_DIR/.build/documentation-source/$CHERRI_DOCS_COMMIT" --fetch \
   > "$IOS_DIR/.build/documentation-receipt.json"
 

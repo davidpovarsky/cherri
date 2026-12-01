@@ -31,6 +31,7 @@ targets:
       - name: Verify pinned generated documentation
         script: |
           python3 "$SRCROOT/scripts/build_documentation_index.py" --verify-output \
+            --manifest "${CHERRI_DOCUMENTATION_MANIFEST-$SRCROOT/../skills/cherri-shortcuts/compatibility-manifest.json}" \
             --receipt "$SRCROOT/.build/documentation-receipt.json" \
             --output "$SRCROOT/CherriApp/Resources/Documentation/documentation-index.json"
         basedOnDependencyAnalysis: false
