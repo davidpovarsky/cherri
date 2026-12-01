@@ -1,0 +1,48 @@
+{
+  "acquisitionChildSeconds": 180,
+  "admission": {
+    "disk": 8589934592,
+    "memory": 4294967296,
+    "shm": 402653184
+  },
+  "cacheModelGraphs": 52,
+  "cacheModelModes": 3,
+  "cleanupSeconds": 8,
+  "currentFormatterInvocations": 0,
+  "currentGoInvocations": 0,
+  "currentModuleProducerInvocations": 0,
+  "finalReserveSeconds": 60,
+  "formalAcceptance": false,
+  "intakeChildSeconds": 180,
+  "liveFloors": {
+    "disk": 2147483648,
+    "memory": 2147483648,
+    "shm": 201326592
+  },
+  "modelChildSeconds": 180,
+  "models": 1,
+  "nativeExecution": false,
+  "newTransport": true,
+  "originalController": "65e5edc89f343e3cfcb9c9c0c65c7f2953f354fa",
+  "originalFailedSelectorPreserved": true,
+  "originalGoScope": "All155 root parents, five full language packages, three direct package selections and every original named event independently joined from the retained full streams; zero Go replay.",
+  "originalModelBounds": {
+    "repeatItems": 1000,
+    "steps": 20000
+  },
+  "originalPriorGroups": 70,
+  "originalQualifierProfileRetainedSeparately": true,
+  "originalRunId": 46575328188,
+  "originalSource": "8da87bbd4c74a11b7d72372ba140c835e7324c6c",
+  "originalSuccessfulModelsReused": 3,
+  "originalZIPBytes": 17818890,
+  "originalZIPMembers": 847,
+  "outputMaximumBytes": 536870912,
+  "paginationGraphs": 151,
+  "paginationModelRuns": 604,
+  "paginationModes": 4,
+  "schema": "cherri-full155-retained-go-selector-continuation-profile/1",
+  "source": "ff4a5d85d10e43e18428ce5b2cdb97b3cae2dd9d",
+  "successfulOwnedGroupCount": 21,
+  "wholeSeconds": 900
+}

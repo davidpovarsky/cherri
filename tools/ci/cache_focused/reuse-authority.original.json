@@ -1,0 +1,177 @@
+{
+  "archiveLogicalBytes": 244487179,
+  "archiveMemberMaximumBytes": 67108864,
+  "archiveTotalMaximumBytes": 536870912,
+  "artifactBytes": 17818890,
+  "artifactId": 15451328668,
+  "artifactName": "pagination155-8da87bb-46575328188-1",
+  "artifactSHA256": "bbc16258a1eb8dae4a6c2c5301b7616961103b0107431eb29eb71c642814072c",
+  "attempt": 1,
+  "continuationSource": "ff4a5d85d10e43e18428ce5b2cdb97b3cae2dd9d",
+  "continuationTree": "fb6e35a2b6f7ff11abc80f8af64b27e7d47afb7e",
+  "controller": "65e5edc89f343e3cfcb9c9c0c65c7f2953f354fa",
+  "controllerTree": "a9d79b7b98793f1ff5a6f082d1e17aef4530ebcc",
+  "formatMemberRoot": "cherri-pagination155-8da87bb-20261201-format",
+  "formatResultSHA256": "5c3cd7e18d77a9f4285390bdb39259815d34bbdf82b28c863da0a965222c1a89",
+  "jobId": 142396259645,
+  "memberRoot": "cherri-pagination155-8da87bb-20261201",
+  "members": 847,
+  "moduleResultSHA256": "95ea7a9d38758c6e3bf5480cc9c4ecee82ee95def463df7daa10d0e301abd491",
+  "newGoExecutions": 0,
+  "newModelExecutions": 1,
+  "originalControllerBundleSHA256": "a611761bd1b1184d83362e5d98a503d77050c864d041be6b81b7120b3d73bb82",
+  "originalControllerFiles": {
+    ".github/workflows/p10r15-cache-focused.yml": {
+      "blob": "2fc6b0ebfac424469143a097e518d0ee9099c949",
+      "bytes": 2598,
+      "mode": "100644",
+      "sha256": "e73b717b13951d15970073889a996d17e41d332af243004b73d14e3aab808583"
+    },
+    "tools/ci/cache_focused/dependency-binding.original.json": {
+      "blob": "d996863e36ef389f4e3905a5068a3e3da72973fe",
+      "bytes": 624,
+      "mode": "100644",
+      "sha256": "4f99c2d9f9b913415e3fe01e5c285e173e8314bcfc833cbd17987b0799f9cb2f"
+    },
+    "tools/ci/cache_focused/format-profile.original.json": {
+      "blob": "df78cfd8466c672b0bc12bd00a21042c12788f49",
+      "bytes": 10711,
+      "mode": "100644",
+      "sha256": "30920ecb87086694abf054e3cd430ddac1aba3577195eb8a24daef2e47755541"
+    },
+    "tools/ci/cache_focused/format.py": {
+      "blob": "481b06cfa15a87dde9553aba6eff98644cd72ea5",
+      "bytes": 7004,
+      "mode": "100644",
+      "sha256": "3bbe668a80ca5242cdec348cc3a357cf5a7645b88f75912538ca2efd1cbde99b"
+    },
+    "tools/ci/cache_focused/hosted_source.py": {
+      "blob": "7f1902b4a5dd68fb8666900288a8fe9efbc4743f",
+      "bytes": 16505,
+      "mode": "100644",
+      "sha256": "c282b2161b533f48aa996d0cde11c6847c6567aa76d50c5fd015e5356c9e6395"
+    },
+    "tools/ci/cache_focused/module_prerequisite.py": {
+      "blob": "e8499fd4e6a41b9cf4031382da49923cb0956350",
+      "bytes": 36261,
+      "mode": "100644",
+      "sha256": "792ee2351e942457f6df3d5b0b0f4c944c87d0c8947a2ae761c5a0a1bc2816bd"
+    },
+    "tools/ci/cache_focused/owned_source_process.py": {
+      "blob": "1b9eb163cbf01bedf7087a896ebaf37a6568249c",
+      "bytes": 13465,
+      "mode": "100644",
+      "sha256": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85"
+    },
+    "tools/ci/cache_focused/qualification-profile.original.json": {
+      "blob": "db574f050f48edfcfb722ff4d874aa9126b873c8",
+      "bytes": 6135,
+      "mode": "100644",
+      "sha256": "841cd6916f5a5af8b52ab23c2d2665b0a026320f86d27d33297f6c559641c20a"
+    },
+    "tools/ci/cache_focused/qualification_contract.py": {
+      "blob": "df1f7361d5a25d97aca8c9e5b0497b2cb7be1fc1",
+      "bytes": 14396,
+      "mode": "100644",
+      "sha256": "c21beb917f0bd2e0d8955c88955413d9b962173719f9cbbcd2b17cec8167ff2c"
+    },
+    "tools/ci/cache_focused/run.py": {
+      "blob": "2f6080c940ddc3422101abcf61c9c7473e5248c4",
+      "bytes": 30244,
+      "mode": "100644",
+      "sha256": "2dfe5fefa12e0d5573b4a47f749a2487bfc6826d1f262b49ee635d8b3f0cff4b"
+    },
+    "tools/ci/cache_focused/source-authorities.original.json": {
+      "blob": "cf23cfbc0fdb274eeb6937d68b28d1b47c6a2303",
+      "bytes": 637283,
+      "mode": "100644",
+      "sha256": "344efb4948f83706f36ac2d445cd7a81317bae0209fe6539be2eb5e5a189cea3"
+    },
+    "tools/ci/cache_focused/test-inventory.original.json": {
+      "blob": "741ac1bd986f5c8a3d3ffe3f519a1c3553cce53b",
+      "bytes": 200605,
+      "mode": "100644",
+      "sha256": "8bf866259fd8ca1396575407600e46e2fa2765bc168d7c358231a4a0175fe35b"
+    }
+  },
+  "originalCriticalSourcePins": {
+    "docs/language-v2/actions-reference.md": {
+      "blob": "225fc08a48cd4538c4c77a36161997f134cf6e14",
+      "bytes": 249670,
+      "mode": 420,
+      "sha256": "30b23d747def1648ba246960bfa1d3ba53ad5da330839c821a61432bfdb9a90e"
+    },
+    "internal/language/schema/paginate_selector_test.go": {
+      "blob": "fdbb05148531fe2d5150eb24e27381cb39ad23d1",
+      "bytes": 8211,
+      "mode": 420,
+      "sha256": "e46f3f36974d0d30a2b3a1f59453c3e0d44e5d53bde8e6ebac8cfc0b0b7a705a"
+    },
+    "tools/p10r15/verify_cache_presence_graphs.py": {
+      "blob": "756b29192b97462cf8c8ff3bf6047cab019668ca",
+      "bytes": 38073,
+      "mode": 420,
+      "sha256": "0c0f9efa879522f098c973e72d969e285eb694e7ecad6b07b15bcf36711a63a4"
+    }
+  },
+  "originalFailedStepName": "Execute preserved152 plus three loop-context parents, five full packages and four graph models",
+  "originalFailureMessage": "PROCESS_FAILED:020-verify-paginate-selector-graphs",
+  "originalFormatGroups": 20,
+  "originalGoCommands": 5,
+  "originalModelCommandsNotRun": 0,
+  "originalModelsFailed": 1,
+  "originalModelsPassed": 3,
+  "originalPrerequisiteGroups": 22,
+  "originalPublicationSHA256": "7e0f9f380dd702b4f3f9c692b145f2b82dbed167fc65489e55c14fcbfafe2a5e",
+  "originalQualifierGroups": 28,
+  "originalSelectorStdoutSHA256": "071fc3fd9cf7cc0072d475bdf2a6d719ba47b21ba511946520d9363f53c14bb5",
+  "priorPublication": {
+    "bytes": 20655,
+    "path": "/mnt/development/projects/agent-workspaces/cherri-p10r15-final-d4e5f45c-20261130/ci-release-route-recovery-20261130/full155-8da87bb-bound-04/publication-01/result.original.json",
+    "sha256": "7e0f9f380dd702b4f3f9c692b145f2b82dbed167fc65489e55c14fcbfafe2a5e"
+  },
+  "priorReader": {
+    "bytes": 24101,
+    "sha256": "0262302dbbb4193b9ee40158e986df79a982827874195a706e09eeb1c22b9d36"
+  },
+  "providerOriginalsSHA256": "524fbf6bab52fced656a1e7188e67e690aea33c7f9df059efbaf4e2abd290d23",
+  "qualifierResultSHA256": "f51b1797b002aea90f799aab947ee912e5dc8892e735568c507e2ff4aad9dba4",
+  "runId": 46575328188,
+  "schema": "cherri-full155-original-selector-reuse-authority/1",
+  "source": "8da87bbd4c74a11b7d72372ba140c835e7324c6c",
+  "sourceDelta": {
+    "tools/p10r15/test_paginate_selector_observation.py": {
+      "after": {
+        "blob": "9bbaefc674f33c3ad3252603b0de3393c42189ee",
+        "bytes": 22651,
+        "mode": 420,
+        "sha256": "975cb668dc18f8aa0aa8576b78bbbfae6dd4c24e2ad289d0e6774a3f2433257d"
+      },
+      "before": {
+        "blob": "1e1366c17bb4f50d446426f3b707444dd503ec3b",
+        "bytes": 8533,
+        "mode": 420,
+        "sha256": "cfbb3e0793983a2c8828ab51cdfea50cf23943f203644881605d9df9585688fc"
+      }
+    },
+    "tools/p10r15/verify_paginate_selector_graphs.py": {
+      "after": {
+        "blob": "87f5a2746964bf98f99ff177ad61ceb1da544f84",
+        "bytes": 43592,
+        "mode": 420,
+        "sha256": "e8f33b7d898db2a6a6c245b6afbcc547a9ff63ff120c7195bd8737c6e8ef9164"
+      },
+      "before": {
+        "blob": "6e77670a618713c46cc44342bf24802335c668f8",
+        "bytes": 39275,
+        "mode": 420,
+        "sha256": "d4b80bcda21581aad97633e7d7168c53d7d26fb23fcd20eeda768cd0afb4c6ba"
+      }
+    }
+  },
+  "sourceParents": [
+    "997646bbc84bdbd167eeb3f6081c12a824410bfd"
+  ],
+  "tree": "afd6437e1c8c32cc4376fbafae4a97c8da7b13bd",
+  "unchangedOriginalModelSuccessesIndependentlyReused": 3
+}

@@ -1,0 +1,54 @@
+name: Retained Full155 Originals and Corrected Selector Continuation
+
+"on": create
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pagination155-selector-ff4a5d8-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  cache-focused:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-selector-only-ff4a5d8-20261201' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact reviewed continuation controller
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out exact reviewed two-file selector model repair source
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: ff4a5d85d10e43e18428ce5b2cdb97b3cae2dd9d
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Intake exact original artifact and run only the corrected original selector model without Go replay
+        timeout-minutes: 16
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 -I -B controller/tools/ci/cache_focused/run.py
+      - name: Retain original ZIP, independent custody, model streams and source closure
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: pagination155-selector-ff4a5d8-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-pagination155-selector-continuation-ff4a5d8-20261201
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
