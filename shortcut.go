@@ -39,6 +39,9 @@ var shortcut Shortcut
 type ShortcutAction struct {
 	// Compiler-only provenance is never serialized into the native plist.
 	debugSource                *debugSourceProducer
+	requireNumber              *requireNumberProof
+	requireNumberOpaque        bool
+	requireNumberSourceOwned   bool
 	debugEvent                 *debugSourceEvent
 	debugExport                *debugSourceExportMarker
 	debugClear                 bool

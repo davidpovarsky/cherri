@@ -559,6 +559,9 @@ func resolveDebugMacroCall(name string, params map[string]any, prior []ShortcutA
 		params = cloned
 	}
 	expanded, err := buildDebugStdlibActions(name, params, outputUUID, outputName)
+	if err == nil && name == "require" {
+		markRequireNumberResult(expanded, params, prior)
+	}
 	if err == nil && name == "debugExport" {
 		err = debugMarkExport(expanded, params)
 	}

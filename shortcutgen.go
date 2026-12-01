@@ -83,6 +83,7 @@ func generateShortcutWithProfile(profile BuildProfile) {
 	if shortcut.WFWorkflowImportQuestions == nil {
 		shortcut.WFWorkflowImportQuestions = []WFQuestion{}
 	}
+	finalizeRequireNumberComparisons(shortcut.WFWorkflowActions, exactActionParamsPresence)
 	withEvents, positions, sourceEventErr := finalizeDebugSourceEvents(shortcut.WFWorkflowActions)
 	if sourceEventErr != nil {
 		exit(sourceEventErr.Error())
@@ -221,6 +222,15 @@ func isArrayVariable(ident string) bool {
 }
 
 func makeVariableAction(t *token) {
+	start := len(shortcut.WFWorkflowActions)
+	if requireNumberLegacyTokenExplicit(t.value) {
+		defer func() {
+			for index := start; index < len(shortcut.WFWorkflowActions); index++ {
+				shortcut.WFWorkflowActions[index].requireNumberOpaque = true
+			}
+		}()
+	}
+
 	var setVariableParams = map[string]any{
 		"WFVariableName": resolveLegacyVariableName(t.ident),
 	}
@@ -1330,9 +1340,14 @@ func makeArrayVariable(t *token) {
 
 func makeConditionalAction(t *token) {
 	var conditionalParams map[string]any
+	opaqueReference := false
 	switch t.valueType {
 	case If:
 		var cond = t.value.(WFConditions)
+		for _, item := range cond.conditions {
+			reference := legacyConditionalReference(item.arguments)
+			opaqueReference = opaqueReference || requireNumberLegacyTokenExplicit(reference)
+		}
 		if len(cond.conditions) == 0 {
 			exit("E_CONDITION_INPUT: a conditional requires at least one input")
 		}
@@ -1378,6 +1393,7 @@ func makeConditionalAction(t *token) {
 	}
 
 	addStdAction("conditional", conditionalParams)
+	shortcut.WFWorkflowActions[len(shortcut.WFWorkflowActions)-1].requireNumberOpaque = opaqueReference
 }
 
 var filterTemplates []WFConditionParam
