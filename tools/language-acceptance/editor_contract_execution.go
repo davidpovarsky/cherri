@@ -96,7 +96,8 @@ func runExactSourceProcessBounded(root, source, id, prefix, directory string, co
 	cmd.Dir = root
 	configureEditorProductionProcess(cmd)
 	cmd.Env = append(os.Environ(), "PYTHONDONTWRITEBYTECODE=1")
-	var stdout, stderr loopBoundedOutput
+	stdout := loopBoundedOutput{limit: joinedPublicStdoutLimit(id, prefix, command)}
+	var stderr loopBoundedOutput
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
 	var started = time.Now()

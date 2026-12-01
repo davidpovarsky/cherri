@@ -94,14 +94,7 @@ class CallbackGraphModel(MarkerGraphModel):
                         members = [Value("Number", i + 1) for i in range(int(count.data))]
                     else:
                         members = content_items(self.value(p["WFInput"]))
-                    old_item = self.variables.get("Repeat Item")
-                    for item in members:
-                        self.variables["Repeat Item"] = item
-                        previous = self.run(actions, index + 1, closing)
-                    if old_item is None:
-                        self.variables.pop("Repeat Item", None)
-                    else:
-                        self.variables["Repeat Item"] = old_item
+                    previous = self.run_repeat(ident, members, actions, index + 1, closing, previous)
                 close = parameters(actions[closing])
                 if "UUID" in close:
                     self.outputs[close["UUID"]] = previous

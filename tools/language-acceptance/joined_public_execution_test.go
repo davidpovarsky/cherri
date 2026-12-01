@@ -1,7 +1,10 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"reflect"
 	"sort"
 	"strings"
@@ -169,5 +172,110 @@ func TestJoinedPublicRecordRejectsDetachedScope(t *testing.T) {
 				})
 			}
 		}
+	}
+}
+
+func TestJoinedPublicStdoutLimitRequiresExactProducer(t *testing.T) {
+	step := joinedPublicScenarios["BRG25"].Steps[0]
+	command := editorContractCommand(step)
+	prefix := joinedPublicPrefix("BRG25", "routes")
+	if joinedPublicStdoutLimit("BRG25", prefix, command) != joinedPublicBRG25StdoutLimit {
+		t.Fatal("complete original BRG25 stdout lost its bounded capacity")
+	}
+	for _, fault := range []string{"requirement", "role", "command", "partial_command"} {
+		t.Run(fault, func(t *testing.T) {
+			id, role := "BRG25", prefix
+			args := append([]string{}, command...)
+			switch fault {
+			case "requirement":
+				id = "BRG27"
+			case "role":
+				role += "-stderr"
+			case "command":
+				args = append(args, "-short")
+			case "partial_command":
+				args = args[:len(args)-1]
+			}
+			if joinedPublicStdoutLimit(id, role, args) != loopProcessOutputLimit {
+				t.Fatal("unselected producer inherited BRG25 stdout capacity")
+			}
+		})
+	}
+	want := map[string]int64{prefix + "-go.jsonl": joinedPublicBRG25StdoutLimit}
+	if !reflect.DeepEqual(joinedPublicArtifactLimits("BRG25"), want) ||
+		len(joinedPublicArtifactLimits("BRG27")) != 0 || len(joinedPublicArtifactLimits("unknown")) != 0 {
+		t.Fatal("BRG25 exception escaped its single exact stdout artifact")
+	}
+}
+
+// These are byte-retention and corruption controls, not production receipts.
+func TestJoinedPublicArtifactSizeAndIntegrityBoundaries(t *testing.T) {
+	prefix := joinedPublicPrefix("BRG25", "routes")
+	for _, tc := range []struct {
+		name, suffix string
+		size         int
+		scoped       bool
+		accept       bool
+	}{
+		{"ordinary_exact", "-go.jsonl", loopProcessOutputLimit, false, true},
+		{"ordinary_over", "-go.jsonl", loopProcessOutputLimit + 1, false, false},
+		{"BRG25_full_stdout", "-go.jsonl", loopProcessOutputLimit + 1, true, true},
+		{"BRG25_exact", "-go.jsonl", joinedPublicBRG25StdoutLimit, true, true},
+		{"BRG25_over", "-go.jsonl", joinedPublicBRG25StdoutLimit + 1, true, false},
+		{"receipt_stays_bounded", "-process.json", loopProcessOutputLimit + 1, true, false},
+		{"stderr_stays_bounded", "-stderr.log", loopProcessOutputLimit + 1, true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			directory := t.TempDir()
+			names := editorContractArtifacts(prefix)
+			var artifacts []EvidenceArtifact
+			payloads := map[string][]byte{}
+			for _, name := range names {
+				raw := []byte("{}\n")
+				if name == prefix+tc.suffix {
+					raw = bytes.Repeat([]byte{'x'}, tc.size)
+				}
+				path := filepath.Join(directory, name)
+				if err := os.WriteFile(path, raw, 0600); err != nil {
+					t.Fatal(err)
+				}
+				payloads[name] = raw
+				artifacts = append(artifacts, EvidenceArtifact{Path: path, SHA256: editorSHA(raw)})
+			}
+			var actual map[string][]byte
+			var err error
+			if tc.scoped {
+				actual, err = stateReadArtifactsWithLimits(artifacts, names, joinedPublicArtifactLimits("BRG25"))
+			} else {
+				actual, err = stateReadArtifacts(artifacts, names)
+			}
+			if (err == nil) != tc.accept {
+				t.Fatalf("unexpected bounded intake result: %v", err)
+			}
+			if tc.accept && !reflect.DeepEqual(actual, payloads) {
+				t.Fatal("retained complete original bytes changed")
+			}
+			if !tc.accept {
+				return
+			}
+			for _, fault := range []string{"digest", "missing", "duplicate", "foreign"} {
+				t.Run(fault, func(t *testing.T) {
+					changed := append([]EvidenceArtifact{}, artifacts...)
+					switch fault {
+					case "digest":
+						changed[1].SHA256 = strings.Repeat("0", 64)
+					case "missing":
+						changed = changed[:len(changed)-1]
+					case "duplicate":
+						changed[1] = changed[0]
+					case "foreign":
+						changed[1].Path = filepath.Join(directory, "foreign.jsonl")
+					}
+					if _, err := stateReadArtifactsWithLimits(changed, names, joinedPublicArtifactLimits("BRG25")); err == nil {
+						t.Fatal("scoped capacity accepted detached original bytes")
+					}
+				})
+			}
+		})
 	}
 }

@@ -322,5 +322,118 @@ class PinnedInventoryControls(unittest.TestCase):
             self.verify(report)
 
 
+
+class RunnableLegacyFenceControls(unittest.TestCase):
+    """Pure inventory and mocked-command controls; no compiler/native credit."""
+
+    def test_current_documented_legacy_run_forms_preserve_source_and_dialect(self):
+        sources = (
+            "#trigger notification {\"apps\":[\"com.davidpovarsky.NotebookHebrew\"]}\nrun(\"Notebook Notes Resume\", NotificationInput['Associated Content'])\n",
+            "#define name Literal cache\n#define version 27\nconst cached = cache(\"docs.literal\", 60) {\n    yield {\"empty\": [], \"values\": [0]}\n}\n",
+            "const rows = paginateSelect(\n    \"https://example.invalid/pages/one.json\", \"items\", \"next\", 3, 20\n) { item in\n    yield [[], [0, 2], []]\n}\nconst selectedCount = count(rows)\ngetVariable(selectedCount)\n",
+        )
+        for raw in sources:
+            with self.subTest(source=collector.digest(raw.encode())):
+                cases = collector.fence_examples(
+                    FENCE + "cherri-legacy-run\n" + raw + FENCE + "\n",
+                    "docs", "fork-language/guide.md")
+                self.assertEqual(len(cases), 1)
+                case = cases[0]
+                self.assertEqual(case["mode"], "legacy")
+                self.assertEqual(case["classification"], "runnable")
+                self.assertEqual(case["originalSnippet"], raw)
+                self.assertEqual(case["originalSnippetSHA256"], collector.digest(raw.encode()))
+                self.assertEqual(case["contextPrefix"], "")
+                self.assertEqual(case["contextSuffix"], "")
+                self.assertEqual(case["source"], raw)
+                self.assertEqual(case["expectedErrors"], [])
+                self.assertEqual((case["repository"], case["path"], case["location"],
+                                  case["ordinal"], case["lineStart"]),
+                                 ("docs", "fork-language/guide.md", "fence", 1, 2))
+
+    def test_runnable_legacy_never_borrows_historical_migration_context(self):
+        for raw, prefix in (
+            ("resizeImage(@photo, 800, 600)\n", "@photo = selectPhotos()\n"),
+            ("@first = getListItem(@list, 1) // 1-based action index\n",
+             '@list = ["first", "second"]\n'),
+        ):
+            with self.subTest(source=raw):
+                historical = collector.fence_examples(
+                    FENCE + "cherri-legacy\n" + raw + FENCE + "\n",
+                    "docs", "fork-language/migration.md")[0]
+                runnable = collector.fence_examples(
+                    FENCE + "cherri-legacy-run\n" + raw + FENCE + "\n",
+                    "docs", "fork-language/migration.md")[0]
+                self.assertEqual(historical["mode"], "legacy")
+                self.assertEqual(historical["classification"], "historical-context")
+                self.assertEqual(historical["contextPrefix"], prefix)
+                self.assertEqual(historical["source"], prefix + raw)
+                self.assertEqual(runnable["mode"], "legacy")
+                self.assertEqual(runnable["classification"], "runnable")
+                self.assertEqual(runnable["contextPrefix"], "")
+                self.assertEqual(runnable["source"], raw)
+
+    def test_runnable_legacy_uses_original_legacy_compile_without_v2_check(self):
+        raw = 'text("PUBLIC_LEGACY_COMMAND_CONTROL")\n'
+        case = collector.fence_examples(
+            FENCE + "cherri-legacy-run\n" + raw + FENCE + "\n",
+            "docs", "guide.md")[0]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            binary = root / "synthetic-nonexecuted-compiler"
+            calls = []
+            def observed(output, name, command, cwd, budget=30):
+                self.assertEqual(name, "compile")
+                calls.append((list(command), Path(cwd), budget))
+                (Path(output) / "snippet_unsigned.shortcut").write_bytes(plistlib.dumps({
+                    "WFWorkflowActions": [
+                        {"WFWorkflowActionIdentifier": "is.workflow.actions.nothing"}]}))
+                return synthetic_receipt(command, cwd), b"", b""
+            with patch.object(collector, "process", observed):
+                row = collector.execute_example(binary, case, root / "example")
+            self.assertTrue(row["passed"])
+            self.assertNotIn("check", row)
+            self.assertFalse(binary.exists())
+            self.assertEqual(calls, [(
+                [str(binary), "compile", str(root / "example" / "snippet.cherri"),
+                 "--mode=legacy", "--load-all-actions", "--skip-sign", "--no-ansi"],
+                root / "example", 30)])
+            self.assertEqual((root / "example" / "snippet.cherri").read_bytes(), raw.encode())
+
+    def test_runnable_legacy_rejects_v2_diagnostic_annotations(self):
+        text = ('<!-- cherri-test: diagnostic E_ARGUMENT_TYPE -->\n' +
+                FENCE + 'cherri-legacy-run\ntext("PUBLIC")\n' + FENCE + "\n")
+        with self.assertRaisesRegex(ValueError, "LEGACY_ANNOTATION_AMBIGUOUS"):
+            collector.fence_examples(text, "docs", "guide.md")
+
+    def test_unknown_or_decorated_fence_labels_remain_rejected(self):
+        for kind in ("cherri-legacy-run-extra", "cherri-legacy-run title=example",
+                     "cherri-Legacy-run", "cherri-legacy-runx",
+                     "cherri-legacy-run;echo", "cherri-legacy-rün"):
+            with self.subTest(kind=kind), self.assertRaisesRegex(
+                    ValueError, "UNSUPPORTED_DOCUMENTATION_FENCE"):
+                collector.fence_examples(
+                    FENCE + kind + '\ntext("PUBLIC")\n' + FENCE + "\n",
+                    "docs", "guide.md")
+        with self.assertRaisesRegex(ValueError, "UNIMPLEMENTED_CONTEXTUAL_FENCE:cherri-future"):
+            collector.fence_examples(
+                FENCE + 'cherri-future\ntext("PUBLIC")\n' + FENCE + "\n",
+                "docs", "guide.md")
+
+    def test_mixed_inventory_preserves_each_fence_location_and_order(self):
+        kinds = ("cherri", "cherri-legacy-run", "cherri-legacy")
+        sources = ('text("PUBLIC_V2")\n', 'text("PUBLIC_LEGACY_RUN")\n',
+                   'text("PUBLIC_HISTORICAL")\n')
+        text = "".join(FENCE + kind + "\n" + raw + FENCE + "\n"
+                       for kind, raw in zip(kinds, sources))
+        cases = collector.fence_examples(text, "docs", "guide.md")
+        self.assertEqual([c["mode"] for c in cases], ["v2", "legacy", "legacy"])
+        self.assertEqual([c["classification"] for c in cases],
+                         ["runnable", "runnable", "historical-context"])
+        self.assertEqual([c["originalSnippet"] for c in cases], list(sources))
+        self.assertEqual([c["source"] for c in cases], list(sources))
+        self.assertEqual([c["ordinal"] for c in cases], [1, 2, 3])
+        self.assertEqual([c["lineStart"] for c in cases], [2, 5, 8])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

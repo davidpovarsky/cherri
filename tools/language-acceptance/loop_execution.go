@@ -174,13 +174,27 @@ func validateLoopRecord(id string, record EvidenceRecord) error {
 	return loopOutputWithinProcess(raw, receipt)
 }
 
-type loopBoundedOutput struct{ bytes.Buffer }
+const loopProcessOutputLimit = 4 << 20
+
+// Keep Buffer named: its promoted ReadFrom method would let io.Copy in os/exec
+// bypass Write and admit output beyond the retained process limit.
+type loopBoundedOutput struct {
+	buffer bytes.Buffer
+	limit  int
+}
+
+func (out *loopBoundedOutput) Bytes() []byte { return out.buffer.Bytes() }
+func (out *loopBoundedOutput) Len() int      { return out.buffer.Len() }
 
 func (out *loopBoundedOutput) Write(data []byte) (int, error) {
-	if out.Len()+len(data) > 4<<20 {
+	limit := out.limit
+	if limit == 0 {
+		limit = loopProcessOutputLimit
+	}
+	if limit < 0 || len(data) > limit-out.Len() {
 		return 0, fmt.Errorf("loop process output exceeds retained limit")
 	}
-	return out.Buffer.Write(data)
+	return out.buffer.Write(data)
 }
 
 func (r *Runner) executeLoopProduction(id string) ([]EvidenceArtifact, string, bool, error) {

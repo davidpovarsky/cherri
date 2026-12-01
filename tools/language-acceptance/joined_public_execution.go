@@ -78,6 +78,33 @@ func joinedPublicPrefix(id, step string) string {
 	return "joined-public-" + strings.ToLower(id) + "-" + step
 }
 
+// BRG25 retains every original CLI coverage profile. Its fixed 58-test bundle
+// exceeds the ordinary 4 MiB stream cap; only this exact producer's stdout gets
+// 8 MiB. Process receipts, stderr and all other producers retain their old cap.
+const joinedPublicBRG25StdoutLimit = 8 << 20
+
+func joinedPublicStdoutLimit(id, prefix string, command []string) int {
+	if id == "BRG25" && prefix == joinedPublicPrefix("BRG25", "routes") {
+		for _, step := range joinedPublicScenarios[id].Steps {
+			if step.Name == "routes" && reflect.DeepEqual(command, editorContractCommand(step)) {
+				return joinedPublicBRG25StdoutLimit
+			}
+		}
+	}
+	return loopProcessOutputLimit
+}
+
+func joinedPublicArtifactLimits(id string) map[string]int64 {
+	limits := map[string]int64{}
+	for _, step := range joinedPublicScenarios[id].Steps {
+		prefix := joinedPublicPrefix(id, step.Name)
+		if limit := joinedPublicStdoutLimit(id, prefix, editorContractCommand(step)); limit != loopProcessOutputLimit {
+			limits[prefix+"-go.jsonl"] = int64(limit)
+		}
+	}
+	return limits
+}
+
 func joinedPublicSourcePaths(id string) []string {
 	var paths []string
 	switch id {
@@ -126,7 +153,7 @@ func joinedPublicValidateOriginals(id, source string, artifacts []EvidenceArtifa
 	for _, step := range spec.Steps {
 		names = append(names, editorContractArtifacts(joinedPublicPrefix(id, step.Name))...)
 	}
-	data, err := stateReadArtifacts(artifacts, names)
+	data, err := stateReadArtifactsWithLimits(artifacts, names, joinedPublicArtifactLimits(id))
 	if err != nil {
 		return err
 	}

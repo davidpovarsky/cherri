@@ -184,6 +184,7 @@ class PaginateGraphModel(GraphModel):
         self.server = server
         self.statuses, self.source_dictionaries = [], set()
         self.alert = None
+        self.repeat_depth = 0
 
     def value(self, raw):
         if isinstance(raw, (int, float, bool)) or raw is None:
@@ -272,6 +273,28 @@ class PaginateGraphModel(GraphModel):
             8: lambda: a.startswith(b), 99: lambda: b in a,
         }[code]()
 
+    def run_repeat(self, ident, members, actions, start, end, previous):
+        # Native Count and Each share one ordinal; Count has no Repeat Item.
+        self.repeat_depth += 1
+        suffix = "" if self.repeat_depth == 1 else " " + str(self.repeat_depth)
+        keys = (("Repeat Item" + suffix, "Repeat Index" + suffix)
+                if ident == "repeat.each" else ("Repeat Index" + suffix,))
+        old = {key: (key in self.variables, self.variables.get(key)) for key in keys}
+        try:
+            for index, item in enumerate(members, 1):
+                if ident == "repeat.each":
+                    self.variables[keys[0]] = item
+                self.variables[keys[-1]] = Value("Number", index)
+                previous = self.run(actions, start, end)
+            return previous
+        finally:
+            for key, (existed, value) in old.items():
+                if existed:
+                    self.variables[key] = value
+                else:
+                    self.variables.pop(key, None)
+            self.repeat_depth -= 1
+
     def run(self, actions, start=0, end=None):
         end = len(actions) if end is None else end
         previous = Value("Null", None)
@@ -303,14 +326,7 @@ class PaginateGraphModel(GraphModel):
                         members = [Value("Number", i + 1) for i in range(int(count.data))]
                     else:
                         members = content_items(self.value(p["WFInput"]))
-                    old_item = self.variables.get("Repeat Item")
-                    for item in members:
-                        self.variables["Repeat Item"] = item
-                        previous = self.run(actions, index + 1, closing)
-                    if old_item is None:
-                        self.variables.pop("Repeat Item", None)
-                    else:
-                        self.variables["Repeat Item"] = old_item
+                    previous = self.run_repeat(ident, members, actions, index + 1, closing, previous)
                 close = actions[closing].get("WFWorkflowActionParameters", {})
                 if "UUID" in close:
                     self.outputs[close["UUID"]] = previous

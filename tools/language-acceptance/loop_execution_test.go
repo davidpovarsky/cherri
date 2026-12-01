@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"io"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -483,4 +484,52 @@ func TestLoopActualProductionEvidence(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Log("P15_LOOP_PRODUCTION_RECEIPT:" + string(receipt))
+}
+
+// Exercise both io.Copy dispatch paths used for real process streams. These
+// bounded-byte controls do not manufacture production or native evidence.
+func TestLoopBoundedOutputEnforcesCopyLimit(t *testing.T) {
+	for _, limit := range []int{loopProcessOutputLimit, joinedPublicBRG25StdoutLimit} {
+		for _, writerTo := range []bool{false, true} {
+			for _, overflow := range []bool{false, true} {
+				name := "ordinary"
+				if limit != loopProcessOutputLimit {
+					name = "BRG25_stdout"
+				}
+				if writerTo {
+					name += "/writer_to"
+				} else {
+					name += "/reader_only"
+				}
+				if overflow {
+					name += "/over"
+				} else {
+					name += "/exact"
+				}
+				t.Run(name, func(t *testing.T) {
+					size := limit
+					if overflow {
+						size++
+					}
+					want := bytes.Repeat([]byte{'x'}, size)
+					var source io.Reader = bytes.NewReader(want)
+					if !writerTo {
+						source = struct{ io.Reader }{source}
+					}
+					var output loopBoundedOutput
+					if limit != loopProcessOutputLimit {
+						output.limit = limit
+					}
+					count, err := io.Copy(&output, source)
+					if overflow {
+						if err == nil || output.Len() > limit || count > int64(limit) {
+							t.Fatalf("over-limit process bytes accepted: count=%d bytes=%d err=%v", count, output.Len(), err)
+						}
+					} else if err != nil || count != int64(size) || !bytes.Equal(output.Bytes(), want) {
+						t.Fatalf("complete bounded stream changed: count=%d bytes=%d err=%v", count, output.Len(), err)
+					}
+				})
+			}
+		}
+	}
 }

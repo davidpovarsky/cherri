@@ -6,6 +6,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"io"
 	"math"
 	"os"
 	"os/exec"
@@ -77,12 +78,21 @@ type stateRaceReceipt struct {
 }
 
 func stateReadArtifacts(artifacts []EvidenceArtifact, names []string) (map[string][]byte, error) {
+	return stateReadArtifactsWithLimits(artifacts, names, nil)
+}
+
+func stateReadArtifactsWithLimits(artifacts []EvidenceArtifact, names []string, limits map[string]int64) (map[string][]byte, error) {
 	if len(artifacts) != len(names) {
 		return nil, fmt.Errorf("missing complete state process artifact set")
 	}
 	want := map[string]bool{}
 	for _, name := range names {
 		want[name] = true
+	}
+	for name, limit := range limits {
+		if !want[name] || limit < 1 || limit > joinedPublicBRG25StdoutLimit {
+			return nil, fmt.Errorf("invalid state artifact limit")
+		}
 	}
 	data := map[string][]byte{}
 	for _, artifact := range artifacts {
@@ -91,12 +101,24 @@ func stateReadArtifacts(artifacts []EvidenceArtifact, names []string) (map[strin
 		if !want[name] || duplicate {
 			return nil, fmt.Errorf("foreign or duplicate state artifact")
 		}
+		limit := int64(loopProcessOutputLimit)
+		if selected, present := limits[name]; present {
+			limit = selected
+		}
 		info, err := os.Stat(artifact.Path)
-		if err != nil || !info.Mode().IsRegular() || info.Size() > 4<<20 {
+		if err != nil || !info.Mode().IsRegular() || info.Size() > limit {
 			return nil, fmt.Errorf("missing or oversized state artifact")
 		}
-		raw, err := os.ReadFile(artifact.Path)
-		if err != nil || !editorDigest(artifact.SHA256) || editorSHA(raw) != artifact.SHA256 {
+		file, err := os.Open(artifact.Path)
+		if err != nil {
+			return nil, fmt.Errorf("missing or oversized state artifact")
+		}
+		raw, readErr := io.ReadAll(io.LimitReader(file, limit+1))
+		closeErr := file.Close()
+		if int64(len(raw)) > limit {
+			return nil, fmt.Errorf("missing or oversized state artifact")
+		}
+		if readErr != nil || closeErr != nil || !editorDigest(artifact.SHA256) || editorSHA(raw) != artifact.SHA256 {
 			return nil, fmt.Errorf("state artifact content digest mismatch")
 		}
 		if strings.HasSuffix(name, ".json") && !utf8.Valid(raw) {

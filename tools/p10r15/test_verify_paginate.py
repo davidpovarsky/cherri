@@ -4,6 +4,8 @@ import types
 import unittest
 
 from verify_paginate import PREFIX, PaginateGraphModel, extract_paginate_graph
+from verify_debug_export import Value
+from verify_paginate_callback_lifecycle import CallbackGraphModel
 
 
 def empty_result_graph():
@@ -232,6 +234,176 @@ class PaginateEmptyHeaderWireTests(unittest.TestCase):
         for name, headers in malformed.items():
             with self.subTest(fault=name), self.assertRaises(AssertionError):
                 PaginateGraphModel(types.SimpleNamespace(requests=[])).http_headers(headers)
+
+
+class PaginateRepeatScopeTests(unittest.TestCase):
+    models = (PaginateGraphModel, CallbackGraphModel)
+
+    @staticmethod
+    def action(name, **parameters):
+        return {"WFWorkflowActionIdentifier": PREFIX + name,
+                "WFWorkflowActionParameters": parameters}
+
+    @staticmethod
+    def variable(name):
+        return {"Type": "Variable", "VariableName": name}
+
+    def read(self, name, uuid):
+        return self.action("getvariable", WFVariable=self.variable(name), UUID=uuid)
+
+    def loop(self, kind, group, body, *, count=1, items="items"):
+        parameter = ({"WFRepeatCount": count} if kind == "repeat.count"
+                     else {"WFInput": self.variable(items)})
+        return [self.action(kind, WFControlFlowMode=0, GroupingIdentifier=group, **parameter),
+                *body,
+                self.action(kind, WFControlFlowMode=2, GroupingIdentifier=group)]
+
+    def model(self, model_type):
+        model = model_type(types.SimpleNamespace(requests=[]))
+        outer = Value("Dictionary", {"scope": Value("Text", "OUTER")})
+        inner = Value("Dictionary", {"scope": Value("Text", "INNER"), "false": Value("Bool", False)})
+        model.variables.update(outer_items=Value("List", [outer]),
+                               inner_items=Value("List", [inner]))
+        return model, outer, inner
+
+    def test_count_each_uses_inner_item_and_independent_indices(self):
+        graph = self.loop("repeat.count", "outer", self.loop(
+            "repeat.each", "inner", [
+                self.read("Repeat Item 2", "selected"),
+                self.read("Repeat Index", "outer-index"),
+                self.read("Repeat Index 2", "inner-index"),
+            ], items="inner_items"), count=2)
+        original = copy.deepcopy(graph)
+        for model_type in self.models:
+            with self.subTest(model=model_type.__name__):
+                model, _, inner = self.model(model_type)
+                model.run(graph)
+                self.assertIs(model.outputs["selected"], inner)
+                self.assertIs(model.outputs["selected"].data["false"].data, False)
+                self.assertEqual((model.outputs["outer-index"].kind,
+                                  model.outputs["outer-index"].data), ("Number", 2))
+                self.assertEqual((model.outputs["inner-index"].kind,
+                                  model.outputs["inner-index"].data), ("Number", 1))
+                self.assertEqual(model.repeat_depth, 0)
+                self.assertFalse(any(name.startswith("Repeat ") for name in model.variables))
+                self.assertEqual(graph, original)
+
+    def test_each_each_preserves_outer_and_rejects_stale_item_identity(self):
+        graph = self.loop("repeat.each", "outer", [
+            *self.loop("repeat.each", "inner", [
+                self.read("Repeat Item", "outer"),
+                self.read("Repeat Item 2", "selected"),
+            ], items="inner_items"),
+            self.read("Repeat Item", "outer-after"),
+        ], items="outer_items")
+        stale = copy.deepcopy(graph)
+        selected = next(action for action in stale
+                        if action["WFWorkflowActionParameters"].get("UUID") == "selected")
+        selected["WFWorkflowActionParameters"]["WFVariable"] = self.variable("Repeat Item")
+        for model_type in self.models:
+            with self.subTest(model=model_type.__name__):
+                model, outer, inner = self.model(model_type)
+                model.run(graph)
+                self.assertIs(model.outputs["outer"], outer)
+                self.assertIs(model.outputs["outer-after"], outer)
+                self.assertIs(model.outputs["selected"], inner)
+                wrong, wrong_outer, wrong_inner = self.model(model_type)
+                wrong.run(stale)
+                self.assertIs(wrong.outputs["selected"], wrong_outer)
+                self.assertIsNot(wrong.outputs["selected"], wrong_inner)
+
+    def test_each_count_each_counts_every_scope_and_count_has_no_item(self):
+        graph = self.loop("repeat.each", "outer", self.loop(
+            "repeat.count", "middle", self.loop("repeat.each", "inner", [
+                self.read("Repeat Item", "outer"),
+                self.read("Repeat Item 3", "selected"),
+                self.read("Repeat Index", "outer-index"),
+                self.read("Repeat Index 2", "middle-index"),
+                self.read("Repeat Index 3", "inner-index"),
+            ], items="inner_items"), count=2), items="outer_items")
+        wrong = copy.deepcopy(graph)
+        selected = next(action for action in wrong
+                        if action["WFWorkflowActionParameters"].get("UUID") == "selected")
+        selected["WFWorkflowActionParameters"]["WFVariable"] = self.variable("Repeat Item 2")
+        for model_type in self.models:
+            with self.subTest(model=model_type.__name__):
+                model, outer, inner = self.model(model_type)
+                model.run(graph)
+                self.assertIs(model.outputs["outer"], outer)
+                self.assertIs(model.outputs["selected"], inner)
+                self.assertEqual([model.outputs[name].data for name in
+                                  ("outer-index", "middle-index", "inner-index")], [1, 2, 1])
+                bad, _, _ = self.model(model_type)
+                with self.assertRaisesRegex(KeyError, "Repeat Item 2"):
+                    bad.run(wrong)
+                self.assertEqual(bad.repeat_depth, 0)
+                self.assertFalse(any(name.startswith("Repeat ") for name in bad.variables))
+
+    def test_count_each_bare_item_is_undefined(self):
+        graph = self.loop("repeat.count", "outer", self.loop(
+            "repeat.each", "inner", [self.read("Repeat Item", "wrong")],
+            items="inner_items"), count=2)
+        for model_type in self.models:
+            with self.subTest(model=model_type.__name__):
+                model, _, _ = self.model(model_type)
+                with self.assertRaisesRegex(KeyError, "Repeat Item"):
+                    model.run(graph)
+                self.assertEqual(model.repeat_depth, 0)
+                self.assertNotIn("wrong", model.outputs)
+                self.assertFalse(any(name.startswith("Repeat ") for name in model.variables))
+
+    def test_nested_scopes_restore_existing_values_on_success_and_exception(self):
+        for model_type in self.models:
+            for fail in (False, True):
+                with self.subTest(model=model_type.__name__, fail=fail):
+                    model, outer, inner = self.model(model_type)
+                    model.variables.update({
+                        "Repeat Item": Value("Text", "saved outer item"),
+                        "Repeat Index": Value("Number", 91),
+                        "Repeat Item 2": None,
+                        "Repeat Index 2": Value("Number", 92),
+                    })
+                    before = dict(model.variables)
+                    body = [self.read("Repeat Item 2", "selected")]
+                    if fail:
+                        body.append(self.read("missing-source-variable", "unreachable"))
+                    graph = self.loop("repeat.each", "outer", self.loop(
+                        "repeat.each", "inner", body, items="inner_items"), items="outer_items")
+                    if fail:
+                        with self.assertRaisesRegex(KeyError, "missing-source-variable"):
+                            model.run(graph)
+                    else:
+                        model.run(graph)
+                    self.assertIs(model.outputs["selected"], inner)
+                    self.assertEqual(set(model.variables), set(before))
+                    for key, value in before.items():
+                        self.assertIs(model.variables[key], value)
+                    self.assertEqual(model.repeat_depth, 0)
+                    model.run(self.loop("repeat.each", "following",
+                                        [self.read("Repeat Item", "following-item")],
+                                        items="outer_items"))
+                    self.assertIs(model.outputs["following-item"], outer)
+                    for key, value in before.items():
+                        self.assertIs(model.variables[key], value)
+
+    def test_zero_iterations_preserve_previous_output_and_scope(self):
+        for model_type in self.models:
+            for kind in ("repeat.count", "repeat.each"):
+                with self.subTest(model=model_type.__name__, kind=kind):
+                    model, _, _ = self.model(model_type)
+                    model.variables["empty"] = Value("List", [])
+                    before = dict(model.variables)
+                    graph = [self.action("gettext", WFTextActionText="before", UUID="before"),
+                             *self.loop(kind, "empty", [self.read("undefined", "unreached")],
+                                        count=0, items="empty")]
+                    result = model.run(graph)
+                    self.assertIs(result, model.outputs["before"])
+                    self.assertEqual(result.data, "before")
+                    self.assertNotIn("unreached", model.outputs)
+                    self.assertEqual(set(model.variables), set(before))
+                    for key, value in before.items():
+                        self.assertIs(model.variables[key], value)
+                    self.assertEqual(model.repeat_depth, 0)
 
 if __name__ == "__main__":
     unittest.main()

@@ -194,7 +194,8 @@ def fence_examples(text, role, path):
         kind = block["kind"]
         if not kind.startswith("cherri"):
             continue
-        require(re.fullmatch(r"cherri(?:-[a-z]+)?", kind), "UNSUPPORTED_DOCUMENTATION_FENCE")
+        require(re.fullmatch(r"cherri(?:-[a-z]+)?", kind) or kind == "cherri-legacy-run",
+                "UNSUPPORTED_DOCUMENTATION_FENCE")
         code = block["code"]
         stripped = code.strip()
         require(bool(stripped), "EMPTY_DOCUMENTATION_EXAMPLE")
@@ -208,20 +209,23 @@ def fence_examples(text, role, path):
                     "INVALID_DIAGNOSTIC_ANNOTATION")
             errors = fields[1:]
             used_annotations.add(annotation.start())
-        if kind == "cherri-legacy":
+        if kind in ("cherri-legacy", "cherri-legacy-run"):
             require(not errors, "LEGACY_ANNOTATION_AMBIGUOUS")
             mode = "legacy"
-            if path == "fork-language/migration.md" and stripped == "resizeImage(@photo, 800, 600)":
-                prefix = "@photo = selectPhotos()\n"
-            elif path == "fork-language/migration.md" and stripped == "@first = getListItem(@list, 1) // 1-based action index":
-                prefix = '@list = ["first", "second"]\n'
+            # Runnable Legacy fences are complete source. Only the historical
+            # migration fragments below receive their existing explicit context.
+            if kind == "cherri-legacy":
+                if path == "fork-language/migration.md" and stripped == "resizeImage(@photo, 800, 600)":
+                    prefix = "@photo = selectPhotos()\n"
+                elif path == "fork-language/migration.md" and stripped == "@first = getListItem(@list, 1) // 1-based action index":
+                    prefix = '@list = ["first", "second"]\n'
         else:
             require(kind == "cherri", "UNIMPLEMENTED_CONTEXTUAL_FENCE:" + kind)
         suffix = "" if code.endswith("\n") else "\n"
         cases.append({"repository": role, "path": path, "ordinal": len(cases)+1,
                       "location": "fence", "lineStart": block["lineStart"], "mode": mode,
                       "classification": "intended-error" if errors else
-                          ("historical-context" if mode == "legacy" else "runnable"),
+                          ("historical-context" if kind == "cherri-legacy" else "runnable"),
                       "originalSnippet": code, "originalSnippetSHA256": digest(code.encode("utf-8")),
                       "contextPrefix": prefix, "contextSuffix": suffix,
                       "expectedErrors": errors, "source": prefix+code+suffix})
