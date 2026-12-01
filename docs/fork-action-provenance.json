@@ -3844,6 +3844,61 @@
       "reason": "Native-card text and an action-kind identifier cannot prove the exact repeated action occurrence or override conflicting identity evidence.",
       "evidence": "Local implementation29849775f3380cbcd8679011b79430ad47df9d91 integrates102f448e4cbd3db0e9f5fcddf90b3ec439cb413d plus independent root counterexamples.46 AX/Inspector/OCR tests pass; original failing cases retained.",
       "note": "Source/tooling verification only. This strict Inspector change does not itself certify a native editor, shortcut execution or physical device."
+    },
+    {
+      "name": "P10R15 distinct Unicode debug export redaction literals",
+      "locations": [
+        "debug_export_payload.go",
+        "pro01_export_redact_unicode_test.go",
+        "tests/pro01-debug-export-redact-unicode.cherri"
+      ],
+      "firstForkCommit": "1b083603b6c7bf9cfd4a5ac9110e1b4e6cccc76b",
+      "change": "Deduplicate redactKeys by exact authored literal instead of Unicode lowercase text. Preserve native case-insensitive matching, regex quoting, whole-key boundaries, protected defaults and existing input limits.",
+      "reason": "The old source merged U+0069 and U+0130, although the emitted case-insensitive regex does not treat them as equivalent. Depending on order, an explicitly requested sensitive field could be omitted from redaction.",
+      "evidence": "C-RED-A originals: /mnt/development/projects/evidence/cherri-pro01-20261201/macros-debug/c-red-a. Exact base4f1d28e shared CLI produced four successful Legacy/canonical-V2 graphs with six ICU74 key misses. Corrected CLI produced four graphs with64/64 ICU observations matching; one focused five-parent Go cohort passed38 named events,0 failures,0 skips. Green receipt SHA256 5cd8347b9fcfc320bfa4828b0f24a362fe483d6d0af527be56074fe34ce3f446; original Go JSONL SHA256 cd720aa39f02c133db13badc298a32f0b4b08a1e625bf20c1131ba30cd8a31d7.",
+      "note": "Separate metadata after immutable implementation. Original compile-envelope timeout had zero Go test events; two V2 fixture-adapter attempts/four rejected compiles remain retained. PRO-02 independently recorded Foundation.NSRegularExpression counterexample in Asana1221065387177984 (source SHA25643b213ef87f62cb883b06341c9e1eda8da62e0112afb1de0c7bc64cf3510cf3c; stdout SHA256bc9e83903b631acf5d42fbaa1ba0eeeef78f72e37217975040027dd63a5c0c75). Foundation and Linux ICU are not Shortcuts runtime, native File identity or full macro acceptance. Root owns one integrated registry Go check; this lane did not rerun it. Canonical published implementation 1b083603b6c7bf9cfd4a5ac9110e1b4e6cccc76b has exactly the reviewed local2d3fdcbf tree6d727a123c083a7ba04d5c4a0932344b5596ca00."
+    },
+    {
+      "name": "P10R15 source-qualified generated-label comparison",
+      "locations": [
+        "internal/shortcutcompare/compiled_sources.go",
+        "internal/shortcutcompare/compiled_sources_test.go",
+        "tools/legacy-parity/main.go",
+        "internal/shortcutcompare/testdata/compiled-generated-labels/provenance.json"
+      ],
+      "firstForkCommit": "a2bcef0fd089576028dab5ff8e1373534e026b86",
+      "change": "Add a fail-closed paired comparison for proven compiler-generated default display labels after ordinary comparison fails. Require source admission, complete paired actions and bijective producer identities, plus strict native-scalar and existing normalized equality.",
+      "reason": "The original official G gate falsely differed on internally generated UUID display names and an inline Text label in an otherwise matching complete graph; unrelated heterogeneous lists correctly prevented numeric-list normalization.",
+      "evidence": "Local implementation16b6934cc697d09445e515701f8d577b0d36e4a1 independently reviewed by types_linking. Original regression24PASS/1FAIL retained; comparator and official runner packages206namedPASS. Green JSONL SHA3e5affa9cdff7b7ffe5481ac0c6994911a2e2eea3d1957d2ca1a6a63e43ae6c7. Existing strict/native differential and numeric-list oracles unchanged; source-qualified negative controls preserve authored names, fields, values and edges.",
+      "note": "Canonical publication preserves all eight local implementation blobs. No compiler output rewrite or new native execution. Integration manifest separately registers the new Unicode fixture, preserving all previous56 entries."
+    },
+    {
+      "name": "P10R15 source-proven cache literal migration and canonical materialization",
+      "locations": [
+        "cache_values_legacy.go",
+        "internal/language/schema/cache_literal_types.go",
+        "internal/language/analysis/cache_blocks.go",
+        "internal/language/analysis/cache_literal_types.go",
+        "internal/language/lower/cache_blocks.go",
+        "p15_cache_literal_migration_test.go"
+      ],
+      "firstForkCommit": "3184679c478c3e22eaa409e4184035a66b419e4f",
+      "change": "Share the recursive authored-literal type join across Legacy and V2, infer concrete empty-container sibling shapes only from complete literal syntax, preserve nonlocal-return Void rejection, and use the existing typed runtime lowering path for cache bodies so empty Dictionary and JsonNull cells retain their canonical representation.",
+      "reason": "Official original-compiler parity on G4f rejected migrated tests/cache-presence-shapes.cherri with E_CACHE_VALUE_TYPE. Subsequent independent full-graph model checks exposed empty Dictionary and null materialization faults, and independent source review found a nonlocal-return fallback hole.",
+      "evidence": "Implementation 1c2d6e23d9306e2671f7b4c022bc5e7877e18de7, tree 708786a40f577399ef6f6519ffc529bbfa7e661f, parent 4f1d28e7d62593d23bbd203809368e3986597f86. Original RED log SHA256 934b591aa9b190694745d934fdeb096a6e25c98b38534f198e4b7f9a1b08d24d. Final production source has 40 named literal/type/Legacy events PASS in mixed-result green-02 log ecd899f9199159851ae7edbf43475bcef2323623d8239b2cac69bd2e883f9733; its three zero-TTL identity-oracle failures remain preserved. The corrected test-only identity oracle then passed 7 named events including UUID/OutputName causal controls, log 770768e39dc78a531470e07daa075c145e4ff9be2de2cd78a87f656e347fded3, with all production hashes unchanged. Existing unchanged bounded model passed 14 actual emitted graphs, 42 mode runs, 168 scenarios and rejected 3 causal mutations; original result SHA256 bef9a47dbb4d998b6329d5272da75fe531ef2c12145b67f12c66eef2587f1b88. Original model RED 9dd15f04167f45ec6c4de11ae820f2f74c065518d5c347b1ec4914ea5211428f and Void RED 9858bb1e0c5fb8eb499f7369a69b3f48cb3842598ac01ee18ce0d02b9905331e remain retained. Evidence root /mnt/development/projects/evidence/cherri-pro01-20261201/types-linking/implementation-commit.json; independent static review accepted exact implementation files without rerunning tests.",
+      "note": "Separate non-circular metadata; all prior registry rows and historical source claims remain unchanged. Complete literal proof does not admit runtime Unknown/Any, mutable symbols, None or unsupported Date collection leaves. Optional lowering, canonical Stored Content codec, lazy miss-only evaluation, typed producer identity and declared outputMode remain intact. No Apple/native storage, physical device, cross-run TTL, full macro/179, consumer or release acceptance is claimed. Final official parity and integrated provenance validation belong to PRO-01 integration owners; full179/release belong to PRO-03. Canonical publication 3184679c478c3e22eaa409e4184035a66b419e4f preserves all six tested local1c2d6e23 blobs; combined tree22bfd415c64ac4d9a9ace5023343359f443f3975."
+    },
+    {
+      "name": "P10R15 Legacy keyword-boundary action call preservation",
+      "locations": [
+        "parser.go",
+        "pro01_legacy_keyword_boundary_test.go"
+      ],
+      "firstForkCommit": "455b2b392530ddfaa0ab37432df40f9d920007e2",
+      "change": "Dispatch word-ending token spellings through the existing consumeKeyword matcher. Preserve punctuation, raw literal prefixes, whitespace-terminated loop tokens, case behavior and cursor state on nonmatches.",
+      "reason": "A valid standalone action-prefixed call was consumed as a declaration and silently erased; compilation exited zero with an empty action graph.",
+      "evidence": "PRO-02 exact-G original pair retained with hashes at /mnt/development/projects/evidence/cherri-pro01-20261201/root/keyword-boundary-01/reused-pro02-red. Actual changed-source CLI checks preserve all12 complete native descriptors and16 lexical cursor cases;30 named PASS,0FAIL,0SKIP. Original Go JSONL SHA256360d01c5490cf9192438634728e90303de3b7296056b137dd8ee2d9231466861 contains all12 full unsigned artifacts as Base64.",
+      "note": "Independent types_linking source/design review; no duplicate baseline compile or reviewer test run. This proves compiler emission, not native provider execution. Metadata follows immutable implementation. Canonical publication 455b2b392530ddfaa0ab37432df40f9d920007e2 preserves both reviewed local40ee730a blobs. Independent review also recovered all12 outputs and matched every byte to the original renamed positive control."
     }
   ]
 }

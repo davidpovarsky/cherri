@@ -58,7 +58,7 @@ func legacyCacheLiteralType(value any) types.Type {
 	case []any:
 		var element types.Type = types.Unknown
 		for _, item := range value {
-			element = legacyCacheLiteralJoin(element, legacyCacheLiteralType(item))
+			element = schema.JoinCacheLiteralTypes(element, legacyCacheLiteralType(item))
 			if element == nil {
 				return nil
 			}
@@ -70,39 +70,12 @@ func legacyCacheLiteralType(value any) types.Type {
 			if checkInlineVarRegex.MatchString(key) {
 				return nil
 			}
-			element = legacyCacheLiteralJoin(element, legacyCacheLiteralType(item))
+			element = schema.JoinCacheLiteralTypes(element, legacyCacheLiteralType(item))
 			if element == nil {
 				return nil
 			}
 		}
 		return types.NewMap(types.Text, element)
-	}
-	return nil
-}
-
-func legacyCacheLiteralJoin(left, right types.Type) types.Type {
-	if left == nil || right == nil {
-		return nil
-	}
-	if left.Kind() == types.KindUnknown {
-		return right
-	}
-	if right.Kind() == types.KindUnknown || left.Equals(right) {
-		return left
-	}
-	if a, okay := left.(types.ListType); okay {
-		if b, okay := right.(types.ListType); okay {
-			if element := legacyCacheLiteralJoin(a.Element, b.Element); element != nil {
-				return types.NewList(element)
-			}
-		}
-	}
-	if a, okay := left.(types.MapType); okay {
-		if b, okay := right.(types.MapType); okay {
-			if element := legacyCacheLiteralJoin(a.Value, b.Value); element != nil {
-				return types.NewMap(types.Text, element)
-			}
-		}
 	}
 	return nil
 }

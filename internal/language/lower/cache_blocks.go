@@ -68,7 +68,9 @@ func (l *Lowerer) lowerCacheBlock(call *syntax.CallExpr) (any, error) {
 			if types.MayBeAbsent(l.exprTypes[call]) {
 				value, err = l.lowerCacheValueCell(resultExpr, l.exprTypes[call])
 			} else {
-				value, err = l.lowerExpression(resultExpr)
+				// Preserve authored Dictionary/null cell identity through the existing
+				// typed literal path; already-typed references retain their producer.
+				value, err = l.lowerTypedRuntimeValue(resultExpr, l.exprTypes[call])
 			}
 			if err != nil {
 				return nil, err
