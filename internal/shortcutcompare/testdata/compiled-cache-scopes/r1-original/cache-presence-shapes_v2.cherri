@@ -1,0 +1,8 @@
+shortcut "Cache recursive literal shapes" {
+    version: 27
+    outputMode: "legacy"
+}
+
+let cached = cache("recursive-literal-example", ttl: 300, global: false) {
+    yield {"empty": [], "values": [0, -2.5, 7]}
+}
