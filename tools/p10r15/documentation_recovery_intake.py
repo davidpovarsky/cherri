@@ -234,18 +234,22 @@ def examples_evidence(files,report,pins,repo,docs_repo,source):
             command=[binary,"compile",path,"--mode=legacy","--load-all-actions","--skip-sign","--no-ansi"]
         need(compiled["command"]==command,"changed original compile command")
         output_names=examples.unsigned_output_names(
-            (name[len(base):] for name in files if name.startswith(base)), case["mode"])
+            (name[len(base):] for name in files if name.startswith(base)),
+            "snippet.cherri" if case["mode"]=="v2" else None)
         if case["expectedErrors"]:
             codes=list(dict.fromkeys(re.findall(r"\bE_[A-Z0-9_]+\b",(out+b"\n"+err).decode("utf8"))))
             need(compiled["exitCode"]!=0 and not output_names and row.get("artifact") is None
+                 and row.get("outputAlias") is None
                  and codes==case["expectedErrors"]==row.get("compileErrors"),"invalid example produced output/wrong diagnostics")
         else:
             need(compiled["exitCode"]==0,"valid example compilation failed")
             need(len(output_names)==1,"ambiguous or missing original unsigned output")
             raw=bound_artifact(files,base,row["artifact"],output_names[0])
-            if base+"snippet.shortcut" in files:
-                need(case["mode"]=="v2" and output_names==["snippet_unsigned.shortcut"]
-                     and file(files,base+"snippet.shortcut")==raw,"unsigned alias bytes differ")
+            if case["mode"]=="v2" and base+"snippet.shortcut" in files:
+                alias_raw=bound_artifact(files,base,row.get("outputAlias"),"snippet.shortcut")
+                need(alias_raw==raw,"V2 unsigned output alias bytes differ")
+            else:
+                need(row.get("outputAlias") is None,"unexpected original output alias")
             workflow=plistlib.loads(raw)
             need(isinstance(workflow,dict) and isinstance(workflow.get("WFWorkflowActions"),list)
                  and all(isinstance(a,dict) and isinstance(a.get("WFWorkflowActionIdentifier"),str) and a["WFWorkflowActionIdentifier"]

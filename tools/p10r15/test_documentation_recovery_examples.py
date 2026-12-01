@@ -3,6 +3,7 @@
 import copy
 import importlib.util
 import json
+import os
 from pathlib import Path
 import plistlib
 import subprocess
@@ -709,6 +710,325 @@ class NamedUnsignedOutputControls(unittest.TestCase):
                     self.assertEqual(actual_manifest, manifest)
                     self.assertEqual(files, {name: raw})
 
+
+class V2UnsignedAliasReceiptControls(unittest.TestCase):
+    """Synthetic receipts/files for the real V2 two-output contract; no compiler run."""
+
+    named_source = 'let name = "Alice"\nlet count = 42\n'
+    named_output = "snippet_unsigned.shortcut"
+    alias_output = "snippet.shortcut"
+    native_bytes = NamedUnsignedOutputControls.native_bytes
+    seal_fixture = NamedUnsignedOutputControls.seal_fixture
+    verify_fixture = NamedUnsignedOutputControls.verify_fixture
+
+    def execute_pair(self, mutate=None, code=0, mode="v2", expected=()):
+        source = ('unknownAction()\n' if expected else
+                  NamedUnsignedOutputControls.named_source if mode == "legacy" else self.named_source)
+        case = {"mode": mode, "source": source, "expectedErrors": list(expected)}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            binary = root / "synthetic-not-executed-compiler"
+            calls = []
+            def observed(output, name, command, cwd, budget=30):
+                calls.append((name, list(command), str(cwd), budget))
+                if name == "check":
+                    diagnostic = {"valid": not expected, "diagnostics": [
+                        {"severity": "ERROR", "code": item, "message": "synthetic"}
+                        for item in expected]}
+                    return (synthetic_receipt(command, cwd, 1 if expected else 0),
+                            json.dumps(diagnostic).encode(), b"")
+                self.assertEqual(name, "compile")
+                for filename in (self.named_output, self.alias_output):
+                    (Path(output) / filename).write_bytes(self.native_bytes())
+                if mutate is not None:
+                    mutate(Path(output), root)
+                return (synthetic_receipt(command, cwd, 1 if expected else code),
+                        b"", (" ".join(expected)).encode())
+            with patch.object(collector, "process", observed):
+                row = collector.execute_example(binary, case, root / "example")
+            self.assertFalse(binary.exists())
+            self.assertEqual((root / "example" / "snippet.cherri").read_bytes(), source.encode())
+            return row, calls
+
+    def intake_pair_fixture(self, expected=(), mode="v2"):
+        files, report, case, base = NamedUnsignedOutputControls.intake_fixture(self, expected)
+        row = report["examples"][0]
+        case["mode"] = mode
+        row["mode"] = mode
+        compiled = row["compile"]
+        cwd = compiled["cwd"]
+        binary = report["compiler"]["path"]
+        if mode == "v2":
+            compiled["command"] = [binary, str(Path(cwd) / "snippet.cherri"),
+                                   "--skip-sign", "--no-ansi"]
+            diagnostic = {"valid": not expected, "diagnostics": [
+                {"severity": "ERROR", "code": item, "message": "synthetic"}
+                for item in expected]}
+            raw = json.dumps(diagnostic).encode()
+            checked = synthetic_receipt(
+                [binary, "check", str(Path(cwd) / "snippet.cherri"), "--json", "--no-ansi"],
+                cwd, 1 if expected else 0)
+            checked.update(startedUTC=compiled["startedUTC"], endedUTC=compiled["endedUTC"],
+                           launchError=None)
+            for stream, data in (("stdout", raw), ("stderr", b"")):
+                checked[stream] = {"path": "check." + stream, "bytes": len(data),
+                                   "sha256": collector.digest(data)}
+                files[base + "check." + stream] = data
+            row["check"] = checked
+            row["actualErrors"] = list(expected)
+            files[base + "check.process.json"] = json.dumps(checked).encode()
+        files[base + "compile.process.json"] = json.dumps(compiled).encode()
+        files[base + self.alias_output] = self.native_bytes()
+        row["outputAlias"] = {"path": self.alias_output, "bytes": len(self.native_bytes()),
+                              "sha256": collector.digest(self.native_bytes())}
+        self.seal_fixture(files, report, base)
+        return files, report, case, base
+
+    def test_v2_pair_preserves_both_original_names_bytes_and_compile_argv(self):
+        row, calls = self.execute_pair()
+        self.assertTrue(row["passed"])
+        self.assertEqual(row["failures"], [])
+        self.assertEqual(row["sourceSHA256"], collector.digest(self.named_source.encode()))
+        self.assertEqual(row["artifact"], {
+            "path": self.named_output, "bytes": len(self.native_bytes()),
+            "sha256": collector.digest(self.native_bytes()), "actionCount": 1})
+        self.assertEqual(row["outputAlias"], {
+            "path": self.alias_output, "bytes": len(self.native_bytes()),
+            "sha256": collector.digest(self.native_bytes())})
+        self.assertEqual([call[0] for call in calls], ["check", "compile"])
+        name, command, cwd, budget = calls[1]
+        self.assertEqual(command, [command[0], str(Path(cwd) / "snippet.cherri"),
+                                   "--skip-sign", "--no-ansi"])
+        self.assertEqual(budget, 30)
+        self.assertNotIn("--output", command)
+
+    def test_v2_pair_rejects_different_bytes_and_wrong_output_roles(self):
+        def mutate(output, root, kind):
+            if kind == "different-bytes":
+                (output / self.alias_output).write_bytes(self.native_bytes() + b"\n")
+            elif kind == "alias-only":
+                (output / self.named_output).unlink()
+            elif kind == "wrong-stem":
+                (output / self.alias_output).rename(output / "Other.shortcut")
+            elif kind == "wrong-unsigned-stem":
+                (output / self.named_output).rename(output / "Other_unsigned.shortcut")
+            elif kind == "extra-alias":
+                (output / "Other.shortcut").write_bytes(self.native_bytes())
+            else:
+                (output / "Other_unsigned.shortcut").write_bytes(self.native_bytes())
+        for kind in ("different-bytes", "alias-only", "wrong-stem", "wrong-unsigned-stem",
+                     "extra-alias", "extra-unsigned"):
+            with self.subTest(kind=kind):
+                row, _ = self.execute_pair(lambda output, root: mutate(output, root, kind))
+                self.assertFalse(row["passed"])
+                self.assertIsNone(row["artifact"])
+                self.assertNotIn("outputAlias", row)
+                if kind == "different-bytes":
+                    self.assertIn("compile:V2_UNSIGNED_ALIAS_MISMATCH", row["failures"])
+
+    def test_v2_pair_rejects_symbolic_and_hard_links(self):
+        def link(output, root, name, kind):
+            target = root / "foreign-original"
+            target.write_bytes(self.native_bytes())
+            path = output / name
+            path.unlink()
+            if kind == "symlink":
+                path.symlink_to(target)
+            else:
+                os.link(target, path)
+                self.assertEqual(path.lstat().st_nlink, 2)
+        for name in (self.named_output, self.alias_output):
+            for kind in ("symlink", "hardlink"):
+                with self.subTest(name=name, kind=kind):
+                    row, _ = self.execute_pair(
+                        lambda output, root: link(output, root, name, kind))
+                    self.assertFalse(row["passed"])
+                    self.assertIsNone(row["artifact"])
+                    self.assertIn("compile:EXAMPLE_OUTPUT_NOT_REGULAR", row["failures"])
+
+    def test_v2_pair_created_during_check_is_stale_and_compile_never_starts(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            calls = []
+            def check_only(output, name, command, cwd, budget=30):
+                calls.append(name)
+                self.assertEqual(name, "check")
+                for filename in (self.named_output, self.alias_output):
+                    (Path(output) / filename).write_bytes(self.native_bytes())
+                return (synthetic_receipt(command, cwd),
+                        b'{"valid":true,"diagnostics":[]}', b"")
+            case = {"mode": "v2", "source": self.named_source, "expectedErrors": []}
+            with patch.object(collector, "process", check_only):
+                with self.assertRaisesRegex(ValueError, "STALE_UNSIGNED_OUTPUT"):
+                    collector.execute_example(root / "not-executed", case, root / "example")
+            self.assertEqual(calls, ["check"])
+
+    def test_v2_pair_cannot_change_legacy_or_intended_error_semantics(self):
+        row, calls = self.execute_pair(mode="legacy")
+        self.assertFalse(row["passed"])
+        self.assertIsNone(row["artifact"])
+        self.assertIn("compile:FOREIGN_SHORTCUT_OUTPUT", row["failures"])
+        self.assertEqual([call[0] for call in calls], ["compile"])
+        row, calls = self.execute_pair(expected=("E_UNKNOWN_ACTION",))
+        self.assertFalse(row["passed"])
+        self.assertIsNone(row["artifact"])
+        self.assertIn("compile:INVALID_EXAMPLE_EMITTED_OUTPUT", row["failures"])
+        self.assertEqual([call[0] for call in calls], ["check", "compile"])
+
+    def test_v2_pair_does_not_hide_compile_failure_or_invalid_native_graph(self):
+        row, _ = self.execute_pair(code=1)
+        self.assertFalse(row["passed"])
+        self.assertIsNone(row["artifact"])
+        self.assertIn("compile:RUNNABLE_COMPILE_FAILED", row["failures"])
+        for raw in (b"not a plist", plistlib.dumps({"WFWorkflowActions": False}),
+                    plistlib.dumps({"WFWorkflowActions": [{}]})):
+            def invalid(output, root):
+                for filename in (self.named_output, self.alias_output):
+                    (output / filename).write_bytes(raw)
+            with self.subTest(raw=raw):
+                row, _ = self.execute_pair(invalid)
+                self.assertFalse(row["passed"])
+                self.assertIsNone(row["artifact"])
+                self.assertNotIn("outputAlias", row)
+
+    def test_v2_output_role_requires_exact_source_and_no_duplicate_names(self):
+        names = ["snippet.cherri", self.named_output, self.alias_output]
+        self.assertEqual(collector.unsigned_output_names(names, "snippet.cherri"),
+                         [self.named_output])
+        for changed, source in (
+            (names + [self.alias_output], "snippet.cherri"),
+            (names + [self.named_output], "snippet.cherri"),
+            (names, "Other.cherri"), (names, None), (names, False),
+            (names, "../snippet.cherri"), (names, ".cherri"),
+            (["snippet.cherri", "../" + self.alias_output, self.named_output], "snippet.cherri"),
+        ):
+            with self.subTest(names=changed, source=source), self.assertRaises(ValueError):
+                collector.unsigned_output_names(changed, source)
+
+    def test_independent_intake_binds_both_v2_outputs_and_actual_command(self):
+        files, report, case, base = self.intake_pair_fixture()
+        self.assertEqual(self.verify_fixture(files, report, case), {"syntheticControlOnly": True})
+        row = report["examples"][0]
+        self.assertEqual(row["artifact"]["path"], self.named_output)
+        self.assertEqual(row["outputAlias"]["path"], self.alias_output)
+        self.assertEqual(files[base + self.named_output], files[base + self.alias_output])
+        self.assertEqual(row["artifact"]["sha256"], row["outputAlias"]["sha256"])
+        self.assertNotIn("--output", row["compile"]["command"])
+
+    def test_independent_intake_rejects_missing_foreign_and_mismatched_alias_bytes(self):
+        for kind in ("missing-alias", "missing-primary", "different-bytes",
+                     "wrong-stem", "extra-alias", "extra-primary"):
+            with self.subTest(kind=kind):
+                files, report, case, base = self.intake_pair_fixture()
+                if kind == "missing-alias":
+                    del files[base + self.alias_output]
+                elif kind == "missing-primary":
+                    del files[base + self.named_output]
+                elif kind == "different-bytes":
+                    raw = self.native_bytes() + b"\n"
+                    files[base + self.alias_output] = raw
+                    report["examples"][0]["outputAlias"].update(
+                        bytes=len(raw), sha256=collector.digest(raw))
+                elif kind == "wrong-stem":
+                    files[base + "Other.shortcut"] = files.pop(base + self.alias_output)
+                elif kind == "extra-alias":
+                    files[base + "Other.shortcut"] = self.native_bytes()
+                else:
+                    files[base + "Other_unsigned.shortcut"] = self.native_bytes()
+                self.seal_fixture(files, report, base)
+                if kind == "different-bytes":
+                    with self.assertRaisesRegex(ValueError, "V2 unsigned output alias bytes differ"):
+                        self.verify_fixture(files, report, case)
+                else:
+                    with self.assertRaises(ValueError):
+                        self.verify_fixture(files, report, case)
+
+    def test_independent_intake_rejects_forged_alias_pins_and_borrowed_members(self):
+        for kind in ("missing-pin", "digest", "bytes", "path", "traversal", "borrowed", "nonobject"):
+            with self.subTest(kind=kind):
+                files, report, case, base = self.intake_pair_fixture()
+                row = report["examples"][0]
+                if kind == "missing-pin":
+                    del row["outputAlias"]
+                elif kind == "digest":
+                    row["outputAlias"]["sha256"] = "f" * 64
+                elif kind == "bytes":
+                    row["outputAlias"]["bytes"] += 1
+                elif kind == "path":
+                    row["outputAlias"]["path"] = self.named_output
+                elif kind == "traversal":
+                    row["outputAlias"]["path"] = "../" + self.alias_output
+                elif kind == "borrowed":
+                    files["consumers/examples/example-0001/" + self.alias_output] = files.pop(
+                        base + self.alias_output)
+                else:
+                    row["outputAlias"] = False
+                self.seal_fixture(files, report, base)
+                with self.assertRaises(ValueError):
+                    self.verify_fixture(files, report, case)
+
+    def test_independent_intake_keeps_legacy_and_error_aliases_forbidden(self):
+        files, report, case, base = self.intake_pair_fixture(mode="legacy")
+        with self.assertRaises(ValueError):
+            self.verify_fixture(files, report, case)
+        files, report, case, base = self.intake_pair_fixture(expected=("E_UNKNOWN_ACTION",))
+        with self.assertRaisesRegex(ValueError, "invalid example produced output"):
+            self.verify_fixture(files, report, case)
+        for name in (self.named_output, self.alias_output):
+            del files[base + name]
+        del report["examples"][0]["outputAlias"]
+        self.seal_fixture(files, report, base)
+        self.assertEqual(self.verify_fixture(files, report, case), {"syntheticControlOnly": True})
+        report["examples"][0]["outputAlias"] = {
+            "path": self.alias_output, "bytes": len(self.native_bytes()),
+            "sha256": collector.digest(self.native_bytes())}
+        self.seal_fixture(files, report, base)
+        with self.assertRaisesRegex(ValueError, "invalid example produced output"):
+            self.verify_fixture(files, report, case)
+
+    def test_original_archive_cannot_hide_duplicate_nested_or_linked_alias(self):
+        base = "consumers/examples/example-0000/"
+        for kind in ("duplicate", "nested", "symlink"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as temp:
+                archive = Path(temp) / "synthetic.zip"
+                alias = base + (("nested/" if kind == "nested" else "") + self.alias_output)
+                entries = {base + self.named_output: self.native_bytes(), alias: self.native_bytes()}
+                manifest = {"schemaVersion": 1, "files": [
+                    {"path": path, "bytes": len(raw), "sha256": collector.digest(raw)}
+                    for path, raw in sorted(entries.items())]}
+                with zipfile.ZipFile(archive, "w") as output:
+                    for path, raw in entries.items():
+                        entry = zipfile.ZipInfo(path)
+                        entry.create_system = 3
+                        entry.external_attr = (0o120777 if kind == "symlink" and path == alias
+                                               else 0o100600) << 16
+                        output.writestr(entry, raw)
+                    if kind == "duplicate":
+                        with self.assertWarns(UserWarning):
+                            output.writestr(alias, self.native_bytes())
+                    output.writestr("manifest.json", json.dumps(manifest).encode())
+                if kind in ("duplicate", "symlink"):
+                    with self.assertRaises(ValueError):
+                        intake.read_archive(archive)
+                else:
+                    _, files = intake.read_archive(archive)
+                    with self.assertRaisesRegex(ValueError, "UNSAFE_EXAMPLE_OUTPUT_NAME"):
+                        collector.unsigned_output_names(
+                            ["snippet.cherri"] + [name[len(base):] for name in files],
+                            "snippet.cherri")
+
+    def test_single_unsigned_control_stays_supported_without_an_alias_claim(self):
+        row, calls = self.execute_pair(lambda output, root: (output / self.alias_output).unlink())
+        self.assertTrue(row["passed"])
+        self.assertNotIn("outputAlias", row)
+        self.assertEqual([call[0] for call in calls], ["check", "compile"])
+        files, report, case, base = self.intake_pair_fixture()
+        del files[base + self.alias_output]
+        del report["examples"][0]["outputAlias"]
+        self.seal_fixture(files, report, base)
+        self.assertEqual(self.verify_fixture(files, report, case), {"syntheticControlOnly": True})
+
+
 class V2UnsignedAliasControls(unittest.TestCase):
     """Actual V2 output shape, with synthetic receipts and strict byte controls."""
 
@@ -771,12 +1091,12 @@ class V2UnsignedAliasControls(unittest.TestCase):
 
     def test_alias_role_is_exact_and_v2_only(self):
         pair = ["snippet_unsigned.shortcut", "snippet.shortcut"]
-        self.assertEqual(collector.unsigned_output_names(pair, "v2"), [pair[0]])
+        self.assertEqual(collector.unsigned_output_names(["snippet.cherri", *pair], "snippet.cherri"), [pair[0]])
         for names, mode in ((pair, "legacy"), (pair, "unknown"),
                             (["named_unsigned.shortcut", "named.shortcut"], "v2"),
                             (["snippet.shortcut"], "v2")):
             with self.subTest(names=names, mode=mode), self.assertRaises(ValueError):
-                collector.unsigned_output_names(names, mode)
+                collector.unsigned_output_names(["snippet.cherri", *names], "snippet.cherri" if mode == "v2" else None)
 
     def intake_pair(self):
         helper = NamedUnsignedOutputControls()
@@ -790,6 +1110,7 @@ class V2UnsignedAliasControls(unittest.TestCase):
         files[base + "snippet_unsigned.shortcut"] = raw
         files[base + "snippet.shortcut"] = raw
         row["artifact"]["path"] = "snippet_unsigned.shortcut"
+        row["outputAlias"] = {"path": "snippet.shortcut", "bytes": len(raw), "sha256": collector.digest(raw)}
         compiled = row["compile"]
         binary = report["compiler"]["path"]
         source = str(Path(compiled["cwd"]) / "snippet.cherri")
@@ -834,6 +1155,7 @@ class V2UnsignedAliasControls(unittest.TestCase):
             self.emit_pair, mode="v2", expected=("E_UNKNOWN_ACTION",))
         self.assertFalse(row["passed"])
         self.assertIn("compile:INVALID_EXAMPLE_EMITTED_OUTPUT", row["failures"])
+
 
 
 class GenerationEventInventoryControls(unittest.TestCase):
@@ -905,6 +1227,7 @@ class GenerationEventInventoryControls(unittest.TestCase):
                     rows = [row for row in rows if not (row.get("Test") == test and row["Action"] == "run")]
                 with self.assertRaises(ValueError):
                     self.verify(rows)
+
 
 
 if __name__ == "__main__":

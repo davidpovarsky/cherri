@@ -15,6 +15,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -36,6 +37,13 @@ var publicationSecuritySources = []string{
 	"tools/language-acceptance/docs_publication_execution_test.go",
 	"tools/language-acceptance/publication_security_execution.go",
 	"tools/language-acceptance/publication_security_execution_test.go",
+	"tools/language-acceptance/publication_r22_seal_execution_test.go",
+	"tools/p10r3/observe_r22_native_gate.py",
+	"tools/p10r3/test_observe_r22_native_gate.py",
+	"tools/p10r3/run_release_gates.py",
+	"scripts/ios27_runtime_poc.sh",
+	".github/workflows/ios27-shortcuts-runtime-poc.yml",
+	"tools/shortcuts-simulator-qa/xcode_environment_inventory_recipient.pem",
 	"tools/language-acceptance/ci_identity_execution.go",
 	"tools/language-acceptance/final_provenance_execution.go",
 	"tools/language-acceptance/output_signing_execution.go",
@@ -1002,6 +1010,196 @@ func publicationHelperHashes(ctx context.Context, in *finalProvenanceInputs, fil
 	return nil
 }
 
+// R22 exposes only its original public summary and CMS ciphertext. These pins
+// identify the reviewed producer, its actual capture/encryption dependencies,
+// original gate/script and public recipient. They are not runtime evidence.
+var publicationR22ProducerSources = map[string]finalProvenanceFile{
+	".github/workflows/ios27-shortcuts-runtime-poc.yml":                      {SHA256: "9f26a37521a399b924b5e2f4171d0d2ec350f3eaf8d0639262adef019160c675", Bytes: 5252},
+	"tools/p10r3/observe_r22_native_gate.py":                                 {SHA256: "cdc34c4024993ecdc4d69230a841782653c615c29aca5562019a712b6efc1776", Bytes: 22802},
+	"tools/p10r3/run_release_gates.py":                                       {SHA256: "9cba82f54ec4fa6715fb8fe7b38c3fa238f96fd45d8ba12d5eb1cedf112bacf3", Bytes: 44298},
+	"scripts/ios27_runtime_poc.sh":                                           {SHA256: "06a2225c0b13ef85a1701237ef6ea97ab5ed0480623f2ccfe0800dd82f8b6e1a", Bytes: 53467},
+	"tools/shortcuts-simulator-qa/project_prerequisite_observation.py":       {SHA256: "65148ffb9d2df8fd83c2887d1e56060d96ff2e7a978b9718753b74ab6ffdc24e", Bytes: 69826},
+	"tools/shortcuts-simulator-qa/project_prerequisite.py":                   {SHA256: "6c0bed088dc53e73af138221ce72a6faff0dfa0bc0279cc254ae622dd54bd843", Bytes: 4717},
+	"tools/shortcuts-simulator-qa/qa_terminal_receipts.py":                   {SHA256: "fbeaf493fef04f8d1b31784a83dbc8ae67c82a96d5cbf447f0d753b2878aba67", Bytes: 41987},
+	"tools/shortcuts-simulator-qa/simulator_session_recovery.py":             {SHA256: "99f0cb92dc9ec32b2727f671f851053d53ae8e204b02d9405d0af85f188c230d", Bytes: 19628},
+	"tools/shortcuts-simulator-qa/xcode_environment_inventory_recipient.pem": {SHA256: "55956e825597a2e60acca4045e4ea8040ae27f17caa7964e9b4493824fa0c1f1", Bytes: 1537},
+}
+
+func publicationR22Keys(object map[string]any, names ...string) bool {
+	if len(object) != len(names) {
+		return false
+	}
+	for _, name := range names {
+		if _, ok := object[name]; !ok {
+			return false
+		}
+	}
+	return true
+}
+
+func publicationR22Source(ctx context.Context, in *finalProvenanceInputs, expected publicationSecurityExpected) error {
+	id := expected.SourceInventories["implementation"]
+	if id == "" {
+		return finalProvenancePending("CI04_R22_APPROVED_SOURCE_UNAVAILABLE")
+	}
+	data, err := ciIdentityReadOriginal(in, id, 4*1024*1024)
+	if err != nil {
+		return err
+	}
+	var approved publicationSourceInventory
+	if err = decodeEditorJSON(data, &approved); err != nil || approved.Schema != "cherri-approved-public-source/1" ||
+		approved.SourceSHA != in.Expected.Sources["implementation"].SHA || len(approved.Files) == 0 || len(approved.Files) > 20000 {
+		return fmt.Errorf("CI04_R22_APPROVED_SOURCE_IDENTITY")
+	}
+	// The complete inventory is already authenticated by publicationValidateSource.
+	// Rejoin the exact known producer bodies to that external authority and Git;
+	// the original summary supplies no source-helper assertions of its own.
+	files := map[string]any{}
+	var required []string
+	for name, known := range publicationR22ProducerSources {
+		pin, exists := approved.Files[name]
+		if !exists || pin.SHA256 != known.SHA256 || pin.Bytes != known.Bytes ||
+			(pin.GitMode != "100644" && pin.GitMode != "100755") || !finalProvenanceHex(pin.GitBlob, 40) {
+			return fmt.Errorf("CI04_R22_PRODUCER_SOURCE")
+		}
+		required = append(required, name)
+		files[name] = map[string]any{"sha256": pin.SHA256, "bytes": json.Number(strconv.FormatInt(pin.Bytes, 10)),
+			"mode": pin.GitMode, "blob": pin.GitBlob}
+	}
+	sort.Strings(required)
+	return publicationHelperHashes(ctx, in, files, required, true)
+}
+
+func publicationValidateR22Seal(ctx context.Context, in *finalProvenanceInputs, expected publicationSecurityExpected,
+	archives map[string]map[string][]byte, artifactID string, proof publicationSealedProof, original map[string]any) error {
+	const protocol = "cherri-original-r22-observation/1"
+	const summaryName = "summary.json"
+	const cipherName = "r22-originals.zip.p7m"
+	const archiveLimit = 9 * 1024 * 1024
+	const metadataLimit = 64 * 1024
+	artifact := in.Expected.Artifacts[artifactID]
+	run, exists := in.Expected.Runs[artifact.Run]
+	source := in.Expected.Sources["implementation"]
+	if !exists || artifact.Historical || artifact.Availability != "github" || artifact.Role != "implementation" ||
+		artifact.Name != "original-r22-evidence" || artifact.SourceSHA != source.SHA ||
+		run.Historical || run.Status != "completed" || run.SourceSHA != source.SHA ||
+		run.Repository != source.Repository || run.Repository != "davidpovarsky/cherri" ||
+		run.WorkflowPath != ".github/workflows/ios27-shortcuts-runtime-poc.yml" {
+		return fmt.Errorf("CI04_R22_PUBLICATION_IDENTITY")
+	}
+	if proof.Protocol != protocol || proof.PublicVerificationSchema != protocol || proof.Member != cipherName ||
+		proof.PublicVerification == "" || proof.EnvelopeBinding != "" || proof.PublicStdout != "" ||
+		proof.PublicStderr != "" || proof.ExpectedContext != "" {
+		return fmt.Errorf("CI04_R22_PROOF_SHAPE")
+	}
+	inventory, members := expected.PublicArchives[artifactID], archives[artifactID]
+	summaryPin, summaryExists := inventory[summaryName]
+	cipherPin, cipherExists := inventory[cipherName]
+	summary, haveSummary := members[summaryName]
+	cipher, haveCipher := members[cipherName]
+	if len(inventory) != 2 || len(members) != 2 || !summaryExists || !cipherExists || !haveSummary || !haveCipher ||
+		summaryPin.Class != "public-metadata" || cipherPin.Class != "sealed-private-ciphertext" ||
+		summaryPin.ArchiveFormat != "" || cipherPin.ArchiveFormat != "" || len(summaryPin.Members) != 0 || len(cipherPin.Members) != 0 ||
+		len(summary) == 0 || len(summary) > metadataLimit || summaryPin.Bytes != int64(len(summary)) ||
+		summaryPin.SHA256 != ciIdentityDigest(summary) || cipherPin.Bytes != int64(len(cipher)) ||
+		cipherPin.SHA256 != ciIdentityDigest(cipher) {
+		return fmt.Errorf("CI04_R22_PUBLIC_MEMBERS")
+	}
+	selected, err := ciIdentityReadOriginal(in, proof.PublicVerification, metadataLimit)
+	if err != nil {
+		return err
+	}
+	decoded, err := decodeNativeEncodingObject(selected)
+	if err != nil || !bytes.Equal(selected, summary) || !reflect.DeepEqual(decoded, original) {
+		return fmt.Errorf("CI04_R22_ORIGINAL_SUMMARY_JOIN")
+	}
+	if !publicationR22Keys(original, "schema", "sourceCommitSha", "runId", "runAttempt", "status",
+		"gateInvocations", "nativeScriptInvocations", "originalGateStatus", "sourceUnchanged", "privateOriginalsEncrypted",
+		"encryption", "gateResultSHA256", "elapsedSeconds", "otherGatesAccepted", "final179Acceptance", "errorCategories") {
+		return fmt.Errorf("CI04_R22_SUMMARY_SCHEMA")
+	}
+	attempt, attemptOK := finalProvenanceNumber(original, "runAttempt")
+	if finalProvenanceString(original, "schema") != protocol || !finalProvenanceHex(source.SHA, 40) ||
+		finalProvenanceString(original, "sourceCommitSha") != source.SHA ||
+		finalProvenanceString(original, "runId") != strconv.FormatInt(run.ID, 10) ||
+		!attemptOK || attempt != int64(run.Attempt) || run.ID <= 0 || run.Attempt < 1 || run.Attempt > 9999 {
+		return fmt.Errorf("CI04_R22_SUMMARY_CONTEXT")
+	}
+	if !finalProvenanceBool(original, "otherGatesAccepted", false) || !finalProvenanceBool(original, "final179Acceptance", false) ||
+		!finalProvenanceBool(original, "privateOriginalsEncrypted", true) {
+		return fmt.Errorf("CI04_R22_PUBLIC_SCOPE")
+	}
+	elapsed, elapsedOK := original["elapsedSeconds"].(json.Number)
+	seconds, elapsedErr := elapsed.Float64()
+	if !elapsedOK || elapsedErr != nil || math.IsNaN(seconds) || math.IsInf(seconds, 0) || seconds < 0 || seconds >= 3900 {
+		return fmt.Errorf("CI04_R22_OWNER_TIME")
+	}
+	gates, gatesOK := finalProvenanceNumber(original, "gateInvocations")
+	native, nativeOK := finalProvenanceNumber(original, "nativeScriptInvocations")
+	_, unchangedOK := original["sourceUnchanged"].(bool)
+	errors, errorsOK := finalProvenanceStrings(original["errorCategories"])
+	if !gatesOK || gates < 0 || gates > 1 || !nativeOK || native < 0 || native > gates || !unchangedOK || !errorsOK {
+		return fmt.Errorf("CI04_R22_OBSERVATION_SHAPE")
+	}
+	for _, category := range errors {
+		if !regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`).MatchString(category) {
+			return fmt.Errorf("CI04_R22_ERROR_CATEGORY")
+		}
+	}
+	gateStatus, hasGate := original["originalGateStatus"].(string)
+	if original["originalGateStatus"] == nil {
+		if original["gateResultSHA256"] != nil {
+			return fmt.Errorf("CI04_R22_GATE_RESULT")
+		}
+	} else {
+		if !hasGate || gates != 1 || !finalProvenanceHex(finalProvenanceString(original, "gateResultSHA256"), 64) {
+			return fmt.Errorf("CI04_R22_GATE_RESULT")
+		}
+		switch gateStatus {
+		case "PASS", "FAIL", "BLOCKED_SIGNING", "BLOCKED_PERMISSION":
+			if native != 1 {
+				return fmt.Errorf("CI04_R22_GATE_NATIVE_COUNT")
+			}
+		case "BLOCKED_PLATFORM":
+			if native != 0 {
+				return fmt.Errorf("CI04_R22_GATE_NATIVE_COUNT")
+			}
+		default:
+			return fmt.Errorf("CI04_R22_GATE_STATUS")
+		}
+	}
+	switch finalProvenanceString(original, "status") {
+	case "PASS":
+		if gates != 1 || native != 1 || gateStatus != "PASS" || !finalProvenanceBool(original, "sourceUnchanged", true) || len(errors) != 0 {
+			return fmt.Errorf("CI04_R22_PASS_GUARDS")
+		}
+	case "FAILED":
+		if len(errors) == 0 {
+			return fmt.Errorf("CI04_R22_FAILURE_GUARDS")
+		}
+	default:
+		return fmt.Errorf("CI04_R22_OBSERVER_STATUS")
+	}
+	seal := finalProvenanceObject(original, "encryption")
+	archivePin := finalProvenanceObject(seal, "archive")
+	metadata := finalProvenanceObject(seal, "ciphertext")
+	archiveSize, archiveOK := finalProvenanceNumber(archivePin, "bytes")
+	cipherSize, cipherOK := finalProvenanceNumber(metadata, "bytes")
+	count, countOK := finalProvenanceNumber(seal, "members")
+	if !publicationR22Keys(seal, "archive", "ciphertext", "members") ||
+		!publicationR22Keys(archivePin, "bytes", "sha256") || !publicationR22Keys(metadata, "bytes", "sha256") ||
+		!archiveOK || archiveSize <= 0 || archiveSize > archiveLimit || !finalProvenanceHex(finalProvenanceString(archivePin, "sha256"), 64) ||
+		!countOK || count < 1 || count > 64 || !cipherOK || cipherSize <= 0 || cipherSize > archiveLimit+metadataLimit ||
+		cipherSize != int64(len(cipher)) || finalProvenanceString(metadata, "sha256") != ciIdentityDigest(cipher) ||
+		len(cipher) == 0 || cipher[0] != 0x30 {
+		return fmt.Errorf("CI04_R22_SEALED_METADATA")
+	}
+	// The archive digest/count are the source-bound producer's public metadata.
+	// No plaintext, key, private manifest, encryption-process body, native result
+	// or final acceptance is read or authenticated by this publication-only join.
+	return publicationR22Source(ctx, in, expected)
+}
+
 func publicationValidateSealed(ctx context.Context, in *finalProvenanceInputs, expected publicationSecurityExpected, archives map[string]map[string][]byte) error {
 	seen := map[string]bool{}
 	for artifactID, inventory := range expected.PublicArchives {
@@ -1029,6 +1227,10 @@ func publicationValidateSealed(ctx context.Context, in *finalProvenanceInputs, e
 			}
 			cipher := archives[artifactID][member]
 			switch proof.Protocol {
+			case "cherri-original-r22-observation/1":
+				if err = publicationValidateR22Seal(ctx, in, expected, archives, artifactID, proof, original); err != nil {
+					return err
+				}
 			case "cherri-project-prerequisite-observation/3":
 				if proof.EnvelopeBinding == "" {
 					return finalProvenancePending("CI04_OLD23_PUBLIC_ENVELOPE_JOIN_UNAVAILABLE")
