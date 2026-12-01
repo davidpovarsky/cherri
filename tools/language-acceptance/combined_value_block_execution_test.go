@@ -127,11 +127,13 @@ func TestCombinedValueBlockInventoryAndUnprovedRuntime(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, id := range []string{"RP23", "BRG14"} {
-		if !reflect.DeepEqual(mapping.Mappings[id].TestIDs, combinedValueBlockScenarios[id].testIDs()) {
+		expectedIDs, expectedAssertions := combinedScenarioMappingExpectations(t, id, combinedValueBlockScenarios[id].testIDs())
+		if !reflect.DeepEqual(mapping.Mappings[id].TestIDs, expectedIDs) {
 			t.Fatal("combined scenario inherited a related or old runtime producer", id)
 		}
-		if len(mapping.Mappings[id].RequiredAssertions) != 0 {
-			t.Fatal("historical Unicode trace still supplies combined assertions", id)
+		if len(mapping.Mappings[id].RequiredAssertions) != len(expectedAssertions) ||
+			(len(expectedAssertions) > 0 && !reflect.DeepEqual(mapping.Mappings[id].RequiredAssertions, expectedAssertions)) {
+			t.Fatal("joined scenario routing assertion contract changed", id)
 		}
 	}
 	for _, path := range combinedValueBlockEvidence.SourcePaths {
