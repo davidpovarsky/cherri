@@ -19,15 +19,16 @@ import (
 // 1. Exact plist byte transmission to signing service
 // 2. Valid AEA1 binary output verification (both JSON base64 Shortcuty and legacy binary octet-stream)
 // 3. Explicit rejection (non-zero error / exit code, no residual unsigned XML output) of:
-//    - XML plist returned with HTTP 200 OK (including application/x-plist or application/octet-stream)
-//    - HTML error page returned with HTTP 200 OK
-//    - Wrong MIME type (text/plain, text/html, application/xml)
-//    - Empty response body
-//    - HTTP 401/403 authentication failure
-//    - HTTP 429/500/503 transient failure
-//    - HTTP 400 client error
-//    - Network timeout
-//    - Corrupted JSON / corrupted base64 / base64 decoding to non-AEA1 bytes
+//   - XML plist returned with HTTP 200 OK (including application/x-plist or application/octet-stream)
+//   - HTML error page returned with HTTP 200 OK
+//   - Wrong MIME type (text/plain, text/html, application/xml)
+//   - Empty response body
+//   - HTTP 401 authentication failure and HTTP 403 access denial
+//   - HTTP 429/500/503 transient failure
+//   - HTTP 400 client error
+//   - Network timeout
+//   - Corrupted JSON / corrupted base64 / base64 decoding to non-AEA1 bytes
+//
 // 4. End-to-end CLI signed compilation with --signing-server verifying exit code != 0 on false-success XML response.
 func TestP10_A1_RemoteSigningContractAndFailureInjection(t *testing.T) {
 	samplePlist := []byte(`<?xml version="1.0" encoding="UTF-8"?>
@@ -198,12 +199,20 @@ func TestP10_A1_RemoteSigningContractAndFailureInjection(t *testing.T) {
 			expectedErrSub: "authentication failed",
 		},
 		{
-			name:           "AuthFailure_403_Legacy",
+			name:           "AccessDenied_403_Legacy",
 			urlSuffix:      "/sign",
 			statusCode:     http.StatusForbidden,
 			contentType:    "text/plain",
 			body:           []byte(`forbidden`),
-			expectedErrSub: "authentication failed",
+			expectedErrSub: "access denied",
+		},
+		{
+			name:           "AccessDenied_403_HTML_Shortcuty",
+			urlSuffix:      "/api/v1/sign?response=json",
+			statusCode:     http.StatusForbidden,
+			contentType:    "text/html; charset=utf-8",
+			body:           []byte(`<!DOCTYPE html><html><body>Access denied</body></html>`),
+			expectedErrSub: "access denied",
 		},
 		{
 			name:           "TransientFailure_503_Shortcuty",

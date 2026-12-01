@@ -365,8 +365,10 @@ func classifySigningHTTPError(statusCode int, status string, body []byte) error 
 		snippet = snippet[:256] + "..."
 	}
 	switch {
-	case statusCode == http.StatusUnauthorized || statusCode == http.StatusForbidden:
+	case statusCode == http.StatusUnauthorized:
 		return fmt.Errorf("signing authentication failed (%s): %s", status, snippet)
+	case statusCode == http.StatusForbidden:
+		return fmt.Errorf("signing service access denied (%s): %s", status, snippet)
 	case statusCode == http.StatusTooManyRequests || statusCode >= 500:
 		return fmt.Errorf("signing service transient failure (%s): %s", status, snippet)
 	default:

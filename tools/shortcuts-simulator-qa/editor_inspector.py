@@ -206,6 +206,11 @@ def extract_cards(nodes, coverage):
                         texts.append(value)
             identities = sorted(set(node.get("nativeUUIDDigests", [])))
             native_ids = [node["nativeActionIdentifier"]] if node.get("nativeActionIdentifier") else []
+            # Descendant hints never establish the card's identity, but a
+            # contradictory explicit native kind prevents a positive binding.
+            identity_conflicts = sorted({n["nativeActionIdentifier"] for n in visible
+                                         if native_ids and n.get("nativeActionIdentifier")
+                                         and n["nativeActionIdentifier"] not in native_ids})
             cards.append({
                 "page": page, "nodeId": f"p{page}:n{node['nodeIndex']}",
                 "containerRole": node.get("elementTypeName"), "frame": node.get("frame"),
@@ -213,6 +218,7 @@ def extract_cards(nodes, coverage):
                 "siblingOrder": node.get("siblingOrder"),
                 "texts": texts, "nativeUUIDDigests": identities,
                 "nativeIdentifiers": native_ids,
+                "nativeIdentifierConflicts": identity_conflicts,
                 "stableIdentifierDigest": node.get("identifierDigest"),
                 "fullyVisible": contains(canvas, frame(node)),
                 "evidence": [{"kind": "AX", "page": page, "nodeId": f"p{page}:n{node['nodeIndex']}"}],
@@ -245,6 +251,8 @@ def extract_cards(nodes, coverage):
                 previous["evidence"].extend(card["evidence"])
                 previous["fullyVisible"] = previous["fullyVisible"] or card["fullyVisible"]
                 previous["texts"] = list(dict.fromkeys(previous["texts"] + card["texts"]))
+                previous["nativeIdentifierConflicts"] = sorted(set(
+                    previous["nativeIdentifierConflicts"] + card["nativeIdentifierConflicts"]))
             else:
                 if prior or (stable and same_page_count > 1):
                     issues.append("NONUNIQUE_AX_IDENTIFIER")
@@ -275,6 +283,7 @@ def scalar_parameters(params):
 
 def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=None):
     native = document.get("WFWorkflowActions", [])
+    identifier_counts = Counter(action.get("WFWorkflowActionIdentifier") for action in native)
     cards, issues = extract_cards(nodes, coverage)
     expected_uuids = [a.get("WFWorkflowActionParameters", {}).get("UUID") for a in native]
     expected_uuids = [str(value).lower() for value in expected_uuids if value]
@@ -311,16 +320,24 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
             uuid_seen = row["nativeUUIDDigest"] and row["nativeUUIDDigest"] in card["nativeUUIDDigests"]
             id_seen = row["nativeIdentifier"] in card["nativeIdentifiers"]
             identity_conflict = bool((card["nativeUUIDDigests"] and not uuid_seen) or (card["nativeIdentifiers"] and not id_seen))
+            ambiguous_identity = (len(card["nativeUUIDDigests"]) > 1 or
+                                  bool(card["nativeIdentifierConflicts"]))
+            # An action identifier names a kind, not a particular occurrence.
+            # Repeated actions require their own UUID; a card with several UUIDs
+            # cannot establish which occurrence supplied its visible parameters.
+            unique_id_seen = id_seen and identifier_counts[row["nativeIdentifier"]] == 1
+            identity_bound = bool((uuid_seen or unique_id_seen) and not identity_conflict and not ambiguous_identity)
             for parameter in values:
                 seen = parameter["value"] in card["texts"]
-                bound = bool((uuid_seen or id_seen) and not identity_conflict)
-                parameter_status = "MATCH" if seen and bound else "AX_UNEXPOSED" if seen else "HIDDEN"
+                parameter_status = "MATCH" if seen and identity_bound else "AX_UNEXPOSED" if seen else "HIDDEN"
                 row["visibleParameters"].append({**parameter, "status": parameter_status,
                     "observedTextPresent": seen, "evidence": card["evidence"] if seen else []})
             all_values_seen = all(p["status"] == "MATCH" for p in row["visibleParameters"])
             if identity_conflict:
                 row["status"] = "MISMATCH"
-            elif not (uuid_seen or id_seen):
+            elif ambiguous_identity:
+                row["status"] = "AMBIGUOUS"
+            elif not identity_bound:
                 row["status"] = "AX_UNEXPOSED"
             elif not card["fullyVisible"]:
                 row["status"] = "HIDDEN"
@@ -328,7 +345,10 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
                 row["status"] = "NEEDS_REVIEW"
             else:
                 row["status"] = "MATCH"
-            row["nativeIdentityEvidence"] = "UUID" if uuid_seen else "NATIVE_IDENTIFIER" if id_seen else "AX_UNEXPOSED"
+            row["nativeIdentityEvidence"] = (
+                "UUID" if identity_bound and uuid_seen else "NATIVE_IDENTIFIER" if identity_bound
+                else "AMBIGUOUS" if ambiguous_identity else "AX_UNEXPOSED"
+            )
         rows.append(row)
     counts = Counter(row["status"] for row in rows)
     issues = sorted(set(issues))
@@ -342,7 +362,7 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
               "proofTier": "AX_NATIVE_COMPARISON", "ocrUsed": False}
     comparison = {**common, "actions": rows, "summary": {"matched": counts["MATCH"],
         "unmatchedExpected": len(native) - counts["MATCH"], "statusCounts": dict(counts),
-        "ambiguousObserved": len(cards) if issues else 0,
+        "ambiguousObserved": len(cards) if issues else counts["AMBIGUOUS"],
         "falsePassCount": None, "falsePassNote": "Measured only by separate negative-control test execution"}}
     observed = {**common, "cards": cards,
                 "legacyHeuristicLabelCount": len(coverage.get("detectedActionCards", [])),
