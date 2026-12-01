@@ -108,13 +108,22 @@ fi
 
 # 5. The packaged compiler owns comparison. Missing support and any undeclared
 # metadata, identity, reference or typed-value change block workspace acceptance.
-if ! COMPARE_OUTPUT=$("$CHERRI_BIN_RESOLVED" verify-edit "$ORIGINAL" "$VALIDATION" --json 2>&1); then
+COMPARE_FILE=$(umask 077; mktemp "${TMPDIR:-/tmp}/cherri-edit-verification.XXXXXX") || {
+  echo "[CHERRI_EDIT_GATE_FAILED] Cannot preserve the comparison receipt for validation." >&2
+  exit 5
+}
+trap 'rm -f "$COMPARE_FILE"' 0
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+if ! "$CHERRI_BIN_RESOLVED" verify-edit "$ORIGINAL" "$VALIDATION" --json > "$COMPARE_FILE" 2>&1; then
   echo "[CHERRI_EDIT_GATE_FAILED] Exact imported-document preservation was not verified." >&2
-  printf '%s\n' "$COMPARE_OUTPUT" >&2
+  cat "$COMPARE_FILE" >&2
   echo "Workspace preserved for diagnosis: $WORKSPACE" >&2
   exit 5
 fi
-if ! json_is_valid_object "$COMPARE_OUTPUT" || ! printf '%s\n' "$COMPARE_OUTPUT" | grep -Eq '"ok"[[:space:]]*:[[:space:]]*true'; then
+# Use the original-byte parser and select only the top-level Boolean result.
+if ! COMPARE_RESULT=$(json_file_is_valid_object "$COMPARE_FILE" ok project) || [ "$COMPARE_RESULT" != '{"ok":true}' ]; then
   echo "[CHERRI_EDIT_GATE_FAILED] Comparison returned no successful structured receipt." >&2
   exit 5
 fi

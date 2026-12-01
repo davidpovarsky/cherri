@@ -127,11 +127,13 @@ func TestCombinedArithmeticInventoryAndUnprovedRuntime(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, id := range []string{"RP15", "RP17"} {
-		if !reflect.DeepEqual(mapping.Mappings[id].TestIDs, combinedArithmeticScenarios[id].testIDs()) {
+		expectedIDs, expectedAssertions := combinedScenarioMappingExpectations(t, id, combinedArithmeticScenarios[id].testIDs())
+		if !reflect.DeepEqual(mapping.Mappings[id].TestIDs, expectedIDs) {
 			t.Fatal("combined scenario inherited a related or old runtime producer", id)
 		}
-		if len(mapping.Mappings[id].RequiredAssertions) != 0 {
-			t.Fatal("historical short trace still supplies combined assertions", id)
+		if len(mapping.Mappings[id].RequiredAssertions) != len(expectedAssertions) ||
+			(len(expectedAssertions) > 0 && !reflect.DeepEqual(mapping.Mappings[id].RequiredAssertions, expectedAssertions)) {
+			t.Fatal("joined scenario routing assertion contract changed", id)
 		}
 	}
 	for _, path := range combinedArithmeticEvidence.SourcePaths {

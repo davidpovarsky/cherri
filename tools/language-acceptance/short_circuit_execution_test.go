@@ -127,11 +127,13 @@ func TestShortCircuitInventoryAndUnprovedRuntime(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, id := range []string{"RP18", "BRG13"} {
-		if !reflect.DeepEqual(mapping.Mappings[id].TestIDs, shortCircuitScenarios[id].testIDs()) {
+		expectedIDs, expectedAssertions := combinedScenarioMappingExpectations(t, id, shortCircuitScenarios[id].testIDs())
+		if !reflect.DeepEqual(mapping.Mappings[id].TestIDs, expectedIDs) {
 			t.Fatal("combined scenario inherited a related or old runtime producer", id)
 		}
-		if len(mapping.Mappings[id].RequiredAssertions) != 0 {
-			t.Fatal("historical short trace still supplies combined assertions", id)
+		if len(mapping.Mappings[id].RequiredAssertions) != len(expectedAssertions) ||
+			(len(expectedAssertions) > 0 && !reflect.DeepEqual(mapping.Mappings[id].RequiredAssertions, expectedAssertions)) {
+			t.Fatal("joined scenario routing assertion contract changed", id)
 		}
 	}
 	for _, path := range shortCircuitEvidence.SourcePaths {

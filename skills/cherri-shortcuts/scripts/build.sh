@@ -87,20 +87,23 @@ if [ "$MODE" = signed ] && [ -z "$ORIGINAL" ]; then
 fi
 "$CHERRI_BIN_RESOLVED" "$@"
 [ -s "$UNSIGNED" ] || { echo "Unsigned compilation produced no Shortcut." >&2; exit 1; }
+GATE="$STAGE/edit-verification.json"
 if [ -n "$ORIGINAL" ]; then
-  if ! GATE=$("$CHERRI_BIN_RESOLVED" verify-edit "$ORIGINAL" "$UNSIGNED" "--allowed-delta=$POLICY" --json 2>&1); then
-    printf '%s\n' "$GATE" >&2
+  if ! "$CHERRI_BIN_RESOLVED" verify-edit "$ORIGINAL" "$UNSIGNED" "--allowed-delta=$POLICY" --json > "$GATE" 2>&1; then
+    cat "$GATE" >&2
     echo "[CHERRI_EDIT_GATE_FAILED] Finalization stopped; original and previous output are preserved." >&2
     exit 1
   fi
 else
-  if ! GATE=$("$CHERRI_BIN_RESOLVED" verify-edit "$UNSIGNED" "$UNSIGNED" --json 2>&1); then
-    printf '%s\n' "$GATE" >&2
+  if ! "$CHERRI_BIN_RESOLVED" verify-edit "$UNSIGNED" "$UNSIGNED" --json > "$GATE" 2>&1; then
+    cat "$GATE" >&2
     echo "[CHERRI_EDIT_GATE_FAILED] Compiler comparison entrypoint is required." >&2
     exit 1
   fi
 fi
-if ! json_is_valid_object "$GATE" || ! printf '%s\n' "$GATE" | grep -Eq '"ok"[[:space:]]*:[[:space:]]*true'; then
+# Validate the original bytes before shell substitution can remove NULs. Only
+# the exact top-level Boolean grants success; nested fields cannot authorize it.
+if ! GATE_RESULT=$(json_file_is_valid_object "$GATE" ok project) || [ "$GATE_RESULT" != '{"ok":true}' ]; then
   echo "[CHERRI_EDIT_GATE_FAILED] Comparison returned no successful structured receipt." >&2
   exit 1
 fi
