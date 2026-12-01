@@ -1,0 +1,535 @@
+name: P10R15 dedicated53 original packet intake
+"on": create
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cherri-dedicated53-original-intake-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-bytes:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-dedicated53-original-intake-20261201' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Independently verify original hosted57 and53 packet bytes without test replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,json,os,signal,sys,time,urllib.request,urllib.error,urllib.parse,io,zipfile,stat,shutil
+          from pathlib import Path
+          import re,math,datetime,importlib.util
+          sys.dont_write_bytecode=True
+          START=time.monotonic()
+          SOURCE="b14591a3aec23fa60282a25d7ce70e288470f669"
+          COMPILER="8c77ba5d34f1813c7f2c86adb05bc7b2b9ba17c5"
+          RUN=46584196200
+          ARTIFACT=15456118218
+          EXPECTED_BYTES=6302224
+          EXPECTED_SHA="14cb0d0bfe8adf27c6ec645b328e743bd53fa1273715861a358f0bf502759fb6"
+          REPO="davidpovarsky/cherri"
+          DESTINATION=Path(os.environ["RUNNER_TEMP"])/"cherri-dedicated53-original-intake-46584196200"
+          EXPECTED_MEMBERS=554
+          ORIGINAL_PREFIX="cherri-dedicated53-packets-8c77ba5-20261201"
+          SELECTED_PREFIX=ORIGINAL_PREFIX+"/commands/012-dedicated53-native-packets"
+          RESULT_MEMBER=ORIGINAL_PREFIX+"/result.original.json"
+          RESULT_BYTES=54789
+          RESULT_SHA="3d6f24d02f070d234a33ab320908fe179a4b4430344520d363469d62ec1f8e40"
+          CONTROLLER_TREE="d5a668bd4bab84cb31f6711ccbfeeff1f08a3d59"
+          COMPILER_TREE="fcf16839521c3b259ebd64c46e46d8e3b12801c1"
+          SOURCE_PARENTS=["8da87bbd4c74a11b7d72372ba140c835e7324c6c"]
+          CONTROLLER_PINS=json.loads("{\".github/workflows/p10r15-cache-focused.yml\":{\"bytes\":2590,\"sha256\":\"40a4028d2031269ca9952cb1c44a2c2e236d02d6c3bc1a73b16ac6f7e9f7f955\",\"gitBlob\":\"3242f005cf3c75a45b1ae392f61de34f67fb71e8\"},\"tools/ci/cache_focused/dependency-binding.original.json\":{\"bytes\":636,\"sha256\":\"696263f683622345e372b5a057d832dc4f3a0ea6c4eaff1161184d8ca042ae6d\",\"gitBlob\":\"5c68d6d764a47c580104a9d1cd58b7e6676c9e70\"},\"tools/ci/cache_focused/format-profile.original.json\":{\"bytes\":10807,\"sha256\":\"9144c4908aacb0cfe828a195f96ce1c6dd10ae1dce679900b8ff7810e0b10a92\",\"gitBlob\":\"1097e86d7e766b600fe1255915bccc7727c577f6\"},\"tools/ci/cache_focused/format.py\":{\"bytes\":7004,\"sha256\":\"e59d3f6d4216c66aa958e00af5e9d530f06de0f27a01bb57d0b57cdb1f41d365\",\"gitBlob\":\"d2dcfc6bfcecc3db0c6c5ae2ed0c9095bdf129d6\"},\"tools/ci/cache_focused/hosted_source.py\":{\"bytes\":16517,\"sha256\":\"f675ba5dad03a3bae734f91a14e43f9fb0522809926a99f4f232de9449ae3156\",\"gitBlob\":\"7916cb6e63d72685553f3a7786d34a10f75ea49e\"},\"tools/ci/cache_focused/module_prerequisite.py\":{\"bytes\":36261,\"sha256\":\"8054542db700539df7797a35d0f9b317d3f0dae667d078e2fec4ed67a1739fff\",\"gitBlob\":\"41cbab8f6a4550a2041dc3393cf5576c7da07ac8\"},\"tools/ci/cache_focused/owned_source_process.py\":{\"bytes\":13465,\"sha256\":\"4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85\",\"gitBlob\":\"1b9eb163cbf01bedf7087a896ebaf37a6568249c\"},\"tools/ci/cache_focused/qualification-profile.original.json\":{\"bytes\":2415,\"sha256\":\"0c3c60805e49e47ec98db858f1c89afeb66c23fe953730490b416be1617ad744\",\"gitBlob\":\"3a04c881ade5aa5590b36f63c1c0387fd3ac5097\"},\"tools/ci/cache_focused/qualification_contract.py\":{\"bytes\":13192,\"sha256\":\"a98bee9835b3d3b24e43ee37bdf3b9e523fc94bbb8d7dcf77adbbbb5417ac91c\",\"gitBlob\":\"aa74f0ad06519560536c0d104cea9c062be1d02a\"},\"tools/ci/cache_focused/run.py\":{\"bytes\":16440,\"sha256\":\"7194a0320e7bcfec10642f6864adf04f452bf2f00cfbc413e0adc9e656e51103\",\"gitBlob\":\"00c01da36261431cb37088ea0010b605fbf6e015\"},\"tools/ci/cache_focused/source-authorities.original.json\":{\"bytes\":604847,\"sha256\":\"d04ef3d2c9035820874f949c52f660f6e9e53a4acfd8ae1a57eab740c4eae8a9\",\"gitBlob\":\"b78e80031233973af50f975a092ad54c782cd7ee\"},\"tools/ci/cache_focused/test-inventory.original.json\":{\"bytes\":9226,\"sha256\":\"935c494bff35e686db86efc0efd425291062434ec5a8c71d5b4f2c5d097b46c8\",\"gitBlob\":\"32cb5d44162cdf24a4b372389cfd71e6a9b33cb4\"}}")
+          PACKET_TOKEN="11bcc308d1b0888b2ee0f58480b82b37"
+          PACKET_READER_PINS=json.loads("{\"dedicated53_packets\":{\"blob\":\"1b730a37f388241787390547a2cd2e9bc8dd883c\",\"bytes\":12927,\"sha256\":\"5c89a52bb0a784c87b2ba2e239e1243b59471076cae9770c93b8c65177a1d6d7\"},\"native_complete_cohort_observation\":{\"blob\":\"4153a3e0c27cf0733eb6030f22ab6d9f53403d39\",\"bytes\":39204,\"sha256\":\"bce4aa679fc9dedd0741df43598941dee04e1f604230487049d330139d563f5d\"},\"native_contract_fixtures\":{\"blob\":\"e602ebb41594f136dd91f87141664e8c2ec28128\",\"bytes\":14838,\"sha256\":\"6dbce046f266e16eac4a09a1d59c70050cc13c049d233cbb3f1f94ae029fdb60\"},\"native_go_fixture_stream\":{\"blob\":\"15c31830a0d0d28e31c2a9e5d331ab59e3b8a743\",\"bytes\":6395,\"sha256\":\"71b843d5272ff0bed52b2ad89674959c55e041d7b2c6b0e1ad72fe65071e02d2\"}}")
+          stage="admission"
+          def require(ok,code):
+              if not ok: raise RuntimeError(code)
+          def alarm(signum,frame):
+              raise TimeoutError("CUSTODY_WHOLE90")
+          signal.signal(signal.SIGALRM,alarm);signal.alarm(90)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          token=os.environ.pop("GH_TOKEN")
+          def api(path,cap=262144):
+              require(time.monotonic()-START<75,"NETWORK_FINAL_RESERVE")
+              url="https://api.github.com/repos/"+REPO+path
+              req=urllib.request.Request(url,headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"cherri-original-artifact-custody"})
+              with opener.open(req,timeout=15) as response:
+                  require(response.status==200,"API_STATUS")
+                  raw=response.read(cap+1)
+              require(len(raw)<=cap,"API_BODY_CAP")
+              return json.loads(raw),raw
+          try:
+              require(os.environ["GITHUB_REPOSITORY"]==REPO and os.environ["GITHUB_EVENT_NAME"]=="create","REAL_GITHUB_REPOSITORY_EVENT")
+              with open(os.environ["GITHUB_EVENT_PATH"],encoding="utf-8") as stream:event=json.load(stream)
+              require(event.get("ref_type")=="branch" and event.get("ref")=="probe/cherri-p10r15-dedicated53-original-intake-20261201","EXACT_CREATE_REF")
+              require(not DESTINATION.exists() and not DESTINATION.is_symlink(),"FRESH_METADATA_CUSTODY_OUTPUT")
+              require(shutil.disk_usage(DESTINATION.parent).free>=8*1024**3,"ARTIFACT_CUSTODY_DISK_ADMISSION")
+              stage="original-run-metadata"
+              run,run_raw=api("/actions/runs/"+str(RUN))
+              require(run["id"]==RUN and run["head_sha"]==SOURCE and run["run_attempt"]==1 and run["status"]=="completed" and run["conclusion"]=="success" and run["event"]=="create","EXACT_ORIGINAL_SUCCESSFUL_RUN")
+              require(run["repository"]["full_name"]==REPO,"ORIGINAL_REPOSITORY")
+              stage="original-artifact-metadata"
+              artifact,artifact_raw=api("/actions/artifacts/"+str(ARTIFACT))
+              require(artifact["id"]==ARTIFACT and artifact["name"]=="dedicated53-packets-8c77ba5-46584196200-1" and artifact["size_in_bytes"]==EXPECTED_BYTES and artifact["digest"]=="sha256:"+EXPECTED_SHA and artifact["expired"]is False,"EXACT_ORIGINAL_ARTIFACT")
+              require(artifact["workflow_run"]["id"]==RUN and artifact["workflow_run"]["head_sha"]==SOURCE,"ARTIFACT_RUN_JOIN")
+              stage="source-owned-packet-reader"
+              packet_readers={}
+              for module_name, expected in sorted(PACKET_READER_PINS.items()):
+                  source_object, provider_raw=api("/git/blobs/"+expected["blob"])
+                  require(source_object["sha"]==expected["blob"] and source_object["encoding"]=="base64" and
+                          source_object["size"]==expected["bytes"],"EXACT_PACKET_READER_BLOB")
+                  body=base64.b64decode("".join(source_object["content"].split()),validate=True)
+                  require(len(body)==expected["bytes"] and hashlib.sha256(body).hexdigest()==expected["sha256"] and
+                          hashlib.sha1(("blob %d\0"%len(body)).encode()+body).hexdigest()==expected["blob"],
+                          "FULL_PACKET_READER_ORIGINAL_BYTES")
+                  packet_readers[module_name]=(body,provider_raw)
+              stage="artifact-download-location"
+              req=urllib.request.Request("https://api.github.com/repos/"+REPO+"/actions/artifacts/"+str(ARTIFACT)+"/zip",headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
+              require(time.monotonic()-START<75,"NETWORK_FINAL_RESERVE")
+              try:
+                  response=opener.open(req,timeout=15)
+              except urllib.error.HTTPError as error:
+                  require(error.code in (301,302,303,307,308),"ARTIFACT_REDIRECT_STATUS")
+                  location=error.headers.get("Location","");error.close()
+              else:
+                  response.close();raise RuntimeError("EXPECTED_SIGNED_ARTIFACT_REDIRECT")
+              del req,token
+              parsed=urllib.parse.urlsplit(location)
+              require(parsed.scheme=="https" and not parsed.username and not parsed.password and parsed.port in (None,443),"SIGNED_HTTPS_ARTIFACT_LOCATION")
+              require(parsed.hostname and any(parsed.hostname.endswith(suffix) for suffix in (".blob.core.windows.net",".actions.githubusercontent.com",".githubusercontent.com",".amazonaws.com")),"KNOWN_ARTIFACT_STORAGE_ORIGIN")
+              stage="original-zip-bytes"
+              # No GitHub Authorization header follows the provider's cross-origin URL.
+              require(time.monotonic()-START<75,"NETWORK_FINAL_RESERVE")
+              with opener.open(urllib.request.Request(location,headers={"User-Agent":"cherri-original-artifact-custody"}),timeout=15) as response:
+                  require(response.status==200,"ZIP_RESPONSE_STATUS")
+                  raw=response.read(EXPECTED_BYTES+1)
+              del location
+              require(len(raw)==EXPECTED_BYTES and hashlib.sha256(raw).hexdigest()==EXPECTED_SHA,"COMPLETE_ORIGINAL_ZIP_BYTES")
+          
+              DESTINATION.mkdir(mode=0o700)
+              def save(name,body):
+                  path=DESTINATION/name;path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+                  with path.open("xb") as output:output.write(body);output.flush();os.fsync(output.fileno())
+                  require(path.stat().st_size==len(body),"RETAINED_ORIGINAL_SIZE")
+                  return {"member":name,"bytes":len(body),"sha256":hashlib.sha256(body).hexdigest()}
+              save("artifact.original.zip",raw)
+              save("original-run.provider.original.json",run_raw);save("original-artifact.provider.original.json",artifact_raw)
+              for module_name,(body,provider_raw) in packet_readers.items():
+                  save("packet-reader-originals/"+module_name+".py",body)
+                  save("packet-reader-provider-originals/"+module_name+".json",provider_raw)
+          
+              stage="complete-original-zip"
+              retained={};inventory=[];total=0
+              with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                  infos=archive.infolist()
+                  require(len(infos)==EXPECTED_MEMBERS and len({i.filename for i in infos})==len(infos),"EXACT554_UNIQUE_ORIGINAL_MEMBERS")
+                  for item in infos:
+                      parts=item.filename.split("/")
+                      require(item.filename and not item.filename.startswith("/") and "\\" not in item.filename and
+                              "\x00" not in item.filename and all(p not in ("",".","..") and ":" not in p for p in parts),
+                              "SAFE_ORIGINAL_MEMBER_NAME")
+                      require(not item.is_dir() and not item.flag_bits&1 and
+                              stat.S_IFMT(item.external_attr>>16) in (0,stat.S_IFREG) and
+                              item.compress_type in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED) and
+                              0<=item.file_size<=64*1024**2,"REGULAR_BOUNDED_ORIGINAL_MEMBER")
+                      total+=item.file_size;require(total<=512*1024**2,"ORIGINAL_EXPANDED_TOTAL_CAP")
+                      chunks=[];digest=hashlib.sha256();count=0
+                      with archive.open(item) as stream:
+                          while True:
+                              chunk=stream.read(1024**2)
+                              if not chunk:break
+                              count+=len(chunk);require(count<=item.file_size,"ORIGINAL_MEMBER_SIZE")
+                              digest.update(chunk);chunks.append(chunk)
+                      require(count==item.file_size,"COMPLETE_ORIGINAL_CRC_AND_SIZE")
+                      retained[item.filename]=b"".join(chunks)
+                      inventory.append({"member":item.filename,"bytes":count,"sha256":digest.hexdigest(),
+                          "crc32":item.CRC,"compressedBytes":item.compress_size,"externalAttributes":item.external_attr})
+              def encoded_json(value):return (json.dumps(value,sort_keys=True,indent=2)+"\n").encode()
+              def pin(body):return {"bytes":len(body),"sha256":hashlib.sha256(body).hexdigest()}
+              def unique_pairs(pairs):
+                  out={}
+                  for k,v in pairs:
+                      require(k not in out,"DUPLICATE_ORIGINAL_JSON_KEY");out[k]=v
+                  return out
+              def obj(name):
+                  require(name in retained,"EXACT_ORIGINAL_MEMBER_PRESENT:"+name)
+                  return json.loads(retained[name],object_pairs_hook=unique_pairs)
+              def same_wire(a,b):return json.loads(json.dumps(a))==json.loads(json.dumps(b))
+              def check():
+                  require(time.monotonic()-START<90,"CUSTODY_WHOLE90")
+              def finite(value):return type(value) in (int,float) and math.isfinite(value) and value>=0
+              expected_members=set()
+              def needed(name):
+                  require(name in retained,"REQUIRED_ORIGINAL_MEMBER:"+name)
+                  expected_members.add(name)
+                  return retained[name]
+              def needobj(name):
+                  needed(name);return obj(name)
+              def snapshot(root,kind):
+                  a=needobj(root+"/"+kind+"-before.original.json")
+                  b=needobj(root+"/"+kind+"-after.original.json")
+                  require(a==b,"COMPLETE_"+kind.upper()+"_BEFORE_AFTER_EQUAL")
+                  return a
+              def source_merkle(files):
+                  root={}
+                  for name,row in files.items():
+                      require(isinstance(name,str) and name and not name.startswith("/") and
+                              all(part not in ("",".","..",".git") for part in name.split("/")),"SOURCE_PATH")
+                      require(type(row["bytes"]) is int and 0<=row["bytes"]<=128*1024**2 and
+                              re.fullmatch("[0-9a-f]{40}",row["blob"]) and re.fullmatch("[0-9a-f]{64}",row["sha256"]) and
+                              type(row["mode"]) is int and row["mode"] in (420,493),"SOURCE_BYTE_ROW")
+                      node=root
+                      for part in name.split("/")[:-1]:
+                          require(part not in node or isinstance(node[part],dict),"SOURCE_FILE_DIRECTORY_COLLISION")
+                          node=node.setdefault(part,{})
+                      require(name.split("/")[-1] not in node,"SOURCE_UNIQUE_PATH")
+                      node[name.split("/")[-1]]=("100755" if row["mode"]&0o111 else "100644",row["blob"])
+                  def tree(node):
+                      body=b""
+                      for name,value in sorted(node.items(),key=lambda x:(x[0]+("/" if isinstance(x[1],dict) else "")).encode()):
+                          mode,digest=("40000",tree(value)) if isinstance(value,dict) else value
+                          body+=mode.encode()+b" "+name.encode()+b"\0"+bytes.fromhex(digest)
+                      return hashlib.sha1(("tree %d\0"%len(body)).encode()+body).hexdigest()
+                  return tree(root)
+              def complete_process(row):
+                  require(row.get("status") == "PASS" and row.get("exitCode") == 0 and
+                          row.get("error") is None and not row.get("timedOut") and not row.get("cancelled") and
+                          not row.get("wholeDeadlineExceeded") and not row.get("streamHashIncomplete"),
+                          "ORIGINAL_PREREQUISITE_PROCESS_PASSED")
+                  clean = row["cleanup"]
+                  require(clean["parentReaped"] and clean["after"]["state"] == "ABSENT" and
+                          clean["signals"] == [] and clean["errors"] == [] and
+                          all(row[k]["complete"] for k in ("stdout","stderr")),
+                          "ORIGINAL_PREREQUISITE_GROUP_AND_STREAMS_CLOSED")
+              groups=[]
+              def processes(root,result,count,whole):
+                  rows=result["processes"]
+                  require(len(rows)==len({r["name"] for r in rows})==count,"EXACT_PHASE_OWNED_GROUP_COUNT")
+                  for i,row in enumerate(rows,1):
+                      check();complete_process(row)
+                      require(row["name"].startswith("%03d-"%i) and
+                              needobj(root+"/commands/"+row["name"]+".process.original.json")==row,"RAW_PROCESS_EXACT")
+                      start=needobj(root+"/commands/"+row["name"]+".start.original.json")
+                      require(start["ownershipVerified"] is True and
+                              all(start[k]==row[k] for k in ("name","argv","pid","pgid","sid")) and
+                              all(type(row[k]) is int and row[k]>0 for k in ("pid","pgid","sid")),"RAW_START_OWNERSHIP")
+                      require(row["pid"]==row["pgid"]==row["sid"] and row["wholeOwnerSeconds"]==whole and
+                              finite(row["commandSeconds"]) and row["commandSeconds"]>0 and
+                              finite(row["elapsedSeconds"]) and finite(row["effectiveCommandSeconds"]) and
+                              row["elapsedSeconds"]<=row["commandSeconds"]+8 and
+                              row["effectiveCommandSeconds"]<=row["commandSeconds"]+row["elapsedSeconds"],
+                              "ORIGINAL_TIME_AND_CLEANUP_BOUNDS")
+                      for stream in ("stdout","stderr"):
+                          body=needed(root+"/commands/"+row["name"]+"."+stream+".original")
+                          require(pin(body)=={k:row[stream][k] for k in ("bytes","sha256")} and
+                                  len(body)<=64*1024**2,"FULL_ORIGINAL_STREAM_PIN")
+                      groups.append({"phase":root,"name":row["name"],"processSHA256":pin(retained[root+"/commands/"+row["name"]+".process.original.json"])["sha256"],
+                                     "elapsedSeconds":row["elapsedSeconds"],"parentReaped":True,"groupAfter":"ABSENT"})
+                  require(finite(result["elapsedSeconds"]) and result["elapsedSeconds"]<whole,"ACTUAL_PHASE_WHOLE_BOUND")
+                  return rows
+              p=ORIGINAL_PREFIX;f=p+"-format";d=p+"/prerequisite"
+              result=needobj(p+"/result.original.json")
+              require(pin(retained[p+"/result.original.json"])=={"bytes":RESULT_BYTES,"sha256":RESULT_SHA},"EXACT_SUCCESS_RESULT_ORIGINAL")
+              fmt=needobj(f+"/result.original.json");dep=needobj(d+"/result.original.json")
+              require(pin(retained[f+"/result.original.json"])=={"bytes":59177,"sha256":"f3294923b51c42655c96a3c083bbeaadba1702b897849c5dc5f39780311567be"},"ACTUAL_FORMAT_RESULT_PIN")
+              require(pin(retained[d+"/result.original.json"])["sha256"]=="26b859cf84b062bc0a3d3b6f41d2437474a16a9f2afa01214edc59d965f7b71b","ACTUAL_MODULE_RESULT_PIN")
+              for r in (result,fmt,dep):
+                  require(r["source"]==COMPILER and r["tree"]==COMPILER_TREE and r["sourceParents"]==SOURCE_PARENTS and
+                          r["controller"]==SOURCE and r["runId"]==RUN and r["attempt"]==1 and not r["failures"] and
+                          r["sourceUnchanged"] is True,"EXACT_SAME_SOURCE_RUN_PHASE")
+              require(result["schema"]=="cherri-hosted-dedicated53-go-packet-export/1" and
+                      result["status"]=="PASS_DEDICATED53_GO_PACKET_EXPORT_ONLY" and result["qualificationComplete"] is True and
+                      result["models"]==[] and len(result["goTests"])==1 and
+                      (result["wholeSeconds"],result["compilationInclusiveChildSeconds"],result["goTestSeconds"],
+                       result["cleanupSeconds"],result["finalReserveSeconds"])==(900,600,180,8,60),"ORIGINAL_ONE_GO_SUCCESS_SCOPE")
+              require(fmt["status"]=="PASS_FORMAT_OBSERVATION_SOURCE_UNCHANGED" and fmt["formattedOutputsApplied"] is False and
+                      (fmt["wholeSeconds"],fmt["childSeconds"],fmt["cleanupSeconds"],fmt["finalReserveSeconds"])==(240,25,8,60),"ORIGINAL_FORMAT_SCOPE")
+              require(dep["status"]=="PASS" and dep["controllerUnchanged"] is True and dep["cacheQualified"] is True and
+                      dep["offlineEnvironmentRestored"] is True and dep["goBuildOrTestExecuted"] is False and
+                      (dep["wholeOwnerSeconds"],dep["cleanupSeconds"],dep["finalReserveSeconds"])==(360,8,25),"ORIGINAL_MODULE_SCOPE")
+              sr=snapshot(p,"source");ds=snapshot(d,"source");fs=snapshot(f,"source")
+              require(sr==ds and sr["source"]==COMPILER and sr["tree"]==COMPILER_TREE and len(sr["files"])==8466 and
+                      sum(n.endswith(".go") or n in ("go.mod","go.sum") for n in sr["files"])==1170 and
+                      source_merkle(sr["files"])==COMPILER_TREE,"COMPLETE8466_SOURCE_GIT_MERKLE")
+              controller_snapshot=None
+              for root in (p,f,d):
+                  cs=snapshot(root,"controller")
+                  require(cs["source"]==SOURCE and cs["tree"]==CONTROLLER_TREE and set(cs["files"])==set(CONTROLLER_PINS),"EXACT12_CONTROLLER_SNAPSHOT")
+                  if controller_snapshot is None:controller_snapshot=cs
+                  else:require(cs==controller_snapshot,"ALL_PHASES_EXACT_CONTROLLER")
+                  for name,expected in CONTROLLER_PINS.items():
+                      body=needed(root+"/controller-originals/"+name);actual=cs["files"][name]
+                      require(pin(body)=={k:expected[k] for k in ("bytes","sha256")} and
+                              hashlib.sha1(("blob %d\0"%len(body)).encode()+body).hexdigest()==expected["gitBlob"] and
+                              actual["bytes"]==expected["bytes"] and actual["sha256"]==expected["sha256"] and
+                              actual["blob"]==expected["gitBlob"] and actual["mode"]==420,"INDEPENDENTLY_PINNED_EXECUTED_CONTROLLER_BYTES")
+                  event=needobj(root+"/github-event.original.json")
+                  require(event["ref_type"]=="branch" and event["ref"]=="probe/cherri-p10r15-dedicated53-packets-8c77ba5-20261201" and
+                          event["repository"]["full_name"]==REPO,"ACTUAL_CREATE_EVENT")
+              auth=obj(p+"/controller-originals/tools/ci/cache_focused/source-authorities.original.json")
+              selection=obj(p+"/controller-originals/tools/ci/cache_focused/test-inventory.original.json")
+              require(auth["source"]==selection["source"]==COMPILER and auth["tree"]==selection["tree"]==COMPILER_TREE,"AUTHORITY_CURRENT_SOURCE")
+              for field in ("candidateFiles","repairFiles","dependencyFiles","selectedCurrentRows"):
+                  for name,row in auth[field].items():
+                      observed=sr["files"][name]
+                      require(all(observed[k]==row[k] for k in ("bytes","sha256","blob")) and
+                              (observed["mode"]&0o111)==(int(row["mode"],8)&0o111),"EXACT_CURRENT_AUTHORITY:"+name)
+              require(len(auth["candidateFiles"])==30 and len(auth["dependencyFiles"])==66 and len(auth["selectedCurrentRows"])==1625,
+                      "PRESERVED_ORIGINAL_AND_CURRENT_SOURCE_AUTHORITY_COUNTS")
+              format_names=set(auth["candidateFiles"])|set(auth["repairFiles"])
+              require(fs["source"]==COMPILER and fs["tree"]==COMPILER_TREE and set(fs["files"])==format_names and
+                      all(sr["files"][n]==r for n,r in fs["files"].items()),"COMPLETE_EXACT_FORMAT_INPUT_SUBSET")
+              for root in (p,f):
+                  capacity=needobj(root+"/admission.original.json")
+                  require(capacity["admission"]=={"disk":8*1024**3,"memory":4*1024**3,"shm":384*1024**2} and
+                          capacity["live"]=={"disk":2*1024**3,"memory":2*1024**3,"shm":192*1024**2} and
+                          all(capacity["observed"][k]>=v for k,v in capacity["admission"].items()),"ORIGINAL_PHASE_ADMISSION")
+              depcapacity=needobj(d+"/capacity.original.json")
+              require(depcapacity["admission"]=={"disk":8*1024**3,"memory":4*1024**3,"shm":384*1024**2,"workers":2} and
+                      all(depcapacity["observed"][k]>=v for k,v in depcapacity["admission"].items() if k!="workers"),"ORIGINAL_DEPENDENCY_ADMISSION")
+              for r in (result,fmt,dep):
+                  require(all(r["minimumCapacity"][k]>=v for k,v in {"disk":2*1024**3,"memory":2*1024**3,"shm":192*1024**2}.items()),"ORIGINAL_LIVE_FLOORS")
+              pr=processes(p,result,20,900);fr=processes(f,fmt,20,240);dr=processes(d,dep,22,360)
+              intent=needobj(p+"/intent.original.json");declared=needobj(p+"/declared-selection.original.json")
+              require(selection["rootParents"]==declared["packages"]["github.com/electrikmilk/cherri"] and
+                      declared["exactExpectedNamedEvents"]==selection["exactExpectedNamedEvents"] and
+                      len(selection["rootParents"])==1 and selection["rootParents"]==["TestP15Dedicated53NativePackets"] and
+                      len(selection["exactExpectedNamedEvents"]["github.com/electrikmilk/cherri"])==57 and
+                      declared["inventorySHA256"]==CONTROLLER_PINS["tools/ci/cache_focused/test-inventory.original.json"]["sha256"] and
+                      intent["models"]==[] and intent["externalGraphHookEnabled"] is False and
+                      selection["externalGraphHookEnabled"] is False and selection["modelsExecuted"]==0,"EXACT57_SELECTION_NO_MODEL")
+              wanted_filter="^"+re.escape(selection["rootParents"][0])+"$"
+              go=dep["goExecutable"]
+              expected_command=[go,"test","-json","-count=1","-timeout=3m","-run",wanted_filter,"."]
+              go_rows=[r for r in pr if r["argv"][1:2]==["test"]]
+              require(len(go_rows)==1 and go_rows[0]["argv"]==expected_command and
+                      intent["commands"]==[expected_command] and go_rows[0]["name"]=="012-dedicated53-native-packets" and
+                      go_rows[0]["commandSeconds"]==600 and
+                      intent["profile"]=={"whole":900,"goChild":600,"goTest":180,"cleanup":8,"finalReserve":60},
+                      "EXACT_SOLE_GO_COMMAND")
+              require(intent["environment"]["GOFLAGS"]=="-p=1 -mod=readonly" and intent["environment"]["GOMAXPROCS"]=="1" and
+                      intent["environment"]["GOMEMLIMIT"]=="1GiB" and intent["environment"]["GOPROXY"]==intent["environment"]["GOSUMDB"]=="off",
+                      "ORIGINAL_TEST_ENVIRONMENT")
+              require(result["goEnvironment"]["GOVERSION"]=="go1.24.13" and result["goEnvironment"]["GOARCH"]=="arm64" and
+                      result["goEnvironment"]["GOOS"]=="linux","ORIGINAL_TEST_TOOLCHAIN")
+              for label,tail,seconds in (("original-module-download",["mod","download","-json"],120),
+                                        ("original-module-verify",["mod","verify"],60)):
+                  rows=[r for r in dr if r["name"].endswith("-"+label)]
+                  require(len(rows)==1 and rows[0]["argv"]==[go,*tail] and rows[0]["commandSeconds"]==seconds,"ORIGINAL_MODULE_COMMAND")
+              fmtintent=needobj(f+"/intent.original.json")
+              go_names=sorted(n for n in format_names if n.endswith(".go"))
+              format_rows=[r for r in fr if r["name"].endswith(("gofmt-list-exact-reviewed-union","gofmt-diff-exact-reviewed-union"))]
+              require(len(format_rows)==2 and fmtintent["files"]==go_names and
+                      [r["argv"] for r in format_rows]==fmtintent["argv"] and
+                      all(r["commandSeconds"]==25 for r in format_rows) and
+                      [r["argv"][1:] for r in format_rows]==[[flag,*go_names] for flag in ("-l","-d")],"ORIGINAL_FORMAT_COMMANDS")
+              patch=needed(f+"/formatting.original.patch")
+              require(pin(patch)=={k:fmt["formatPatch"][k] for k in ("bytes","sha256")} and
+                      result["formatObservation"]["sha256"]==pin(retained[f+"/result.original.json"])["sha256"],"FORMAT_PATCH_AND_RECEIPT_JOIN")
+              bind=needed(d+"/binding.original.json")
+              require(bind==retained[p+"/controller-originals/tools/ci/cache_focused/dependency-binding.original.json"] and
+                      dep["bindingSHA256"]==pin(bind)["sha256"] and
+                      dep["adapterSHA256"]==CONTROLLER_PINS["tools/ci/cache_focused/module_prerequisite.py"]["sha256"] and
+                      dep["helperSHA256"]==CONTROLLER_PINS["tools/ci/cache_focused/owned_source_process.py"]["sha256"],"MODULE_AUTHORITY_PINS")
+              toolchain=needobj(d+"/toolchain.original.json");cache=needed(d+"/cache-after.original.json")
+              require(toolchain["version"]=="go version go1.24.13 linux/arm64" and toolchain["executable"]==go and
+                      toolchain["bytes"]==13565385 and
+                      toolchain["sha256"]=="aedb1694ac1516bbd353a7c737f31be252f59f17746133d46f9e77f2f5fe9d22" and
+                      pin(cache)=={k:dep["cacheManifest"][k] for k in ("bytes","sha256")},"ACTUAL_TOOL_AND_MODULE_CACHE_MANIFEST")
+              handoff=needobj(p+"/dependency-handoff.original.json")
+              require(handoff["source"]==COMPILER and handoff["tree"]==COMPILER_TREE and handoff["controller"]==SOURCE and
+                      handoff["receiptSHA256"]==pin(retained[d+"/result.original.json"])["sha256"] and
+                      handoff["cacheManifestSHA256"]==pin(cache)["sha256"] and
+                      handoff["goSHA256"]==toolchain["sha256"] and handoff["goExecutable"]==go and
+                      result["dependencyCacheAfter"]=={"status":"UNCHANGED","receiptSHA256":handoff["receiptSHA256"],
+                                                     "cacheManifestSHA256":handoff["cacheManifestSHA256"]},"ORIGINAL_HANDOFF_AND_FINAL_CACHE_CLOSURE")
+              retention=needobj(p+"/prerequisite-retention.original.json")
+              require(retention["source"]==COMPILER and retention["tree"]==COMPILER_TREE and retention["controller"]==SOURCE and
+                      retention["status"]=="ORIGINALS_RETAINED" and retention["originalPhaseStatus"]=="PASS" and
+                      retention["originalResultSHA256"]==handoff["receiptSHA256"] and retention["children"]==0 and
+                      retention["cacheBodiesRetained"] is False and len(retention["files"])==110,"ACTUAL110_MODULE_ORIGINAL_RETENTION")
+              require({d+"/"+r["path"] for r in retention["files"]}=={n for n in expected_members if n.startswith(d+"/")} and
+                      all(pin(retained[d+"/"+r["path"]])=={k:r[k] for k in ("bytes","sha256")} for r in retention["files"]) and
+                      retention["totalBytes"]==sum(r["bytes"] for r in retention["files"]),"ALL_RETENTION_ROWS_EXACT")
+              stage="retain-and-parse-original-go"
+              stdout=retained[SELECTED_PREFIX+".stdout.original"];stderr=retained[SELECTED_PREFIX+".stderr.original"]
+              require(stderr==b"","ORIGINAL_GO_STDERR_EMPTY")
+              stdout_path=DESTINATION/"go.stdout.original"
+              save("go.stdout.original",stdout)
+              contract_raw=retained[p+"/controller-originals/tools/ci/cache_focused/qualification_contract.py"]
+              save("qualification_contract.original.py",contract_raw)
+              spec=importlib.util.spec_from_file_location("dedicated53_intake_original_contract",DESTINATION/"qualification_contract.original.py")
+              contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+              class Budget:
+                  def check(self):check()
+              parsed_go=contract.parse_go(stdout_path,declared["packages"],declared["exactExpectedNamedEvents"],Budget())
+              require(same_wire(parsed_go,result["goTests"][0]) and len(parsed_go["started"])==len(parsed_go["passed"])==57 and
+                      parsed_go["failed"]==parsed_go["skipped"]==0,"INDEPENDENT_ORIGINAL57_PARSE_AND_PRODUCER_EQUAL")
+              stage="independent-original53-packet-intake"
+              require(selection["packetToken"]==PACKET_TOKEN and
+                      intent["environment"]["CHERRI_DEDICATED53_PACKET_TOKEN"]==PACKET_TOKEN and
+                      result["packetToken"]==PACKET_TOKEN and
+                      result["packetCount"]==53 and result["unsignedWorkflowCount"]==80 and
+                      result["nativeExecution"] is False and result["formalAcceptanceGranted"] is False,
+                      "EXACT_ORIGINAL_PACKET_SCOPE")
+              require(selection["packetReaderSourcePins"]==PACKET_READER_PINS,"INDEPENDENT_PACKET_READER_SELECTION")
+              for module_name,expected in PACKET_READER_PINS.items():
+                  actual=sr["files"]["tools/shortcuts-simulator-qa/"+module_name+".py"]
+                  require(all(actual[k]==expected[k] for k in ("bytes","sha256","blob")) and
+                          pin(packet_readers[module_name][0])=={k:expected[k] for k in ("bytes","sha256")},
+                          "COMPLETE_SOURCE_JOINED_PACKET_READER")
+              packet_reader_root=DESTINATION/"packet-reader-originals"
+              old_path=list(sys.path);sys.path.insert(0,str(packet_reader_root))
+              try:
+                  packet_reader=importlib.import_module("dedicated53_packets")
+                  for name in PACKET_READER_PINS:
+                      require(Path(sys.modules[name].__file__).resolve(strict=True)==packet_reader_root/(name+".py"),
+                              "EXACT_SOURCE_OWNED_READER_IMPORT")
+                  packets=packet_reader.parse_packets(stdout,expected_sha256=pin(stdout)["sha256"],packet_token=PACKET_TOKEN)
+              finally:
+                  sys.path[:]=old_path
+              index_name=p+"/packet-index.original.json"
+              packet_index=needobj(index_name)
+              require(pin(retained[index_name])==result["packetIndex"],"ORIGINAL_PACKET_INDEX_PIN")
+              require(set(packet_index)=={"schema","source","tree","controller","runId","attempt","packetToken",
+                      "originalGoStream","originalGoParent","requiredNamedGoEvents","records","packetCount",
+                      "unsignedWorkflowCount","nativeExecuted","formalAcceptance"} and
+                      packet_index["schema"]=="cherri-dedicated53-hosted-packet-originals/1" and
+                      packet_index["source"]==COMPILER and packet_index["tree"]==COMPILER_TREE and
+                      packet_index["controller"]==SOURCE and packet_index["runId"]==RUN and packet_index["attempt"]==1 and
+                      packet_index["packetToken"]==PACKET_TOKEN and packet_index["originalGoParent"]=="TestP15Dedicated53NativePackets" and
+                      packet_index["requiredNamedGoEvents"]==57 and packet_index["packetCount"]==53 and
+                      packet_index["unsignedWorkflowCount"]==80 and packet_index["nativeExecuted"] is False and
+                      packet_index["formalAcceptance"] is False,"EXACT_ORIGINAL_PACKET_INDEX_SCOPE")
+              def original_payload(row,member,body):
+                  require(set(row)=={"member","bytes","sha256","blob","mode"} and row["member"]==member and
+                          pin(body)=={k:row[k] for k in ("bytes","sha256")} and
+                          hashlib.sha1(("blob %d\0"%len(body)).encode()+body).hexdigest()==row["blob"] and
+                          type(row["mode"]) is int and row["mode"] in (384,420),
+                          "EXACT_PHYSICAL_PACKET_ORIGINAL_PIN")
+              original_payload(packet_index["originalGoStream"],SELECTED_PREFIX.removeprefix(p+"/")+".stdout.original",stdout)
+              require(len(packets)==len(packet_index["records"])==53 and
+                      [item["packet"]["fixtureId"] for item in packets]==selection["original53CaseIds"],
+                      "ALL_ORIGINAL53_CASES_IN_SOURCE_ORDER")
+              packet_originals={}
+              roles=0;requirements={"T01":0,"FN04":0,"M02":0}
+              for number,(item,record) in enumerate(zip(packets,packet_index["records"])):
+                  check()
+                  require(set(record)=={"fixtureId","requirement","rootRole","goTest","goStreamSHA256","originals","nativeExecuted","formalAcceptance"} and
+                          record["fixtureId"]==item["packet"]["fixtureId"] and
+                          record["requirement"]==item["packet"]["requirement"] and
+                          record["rootRole"]==item["rootRole"] and record["goTest"]==item["goTest"] and
+                          record["goStreamSHA256"]==pin(stdout)["sha256"] and record["nativeExecuted"] is False and
+                          record["formalAcceptance"] is False,"EXACT_SOURCE_PARSED_PACKET_ROW")
+                  requirements[record["requirement"]]+=1;roles+=len(item["workflows"])
+                  values={"packet.original.json":item["originalJSON"],"canonical.shortcut.original":item["canonicalUnsigned"],
+                          "canonical-source.original":item["canonicalSource"]}
+                  values.update({role+".shortcut.original":value["raw"] for role,value in item["workflows"].items()})
+                  require(set(record["originals"])==set(values),"EXACT_CANONICAL_AND_ROLE_ORIGINAL_SET")
+                  for name,body in values.items():
+                      member="packet-originals/%03d/"%number+name
+                      actual=needed(p+"/"+member)
+                      require(actual==body,"RAW_PACKET_ORIGINAL_EQUALS_INDEPENDENT_GO_PARSE")
+                      original_payload(record["originals"][name],member,actual)
+                      packet_originals[p+"/"+member]=actual
+              require(requirements=={"T01":23,"FN04":3,"M02":27} and roles==80 and len(packet_originals)==239,
+                      "ALL53_AND80_ORIGINAL_UNSIGNED_ROLES")
+              require(expected_members==set(retained) and len(groups)==62,"ALL554_MEMBERS_AND62_GROUPS_ACCOUNTED_FOR")
+              proof={
+                  "schema":"cherri-dedicated53-original-packet-intake/1","status":"PASS_ORIGINAL_HOSTED57_AND53_PACKET_CUSTODY",
+                  "source":COMPILER,"tree":COMPILER_TREE,"sourceParents":SOURCE_PARENTS,"controller":SOURCE,
+                  "sourceRun":RUN,"sourceAttempt":1,"artifactId":ARTIFACT,"zipBytes":EXPECTED_BYTES,"zipSHA256":EXPECTED_SHA,
+                  "originalResult":{"member":RESULT_MEMBER,"bytes":RESULT_BYTES,"sha256":RESULT_SHA},
+                  "fullOriginalZIPRetained":True,"members":len(inventory),"logicalBytes":total,"closedGroups":len(groups),
+                  "groupScope":{"formatter":20,"prerequisite":22,"qualification":20},
+                  "sourceRows":8466,"sourceGoAndRootModules":1170,"sourceTreeRecomputed":COMPILER_TREE,
+                  "all1625CurrentSourceInputsJoined":True,"all12ExecutedControllerBytesIndependentlyPinned":True,
+                  "sourceBeforeAfterExact":True,"controllerBeforeAfterExact":True,"cacheManifestClosureExact":True,
+                  "parsedGo":parsed_go,"namedRUN":57,"namedPASS":57,"namedFAIL":0,"namedSKIP":0,"parents":1,
+                  "modelsExecutedByOriginal":0,"newGoExecutions":0,"newModelExecutions":0,"newNativeExecutions":0,
+                  "readerScope":"New file-only exact554-member/62-group intake on authenticated original run; original a98 parse_go and source-owned53 packet parser imported byte-exact. No Go/model/native replay. Derived transport is distinct from the retained original artifact ZIP.",
+                  "readerRun":os.environ["GITHUB_RUN_ID"],"readerAttempt":os.environ["GITHUB_RUN_ATTEMPT"],"readerController":os.environ["GITHUB_SHA"],
+                  "originalGraphAssertions":"All53 original canonical graph assertions executed inside the dedicated parent; complete source-owned packet reader joins all53/80 physical packet/unsigned bytes.",
+                  "packetCount":53,"unsignedWorkflowCount":80,"requirements":{"T01":23,"FN04":3,"M02":27},
+                  "packetToken":PACKET_TOKEN,"packetIndex":pin(retained[index_name]),
+                  "packetReaderSourcePins":PACKET_READER_PINS,"nativeExecuted":False,
+                  "fullProjectAcceptance":False,"elapsedSeconds":time.monotonic()-START}
+              require(pin(raw)=={"bytes":EXPECTED_BYTES,"sha256":EXPECTED_SHA},"FINAL_ORIGINAL_ZIP_PIN")
+              transport=dict(packet_originals)
+              transport[index_name]=retained[index_name]
+              for root in (p,f,d):transport[root+"/result.original.json"]=retained[root+"/result.original.json"]
+              for suffix in (".stdout.original",".stderr.original",".process.original.json",".start.original.json"):
+                  transport[SELECTED_PREFIX+suffix]=retained[SELECTED_PREFIX+suffix]
+              transport["intake-result.original.json"]=encoded_json(proof)
+              transport["member-inventory.derived.json"]=encoded_json({"members":inventory,"logicalBytes":total,"artifactId":ARTIFACT,"zipSHA256":EXPECTED_SHA})
+              transport["complete-process-closure.derived.json"]=encoded_json(groups)
+              for name,(body,provider_raw) in packet_readers.items():
+                  transport["packet-reader-originals/"+name+".py"]=body
+                  transport["packet-reader-provider-originals/"+name+".json"]=provider_raw
+              transport_manifest={"schema":"cherri-dedicated53-selected-original-transport/1",
+                  "kind":"DERIVED_CONTAINER_NOT_ORIGINAL_ARTIFACT","sourceRun":RUN,"artifactId":ARTIFACT,
+                  "originalArtifactBytes":EXPECTED_BYTES,"originalArtifactSHA256":EXPECTED_SHA,
+                  "members":[{"member":name,**pin(body),"origin":"original-artifact" if name in retained else
+                      "independent-source-blob" if name.startswith("packet-reader-") else "derived-intake"}
+                      for name,body in sorted(transport.items())],"goExecutions":0,"nativeExecutions":0}
+              transport["transport-manifest.original.json"]=encoded_json(transport_manifest)
+              buffer=io.BytesIO()
+              with zipfile.ZipFile(buffer,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
+                  for name,body in sorted(transport.items()):
+                      check();entry=zipfile.ZipInfo(name,(1980,1,1,0,0,0));entry.create_system=3
+                      entry.external_attr=(stat.S_IFREG|0o600)<<16;entry.compress_type=zipfile.ZIP_DEFLATED
+                      archive.writestr(entry,body)
+              transport_raw=buffer.getvalue()
+              require(len(transport_raw)<=4*1024**2,"BOUNDED_COMPRESSED_SELECTED_ORIGINALS")
+              with zipfile.ZipFile(io.BytesIO(transport_raw)) as archive:
+                  require(set(archive.namelist())==set(transport),"DERIVED_TRANSPORT_MEMBER_BIJECTION")
+                  for name,body in transport.items():
+                      check();require(archive.read(name)==body,"DERIVED_TRANSPORT_WHOLE_ORIGINAL_READBACK")
+              selected={"selected-originals.transport.zip":transport_raw,
+                        "intake-result.original.json":encoded_json(proof)}
+              require(sum(map(len,selected.values()))<=4*1024**2,"BOUNDED_SELECTED_METADATA_RELAY")
+              selection=[save(n,b) for n,b in sorted(selected.items())]
+              header={"schema":"cherri-dedicated53-original-intake-relay/1","status":proof["status"],"source":COMPILER,"controller":SOURCE,
+                  "sourceRun":RUN,"sourceAttempt":1,"artifactId":ARTIFACT,"bytes":EXPECTED_BYTES,"sha256":EXPECTED_SHA,
+                  "memberCount":len(inventory),"logicalBytes":total,"relayRun":os.environ["GITHUB_RUN_ID"],"relayAttempt":os.environ["GITHUB_RUN_ATTEMPT"],
+                  "relayHead":os.environ["GITHUB_SHA"],"selected":selection,"testExecutions":0,"modelExecutions":0,"runtimeExecutions":0,
+                  "fullOriginalZIPRetained":True,"runMetadataSHA256":pin(run_raw)["sha256"],"artifactMetadataSHA256":pin(artifact_raw)["sha256"]}
+              save("selected-custody.original.json",encoded_json(header))
+              print("CHERRI_DEDICATED53_INTAKE_V1_HEADER "+json.dumps(header,sort_keys=True),flush=True)
+              for entry in selection:
+                  body=selected[entry["member"]];encoded=base64.b64encode(body).decode("ascii")
+                  chunks=[encoded[i:i+4096] for i in range(0,len(encoded),4096)]
+                  print("CHERRI_DEDICATED53_INTAKE_V1_MEMBER "+json.dumps({**entry,"chunks":len(chunks),"base64Bytes":len(encoded)},sort_keys=True),flush=True)
+                  for index,chunk in enumerate(chunks):
+                      print("CHERRI_DEDICATED53_INTAKE_V1_CHUNK "+json.dumps({"member":entry["member"],"index":index,"data":chunk},sort_keys=True),flush=True)
+                  print("CHERRI_DEDICATED53_INTAKE_V1_MEMBER_END "+json.dumps(entry,sort_keys=True),flush=True)
+              check()
+              print("CHERRI_DEDICATED53_INTAKE_V1_FOOTER "+json.dumps({"status":proof["status"],"sha256":EXPECTED_SHA,
+                  "bytes":EXPECTED_BYTES,"members":len(selection),"elapsedSeconds":time.monotonic()-START},sort_keys=True),flush=True)
+              signal.alarm(0)
+          except BaseException as error:
+              signal.alarm(0)
+              # No signed storage URL or credential is emitted by the sanitized failure.
+              print("CHERRI_DEDICATED53_INTAKE_V1_FAILURE "+json.dumps({"status":"FAIL","stage":stage,
+                  "type":type(error).__name__,"httpStatus":getattr(error,"code",None),"guard":str(error) if isinstance(error,RuntimeError) and re.fullmatch("[A-Z0-9_]+",str(error)) else None,"elapsedSeconds":time.monotonic()-START},sort_keys=True),flush=True)
+              raise SystemExit(1)
+          
+          PY
+      - name: Retain exact complete ZIP and raw selected originals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dedicated53-original-intake-46584196200-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-dedicated53-original-intake-46584196200
+          if-no-files-found: warn
+          retention-days: 30
+          include-hidden-files: true
