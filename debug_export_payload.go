@@ -33,10 +33,11 @@ func parseDebugExportRedactKeys(raw any) ([]string, error) {
 		if !literal || key == "" || len([]rune(key)) > 128 || strings.IndexFunc(key, unicode.IsControl) >= 0 {
 			return nil, fmt.Errorf("DEBUG_EXPORT_REDACT_KEYS: keys must be nonempty literal Text, at most 128 characters, without control characters")
 		}
-		var folded = strings.ToLower(key)
-		if !seen[folded] {
+		// Unicode lowercasing is not regex case folding (for example "i"
+		// and "İ"). Preserve distinct literals for native matching.
+		if !seen[key] {
 			keys = append(keys, key)
-			seen[folded] = true
+			seen[key] = true
 		}
 	}
 	return keys, nil
