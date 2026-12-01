@@ -100,8 +100,18 @@ class SelectorGraph(ComplexGraph):
         self.menu_choices = []
         self.alert = None
         self.last_count_input = None
+        self.executed_indices = set()
+        self.terminal_getter_reads = []
 
     def comparison(self, p):
+        if p["WFCondition"] == 100:
+            assert type(p["WFCondition"]) is int
+            assert "WFNumberValue" not in p and "WFConditionalActionString" not in p, "unary presence condition has no right operand"
+            value = self.resolve(p["WFInput"])
+            # Native Any is content presence, not Python truthiness. Retain the
+            # existing Items/empty-Text adversaries; False and zero are content.
+            count = 0 if value is None else len(value) if isinstance(value, list) else self.empty_items if value == "" else 1
+            return count > 0
         if "WFNumberValue" in p:
             return super().comparison(p)
         # Retain the original paginator's case-insensitive Text adversary.
@@ -148,11 +158,14 @@ class SelectorGraph(ComplexGraph):
                     assert len(items) <= 1000, "original graph item cap"
                     self.depth += 1
                     suffix = "" if self.depth == 1 else " " + str(self.depth)
-                    keys = ("Repeat Item" + suffix, "Repeat Index" + suffix)
+                    keys = (("Repeat Item" + suffix, "Repeat Index" + suffix)
+                            if kind == "repeat.each" else ("Repeat Index" + suffix,))
                     old = {key: (key in self.variables, self.variables.get(key)) for key in keys}
                     try:
                         for index, item in enumerate(items, 1):
-                            self.variables[keys[0]], self.variables[keys[1]] = item, index
+                            if kind == "repeat.each":
+                                self.variables[keys[0]] = item
+                            self.variables[keys[-1]] = index
                             self.execute(i + 1, close)
                     finally:
                         for key, (existed, value) in old.items():
@@ -175,6 +188,7 @@ class SelectorGraph(ComplexGraph):
                 else:
                     raise AssertionError(("unknown control", kind))
                 self.result(params(self.a[close]), self.last)
+                self.executed_indices.update((i, close))
                 i = close + 1
                 continue
             handled = True
@@ -235,10 +249,80 @@ class SelectorGraph(ComplexGraph):
                 self.entries.append((p["CustomOutputName"], copy.deepcopy(self.last), self.depth))
             if kind == "getvariable":
                 self.variable_reads.append((len(self.entries), copy.deepcopy(self.last)))
+                if i >= len(self.a) - 2:
+                    self.terminal_getter_reads.append((i, copy.deepcopy(self.last), self.depth))
+            self.executed_indices.add(i)
             if kind == "output":
                 return self.last
             i += 1
         return self.last
+
+
+def authored_consumer_value(record, graph):
+    """Observe the authored final getter while retaining the real MainVoid tail."""
+    actions = record["actions"]
+    assert graph.a == actions and type(record["legacy"]) is bool
+    assert actions, "original authored consumer graph is empty"
+    index = len(actions) - 1
+    if not record["legacy"]:
+        assert name(actions[index]) == "nothing" and params(actions[index]) == {}, "V2 main must end in parameter-free Nothing"
+        assert index in graph.executed_indices and graph.last is None, "V2 final Nothing must really execute"
+        index -= 1
+    assert index >= 0 and name(actions[index]) == "getvariable", "authored consumer is the exact terminal getter"
+    getter = params(actions[index])
+    assert "WFVariable" in getter and set(getter) <= {"WFVariable", "UUID", "CustomOutputName"}
+    assert type(record["source"]) is str, "original authored fixture source is Text"
+    lines = [line.strip() for line in record["source"].splitlines() if line.strip()]
+    assert lines, "original authored fixture source is empty"
+    source = re.fullmatch(r"getVariable\((?:count\((?P<count>@?[A-Za-z_][A-Za-z0-9_]*)\)|(?P<direct>@?[A-Za-z_][A-Za-z0-9_]*))\)", lines[-1])
+    assert source, "original fixture must end in its authored getVariable consumer"
+    authored = source.group("count") or source.group("direct")
+    assert not authored.startswith("@") or record["legacy"]
+    authored = authored.removeprefix("@")
+
+    def bind_reference(raw, before, expected_name=None):
+        assert type(raw) is dict and set(raw) == {"Value", "WFSerializationType"}
+        assert raw["WFSerializationType"] == "WFTextTokenAttachment"
+        ref = raw["Value"]
+        assert type(ref) is dict
+        if ref.get("Type") == "ActionOutput":
+            assert set(ref) == {"Type", "OutputUUID", "OutputName"}
+            matches = [i for i, action in enumerate(actions) if params(action).get("UUID") == ref["OutputUUID"]]
+            assert len(matches) == 1 and matches[0] < before, "authored consumer has one real prior producer"
+            producer = matches[0]
+            assert producer in graph.executed_indices and ref["OutputUUID"] in graph.outputs, "authored producer really executed"
+            output_name = params(actions[producer]).get("CustomOutputName")
+            if output_name is None:
+                assert name(actions[producer]) == "count", "unnamed authored producer is the inline Count"
+                output_name = "Count"
+            assert ref["OutputName"] == output_name, "authored reference preserves its producer name"
+            if expected_name is not None:
+                assert output_name == expected_name, "consumer reference is bound to its source identifier"
+            return producer
+        assert ref.get("Type") == "Variable" and set(ref) == {"Type", "VariableName"}
+        assert expected_name is not None and ref["VariableName"] == expected_name
+        writes = [i for i in graph.executed_indices if i < before
+                  and name(actions[i]) in ("setvariable", "appendvariable")
+                  and params(actions[i]).get("WFVariableName") == expected_name]
+        assert writes and expected_name in graph.variables, "authored mutable variable has a real executed writer"
+        return None
+
+    if source.group("count") is not None:
+        producer = bind_reference(getter["WFVariable"], index)
+        assert producer is not None and name(actions[producer]) == "count"
+        count = params(actions[producer])
+        assert count.get("WFCountType", "Items") == "Items"
+        bind_reference(count["Input"], producer, authored)
+    else:
+        bind_reference(getter["WFVariable"], index, authored)
+    reads = [entry for entry in graph.terminal_getter_reads if entry[0] == index]
+    assert len(reads) == 1 and reads[0][2] == 0, "observe this exact authored getter once at top level"
+    value = reads[0][1]
+    resolved = graph.resolve(getter["WFVariable"])
+    assert type(value) is type(resolved) and value == resolved, "observed getter agrees with its actual producer"
+    if record["legacy"]:
+        assert type(graph.last) is type(value) and graph.last == value, "Legacy keeps its actual terminal result"
+    return value
 
 
 def routes_for(kind="dictionary", mode="url"):
@@ -343,7 +427,7 @@ def check_optional_cache(record, graph, routes, requests, mode, case, expected):
         assert warm.server.requests == (requests if miss else []) and len(warm.entries) == (3 if miss else 0)
         assert len(warm.appends) == (3 if miss else 0)
         actual = warm.last_count_input
-        assert type(actual) is list and len(actual) == 3 and warm.last == 3
+        assert type(actual) is list and len(actual) == 3 and authored_consumer_value(record, warm) == 3
         for cell, value in zip(actual, cold if miss else values):
             cell_equal(cell, "none" if value is None else "bool", value)
         checks.append({"scenario": label, "entries": len(warm.entries), "requests": warm.server.requests,
@@ -388,6 +472,7 @@ def run_record(record, mode):
         return [{"scenario": "original_category_unavailable", "requests": [], "entries": 0,
                  "guard": graph.alert, "steps": graph.steps}]
     graph.execute()
+    consumer = authored_consumer_value(record, graph)
     assert graph.server.requests == requests, ("original GET targets/order/caps", test, graph.server.requests, requests)
     assert all(headers == {} for headers in graph.server.request_headers)
     if parent.endswith("Values"):
@@ -419,17 +504,17 @@ def run_record(record, mode):
         assert graph.variables["observed"] == (12 if case == "nested=true" else 6), "authored nested loop effects/depth"
     if parent.endswith("Consumers"):
         if case in ("index_presence", "foreach_presence"):
-            assert graph.last == 2 and graph.variables["observed"] == 2
+            assert consumer == 2 and graph.variables["observed"] == 2
         elif case == "range":
-            assert graph.last == 2 and len(graph.last_count_input) == 2
+            assert consumer == 2 and len(graph.last_count_input) == 2
             for value, (tag, want) in zip(graph.last_count_input, expected[1:]):
                 cell_equal(value, tag, want)
         elif case == "annotation":
-            assert graph.last == 1 and graph.variables["observed"] == 1
+            assert consumer == 1 and graph.variables["observed"] == 1
         else:
-            typed_equal("bool", graph.last, False)
+            typed_equal("bool", consumer, False)
     else:
-        assert graph.last == len(expected), ("logical result count", graph.last, len(expected))
+        assert consumer == len(expected), ("logical result count", consumer, len(expected))
     checks = [{"scenario": "cold", "entries": len(graph.entries), "requests": graph.server.requests,
                "steps": graph.steps, "results": len(expected)}]
     if parent.endswith("OptionalCache"):
@@ -462,6 +547,7 @@ def run_record(record, mode):
                     independent["value"] = "c2|" + selected_tag + "|3|c:" + ";".join(child(value) for value in values)
                 warm = SelectorGraph(copy.deepcopy(actions), routes, {slot: json_text(independent)}, clock=(now, now + 10), **mode)
                 warm.execute()
+                assert authored_consumer_value(record, warm) == 3
                 assert (warm.effects, warm.reads, warm.writes) == (int(miss), 1, int(miss))
                 assert warm.server.requests == (requests if miss else []) and len(warm.entries) == (3 if miss else 0)
                 actual_cached = warm.last_count_input

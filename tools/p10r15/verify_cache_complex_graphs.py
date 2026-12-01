@@ -91,6 +91,7 @@ class ComplexGraph(Graph):
   self.alias_bool=alias_bool;self.collapse_one=collapse_one
   self.drop_split_empty=drop_split_empty;self.compact_numbers=compact_numbers;self.pretty=pretty
   self.lookup_keys=[];self.native_conversions=[]
+  self.repeat_depth=0
  def native_text(self,value):
   if isinstance(value,(dict,list)):return json_text(value,self.compact_numbers,self.pretty)
   return text(value)
@@ -167,15 +168,29 @@ class ComplexGraph(Graph):
    name=action["WFWorkflowActionIdentifier"].removeprefix("is.workflow.actions.")
    if p.get("WFControlFlowMode")==0:
     close=self.ends[i]
-    if name=="repeat.each":
+    if name in ("repeat.each","repeat.count"):
      self.steps+=1;assert self.steps<=20000
-     values=self.sequence(self.resolve(p["WFInput"]));assert len(values)<=1000
-     old=self.variables.get("Repeat Item");had="Repeat Item" in self.variables
-     for item in values:
-      self.variables["Repeat Item"]=item
-      self.execute(i+1,close)
-     if had:self.variables["Repeat Item"]=old
-     else:self.variables.pop("Repeat Item",None)
+     if name=="repeat.each":values=self.sequence(self.resolve(p["WFInput"]))
+     else:
+      count=number(self.resolve(p["WFRepeatCount"]))
+      assert count==int(count) and 0<=count<=1000
+      values=list(range(1,int(count)+1))
+     assert len(values)<=1000
+     self.repeat_depth+=1
+     suffix="" if self.repeat_depth==1 else " "+str(self.repeat_depth)
+     keys=(("Repeat Item"+suffix,"Repeat Index"+suffix) if name=="repeat.each"
+           else ("Repeat Index"+suffix,))
+     old={key:(key in self.variables,self.variables.get(key)) for key in keys}
+     try:
+      for index,item in enumerate(values,1):
+       if name=="repeat.each":self.variables[keys[0]]=item
+       self.variables[keys[-1]]=index
+       self.execute(i+1,close)
+     finally:
+      for key,(existed,value) in old.items():
+       if existed:self.variables[key]=value
+       else:self.variables.pop(key,None)
+      self.repeat_depth-=1
      ending=self.a[close].get("WFWorkflowActionParameters") or {}
      if ending.get("UUID"):self.outputs[ending["UUID"]]=self.last
     else:super().execute(i,close+1)
