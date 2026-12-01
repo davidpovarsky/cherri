@@ -29,6 +29,15 @@ func (a *Analyzer) analyzeCacheBlock(call *syntax.CallExpr, scope *Scope, contra
 			a.exprTypes[bodyResult] = stored
 		}
 	}
+	if !isVoidValue(result) && schema.CacheValueKind(result) == "" {
+		// Sibling literals can prove the element type of an authored empty
+		// container. Keep ordinary/opaque source typing and mutable contracts
+		// untouched; the canonical lowerer receives this exact refined shape.
+		if literal := cacheLiteralSourceType(bodyResult); schema.CacheValueKind(literal) != "" {
+			result = literal
+			a.exprTypes[bodyResult] = literal
+		}
+	}
 	if schema.CacheValueKind(result) == "" {
 		a.error("E_CACHE_VALUE_TYPE", call.Span, "cache requires a source-proven scalar, JsonNull, Optional<T>, or recursive Map<Text,T>/List<T> with Text/Number/Bool/JsonNull leaves; untyped None, File, Date collection leaves, unions and unknown native layouts require a separately qualified codec")
 	}
