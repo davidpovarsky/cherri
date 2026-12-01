@@ -1,0 +1,230 @@
+name: P10R15 Full155 selected failed graph original custody
+"on": create
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cherri-pagination155-selected-graphs-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-bytes:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-pagination155-selected-graphs-20261201' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Preserve five original failed graphs without test replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,json,os,signal,sys,time,urllib.request,urllib.error,urllib.parse,io,zipfile,stat,shutil
+          from pathlib import Path
+          START=time.monotonic()
+          SOURCE="65e5edc89f343e3cfcb9c9c0c65c7f2953f354fa"
+          COMPILER="8da87bbd4c74a11b7d72372ba140c835e7324c6c"
+          RUN=46575328188
+          ARTIFACT=15451328668
+          EXPECTED_BYTES=17818890
+          EXPECTED_SHA="bbc16258a1eb8dae4a6c2c5301b7616961103b0107431eb29eb71c642814072c"
+          REPO="davidpovarsky/cherri"
+          DESTINATION=Path(os.environ["RUNNER_TEMP"])/"cherri-pagination155-selected-graphs-46575328188"
+          EXPECTED_MEMBERS=847
+          SELECTED_PREFIX="cherri-pagination155-8da87bb-20261201/commands/020-verify-paginate-selector-graphs"
+          RESULT_BYTES=950613
+          RESULT_SHA="f51b1797b002aea90f799aab947ee912e5dc8892e735568c507e2ff4aad9dba4"
+          SELECTED_GRAPHS=json.loads("{\"cherri-pagination155-8da87bb-20261201/selector-graphs/TestP15PaginateTypedSelectorConsumers__alias__legacy-true.json\":{\"bytes\":101260,\"compressedBytes\":7006,\"crc32\":33443669,\"externalAttributes\":2172649504,\"member\":\"cherri-pagination155-8da87bb-20261201/selector-graphs/TestP15PaginateTypedSelectorConsumers__alias__legacy-true.json\",\"sha256\":\"5468c3fafa009a3e10f2f3d4ea0ee9dd939e2e99017cea2fbcb68addc834d3c7\",\"test\":\"TestP15PaginateTypedSelectorConsumers/alias/legacy=true\",\"legacy\":true,\"profile\":\"debug\"},\"cherri-pagination155-8da87bb-20261201/selector-graphs/TestP15PaginateTypedSelectorModesAndCaps__offset__bounded__legacy-false.json\":{\"bytes\":81974,\"compressedBytes\":6089,\"crc32\":1049208359,\"externalAttributes\":2172649504,\"member\":\"cherri-pagination155-8da87bb-20261201/selector-graphs/TestP15PaginateTypedSelectorModesAndCaps__offset__bounded__legacy-false.json\",\"sha256\":\"cdd78df7ab0ca490c0cb2c68c871132965f84f8e9edbf3a0e7fca05c0cd1b5c1\",\"test\":\"TestP15PaginateTypedSelectorModesAndCaps/offset/bounded/legacy=false\",\"legacy\":false,\"profile\":\"debug\"},\"cherri-pagination155-8da87bb-20261201/selector-graphs/TestP15PaginateTypedSelectorModesAndCaps__offset__bounded__legacy-true.json\":{\"bytes\":85764,\"compressedBytes\":6387,\"crc32\":3484135180,\"externalAttributes\":2172649504,\"member\":\"cherri-pagination155-8da87bb-20261201/selector-graphs/TestP15PaginateTypedSelectorModesAndCaps__offset__bounded__legacy-true.json\",\"sha256\":\"b1b5d9dedc9bb7c535f60f96f031e0baf95bc5327931ffd33e06f0880f1d8ec7\",\"test\":\"TestP15PaginateTypedSelectorModesAndCaps/offset/bounded/legacy=true\",\"legacy\":true,\"profile\":\"debug\"},\"cherri-pagination155-8da87bb-20261201/selector-graphs/TestP15PaginateTypedSelectorModesAndCaps__page__bounded__legacy-false.json\":{\"bytes\":81964,\"compressedBytes\":6092,\"crc32\":3407612251,\"externalAttributes\":2172649504,\"member\":\"cherri-pagination155-8da87bb-20261201/selector-graphs/TestP15PaginateTypedSelectorModesAndCaps__page__bounded__legacy-false.json\",\"sha256\":\"99348bf91203f80dd1731ecddc754f8f352d98281de2538c5d054df19e992e3c\",\"test\":\"TestP15PaginateTypedSelectorModesAndCaps/page/bounded/legacy=false\",\"legacy\":false,\"profile\":\"debug\"},\"cherri-pagination155-8da87bb-20261201/selector-graphs/TestP15PaginateTypedSelectorModesAndCaps__page__bounded__legacy-true.json\":{\"bytes\":85754,\"compressedBytes\":6399,\"crc32\":2184817820,\"externalAttributes\":2172649504,\"member\":\"cherri-pagination155-8da87bb-20261201/selector-graphs/TestP15PaginateTypedSelectorModesAndCaps__page__bounded__legacy-true.json\",\"sha256\":\"0c6a919c44e4f8d816fba7d2bf426efc02eb0bb742fb73ca40b41abe3c3eb177\",\"test\":\"TestP15PaginateTypedSelectorModesAndCaps/page/bounded/legacy=true\",\"legacy\":true,\"profile\":\"debug\"}}")
+          stage="admission"
+          def require(ok,code):
+              if not ok: raise RuntimeError(code)
+          def alarm(signum,frame):
+              raise TimeoutError("CUSTODY_WHOLE90")
+          signal.signal(signal.SIGALRM,alarm);signal.alarm(90)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          token=os.environ.pop("GH_TOKEN")
+          def api(path,cap=262144):
+              require(time.monotonic()-START<75,"NETWORK_FINAL_RESERVE")
+              url="https://api.github.com/repos/"+REPO+path
+              req=urllib.request.Request(url,headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"cherri-original-artifact-custody"})
+              with opener.open(req,timeout=15) as response:
+                  require(response.status==200,"API_STATUS")
+                  raw=response.read(cap+1)
+              require(len(raw)<=cap,"API_BODY_CAP")
+              return json.loads(raw),raw
+          try:
+              require(os.environ["GITHUB_REPOSITORY"]==REPO and os.environ["GITHUB_EVENT_NAME"]=="create","REAL_GITHUB_REPOSITORY_EVENT")
+              with open(os.environ["GITHUB_EVENT_PATH"],encoding="utf-8") as stream:event=json.load(stream)
+              require(event.get("ref_type")=="branch" and event.get("ref")=="probe/cherri-p10r15-pagination155-selected-graphs-20261201","EXACT_CREATE_REF")
+              require(not DESTINATION.exists() and not DESTINATION.is_symlink(),"FRESH_METADATA_CUSTODY_OUTPUT")
+              require(shutil.disk_usage(DESTINATION.parent).free>=8*1024**3,"ARTIFACT_CUSTODY_DISK_ADMISSION")
+              stage="original-run-metadata"
+              run,run_raw=api("/actions/runs/"+str(RUN))
+              require(run["id"]==RUN and run["head_sha"]==SOURCE and run["run_attempt"]==1 and run["status"]=="completed" and run["conclusion"]=="failure" and run["event"]=="create","EXACT_ORIGINAL_FAILED_RUN")
+              require(run["repository"]["full_name"]==REPO,"ORIGINAL_REPOSITORY")
+              stage="original-artifact-metadata"
+              artifact,artifact_raw=api("/actions/artifacts/"+str(ARTIFACT))
+              require(artifact["id"]==ARTIFACT and artifact["name"]=="pagination155-8da87bb-46575328188-1" and artifact["size_in_bytes"]==EXPECTED_BYTES and artifact["digest"]=="sha256:"+EXPECTED_SHA and artifact["expired"]is False,"EXACT_ORIGINAL_ARTIFACT")
+              require(artifact["workflow_run"]["id"]==RUN and artifact["workflow_run"]["head_sha"]==SOURCE,"ARTIFACT_RUN_JOIN")
+              stage="artifact-download-location"
+              req=urllib.request.Request("https://api.github.com/repos/"+REPO+"/actions/artifacts/"+str(ARTIFACT)+"/zip",headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
+              require(time.monotonic()-START<75,"NETWORK_FINAL_RESERVE")
+              try:
+                  response=opener.open(req,timeout=15)
+              except urllib.error.HTTPError as error:
+                  require(error.code in (301,302,303,307,308),"ARTIFACT_REDIRECT_STATUS")
+                  location=error.headers.get("Location","");error.close()
+              else:
+                  response.close();raise RuntimeError("EXPECTED_SIGNED_ARTIFACT_REDIRECT")
+              del req,token
+              parsed=urllib.parse.urlsplit(location)
+              require(parsed.scheme=="https" and not parsed.username and not parsed.password and parsed.port in (None,443),"SIGNED_HTTPS_ARTIFACT_LOCATION")
+              require(parsed.hostname and any(parsed.hostname.endswith(suffix) for suffix in (".blob.core.windows.net",".actions.githubusercontent.com",".githubusercontent.com",".amazonaws.com")),"KNOWN_ARTIFACT_STORAGE_ORIGIN")
+              stage="original-zip-bytes"
+              # No GitHub Authorization header follows the provider's cross-origin URL.
+              require(time.monotonic()-START<75,"NETWORK_FINAL_RESERVE")
+              with opener.open(urllib.request.Request(location,headers={"User-Agent":"cherri-original-artifact-custody"}),timeout=15) as response:
+                  require(response.status==200,"ZIP_RESPONSE_STATUS")
+                  raw=response.read(EXPECTED_BYTES+1)
+              del location
+              require(len(raw)==EXPECTED_BYTES and hashlib.sha256(raw).hexdigest()==EXPECTED_SHA,"COMPLETE_ORIGINAL_ZIP_BYTES")
+              stage="complete-zip-inventory"
+              retained={}
+              inventory=[]
+              total=0
+              selected={SELECTED_PREFIX+suffix for suffix in (".stdout.original",".stderr.original",".process.original.json",".start.original.json")}
+              wanted=selected|{"cherri-pagination155-8da87bb-20261201/result.original.json"}|set(SELECTED_GRAPHS)
+              with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                  infos=archive.infolist()
+                  require(len(infos)==EXPECTED_MEMBERS and len({item.filename for item in infos})==len(infos),"EXACT_UNIQUE_ORIGINAL_847_MEMBERS")
+                  for item in infos:
+                      parts=item.filename.split("/")
+                      require(item.filename and not item.filename.startswith("/") and "\\" not in item.filename and
+                              "\x00" not in item.filename and all(part not in ("",".","..") for part in parts) and
+                              not any(":" in part for part in parts),"SAFE_ORIGINAL_MEMBER_NAME")
+                      require(not item.is_dir() and not item.flag_bits&1 and
+                              stat.S_IFMT(item.external_attr>>16) in (0,stat.S_IFREG) and
+                              item.compress_type in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED) and
+                              0<=item.file_size<=64*1024**2,"REGULAR_BOUNDED_ORIGINAL_MEMBER")
+                      total+=item.file_size;require(total<=512*1024**2,"ORIGINAL_EXPANDED_TOTAL_CAP")
+                      digest=hashlib.sha256();count=0;chunks=[]
+                      with archive.open(item) as stream:
+                          while True:
+                              chunk=stream.read(1024**2)
+                              if not chunk:break
+                              count+=len(chunk);require(count<=item.file_size,"ORIGINAL_MEMBER_SIZE")
+                              digest.update(chunk)
+                              if item.filename in wanted:chunks.append(chunk)
+                      require(count==item.file_size,"COMPLETE_ORIGINAL_MEMBER_CRC_AND_SIZE")
+                      row={"member":item.filename,"bytes":count,"sha256":digest.hexdigest(),"crc32":item.CRC,
+                           "compressedBytes":item.compress_size,"externalAttributes":item.external_attr}
+                      inventory.append(row)
+                      if item.filename in wanted:retained[item.filename]=b"".join(chunks)
+              require(set(retained)==wanted,"EXACT_FOUR_RAW_SELECTOR_ORIGINALS_RESULT_AND_FIVE_GRAPHS")
+              result_raw=retained.pop("cherri-pagination155-8da87bb-20261201/result.original.json")
+              require(len(result_raw)==RESULT_BYTES and hashlib.sha256(result_raw).hexdigest()==RESULT_SHA,"ACTUAL_ORIGINAL_FAILED_RESULT_BYTES")
+              result=json.loads(result_raw)
+              require(result["schema"]=="cherri-hosted-pagination155-focused-go-models/1" and
+                      result["status"]=="FAILED" and result["source"]==COMPILER and result["controller"]==SOURCE and
+                      result["runId"]==RUN and result["attempt"]==1 and len(result["goTests"])==5 and
+                      len(result["models"])==3,
+                      "EXACT_ORIGINAL_MODEL_FAILURE_SCOPE")
+              process=json.loads(retained[SELECTED_PREFIX+".process.original.json"])
+              start=json.loads(retained[SELECTED_PREFIX+".start.original.json"])
+              require(process["name"]=="020-verify-paginate-selector-graphs" and
+                      all(start[key]==process[key] for key in ("name","argv","pid","pgid","sid")) and
+                      start["ownershipVerified"] is True,"ORIGINAL_SELECTOR_START_AND_PROCESS_IDENTITY")
+              require(process["exitCode"]!=0 and process["status"] in ("EXIT_NONZERO","FAILED") and
+                      process["cleanup"]["parentReaped"] is True and process["cleanup"]["after"]["state"]=="ABSENT",
+                      "ACTUAL_FAILED_SELECTOR_CHILD_CLOSED")
+              require([row for row in result["processes"] if row["name"]==process["name"]]==[process],
+                      "ORIGINAL_RESULT_AND_RAW_FAILED_PROCESS_EQUAL")
+              for stream in ("stdout","stderr"):
+                  body=retained[SELECTED_PREFIX+"."+stream+".original"]
+                  require(process[stream]["complete"] is True and process[stream]["bytes"]==len(body) and
+                          process[stream]["sha256"]==hashlib.sha256(body).hexdigest(),"ORIGINAL_SELECTOR_STREAM_BYTES")
+              retained["cherri-pagination155-8da87bb-20261201/result.original.json"]=result_raw
+              for member,binding in SELECTED_GRAPHS.items():
+                  body=retained[member]
+                  require(len(body)==binding["bytes"] and hashlib.sha256(body).hexdigest()==binding["sha256"],"EXACT_FAILED_GRAPH_ORIGINAL_BYTES")
+                  graph=json.loads(body)
+                  require(graph["test"]==binding["test"] and graph["legacy"] is binding["legacy"] and
+                          graph["profile"]==binding["profile"] and not graph.get("error"),"EXACT_FAILED_GRAPH_TEST_DIALECT_PROFILE")
+                  require(any(row["test"]==binding["test"] and row["graphSHA256"]==binding["sha256"]
+                              for row in json.loads(retained[SELECTED_PREFIX+".stdout.original"])["failures"]),
+                          "GRAPH_REFERENCED_BY_ACTUAL_SELECTOR_FAILURE")
+              projection={key:result[key] for key in ("schema","status","source","tree","controller","runId","attempt",
+                  "failures","models","wholeSeconds","compilationInclusiveChildSeconds","goTestSeconds",
+                  "modelChildSeconds","cleanupSeconds","finalReserveSeconds","closedGroups","elapsedSeconds")}
+              projection["derivedProjectionOnly"]=True
+              projection["originalResult"]={"member":"cherri-pagination155-8da87bb-20261201/result.original.json","bytes":RESULT_BYTES,"sha256":RESULT_SHA}
+              projection["parsedGoCommandSummaries"]=len(result["goTests"])
+              projection["sourceParents"]=result["sourceParents"]
+              projection["sourceUnchanged"]=result.get("sourceUnchanged")
+              projection["qualificationComplete"]=result.get("qualificationComplete",False)
+              projection["processOutcomes"]=[{key:row.get(key) for key in ("name","status","exitCode","timedOut","cancelled","elapsedSeconds")} for row in result["processes"]]
+              def encoded_json(value):return (json.dumps(value,sort_keys=True,indent=2)+"\n").encode()
+              retained["result-projection.derived.json"]=encoded_json(projection)
+              retained["member-inventory.derived.json"]=encoded_json({"schema":"cherri-model-failure-original-member-inventory/1",
+                  "artifactId":ARTIFACT,"zipBytes":EXPECTED_BYTES,"zipSHA256":EXPECTED_SHA,"members":inventory,"logicalBytes":total})
+              require(hashlib.sha256(retained["member-inventory.derived.json"]).hexdigest()=="1759f644aa51f2548484806e690ad5e3db3885ef4dc3d147d09f927860be9c7b",
+                      "EXACT_PREVIOUS_COMPLETE_ORIGINAL_INVENTORY")
+              # Existing command/result originals were already relayed and remain in the complete original ZIP.
+              retained={key:value for key,value in retained.items() if key in SELECTED_GRAPHS or key=="member-inventory.derived.json"}
+              require(len(retained)==6,"EXACT_FIVE_GRAPHS_AND_COMPLETE_INVENTORY")
+              require(sum(map(len,retained.values()))<=4*1024**2,"BOUNDED_SELECTED_METADATA_RELAY")
+              stage="retain-original-custody"
+              DESTINATION.mkdir(mode=0o700)
+              def save(name,body):
+                  path=DESTINATION/name;path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+                  with path.open("xb") as output:output.write(body);output.flush();os.fsync(output.fileno())
+                  require(path.stat().st_size==len(body),"RETAINED_ORIGINAL_SIZE")
+                  return {"member":name,"bytes":len(body),"sha256":hashlib.sha256(body).hexdigest()}
+              save("artifact.original.zip",raw)
+              save("original-run.provider.original.json",run_raw)
+              save("original-artifact.provider.original.json",artifact_raw)
+              # Relay only the five newly selected original graphs and the exact complete member inventory.
+              selection=[]
+              for name,body in sorted(retained.items()):selection.append(save(name,body))
+              header={"schema":"cherri-original-selector-failed-graph-custody/1","status":"PASS_SELECTED_ORIGINAL_BYTES_ONLY",
+                  "source":COMPILER,"sourceController":SOURCE,"sourceRun":RUN,"sourceAttempt":1,"artifactId":ARTIFACT,
+                  "bytes":EXPECTED_BYTES,"sha256":EXPECTED_SHA,"memberCount":len(inventory),"logicalBytes":total,
+                  "relayRun":os.environ["GITHUB_RUN_ID"],"relayAttempt":os.environ["GITHUB_RUN_ATTEMPT"],
+                  "relayHead":os.environ["GITHUB_SHA"],"runMetadataSHA256":hashlib.sha256(run_raw).hexdigest(),
+                  "artifactMetadataSHA256":hashlib.sha256(artifact_raw).hexdigest(),"selected":selection,
+                  "testExecutions":0,"modelExecutions":0,"runtimeExecutions":0,"fullOriginalZIPRetained":True}
+              save("selected-custody.original.json",encoded_json(header))
+              stage="emit-bounded-original-metadata"
+              print("CHERRI_MODEL_ORIGINALS_V1_HEADER "+json.dumps(header,sort_keys=True),flush=True)
+              for entry in selection:
+                  body=retained[entry["member"]];encoded=base64.b64encode(body).decode("ascii")
+                  chunks=[encoded[i:i+4096] for i in range(0,len(encoded),4096)]
+                  print("CHERRI_MODEL_ORIGINALS_V1_MEMBER "+json.dumps({**entry,"chunks":len(chunks),"base64Bytes":len(encoded)},sort_keys=True),flush=True)
+                  for index,chunk in enumerate(chunks):
+                      print("CHERRI_MODEL_ORIGINALS_V1_CHUNK "+json.dumps({"member":entry["member"],"index":index,"data":chunk},sort_keys=True),flush=True)
+                  print("CHERRI_MODEL_ORIGINALS_V1_MEMBER_END "+json.dumps(entry,sort_keys=True),flush=True)
+              print("CHERRI_MODEL_ORIGINALS_V1_FOOTER "+json.dumps({"status":"PASS_SELECTED_ORIGINAL_BYTES_ONLY",
+                  "sha256":EXPECTED_SHA,"bytes":EXPECTED_BYTES,"members":len(selection),"elapsedSeconds":time.monotonic()-START},sort_keys=True),flush=True)
+              signal.alarm(0)
+          except BaseException as error:
+              signal.alarm(0)
+              # Signed storage URLs and credentials are deliberately absent from errors.
+              print("CHERRI_MODEL_ORIGINALS_V1_FAILURE "+json.dumps({"status":"FAIL","stage":stage,"type":type(error).__name__,"httpStatus":getattr(error,"code",None),"elapsedSeconds":time.monotonic()-START},sort_keys=True),flush=True)
+              raise SystemExit(1)
+          
+          PY
+      - name: Retain exact complete ZIP and raw selected originals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pagination155-selected-graphs-46575328188-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-pagination155-selected-graphs-46575328188
+          if-no-files-found: warn
+          retention-days: 30
+          include-hidden-files: true
