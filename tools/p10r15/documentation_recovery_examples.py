@@ -335,25 +335,35 @@ def diagnostic_errors(raw):
     return diagnostic, [item["code"] for item in values if item["severity"] == "ERROR"]
 
 
-def unsigned_output_names(names):
-    """Select the complete, safe unsigned-output role without assuming its name."""
+def unsigned_output_names(names, v2_source_name=None):
+    """Select unsigned output, allowing only the source-bound V2 alias pair."""
     names = list(names)
     require(all(type(name) is str and name and Path(name).name == name
                 and name not in (".", "..") and "\\" not in name for name in names),
             "UNSAFE_EXAMPLE_OUTPUT_NAME")
     require(len(names) == len(set(names)), "DUPLICATE_EXAMPLE_OUTPUT_NAME")
     outputs = [name for name in names if name.endswith(".shortcut")]
+    if v2_source_name is not None:
+        require(type(v2_source_name) is str and v2_source_name in names
+                and v2_source_name.endswith(".cherri") and v2_source_name != ".cherri",
+                "INVALID_V2_OUTPUT_SOURCE")
+        stem = v2_source_name[:-len(".cherri")]
+        alias = stem + ".shortcut"
+        if alias in outputs:
+            require(sorted(outputs) == sorted([alias, stem + "_unsigned.shortcut"]),
+                    "FOREIGN_SHORTCUT_OUTPUT")
+            outputs.remove(alias)
     require(all(name.endswith("_unsigned.shortcut") and name != "_unsigned.shortcut"
                 for name in outputs), "FOREIGN_SHORTCUT_OUTPUT")
     return sorted(outputs)
 
 
-def example_unsigned_outputs(directory):
+def example_unsigned_outputs(directory, v2_source_name=None):
     entries = list(directory.iterdir())
-    require(all(path.is_file() and not path.is_symlink()
+    require(all(path.is_file() and not path.is_symlink() and path.lstat().st_nlink == 1
                 and not getattr(path, "is_junction", lambda: False)() for path in entries),
             "EXAMPLE_OUTPUT_NOT_REGULAR")
-    return unsigned_output_names(path.name for path in entries)
+    return unsigned_output_names((path.name for path in entries), v2_source_name)
 
 
 def execute_example(binary, case, directory):
@@ -382,12 +392,13 @@ def execute_example(binary, case, directory):
     if case["mode"] == "legacy":
         command = [str(binary), "compile", str(source), "--mode=legacy",
                    "--load-all-actions", "--skip-sign", "--no-ansi"]
-    require(not example_unsigned_outputs(directory), "STALE_UNSIGNED_OUTPUT")
+    v2_source_name = source.name if case["mode"] == "v2" else None
+    require(not example_unsigned_outputs(directory, v2_source_name), "STALE_UNSIGNED_OUTPUT")
     compiled, compile_stdout, compile_stderr = process(directory, "compile", command, directory)
     case["compile"] = compiled
     try:
         require(completed(compiled), "COMPILE_DEADLINE_OR_PROCESS")
-        output_names = example_unsigned_outputs(directory)
+        output_names = example_unsigned_outputs(directory, v2_source_name)
         if case["expectedErrors"]:
             require(compiled["exitCode"] != 0 and not output_names,
                     "INVALID_EXAMPLE_EMITTED_OUTPUT")
@@ -400,6 +411,13 @@ def execute_example(binary, case, directory):
             require(len(output_names) == 1, "UNSIGNED_OUTPUT_CARDINALITY")
             artifact = directory/output_names[0]
             raw = regular(artifact, 16*1024*1024)
+            alias_pin = None
+            if v2_source_name is not None:
+                alias = directory / source.with_suffix(".shortcut").name
+                if alias.exists():
+                    alias_raw = regular(alias, 16*1024*1024)
+                    require(alias_raw == raw, "V2_UNSIGNED_ALIAS_MISMATCH")
+                    alias_pin = {"path": alias.name, "bytes": len(alias_raw), "sha256": digest(alias_raw)}
             workflow = plistlib.loads(raw)
             require(type(workflow) is dict and type(workflow.get("WFWorkflowActions")) is list,
                     "NOT_NATIVE_WORKFLOW")
@@ -408,6 +426,8 @@ def execute_example(binary, case, directory):
                     "NATIVE_ACTION_SCHEMA")
             case["artifact"] = {"path": artifact.name, "bytes": len(raw),
                                 "sha256": digest(raw), "actionCount": len(workflow["WFWorkflowActions"])}
+            if alias_pin is not None:
+                case["outputAlias"] = alias_pin
     except (ValueError, OSError, UnicodeError, plistlib.InvalidFileException) as error:
         failures.append("compile:" + str(error))
     case.update(passed=not failures, failures=failures)

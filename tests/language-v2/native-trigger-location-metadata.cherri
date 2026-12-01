@@ -1,0 +1,6 @@
+// compile-only: synthetic location metadata; this does not register or fire an automation.
+shortcut "Location Metadata Round Trip" {
+    trigger arrive(location: {name: "Synthetic arrival", latitude: 32.1, longitude: 34.8, altitude: 123.25, horizontalAccuracy: 3.25, verticalAccuracy: 4.5, course: 270.5, speed: 2.25, timestamp: "2026-11-30T12:34:56.125Z"}, uuid: "0badcafe-1000-4000-8000-000000000001")
+    trigger leave(location: {name: "Synthetic departure", latitude: -32.1, longitude: -34.8, altitude: -2.5, horizontalAccuracy: 5.75, verticalAccuracy: -1, course: -1, speed: -1, timestamp: "2026-11-30T14:34:56.125+02:00"}, start: "08:30", end: "17:00", uuid: "0badcafe-1000-4000-8000-000000000002")
+}
+quicklook("SYNTHETIC_LOCATION_METADATA_CONTROL")

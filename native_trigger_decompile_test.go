@@ -198,6 +198,12 @@ func TestNativeTriggerNaturalUnknownsFailClosed(t *testing.T) {
 			if decodeErr != nil {
 				t.Fatal(decodeErr)
 			}
+			// These original boundary stimuli now have explicit source fields.
+			// Keep their exactness checks across both dialects and the hybrid path.
+			if test.name == "coordinate_metadata" || test.name == "negative_zero_location_metadata" {
+				assertNaturalTriggerLocationRoundTrip(t, doc, compiled)
+				return
+			}
 			if declarations, err := decodeNaturalTriggerDeclarations(doc.Header); err == nil || declarations != nil {
 				t.Fatal("unknown trigger data was partially naturalized")
 			}
