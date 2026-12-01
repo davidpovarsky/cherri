@@ -1,0 +1,13 @@
+{
+  "source_commit": "4f1d28e7d62593d23bbd203809368e3986597f86",
+  "binary_sha256": "f6882d9a28e781ba60afc222151a1b41b0b1cabae49ad9cce17950a0efacaac0",
+  "source_fixture": "tests/debug-export-payload-diagnostics.cherri",
+  "capture_receipt_sha256": "283e564d64da507cad12938db7c7ab597b00724fcbc9667f4463d2fe1c4ac9d2",
+  "evidence": "Synthetic fixture; real pristine compiler Legacy/migrate/V2 output; no hand-authored plist; no native runtime claim",
+  "files": {
+    "legacy.shortcut": "d5df99e3f9e57159e4ea38123f1b480e518972422acbeb0d18ab9373dbc31623",
+    "v2.cherri": "b4f8cb13ebc8662ced419502c2aea31a974c81edd2792059b718d61e67f85d31",
+    "v2.shortcut": "417b06b3b07d173d38c1eca0e930dd3804e023680f9168b5c6097165930d9f71",
+    "legacy.cherri": "a73aa1d98856370e220e031984acbf6c49b01ae34958db445695abb771f26a1c"
+  }
+}

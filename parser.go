@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/electrikmilk/args-parser"
 )
@@ -2324,6 +2325,13 @@ func startOfLineTokenAhead(token tokenType) bool {
 
 func tokenAhead(token tokenType) bool {
 	var tokenLen = len(token)
+	if tokenLen > 0 {
+		last, _ := utf8.DecodeLastRuneInString(string(token))
+		if unicode.IsLetter(last) || unicode.IsDigit(last) || last == '_' {
+			// Reuse whole-word matching so keyword prefixes remain identifiers.
+			return consumeKeyword(string(token))
+		}
+	}
 	for i, tokenChar := range token {
 		if (i == 0 && unicode.ToLower(char) != tokenChar) || next(i) != tokenChar {
 			return false

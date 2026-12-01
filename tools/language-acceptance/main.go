@@ -1376,6 +1376,9 @@ func main() {
 	if handled, code := finalProvenanceCommand(os.Args[1:]); handled {
 		os.Exit(code)
 	}
+	if handled, code := repositoryContextCommand(os.Args[1:]); handled {
+		os.Exit(code)
+	}
 	var explicitContract string
 	var explicitRepairContract string
 	var explicitGates string

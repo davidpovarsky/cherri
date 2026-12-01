@@ -1,0 +1,9 @@
+// Selective redaction must protect each distinct literal key, including U+0130.
+// All values are synthetic. Native File identity and Apple execution are separate.
+debugClearLogs()
+const original = getDictionary('{"i":"SYNTHETIC_ASCII_SECRET","İ":"SYNTHETIC_DOTTED_SECRET","סוד":"SYNTHETIC_HEBREW_SECRET","a|b":"SYNTHETIC_PIPE_SECRET","a.b":"SYNTHETIC_DOT_SECRET","public":7}')
+getVariable(original)
+debugLog()
+const exported = debugExport("json", true, true, false, false, ["i", "İ", "i", "סוד", "a|b", "a.b"])
+getVariable(original)
+output(exported)
