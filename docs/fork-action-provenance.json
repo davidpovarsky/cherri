@@ -3837,6 +3837,62 @@
       "reason": "A valid standalone action-prefixed call was consumed as a declaration and silently erased; compilation exited zero with an empty action graph.",
       "evidence": "PRO-02 exact-G original pair retained with hashes at /mnt/development/projects/evidence/cherri-pro01-20261201/root/keyword-boundary-01/reused-pro02-red. Actual changed-source CLI checks preserve all12 complete native descriptors and16 lexical cursor cases;30 named PASS,0FAIL,0SKIP. Original Go JSONL SHA256360d01c5490cf9192438634728e90303de3b7296056b137dd8ee2d9231466861 contains all12 full unsigned artifacts as Base64.",
       "note": "Independent types_linking source/design review; no duplicate baseline compile or reviewer test run. This proves compiler emission, not native provider execution. Metadata follows immutable implementation. Canonical publication 455b2b392530ddfaa0ab37432df40f9d920007e2 preserves both reviewed local40ee730a blobs. Independent review also recovered all12 outputs and matched every byte to the original renamed positive control."
+    },
+    {
+      "name": "P10R15 source-bound numeric comparison consumers for require",
+      "locations": [
+        "shortcut.go",
+        "debug_stdlib.go",
+        "shortcutgen.go",
+        "language_backend_adapter.go",
+        "native_action_result_binding.go",
+        "require_numeric_comparison.go",
+        "pro01_require_numeric_comparison_test.go"
+      ],
+      "firstForkCommit": "7e688b58d82865920c801e833e69dcaecd2a9b01",
+      "change": "Use one shared Legacy/V2 finalization pass to attach the existing native Number coercion only to numeric comparisons of proven require results and unambiguous aliases. Bind the complete require guard/snapshot expansion and source-point producer fingerprints, preserve original producer/result UUIDs and output names, and fail closed on uncertain writes, non-dominating results, duplicate/forward identities, missing upstream proof, explicit native references and authored native action results.",
+      "reason": "The unchanged original require-zero fixture still emitted untyped GetVariable comparison carriers on G4f. Its real Apple run44386191992 returned true for both ==0 and !=0 after require and a bound alias. The later explicit .number diagnostic did not repair the original source. Current-source REDs and exact paired graphs established the missing consumer coercion while independent review exposed raw-source and lost-marker provenance boundaries.",
+      "evidence": "Exact R1 successor: 104 named PASS across10 new focused parents,0FAIL/0SKIP; source hashes unchanged before/after. Go JSONL SHA2562607d85cec3f91498efa98e8b1077c5f4860e23ab777a4325052a2316b5352e3; result SHA2566469894e58e74a681b080250f36141a1172244b68dbc1c9bf81b5deedb1bafad. Independent review receipt SHA256b546956f0238d75d40563b16af7f516def9d58c13390650c6cabeef29bc2c004. Original G RED, raw-origin and missing-marker causal REDs retained under /mnt/development/projects/evidence/cherri-pro01-20261201/macros-debug/require-zero-source. One CLI build on clean canonical7e688b58 produced unchanged original/control89-action fixtures. Native plist readback proves the original G graph differs only by four Number consumer aggrandizements after generated identity renaming, with producer/alias/output identity preserved. Final packet receipt canonical-packet-01/completion-readback-03.json SHA256ea2f32b01644e30d1a73981bd013125788b52045c98db538c5de964af4d1c8ed.",
+      "note": "Canonical implementation7e688b58 preserves exactly the reviewed local5276e922 treea24f030c67cc0e038db0f3103556f1fb3d62fd21 on R1 1dcc8f5deb03ed53a001fa2759ddff209f4c63b6. Independent types_linking review matched all7 immutable blobs and the original104PASS receipt without rerunning tests. The earlier20 preservation PASS events belong to the prior six-file R1 snapshot and are separately qualified, not restamped as final-source executions. Original fixture admission/oracle setup failures and the zero-event outer timeout remain retained. No new native actions, serialization engine or compiler frontend are introduced. The native Apple replay, physical-device/error-path acceptance, combined successor gate and release remain open. This lane did not run the integrated provenance registry gate. The sole canonical CLI binary SHA256c1318ea5ea5448802d97945832ac85bfcf6f57374986eab2acbb985a7b146c0e is bound through clean HEAD/tree plus approved blobs before/after build; its Go build info does not contain an embedded VCS revision. Packet reader setup failures are retained separately; the same binary and two original unsigned outputs were reused for final readback, with no rebuild or repeated fixture compile."
+    },
+    {
+      "name": "P10R15 Legacy cache terminal output binding",
+      "locations": [
+        "cache_blocks_legacy.go",
+        "pro01_cache_output_binding_test.go"
+      ],
+      "firstForkCommit": "948e6970316974f91fa15a41d403fedf549b796d",
+      "change": "Bind the freshly emitted canonical cache terminal Get Variable to the caller's already allocated UUID and output name after checking the exact terminal opcode, UUID and private name. Remove the redundant Legacy forwarding Get Variable without inserting actions or changing the shared cache lifecycle, body evaluation or downstream producer references.",
+      "reason": "The unchanged R1 official cache-presence-shapes pair contained 1617 Legacy versus 1616 V2 raw actions (1615 versus 1614 after original normalization). Source/artifact diagnosis isolated one redundant final Legacy forwarding action; private scope names are a separate comparison issue.",
+      "evidence": "Qualified local implementation eb116fd6d0810c26f7c711f07aba1aaa59b11ca3 on R1 1dcc8f5deb03ed53a001fa2759ddff209f4c63b6. Evidence root /mnt/development/projects/evidence/cherri-pro01-20261201/types-linking/cache-output-binding-01. Initial green-01 remains 18 named PASS / 3 FAIL / 0 SKIP, original JSONL SHA-256 2b5aaa761c847d42740ae4a72aaabbc279c1b106cec31eca1a1e0cc8581f4233. Two mutable cases used getVariable(cached) instead of getVariable(@cached); after that one-character test-only correction, only mutable_persistent Debug/Release ran and passed 3 named events, JSONL SHA-256 265d8e1df26c4bd581d4ae2b1a71a1903f17269e10872b5ddf1880c3ad111a3a. The unchanged production has 21 distinct named PASS across the two preserved receipts. Independent exact-commit static review SHA-256 3ec0bf6267d353a066c2d77a3751cd01165721bba6169d136160c3435ff5f555 performed no test reruns.",
+      "note": "Canonical 948e6970316974f91fa15a41d403fedf549b796d preserves exactly the two qualified local implementation blobs; root publication receipt SHA-256 e2d2f47621ca743940a63f93e2f64e1959447703521d61a440a1811513f45005 records combined tree 21e1ef5f01bb9a19e2bcb75417ec792e3d3b88a9 onto canonical require source 7e688b58d82865920c801e833e69dcaecd2a9b01. This mapping does not transfer local test results to the entire combined tree or infer a ref update. Original failures remain retained. TTL0 literal/native producer identity, two consumers, mutable/discarded persistent results, Debug/Release and UUID/name/extra-forwarder causal controls are covered. Legacy captures are decoded action documents; V2 retains serialized originals. Full Legacy/V2 graph parity, native Stored Content/TTL behavior, Apple execution and release acceptance remain separate."
+    },
+    {
+      "name": "P10R15 retained original artifacts for successful parity runs",
+      "locations": [
+        "tools/legacy-parity/main.go"
+      ],
+      "firstForkCommit": "13dd51aca6bda37660d79cd93aa60240f978f7c2",
+      "change": "Add an opt-in --keep-artifacts flag that preserves the existing temporary compilation directory after a successful parity run. Default cleanup and all report, status, budget and comparison behavior are preserved.",
+      "reason": "The successful official gate previously removed unique compiled originals before source-bound acceptance custody could retain them. Failed runs left them only because os.Exit bypassed deferred cleanup.",
+      "evidence": "Local source13c1d2451f3e291c855e8cfdba9ed1bc34c5e99b, exact one-file blob3d512c2574c39b3306d0e92eb263ef1ed6581676 and SHA2560e78fe35677a599d3fdc37ba750bf6be64c43f1ccf1aba9655e04bce5432382d. Root independently reviewed the bounded diff. Canonical union tree250fde32e4c86a85251d684339d7c50ba40a75b3; publication receipt SHA256c218bb742d60a3d277e67be3ad1236aee76782e935865513215bca2d604f87bb. Final actual official invocation validates artifact retention separately.",
+      "note": "No test or compiler replay was added for this reversible tooling option. It is not a semantic parity exception, output rewrite, native result or release gate."
+    },
+    {
+      "name": "P10R15 source-qualified private cache scope graph comparison",
+      "locations": [
+        "internal/shortcutcompare/compiled_scopes.go",
+        "internal/shortcutcompare/compiled_sources.go",
+        "internal/shortcutcompare/compiled_scopes_test.go",
+        "internal/shortcutcompare/testdata/compiled-cache-scopes/provenance.json",
+        "internal/shortcutcompare/testdata/compiled-cache-scopes/serialization-model.json",
+        "internal/shortcutcompare/testdata/compiled-cache-scopes/r1-original/provenance.json"
+      ],
+      "firstForkCommit": "3447cb04f7010a41d3d44e33a929303151d52a8b",
+      "change": "After the original comparison fails, qualify complete cache source, paired native producers and scope writes before aligning compiler-private variable names and witnessed generated display labels. Keep every action, field, scalar type, value and producer edge. Both full Strict and original Normalized comparison must agree. Preserve symmetric absence of native parameter maps and literal token-string attachment maps without adding or deleting fields.",
+      "reason": "R1's genuine final cache action discrepancy required a separate compiler repair. Once that was isolated, independently fresh Legacy/V2 scope names still differed despite shared canonical cache emission. The initial new proof correctly retained the old failure but rejected valid literal WFTextTokenString values whose attachment maps were absent on both sides.",
+      "evidence": "Actual two-package qualification on stable source:285 unique named PASS,0FAIL/0SKIP (79 new scope events and206 existing); JSONL SHA25699b46250b6a4e4e4293c4de2875473f43de56304c448fb198cb921fa9013c3ea; result SHA256eec9198d54af5d1bea87b0438dff7fa6a2b8ce26f085c336476b31c190e657fe. Original222PASS/4FAIL cohort and single diagnostic failure retained. Final independent review b4c5ab6eed49adff1deda3cd0854e57036fd2014aa8641c5df098a1114fd0b58; immutable14-blob plus2 unchanged-oracle reconciliation cb0b4d987b9b0a9c1705c69f82a5dbc2ca4c13a694c1fdd9501697b6b2afdd03. Local3bca3bfac01777e4752ebf35fa92f9fc0d763d5c is two commits overR1; all14 files were included unchanged in canonical publication.",
+      "note": "Original scalar API/plist field-presence mismatches and complete original R1 extra-action graphs remain explicit expected-unequal controls. Positive focused fixture is transparently SOURCE_BOUND_SERIALIZATION_MODEL with exactly3 omissions supported by the existing plist omitempty tag; it is not fresh native or full workflow parity. Full source, raw/native exclusion, literal metadata, unknown carriers, typed values, duplicate/incorrect identities and all32 causal graph controls stay enforced. Six exact .cherri/.shortcut inputs are force-included despite repository-wide ignore rules. Final complete CLI gate, Apple runtime and release are reported only by their separate source-bound receipts."
     }
   ]
 }
