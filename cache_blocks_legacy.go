@@ -60,6 +60,7 @@ func emitLegacyCacheBlock(block *legacyScopedBlock, reference *WFActionReference
 	if block.cacheShape != nil {
 		kind = block.cacheShape.Identity()
 	}
+	firstAction := len(shortcut.WFWorkflowActions)
 	counter := 0
 	nextID := func() string {
 		counter++
@@ -107,7 +108,22 @@ func emitLegacyCacheBlock(block *legacyScopedBlock, reference *WFActionReference
 		if id == "" {
 			id = nextID()
 		}
-		token := EncodeReferenceAttachment(ReferenceToDescriptor(result), "WFTextTokenAttachment")
-		addStdAction("getvariable", attachReferenceToParams(map[string]any{"WFVariable": token}, &WFActionReference{UUID: id, CustomOutputName: name}))
+		// The shared lifecycle already returns its final native Get Variable.
+		// Bind the caller identity there, before any caller consumer is emitted,
+		// instead of creating a second forwarding action.
+		if result == nil || result.Kind != backend.RefActionResult || result.ProducerID == "" ||
+			len(shortcut.WFWorkflowActions) <= firstAction {
+			exit("E_CACHE_CONTRACT: cache result has no terminal native producer")
+			return
+		}
+		terminal := &shortcut.WFWorkflowActions[len(shortcut.WFWorkflowActions)-1]
+		params := terminal.WFWorkflowActionParameters
+		if terminal.WFWorkflowActionIdentifier != "is.workflow.actions.getvariable" ||
+			params["UUID"] != result.ProducerID || params["CustomOutputName"] != result.ProducerName {
+			exit("E_CACHE_CONTRACT: cache result is not its terminal native producer")
+			return
+		}
+		delete(params, "CustomOutputName")
+		terminal.WFWorkflowActionParameters = attachReferenceToParams(params, &WFActionReference{UUID: id, CustomOutputName: name})
 	}
 }
