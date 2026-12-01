@@ -1,0 +1,641 @@
+name: P10R15 selector continuation original intake
+"on": create
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cherri-selector-original-intake-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-bytes:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-selector-original-intake-d039677-20261201' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Independently join original70 and current21 groups without test replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,json,os,signal,sys,time,urllib.request,urllib.error,urllib.parse,io,zipfile,stat,shutil
+          from pathlib import Path
+          import re,math,datetime,importlib.util,contextlib
+          sys.dont_write_bytecode=True
+          START=time.monotonic()
+          SOURCE="d0396779025fa36661df59d72c58f3cf43fb4c1c"
+          COMPILER="ff4a5d85d10e43e18428ce5b2cdb97b3cae2dd9d"
+          RUN=46590778919
+          ARTIFACT=15458613559
+          EXPECTED_BYTES=32100911
+          EXPECTED_SHA="0d5bc20e9a9c1f8b520493a1de6c4f80532cc863d84cef53eaab2e1290ab3077"
+          REPO="davidpovarsky/cherri"
+          DESTINATION=Path(os.environ["RUNNER_TEMP"])/"cherri-selector-original-intake-46590778919"
+          EXPECTED_MEMBERS=625
+          ORIGINAL_PREFIX="cherri-pagination155-selector-continuation-ff4a5d8-20261201"
+          RESULT_MEMBER=ORIGINAL_PREFIX+"/result.original.json"
+          RESULT_BYTES=932388
+          RESULT_SHA="cef24ec68eca40045a8dc846997494481f155e529a4ae8d1f0c1aa2529dea071"
+          CONTROLLER_TREE="a9d3a2ba75a0ae510bcec64530e9e6a5d969a52f"
+          COMPILER_TREE="fb6e35a2b6f7ff11abc80f8af64b27e7d47afb7e"
+          SOURCE_PARENTS=["8da87bbd4c74a11b7d72372ba140c835e7324c6c"]
+          CONTROLLER_PINS=json.loads('{".github/workflows/p10r15-cache-focused.yml":{"bytes":1886,"sha256":"8dfdd1564bcf86a1de1f07e62a617783a61b37ba88aeff3f083a24cdc8617bc1","gitBlob":"d7f18824ccf4f7a969ebe62b20b69b4406662183"},"tools/ci/cache_focused/acquire_original.py":{"bytes":6405,"sha256":"f80f29d4e3d82947d93b59017ee6d7c2e4b45928e477147a8fae86973befa228","gitBlob":"84229b562458711c781c7aab5ef11d2cbde50655"},"tools/ci/cache_focused/continuation-profile.original.json":{"bytes":1561,"sha256":"673b02822b76f3298e2d5512380a04d1c856e0f8cf700987dbf2457c2f64a6c3","gitBlob":"bfa55df9745b33fd43c159ee4dc16af44e445b37"},"tools/ci/cache_focused/dependency-binding.original.json":{"bytes":646,"sha256":"4f5874da568050f9c0020b09159709f3f66b9b5ca337254cf3bf873066ddb248","gitBlob":"0f56e47b424323226bba6e4356d40a41cc053532"},"tools/ci/cache_focused/format-profile.original.json":{"bytes":10711,"sha256":"30920ecb87086694abf054e3cd430ddac1aba3577195eb8a24daef2e47755541","gitBlob":"df78cfd8466c672b0bc12bd00a21042c12788f49"},"tools/ci/cache_focused/format.py":{"bytes":7004,"sha256":"3bbe668a80ca5242cdec348cc3a357cf5a7645b88f75912538ca2efd1cbde99b","gitBlob":"481b06cfa15a87dde9553aba6eff98644cd72ea5"},"tools/ci/cache_focused/hosted_source.py":{"bytes":16527,"sha256":"34006c563cea9ddaacac4953d7b8195b55472ff7d9913b38f0120dde12640f3e","gitBlob":"a99b10d6086926ae6791add9e541a4c3cee4b50f"},"tools/ci/cache_focused/module_prerequisite.py":{"bytes":36471,"sha256":"dba9eb694efaf60f73dae447bd6c8b2f00657cabb7ace4d6e55a8df1cc729be8","gitBlob":"8b901630a4cb9adb80356af15abbe7bb63e0d795"},"tools/ci/cache_focused/original_failure_intake.py":{"bytes":30928,"sha256":"6eb41ee762bc1c666cd6d7926703ee9c92600eb00bbfe9c1f2721d0a57cad90e","gitBlob":"8ddf5f6a97a29de00bbc775cb8fb5e114e2c7092"},"tools/ci/cache_focused/owned_source_process.py":{"bytes":13465,"sha256":"4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85","gitBlob":"1b9eb163cbf01bedf7087a896ebaf37a6568249c"},"tools/ci/cache_focused/prior-controller.original.json":{"bytes":1046406,"sha256":"a611761bd1b1184d83362e5d98a503d77050c864d041be6b81b7120b3d73bb82","gitBlob":"b54f2c3418094ba6067a9ac694017bc8a66bb9f6"},"tools/ci/cache_focused/prior-failure-reader.original.py":{"bytes":24101,"sha256":"0262302dbbb4193b9ee40158e986df79a982827874195a706e09eeb1c22b9d36","gitBlob":"dd1eee380784cb007e5929e8893540613d43281a"},"tools/ci/cache_focused/prior-provider.original.json":{"bytes":291910,"sha256":"524fbf6bab52fced656a1e7188e67e690aea33c7f9df059efbaf4e2abd290d23","gitBlob":"b470b07328b7f25b49bcbac053aef7b193762974"},"tools/ci/cache_focused/qualification-profile.original.json":{"bytes":6135,"sha256":"841cd6916f5a5af8b52ab23c2d2665b0a026320f86d27d33297f6c559641c20a","gitBlob":"db574f050f48edfcfb722ff4d874aa9126b873c8"},"tools/ci/cache_focused/qualification_contract.py":{"bytes":14396,"sha256":"c21beb917f0bd2e0d8955c88955413d9b962173719f9cbbcd2b17cec8167ff2c","gitBlob":"df1f7361d5a25d97aca8c9e5b0497b2cb7be1fc1"},"tools/ci/cache_focused/reuse-authority.original.json":{"bytes":7521,"sha256":"0c4cc03a185900bd95df5e10fa878acb4ca11ffa4f74b6142821fa28ee24266f","gitBlob":"65a91a1502b9413f5b4af93c65ce93e5b0bcb586"},"tools/ci/cache_focused/run.py":{"bytes":33121,"sha256":"52c8f69e41e2e715b229e4162a30ec2280fbd651877517cd4b60b92e50fc8218","gitBlob":"66ef8ed0fe824a8adb33010458d8b3b0183dbfe0"},"tools/ci/cache_focused/source-authorities.original.json":{"bytes":638866,"sha256":"dc6ab032e63a4b342bc951b33155fbb9253229e14786bf47230de8aaac4a8553","gitBlob":"8deab41673da84568440cb5402c419000a50fa39"},"tools/ci/cache_focused/test-inventory.original.json":{"bytes":199582,"sha256":"4039231bbb17a35464b412ae460f5c2725987414bcab49bc8059356e337d16ee","gitBlob":"6a1dd5f7a6130ecefae9ce25fc3a726d37fa52e8"}}')
+          CONTROLLER_FILE_ORDER=['.github/workflows/p10r15-cache-focused.yml', 'tools/ci/cache_focused/run.py', 'tools/ci/cache_focused/format.py', 'tools/ci/cache_focused/hosted_source.py', 'tools/ci/cache_focused/qualification_contract.py', 'tools/ci/cache_focused/owned_source_process.py', 'tools/ci/cache_focused/test-inventory.original.json', 'tools/ci/cache_focused/source-authorities.original.json', 'tools/ci/cache_focused/qualification-profile.original.json', 'tools/ci/cache_focused/format-profile.original.json', 'tools/ci/cache_focused/acquire_original.py', 'tools/ci/cache_focused/original_failure_intake.py', 'tools/ci/cache_focused/reuse-authority.original.json', 'tools/ci/cache_focused/prior-provider.original.json', 'tools/ci/cache_focused/prior-controller.original.json', 'tools/ci/cache_focused/prior-failure-reader.original.py', 'tools/ci/cache_focused/continuation-profile.original.json', 'tools/ci/cache_focused/module_prerequisite.py', 'tools/ci/cache_focused/dependency-binding.original.json']
+          stage="admission"
+          def require(ok,code):
+              if not ok: raise RuntimeError(code)
+          def alarm(signum,frame):
+              raise TimeoutError("CUSTODY_WHOLE90")
+          signal.signal(signal.SIGALRM,alarm);signal.alarm(90)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          token=os.environ.pop("GH_TOKEN")
+          def api(path,cap=262144):
+              require(time.monotonic()-START<75,"NETWORK_FINAL_RESERVE")
+              url="https://api.github.com/repos/"+REPO+path
+              req=urllib.request.Request(url,headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"cherri-original-artifact-custody"})
+              with opener.open(req,timeout=15) as response:
+                  require(response.status==200,"API_STATUS")
+                  raw=response.read(cap+1)
+              require(len(raw)<=cap,"API_BODY_CAP")
+              return json.loads(raw),raw
+          try:
+              require(os.environ["GITHUB_REPOSITORY"]==REPO and os.environ["GITHUB_EVENT_NAME"]=="create","REAL_GITHUB_REPOSITORY_EVENT")
+              with open(os.environ["GITHUB_EVENT_PATH"],encoding="utf-8") as stream:event=json.load(stream)
+              require(event.get("ref_type")=="branch" and event.get("ref")=="probe/cherri-p10r15-selector-original-intake-d039677-20261201","EXACT_CREATE_REF")
+              require(not DESTINATION.exists() and not DESTINATION.is_symlink(),"FRESH_METADATA_CUSTODY_OUTPUT")
+              require(shutil.disk_usage(DESTINATION.parent).free>=8*1024**3,"ARTIFACT_CUSTODY_DISK_ADMISSION")
+              stage="original-run-metadata"
+              run,run_raw=api("/actions/runs/"+str(RUN))
+              require(run["id"]==RUN and run["head_sha"]==SOURCE and run["run_attempt"]==1 and run["status"]=="completed" and run["conclusion"]=="success" and run["event"]=="create","EXACT_ORIGINAL_SUCCESSFUL_RUN")
+              require(run["repository"]["full_name"]==REPO,"ORIGINAL_REPOSITORY")
+              stage="original-artifact-metadata"
+              artifact,artifact_raw=api("/actions/artifacts/"+str(ARTIFACT))
+              require(artifact["id"]==ARTIFACT and artifact["name"]=="pagination155-selector-ff4a5d8-46590778919-1" and artifact["size_in_bytes"]==EXPECTED_BYTES and artifact["digest"]=="sha256:"+EXPECTED_SHA and artifact["expired"]is False,"EXACT_ORIGINAL_ARTIFACT")
+              require(artifact["workflow_run"]["id"]==RUN and artifact["workflow_run"]["head_sha"]==SOURCE,"ARTIFACT_RUN_JOIN")
+              stage="actual-job-and-publication-identities"
+              jobs,jobs_raw=api("/actions/runs/"+str(RUN)+"/jobs?filter=all&per_page=100")
+              require(jobs["total_count"]==len(jobs["jobs"])==1,"EXACT_ORIGINAL_ONE_JOB")
+              job=jobs["jobs"][0]
+              require(job["id"]==142447814645 and job["run_id"]==RUN and job["run_attempt"]==1 and
+                      job["head_sha"]==SOURCE and job["name"]=="cache-focused" and job["status"]=="completed" and
+                      job["conclusion"]=="success" and all(x["conclusion"]=="success" for x in job["steps"]),
+                      "ACTUAL_COMPLETE_SELECTOR_JOB_SUCCESS")
+              commit,commit_raw=api("/git/commits/"+SOURCE)
+              source_commit,source_commit_raw=api("/git/commits/"+COMPILER)
+              require(commit["sha"]==SOURCE and commit["tree"]["sha"]==CONTROLLER_TREE and
+                      [v["sha"] for v in commit["parents"]]==[COMPILER] and
+                      source_commit["sha"]==COMPILER and source_commit["tree"]["sha"]==COMPILER_TREE and
+                      [v["sha"] for v in source_commit["parents"]]==SOURCE_PARENTS,"ACTUAL_SOURCE_AND_CONTROLLER_ANCESTRY")
+              stage="artifact-download-location"
+              req=urllib.request.Request("https://api.github.com/repos/"+REPO+"/actions/artifacts/"+str(ARTIFACT)+"/zip",headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
+              require(time.monotonic()-START<75,"NETWORK_FINAL_RESERVE")
+              try:
+                  response=opener.open(req,timeout=15)
+              except urllib.error.HTTPError as error:
+                  require(error.code in (301,302,303,307,308),"ARTIFACT_REDIRECT_STATUS")
+                  location=error.headers.get("Location","");error.close()
+              else:
+                  response.close();raise RuntimeError("EXPECTED_SIGNED_ARTIFACT_REDIRECT")
+              del req,token
+              parsed=urllib.parse.urlsplit(location)
+              require(parsed.scheme=="https" and not parsed.username and not parsed.password and parsed.port in (None,443),"SIGNED_HTTPS_ARTIFACT_LOCATION")
+              require(parsed.hostname and any(parsed.hostname.endswith(suffix) for suffix in (".blob.core.windows.net",".actions.githubusercontent.com",".githubusercontent.com",".amazonaws.com")),"KNOWN_ARTIFACT_STORAGE_ORIGIN")
+              stage="original-zip-bytes"
+              # No GitHub Authorization header follows the provider's cross-origin URL.
+              require(time.monotonic()-START<75,"NETWORK_FINAL_RESERVE")
+              with opener.open(urllib.request.Request(location,headers={"User-Agent":"cherri-original-artifact-custody"}),timeout=15) as response:
+                  require(response.status==200,"ZIP_RESPONSE_STATUS")
+                  raw=response.read(EXPECTED_BYTES+1)
+              del location
+              require(len(raw)==EXPECTED_BYTES and hashlib.sha256(raw).hexdigest()==EXPECTED_SHA,"COMPLETE_ORIGINAL_ZIP_BYTES")
+
+              DESTINATION.mkdir(mode=0o700)
+              def save(name,body):
+                  path=DESTINATION/name;path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+                  with path.open("xb") as output:output.write(body);output.flush();os.fsync(output.fileno())
+                  require(path.stat().st_size==len(body),"RETAINED_ORIGINAL_SIZE")
+                  return {"member":name,"bytes":len(body),"sha256":hashlib.sha256(body).hexdigest()}
+              save("artifact.original.zip",raw)
+              save("original-run.provider.original.json",run_raw);save("original-artifact.provider.original.json",artifact_raw)
+              save("original-jobs.provider.original.json",jobs_raw)
+              save("original-controller-commit.provider.original.json",commit_raw)
+              save("original-source-commit.provider.original.json",source_commit_raw)
+
+              stage="complete-original-zip"
+              retained={};inventory=[];total=0
+              with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                  infos=archive.infolist()
+                  require(len(infos)==EXPECTED_MEMBERS and len({i.filename for i in infos})==len(infos),"EXACT625_UNIQUE_ORIGINAL_MEMBERS")
+                  for item in infos:
+                      parts=item.filename.split("/")
+                      require(item.filename and not item.filename.startswith("/") and "\\" not in item.filename and
+                              "\x00" not in item.filename and all(p not in ("",".","..") and ":" not in p for p in parts),
+                              "SAFE_ORIGINAL_MEMBER_NAME")
+                      require(not item.is_dir() and not item.flag_bits&1 and
+                              stat.S_IFMT(item.external_attr>>16) in (0,stat.S_IFREG) and
+                              item.compress_type in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED) and
+                              0<=item.file_size<=64*1024**2,"REGULAR_BOUNDED_ORIGINAL_MEMBER")
+                      total+=item.file_size;require(total<=512*1024**2,"ORIGINAL_EXPANDED_TOTAL_CAP")
+                      chunks=[];digest=hashlib.sha256();count=0
+                      with archive.open(item) as stream:
+                          while True:
+                              chunk=stream.read(1024**2)
+                              if not chunk:break
+                              count+=len(chunk);require(count<=item.file_size,"ORIGINAL_MEMBER_SIZE")
+                              digest.update(chunk);chunks.append(chunk)
+                      require(count==item.file_size,"COMPLETE_ORIGINAL_CRC_AND_SIZE")
+                      retained[item.filename]=b"".join(chunks)
+                      inventory.append({"member":item.filename,"bytes":count,"sha256":digest.hexdigest(),
+                          "crc32":item.CRC,"compressedBytes":item.compress_size,"externalAttributes":item.external_attr})
+              def encoded_json(value):return (json.dumps(value,sort_keys=True,indent=2)+"\n").encode()
+              def pin(body):return {"bytes":len(body),"sha256":hashlib.sha256(body).hexdigest()}
+              def unique_pairs(pairs):
+                  out={}
+                  for k,v in pairs:
+                      require(k not in out,"DUPLICATE_ORIGINAL_JSON_KEY");out[k]=v
+                  return out
+              def obj(name):
+                  require(name in retained,"EXACT_ORIGINAL_MEMBER_PRESENT:"+name)
+                  return json.loads(retained[name],object_pairs_hook=unique_pairs)
+              def same_wire(a,b):return json.loads(json.dumps(a))==json.loads(json.dumps(b))
+              def check():
+                  require(time.monotonic()-START<90,"CUSTODY_WHOLE90")
+              def finite(value):return type(value) in (int,float) and math.isfinite(value) and value>=0
+              expected_members=set()
+              def needed(name):
+                  require(name in retained,"REQUIRED_ORIGINAL_MEMBER:"+name)
+                  expected_members.add(name)
+                  return retained[name]
+              def needobj(name):
+                  needed(name);return obj(name)
+              def snapshot(root,kind):
+                  a=needobj(root+"/"+kind+"-before.original.json")
+                  b=needobj(root+"/"+kind+"-after.original.json")
+                  require(a==b,"COMPLETE_"+kind.upper()+"_BEFORE_AFTER_EQUAL")
+                  return a
+              def source_merkle(files):
+                  root={}
+                  for name,row in files.items():
+                      require(isinstance(name,str) and name and not name.startswith("/") and
+                              all(part not in ("",".","..",".git") for part in name.split("/")),"SOURCE_PATH")
+                      require(type(row["bytes"]) is int and 0<=row["bytes"]<=128*1024**2 and
+                              re.fullmatch("[0-9a-f]{40}",row["blob"]) and re.fullmatch("[0-9a-f]{64}",row["sha256"]) and
+                              type(row["mode"]) is int and row["mode"] in (420,493),"SOURCE_BYTE_ROW")
+                      node=root
+                      for part in name.split("/")[:-1]:
+                          require(part not in node or isinstance(node[part],dict),"SOURCE_FILE_DIRECTORY_COLLISION")
+                          node=node.setdefault(part,{})
+                      require(name.split("/")[-1] not in node,"SOURCE_UNIQUE_PATH")
+                      node[name.split("/")[-1]]=("100755" if row["mode"]&0o111 else "100644",row["blob"])
+                  def tree(node):
+                      body=b""
+                      for name,value in sorted(node.items(),key=lambda x:(x[0]+("/" if isinstance(x[1],dict) else "")).encode()):
+                          mode,digest=("40000",tree(value)) if isinstance(value,dict) else value
+                          body+=mode.encode()+b" "+name.encode()+b"\0"+bytes.fromhex(digest)
+                      return hashlib.sha1(("tree %d\0"%len(body)).encode()+body).hexdigest()
+                  return tree(root)
+              def complete_process(row):
+                  require(row.get("status") == "PASS" and row.get("exitCode") == 0 and
+                          row.get("error") is None and not row.get("timedOut") and not row.get("cancelled") and
+                          not row.get("wholeDeadlineExceeded") and not row.get("streamHashIncomplete"),
+                          "ORIGINAL_PREREQUISITE_PROCESS_PASSED")
+                  clean = row["cleanup"]
+                  require(clean["parentReaped"] and clean["after"]["state"] == "ABSENT" and
+                          clean["signals"] == [] and clean["errors"] == [] and
+                          all(row[k]["complete"] for k in ("stdout","stderr")),
+                          "ORIGINAL_PREREQUISITE_GROUP_AND_STREAMS_CLOSED")
+              groups=[]
+              def processes(root,result,count,whole):
+                  rows=result["processes"]
+                  require(len(rows)==len({r["name"] for r in rows})==count,"EXACT_PHASE_OWNED_GROUP_COUNT")
+                  for i,row in enumerate(rows,1):
+                      check();complete_process(row)
+                      require(row["name"].startswith("%03d-"%i) and
+                              needobj(root+"/commands/"+row["name"]+".process.original.json")==row,"RAW_PROCESS_EXACT")
+                      start=needobj(root+"/commands/"+row["name"]+".start.original.json")
+                      require(start["ownershipVerified"] is True and
+                              all(start[k]==row[k] for k in ("name","argv","pid","pgid","sid")) and
+                              all(type(row[k]) is int and row[k]>0 for k in ("pid","pgid","sid")),"RAW_START_OWNERSHIP")
+                      require(row["pid"]==row["pgid"]==row["sid"] and row["wholeOwnerSeconds"]==whole and
+                              finite(row["commandSeconds"]) and row["commandSeconds"]>0 and
+                              finite(row["elapsedSeconds"]) and finite(row["effectiveCommandSeconds"]) and
+                              row["elapsedSeconds"]<=row["commandSeconds"]+8 and
+                              row["effectiveCommandSeconds"]<=row["commandSeconds"]+row["elapsedSeconds"],
+                              "ORIGINAL_TIME_AND_CLEANUP_BOUNDS")
+                      for stream in ("stdout","stderr"):
+                          body=needed(root+"/commands/"+row["name"]+"."+stream+".original")
+                          require(pin(body)=={k:row[stream][k] for k in ("bytes","sha256")} and
+                                  len(body)<=64*1024**2,"FULL_ORIGINAL_STREAM_PIN")
+                      groups.append({"phase":root,"name":row["name"],"processSHA256":pin(retained[root+"/commands/"+row["name"]+".process.original.json"])["sha256"],
+                                     "elapsedSeconds":row["elapsedSeconds"],"parentReaped":True,"groupAfter":"ABSENT"})
+                  require(finite(result["elapsedSeconds"]) and result["elapsedSeconds"]<whole,"ACTUAL_PHASE_WHOLE_BOUND")
+                  return rows
+              p=ORIGINAL_PREFIX
+              result=needobj(p+"/result.original.json")
+              require(pin(retained[p+"/result.original.json"])=={"bytes":RESULT_BYTES,"sha256":RESULT_SHA},
+                      "EXACT_CURRENT_SELECTOR_RESULT_ORIGINAL")
+              require(result["schema"]=="cherri-hosted-pagination155-retained-go-selector-continuation/1" and
+                      result["status"]=="PASS_REUSED_ORIGINAL_FIVE_GO_THREE_MODELS_AND_NEW_SELECTOR_ONLY" and
+                      result["source"]==COMPILER and result["tree"]==COMPILER_TREE and result["sourceParents"]==SOURCE_PARENTS and
+                      result["controller"]==SOURCE and result["runId"]==RUN and result["attempt"]==1 and
+                      result["sourceUnchanged"] is True and result["qualificationComplete"] is True and
+                      result["failures"]==[] and result["goTests"]==[] and len(result["models"])==1 and
+                      len(result["reusedGoTests"])==5 and len(result["reusedModels"])==3 and
+                      result["currentGoInvocations"]==result["currentFormattingInvocations"]==
+                      result["currentModuleProducerInvocations"]==0 and result["nativeExecution"] is False and
+                      result["sourceWrites"] is False and result["privateCorpusRead"] is False and
+                      result["formalAcceptanceGranted"] is False and result["fullProjectAcceptance"] is False,
+                      "CURRENT_SELECTOR_ONLY_AND_RETAINED_ORIGINAL_SCOPE")
+              require((result["wholeSeconds"],result["compilationInclusiveChildSeconds"],result["goTestSeconds"],
+                       result["modelChildSeconds"],result["cleanupSeconds"],result["finalReserveSeconds"],
+                       result["graphSteps"],result["graphRepeatItems"])==(900,600,180,180,8,60,20000,1000),
+                      "UNCHANGED_ORIGINAL_EXECUTION_BOUNDS")
+              sr=snapshot(p,"source");cs=snapshot(p,"controller")
+              require(sr["source"]==COMPILER and sr["tree"]==COMPILER_TREE and len(sr["files"])==8460 and
+                      sum(n.endswith(".go") or n in ("go.mod","go.sum") for n in sr["files"])==1169 and
+                      source_merkle(sr["files"])==COMPILER_TREE,"COMPLETE8460_CURRENT_SOURCE_MERKLE")
+              require(cs["source"]==SOURCE and cs["tree"]==CONTROLLER_TREE and set(cs["files"])==set(CONTROLLER_PINS),
+                      "EXACT19_EXECUTED_CONTROLLER_INPUTS")
+              composed=dict(sr["files"]);controls={}
+              for name,expected in CONTROLLER_PINS.items():
+                  body=needed(p+"/controller-originals/"+name);actual=cs["files"][name]
+                  require(pin(body)=={k:expected[k] for k in ("bytes","sha256")} and
+                          hashlib.sha1(("blob %d\0"%len(body)).encode()+body).hexdigest()==expected["gitBlob"] and
+                          actual=={"bytes":expected["bytes"],"sha256":expected["sha256"],"blob":expected["gitBlob"],"mode":420},
+                          "INDEPENDENTLY_PINNED_EXECUTED_CONTROLLER_BYTES")
+                  controls[name]=body;composed[name]=actual
+              require(len(composed)==8479 and source_merkle(composed)==CONTROLLER_TREE,
+                      "COMPLETE_PUBLISHED_CONTROLLER_MERKLE")
+              event=needobj(p+"/github-event.original.json")
+              require(event["ref_type"]=="branch" and event["ref"]=="probe/cherri-p10r15-selector-only-ff4a5d8-20261201" and
+                      event["repository"]["full_name"]==REPO,"ORIGINAL_SELECTOR_CREATE_EVENT")
+              auth=json.loads(controls["tools/ci/cache_focused/source-authorities.original.json"],object_pairs_hook=unique_pairs)
+              selection=json.loads(controls["tools/ci/cache_focused/test-inventory.original.json"],object_pairs_hook=unique_pairs)
+              reuse=json.loads(controls["tools/ci/cache_focused/reuse-authority.original.json"],object_pairs_hook=unique_pairs)
+              require(auth["source"]==selection["source"]==COMPILER and auth["tree"]==selection["tree"]==COMPILER_TREE and
+                      selection["status"]=="BOUND" and len(selection["rootParents"])==selection["rootParentCount"]==155,
+                      "EXACT_CURRENT_SOURCE_AND_ALL155_CASES")
+              for field in ("candidateFiles","repairFiles","dependencyFiles","selectedCurrentRows"):
+                  for name,row in auth[field].items():
+                      observed=sr["files"][name]
+                      require(all(observed[k]==row[k] for k in ("bytes","sha256","blob")) and
+                              (observed["mode"]&0o111)==(int(row["mode"],8)&0o111),"EXACT_CURRENT_AUTHORITY:"+name)
+              require(len(auth["candidateFiles"])==30 and len(auth["dependencyFiles"])==66 and
+                      len(auth["selectedCurrentRows"])==1616,"EXACT_CURRENT_SELECTED_INPUT_COUNTS")
+              capacity=needobj(p+"/admission.original.json")
+              require(capacity["admission"]=={"disk":8*1024**3,"memory":4*1024**3,"shm":384*1024**2} and
+                      capacity["live"]=={"disk":2*1024**3,"memory":2*1024**3,"shm":192*1024**2} and
+                      all(capacity["observed"][k]>=v for k,v in capacity["admission"].items()) and
+                      all(result["minimumCapacity"][k]>=v for k,v in capacity["live"].items()),
+                      "ORIGINAL_HOSTED_ADMISSION_AND_LIVE_FLOORS")
+              pr=processes(p,result,21,900)
+              labels=["replace","identity","status","tree","replace","identity","status","tree","source-parents",
+                      "controller-parent","acquire-exact-original-artifact","independent-original-five-go-intake",
+                      "verify-paginate-selector-graphs","replace","identity","status","tree","replace","identity","status","tree"]
+              require([r["name"] for r in pr]==["%03d-%s"%(i,n) for i,n in enumerate(labels,1)],
+                      "EXACT21_PROCESS_ORDER_AND_NO_OTHER_COMMAND")
+              original_base="/home/runner/work/_temp/"+p
+              source_root="/home/runner/work/cherri/cherri/source"
+              controller_root="/home/runner/work/cherri/cherri/controller"
+              controller_q=controller_root+"/tools/ci/cache_focused"
+              git_commands={
+                  "replace":["replace","-l"],"identity":["rev-parse","HEAD","HEAD^{tree}"],
+                  "status":["status","--porcelain=v1","--untracked-files=all"],
+                  "tree":["ls-tree","-rz","--full-tree","HEAD"],
+                  "source-parents":["show","-s","--format=%P","HEAD"],
+                  "controller-parent":["show","-s","--format=%P","HEAD"]}
+              for i,row in enumerate(pr,1):
+                  start=needobj(p+"/commands/"+row["name"]+".start.original.json")
+                  require(start["startedAt"]==row["startedAt"] and
+                          row["cleanup"]["noLiveGroupMembers"] is True and
+                          row["cleanup"]["after"]=={"state":"ABSENT","kernelGroupExists":False,"live":False,"members":[]},
+                          "EXACT_START_CLOCK_AND_KERNEL_GROUP_CLOSURE")
+                  require(datetime.datetime.fromisoformat(row["finishedAt"])>=datetime.datetime.fromisoformat(row["startedAt"]),
+                          "ORIGINAL_PROCESS_WALL_CLOCK_ORDER")
+                  if i in (11,12,13):
+                      expected={11:["/usr/bin/python3","-I","-B",controller_q+"/acquire_original.py",original_base+"/original-acquisition"],
+                                12:["/usr/bin/python3","-I","-B",controller_q+"/original_failure_intake.py",
+                                    original_base+"/original-acquisition/artifact.original.zip",original_base+"/original-intake",
+                                    original_base+"/source-before.original.json",original_base+"/declared-selection.original.json"],
+                                13:["/usr/bin/python3","-B",source_root+"/tools/p10r15/verify_paginate_selector_graphs.py",
+                                    original_base+"/original-intake/selector-graphs"]}[i]
+                      require(row["argv"]==expected and row["commandSeconds"]==180,
+                              "EXACT_ORIGINAL_ACQUISITION_INTAKE_SELECTOR_ARGV")
+                  else:
+                      location=controller_root if i in (5,6,7,8,10,18,19,20,21) else source_root
+                      tail=git_commands[labels[i-1]]
+                      if labels[i-1]=="tree" and location==controller_root:tail=tail+["--",*CONTROLLER_FILE_ORDER]
+                      require(row["argv"]==["git","--no-replace-objects","-C",location,*tail] and row["commandSeconds"]==20,
+                              "EXACT_ORIGINAL_READONLY_GIT_ARGV")
+                      require(needed(p+"/commands/"+row["name"]+".stderr.original")==b"","READONLY_GIT_STDERR_EMPTY")
+              require(needed(p+"/commands/009-source-parents.stdout.original").decode().split()==SOURCE_PARENTS and
+                      needed(p+"/commands/010-controller-parent.stdout.original").decode().split()==[COMPILER],
+                      "ACTUAL_ORDERED_SOURCE_AND_CONTROLLER_PARENT_OUTPUTS")
+              declared=needobj(p+"/declared-selection.original.json")
+              intent=needobj(p+"/intent.original.json")
+              require(declared["inventorySHA256"]==CONTROLLER_PINS["tools/ci/cache_focused/test-inventory.original.json"]["sha256"] and
+                      declared["packages"]["github.com/electrikmilk/cherri"]==selection["rootParents"] and
+                      intent["currentGoCommands"]==[] and intent["reusedOriginalGoCommands"]==5 and
+                      intent["originalRunId"]==46575328188 and intent["originalController"]=="65e5edc89f343e3cfcb9c9c0c65c7f2953f354fa" and
+                      intent["models"]==[pr[12]["argv"]] and intent["source"]==COMPILER and intent["tree"]==COMPILER_TREE and
+                      intent["profile"]=={"whole":900,"acquisitionChild":180,"intakeChild":180,"modelChild":180,"cleanup":8,"finalReserve":60} and
+                      intent["modelBounds"]=={"steps":20000,"repeatItems":1000} and intent["sourceWrites"] is False,
+                      "ACTUAL_DECLARED_SELECTOR_ONLY_INTENT")
+              require(intent["environment"]["GOMAXPROCS"]=="1" and intent["environment"]["GOFLAGS"]=="-p=1 -mod=readonly" and
+                      intent["environment"]["GOMEMLIMIT"]=="1GiB" and
+                      intent["environment"]["GOPROXY"]==intent["environment"]["GOSUMDB"]=="off" and
+                      "GH_TOKEN" not in intent["environment"],"ORIGINAL_RESOURCE_AND_SECRET_FREE_ENVIRONMENT")
+              original_zip=needed(p+"/original-acquisition/artifact.original.zip")
+              require(pin(original_zip)=={"bytes":17818890,"sha256":"bbc16258a1eb8dae4a6c2c5301b7616961103b0107431eb29eb71c642814072c"},
+                      "FULL_RETAINED_ORIGINAL_FAILED_ARTIFACT")
+              acq=needobj(p+"/original-acquisition/result.original.json")
+              acqmeta=needobj(p+"/original-acquisition/artifact-metadata.original.json")
+              require(acq["status"]=="PASS_EXACT_NATIVE_GITHUB_ORIGINAL_ARTIFACT_ONLY" and
+                      acq["sourceRunId"]==46575328188 and acq["artifactId"]==15451328668 and
+                      acq["sourceController"]=="65e5edc89f343e3cfcb9c9c0c65c7f2953f354fa" and
+                      acq["consumerRunId"]==RUN and acq["consumerController"]==SOURCE and
+                      acq["tokenPersisted"] is False and acq["retryCount"]==acq["GoInvocations"]==0 and
+                      {k:acq["archive"][k] for k in ("bytes","sha256")}==pin(original_zip) and
+                      acq["archive"]["path"]==original_base+"/original-acquisition/artifact.original.zip",
+                      "ORIGINAL_ACQUISITION_CONSUMER_AND_COMPLETE_ZIP_JOIN")
+              require(acqmeta["id"]==15451328668 and acqmeta["size_in_bytes"]==len(original_zip) and
+                      acqmeta["digest"]=="sha256:"+pin(original_zip)["sha256"] and acqmeta["expired"] is False and
+                      acqmeta["workflow_run"]["id"]==46575328188 and
+                      acqmeta["workflow_run"]["head_sha"]=="65e5edc89f343e3cfcb9c9c0c65c7f2953f354fa",
+                      "ORIGINAL_FAILED_ARTIFACT_PROVIDER_IDENTITY")
+              require([r["role"] for r in acq["requests"]]==["artifactMetadata","archiveLocation","archivePayload"] and
+                      all(finite(r["elapsedSeconds"]) for r in acq["requests"]) and
+                      acq["requests"][0]["host"]==acq["requests"][1]["host"]=="api.github.com" and
+                      acq["requests"][2]["authorizationForwarded"] is False and
+                      acq["requests"][2]["httpStatus"]==200 and acq["elapsedSeconds"]<180,
+                      "ACTUAL_TOKEN_BOUNDARY_AND_NO_RETRY_ACQUISITION")
+              for number,subdir in ((11,"original-acquisition"),(12,"original-intake")):
+                  label=pr[number-1]["name"]
+                  require(needed(p+"/commands/"+label+".stderr.original")==b"","ORIGINAL_FILE_INTAKE_STDERR_EMPTY")
+                  marker=json.loads(needed(p+"/commands/"+label+".stdout.original"),object_pairs_hook=unique_pairs)
+                  actual=needed(p+"/"+subdir+"/result.original.json")
+                  require(marker["path"]==original_base+"/"+subdir+"/result.original.json" and
+                          {k:marker[k] for k in ("bytes","sha256")}==pin(actual),"ORIGINAL_FILE_INTAKE_RESULT_MARKER")
+              for field in ("originalArtifact","originalArtifactAfter"):
+                  require({k:result[field][k] for k in ("bytes","sha256")}==pin(original_zip),"BEFORE_AFTER_RETAINED_ORIGINAL_ZIP")
+              old_actual=needobj(p+"/original-intake/result.original.json")
+              require({k:result["originalGoIntake"][k] for k in ("bytes","sha256")}==pin(retained[p+"/original-intake/result.original.json"]) and
+                      {k:intent["originalIntake"][k] for k in ("bytes","sha256")}==pin(retained[p+"/original-intake/result.original.json"]),
+                      "ACTUAL_ORIGINAL_INTAKE_FULL_BYTES")
+              stage="unchanged-file-only-original70-revalidation"
+              # Re-execute only the already-qualified file-only reader. Its complete code is
+              # authenticated above; no Go/model subprocess or candidate model is imported.
+              # Its exact path contract needs a fresh ORIGINAL_PREFIX leaf under RUNNER_TEMP.
+              revalidation=Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)/p
+              require(not revalidation.exists() and not revalidation.is_symlink(),"FRESH_ORIGINAL_REVALIDATION_NAMESPACE")
+              revalidation.mkdir(mode=0o700)
+              for rel,body in (("source-before.original.json",retained[p+"/source-before.original.json"]),
+                               ("declared-selection.original.json",retained[p+"/declared-selection.original.json"]),
+                               ("original-acquisition/artifact.original.zip",original_zip)):
+                  target=revalidation/rel;target.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+                  with target.open("xb") as stream:stream.write(body);stream.flush();os.fsync(stream.fileno())
+                  require(target.read_bytes()==body,"FRESH_REVALIDATION_INPUT_EXACT")
+              control_root=DESTINATION/"executed-controller-originals"
+              for name,body in controls.items():save("executed-controller-originals/"+name,body)
+              validator=control_root/"tools/ci/cache_focused/original_failure_intake.py"
+              validator_body=validator.read_bytes()
+              require(pin(validator_body)=={"bytes":30928,"sha256":"6eb41ee762bc1c666cd6d7926703ee9c92600eb00bbfe9c1f2721d0a57cad90e"},
+                      "UNCHANGED_COMPLETE_ORIGINAL70_FILE_ONLY_READER")
+              captured=io.StringIO();old_argv=list(sys.argv)
+              ns={"__name__":"__main__","__file__":str(validator)}
+              try:
+                  sys.argv=[str(validator),str(revalidation/"original-acquisition/artifact.original.zip"),
+                            str(revalidation/"original-intake"),str(revalidation/"source-before.original.json"),
+                            str(revalidation/"declared-selection.original.json")]
+                  with contextlib.redirect_stdout(captured):
+                      try:exec(compile(validator_body,str(validator),"exec"),ns)
+                      except SystemExit as exit_result:
+                          require(exit_result.code==0,"QUALIFIED_ORIGINAL70_FILE_ONLY_REVALIDATION_PASSED")
+                      else:raise RuntimeError("QUALIFIED_ORIGINAL_READER_REQUIRED_TERMINAL")
+              finally:
+                  sys.argv[:]=old_argv
+              check()
+              replay_stdout=captured.getvalue().encode()
+              save("revalidation.stdout.original",replay_stdout)
+              fresh_root=revalidation/"original-intake"
+              fresh_body=(fresh_root/"result.original.json").read_bytes()
+              fresh=json.loads(fresh_body,object_pairs_hook=unique_pairs)
+              reproduced_marker=json.loads(replay_stdout,object_pairs_hook=unique_pairs)
+              require(reproduced_marker["status"]==fresh["status"]==
+                      "PASS_ORIGINAL_FULL155_FIVE_GO_THREE_MODELS_FAILED_SELECTOR_CUSTODY_ONLY" and
+                      {k:reproduced_marker[k] for k in ("bytes","sha256")}==pin(fresh_body) and
+                      reproduced_marker["path"]==str(fresh_root/"result.original.json"),
+                      "FRESH_FILE_ONLY_VALIDATOR_ACTUAL_RESULT")
+              # The only differences permitted between the retained original file-only
+              # receipt and this independently executed reader are its real clock, its
+              # fresh filesystem namespace, and the derived input-pin file's serialization.
+              def normalized_path(value,original):
+                  require(type(value) is str,"EXACT_VALIDATOR_PATH_TEXT")
+                  roots=[(original_base if original else str(revalidation),"$RUN_OUTPUT"),
+                         (controller_q if original else str(validator.parent),"$VALIDATOR_CONTROLS")]
+                  for root,label in roots:
+                      if value==root or value.startswith(root+"/"):return label+value[len(root):]
+                  raise RuntimeError("UNDECLARED_ORIGINAL_VALIDATOR_PATH")
+              original_input=needobj(p+"/original-intake/input-pins.original.json")
+              fresh_input=json.loads((fresh_root/"input-pins.original.json").read_bytes(),object_pairs_hook=unique_pairs)
+              def input_rows(rows,original):
+                  require(type(rows) is list and all(set(r)=={"path","bytes","sha256"} for r in rows),
+                          "EXACT_READER_INPUT_PIN_ROWS")
+                  return [{**r,"path":normalized_path(r["path"],original)} for r in rows]
+              require(input_rows(original_input,True)==input_rows(fresh_input,False),
+                      "ALL_ORIGINAL_READER_INPUT_BYTES_AND_EXACT_NAMESPACE_MAP")
+              def normalize_receipt(value,original):
+                  value=json.loads(json.dumps(value))
+                  for key in ("startedUTC","finishedUTC","elapsedSeconds"):
+                      require(key in value,"ORIGINAL_READER_CLOCK_FIELD")
+                  require(finite(value["elapsedSeconds"]) and value["elapsedSeconds"]<180 and
+                          datetime.datetime.fromisoformat(value["finishedUTC"])>=datetime.datetime.fromisoformat(value["startedUTC"]),
+                          "ORIGINAL_AND_REVALIDATION_FILE_READER_CLOCKS")
+                  for key in ("startedUTC","finishedUTC","elapsedSeconds"):del value[key]
+                  for key in ("failureContext","memberInventory","namedOutcomes","inputs"):
+                      row=value[key];raw_body=(retained[p+"/original-intake/"+Path(row["path"]).name] if original else
+                                             (fresh_root/Path(row["path"]).name).read_bytes())
+                      require({k:row[k] for k in ("bytes","sha256")}==pin(raw_body),"ACTUAL_VALIDATOR_OUTPUT_PIN")
+                      row["path"]=normalized_path(row["path"],original)
+                      if key=="inputs":
+                          del row["bytes"];del row["sha256"]
+                  value["archive"]["path"]=normalized_path(value["archive"]["path"],original)
+                  for item in value["graphPaths"].values():item["path"]=normalized_path(item["path"],original)
+                  return value
+              require(normalize_receipt(old_actual,True)==normalize_receipt(fresh,False),
+                      "ALL_ARCHIVED_ORIGINAL70_RECEIPT_FIELDS_MATCH_FRESH_VALIDATION")
+              old_subtree={n[len(p+"/original-intake/"):] for n in retained if n.startswith(p+"/original-intake/")}
+              actual_fresh_files={str(n.relative_to(fresh_root)):n for n in fresh_root.rglob("*") if n.is_file()}
+              require(set(actual_fresh_files)==old_subtree,"COMPLETE_ORIGINAL_INTAKE_OUTPUT_MEMBER_BIJECTION")
+              for rel,path in actual_fresh_files.items():
+                  check();require(path.resolve(strict=True)==path and path.is_file() and not path.is_symlink(),
+                                  "ORDINARY_REVALIDATED_MEMBER")
+                  body=needed(p+"/original-intake/"+rel)
+                  if rel not in ("result.original.json","input-pins.original.json"):
+                      require(path.read_bytes()==body,"UNCHANGED_FULL_ORIGINAL_READER_OUTPUT_BYTES")
+              require(fresh["originalGroups"]=={"producer":28,"format":20,"module":22,"all":70} and
+                      len(fresh["reusedGoSummary"])==5 and len(fresh["reusedModelSummary"])==3 and
+                      fresh["currentGoReplayCount"]==fresh["currentModelReplayCount"]==0 and
+                      fresh["completeSourceDeltaExactlyTwoReviewedPythonFiles"] is True and
+                      fresh["continuationSource"]==COMPILER and fresh["continuationTree"]==COMPILER_TREE,
+                      "COMPLETE_ORIGINAL70_AND_TWO_FILE_CURRENT_SOURCE_REVALIDATION")
+              old_index=ns["index"];old_phase=ns["phase_data"];old_models=fresh["reusedModelSummary"]
+              # The original validator already closes all70 groups and the preserved
+              # selector failure. Add the same helper-derived timing inequality here.
+              historical_groups=[]
+              with zipfile.ZipFile(io.BytesIO(original_zip)) as old_archive:
+                  for root,phase in old_phase.items():
+                      whole=phase.get("wholeSeconds",phase.get("wholeOwnerSeconds"))
+                      for row in phase["processes"]:
+                          check()
+                          require(finite(row["elapsedSeconds"]) and finite(row["effectiveCommandSeconds"]) and
+                                  finite(row["commandSeconds"]) and row["commandSeconds"]>0 and
+                                  row["elapsedSeconds"]<=row["commandSeconds"]+8 and
+                                  row["effectiveCommandSeconds"]<=row["commandSeconds"]+row["elapsedSeconds"] and
+                                  row["wholeOwnerSeconds"]==whole,"ORIGINAL70_HELPER_CLOCK_ORDER_BOUND")
+                          historical_groups.append({"phase":root,"name":row["name"],"exitCode":row["exitCode"],
+                              "processSHA256":old_index[root+"/commands/"+row["name"]+".process.original.json"]["sha256"],
+                              "parentReaped":True,"groupAfter":"ABSENT"})
+                  require(len(historical_groups)==70,"ALL70_HISTORICAL_GROUPS")
+              require(result["reusedGoTests"]==fresh["reusedGoSummary"] and result["reusedModels"]==old_models and
+                      intent["originalReusedModels"]==old_models and result["originalGoRunId"]==46575328188 and
+                      result["originalGoController"]=="65e5edc89f343e3cfcb9c9c0c65c7f2953f354fa",
+                      "CURRENT_RESULT_EXACT_ORIGINAL_FIVE_GO_THREE_MODEL_HANDOFF")
+              stage="current-selector-604-and14-file-only-contract"
+              contract=ns["contract"]
+              class Budget:
+                  def check(self):check()
+              budget=Budget()
+              allowed={name for summary in fresh["reusedGoSummary"] for package,name in summary["passed"]
+                       if package=="github.com/electrikmilk/cherri"}
+              graph_before=needobj(p+"/graph-manifest-before.original.json")
+              graph_after=needobj(p+"/graph-manifest-after.original.json")
+              selector_before=needobj(p+"/selector-graph-manifest-before.original.json")
+              selector_after=needobj(p+"/selector-graph-manifest-after.original.json")
+              require(graph_before==graph_after==fresh["originalCacheGraphManifest"]==
+                      contract.graph_inventory(fresh_root/"graphs",allowed,budget),"COMPLETE_UNCHANGED_ORIGINAL_CACHE_GRAPHS")
+              require(selector_before==selector_after==
+                      contract.selector_graph_inventory(fresh_root/"selector-graphs",allowed,selection,budget),
+                      "COMPLETE_UNCHANGED_ORIGINAL_SELECTOR_GRAPHS")
+              selector_label="013-verify-paginate-selector-graphs"
+              selector_stdout=needed(p+"/commands/"+selector_label+".stdout.original")
+              require(needed(p+"/commands/"+selector_label+".stderr.original")==b"","CURRENT_SELECTOR_STDERR_EMPTY")
+              save("current-selector.stdout.original",selector_stdout)
+              observed=contract.current_model_result("verify_paginate_selector_graphs.py",
+                  DESTINATION/"current-selector.stdout.original",selector_before,sr["files"],selection,budget)
+              require(same_wire(observed,result["models"][0]) and observed["graphs"]==151 and observed["modelRuns"]==604 and
+                      observed["causalFaults"]==14 and observed["status"]=="PASS_MODEL" and observed["nativeExecution"] is False,
+                      "COMPLETE_CURRENT604_AND14_EXACT_ORIGINAL_JSON_CONTRACT")
+              require(set(retained)==expected_members and len(groups)==21,"ALL625_CURRENT_MEMBERS_AND21_GROUPS_ACCOUNTED")
+              require(pin(original_zip)==pin((revalidation/"original-acquisition/artifact.original.zip").read_bytes()),
+                      "REVALIDATED_ORIGINAL_COMPRESSED_BYTES_UNCHANGED")
+              proof={
+                  "schema":"cherri-full155-selector-continuation-original-intake/1",
+                  "status":"PASS_ORIGINAL_FIVE_GO_THREE_MODELS_AND_CURRENT_SELECTOR_CUSTODY",
+                  "source":COMPILER,"tree":COMPILER_TREE,"sourceParents":SOURCE_PARENTS,"controller":SOURCE,
+                  "sourceRun":RUN,"sourceAttempt":1,"artifactId":ARTIFACT,"zipBytes":EXPECTED_BYTES,"zipSHA256":EXPECTED_SHA,
+                  "originalResult":{"member":RESULT_MEMBER,"bytes":RESULT_BYTES,"sha256":RESULT_SHA},
+                  "fullOriginalZIPRetained":True,"members":len(inventory),"logicalBytes":total,"currentClosedGroups":21,
+                  "retainedOriginalGroups":{"producer":28,"format":20,"module":22,"all":70},
+                  "sourceRows":8460,"sourceGoAndRootModules":1169,"sourceTreeRecomputed":COMPILER_TREE,
+                  "all19ExecutedControllerBytesIndependentlyPinned":True,
+                  "sourceBeforeAfterExact":True,"controllerBeforeAfterExact":True,
+                  "oldSource":"8da87bbd4c74a11b7d72372ba140c835e7324c6c",
+                  "sourceDeltaExactlyTwoReviewedPythonFiles":True,"other8458SourceRowsExact":True,
+                  "originalRun":46575328188,"originalController":"65e5edc89f343e3cfcb9c9c0c65c7f2953f354fa",
+                  "originalArtifact":{"id":15451328668,**pin(original_zip),"members":847},
+                  "originalGo":fresh["actualGo"],"originalGoCommands":5,"originalThreeModels":old_models,
+                  "preservedFailedSelector":{"successfulRecords":590,"failures":14,"rejectedCausalFaults":14},
+                  "currentSelector":observed,"currentSelectorGraphs":151,"currentSelectorRuns":604,
+                  "currentSelectorRejectedCausalFaults":14,
+                  "qualifiedFileOnlyValidator":{"bytes":30928,"sha256":"6eb41ee762bc1c666cd6d7926703ee9c92600eb00bbfe9c1f2721d0a57cad90e",
+                      "reexecutedOnceInFreshNamespace":True,"subprocessesStarted":0,
+                      "comparisonDifferences":["three real clock fields","two exact filesystem namespace prefixes",
+                          "derived input-pin serialization after exact normalized input-row equality"]},
+                  "originalIntake":pin(retained[p+"/original-intake/result.original.json"]),
+                  "independentFileOnlyRevalidation":pin(fresh_body),"qualificationContractSHA256":
+                      "c21beb917f0bd2e0d8955c88955413d9b962173719f9cbbcd2b17cec8167ff2c",
+                  "newGoExecutions":0,"newModelExecutions":0,"newNativeExecutions":0,
+                  "readerScope":"File-only validation of all625 current members and full retained847-member failed original. Exact original70 validator and current c21 JSON/graph validators only; no compiler/model replay.",
+                  "readerRun":os.environ["GITHUB_RUN_ID"],"readerAttempt":os.environ["GITHUB_RUN_ATTEMPT"],
+                  "readerController":os.environ["GITHUB_SHA"],"nativeExecuted":False,
+                  "fullProjectAcceptance":False,"elapsedSeconds":time.monotonic()-START}
+              require(pin(raw)=={"bytes":EXPECTED_BYTES,"sha256":EXPECTED_SHA},"FINAL_ORIGINAL_ZIP_PIN")
+              transport={
+                  "intake-result.original.json":encoded_json(proof),
+                  "current-producer.result.original.json":retained[p+"/result.original.json"],
+                  "current-selector.stdout.original":selector_stdout,
+                  "original-go-intake.result.original.json":retained[p+"/original-intake/result.original.json"],
+                  "revalidated-original-go-intake.result.original.json":fresh_body,
+                  "revalidation.stdout.original":replay_stdout,
+                  "member-inventory.derived.json":encoded_json({"members":inventory,"logicalBytes":total,"artifactId":ARTIFACT,"zipSHA256":EXPECTED_SHA}),
+                  "complete-process-closure.derived.json":encoded_json({"current21":groups,"original70":historical_groups}),
+                  "named-outcomes.original.json":retained[p+"/original-intake/named-outcomes.original.json"]}
+              transport_manifest={"schema":"cherri-selector-continuation-selected-original-transport/1",
+                  "kind":"DERIVED_CONTAINER_NOT_ORIGINAL_ARTIFACT","sourceRun":RUN,"artifactId":ARTIFACT,
+                  "originalArtifactBytes":EXPECTED_BYTES,"originalArtifactSHA256":EXPECTED_SHA,
+                  "members":[{"member":name,**pin(body),"origin":
+                      "retained-original-artifact" if name in ("current-producer.result.original.json","current-selector.stdout.original",
+                          "original-go-intake.result.original.json","named-outcomes.original.json") else "file-only-intake-derived"}
+                      for name,body in sorted(transport.items())],"goExecutions":0,"nativeExecutions":0}
+              transport["transport-manifest.original.json"]=encoded_json(transport_manifest)
+              buffer=io.BytesIO()
+              with zipfile.ZipFile(buffer,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
+                  for name,body in sorted(transport.items()):
+                      check();entry=zipfile.ZipInfo(name,(1980,1,1,0,0,0));entry.create_system=3
+                      entry.external_attr=(stat.S_IFREG|0o600)<<16;entry.compress_type=zipfile.ZIP_DEFLATED
+                      archive.writestr(entry,body)
+              transport_raw=buffer.getvalue()
+              require(len(transport_raw)<=4*1024**2,"BOUNDED_COMPRESSED_SELECTED_ORIGINALS")
+              with zipfile.ZipFile(io.BytesIO(transport_raw)) as archive:
+                  require(set(archive.namelist())==set(transport),"DERIVED_TRANSPORT_MEMBER_BIJECTION")
+                  for name,body in transport.items():
+                      check();require(archive.read(name)==body,"DERIVED_TRANSPORT_WHOLE_ORIGINAL_READBACK")
+              selected={"selected-originals.transport.zip":transport_raw,
+                        "intake-result.original.json":encoded_json(proof)}
+              require(sum(map(len,selected.values()))<=4*1024**2,"BOUNDED_SELECTED_METADATA_RELAY")
+              selection=[save(n,b) for n,b in sorted(selected.items())]
+              header={"schema":"cherri-selector-continuation-original-intake-relay/1","status":proof["status"],"source":COMPILER,"controller":SOURCE,
+                  "sourceRun":RUN,"sourceAttempt":1,"artifactId":ARTIFACT,"bytes":EXPECTED_BYTES,"sha256":EXPECTED_SHA,
+                  "memberCount":len(inventory),"logicalBytes":total,"relayRun":os.environ["GITHUB_RUN_ID"],"relayAttempt":os.environ["GITHUB_RUN_ATTEMPT"],
+                  "relayHead":os.environ["GITHUB_SHA"],"selected":selection,"testExecutions":0,"modelExecutions":0,"runtimeExecutions":0,
+                  "fullOriginalZIPRetained":True,"runMetadataSHA256":pin(run_raw)["sha256"],"artifactMetadataSHA256":pin(artifact_raw)["sha256"]}
+              save("selected-custody.original.json",encoded_json(header))
+              print("CHERRI_SELECTOR_ORIGINAL_INTAKE_V1_HEADER "+json.dumps(header,sort_keys=True),flush=True)
+              for entry in selection:
+                  body=selected[entry["member"]];encoded=base64.b64encode(body).decode("ascii")
+                  chunks=[encoded[i:i+4096] for i in range(0,len(encoded),4096)]
+                  print("CHERRI_SELECTOR_ORIGINAL_INTAKE_V1_MEMBER "+json.dumps({**entry,"chunks":len(chunks),"base64Bytes":len(encoded)},sort_keys=True),flush=True)
+                  for index,chunk in enumerate(chunks):
+                      print("CHERRI_SELECTOR_ORIGINAL_INTAKE_V1_CHUNK "+json.dumps({"member":entry["member"],"index":index,"data":chunk},sort_keys=True),flush=True)
+                  print("CHERRI_SELECTOR_ORIGINAL_INTAKE_V1_MEMBER_END "+json.dumps(entry,sort_keys=True),flush=True)
+              check()
+              print("CHERRI_SELECTOR_ORIGINAL_INTAKE_V1_FOOTER "+json.dumps({"status":proof["status"],"sha256":EXPECTED_SHA,
+                  "bytes":EXPECTED_BYTES,"members":len(selection),"elapsedSeconds":time.monotonic()-START},sort_keys=True),flush=True)
+              signal.alarm(0)
+          except BaseException as error:
+              signal.alarm(0)
+              # No signed storage URL or credential is emitted by the sanitized failure.
+              print("CHERRI_SELECTOR_ORIGINAL_INTAKE_V1_FAILURE "+json.dumps({"status":"FAIL","stage":stage,
+                  "type":type(error).__name__,"httpStatus":getattr(error,"code",None),"guard":str(error) if isinstance(error,RuntimeError) and re.fullmatch("[A-Z0-9_]+",str(error)) else None,"elapsedSeconds":time.monotonic()-START},sort_keys=True),flush=True)
+              raise SystemExit(1)
+          
+          PY
+      - name: Retain exact complete ZIP and raw selected originals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selector-original-intake-46590778919-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/cherri-selector-original-intake-46590778919
+            ${{ runner.temp }}/cherri-pagination155-selector-continuation-ff4a5d8-20261201
+          if-no-files-found: warn
+          retention-days: 30
+          include-hidden-files: true
