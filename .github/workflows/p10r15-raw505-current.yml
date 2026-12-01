@@ -1,0 +1,64 @@
+name: Current Source Original Raw505
+
+# Source and predecessor identities remain unbound in this review template.
+"on": create
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cherri-raw505-final-20261201
+  cancel-in-progress: false
+
+jobs:
+  original-raw505:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-raw505-final-20261201' &&
+      github.ref == 'refs/heads/probe/cherri-p10r15-raw505-final-20261201' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - name: Check out the exact event controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the fixed current compiler source
+        uses: actions/checkout@v6
+        with:
+          ref: 8b8ea4d8822bbe8029173b2241aed886b0d0c7ea
+          path: producer
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Bind source and exact public Go prerequisites
+        run: /usr/bin/python3 -I -B controller/tools/ci/raw505_current/prepare.py
+
+      - name: Execute the original two raw505 parents once
+        id: raw505
+        run: /usr/bin/python3 -I -B controller/tools/ci/raw505_current/run.py
+
+      - name: Independently inspect original current505 reports
+        if: ${{ !cancelled() && steps.raw505.outcome == 'success' }}
+        run: /usr/bin/python3 -I -B controller/tools/ci/raw505_current/intake.py
+
+      - name: Seal original receipts and complete streams
+        if: always()
+        run: /usr/bin/python3 -I -B controller/tools/ci/raw505_current/prepare.py --seal
+
+      - name: Retain original raw505 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw505-final-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-raw505-${{ github.run_id }}-1/evidence
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
