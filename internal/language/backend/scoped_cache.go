@@ -245,7 +245,7 @@ func (b *scopedCacheEmitter) readKnownEnvelope(envelope, now *Reference) {
 		b.when(b.get("valid"), 4, 1, OperandNumber, func() {
 			value := fields["value"]
 			if b.config.Kind == "text" {
-				unmatched := b.produce("text.replace", map[string]any{"WFInput": cacheReference(value), "WFReplaceTextFind": "^v:(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$", "WFReplaceTextReplace": "", "WFReplaceTextRegularExpression": true, "WFReplaceTextCaseSensitive": true})
+				unmatched := b.produce("text.replace", map[string]any{"WFInput": cacheText(value), "WFReplaceTextFind": "^v:(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$", "WFReplaceTextReplace": "", "WFReplaceTextRegularExpression": true, "WFReplaceTextCaseSensitive": true})
 				remaining := b.produce("count", map[string]any{"Input": cacheReference(unmatched), "WFCountType": "Characters"})
 				b.rejectIf(remaining, 5, 0, OperandNumber)
 			} else if b.config.Kind == "bool" {
@@ -259,7 +259,7 @@ func (b *scopedCacheEmitter) readKnownEnvelope(envelope, now *Reference) {
 						b.set("hit", b.one)
 					})
 					b.when(characters, 2, 2, OperandNumber, func() {
-						encoded := b.produce("text.replace", map[string]any{"WFInput": cacheReference(value), "WFReplaceTextFind": "^v:", "WFReplaceTextReplace": "", "WFReplaceTextRegularExpression": true, "WFReplaceTextCaseSensitive": true})
+						encoded := b.produce("text.replace", map[string]any{"WFInput": cacheText(value), "WFReplaceTextFind": "^v:", "WFReplaceTextReplace": "", "WFReplaceTextRegularExpression": true, "WFReplaceTextCaseSensitive": true})
 						decoded := b.produce("base64encode", map[string]any{"WFInput": cacheReference(encoded), "WFEncodeMode": "Decode"})
 						text := b.produce("gettext", map[string]any{"WFTextActionText": cacheText(decoded)})
 						// Only an exact canonical UTF-8/base64 roundtrip earns a

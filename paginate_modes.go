@@ -7,7 +7,7 @@ import (
 
 func (b *paginateExpansion) requireMarkerTextPattern(value WFTextTokenAttachment, pattern, diagnostic string) {
 	rest := b.produce("text.replace", map[string]any{
-		"WFInput": value, "WFReplaceTextFind": pattern, "WFReplaceTextReplace": "",
+		"WFInput": paginateText("", value), "WFReplaceTextFind": pattern, "WFReplaceTextReplace": "",
 		"WFReplaceTextCaseSensitive": true, "WFReplaceTextRegularExpression": true,
 	})
 	b.failIf(b.count(rest, "Characters"), 5, 0, backend.OperandNumber, diagnostic)
