@@ -63,8 +63,9 @@ type ParityReport struct {
 
 func main() {
 	var (
-		writeReport = flag.Bool("write-report", false, "Write legacy-parity-results.json report to docs/language-v2/")
-		outputPath  = flag.String("output", "", "Custom path to write machine-readable parity report JSON")
+		writeReport   = flag.Bool("write-report", false, "Write legacy-parity-results.json report to docs/language-v2/")
+		outputPath    = flag.String("output", "", "Custom path to write machine-readable parity report JSON")
+		keepArtifacts = flag.Bool("keep-artifacts", false, "Preserve temporary compiled artifacts under the temporary directory")
 	)
 	flag.Parse()
 
@@ -123,7 +124,9 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error creating temp dir: %v\n", err)
 		os.Exit(1)
 	}
-	defer os.RemoveAll(tmpDir)
+	if !*keepArtifacts {
+		defer os.RemoveAll(tmpDir)
+	}
 
 	for _, f := range matches {
 		if c, err := os.ReadFile(f); err == nil {
