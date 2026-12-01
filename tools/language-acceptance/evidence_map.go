@@ -275,7 +275,6 @@ func BuildRequirementsEvidenceMap(contracts *ContractsSet) (*RequirementsEvidenc
 			mapping.ResultReferences = []string{"acceptance-local-evidence.json#ev-ci04-publication-security", "acceptance-local-evidence.json#ev-ci04-publication-repository"}
 		}
 		applyFinalRequiredGateMapping(&mapping)
-		applyFinalNativeRequirementMapping(&mapping)
 		doc.Mappings[c.ID] = mapping
 		doc.Records = append(doc.Records, mapping)
 	}
@@ -313,7 +312,6 @@ func BuildRequirementsEvidenceMap(contracts *ContractsSet) (*RequirementsEvidenc
 			ResultReferences:     resultRefs,
 		}
 		applyFinalRequiredGateMapping(&mapping)
-		applyFinalNativeRequirementMapping(&mapping)
 		doc.Mappings[c.ID] = mapping
 		doc.Records = append(doc.Records, mapping)
 	}
@@ -355,12 +353,60 @@ func BuildRequirementsEvidenceMap(contracts *ContractsSet) (*RequirementsEvidenc
 			mapping.ResultReferences = []string{"acceptance-local-evidence.json#ev-takeover-preservation-BRG01"}
 		}
 		applyFinalRequiredGateMapping(&mapping)
-		applyFinalNativeRequirementMapping(&mapping)
 		doc.Mappings[g.ID] = mapping
 		doc.Records = append(doc.Records, mapping)
 	}
 
 	return doc, nil
+}
+
+// BuildFinalNativeRequirementsEvidenceMap preserves the source-owned scenario
+// inventory and adds the separately authenticated final native routing contract.
+// Inventory callers use BuildRequirementsEvidenceMap; validation and exported
+// final maps use this explicit view. Constructing a map never grants evidence.
+func BuildFinalNativeRequirementsEvidenceMap(contracts *ContractsSet) (*RequirementsEvidenceMapFile, error) {
+	doc, err := BuildRequirementsEvidenceMap(contracts)
+	if err != nil {
+		return nil, err
+	}
+	for i := range doc.Records {
+		mapping := copyFinalNativeRequirementMapping(doc.Records[i])
+		applyFinalNativeRequirementMapping(&mapping)
+		doc.Records[i] = mapping
+		doc.Mappings[mapping.ID] = mapping
+	}
+	return doc, nil
+}
+
+// Some inventory fixtures refer directly to immutable scenario slices. The final
+// view must own every mutable field before overlaying or returning those rows.
+func copyFinalNativeRequirementMapping(mapping RequirementEvidenceMapping) RequirementEvidenceMapping {
+	copyStrings := func(values []string) []string {
+		if values == nil {
+			return nil
+		}
+		copied := make([]string, len(values))
+		copy(copied, values)
+		return copied
+	}
+	copyAssertions := func(values map[string]string) map[string]string {
+		if values == nil {
+			return nil
+		}
+		copied := make(map[string]string, len(values))
+		for key, value := range values {
+			copied[key] = value
+		}
+		return copied
+	}
+	mapping.RequiredTiers = copyStrings(mapping.RequiredTiers)
+	mapping.TestIDs = copyStrings(mapping.TestIDs)
+	mapping.RequiredAssertions = copyAssertions(mapping.RequiredAssertions)
+	mapping.RequiredUIAssertions = copyAssertions(mapping.RequiredUIAssertions)
+	mapping.FixtureIdentities = copyStrings(mapping.FixtureIdentities)
+	mapping.Assertions = copyStrings(mapping.Assertions)
+	mapping.ResultReferences = copyStrings(mapping.ResultReferences)
+	return mapping
 }
 
 func deriveAcceptanceTestIDs(id, group string) []string {

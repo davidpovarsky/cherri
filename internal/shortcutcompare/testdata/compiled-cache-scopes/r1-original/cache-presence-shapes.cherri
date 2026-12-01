@@ -1,0 +1,6 @@
+#define name Cache recursive literal shapes
+#define version 27
+
+const cached = cache("recursive-literal-example", 300, false) {
+    yield {"empty": [], "values": [0, -2.5, 7]}
+}

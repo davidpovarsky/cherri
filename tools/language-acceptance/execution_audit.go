@@ -133,7 +133,7 @@ func writeExecutionAudit(runner *Runner, contracts *ContractsSet, outPath string
 	if err = os.WriteFile(filepath.Join(filepath.Dir(outPath), "acceptance-local-evidence.json"), append(evidence, '\n'), 0644); err != nil {
 		return err
 	}
-	mapping, err := BuildRequirementsEvidenceMap(contracts)
+	mapping, err := BuildFinalNativeRequirementsEvidenceMap(contracts)
 	if err != nil {
 		return err
 	}

@@ -995,7 +995,7 @@ func finalProvenanceValidateLedger(in *finalProvenanceInputs, contracts *Contrac
 	if err = json.Unmarshal(in.Bytes[l.Audit], &audit); err != nil {
 		return fmt.Errorf("invalid original execution audit")
 	}
-	mapping, err := BuildRequirementsEvidenceMap(contracts)
+	mapping, err := BuildFinalNativeRequirementsEvidenceMap(contracts)
 	if err != nil {
 		return err
 	}

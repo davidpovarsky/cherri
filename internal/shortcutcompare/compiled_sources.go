@@ -8,12 +8,12 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/syntax"
 )
 
-// CompareCompiledDocumentsNormalized adds a source-qualified fallback for two
+// compareCompiledGeneratedLabelsNormalized adds a source-qualified fallback for two
 // generated display labels. It never folds an unrecognized graph: after aligning
 // these labels the complete typed documents and the existing normalized
 // comparison must both agree. In particular, the numeric-list witness is not
 // weakened when a compiler emits a heterogeneous append sequence.
-func CompareCompiledDocumentsNormalized(a, b map[string]any, sourceA, sourceB string) *ComparisonResult {
+func compareCompiledGeneratedLabelsNormalized(a, b map[string]any, sourceA, sourceB string) *ComparisonResult {
 	result := CompareDocumentsNormalized(a, b)
 	if result.Equal || !generatedLabelSource(sourceA) || !generatedLabelSource(sourceB) {
 		return result
@@ -116,8 +116,18 @@ func pairGeneratedLabelProducers(a, b map[string]any) (map[string]*generatedLabe
 		if !okay || identifier == "" || actionB["WFWorkflowActionIdentifier"] != identifier {
 			return nil, false
 		}
-		paramsA, okayA := actionA["WFWorkflowActionParameters"].(map[string]any)
-		paramsB, okayB := actionB["WFWorkflowActionParameters"].(map[string]any)
+		rawParamsA, presentA := actionA["WFWorkflowActionParameters"]
+		rawParamsB, presentB := actionB["WFWorkflowActionParameters"]
+		if !presentA || !presentB {
+			if presentA != presentB {
+				return nil, false
+			}
+			// Two parameterless native actions remain absent on both sides.
+			// Do not insert an empty map or collapse a present null/map.
+			continue
+		}
+		paramsA, okayA := rawParamsA.(map[string]any)
+		paramsB, okayB := rawParamsB.(map[string]any)
 		if !okayA || !okayB {
 			return nil, false
 		}
@@ -191,14 +201,24 @@ func alignGeneratedReferences(a, b any, pairs map[string]*generatedLabelProducer
 				if !okayA || !okayB {
 					return false
 				}
-				rangesA, okayA := valueA["attachmentsByRange"].(map[string]any)
-				rangesB, okayB := valueB["attachmentsByRange"].(map[string]any)
-				if !okayA || !okayB || len(rangesA) != len(rangesB) {
+				rawRangesA, presentA := valueA["attachmentsByRange"]
+				rawRangesB, presentB := valueB["attachmentsByRange"]
+				if presentA != presentB {
 					return false
 				}
-				for key, outputA := range rangesA {
-					if !alignGeneratedOutput(outputA, rangesB[key], pairs, sourceA, sourceB) {
+				// A literal token string can omit its attachment map on both
+				// sides. Preserve that absence and compare all remaining fields.
+				// Present null, non-map and one-sided fields remain invalid.
+				if presentA {
+					rangesA, okayA := rawRangesA.(map[string]any)
+					rangesB, okayB := rawRangesB.(map[string]any)
+					if !okayA || !okayB || len(rangesA) != len(rangesB) {
 						return false
+					}
+					for key, outputA := range rangesA {
+						if !alignGeneratedOutput(outputA, rangesB[key], pairs, sourceA, sourceB) {
+							return false
+						}
 					}
 				}
 			}

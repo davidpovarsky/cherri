@@ -47,7 +47,7 @@ as v2. A signature and every outcome seal bind the original manifest.
 | Quality / provenance | Actual measured outcomes; fresh exact instances only; no unseen-pattern or Apple-runtime claim |
 
 The immutable AI01, RP50 and BRG32 requirements and all 179 requirement IDs are
-unchanged. The six task templates, guides, generator, original HMAC domain,
+unchanged. The six task templates, generator, original HMAC domain,
 numeric domain and oracle semantics are unchanged. Keeping the original
 instance derivation also keeps the twelve authored public calibration inputs
 identical. A new real evaluation still requires a new CSPRNG seed after source,
@@ -64,6 +64,33 @@ original rejection of thinking/tool content or usage, unexpected state/cache,
 budget violations, incomplete responses, source drift and invalid signatures.
 Valid refusals/truncations remain measured task failures; incomplete transport
 or adjudication cannot produce a complete quality score.
+
+## Reviewed guide correction before a new cohort
+
+The 2026-12-01 review accepts the existing one-row correction in the V2 guide
+from commit `992729d9fbd56bf811e7905916c07f8944e2d1f7`: Legacy supports
+single-quoted raw strings. The V2 syntax and every other guide byte are unchanged.
+The pinned compiler's `collectValue` and `collectRawString` paths independently
+support this factual correction; this source review is not an Apple runtime result.
+
+V2 now pins the 9,716-byte guide with SHA256
+`495c3161a82751a38aceb23346d15bf26286ad4fb54e4589bdb5382d4344fd39`.
+V1 retains its historical 9,694-byte guide with SHA256
+`e2bda24b3431c62c6307cd4a817edd553e7c2efbbb69600c63d43cbaf5c028b3`.
+Both profiles retain the exact same Legacy guide. A separate immutable offline
+V2 fixture and additive provenance record preserve the old fixtures and records.
+Neither profile selects guide hashes from evolving documentation at runtime.
+
+Preparation checks both guide hashes and exact committed bytes before creating
+an output directory or seed. Loading requires the selected profile's exact guide
+map, including rejection of a correctly signed historical-guide relabel.
+All existing source, signature, budget, task, provider and compiler guards remain.
+
+This is a reviewed pre-cohort input revision. It does not resume, relabel or
+restamp any older bundle or consumed outcome slot. The final implementation,
+twelve-case compiler calibration, authenticated model identity, new commitment
+and independent pre-call observations are still required before a real run.
+No real seed, provider call or measured outcome is part of this revision.
 
 ## Compiler and environment boundary
 

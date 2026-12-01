@@ -15,6 +15,18 @@ ACCEPTANCE_PACKAGE = "github.com/electrikmilk/cherri/tools/language-acceptance"
 SUBPROCESS_PARALLEL_ENV = "CHERRI_FULL_SUITE_SUBPROCESS_PARALLEL"
 ORDINARY_BUDGET = "20m"
 ACCEPTANCE_BUDGET = "50m"
+MACOS_ORDINARY_BUDGET = "40m"
+MACOS_ACCEPTANCE_BUDGET = "100m"
+
+
+def cumulative_budget(*, acceptance):
+    # The original macOS run exhausted the cumulative package deadlines while
+    # bounded production children were still within their own contexts. Allow
+    # the slower host a finite whole-package envelope; every child deadline,
+    # selected test, assertion, and concurrency policy remains unchanged.
+    if sys.platform == "darwin":
+        return MACOS_ACCEPTANCE_BUDGET if acceptance else MACOS_ORDINARY_BUDGET
+    return ACCEPTANCE_BUDGET if acceptance else ORDINARY_BUDGET
 
 def execution_plan(packages):
     if not packages or any(not p or p.strip() != p for p in packages):
@@ -27,7 +39,8 @@ def execution_plan(packages):
     plan = [{"packages": group, "timeout": budget,
              "argv": ["go", "test", "-count=1", "-timeout=" + budget,
                       *(["-parallel=2"] if group == ordinary else []), "-v", *group]}
-            for group, budget in [(ordinary, ORDINARY_BUDGET), ([ACCEPTANCE_PACKAGE], ACCEPTANCE_BUDGET)]]
+            for group, budget in [(ordinary, cumulative_budget(acceptance=False)),
+                                  ([ACCEPTANCE_PACKAGE], cumulative_budget(acceptance=True))]]
     if Counter(p for group in plan for p in group["packages"]) != Counter(packages):
         raise ValueError("Go test plan lost or duplicated a package")
     return plan
@@ -35,7 +48,7 @@ def execution_plan(packages):
 def execution_environment(group):
     # The cumulative package deadline is an owned orchestration policy. Reject
     # detached metadata, extra flags or an unbounded timeout before spawning Go.
-    expected = ACCEPTANCE_BUDGET if group["packages"] == [ACCEPTANCE_PACKAGE] else ORDINARY_BUDGET
+    expected = cumulative_budget(acceptance=group["packages"] == [ACCEPTANCE_PACKAGE])
     deadlines = [arg for arg in group["argv"]
                  if arg in ("-timeout", "-test.timeout")
                  or arg.startswith(("-timeout=", "-test.timeout="))]
@@ -83,9 +96,14 @@ def main():
     report = {
         "schema_version": 1, "observed_utc": datetime.now(timezone.utc).isoformat(),
         "source_sha": source, "source_status_before": before, "source_status_after": after,
+        "platform": sys.platform,
+        "cumulative_package_budgets": {
+            "ordinary": cumulative_budget(acceptance=False),
+            "acceptance": cumulative_budget(acceptance=True),
+        },
         "all_packages": packages, "invocations": results,
         "all_packages_executed_once": exact, "success": success,
-        "scope": "Actual complete Go package suite. Ordinary packages have an explicit 20m cumulative package budget and opt in only reviewed top-level subprocess tests with CHERRI_FULL_SUITE_SUBPROCESS_PARALLEL=2 and -parallel=2. Acceptance removes that marker and has an explicit 50m cumulative package budget; selected producers stay sequential. Test selection, assertions and child budgets are unchanged.",
+        "scope": "Actual complete Go package suite, with every discovered package executed once. Cumulative package budgets are 20m ordinary/50m acceptance, or 40m ordinary/100m acceptance on macOS. Only reviewed ordinary top-level subprocess tests opt in with CHERRI_FULL_SUITE_SUBPROCESS_PARALLEL=2 and -parallel=2. Acceptance removes that marker and selected producers stay sequential. Test selection, assertions and child budgets are unchanged.",
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

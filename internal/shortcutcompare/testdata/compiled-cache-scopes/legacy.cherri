@@ -1,0 +1,5 @@
+#define name Cache scalar output binding
+#define version 27
+const cached=cache("binding-scalar",300,false){
+yield 0
+}

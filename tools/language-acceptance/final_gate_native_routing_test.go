@@ -97,7 +97,7 @@ func TestFinalNativeRoutingInventoryAndLocalContinuity(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	mapping, err := BuildRequirementsEvidenceMap(contracts)
+	mapping, err := BuildFinalNativeRequirementsEvidenceMap(contracts)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -742,7 +742,7 @@ func TestFinalNativeRoutingExactCaseProjection(t *testing.T) {
 	if mapErr != nil {
 		t.Fatal(mapErr)
 	}
-	mapping, mapErr := BuildRequirementsEvidenceMap(contracts)
+	mapping, mapErr := BuildFinalNativeRequirementsEvidenceMap(contracts)
 	if mapErr != nil {
 		t.Fatal(mapErr)
 	}

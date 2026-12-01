@@ -927,7 +927,7 @@ func ValidateEvidenceManifest(manifest *EvidenceManifest, contracts *ContractsSe
 	var evidenceMap *RequirementsEvidenceMapFile
 	if contracts != nil && contracts.Acceptance != nil && contracts.Repair != nil && contracts.Gates != nil {
 		var mapErr error
-		evidenceMap, mapErr = BuildRequirementsEvidenceMap(contracts)
+		evidenceMap, mapErr = BuildFinalNativeRequirementsEvidenceMap(contracts)
 		if mapErr != nil {
 			validationErrors = append(validationErrors, fmt.Sprintf("failed to build evidence map: %v", mapErr))
 		}
@@ -1474,7 +1474,7 @@ func main() {
 
 	if buildEvidenceMapPath != "" {
 		fmt.Printf("Building requirements evidence map to %s...\n", buildEvidenceMapPath)
-		doc, err := BuildRequirementsEvidenceMap(contracts)
+		doc, err := BuildFinalNativeRequirementsEvidenceMap(contracts)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Failed to build evidence map: %v\n", err)
 			os.Exit(1)
@@ -1601,7 +1601,7 @@ func main() {
 
 	// Keep an explicit report destination self-contained. The historical local
 	// default and explicit --build-evidence-map command retain their paths.
-	evidenceMap, mapErr := BuildRequirementsEvidenceMap(contracts)
+	evidenceMap, mapErr := BuildFinalNativeRequirementsEvidenceMap(contracts)
 	if mapErr != nil {
 		fmt.Fprintf(os.Stderr, "Failed to build evidence map: %v\n", mapErr)
 		os.Exit(1)
