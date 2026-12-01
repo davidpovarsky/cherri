@@ -10,6 +10,7 @@ import sys
 import tempfile
 import time
 import unittest
+import zipfile
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
@@ -434,6 +435,279 @@ class RunnableLegacyFenceControls(unittest.TestCase):
         self.assertEqual([c["source"] for c in cases], list(sources))
         self.assertEqual([c["ordinal"] for c in cases], [1, 2, 3])
         self.assertEqual([c["lineStart"] for c in cases], [2, 5, 8])
+
+
+
+class NamedUnsignedOutputControls(unittest.TestCase):
+    """Synthetic file/process-receipt controls; no compiler or native execution."""
+
+    named_source = (
+        '#define name Literal cache\n#define version 27\n'
+        'const cached = cache("docs.literal", 60) {\n'
+        '    yield {"empty": [], "values": [0]}\n}\n'
+    )
+    named_output = "Literal cache_unsigned.shortcut"
+
+    def native_bytes(self):
+        return plistlib.dumps({"WFWorkflowActions": [
+            {"WFWorkflowActionIdentifier": "is.workflow.actions.nothing"}]})
+
+    def execute_case(self, produce, code=0, mode="legacy", expected=()):
+        raw = self.named_source if mode == "legacy" else 'unknownAction()\n'
+        annotation = ("<!-- cherri-test: diagnostic " + " ".join(expected) + " -->\n"
+                      if expected else "")
+        kind = "cherri-legacy-run" if mode == "legacy" else "cherri"
+        case = collector.fence_examples(annotation + FENCE + kind + "\n" + raw +
+                                        FENCE + "\n", "docs", "fork-language/guide.md")[0]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            binary = root / "synthetic-not-executed-compiler"
+            calls = []
+            def observed(output, name, command, cwd, budget=30):
+                calls.append((name, list(command), str(cwd), budget))
+                if name == "check":
+                    diagnostic = {"valid": not expected, "diagnostics": [
+                        {"severity": "ERROR", "code": item, "message": "synthetic"}
+                        for item in expected]}
+                    return (synthetic_receipt(command, cwd, 1 if expected else 0),
+                            json.dumps(diagnostic).encode(), b"")
+                self.assertEqual(name, "compile")
+                produce(Path(output), root)
+                return (synthetic_receipt(command, cwd, 1 if expected else code),
+                        b"", (" ".join(expected)).encode())
+            with patch.object(collector, "process", observed):
+                row = collector.execute_example(binary, case, root / "example")
+            self.assertFalse(binary.exists())
+            self.assertEqual((root / "example" / "snippet.cherri").read_bytes(), raw.encode())
+            return row, calls
+
+    def test_named_legacy_output_preserves_source_command_and_filename(self):
+        row, calls = self.execute_case(
+            lambda output, root: (output / self.named_output).write_bytes(self.native_bytes()))
+        self.assertTrue(row["passed"])
+        self.assertEqual(row["failures"], [])
+        self.assertEqual(row["originalSnippet"], self.named_source)
+        self.assertEqual(row["sourceSHA256"], collector.digest(self.named_source.encode()))
+        self.assertEqual(row["artifact"]["path"], self.named_output)
+        self.assertEqual(row["artifact"]["sha256"], collector.digest(self.native_bytes()))
+        self.assertEqual(row["artifact"]["actionCount"], 1)
+        self.assertEqual(len(calls), 1)
+        name, command, cwd, budget = calls[0]
+        self.assertEqual(name, "compile")
+        self.assertEqual(command, [command[0], "compile", str(Path(cwd) / "snippet.cherri"),
+                                   "--mode=legacy", "--load-all-actions", "--skip-sign", "--no-ansi"])
+        self.assertEqual(budget, 30)
+        self.assertNotIn("check", row)
+
+    def test_missing_ambiguous_foreign_nested_and_linked_outputs_rejected(self):
+        def emit(output, root, kind):
+            if kind == "missing":
+                return
+            if kind == "borrowed":
+                (root / self.named_output).write_bytes(self.native_bytes())
+                return
+            if kind == "nested":
+                (output / "nested").mkdir()
+                (output / "nested" / self.named_output).write_bytes(self.native_bytes())
+                return
+            if kind == "directory":
+                (output / self.named_output).mkdir()
+                return
+            if kind == "linked":
+                target = root / "foreign.original"
+                target.write_bytes(self.native_bytes())
+                (output / self.named_output).symlink_to(target)
+                return
+            if kind == "foreign":
+                (output / "Foreign.shortcut").write_bytes(self.native_bytes())
+                return
+            (output / self.named_output).write_bytes(self.native_bytes())
+            (output / "Other_unsigned.shortcut").write_bytes(self.native_bytes())
+        for kind in ("missing", "borrowed", "nested", "directory", "linked", "foreign", "ambiguous"):
+            with self.subTest(kind=kind):
+                row, calls = self.execute_case(lambda output, root: emit(output, root, kind))
+                self.assertFalse(row["passed"])
+                self.assertIsNone(row["artifact"])
+                self.assertTrue(any(failure.startswith("compile:") for failure in row["failures"]))
+                self.assertEqual(len(calls), 1)
+
+    def test_existing_directory_and_check_output_cannot_supply_stale_artifact(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            output = root / "existing"
+            output.mkdir()
+            (output / self.named_output).write_bytes(self.native_bytes())
+            case = {"mode": "legacy", "source": self.named_source, "expectedErrors": []}
+            with patch.object(collector, "process", side_effect=AssertionError("unexpected child")):
+                with self.assertRaises(FileExistsError):
+                    collector.execute_example(root / "not-executed", case, output)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            calls = []
+            def check_only(output, name, command, cwd, budget=30):
+                calls.append(name)
+                self.assertEqual(name, "check")
+                (Path(output) / self.named_output).write_bytes(self.native_bytes())
+                return (synthetic_receipt(command, cwd),
+                        b'{"valid":true,"diagnostics":[]}', b"")
+            case = {"mode": "v2", "source": 'text("synthetic")\n', "expectedErrors": []}
+            with patch.object(collector, "process", check_only):
+                with self.assertRaisesRegex(ValueError, "STALE_UNSIGNED_OUTPUT"):
+                    collector.execute_example(root / "not-executed", case, root / "example")
+            self.assertEqual(calls, ["check"])
+
+    def test_output_inventory_rejects_duplicate_traversal_and_foreign_roles(self):
+        self.assertEqual(collector.unsigned_output_names(
+            ["snippet.cherri", "compile.stdout", self.named_output]), [self.named_output])
+        for names in (
+            [self.named_output, self.named_output], ["../" + self.named_output],
+            ["/" + self.named_output], ["nested/" + self.named_output],
+            ["nested\\" + self.named_output], [""], [None], [False],
+            ["Foreign.shortcut"], ["_unsigned.shortcut"],
+        ):
+            with self.subTest(names=names), self.assertRaises(ValueError):
+                collector.unsigned_output_names(names)
+
+    def test_named_output_does_not_hide_compile_failure_or_invalid_plist(self):
+        row, _ = self.execute_case(
+            lambda output, root: (output / self.named_output).write_bytes(self.native_bytes()), code=1)
+        self.assertFalse(row["passed"])
+        self.assertIn("compile:RUNNABLE_COMPILE_FAILED", row["failures"])
+        for raw in (b"not a plist", plistlib.dumps({"WFWorkflowActions": False}),
+                    plistlib.dumps({"WFWorkflowActions": [{}]})):
+            with self.subTest(raw=raw):
+                row, _ = self.execute_case(
+                    lambda output, root: (output / self.named_output).write_bytes(raw))
+                self.assertFalse(row["passed"])
+                self.assertIsNone(row["artifact"])
+
+    def intake_fixture(self, expected=()):
+        prefix = "consumers/examples/"
+        base = prefix + "example-0000/"
+        cwd = "/synthetic/nonexecuted/example-0000"
+        binary = "/synthetic/nonexecuted/compiler"
+        mode = "v2" if expected else "legacy"
+        source = 'unknownAction()\n' if expected else self.named_source
+        case = {"mode": mode, "source": source, "expectedErrors": list(expected)}
+        command = ([binary, str(Path(cwd) / "snippet.cherri"), "--skip-sign", "--no-ansi"]
+                   if expected else [binary, "compile", str(Path(cwd) / "snippet.cherri"),
+                                     "--mode=legacy", "--load-all-actions", "--skip-sign", "--no-ansi"])
+        files = {base + "snippet.cherri": source.encode(),
+                 base + self.named_output: self.native_bytes()}
+        def receipt(name, argv, code, stdout=b"", stderr=b""):
+            result = synthetic_receipt(argv, cwd, code)
+            result.update(startedUTC="2026-01-01T00:00:00+00:00",
+                          endedUTC="2026-01-01T00:00:00.001000+00:00", launchError=None)
+            for stream, raw in (("stdout", stdout), ("stderr", stderr)):
+                result[stream] = {"path": name + "." + stream, "bytes": len(raw),
+                                  "sha256": collector.digest(raw)}
+                files[base + name + "." + stream] = raw
+            files[base + name + ".process.json"] = json.dumps(result).encode()
+            return result
+        compiled = receipt("compile", command, 1 if expected else 0,
+                           stderr=" ".join(expected).encode())
+        row = {**case, "sourceSHA256": collector.digest(source.encode()), "compile": compiled,
+               "passed": True, "failures": [], "artifact": None if expected else {
+                   "path": self.named_output, "bytes": len(self.native_bytes()),
+                   "sha256": collector.digest(self.native_bytes()), "actionCount": 1}}
+        if expected:
+            diagnostic = {"valid": False, "diagnostics": [
+                {"severity": "ERROR", "code": code, "message": "synthetic"} for code in expected]}
+            row["check"] = receipt("check", [binary, "check", str(Path(cwd) / "snippet.cherri"),
+                                          "--json", "--no-ansi"], 1,
+                                   stdout=json.dumps(diagnostic).encode())
+            row["actualErrors"] = list(expected)
+            row["compileErrors"] = list(expected)
+        report = {"formatVersion": 1, "implementationSha": SOURCE,
+                  "compiler": {"path": binary}, "examples": [row],
+                  "nativeExecution": "NOT_RUN", "formalAcceptanceGranted": False}
+        self.seal_fixture(files, report, base)
+        return files, report, case, base
+
+    def seal_fixture(self, files, report, base):
+        files["consumers/examples/documentation-examples.json"] = json.dumps(report).encode()
+        files[base + "example.json"] = json.dumps(report["examples"][0]).encode()
+
+    def verify_fixture(self, files, report, case):
+        # These two unrelated provenance layers have their original controls.
+        # The actual receipt, command, complete member inventory and plist
+        # validators below execute unmocked in this named-output unit control.
+        with patch.object(intake, "verify_example_inventory", return_value=[case]), \
+             patch.object(intake, "identity", return_value={"syntheticControlOnly": True}):
+            return intake.examples_evidence(files, report, {}, Path("/synthetic/compiler"),
+                                            Path("/synthetic/docs"), SOURCE)
+
+    def test_independent_intake_binds_exact_named_output_and_original_command(self):
+        files, report, case, base = self.intake_fixture()
+        self.assertEqual(self.verify_fixture(files, report, case), {"syntheticControlOnly": True})
+        self.assertEqual(report["examples"][0]["artifact"]["path"], self.named_output)
+        self.assertNotIn(base + "snippet_unsigned.shortcut", files)
+        self.assertNotIn("--output", report["examples"][0]["compile"]["command"])
+
+    def test_independent_intake_rejects_missing_extra_foreign_and_borrowed_output(self):
+        for kind in ("missing", "extra", "foreign", "nested", "borrowed",
+                     "reported-traversal", "reported-other-name", "wrong-digest"):
+            with self.subTest(kind=kind):
+                files, report, case, base = self.intake_fixture()
+                original = files[base + self.named_output]
+                artifact = report["examples"][0]["artifact"]
+                if kind == "missing":
+                    del files[base + self.named_output]
+                elif kind == "extra":
+                    files[base + "Other_unsigned.shortcut"] = original
+                elif kind == "foreign":
+                    files[base + "Foreign.shortcut"] = original
+                elif kind == "nested":
+                    del files[base + self.named_output]
+                    files[base + "nested/" + self.named_output] = original
+                elif kind == "borrowed":
+                    del files[base + self.named_output]
+                    files["consumers/examples/example-0001/" + self.named_output] = original
+                elif kind == "reported-traversal":
+                    artifact["path"] = "../" + self.named_output
+                elif kind == "reported-other-name":
+                    artifact["path"] = "Other_unsigned.shortcut"
+                else:
+                    artifact["sha256"] = "f" * 64
+                self.seal_fixture(files, report, base)
+                with self.assertRaises(ValueError):
+                    self.verify_fixture(files, report, case)
+
+    def test_intended_error_cannot_emit_a_named_unsigned_output(self):
+        expected = ("E_UNKNOWN_ACTION",)
+        row, calls = self.execute_case(
+            lambda output, root: (output / self.named_output).write_bytes(self.native_bytes()),
+            mode="v2", expected=expected)
+        self.assertFalse(row["passed"])
+        self.assertIn("compile:INVALID_EXAMPLE_EMITTED_OUTPUT", row["failures"])
+        self.assertEqual([call[0] for call in calls], ["check", "compile"])
+        files, report, case, base = self.intake_fixture(expected)
+        with self.assertRaisesRegex(ValueError, "invalid example produced output"):
+            self.verify_fixture(files, report, case)
+        del files[base + self.named_output]
+        self.assertEqual(self.verify_fixture(files, report, case), {"syntheticControlOnly": True})
+
+    def test_original_archive_rejects_linked_and_nonregular_output_members(self):
+        name = "consumers/examples/example-0000/" + self.named_output
+        raw = self.native_bytes()
+        manifest = {"schemaVersion": 1, "files": [
+            {"path": name, "bytes": len(raw), "sha256": collector.digest(raw)}]}
+        for mode in (0o120777, 0o010644, 0o100600, 0):
+            with self.subTest(mode=oct(mode)), tempfile.TemporaryDirectory() as temp:
+                archive = Path(temp) / "synthetic.zip"
+                entry = zipfile.ZipInfo(name)
+                entry.create_system = 3
+                entry.external_attr = mode << 16
+                with zipfile.ZipFile(archive, "w") as output:
+                    output.writestr(entry, raw)
+                    output.writestr("manifest.json", json.dumps(manifest).encode())
+                if mode in (0o120777, 0o010644):
+                    with self.assertRaisesRegex(ValueError, "unsafe nested archive path"):
+                        intake.read_archive(archive)
+                else:
+                    actual_manifest, files = intake.read_archive(archive)
+                    self.assertEqual(actual_manifest, manifest)
+                    self.assertEqual(files, {name: raw})
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

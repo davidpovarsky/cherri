@@ -56,6 +56,7 @@ def read_archive(path):
         for item in infos:
             pure = PurePosixPath(item.filename)
             need(not item.is_dir() and not item.flag_bits & 1 and not pure.is_absolute() and
+                 (item.external_attr >> 16) & 0o170000 in (0, 0o100000) and
                  ".." not in pure.parts and "\\" not in item.filename and pure.as_posix() == item.filename,
                  "unsafe nested archive path")
             need(0 <= item.file_size <= 4*1024*1024, "nested artifact byte budget")
@@ -231,13 +232,15 @@ def examples_evidence(files,report,pins,repo,docs_repo,source):
         if case["mode"]=="legacy":
             command=[binary,"compile",path,"--mode=legacy","--load-all-actions","--skip-sign","--no-ansi"]
         need(compiled["command"]==command,"changed original compile command")
+        output_names=examples.unsigned_output_names(name[len(base):] for name in files if name.startswith(base))
         if case["expectedErrors"]:
             codes=list(dict.fromkeys(re.findall(r"\bE_[A-Z0-9_]+\b",(out+b"\n"+err).decode("utf8"))))
-            need(compiled["exitCode"]!=0 and base+"snippet_unsigned.shortcut" not in files and row.get("artifact") is None
+            need(compiled["exitCode"]!=0 and not output_names and row.get("artifact") is None
                  and codes==case["expectedErrors"]==row.get("compileErrors"),"invalid example produced output/wrong diagnostics")
         else:
             need(compiled["exitCode"]==0,"valid example compilation failed")
-            raw=bound_artifact(files,base,row["artifact"],"snippet_unsigned.shortcut")
+            need(len(output_names)==1,"ambiguous or missing original unsigned output")
+            raw=bound_artifact(files,base,row["artifact"],output_names[0])
             workflow=plistlib.loads(raw)
             need(isinstance(workflow,dict) and isinstance(workflow.get("WFWorkflowActions"),list)
                  and all(isinstance(a,dict) and isinstance(a.get("WFWorkflowActionIdentifier"),str) and a["WFWorkflowActionIdentifier"]

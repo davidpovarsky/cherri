@@ -335,6 +335,27 @@ def diagnostic_errors(raw):
     return diagnostic, [item["code"] for item in values if item["severity"] == "ERROR"]
 
 
+def unsigned_output_names(names):
+    """Select the complete, safe unsigned-output role without assuming its name."""
+    names = list(names)
+    require(all(type(name) is str and name and Path(name).name == name
+                and name not in (".", "..") and "\\" not in name for name in names),
+            "UNSAFE_EXAMPLE_OUTPUT_NAME")
+    require(len(names) == len(set(names)), "DUPLICATE_EXAMPLE_OUTPUT_NAME")
+    outputs = [name for name in names if name.endswith(".shortcut")]
+    require(all(name.endswith("_unsigned.shortcut") and name != "_unsigned.shortcut"
+                for name in outputs), "FOREIGN_SHORTCUT_OUTPUT")
+    return sorted(outputs)
+
+
+def example_unsigned_outputs(directory):
+    entries = list(directory.iterdir())
+    require(all(path.is_file() and not path.is_symlink()
+                and not getattr(path, "is_junction", lambda: False)() for path in entries),
+            "EXAMPLE_OUTPUT_NOT_REGULAR")
+    return unsigned_output_names(path.name for path in entries)
+
+
 def execute_example(binary, case, directory):
     directory.mkdir()
     source = directory/"snippet.cherri"
@@ -361,13 +382,14 @@ def execute_example(binary, case, directory):
     if case["mode"] == "legacy":
         command = [str(binary), "compile", str(source), "--mode=legacy",
                    "--load-all-actions", "--skip-sign", "--no-ansi"]
+    require(not example_unsigned_outputs(directory), "STALE_UNSIGNED_OUTPUT")
     compiled, compile_stdout, compile_stderr = process(directory, "compile", command, directory)
     case["compile"] = compiled
-    artifact = directory/"snippet_unsigned.shortcut"
     try:
         require(completed(compiled), "COMPILE_DEADLINE_OR_PROCESS")
+        output_names = example_unsigned_outputs(directory)
         if case["expectedErrors"]:
-            require(compiled["exitCode"] != 0 and not artifact.exists(),
+            require(compiled["exitCode"] != 0 and not output_names,
                     "INVALID_EXAMPLE_EMITTED_OUTPUT")
             codes = re.findall(r"\bE_[A-Z0-9_]+\b",
                                (compile_stdout+b"\n"+compile_stderr).decode("utf-8", errors="strict"))
@@ -375,6 +397,8 @@ def execute_example(binary, case, directory):
             require(case["compileErrors"] == case["expectedErrors"], "INTENDED_COMPILE_ERROR_MISMATCH")
         else:
             require(compiled["exitCode"] == 0, "RUNNABLE_COMPILE_FAILED")
+            require(len(output_names) == 1, "UNSIGNED_OUTPUT_CARDINALITY")
+            artifact = directory/output_names[0]
             raw = regular(artifact, 16*1024*1024)
             workflow = plistlib.loads(raw)
             require(type(workflow) is dict and type(workflow.get("WFWorkflowActions")) is list,
