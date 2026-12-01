@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-01T17:25:20.834493+00:00",
+  "acceptance_task": "https://app.asana.com/0/0/1220897415739298",
+  "acceptance_description_as_recorded": "דרישת הבעלים 25.11.2026: לבדוק האם באג qty(variable) קיים גם במקור; ליצור לפחות 30 קיצורים חדשים במורכבויות ומשפחות פעולות שונות, להדר במקור ובמהדר שלנו, להשוות את הפלט המדויק והסמנטיקה ולבדוק הרצות Apple במקום האפשרי. לתקן גורמי שורש ולהוסיף רגרסיות. אבן דרך 0: נפתחה בדיקה ייעודית לאחר פגם ב-6ce0a3981d2047ba5aec603f185e2d8f922fc0ee. התיקון המקומי הקודם אינו תיקון משולב או קבלה מלאה. כעת מתבצע זיהוי SHA של Original והענף העדכני, בעלות נפרדת למקורות/השוואות/הרצות. מקור התקלה: משימה 1220896434974839. נרשום כאן ראיות ותוצאות בכל אבן דרך; לא נעניק 100% על סמך קומפילציה בלבד.",
+  "base_sha": "4f1d28e7d62593d23bbd203809368e3986597f86",
+  "implementation_sha": "16b6934cc697d09445e515701f8d577b0d36e4a1",
+  "integration_manifest_sha": "bddf0d586a58f3ef4368187a0e0bafdeb4ac11b1",
+  "branch": "pro/cherri-p10r15-pro01-legacy-parity-20261201",
+  "original_compilers": {
+    "historical_current": "98d5191ae121a6bcf663ed0e55495f4ee4c7a6e2",
+    "frozen": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "intermediate_observed": "eb4cb88afe9006c09f65ed6b07b5b80d5b2d4a61",
+    "observed_head_2026_12_01_170713UTC": "32125c047f4016074bada566af5908d2c9610086"
+  },
+  "pinned_suite": {
+    "fixtures": 41,
+    "compiler_lane_records": 162,
+    "successful_artifacts": 159,
+    "fork_artifacts": 82,
+    "original_artifacts": 77,
+    "upstream_compile_failures": 3,
+    "fork_graphs_valid": 82
+  },
+  "observed_head_replay": {
+    "fresh_original_attempts": 41,
+    "fresh_original_compiled": 40,
+    "upstream_compile_failures": 1,
+    "reused_fork_artifacts": 82,
+    "new_native_executions": 0
+  },
+  "comparator_red": {
+    "named_pass": 24,
+    "named_fail": 1,
+    "failed_test": "TestCompiledGeneratedLabelsKeepCompleteHeterogeneousGraph"
+  },
+  "comparator_green": {
+    "named_pass": 206,
+    "named_fail": 0,
+    "named_skip": 0
+  },
+  "differential_causal_controls": {
+    "pass": 36,
+    "fail": 0
+  },
+  "q41_native_shape_contract": {
+    "lanes_pass": 3,
+    "runtime_executions": 0
+  },
+  "historical_native_binding": {
+    "qualification": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/historical-650-to-current-g/qualification.json",
+    "qualification_sha256": "d7a396a38e9c445d4788439bb745bc8fa1759326deac244bf63a3ac77df6ef7a",
+    "source_bytes_match": 82,
+    "complete_typed_workflows_match_after_native_uuid_alpha_only": 82,
+    "graphs_valid": 82,
+    "runtime_eligible_historical_pass_bindings": 78,
+    "structural_only_timer_cells": 4,
+    "timer_note": "These four rows deliberately have no selected native observation. The generic collector records REQUIRES_REVIEW for an absent native artifact binding; this addendum classifies that expected absence as STRUCTURAL_ONLY, without changing the original report or granting runtime credit.",
+    "new_native_executions": 0,
+    "historical_proof_tiers_preserved": {
+      "RAW_UTF8_DIGEST_RECEIVER_IMAGE_NOT_RECORDED": 50,
+      "BOUNDED_SINGLE_LINE_SUMMARY_AND_RAW_LENGTH_NO_DIGEST": 20,
+      "RAW_UTF8_DIGEST_AND_RECEIVER_IMAGE_MATCH": 8
+    }
+  },
+  "official_base_gate": {
+    "fixtures": 56,
+    "verified": 10,
+    "proven_equivalent": 44,
+    "v2_compile_failures": 1,
+    "parity_differences": 1,
+    "actions_passed": 17,
+    "remaining_source_fixes_owner": "cache migration laneB; comparator laneA"
+  },
+  "final_combined_validation": "PENDING root exact published source; run final82forkonly replay plus57officialfixtures after core changes. Reuse original receipts and preserved historical evidence; no new native credit implied.",
+  "boundaries": [
+    "No original source or dependencies edited; automatic official Go1.27 required by pristine go.mod.",
+    "Intermediate eb4 source and clean binary retained; only captured321HEAD replayed as newest observed snapshot.",
+    "All WIRE_DIFFERENT and upstream errors retained; categories never suppress a difference.",
+    "Complete historical archive recovered with exactSHA and verified all13466payloadhashes+ZIPCRC.",
+    "No Mac, signing, release, main merge or fresh native execution.",
+    "Initial cache failure, originalGo-version mismatch, provenance-path error, and relative-source collection interruption remain separately recorded."
+  ],
+  "evidence": {
+    "implementation-commit.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/implementation-commit.json",
+      "sha256": "7e3e232ed07450854bc17d4ef69dbd3c08142b60639773ef9908977315cb70a1"
+    },
+    "integration-manifest-commit.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/integration-manifest-commit.json",
+      "sha256": "7c6e9038394c74270817a2bdd991b59a07681a8df30fc5fb43d64c5bb98e6ced"
+    },
+    "compiled-labels-red-01/receipt.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/compiled-labels-red-01/receipt.json",
+      "sha256": "810710fab50051ce2ef1480f5a1d2ec28ffb912bb653fda43015e2b6855539d3"
+    },
+    "compiled-labels-green-01/receipt.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/compiled-labels-green-01/receipt.json",
+      "sha256": "5f562357b92790750954d15e5ff09505c8a53798466436ab0d2cdc8d37fb5321"
+    },
+    "official-parity-01/receipt.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/official-parity-01/receipt.json",
+      "sha256": "6ffefc765fe84f4fee3b53cc24dee1e029081b22bff489cda8b4608da1fdd5af"
+    },
+    "differential-current-base-01/receipt.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/differential-current-base-01/receipt.json",
+      "sha256": "e8a2308609cdb338efde474e6ae0b154f1ea8e39e642865d31fcbb714a3464e1"
+    },
+    "supplemental-current-base-01/receipt.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/supplemental-current-base-01/receipt.json",
+      "sha256": "076c88962d67e21c3248bd87fd6b08d5505d90620dfd1dc10506bbfc18304df1"
+    },
+    "originals-02/receipt.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/originals-02/receipt.json",
+      "sha256": "e09138637b0bc7c4b28df9352cde9a6321b9c0605b30682b565aba49844989fa"
+    },
+    "originals-live-04/receipt.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/originals-live-04/receipt.json",
+      "sha256": "fe48cdeefd20eb9e1d87a4ff2ba1ec8835236b87816e5fa4eba07f837c51b974"
+    },
+    "originals-head-05/receipt.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/originals-head-05/receipt.json",
+      "sha256": "8878bb6e01646f91097ef5c7858e47087b780fe6e640e15f87d19d5fe73acfdd"
+    },
+    "differential-observed-head-01/receipt.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/differential-observed-head-01/receipt.json",
+      "sha256": "c7e9f62440c7f98a8cbc2a4c21992bad5113dbb017d25d12f89994d498743a65"
+    },
+    "historical-native-package/recovery-receipt.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/historical-native-package/recovery-receipt.json",
+      "sha256": "1b1220b27881a6608f8320bf8a765dd6b914473433feac011591700a6de996ab"
+    },
+    "historical-native-package/verification-receipt.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/historical-native-package/verification-receipt.json",
+      "sha256": "7fbdaa7cbd5cf4252f7858d8fcab3ad26b6a2120b7140566885196848fac7799"
+    },
+    "historical-650-to-current-g/qualification.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/historical-650-to-current-g/qualification.json",
+      "sha256": "d7a396a38e9c445d4788439bb745bc8fa1759326deac244bf63a3ac77df6ef7a"
+    },
+    "d30-handoff/wire-classification.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/d30-handoff/wire-classification.json",
+      "sha256": "9fa330f7a4ce5bb94f4d65e6aae74a8d396d89d74b0c43b0dee99a853e755976"
+    },
+    "d30-handoff/native-binding-scope.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/d30-handoff/native-binding-scope.json",
+      "sha256": "809d618fd4ec6e83f339461e7752671ffe8c8522b3d51234116e9e785039bb63"
+    },
+    "d30-handoff/independent-a-review.json": {
+      "path": "/mnt/development/projects/evidence/cherri-pro01-20261201/legacy-parity/d30-handoff/independent-a-review.json",
+      "sha256": "19dd67154e59166e02af67b9d7e1adf530c887c8adb02155fedb7f76dc99e6fc"
+    }
+  }
+}
