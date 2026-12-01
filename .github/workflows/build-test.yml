@@ -68,11 +68,47 @@ jobs:
         test ! -L "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT"
         mkdir -m 700 -- "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT"
 
+    - name: Reserve current-run public packaging evidence
+      id: reserve_packaging_evidence
+      env:
+        CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-packaged-skill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+      run: |
+        set -euo pipefail
+        test ! -e "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT"
+        test ! -L "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT"
+        test ! -e "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT"
+        test ! -L "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT"
+        mkdir -m 700 -- "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT" "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT"
+
     - name: Full Go Test Suite
       env:
+        CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-packaged-skill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         CHERRI_STATE_TEST_EVIDENCE_DIR: ${{ runner.temp }}/cherri-state-acceptance-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-editor-contract-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
       run: python3 -B tools/p10r15/run_full_go_suite.py --report "$RUNNER_TEMP/cherri-full-go-suite.json"
+
+    - name: Upload original public packaging command evidence
+      if: always() && steps.reserve_packaging_evidence.outcome == 'success'
+      uses: actions/upload-artifact@v4
+      with:
+        name: cherri-packaging-public-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp42-*/rp42-process.json
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp42-*/rp42-go.jsonl
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp42-*/rp42-stderr.log
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp44-*/rp44-process.json
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp44-*/rp44-go.jsonl
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp44-*/rp44-stderr.log
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp45-*/rp45-process.json
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp45-*/rp45-go.jsonl
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp45-*/rp45-stderr.log
+          ${{ runner.temp }}/cherri-packaged-skill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/brg30-*/brg30-process.json
+          ${{ runner.temp }}/cherri-packaged-skill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/brg30-*/brg30-go.jsonl
+          ${{ runner.temp }}/cherri-packaged-skill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/brg30-*/brg30-stderr.log
+        if-no-files-found: warn
+        retention-days: 14
 
     - name: Collect bounded public Linux editor diagnostic tuples
       id: capture_linux_editor_diagnostics
@@ -239,10 +275,46 @@ jobs:
     - name: Preserved plist dependency tests
       run: go test -count=1 -timeout=5m howett.net/plist
 
+    - name: Reserve current-run public packaging evidence
+      id: reserve_packaging_evidence
+      env:
+        CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-packaged-skill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+      run: |
+        set -euo pipefail
+        test ! -e "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT"
+        test ! -L "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT"
+        test ! -e "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT"
+        test ! -L "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT"
+        mkdir -m 700 -- "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT" "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT"
+
     - name: Full Go Test Suite
       env:
+        CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-packaged-skill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-editor-contract-evidence
       run: python3 -B tools/p10r15/run_full_go_suite.py --report "$RUNNER_TEMP/cherri-full-go-suite.json"
+
+    - name: Upload original public packaging command evidence
+      if: always() && steps.reserve_packaging_evidence.outcome == 'success'
+      uses: actions/upload-artifact@v4
+      with:
+        name: cherri-packaging-public-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp42-*/rp42-process.json
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp42-*/rp42-go.jsonl
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp42-*/rp42-stderr.log
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp44-*/rp44-process.json
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp44-*/rp44-go.jsonl
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp44-*/rp44-stderr.log
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp45-*/rp45-process.json
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp45-*/rp45-go.jsonl
+          ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/rp45-*/rp45-stderr.log
+          ${{ runner.temp }}/cherri-packaged-skill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/brg30-*/brg30-process.json
+          ${{ runner.temp }}/cherri-packaged-skill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/brg30-*/brg30-go.jsonl
+          ${{ runner.temp }}/cherri-packaged-skill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/brg30-*/brg30-stderr.log
+        if-no-files-found: warn
+        retention-days: 14
 
     - name: Collect bounded public editor execution evidence
       if: always()
