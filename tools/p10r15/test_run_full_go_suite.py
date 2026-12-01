@@ -9,6 +9,9 @@ import run_full_go_suite as suite
 
 class FullGoSuiteIntegrityTests(unittest.TestCase):
     def setUp(self):
+        platform = patch.object(suite.sys, "platform", "linux")
+        platform.start()
+        self.addCleanup(platform.stop)
         self.packages = ["github.com/electrikmilk/cherri", suite.ACCEPTANCE_PACKAGE,
                          "github.com/electrikmilk/cherri/internal/language/schema"]
 
@@ -127,6 +130,82 @@ class FullGoSuiteIntegrityTests(unittest.TestCase):
             results = suite.execute_plan(suite.execution_plan(self.packages), Path("."), invoke)
         self.assertEqual([r["exit_code"] for r in results], [0, 3])
         self.assertFalse(all(r["exit_code"] == 0 for r in results))
+
+    def test_macos_changes_only_finite_cumulative_deadlines(self):
+        ordinary_plan = suite.execution_plan(self.packages)
+        calls = []
+
+        def invoke(argv, *, cwd, check, env):
+            calls.append((list(argv), dict(env)))
+            return subprocess.CompletedProcess(argv, 0)
+
+        with patch.object(suite.sys, "platform", "darwin"):
+            mac_plan = suite.execution_plan(self.packages)
+            self.assertEqual([group["timeout"] for group in mac_plan], ["40m", "100m"])
+            with contextlib.redirect_stdout(io.StringIO()):
+                results = suite.execute_plan(mac_plan, Path("."), invoke)
+        self.assertEqual(len(calls), 2)
+        self.assertCountEqual(self.packages, [p for group in results for p in group["packages"]])
+        for index, (normal, mac) in enumerate(zip(ordinary_plan, mac_plan)):
+            self.assertEqual(normal["packages"], mac["packages"])
+            self.assertEqual(
+                [arg for arg in normal["argv"] if not arg.startswith("-timeout=")],
+                [arg for arg in mac["argv"] if not arg.startswith("-timeout=")],
+            )
+            self.assertEqual(calls[index][0], mac["argv"])
+            self.assertNotIn("-run", mac["argv"])
+            self.assertNotIn("-skip", mac["argv"])
+        self.assertEqual(calls[0][1][suite.SUBPROCESS_PARALLEL_ENV], "2")
+        self.assertNotIn(suite.SUBPROCESS_PARALLEL_ENV, calls[1][1])
+
+    def test_macos_rejects_alternate_and_unbounded_deadlines_before_spawn(self):
+        with patch.object(suite.sys, "platform", "darwin"):
+            for group_index in (0, 1):
+                for mutation in ("historical", "foreign", "longer", "unbounded",
+                                 "absent", "duplicate", "split", "detached"):
+                    with self.subTest(group=group_index, mutation=mutation):
+                        group = suite.execution_plan(self.packages)[group_index]
+                        index = next(i for i, arg in enumerate(group["argv"])
+                                     if arg.startswith("-timeout="))
+                        if mutation in ("historical", "longer", "unbounded"):
+                            value = {"historical": ("20m", "50m")[group_index],
+                                     "longer": "101m", "unbounded": "0"}[mutation]
+                            group["timeout"] = value
+                            group["argv"][index] = "-timeout=" + value
+                        elif mutation == "foreign":
+                            group["argv"].insert(index, "-test.timeout=0")
+                        elif mutation == "absent":
+                            del group["argv"][index]
+                        elif mutation == "duplicate":
+                            group["argv"].insert(index, group["argv"][index])
+                        elif mutation == "split":
+                            group["argv"][index:index + 1] = ["-timeout", group["timeout"]]
+                        elif mutation == "detached":
+                            group["timeout"] = "1m"
+                        invoke = Mock()
+                        with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(
+                                ValueError, "cumulative package budget"):
+                            suite.execute_plan([group], Path("."), invoke)
+                        invoke.assert_not_called()
+
+    def test_runtime_platform_must_match_the_owned_plan(self):
+        linux = suite.execution_plan(self.packages)
+        with patch.object(suite.sys, "platform", "darwin"):
+            mac = suite.execution_plan(self.packages)
+            for group in linux:
+                with self.assertRaisesRegex(ValueError, "cumulative package budget"):
+                    suite.execution_environment(group)
+        for group in mac:
+            with self.assertRaisesRegex(ValueError, "cumulative package budget"):
+                suite.execution_environment(group)
+
+    def test_other_platforms_keep_original_cumulative_budgets(self):
+        for platform in ("win32", "freebsd14", "linux"):
+            with self.subTest(platform=platform), patch.object(suite.sys, "platform", platform):
+                self.assertEqual(
+                    [group["timeout"] for group in suite.execution_plan(self.packages)],
+                    ["20m", "50m"],
+                )
 
 if __name__ == "__main__":
     unittest.main()
