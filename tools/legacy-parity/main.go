@@ -47,18 +47,18 @@ type ActionParityResult struct {
 }
 
 type ParityReport struct {
-	Timestamp          string                `json:"timestamp"`
-	TotalFixtures      int                   `json:"total_fixtures"`
-	VerifiedParity     int                   `json:"verified_parity"`
-	ProvenEquivalent   int                   `json:"proven_equivalent"`
-	UpstreamFails      int                   `json:"upstream_baseline_fails"`
-	MigrationFails     int                   `json:"migration_fails"`
-	V2CompileFails     int                   `json:"v2_compile_fails"`
-	ParityDifferences  int                   `json:"parity_differences"`
-	TotalActionsTested int                   `json:"total_actions_tested"`
-	ActionsPassedBoth  int                   `json:"actions_passed_both"`
-	Fixtures           []FixtureResult       `json:"fixtures"`
-	Actions            []ActionParityResult  `json:"actions"`
+	Timestamp          string               `json:"timestamp"`
+	TotalFixtures      int                  `json:"total_fixtures"`
+	VerifiedParity     int                  `json:"verified_parity"`
+	ProvenEquivalent   int                  `json:"proven_equivalent"`
+	UpstreamFails      int                  `json:"upstream_baseline_fails"`
+	MigrationFails     int                  `json:"migration_fails"`
+	V2CompileFails     int                  `json:"v2_compile_fails"`
+	ParityDifferences  int                  `json:"parity_differences"`
+	TotalActionsTested int                  `json:"total_actions_tested"`
+	ActionsPassedBoth  int                  `json:"actions_passed_both"`
+	Fixtures           []FixtureResult      `json:"fixtures"`
+	Actions            []ActionParityResult `json:"actions"`
 }
 
 func main() {
@@ -309,7 +309,7 @@ func testFixture(binPath, fixturePath, tmpDir, repoRoot string) FixtureResult {
 		res.Status = "VERIFIED_PARITY"
 	} else {
 		// Test under narrow semantic parity normalization rules (SSA forwarding, quirk cleanup)
-		normResult, errNorm := shortcutcompare.CompareFilesNormalized(legacyOut, v2Out)
+		normResult, errNorm := shortcutcompare.CompareCompiledFilesNormalized(legacyOut, v2Out, string(content), migrated)
 		if errNorm == nil && normResult.Equal {
 			res.Equal = true
 			res.Status = "PROVEN_EQUIVALENT"
@@ -331,10 +331,10 @@ func testAddedAppleActions(binPath, tmpDir, repoRoot string) []ActionParityResul
 
 	// Representative added Apple actions to test across both Legacy and v2
 	type ActionTestSpec struct {
-		Name         string
-		Category     string
-		LegacyCode   string
-		V2Code       string
+		Name       string
+		Category   string
+		LegacyCode string
+		V2Code     string
 	}
 
 	specs := []ActionTestSpec{
