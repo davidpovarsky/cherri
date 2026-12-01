@@ -1,0 +1,38 @@
+{
+  "classification": "SOURCE_BOUND_SERIALIZATION_MODEL",
+  "purpose": "Comparator proof qualification only. This is an explicitly derived representation model, not a fresh compiler output or native execution result. The unchanged Legacy API versus V2 plist action projections remain an expected-FAIL field-presence control. Final real CLI parity is the authoritative positive.",
+  "base_sha": "1dcc8f5deb03ed53a001fa2759ddff209f4c63b6",
+  "original_documents": {
+    "legacy.json": "216a8629bac0de0619bde625adfbdf0af6459c23f3738005167b6985c29d8910",
+    "v2.json": "df3768de9ebf2c6f3bbb9f25e5c997ede2a57d48383394ff7f85305c41623a40"
+  },
+  "projection": "WFWorkflowActions on both sides; all V2 metadata remains in its unchanged original JSON artifact.",
+  "source_premise": {
+    "path": "shortcut.go",
+    "sha256": "5e8f3509b213b1f535d40826e68df8d91b2feaeabc39fc27aa1706593db0112d",
+    "field": "shortcutAction.WFWorkflowActionParameters",
+    "tag": "plist:\",omitempty\""
+  },
+  "exact_operations": [
+    {
+      "document": "fresh in-memory Legacy projection",
+      "action_index": 78,
+      "opcode": "is.workflow.actions.nothing",
+      "operation": "Verify WFWorkflowActionParameters is an empty dictionary and corresponding V2 field is absent, then omit only this empty top-level map."
+    },
+    {
+      "document": "fresh in-memory Legacy projection",
+      "action_index": 200,
+      "opcode": "is.workflow.actions.exit",
+      "operation": "Verify WFWorkflowActionParameters is an empty dictionary and corresponding V2 field is absent, then omit only this empty top-level map."
+    },
+    {
+      "document": "fresh in-memory Legacy projection",
+      "action_index": 205,
+      "opcode": "is.workflow.actions.exit",
+      "operation": "Verify WFWorkflowActionParameters is an empty dictionary and corresponding V2 field is absent, then omit only this empty top-level map."
+    }
+  ],
+  "unchanged": "All original files, all217 actions/order, every other field/presence, native scalar type/value, UUID, producer edge, variable name and output label. No generic empty/null equivalence is introduced in comparison.",
+  "execution_owner": "root, sole proof-package cohort; B authorship/review executes no Go tests or compiler."
+}

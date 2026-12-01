@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "base_sha": "1dcc8f5deb03ed53a001fa2759ddff209f4c63b6",
+  "cache_binding_source_sha256": "f531db7f4b2e8edf2046d69bc468f5c639196ce3bf20ef5f4dfe6fdd901c66cb",
+  "original_receipt_sha256": "ddd4261b03af1503287281b4bd9cf84f2ff2d3e682ebd07bbc3d20e8c491c041",
+  "scope": "Unmodified compiler-returned documents from the reviewed B regression. Legacy API returns an action-only decoded document; tests explicitly compare the WFWorkflowActions projection on both sides, not complete workflow metadata. No native execution or serialized-Legacy-byte claim.",
+  "files": [
+    {
+      "path": "legacy.json",
+      "source": "/mnt/development/projects/evidence/cherri-pro01-20261201/types-linking/cache-output-binding-01/green-01/native/TestPRO01CacheOutputBindingScalarPair_debug_legacy.compiled.json",
+      "bytes": 132089,
+      "sha256": "216a8629bac0de0619bde625adfbdf0af6459c23f3738005167b6985c29d8910"
+    },
+    {
+      "path": "v2.json",
+      "source": "/mnt/development/projects/evidence/cherri-pro01-20261201/types-linking/cache-output-binding-01/green-01/native/TestPRO01CacheOutputBindingScalarPair_debug_v2.compiled.json",
+      "bytes": 133011,
+      "sha256": "df3768de9ebf2c6f3bbb9f25e5c997ede2a57d48383394ff7f85305c41623a40"
+    },
+    {
+      "path": "legacy.cherri",
+      "source": "/mnt/development/projects/evidence/cherri-pro01-20261201/types-linking/cache-output-binding-01/green-01/native/TestPRO01CacheOutputBindingScalarPair_debug_legacy.source.cherri",
+      "bytes": 118,
+      "sha256": "1c0e6d3a1e5fe64a9a7d41286dc5a162d128eb1d84bad778004c4172e704236e"
+    },
+    {
+      "path": "v2.cherri",
+      "source": "/mnt/development/projects/evidence/cherri-pro01-20261201/types-linking/cache-output-binding-01/green-01/native/TestPRO01CacheOutputBindingScalarPair_debug_v2.source.cherri",
+      "bytes": 141,
+      "sha256": "b096783e0dc591d8a732c9088018743bea4e9124e1464b6bd3efb4a46a3a07d2"
+    }
+  ]
+}
