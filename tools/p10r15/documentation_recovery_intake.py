@@ -232,7 +232,8 @@ def examples_evidence(files,report,pins,repo,docs_repo,source):
         if case["mode"]=="legacy":
             command=[binary,"compile",path,"--mode=legacy","--load-all-actions","--skip-sign","--no-ansi"]
         need(compiled["command"]==command,"changed original compile command")
-        output_names=examples.unsigned_output_names(name[len(base):] for name in files if name.startswith(base))
+        output_names=examples.unsigned_output_names(
+            (name[len(base):] for name in files if name.startswith(base)), case["mode"])
         if case["expectedErrors"]:
             codes=list(dict.fromkeys(re.findall(r"\bE_[A-Z0-9_]+\b",(out+b"\n"+err).decode("utf8"))))
             need(compiled["exitCode"]!=0 and not output_names and row.get("artifact") is None
@@ -241,6 +242,9 @@ def examples_evidence(files,report,pins,repo,docs_repo,source):
             need(compiled["exitCode"]==0,"valid example compilation failed")
             need(len(output_names)==1,"ambiguous or missing original unsigned output")
             raw=bound_artifact(files,base,row["artifact"],output_names[0])
+            if base+"snippet.shortcut" in files:
+                need(case["mode"]=="v2" and output_names==["snippet_unsigned.shortcut"]
+                     and file(files,base+"snippet.shortcut")==raw,"unsigned alias bytes differ")
             workflow=plistlib.loads(raw)
             need(isinstance(workflow,dict) and isinstance(workflow.get("WFWorkflowActions"),list)
                  and all(isinstance(a,dict) and isinstance(a.get("WFWorkflowActionIdentifier"),str) and a["WFWorkflowActionIdentifier"]

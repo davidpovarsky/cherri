@@ -709,5 +709,132 @@ class NamedUnsignedOutputControls(unittest.TestCase):
                     self.assertEqual(actual_manifest, manifest)
                     self.assertEqual(files, {name: raw})
 
+class V2UnsignedAliasControls(unittest.TestCase):
+    """Actual V2 output shape, with synthetic receipts and strict byte controls."""
+
+    def emit_pair(self, output, root):
+        raw = NamedUnsignedOutputControls().native_bytes()
+        (output / "snippet_unsigned.shortcut").write_bytes(raw)
+        (output / "snippet.shortcut").write_bytes(raw)
+
+    def test_v2_original_unsigned_and_identical_sibling_are_one_artifact(self):
+        row, calls = NamedUnsignedOutputControls().execute_case(self.emit_pair, mode="v2")
+        self.assertTrue(row["passed"], row["failures"])
+        self.assertEqual(row["artifact"]["path"], "snippet_unsigned.shortcut")
+        self.assertEqual([call[0] for call in calls], ["check", "compile"])
+        self.assertNotIn("--output", calls[-1][1])
+
+    def test_v2_alias_cannot_hide_changed_extra_missing_or_linked_outputs(self):
+        def emit(output, root, kind):
+            self.emit_pair(output, root)
+            alias = output / "snippet.shortcut"
+            if kind == "different":
+                alias.write_bytes(plistlib.dumps({"WFWorkflowActions": []}))
+            elif kind == "signed":
+                alias.write_bytes(b"AEA1_PUBLIC_SYNTHETIC")
+            elif kind == "foreign":
+                (output / "other.shortcut").write_bytes(alias.read_bytes())
+            elif kind == "orphan":
+                (output / "snippet_unsigned.shortcut").unlink()
+            elif kind == "second-unsigned":
+                (output / "other_unsigned.shortcut").write_bytes(alias.read_bytes())
+            elif kind == "directory":
+                alias.unlink()
+                alias.mkdir()
+            else:
+                alias.unlink()
+                alias.symlink_to(output / "snippet_unsigned.shortcut")
+        for kind in ("different", "signed", "foreign", "orphan", "second-unsigned", "directory", "symlink"):
+            with self.subTest(kind=kind):
+                row, _ = NamedUnsignedOutputControls().execute_case(
+                    lambda output, root: emit(output, root, kind), mode="v2")
+                self.assertFalse(row["passed"])
+                self.assertIsNone(row["artifact"])
+
+    def test_v2_check_cannot_supply_a_stale_alias_or_pair(self):
+        for kind in ("alias", "pair"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                calls = []
+                def checked(output, name, command, cwd, budget=30):
+                    calls.append(name)
+                    self.assertEqual(name, "check")
+                    if kind == "pair":
+                        self.emit_pair(Path(output), root)
+                    else:
+                        (Path(output) / "snippet.shortcut").write_bytes(b"PUBLIC_STALE")
+                    return (synthetic_receipt(command, cwd), b'{"valid":true,"diagnostics":[]}', b"")
+                case = {"mode": "v2", "source": 'text("synthetic")\n', "expectedErrors": []}
+                with patch.object(collector, "process", checked), self.assertRaises(ValueError):
+                    collector.execute_example(root / "not-executed", case, root / "example")
+                self.assertEqual(calls, ["check"])
+
+    def test_alias_role_is_exact_and_v2_only(self):
+        pair = ["snippet_unsigned.shortcut", "snippet.shortcut"]
+        self.assertEqual(collector.unsigned_output_names(pair, "v2"), [pair[0]])
+        for names, mode in ((pair, "legacy"), (pair, "unknown"),
+                            (["named_unsigned.shortcut", "named.shortcut"], "v2"),
+                            (["snippet.shortcut"], "v2")):
+            with self.subTest(names=names, mode=mode), self.assertRaises(ValueError):
+                collector.unsigned_output_names(names, mode)
+
+    def intake_pair(self):
+        helper = NamedUnsignedOutputControls()
+        files, report, case, base = helper.intake_fixture()
+        row = report["examples"][0]
+        case.update(mode="v2", source='text("synthetic")\n')
+        row.update(case)
+        row["sourceSHA256"] = collector.digest(case["source"].encode())
+        files[base + "snippet.cherri"] = case["source"].encode()
+        raw = files.pop(base + helper.named_output)
+        files[base + "snippet_unsigned.shortcut"] = raw
+        files[base + "snippet.shortcut"] = raw
+        row["artifact"]["path"] = "snippet_unsigned.shortcut"
+        compiled = row["compile"]
+        binary = report["compiler"]["path"]
+        source = str(Path(compiled["cwd"]) / "snippet.cherri")
+        compiled["command"] = [binary, source, "--skip-sign", "--no-ansi"]
+        files[base + "compile.process.json"] = json.dumps(compiled).encode()
+        checked = copy.deepcopy(compiled)
+        checked["command"] = [binary, "check", source, "--json", "--no-ansi"]
+        for stream, data in (("stdout", b'{"valid":true,"diagnostics":[]}'), ("stderr", b"")):
+            checked[stream] = {"path": "check." + stream, "bytes": len(data),
+                               "sha256": collector.digest(data)}
+            files[base + "check." + stream] = data
+        files[base + "check.process.json"] = json.dumps(checked).encode()
+        row["check"] = checked
+        row["actualErrors"] = []
+        helper.seal_fixture(files, report, base)
+        return files, report, case, base
+
+    def test_independent_intake_requires_original_alias_byte_identity(self):
+        files, report, case, _ = self.intake_pair()
+        self.assertEqual(NamedUnsignedOutputControls().verify_fixture(files, report, case),
+                         {"syntheticControlOnly": True})
+
+    def test_independent_intake_rejects_alias_corruptions(self):
+        for kind in ("different", "signed", "orphan", "foreign", "second-unsigned"):
+            with self.subTest(kind=kind):
+                files, report, case, base = self.intake_pair()
+                if kind == "different":
+                    files[base + "snippet.shortcut"] = plistlib.dumps({"WFWorkflowActions": []})
+                elif kind == "signed":
+                    files[base + "snippet.shortcut"] = b"AEA1_PUBLIC_SYNTHETIC"
+                elif kind == "orphan":
+                    del files[base + "snippet_unsigned.shortcut"]
+                elif kind == "foreign":
+                    files[base + "other.shortcut"] = files[base + "snippet.shortcut"]
+                else:
+                    files[base + "other_unsigned.shortcut"] = files[base + "snippet.shortcut"]
+                with self.assertRaises(ValueError):
+                    NamedUnsignedOutputControls().verify_fixture(files, report, case)
+
+    def test_intended_error_cannot_emit_even_an_identical_v2_pair(self):
+        row, _ = NamedUnsignedOutputControls().execute_case(
+            self.emit_pair, mode="v2", expected=("E_UNKNOWN_ACTION",))
+        self.assertFalse(row["passed"])
+        self.assertIn("compile:INVALID_EXAMPLE_EMITTED_OUTPUT", row["failures"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

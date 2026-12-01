@@ -335,25 +335,38 @@ def diagnostic_errors(raw):
     return diagnostic, [item["code"] for item in values if item["severity"] == "ERROR"]
 
 
-def unsigned_output_names(names):
+def unsigned_output_names(names, mode="legacy"):
     """Select the complete, safe unsigned-output role without assuming its name."""
     names = list(names)
     require(all(type(name) is str and name and Path(name).name == name
                 and name not in (".", "..") and "\\" not in name for name in names),
             "UNSAFE_EXAMPLE_OUTPUT_NAME")
     require(len(names) == len(set(names)), "DUPLICATE_EXAMPLE_OUTPUT_NAME")
-    outputs = [name for name in names if name.endswith(".shortcut")]
-    require(all(name.endswith("_unsigned.shortcut") and name != "_unsigned.shortcut"
-                for name in outputs), "FOREIGN_SHORTCUT_OUTPUT")
+    outputs = [name for name in names if name.endswith("_unsigned.shortcut")
+               and name != "_unsigned.shortcut"]
+    # CompileFileV2 writes both sibling paths for this exact no-output-override
+    # invocation. The alias is permitted only in V2 and only beside its unsigned
+    # source; callers must independently verify their original bytes are equal.
+    allowed = set(outputs)
+    if mode == "v2" and "snippet_unsigned.shortcut" in allowed:
+        allowed.add("snippet.shortcut")
+    require(all(name in allowed for name in names if name.endswith(".shortcut")),
+            "FOREIGN_SHORTCUT_OUTPUT")
     return sorted(outputs)
 
 
-def example_unsigned_outputs(directory):
+def example_unsigned_outputs(directory, mode):
     entries = list(directory.iterdir())
     require(all(path.is_file() and not path.is_symlink()
                 and not getattr(path, "is_junction", lambda: False)() for path in entries),
             "EXAMPLE_OUTPUT_NOT_REGULAR")
-    return unsigned_output_names(path.name for path in entries)
+    outputs = unsigned_output_names((path.name for path in entries), mode)
+    alias = directory/"snippet.shortcut"
+    if alias.exists():
+        require(mode == "v2" and regular(alias, 16*1024*1024) ==
+                regular(directory/"snippet_unsigned.shortcut", 16*1024*1024),
+                "UNSIGNED_ALIAS_MISMATCH")
+    return outputs
 
 
 def execute_example(binary, case, directory):
@@ -382,12 +395,12 @@ def execute_example(binary, case, directory):
     if case["mode"] == "legacy":
         command = [str(binary), "compile", str(source), "--mode=legacy",
                    "--load-all-actions", "--skip-sign", "--no-ansi"]
-    require(not example_unsigned_outputs(directory), "STALE_UNSIGNED_OUTPUT")
+    require(not example_unsigned_outputs(directory, case["mode"]), "STALE_UNSIGNED_OUTPUT")
     compiled, compile_stdout, compile_stderr = process(directory, "compile", command, directory)
     case["compile"] = compiled
     try:
         require(completed(compiled), "COMPILE_DEADLINE_OR_PROCESS")
-        output_names = example_unsigned_outputs(directory)
+        output_names = example_unsigned_outputs(directory, case["mode"])
         if case["expectedErrors"]:
             require(compiled["exitCode"] != 0 and not output_names,
                     "INVALID_EXAMPLE_EMITTED_OUTPUT")
