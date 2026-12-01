@@ -297,7 +297,10 @@ def authored_consumer_value(record, graph):
                 output_name = "Count"
             assert ref["OutputName"] == output_name, "authored reference preserves its producer name"
             if expected_name is not None:
-                assert output_name == expected_name, "consumer reference is bound to its source identifier"
+                if record["legacy"] and source.group("direct") and before == index and output_name != expected_name:
+                    bind_legacy_selected_read(producer, before, expected_name)
+                else:
+                    assert output_name == expected_name, "consumer reference is bound to its source identifier"
             return producer
         assert ref.get("Type") == "Variable" and set(ref) == {"Type", "VariableName"}
         assert expected_name is not None and ref["VariableName"] == expected_name
@@ -306,6 +309,61 @@ def authored_consumer_value(record, graph):
                   and params(actions[i]).get("WFVariableName") == expected_name]
         assert writes and expected_name in graph.variables, "authored mutable variable has a real executed writer"
         return None
+
+
+    def bind_legacy_selected_read(producer, before, expected_name):
+        # The Legacy selected-cell reader materializes its conditional result
+        # before the authored getter. Prove that complete original decode chain;
+        # a generated-looking name alone is never authority for another value.
+        assert record["legacy"] and producer == before - 1 and producer >= 5
+        first = producer - 5
+        chain = actions[first:producer + 1]
+        assert [name(action) for action in chain] == [
+            "getvalueforkey", "conditional", "getvalueforkey",
+            "conditional", "nothing", "conditional",
+        ], "authored Legacy consumer has the exact selected-cell reader"
+        presence, start, payload, alternate, absent, finish = map(params, chain)
+        assert set(presence) == {"UUID", "WFDictionaryKey", "WFGetDictionaryValueType", "WFInput"}
+        assert presence["WFDictionaryKey"] == "has_value" and presence["WFGetDictionaryValueType"] == "Value"
+        bind_reference(presence["WFInput"], first, expected_name)
+        presence_id = presence["UUID"]
+        assert type(presence_id) is str and presence_id
+        assert [i for i, action in enumerate(actions) if params(action).get("UUID") == presence_id] == [first]
+        group = start.get("GroupingIdentifier")
+        assert type(group) is str and group
+        assert start == {
+            "GroupingIdentifier": group, "WFControlFlowMode": 0, "WFCondition": 4,
+            "WFConditionalActionString": "1", "WFConditionalLegacyComparisonBehavior": True,
+            "WFInput": {"Type": "Variable", "Variable": {
+                "WFSerializationType": "WFTextTokenAttachment",
+                "Value": {"Type": "ActionOutput", "OutputUUID": presence_id},
+            }},
+        }, "selected-cell presence reads its exact real producer"
+        assert type(start["WFCondition"]) is int and type(start["WFControlFlowMode"]) is int
+        assert start["WFConditionalLegacyComparisonBehavior"] is True
+        assert payload == {"WFDictionaryKey": "value", "WFGetDictionaryValueType": "Value",
+                           "WFInput": presence["WFInput"]}, "present payload belongs to the same source cell"
+        assert alternate == {"GroupingIdentifier": group, "WFControlFlowMode": 1}
+        assert type(alternate["WFControlFlowMode"]) is int
+        assert absent == {}, "absent selected cell executes parameter-free Nothing"
+        assert set(finish) == {"GroupingIdentifier", "WFControlFlowMode", "UUID", "CustomOutputName"}
+        assert type(finish["CustomOutputName"]) is str and finish["CustomOutputName"], "materialized reader name is nonempty Text"
+        assert finish["GroupingIdentifier"] == group and type(finish["WFControlFlowMode"]) is int and finish["WFControlFlowMode"] == 2
+        assert graph.ends.get(first + 1) == producer and graph.elses.get(first + 1) == first + 3
+        assert {first, first + 1, producer} <= graph.executed_indices
+        assert presence_id in graph.outputs, "selected-cell presence really executed"
+        cell = graph.resolve(presence["WFInput"])
+        assert type(cell) is dict and type(cell.get("has_value")) is str and cell["has_value"] in ("0", "1")
+        observed_presence = graph.outputs[presence_id]
+        assert type(observed_presence) is str and observed_presence == cell["has_value"], "presence output is not stale"
+        present = observed_presence == "1"
+        assert (first + 2 in graph.executed_indices) is present
+        assert (first + 4 in graph.executed_indices) is not present
+        if present:
+            assert "value" in cell
+        expected = cell["value"] if present else None
+        observed = graph.outputs[finish["UUID"]]
+        assert type(observed) is type(expected) and observed == expected, "decode result preserves the selected payload or real absence"
 
     if source.group("count") is not None:
         producer = bind_reference(getter["WFVariable"], index)
@@ -336,8 +394,13 @@ def routes_for(kind="dictionary", mode="url"):
         initial, next_path, marker = "/pages/one.json?page=1", "/pages/one.json?page=2", 2
     elif mode == "offset":
         initial, next_path, marker = "/pages/one.json?offset=0", "/pages/one.json?offset=2", 2
+    # Numeric markers stop on the original missing-key branch. Empty Text is
+    # a cursor/URL terminal fixture, never a Number in the existing adversaries.
+    terminal = {"items": values[2:]}
+    if mode not in ("page", "offset"):
+        terminal["next"] = ""
     return {initial: (200, {"items": values[:2], "next": marker}),
-            next_path: (200, {"items": values[2:], "next": ""})}, [initial, next_path], values
+            next_path: (200, terminal)}, [initial, next_path], values
 
 
 def cell_equal(actual, kind, expected):

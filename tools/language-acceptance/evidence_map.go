@@ -275,6 +275,7 @@ func BuildRequirementsEvidenceMap(contracts *ContractsSet) (*RequirementsEvidenc
 			mapping.ResultReferences = []string{"acceptance-local-evidence.json#ev-ci04-publication-security", "acceptance-local-evidence.json#ev-ci04-publication-repository"}
 		}
 		applyFinalRequiredGateMapping(&mapping)
+		applyFinalNativeRequirementMapping(&mapping)
 		doc.Mappings[c.ID] = mapping
 		doc.Records = append(doc.Records, mapping)
 	}
@@ -312,6 +313,7 @@ func BuildRequirementsEvidenceMap(contracts *ContractsSet) (*RequirementsEvidenc
 			ResultReferences:     resultRefs,
 		}
 		applyFinalRequiredGateMapping(&mapping)
+		applyFinalNativeRequirementMapping(&mapping)
 		doc.Mappings[c.ID] = mapping
 		doc.Records = append(doc.Records, mapping)
 	}
@@ -353,6 +355,7 @@ func BuildRequirementsEvidenceMap(contracts *ContractsSet) (*RequirementsEvidenc
 			mapping.ResultReferences = []string{"acceptance-local-evidence.json#ev-takeover-preservation-BRG01"}
 		}
 		applyFinalRequiredGateMapping(&mapping)
+		applyFinalNativeRequirementMapping(&mapping)
 		doc.Mappings[g.ID] = mapping
 		doc.Records = append(doc.Records, mapping)
 	}

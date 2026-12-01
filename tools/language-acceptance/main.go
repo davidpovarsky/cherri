@@ -753,6 +753,7 @@ func ValidateEvidenceManifest(manifest *EvidenceManifest, contracts *ContractsSe
 	invalidEvidenceIDs := make(map[string]bool)
 	invalidRunIDs := make(map[string]bool)
 	seenEvidenceIDs := make(map[string]bool)
+	finalReplay := &finalGateRecordReplay{}
 
 	if manifest.ImplementationSHA == "" {
 		validationErrors = append(validationErrors, "evidence manifest has empty implementation_sha")
@@ -804,7 +805,7 @@ func ValidateEvidenceManifest(manifest *EvidenceManifest, contracts *ContractsSe
 				validationErrors = append(validationErrors, fmt.Sprintf("record %s declares an artifact with no path", rec.EvidenceID))
 				continue
 			}
-			if (rec.Tier == "ios-runtime" || rec.Tier == "ios-ui" || rec.Tier == "ios-build") && (art.SHA256 == "" || art.RunID == "") {
+			if (rec.Tier == "ios-runtime" || rec.Tier == "ios-ui" || rec.Tier == "ios-build") && (art.SHA256 == "" || (!finalNativeRecordCandidate(rec) && !finalNativeGateRecordCandidate(rec) && art.RunID == "")) {
 				validationErrors = append(validationErrors, fmt.Sprintf("record %s has an unbound CI artifact %s: digest and run_id are required", rec.EvidenceID, art.Path))
 			}
 			content, err := os.ReadFile(art.Path)
@@ -945,201 +946,208 @@ func ValidateEvidenceManifest(manifest *EvidenceManifest, contracts *ContractsSe
 				continue
 			}
 
-			if err := validateDocumentationRecord(reqID, rec, manifest); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+			if rec.Tier == "ios-runtime" && finalNativeRequirementKind(reqID) != "" {
+				if err := validateFinalNativeRecord(reqID, rec, finalReplay); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+			} else {
+				if err := validateDocumentationRecord(reqID, rec, manifest); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateShortCircuitRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateCombinedUnicodeRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateShortCircuitRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateCombinedUnicodeRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateCombinedValueBlockRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateCombinedIndexArithmeticRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateCombinedArithmeticRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateTextComparisonRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateCaptureOrderRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateEditorContractRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateAppIntegrationRecord(reqID, rec, manifest); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validatePreviewEditRecordWithManifest(reqID, rec, manifest); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateEditorPerformanceRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateBackendStateRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateCombinedValueBlockRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateCombinedIndexArithmeticRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateCombinedArithmeticRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateTextComparisonRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateCaptureOrderRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateEditorContractRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateAppIntegrationRecord(reqID, rec, manifest); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validatePreviewEditRecordWithManifest(reqID, rec, manifest); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateEditorPerformanceRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateBackendStateRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateNativeEncodingRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateNativeEncodingRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateFormattingRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateFormattingRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateMainOutputRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateMainOutputRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateFunctionDefaultRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateFunctionTransportRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateFunctionReturnRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateFunctionCombinedDefaultRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateDistinctFunctionRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateParameterFormsRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateExplicitSigningRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateFunctionDefaultRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateFunctionTransportRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateFunctionReturnRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateFunctionCombinedDefaultRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateDistinctFunctionRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateParameterFormsRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateExplicitSigningRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateNumberFunctionRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateNumberFunctionRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateLoopRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateLoopRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateUpstreamBoundaryRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateUpstreamBoundaryRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateDocumentationRecoveryRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateDocumentationRecoveryRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateNumberWireRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateNumberWireRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateExhaustiveNodeRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateStructuralMigrationRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateCombinedEditorRecordWithManifest(reqID, rec, manifest); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateJoinedPublicRecord(reqID, rec, manifest); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validatePreviewNativeRecord(reqID, rec, manifest); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validatePublicFrontendRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validatePackagedSkillRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validatePurePublicRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateNativePathsRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateOutputSigningRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateExtractedInstallRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateSafeImportEditRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateExhaustiveNodeRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateStructuralMigrationRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateCombinedEditorRecordWithManifest(reqID, rec, manifest); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateJoinedPublicRecord(reqID, rec, manifest); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validatePreviewNativeRecord(reqID, rec, manifest); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validatePublicFrontendRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validatePackagedSkillRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validatePurePublicRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateNativePathsRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateOutputSigningRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateExtractedInstallRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateSafeImportEditRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateBindingCaptureRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateBindingCaptureRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateModuleRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateModuleRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateWorkspaceRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateWorkspaceRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateSupplementalProductionRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateSupplementalProductionRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateFinalProvenanceRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateTakeoverRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateOwnedBaselineRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateCIIdentityRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validatePublicationSecurityRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateFinalRequiredGateRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateAIMeasurementRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if err := validateAIEvaluationHarnessRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateFinalProvenanceRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateTakeoverRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateOwnedBaselineRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateCIIdentityRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validatePublicationSecurityRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateFinalRequiredGateRecordWithReplay(reqID, rec, finalReplay); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateAIMeasurementRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if err := validateAIEvaluationHarnessRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateRuntimePOCCoverageRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateRuntimePOCCoverageRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateDeclarationTriggerRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateDeclarationTriggerRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateLoopControlRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateLoopControlRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateCustomActionRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
+				if err := validateCustomActionRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
 
-			if err := validateStructuredValueRecord(reqID, rec); err != nil {
-				validationErrors = append(validationErrors, err.Error())
-			}
-			if partialTypeProducer(reqID, rec.TestID) {
-				validationErrors = append(validationErrors, fmt.Sprintf("test_id %q is a partial producer and cannot satisfy the full %s contract", rec.TestID, reqID))
+				if err := validateStructuredValueRecord(reqID, rec); err != nil {
+					validationErrors = append(validationErrors, err.Error())
+				}
+				if partialTypeProducer(reqID, rec.TestID) {
+					validationErrors = append(validationErrors, fmt.Sprintf("test_id %q is a partial producer and cannot satisfy the full %s contract", rec.TestID, reqID))
+				}
+
 			}
 
 			if evidenceMap != nil {
@@ -1208,6 +1216,15 @@ func ValidateEvidenceManifest(manifest *EvidenceManifest, contracts *ContractsSe
 		}
 		if len(validationErrors) != errorsBefore {
 			invalidEvidenceIDs[rec.EvidenceID] = true
+		}
+	}
+
+	if err := finalReplay.recheck(); err != nil {
+		validationErrors = append(validationErrors, "final native/required-gate originals changed after validation: "+err.Error())
+		for _, rec := range manifest.Records {
+			if finalNativeRecordCandidate(rec) || rec.TestID == finalGateTestID("RP49") || rec.TestID == finalGateTestID("BRG31") {
+				invalidEvidenceIDs[rec.EvidenceID] = true
+			}
 		}
 	}
 

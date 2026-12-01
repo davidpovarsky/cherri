@@ -337,8 +337,8 @@ func completeNativeAuthenticateGoProducer(ctx context.Context, bundle *completeN
 // JSON object equality crosses a decoded originals boundary. Compare canonical
 // JSON bytes so Go ints and json.Number encode the same actual JSON number.
 func completeNativeJSONEqual(a, b any) bool {
-	left, e1 := completeNativeCanonicalASCIIJSON(a)
-	right, e2 := completeNativeCanonicalASCIIJSON(b)
+	left, e1 := completeNativeComparableJSON(a)
+	right, e2 := completeNativeComparableJSON(b)
 	return e1 == nil && e2 == nil && bytes.Equal(left, right)
 }
 

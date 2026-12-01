@@ -149,3 +149,87 @@ func TestCompleteNativeBridgeParentBudget(t *testing.T) {
 		})
 	}
 }
+
+func TestCompleteNativeBridgeWireRequest(t *testing.T) {
+	pin := completeNativeOriginal{Path: "synthetic/source.original.json", Bytes: 17, SHA256: strings.Repeat("a", 64)}
+	t.Run("typed_descriptor_uses_exact_wire_value", func(t *testing.T) {
+		request := map[string]any{"sourceReceipt": pin, "members": map[string]finalProvenanceFile{"source": {Bytes: 17, SHA256: pin.SHA256}}}
+		wire, raw, err := completeNativeBridgeWireRequest(request)
+		if err != nil {
+			t.Fatal(err)
+		}
+		actual, err := completeNativeOriginalObject(wire["sourceReceipt"])
+		if err != nil || actual != pin {
+			t.Fatalf("typed source receipt did not survive JSON: %+v %v", actual, err)
+		}
+		expected, err := completeNativeCanonicalASCIIJSON(request)
+		if err != nil || !bytes.Equal(raw, expected) {
+			t.Fatal("request serializer changed")
+		}
+		if !completeNativeJSONEqual(wire, request) {
+			t.Fatal("request values changed")
+		}
+	})
+	t.Run("invalid_descriptor_still_rejected", func(t *testing.T) {
+		bad := pin
+		bad.SHA256 = "not-a-hash"
+		wire, _, err := completeNativeBridgeWireRequest(map[string]any{"sourceReceipt": bad})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := completeNativeOriginalObject(wire["sourceReceipt"]); err == nil {
+			t.Fatal("invalid descriptor admitted")
+		}
+	})
+	t.Run("null_request", func(t *testing.T) {
+		if _, _, err := completeNativeBridgeWireRequest(nil); err == nil {
+			t.Fatal("null request admitted")
+		}
+	})
+	t.Run("duplicate_nested_key", func(t *testing.T) {
+		if _, _, err := completeNativeBridgeWireRequest(map[string]any{"sourceReceipt": json.RawMessage("{\"path\":\"a\",\"path\":\"b\"}")}); err == nil {
+			t.Fatal("duplicate descriptor key admitted")
+		}
+	})
+	t.Run("large_number_lexeme", func(t *testing.T) {
+		wire, _, err := completeNativeBridgeWireRequest(map[string]any{"value": json.Number("9007199254740993")})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if wire["value"] != json.Number("9007199254740993") {
+			t.Fatal("number rounded")
+		}
+	})
+	t.Run("explicit_bridge_bound", func(t *testing.T) {
+		value := strings.Repeat("x", 4*1024*1024+7)
+		wire, raw, err := completeNativeBridgeWireRequest(map[string]any{"value": value})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if wire["value"] != value {
+			t.Fatal("bounded request changed")
+		}
+		output, err := completeNativeBridgeDecodeObject(raw)
+		if err != nil || output["value"] != value {
+			t.Fatal("bounded output changed", err)
+		}
+		if _, err := decodeNativeEncodingObject(raw); err == nil {
+			t.Fatal("generic four-MiB limit changed")
+		}
+	})
+	t.Run("outside_bridge_bound", func(t *testing.T) {
+		if _, err := completeNativeBridgeDecodeObject(make([]byte, completeNativeBridgeJSONLimit+1)); err == nil {
+			t.Fatal("bridge sixteen-MiB cap exceeded")
+		}
+	})
+	t.Run("trailing_output", func(t *testing.T) {
+		if _, err := completeNativeBridgeDecodeObject([]byte("{} {}")); err == nil {
+			t.Fatal("trailing output admitted")
+		}
+	})
+	t.Run("non_object_output", func(t *testing.T) {
+		if _, err := completeNativeBridgeDecodeObject([]byte("null")); err == nil {
+			t.Fatal("non-object output admitted")
+		}
+	})
+}

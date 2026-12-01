@@ -390,7 +390,7 @@ final class CherriDifferentialBatchUITests: XCTestCase {
                     "ORIGINAL_UI_REQUEST_CONTEXT")
         let bundle: String
         switch executionProtocol {
-        case "ios-imported-workflow-engine/1": bundle = "org.cherrilang.qa.Receiver"
+        case "ios-imported-workflow-engine/1", "ios-imported-dedicated53-engine/1": bundle = "org.cherrilang.qa.Receiver"
         case "ios-shortcuts-x-callback/1": bundle = "com.apple.shortcuts"
         default: throw NSError(domain: "CherriCompleteRuntimeUI", code: 2,
                               userInfo: [NSLocalizedDescriptionKey: "ORIGINAL_UI_PROTOCOL"])

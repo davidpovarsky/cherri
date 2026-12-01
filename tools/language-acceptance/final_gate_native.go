@@ -16,34 +16,36 @@ import (
 )
 
 type finalGateNativeExpected struct {
-	EncodingGate     string `json:"encodingGate"`
-	EncodingArtifact string `json:"encodingArtifact"`
-	EncodingStep     int64  `json:"encodingStep"`
-	PreludeSHA256    string `json:"preludeSha256"`
-	RuntimeGate      string `json:"runtimeGate"`
-	RuntimeArtifact  string `json:"runtimeArtifact"`
-	RuntimeStep      int64  `json:"runtimeStep"`
+	EncodingGate     string                       `json:"encodingGate"`
+	EncodingArtifact string                       `json:"encodingArtifact"`
+	EncodingStep     int64                        `json:"encodingStep"`
+	PreludeSHA256    string                       `json:"preludeSha256"`
+	RuntimeGate      string                       `json:"runtimeGate"`
+	RuntimeArtifact  string                       `json:"runtimeArtifact"`
+	RuntimeStep      int64                        `json:"runtimeStep"`
+	Complete         *completeNativeSuiteExpected `json:"complete,omitempty"`
 }
 
 type finalGateNativeObservation struct {
-	EncodingRun                 string            `json:"encodingRun"`
-	EncodingAttempt             int               `json:"encodingAttempt"`
-	EncodingSummarySHA256       string            `json:"encodingSummarySha256"`
-	EncodingRequiredCases       int               `json:"encodingRequiredCases"`
-	EncodingPositiveExit        int               `json:"encodingPositiveExit"`
-	EncodingCorruptExit         int               `json:"encodingCorruptExit"`
-	EncodingRestoredExit        int               `json:"encodingRestoredExit"`
-	EncodingSourceFiles         map[string]string `json:"encodingSourceFiles"`
-	RuntimeRun                  string            `json:"runtimeRun"`
-	RuntimeAttempt              int               `json:"runtimeAttempt"`
-	RuntimeOriginals            map[string]string `json:"runtimeOriginals"`
-	ComputedFields              map[string]string `json:"computedFields"`
-	RuntimeDiagnosticIDs        []string          `json:"runtimeDiagnosticIds"`
-	RuntimeSourceFiles          map[string]string `json:"runtimeSourceFiles"`
-	RuntimeNegativeControls     []string          `json:"runtimeNegativeControls"`
-	FullRuntimeContractVerified bool              `json:"fullRuntimeContractVerified"`
-	RuntimeCoverageBoundary     string            `json:"runtimeCoverageBoundary"`
-	RelatedRequirementsGranted  []string          `json:"relatedRequirementsGranted"`
+	EncodingRun                 string                          `json:"encodingRun"`
+	EncodingAttempt             int                             `json:"encodingAttempt"`
+	EncodingSummarySHA256       string                          `json:"encodingSummarySha256"`
+	EncodingRequiredCases       int                             `json:"encodingRequiredCases"`
+	EncodingPositiveExit        int                             `json:"encodingPositiveExit"`
+	EncodingCorruptExit         int                             `json:"encodingCorruptExit"`
+	EncodingRestoredExit        int                             `json:"encodingRestoredExit"`
+	EncodingSourceFiles         map[string]string               `json:"encodingSourceFiles"`
+	RuntimeRun                  string                          `json:"runtimeRun"`
+	RuntimeAttempt              int                             `json:"runtimeAttempt"`
+	RuntimeOriginals            map[string]string               `json:"runtimeOriginals"`
+	ComputedFields              map[string]string               `json:"computedFields"`
+	RuntimeDiagnosticIDs        []string                        `json:"runtimeDiagnosticIds"`
+	RuntimeSourceFiles          map[string]string               `json:"runtimeSourceFiles"`
+	RuntimeNegativeControls     []string                        `json:"runtimeNegativeControls"`
+	FullRuntimeContractVerified bool                            `json:"fullRuntimeContractVerified"`
+	RuntimeCoverageBoundary     string                          `json:"runtimeCoverageBoundary"`
+	RelatedRequirementsGranted  []string                        `json:"relatedRequirementsGranted"`
+	Complete                    *completeNativeSuiteObservation `json:"complete,omitempty"`
 }
 
 var finalGateRuntimeSources = map[string]string{

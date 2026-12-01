@@ -106,19 +106,20 @@ func executeF01ProductionTests() (bool, string) {
 }
 
 type ExecutionAuditRow struct {
-	ID                  string   `json:"id"`
-	Requirement         string   `json:"requirement"`
-	Status              string   `json:"status"`
-	Tier                []string `json:"tier"`
-	RequiredTiers       []string `json:"required_tiers"`
-	ProductionPath      []string `json:"production_path"`
-	TestNames           []string `json:"test_names"`
-	PositiveAndNegative bool     `json:"positive_and_negative"`
-	SourceSHA           string   `json:"source_sha"`
-	Evidence            []string `json:"evidence"`
-	Blocker             string   `json:"blocker,omitempty"`
-	Detail              string   `json:"detail"`
-	Scope               string   `json:"scope"`
+	ID                  string                       `json:"id"`
+	Requirement         string                       `json:"requirement"`
+	Status              string                       `json:"status"`
+	Tier                []string                     `json:"tier"`
+	RequiredTiers       []string                     `json:"required_tiers"`
+	ProductionPath      []string                     `json:"production_path"`
+	TestNames           []string                     `json:"test_names"`
+	PositiveAndNegative bool                         `json:"positive_and_negative"`
+	SourceSHA           string                       `json:"source_sha"`
+	Evidence            []string                     `json:"evidence"`
+	Blocker             string                       `json:"blocker,omitempty"`
+	Detail              string                       `json:"detail"`
+	Scope               string                       `json:"scope"`
+	NativeRuntime       *finalNativeRequirementAudit `json:"nativeRuntime,omitempty"`
 }
 
 func writeExecutionAudit(runner *Runner, contracts *ContractsSet, outPath string) error {
@@ -602,6 +603,7 @@ func writeExecutionAudit(runner *Runner, contracts *ContractsSet, outPath string
 			row.Scope = scenario.Scope
 			row.PositiveAndNegative = res.Passed
 		}
+		applyFinalNativeRuntimeAudit(&row, runner)
 		rows = append(rows, row)
 	}
 	var doc = map[string]any{

@@ -27,6 +27,12 @@ var finalGateSources = []string{
 	"tools/language-acceptance/final_gate_closure.go",
 	"tools/language-acceptance/final_gate_execution.go",
 	"tools/language-acceptance/final_gate_native.go",
+	"tools/language-acceptance/final_gate_native_routing.go",
+	"tools/language-acceptance/final_gate_native_routing_test.go",
+	"tools/language-acceptance/final_gate_complete_suite.go",
+	"tools/language-acceptance/final_gate_complete_suite_execution.go",
+	"tools/language-acceptance/final_gate_complete_suite_closure.go",
+	"tools/language-acceptance/final_gate_complete_json.go",
 	"tools/language-acceptance/final_gate_execution_test.go",
 	"tools/language-acceptance/final_gate_native_test.go",
 	"tools/language-acceptance/ci_identity_execution.go",
@@ -224,6 +230,9 @@ func executeFinalRequiredGates(config finalGateConfig, source, output string, re
 		if pubErr == nil {
 			native, nativeErr := finalGateValidateNative(ctx, in, expected, archives)
 			observed.Native, pubErr = &native, nativeErr
+			if pubErr == nil {
+				pubErr = finalNativeJoin(ctx, in, expected.Native, observed.Native, output)
+			}
 		}
 	}
 	if pubErr == nil {
@@ -290,13 +299,30 @@ func (r *Runner) runFinalRequiredGateRequirements(contracts *ContractsSet) {
 	name := filepath.Join(directory, "final-required-gates.original.json")
 	if err == nil {
 		raw = append(raw, '\n')
-		err = finalProvenanceWriteNew(name, observed)
+		if len(raw) > finalNativeGateObservationLimit {
+			err = fmt.Errorf("FINAL_GATE_ORIGINAL_OBSERVATION_SIZE")
+		} else {
+			err = finalProvenanceWriteNew(name, observed)
+		}
 	}
 	if err != nil {
 		for _, id := range []string{"RP49", "BRG31"} {
 			set(id, "FAILED", "Dedicated original observation could not be retained", nil)
 		}
 		return
+	}
+	var nativeRecords []EvidenceRecord
+	if observed.Statuses["BRG31"] == "PASSED" {
+		nativeRecords, err = finalNativeRecords(&observed, EvidenceArtifact{Path: name, SHA256: ciIdentityDigest(raw)})
+		if err == nil {
+			envelope := finalNativeEvidenceEnvelope{Schema: finalNativeEvidenceSchema, ImplementationSHA: r.implSHA,
+				ExpectedContextSHA256: config.ExpectedSHA256, Records: nativeRecords}
+			err = finalProvenanceWriteNew(filepath.Join(directory, "final-native-runtime-evidence.original.json"), envelope)
+		}
+		if err != nil {
+			set("BRG31", "FAILED", "Dedicated native requirement records could not be retained", nil)
+			return
+		}
 	}
 	for _, id := range []string{"RP49", "BRG31"} {
 		status := observed.Statuses[id]
@@ -318,6 +344,7 @@ func (r *Runner) runFinalRequiredGateRequirements(contracts *ContractsSet) {
 				Artifacts:  []EvidenceArtifact{{Path: name, SHA256: ciIdentityDigest(raw)}}, Detail: finalGateScope(id)})
 		}
 	}
+	finalNativeAppendRuntime(r, nativeRecords)
 }
 
 func finalGateCompareObservations(original, current finalGateObservation) error {
@@ -338,6 +365,17 @@ func finalGateCompareObservations(original, current finalGateObservation) error 
 		}
 		original.Publication = current.Publication
 	}
+	if (original.Native == nil) != (current.Native == nil) {
+		return fmt.Errorf("FINAL_GATE_NATIVE_REVALIDATION")
+	}
+	if original.Native != nil {
+		if err := completeNativeCompareSuiteObservation(original.Native.Complete, current.Native.Complete); err != nil {
+			return err
+		}
+		normalized := *original.Native
+		normalized.Complete = current.Native.Complete
+		original.Native = &normalized
+	}
 	if !reflect.DeepEqual(original, current) {
 		return fmt.Errorf("FINAL_GATE_OBSERVATION_REVALIDATION")
 	}
@@ -345,6 +383,10 @@ func finalGateCompareObservations(original, current finalGateObservation) error 
 }
 
 func validateFinalRequiredGateRecord(id string, record EvidenceRecord) error {
+	return validateFinalRequiredGateRecordWithReplay(id, record, nil)
+}
+
+func validateFinalRequiredGateRecordWithReplay(id string, record EvidenceRecord, replay *finalGateRecordReplay) error {
 	if finalGateTestID(id) == "" {
 		if record.TestID == finalGateTestID("RP49") || record.TestID == finalGateTestID("BRG31") {
 			return fmt.Errorf("FINAL_GATE_RELATED_REQUIREMENT_NOT_AUTHORIZED")
@@ -359,6 +401,9 @@ func validateFinalRequiredGateRecord(id string, record EvidenceRecord) error {
 	}
 	if !allowedTier || record.TestID != finalGateTestID(id) || !reflect.DeepEqual(record.Requirements, []string{id}) || record.Result != "passed" || record.ExitCode != 0 || !reflect.DeepEqual(record.Command, []string{"internal", finalGateSchema, id}) || record.Assertions["scope"] != finalGateScope(id) || record.Assertions["global_closure_complete"] != "false" || record.Assertions["selected_required_gates_successful"] != "true" || record.Assertions["predeclared_selection"] != "true" || record.Assertions["stale_and_missing_candidates_rejected"] != "true" {
 		return fmt.Errorf("FINAL_GATE_RECORD_NOT_DEDICATED")
+	}
+	if id == "BRG31" && record.Tier == "ios-runtime" && !finalNativeGateRecordCandidate(record) {
+		return fmt.Errorf("FINAL_GATE_NATIVE_PROVIDER_BINDING")
 	}
 	contracts, contractErr := LoadAllContracts("", "", "")
 	if contractErr != nil || finalGateValidateContracts(contracts) != nil {
@@ -379,15 +424,28 @@ func validateFinalRequiredGateRecord(id string, record EvidenceRecord) error {
 	if err = stateTiming(original.StartedUTC, original.FinishedUTC, original.ElapsedSeconds, finalGateTimeout.Seconds()); err != nil {
 		return err
 	}
-	var components []EvidenceRecord
-	if original.Publication != nil && original.Publication.RP43 != nil {
-		components = append(components, *original.Publication.RP43)
+	standalone := replay == nil
+	if standalone {
+		replay = &finalGateRecordReplay{}
 	}
-	current, _ := executeFinalRequiredGates(config, record.ImplementationSHA, "", components)
+	current, err := replay.observe(config, record.ImplementationSHA, &original)
+	if err != nil {
+		return err
+	}
 	if current.Statuses[id] != "PASSED" {
 		return fmt.Errorf("FINAL_GATE_CURRENT_ORIGINALS_REJECTED")
 	}
-	return finalGateCompareObservations(original, current)
+	original, err = replay.compareOriginal(original, current, record.Artifacts[0].SHA256)
+	if err != nil {
+		return err
+	}
+	if err = replay.retain(record.Artifacts, &original); err != nil {
+		return err
+	}
+	if standalone {
+		return replay.recheck()
+	}
+	return nil
 }
 
 func applyFinalRequiredGateAudit(row *ExecutionAuditRow, runner *Runner) {

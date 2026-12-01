@@ -97,6 +97,9 @@ func firstExistingFile(paths ...string) string {
 
 func defaultEvidencePaths() []string {
 	var files []string
+	if name := os.Getenv("CHERRI_FINAL_NATIVE_EVIDENCE"); name != "" {
+		files = append(files, name)
+	}
 
 	if p := firstExistingFile("artifacts/backend-recovery/ci-artifacts/required-encoding-gate/required-encoding-evidence.json"); p != "" {
 		files = append(files, p)
@@ -144,6 +147,10 @@ func BuildFinalEvidenceManifest(contracts *ContractsSet, implSHA, docsSHA, outPa
 		return nil, fmt.Errorf("all contracts must be loaded to generate final evidence manifest")
 	}
 
+	nativePath, nativeSHA, nativeConfigured, nativeErr := finalNativeEvidenceEnvironment()
+	if nativeErr != nil {
+		return nil, nativeErr
+	}
 	runs, err := ciRunDiscoveryFunc(implSHA)
 	if err != nil {
 		return nil, err
@@ -160,6 +167,9 @@ func BuildFinalEvidenceManifest(contracts *ContractsSet, implSHA, docsSHA, outPa
 	}
 
 	candidateEvidenceFiles := defaultEvidencePathsFunc()
+	if nativeConfigured {
+		candidateEvidenceFiles = append(candidateEvidenceFiles, nativePath)
+	}
 	seenFiles := make(map[string]bool)
 	for _, f := range candidateEvidenceFiles {
 		cleanPath := filepath.Clean(f)
@@ -167,7 +177,13 @@ func BuildFinalEvidenceManifest(contracts *ContractsSet, implSHA, docsSHA, outPa
 			continue
 		}
 		seenFiles[cleanPath] = true
-		recs, err := ingestEvidenceFile(cleanPath)
+		var recs []EvidenceRecord
+		var err error
+		if nativeConfigured && cleanPath == nativePath {
+			recs, err = finalNativeReadEvidence(nativePath, nativeSHA, implSHA)
+		} else {
+			recs, err = ingestEvidenceFile(cleanPath)
+		}
 		if err != nil {
 			return nil, fmt.Errorf("failed to ingest declared evidence file %s: %w", cleanPath, err)
 		}

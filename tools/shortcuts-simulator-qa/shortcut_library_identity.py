@@ -148,10 +148,42 @@ def typed_tree(value):
     return canonical(["cherri-typed-plist-tree/1", encode(value, 0)])
 
 
-def action_input(raw):
+EMPTY_TARGET_CASES = frozenset(("M02/exact_native/actions_0", "M02/migration/source_0"))
+EMPTY_TARGET_POLICY_KEYS = frozenset(("schema", "caseId", "role", "targetName",
+                                     "unsignedSHA256", "packetSHA256"))
+
+
+def empty_target_policy(value, *, expected_name=None, unsigned_sha256=None):
+    """Only independently selected original empty M02 target graphs opt in."""
+    if value is None:
+        return False
+    require(type(value) is dict and set(value) == EMPTY_TARGET_POLICY_KEYS and
+            value["schema"] == "cherri-native-empty-target-policy/1" and
+            value["caseId"] in EMPTY_TARGET_CASES and value["role"] == "target",
+            "EXACT_EMPTY_TARGET_POLICY")
+    require(type(value["targetName"]) is str and 0 < len(value["targetName"].encode()) <= 4096
+            and "\0" not in value["targetName"], "EMPTY_TARGET_NAME")
+    suffix = sha(value["caseId"].split("/", 1)[1].encode())[:16]
+    match = re.fullmatch("CherriD53_M02_" + suffix + r"_([0-9a-f]{32})", value["targetName"])
+    require(match is not None and match.group(1) != "0"*32, "EMPTY_TARGET_CANONICAL_FRESH_NAME")
+    for key in ("unsignedSHA256", "packetSHA256"):
+        require(type(value[key]) is str and re.fullmatch(r"[0-9a-f]{64}", value[key]) is not None,
+                "EMPTY_TARGET_SOURCE_PIN")
+    if expected_name is not None:
+        require(value["targetName"] == expected_name, "EMPTY_TARGET_EXPECTED_NAME")
+    if unsigned_sha256 is not None:
+        require(value["unsignedSHA256"] == unsigned_sha256, "EMPTY_TARGET_UNSIGNED_PIN")
+    return True
+
+
+def action_input(raw, *, empty_target=None):
     value = plistlib.loads(raw)
+    empty = empty_target_policy(empty_target, unsigned_sha256=sha(raw))
     require(type(value) is dict and type(value.get("WFWorkflowActions")) is list
-            and 0 < len(value["WFWorkflowActions"]) <= 5000, "UNSIGNED_ACTIONS")
+            and 0 <= len(value["WFWorkflowActions"]) <= 5000
+            and (len(value["WFWorkflowActions"]) == 0) is empty, "UNSIGNED_ACTIONS")
+    if empty:
+        require(value.get("WFWorkflowName") == empty_target["targetName"], "EMPTY_TARGET_UNSIGNED_NAME")
     actions = value["WFWorkflowActions"]
     return actions, sha(typed_tree(actions))
 
@@ -539,11 +571,12 @@ class NativeActionModelProbe:
         return proof
 
 
-def read_library(database, expected_name, unsigned_raw, *, save_blob=None, native_model=None, deadline=None):
+def read_library(database, expected_name, unsigned_raw, *, save_blob=None, native_model=None, deadline=None, empty_target=None):
     """One actual read transaction, exact-name scope, no record modifications."""
     database = Path(database)
     require(database.is_absolute() and database.is_file() and not database.is_symlink(), "DATABASE_FILE")
-    expected_actions, expected_digest = action_input(unsigned_raw)
+    empty = empty_target_policy(empty_target, expected_name=expected_name, unsigned_sha256=sha(unsigned_raw))
+    expected_actions, expected_digest = action_input(unsigned_raw, empty_target=empty_target)
     begin = time.monotonic()
     allowance = native_model.observation_seconds if type(native_model) is NativeActionModelProbe else READ_SECONDS
     if deadline is not None:
@@ -592,7 +625,10 @@ def read_library(database, expected_name, unsigned_raw, *, save_blob=None, nativ
             if save_blob is not None:
                 item["actionsOriginalFile"] = save_blob(value["Z_PK"], blob)
             parsed = plistlib.loads(blob)
-            require(type(parsed) is list and 0 < len(parsed) <= 5000, "LIBRARY_STORED_ACTIONS")
+            require(type(parsed) is list and 0 <= len(parsed) <= 5000 and
+                    (len(parsed) == 0) is empty, "LIBRARY_STORED_ACTIONS")
+            if empty:
+                require(value["ZACTIONCOUNT"] == 0, "EMPTY_TARGET_CACHED_COUNT_MUST_MATCH")
             item.update(cachedActionCount=value["ZACTIONCOUNT"], storedActionCount=len(parsed),
                         expectedActionCount=len(expected_actions),
                         cachedActionCountMatchesStored=value["ZACTIONCOUNT"] == len(parsed))
@@ -624,8 +660,15 @@ def read_library(database, expected_name, unsigned_raw, *, save_blob=None, nativ
         connection.close()
 
 
-def validate_observation(value, expected, stage):
+def validate_observation(value, expected, stage, *, empty_target=None):
     expected = context(expected)
+    empty = empty_target_policy(empty_target, expected_name=expected["expectedName"],
+                                unsigned_sha256=expected["unsignedSHA256"])
+    if empty:
+        require(type(value) is dict and value.get("emptyTargetPolicy") == empty_target,
+                "EMPTY_TARGET_OBSERVATION_POLICY")
+    else:
+        require(type(value) is dict and "emptyTargetPolicy" not in value, "UNEXPECTED_EMPTY_TARGET_POLICY")
     require(type(value) is dict and value.get("schema") in (SCHEMA, SCHEMA_V2) and value.get("status") == "OBSERVED"
             and value.get("stage") == stage and value.get("context") == expected, "LIBRARY_OBSERVATION_CONTEXT")
     model_schema = native_observation_resources(value, expected)
@@ -646,14 +689,19 @@ def validate_observation(value, expected, stage):
     require(type(value.get("activeRecordCount")) is int and value["activeRecordCount"] == len(active),
             "LIBRARY_OBSERVATION_ACTIVE_COUNT")
     require(instant(value["readStartedUTC"]) <= instant(value["readCompletedUTC"]), "LIBRARY_OBSERVATION_CLOCK")
-    require(type(value.get("expectedActionCount")) is int and 0 < value["expectedActionCount"] <= 5000,
+    require(type(value.get("expectedActionCount")) is int and 0 <= value["expectedActionCount"] <= 5000
+            and (value["expectedActionCount"] == 0) is empty,
             "LIBRARY_EXPECTED_ACTION_COUNT")
     for row in records:
         require(type(row.get("actionCount")) is int and type(row.get("cachedActionCount")) is int
                 and row["actionCount"] == row["cachedActionCount"] and 0 <= row["cachedActionCount"] <= 5000
-                and type(row.get("storedActionCount")) is int and 0 < row["storedActionCount"] <= 5000
+                and type(row.get("storedActionCount")) is int and 0 <= row["storedActionCount"] <= 5000
+                and (row["storedActionCount"] == 0) is empty
                 and type(row.get("expectedActionCount")) is int
                 and row["expectedActionCount"] == value["expectedActionCount"], "LIBRARY_COUNT_EVIDENCE")
+        if empty:
+            require(row["cachedActionCount"] == 0 and "nativeActionModel" not in row,
+                    "EMPTY_TARGET_COUNT_REQUIRES_EXACT_STORED_ZERO")
         matches = row["cachedActionCount"] == row["storedActionCount"]
         require(type(row.get("cachedActionCountMatchesStored")) is bool
                 and row["cachedActionCountMatchesStored"] == matches, "LIBRARY_CACHED_COUNT_STATE")
@@ -677,15 +725,15 @@ def validate_observation(value, expected, stage):
     return active
 
 
-def admit_absence(before, expected):
-    require(not validate_observation(before, expected, "before"), "PREEXISTING_LIBRARY_RECORD")
+def admit_absence(before, expected, *, empty_target=None):
+    require(not validate_observation(before, expected, "before", empty_target=empty_target), "PREEXISTING_LIBRARY_RECORD")
     return {"admission": "ABSENT_BEFORE_IMPORT", "context": expected,
             "observationSHA256": sha(canonical(before)), "completedUTC": before["readCompletedUTC"]}
 
 
-def bind_new_record(before, after, expected, dispatch):
-    admit_absence(before, expected)
-    active = validate_observation(after, expected, "after")
+def bind_new_record(before, after, expected, dispatch, *, empty_target=None):
+    admit_absence(before, expected, empty_target=empty_target)
+    active = validate_observation(after, expected, "after", empty_target=empty_target)
     require(before["schema"] == after["schema"], "LIBRARY_OBSERVATION_PROFILE")
     require(len(active) == 1, "NO_UNIQUE_NEW_LIBRARY_RECORD")
     row = active[0]
@@ -706,14 +754,19 @@ def bind_new_record(before, after, expected, dispatch):
     require(began <= instant(row["createdUTC"]) <= instant(after["readCompletedUTC"]) and
             instant(row["createdUTC"]) <= instant(row["modifiedUTC"]) <= instant(after["readCompletedUTC"]),
             "NEW_RECORD_CREATION_TIMELINE")
-    return {"schema": "cherri-new-native-library-record/1", "context": expected, "nativeRecord": row,
+    result = {"schema": "cherri-new-native-library-record/1", "context": expected, "nativeRecord": row,
             "beforeObservationSHA256": sha(canonical(before)), "afterObservationSHA256": sha(canonical(after)),
             "beforeExactNameAbsent": True, "afterExactNameUnique": True, "storedActionsMatchUnsigned": True,
             "formalAcceptanceGranted": False, "runtimeExecuted": False}
+    if empty_target is not None:
+        result["emptyTargetPolicy"] = dict(empty_target)
+    return result
 
 
-def observe(device_data_path, expected, stage, unsigned, signed, output, *, native_probe_config=None):
+def observe(device_data_path, expected, stage, unsigned, signed, output, *, native_probe_config=None, empty_target=None):
     expected = context(expected)
+    empty = empty_target_policy(empty_target, expected_name=expected["expectedName"],
+                                unsigned_sha256=expected["unsignedSHA256"])
     require(stage in ("before", "after"), "LIBRARY_STAGE")
     output = Path(output)
     require(output.is_absolute() and not output.exists(), "LIBRARY_OUTPUT_CREATE_ONLY")
@@ -723,6 +776,8 @@ def observe(device_data_path, expected, stage, unsigned, signed, output, *, nati
               "readStartedUTC": now(), "actualPlatform": sys.platform, "sourceSQLWrites": 0,
               "formalAcceptanceGranted": False, "nativeInvocationCount": 0}
     native_model = None
+    if empty:
+        result["emptyTargetPolicy"] = dict(empty_target)
     def original(name, raw):
         with (output / name).open("xb") as stream:
             stream.write(raw)
@@ -752,7 +807,7 @@ def observe(device_data_path, expected, stage, unsigned, signed, output, *, nati
             observation_deadline = observation_started + native_model.observation_seconds
         result.update(read_library(database, expected["expectedName"], unsigned_raw,
             save_blob=lambda row, raw: original("record-" + str(row) + "-actions.original.plist", raw),
-            native_model=native_model, deadline=observation_deadline))
+            native_model=native_model, deadline=observation_deadline, empty_target=empty_target))
         require(read(unsigned) == unsigned_raw and read(signed) == signed_raw, "LIBRARY_INPUT_CHANGED")
         result["status"] = "OBSERVED"
     except Exception as error:

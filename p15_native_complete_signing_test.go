@@ -161,7 +161,7 @@ func p15CompleteSigningSourcePins(t *testing.T) map[string]any {
 	var pins = map[string]string{
 		"p15_signing_explicit_joined_test.go":        "ec54d81c51bc51c2a7b96b48437f2362f8bb4f88e5f25fb113a55bfc952e8b01",
 		"p15_native_explicit_signing_export_test.go": "53cbb3ce8bd3c0eceadba5b0e0ab310b03d584a9c4bfa9ccd6761bd812423c03",
-		"mobile_compiler.go":                         "d6c43fea37e6db305f05dee7eacfda7a4c4758ba2b329058a1e58df120bfe6aa",
+		"mobile_compiler.go":                         "8eceebcb24e065560249ecfd0ecd54a26a270c7b56c81aefe4a8844167034003",
 	}
 	var result = map[string]any{}
 	for name, expected := range pins {

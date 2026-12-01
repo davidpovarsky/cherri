@@ -228,6 +228,205 @@ static void CherriCompleteNormal(id completion) {
 @end
 
 @class CherriNativeFrame;
+// The SQLite cached action count is metadata. Current import observations retain
+// its value and the separately decoded stored count; no original is projected
+// down to the historical schema. Runtime identity still comes from the actual
+// stored WorkflowKit reference and complete action graph below.
+static BOOL CherriExactKeys(id value, NSArray<NSString *> *keys) {
+    return [value isKindOfClass:NSDictionary.class] &&
+        [[NSSet setWithArray:[value allKeys]] isEqual:[NSSet setWithArray:keys]];
+}
+static BOOL CherriBoundedInteger(id value, long long minimum, long long maximum) {
+    return [value isKindOfClass:NSNumber.class] &&
+        CFGetTypeID((__bridge CFTypeRef)value)!=CFBooleanGetTypeID() &&
+        !CFNumberIsFloatType((__bridge CFNumberRef)value) &&
+        [value longLongValue]>=minimum && [value longLongValue]<=maximum;
+}
+static NSData *CherriImportUTF8(id value, NSUInteger maximum) {
+    CherriRequire([value isKindOfClass:NSString.class], @"IMPORT_EVIDENCE_STRING");
+    NSData *data=[value dataUsingEncoding:NSUTF8StringEncoding];
+    CherriRequire(data && data.length<=maximum, @"IMPORT_EVIDENCE_BYTES");
+    return data;
+}
+static id CherriImportJSON(NSData *data) {
+    NSError *error=nil;
+    id value=[NSJSONSerialization JSONObjectWithData:data options:0 error:&error];
+    CherriRequire(value && !error, @"IMPORT_EVIDENCE_JSON");
+    return value;
+}
+static BOOL CherriImportSamePlist(id left, id right) {
+    NSError *error=nil;
+    return CherriNativePlistsEqual(left,right,&error) && !error;
+}
+static NSArray *CherriImportModelSurface(id encoded, NSArray *original, NSArray *nativeActions, NSString *surface,
+                                        BOOL version2, NSMutableArray *differences) {
+    NSData *data=[[NSData alloc] initWithBase64EncodedString:encoded options:0];
+    CherriRequire(data && data.length>0 && data.length<=16*1024*1024,
+                  @"IMPORT_MODEL_PLIST_BYTES");
+    NSError *error=nil;
+    id value=[NSPropertyListSerialization propertyListWithData:data
+        options:NSPropertyListImmutable format:NULL error:&error];
+    CherriRequire([value isKindOfClass:NSArray.class] && [value count]==original.count && !error,
+                  @"IMPORT_MODEL_SURFACE_COUNT");
+    for (NSUInteger index=0;index<original.count;index++) {
+        id expected=original[index], actual=value[index];
+        if (CherriImportSamePlist(expected,actual)) continue;
+        // This is the existing model/2 representation rule, and only that rule.
+        CherriRequire(version2 && [expected isKindOfClass:NSDictionary.class] &&
+            [actual isKindOfClass:NSDictionary.class] &&
+            [expected[@"WFWorkflowActionIdentifier"] isEqual:@"is.workflow.actions.nothing"] &&
+            [nativeActions[index][@"class"] isEqual:@"WFNothingAction"] &&
+            !expected[@"WFWorkflowActionParameters"] &&
+            [actual[@"WFWorkflowActionParameters"] isKindOfClass:NSDictionary.class] &&
+            [actual[@"WFWorkflowActionParameters"] count]==0,
+            @"IMPORT_MODEL_SURFACE_DIFFERS");
+        NSMutableDictionary *normalized=[actual mutableCopy];
+        [normalized removeObjectForKey:@"WFWorkflowActionParameters"];
+        CherriRequire(CherriImportSamePlist(expected,normalized), @"IMPORT_MODEL_NON_NOTHING_DIFFERENCE");
+        [differences addObject:@{@"surface":surface,@"index":@(index),
+            @"rule":@"wf-nothing-absent-parameters-to-empty/1"}];
+    }
+    return value;
+}
+static void CherriValidateCountModel(NSDictionary *record, NSDictionary *context, NSArray *actions) {
+    NSDictionary *proof=record[@"nativeActionModel"];
+    NSArray *base=@[@"schema",@"context",@"rowId",@"workflowUUID",@"actionsBlobSHA256",
+        @"actionsBlobBytes",@"actionsTypedSHA256",@"configOriginal",@"buildReceiptOriginal",
+        @"configSHA256",@"argv",@"startedUTC",@"completedUTC",@"exitCode",@"timedOut",
+        @"parentReaped",@"stdout",@"stderr",@"stdoutSHA256",@"stderrSHA256",@"stdoutFile",
+        @"stderrFile",@"actionsFile",@"unsignedFile"];
+    BOOL version2=[proof[@"schema"] isEqual:@"cherri-native-action-model-evidence/2"];
+    NSArray *fields=version2 ? [base arrayByAddingObjectsFromArray:
+        @[@"actionsPlistBase64",@"probeTimeoutSeconds",@"probeElapsedSeconds"]] : base;
+    CherriRequire(CherriExactKeys(proof,fields) &&
+        (version2 || [proof[@"schema"] isEqual:@"cherri-native-action-model-evidence/1"]) &&
+        CherriImportSamePlist(proof[@"context"],context), @"IMPORT_MODEL_EXACT_EVIDENCE");
+    for (NSString *key in @[@"rowId",@"workflowUUID",@"actionsBlobSHA256",@"actionsBlobBytes",@"actionsTypedSHA256"])
+        CherriRequire(CherriImportSamePlist(proof[key],record[key]), @"IMPORT_MODEL_RECORD_JOIN");
+    CherriRequire(CherriMatches(context[@"nativeProbeConfigSHA256"],@"^[0-9a-f]{64}$") &&
+        [proof[@"configSHA256"] isEqual:context[@"nativeProbeConfigSHA256"]] &&
+        CherriBoundedInteger(proof[@"exitCode"],0,0) &&
+        proof[@"timedOut"]==(__bridge id)kCFBooleanFalse &&
+        proof[@"parentReaped"]==(__bridge id)kCFBooleanTrue, @"IMPORT_MODEL_PROCESS_JOIN");
+    NSData *configBytes=CherriImportUTF8(proof[@"configOriginal"],65536);
+    NSData *buildBytes=CherriImportUTF8(proof[@"buildReceiptOriginal"],65536);
+    CherriRequire([CherriNativeSHA256(configBytes) isEqual:proof[@"configSHA256"]],
+                  @"IMPORT_MODEL_CONFIG_HASH");
+    NSDictionary *config=CherriImportJSON(configBytes), *build=CherriImportJSON(buildBytes);
+    NSArray *configFields=@[@"schema",@"executablePath",@"executableSHA256",@"sourcePath",
+        @"sourceSHA256",@"sourceCommitSha",@"buildReceiptPath",@"buildReceiptSHA256"];
+    if (version2) configFields=[configFields arrayByAddingObjectsFromArray:@[@"modelSchema",@"resourceProfile"]];
+    CherriRequire(CherriExactKeys(config,configFields) &&
+        [config[@"schema"] isEqual:version2 ? @"cherri-native-action-model-probe-config/2" :
+                                             @"cherri-native-action-model-probe-config/1"] &&
+        [CherriNativeSHA256(buildBytes) isEqual:config[@"buildReceiptSHA256"]],
+        @"IMPORT_MODEL_BUILD_HASH");
+    CherriRequire(CherriExactKeys(build,@[@"schema",@"sourceCommitSha",@"sourceSHA256",
+        @"executableSHA256",@"platform",@"argv",@"sdkPath",@"exitCode"]) &&
+        [build[@"schema"] isEqual:@"cherri-native-action-model-probe-build/1"] &&
+        [build[@"platform"] isEqual:@"darwin"] && CherriBoundedInteger(build[@"exitCode"],0,0),
+        @"IMPORT_MODEL_BUILD_IDENTITY");
+    for (NSString *key in @[@"sourceCommitSha",@"sourceSHA256",@"executableSHA256"])
+        CherriRequire([build[key] isEqual:config[key]], @"IMPORT_MODEL_BUILD_JOIN");
+    for (NSString *key in @[@"sourceSHA256",@"executableSHA256",@"buildReceiptSHA256"])
+        CherriRequire(CherriMatches(config[key],@"^[0-9a-f]{64}$"), @"IMPORT_MODEL_BUILD_PIN");
+    CherriRequire(CherriMatches(config[@"sourceCommitSha"],@"^[0-9a-f]{40}$"),
+                  @"IMPORT_MODEL_SOURCE_IDENTITY");
+    if (version2) {
+        CherriRequire([config[@"modelSchema"] isEqual:@"cherri-native-action-model/2"] &&
+            CherriImportSamePlist(config[@"resourceProfile"],@{@"schema":@"cherri-actionkit-initialization-budget/1",
+                @"nativeProbeSeconds":@12,@"observationSeconds":@16}), @"IMPORT_MODEL_FIXED_PROFILE");
+        for (NSString *key in @[@"probeTimeoutSeconds",@"probeElapsedSeconds"])
+            CherriRequire([proof[key] isKindOfClass:NSNumber.class] &&
+                CFGetTypeID((__bridge CFTypeRef)proof[key])!=CFBooleanGetTypeID() &&
+                isfinite([proof[key] doubleValue]), @"IMPORT_MODEL_REAL_CLOCK");
+        CherriRequire([proof[@"probeTimeoutSeconds"] doubleValue]>0 &&
+            [proof[@"probeTimeoutSeconds"] doubleValue]<=12 &&
+            [proof[@"probeElapsedSeconds"] doubleValue]>=0 &&
+            [proof[@"probeElapsedSeconds"] doubleValue]<=[proof[@"probeTimeoutSeconds"] doubleValue],
+            @"IMPORT_MODEL_FIXED_DEADLINE");
+        NSData *stored=[[NSData alloc] initWithBase64EncodedString:proof[@"actionsPlistBase64"] options:0];
+        CherriRequire(stored && stored.length==[record[@"actionsBlobBytes"] unsignedIntegerValue] &&
+            [CherriNativeSHA256(stored) isEqual:record[@"actionsBlobSHA256"]], @"IMPORT_MODEL_STORED_BYTES");
+        NSError *error=nil;
+        id decoded=[NSPropertyListSerialization propertyListWithData:stored options:NSPropertyListImmutable format:NULL error:&error];
+        CherriRequire(!error && CherriImportSamePlist(decoded,actions), @"IMPORT_MODEL_STORED_GRAPH");
+    }
+    NSData *stdoutBytes=CherriImportUTF8(proof[@"stdout"],16*1024*1024);
+    NSData *stderrBytes=CherriImportUTF8(proof[@"stderr"],16*1024*1024);
+    CherriRequire([CherriNativeSHA256(stdoutBytes) isEqual:proof[@"stdoutSHA256"]] &&
+        [CherriNativeSHA256(stderrBytes) isEqual:proof[@"stderrSHA256"]], @"IMPORT_MODEL_STREAM_HASHES");
+    NSDictionary *model=CherriImportJSON(stdoutBytes);
+    NSArray *modelFields=@[@"schema",@"actionsBlobSHA256",@"unsignedSHA256",@"nativeDecodedActionCount",
+        @"nativeActions",@"nativeSerializedActionsEqualStored",@"nativeFileActionCount",
+        @"nativeRecordPayloadCount",@"nativeSerializedActionsPlistBase64",@"nativeRecordActionsPlistBase64",
+        @"deviceUdid",@"operatingSystemVersion"];
+    if (version2) modelFields=[modelFields arrayByAddingObjectsFromArray:
+        @[@"nativeRecordActionsEqualStored",@"representationDifferences"]];
+    CherriRequire(CherriExactKeys(model,modelFields) &&
+        [model[@"schema"] isEqual:version2 ? @"cherri-native-action-model/2" : @"cherri-native-action-model/1"] &&
+        [model[@"deviceUdid"] isEqual:context[@"deviceUdid"]] &&
+        [model[@"actionsBlobSHA256"] isEqual:record[@"actionsBlobSHA256"]] &&
+        [model[@"unsignedSHA256"] isEqual:context[@"unsignedSHA256"]], @"IMPORT_MODEL_OUTPUT_JOIN");
+    for (NSString *key in @[@"nativeDecodedActionCount",@"nativeFileActionCount",@"nativeRecordPayloadCount"])
+        CherriRequire(CherriBoundedInteger(model[key],actions.count,actions.count), @"IMPORT_MODEL_DECODED_COUNT");
+    NSArray *identifiers=record[@"actionIdentifiers"], *nativeActions=model[@"nativeActions"];
+    CherriRequire([identifiers isKindOfClass:NSArray.class] && identifiers.count==actions.count &&
+        [nativeActions isKindOfClass:NSArray.class] && nativeActions.count==actions.count, @"IMPORT_MODEL_ACTION_INVENTORY");
+    NSMutableArray *differences=[NSMutableArray array];
+    NSArray *recordActions=CherriImportModelSurface(model[@"nativeRecordActionsPlistBase64"],actions,nativeActions,
+        @"nativeRecordActions",version2,differences);
+    NSArray *serialized=CherriImportModelSurface(model[@"nativeSerializedActionsPlistBase64"],actions,nativeActions,
+        @"nativeSerializedActions",version2,differences);
+    CherriRequire(model[@"nativeSerializedActionsEqualStored"]==
+        (CherriImportSamePlist(serialized,actions) ? (__bridge id)kCFBooleanTrue : (__bridge id)kCFBooleanFalse),
+        @"IMPORT_MODEL_SERIALIZATION_FLAG");
+    if (version2)
+        CherriRequire(model[@"nativeRecordActionsEqualStored"]==
+            (CherriImportSamePlist(recordActions,actions) ? (__bridge id)kCFBooleanTrue : (__bridge id)kCFBooleanFalse) &&
+            CherriImportSamePlist(model[@"representationDifferences"],differences),
+            @"IMPORT_MODEL_REPRESENTATION_INVENTORY");
+    for (NSUInteger i=0;i<actions.count;i++) {
+        NSDictionary *action=nativeActions[i];
+        CherriRequire(CherriExactKeys(action,@[@"class",@"identifier",@"serializedEqualToStored"]) &&
+            CherriMatches(action[@"class"],@"^[A-Za-z_][A-Za-z0-9_.$]{0,255}$") &&
+            ![action[@"class"] isEqual:@"WFAction"] &&
+            [[action[@"class"] lowercaseString] rangeOfString:@"missing"].location==NSNotFound &&
+            [identifiers[i] isEqual:actions[i][@"WFWorkflowActionIdentifier"]] &&
+            [action[@"identifier"] isEqual:identifiers[i]] &&
+            action[@"serializedEqualToStored"]==
+                (CherriImportSamePlist(serialized[i],actions[i]) ? (__bridge id)kCFBooleanTrue : (__bridge id)kCFBooleanFalse),
+            @"IMPORT_MODEL_EVERY_ACTION_IDENTITY");
+    }
+}
+static void CherriValidateImportedCounts(NSDictionary *record, NSDictionary *context, NSArray *actions) {
+    NSArray *old=@[@"rowId",@"name",@"workflowUUID",@"actionRowId",@"actionCount",@"hidden",@"tombstoned",
+        @"createdUTC",@"modifiedUTC",@"actionsBlobSHA256",@"actionsBlobBytes",@"actionsOriginalFile",
+        @"actionsTypedSHA256",@"actionsMatchUnsigned"];
+    if (CherriExactKeys(record,old)) {
+        CherriRequire(CherriBoundedInteger(record[@"actionCount"],actions.count,actions.count),
+                      @"ORIGINAL_ACTION_GRAPH");
+        return;
+    }
+    NSArray *current=[old arrayByAddingObjectsFromArray:@[@"cachedActionCount",@"storedActionCount",
+        @"expectedActionCount",@"cachedActionCountMatchesStored",@"countValidation"]];
+    BOOL mismatch=record[@"cachedActionCountMatchesStored"]==(__bridge id)kCFBooleanFalse;
+    if (mismatch) current=[current arrayByAddingObjectsFromArray:@[@"actionIdentifiers",@"nativeActionModel"]];
+    CherriRequire(CherriExactKeys(record,current) &&
+        CherriBoundedInteger(record[@"actionCount"],0,5000) &&
+        CherriBoundedInteger(record[@"cachedActionCount"],0,5000) &&
+        CherriImportSamePlist(record[@"actionCount"],record[@"cachedActionCount"]) &&
+        CherriBoundedInteger(record[@"storedActionCount"],actions.count,actions.count) &&
+        CherriBoundedInteger(record[@"expectedActionCount"],actions.count,actions.count),
+        @"CURRENT_IMPORTED_ACTION_COUNTS");
+    BOOL equal=[record[@"cachedActionCount"] unsignedIntegerValue]==actions.count;
+    CherriRequire(record[@"cachedActionCountMatchesStored"]==
+        (equal ? (__bridge id)kCFBooleanTrue : (__bridge id)kCFBooleanFalse) &&
+        [record[@"countValidation"] isEqual:equal ? @"CACHED_MATCHES_STORED" :
+            @"NATIVE_ACTION_MODEL_CONFIRMED_METADATA_DISCREPANCY"], @"CURRENT_IMPORTED_COUNT_VALIDATION");
+    if (!equal) CherriValidateCountModel(record,context,actions);
+}
+
 @interface CherriNativeStoredWorkflowEngine ()
 @property(nonatomic) NSDictionary *request;
 @property(nonatomic) NSDictionary *context;
@@ -235,6 +434,10 @@ static void CherriCompleteNormal(id completion) {
 @property(nonatomic) NSURL *directory;
 @property(nonatomic) NSString *prefix;
 @property(nonatomic) NSArray *originalActions;
+@property(nonatomic) BOOL dedicated53;
+@property(nonatomic) NSDictionary *workflowRegistry;
+@property(nonatomic) NSDictionary<NSString *,NSArray *> *originalActionsByRole;
+@property(nonatomic) NSDictionary<NSString *,NSDictionary *> *storedActionsPinsByRole;
 @property(nonatomic) id database;
 @property(nonatomic) id rootController;
 @property(nonatomic) id nativeUserInterface;
@@ -258,6 +461,12 @@ static void CherriCompleteNormal(id completion) {
 - (void)finishFrame:(CherriNativeFrame *)frame error:(NSError *)error cancelled:(BOOL)cancelled;
 - (void)attachChild:(id)controller parent:(CherriNativeFrame *)parent action:(id)action;
 - (void)observationFailed:(NSError *)error;
+- (BOOL)emptyDedicatedRole:(NSString *)role;
+- (NSDictionary *)emptyDedicatedPolicyForRole:(NSString *)role;
+- (NSArray *)dedicatedOriginalActionsForRole:(NSString *)role entry:(NSDictionary *)entry originals:(NSDictionary *)originals;
+- (void)loadDedicatedWorkflowRegistry;
+- (NSString *)dedicatedRoleForWorkflow:(id)workflow;
+- (void)validateDedicatedFrameParent:(CherriNativeFrame *)frame;
 @end
 
 @interface CherriNativeFrame : NSObject
@@ -268,6 +477,8 @@ static void CherriCompleteNormal(id completion) {
 @property(nonatomic) NSString *parentFrameId;
 @property(nonatomic) NSString *parentInvocationId;
 @property(nonatomic) NSArray *actions;
+@property(nonatomic) NSArray *originalActions;
+@property(nonatomic) NSString *workflowRole;
 @property(nonatomic) NSMapTable *active;
 @property(nonatomic) NSHashTable *observedRunActions;
 @property(nonatomic) BOOL started;
@@ -437,9 +648,12 @@ static void CherriCompleteNormal(id completion) {
 - (void)event:(NSString *)kind frame:(CherriNativeFrame *)frame detail:(NSDictionary *)detail {
     CherriRequire(!self.terminal && self.traceFD>=0 && self.sequence<CherriTraceEventLimit,
                   @"EVENT_AFTER_TERMINAL_OR_BOUND");
-    NSDictionary *event=@{@"schema":@"cherri-native-complete-value-events/2",
+    NSDictionary *identity=self.dedicated53 ? self.workflowRegistry[frame.workflowRole] : self.context;
+    CherriRequire(identity!=nil, @"EVENT_FRAME_REGISTRY_IDENTITY");
+    NSDictionary *event=@{@"schema":self.dedicated53 ? @"cherri-dedicated53-value-events/1" :
+                                                      @"cherri-native-complete-value-events/2",
         @"sequence":@(self.sequence),@"runNonce":self.context[@"runNonce"],
-        @"workflowUUID":self.context[@"workflowUUID"],@"unsignedSHA256":self.context[@"unsignedSHA256"],
+        @"workflowUUID":identity[@"workflowUUID"],@"unsignedSHA256":identity[@"unsignedSHA256"],
         @"uptime":@(NSProcessInfo.processInfo.systemUptime),@"frameId":frame.frameId,
         @"kind":kind,@"detail":detail};
     NSData *bytes=CherriJSON(event);
@@ -465,21 +679,38 @@ static void CherriCompleteNormal(id completion) {
     CherriRequire(rename(temporary.fileSystemRepresentation,destination.fileSystemRepresentation)==0,
                   @"PROGRESS_ATOMIC_REPLACE");
 }
+- (NSString *)dedicatedRoleForWorkflow:(id)workflow {
+    CherriRequire(self.dedicated53 && workflow, @"DEDICATED_WORKFLOW_REQUIRED");
+    id identifier=CherriGet(workflow,@"workflowID"), name=CherriGet(workflow,@"name");
+    NSString *found=nil;
+    for (NSString *role in self.workflowRegistry) {
+        NSDictionary *entry=self.workflowRegistry[role];
+        if ([identifier isEqual:entry[@"workflowUUID"]] && [name isEqual:entry[@"name"]]) {
+            CherriRequire(found==nil, @"DEDICATED_WORKFLOW_REGISTRY_AMBIGUOUS");
+            found=role;
+        }
+    }
+    CherriRequire(found!=nil, @"DEDICATED_WORKFLOW_NOT_IN_IMPORTED_REGISTRY");
+    return found;
+}
 - (void)validateWorkflow:(id)workflow {
-    CherriRequire(workflow && [CherriGet(workflow,@"workflowID") isEqual:self.context[@"workflowUUID"]] &&
-        [CherriGet(workflow,@"name") isEqual:self.context[@"name"]], @"ACTUAL_STORED_WORKFLOW_IDENTITY");
+    NSString *role=self.dedicated53 ? [self dedicatedRoleForWorkflow:workflow] : nil;
+    NSDictionary *identity=self.dedicated53 ? self.workflowRegistry[role] : self.context;
+    NSArray *original=self.dedicated53 ? self.originalActionsByRole[role] : self.originalActions;
+    CherriRequire(workflow && [CherriGet(workflow,@"workflowID") isEqual:identity[@"workflowUUID"]] &&
+        [CherriGet(workflow,@"name") isEqual:identity[@"name"]], @"ACTUAL_STORED_WORKFLOW_IDENTITY");
     CherriRequire(CherriGet(workflow,@"database")!=nil && CherriGet(workflow,@"storageProvider")!=nil &&
                   CherriGet(workflow,@"reference")!=nil, @"GENUINE_STORED_WORKFLOW_REQUIRED");
     id record=CherriGet(workflow,@"record");id actions=CherriGet(record,@"actions");
     NSError *error=nil;
     CherriRequire([actions isKindOfClass:NSArray.class] &&
-        CherriNativePlistsEqual(actions,self.originalActions,&error),
+        CherriNativePlistsEqual(actions,original,&error),
         error.localizedDescription ?: @"ENTIRE_STORED_ACTION_GRAPH_DIFFERS");
 }
 - (NSDictionary *)identityForAction:(id)action frame:(CherriNativeFrame *)frame {
     NSUInteger index=[frame.actions indexOfObjectIdenticalTo:action];
-    CherriRequire(index!=NSNotFound && index<self.originalActions.count, @"ORIGINAL_ACTION_INDEX");
-    NSDictionary *stored=self.originalActions[index];
+    CherriRequire(index!=NSNotFound && index<frame.originalActions.count, @"ORIGINAL_ACTION_INDEX");
+    NSDictionary *stored=frame.originalActions[index];
     NSString *identifier=CherriGet(action,@"identifier");
     id uuid=CherriGet(action,@"UUID");
     CherriRequire([identifier isKindOfClass:NSString.class] &&
@@ -580,6 +811,192 @@ static void CherriCompleteNormal(id completion) {
     CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"native-ui-host.original.json"],
         CherriJSON(self.nativeUserInterfaceFacts));
 }
+- (BOOL)emptyDedicatedRole:(NSString *)role {
+    return self.dedicated53 && [role isEqual:@"target"] &&
+        [@[@"M02/exact_native/actions_0",@"M02/migration/source_0"] containsObject:self.context[@"fixtureId"]];
+}
+- (NSDictionary *)emptyDedicatedPolicyForRole:(NSString *)role {
+    CherriRequire([self emptyDedicatedRole:role], @"DEDICATED_EMPTY_CASE_ROLE");
+    NSDictionary *entry=self.workflowRegistry[role];
+    return @{@"schema":@"cherri-native-empty-target-policy/1",@"caseId":self.context[@"fixtureId"],
+        @"role":role,@"targetName":entry[@"name"],@"unsignedSHA256":entry[@"unsignedSHA256"],
+        @"packetSHA256":self.context[@"packetSHA256"]};
+}
+- (NSArray *)dedicatedOriginalActionsForRole:(NSString *)role entry:(NSDictionary *)entry
+                                  originals:(NSDictionary *)originals {
+    BOOL empty=[self emptyDedicatedRole:role];
+    NSMutableDictionary *roleContext=[self.context mutableCopy];
+    for (NSString *key in @[@"name",@"workflowUUID",@"unsignedSHA256",@"signedSHA256",@"storedGraphSHA256"])
+        roleContext[key]=entry[key];
+    roleContext[@"phaseId"]=[NSString stringWithFormat:@"import-%@-%@",role,self.context[@"runNonce"]];
+    NSError *error=nil;
+    NSData *unsignedBytes=CherriReadPinned(originals[@"unsignedOriginal"],self.runDirectory,16*1024*1024);
+    CherriRequire([CherriNativeSHA256(unsignedBytes) isEqual:roleContext[@"unsignedSHA256"]], @"UNSIGNED_CONTEXT_PIN");
+    NSData *importBytes=CherriReadPinned(originals[@"importReceiptOriginal"],self.runDirectory,2*1024*1024);
+    NSDictionary *importRecord=[NSJSONSerialization JSONObjectWithData:importBytes options:0 error:&error];
+    NSArray *importKeys=@[@"schema",@"context",@"nativeRecord",@"beforeObservationSHA256",@"afterObservationSHA256",
+        @"beforeExactNameAbsent",@"afterExactNameUnique",@"storedActionsMatchUnsigned",@"formalAcceptanceGranted",@"runtimeExecuted"];
+    if (empty) importKeys=[importKeys arrayByAddingObject:@"emptyTargetPolicy"];
+    CherriRequire([importRecord isKindOfClass:NSDictionary.class] &&
+        [[NSSet setWithArray:importRecord.allKeys] isEqual:[NSSet setWithArray:importKeys]] &&
+        [importRecord[@"schema"] isEqual:@"cherri-new-native-library-record/1"], @"ORIGINAL_IMPORT_RECEIPT_SCHEMA");
+    for (NSString *key in @[@"beforeExactNameAbsent",@"afterExactNameUnique",@"storedActionsMatchUnsigned"])
+        CherriRequire(importRecord[key]==(__bridge id)kCFBooleanTrue, @"ORIGINAL_IMPORT_NOT_UNIQUE");
+    for (NSString *key in @[@"formalAcceptanceGranted",@"runtimeExecuted"])
+        CherriRequire(importRecord[key]==(__bridge id)kCFBooleanFalse, @"IMPORT_IS_NOT_RUNTIME_ACCEPTANCE");
+    for (NSString *key in @[@"beforeObservationSHA256",@"afterObservationSHA256"])
+        CherriRequire(CherriMatches(importRecord[key],@"^[0-9a-f]{64}$"), @"ORIGINAL_IMPORT_OBSERVATION_PIN");
+    NSDictionary *importContext=importRecord[@"context"];
+    NSArray *importContextKeys=@[@"schema",@"runId",@"runNonce",@"deviceUdid",@"phaseId",@"expectedName",
+        @"compilerCommitSha",@"builtHarnessCommitSha",@"controllerCommitSha",@"unsignedSHA256",@"signedSHA256"];
+    CherriRequire(CherriExactKeys(importContext,importContextKeys) ||
+        (CherriExactKeys(importContext,[importContextKeys arrayByAddingObject:@"nativeProbeConfigSHA256"]) &&
+         CherriMatches(importContext[@"nativeProbeConfigSHA256"],@"^[0-9a-f]{64}$")),
+        @"ORIGINAL_IMPORT_CONTEXT_SCHEMA");
+    CherriRequire([importContext[@"schema"] isEqual:@"cherri-simulator-library-import-context/1"],
+        @"ORIGINAL_IMPORT_CONTEXT_SCHEMA");
+    for (NSString *key in importContextKeys) {
+        if ([key isEqual:@"schema"]) continue;
+        NSString *nativeKey=[key isEqual:@"expectedName"] ? @"name" : key;
+        CherriRequire([importContext[key] isEqual:roleContext[nativeKey]], @"ORIGINAL_IMPORT_CONTEXT_JOIN");
+    }
+    NSDictionary *record=importRecord[@"nativeRecord"];
+    CherriRequire([record isKindOfClass:NSDictionary.class] &&
+        [record[@"name"] isEqual:roleContext[@"name"]] &&
+        [record[@"workflowUUID"] isEqual:roleContext[@"workflowUUID"]] &&
+        [record[@"actionsTypedSHA256"] isEqual:roleContext[@"storedGraphSHA256"]] &&
+        record[@"actionsMatchUnsigned"]==(__bridge id)kCFBooleanTrue &&
+        record[@"hidden"]==(__bridge id)kCFBooleanFalse && record[@"tombstoned"]==(__bridge id)kCFBooleanFalse,
+        @"ORIGINAL_IMPORTED_RECORD_IDENTITY");
+    for (NSString *key in @[@"rowId",@"actionRowId",@"actionsBlobBytes"])
+        CherriRequire([record[key] isKindOfClass:NSNumber.class] &&
+            CFGetTypeID((__bridge CFTypeRef)record[key])!=CFBooleanGetTypeID() &&
+            !CFNumberIsFloatType((__bridge CFNumberRef)record[key]) &&
+            [record[key] longLongValue]>0, @"ORIGINAL_IMPORTED_RECORD_INTEGER");
+    CherriRequire(CherriMatches(record[@"actionsBlobSHA256"],@"^[0-9a-f]{64}$"), @"ORIGINAL_IMPORTED_BLOB_PIN");
+    if (empty) {
+        CherriRequire(CherriImportSamePlist(importRecord[@"emptyTargetPolicy"],
+            [self emptyDedicatedPolicyForRole:role]), @"DEDICATED_EMPTY_IMPORT_POLICY");
+        for (NSString *key in @[@"actionCount",@"cachedActionCount",@"storedActionCount",@"expectedActionCount"])
+            CherriRequire(CherriBoundedInteger(record[key],0,0), @"DEDICATED_EMPTY_COUNTS_EXACT_ZERO");
+        CherriRequire(record[@"cachedActionCountMatchesStored"]==(__bridge id)kCFBooleanTrue &&
+            [record[@"countValidation"] isEqual:@"CACHED_MATCHES_STORED"] && !record[@"nativeActionModel"],
+            @"DEDICATED_EMPTY_HAS_NO_MODEL_EXCEPTION");
+    }
+    CherriWriteOriginal([self.directory URLByAppendingPathComponent:
+        [NSString stringWithFormat:@"native-import-binding-%@.original.json",role]],importBytes);
+    id plist=[NSPropertyListSerialization propertyListWithData:unsignedBytes options:NSPropertyListImmutable format:NULL error:&error];
+    NSArray *actions=[plist isKindOfClass:NSDictionary.class] ? plist[@"WFWorkflowActions"] : nil;
+    CherriRequire([plist isKindOfClass:NSDictionary.class] &&
+        [plist[@"WFWorkflowName"] isEqual:entry[@"name"]], @"DEDICATED_UNSIGNED_NAME");
+    CherriRequire([actions isKindOfClass:NSArray.class] && actions.count<=2048 &&
+        ((actions.count==0)==empty) && actions.count==[entry[@"actionCount"] unsignedIntegerValue],
+        @"DEDICATED_ORIGINAL_ACTION_GRAPH");
+    CherriValidateImportedCounts(record,importContext,actions);
+    return actions;
+}
+- (void)loadDedicatedWorkflowRegistry {
+    CherriRequire(self.dedicated53 &&
+        CherriMatches(self.context[@"fixtureId"],@"^(T01|FN04|M02)/[A-Za-z0-9_/-]{1,128}$") &&
+        CherriMatches(self.context[@"packetToken"],@"^[0-9a-f]{32}$") &&
+        ![self.context[@"packetToken"] isEqual:@"00000000000000000000000000000000"] &&
+        CherriMatches(self.context[@"packetSHA256"],@"^[0-9a-f]{64}$") &&
+        CherriMatches(self.context[@"workflowRegistrySHA256"],@"^[0-9a-f]{64}$"),
+        @"DEDICATED_SOURCE_PACKET_CONTEXT");
+    BOOL main=[self.context[@"fixtureId"] hasPrefix:@"M02/"];
+    NSArray *roles=main ? @[@"target",@"caller"] : @[@"target"];
+    NSString *rootRole=main ? @"caller" : @"target";
+    CherriRequire([self.context[@"rootRole"] isEqual:rootRole] &&
+        [self.context[@"phaseId"] isEqual:[NSString stringWithFormat:@"import-%@-%@",rootRole,self.context[@"runNonce"]]],
+        @"DEDICATED_ROOT_IMPORT_ROLE");
+    NSData *registryBytes=CherriReadPinned(self.request[@"workflowRegistryOriginal"],self.runDirectory,65536);
+    CherriRequire([CherriNativeSHA256(registryBytes) isEqual:self.context[@"workflowRegistrySHA256"]],
+                  @"DEDICATED_REGISTRY_ORIGINAL_SHA");
+    NSDictionary *registry=CherriImportJSON(registryBytes);
+    CherriRequire(CherriExactKeys(registry,roles) && CherriExactKeys(self.request[@"workflowOriginals"],roles),
+                  @"DEDICATED_EXACT_REGISTRY_ROLES");
+    NSError *error=nil;
+    NSData *canonical=[NSJSONSerialization dataWithJSONObject:registry
+        options:NSJSONWritingSortedKeys|NSJSONWritingWithoutEscapingSlashes error:&error];
+    CherriRequire(canonical && !error && [canonical isEqual:registryBytes], @"DEDICATED_CANONICAL_REGISTRY_BYTES");
+    self.workflowRegistry=registry;
+    NSMutableDictionary *graphs=[NSMutableDictionary dictionary];
+    NSMutableSet *names=[NSMutableSet set], *identifiers=[NSMutableSet set];
+    NSRange separator=[self.context[@"fixtureId"] rangeOfString:@"/"];
+    NSString *requirement=[self.context[@"fixtureId"] substringToIndex:separator.location];
+    NSString *caseId=[self.context[@"fixtureId"] substringFromIndex:separator.location+1];
+    NSString *caseHash=[CherriNativeSHA256([caseId dataUsingEncoding:NSUTF8StringEncoding]) substringToIndex:16];
+    NSUInteger totalActions=0;
+    for (NSString *role in roles) {
+        NSDictionary *entry=registry[role];
+        CherriRequire(CherriExactKeys(entry,@[@"name",@"workflowUUID",@"unsignedSHA256",@"signedSHA256",
+                                            @"storedGraphSHA256",@"actionCount"]) &&
+            CherriBoundedInteger(entry[@"actionCount"],0,2048) &&
+            (([entry[@"actionCount"] unsignedIntegerValue]==0)==[self emptyDedicatedRole:role]),
+            @"DEDICATED_REGISTRY_EXACT_GRAPH_BOUND");
+        NSString *prefix=[role isEqual:@"caller"] ? @"CherriD53Caller_" :
+            [NSString stringWithFormat:@"CherriD53_%@_",requirement];
+        NSString *name=[NSString stringWithFormat:@"%@%@_%@",prefix,caseHash,self.context[@"packetToken"]];
+        CherriRequire([entry[@"name"] isEqual:name] &&
+            [[[NSUUID alloc] initWithUUIDString:entry[@"workflowUUID"]].UUIDString isEqual:entry[@"workflowUUID"]] &&
+            ![names containsObject:name] && ![identifiers containsObject:entry[@"workflowUUID"]],
+            @"DEDICATED_IMPORTED_NAME_UUID");
+        [names addObject:name];[identifiers addObject:entry[@"workflowUUID"]];
+        for (NSString *key in @[@"unsignedSHA256",@"signedSHA256",@"storedGraphSHA256"])
+            CherriRequire(CherriMatches(entry[key],@"^[0-9a-f]{64}$"), @"DEDICATED_REGISTRY_PIN");
+        NSDictionary *originals=self.request[@"workflowOriginals"][role];
+        CherriRequire(CherriExactKeys(originals,@[@"unsignedOriginal",@"importReceiptOriginal"]),
+                      @"DEDICATED_WORKFLOW_ORIGINAL_PINS");
+        graphs[role]=[self dedicatedOriginalActionsForRole:role entry:entry originals:originals];
+        totalActions+=[graphs[role] count];
+        CherriRequire(totalActions<=2048, @"DEDICATED_TOTAL_ORIGINAL_ACTION_BOUND");
+    }
+    self.originalActionsByRole=[graphs copy];
+    NSDictionary *root=registry[rootRole], *rootOriginals=self.request[@"workflowOriginals"][rootRole];
+    for (NSString *key in @[@"name",@"workflowUUID",@"unsignedSHA256",@"signedSHA256",@"storedGraphSHA256"])
+        CherriRequire([self.context[key] isEqual:root[key]], @"DEDICATED_ROOT_CONTEXT_JOIN");
+    CherriRequire(CherriImportSamePlist(self.request[@"unsignedOriginal"],rootOriginals[@"unsignedOriginal"]) &&
+        CherriImportSamePlist(self.request[@"importReceiptOriginal"],rootOriginals[@"importReceiptOriginal"]),
+        @"DEDICATED_ROOT_ORIGINAL_ALIASES");
+    CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"workflow-registry.original.json"],registryBytes);
+}
+- (void)validateDedicatedFrameParent:(CherriNativeFrame *)frame {
+    CherriRequire(self.dedicated53 && self.workflowRegistry[frame.workflowRole], @"DEDICATED_FRAME_ROLE");
+    if (!frame.parentFrameId) {
+        CherriRequire(!frame.parentInvocationId && [frame.workflowRole isEqual:self.context[@"rootRole"]],
+                      @"DEDICATED_ACTUAL_ROOT_ROLE");
+        return;
+    }
+    CherriNativeFrame *parent=nil;
+    for (CherriNativeFrame *candidate in self.frames)
+        if ([candidate.frameId isEqual:frame.parentFrameId]) {
+            CherriRequire(parent==nil, @"DEDICATED_AMBIGUOUS_PARENT_FRAME");parent=candidate;
+        }
+    CherriRequire(parent && parent.started && !parent.finished && [frame.workflowRole isEqual:@"target"],
+                  @"DEDICATED_TARGET_CHILD_ROLE");
+    NSDictionary *invocation=nil;
+    for (id action in parent.active.keyEnumerator) {
+        NSDictionary *candidate=[parent.active objectForKey:action];
+        if ([candidate[@"invocationId"] isEqual:frame.parentInvocationId]) {
+            CherriRequire(invocation==nil, @"DEDICATED_AMBIGUOUS_PARENT_INVOCATION");invocation=candidate;
+        }
+    }
+    CherriRequire(invocation && parent.originalActions.count>0 &&
+        [invocation[@"identifier"] isEqual:@"is.workflow.actions.runworkflow"] &&
+        CherriBoundedInteger(invocation[@"index"],0,parent.originalActions.count-1), @"DEDICATED_ACTUAL_PARENT_CALL");
+    NSDictionary *call=parent.originalActions[[invocation[@"index"] unsignedIntegerValue]];
+    NSDictionary *parameters=call[@"WFWorkflowActionParameters"];
+    NSString *targetName=self.workflowRegistry[@"target"][@"name"];
+    BOOL caller=[parent.workflowRole isEqual:@"caller"];
+    CherriRequire(caller || [parent.workflowRole isEqual:@"target"], @"DEDICATED_PARENT_ROLE");
+    CherriRequire(!caller || (parent.originalActions.count==1 && [invocation[@"index"] unsignedIntegerValue]==0),
+                  @"DEDICATED_SINGLE_CALLER_ACTION");
+    CherriRequire([call[@"WFWorkflowActionIdentifier"] isEqual:@"is.workflow.actions.runworkflow"] &&
+        [parameters[@"WFWorkflowName"] isEqual:targetName] &&
+        CherriImportSamePlist(parameters[@"WFWorkflow"],@{@"isSelf":caller ? @NO : @YES,@"workflowName":targetName}),
+        @"DEDICATED_ORIGINAL_CALL_SELECTOR");
+}
+
 - (void)startRequestAtPath:(NSString *)path expectedSHA256:(NSString *)digest {
     CherriRequire(TARGET_OS_SIMULATOR && NSThread.isMainThread, @"IOS_SIMULATOR_MAIN_THREAD_REQUIRED");
     NSArray *arguments=NSProcessInfo.processInfo.arguments;
@@ -594,14 +1011,18 @@ static void CherriCompleteNormal(id completion) {
     NSArray *keys=@[@"schema",@"runNonce",@"caseId",@"deviceUdid",@"compilerSource",@"controllerCommitSha",
         @"commandId",@"workflowUUID",@"shortcutName",@"runDirectory",@"unsignedOriginal",
         @"importReceiptOriginal",@"inputSeed",@"context"];
+    self.dedicated53=[request[@"schema"] isEqual:@"cherri-ios-stored-dedicated53-engine-request/1"];
+    if (self.dedicated53) keys=[keys arrayByAddingObjectsFromArray:@[@"workflowRegistryOriginal",@"workflowOriginals"]];
     CherriRequire([request isKindOfClass:NSDictionary.class] &&
         [[NSSet setWithArray:request.allKeys] isEqual:[NSSet setWithArray:keys]] &&
-        [request[@"schema"] isEqual:@"cherri-ios-stored-workflow-engine-request/1"], @"REQUEST_SCHEMA");
+        (self.dedicated53 || [request[@"schema"] isEqual:@"cherri-ios-stored-workflow-engine-request/1"]), @"REQUEST_SCHEMA");
     self.request=request;self.context=request[@"context"];
     NSArray *contextKeys=@[@"compilerCommitSha",@"compilerTreeSha",@"sourceReceiptSHA256",@"builtHarnessCommitSha",
         @"controllerCommitSha",@"runId",@"runNonce",@"deviceUdid",@"deviceRuntimeIdentifier",@"phaseId",
         @"fixtureId",@"name",@"workflowUUID",@"unsignedSHA256",@"signedSHA256",@"storedGraphSHA256",
         @"executionProtocol",@"platform",@"signedImportExercised",@"construction",@"macOSDiagnostic",@"receiverSelfTest"];
+    if (self.dedicated53) contextKeys=[contextKeys arrayByAddingObjectsFromArray:
+        @[@"packetToken",@"packetSHA256",@"workflowRegistrySHA256",@"rootRole"]];
     CherriRequire([self.context isKindOfClass:NSDictionary.class] &&
         [[NSSet setWithArray:self.context.allKeys] isEqual:[NSSet setWithArray:contextKeys]], @"EXACT_CASE_CONTEXT");
     NSDictionary *aliases=@{@"runNonce":@"runNonce",@"caseId":@"fixtureId",@"deviceUdid":@"deviceUdid",
@@ -616,7 +1037,8 @@ static void CherriCompleteNormal(id completion) {
     for (NSString *key in @[@"sourceReceiptSHA256",@"unsignedSHA256",@"signedSHA256",@"storedGraphSHA256"])
         CherriRequire(CherriMatches(self.context[key],@"^[0-9a-f]{64}$"), @"SOURCE_BYTE_IDENTITY");
     CherriRequire([self.context[@"platform"] isEqual:@"iOS"] &&
-        [self.context[@"executionProtocol"] isEqual:@"ios-imported-workflow-engine/1"] &&
+        [self.context[@"executionProtocol"] isEqual:self.dedicated53 ?
+            @"ios-imported-dedicated53-engine/1" : @"ios-imported-workflow-engine/1"] &&
         [self.context[@"construction"] isEqual:@"actual-signed-imported-stored-workflow"] &&
         self.context[@"signedImportExercised"]==(__bridge id)kCFBooleanTrue &&
         self.context[@"macOSDiagnostic"]==(__bridge id)kCFBooleanFalse &&
@@ -635,6 +1057,7 @@ static void CherriCompleteNormal(id completion) {
     CherriRequire([NSFileManager.defaultManager createDirectoryAtURL:self.directory withIntermediateDirectories:NO
         attributes:@{NSFilePosixPermissions:@0700} error:&error], @"CREATE_ONLY_ENGINE_DIRECTORY");
     CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"request.original.json"],bytes);
+    if (self.dedicated53) [self loadDedicatedWorkflowRegistry];
     NSData *unsignedBytes=CherriReadPinned(request[@"unsignedOriginal"],self.runDirectory,16*1024*1024);
     CherriRequire([CherriNativeSHA256(unsignedBytes) isEqual:self.context[@"unsignedSHA256"]], @"UNSIGNED_CONTEXT_PIN");
     NSData *importBytes=CherriReadPinned(request[@"importReceiptOriginal"],self.runDirectory,2*1024*1024);
@@ -653,27 +1076,26 @@ static void CherriCompleteNormal(id completion) {
     NSDictionary *importContext=importRecord[@"context"];
     NSArray *importContextKeys=@[@"schema",@"runId",@"runNonce",@"deviceUdid",@"phaseId",@"expectedName",
         @"compilerCommitSha",@"builtHarnessCommitSha",@"controllerCommitSha",@"unsignedSHA256",@"signedSHA256"];
-    CherriRequire([importContext isKindOfClass:NSDictionary.class] &&
-        [[NSSet setWithArray:importContext.allKeys] isEqual:[NSSet setWithArray:importContextKeys]] &&
-        [importContext[@"schema"] isEqual:@"cherri-simulator-library-import-context/1"], @"ORIGINAL_IMPORT_CONTEXT_SCHEMA");
+    CherriRequire(CherriExactKeys(importContext,importContextKeys) ||
+        (CherriExactKeys(importContext,[importContextKeys arrayByAddingObject:@"nativeProbeConfigSHA256"]) &&
+         CherriMatches(importContext[@"nativeProbeConfigSHA256"],@"^[0-9a-f]{64}$")),
+        @"ORIGINAL_IMPORT_CONTEXT_SCHEMA");
+    CherriRequire([importContext[@"schema"] isEqual:@"cherri-simulator-library-import-context/1"],
+        @"ORIGINAL_IMPORT_CONTEXT_SCHEMA");
     for (NSString *key in importContextKeys) {
         if ([key isEqual:@"schema"]) continue;
         NSString *nativeKey=[key isEqual:@"expectedName"] ? @"name" : key;
         CherriRequire([importContext[key] isEqual:self.context[nativeKey]], @"ORIGINAL_IMPORT_CONTEXT_JOIN");
     }
     NSDictionary *record=importRecord[@"nativeRecord"];
-    NSArray *recordKeys=@[@"rowId",@"name",@"workflowUUID",@"actionRowId",@"actionCount",@"hidden",@"tombstoned",
-        @"createdUTC",@"modifiedUTC",@"actionsBlobSHA256",@"actionsBlobBytes",@"actionsOriginalFile",
-        @"actionsTypedSHA256",@"actionsMatchUnsigned"];
     CherriRequire([record isKindOfClass:NSDictionary.class] &&
-        [[NSSet setWithArray:record.allKeys] isEqual:[NSSet setWithArray:recordKeys]] &&
         [record[@"name"] isEqual:self.context[@"name"]] &&
         [record[@"workflowUUID"] isEqual:self.context[@"workflowUUID"]] &&
         [record[@"actionsTypedSHA256"] isEqual:self.context[@"storedGraphSHA256"]] &&
         record[@"actionsMatchUnsigned"]==(__bridge id)kCFBooleanTrue &&
         record[@"hidden"]==(__bridge id)kCFBooleanFalse && record[@"tombstoned"]==(__bridge id)kCFBooleanFalse,
         @"ORIGINAL_IMPORTED_RECORD_IDENTITY");
-    for (NSString *key in @[@"rowId",@"actionRowId",@"actionCount",@"actionsBlobBytes"])
+    for (NSString *key in @[@"rowId",@"actionRowId",@"actionsBlobBytes"])
         CherriRequire([record[key] isKindOfClass:NSNumber.class] &&
             CFGetTypeID((__bridge CFTypeRef)record[key])!=CFBooleanGetTypeID() &&
             !CFNumberIsFloatType((__bridge CFNumberRef)record[key]) &&
@@ -683,8 +1105,8 @@ static void CherriCompleteNormal(id completion) {
     id plist=[NSPropertyListSerialization propertyListWithData:unsignedBytes options:NSPropertyListImmutable format:NULL error:&error];
     self.originalActions=[plist isKindOfClass:NSDictionary.class] ? plist[@"WFWorkflowActions"] : nil;
     CherriRequire([self.originalActions isKindOfClass:NSArray.class] && self.originalActions.count>0 &&
-                  self.originalActions.count<=2048 &&
-                  [record[@"actionCount"] unsignedIntegerValue]==self.originalActions.count, @"ORIGINAL_ACTION_GRAPH");
+                  self.originalActions.count<=2048, @"ORIGINAL_ACTION_GRAPH");
+    CherriValidateImportedCounts(record,importContext,self.originalActions);
     self.encoder=[[CherriNativeValueEncoder alloc] initWithDirectory:self.directory memberPrefix:self.prefix];
     CherriRequire(dlopen("/System/Library/PrivateFrameworks/WorkflowKit.framework/WorkflowKit",RTLD_NOW|RTLD_LOCAL)!=NULL,
                   @"ACTUAL_WORKFLOWKIT_LOAD");
@@ -693,8 +1115,10 @@ static void CherriCompleteNormal(id completion) {
     CherriRequire(protocol!=nil, @"ACTUAL_CONTROLLER_DELEGATE_PROTOCOL");
     class_addProtocol(CherriNativeFrame.class,protocol);
     BOOL needsProvider=NO;
-    for (NSDictionary *action in self.originalActions)
-        if ([action[@"WFWorkflowActionIdentifier"] hasPrefix:@"com.example."]) needsProvider=YES;
+    NSArray *providerGraphs=self.dedicated53 ? self.originalActionsByRole.allValues : @[self.originalActions];
+    for (NSArray *graph in providerGraphs)
+        for (NSDictionary *action in graph)
+            if ([action[@"WFWorkflowActionIdentifier"] hasPrefix:@"com.example."]) needsProvider=YES;
     if (needsProvider) {
         CherriRequire(CherriRegisterNativeTestActions!=NULL && CherriSetNativeTestActionObserver!=NULL &&
                       CherriNativeTestActionProviderEvidence!=NULL, @"ACTUAL_QA_PROVIDER_IMPLEMENTATION_REQUIRED");
@@ -725,6 +1149,32 @@ static void CherriCompleteNormal(id completion) {
     CherriRequire(storedBytes!=nil && storedBytes.length<=16*1024*1024, @"ACTUAL_STORED_ACTIONS_SERIALIZATION");
     CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"stored-actions.original.plist"],storedBytes);
     self.storedActionsPin=[self pinAtName:@"stored-actions.original.plist" maximum:16*1024*1024];
+    if (self.dedicated53) {
+        NSMutableDictionary *pins=[NSMutableDictionary dictionary];
+        for (NSString *role in @[@"target",@"caller"]) {
+            if (!self.workflowRegistry[role]) continue;
+            NSDictionary *entry=self.workflowRegistry[role];
+            id memberWorkflow=workflow;
+            if (![role isEqual:self.context[@"rootRole"]]) {
+                id memberReference=CherriOne(self.database,@"referenceForWorkflowID:",entry[@"workflowUUID"]);
+                CherriRequire(memberReference!=nil, @"DEDICATED_IMPORTED_REFERENCE_NOT_FOUND");
+                error=nil;
+                memberWorkflow=((id (*)(id,SEL,id,id,NSError **))objc_msgSend)((id)workflowClass,load,
+                    memberReference,self.database,&error);
+                CherriRequire(memberWorkflow && !error, error.localizedDescription ?: @"DEDICATED_STORED_WORKFLOW_LOAD");
+            }
+            [self validateWorkflow:memberWorkflow];
+            CherriRequire([[self dedicatedRoleForWorkflow:memberWorkflow] isEqual:role], @"DEDICATED_LOADED_ROLE");
+            id memberActions=CherriGet(CherriGet(memberWorkflow,@"record"),@"actions");
+            NSData *memberBytes=[NSPropertyListSerialization dataWithPropertyList:memberActions
+                format:NSPropertyListBinaryFormat_v1_0 options:0 error:&error];
+            CherriRequire(memberBytes && memberBytes.length<=16*1024*1024, @"DEDICATED_STORED_ACTIONS_BYTES");
+            NSString *name=[NSString stringWithFormat:@"stored-actions-%@.original.plist",role];
+            CherriWriteOriginal([self.directory URLByAppendingPathComponent:name],memberBytes);
+            pins[role]=[self pinAtName:name maximum:16*1024*1024];
+        }
+        self.storedActionsPinsByRole=[pins copy];
+    }
     NSDictionary *seed=request[@"inputSeed"];
     CherriRequire([seed isKindOfClass:NSDictionary.class] &&
         [[NSSet setWithArray:seed.allKeys] isEqual:[NSSet setWithArray:@[@"mode",@"original"]]], @"INPUT_SEED_SCHEMA");
@@ -737,6 +1187,11 @@ static void CherriCompleteNormal(id completion) {
         if ([seed[@"mode"] isEqual:@"dictionary-json"]) {
             value=[NSJSONSerialization JSONObjectWithData:seedBytes options:0 error:&error];
             CherriRequire([value isKindOfClass:NSDictionary.class], @"CALLER_INPUT_IS_ACTUAL_DICTIONARY");
+        } else if (self.dedicated53 && [seed[@"mode"] isEqual:@"utf8-text"]) {
+            value=[[NSString alloc] initWithData:seedBytes encoding:NSUTF8StringEncoding];
+            CherriRequire([self.context[@"fixtureId"] hasPrefix:@"FN04/"] &&
+                [value isEqual:[@"CHERRI-CALLER-" stringByAppendingString:self.context[@"runNonce"]]],
+                @"DEDICATED_ORIGINAL_CALLER_TEXT_INPUT");
         } else if ([seed[@"mode"] isEqual:@"png-image"]) {
             value=[UIImage imageWithData:seedBytes];
             CherriRequire([value isKindOfClass:UIImage.class] && [value CGImage]!=NULL, @"CALLER_INPUT_IS_ACTUAL_IMAGE");
@@ -783,21 +1238,27 @@ static void CherriCompleteNormal(id completion) {
         CherriRequire(!frame.started && !frame.finished, @"FRAME_START_EXACTLY_ONCE");
         id workflow=CherriGet(frame.controller,@"workflow");
         [self validateWorkflow:workflow];
+        frame.workflowRole=self.dedicated53 ? [self dedicatedRoleForWorkflow:workflow] : nil;
+        frame.originalActions=self.dedicated53 ? self.originalActionsByRole[frame.workflowRole] : self.originalActions;
+        if (self.dedicated53) [self validateDedicatedFrameParent:frame];
         frame.actions=CherriGet(workflow,@"actions");
         CherriRequire([frame.actions isKindOfClass:NSArray.class] &&
-                      frame.actions.count==self.originalActions.count, @"ACTUAL_ACTION_COUNT");
+                      frame.actions.count==frame.originalActions.count, @"ACTUAL_ACTION_COUNT");
         for (id action in frame.actions) [self identityForAction:action frame:frame];
         frame.started=YES;
         NSDictionary *input=[self typed:CherriGet(frame.controller,@"input")];
         if (!frame.parentFrameId) {
-            CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"engine-start.original.json"],
-                CherriJSON(@{@"schema":@"cherri-native-stored-engine-start/1",@"context":self.context,
+            NSMutableDictionary *start=[@{@"schema":self.dedicated53 ? @"cherri-dedicated53-stored-engine-start/1" :
+                @"cherri-native-stored-engine-start/1",@"context":self.context,
                 @"dispatchInvocationId":self.request[@"commandId"],@"storedWorkflowUUID":self.context[@"workflowUUID"],
-                @"storedGraphSHA256":self.context[@"storedGraphSHA256"],@"rootFrameId":frame.frameId,@"input":input}));
+                @"storedGraphSHA256":self.context[@"storedGraphSHA256"],@"rootFrameId":frame.frameId,@"input":input} mutableCopy];
+            if (self.dedicated53) start[@"workflowRegistry"]=self.workflowRegistry;
+            CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"engine-start.original.json"],CherriJSON(start));
         }
+        NSDictionary *identity=self.dedicated53 ? self.workflowRegistry[frame.workflowRole] : self.context;
         [self event:@"frame-start" frame:frame detail:@{@"parentFrameId":frame.parentFrameId ?: (id)NSNull.null,
             @"parentInvocationId":frame.parentInvocationId ?: (id)NSNull.null,
-            @"storedWorkflowUUID":self.context[@"workflowUUID"],@"storedGraphSHA256":self.context[@"storedGraphSHA256"],
+            @"storedWorkflowUUID":identity[@"workflowUUID"],@"storedGraphSHA256":identity[@"storedGraphSHA256"],
             @"input":input}];
     }
 }
@@ -831,6 +1292,10 @@ static void CherriCompleteNormal(id completion) {
             CherriRequire([existing.parentInvocationId isEqual:invocation[@"invocationId"]], @"CHILD_CONTROLLER_PARENT_CHANGED");
             return;
         }
+        if (self.dedicated53)
+            for (CherriNativeFrame *frame in self.frames)
+                CherriRequire(![frame.parentInvocationId isEqual:invocation[@"invocationId"]],
+                              @"DEDICATED_EXACT_ONE_CHILD_PER_RUN_ACTION");
         CherriRequire(!CherriBoolean(controller,@"isRunning"), @"CHILD_OBSERVER_ATTACHED_TOO_LATE");
         [self newFrame:controller parent:parent invocation:invocation[@"invocationId"]];
     }
@@ -942,11 +1407,14 @@ static void CherriCompleteNormal(id completion) {
             userInfo:@{NSLocalizedDescriptionKey:cleanupErrors.count ? @"NATIVE_OBSERVATION_CLEANUP_FAILED" :
                 @"NATIVE_FRAME_OR_INVOCATION_NOT_CLOSED"}];
     NSDictionary *trace=self.sequence ? [self pinAtName:@"native-values.original.jsonl" maximum:CherriTraceByteLimit] : (id)NSNull.null;
-    NSDictionary *terminal=@{@"schema":@"cherri-native-stored-engine-terminal/1",@"context":self.context,
+    NSDictionary *terminal=@{@"schema":self.dedicated53 ? @"cherri-dedicated53-stored-engine-terminal/1" :
+        @"cherri-native-stored-engine-terminal/1",@"context":self.context,
         @"dispatchInvocationId":self.request[@"commandId"],@"rootFrameId":self.frames.firstObject.frameId ?: (id)NSNull.null,
         @"outcome":(!terminalError && !cancelled && allClosed && !cleanupErrors.count) ? @"COMPLETED" : @"FAILED",
         @"error":CherriErrorObject(terminalError),@"cancelled":cancelled ? @YES : @NO,
-        @"nativeTraceOriginal":trace,@"storedActionsOriginal":self.storedActionsPin ?: (id)NSNull.null,
+        @"nativeTraceOriginal":trace,
+        (self.dedicated53 ? @"storedActionsOriginals" : @"storedActionsOriginal"):
+            (self.dedicated53 ? self.storedActionsPinsByRole : self.storedActionsPin) ?: (id)NSNull.null,
         @"finishedUptime":@(NSProcessInfo.processInfo.systemUptime)};
     CherriWriteOriginal([self.directory URLByAppendingPathComponent:@"engine-terminal.original.json"],CherriJSON(terminal));
     self.terminal=YES;

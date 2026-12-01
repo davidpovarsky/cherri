@@ -334,6 +334,35 @@ func completeNativeBridgeResult(command string, request, output map[string]any) 
 	return nil
 }
 
+// Validate the same bounded JSON object that the isolated Python process reads.
+// Go callers may construct nested descriptors as structs; descriptor validation
+// operates on decoded JSON numbers/maps, with no field or value coercion.
+func completeNativeBridgeDecodeObject(raw []byte) (map[string]any, error) {
+	if len(raw) == 0 || int64(len(raw)) > completeNativeBridgeJSONLimit {
+		return nil, fmt.Errorf("COMPLETE_NATIVE_BRIDGE_JSON_BOUND")
+	}
+	value, err := completeNativeDecodeJSON(raw)
+	if err != nil {
+		return nil, err
+	}
+	object, okay := value.(map[string]any)
+	if !okay {
+		return nil, fmt.Errorf("COMPLETE_NATIVE_BRIDGE_JSON_OBJECT")
+	}
+	return object, nil
+}
+func completeNativeBridgeWireRequest(request map[string]any) (map[string]any, []byte, error) {
+	raw, err := completeNativeCanonicalASCIIJSON(request)
+	if err != nil || len(raw) == 0 || int64(len(raw)) > completeNativeBridgeJSONLimit {
+		return nil, nil, fmt.Errorf("COMPLETE_NATIVE_BRIDGE_REQUEST_BOUND")
+	}
+	object, err := completeNativeBridgeDecodeObject(raw)
+	if err != nil {
+		return nil, nil, err
+	}
+	return object, raw, nil
+}
+
 func (session *completeNativeBridgeSession) invoke(ctx context.Context, command string,
 	request map[string]any) (observation *completeNativeBridgeObservation, outcome error) {
 	began := time.Now()
@@ -349,6 +378,11 @@ func (session *completeNativeBridgeSession) invoke(ctx context.Context, command 
 	if err := session.recheck(whole); err != nil {
 		return nil, err
 	}
+	wireRequest, raw, err := completeNativeBridgeWireRequest(request)
+	if err != nil {
+		return nil, err
+	}
+	request = wireRequest
 	if finalProvenanceString(request, "schema") != "cherri-native-complete-intake-bridge-request/1" ||
 		finalProvenanceString(request, "bundleRoot") != session.BundleRoot ||
 		finalProvenanceString(request, "sourceRoot") != session.SourceRoot ||
@@ -367,10 +401,6 @@ func (session *completeNativeBridgeSession) invoke(ctx context.Context, command 
 	}
 	if !completeNativeJSONEqual(request["source"], sourceIdentity) {
 		return nil, fmt.Errorf("COMPLETE_NATIVE_BRIDGE_AUTHENTICATED_SOURCE_RECEIPT")
-	}
-	raw, err := completeNativeCanonicalASCIIJSON(request)
-	if err != nil || len(raw) == 0 || int64(len(raw)) > completeNativeBridgeJSONLimit {
-		return nil, fmt.Errorf("COMPLETE_NATIVE_BRIDGE_REQUEST_BOUND")
 	}
 	directory, err := os.MkdirTemp(session.Root, "invoke-"+command+"-")
 	if err != nil {
@@ -525,7 +555,7 @@ func (session *completeNativeBridgeSession) invoke(ctx context.Context, command 
 	if err != nil {
 		return observation, err
 	}
-	output, err := decodeNativeEncodingObject(outputRaw)
+	output, err := completeNativeBridgeDecodeObject(outputRaw)
 	if err != nil {
 		return observation, err
 	}
