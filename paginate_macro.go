@@ -3,6 +3,7 @@ package main
 // Bounded pagination composes existing native actions and shared control/text
 // codecs. It does not implement an HTTP client, serializer, catch or retry layer.
 import (
+	"fmt"
 	"strconv"
 	"strings"
 
@@ -67,7 +68,9 @@ type paginateExpansion struct {
 	one       WFTextTokenAttachment
 	callback  *backend.ScopedPageCallback
 	itemDepth int
-	err       error
+	// repeatDepth counts native Count and Each loops enclosing this call.
+	repeatDepth int
+	err         error
 }
 
 func (b *paginateExpansion) add(id string, params map[string]any) {
@@ -160,13 +163,11 @@ func (b *paginateExpansion) eachEnd(group string) {
 func (b *paginateExpansion) repeatItem() WFTextTokenAttachment {
 	// Capture Repeat Item before another loop can change the magic variable.
 	name := "Repeat Item"
-	if b.callback != nil && b.callback.Select != nil {
-		// One page Repeat encloses these item/key loops. Keep old paginate
-		// output bytes unchanged; the typed selector has explicit nesting.
-		depth := b.callback.RepeatDepth + 1 + b.itemDepth
-		if depth > 1 {
-			name += " " + strconv.Itoa(depth)
-		}
+	// Native Count and Each loops share the suffix depth. Every paginator
+	// has one page Count around its item/key loops, including ordinary calls.
+	depth := b.repeatDepth + 1 + b.itemDepth
+	if depth > 1 {
+		name += " " + strconv.Itoa(depth)
 	}
 	return b.produce("getvariable", map[string]any{"WFVariable": debugLogValueRef(name)})
 }
@@ -223,11 +224,22 @@ func buildPaginateMacroActions(params map[string]any, resultUUID, resultName str
 }
 
 func buildScopedPaginateMacroActions(params map[string]any, resultUUID, resultName string, callback *backend.ScopedPageCallback) ([]ShortcutAction, error) {
+	depth := 0
+	if callback != nil {
+		depth = callback.RepeatDepth
+	}
+	return buildPaginateMacroActionsAtDepth(params, resultUUID, resultName, depth, callback)
+}
+
+func buildPaginateMacroActionsAtDepth(params map[string]any, resultUUID, resultName string, depth int, callback *backend.ScopedPageCallback) ([]ShortcutAction, error) {
+	if depth < 0 {
+		return nil, fmt.Errorf("E_PAGINATE_CONTRACT: invalid enclosing repeat depth")
+	}
 	options, err := schema.ResolvePaginateOptions(params)
 	if err != nil {
 		return nil, err
 	}
-	b := &paginateExpansion{options: options, prefix: "__cherri_paginate_" + strings.ReplaceAll(nextGeneratedUUID("paginate"), "-", ""), callback: callback}
+	b := &paginateExpansion{options: options, prefix: "__cherri_paginate_" + strings.ReplaceAll(nextGeneratedUUID("paginate"), "-", ""), callback: callback, repeatDepth: depth}
 	empty := b.produce("list", map[string]any{"WFItems": []WFDictionaryFieldValueItem{}})
 	b.set("results", empty)
 	if options.MaxPages == 0 || options.MaxItems == 0 {

@@ -33,7 +33,8 @@ func emitLegacyPaginateBlock(block *legacyScopedBlock, reference *WFActionRefere
 		resultUUID, resultName = reference.UUID, reference.CustomOutputName
 	}
 	callback := backend.ScopedPageCallback{
-		InputName: block.pageTarget,
+		InputName:   block.pageTarget,
+		RepeatDepth: block.repeatDepth,
 		EmitAction: func(identifier string, parameters map[string]any) error {
 			if !strings.HasPrefix(identifier, "is.workflow.actions.") {
 				return fmt.Errorf("E_PAGINATE_NATIVE_ACTION: invalid native helper identifier")

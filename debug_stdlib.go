@@ -477,6 +477,13 @@ func captureDebugPreviousInput(actions []ShortcutAction) (any, error) {
 // An explicit message is not accepted: the user must emit it themselves
 // as a normal action if desired; logging does not synthesize Text actions.
 func resolveDebugMacroCall(name string, params map[string]any, prior []ShortcutAction, outputUUID, outputName string) ([]ShortcutAction, error) {
+	if name == "paginate" {
+		depth, err := paginateOpenRepeatDepth(prior)
+		if err != nil {
+			return nil, err
+		}
+		return buildPaginateMacroActionsAtDepth(params, outputUUID, outputName, depth, nil)
+	}
 	if name == "debugLog" || name == "debugLogPrevious" {
 		if value, passed := params["WFInput"]; passed && value != nil {
 			return nil, fmt.Errorf("%s() accepts only display flags and a literal label; it captures the previous native output", name)

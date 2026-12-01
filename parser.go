@@ -1268,8 +1268,8 @@ func collectRepeat(identifier string) {
 	var group = groupStatement(Repeat, &identifier)
 
 	var index string
-	if repeatIndexDepth > 1 {
-		index = fmt.Sprintf(" %d", repeatIndexDepth)
+	if depth := legacyNativeRepeatOrdinal(); depth > 1 {
+		index = fmt.Sprintf(" %d", depth)
 	}
 	var repeatIndexIdentifier = collectIdentifier()
 
@@ -1295,6 +1295,10 @@ func collectRepeat(identifier string) {
 	} else {
 		collectValue(&timesType, &timesValue, '{')
 	}
+	// Reuse ordinary inline materialization before opening the native loop.
+	// A scoped producer must execute once in the enclosing header context.
+	times := materializeLegacyActionArgument(actionArgument{valueType: timesType, value: timesValue})
+	timesType, timesValue = times.valueType, times.value
 	advanceTimes(2)
 
 	tokens = append(tokens,
@@ -1334,8 +1338,8 @@ func collectRepeatEach(identifier string) {
 	var group = groupStatement(RepeatWithEach, &identifier)
 
 	var index string
-	if repeatItemIndex > 1 {
-		index = fmt.Sprintf(" %d", repeatItemIndex)
+	if depth := legacyNativeRepeatOrdinal(); depth > 1 {
+		index = fmt.Sprintf(" %d", depth)
 	}
 	var repeatItemIdentifier = collectIdentifier()
 
@@ -1352,7 +1356,8 @@ func collectRepeatEach(identifier string) {
 	var iterableType tokenType
 	var iterableValue any
 	collectValue(&iterableType, &iterableValue, '{')
-	iterable, selectedItem, selectedType := legacySelectedLoop(actionArgument{valueType: iterableType, value: iterableValue}, fmt.Sprintf("Repeat Item%s", index))
+	header := materializeLegacyActionArgument(actionArgument{valueType: iterableType, value: iterableValue})
+	iterable, selectedItem, selectedType := legacySelectedLoop(header, fmt.Sprintf("Repeat Item%s", index))
 	iterableType, iterableValue = iterable.valueType, iterable.value
 	advanceTimes(2)
 

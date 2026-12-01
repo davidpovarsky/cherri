@@ -197,12 +197,23 @@ func legacySelectedOpenLoopDepth() int {
 	return depth
 }
 
+// Count and Each share native suffix depth. A newly parsed header is still
+// pending, so its producer and enclosing aliases exclude the future loop.
+// Page/selector bodies contribute hidden native loops through their scope.
+func legacyNativeRepeatOrdinal() int {
+	depth := legacySelectedOpenLoopDepth() + 1
+	if legacyScopedParsing != nil {
+		depth += legacyScopedParsing.nativeLoopExtra
+	}
+	return depth
+}
+
 func legacySelectedRefreshRepeatCounters(state *legacyScopedParseState) {
 	if state == nil || state.nativeLoopExtra == 0 {
 		return
 	}
 	// This affects only source inside a shared page or selector macro region.
 	// Both original aliases address the same actual open native loop depth.
-	next := legacySelectedOpenLoopDepth() + state.nativeLoopExtra + 1
+	next := legacyNativeRepeatOrdinal()
 	repeatItemIndex, repeatIndexDepth = next, next
 }

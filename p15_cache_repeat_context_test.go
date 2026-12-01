@@ -87,6 +87,77 @@ func p15CacheRepeatBindings(actions []ShortcutAction) ([]p15CacheRepeatCapture, 
 	return captures, nil
 }
 
+// Bind captures to two distinct actual storage lifecycles. A following cache
+// alone must never make a missing header producer appear to pass.
+func p15CacheRepeatInvocations(actions []ShortcutAction, captures []p15CacheRepeatCapture, minimum int) error {
+	type invocation struct {
+		prefix, key string
+		start       int
+		captures    []p15CacheRepeatCapture
+	}
+	var calls []invocation
+	writes := map[string]int{}
+	for index, action := range actions {
+		p := action.WFWorkflowActionParameters
+		key, _ := p["WFStoredContentKey"].(string)
+		switch action.WFWorkflowActionIdentifier {
+		case "is.workflow.actions.getstoredcontent":
+			name, _ := p["CustomOutputName"].(string)
+			uuid, _ := p["UUID"].(string)
+			prefix, okay := strings.CutSuffix(name, "_"+uuid)
+			if !okay || uuid == "" || prefix == "" || key == "" {
+				return fmt.Errorf("cache lifecycle has no original producer identity")
+			}
+			for _, previous := range calls {
+				if previous.prefix == prefix || previous.key == key {
+					return fmt.Errorf("cache target and following lifecycle are not distinct")
+				}
+			}
+			calls = append(calls, invocation{prefix: prefix, key: key, start: index})
+		case "is.workflow.actions.setstoredcontent":
+			writes[key]++
+		}
+	}
+	if len(calls) != 2 || len(writes) != 2 {
+		return fmt.Errorf("missing target or following cache lifecycle: reads=%d writes=%d", len(calls), len(writes))
+	}
+	for _, capture := range captures {
+		name, _ := actions[capture.action].WFWorkflowActionParameters["CustomOutputName"].(string)
+		owner := -1
+		for index := range calls {
+			if strings.HasPrefix(name, calls[index].prefix+"_") {
+				owner = index
+				break
+			}
+		}
+		if owner < 0 {
+			return fmt.Errorf("cache capture has no original lifecycle")
+		}
+		calls[owner].captures = append(calls[owner].captures, capture)
+	}
+	for index, call := range calls {
+		if writes[call.key] != 1 || len(call.captures) == 0 {
+			return fmt.Errorf("cache lifecycle %d is incomplete", index)
+		}
+		maxDepth := 0
+		for _, capture := range call.captures {
+			if capture.action <= call.start || (index == 0 && capture.action >= calls[1].start) {
+				return fmt.Errorf("cache capture is outside its original lifecycle")
+			}
+			if index == 1 && capture.depth != 1 {
+				return fmt.Errorf("following cache inherited an enclosing loop")
+			}
+			if capture.depth > maxDepth {
+				maxDepth = capture.depth
+			}
+		}
+		if index == 0 && maxDepth < minimum {
+			return fmt.Errorf("target cache lost its nested context: %v", call.captures)
+		}
+	}
+	return nil
+}
+
 func p15CacheRepeatContextSource(context, shape string, legacy bool) string {
 	decl, header := "let", "shortcut \"cache repeat context\" {version:\"27\"}\n"
 	if legacy {
@@ -117,7 +188,7 @@ func p15CacheRepeatContextSource(context, shape string, legacy bool) string {
 		if context == "page_repeat" {
 			inside = "repeat inner for 2 {\n" + cached + "}\n"
 		}
-		body = decl + " pages=paginate(\"https://example.invalid/pages/one.json\",\"items\",\"next\",3,6) { page in\n" + inside + "nothing()\n}\n"
+		body = decl + " pages=paginate(\"https://example.invalid/pages/one.json\",\"items\",\"next\",3,6) { page in\n" + inside + "wait(0)\n}\n"
 	case "selector", "selector_repeat":
 		inside := cached
 		if context == "selector_repeat" {
@@ -125,10 +196,22 @@ func p15CacheRepeatContextSource(context, shape string, legacy bool) string {
 		}
 		body = decl + " selected=" + p15TypedSelectorCall("url", "number", 3, 6) +
 			" { item in\n" + inside + "yield 0\n}\n"
-	case "count_header":
-		body = "repeat outer for " + strings.TrimSuffix(call("header-count", "yield 2"), "\n") + " {\nnothing()\n}\n"
-	case "each_header":
-		body = "for outer in " + strings.TrimSuffix(call("header-list", value), "\n") + " {\ngetVariable(outer)\nnothing()\n}\n"
+	case "count_header", "each_header":
+		key, result := "header-count", "yield 2"
+		if context == "each_header" {
+			key, result = "header-list", value
+		}
+		operand := strings.TrimSuffix(call(key, result), "\n")
+		if !legacy {
+			// V2 requires parentheses to distinguish a block-valued control
+			// operand from the loop body; the expression itself is unchanged.
+			operand = "(" + operand + ")"
+		}
+		if context == "count_header" {
+			body = "repeat outer for " + operand + " {\nnothing()\n}\n"
+		} else {
+			body = "for outer in " + operand + " {\ngetVariable(outer)\nnothing()\n}\n"
+		}
 	default:
 		panic("unknown authored cache context")
 	}
@@ -169,14 +252,8 @@ func TestP15CacheRepeatContextGraphs(t *testing.T) {
 					if err != nil {
 						t.Fatal(err)
 					}
-					maxDepth := 0
-					for _, capture := range captures {
-						if capture.depth > maxDepth {
-							maxDepth = capture.depth
-						}
-					}
-					if maxDepth < tc.minimumDepth || captures[len(captures)-1].depth != 1 {
-						t.Fatalf("missing nested context or leaked depth: %v", captures)
+					if err := p15CacheRepeatInvocations(actions, captures, tc.minimumDepth); err != nil {
+						t.Fatal(err)
 					}
 					// Corrupt a real capture without changing its producer or
 					// control groups. Both a nonexistent item and the original

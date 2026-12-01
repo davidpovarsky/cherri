@@ -53,7 +53,8 @@ func (l *Lowerer) lowerPaginateBlock(call *syntax.CallExpr) (interface{}, error)
 	}
 	prefix := "__cherri_page_" + strings.ReplaceAll(l.GenerateUUID(), "-", "")
 	callback := backend.ScopedPageCallback{
-		InputName: prefix + "_callback_input",
+		InputName:   prefix + "_callback_input",
+		RepeatDepth: l.repeatDepth,
 		EmitAction: func(identifier string, parameters map[string]any) error {
 			id, _ := parameters["UUID"].(string)
 			name, _ := parameters["CustomOutputName"].(string)

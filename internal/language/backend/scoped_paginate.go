@@ -5,8 +5,8 @@ package backend
 // in the validated page region. It is not an escaping/runtime closure.
 type ScopedPageCallback struct {
 	InputName string
-	// RepeatDepth is used only by the selector; old page callbacks retain
-	// their established native expansion and need no new call metadata.
+	// RepeatDepth counts the native Count and Each loops enclosing the call.
+	// The shared page traversal and callback add their own local loop depth.
 	RepeatDepth int
 	EmitAction  func(appleIdentifier string, parameters map[string]any) error
 	Body        func(page Reference) error
