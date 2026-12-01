@@ -1,0 +1,162 @@
+package main
+
+import (
+	"encoding/json"
+	"maps"
+	"os"
+	"testing"
+
+	"github.com/electrikmilk/cherri/internal/language/schema"
+)
+
+func TestP15CompilerMacroCatalogBoundary(t *testing.T) {
+	var body, err = os.ReadFile("docs/apple-runtime/p10/p10-505-execution-evidence.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var frozen struct {
+		Total      int `json:"totalCatalogEntries"`
+		Callables  int `json:"callableCount"`
+		Constructs int `json:"constructCount"`
+		Entries    []struct {
+			Name               string `json:"name"`
+			ShortcutIdentifier string `json:"shortcutIdentifier"`
+			CompilerConstruct  bool   `json:"compilerConstruct"`
+		} `json:"entries"`
+	}
+	if err := json.Unmarshal(body, &frozen); err != nil {
+		t.Fatal(err)
+	}
+	if frozen.Total != 505 || frozen.Callables != 497 || frozen.Constructs != 8 || len(frozen.Entries) != 505 {
+		t.Fatal("frozen native catalog identity authority changed")
+	}
+	type identity struct {
+		identifier string
+		construct  bool
+	}
+	var expected = make(map[string]identity, len(frozen.Entries))
+	for _, entry := range frozen.Entries {
+		if _, duplicate := expected[entry.Name]; duplicate || entry.Name == "" {
+			t.Fatalf("duplicate or empty frozen catalog identity: %q", entry.Name)
+		}
+		expected[entry.Name] = identity{entry.ShortcutIdentifier, entry.CompilerConstruct}
+	}
+
+	// Use the original raw505 initialization so macro registration and repeated
+	// resets cannot accidentally hide the catalog boundary.
+	var initialize = func() {
+		resetCompilerStateFully()
+		schema.ResetDefaultRegistry()
+		relativePath = ""
+		resetParser()
+		markBuiltins()
+		defineRawAction()
+		loadStandardActions()
+	}
+	var previousRelativePath = relativePath
+	t.Cleanup(func() {
+		resetCompilerStateFully()
+		schema.ResetDefaultRegistry()
+		relativePath = previousRelativePath
+	})
+	var nearNames = []string{"paginateSelectUser", "PaginateSelect", "paginateSelected", "vendor.paginateSelect"}
+
+	t.Run("frozen_505_identity_and_reset", func(t *testing.T) {
+		for pass := 0; pass < 2; pass++ {
+			initialize()
+			for _, name := range []string{"paginate", "paginateSelect"} {
+				if actions[name] == nil || actions[name].makeParams == nil {
+					t.Fatalf("semantic macro is no longer registered: %s", name)
+				}
+				if !isDebugStdlibMacro(name) || isRemovableDiagnosticMacro(name) {
+					t.Fatalf("semantic macro crossed the catalog or Release boundary: %s", name)
+				}
+			}
+			var before = maps.Clone(actions)
+			var catalog = buildActionCatalog()
+			if len(catalog) != len(expected) {
+				t.Fatalf("expected all 505 native catalog identities, got %d", len(catalog))
+			}
+			var actual = make(map[string]identity, len(catalog))
+			for _, entry := range catalog {
+				if _, duplicate := actual[entry.Name]; duplicate {
+					t.Fatalf("duplicate current catalog identity: %s", entry.Name)
+				}
+				actual[entry.Name] = identity{entry.ShortcutIdentifier, entry.CompilerConstruct}
+			}
+			if !maps.Equal(actual, expected) {
+				t.Fatal("native catalog names, Apple identifiers, or construct flags changed")
+			}
+			if !maps.Equal(actions, before) {
+				t.Fatal("catalog construction replaced or removed registered definitions")
+			}
+		}
+	})
+
+	t.Run("exact_name_callable_aliases", func(t *testing.T) {
+		initialize()
+		if actions["getVariable"] == nil {
+			t.Fatal("native getVariable definition missing")
+		}
+		var saved = actions
+		defer func() { actions = saved }()
+		actions = maps.Clone(actions)
+		for _, name := range nearNames {
+			var definition = *actions["getVariable"]
+			actions[name] = &definition
+			if isDebugStdlibMacro(name) {
+				t.Fatalf("exact-name macro classification swallowed a user callable: %s", name)
+			}
+		}
+		var catalog = buildActionCatalog()
+		if len(catalog) != len(expected)+len(nearNames) {
+			t.Fatal("catalog removed a similarly named callable")
+		}
+		var byName = make(map[string]catalogActionInfo, len(catalog))
+		for _, entry := range catalog {
+			byName[entry.Name] = entry
+		}
+		for _, name := range nearNames {
+			entry, found := byName[name]
+			if !found || entry.CompilerConstruct || entry.ShortcutIdentifier != "is.workflow.actions.getvariable" {
+				t.Fatalf("similarly named callable lost its native identity: %s", name)
+			}
+		}
+	})
+
+	t.Run("reverse_registry_excludes_only_macros", func(t *testing.T) {
+		initialize()
+		if actions["getVariable"] == nil {
+			t.Fatal("native getVariable definition missing")
+		}
+		var definitions = maps.Clone(actions)
+		for _, name := range nearNames {
+			var definition = *actions["getVariable"]
+			definitions[name] = &definition
+		}
+		var registry = BuildReverseActionRegistryFromMap(definitions)
+		for _, name := range []string{"paginate", "paginateSelect"} {
+			if _, found := registry.ByCallableName[name]; found {
+				t.Fatalf("compiler macro became a reverse native alias: %s", name)
+			}
+		}
+		for _, name := range append([]string{"getVariable"}, nearNames...) {
+			candidate, found := registry.ByCallableName[name]
+			if !found || candidate.AppleIdentifier != "is.workflow.actions.getvariable" {
+				t.Fatalf("native reverse callable was lost: %s", name)
+			}
+		}
+		var indexed = map[string]bool{}
+		for _, candidate := range registry.ByAppleIdentifier["is.workflow.actions.getvariable"] {
+			if candidate.CallableName == "paginate" || candidate.CallableName == "paginateSelect" {
+				t.Fatalf("macro leaked through reverse identifier index: %s", candidate.CallableName)
+			}
+			indexed[candidate.CallableName] = true
+		}
+		for _, name := range append([]string{"getVariable"}, nearNames...) {
+			if !indexed[name] {
+				t.Fatalf("native reverse identifier index lost callable: %s", name)
+			}
+		}
+	})
+}

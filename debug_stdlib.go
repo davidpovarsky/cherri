@@ -684,7 +684,7 @@ func registerDebugStdlibActions() {
 // third-party App Intents and similarly named user functions remain untouched.
 func isDebugStdlibMacro(name string) bool {
 	switch name {
-	case "require", "paginate", "debugLog", "debugShowLogs", "debugClearLogs", "debugTrace", "debugAssert", "debugStartTimer", "debugStopTimer", "debugFinish", "debugLogPrevious", "debugTraceEvent", "debugExportTrace", "debugExport":
+	case "require", "paginate", "paginateSelect", "debugLog", "debugShowLogs", "debugClearLogs", "debugTrace", "debugAssert", "debugStartTimer", "debugStopTimer", "debugFinish", "debugLogPrevious", "debugTraceEvent", "debugExportTrace", "debugExport":
 		return true
 	default:
 		return false
