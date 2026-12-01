@@ -836,5 +836,76 @@ class V2UnsignedAliasControls(unittest.TestCase):
         self.assertIn("compile:INVALID_EXAMPLE_EMITTED_OUTPUT", row["failures"])
 
 
+class GenerationEventInventoryControls(unittest.TestCase):
+    """Closed canonical test inventory; synthetic events do not execute Go."""
+
+    package = "github.com/electrikmilk/cherri/tools/language-docs"
+    parents = ("TestP15D01PrimaryParameterContract", "TestP15D01AllGeneratedSignaturesAndCategories",
+               "TestP15D01CheckGateProducesAndRejectsFaults")
+    children = ("optional_primary", "typed_default", "callable_identity", "wire_key", "return_type",
+                "macro_identity", "scoped_dialect", "scoped_void_result", "block_header", "block_input_type",
+                "block_optionality", "selector_cardinality", "selector_dialect", "missing_category", "extra_section")
+    added = ("block_header", "block_input_type", "block_optionality", "selector_cardinality", "selector_dialect")
+
+    def fixture(self):
+        rows = []
+        def event(action, test=None):
+            row = {"Time": "2026-01-01T00:00:00.500000Z", "Action": action, "Package": self.package}
+            if test is not None:
+                row["Test"] = test
+            if action == "pass":
+                row["Elapsed"] = 0.001
+            rows.append(row)
+        event("start")
+        for parent in self.parents:
+            event("run", parent)
+            if parent == self.parents[2]:
+                for child in self.children:
+                    event("run", parent + "/" + child)
+                    event("pass", parent + "/" + child)
+            event("pass", parent)
+        event("pass")
+        return rows
+
+    def verify(self, rows):
+        receipt = {"startedUTC": "2026-01-01T00:00:00+00:00",
+                   "endedUTC": "2026-01-01T00:00:01+00:00", "elapsedSeconds": 1.0, "budgetSeconds": 90}
+        raw = b"\n".join(json.dumps(row).encode() for row in rows) + b"\n"
+        intake.go_events(raw, self.package, intake.GEN_EVENTS, receipt)
+
+    def test_complete_canonical_parent_and_child_inventory_is_required(self):
+        expected = self.parents + tuple(self.parents[2] + "/" + name for name in self.children)
+        self.assertEqual(intake.GEN_EVENTS, expected)
+        self.assertEqual(len(expected), 18)
+        self.verify(self.fixture())
+
+    def test_each_block_and_selector_child_must_run_and_pass(self):
+        for child in self.added:
+            test = self.parents[2] + "/" + child
+            for omission in ("whole-child", "pass-only"):
+                with self.subTest(child=child, omission=omission), self.assertRaises(ValueError):
+                    self.verify([row for row in self.fixture() if not (
+                        row.get("Test") == test and (omission == "whole-child" or row["Action"] == "pass"))])
+
+    def test_extra_failed_skipped_or_out_of_parent_child_stays_rejected(self):
+        test = self.parents[2] + "/block_header"
+        for kind in ("extra", "fail", "skip", "early-parent-pass", "orphan-child"):
+            with self.subTest(kind=kind):
+                rows = self.fixture()
+                index = next(i for i, row in enumerate(rows) if row.get("Test") == test and row["Action"] == "pass")
+                if kind == "extra":
+                    rows[index]["Test"] = self.parents[2] + "/unselected_child"
+                elif kind in ("fail", "skip"):
+                    rows[index]["Action"] = kind
+                elif kind == "early-parent-pass":
+                    parent_index = next(i for i, row in enumerate(rows)
+                                        if row.get("Test") == self.parents[2] and row["Action"] == "pass")
+                    rows.insert(index, rows.pop(parent_index))
+                else:
+                    rows = [row for row in rows if not (row.get("Test") == test and row["Action"] == "run")]
+                with self.assertRaises(ValueError):
+                    self.verify(rows)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
