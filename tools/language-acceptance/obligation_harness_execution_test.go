@@ -106,6 +106,7 @@ func TestP15BRG32InstalledAIHarness(t *testing.T) {
 		"tools/language-ai-eval/test_sealed_runner.py",
 		"tools/language-ai-eval/testdata/reviewed-guides/legacy.md",
 		"tools/language-ai-eval/testdata/reviewed-guides/provenance.json",
+		"tools/language-ai-eval/testdata/reviewed-guides/v2-reviewed-20261201.md",
 		"tools/language-ai-eval/testdata/reviewed-guides/v2.md",
 	}
 	if !reflect.DeepEqual(paths, expected) {

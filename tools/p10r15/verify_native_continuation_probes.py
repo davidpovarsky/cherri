@@ -418,6 +418,12 @@ def numeric_graph(actions):
     assignments = [a for a in actions if suffix(a) == "setvariable" and params(a).get("WFVariableName") == "bound"]
     require(len(assignments) == 1 and refs(params(assignments[0]).get("WFInput")) == [params(required)["UUID"]],
             "bound variable no longer receives exact require result")
+    require(not any(isinstance(v, dict) and "Aggrandizements" in v
+                    for v in walk(params(required)["WFVariable"])),
+            "require original Number reference gained a transformation")
+    require(not any(isinstance(v, dict) and "Aggrandizements" in v
+                    for v in walk(params(assignments[0])["WFInput"])),
+            "bound assignment gained a transformation")
     expected = [
         ("directEq", direct, 4, 0), ("directNe", direct, 5, 0),
         ("requiredEq", required, 4, 0), ("requiredNe", required, 5, 0),
@@ -438,8 +444,20 @@ def numeric_graph(actions):
         require(p.get("WFCondition") == op and type(p.get("WFNumberValue")) in (int, float)
                 and p["WFNumberValue"] == literal and "WFConditionalActionString" not in p,
                 "numeric condition operator/literal wire changed")
-        require(not any(isinstance(v, dict) and "Aggrandizements" in v for v in walk(p["WFInput"])),
-                "numeric input gained an unreviewed coercion")
+        # The reviewed require-number repair changes only these four
+        # comparison references. The producer and assignment remain unchanged.
+        if flag in ("requiredEq", "requiredNe", "boundEq", "boundNe"):
+            value = ({"Type": "ActionOutput", "OutputUUID": params(required)["UUID"],
+                      "OutputName": "required"} if producer else
+                     {"Type": "Variable", "VariableName": "bound"})
+            value["Aggrandizements"] = [{"Type": "WFCoercionVariableAggrandizement",
+                                         "CoercionItemClass": "WFNumberContentItem"}]
+            require(p["WFInput"] == {"Type": "Variable", "Variable": {
+                "WFSerializationType": "WFTextTokenAttachment", "Value": value}},
+                "required/bound comparison must retain its exact reviewed Number reference")
+        else:
+            require(not any(isinstance(v, dict) and "Aggrandizements" in v for v in walk(p["WFInput"])),
+                    "independent Number control gained an unreviewed coercion")
         require(refs(p["WFInput"]) == ([params(producer)["UUID"]] if producer else [])
                 and variables(p["WFInput"]) == ([] if producer else ["bound"]), "numeric producer retargeted")
         flag_sets = [(i, a) for i, a in enumerate(actions) if suffix(a) == "setvariable"
@@ -616,6 +634,47 @@ def causal_faults(fid, actions):
     else:
         mutate("numeric-boolean-is-not-number", lambda a: params(condition(a, "direct")).update(
             WFNumberValue=False))
+        def flag_condition(items, flag):
+            return next(action for index, action in enumerate(items[:-2])
+                        if suffix(action) == "conditional" and params(action).get("WFControlFlowMode") == 0
+                        and suffix(items[index + 2]) == "setvariable"
+                        and params(items[index + 2]).get("WFVariableName") == flag)
+        def comparison_value(items, flag):
+            return params(flag_condition(items, flag))["WFInput"]["Variable"]["Value"]
+        def move_coercion(items, flag):
+            input_map = params(flag_condition(items, flag))["WFInput"]
+            input_map["Aggrandizements"] = input_map["Variable"]["Value"].pop("Aggrandizements")
+        number_coercion = {"Type": "WFCoercionVariableAggrandizement",
+                           "CoercionItemClass": "WFNumberContentItem"}
+        for flag in ("requiredEq", "requiredNe", "boundEq", "boundNe"):
+            prefix = "numeric-" + flag + "-"
+            mutate(prefix + "missing-coercion", lambda a, flag=flag:
+                   comparison_value(a, flag).pop("Aggrandizements"))
+            mutate(prefix + "empty-coercion", lambda a, flag=flag:
+                   comparison_value(a, flag).update(Aggrandizements=[]))
+            mutate(prefix + "duplicate-coercion", lambda a, flag=flag:
+                   comparison_value(a, flag)["Aggrandizements"].append(dict(number_coercion)))
+            mutate(prefix + "wrong-content-class", lambda a, flag=flag:
+                   comparison_value(a, flag)["Aggrandizements"][0].update(CoercionItemClass="WFStringContentItem"))
+            mutate(prefix + "wrong-transformation-kind", lambda a, flag=flag:
+                   comparison_value(a, flag)["Aggrandizements"][0].update(Type="WFPropertyVariableAggrandizement"))
+            mutate(prefix + "extra-transformation-field", lambda a, flag=flag:
+                   comparison_value(a, flag)["Aggrandizements"][0].update(PropertyName="unreviewed"))
+            mutate(prefix + "moved-coercion", lambda a, flag=flag: move_coercion(a, flag))
+            mutate(prefix + "retargeted-reference", lambda a, flag=flag:
+                   comparison_value(a, flag).update(
+                       **({"OutputUUID": params(output_named(a, "direct"))["UUID"]}
+                          if flag.startswith("required") else {"VariableName": "direct"})))
+        for flag in ("directEq", "directNe", "oneNeZero", "zeroNeOne", "oneEqOne"):
+            mutate("numeric-" + flag + "-unexpected-coercion", lambda a, flag=flag:
+                   comparison_value(a, flag).update(Aggrandizements=[dict(number_coercion)]))
+        mutate("numeric-original-number-reference-transformed", lambda a:
+               params(output_named(a, "required"))["WFVariable"]["Value"].update(
+                   Aggrandizements=[dict(number_coercion)]))
+        mutate("numeric-bound-assignment-transformed", lambda a:
+               params(next(x for x in a if suffix(x) == "setvariable"
+                           and params(x).get("WFVariableName") == "bound"))["WFInput"]["Value"].update(
+                   Aggrandizements=[dict(number_coercion)]))
     return faults
 
 
