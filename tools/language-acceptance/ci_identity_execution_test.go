@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"sort"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -272,8 +273,8 @@ func ciTestCheckoutFixture(t *testing.T) (*finalProvenanceInputs, ciIdentityExpe
 		ciTestObject(t, in, originals, run.Original, map[string]any{"head_branch": "fixture", "updated_at": "2020-01-01T00:00:30Z"})
 		var jobs []any
 		for i, name := range ciIdentityRequiredJobs[role] {
-			id := runID*10 + int64(i)
-			logID := role + "-" + name + ".log"
+			id := runID*100 + int64(i)
+			logID := role + "-checkout-" + strconv.Itoa(i) + ".log"
 			w := ciCheckoutObservation{Run: role, JobsFile: role + "-jobs", JobID: id, JobName: name, LogFile: logID, CheckoutStep: 2, CheckoutName: "Checkout"}
 			expected.Checkouts[role] = append(expected.Checkouts[role], w)
 			jobs = append(jobs, map[string]any{"id": id, "name": name, "run_id": run.ID, "run_attempt": 1, "head_sha": source.SHA, "status": "completed", "conclusion": "failure", "completed_at": "2020-01-01T00:00:25Z", "steps": []any{map[string]any{"number": 2, "name": "Checkout", "status": "completed", "conclusion": "success", "started_at": "2020-01-01T00:00:10Z", "completed_at": "2020-01-01T00:00:15Z"}}})
@@ -293,7 +294,7 @@ func TestCIIdentityAllRequiredCheckoutJobs(t *testing.T) {
 	}{
 		{"all matrix jobs observed despite failed conclusions", nil, true, false},
 		{"omit Nix witness", func(t *testing.T, in *finalProvenanceInputs, e *ciIdentityExpected, root string) {
-			e.Checkouts["build"] = e.Checkouts["build"][:2]
+			e.Checkouts["build"] = append(e.Checkouts["build"][:2], e.Checkouts["build"][3:]...)
 		}, false, true},
 		{"Nix checked out another source", func(t *testing.T, in *finalProvenanceInputs, e *ciIdentityExpected, root string) {
 			w := e.Checkouts["build"][2]
@@ -341,7 +342,7 @@ func TestCIIdentityAllRequiredCheckoutJobs(t *testing.T) {
 			}
 			observed, runs, jobs, err := ciIdentityValidateCheckouts(context.Background(), in, expected)
 			if control.accepted {
-				if err != nil || len(observed) != 7 || len(jobs) != 7 || runs["build"] != "failure" || jobs["build/build-test-nix"] != "failure" {
+				if err != nil || len(observed) != 16 || len(jobs) != 16 || runs["build"] != "failure" || jobs["build/build-test-nix"] != "failure" {
 					t.Fatalf("complete original identity join: %v", err)
 				}
 				return

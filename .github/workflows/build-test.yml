@@ -81,13 +81,13 @@ jobs:
         test ! -L "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT"
         mkdir -m 700 -- "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT" "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT"
 
-    - name: Full Go Test Suite
+    - name: Ordinary Go package suite
       env:
         CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-packaged-skill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         CHERRI_STATE_TEST_EVIDENCE_DIR: ${{ runner.temp }}/cherri-state-acceptance-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-editor-contract-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-      run: python3 -B tools/p10r15/run_full_go_suite.py --report "$RUNNER_TEMP/cherri-full-go-suite.json"
+      run: python3 -B tools/p10r15/run_full_go_suite.py --mode ordinary --report "$RUNNER_TEMP/cherri-full-go-suite.json"
 
     - name: Upload original public packaging command evidence
       if: always() && steps.reserve_packaging_evidence.outcome == 'success'
@@ -114,10 +114,14 @@ jobs:
       id: capture_linux_editor_diagnostics
       if: always() && steps.reserve_current_run_evidence.outcome == 'success'
       run: |
-        python3 -B tools/p10r15/collect_editor_contract_evidence.py \
-          --root "$RUNNER_TEMP/cherri-editor-contract-evidence-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
-          --output "$RUNNER_TEMP/cherri-editor-contract-public-capture-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
-          --source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --tuples-only
+        set -euo pipefail
+        root="$RUNNER_TEMP/cherri-editor-contract-evidence-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+        if [ -n "$(find "$root" -type f -print -quit)" ]; then
+          python3 -B tools/p10r15/collect_editor_contract_evidence.py \
+            --root "$RUNNER_TEMP/cherri-editor-contract-evidence-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --output "$RUNNER_TEMP/cherri-editor-contract-public-capture-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --tuples-only
+        fi
 
     - name: Upload original Linux editor diagnostic tuples
       if: always() && steps.capture_linux_editor_diagnostics.outcome == 'success'
@@ -128,20 +132,6 @@ jobs:
           ${{ runner.temp }}/cherri-editor-contract-public-capture-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/inventory.json
           ${{ runner.temp }}/cherri-editor-contract-public-capture-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/public-editor-evidence.zip
         if-no-files-found: warn
-        retention-days: 14
-
-    - name: Upload original Linux state race evidence
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: cherri-state-race-linux-${{ github.run_id }}-${{ github.run_attempt }}
-        path: |
-          ${{ runner.temp }}/cherri-state-acceptance-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/state-race-*/race-receipt.json
-          ${{ runner.temp }}/cherri-state-acceptance-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/state-race-*/environment.json
-          ${{ runner.temp }}/cherri-state-acceptance-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/state-race-*/source-files.json
-          ${{ runner.temp }}/cherri-state-acceptance-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/state-race-*/go-test.jsonl
-          ${{ runner.temp }}/cherri-state-acceptance-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/state-race-*/go-test.stderr
-        if-no-files-found: error
         retention-days: 14
 
     - name: Upload complete Go suite execution receipt
@@ -288,12 +278,12 @@ jobs:
         test ! -L "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT"
         mkdir -m 700 -- "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT" "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT"
 
-    - name: Full Go Test Suite
+    - name: Ordinary Go package suite
       env:
         CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-extracted-install-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-packaged-skill-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/cherri-editor-contract-evidence
-      run: python3 -B tools/p10r15/run_full_go_suite.py --report "$RUNNER_TEMP/cherri-full-go-suite.json"
+      run: python3 -B tools/p10r15/run_full_go_suite.py --mode ordinary --report "$RUNNER_TEMP/cherri-full-go-suite.json"
 
     - name: Upload original public packaging command evidence
       if: always() && steps.reserve_packaging_evidence.outcome == 'success'
@@ -319,11 +309,15 @@ jobs:
     - name: Collect bounded public editor execution evidence
       if: always()
       run: |
+        set -euo pipefail
         python3 -B -m unittest discover -s tools/p10r15 -p 'test_collect_editor_contract_evidence.py' -v
-        python3 -B tools/p10r15/collect_editor_contract_evidence.py \
-          --root "$RUNNER_TEMP/cherri-editor-contract-evidence" \
-          --output "$RUNNER_TEMP/cherri-editor-contract-public-capture" \
-          --source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+        root="$RUNNER_TEMP/cherri-editor-contract-evidence"
+        if [ -d "$root" ] && [ -n "$(find "$root" -type f -print -quit)" ]; then
+          python3 -B tools/p10r15/collect_editor_contract_evidence.py \
+            --root "$RUNNER_TEMP/cherri-editor-contract-evidence" \
+            --output "$RUNNER_TEMP/cherri-editor-contract-public-capture" \
+            --source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+        fi
 
     - name: Upload public editor execution tuples and raw observations
       if: always()
@@ -395,6 +389,182 @@ jobs:
         path: |
           /tmp/p10r4-gate-results.json
           /tmp/p10r4-ci-attestation.json
+
+  acceptance-test:
+    # Each shard has its own checkout, Go cache, generated files, and evidence.
+    # No producer concurrency is introduced inside any one working tree.
+    name: Acceptance (${{ matrix.runner }}, shard ${{ matrix.shard }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, macos-15-intel]
+        shard: [0, 1, 2, 3]
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Set up Node for unchanged production children
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    - name: Set up Go
+      uses: actions/setup-go@v3
+      with:
+        go-version: '1.24.13'
+
+    - name: Build the current source in this isolated checkout
+      run: |
+        go build -v ./...
+        go build -o cherri .
+
+    - name: Reserve this shard's current-run evidence
+      id: reserve_acceptance_evidence
+      env:
+        CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/extracted-install
+        CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/packaged-skill
+        CHERRI_STATE_TEST_EVIDENCE_DIR: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state
+        CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/editor
+      shell: bash
+      run: |
+        set -euo pipefail
+        for evidence in "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT" "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT" "$CHERRI_STATE_TEST_EVIDENCE_DIR" "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT"; do
+          test ! -e "$evidence"
+          test ! -L "$evidence"
+          mkdir -m 700 -p -- "$evidence"
+        done
+
+    - name: Execute the exact fresh acceptance shard
+      env:
+        CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/extracted-install
+        CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/packaged-skill
+        CHERRI_STATE_TEST_EVIDENCE_DIR: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state
+        CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/editor
+      run: python3 -B tools/p10r15/run_full_go_suite.py --mode acceptance --shard-index ${{ matrix.shard }} --report "$RUNNER_TEMP/acceptance-suite/cherri-full-go-suite.json"
+
+    - name: Upload original shard discovery, events, and receipt
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: cherri-full-go-suite-acceptance-${{ matrix.runner }}-${{ matrix.shard }}
+        path: ${{ runner.temp }}/acceptance-suite/
+        if-no-files-found: error
+        retention-days: 14
+
+    - name: Identify the actual Linux race evidence owner
+      id: state_evidence_owner
+      if: always() && runner.os == 'Linux'
+      shell: bash
+      run: |
+        python3 -B - <<'PY'
+        import json, os
+        from pathlib import Path
+        report = json.loads((Path(os.environ['RUNNER_TEMP']) / 'acceptance-suite/cherri-full-go-suite.json').read_bytes())
+        parent = 'TestBackendStateActualAvailableProduction'
+        if (report['source_sha'] != os.environ['GITHUB_SHA'] or report['mode'] != 'acceptance'
+                or parent not in report['acceptance_inventory'] or len(report['invocations']) != 1):
+            raise SystemExit('Missing actual current-source state producer selection')
+        selected = parent in report['invocations'][0]['parents']
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
+            stream.write('selected=' + str(selected).lower() + '\n')
+        PY
+
+    - name: Upload original Linux state race evidence
+      if: always() && steps.state_evidence_owner.outputs.selected == 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: cherri-state-race-linux-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/race-receipt.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/environment.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/source-files.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/go-test.jsonl
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/go-test.stderr
+        if-no-files-found: error
+        retention-days: 14
+
+    - name: Collect this shard's original editor observations when present
+      id: collect_acceptance_editor
+      if: always() && steps.reserve_acceptance_evidence.outcome == 'success'
+      env:
+        CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/editor
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ -n "$(find "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" -type f -print -quit)" ]; then
+          extra=()
+          if [ "$RUNNER_OS" = Linux ]; then extra+=(--tuples-only); fi
+          python3 -B tools/p10r15/collect_editor_contract_evidence.py \
+            --root "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" \
+            --output "$RUNNER_TEMP/acceptance-editor-capture" \
+            --source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" "${extra[@]}"
+        fi
+
+    - name: Upload original public acceptance producer evidence
+      if: always() && steps.reserve_acceptance_evidence.outcome == 'success'
+      uses: actions/upload-artifact@v4
+      with:
+        name: cherri-acceptance-producers-${{ matrix.runner }}-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/acceptance-suite/cherri-full-go-suite.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/extracted-install/rp42-*/rp42-process.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/extracted-install/rp42-*/rp42-go.jsonl
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/extracted-install/rp42-*/rp42-stderr.log
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/extracted-install/rp44-*/rp44-process.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/extracted-install/rp44-*/rp44-go.jsonl
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/extracted-install/rp44-*/rp44-stderr.log
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/extracted-install/rp45-*/rp45-process.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/extracted-install/rp45-*/rp45-go.jsonl
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/extracted-install/rp45-*/rp45-stderr.log
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/packaged-skill/brg30-*/brg30-process.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/packaged-skill/brg30-*/brg30-go.jsonl
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/packaged-skill/brg30-*/brg30-stderr.log
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/race-receipt.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/environment.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/source-files.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/go-test.jsonl
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/go-test.stderr
+          ${{ runner.temp }}/acceptance-editor-capture/inventory.json
+          ${{ runner.temp }}/acceptance-editor-capture/public-editor-evidence.zip
+        if-no-files-found: error
+        retention-days: 14
+
+  full-go-suite-coverage:
+    name: Complete Go suite coverage
+    if: always()
+    needs: [build-test-linux, build-test-macos, acceptance-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+    - name: Check scheduling and original-report integrity controls
+      run: python3 -B -m unittest discover -s tools/p10r15 -p 'test_run_full_go_suite.py' -v
+    - uses: actions/download-artifact@v4
+      with:
+        pattern: cherri-full-go-suite-*
+        path: ${{ runner.temp }}/full-go-suite-originals
+    - name: Require both ordinary suites and all eight exact current-run shards
+      run: python3 -B tools/p10r15/run_full_go_suite.py --verify-reports "$RUNNER_TEMP/full-go-suite-originals" --report "$RUNNER_TEMP/cherri-full-go-suite-aggregate.json"
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: cherri-go-suite-complete-coverage
+        path: ${{ runner.temp }}/cherri-full-go-suite-aggregate.json
+        if-no-files-found: error
+        retention-days: 14
 
   build-test-nix:
     runs-on: ubuntu-latest

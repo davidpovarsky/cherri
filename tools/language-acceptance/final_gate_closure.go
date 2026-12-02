@@ -78,6 +78,19 @@ func finalGateRequiredJobs(role string) []string {
 	return ciIdentityRequiredJobs[role]
 }
 
+func finalGateHasBuildSuiteArtifacts(artifacts []finalGateArtifactIntent) bool {
+	seen := map[string]bool{}
+	for _, artifact := range artifacts {
+		seen[artifact.Name] = true
+	}
+	for _, name := range ciIdentityBuildSuiteArtifacts {
+		if !seen[name] {
+			return false
+		}
+	}
+	return true
+}
+
 func finalGateSameSet(actual, required []string) bool {
 	if len(actual) != len(required) {
 		return false
@@ -151,6 +164,9 @@ func finalGateReadPlan(in *finalProvenanceInputs, file string) (finalGatePlan, e
 				return plan, fmt.Errorf("FINAL_GATE_REQUIRED_ARTIFACT_INVENTORY")
 			}
 			seenKeys[artifact.Key], seenNames[artifact.Name] = true, true
+		}
+		if gate.Role == "build" && !finalGateHasBuildSuiteArtifacts(gate.RequiredArtifacts) {
+			return plan, fmt.Errorf("FINAL_GATE_COMPLETE_BUILD_SUITE_ARTIFACTS_REQUIRED")
 		}
 	}
 	for role := range ciIdentityRequiredWorkflows {

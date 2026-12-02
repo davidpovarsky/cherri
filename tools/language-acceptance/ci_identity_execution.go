@@ -64,11 +64,51 @@ var ciIdentityRequiredWorkflows = map[string]string{
 // These are the actual checkout-bearing jobs in the five pinned workflow
 // sources. Unknown new jobs stay unqualified until their source is reviewed.
 var ciIdentityRequiredJobs = map[string][]string{
-	"build":   {"build-test-linux", "build-test-macos", "build-test-nix"},
+	"build": {
+		"build-test-linux",
+		"build-test-macos",
+		"build-test-nix",
+		"Acceptance (ubuntu-latest, shard 0)",
+		"Acceptance (ubuntu-latest, shard 1)",
+		"Acceptance (ubuntu-latest, shard 2)",
+		"Acceptance (ubuntu-latest, shard 3)",
+		"Acceptance (macos-15-intel, shard 0)",
+		"Acceptance (macos-15-intel, shard 1)",
+		"Acceptance (macos-15-intel, shard 2)",
+		"Acceptance (macos-15-intel, shard 3)",
+		"Complete Go suite coverage",
+	},
 	"skill":   {"build-test-package"},
 	"app":     {"ios-build"},
 	"runtime": {"ios27-runtime-poc"},
 	"docs":    {"build"},
+}
+
+// These source-reviewed artifacts retain both ordinary reports, all eight
+// disjoint acceptance selections, the exact-coverage aggregate and each
+// shard's actual producer container. Ordinary reports alone are not full-suite
+// evidence. Producer containers may have an empty producer set, but must carry
+// their actual shard receipt. The original source/run/attempt bindings apply.
+var ciIdentityBuildSuiteArtifacts = []string{
+	"cherri-full-go-suite-build-test-linux",
+	"cherri-full-go-suite-build-test-macos",
+	"cherri-full-go-suite-acceptance-ubuntu-latest-0",
+	"cherri-full-go-suite-acceptance-ubuntu-latest-1",
+	"cherri-full-go-suite-acceptance-ubuntu-latest-2",
+	"cherri-full-go-suite-acceptance-ubuntu-latest-3",
+	"cherri-full-go-suite-acceptance-macos-15-intel-0",
+	"cherri-full-go-suite-acceptance-macos-15-intel-1",
+	"cherri-full-go-suite-acceptance-macos-15-intel-2",
+	"cherri-full-go-suite-acceptance-macos-15-intel-3",
+	"cherri-go-suite-complete-coverage",
+	"cherri-acceptance-producers-ubuntu-latest-0-{run_id}-{attempt}",
+	"cherri-acceptance-producers-ubuntu-latest-1-{run_id}-{attempt}",
+	"cherri-acceptance-producers-ubuntu-latest-2-{run_id}-{attempt}",
+	"cherri-acceptance-producers-ubuntu-latest-3-{run_id}-{attempt}",
+	"cherri-acceptance-producers-macos-15-intel-0-{run_id}-{attempt}",
+	"cherri-acceptance-producers-macos-15-intel-1-{run_id}-{attempt}",
+	"cherri-acceptance-producers-macos-15-intel-2-{run_id}-{attempt}",
+	"cherri-acceptance-producers-macos-15-intel-3-{run_id}-{attempt}",
 }
 
 type ciIdentityConfig struct {

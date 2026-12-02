@@ -38,6 +38,11 @@ func newFinalGateFixture(t *testing.T) *finalGateFixture {
 			event, ref = "push", "refs/heads/main"
 		}
 		gate := finalGateIntent{Key: key, Role: role, WorkflowPath: ciIdentityRequiredWorkflows[role], Event: event, Ref: ref, Attempt: 1, RequiredJobs: append([]string{}, finalGateRequiredJobs(role)...), RequiredArtifacts: []finalGateArtifactIntent{{Key: "original", Name: key + "-{run_id}-{attempt}"}}}
+		if role == "build" {
+			for j, name := range ciIdentityBuildSuiteArtifacts {
+				gate.RequiredArtifacts = append(gate.RequiredArtifacts, finalGateArtifactIntent{Key: fmt.Sprintf("suite-%02d", j), Name: name})
+			}
+		}
 		f.plan.Required = append(f.plan.Required, gate)
 		source := in.Expected.Sources[finalGateSourceRole(role)]
 		run := finalProvenanceRun{Original: key + "-run", Repository: source.Repository, ID: int64(100 + i), Attempt: 1, WorkflowID: int64(200 + i), WorkflowPath: gate.WorkflowPath, Event: event, SourceSHA: source.SHA, Status: "completed", Conclusion: "success"}
@@ -48,13 +53,13 @@ func newFinalGateFixture(t *testing.T) *finalGateFixture {
 		ciTestObject(t, in, root, selection.RunInventory, map[string]any{"total_count": 1, "workflow_runs": []any{row}})
 		var jobs []any
 		for j, name := range gate.RequiredJobs {
-			jobID := int64(1000 + i*10 + j)
+			jobID := int64(1000 + i*100 + j)
 			step := map[string]any{"number": 2, "name": "Checkout", "status": "completed", "conclusion": "success", "started_at": "2020-01-01T00:00:12Z", "completed_at": "2020-01-01T00:00:15Z"}
 			job := map[string]any{"id": jobID, "name": name, "run_id": run.ID, "run_attempt": 1, "head_sha": run.SourceSHA, "status": "completed", "conclusion": "success", "started_at": "2020-01-01T00:00:10Z", "completed_at": "2020-01-01T00:00:35Z", "steps": []any{step}}
 			if role == "docs" && name == "deploy" {
 				job["steps"] = []any{}
 			} else {
-				w := ciCheckoutObservation{Run: key, JobsFile: selection.JobsFile, JobID: jobID, JobName: name, LogFile: key + "-" + name + ".log", CheckoutStep: 2, CheckoutName: "Checkout"}
+				w := ciCheckoutObservation{Run: key, JobsFile: selection.JobsFile, JobID: jobID, JobName: name, LogFile: fmt.Sprintf("%s-checkout-%02d.log", key, j), CheckoutStep: 2, CheckoutName: "Checkout"}
 				selection.Checkouts = append(selection.Checkouts, w)
 				ciTestPut(t, in, root, w.LogFile, []byte("2020-01-01T00:00:14Z [command]/usr/bin/git log -1 --format=%H\n2020-01-01T00:00:14.1Z "+run.SourceSHA+"\n"))
 			}
@@ -65,14 +70,21 @@ func newFinalGateFixture(t *testing.T) *finalGateFixture {
 		if i != 5 {
 			f.identity.Checkouts[role] = append([]ciCheckoutObservation{}, selection.Checkouts...)
 		}
-		file := key + "-archive"
-		ciTestPut(t, in, root, file, []byte("synthetic parser artifact for "+key))
-		artifactID := int64(3000 + i)
-		artifactName := finalGateArtifactName(gate.RequiredArtifacts[0].Name, run)
-		apiURL := fmt.Sprintf("https://api.github.com/repos/%s/actions/artifacts/%d", run.Repository, artifactID)
-		meta := map[string]any{"id": artifactID, "name": artifactName, "expired": false, "size_in_bytes": in.Expected.Files[file].Bytes, "digest": "sha256:" + in.Expected.Files[file].SHA256, "workflow_run": map[string]any{"id": run.ID, "head_sha": run.SourceSHA}, "url": apiURL, "archive_download_url": apiURL + "/zip", "created_at": "2020-01-01T00:00:30Z"}
-		ciTestObject(t, in, root, key+"-artifact-metadata", meta)
-		in.Expected.Artifacts[key+"-artifact"] = finalProvenanceArtifact{File: file, Role: finalGateSourceRole(role), SourceSHA: run.SourceSHA, Availability: "github", Run: key, Metadata: key + "-artifact-metadata", ID: artifactID, Name: artifactName, URL: fmt.Sprintf("https://github.com/%s/actions/runs/%d/artifacts/%d", run.Repository, run.ID, artifactID)}
+		for j, required := range gate.RequiredArtifacts {
+			artifactKey := key + "-artifact"
+			if required.Key != "original" {
+				artifactKey = key + "-" + required.Key + "-artifact"
+			}
+			selection.Artifacts[required.Key] = artifactKey
+			file := artifactKey + "-archive"
+			ciTestPut(t, in, root, file, []byte("synthetic parser artifact for "+artifactKey))
+			artifactID := int64(3000 + i*100 + j)
+			artifactName := finalGateArtifactName(required.Name, run)
+			apiURL := fmt.Sprintf("https://api.github.com/repos/%s/actions/artifacts/%d", run.Repository, artifactID)
+			meta := map[string]any{"id": artifactID, "name": artifactName, "expired": false, "size_in_bytes": in.Expected.Files[file].Bytes, "digest": "sha256:" + in.Expected.Files[file].SHA256, "workflow_run": map[string]any{"id": run.ID, "head_sha": run.SourceSHA}, "url": apiURL, "archive_download_url": apiURL + "/zip", "created_at": "2020-01-01T00:00:30Z"}
+			ciTestObject(t, in, root, artifactKey+"-metadata", meta)
+			in.Expected.Artifacts[artifactKey] = finalProvenanceArtifact{File: file, Role: finalGateSourceRole(role), SourceSHA: run.SourceSHA, Availability: "github", Run: key, Metadata: artifactKey + "-metadata", ID: artifactID, Name: artifactName, URL: fmt.Sprintf("https://github.com/%s/actions/runs/%d/artifacts/%d", run.Repository, run.ID, artifactID)}
+		}
 	}
 	ciTestPut(t, in, root, "compiler-original", []byte("synthetic local compiler source artifact"))
 	in.Expected.Artifacts["compiler-original"] = finalProvenanceArtifact{File: "compiler-original", Role: "compiler", SourceSHA: in.Expected.Sources["compiler"].SHA, Availability: "local", Name: "compiler-original"}
@@ -124,7 +136,7 @@ func TestFinalRequiredGatesPredeclaredClosure(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(out.SelectedRuns) != 6 || len(out.ObservedAttempts) != 7 || len(out.Jobs) != 11 || len(out.Artifacts) != 6 || out.PostMainBuild != "post-main" || out.InputsCompletedUTC != "2020-01-01T00:00:40Z" {
+	if len(out.SelectedRuns) != 6 || len(out.ObservedAttempts) != 7 || len(out.Jobs) != 29 || len(out.Artifacts) != 44 || out.PostMainBuild != "post-main" || out.InputsCompletedUTC != "2020-01-01T00:00:40Z" {
 		t.Fatalf("incomplete observed closure: %#v", out)
 	}
 	if out.ObservedAttempts["fixture/implementation:90:1"].Conclusion != "failure" {
@@ -259,6 +271,120 @@ func TestFinalRequiredGatesClosureCorruptions(t *testing.T) {
 				t.Fatalf("want %s, got %v", tc.diagnostic, err)
 			}
 		})
+	}
+}
+
+// Additional synthetic intake controls use the original full source, run,
+// attempt, checkout and artifact validators. They grant no workflow credit.
+func TestFinalRequiredGatesBuildSuiteInventory(t *testing.T) {
+	for _, gateIndex := range []int{0, 5} {
+		for _, name := range ciIdentityRequiredJobs["build"][3:] {
+			t.Run(fmt.Sprintf("gate-%d/missing-job/%s", gateIndex, name), func(t *testing.T) {
+				f := newFinalGateFixture(t)
+				var names []string
+				for _, actual := range f.plan.Required[gateIndex].RequiredJobs {
+					if actual != name {
+						names = append(names, actual)
+					}
+				}
+				f.plan.Required[gateIndex].RequiredJobs = names
+				f.savePlan(t)
+				if _, err := f.validate(); err == nil || !strings.Contains(err.Error(), "FINAL_GATE_REQUIRED_ROLE_INVENTORY") {
+					t.Fatalf("omitted shard/aggregate job was accepted: %v", err)
+				}
+			})
+		}
+		for _, name := range ciIdentityBuildSuiteArtifacts {
+			t.Run(fmt.Sprintf("gate-%d/missing-artifact/%s", gateIndex, name), func(t *testing.T) {
+				f := newFinalGateFixture(t)
+				var artifacts []finalGateArtifactIntent
+				for _, actual := range f.plan.Required[gateIndex].RequiredArtifacts {
+					if actual.Name != name {
+						artifacts = append(artifacts, actual)
+					}
+				}
+				f.plan.Required[gateIndex].RequiredArtifacts = artifacts
+				f.savePlan(t)
+				if _, err := f.validate(); err == nil || !strings.Contains(err.Error(), "FINAL_GATE_COMPLETE_BUILD_SUITE_ARTIFACTS_REQUIRED") {
+					t.Fatalf("ordinary-only or incomplete artifact plan was accepted: %v", err)
+				}
+			})
+		}
+	}
+}
+
+func TestFinalRequiredGatesBuildSuiteOriginals(t *testing.T) {
+	for _, gate := range []string{"build", "post-main"} {
+		for _, name := range ciIdentityRequiredJobs["build"][3:] {
+			for _, fault := range []string{"missing", "duplicate", "stale-source", "stale-attempt"} {
+				t.Run(gate+"/"+name+"/"+fault, func(t *testing.T) {
+					f := newFinalGateFixture(t)
+					if _, err := f.validate(); err != nil {
+						t.Fatalf("baseline: %v", err)
+					}
+					f.change(t, gate+"-jobs", func(o map[string]any) {
+						var rows []any
+						for _, value := range o["jobs"].([]any) {
+							row := value.(map[string]any)
+							if row["name"] == name {
+								switch fault {
+								case "missing":
+									continue
+								case "duplicate":
+									copy := map[string]any{}
+									for key, value := range row {
+										copy[key] = value
+									}
+									copy["id"] = 999999
+									rows = append(rows, copy)
+								case "stale-source":
+									row["head_sha"] = strings.Repeat("0", 40)
+								case "stale-attempt":
+									row["run_attempt"] = 2
+								}
+							}
+							rows = append(rows, row)
+						}
+						o["jobs"], o["total_count"] = rows, len(rows)
+					})
+					if _, err := f.validate(); err == nil {
+						t.Fatal("missing, duplicate or stale shard/aggregate original was accepted")
+					}
+				})
+			}
+		}
+		for _, template := range []string{ciIdentityBuildSuiteArtifacts[2], "cherri-go-suite-complete-coverage", ciIdentityBuildSuiteArtifacts[11]} {
+			for _, fault := range []string{"missing-payload", "stale-source", "stale-attempt"} {
+				t.Run(gate+"/"+template+"/"+fault, func(t *testing.T) {
+					f := newFinalGateFixture(t)
+					if _, err := f.validate(); err != nil {
+						t.Fatalf("baseline: %v", err)
+					}
+					matched := false
+					for key, artifact := range f.in.Expected.Artifacts {
+						if artifact.Run != gate || artifact.Name != finalGateArtifactName(template, f.in.Expected.Runs[gate]) {
+							continue
+						}
+						matched = true
+						switch fault {
+						case "missing-payload":
+							delete(f.in.Expected.Files, artifact.File)
+						case "stale-source":
+							artifact.SourceSHA = strings.Repeat("0", 40)
+							f.in.Expected.Artifacts[key] = artifact
+						case "stale-attempt":
+							f.change(t, artifact.Metadata, func(o map[string]any) { o["created_at"] = "2020-01-01T00:00:00Z" })
+						}
+					}
+					if !matched {
+						t.Fatal("control did not target a required actual artifact identity")
+					}
+					if _, err := f.validate(); err == nil {
+						t.Fatal("unavailable or stale suite original was accepted")
+					}
+				})
+			}
+		}
 	}
 }
 

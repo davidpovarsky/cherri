@@ -1,5 +1,9 @@
 import contextlib
 import io
+import copy
+import json
+import re
+import tempfile
 import os
 from pathlib import Path
 import subprocess
@@ -14,24 +18,48 @@ class FullGoSuiteIntegrityTests(unittest.TestCase):
         self.addCleanup(platform.stop)
         self.packages = ["github.com/electrikmilk/cherri", suite.ACCEPTANCE_PACKAGE,
                          "github.com/electrikmilk/cherri/internal/language/schema"]
+        self.parents = ["TestAlpha", "TestBeta", "TestDelta", "TestEpsilon",
+                        "TestGamma", "TestZeta", "ExampleValue", "FuzzValue"]
+
+    @staticmethod
+    def events(names, failed=False):
+        events = [{"Action": "start", "Package": suite.ACCEPTANCE_PACKAGE}]
+        for index, name in enumerate(names):
+            events.append({"Action": "run", "Package": suite.ACCEPTANCE_PACKAGE, "Test": name})
+            events.append({"Action": "fail" if failed and index == 0 else "pass",
+                           "Package": suite.ACCEPTANCE_PACKAGE, "Test": name})
+        events.append({"Action": "fail" if failed else "pass", "Package": suite.ACCEPTANCE_PACKAGE})
+        return b"".join((json.dumps(row) + "\n").encode() for row in events)
+
+    def execute(self, plan, invoke):
+        def capture(argv, *, cwd, check, env, **streams):
+            result = invoke(argv, cwd=cwd, check=check, env=env)
+            if streams:
+                group = next(row for row in plan if row["argv"] == argv)
+                streams["stdout"].write(self.events(group["parents"], result.returncode != 0))
+            return result
+        with tempfile.TemporaryDirectory() as folder:
+            return suite.execute_plan(plan, Path("."), capture, output=Path(folder))
 
     def test_exact_inventory_and_ordinary_budget(self):
-        plan = suite.execution_plan(self.packages)
-        self.assertCountEqual(self.packages, [p for group in plan for p in group["packages"]])
+        plan = suite.execution_plan(self.packages, self.parents)
         self.assertEqual(plan[0]["packages"], [self.packages[0], self.packages[2]])
         self.assertEqual(plan[0]["timeout"], "20m")
-        self.assertEqual(plan[1]["packages"], [suite.ACCEPTANCE_PACKAGE])
-        self.assertEqual(plan[1]["timeout"], "50m")
-        for group in plan:
-            parallel = ["-parallel=2"] if group is plan[0] else []
-            self.assertEqual(group["argv"], ["go", "test", "-count=1", "-timeout=" + group["timeout"], *parallel, "-v", *group["packages"]])
+        self.assertEqual(plan[0]["argv"], ["go", "test", "-count=1", "-timeout=20m", "-parallel=2", "-v", *plan[0]["packages"]])
+        self.assertEqual(len(plan[1:]), 4)
+        self.assertCountEqual(self.parents, [name for group in plan[1:] for name in group["parents"]])
+        for index, group in enumerate(plan[1:]):
+            self.assertEqual(group["packages"], [suite.ACCEPTANCE_PACKAGE])
+            self.assertEqual(group["timeout"], "50m")
+            self.assertEqual(group["shard_index"], index)
+            self.assertEqual(group["argv"], ["go", "test", "-count=1", "-timeout=50m", "-json", "-v", "-run=" + suite.selection_pattern(group["parents"]), suite.ACCEPTANCE_PACKAGE])
 
     def test_reject_changed_or_ambiguous_cumulative_budget(self):
         for group_index, expected in ((0, "20m"), (1, "50m")):
             for mutation in ("historical", "longer", "unbounded", "absent", "duplicate",
                              "split_argument", "detached_metadata", "foreign_timeout_flag"):
                 with self.subTest(group=group_index, mutation=mutation):
-                    group = suite.execution_plan(self.packages)[group_index]
+                    group = suite.execution_plan(self.packages, self.parents)[group_index]
                     index = next(i for i, arg in enumerate(group["argv"]) if arg.startswith("-timeout="))
                     group["timeout"] = expected
                     group["argv"][index] = "-timeout=" + expected
@@ -75,7 +103,7 @@ class FullGoSuiteIntegrityTests(unittest.TestCase):
                     return subprocess.CompletedProcess(argv, 0)
 
                 with patch.dict(os.environ, parent, clear=True), contextlib.redirect_stdout(io.StringIO()):
-                    suite.execute_plan(suite.execution_plan(self.packages), Path("."), invoke)
+                    self.execute(suite.execution_plan(self.packages, self.parents), invoke)
                     self.assertEqual(dict(os.environ), parent)
                 self.assertEqual(environments[0][suite.SUBPROCESS_PARALLEL_ENV], "2")
                 self.assertNotIn(suite.SUBPROCESS_PARALLEL_ENV, environments[1])
@@ -85,54 +113,55 @@ class FullGoSuiteIntegrityTests(unittest.TestCase):
                        ["-parallel=2", "-parallel=2"], ["-parallel", "2"],
                        ["-test.parallel=2"]):
             with self.subTest(limits=limits):
-                plan = suite.execution_plan(self.packages)
+                plan = suite.execution_plan(self.packages, self.parents)
                 index = plan[0]["argv"].index("-parallel=2")
                 plan[0]["argv"][index:index + 1] = limits
                 invoke = Mock()
                 with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, "exactly -parallel=2"):
-                    suite.execute_plan(plan, Path("."), invoke)
+                    self.execute(plan, invoke)
                 invoke.assert_not_called()
 
     def test_reject_parallel_acceptance_or_mixed_package_group(self):
-        plan = suite.execution_plan(self.packages)
+        plan = suite.execution_plan(self.packages, self.parents)
         plan[1]["argv"].insert(2, "-parallel=2")
         with self.assertRaisesRegex(ValueError, "sequential producer"):
             suite.execution_environment(plan[1])
-        plan = suite.execution_plan(self.packages)
+        plan = suite.execution_plan(self.packages, self.parents)
         plan[0]["packages"].append(suite.ACCEPTANCE_PACKAGE)
         with self.assertRaisesRegex(ValueError, "exactly -parallel=2"):
             suite.execution_environment(plan[0])
 
     def test_reject_absent_acceptance_package(self):
         with self.assertRaises(ValueError):
-            suite.execution_plan(self.packages[:1])
+            suite.execution_plan(self.packages[:1], self.parents)
 
     def test_reject_duplicate_package(self):
         with self.assertRaises(ValueError):
-            suite.execution_plan(self.packages + [self.packages[0]])
+            suite.execution_plan(self.packages + [self.packages[0]], self.parents)
 
     def test_reject_empty_or_malformed_inventory(self):
         for inventory in ([], [" "], [suite.ACCEPTANCE_PACKAGE], [*self.packages, " bad "]):
             with self.subTest(inventory=inventory), self.assertRaises(ValueError):
-                suite.execution_plan(inventory)
+                suite.execution_plan(inventory, self.parents)
 
     def test_both_groups_run_after_first_failure(self):
-        invoke = Mock(side_effect=[subprocess.CompletedProcess([], 7), subprocess.CompletedProcess([], 0)])
+        invoke = Mock(side_effect=[subprocess.CompletedProcess([], code) for code in (7, 0, 0, 0, 0)])
         with contextlib.redirect_stdout(io.StringIO()):
-            results = suite.execute_plan(suite.execution_plan(self.packages), Path("."), invoke)
-        self.assertEqual(invoke.call_count, 2)
-        self.assertEqual([r["exit_code"] for r in results], [7, 0])
-        self.assertFalse(all(r["exit_code"] == 0 for r in results))
+            results = self.execute(suite.execution_plan(self.packages, self.parents), invoke)
+        self.assertEqual(invoke.call_count, 5)
+        self.assertEqual([r["exit_code"] for r in results], [7, 0, 0, 0, 0])
+        self.assertFalse(all(r["successful"] for r in results))
 
     def test_acceptance_failure_remains_failure(self):
-        invoke = Mock(side_effect=[subprocess.CompletedProcess([], 0), subprocess.CompletedProcess([], 3)])
+        invoke = Mock(side_effect=[subprocess.CompletedProcess([], code) for code in (0, 3, 0, 0, 0)])
         with contextlib.redirect_stdout(io.StringIO()):
-            results = suite.execute_plan(suite.execution_plan(self.packages), Path("."), invoke)
-        self.assertEqual([r["exit_code"] for r in results], [0, 3])
-        self.assertFalse(all(r["exit_code"] == 0 for r in results))
+            results = self.execute(suite.execution_plan(self.packages, self.parents), invoke)
+        self.assertEqual([r["exit_code"] for r in results], [0, 3, 0, 0, 0])
+        self.assertFalse(results[1]["successful"])
+        self.assertEqual(invoke.call_count, 5)
 
     def test_macos_changes_only_finite_cumulative_deadlines(self):
-        ordinary_plan = suite.execution_plan(self.packages)
+        ordinary_plan = suite.execution_plan(self.packages, self.parents)
         calls = []
 
         def invoke(argv, *, cwd, check, env):
@@ -140,12 +169,12 @@ class FullGoSuiteIntegrityTests(unittest.TestCase):
             return subprocess.CompletedProcess(argv, 0)
 
         with patch.object(suite.sys, "platform", "darwin"):
-            mac_plan = suite.execution_plan(self.packages)
-            self.assertEqual([group["timeout"] for group in mac_plan], ["40m", "100m"])
+            mac_plan = suite.execution_plan(self.packages, self.parents)
+            self.assertEqual([group["timeout"] for group in mac_plan], ["40m", "100m", "100m", "100m", "100m"])
             with contextlib.redirect_stdout(io.StringIO()):
-                results = suite.execute_plan(mac_plan, Path("."), invoke)
-        self.assertEqual(len(calls), 2)
-        self.assertCountEqual(self.packages, [p for group in results for p in group["packages"]])
+                results = self.execute(mac_plan, invoke)
+        self.assertEqual(len(calls), 5)
+        self.assertCountEqual(self.parents, [name for group in results[1:] for name in group["parents"]])
         for index, (normal, mac) in enumerate(zip(ordinary_plan, mac_plan)):
             self.assertEqual(normal["packages"], mac["packages"])
             self.assertEqual(
@@ -153,7 +182,7 @@ class FullGoSuiteIntegrityTests(unittest.TestCase):
                 [arg for arg in mac["argv"] if not arg.startswith("-timeout=")],
             )
             self.assertEqual(calls[index][0], mac["argv"])
-            self.assertNotIn("-run", mac["argv"])
+            self.assertEqual(sum(arg.startswith("-run=") for arg in mac["argv"]), int(index != 0))
             self.assertNotIn("-skip", mac["argv"])
         self.assertEqual(calls[0][1][suite.SUBPROCESS_PARALLEL_ENV], "2")
         self.assertNotIn(suite.SUBPROCESS_PARALLEL_ENV, calls[1][1])
@@ -164,7 +193,7 @@ class FullGoSuiteIntegrityTests(unittest.TestCase):
                 for mutation in ("historical", "foreign", "longer", "unbounded",
                                  "absent", "duplicate", "split", "detached"):
                     with self.subTest(group=group_index, mutation=mutation):
-                        group = suite.execution_plan(self.packages)[group_index]
+                        group = suite.execution_plan(self.packages, self.parents)[group_index]
                         index = next(i for i, arg in enumerate(group["argv"])
                                      if arg.startswith("-timeout="))
                         if mutation in ("historical", "longer", "unbounded"):
@@ -185,13 +214,13 @@ class FullGoSuiteIntegrityTests(unittest.TestCase):
                         invoke = Mock()
                         with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(
                                 ValueError, "cumulative package budget"):
-                            suite.execute_plan([group], Path("."), invoke)
+                            self.execute([group], invoke)
                         invoke.assert_not_called()
 
     def test_runtime_platform_must_match_the_owned_plan(self):
-        linux = suite.execution_plan(self.packages)
+        linux = suite.execution_plan(self.packages, self.parents)
         with patch.object(suite.sys, "platform", "darwin"):
-            mac = suite.execution_plan(self.packages)
+            mac = suite.execution_plan(self.packages, self.parents)
             for group in linux:
                 with self.assertRaisesRegex(ValueError, "cumulative package budget"):
                     suite.execution_environment(group)
@@ -203,9 +232,246 @@ class FullGoSuiteIntegrityTests(unittest.TestCase):
         for platform in ("win32", "freebsd14", "linux"):
             with self.subTest(platform=platform), patch.object(suite.sys, "platform", platform):
                 self.assertEqual(
-                    [group["timeout"] for group in suite.execution_plan(self.packages)],
-                    ["20m", "50m"],
+                    [group["timeout"] for group in suite.execution_plan(self.packages, self.parents)],
+                    ["20m", "50m", "50m", "50m", "50m"],
                 )
+
+class AcceptancePartitionIntegrityTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(suite.sys, "platform", "linux"))
+        self.packages = ["github.com/electrikmilk/cherri", suite.ACCEPTANCE_PACKAGE]
+        self.names = ["TestAlpha", "TestBeta", "TestGamma", "TestDelta", "TestEpsilon",
+                      "ExampleOutput", "FuzzSeeds", "TestUnicodeΩ", "TestZeta"]
+        self.source, self.run_id, self.attempt = "a" * 40, "123456", "1"
+
+    def discovery_bytes(self, names=None):
+        names = self.names if names is None else names
+        events = [{"Action": "start", "Package": suite.ACCEPTANCE_PACKAGE}]
+        events.extend({"Action": "output", "Package": suite.ACCEPTANCE_PACKAGE,
+                       "Output": name + "\n"} for name in names)
+        events.extend([{"Action": "output", "Package": suite.ACCEPTANCE_PACKAGE,
+                        "Output": "ok\t" + suite.ACCEPTANCE_PACKAGE + "\t0.123s\n"},
+                       {"Action": "pass", "Package": suite.ACCEPTANCE_PACKAGE}])
+        return b"".join((json.dumps(event) + "\n").encode() for event in events)
+
+    def write_events(self, name, data):
+        path = self.root / name
+        path.write_bytes(data)
+        return path
+
+    def fake_go(self, argv, *, cwd, check, env, **streams):
+        if any(arg.startswith("-list=") for arg in argv):
+            self.assertEqual(streams["timeout"], 600)
+            streams["stdout"].write(self.discovery_bytes())
+        elif streams:
+            pattern = next(arg[len("-run="):] for arg in argv if arg.startswith("-run="))
+            names = [name for name in sorted(self.names) if re.fullmatch(pattern, name)]
+            streams["stdout"].write(FullGoSuiteIntegrityTests.events(names))
+        return subprocess.CompletedProcess(argv, 0)
+
+    def reports(self):
+        reports = []
+        for platform in ("linux", "darwin"):
+            with patch.object(suite.sys, "platform", platform):
+                for mode, index in [("ordinary", None), *(('acceptance', i) for i in range(4))]:
+                    directory = self.root / (platform + "-" + str(index))
+                    directory.mkdir()
+                    names, discovery = None, None
+                    if mode == "acceptance":
+                        names, discovery = suite.discover_acceptance(directory, directory, self.fake_go)
+                    plan = suite.execution_plan(self.packages, names, mode=mode, shard_index=index)
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        invocations = suite.execute_plan(plan, directory, self.fake_go, output=directory)
+                    report = {"schema_version": 2, "source_sha": self.source,
+                              "run_id": self.run_id, "run_attempt": self.attempt,
+                              "source_status_before": "", "source_status_after": "",
+                              "platform": platform, "mode": mode, "shard_index": index,
+                              "all_packages": self.packages, "acceptance_inventory": names,
+                              "inventory_sha256": suite.inventory_digest(names) if names else None,
+                              "acceptance_discovery": discovery, "invocations": invocations,
+                              "success": True, "failures": []}
+                    suite.validate_original_streams(report, directory)
+                    reports.append(report)
+        return reports
+
+    def aggregate(self, reports):
+        return suite.aggregate_reports(reports, source=self.source,
+                                       run_id=self.run_id, run_attempt=self.attempt)
+
+    def test_discovery_uses_actual_names_including_examples_and_fuzz_seeds(self):
+        path = self.write_events("discovery.jsonl", self.discovery_bytes())
+        self.assertEqual(suite.parse_discovery(path), sorted(self.names))
+        parts = suite.acceptance_partitions(self.names)
+        self.assertEqual(parts, suite.acceptance_partitions(list(reversed(self.names))))
+        self.assertCountEqual([name for group in parts for name in group], self.names)
+        for group in parts:
+            pattern = suite.selection_pattern(group)
+            self.assertEqual([name for name in sorted(self.names) if re.fullmatch(pattern, name)], group)
+            self.assertIsNone(re.fullmatch(pattern, "TestUnlisted"))
+            self.assertIsNone(re.fullmatch(pattern, group[0] + "PrivateSuffix"))
+
+    def test_discovery_rejects_duplicates_benchmarks_subtests_and_false_success(self):
+        fixtures = [self.discovery_bytes(self.names + [self.names[0]]),
+                    self.discovery_bytes(["BenchmarkNotRunByDefault"]),
+                    self.discovery_bytes(["TestAlpha/private"]),
+                    self.discovery_bytes([]), self.discovery_bytes().replace(b'"Action": "pass"', b'"Action": "skip"'),
+                    self.discovery_bytes().replace(suite.ACCEPTANCE_PACKAGE.encode(), b"private.invalid/package"),
+                    FullGoSuiteIntegrityTests.events(self.names), b"not JSON\n"]
+        for index, data in enumerate(fixtures):
+            with self.subTest(index=index):
+                path = self.write_events(str(index) + ".jsonl", data)
+                with self.assertRaises(ValueError):
+                    suite.parse_discovery(path)
+
+    def test_all_groups_are_validated_before_first_child(self):
+        plan = suite.execution_plan(self.packages, self.names)
+        plan[-1]["argv"].insert(-1, "-skip=TestAlpha")
+        invoke = Mock()
+        with self.assertRaisesRegex(ValueError, "exact owned selection"):
+            suite.execute_plan(plan, self.root, invoke, output=self.root)
+        invoke.assert_not_called()
+
+    def test_empty_shards_never_run_an_empty_regex_or_claim_a_child(self):
+        plan = suite.execution_plan(self.packages, ["TestOnly"])
+        calls = []
+        def invoke(argv, **kwargs):
+            calls.append(argv)
+            if "stdout" in kwargs:
+                kwargs["stdout"].write(FullGoSuiteIntegrityTests.events(["TestOnly"]))
+            return subprocess.CompletedProcess(argv, 0)
+        with contextlib.redirect_stdout(io.StringIO()):
+            results = suite.execute_plan(plan, self.root, invoke, output=self.root)
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(all(not row["child_invoked"] and row["exit_code"] is None for row in results[2:]))
+
+    def test_parent_accounting_preserves_skips_and_all_fuzz_seed_subtests(self):
+        data = FullGoSuiteIntegrityTests.events(["FuzzSeeds", "ExampleOutput", "TestAlpha"])
+        extra = [{"Action": "run", "Package": suite.ACCEPTANCE_PACKAGE, "Test": "FuzzSeeds/seed#0"},
+                 {"Action": "pass", "Package": suite.ACCEPTANCE_PACKAGE, "Test": "FuzzSeeds/seed#0"}]
+        data = b"".join((json.dumps(event) + "\n").encode() for event in extra) + data
+        data = data.replace(b'"Action": "pass", "Package": "' + suite.ACCEPTANCE_PACKAGE.encode() + b'", "Test": "TestAlpha"',
+                            b'"Action": "skip", "Package": "' + suite.ACCEPTANCE_PACKAGE.encode() + b'", "Test": "TestAlpha"')
+        result = suite.parent_results(self.write_events("seeds.jsonl", data), ["FuzzSeeds", "ExampleOutput", "TestAlpha"])
+        self.assertTrue(result["successful"])
+        self.assertEqual(result["parents"]["TestAlpha"]["skip"], 1)
+        self.assertEqual(result["parents"]["TestAlpha"]["pass"], 0)
+        self.assertEqual(set(result["parents"]), {"FuzzSeeds", "ExampleOutput", "TestAlpha"})
+
+    def test_missing_duplicate_or_foreign_parents_cannot_pass(self):
+        valid = FullGoSuiteIntegrityTests.events(["TestAlpha"])
+        fixtures = [(valid, ["TestAlpha", "TestMissing"]),
+                    (valid + valid, ["TestAlpha"]),
+                    (FullGoSuiteIntegrityTests.events(["TestForeign"]), ["TestAlpha"])]
+        for index, (data, names) in enumerate(fixtures):
+            with self.subTest(index=index):
+                path = self.write_events("coverage-" + str(index), data)
+                try:
+                    result = suite.parent_results(path, names)
+                except ValueError:
+                    continue
+                self.assertFalse(result["successful"])
+
+    def test_complete_hosted_aggregate_rejects_missing_duplicate_stale_and_changed_inventory(self):
+        original = self.reports()
+        accepted = self.aggregate(original)
+        self.assertTrue(accepted["success"])
+        self.assertEqual(accepted["platforms"]["darwin"]["acceptance_parents"], len(self.names))
+        for mutation in ("missing", "duplicate", "source", "run", "attempt", "inventory", "failed", "source_dirty", "skipped_parent", "deadline", "unbounded_discovery"):
+            reports = copy.deepcopy(original)
+            if mutation == "missing": reports.pop()
+            elif mutation == "duplicate": reports[-1] = copy.deepcopy(reports[-2])
+            elif mutation == "source": reports[0]["source_sha"] = "b" * 40
+            elif mutation == "run": reports[0]["run_id"] = "old"
+            elif mutation == "attempt": reports[0]["run_attempt"] = "0"
+            elif mutation == "inventory": reports[1]["acceptance_inventory"].pop()
+            elif mutation == "failed": reports[1]["success"] = False
+            elif mutation == "source_dirty": reports[0]["source_status_after"] = " M changed.go\n"
+            elif mutation == "skipped_parent": reports[1]["invocations"][0]["parent_results"]["parents"].pop(next(iter(reports[1]["invocations"][0]["parent_results"]["parents"])))
+            elif mutation == "deadline": reports[1]["invocations"][0]["timeout"] = "0"
+            elif mutation == "unbounded_discovery": reports[1]["acceptance_discovery"]["external_timeout_seconds"] = None
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.aggregate(reports)
+
+    def test_actual_streams_are_required_not_just_reported_names(self):
+        reports = self.reports()
+        report = reports[1]
+        directory = self.root / "linux-0"
+        path = directory / "acceptance-discovery.jsonl"
+        path.write_bytes(self.discovery_bytes(["TestInvented"]))
+        with self.assertRaisesRegex(ValueError, "original stream bytes"):
+            suite.validate_original_streams(report, directory)
+        report["acceptance_discovery"]["stdout"] = suite.file_pin(path)
+        with self.assertRaisesRegex(ValueError, "actual toolchain discovery"):
+            suite.validate_original_streams(report, directory)
+
+    def test_main_uses_partitioned_route_and_partial_mode_never_claims_full_suite(self):
+        calls = []
+        def invoke(argv, **kwargs):
+            calls.append(argv)
+            if argv[:3] == ["git", "rev-parse", "HEAD"]:
+                return subprocess.CompletedProcess(argv, 0, self.source + "\n", "")
+            if argv[:2] == ["git", "status"]:
+                return subprocess.CompletedProcess(argv, 0, "", "")
+            if argv == ["go", "list", "./..."]:
+                return subprocess.CompletedProcess(argv, 0, "\n".join(self.packages) + "\n", "")
+            return self.fake_go(argv, **kwargs)
+        for mode, extra, count in [("all", [], 5), ("ordinary", [], 1), ("acceptance", ["--shard-index", "2"], 1)]:
+            calls.clear()
+            report_path = self.root / mode / "cherri-full-go-suite.json"
+            with patch.object(suite.subprocess, "run", side_effect=invoke), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(suite.main(["--mode", mode, "--report", str(report_path), *extra]), 0)
+            report = json.loads(report_path.read_bytes())
+            self.assertEqual(len(report["invocations"]), count)
+            self.assertEqual(report["complete_suite_claimed"], mode == "all")
+            self.assertEqual(sum(any(arg.startswith("-list=") for arg in argv) for argv in calls), int(mode != "ordinary"))
+            self.assertTrue(all("-count=1" in argv for argv in calls if argv[:2] == ["go", "test"]))
+
+        def failed_discovery(argv, **kwargs):
+            if any(arg.startswith("-list=") for arg in argv):
+                calls.append(argv)
+                kwargs["stderr"].write(b"fixture compiler failure\n")
+                return subprocess.CompletedProcess(argv, 9)
+            return invoke(argv, **kwargs)
+        calls.clear()
+        failed_report = self.root / "failed-discovery" / "cherri-full-go-suite.json"
+        with patch.object(suite.subprocess, "run", side_effect=failed_discovery), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(suite.main(["--report", str(failed_report)]), 1)
+        failure = json.loads(failed_report.read_bytes())
+        self.assertFalse(failure["success"])
+        self.assertEqual([row["role"] for row in failure["invocations"]], ["ordinary"])
+        self.assertEqual(len(failure["discovery_original_streams"]), 2)
+
+    def test_workflow_uses_independent_shards_and_mandatory_exact_aggregate(self):
+        workflow = Path(__file__).resolve().parents[2] / ".github/workflows/build-test.yml"
+        text = workflow.read_text()
+        acceptance = text.split("  acceptance-test:\n", 1)[1].split("  full-go-suite-coverage:\n", 1)[0]
+        self.assertIn("runs-on: ${{ matrix.runner }}", acceptance)
+        self.assertIn("runner: [ubuntu-latest, macos-15-intel]", acceptance)
+        self.assertIn("shard: [0, 1, 2, 3]", acceptance)
+        self.assertIn("fail-fast: false", acceptance)
+        self.assertIn("timeout-minutes: 150", acceptance)
+        self.assertIn("fetch-depth: 0", acceptance)
+        self.assertIn("--mode acceptance --shard-index ${{ matrix.shard }}", acceptance)
+        self.assertIn("parent = 'TestBackendStateActualAvailableProduction'", acceptance)
+        self.assertIn("parent not in report['acceptance_inventory']", acceptance)
+        self.assertIn("steps.state_evidence_owner.outputs.selected == 'true'", acceptance)
+        self.assertEqual(text.count("name: Upload original Linux state race evidence"), 1)
+        race_upload = acceptance.split("    - name: Upload original Linux state race evidence\n", 1)[1].split("    - name:", 1)[0]
+        self.assertIn("if-no-files-found: error", race_upload)
+        self.assertIn("name: cherri-state-race-linux-${{ github.run_id }}-${{ github.run_attempt }}", race_upload)
+        self.assertEqual(race_upload.count("/state/state-race-*/"), 5)
+        producer_upload = acceptance.split("    - name: Upload original public acceptance producer evidence\n", 1)[1]
+        self.assertIn("${{ runner.temp }}/acceptance-suite/cherri-full-go-suite.json", producer_upload)
+        self.assertIn("if-no-files-found: error", producer_upload)
+        self.assertNotIn("if-no-files-found: warn", producer_upload)
+        self.assertEqual(text.count('--mode ordinary --report'), 2)
+        aggregate = text.split("  full-go-suite-coverage:\n", 1)[1].split("  build-test-nix:\n", 1)[0]
+        self.assertIn("if: always()", aggregate)
+        self.assertIn("needs: [build-test-linux, build-test-macos, acceptance-test]", aggregate)
+        self.assertIn("--verify-reports", aggregate)
+        self.assertNotIn("continue-on-error", aggregate + acceptance)
+
 
 if __name__ == "__main__":
     unittest.main()
