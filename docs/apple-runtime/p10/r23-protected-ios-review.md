@@ -388,3 +388,98 @@ Startup consumes a successful window-wait result once, immediately after the wai
 Python22 original custody: /mnt/development/projects/evidence/cherri-root-native-complete-intake-20261201/ios-E02-E07-query-cost-fix-proposal-01/qualification-02/original-intake-01/result.original.json, SHA-256 26c1c520e7d71974b476fddd68a74029cf3ac011ce90e11d98f563df3d1b0386. All twenty-two methods passed. Portable Swift260 original custody: /mnt/development/projects/evidence/cherri-root-native-complete-intake-20261201/ios-E02-E07-query-cost-fix-proposal-01/portable-swift-qualification-02-original-custody-01/result.original.json, SHA-256 d8245fb978a4722ec929393d84ec0d71d32808bc14e6b54495a713997edef1e6. All two hundred sixty assertions passed. The first portable compile naming failure remains failed, with zero control-executable invocations. The preparation-only missing-fixture finding is retained. No original native failure is relabelled.
 
 This review grants no Xcode app, XCTest, simulator, native UI or full-suite acceptance. The unchanged R23 gate must verify actual baseline/reviewed/HEAD ancestry, both complete protected snapshots, committed review bytes and clean protected working tree on the integrated source. The historical baseline result stays separate. The review JSON is a genuine raw/C2 dependency; its update participates in planned canonical regeneration, even though these Swift files themselves are outside those cohorts.
+
+
+## Review of the 2026-12-02 current-K editor query and selection correction
+
+The reviewed implementation is eb5f1841b1a8b69cce6608a37acacb1040264bf7, tree
+1b5cb78c8ae398128d8759216a7139c1dea1d531, sole parent 69af0c7809511e6ef052ecbae7ce653fc21c22e9, published on
+agent/cherri-p10r15-editor-ui-k69af-20261202. Its public full-source custody is
+editor-ui-query-selection-K69af-proposal-01/publication-01/result.original.json,
+4,225 bytes, SHA-256
+9d381d3dca6ff2a280d2f22eceb4a0f1ea9e8160cfd5cb636d55d28391ad2b20.
+The complete 8,607-row source map is 2,468,003 bytes, SHA-256
+675eb31c0b734ae7557478135980793eb288c9a5d508266db45f1a108c1d8049.
+Exactly five existing files changed; all other 8,602 source rows are unchanged.
+This review is a separate metadata descendant and names the actual published
+implementation, never its own future commit.
+
+The immutable baseline remains 76d722502e20db977e84a095444d0172442655b8. The protected editor
+blob is 5449021ceb8435bc43cc2d8b6ab141a887ea6414, SHA-256 f518f635d400651d2fabb8a4fac2e83f225d4d459ef909703b348bfd92711915.
+All nine baseline method identities and all thirteen current editor XCTest
+method bodies remain exact. ios/CherriApp/Views/CodeEditorView.swift remains
+absent. The complete historical review above is retained byte-for-byte.
+
+### Startup query cost and unchanged readiness
+
+The startup helper performs a fresh firstMatch.exists on the same typed query
+before requesting its full positive match enumeration. A missing Create control
+therefore does not require that enumeration before the Editor query. A positive
+query still yields all matches for exact cardinality and bound-control identity.
+Creation remains observed before the editor, and absence is not cached across
+observations. Foreground, completed window-wait semantics, fresh control
+readiness and hittability, the single bound real creation tap, and subsequent
+polling remain. The six-second document cap and twenty-eight-second overall
+startup deadline are unchanged. A late observation still fails; these portable
+controls do not prove that synchronous accessibility queries finish promptly or
+that a native non-hittable editor has been repaired.
+
+### E07 readiness, real tap and selected-target evidence
+
+The pre-tap readiness observation still requires the fresh unique segmented
+selector and both exact button identities, with the actual target hittable.
+After the original real tap, the observation requires the fresh unique same
+target to be selected. It does not request a second activation point when no
+second interaction is being performed. The original shared three-second
+transition deadline, actual tap evidence, unique selected target, and all
+subsequent editor, source and document assertions remain unchanged. The
+selection branch cannot use the dual-pane fallback.
+
+Schema3 explicitly records the unobserved post-tap targetHittable,
+editorExists and previewExists fields as null. The collector requires the
+matching ready-to-selected schema/stage/target transition, monotonic timing
+inside the original three seconds, real tap evidence, and selected true on the
+unique target. Historical schema1 and schema2 validation stays strict. No
+missing accessibility observation is converted into successful readiness.
+
+### Actual focused qualification and preserved failures
+
+The independent source review is
+UI-five-file-independent-review-01/mechanical-review-01/result.original.json,
+7,731 bytes, SHA-256
+2ae7861f85c7fd0c564e6a9976a3b417e7d3eee331ed323c340c6244895d69b0.
+It joins all twenty exact reversible operations, the five published source
+bodies, all thirteen unchanged editor methods and the eight unchanged historical
+Python test classes. Its separate original Python-result join is 1,700 bytes,
+SHA-256 8aff00680dead6f2cf468658dc71de424bf25b949f1c59e0e6b2d2272332e19a.
+
+The actual Python producer is
+editor-ui-query-selection-K69af-proposal-01/python-qualification-02/result.original.json,
+1,449 bytes, SHA-256
+4a42be49583c3e2282b572e3eb67648be57448e92f9e920878862a5d23eff15c.
+All thirty selected methods passed: sixteen original pane-observation controls,
+six original scoped controls, and eight additive post-tap controls. The earlier
+missing-contract attempt remains retained as a failure.
+
+ROOT's actual portable Swift producer is 17,992 bytes, SHA-256
+c466f1cd2eb1d6c5430c44348ed8c10cfacff52a216966e5e941918f9735ec15;
+its original custody is 19,979 bytes, SHA-256
+2f88576c2667d9f5f5170261ece21dea99f55384927f8da26ebc69fc96145e12.
+The original 260 assertions are retained and all 287 assertions passed.
+The actual operation is job_e4506681b051; ROOT's closure retains 29 originals
+and six freshly absent groups. This source review uses ROOT's genuine
+qualification/publication authority and does not claim a second Swift execution.
+
+The original current-K native UI failures remain failures. These focused
+results grant no Xcode app, XCTest, simulator, native UI or complete-suite
+acceptance. The unchanged R23 implementation must still verify actual
+baseline/reviewed/HEAD ancestry, both protected snapshots, committed review
+bytes and a clean protected working tree on the selected successor. The
+historical baseline-diff result remains separate.
+
+The review JSON is an explicit input to the unchanged raw/C2 dependency
+fingerprint. Its real new bytes therefore require genuine
+raw505 -> C0 -> C1 -> C2 generation before the tracked 56-gate report is refreshed.
+All four default --verify-commit artifacts remain required. No previous
+report's fingerprint or source SHA is restamped, no historical result is
+relabeled, and no verification scope or original gate selection is reduced.

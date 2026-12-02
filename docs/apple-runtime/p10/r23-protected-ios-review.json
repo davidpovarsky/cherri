@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "baseline": "76d722502e20db977e84a095444d0172442655b8",
-  "reviewedCommit": "f43b936ca718180362a85d6020cf053dbc39f98a",
-  "reason": "Owner-authorized exact source review of the published E02/E07 query-cost correction, retaining the complete earlier R23 history. All nine immutable baseline methods, thirteen current editor methods, nineteen original UI methods and ninety-four original app XCTest method bodies remain exact. Startup consumes one immediately preceding successful window wait only for the next observation without intervening UI action; fresh foreground, exact controls, hittability, subsequent polling and the original 28-second deadline remain. E07 queries panes only in the dual-pane branch and reuses selected state within the same observation; uniqueness, current hittability, real tap, selected-target evidence and the original three-second deadline remain. Schema1 observations stay strict; schema2 records unobserved fields as null. Actual qualification is 22 Python collector methods and 260 portable Swift assertions, with original compile and preparation failures retained. Exact source preservation only; unchanged R23 ancestry/blob/working-tree validation and actual integrated-source native acceptance remain independent.",
+  "reviewedCommit": "eb5f1841b1a8b69cce6608a37acacb1040264bf7",
+  "reason": "Owner-authorized exact source review of the published current-K editor query and post-tap selection correction, retaining the fixed R23 baseline and complete earlier review history. All nine baseline methods and all thirteen current editor XCTest method bodies are preserved. Startup probes the same typed control query with a fresh firstMatch.exists before enumerating positive matches, while preserving creation-before-editor observation, exact positive cardinality and control identity, current readiness/hittability, the single real creation tap, and the original six-second document and twenty-eight-second total deadlines. E07 retains unique current targets and hittability before the real tap; subsequent selection proof requires the fresh unique same target to be selected without making a second hit-point query when no second interaction occurs. The original shared three-second deadline and all downstream editor/source assertions remain. Schema3 records unobserved post-tap hit/pane fields as null, requires a matching ready-to-selected transition and real tap evidence, and leaves schemas1/2 strict. Actual focused qualification is thirty Python methods and 287 portable Swift assertions, with original failed preparations and native failures preserved. This is reviewed source preservation only; unchanged R23 ancestry, blob and clean-working-tree validation, genuine canonical report regeneration, and actual native UI acceptance remain separate obligations.",
   "reviewEvidence": "docs/apple-runtime/p10/r23-protected-ios-review.md",
   "files": [
     {
@@ -23,8 +23,8 @@
         ]
       },
       "reviewed": {
-        "blob": "949af67b323299ed9c4f7c1ef952a16b4d25b4d3",
-        "sha256": "2be445fa03b3561d912698e22f3e4ee7e8c53659f870c38173ab51aa22f1044a",
+        "blob": "5449021ceb8435bc43cc2d8b6ab141a887ea6414",
+        "sha256": "f518f635d400651d2fabb8a4fac2e83f225d4d459ef909703b348bfd92711915",
         "tests": [
           "testBRG27EditorRealWorldWorkflowUI",
           "testD03CurrentDocumentationSearchUI",
