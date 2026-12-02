@@ -20,6 +20,8 @@ SOURCE = Path(__file__).parent / "source/4.0.1/actions-app-intents.json"
 SOURCE_SHA256 = "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c062"
 DISCOVERY = Path(__file__).parent / "source/4.0.1/actions-app-discovery.json"
 DISCOVERY_SHA256 = "c97a98e809d03c26333f4fd48aa0a89ce7882825184a154a76452019a377e3eb"
+NATIVE_DESCRIPTORS = Path(__file__).parent / "source/4.0.1/actions-app-native-descriptors.json"
+NATIVE_DESCRIPTORS_SHA256 = "03108b4bd29e548948afc7537a800713cd775b367acc4d4e5b61cccd3ce8f166"
 VERSION = "4.0.1"
 BUNDLE = "com.sindresorhus.Actions"
 TEAM = "YG56YK5RN5"
@@ -68,6 +70,57 @@ def parameter_facts(parameters: list[dict]) -> list[dict]:
     return [{"name": p["name"], "title": p.get("title", {}).get("key", ""),
              "optional": p.get("isOptional", False), "valueType": p.get("valueType"),
              "isInput": p.get("isInput", False)} for p in parameters]
+
+
+def load_native_descriptors(path: Path = NATIVE_DESCRIPTORS) -> dict:
+    data = path.read_bytes()
+    if digest(data) != NATIVE_DESCRIPTORS_SHA256:
+        raise GateError("E_NATIVE_DESCRIPTOR_DIGEST", "The native descriptor observations differ from their reviewed originals")
+    result = json.loads(data)
+    rows = result["observations"]
+    if (result.get("schema") != "cherri.actions-app-native-descriptor-observations/v1"
+            or result.get("evidenceKind") != "original-shortcut-binary-plist"
+            or result.get("nativeRuntimeVerified") is not False or len(rows) != 9
+            or len({row["shortcutActionIdentifier"] for row in rows}) != 9):
+        raise GateError("E_NATIVE_DESCRIPTOR_INVENTORY", "The native descriptor observation inventory is inconsistent")
+    return result
+
+
+def load_authoring_source() -> list[dict]:
+    rows = load_source()
+    existing = {row["shortcutActionIdentifier"]: row for row in rows}
+    discovery = load_discovery()
+    native = load_native_descriptors()
+    for observation in native["observations"]:
+        identifier = observation["shortcutActionIdentifier"]
+        descriptor = observation["appIntentDescriptor"]
+        if identifier in existing:
+            # A native sample may omit an optional installation flag present in
+            # the older metadata extraction. Do not overwrite that original row.
+            original = existing[identifier]["appIntentDescriptor"]
+            if any(json.dumps(original.get(key), sort_keys=True) != json.dumps(value, sort_keys=True)
+                   for key, value in descriptor.items()):
+                raise GateError("E_NATIVE_DESCRIPTOR_CONFLICT", "Native evidence contradicts an original descriptor")
+            continue
+        candidates = [row for row in discovery["actions"]
+                      if row["intentIdentifier"] == descriptor["AppIntentIdentifier"]]
+        if len(candidates) != 1:
+            raise GateError("E_NATIVE_DESCRIPTOR_METADATA", "Native intent metadata is missing or ambiguous")
+        row = candidates[0]
+        if (descriptor.get("BundleIdentifier") != BUNDLE or descriptor.get("TeamIdentifier") != TEAM
+                or identifier != BUNDLE + "." + row["intentIdentifier"]
+                or not row["parameters"] and observation["observedParameterKeys"]):
+            raise GateError("E_NATIVE_DESCRIPTOR_METADATA", "Native descriptor and current metadata do not agree")
+        rows.append({**row, "bundleIdentifier": BUNDLE,
+                     "shortcutActionIdentifier": identifier, "appIntentDescriptor": descriptor,
+                     "parameters": parameter_facts(row["parameters"]),
+                     "parameterMetadata": row["parameters"],
+                     "nativeDescriptorEvidence": {
+                         "sourceSha256": NATIVE_DESCRIPTORS_SHA256,
+                         "sourceInputSha256": observation["sourceInputSha256"],
+                         "sourceActionIndex": observation["sourceActionIndex"],
+                         "providerVersionAtCreation": native["providerVersionAtCreation"]}})
+    return rows
 
 
 def version_parts(value: str) -> tuple[int, ...]:
@@ -140,16 +193,18 @@ def callable_name(row: dict) -> str:
 
 def catalog(rows: list[dict], state: dict | None = None) -> dict:
     discovery = load_discovery()
-    main_rows = {row["intentIdentifier"]: row for row in discovery["actions"]
-                 if row["metadataContainerBundleIdentifier"] == BUNDLE}
+    metadata_rows = {row["intentIdentifier"]: row for row in discovery["actions"]}
+    expected_rows = {row["shortcutActionIdentifier"]: row for row in load_authoring_source()}
     original_ids = [row["appIntentDescriptor"]["AppIntentIdentifier"] for row in rows]
-    if len(original_ids) != len(set(original_ids)) or set(original_ids) != set(main_rows):
-        raise GateError("E_DISCOVERY_MAIN_SOURCE", "The original descriptor source does not match the main container")
+    if (len(original_ids) != len(set(original_ids))
+            or {row["shortcutActionIdentifier"] for row in rows} != set(expected_rows)):
+        raise GateError("E_DISCOVERY_MAIN_SOURCE", "The authoring source does not match its reviewed evidence")
     actions = []
     for row in rows:
-        native = main_rows[row["appIntentDescriptor"]["AppIntentIdentifier"]]
+        native = metadata_rows[row["appIntentDescriptor"]["AppIntentIdentifier"]]
         facts = {key: native[key] for key in ("title", "description", "discoverable", "openAppWhenRun", "availability")}
         facts["parameters"] = parameter_facts(native["parameters"])
+        facts["appIntentDescriptor"] = expected_rows[row["shortcutActionIdentifier"]]["appIntentDescriptor"]
         # Preserve all original 99 descriptor records; new metadata cannot
         # silently replace the reviewed authoring source.
         if any(json.dumps(row.get(key), sort_keys=True) != json.dumps(value, sort_keys=True) for key, value in facts.items()):
@@ -161,7 +216,7 @@ def catalog(rows: list[dict], state: dict | None = None) -> dict:
                         "authoringStatus": "NEEDS_PARAMETER_WIRE_EVIDENCE" if has_wire_parameters else "DESCRIPTOR_ONLY_CALL",
                         "nativeRuntimeStatus": "NOT_EXECUTED"})
     for row in discovery["actions"]:
-        if row["metadataContainerBundleIdentifier"] == BUNDLE:
+        if row["intentIdentifier"] in original_ids:
             continue
         # A Swift type in an extension does not establish the Shortcut action
         # identifier or whether its descriptor names the app or the extension.
@@ -176,6 +231,7 @@ def catalog(rows: list[dict], state: dict | None = None) -> dict:
                         "nativeRuntimeStatus": "NOT_EXECUTED"})
     return {"schema": "cherri.actions-app-catalog/v2", "sourceSha256": SOURCE_SHA256,
             "discoverySha256": DISCOVERY_SHA256, "metadataContainers": discovery["containers"],
+            "nativeDescriptorsSha256": NATIVE_DESCRIPTORS_SHA256,
             "providerVersion": VERSION, "count": len(actions),
             "parameterCount": sum(len(row["parameters"]) for row in actions),
             "descriptorSourceCount": len(rows), "discoveryOnlyCount": len(actions) - len(rows),
@@ -298,7 +354,7 @@ def main() -> int:
             result = capture_provider(args.app)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
         else:
-            rows = load_source()
+            rows = load_authoring_source()
             state = None
             if args.command == "compile" or args.enable_actions_app or args.provider_state:
                 state = provider_state(args.provider_state, args.enable_actions_app, args.platform)

@@ -42,14 +42,17 @@ class ProviderContract(unittest.TestCase):
         self.record = Path(self.folder.name) / "provider.json"
         self.state = fixture_state()
         self.record.write_text(json.dumps(self.state))
-        self.rows = adapter.load_source()
+        self.original_rows = adapter.load_source()
+        self.rows = adapter.load_authoring_source()
 
     def test_exact_extraction_is_recovered(self):
-        self.assertEqual(99, len(self.rows))
-        self.assertEqual(301, sum(len(x["parameters"]) for x in self.rows))
-        self.assertEqual({adapter.BUNDLE}, {x["bundleIdentifier"] for x in self.rows})
-        self.assertEqual(99, len({adapter.callable_name(x) for x in self.rows}))
-        self.assertEqual(13, sum(not x["parameters"] for x in self.rows))
+        self.assertEqual(99, len(self.original_rows))
+        self.assertEqual(301, sum(len(x["parameters"]) for x in self.original_rows))
+        self.assertEqual({adapter.BUNDLE}, {x["bundleIdentifier"] for x in self.original_rows})
+        self.assertEqual(99, len({adapter.callable_name(x) for x in self.original_rows}))
+        self.assertEqual(13, sum(not x["parameters"] for x in self.original_rows))
+        self.assertEqual(105, len(self.rows))
+        self.assertEqual(17, sum(not x["parameters"] for x in self.rows))
 
     def test_corrupt_extraction_fails_before_generation(self):
         source = Path(self.folder.name) / "changed.json"
@@ -93,16 +96,16 @@ class ProviderContract(unittest.TestCase):
         self.assertEqual("cherri.actions-app-catalog/v2", result["schema"])
         self.assertEqual(227, result["count"])
         self.assertEqual(570, result["parameterCount"])
-        self.assertEqual(99, result["descriptorSourceCount"])
-        self.assertEqual(128, result["discoveryOnlyCount"])
+        self.assertEqual(105, result["descriptorSourceCount"])
+        self.assertEqual(122, result["discoveryOnlyCount"])
         self.assertEqual(0, result["callableCount"])
         self.assertTrue(all(x["insertionSnippet"] is None for x in result["actions"]))
 
     def test_common_catalog_and_library_share_exact_supported_names(self):
         state = adapter.provider_state(self.record, True, "macos")
         result = adapter.catalog(self.rows, state)
-        self.assertEqual(13, result["callableCount"])
-        self.assertEqual(86, sum(x["authoringStatus"] == "NEEDS_PARAMETER_WIRE_EVIDENCE" for x in result["actions"]))
+        self.assertEqual(16, result["callableCount"])
+        self.assertEqual(88, sum(x["authoringStatus"] == "NEEDS_PARAMETER_WIRE_EVIDENCE" for x in result["actions"]))
         for mode in ("legacy", "v2"):
             code = adapter.library(self.rows, state, mode)
             for row in result["actions"]:
@@ -116,9 +119,9 @@ class ProviderContract(unittest.TestCase):
     def test_extension_discovery_never_invents_a_native_descriptor(self):
         result = adapter.catalog(self.rows, self.state)
         extension = [r for r in result["actions"] if r["appIntentDescriptor"] is None]
-        self.assertEqual(128, len(extension))
-        self.assertEqual(269, sum(len(r["parameters"]) for r in extension))
-        self.assertEqual(29, sum(not r["parameters"] for r in extension))
+        self.assertEqual(122, len(extension))
+        self.assertEqual(263, sum(len(r["parameters"]) for r in extension))
+        self.assertEqual(25, sum(not r["parameters"] for r in extension))
         for row in extension:
             self.assertFalse(row["canInsert"])
             self.assertIsNone(row["insertionSnippet"])
@@ -129,14 +132,15 @@ class ProviderContract(unittest.TestCase):
 
     def test_six_previously_missing_intents_have_exact_container_provenance(self):
         result = adapter.catalog(self.rows, self.state)
-        extension = {r["intentIdentifier"]: r for r in result["actions"] if r["appIntentDescriptor"] is None}
+        extension = {r["intentIdentifier"]: r for r in result["actions"]
+                     if r.get("metadataContainerBundleIdentifier") == adapter.BUNDLE + ".Intents-Extension"}
         names = {"ColorIntent", "IsConnectedToVPNIntent", "GetDeviceDetailsExtended",
                  "IsLowPowerModeIntent", "IsOnlineIntent", "SortListIntent"}
         self.assertTrue(names <= extension.keys())
         for name in names:
             self.assertEqual(adapter.BUNDLE + ".Intents-Extension", extension[name]["metadataContainerBundleIdentifier"])
             self.assertEqual("Intents_Extension." + name, extension[name]["fullyQualifiedTypeName"])
-        self.assertFalse(extension["IsConnectedToVPNIntent"]["availableOnTarget"])
+        self.assertFalse(extension["IsConnectedToVPNIntent"]["canInsert"])
         self.assertTrue(adapter.available(extension["IsConnectedToVPNIntent"], "ios", "27.0"))
         sources = {r["bundleIdentifier"]: r for r in result["metadataContainers"]}
         self.assertEqual("9b8ed9df8263aa549e7e649aefb28a363cca9f037176abdaea57123aedc705f3",
@@ -144,13 +148,44 @@ class ProviderContract(unittest.TestCase):
 
     def test_discovery_preserves_original_authoring_rows_and_raw_parameter_metadata(self):
         result = adapter.catalog(self.rows, self.state)
-        for original, current in zip(self.rows, result["actions"][:99]):
+        for original, current in zip(self.original_rows, result["actions"][:99]):
             for key, value in original.items():
                 self.assertEqual(json.dumps(value, sort_keys=True), json.dumps(current[key], sort_keys=True))
         sort = next(r for r in result["actions"] if r.get("intentIdentifier") == "SortListIntent")
         self.assertEqual(["list", "ascending", "sortType"], [p["name"] for p in sort["parameters"]])
         self.assertEqual("SortTypeAppEnum", sort["parameters"][2]["valueType"]["linkEnumeration"]["wrapper"]["identifier"])
         self.assertIn("typeSpecificMetadata", sort["parameterMetadata"][2])
+
+    def test_original_native_descriptors_are_joined_without_inventing_optional_flags(self):
+        observed = adapter.load_native_descriptors()["observations"]
+        self.assertEqual(9, len(observed))
+        rows = {r["shortcutActionIdentifier"]: r for r in self.rows}
+        for observation in observed:
+            row = rows[observation["shortcutActionIdentifier"]]
+            if "nativeDescriptorEvidence" not in row:
+                continue
+            self.assertEqual(observation["appIntentDescriptor"], row["appIntentDescriptor"])
+            self.assertNotIn("ActionRequiresAppInstallation", row["appIntentDescriptor"])
+            self.assertIsNone(row["nativeDescriptorEvidence"]["providerVersionAtCreation"])
+        calls = adapter.library(self.rows, self.state)
+        for name in ("GetDeviceDetailsExtended", "IsLowPowerModeIntent", "IsOnlineIntent"):
+            row = rows[adapter.BUNDLE + "." + name]
+            self.assertIn(adapter.callable_name(row) + "(", calls)
+        self.assertNotIn("appActionsIsConnectedToVPN(", calls)
+        self.assertNotIn("appActionsColor(", calls)
+        self.assertNotIn("appActionsSortList(", calls)
+
+    def test_mutated_native_observation_or_descriptor_is_rejected(self):
+        path = Path(self.folder.name) / "native-changed.json"
+        path.write_bytes(adapter.NATIVE_DESCRIPTORS.read_bytes() + b" ")
+        with self.assertRaises(adapter.GateError) as caught:
+            adapter.load_native_descriptors(path)
+        self.assertEqual("E_NATIVE_DESCRIPTOR_DIGEST", caught.exception.code)
+        changed = json.loads(json.dumps(self.rows))
+        changed[-1]["appIntentDescriptor"]["ActionRequiresAppInstallation"] = True
+        with self.assertRaises(adapter.GateError) as caught:
+            adapter.catalog(changed, self.state)
+        self.assertEqual("E_DISCOVERY_MAIN_SOURCE", caught.exception.code)
 
     def test_changed_discovery_or_original_source_cannot_replace_authoring_facts(self):
         source = Path(self.folder.name) / "changed-discovery.json"
@@ -258,13 +293,13 @@ class MetadataExtraction(unittest.TestCase):
 @unittest.skipUnless(os.environ.get("CHERRI_BIN"), "Set CHERRI_BIN for actual compiler qualification")
 class CompilerIntegration(unittest.TestCase):
     def test_descriptor_only_calls_use_the_real_compiler(self):
-        rows = adapter.load_source()
+        rows = adapter.load_authoring_source()
         state = fixture_state()
         compiler = Path(os.environ["CHERRI_BIN"])
         with tempfile.TemporaryDirectory() as folder:
             directory = Path(folder)
             for row in rows:
-                if row["parameters"]:
+                if row["parameters"] or not adapter.available(row, state["platform"], state["osVersion"]):
                     continue
                 for mode in ("legacy", "v2"):
                     with self.subTest(intent=row["shortcutActionIdentifier"], mode=mode):
@@ -280,7 +315,10 @@ class CompilerIntegration(unittest.TestCase):
                             self.assertEqual({"WFWorkflowActionIdentifier": "is.workflow.actions.nothing"}, actions[-1])
                         self.assertEqual(row["shortcutActionIdentifier"], actions[0]["WFWorkflowActionIdentifier"])
                         self.assertEqual(row["appIntentDescriptor"], actions[0]["WFWorkflowActionParameters"]["AppIntentDescriptor"])
-                        self.assertIs(actions[0]["WFWorkflowActionParameters"]["AppIntentDescriptor"]["ActionRequiresAppInstallation"], True)
+                        if "ActionRequiresAppInstallation" in row["appIntentDescriptor"]:
+                            self.assertIs(actions[0]["WFWorkflowActionParameters"]["AppIntentDescriptor"]["ActionRequiresAppInstallation"], True)
+                        else:
+                            self.assertNotIn("ActionRequiresAppInstallation", actions[0]["WFWorkflowActionParameters"]["AppIntentDescriptor"])
                         self.assertEqual("COMPILED_UNSIGNED", receipt["status"])
                         self.assertEqual(1, receipt["providerActionCount"])
                         self.assertFalse(receipt["executed"])
@@ -288,7 +326,7 @@ class CompilerIntegration(unittest.TestCase):
             self.assertFalse(list(directory.glob(".cherri-actions-*")))
 
     def test_named_result_is_consumed_in_both_modes(self):
-        rows, state = adapter.load_source(), fixture_state()
+        rows, state = adapter.load_authoring_source(), fixture_state()
         with tempfile.TemporaryDirectory() as folder:
             directory = Path(folder)
             source, output = directory / "consume.cherri", directory / "consume.shortcut"
@@ -315,7 +353,7 @@ class CompilerIntegration(unittest.TestCase):
                     self.assertIn(reference, list(output_references(consumer["WFWorkflowActionParameters"])))
 
     def test_overridden_descriptor_cannot_replace_existing_output(self):
-        rows, state = adapter.load_source(), fixture_state()
+        rows, state = adapter.load_authoring_source(), fixture_state()
         row = next(x for x in rows if x["appIntentDescriptor"]["AppIntentIdentifier"] == "IsLocationServicesEnabledIntent")
         wrong = {**row["appIntentDescriptor"], "ActionRequiresAppInstallation": 1}
         with tempfile.TemporaryDirectory() as folder:
@@ -328,6 +366,26 @@ class CompilerIntegration(unittest.TestCase):
             self.assertEqual("E_DESCRIPTOR", caught.exception.code)
             self.assertEqual(b"KEEP_PREVIOUS_OUTPUT", output.read_bytes())
             self.assertFalse(list(directory.glob(".cherri-actions-*")))
+
+    def test_ios_only_observed_descriptor_uses_the_real_compiler(self):
+        rows = adapter.load_authoring_source()
+        state = {**fixture_state(), "platform": "ios", "evidenceKind": "physical-device-inventory"}
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            for row in rows:
+                if ("nativeDescriptorEvidence" not in row or row["parameters"]
+                        or adapter.available(row, "macos", "27.0")
+                        or not adapter.available(row, "ios", "27.0")):
+                    continue
+                for mode in ("legacy", "v2"):
+                    with self.subTest(intent=row["shortcutActionIdentifier"], mode=mode):
+                        source, output = directory / "ios.cherri", directory / "ios.shortcut"
+                        source.write_text(adapter.callable_name(row) + "()\n")
+                        receipt = adapter.compile_source(Path(os.environ["CHERRI_BIN"]), source, output, mode, rows, state)
+                        retain_compiler_case(adapter.callable_name(row) + "-" + mode, source, output, receipt)
+                        actions = plistlib.loads(output.read_bytes())["WFWorkflowActions"]
+                        self.assertEqual(row["appIntentDescriptor"], actions[0]["WFWorkflowActionParameters"]["AppIntentDescriptor"])
+                        self.assertFalse(receipt["nativeRuntimeVerified"])
 
 
 if __name__ == "__main__":

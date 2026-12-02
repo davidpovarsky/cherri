@@ -21,13 +21,29 @@ serialization. Target-platform exclusions are retained. The other **86 actions**
 remain `NEEDS_PARAMETER_WIRE_EVIDENCE`; the adapter does not invent defaults,
 enum values, parameter keys, or entity encodings for them.
 
-The **128 extension records**, including **29 parameterless intents**, remain
-`NEEDS_NATIVE_DESCRIPTOR_EVIDENCE`. Their Swift identifiers and container bundle
-identity do not establish the exact Shortcut action identifier, descriptor or
-parameter encoding. They have no generated call name, descriptor or insertion
-snippet. A valid provider inventory does not enable them. All captured platform
-availability annotations are preserved; `IsConnectedToVPNIntent` specifically
-excludes macOS in this metadata.
+Original binary-plist Shortcuts independently establish descriptors for **six
+extension intents**. Four have no parameters in the current metadata:
+`GetDeviceDetailsExtended`, `IsLowPowerModeIntent`, `IsOnlineIntent` and
+`IsConnectedToVPNIntent`. The adapter declares these through the same existing
+compiler path, preserving the original descriptor exactly, including the absence
+of `ActionRequiresAppInstallation`. The first three are eligible on macOS;
+the VPN intent is excluded on macOS and remains gated by a real iOS provider
+inventory for iOS authoring.
+
+`ColorIntent` and `SortListIntent` have observed native descriptors but incomplete
+parameter wire evidence, so they join the **86 main-app parameterized intents**
+in `NEEDS_PARAMETER_WIRE_EVIDENCE` (**88 total**). The remaining **122 extension
+records**, including **25 parameterless intents**, stay
+`NEEDS_NATIVE_DESCRIPTOR_EVIDENCE`, with no generated call name, descriptor or
+insertion snippet. Their Swift identifiers and container bundle identity alone
+do not establish native descriptors or parameter encoding. A valid inventory
+does not enable these unsupported entries.
+
+The historical native samples do not record the provider's version when they
+were created. Their observed descriptors are joined to the independently captured
+4.0.1 metadata, while signed runtime verification of the installed version remains
+open. Native descriptor observation, current metadata and actual runtime are
+reported separately.
 
 The original historical `actions_app_bridge.py` / ShortcutKit build kit has not
 been recovered. This adapter uses Cherri's existing extension mechanism and does
@@ -74,14 +90,18 @@ python3 tools/actions-app/actions_app.py catalog --enable-actions-app \
   --provider-state /private/path/actions-provider.json --platform macos
 ```
 
-The catalog now uses `cherri.actions-app-catalog/v2`. Its first 99 records preserve
-the reviewed original records and authoring behavior. Additional extension
-records have null `cherriName`, `shortcutActionIdentifier` and
-`appIntentDescriptor`; clients must not construct these values from a Swift type
-or container bundle identifier. `descriptorSourceCount`, `discoveryOnlyCount`,
-`metadataContainers` and `discoverySha256` identify the two evidence sets.
+The catalog uses `cherri.actions-app-catalog/v2`. Its first 99 records preserve
+the reviewed original records and authoring behavior; six observed native
+extension descriptors follow. The remaining 122 extension records have null
+`cherriName`, `shortcutActionIdentifier` and `appIntentDescriptor`; clients must
+not construct these values from a Swift type or container bundle identifier.
+`descriptorSourceCount` (105), `discoveryOnlyCount` (122), `metadataContainers`,
+`discoverySha256` and `nativeDescriptorsSha256` identify the evidence sets.
 
-The original descriptor source produces the temporary external definitions.
+The original descriptor source plus the observed native descriptors produce the
+temporary external definitions. Seventeen records have no parameters; platform
+availability leaves 16 eligible on macOS. Discovery-only and parameterized
+records do not enter the external library.
 Consumers should use `canInsert`, `insertionSnippet`, `authoringStatus` and
 `nativeRuntimeStatus`, and should not treat discovery as execution evidence.
 This adapter's catalog is separate from the compiler's canonical built-in count.
@@ -159,6 +179,16 @@ The loader verifies this separately from the historical descriptor source and
 compares all 99 main-app metadata records with their original authoring facts.
 Full parameter metadata is retained without inventing native parameter encodings.
 
+`source/4.0.1/actions-app-native-descriptors.json` records nine public descriptor
+shapes observed in retained original binary-plist Shortcuts. Three match existing
+main-app records; six establish the additional extension descriptors. It contains
+no original Shortcut bodies, user values, variable names or private filenames.
+Original input hashes and action positions preserve the evidence join. Its digest
+is `03108b4bd29e548948afc7537a800713cd775b367acc4d4e5b61cccd3ce8f166`.
+The adapter checks that native descriptor identity agrees with the current
+metadata before adding authoring rows. It never adds an installation flag absent
+from an observed descriptor.
+
 To reproduce discovery from an authorized existing installation, write a new file:
 
 ```sh
@@ -189,8 +219,9 @@ while preserving prior output. These checks do not invoke the provider or
 prove installation. Without `CHERRI_BIN`, the compiler test is explicitly skipped.
 
 The six identifiers absent from the original main-app extraction are present in
-the newly captured extension metadata:
+the newly captured extension metadata and retained original native descriptors:
 `ColorIntent`, `IsConnectedToVPNIntent`, `GetDeviceDetailsExtended`,
 `IsLowPowerModeIntent`, `IsOnlineIntent` and `SortListIntent`.
-Their discovery gap is resolved. Native descriptors, parameter wire encoding,
-consumer integration and signed runtime qualification remain separate work.
+Their discovery and descriptor gaps are resolved. Parameter wire encoding for
+the two parameterized intents, consumer integration and signed runtime
+qualification remain separate work.
