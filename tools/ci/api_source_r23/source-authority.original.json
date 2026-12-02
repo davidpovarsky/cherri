@@ -1,0 +1,38 @@
+{
+  "R23": null,
+  "apiPublicMapOriginal": {
+    "bytes": 2468456,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/publication-01/published-file-map.original.json",
+    "sha256": "8e703f9d4553625ad31e01c65f60004c3227242e54604ac290bb461dbbed053a"
+  },
+  "apiPublicationOriginal": {
+    "bytes": 4638,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/publication-01/result.original.json",
+    "sha256": "b97254a5693e53f1d43839fbf025a70b4003b5e8eef92fb15b239c412d1561e3"
+  },
+  "fileCount": 8607,
+  "filesSHA256": "0bd228f703cd720a5e9a1d011caef6df9b8aa7be5dd1c5a583fd48d44584f863",
+  "formalAcceptance": false,
+  "gitPush": null,
+  "normalConstructor": null,
+  "normalOriginalObjectPublisher": null,
+  "originalApiOperations": [
+    "create_tree",
+    "create_commit",
+    "create_branch"
+  ],
+  "parents": [
+    "eb5f1841b1a8b69cce6608a37acacb1040264bf7"
+  ],
+  "preservedGCPConstructorRefusal": {
+    "floorUnchanged": true,
+    "initialFreeFloorBytes": 5368709120,
+    "invocations": 0
+  },
+  "publicationStatus": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE",
+  "schema": "cherri-api-source-hosted-authority/1",
+  "source": "413da4a9deb6d15f6f3505b1cf73e6c444deb397",
+  "sourceQualification": null,
+  "sourceRef": "refs/heads/agent/cherri-p10r15-ui-r23-eb5f1841-20261202",
+  "tree": "f66a3e0287c0cab7bb07b29a8cb9c15918e32edc"
+}
