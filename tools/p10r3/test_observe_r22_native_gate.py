@@ -296,7 +296,7 @@ class OriginalR22CaptureTests(unittest.TestCase):
         consumer = REPO / "tools/language-acceptance/final_gate_native.go"
         source = consumer.read_bytes()
         self.assertEqual(observer.digest(source),
-                         "56b47354a43140124a39737f0691b9cda5fcf572d9f57b6f3780f5ec09a53a0c")
+                         "ca7f4b6162645bb94f2ad603c658557f970be6fe386077d07c239422a250c6c0")
         self.assertIn(b'native.RuntimeStep, "Run iOS 27 Shortcuts Runtime PoC")', source)
         self.assertIn(b'marker := "IOS27_SHORTCUTS_RUNTIME_POC=PASS (All 5 fixtures verified pass)"', source)
         self.assertIn(b'count != 1 || !bytes.Contains(log, []byte("scripts/ios27_runtime_poc.sh"))', source)
@@ -405,6 +405,39 @@ class OriginalR22CaptureTests(unittest.TestCase):
             with self.assertRaisesRegex(observer.Rejected, "PUBLIC_NATIVE_FINAL_GUARDS"):
                 observer.emit_public_result(healthy, None, sink)
             self.assertEqual(sink.getvalue(), b"")
+
+    def test_changed_current_consumer_cannot_start_the_observer(self):
+        consumer = REPO / "tools/language-acceptance/final_gate_native.go"
+        source = consumer.read_bytes()
+        read_bytes = Path.read_bytes
+        faults = (
+            ("runtime_step", b'Run iOS 27 Shortcuts Runtime PoC',
+             b'Run iOS 27 Shortcuts Runtime PoX'),
+            ("terminal", b'All 5 fixtures verified pass',
+             b'All 4 fixtures verified pass'),
+            ("command_guard", b'scripts/ios27_runtime_poc.sh',
+             b'scripts/ios27_runtime_bad.sh'),
+            ("complete_metadata", b'json:"complete,omitempty"',
+             b'json:"Complete,omitempty"'),
+        )
+        for name, before, after in faults:
+            with self.subTest(boundary=name):
+                self.assertIn(before, source)
+                changed = source.replace(before, after, 1)
+                self.assertNotEqual(changed, source)
+                self.assertEqual(len(changed), len(source))
+
+                def changed_read(path):
+                    return changed if path == consumer else read_bytes(path)
+
+                with mock.patch.object(Path, "read_bytes", changed_read), \
+                     mock.patch.object(self, "run_synthetic_main") as observation:
+                    with self.assertRaisesRegex(
+                            AssertionError,
+                            "ca7f4b6162645bb94f2ad603c658557f970be6fe386077d07c239422a250c6c0"):
+                        self.test_actual_main_retains_original_consumer_log_contract()
+                    observation.assert_not_called()
+                self.assertEqual(self.invocations, [])
 
     def test_workflow_preserves_every_original_step_and_publication_rule(self):
         path = HERE.parents[1] / ".github/workflows/ios27-shortcuts-runtime-poc.yml"
