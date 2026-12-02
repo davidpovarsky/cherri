@@ -1344,15 +1344,15 @@ func makeConditionalAction(t *token) {
 	switch t.valueType {
 	case If:
 		var cond = t.value.(WFConditions)
-		for _, item := range cond.conditions {
-			reference := legacyConditionalReference(item.arguments)
-			opaqueReference = opaqueReference || requireNumberLegacyTokenExplicit(reference)
-		}
 		if len(cond.conditions) == 0 {
 			exit("E_CONDITION_INPUT: a conditional requires at least one input")
 		}
 		if len(cond.conditions) > 1 && iosVersion < 18 {
 			exit("E_CONDITION_TARGET: old-target compound conditions must be lowered before native emission")
+		}
+		for _, item := range cond.conditions {
+			reference := legacyConditionalReference(item.arguments)
+			opaqueReference = opaqueReference || requireNumberLegacyTokenExplicit(reference)
 		}
 		spec := ConditionSpec{
 			GroupingIdentifier: t.ident,
