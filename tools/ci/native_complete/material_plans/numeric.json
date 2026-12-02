@@ -1,0 +1,19 @@
+{
+  "attemptNonce": "a4eb69a02faa4052a10ca45fba67f732",
+  "compilerDirectory": "compiler-source",
+  "compilerSource": {
+    "commitSha": "69af0c7809511e6ef052ecbae7ce653fc21c22e9",
+    "treeSha": "3b85b439f769719f502aad66339d4f5584339829"
+  },
+  "goBinary": {
+    "bytes": 13565385,
+    "path": "/home/runner/work/cherri/cherri/controller/native-toolchain/toolchain/golang.org/toolchain@v0.0.1-go1.24.13.linux-arm64/bin/go",
+    "sha256": "aedb1694ac1516bbd353a7c737f31be252f59f17746133d46f9e77f2f5fe9d22"
+  },
+  "outputDirectory": "evidence/material-numeric-a4eb69a02faa4052a10ca45fba67f732",
+  "packetInput": null,
+  "packetToken": null,
+  "producer": "numeric",
+  "schema": "cherri-native-material-producer-plan/1",
+  "sourceInventory": "tools/ci/native_complete/source-authority.original.json"
+}
