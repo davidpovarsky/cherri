@@ -1,0 +1,57 @@
+name: Read Completed L macOS Job Log
+
+"on": create
+
+permissions:
+  contents: read
+  actions: read
+  checks: read
+
+concurrency:
+  group: probe/cherri-p10r15-l-macos-terminal-job-log-20261202
+  cancel-in-progress: false
+
+jobs:
+  read-existing-evidence:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-l-macos-terminal-job-log-20261202' &&
+      github.ref == 'refs/heads/probe/cherri-p10r15-l-macos-terminal-job-log-20261202' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact diagnostic controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the immutable target source
+        uses: actions/checkout@v6
+        with:
+          ref: c06355719f22877270a913cdcf92ff64ed120bb8
+          path: producer
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Read only the fixed original failure evidence
+        timeout-minutes: 7
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 -I -B controller/tools/ci/existing_failure_readonly/observe.py
+
+      - name: Retain sealed originals and the safe diagnostic summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: existing-l-macos-terminal-job-log-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/cherri-existing-l-macos-terminal-job-log-${{ github.run_id }}-1/public/summary.json
+            ${{ runner.temp }}/cherri-existing-l-macos-terminal-job-log-${{ github.run_id }}-1/public/diagnostic-originals.zip.p7m
+          if-no-files-found: error
+          retention-days: 30
