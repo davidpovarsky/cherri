@@ -12,6 +12,9 @@ MODULE = Path(__file__).parents[1] / "actions_app.py"
 spec = importlib.util.spec_from_file_location("actions_app", MODULE)
 adapter = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(adapter)
+extract_spec = importlib.util.spec_from_file_location("extract_discovery", MODULE.with_name("extract_discovery.py"))
+extractor = importlib.util.module_from_spec(extract_spec)
+extract_spec.loader.exec_module(extractor)
 
 
 def fixture_state():
@@ -87,7 +90,11 @@ class ProviderContract(unittest.TestCase):
 
     def test_disabled_catalog_cannot_insert(self):
         result = adapter.catalog(self.rows)
-        self.assertEqual(99, result["count"])
+        self.assertEqual("cherri.actions-app-catalog/v2", result["schema"])
+        self.assertEqual(227, result["count"])
+        self.assertEqual(570, result["parameterCount"])
+        self.assertEqual(99, result["descriptorSourceCount"])
+        self.assertEqual(128, result["discoveryOnlyCount"])
         self.assertEqual(0, result["callableCount"])
         self.assertTrue(all(x["insertionSnippet"] is None for x in result["actions"]))
 
@@ -99,11 +106,64 @@ class ProviderContract(unittest.TestCase):
         for mode in ("legacy", "v2"):
             code = adapter.library(self.rows, state, mode)
             for row in result["actions"]:
-                self.assertEqual(row["canInsert"], ("' " + row["cherriName"] + "(") in code)
+                declared = row["cherriName"] is not None and ("' " + row["cherriName"] + "(") in code
+                self.assertEqual(row["canInsert"], declared)
                 self.assertEqual("NOT_EXECUTED", row["nativeRuntimeStatus"])
             self.assertNotIn("rawAction", code)
             self.assertNotIn("native.action", code)
             self.assertIn('"ActionRequiresAppInstallation": true', code)
+
+    def test_extension_discovery_never_invents_a_native_descriptor(self):
+        result = adapter.catalog(self.rows, self.state)
+        extension = [r for r in result["actions"] if r["appIntentDescriptor"] is None]
+        self.assertEqual(128, len(extension))
+        self.assertEqual(269, sum(len(r["parameters"]) for r in extension))
+        self.assertEqual(29, sum(not r["parameters"] for r in extension))
+        for row in extension:
+            self.assertFalse(row["canInsert"])
+            self.assertIsNone(row["insertionSnippet"])
+            self.assertIsNone(row["shortcutActionIdentifier"])
+            self.assertIsNone(row["cherriName"])
+            self.assertEqual("NEEDS_NATIVE_DESCRIPTOR_EVIDENCE", row["authoringStatus"])
+            self.assertEqual("NOT_EXECUTED", row["nativeRuntimeStatus"])
+
+    def test_six_previously_missing_intents_have_exact_container_provenance(self):
+        result = adapter.catalog(self.rows, self.state)
+        extension = {r["intentIdentifier"]: r for r in result["actions"] if r["appIntentDescriptor"] is None}
+        names = {"ColorIntent", "IsConnectedToVPNIntent", "GetDeviceDetailsExtended",
+                 "IsLowPowerModeIntent", "IsOnlineIntent", "SortListIntent"}
+        self.assertTrue(names <= extension.keys())
+        for name in names:
+            self.assertEqual(adapter.BUNDLE + ".Intents-Extension", extension[name]["metadataContainerBundleIdentifier"])
+            self.assertEqual("Intents_Extension." + name, extension[name]["fullyQualifiedTypeName"])
+        self.assertFalse(extension["IsConnectedToVPNIntent"]["availableOnTarget"])
+        self.assertTrue(adapter.available(extension["IsConnectedToVPNIntent"], "ios", "27.0"))
+        sources = {r["bundleIdentifier"]: r for r in result["metadataContainers"]}
+        self.assertEqual("9b8ed9df8263aa549e7e649aefb28a363cca9f037176abdaea57123aedc705f3",
+                         sources[adapter.BUNDLE + ".Intents-Extension"]["metadataSha256"])
+
+    def test_discovery_preserves_original_authoring_rows_and_raw_parameter_metadata(self):
+        result = adapter.catalog(self.rows, self.state)
+        for original, current in zip(self.rows, result["actions"][:99]):
+            for key, value in original.items():
+                self.assertEqual(json.dumps(value, sort_keys=True), json.dumps(current[key], sort_keys=True))
+        sort = next(r for r in result["actions"] if r.get("intentIdentifier") == "SortListIntent")
+        self.assertEqual(["list", "ascending", "sortType"], [p["name"] for p in sort["parameters"]])
+        self.assertEqual("SortTypeAppEnum", sort["parameters"][2]["valueType"]["linkEnumeration"]["wrapper"]["identifier"])
+        self.assertIn("typeSpecificMetadata", sort["parameterMetadata"][2])
+
+    def test_changed_discovery_or_original_source_cannot_replace_authoring_facts(self):
+        source = Path(self.folder.name) / "changed-discovery.json"
+        source.write_bytes(adapter.DISCOVERY.read_bytes() + b" ")
+        with self.assertRaises(adapter.GateError) as caught:
+            adapter.load_discovery(source)
+        self.assertEqual("E_DISCOVERY_DIGEST", caught.exception.code)
+        for value in ("changed title", False):
+            changed = json.loads(json.dumps(self.rows))
+            changed[0]["title"] = value
+            with self.assertRaises(adapter.GateError) as caught:
+                adapter.catalog(changed)
+            self.assertEqual("E_DISCOVERY_MAIN_SOURCE", caught.exception.code)
 
     def test_descriptor_guard_rejects_identity_type_and_availability_changes(self):
         row = next(x for x in self.rows if x["appIntentDescriptor"]["AppIntentIdentifier"] == "GetPrinters")
@@ -145,6 +205,54 @@ class ProviderContract(unittest.TestCase):
         self.assertNotEqual(0, result.returncode)
         self.assertEqual("E_PROVIDER_DISABLED", json.loads(result.stderr)["code"])
         self.assertEqual(b"existing", output.read_bytes())
+
+
+class MetadataExtraction(unittest.TestCase):
+    def make_container(self, container, bundle, layout, version="4.0.1"):
+        # Small synthetic filesystem fixtures exercise enumeration, never
+        # installation or runtime qualification of a provider.
+        contents = container / "Contents" if layout == "macos" else container
+        contents.mkdir(parents=True)
+        (contents / "Info.plist").write_bytes(plistlib.dumps({
+            "CFBundleIdentifier": bundle, "CFBundleShortVersionString": version,
+            "CFBundleVersion": "fixture", "CFBundleSupportedPlatforms": ["MacOSX" if layout == "macos" else "iPhoneOS"]}))
+        metadata = contents / ("Resources/Metadata.appintents" if layout == "macos" else "Metadata.appintents")
+        metadata.mkdir(parents=True)
+        (metadata / "extract.actionsdata").write_text(json.dumps({"actions": {
+            "RepeatedIntent": {"identifier": "RepeatedIntent", "parameters": [],
+                               "title": {"key": "Synthetic fixture"}}}}))
+        return contents
+
+    def test_main_and_each_extension_are_enumerated_without_identifier_collapse(self):
+        for layout, folder in (("macos", "Extensions"), ("macos", "PlugIns"), ("ios", "PlugIns")):
+            with self.subTest(layout=layout, folder=folder), tempfile.TemporaryDirectory() as tmp:
+                app = Path(tmp) / "Actions.app"
+                root = self.make_container(app, adapter.BUNDLE, layout)
+                self.make_container(root / folder / "One.appex", adapter.BUNDLE + ".One", layout)
+                self.make_container(root / folder / "Two.appex", adapter.BUNDLE + ".Two", layout)
+                result = extractor.extract(app)
+                self.assertEqual(3, result["count"])
+                self.assertEqual(3, len(result["containers"]))
+                self.assertEqual(3, len({r["metadataContainerBundleIdentifier"] for r in result["actions"]}))
+                self.assertEqual(result, extractor.extract(app))
+                self.assertFalse(result["nativeRuntimeVerified"])
+                self.assertTrue(all("appIntentDescriptor" not in row for row in result["actions"]))
+
+    def test_extension_version_mismatch_fails_before_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp) / "Actions.app"
+            root = self.make_container(app, adapter.BUNDLE, "macos")
+            self.make_container(root / "Extensions/One.appex", adapter.BUNDLE + ".One", "macos", "4.0.2")
+            with self.assertRaisesRegex(ValueError, "identity/version"):
+                extractor.extract(app)
+
+    def test_duplicate_json_keys_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp) / "Actions.app"
+            root = self.make_container(app, adapter.BUNDLE, "macos")
+            (root / "Resources/Metadata.appintents/extract.actionsdata").write_text('{"actions": {}, "actions": {}}')
+            with self.assertRaisesRegex(ValueError, "Duplicate metadata key"):
+                extractor.extract(app)
 
 
 @unittest.skipUnless(os.environ.get("CHERRI_BIN"), "Set CHERRI_BIN for actual compiler qualification")

@@ -18,6 +18,8 @@ import tempfile
 
 SOURCE = Path(__file__).parent / "source/4.0.1/actions-app-intents.json"
 SOURCE_SHA256 = "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c062"
+DISCOVERY = Path(__file__).parent / "source/4.0.1/actions-app-discovery.json"
+DISCOVERY_SHA256 = "c97a98e809d03c26333f4fd48aa0a89ce7882825184a154a76452019a377e3eb"
 VERSION = "4.0.1"
 BUNDLE = "com.sindresorhus.Actions"
 TEAM = "YG56YK5RN5"
@@ -42,6 +44,30 @@ def load_source(path: Path = SOURCE) -> list[dict]:
     if len(rows) != 99 or sum(len(row["parameters"]) for row in rows) != 301:
         raise GateError("E_SOURCE_INVENTORY", "The pinned extraction inventory is inconsistent")
     return rows
+
+
+def load_discovery(path: Path = DISCOVERY) -> dict:
+    data = path.read_bytes()
+    if digest(data) != DISCOVERY_SHA256:
+        raise GateError("E_DISCOVERY_DIGEST", "The container discovery differs from its reviewed 4.0.1 source")
+    result = json.loads(data)
+    rows = result["actions"]
+    if (result.get("schema") != "cherri.actions-app-discovery/v1"
+            or result.get("providerBundleIdentifier") != BUNDLE
+            or result.get("providerVersion") != VERSION
+            or result.get("count") != 227 or len(rows) != 227
+            or result.get("parameterCount") != 570
+            or sum(len(row["parameters"]) for row in rows) != 570
+            or len({(row["metadataContainerBundleIdentifier"], row["intentIdentifier"]) for row in rows}) != 227):
+        raise GateError("E_DISCOVERY_INVENTORY", "The pinned container discovery inventory is inconsistent")
+    return result
+
+
+def parameter_facts(parameters: list[dict]) -> list[dict]:
+    # Numeric valueType identifiers stay opaque metadata, not native encodings.
+    return [{"name": p["name"], "title": p.get("title", {}).get("key", ""),
+             "optional": p.get("isOptional", False), "valueType": p.get("valueType"),
+             "isInput": p.get("isInput", False)} for p in parameters]
 
 
 def version_parts(value: str) -> tuple[int, ...]:
@@ -108,22 +134,51 @@ def callable_name(row: dict) -> str:
         suffix = suffix[:-6]
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", suffix):
         raise GateError("E_INTENT_NAME", "The observed intent cannot be expressed as a Cherri identifier")
-    # Do not start with a Legacy keyword: a standalone "actions..." call is
-    # currently consumed by its action-declaration scanner.
+    # Retain the established external-call namespace in both dialects.
     return "appActions" + suffix
 
 
 def catalog(rows: list[dict], state: dict | None = None) -> dict:
+    discovery = load_discovery()
+    main_rows = {row["intentIdentifier"]: row for row in discovery["actions"]
+                 if row["metadataContainerBundleIdentifier"] == BUNDLE}
+    original_ids = [row["appIntentDescriptor"]["AppIntentIdentifier"] for row in rows]
+    if len(original_ids) != len(set(original_ids)) or set(original_ids) != set(main_rows):
+        raise GateError("E_DISCOVERY_MAIN_SOURCE", "The original descriptor source does not match the main container")
     actions = []
     for row in rows:
+        native = main_rows[row["appIntentDescriptor"]["AppIntentIdentifier"]]
+        facts = {key: native[key] for key in ("title", "description", "discoverable", "openAppWhenRun", "availability")}
+        facts["parameters"] = parameter_facts(native["parameters"])
+        # Preserve all original 99 descriptor records; new metadata cannot
+        # silently replace the reviewed authoring source.
+        if any(json.dumps(row.get(key), sort_keys=True) != json.dumps(value, sort_keys=True) for key, value in facts.items()):
+            raise GateError("E_DISCOVERY_MAIN_SOURCE", "Observed main metadata differs from the original descriptor source")
         has_wire_parameters = bool(row["parameters"])
         can_insert = state is not None and not has_wire_parameters and available(row, state["platform"], state["osVersion"])
         actions.append({**row, "cherriName": callable_name(row), "canInsert": can_insert,
                         "insertionSnippet": callable_name(row) + "()" if can_insert else None,
                         "authoringStatus": "NEEDS_PARAMETER_WIRE_EVIDENCE" if has_wire_parameters else "DESCRIPTOR_ONLY_CALL",
                         "nativeRuntimeStatus": "NOT_EXECUTED"})
-    return {"schema": "cherri.actions-app-catalog/v1", "sourceSha256": SOURCE_SHA256,
-            "providerVersion": VERSION, "count": len(actions), "parameterCount": 301,
+    for row in discovery["actions"]:
+        if row["metadataContainerBundleIdentifier"] == BUNDLE:
+            continue
+        # A Swift type in an extension does not establish the Shortcut action
+        # identifier or whether its descriptor names the app or the extension.
+        # Even a parameterless intent requires that original native evidence.
+        actions.append({**row, "bundleIdentifier": BUNDLE,
+                        "parameters": parameter_facts(row["parameters"]),
+                        "parameterMetadata": row["parameters"],
+                        "shortcutActionIdentifier": None, "appIntentDescriptor": None,
+                        "cherriName": None, "canInsert": False, "insertionSnippet": None,
+                        "availableOnTarget": None if state is None else available(row, state["platform"], state["osVersion"]),
+                        "authoringStatus": "NEEDS_NATIVE_DESCRIPTOR_EVIDENCE",
+                        "nativeRuntimeStatus": "NOT_EXECUTED"})
+    return {"schema": "cherri.actions-app-catalog/v2", "sourceSha256": SOURCE_SHA256,
+            "discoverySha256": DISCOVERY_SHA256, "metadataContainers": discovery["containers"],
+            "providerVersion": VERSION, "count": len(actions),
+            "parameterCount": sum(len(row["parameters"]) for row in actions),
+            "descriptorSourceCount": len(rows), "discoveryOnlyCount": len(actions) - len(rows),
             "callableCount": sum(a["canInsert"] for a in actions), "actions": actions}
 
 
