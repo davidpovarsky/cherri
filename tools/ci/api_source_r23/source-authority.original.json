@@ -1,0 +1,55 @@
+{
+  "R23": null,
+  "apiPublicMapOriginal": {
+    "bytes": 2469715,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/debug-export-docs-b93b1f38-integration-01/api-publication-01/published-file-map.original.json",
+    "sha256": "89851a697ef004909ab13590b436eb9cea00575771248e602e12dbd1c3e16345"
+  },
+  "apiPublicationOriginal": {
+    "bytes": 7644,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/debug-export-docs-b93b1f38-integration-01/api-publication-01/result.original.json",
+    "sha256": "a57de8fd6d26d28c0a04c0ac513d3acd644d6c14114db04596c3769203364049"
+  },
+  "fileCount": 8614,
+  "filesSHA256": "1dec0587f6ea7f9f4850b4ea751fb5e1d6d1a98c3ada34f0e77b218937c59844",
+  "formalAcceptance": false,
+  "gitPush": null,
+  "normalConstructor": null,
+  "normalOriginalObjectPublisher": null,
+  "originalApiOperations": [
+    {
+      "bytes": 20761,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/debug-export-docs-b93b1f38-integration-01/api-publication-01/mutation-01.original.json",
+      "sha256": "0ef747265a30d23337b2d7171326a252c34c598a41cf6988a6dcb49e7a839b74"
+    },
+    {
+      "bytes": 635,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/debug-export-docs-b93b1f38-integration-01/api-publication-01/mutation-02.original.json",
+      "sha256": "5bfe1760f887628bd467be841d95eca65c0792d1b7c89a87faf36552d62f107e"
+    },
+    {
+      "bytes": 890,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/debug-export-docs-b93b1f38-integration-01/api-publication-01/mutation-03.original.json",
+      "sha256": "6d530d1f7c942e08a1bac459ef6be78ebf7bbee7220d8bad749d886f106c43b9"
+    },
+    {
+      "bytes": 486,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/debug-export-docs-b93b1f38-integration-01/api-publication-01/mutation-04.original.json",
+      "sha256": "e7d1eba76538dbe2a05921076c40fac38cd214e89393020b4703c2c62dcda5cb"
+    }
+  ],
+  "parents": [
+    "b93b1f38afb09822241ce555b3c6bb83111a3569"
+  ],
+  "preservedGCPConstructorRefusal": {
+    "floorUnchanged": true,
+    "initialFreeFloorBytes": 5368709120,
+    "invocations": 0
+  },
+  "publicationStatus": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE",
+  "schema": "cherri-api-source-hosted-authority/1",
+  "source": "4aace84dcaac750db0b2b239798399b5066f93d9",
+  "sourceQualification": null,
+  "sourceRef": "refs/heads/agent/cherri-p10r15-debug-export-docs-20261202",
+  "tree": "ec4a713d67d1d0fbc4112b2cae207cbd74dbdb9b"
+}
