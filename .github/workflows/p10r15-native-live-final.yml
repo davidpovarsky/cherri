@@ -1,0 +1,64 @@
+# Source-only template. No controller commit or provider run is selected.
+# Bind every ${...} token and review the exact activation delta before publication.
+name: Native Original Live Signing Producer 69af0c78
+
+"on": create
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cherri-native-live-69714daa00bf4cf58c69d82c289691e2-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-live:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-native-live-69af0c78-final-20261202' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    env:
+      GOCACHE: ${{ github.workspace }}/controller/native-toolchain/build-cache
+      GOMODCACHE: ${{ github.workspace }}/controller/native-toolchain/module-cache
+      GOPROXY: 'off'
+      GOSUMDB: 'off'
+    steps:
+      - name: Check out exact reviewed controller
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out exact final compiler source
+        timeout-minutes: 2
+        uses: actions/checkout@v6
+        with:
+          ref: 69af0c7809511e6ef052ecbae7ce653fc21c22e9
+          path: controller/compiler-source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Create this job's isolated evidence parent
+        timeout-minutes: 1
+        run: mkdir -m 700 -- controller/evidence
+      - name: Prepare the exact original Go toolchain and modules
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_complete/prepare_material_toolchain.py
+      - name: Execute the exact source-owned live producer once
+        timeout-minutes: 26
+        run: /usr/bin/python3 -I -B controller/tools/ci/native_complete/live_signing_driver.py --plan tools/ci/native_complete/live_signing_plan.json
+      - name: Retain complete original producer custody
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-native-live-69af0c78-${{ github.run_id }}-${{ github.run_attempt }}
+          path: controller/evidence
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
