@@ -1,0 +1,51 @@
+name: P10R15 Final Compiler Source Publication
+"on": create
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cherri-final-compiler-source-publication-20261202
+  cancel-in-progress: false
+
+jobs:
+  publish-final-compiler-source:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-final-compiler-source-20261202' &&
+      github.ref == 'refs/heads/probe/cherri-p10r15-final-compiler-source-20261202' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact event controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the exact unchanged public S2 source
+        uses: actions/checkout@v6
+        with:
+          ref: 51160261e2845cea7448ad96ff07839ae6b126f8
+          path: producer
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Publish unchanged S2 through the exact nonforce protocol
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/final_compiler_source_publish/publish.py
+
+      - name: Retain publication originals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-compiler-source-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-final-compiler-source-publish-${{ github.run_id }}-1/evidence
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
