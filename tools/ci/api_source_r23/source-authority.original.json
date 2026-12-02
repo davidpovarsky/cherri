@@ -1,0 +1,45 @@
+{
+  "R23": null,
+  "apiPublicMapOriginal": {
+    "bytes": 2468103,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/seven-file-integration-9f542538-preparation-01/api-publication-01/published-file-map.original.json",
+    "sha256": "c9b9fe10342d88854c38cdb151a568fadbfd9dabc8c1a94582f396ccee678a16"
+  },
+  "apiPublicationOriginal": {
+    "bytes": 5665,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/seven-file-integration-9f542538-preparation-01/api-publication-01/result.original.json",
+    "sha256": "7d3d7fbe991939a048c44293572723381a99dcf3ce555a67248f8b799bea37f2"
+  },
+  "fileCount": 8607,
+  "filesSHA256": "dac45dfd5c9d64e4262aec932827f2e0e3fca1bf3661beebe248f853c48229de",
+  "formalAcceptance": false,
+  "gitPush": null,
+  "normalConstructor": null,
+  "normalOriginalObjectPublisher": null,
+  "originalApiOperations": [
+    "create_blob",
+    "create_blob",
+    "create_blob",
+    "create_blob",
+    "create_blob",
+    "create_blob",
+    "create_blob",
+    "create_tree",
+    "create_commit",
+    "create_branch"
+  ],
+  "parents": [
+    "9f542538703c4ad5c79710ae5b735c131907f8d8"
+  ],
+  "preservedGCPConstructorRefusal": {
+    "floorUnchanged": true,
+    "initialFreeFloorBytes": 5368709120,
+    "invocations": 0
+  },
+  "publicationStatus": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE",
+  "schema": "cherri-api-source-hosted-authority/1",
+  "source": "6bcc2dbc55e95568233544d3aadbbfe99aa1fa57",
+  "sourceQualification": null,
+  "sourceRef": "refs/heads/agent/cherri-p10r15-full-go-suite-integrated-20261202",
+  "tree": "6a7347144335ac26264df1c821264a2bf0217e4c"
+}
