@@ -54,6 +54,20 @@ query the machine-readable action catalog instead of parsing docs by hand:
 sh "$SKILL_DIR/scripts/catalog.sh" 'is.workflow.actions.alert'
 ```
 
+For the optional third-party **Actions** app, use the same packaged catalog
+adapter for search, eligibility and unsigned compilation:
+
+```sh
+sh "$SKILL_DIR/scripts/actions-app.sh" search --query 'Is Online'
+```
+
+This search exposes observed metadata with insertion disabled. Follow
+[Actions provider authoring](references/actions-app.md) to activate a current
+target-device inventory, select an eligible named snippet, and compile it.
+Keep Actions provider calls separate from the compiler's built-in catalog;
+metadata or a Mac installation does not establish an iOS installation or native
+execution.
+
 3. Consult local documentation when syntax, types, includes, imports, signing, or decompilation is uncertain. Documentation comes from the platform docs repository (`CHERRI_DOCS_REPO`, default: the davidpovarsky/cherrilang.org fork; override in the environment if needed):
 
 ```sh

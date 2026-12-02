@@ -21,6 +21,13 @@ import zipfile
 PREFIX = "cherri-shortcuts/"
 RECEIPT = PREFIX + "package-manifest.json"
 SHA = re.compile(r"^[0-9a-f]{40}$")
+ACTIONS_PROVIDER_FILES = (
+    "tools/actions-app/actions_app.py",
+    "tools/actions-app/consumer.py",
+    "tools/actions-app/source/4.0.1/actions-app-intents.json",
+    "tools/actions-app/source/4.0.1/actions-app-discovery.json",
+    "tools/actions-app/source/4.0.1/actions-app-native-descriptors.json",
+)
 
 
 def checked(command, cwd=None):
@@ -46,7 +53,7 @@ def committed_files(repo, commit):
     if actual != commit:
         raise ValueError("skill commit resolution mismatch")
     tree = checked(["git", "--no-replace-objects", "ls-tree", "-r", "-z", commit, "--",
-                    "skills/cherri-shortcuts", "LICENSE"], repo)
+                    "skills/cherri-shortcuts", "LICENSE", *ACTIONS_PROVIDER_FILES], repo)
     files = {}
     for entry in tree.split(b"\0"):
         if not entry:
@@ -58,8 +65,14 @@ def committed_files(repo, commit):
             raise ValueError("unsupported tracked package entry: " + path)
         if path == "LICENSE":
             name = PREFIX + "LICENSE.cherri"
+        elif path in ACTIONS_PROVIDER_FILES:
+            name = PREFIX + "providers/actions-app/" + path.removeprefix("tools/actions-app/")
         else:
             name = PREFIX + path.removeprefix("skills/cherri-shortcuts/")
+            if name.startswith(PREFIX + "providers/actions-app/"):
+                raise ValueError("reserved shared provider package path: " + path)
+        if name in files:
+            raise ValueError("duplicate package path: " + name)
         if name in (RECEIPT, PREFIX + "bin/cherri", PREFIX + "bin/cherri.commit",
                     PREFIX + "bin/cherri.sha256", PREFIX + "bin/cherri-migrate",
                     PREFIX + "bin/cherri-migrate.commit", PREFIX + "bin/cherri-migrate.sha256"):
@@ -71,6 +84,16 @@ def committed_files(repo, commit):
                 "scripts/build.sh", "scripts/prepare-edit.sh", "LICENSE.cherri")]
     if not all(path in files for path in required):
         raise ValueError("committed Skill package is incomplete")
+    provider_required = [PREFIX + "providers/actions-app/" + path.removeprefix("tools/actions-app/")
+                         for path in ACTIONS_PROVIDER_FILES]
+    if PREFIX + "scripts/actions-app.sh" in files:
+        if not all(path in files for path in provider_required):
+            raise ValueError("committed shared Actions provider package is incomplete")
+    else:
+        # Historical Skill commits without this consumer retain their original
+        # package inventory; the current wrapper requires every shared payload.
+        for path in provider_required:
+            files.pop(path, None)
     manifest = json.loads(files[PREFIX + "compatibility-manifest.json"][0])
     for field in ("compilerCommit", "docsCommit"):
         if not SHA.fullmatch(manifest.get(field, "")):
