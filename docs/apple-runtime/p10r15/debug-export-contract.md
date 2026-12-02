@@ -1,3 +1,130 @@
+# Local debug export: current source and native boundary
+
+## Current source overview — 2 December 2026
+
+The implementation at compiler source
+`176f396f50b5bea97d4dd102d5a3cc35a28ed187` supports more source contracts than
+the initial Text-only subset retained below. **Native File acceptance is still
+open.** This overview describes the implemented expansion and its limits; it
+does not turn a source/model result or an isolated native probe into complete
+export acceptance. The task remains
+[1220544665232213](https://app.asana.com/1/1219597879016953/project/1219603572114432/task/1220544665232213).
+
+### Public options and defaults
+
+Both frontends use the same six-option implementation in
+[`debug_export.go`](../../../debug_export.go) and the
+[language schema](../../../internal/language/schema/debug_export.go).
+
+| Option | Default | Implemented meaning |
+| --- | --- | --- |
+| `format` | `"json"` | Literal `"json"` or `"text"`; the fixed output name is `cherri-debug.json` or `cherri-debug.txt`. |
+| `includeDates` | `false` | Opt in to checked creation-date metadata for each native item. It does not substitute the export time for a missing item date. |
+| `includeTypes` | `true` | Include native type diagnostics and, where a checked source event exists, its analyzed source type. |
+| `redactSensitive` | `true` | Keep payloads redacted. Explicit `false` enables the bounded native payload branches described below. |
+| `includeLabels` | `false` | Opt in to checked source-label metadata; labels remain redacted while `redactSensitive` is `true`. |
+| `redactKeys` | empty | An explicit literal list opts into structural Dictionary field filtering. Empty keys do not expand default disclosure. |
+
+Format and Boolean options must be compile-time literals. `redactKeys` accepts
+at most 64 nonempty literal Text keys, each at most 128 Unicode characters and
+without control characters. The current source therefore accepts date and label
+options; the historical `DEBUG_EXPORT_DATES_UNSUPPORTED` statement later in this
+file describes the initial implementation only.
+
+### Native payloads and selective disclosure
+
+[`debug_export_payload.go`](../../../debug_export_payload.go) distinguishes the
+following native payload observations when disclosure is explicitly enabled:
+
+| Observation | Representation or limit |
+| --- | --- |
+| Text | `TEXT_PAYLOAD_ENCODED`, containing Base64-encoded UTF-8. |
+| Native Number | `NATIVE_NUMBER_TEXT_ENCODED`, explicitly labeled `native-number-text`; this is not a locale-independent JSON number or proof of source Bool. |
+| Date | `DATE_ISO8601_ENCODED`, labeled `iso8601-native-format`. Date payload support is separate from the `includeDates` creation-metadata option. |
+| Dictionary | `DICTIONARY_FIELD_DIAGNOSTICS`, with diagnostic fields and `lossless: false`; it is not a general Dictionary round-trip serializer. |
+| Nested Dictionary, multiple native values, or unsupported native type | An explicit unsupported status rather than a successful typed payload. |
+| No native value for a Dictionary field | `ABSENT_NULL_OR_EMPTY_COLLECTION`; absence does not establish source `null`. |
+
+Nonempty `redactKeys` adds the requested exact field names to the source-owned
+credential, header, cookie, URL and query key set. Matching is anchored,
+case-insensitive and applied to Dictionary keys. It is not a general secret
+classifier. With full redaction still enabled, this opt-in permits only bounded
+Dictionary diagnostics: top-level Text and other non-Dictionary payloads remain
+redacted, and Text field content is redacted. Keys containing a dot produce
+`UNSUPPORTED_KEY_PATH`, avoiding an inferred nested-field interpretation.
+
+Base64 is encoding, not encryption. Explicit unredacted payloads or labels can
+contain sensitive content. Default redaction remains the privacy boundary.
+
+### Date, label and typed source-event evidence
+
+[`debug_export_metadata.go`](../../../debug_export_metadata.go) checks native
+cardinality and type before using an item's creation date. Missing, ambiguous or
+unsupported dates remain explicit statuses. Labels are joined through checked
+source ranges, with absent and redacted labels represented explicitly.
+
+The compiler also implements a separate `sourceEvents` section through
+[`debug_source_events.go`](../../../debug_source_events.go),
+[`debug_source_provenance.go`](../../../debug_source_provenance.go), and
+[`debug_export_source_events.go`](../../../debug_export_source_events.go).
+Authored syntax cannot request a forged source-event sidecar. Events refer to
+already-produced native rows through checked, contiguous append ranges; the
+exporter validates integer bounds, range length and total coverage before
+reporting `SOURCE_EVENT_RANGE_VERIFIED` and
+`SOURCE_EVENT_COVERAGE_VERIFIED`.
+
+This source contract supports analyzed scalar Bool, Text, Number and Date, and
+flat homogeneous lists of those types. An empty `List<Unknown>` is accepted only
+as an empty event. It does not reconstruct Bool or list boundaries by guessing
+from native Number items or a flattened native stream. Unsupported layouts,
+including unproved Optional presence, JsonNull/JsonValue, nested or heterogeneous
+lists, and Dictionary source-event layouts, retain explicit unsupported or
+invalid statuses. Bounded native Dictionary diagnostics described above remain
+a separate facility.
+
+Legacy mutable variables require particular care: the final parser environment
+does not prove the value of an earlier log event. Current provenance checks use
+the actual immutable producer or specifically supported compiler-owned producer
+contract; they do not grant general Legacy mutable-value, Optional, nested-value
+or null preservation. These are source implementation boundaries, not claims of
+complete native acceptance across those types.
+
+### Native File requirement remains unmet
+
+The current export expansion still materializes the completed UTF-8 envelope
+with Base64 Encode/Decode and Set Name. It emits no implicit save, share, upload,
+network, clipboard, Stored Content or Run Shortcut action. Release stripping and
+the existing diagnostic-result-use checks remain in effect.
+
+A separate nine-action native coercion probe on 2 December used the retained
+K69af compiler source. Direct `Text.file` conversion produced one
+`WFStringContentItem`; naming it as JSON produced one
+`WFDictionaryContentItem`. The exact 83 bytes, cardinality and requested name were
+preserved, and all nine actions completed without an action error. Neither
+result was the required `WFGenericFileContentItem`. This probe therefore **failed
+the native File contract** and did not justify a production change. It did not
+exercise iOS, signed import, the complete export workflow, or a replacement of
+the registered 105-action native case.
+
+The retained safe native outcome has SHA-256
+`d9afd063d672575f8d4ff72a2f0560028d9748ed75ff73c5bc4db5fc9cadd579`;
+its closed original-custody receipt has SHA-256
+`60f9564bbbb94d631254a70e75641f63580ec071bc466b8014e51373d40abd8d`.
+The task's [recorded native finding](https://app.asana.com/1/1219597879016953/project/1219603572114432/task/1220544665232213)
+retains the failed result. Earlier failures below remain historical evidence and
+are not restamped as current successful validation.
+
+## Retained initial contract and historical observations
+
+The remainder of this document is the original initial contract and evidence,
+preserved verbatim. Its Text-only payload list, date-option rejection, lack of
+selective filtering, and old action/configuration counts describe that earlier
+scope. Use the current source overview above for implemented behavior; use the
+dated entries below to understand the observations actually made at the time.
+
+---
+
+
 # Local debug export: bounded source implementation
 
 Status: **PARTIAL SOURCE IMPLEMENTATION; NATIVE ACCEPTANCE OPEN**. Asana
