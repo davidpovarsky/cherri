@@ -15,6 +15,15 @@ enum CherriEditorStartupControlScope: String {
     }
 }
 
+/// A fresh negative existence observation needs no bound-element enumeration.
+/// A positive probe still requires every match so ambiguity cannot authorize a tap.
+enum CherriEditorStartupKnownControlQuery {
+    static func resolve<Control>(exists: () -> Bool, matches: () -> [Control]) -> [Control] {
+        guard exists() else { return [] }
+        return matches()
+    }
+}
+
 struct CherriEditorStartupObservation {
     let windowExists: Bool
     let appRunningForeground: Bool
@@ -264,6 +273,8 @@ final class CherriCompletedStartupWindowWait {
 /// counts or selected state. Each call returns its own exact control identity
 /// and performs at most one selected-state read.
 struct CherriWorkspacePaneObservation<Control> {
+    enum Purpose { case readiness, selection }
+
     let selectorCount: Int
     let codeCount: Int?
     let previewCount: Int?
@@ -275,6 +286,13 @@ struct CherriWorkspacePaneObservation<Control> {
     let dualPaneVisible: Bool
 
     var ready: Bool { dualPaneVisible || targetHittable == true }
+
+    /// The actual tap was authorized by readiness. Its result requires a fresh,
+    /// unique selected target; no second activation point is needed to observe it.
+    var selectionObserved: Bool {
+        selectorCount == 1 && codeCount == 1 && previewCount == 1 &&
+            control != nil && targetSelected == true && !dualPaneVisible
+    }
 
     var diagnosticFields: [String: Any] {
         [
@@ -291,6 +309,7 @@ struct CherriWorkspacePaneObservation<Control> {
 
     static func observe(
         target name: String,
+        purpose: Purpose = .readiness,
         selectors: () -> [Control],
         buttons: (Control, String) -> [Control],
         hittable: (Control) -> Bool,
@@ -319,11 +338,11 @@ struct CherriWorkspacePaneObservation<Control> {
                 if name == "Code" { target = codes?.first }
                 if name == "Preview" { target = previews?.first }
                 if let target {
-                    targetHittable = hittable(target)
+                    if purpose == .readiness { targetHittable = hittable(target) }
                     targetSelected = selected(target)
                 }
             }
-        } else if currentSelectors.isEmpty {
+        } else if currentSelectors.isEmpty && purpose == .readiness {
             actualEditor = editorExists()
             actualPreview = previewExists()
             dualPane = actualEditor == true && actualPreview == true

@@ -215,13 +215,18 @@ final class CherriEditorUITests: XCTestCase {
             trace.measure(phase, .knownControls) {
                 let matched = controlScope.resolve(
                     creation: {
-                        app.buttons.matching(NSPredicate(
+                        let query = app.buttons.matching(NSPredicate(
                             format: "identifier == %@ OR label == %@", "Create Document", "Create Document"))
-                            .allElementsBoundByAccessibilityElement
+                        return CherriEditorStartupKnownControlQuery.resolve(
+                            exists: { query.firstMatch.exists },
+                            matches: { query.allElementsBoundByAccessibilityElement })
                     },
                     editor: {
-                        app.textViews.matching(NSPredicate(format: "identifier == %@", "cherriCodeEditor"))
-                            .allElementsBoundByAccessibilityElement
+                        let query = app.textViews.matching(
+                            NSPredicate(format: "identifier == %@", "cherriCodeEditor"))
+                        return CherriEditorStartupKnownControlQuery.resolve(
+                            exists: { query.firstMatch.exists },
+                            matches: { query.allElementsBoundByAccessibilityElement })
                     })
                 creationControls = matched.creation
                 editors = matched.editors
@@ -844,9 +849,9 @@ final class CherriEditorUITests: XCTestCase {
         var targetSelected = false
         var observation: [String: Any] = [:]
 
-        func observe() -> Bool {
+        func observe(_ purpose: CherriWorkspacePaneObservation<XCUIElement>.Purpose = .readiness) -> Bool {
             let current = CherriWorkspacePaneObservation<XCUIElement>.observe(
-                target: name,
+                target: name, purpose: purpose,
                 selectors: { selectors.allElementsBoundByAccessibilityElement },
                 buttons: { selector, title in
                     selector.buttons.matching(identifier: title).allElementsBoundByAccessibilityElement
@@ -861,7 +866,7 @@ final class CherriEditorUITests: XCTestCase {
             dualPane = current.dualPaneVisible
             targetSelected = current.targetSelected == true
             observation = current.diagnosticFields
-            return current.ready
+            return purpose == .readiness ? current.ready : current.selectionObserved
         }
 
         func wait(_ predicate: @escaping () -> Bool) -> Bool {
@@ -874,7 +879,7 @@ final class CherriEditorUITests: XCTestCase {
 
         func record(_ phase: String, tapIssued: Bool) {
             var row = observation
-            row["schema"] = "cherri-e07-pane-transition/2"
+            row["schema"] = "cherri-e07-pane-transition/3"
             row["testId"] = "CherriEditorUITests/testE07VisualParameterEditingCanvasUI"
             row["stage"] = stage
             row["target"] = name
@@ -904,7 +909,7 @@ final class CherriEditorUITests: XCTestCase {
             return false
         }
         target.tap()
-        let selected = wait { observe() && !dualPane && targetSelected }
+        let selected = wait { observe(.selection) && !dualPane && targetSelected }
         record(selected ? "selected" : "not-selected", tapIssued: true)
         XCTAssertTrue(selected, "E07 must observe its selected workspace segment", file: file, line: line)
         return selected

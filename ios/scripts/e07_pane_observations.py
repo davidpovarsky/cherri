@@ -40,7 +40,8 @@ def parse(line):
     row = json.loads(line[len(PREFIX):], object_pairs_hook=unique_object)
     if not isinstance(row, dict) or set(row) != KEYS:
         raise ValueError("observation keys")
-    if (row["schema"] not in ("cherri-e07-pane-transition/1", "cherri-e07-pane-transition/2")
+    if (row["schema"] not in ("cherri-e07-pane-transition/1", "cherri-e07-pane-transition/2",
+                                      "cherri-e07-pane-transition/3")
             or row["testId"] != TEST_ID or row["phase"] not in PHASES):
         raise ValueError("observation identity")
     if row["schema"] == "cherri-e07-pane-transition/1":
@@ -50,8 +51,11 @@ def parse(line):
         if any(type(row[key]) is not int or not 0 <= row[key] <= 32 for key in COUNTS):
             raise ValueError("observation count")
     else:
-        # Version 2 records nil exactly when this layout did not query a field.
-        # Nil cannot substitute for any predicate needed by the selected branch.
+        # Version 2 keeps its original layout-specific observation contract.
+        # Version 3 omits only post-tap hit-testing and dual-pane fallback reads.
+        # The preceding ready row must still prove the actual unique hit target.
+        selection = (row["schema"] == "cherri-e07-pane-transition/3"
+                     and row["phase"] in ("selected", "not-selected"))
         if (type(row["selectorCount"]) is not int or not 0 <= row["selectorCount"] <= 32
                 or any(type(row[key]) is not bool for key in ("dualPaneVisible", "tapIssued"))):
             raise ValueError("scoped observation type")
@@ -64,18 +68,18 @@ def parse(line):
                 raise ValueError("unobserved button count")
         unique = count == 1 and row["codeCount"] == row["previewCount"] == 1
         for key in ("targetHittable", "targetSelected"):
-            if unique:
+            if unique and not (selection and key == "targetHittable"):
                 if type(row[key]) is not bool:
                     raise ValueError("required target observation")
             elif row[key] is not None:
                 raise ValueError("unobserved target state")
         for key in ("editorExists", "previewExists"):
-            if count == 0:
+            if count == 0 and not selection:
                 if type(row[key]) is not bool:
                     raise ValueError("required dual-pane observation")
             elif row[key] is not None:
                 raise ValueError("unobserved pane state")
-        if count != 0 and row["dualPaneVisible"]:
+        if (count != 0 or selection) and row["dualPaneVisible"]:
             raise ValueError("dual-pane scope")
     if (type(row["budgetMilliseconds"]) is not int or row["budgetMilliseconds"] != 3000
             or type(row["elapsedMilliseconds"]) is not int
@@ -91,7 +95,7 @@ def selectable(row):
 
 def dual_pane(row):
     unobserved_segments = (
-        row["schema"] == "cherri-e07-pane-transition/2"
+        row["schema"] in ("cherri-e07-pane-transition/2", "cherri-e07-pane-transition/3")
         and row["codeCount"] is None and row["previewCount"] is None
         and row["targetHittable"] is None and row["targetSelected"] is None)
     historical_segments = (
@@ -101,6 +105,14 @@ def dual_pane(row):
     return (row["selectorCount"] == 0 and (unobserved_segments or historical_segments)
             and row["editorExists"] is True and row["previewExists"] is True
             and row["dualPaneVisible"] is True)
+
+
+def selected_target(row):
+    if row["schema"] == "cherri-e07-pane-transition/3":
+        return (row["selectorCount"] == row["codeCount"] == row["previewCount"] == 1
+                and row["targetHittable"] is None and row["targetSelected"] is True
+                and not row["dualPaneVisible"])
+    return selectable(row) and row["targetSelected"]
 
 
 class LogGuard:
@@ -179,7 +191,7 @@ class LogGuard:
                 else:
                     if not selectable(self.pending) or not row["tapIssued"]:
                         raise ValueError("missing unique tap")
-                    if phase == "selected" and not (selectable(row) and row["targetSelected"]):
+                    if phase == "selected" and not selected_target(row):
                         raise ValueError("unproved selected target")
                 if phase != "not-selected" and row["elapsedMilliseconds"] > 3000:
                     raise ValueError("success after deadline")

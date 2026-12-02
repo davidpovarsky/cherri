@@ -726,4 +726,125 @@ let scopedPaneCompleted = CherriDeadlinePredicateWait.evaluate(deadline: 3,
 check(scopedPaneCompleted && actualScopedObservation?.control == "preview",
       "timely scoped completion retains its own exact control and selected-state observation")
 
+
+// A fresh absence probe avoids bound-element enumeration without caching absence
+// or replacing the positive full-cardinality/identity requirements.
+var knownQueryCalls: [String] = []
+func knownControls(_ present: Bool, _ values: [String], _ name: String) -> [String] {
+    CherriEditorStartupKnownControlQuery.resolve(
+        exists: { knownQueryCalls.append(name + ":exists"); return present },
+        matches: { knownQueryCalls.append(name + ":matches"); return values })
+}
+let missingKnown = knownControls(false, ["not-observed"], "editor")
+check(missingKnown.isEmpty && knownQueryCalls == ["editor:exists"],
+      "fresh absent editor never enumerates or invents a matching control")
+knownQueryCalls = []
+let exactKnown = knownControls(true, ["first", "second"], "editor")
+check(exactKnown == ["first", "second"] &&
+      knownQueryCalls == ["editor:exists", "editor:matches"],
+      "positive probe retains all exact matching identities, including ambiguity")
+knownQueryCalls = []
+let disappearedKnown = knownControls(true, [], "editor")
+check(disappearedKnown.isEmpty && knownQueryCalls == ["editor:exists", "editor:matches"],
+      "an earlier positive cannot replace the later exact empty enumeration")
+knownQueryCalls = []
+let fullKnown = CherriEditorStartupControlScope.documentAndEditor.resolve(
+    creation: { knownControls(true, ["creation"], "creation") },
+    editor: { knownControls(false, [], "editor") })
+check(knownQueryCalls == ["creation:exists", "creation:matches", "editor:exists"],
+      "pre-tap scope keeps current creation first and fresh editor absence last")
+check(fullKnown.creation == ["creation"] && fullKnown.editors.isEmpty,
+      "pre-tap scope keeps the actual matched creation identity")
+knownQueryCalls = []
+_ = knownControls(false, [], "editor")
+let newlyPresentKnown = knownControls(true, ["new-editor"], "editor")
+check(newlyPresentKnown == ["new-editor"] &&
+      knownQueryCalls == ["editor:exists", "editor:exists", "editor:matches"],
+      "a later observation cannot reuse an earlier absence")
+knownQueryCalls = []
+let scopedKnown = CherriEditorStartupControlScope.editorOnly.resolve(
+    creation: { fatalError("post-tap creation query") },
+    editor: { knownControls(true, ["owned-editor"], "editor") })
+check(scopedKnown.creation.isEmpty && scopedKnown.editors == ["owned-editor"] &&
+      knownQueryCalls == ["editor:exists", "editor:matches"],
+      "post-tap scope remains editor-only with exact positive identity")
+let ambiguousKnown = CherriEditorStartupObservation.matchedControls(
+    windowExists: true, appRunningForeground: true,
+    createDocumentCount: 1, editorCount: exactKnown.count,
+    createDocumentHittable: { fatalError("ambiguous creation hit") },
+    editorHittable: { fatalError("ambiguous editor hit") })
+var ambiguousKnownDeadline = CherriEditorStartupDeadline()
+check(!ambiguousKnownDeadline.claimDocumentCreation(ambiguousKnown) &&
+      !ambiguousKnown.interactiveEditor,
+      "existence fast path never conceals duplicate controls from the actual predicate")
+
+// A completed real tap needs selected-state evidence, not another activation
+// point. These controls do not supply an actual native tap or UI result.
+var selectionQueryCalls: [String] = []
+func selectedPane(selectors: [String] = ["segment"], codes: [String] = ["code"],
+                  previews: [String] = ["preview"], selected: Bool = true)
+    -> CherriWorkspacePaneObservation<String> {
+    CherriWorkspacePaneObservation<String>.observe(
+        target: "Code", purpose: .selection,
+        selectors: { selectionQueryCalls.append("selectors"); return selectors },
+        buttons: { _, title in
+            selectionQueryCalls.append(title)
+            return title == "Code" ? codes : previews
+        },
+        hittable: { _ in fatalError("a completed tap has no second activation query") },
+        selected: { control in
+            selectionQueryCalls.append(control + ":selected")
+            return selected
+        },
+        editorExists: { fatalError("selection cannot use dual-pane fallback") },
+        previewExists: { fatalError("selection cannot use dual-pane fallback") },
+        editorHittable: { fatalError("selection cannot hit-test the editor") },
+        previewHittable: { fatalError("selection cannot hit-test the preview") })
+}
+let selectedCurrentPane = selectedPane()
+check(selectedCurrentPane.selectionObserved && selectedCurrentPane.control == "code",
+      "post-tap proof retains the fresh uniquely matched selected target")
+check(selectionQueryCalls == ["selectors", "Code", "Preview", "code:selected"],
+      "post-tap proof queries exact cardinalities and one actual selected state")
+check(!selectedCurrentPane.ready && selectedCurrentPane.targetHittable == nil,
+      "selection cannot masquerade as a new interaction-ready observation")
+check(selectedCurrentPane.diagnosticFields["targetHittable"] is NSNull &&
+      selectedCurrentPane.diagnosticFields["editorExists"] is NSNull &&
+      selectedCurrentPane.diagnosticFields["previewExists"] is NSNull,
+      "unqueried post-tap hit and pane fields stay explicitly null")
+selectionQueryCalls = []
+let unselectedCurrentPane = selectedPane(selected: false)
+check(!unselectedCurrentPane.selectionObserved &&
+      selectionQueryCalls == ["selectors", "Code", "Preview", "code:selected"],
+      "a fresh unselected target cannot borrow earlier selected state")
+for counts in [(0, 1, 1), (2, 1, 1), (1, 0, 1), (1, 2, 1), (1, 1, 0), (1, 1, 2)] {
+    selectionQueryCalls = []
+    let current = selectedPane(selectors: Array(repeating: "segment", count: counts.0),
+                               codes: Array(repeating: "code", count: counts.1),
+                               previews: Array(repeating: "preview", count: counts.2))
+    check(!current.selectionObserved && current.control == nil &&
+          current.targetHittable == nil && current.targetSelected == nil,
+          "missing or ambiguous post-tap controls cannot prove selection")
+    check(!selectionQueryCalls.contains("code:selected") &&
+          current.editorExists == nil && current.previewExists == nil &&
+          !current.dualPaneVisible,
+          "ambiguous selection cannot query a candidate or invent dual-pane fallback")
+}
+let selectionClock = StartupTestClock()
+check(!CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { selectionClock.value },
+    predicate: {
+        let current = selectedPane()
+        selectionClock.value = 3.001
+        return current.selectionObserved
+    }, waiting: { _ in fatalError("late selection cannot extend its budget") }),
+    "selected-state evidence after the original three seconds remains rejected")
+selectionClock.value = 0
+check(CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { selectionClock.value },
+    predicate: {
+        let current = selectedPane()
+        selectionClock.value = 3
+        return current.selectionObserved
+    }, waiting: { _ in fatalError("completed selection needs no second wait") }),
+    "fresh selected-state evidence at the original deadline is accepted")
+
 print("PASS_LOCAL_STARTUP_DEADLINE_CONTROLS: \(checked); Apple UI NOT_RUN")

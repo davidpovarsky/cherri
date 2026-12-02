@@ -1941,5 +1941,103 @@ class PreviewPageStateRetentionTests(unittest.TestCase):
                                "observedStatus": "passed"}, diagnostic["testResults"])
 
 
+
+class E07PostTapSelectionObservationTests(unittest.TestCase):
+    """Phase-specific diagnostics preserve real readiness and fresh selection."""
+
+    def setUp(self):
+        self.original = E07PaneObservationTests("test_exact_segmented_observations_are_retained")
+        self.scoped = E07ScopedPaneObservationTests()
+        self.scoped.setUp()
+
+    def row(self, index, phase, dual=False):
+        row = self.scoped.row(index, phase, dual)
+        row["schema"] = "cherri-e07-pane-transition/3"
+        if phase in ("selected", "not-selected"):
+            row["targetHittable"] = None
+        return row
+
+    def retained(self, rows, status="failed"):
+        lines = [self.original.prefix + json.dumps(row, sort_keys=True) for row in rows]
+        return lines, self.original.retained(self.original.block(lines, status))
+
+    def test_current_selection_without_second_hit_point_preserves_exact_bytes(self):
+        rows = [self.row(i, phase) for i in range(6) for phase in ("ready", "selected")]
+        lines, actual = self.retained(rows, "passed")
+        self.assertEqual(self.original.observation_lines(actual), lines)
+        self.assertNotIn(self.original.rejected, actual)
+        self.assertTrue(all(row["targetHittable"] is None for row in rows[1::2]))
+
+    def test_real_dual_pane_path_preserves_its_existing_readiness(self):
+        rows = [self.row(i, phase, True) for i in range(6) for phase in ("ready", "dual-pane")]
+        lines, actual = self.retained(rows, "passed")
+        self.assertEqual(self.original.observation_lines(actual), lines)
+        self.assertNotIn(self.original.rejected, actual)
+
+    def test_selection_never_replaces_a_missing_or_nonhittable_ready_target(self):
+        ready, selected = self.row(0, "ready"), self.row(0, "selected")
+        faults = [None, dict(ready, targetHittable=None), dict(ready, targetHittable=False),
+                  dict(ready, codeCount=2), dict(ready, tapIssued=True)]
+        for first in faults:
+            with self.subTest(first=first):
+                rows = [selected] if first is None else [first, selected]
+                _, actual = self.retained(rows)
+                self.assertEqual(self.original.observation_lines(actual), [])
+                self.assertEqual(actual.count(self.original.rejected), 1)
+
+    def test_selection_requires_new_unique_selected_target_and_actual_tap(self):
+        faults = [
+            {"targetSelected": False}, {"targetSelected": None}, {"tapIssued": False},
+            {"targetHittable": True}, {"targetHittable": False},
+            {"codeCount": 2}, {"previewCount": 0}, {"selectorCount": 2},
+            {"editorExists": True}, {"dualPaneVisible": True},
+            {"elapsedMilliseconds": 3001}, {"elapsedMilliseconds": 99},
+        ]
+        for change in faults:
+            with self.subTest(change=change):
+                lines, actual = self.retained(
+                    [self.row(0, "ready"), dict(self.row(0, "selected"), **change)])
+                self.assertEqual(self.original.observation_lines(actual), lines[:1])
+                self.assertEqual(actual.count(self.original.rejected), 1)
+
+    def test_no_post_tap_dual_pane_fallback_can_claim_selected(self):
+        selected = self.row(0, "selected")
+        selected.update(selectorCount=0, codeCount=None, previewCount=None,
+                        targetSelected=None, editorExists=None, previewExists=None)
+        lines, actual = self.retained([self.row(0, "ready"), selected])
+        self.assertEqual(self.original.observation_lines(actual), lines[:1])
+        self.assertEqual(actual.count(self.original.rejected), 1)
+
+    def test_actual_failed_selection_retains_nulls_without_ui_credit(self):
+        failed = self.row(0, "not-selected")
+        failed.update(selectorCount=0, codeCount=None, previewCount=None,
+                      targetSelected=None, editorExists=None, previewExists=None,
+                      elapsedMilliseconds=3200)
+        rows = [self.row(0, "ready"), failed]
+        lines = [self.original.prefix + json.dumps(row, sort_keys=True) for row in rows]
+        diagnostic, records, outputs = IOSTestEvidenceTests().collect(
+            self.original.block(lines, "failed"), 65)
+        self.assertEqual(self.original.observation_lines(outputs["xcodetest.log"]), lines)
+        self.assertEqual(diagnostic["runStatus"], "FAILED")
+        self.assertEqual(records, [])
+
+    def test_older_schemas_and_mixed_sources_keep_their_original_contract(self):
+        for schema in ("cherri-e07-pane-transition/1", "cherri-e07-pane-transition/2"):
+            with self.subTest(schema=schema):
+                rows = [self.row(0, "ready"), dict(self.row(0, "selected"), schema=schema)]
+                lines, actual = self.retained(rows)
+                self.assertEqual(self.original.observation_lines(actual), lines[:1])
+                self.assertEqual(actual.count(self.original.rejected), 1)
+
+    def test_private_payload_and_forged_observations_remain_excluded(self):
+        for change in ({"source": "PRIVATE_CANARY"}, {"targetHittable": "PRIVATE_CANARY"},
+                       {"targetSelected": "PRIVATE_CANARY"}, {"schema": "PRIVATE_CANARY"}):
+            with self.subTest(change=change):
+                _, actual = self.retained([dict(self.row(0, "ready"), **change)])
+                self.assertEqual(self.original.observation_lines(actual), [])
+                self.assertEqual(actual.count(self.original.rejected), 1)
+                self.assertNotIn("PRIVATE_CANARY", actual)
+
+
 if __name__ == "__main__":
     unittest.main()
