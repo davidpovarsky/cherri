@@ -417,5 +417,74 @@ class RP39DiagnosticTransportTests(unittest.TestCase):
         self.assertEqual(list(second_stage.iterdir()), [])
 
 
+    def test_current_bootstrap_inventory_authenticates_all_qualified_helpers(self):
+        self.assertEqual(set(base.BOOTSTRAP_PINS), set(base.HELPER_FILES))
+        self.assertEqual(base.BOOTSTRAP_PINS["tools/shortcuts-simulator-qa/qa_terminal_receipts.py"],
+                         {"bytes": 41987,
+                          "sha256": "fbeaf493fef04f8d1b31784a83dbc8ae67c82a96d5cbf447f0d753b2878aba67"})
+        for relative in base.HELPER_FILES:
+            with self.subTest(helper=relative):
+                self.assertEqual(base.digest_record((self.repo / relative).read_bytes()),
+                                 base.BOOTSTRAP_PINS[relative])
+        before = {name: sys.modules.get(name) for name in base.HELPERS}
+        self.assertTrue(all(value is None for value in before.values()))
+        with mock.patch.object(subprocess, "Popen") as launch:
+            helper = base.load_primitives(self.repo, None)
+        launch.assert_not_called()
+        self.assertTrue(callable(helper.capture))
+        self.assertEqual(helper.ENCRYPT_SECONDS, 20)
+        self.assertEqual(helper.RECIPIENT_SHA256, base.RECIPIENT_SHA256)
+        self.assertEqual({name: sys.modules.get(name) for name in base.HELPERS}, before)
+
+    def test_each_bootstrap_same_size_mutation_rejects_before_execution(self):
+        for relative in base.HELPER_FILES:
+            with self.subTest(helper=relative):
+                path = self.repo / relative
+                original = path.read_bytes()
+                changed = original[:-1] + bytes([original[-1] ^ 1])
+                self.assertEqual(len(changed), len(original))
+                path.write_bytes(changed)
+                try:
+                    with mock.patch.object(base, "compile", create=True) as compiled, \
+                            mock.patch.object(subprocess, "Popen") as launch:
+                        with self.assertRaisesRegex(base.Rejected, "SOURCE_CHANGED"):
+                            base.load_primitives(self.repo, None)
+                    compiled.assert_not_called()
+                    launch.assert_not_called()
+                    self.assertTrue(all(name not in sys.modules for name in base.HELPERS))
+                finally:
+                    path.write_bytes(original)
+
+    def test_missing_terminal_helper_rejects_before_execution(self):
+        path = self.repo / "tools/shortcuts-simulator-qa/qa_terminal_receipts.py"
+        original = path.read_bytes()
+        path.unlink()
+        try:
+            with mock.patch.object(base, "compile", create=True) as compiled, \
+                    mock.patch.object(subprocess, "Popen") as launch:
+                with self.assertRaises(FileNotFoundError):
+                    base.load_primitives(self.repo, None)
+            compiled.assert_not_called()
+            launch.assert_not_called()
+            self.assertTrue(all(name not in sys.modules for name in base.HELPERS))
+        finally:
+            path.write_bytes(original)
+
+    def test_historical_terminal_pin_cannot_authorize_current_helper(self):
+        historical = dict(base.BOOTSTRAP_PINS)
+        historical["tools/shortcuts-simulator-qa/qa_terminal_receipts.py"] = {
+            "bytes": 41639,
+            "sha256": "cdeaf46fdcb81073fb6267ff2db54c94782b57660d5b61e1630af8ba1f804aa5"}
+        with mock.patch.object(base, "BOOTSTRAP_PINS", historical), \
+                mock.patch.object(base, "compile", create=True) as compiled, \
+                mock.patch.object(subprocess, "Popen") as launch:
+            with self.assertRaisesRegex(base.Rejected, "SOURCE_CHANGED"):
+                base.load_primitives(self.repo, None)
+        compiled.assert_not_called()
+        launch.assert_not_called()
+        self.assertTrue(all(name not in sys.modules for name in base.HELPERS))
+
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -162,7 +162,7 @@ BOOTSTRAP_PINS = {
     "tools/shortcuts-simulator-qa/simulator_session_recovery.py": {
         "bytes": 19628, "sha256": "99f0cb92dc9ec32b2727f671f851053d53ae8e204b02d9405d0af85f188c230d"},
     "tools/shortcuts-simulator-qa/qa_terminal_receipts.py": {
-        "bytes": 41639, "sha256": "cdeaf46fdcb81073fb6267ff2db54c94782b57660d5b61e1630af8ba1f804aa5"},
+        "bytes": 41987, "sha256": "fbeaf493fef04f8d1b31784a83dbc8ae67c82a96d5cbf447f0d753b2878aba67"},
     "tools/shortcuts-simulator-qa/project_prerequisite.py": {
         "bytes": 4717, "sha256": "6c0bed088dc53e73af138221ce72a6faff0dfa0bc0279cc254ae622dd54bd843"},
     "tools/shortcuts-simulator-qa/project_prerequisite_observation.py": {
