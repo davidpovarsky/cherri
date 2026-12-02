@@ -4237,6 +4237,20 @@
       "reason": "The original4.0.1 extraction searched the main bundle and PlugIns but omitted the actual Contents/Extensions container. Six previously unresolved intent types are present in that extension. Installed original metadata proves227distinct intent identifiers and570parameter records across main99/301 andextension128/269.",
       "evidence": "Original installed4.0.1build125 metadata main476671B/e5f1290d1bf43c86728d396bab16e76667aabefd788ef936718a9c2dadbd540d andextension456823B/9b8ed9df8263aa549e7e649aefb28a363cca9f037176abdaea57123aedc705f3. Actual GCP deterministic reproduction and19focused guard/extractor tests passed2026-12-02,result2303B/95595e41a3b7d15fb02d23ffccad97ca1f8e086a0f777917a7dc118df439bfbf; independent source review1892B/e0a923c1c83f0c09631788103a39a704d77ac79dc6ed5efce82d29342f18f724.",
       "note": "Metadata tooling only; canonical505andPure Original are unchanged. Three compiler integration tests were explicitly skipped in this metadata qualification, and all10existing authoring/compiler function ASTs remain unchanged. No new signing,import,native runtime,physical-device or iOS provider-installation claim. The128extension entries include29parameterless entries and allremain NEEDS_NATIVE_DESCRIPTOR_EVIDENCE; the86original parameterized entries remain NEEDS_PARAMETER_WIRE_EVIDENCE. The generated shared metadata supports future consumer integration without hand-maintained action maps."
+    },
+    {
+      "name": "P10R15 observed Actions extension descriptors and parameterless calls",
+      "locations": [
+        "tools/actions-app/README.md",
+        "tools/actions-app/actions_app.py",
+        "tools/actions-app/source/4.0.1/actions-app-native-descriptors.json",
+        "tools/actions-app/tests/test_actions_app.py"
+      ],
+      "firstForkCommit": "cb549b0dcffbb89a897e2ae8f5189ba686e1e9e9",
+      "change": "Join nine sanitized native descriptor observations to the independent Actions4.0.1 metadata. Preserve all99 original authoring rows, add six exact extension descriptors and enable four parameterless calls through the existing Legacy/V2 external-definition compiler path. Preserve the absence of optional descriptor fields. Keep122 unobserved descriptors disabled and88 parameterized entries gated.",
+      "reason": "The installed extension metadata contains six formerly unresolved identifiers. Original binary-plist action records now establish their exact native descriptors independently of Swift names or extension bundle names; the historical provider version is unknown and remains explicit.",
+      "evidence": "Actual GCP job_7c4dda9d9252 on2026-12-02:25 tests passed/0 skipped,36 unsigned products in Legacy/V2 and1 expected override rejection. Existing compiler source69af0c7809511e6ef052ecbae7ce653fc21c22e9 SHA2566efac755a2b703ca8193a465209f3ea61f9e26b1203710bda6daaf93ccd5fac7. Result21387B/8c527ac35de2916caba389be5ce09cf646086a7ae5ed86c527668b2d6c63171f. Independent source+111-original custody review2753B/3a629be16f375300696ecc6931bb1deb5d8bc1c4abd61b79a22b072878ca032e. Public sanitized descriptor source4683B/03108b4bd29e548948afc7537a800713cd775b367acc4d4e5b61cccd3ce8f166.",
+      "note": "Component qualification used the existing K compiler, not the future integrated source. Provider inventories in compiler tests are synthetic. No signed/imported/native runtime/iOS installation/full179 claim. VPN retains macOS exclusion; all new calls require explicit activation and matching current provider inventory. Color/SortList parameter encoding and consumer integration remain open. No private Shortcut bodies/values/names published; canonical505/Pure Original/Apple Actions Pack unchanged."
     }
   ]
 }
