@@ -1748,5 +1748,98 @@ class WorkspaceObservationTests(unittest.TestCase):
 
 
 
+
+
+class E07ScopedPaneObservationTests(unittest.TestCase):
+    """Real bounded collector checks for branch-specific observations, no UI credit."""
+    def setUp(self):
+        self.original = E07PaneObservationTests("test_exact_segmented_observations_are_retained")
+
+    def row(self, index, phase, dual=False):
+        row = self.original.row(index, phase, dual)
+        row["schema"] = "cherri-e07-pane-transition/2"
+        if dual:
+            row.update(codeCount=None, previewCount=None,
+                       targetHittable=None, targetSelected=None)
+        else:
+            row.update(editorExists=None, previewExists=None)
+        return row
+
+    def lines(self, dual=False):
+        return [self.original.prefix + json.dumps(self.row(i, phase, dual), sort_keys=True)
+                for i in range(6) for phase in ("ready", "dual-pane" if dual else "selected")]
+
+    def test_segmented_observations_keep_nil_panes_and_exact_bytes(self):
+        lines = self.lines()
+        actual = self.original.retained(self.original.block(lines))
+        self.assertEqual(self.original.observation_lines(actual), lines)
+        self.assertNotIn(self.original.rejected, actual)
+        self.assertTrue(all(json.loads(line[len(self.original.prefix):])["editorExists"] is None
+                            for line in lines))
+
+    def test_dual_pane_observations_keep_nil_segments(self):
+        lines = self.lines(dual=True)
+        actual = self.original.retained(self.original.block(lines))
+        self.assertEqual(self.original.observation_lines(actual), lines)
+        self.assertNotIn(self.original.rejected, actual)
+        self.assertTrue(all(json.loads(line[len(self.original.prefix):])["targetSelected"] is None
+                            for line in lines))
+
+    def test_unobserved_fields_cannot_forge_required_branch_evidence(self):
+        segmented = self.row(0, "ready")
+        dual = self.row(0, "ready", dual=True)
+        faults = [
+            dict(segmented, editorExists=False), dict(segmented, previewExists=True),
+            dict(segmented, targetHittable=None), dict(segmented, targetSelected=None),
+            dict(segmented, codeCount=None), dict(segmented, selectorCount=True),
+            dict(segmented, codeCount=True), dict(segmented, dualPaneVisible=True),
+            dict(segmented, schema="cherri-e07-pane-transition/1"),
+            dict(dual, editorExists=None), dict(dual, previewExists=None),
+            dict(dual, codeCount=0), dict(dual, previewCount=0),
+            dict(dual, targetHittable=False), dict(dual, targetSelected=False),
+            dict(dual, editorExists=False),
+        ]
+        for index, row in enumerate(faults):
+            with self.subTest(fault=index):
+                line = self.original.prefix + json.dumps(row)
+                actual = self.original.retained(self.original.block([line], "failed"))
+                self.assertEqual(self.original.observation_lines(actual), [])
+                self.assertEqual(actual.count(self.original.rejected), 1)
+
+    def test_ambiguous_scoped_failure_preserves_failure_without_credit(self):
+        row = self.row(0, "not-ready")
+        row.update(selectorCount=2, codeCount=None, previewCount=None,
+                   targetHittable=None, targetSelected=None, elapsedMilliseconds=3100)
+        line = self.original.prefix + json.dumps(row)
+        diagnostic, records, outputs = IOSTestEvidenceTests().collect(
+            self.original.block([line], "failed"), 65)
+        self.assertEqual(self.original.observation_lines(outputs["xcodetest.log"]), [line])
+        self.assertEqual(diagnostic["runStatus"], "FAILED")
+        self.assertEqual(records, [])
+
+    def test_source_schemas_cannot_mix_or_reuse_an_earlier_selected_state(self):
+        pairs = [
+            [self.row(0, "ready"), self.original.row(0, "selected")],
+            [self.original.row(0, "ready"), self.row(0, "selected")],
+            [self.row(0, "ready"), dict(self.row(0, "selected"), targetSelected=False)],
+        ]
+        for rows in pairs:
+            with self.subTest(rows=rows):
+                lines = [self.original.prefix + json.dumps(row) for row in rows]
+                actual = self.original.retained(self.original.block(lines, "failed"))
+                self.assertEqual(self.original.observation_lines(actual), lines[:1])
+                self.assertEqual(actual.count(self.original.rejected), 1)
+
+    def test_scoped_selection_keeps_original_deadline_and_tap_checks(self):
+        for change in ({"elapsedMilliseconds": 3001}, {"elapsedMilliseconds": 99},
+                       {"tapIssued": False}, {"previewCount": 2,
+                                             "targetHittable": None, "targetSelected": None}):
+            with self.subTest(change=change):
+                rows = [self.row(0, "ready"), dict(self.row(0, "selected"), **change)]
+                lines = [self.original.prefix + json.dumps(row) for row in rows]
+                actual = self.original.retained(self.original.block(lines, "failed"))
+                self.assertEqual(self.original.observation_lines(actual), lines[:1])
+                self.assertEqual(actual.count(self.original.rejected), 1)
+
 if __name__ == "__main__":
     unittest.main()

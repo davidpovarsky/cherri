@@ -40,13 +40,43 @@ def parse(line):
     row = json.loads(line[len(PREFIX):], object_pairs_hook=unique_object)
     if not isinstance(row, dict) or set(row) != KEYS:
         raise ValueError("observation keys")
-    if (row["schema"] != "cherri-e07-pane-transition/1"
+    if (row["schema"] not in ("cherri-e07-pane-transition/1", "cherri-e07-pane-transition/2")
             or row["testId"] != TEST_ID or row["phase"] not in PHASES):
         raise ValueError("observation identity")
-    if any(type(row[key]) is not bool for key in BOOLS):
-        raise ValueError("observation Boolean")
-    if any(type(row[key]) is not int or not 0 <= row[key] <= 32 for key in COUNTS):
-        raise ValueError("observation count")
+    if row["schema"] == "cherri-e07-pane-transition/1":
+        # Preserve the complete historical observation contract.
+        if any(type(row[key]) is not bool for key in BOOLS):
+            raise ValueError("observation Boolean")
+        if any(type(row[key]) is not int or not 0 <= row[key] <= 32 for key in COUNTS):
+            raise ValueError("observation count")
+    else:
+        # Version 2 records nil exactly when this layout did not query a field.
+        # Nil cannot substitute for any predicate needed by the selected branch.
+        if (type(row["selectorCount"]) is not int or not 0 <= row["selectorCount"] <= 32
+                or any(type(row[key]) is not bool for key in ("dualPaneVisible", "tapIssued"))):
+            raise ValueError("scoped observation type")
+        count = row["selectorCount"]
+        for key in ("codeCount", "previewCount"):
+            if count == 1:
+                if type(row[key]) is not int or not 0 <= row[key] <= 32:
+                    raise ValueError("scoped button count")
+            elif row[key] is not None:
+                raise ValueError("unobserved button count")
+        unique = count == 1 and row["codeCount"] == row["previewCount"] == 1
+        for key in ("targetHittable", "targetSelected"):
+            if unique:
+                if type(row[key]) is not bool:
+                    raise ValueError("required target observation")
+            elif row[key] is not None:
+                raise ValueError("unobserved target state")
+        for key in ("editorExists", "previewExists"):
+            if count == 0:
+                if type(row[key]) is not bool:
+                    raise ValueError("required dual-pane observation")
+            elif row[key] is not None:
+                raise ValueError("unobserved pane state")
+        if count != 0 and row["dualPaneVisible"]:
+            raise ValueError("dual-pane scope")
     if (type(row["budgetMilliseconds"]) is not int or row["budgetMilliseconds"] != 3000
             or type(row["elapsedMilliseconds"]) is not int
             or not 0 <= row["elapsedMilliseconds"] <= 60000):
@@ -60,9 +90,17 @@ def selectable(row):
 
 
 def dual_pane(row):
-    return (row["selectorCount"] == row["codeCount"] == row["previewCount"] == 0
-            and row["editorExists"] and row["previewExists"] and row["dualPaneVisible"]
-            and not row["targetHittable"] and not row["targetSelected"])
+    unobserved_segments = (
+        row["schema"] == "cherri-e07-pane-transition/2"
+        and row["codeCount"] is None and row["previewCount"] is None
+        and row["targetHittable"] is None and row["targetSelected"] is None)
+    historical_segments = (
+        row["schema"] == "cherri-e07-pane-transition/1"
+        and row["codeCount"] == row["previewCount"] == 0
+        and not row["targetHittable"] and not row["targetSelected"])
+    return (row["selectorCount"] == 0 and (unobserved_segments or historical_segments)
+            and row["editorExists"] is True and row["previewExists"] is True
+            and row["dualPaneVisible"] is True)
 
 
 class LogGuard:
@@ -74,6 +112,7 @@ class LogGuard:
         self.events = 0
         self.failed = False
         self.rejection_emitted = False
+        self.schema = None
 
     def reject(self):
         self.failed = True
@@ -116,6 +155,9 @@ class LogGuard:
                     or self.events > 12 or self.index >= len(STAGES)):
                 raise ValueError("observation context")
             row = parse(line)
+            if self.schema is not None and row["schema"] != self.schema:
+                raise ValueError("mixed observation source schema")
+            self.schema = row["schema"]
             if (row["stage"], row["target"]) != STAGES[self.index]:
                 raise ValueError("observation order")
             phase = row["phase"]

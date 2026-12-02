@@ -557,4 +557,173 @@ do {
     check(true, "the default call propagates its predicate error without acceptance")
 }
 
+
+// A completed real window wait belongs only to the immediate foreground snapshot.
+// These controls model observation consumption, never an actual Apple result.
+let completedWindow = CherriCompletedStartupWindowWait(completed: true)
+check(completedWindow.take(currentForeground: true) == true,
+      "immediate snapshot consumes the actual successful window wait")
+check(completedWindow.take(currentForeground: true) == nil,
+      "a completed window observation cannot be reused by later polls")
+let failedWindow = CherriCompletedStartupWindowWait(completed: false)
+check(failedWindow.take(currentForeground: true) == nil,
+      "a failed window wait cannot invent window readiness")
+let foregroundLostWindow = CherriCompletedStartupWindowWait(completed: true)
+check(foregroundLostWindow.take(currentForeground: false) == nil,
+      "fresh foreground loss rejects the completed window observation")
+check(foregroundLostWindow.take(currentForeground: true) == nil,
+      "later foreground recovery cannot revive a consumed window observation")
+let windowBudgetClock = StartupTestClock()
+let windowBudget = CherriEditorStartupDeadline(now: { windowBudgetClock.value })
+let lateWindow = CherriCompletedStartupWindowWait(completed: true)
+windowBudgetClock.value = 28.001
+check(lateWindow.take(currentForeground: true) == true,
+      "a window observation remains only an observed Boolean, not acceptance")
+check(!windowBudget.accepts(readyState, waitCompleted: true),
+      "the original total deadline rejects late readiness despite the window observation")
+
+// Exercise the exact branch-specific pane resolver used by the UI helper.
+// Every supplied control is a synthetic identity and every query is counted.
+var paneQueryCalls: [String] = []
+func observedPane(_ selectors: [String] = ["selector"], codes: [String] = ["code"],
+                  previews: [String] = ["preview"], target: String = "Preview",
+                  targetHittable: Bool = true, targetSelected: Bool = false,
+                  editorExists: Bool = true, previewExists: Bool = true,
+                  editorHittable: Bool = true, previewHittable: Bool = true)
+    -> CherriWorkspacePaneObservation<String> {
+    CherriWorkspacePaneObservation<String>.observe(
+        target: target,
+        selectors: { paneQueryCalls.append("selectors"); return selectors },
+        buttons: { selector, title in
+            paneQueryCalls.append(selector + ":" + title)
+            return title == "Code" ? codes : previews
+        },
+        hittable: { control in paneQueryCalls.append(control + ":hittable"); return targetHittable },
+        selected: { control in paneQueryCalls.append(control + ":selected"); return targetSelected },
+        editorExists: { paneQueryCalls.append("editor:exists"); return editorExists },
+        previewExists: { paneQueryCalls.append("preview:exists"); return previewExists },
+        editorHittable: { paneQueryCalls.append("editor:hittable"); return editorHittable },
+        previewHittable: { paneQueryCalls.append("preview:hittable"); return previewHittable })
+}
+let segmentedPane = observedPane(targetSelected: true)
+check(segmentedPane.ready && segmentedPane.control == "preview"
+      && segmentedPane.targetSelected == true && !segmentedPane.dualPaneVisible,
+      "a unique current segmented target binds its exact observed element")
+check(paneQueryCalls == ["selectors", "selector:Code", "selector:Preview",
+                         "preview:hittable", "preview:selected"],
+      "segmented observations never query unrelated editor/WebKit descendants")
+check(segmentedPane.editorExists == nil && segmentedPane.previewExists == nil,
+      "unqueried pane fields stay nil rather than forged absence")
+check(segmentedPane.diagnosticFields["editorExists"] is NSNull
+      && segmentedPane.diagnosticFields["previewExists"] is NSNull,
+      "JSON diagnostics preserve unobserved fields as null")
+let selectedReadsBeforeReuse = paneQueryCalls
+check(segmentedPane.targetSelected == true && paneQueryCalls == selectedReadsBeforeReuse,
+      "the selection predicate reuses its own observed Boolean without another query")
+
+paneQueryCalls = []
+let codePane = observedPane(target: "Code")
+check(codePane.control == "code" && codePane.ready && codePane.targetSelected == false,
+      "Code binds the corresponding unique button and its actual false selected state")
+check(paneQueryCalls.suffix(2) == ["code:hittable", "code:selected"],
+      "the non-target segment is never hit-tested or queried for selection")
+
+for selectors in [["one", "two"], ["one", "two", "three"]] {
+    paneQueryCalls = []
+    let ambiguous = observedPane(selectors)
+    check(!ambiguous.ready && ambiguous.control == nil && !ambiguous.dualPaneVisible,
+          "multiple selectors cannot authorize a target or a dual-pane fallback")
+    check(paneQueryCalls == ["selectors"],
+          "ambiguous selectors do not query or resolve any candidate")
+    check(ambiguous.codeCount == nil && ambiguous.previewCount == nil
+          && ambiguous.targetHittable == nil && ambiguous.targetSelected == nil
+          && ambiguous.editorExists == nil && ambiguous.previewExists == nil,
+          "ambiguous branch diagnostics expose no invented observations")
+}
+for (codes, previews) in [([], ["p"]), (["c"], []), (["c", "c2"], ["p"]),
+                          (["c"], ["p", "p2"]), ([], [])] {
+    paneQueryCalls = []
+    let ambiguous = observedPane(codes: codes, previews: previews)
+    check(!ambiguous.ready && ambiguous.control == nil
+          && ambiguous.codeCount == codes.count && ambiguous.previewCount == previews.count,
+          "each current button cardinality remains mandatory")
+    check(paneQueryCalls == ["selectors", "selector:Code", "selector:Preview"],
+          "missing or duplicate buttons never trigger hit tests or selected-state reads")
+    check(ambiguous.targetHittable == nil && ambiguous.targetSelected == nil,
+          "unresolved target diagnostics stay explicitly unobserved")
+}
+paneQueryCalls = []
+let foreignPane = observedPane(target: "Other")
+check(!foreignPane.ready && foreignPane.control == nil && paneQueryCalls.count == 3,
+      "a foreign target name cannot select a different control")
+
+paneQueryCalls = []
+let notHittablePane = observedPane(targetHittable: false, targetSelected: true)
+check(!notHittablePane.ready && notHittablePane.targetSelected == true,
+      "selected state cannot replace current hittability")
+check(paneQueryCalls.filter { $0.hasSuffix(":selected") }.count == 1,
+      "even failed readiness records at most one real selected-state read")
+
+paneQueryCalls = []
+let dualPane = observedPane([])
+check(dualPane.ready && dualPane.dualPaneVisible && dualPane.control == nil,
+      "no selector requires both actual visible panes")
+check(paneQueryCalls == ["selectors", "editor:exists", "preview:exists",
+                         "editor:hittable", "preview:hittable"],
+      "dual-pane readiness keeps both real existence and hit-test guards")
+check(dualPane.codeCount == nil && dualPane.previewCount == nil
+      && dualPane.targetHittable == nil && dualPane.targetSelected == nil,
+      "dual-pane observations never invent segmented-control evidence")
+check(dualPane.diagnosticFields["targetSelected"] is NSNull,
+      "dual-pane JSON has an unobserved selected-state field")
+
+for (editorExists, previewExists, editorHittable, previewHittable) in [
+    (false, true, true, true), (true, false, true, true),
+    (true, true, false, true), (true, true, true, false)] {
+    paneQueryCalls = []
+    let unavailable = observedPane([], editorExists: editorExists,
+        previewExists: previewExists, editorHittable: editorHittable,
+        previewHittable: previewHittable)
+    check(!unavailable.ready && !unavailable.dualPaneVisible,
+          "any missing dual-pane predicate retains failure")
+    check(unavailable.editorExists == editorExists && unavailable.previewExists == previewExists,
+          "dual-pane failures retain both actual existence observations")
+    if !editorExists || !previewExists {
+        check(paneQueryCalls == ["selectors", "editor:exists", "preview:exists"],
+              "absent panes never receive a hit-test query")
+    }
+}
+
+paneQueryCalls = []
+let formerlySelectedPane = observedPane(targetSelected: true)
+let currentlyUnselectedPane = observedPane(targetSelected: false)
+check(formerlySelectedPane.targetSelected == true && currentlyUnselectedPane.targetSelected == false,
+      "a later pane observation cannot borrow a prior selected state")
+check(paneQueryCalls.filter { $0.hasSuffix(":selected") }.count == 2,
+      "two observations perform exactly two current selected-state reads")
+
+let scopedPaneClock = StartupTestClock()
+var scopedPaneWaits = 0
+check(!CherriDeadlinePredicateWait.evaluate(deadline: 3, now: { scopedPaneClock.value },
+    predicate: {
+        let state = observedPane(targetSelected: true)
+        scopedPaneClock.value = 3.001
+        return state.ready && !state.dualPaneVisible && state.targetSelected == true
+    }, waiting: { _ in scopedPaneWaits += 1; return true }),
+    "a valid scoped observation finishing after three seconds remains rejected")
+check(scopedPaneWaits == 0, "late scoped readiness cannot trigger a new wait")
+
+scopedPaneClock.value = 0
+var actualScopedObservation: CherriWorkspacePaneObservation<String>?
+let scopedPaneCompleted = CherriDeadlinePredicateWait.evaluate(deadline: 3,
+    now: { scopedPaneClock.value },
+    predicate: {
+        actualScopedObservation = observedPane(targetSelected: true)
+        scopedPaneClock.value = 2.9
+        return actualScopedObservation!.ready
+            && actualScopedObservation!.targetSelected == true
+    }, waiting: { _ in fatalError("unexpected scoped waiter") })
+check(scopedPaneCompleted && actualScopedObservation?.control == "preview",
+      "timely scoped completion retains its own exact control and selected-state observation")
+
 print("PASS_LOCAL_STARTUP_DEADLINE_CONTROLS: \(checked); Apple UI NOT_RUN")
