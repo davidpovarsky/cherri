@@ -246,10 +246,14 @@ final class CherriPreviewDocumentUITests: XCTestCase {
                        boundary: CherriUIReadinessTrace.Boundary? = nil,
                        pane: [String: Any]? = nil) throws -> XCUIElement {
         let trace = boundary.map { CherriUIReadinessTrace($0, pane: pane) }
-        let fieldReady = wait(8) { self.fields(key, value: value, trace: trace).count == 1 }
+        var lastObservedMatchCount: Int? = nil
+        let fieldReady = wait(8) {
+            lastObservedMatchCount = self.fields(key, value: value, trace: trace).count
+            return lastObservedMatchCount == 1
+        }
         trace?.finish(waitCompleted: fieldReady)
         try require(fieldReady,
-                    "Exactly one actual WebKit editable field must expose this key and synthetic value")
+                    "Exactly one actual WebKit editable field must expose key \(key) and synthetic value \(value); last observed matches: \(lastObservedMatchCount.map { String($0) } ?? "NOT_OBSERVED")")
         return try XCTUnwrap(fields(key, value: value).first)
     }
 

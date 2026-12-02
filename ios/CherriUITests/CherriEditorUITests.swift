@@ -192,7 +192,8 @@ final class CherriEditorUITests: XCTestCase {
     /// creation before editor and never rebinds a candidate in a later query.
     private func observeStartupControls(trace: CherriEditorStartupTimingTrace,
                                         phase: CherriEditorStartupTimingTrace.Phase,
-                                        controlScope: CherriEditorStartupControlScope = .documentAndEditor) -> ObservedStartupControls {
+                                        controlScope: CherriEditorStartupControlScope = .documentAndEditor,
+                                        completedWindowWait: CherriCompletedStartupWindowWait? = nil) -> ObservedStartupControls {
         let foreground = trace.measure(phase, .foreground) { app.state == .runningForeground }
         guard foreground else {
             return ObservedStartupControls(state: CherriEditorStartupObservation(
@@ -200,7 +201,14 @@ final class CherriEditorUITests: XCTestCase {
                 createDocumentExists: false, createDocumentHittable: false,
                 editorExists: false, editorHittable: false, controlScope: controlScope), creationControl: nil)
         }
-        let windowExists = trace.measure(phase, .window) { app.windows.firstMatch.exists }
+        let windowExists: Bool
+        if let completed = completedWindowWait?.take(currentForeground: foreground) {
+            // This is the just-completed real window wait, consumed before any
+            // UI action. No new window AX query or timing entry is invented.
+            windowExists = completed
+        } else {
+            windowExists = trace.measure(phase, .window) { app.windows.firstMatch.exists }
+        }
         var creationControls: [XCUIElement] = []
         var editors: [XCUIElement] = []
         if windowExists {
@@ -288,7 +296,9 @@ final class CherriEditorUITests: XCTestCase {
         trace.mark(.windowWait, .entered, value: true)
         let windowReady = window.waitForExistence(timeout: deadline.remaining(maximum: 10))
         trace.mark(.windowWait, .returned, value: windowReady)
-        let windowControls = observeStartupControls(trace: trace, phase: .windowSnapshot)
+        let completedWindowWait = CherriCompletedStartupWindowWait(completed: windowReady)
+        let windowControls = observeStartupControls(trace: trace, phase: .windowSnapshot,
+                                                   completedWindowWait: completedWindowWait)
         let windowState = windowControls.state
         recordStartupReceipt(stage: "window-wait", waitCompleted: windowReady,
                              state: windowState, deadline: deadline)
@@ -831,34 +841,27 @@ final class CherriEditorUITests: XCTestCase {
         let preview = app.webViews.firstMatch
         var control: XCUIElement?
         var dualPane = false
+        var targetSelected = false
         var observation: [String: Any] = [:]
 
         func observe() -> Bool {
-            let selectorCount = selectors.count
-            var codeCount = 0
-            var previewCount = 0
-            control = nil
-            if selectorCount == 1 {
-                let selector = selectors.element(boundBy: 0)
-                codeCount = selector.buttons.matching(identifier: "Code").count
-                previewCount = selector.buttons.matching(identifier: "Preview").count
-                if codeCount == 1 && previewCount == 1 {
-                    control = selector.buttons[name]
-                }
-            }
-            let editorExists = editor.exists
-            let previewExists = preview.exists
-            dualPane = selectorCount == 0 && editorExists && previewExists
-                && editor.isHittable && preview.isHittable
-            let hittable = control?.isHittable ?? false
-            observation = [
-                "selectorCount": selectorCount, "codeCount": codeCount,
-                "previewCount": previewCount, "targetHittable": hittable,
-                "targetSelected": control?.isSelected ?? false,
-                "editorExists": editorExists, "previewExists": previewExists,
-                "dualPaneVisible": dualPane,
-            ]
-            return dualPane || hittable
+            let current = CherriWorkspacePaneObservation<XCUIElement>.observe(
+                target: name,
+                selectors: { selectors.allElementsBoundByAccessibilityElement },
+                buttons: { selector, title in
+                    selector.buttons.matching(identifier: title).allElementsBoundByAccessibilityElement
+                },
+                hittable: { $0.isHittable },
+                selected: { $0.isSelected },
+                editorExists: { editor.exists },
+                previewExists: { preview.exists },
+                editorHittable: { editor.isHittable },
+                previewHittable: { preview.isHittable })
+            control = current.control
+            dualPane = current.dualPaneVisible
+            targetSelected = current.targetSelected == true
+            observation = current.diagnosticFields
+            return current.ready
         }
 
         func wait(_ predicate: @escaping () -> Bool) -> Bool {
@@ -871,7 +874,7 @@ final class CherriEditorUITests: XCTestCase {
 
         func record(_ phase: String, tapIssued: Bool) {
             var row = observation
-            row["schema"] = "cherri-e07-pane-transition/1"
+            row["schema"] = "cherri-e07-pane-transition/2"
             row["testId"] = "CherriEditorUITests/testE07VisualParameterEditingCanvasUI"
             row["stage"] = stage
             row["target"] = name
@@ -901,7 +904,7 @@ final class CherriEditorUITests: XCTestCase {
             return false
         }
         target.tap()
-        let selected = wait { observe() && !dualPane && (control?.isSelected ?? false) }
+        let selected = wait { observe() && !dualPane && targetSelected }
         record(selected ? "selected" : "not-selected", tapIssued: true)
         XCTAssertTrue(selected, "E07 must observe its selected workspace segment", file: file, line: line)
         return selected

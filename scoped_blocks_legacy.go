@@ -298,9 +298,8 @@ func collectLegacyScopedBody(name string, definition *actionDefinition, argument
 		if char == ':' {
 			advance()
 			skipInlineWhitespace()
-			var annotated tokenType
-			var ignored any
-			collectType(&annotated, &ignored, ' ')
+			// Consume the whole annotation token to retain the scoped type diagnostic.
+			annotated := tokenType(collectIdentifier())
 			expected := Dict
 			if selector {
 				expected = legacySelectedTokenType(suppliedType)

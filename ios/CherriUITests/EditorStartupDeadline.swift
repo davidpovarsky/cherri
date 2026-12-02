@@ -243,3 +243,98 @@ enum CherriEditorStartupPollingWait {
         return false
     }
 }
+
+/// A successful window wait may supply only its immediately following snapshot.
+/// It is consumed once, never stored across waits or UI actions, and a fresh
+/// foreground check can invalidate it. Later polls always read the window again.
+final class CherriCompletedStartupWindowWait {
+    private var completed: Bool
+
+    init(completed: Bool) { self.completed = completed }
+
+    func take(currentForeground: Bool) -> Bool? {
+        let observed = completed
+        completed = false
+        return observed && currentForeground ? true : nil
+    }
+}
+
+/// Resolve only the current pane layout. Segmented layouts never query the
+/// unrelated editor/WebKit descendants; dual-pane layouts never invent segment
+/// counts or selected state. Each call returns its own exact control identity
+/// and performs at most one selected-state read.
+struct CherriWorkspacePaneObservation<Control> {
+    let selectorCount: Int
+    let codeCount: Int?
+    let previewCount: Int?
+    let control: Control?
+    let targetHittable: Bool?
+    let targetSelected: Bool?
+    let editorExists: Bool?
+    let previewExists: Bool?
+    let dualPaneVisible: Bool
+
+    var ready: Bool { dualPaneVisible || targetHittable == true }
+
+    var diagnosticFields: [String: Any] {
+        [
+            "selectorCount": selectorCount,
+            "codeCount": codeCount.map { $0 as Any } ?? NSNull(),
+            "previewCount": previewCount.map { $0 as Any } ?? NSNull(),
+            "targetHittable": targetHittable.map { $0 as Any } ?? NSNull(),
+            "targetSelected": targetSelected.map { $0 as Any } ?? NSNull(),
+            "editorExists": editorExists.map { $0 as Any } ?? NSNull(),
+            "previewExists": previewExists.map { $0 as Any } ?? NSNull(),
+            "dualPaneVisible": dualPaneVisible,
+        ]
+    }
+
+    static func observe(
+        target name: String,
+        selectors: () -> [Control],
+        buttons: (Control, String) -> [Control],
+        hittable: (Control) -> Bool,
+        selected: (Control) -> Bool,
+        editorExists: () -> Bool,
+        previewExists: () -> Bool,
+        editorHittable: () -> Bool,
+        previewHittable: () -> Bool
+    ) -> Self {
+        let currentSelectors = selectors()
+        var codes: [Control]?
+        var previews: [Control]?
+        var target: Control?
+        var targetHittable: Bool?
+        var targetSelected: Bool?
+        var actualEditor: Bool?
+        var actualPreview: Bool?
+        var dualPane = false
+
+        if currentSelectors.count == 1 {
+            // Keep both independent cardinality checks and bind the actual
+            // matched element, instead of resolving the target again later.
+            codes = buttons(currentSelectors[0], "Code")
+            previews = buttons(currentSelectors[0], "Preview")
+            if codes?.count == 1 && previews?.count == 1 {
+                if name == "Code" { target = codes?.first }
+                if name == "Preview" { target = previews?.first }
+                if let target {
+                    targetHittable = hittable(target)
+                    targetSelected = selected(target)
+                }
+            }
+        } else if currentSelectors.isEmpty {
+            actualEditor = editorExists()
+            actualPreview = previewExists()
+            dualPane = actualEditor == true && actualPreview == true
+                && editorHittable() && previewHittable()
+        }
+
+        return Self(
+            selectorCount: currentSelectors.count,
+            codeCount: codes?.count, previewCount: previews?.count,
+            control: target, targetHittable: targetHittable,
+            targetSelected: targetSelected, editorExists: actualEditor,
+            previewExists: actualPreview, dualPaneVisible: dualPane)
+    }
+}
