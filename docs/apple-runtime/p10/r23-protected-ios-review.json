@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "baseline": "76d722502e20db977e84a095444d0172442655b8",
-  "reviewedCommit": "ab0d767cb0e8231d0791ecb086548eb23e0678a9",
-  "reason": "Owner-requested exact source review of the default-pause overload correction in actual C4, retaining the complete earlier E07 and C2 review history. Both protected paths and all baseline/reviewed snapshots remain unchanged; all nine immutable baseline methods, thirteen current editor methods, nineteen UI methods and ninety-four native method definitions, fixtures, assertions, checkpoints, uniqueness/hittability checks and original deadlines remain. The unchanged injectable polling core now receives its original nonthrowing RunLoop pause through an explicit overload. All 199 prior portable controls plus four causal default-call controls passed once (203 total); the original C1 native startup failure and C3 zero-test compiler failure remain failed. Exact source preservation only; actual R23 ancestry verification and native/full-suite acceptance remain independent requirements.",
+  "reviewedCommit": "f43b936ca718180362a85d6020cf053dbc39f98a",
+  "reason": "Owner-authorized exact source review of the published E02/E07 query-cost correction, retaining the complete earlier R23 history. All nine immutable baseline methods, thirteen current editor methods, nineteen original UI methods and ninety-four original app XCTest method bodies remain exact. Startup consumes one immediately preceding successful window wait only for the next observation without intervening UI action; fresh foreground, exact controls, hittability, subsequent polling and the original 28-second deadline remain. E07 queries panes only in the dual-pane branch and reuses selected state within the same observation; uniqueness, current hittability, real tap, selected-target evidence and the original three-second deadline remain. Schema1 observations stay strict; schema2 records unobserved fields as null. Actual qualification is 22 Python collector methods and 260 portable Swift assertions, with original compile and preparation failures retained. Exact source preservation only; unchanged R23 ancestry/blob/working-tree validation and actual integrated-source native acceptance remain independent.",
   "reviewEvidence": "docs/apple-runtime/p10/r23-protected-ios-review.md",
   "files": [
     {
@@ -23,8 +23,8 @@
         ]
       },
       "reviewed": {
-        "blob": "88eabbceb7307e327d3af232930a1980eeb71144",
-        "sha256": "e251c6580d325e41deb6e9162401f76677c9ce80fe31f78acfec1ad56c9af6f8",
+        "blob": "949af67b323299ed9c4f7c1ef952a16b4d25b4d3",
+        "sha256": "2be445fa03b3561d912698e22f3e4ee7e8c53659f870c38173ab51aa22f1044a",
         "tests": [
           "testBRG27EditorRealWorldWorkflowUI",
           "testD03CurrentDocumentationSearchUI",

@@ -371,3 +371,20 @@ ancestry, committed review bytes, both protected snapshots and a clean protected
 working tree on the selected integrated source. The historical baseline result
 remains separate. The next diagnostic and complete native suite must retain
 their own genuine selected-source, process and outcome originals.
+
+
+## Review of the 2026-12-02 E02/E07 query-cost correction
+
+The actual reviewed implementation is f43b936ca718180362a85d6020cf053dbc39f98a, tree 73936bb0ad766366f7f7190958e97bd0e8f8c4e9, sole parent 726103a38d407c073e0924b0bf551be8802ab3c0. Branch: agent/cherri-p10r15-ios-query-cost-20261202. Complete public custody: /mnt/development/projects/evidence/cherri-root-native-complete-intake-20261201/ios-E02-E07-query-cost-fix-proposal-01/qualified-source-publication-01/api-publication-01/result.original.json, SHA-256 9b4688ec9958740e4c5902eafebc172666e527ebfcf7f6395e2e746198b26607. This review belongs in a later child retaining that actual implementation ancestry; it does not name its own future commit.
+
+The immutable baseline remains 76d722502e20db977e84a095444d0172442655b8. Both protected paths and the full earlier history remain. All nine baseline methods, thirteen current editor methods, nineteen original UI methods and ninety-four original app XCTest method bodies are preserved. The second protected path, ios/CherriApp/Views/CodeEditorView.swift, remains absent. The authenticated editor Git blob is 949af67b323299ed9c4f7c1ef952a16b4d25b4d3, SHA-256 2be445fa03b3561d912698e22f3e4ee7e8c53659f870c38173ab51aa22f1044a.
+
+### Exact behavior and preserved assertions
+
+Startup consumes a successful window-wait result once, immediately after the wait and without intervening UI action. Foreground, exact control identity and hittability are fresh; later polls observe again. The original twenty-eight-second deadline stays unchanged. E07 avoids editor/WebView queries only where the unique segmented selector and both buttons determine that branch; the dual-pane branch still observes both panes. Selected state is reused only within the same observation. Schema2 reports unobserved fields as null, while historical schema1 remains strict. Unique controls, current hittability, the real tap, selected-target evidence, fixture bytes, checkpoints, the original three-second transition deadline and downstream waits remain.
+
+### Actual focused qualification and its limits
+
+Python22 original custody: /mnt/development/projects/evidence/cherri-root-native-complete-intake-20261201/ios-E02-E07-query-cost-fix-proposal-01/qualification-02/original-intake-01/result.original.json, SHA-256 26c1c520e7d71974b476fddd68a74029cf3ac011ce90e11d98f563df3d1b0386. All twenty-two methods passed. Portable Swift260 original custody: /mnt/development/projects/evidence/cherri-root-native-complete-intake-20261201/ios-E02-E07-query-cost-fix-proposal-01/portable-swift-qualification-02-original-custody-01/result.original.json, SHA-256 d8245fb978a4722ec929393d84ec0d71d32808bc14e6b54495a713997edef1e6. All two hundred sixty assertions passed. The first portable compile naming failure remains failed, with zero control-executable invocations. The preparation-only missing-fixture finding is retained. No original native failure is relabelled.
+
+This review grants no Xcode app, XCTest, simulator, native UI or full-suite acceptance. The unchanged R23 gate must verify actual baseline/reviewed/HEAD ancestry, both complete protected snapshots, committed review bytes and clean protected working tree on the integrated source. The historical baseline result stays separate. The review JSON is a genuine raw/C2 dependency; its update participates in planned canonical regeneration, even though these Swift files themselves are outside those cohorts.
