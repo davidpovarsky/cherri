@@ -25,31 +25,20 @@ struct ShortcutPreviewView: UIViewRepresentable {
         webView.backgroundColor = .clear
         webView.scrollView.backgroundColor = .clear
 
-        guard let indexURL = Bundle.main.url(
-            forResource: "index",
-            withExtension: "html",
-            subdirectory: "PreviewShortcut"
-        ) else {
-            context.coordinator.showError("Preview resources are missing from the app bundle.", in: webView)
-            return webView
-        }
-
-        webView.loadFileURL(
-            indexURL,
-            allowingReadAccessTo: indexURL.deletingLastPathComponent()
-        )
+        context.coordinator.loadPreviewBundle(in: webView)
         return webView
     }
 
     func updateUIView(_ webView: WKWebView, context: Context) {
         webView.accessibilityElementsHidden = !isPresented
         context.coordinator.parent = self
+        context.coordinator.recoverPreviewIfNeeded(in: webView)
         context.coordinator.registerActionMetadataIfNeeded(in: webView)
         context.coordinator.renderIfReady(in: webView)
     }
 
     static func dismantleUIView(_ uiView: WKWebView, coordinator: Coordinator) {
-        coordinator.invalidateRendering()
+        coordinator.invalidateDocument()
         uiView.configuration.userContentController.removeScriptMessageHandler(forName: Coordinator.editMessageName)
     }
 
@@ -57,17 +46,70 @@ struct ShortcutPreviewView: UIViewRepresentable {
         static let editMessageName = "cherriPreviewEdit"
 
         var parent: ShortcutPreviewView
-        private var isReady = false
+        private var pageState = CherriPreviewPageState()
+        private var activeNavigation: WKNavigation?
+        private var activeNavigationToken: CherriPreviewPageState.Navigation?
         private var renderState = CherriPreviewRenderState()
         private var renderedOnEdit: ((ShortcutPreviewEdit) -> Void)?
-        private var lastRegisteredMetadata: String?
 
         init(parent: ShortcutPreviewView) {
             self.parent = parent
         }
 
+        func loadPreviewBundle(in webView: WKWebView) {
+            pageState.beginPreviewLoad()
+            activeNavigation = nil
+            activeNavigationToken = nil
+            invalidateRendering()
+            guard let indexURL = Bundle.main.url(
+                forResource: "index",
+                withExtension: "html",
+                subdirectory: "PreviewShortcut"
+            ) else {
+                showError("Preview resources are missing from the app bundle.", in: webView)
+                return
+            }
+            bindRequestedNavigation(webView.loadFileURL(
+                indexURL,
+                allowingReadAccessTo: indexURL.deletingLastPathComponent()
+            ))
+        }
+
+        func recoverPreviewIfNeeded(in webView: WKWebView) {
+            guard parent.plist != nil,
+                  pageState.needsPreviewReload(for: parent.compilationID) else { return }
+            loadPreviewBundle(in: webView)
+        }
+
+        /// Retain a requested navigation for an early failure, without declaring it ready.
+        /// A synchronous delegate callback, if any, already owns its actual start token.
+        private func bindRequestedNavigation(_ navigation: WKNavigation?) {
+            if activeNavigation == nil {
+                activeNavigation = navigation
+            }
+        }
+
+        private func ownsNavigation(_ navigation: WKNavigation?) -> Bool {
+            guard let navigation, let activeNavigation else { return false }
+            return navigation === activeNavigation
+        }
+
+        func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+            guard let navigation else {
+                invalidateDocument()
+                return
+            }
+            activeNavigation = navigation
+            activeNavigationToken = pageState.navigationStarted()
+            invalidateRendering()
+        }
+
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            isReady = true
+            guard ownsNavigation(navigation), let token = activeNavigationToken else { return }
+            activeNavigation = nil
+            activeNavigationToken = nil
+            // Finishing an error page cannot authorize calls into the preview bundle.
+            guard pageState.navigationFinished(token) else { return }
             registerActionMetadataIfNeeded(in: webView)
             renderIfReady(in: webView)
         }
@@ -76,15 +118,30 @@ struct ShortcutPreviewView: UIViewRepresentable {
         // fallback renderer so actions without a built-in definition still get
         // a titled card. Registration is idempotent per metadata payload.
         func registerActionMetadataIfNeeded(in webView: WKWebView) {
-            guard let metadata = parent.actionMetadataJSON,
-                  !metadata.isEmpty,
-                  metadata != lastRegisteredMetadata else { return }
-
-            let encoded = Self.javaScriptString(metadata)
-            lastRegisteredMetadata = metadata
-            webView.evaluateJavaScript(
-                "window.registerCherriActionMetadata?.(JSON.parse(\(encoded)))"
-            )
+            guard let registration = pageState.beginMetadataRegistration(parent.actionMetadataJSON) else { return }
+            let encoded = Self.javaScriptString(registration.text)
+            let script = """
+            (() => {
+                if (typeof window.registerCherriActionMetadata !== 'function') {
+                    return false;
+                }
+                window.registerCherriActionMetadata(JSON.parse(\(encoded)));
+                return true;
+            })()
+            """
+            webView.evaluateJavaScript(script) { [weak self, weak webView] value, error in
+                guard let self, let webView else { return }
+                let succeeded = error == nil && (value as? Bool) == true
+                guard self.pageState.completeMetadataRegistration(registration, succeeded: succeeded) else { return }
+                if succeeded {
+                    // Metadata can arrive after the first render. Repaint that same
+                    // compilation so its generic action cards gain the catalog titles.
+                    self.invalidateRendering()
+                }
+                // A failed registration is retryable only on a later actual update.
+                // It cannot block rendering the available built-in action definitions.
+                self.renderIfReady(in: webView)
+            }
         }
 
         func webView(
@@ -92,6 +149,7 @@ struct ShortcutPreviewView: UIViewRepresentable {
             didFail navigation: WKNavigation!,
             withError error: Error
         ) {
+            guard ownsNavigation(navigation) else { return }
             showError("Preview navigation failed: \(error.localizedDescription)", in: webView)
         }
 
@@ -100,13 +158,13 @@ struct ShortcutPreviewView: UIViewRepresentable {
             didFailProvisionalNavigation navigation: WKNavigation!,
             withError error: Error
         ) {
+            guard ownsNavigation(navigation) else { return }
             showError("Preview failed to load: \(error.localizedDescription)", in: webView)
         }
 
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-            isReady = false
-            invalidateRendering()
-            webView.reload()
+            invalidateDocument()
+            bindRequestedNavigation(webView.reload())
         }
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
@@ -163,13 +221,20 @@ struct ShortcutPreviewView: UIViewRepresentable {
             }
         }
 
+        func invalidateDocument() {
+            pageState.invalidateDocument()
+            activeNavigation = nil
+            activeNavigationToken = nil
+            invalidateRendering()
+        }
+
         func invalidateRendering() {
             renderState.invalidate()
             renderedOnEdit = nil
         }
 
         func renderIfReady(in webView: WKWebView) {
-            guard isReady else { return }
+            guard pageState.isReady, !pageState.hasPendingMetadataRegistration else { return }
 
             guard let plist = parent.plist else {
                 invalidateRendering()
@@ -196,6 +261,7 @@ struct ShortcutPreviewView: UIViewRepresentable {
 
             webView.evaluateJavaScript(script) { [weak self, weak webView] _, error in
                 guard let self, let webView,
+                      payloadKey == self.parent.compilationID,
                       self.renderState.isPending(payloadKey, generation: generation) else { return }
                 if let error {
                     self.showError("Shortcut preview failed: \(error.localizedDescription)", in: webView)
@@ -208,7 +274,9 @@ struct ShortcutPreviewView: UIViewRepresentable {
         }
 
         func showError(_ message: String, in webView: WKWebView) {
-            isReady = true
+            pageState.showError(compilationID: parent.compilationID)
+            activeNavigation = nil
+            activeNavigationToken = nil
             invalidateRendering()
 
             let escapedMessage = Self.htmlEscaped(message)
@@ -225,7 +293,7 @@ struct ShortcutPreviewView: UIViewRepresentable {
             <body><div class="error">\(escapedMessage)</div></body>
             </html>
             """
-            webView.loadHTMLString(html, baseURL: nil)
+            bindRequestedNavigation(webView.loadHTMLString(html, baseURL: nil))
         }
 
         private static func boolValue(_ value: Any?) -> Bool? {
