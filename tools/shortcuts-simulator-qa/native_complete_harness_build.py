@@ -73,8 +73,12 @@ def validate_plan(value):
     require(repo != root and repo not in root.parents and root not in repo.parents,
             "HARNESS_NAMESPACES_SEPARATE")
     pins = value["projectInputs"]
-    require(type(pins) is dict and len(pins) == 29 and
-            all(p.startswith(PROJECT) for p in pins), "ACTUAL_COMPLETE_29_PROJECT_INPUTS")
+    # The current full source snapshot, not a historical file count, supplies
+    # the exact namespace in execute() and bind_build(). Keep the original
+    # diagnostic identifier for callers that classify admission failures.
+    require(type(pins) is dict and bool(pins) and PROJECT + "project.yml" in pins and
+            all(type(p) is str and p.startswith(PROJECT) for p in pins),
+            "ACTUAL_COMPLETE_29_PROJECT_INPUTS")
     for path, pin in pins.items():
         bundle.relative(path)
         observation.keys(pin, {"bytes", "sha256", "mode", "gitBlob"}, "PROJECT_PIN")
@@ -97,7 +101,8 @@ def bind_build(plan, current_source):
             value.get("testsExecuted") is False and value.get("nativeInvocation") is False and
             value.get("error") is None and value.get("finalizationErrors") == [] and
             value.get("firstInterruption") is None, "AUTHENTIC_CLOSED_LOCAL_BUILD")
-    require(value["profile"] == PROFILE and value["projectInputCount"] == 29, "EXACT_LOCAL_BUILD_PROFILE")
+    require(value["profile"] == PROFILE and type(value["projectInputCount"]) is int and
+            value["projectInputCount"] > 0, "EXACT_LOCAL_BUILD_PROFILE")
     original_plan = old.library.strict_json(read(root / "plan.original.json", 4*1024**2))
     validate_plan(original_plan)
     before = old.library.strict_json(read(root / "source-before/snapshot.original.json", 4*1024**2))
@@ -107,7 +112,8 @@ def bind_build(plan, current_source):
             "BUILD_FULL_SOURCE_CLOSURE")
     actual = {p: row for p, row in current_source["files"].items() if p.startswith(PROJECT)}
     built = {p: row for p, row in before["files"].items() if p.startswith(PROJECT)}
-    require(actual == built == original_plan["projectInputs"] and len(actual) == 29,
+    require(actual == built == original_plan["projectInputs"] and
+            value["projectInputCount"] == len(actual),
             "CURRENT_ENTIRE_RECEIVER_PROJECT_MATCHES_BUILD")
     require(sha(read(root / "source-before/snapshot.original.json", 4*1024**2)) ==
             value["sourceBeforeSHA256"] and
@@ -128,7 +134,7 @@ def bind_build(plan, current_source):
         "buildResult": {"path": str(root / "result.original.json"), "bytes": len(raw), "sha256": sha(raw)},
         "builtHarnessCommitSha": value["builtHarnessCommitSha"], "builtHarnessTree": value["builtHarnessTree"],
         "currentControllerCommitSha": current_source["commit"],
-        "projectInputCount": 29, "projectInputs": actual, "receiverApp": value["receiverApp"],
+        "projectInputCount": len(actual), "projectInputs": actual, "receiverApp": value["receiverApp"],
         "xctestrun": value["xctestrun"], "productInventory": value["productInventory"],
         "buildOriginalsDirectory": str(root), "executionLocation": "EXISTING_LOCAL_MAC",
         "nativeInvocation": False, "formalAcceptanceGranted": False}
@@ -159,7 +165,7 @@ def execute(plan, started, latch):
     hard = started + PROFILE["wholeSeconds"]; active = hard - PROFILE["closingReserveSeconds"]
     result = {"schema": SCHEMA, "status": "FAIL", "profile": PROFILE,
         "builtHarnessCommitSha": plan["source"]["commitSha"], "builtHarnessTree": plan["source"]["treeSha"],
-        "projectInputCount": 29, "executionLocation": "EXISTING_LOCAL_MAC", "startedAt": binding.utc(),
+        "projectInputCount": len(plan["projectInputs"]), "executionLocation": "EXISTING_LOCAL_MAC", "startedAt": binding.utc(),
         "testsExecuted": False, "nativeInvocation": False, "compilerRebuilt": False,
         "processes": [], "error": None, "finalizationErrors": [], "sourceUnchanged": False,
         "toolsUnchanged": False, "firstInterruption": None}

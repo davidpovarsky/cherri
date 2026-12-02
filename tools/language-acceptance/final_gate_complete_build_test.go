@@ -339,6 +339,8 @@ func completeNativeBuildTestProducts(productRoot, receiver string) (map[string]a
 
 func completeNativeBuildTestFixtureNew(t *testing.T, fault string, target int, additionalSource ...map[string][]byte) completeNativeBuildTestFixture {
 	t.Helper()
+	fullProject := strings.HasPrefix(fault, "full_project/")
+	fault = strings.TrimPrefix(fault, "full_project/")
 	previous, _, bound := completeNativeTestBoundInvocation(t, "build", "")
 	bodies := map[string][]byte{}
 	for name, pin := range previous.Members {
@@ -373,6 +375,9 @@ func completeNativeBuildTestFixtureNew(t *testing.T, fault string, target int, a
 	}
 	if fault == "authority_thirtieth_project" {
 		content[completeNativeBuildProject+"unexpected.swift"] = []byte("// unselected thirtieth input\n")
+	}
+	if fullProject && fault == "project_manifest_missing" {
+		delete(content, completeNativeBuildProject+"project.yml")
 	}
 	// The case fixture may supply real additional helper/controller source bodies
 	// before this single complete Merkle authority and both source proofs exist.
@@ -561,6 +566,9 @@ func completeNativeBuildTestFixtureNew(t *testing.T, fault string, target int, a
 		"receiverImage":    map[string]any{"bytes": imagePin.Bytes, "sha256": imagePin.SHA256},
 		"productFiles":     len(products["files"].(map[string]any)), "productBytes": products["bytes"],
 	}
+	if fullProject {
+		result["projectInputCount"] = len(projectNames)
+	}
 	switch fault {
 	case "plan_schema":
 		plan["schema"] = "unreviewed/1"
@@ -618,6 +626,29 @@ func completeNativeBuildTestFixtureNew(t *testing.T, fault string, target int, a
 		result["completedAt"] = completeNativeBuildTestStamp(62)
 	case "wrong_project_count":
 		result["projectInputCount"] = 28
+	case "project_stale_count":
+		result["projectInputCount"] = 29
+	case "project_boolean_count":
+		result["projectInputCount"] = true
+	case "project_fractional_count":
+		result["projectInputCount"] = 32.5
+	case "project_missing_plan_input", "project_extra_plan_input", "project_replaced_plan_input", "project_changed_plan_pin":
+		changed := completeNativeTestClone(t, projects)
+		selected := completeNativeBuildProject + "UITests/FreshTriggerFixtureProfile.swift"
+		row := completeNativeTestClone(t, finalProvenanceObject(changed, selected))
+		switch fault {
+		case "project_missing_plan_input":
+			delete(changed, selected)
+		case "project_extra_plan_input":
+			changed[completeNativeBuildProject+"UITests/Unselected.swift"] = row
+		case "project_replaced_plan_input":
+			delete(changed, selected)
+			changed[completeNativeBuildProject+"UITests/Unselected.swift"] = row
+		case "project_changed_plan_pin":
+			row["sha256"] = strings.Repeat("e", 64)
+			changed[selected] = row
+		}
+		plan["projectInputs"] = changed
 	case "compiled_inputs_missing":
 		changed := completeNativeTestClone(t, projects)
 		delete(changed, projectNames[0])

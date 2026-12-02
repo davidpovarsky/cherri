@@ -155,6 +155,8 @@ func completeNativeCaseTestFixtureNew(t *testing.T, kind, fault string, target i
 	if len(mutations) > 1 {
 		t.Fatal("at most one pre-seal case mutation callback")
 	}
+	fullProject := strings.HasPrefix(fault, "full_project/")
+	fault = strings.TrimPrefix(fault, "full_project/")
 	previous, _, bound := completeNativeTestBoundInvocation(t, kind, "")
 	bodies := map[string][]byte{}
 	for name, row := range previous.Members {
@@ -219,7 +221,14 @@ func completeNativeCaseTestFixtureNew(t *testing.T, kind, fault string, target i
 
 	// Merge all case critical bytes BEFORE the build's single full Merkle
 	// authority is constructed. Both independently decoded phases share it.
-	buildFixture := completeNativeBuildTestFixtureNew(t, "positive", 0, content)
+	buildFault := "positive"
+	if fullProject {
+		for name, raw := range completeNativeInventoryTestAdditionalSource(target) {
+			content[name] = raw
+		}
+		buildFault = "full_project/positive"
+	}
+	buildFixture := completeNativeBuildTestFixtureNew(t, buildFault, 0, content)
 	build, err := buildFixture.observe(context.Background())
 	if err != nil {
 		t.Fatal("coherent prior synthetic build prerequisite", err)
@@ -309,7 +318,7 @@ func completeNativeCaseTestFixtureNew(t *testing.T, kind, fault string, target i
 		"schema":                "cherri-native-complete-built-harness-binding/1",
 		"buildResult":           completeNativeBuildTestDescriptor(build.ResultPin, build.Root+"/result.original.json"),
 		"builtHarnessCommitSha": authority.Source.SHA, "builtHarnessTree": authority.Source.Tree,
-		"currentControllerCommitSha": authority.Source.SHA, "projectInputCount": 29, "projectInputs": build.Plan["projectInputs"],
+		"currentControllerCommitSha": authority.Source.SHA, "projectInputCount": build.Result["projectInputCount"], "projectInputs": build.Plan["projectInputs"],
 		"receiverApp": build.Result["receiverApp"], "xctestrun": build.Result["xctestrun"],
 		"productInventory": build.Result["productInventory"], "buildOriginalsDirectory": build.Root,
 		"executionLocation": "EXISTING_LOCAL_MAC", "nativeInvocation": false, "formalAcceptanceGranted": false,

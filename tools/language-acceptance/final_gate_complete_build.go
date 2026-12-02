@@ -272,7 +272,11 @@ func completeNativeAuthenticateBuild(ctx context.Context, archive *completeNativ
 	}
 	sort.Strings(projectNames)
 	count, okay := finalProvenanceNumber(result, "projectInputCount")
-	if !okay || count != 29 || len(projectNames) != 29 || !reflect.DeepEqual(plan["projectInputs"], projects) {
+	_, hasProjectSpec := projects[completeNativeBuildProject+"project.yml"]
+	// The authenticated full source authority supplies the count and every row.
+	// Retain the original diagnostic identifier for existing negative controls.
+	if !okay || count <= 0 || count != int64(len(projectNames)) || !hasProjectSpec ||
+		!reflect.DeepEqual(plan["projectInputs"], projects) {
 		return nil, fmt.Errorf("COMPLETE_NATIVE_BUILD_ALL29_PROJECT_INPUTS")
 	}
 	compiled, err := completeNativeObjectAt(archive, selected.Originals, "compiled-inputs.actual.original.json")

@@ -365,8 +365,11 @@ func completeNativeAuthenticateCaseOwner(ctx context.Context, archive *completeN
 		return nil, fmt.Errorf("COMPLETE_NATIVE_CASE_RETAINED_BUILD_BINDING")
 	}
 	projectCount, projectNumber := finalProvenanceNumber(buildBinding, "projectInputCount")
+	builtCount, builtNumber := finalProvenanceNumber(build.Result, "projectInputCount")
 	boundBuild, bindingErr := completeNativeOriginalObject(buildBinding["buildResult"])
-	if !projectNumber || projectCount != 29 || bindingErr != nil || boundBuild.Path != path.Join(build.Root, "result.original.json") ||
+	if !projectNumber || projectCount <= 0 || !builtNumber || projectCount != builtCount ||
+		projectCount != int64(len(finalProvenanceObject(build.Plan, "projectInputs"))) ||
+		bindingErr != nil || boundBuild.Path != path.Join(build.Root, "result.original.json") ||
 		boundBuild.Bytes != build.ResultPin.Bytes || boundBuild.SHA256 != build.ResultPin.SHA256 {
 		return nil, fmt.Errorf("COMPLETE_NATIVE_CASE_BUILD_RESULT_ORIGINAL")
 	}
