@@ -6,6 +6,7 @@ then enforces a 1500-second whole, one 1200-second maximum Go child, 8-second
 cleanup and 120-second closing reserve. Child availability is not guaranteed.
 """
 from __future__ import annotations
+from contextlib import contextmanager
 import argparse
 import datetime
 import hashlib
@@ -168,6 +169,107 @@ def child_environment(nonce,source,output):
         TMPDIR=str(output/"tmp"),PYTHONDONTWRITEBYTECODE="1")
     return env
 
+def terminal_expired(budget):
+    """Inspect the original helper's latch even while it defers exceptions."""
+    return (budget.cancel_signal is not None or budget.alarm_fired
+        or time.monotonic() >= budget.deadline)
+
+def terminal_guard(state, retained):
+    """Demote only this invocation's promoted original after a late failure."""
+    budget=state.get("budget")
+    if budget is None:
+        state["retained"]=False
+        return False
+    if not retained or terminal_expired(budget):
+        state["retained"]=False
+        state["result"]["status"]="FAILED"
+        if state.get("promoted"):
+            output=state["output"]
+            accepted=output/"result.original.json"
+            late=output/"result.terminal-unaccepted.original.json"
+            raw,info=read(accepted,PROFILE["controlBytes"])
+            require((info.st_dev,info.st_ino)==state["originalIdentity"]
+                and info.st_nlink==1 and len(raw)==state["accepted"]["bytes"]
+                and sha(raw)==state["accepted"]["sha256"],"LIVE_TERMINAL_ORIGINAL_CHANGED")
+            require(not late.exists() and not late.is_symlink(),"LIVE_TERMINAL_DEMOTION_NAMESPACE")
+            # Only the ownership-changing rename and its state bookkeeping
+            # defer signals. Reads, opens, fsyncs and stdout remain interruptible.
+            with budget.defer():
+                accepted.rename(late)
+                state["unaccepted"]=dict(state["accepted"],path=late.name)
+                state["promoted"]=False
+            fd=os.open(output,os.O_RDONLY|os.O_DIRECTORY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+        return False
+    require(state.get("promoted") is True,"LIVE_TERMINAL_PROMOTION_REQUIRED")
+    state["retained"]=True
+    return True
+
+def retain_terminal(state, save):
+    """Fsync the provisional original, then check the live latch around promotion."""
+    budget=state["budget"];result=state["result"];output=state["output"]
+    accepted=output/"result.original.json"
+    provisional=output/"result.provisional-unaccepted.original.json"
+    late=output/"result.terminal-unaccepted.original.json"
+    require(all(not p.exists() and not p.is_symlink() for p in (accepted,provisional,late)),
+        "LIVE_TERMINAL_NAMESPACE")
+    result["finishedUTC"]=utc()
+    result["ownerElapsedSeconds"]=time.monotonic()-budget.started
+    if terminal_expired(budget):
+        result["status"]="FAILED"
+    state["provisional"]=save(provisional.name,result)
+    info=provisional.lstat()
+    require(stat.S_ISREG(info.st_mode) and info.st_nlink==1,"LIVE_TERMINAL_PROVISIONAL_IDENTITY")
+    state["originalIdentity"]=(info.st_dev,info.st_ino)
+    save("terminal-retention.original.json",{
+        "schema":"cherri-live-signing-terminal-retention-observation/1",
+        "result":state["provisional"],"phase":"after-provisional-result-retention",
+        "observedUTC":utc(),"ownerElapsedSeconds":time.monotonic()-budget.started,
+        "cancelSignal":budget.cancel_signal,"alarmFired":budget.alarm_fired,
+        "acceptedResultClaim":False})
+    if terminal_expired(budget):
+        return terminal_guard(state,False)
+    require(not accepted.exists() and not accepted.is_symlink(),"LIVE_TERMINAL_NAMESPACE")
+    with budget.defer():
+        provisional.rename(accepted)
+        state["promoted"]=True
+        state["accepted"]=dict(state["provisional"],path=accepted.name)
+    if not terminal_guard(state,True):
+        return False
+    fd=os.open(output,os.O_RDONLY|os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    return terminal_guard(state,True)
+
+@contextmanager
+def terminal_closure(state):
+    """Enclose WholeBudget.__exit__; its cleanup cannot hide a final cancellation."""
+    try:
+        yield
+    except BaseException:
+        terminal_guard(state,False)
+        raise
+    else:
+        terminal_guard(state,state["retained"])
+
+def publish_terminal(state, save):
+    retained=retain_terminal(state,save)
+    descriptor=(state["accepted"] if retained else {
+        "status":"FAILED_TERMINAL_RETENTION","ownedOutput":str(state["output"]),
+        "unacceptedResult":state.get("unaccepted",state.get("provisional"))})
+    print(json.dumps(descriptor,sort_keys=True),flush=True)
+    terminal_guard(state,retained)
+
+def terminal_exit(state):
+    retained=terminal_guard(state,state["retained"])
+    return 0 if retained and state["result"]["status"]=="PASS" else 1
+
+
 def main():
     signal.signal(signal.SIGALRM, metadata_timeout)
     signal.alarm(PROFILE["metadataAdmissionSeconds"])
@@ -186,7 +288,9 @@ def main():
         "startedUTC":utc(),"profile":PROFILE,"error":None,
         "nativeExecuted":False,"formalAcceptance":False}
     monitor=None;output=None;process=None;before=None;output_owned=False;save_result=None
-    with helper.WholeBudget(PROFILE["wholeSeconds"],cleanup_seconds=8,final_reserve=120) as budget:
+    terminal={"budget":None,"result":result,"output":None,"promoted":False,"retained":False}
+    with terminal_closure(terminal), helper.WholeBudget(PROFILE["wholeSeconds"],cleanup_seconds=8,final_reserve=120) as budget:
+        terminal["budget"]=budget
         try:
             plan_raw,_=read(regular(root,PLAN_PATH),PROFILE["controlBytes"],budget)
             plan=strict_json(plan_raw)
@@ -208,6 +312,7 @@ def main():
                 "LIVE_ISOLATED_SOURCE_AND_OUTPUT")
             result["admission"]=resources(root)
             output.mkdir(mode=0o700,parents=False);output_owned=True
+            terminal["output"]=output
             (output/"commands").mkdir()
             (output/"tmp").mkdir()
             def save(name, value):
@@ -329,12 +434,11 @@ def main():
                     result["status"]="FAILED"
                     result["closingError"]={"type":type(error).__name__,"message":str(error)}
                 if output_owned and save_result is not None:
-                    final=save_result("result.original.json",result)
-                    print(json.dumps(final,sort_keys=True),flush=True)
+                    publish_terminal(terminal,save_result)
                 else:
                     print(json.dumps({"status":"FAILED_PARTIAL_OUTPUT" if output_owned else "FAILED_BEFORE_OUTPUT",
                         "ownedOutput":str(output) if output_owned else None,"error":result["error"]},sort_keys=True),flush=True)
-    return 0 if result["status"]=="PASS" else 1
+    return terminal_exit(terminal)
 
 if __name__ == "__main__":
     raise SystemExit(main())
