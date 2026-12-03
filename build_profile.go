@@ -33,6 +33,9 @@ type CompileOptions struct {
 	previewSourceMap *previewSourceMap
 	// mobileWorkflowName separates display identity from rooted source location.
 	mobileWorkflowName string
+	// mobileCallableNames is a request-owned output, published only after a
+	// successful V2 compilation. It never supplies declarations to the compiler.
+	mobileCallableNames *[]string
 }
 
 var legacyActiveBuildProfile = BuildProfileDebug

@@ -41,6 +41,7 @@ type mobileCompileResponse struct {
 	Mode             string                 `json:"mode,omitempty"`
 	PreviewSourceMap *previewSourceMap      `json:"previewSourceMap,omitempty"`
 	Document         *mobileDocumentContext `json:"document,omitempty"`
+	SourceSymbols    *mobileSourceSymbols   `json:"sourceSymbols,omitempty"`
 }
 
 type mobileActionParameter = catalogParameter
@@ -147,6 +148,11 @@ func compileForMobileModeWithOptions(src string, requestedName string, mode stri
 }
 
 func compileForMobileDocumentWithOptions(src string, requestedName string, mode string, sign bool, options CompileOptions, document *mobileDocumentContext) (response mobileCompileResponse) {
+	defer func() {
+		if !response.OK {
+			response.SourceSymbols = nil
+		}
+	}()
 	if err := validateMobileDocumentContext(document); err != nil {
 		return mobileCompileResponse{OK: false, Error: err.Error(), Mode: mode}
 	}
@@ -220,7 +226,9 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 
 	if selectedMode == MobileCompileModeV2 {
 		var previewMap previewSourceMap
+		var callableNames []string
 		options.previewSourceMap = &previewMap
+		options.mobileCallableNames = &callableNames
 		v2Bytes, err := compileSourceToPlistWithSession(entry, src, options, newCanonicalBackendSessionLocked)
 		if err == nil {
 			if document != nil {
@@ -234,6 +242,7 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 				PlistBase64:      base64.StdEncoding.EncodeToString(v2Bytes),
 				Mode:             string(MobileCompileModeV2),
 				PreviewSourceMap: &previewMap,
+				SourceSymbols:    newMobileSourceSymbols(src, selectedMode, callableNames),
 			}
 			if sign {
 				service := hubSign()
@@ -303,6 +312,7 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 	}
 
 	initParse()
+	callableNames := legacyMobileCallableNames()
 	generateShortcutWithProfile(profile)
 
 	var payload any = shortcut
@@ -319,10 +329,11 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 	}
 
 	response = mobileCompileResponse{
-		OK:          true,
-		Name:        workflowName,
-		PlistBase64: base64.StdEncoding.EncodeToString(legacyBytes),
-		Mode:        string(MobileCompileModeLegacy),
+		OK:            true,
+		Name:          workflowName,
+		PlistBase64:   base64.StdEncoding.EncodeToString(legacyBytes),
+		Mode:          string(MobileCompileModeLegacy),
+		SourceSymbols: newMobileSourceSymbols(src, selectedMode, callableNames),
 	}
 
 	if sign {

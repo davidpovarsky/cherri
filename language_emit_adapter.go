@@ -344,6 +344,9 @@ func CompileSourceToPlistWithOptions(filePath string, content string, options Co
 // The explicit session factory lets an embedded request reuse its owned native
 // state lock without a global reentrancy flag or a recursive mutex acquisition.
 func compileSourceToPlistWithSession(filePath string, content string, options CompileOptions, newSession func() *CanonicalBackendSession) ([]byte, error) {
+	if options.mobileCallableNames != nil {
+		*options.mobileCallableNames = nil
+	}
 	var profile, profileErr = normalizeBuildProfile(options.BuildProfile)
 	if profileErr != nil {
 		return nil, profileErr
@@ -365,6 +368,11 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 	analyzer.Analyze(prog)
 	if err := semanticCompileErrors(analyzer.Diagnostics()); err != nil {
 		return nil, err
+	}
+
+	var mobileCallables []string
+	if options.mobileCallableNames != nil {
+		mobileCallables = v2MobileCallableNames(prog, analyzer.Registry())
 	}
 
 	session := newSession()
@@ -414,6 +422,9 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 	}
 	if options.previewSourceMap != nil {
 		*options.previewSourceMap = session.finalizePreviewSourceMap(filePath, content, profile, plistBytes)
+	}
+	if options.mobileCallableNames != nil {
+		*options.mobileCallableNames = mobileCallables
 	}
 	return plistBytes, nil
 }
