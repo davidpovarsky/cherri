@@ -4438,6 +4438,25 @@
       "change": "Reuse the unchanged named-copy helper to create one owned byte-identical import copy per workflow name, retain the original signed artifact, and close copy identity before and after use. Preserve strict UI/library/name gates and all packet selections, signer commands and resource profiles. The Go consumer authenticates the exact named URI, copy receipt, original bytes and physical identity, and its critical-source inventory includes the unchanged helper and protocol.",
       "evidence": "Independent six-file source review f4816434b8944535637ddaf73e62ac91d1ebf1f3282f037c49b5e7c0ec38b47e; complete source-map and canonical-selection proof f0b0f3e3ed27cda421bc9141bbfdc6ccc17c25dfb8656c2011377099ea523212. Actual focused-control and publication receipts are retained separately.",
       "note": "This change authors 26 Python controls and four Go parent tests. Publication requires the one genuine Python control run. Go controls remain unexecuted until source-matched full CI records run=1/pass=1/fail=0/skip=0 for each parent on both platforms. No native execution, final acceptance or newer-source credit is inferred from the historical K0 H56 report. Original S/S/D manifest and compiler facts remain unchanged."
+    },
+    {
+      "name": "P10R15 current CI fixture and portable editor harness repairs",
+      "firstForkCommit": "e68bdf91c468d2842439d5809c31b7e9703045f8",
+      "locations": [
+        ".github/workflows/build-test.yml",
+        "p15_extracted_install_contract_test.go",
+        "p15_frontend_entrypoint_audit_test.go",
+        "tools/language-acceptance/public_frontend_execution.go",
+        "tools/language-acceptance/public_frontend_execution_test.go",
+        "tools/p10r15/editor_publication_probe.py",
+        "tools/p10r15/editor_publication_probe.swift",
+        "tools/p10r15/test_collect_editor_contract_evidence.py",
+        "tools/p10r15/test_editor_publication_probe.py"
+      ],
+      "reason": "The genuine 8556248d candidate run exposed stale RP52 Swift audit text, extracted fixture archives omitting the already required Actions provider, a portable editor publication harness missing current provider definitions, empty Bash array expansion under nounset on macOS, and a flag mismatch between the existing acceptance prerequisite build and its bounded native propagation child.",
+      "change": "Update the approved current Swift audit literal with two causal negative cases and preserve the full event inventory; archive the already required Actions payload in the original general fixture; restore the current provider definitions in the portable editor harness with six additive controls; select explicit collector argv for Linux and macOS without empty-array expansion. Align the existing acceptance prerequisite trimpath/buildvcs flags to its bounded child while retaining the identity-bearing second build. Preserve parser and runtime bounds, strict package validation, all prior controls and workflow selector/artifact semantics.",
+      "evidence": "Original run 47112799247 and its unchanged retained failure inventory; independent RP52, fixture, editor and BRG24 source reviews 2ecae4e7bb1c4ee1a28e6446138f8fb12aa18e059e9442c9ead2bf8ae60947aa, 3963d8c0d6467222f8a05c4ec2741f64bb24a16f93c37b60edd379958a403653, e46ae5277575d60a06343b379d50887a0dd03c32bc516aecac8ca5c59cfadba2, 090cc7266cda609bfbe8e9a0d3f49861cf69bd0880e092b98d8c43bc2606788e. The BRG24 timeout cause and the effect of the prerequisite flag alignment remain unproven until genuine CI. Exact original source bodies, complete merged map, publication and focused Python control receipts are retained separately.",
+      "note": "Two changed root Go test files are enrolled by both original C1 and C2 selectors. Fresh source-bound raw/C0, C1, C2 and H56 evidence is required. The existing S/D manifest and binary facts remain historical originals; no new fingerprint, compiler binary, Docs validation, native result or final acceptance is claimed by source publication."
     }
   ]
 }
