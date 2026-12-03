@@ -11,12 +11,27 @@ struct CherriEditorView: View {
     let beginAction: () -> CherriEditorActionRequest
     let acceptsAction: (CherriEditorActionRequest) -> Bool
     var startupObservationID: String? = nil
+    var providerCatalog: ActionsProviderCatalog? = nil
+    var providerSession = ActionsProviderSession()
+    var providerMode = "v2"
+    var providerTargetOS = ""
+    var providerNotice: String? = nil
+    var providerSourceIsReady = false
+    var providerIsBusy = false
+    var onProviderImport: ((Data) -> Void)? = nil
+    var onProviderActivate: (() -> Void)? = nil
+    var onProviderDisable: (() -> Void)? = nil
+    var onProviderMessage: ((String) -> Void)? = nil
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var editPosition = CodeEditor.Position()
     @State private var messages: Set<TextLocated<Message>> = []
     @State private var showActionPalette = false
     @State private var pendingPaletteAction: CherriActionInfo?
+    @State private var pendingProviderAction: ActionsProviderCatalog.Action?
+    @State private var paletteProviderGeneration: UInt64 = 0
+    @State private var paletteProviderMode = "v2"
+    @State private var completedProviderGeneration: UInt64 = 0
     @State private var paletteInsertionRange: NSRange?
     @State private var paletteCompletionContext: CompletionContext?
     @State private var paletteInsertionSource: String?
@@ -118,7 +133,7 @@ struct CherriEditorView: View {
         .task(id: diagnostics.map(\.id)) {
             refreshDiagnostic()
         }
-        .task(id: completionRequest) {
+        .task(id: providerCompletionIdentity) {
             await refreshContextualCompletions(for: completionRequest)
         }
         .onChange(of: completionRequest) { _, _ in
@@ -129,9 +144,21 @@ struct CherriEditorView: View {
             definitionText = nil
         }
         .sheet(isPresented: $showActionPalette, onDismiss: commitPaletteSelection) {
-            ActionPaletteView(actions: actions) { action in
-                pendingPaletteAction = action
-            }
+            ActionPaletteView(
+                actions: actions,
+                providerCatalog: providerCatalog,
+                providerSession: providerSession,
+                providerMode: providerMode,
+                providerTargetOS: providerTargetOS,
+                providerNotice: providerNotice,
+                providerSourceIsReady: providerSourceIsReady,
+                providerIsBusy: providerIsBusy,
+                onProviderImport: onProviderImport,
+                onProviderActivate: onProviderActivate,
+                onProviderDisable: onProviderDisable,
+                onProviderSelect: { pendingProviderAction = $0 },
+                onSelect: { pendingPaletteAction = $0 }
+            )
         }
         .alert("Rename Symbol", isPresented: $showRenameAlert) {
             TextField("New Name", text: $renameNewName)
@@ -188,6 +215,9 @@ struct CherriEditorView: View {
                         paletteCompletionContext = completionContext
                         paletteInsertionSource = text
                         pendingPaletteAction = nil
+                        pendingProviderAction = nil
+                        paletteProviderGeneration = providerSession.generation
+                        paletteProviderMode = providerMode
                         showActionPalette = true
                     } label: {
                         Label("Actions", systemImage: "wand.and.stars")
@@ -195,7 +225,7 @@ struct CherriEditorView: View {
                     }
                     .accessibilityIdentifier("actionsButton")
                     .buttonStyle(.borderless)
-                    .disabled(actions.isEmpty)
+                    .disabled(actions.isEmpty && providerCatalog == nil)
 
                     Divider()
                         .frame(height: 20)
@@ -361,6 +391,10 @@ struct CherriEditorView: View {
     }
 
     private func commitPaletteSelection() {
+        if let providerAction = pendingProviderAction {
+            commitProviderPaletteSelection(providerAction)
+            return
+        }
         guard let action = pendingPaletteAction else {
             paletteInsertionRange = nil
             paletteCompletionContext = nil
@@ -394,6 +428,45 @@ struct CherriEditorView: View {
         }
     }
 
+    private func commitProviderPaletteSelection(_ action: ActionsProviderCatalog.Action) {
+        let captured = paletteInsertionSource
+        let selection = paletteInsertionRange
+        let completion = paletteCompletionContext
+        let generation = paletteProviderGeneration
+        let mode = paletteProviderMode
+        pendingProviderAction = nil
+        pendingPaletteAction = nil
+        paletteInsertionRange = nil
+        paletteCompletionContext = nil
+        paletteInsertionSource = nil
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled, let captured, let catalog = providerCatalog else { return }
+            let caret = selection ?? NSRange(location: captured.utf16.count, length: 0)
+            let replacement: NSRange
+            if let completion, let name = action.cherriName,
+               name.lowercased().hasPrefix(completion.prefix.lowercased()) {
+                replacement = completion.range
+            } else {
+                replacement = caret
+            }
+            let request = ActionsProviderInsertionRequest(
+                source: captured, selection: caret, replacement: replacement,
+                generation: generation, mode: mode
+            )
+            do {
+                text = try request.applying(
+                    actionID: action.id, currentSource: text,
+                    currentSelection: editPosition.selections.first ?? NSRange(location: text.utf16.count, length: 0),
+                    currentMode: providerMode, catalog: catalog, session: providerSession,
+                    now: Date(), targetOS: providerTargetOS
+                )
+            } catch {
+                onProviderMessage?(error.localizedDescription)
+            }
+        }
+    }
+
     private func insert(action: CherriActionInfo, replacing requestedRange: NSRange?) {
         let source = text as NSString
         let selection = editPosition.selections.first ?? NSRange(location: source.length, length: 0)
@@ -415,7 +488,9 @@ struct CherriEditorView: View {
     }
 
     private func insertItem(_ item: CherriCompletionItem) {
-        guard let request = completedRequest,
+        guard completedProviderGeneration == providerSession.generation,
+              providerPermitsCompletion(item.label),
+              let request = completedRequest,
               let edited = request.applying(item, to: completionRequest) else { return }
         // Keep CodeEditorView's existing UIKit selection lifecycle. The source
         // mutation uses only the shared service's validated full replacement.
@@ -477,22 +552,44 @@ struct CherriEditorView: View {
         return (line, col)
     }
 
+    private struct ProviderCompletionIdentity: Equatable {
+        let request: CherriCompletionRequest
+        let generation: UInt64
+        let mode: String
+    }
+
+    private var providerCompletionIdentity: ProviderCompletionIdentity {
+        ProviderCompletionIdentity(request: completionRequest, generation: providerSession.generation, mode: providerMode)
+    }
+
+    private func providerPermitsCompletion(_ name: String) -> Bool {
+        guard let catalog = providerCatalog else {
+            let managed = providerSession.managedBlock != nil || ActionsProviderCatalog.hasManagedPrefix(text)
+            return !managed || !name.hasPrefix("appActions")
+        }
+        return catalog.permitsCompletion(name, source: text, session: providerSession,
+                                         mode: providerMode, now: Date(), targetOS: providerTargetOS)
+    }
+
     private var completionRequest: CherriCompletionRequest {
         CherriCompletionRequest(source: text, selection: editPosition.selections.first)
     }
 
     private var currentContextualCompletions: [CherriCompletionItem] {
-        guard completedRequest == completionRequest else { return [] }
+        guard completedRequest == completionRequest,
+              completedProviderGeneration == providerSession.generation else { return [] }
         return completionRequest.matchingItems(
-            contextualCompletions.filter { $0.textEdit != nil }, prefix: completionContext?.prefix
+            contextualCompletions.filter { $0.textEdit != nil && providerPermitsCompletion($0.label) }, prefix: completionContext?.prefix
         )
     }
 
     private func refreshContextualCompletions(for request: CherriCompletionRequest) async {
+        let providerGeneration = providerSession.generation
         guard let position = request.position else {
             if request == completionRequest {
                 contextualCompletions = []
                 completedRequest = request
+                completedProviderGeneration = providerGeneration
             }
             return
         }
@@ -501,9 +598,11 @@ struct CherriEditorView: View {
         )) ?? []
         // Source edits can precede selection notifications. Both invalidate the
         // old request; a cancelled bridge call cannot publish stale candidates.
-        guard !Task.isCancelled, request == completionRequest else { return }
-        contextualCompletions = items
+        guard !Task.isCancelled, request == completionRequest,
+              providerGeneration == providerSession.generation else { return }
+        contextualCompletions = items.filter { providerPermitsCompletion($0.label) }
         completedRequest = request
+        completedProviderGeneration = providerGeneration
     }
 
     private func refreshDiagnostic() {

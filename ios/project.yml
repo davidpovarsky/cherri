@@ -21,13 +21,22 @@ targets:
         excludes:
           - Resources/PreviewShortcut
           - Resources/Documentation
+          - Resources/Actions
       - path: CherriApp/Resources/PreviewShortcut
         type: folder
         buildPhase: resources
       - path: CherriApp/Resources/Documentation
         type: folder
         buildPhase: resources
+      - path: CherriApp/Resources/Actions
+        type: folder
+        buildPhase: resources
     preBuildScripts:
+      - name: Verify shared Actions provider metadata
+        script: |
+          python3 -I -B "$SRCROOT/scripts/build_actions_provider_catalog.py" --verify-output \
+            --output "$SRCROOT/CherriApp/Resources/Actions/actions-provider-catalog.json"
+        basedOnDependencyAnalysis: false
       - name: Verify pinned generated documentation
         script: |
           python3 "$SRCROOT/scripts/build_documentation_index.py" --verify-output \

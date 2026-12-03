@@ -71,6 +71,10 @@ struct WorkspaceView: View {
     @State private var showSigningConfirmation = false
     @State private var showShortcutImporter = false
     @State private var showDocumentation = false
+    @State private var actionsProviderCatalog: ActionsProviderCatalog?
+    @State private var actionsProviderSession = ActionsProviderSession()
+    @State private var actionsProviderNotice: String?
+    @State private var isActivatingActionsProvider = false
 
     var body: some View {
         let _ = CherriStartupLifecycleObserver.shared?.record(.workspaceBody, documentID: document.startupObservationID)
@@ -127,7 +131,42 @@ struct WorkspaceView: View {
         .onChange(of: fileURL) { _, url in projectAssets.activate(fileURL: url) }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { projectAssets.stop() }
-            if phase == .active { projectAssets.activate(fileURL: fileURL) }
+            if phase == .active {
+                projectAssets.activate(fileURL: fileURL)
+                expireActionsProviderIfNeeded()
+            }
+        }
+        .task {
+            do {
+                actionsProviderCatalog = try ActionsProviderCatalog.load()
+                previewActionMetadataJSON = Self.previewMetadataJSON(from: actionCatalog, provider: actionsProviderCatalog)
+            } catch {
+                actionsProviderNotice = "The Actions provider resource is unavailable. Built-in actions remain available."
+            }
+        }
+        .task(id: actionsProviderSession.generation) {
+            guard actionsProviderSession.enabled,
+                  let inventory = actionsProviderSession.inventory,
+                  let expiry = inventory.expiresAt else { return }
+            guard (try? inventory.validate(now: Date(), targetOS: actionsProviderTargetOS)) != nil else {
+                expireActionsProviderIfNeeded()
+                return
+            }
+            let wait = min(3600, max(0, expiry.timeIntervalSinceNow)) + 0.01
+            try? await Task.sleep(for: .seconds(wait))
+            guard !Task.isCancelled else { return }
+            expireActionsProviderIfNeeded()
+        }
+        .onChange(of: currentBuildRequest.document?.documentID) { _, _ in
+            actionsProviderSession.resetForDocument()
+            actionsProviderNotice = nil
+        }
+        .onChange(of: languageMode) { _, _ in
+            actionsProviderSession.disable()
+            actionsProviderNotice = "Reactivate Actions for the selected language mode."
+        }
+        .onChange(of: actionsProviderSession.generation) { _, _ in
+            invalidateProviderResults()
         }
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
@@ -137,7 +176,7 @@ struct WorkspaceView: View {
                     Label("Build", systemImage: "hammer.fill")
                 }
                 .accessibilityIdentifier("buildButton")
-                .disabled(isBusy)
+                .disabled(isBusy || currentProviderBuildIssue != nil)
 
                 Button {
                     showSigningConfirmation = true
@@ -145,7 +184,7 @@ struct WorkspaceView: View {
                     Label("Sign", systemImage: "checkmark.seal.fill")
                 }
                 .accessibilityIdentifier("signButton")
-                .disabled(isBusy)
+                .disabled(isBusy || currentProviderBuildIssue != nil)
 
                 if let signedURL {
                     ShareLink(item: signedURL) {
@@ -175,6 +214,14 @@ struct WorkspaceView: View {
                             Label("Restore Source Before Visual Edits", systemImage: "arrow.uturn.backward")
                         }
                     }
+
+                    Picker("Language", selection: $languageMode) {
+                        Text("V2").tag(CherriLanguageMode.v2)
+                        Text("Legacy").tag(CherriLanguageMode.legacy)
+                        Text("Automatic").tag(CherriLanguageMode.auto)
+                    }
+                    .accessibilityIdentifier("languageModePicker")
+                    .disabled(isBusy)
 
                     Button {
                         Task { await formatSource() }
@@ -232,7 +279,10 @@ struct WorkspaceView: View {
                 publishedBuildRequest = nil
             }
         }
-        .task(id: CherriLivePreviewRequest(request: currentBuildRequest, isApplyingPreviewEdit: isApplyingPreviewEdit)) {
+        .task(id: ProviderLivePreviewIdentity(
+            request: CherriLivePreviewRequest(request: currentBuildRequest, isApplyingPreviewEdit: isApplyingPreviewEdit),
+            generation: actionsProviderSession.generation
+        )) {
             guard livePreview, !isImporting, !isApplyingPreviewEdit else { return }
             // An empty document has no preview to render. Keep editor metadata
             // available without starting the compiler or WebKit during opening.
@@ -256,7 +306,7 @@ struct WorkspaceView: View {
     }
 
     private var isBusy: Bool {
-        isCompiling || isSigning || isImporting || isApplyingPreviewEdit
+        isCompiling || isSigning || isImporting || isApplyingPreviewEdit || isActivatingActionsProvider
     }
 
     private var editorPane: some View {
@@ -267,7 +317,21 @@ struct WorkspaceView: View {
             actions: actionCatalog,
             beginAction: { document.beginEditorAction() },
             acceptsAction: { document.acceptsEditorAction($0) },
-            startupObservationID: document.startupObservationID
+            startupObservationID: document.startupObservationID,
+            providerCatalog: actionsProviderCatalog,
+            providerSession: actionsProviderSession,
+            providerMode: languageMode.rawValue,
+            providerTargetOS: actionsProviderTargetOS,
+            providerNotice: currentProviderBuildIssue ?? actionsProviderNotice,
+            providerSourceIsReady: actionsProviderSession.enabled && currentProviderBuildIssue == nil,
+            providerIsBusy: isBusy,
+            onProviderImport: importActionsProvider,
+            onProviderActivate: { Task { await activateActionsProvider() } },
+            onProviderDisable: {
+                actionsProviderSession.disable()
+                actionsProviderNotice = "Actions is disabled. The visible source has been preserved."
+            },
+            onProviderMessage: { actionsProviderNotice = $0 }
         )
 #if DEBUG
         .environment(\.rp39LivePreview, livePreview)
@@ -356,6 +420,9 @@ struct WorkspaceView: View {
                 Text("Compiled · \(compiled.actualMode.uppercased()) · \(actionCatalog.count) actions · Preview editable")
                     .accessibilityIdentifier("compiledStatusText")
                     .accessibilityValue(lastBuildOutcome)
+            } else if let issue = currentProviderBuildIssue {
+                Text(issue).lineLimit(2)
+                    .accessibilityIdentifier("actionsProviderBuildStatus")
             } else {
                 Text("Ready")
                     .accessibilityIdentifier("readyStatusText")
@@ -375,6 +442,107 @@ struct WorkspaceView: View {
         fileURL?.deletingPathExtension().lastPathComponent ?? "Shortcut"
     }
 
+    private struct ProviderLivePreviewIdentity: Equatable {
+        let request: CherriLivePreviewRequest
+        let generation: UInt64
+    }
+
+    private var actionsProviderTargetOS: String {
+        let version = ProcessInfo.processInfo.operatingSystemVersion
+        return "\(version.majorVersion).\(version.minorVersion).\(version.patchVersion)"
+    }
+
+    private var currentProviderBuildIssue: String? { providerBuildIssue(source: document.text) }
+
+    private func providerBuildIssue(source: String) -> String? {
+        guard actionsProviderSession.managedBlock != nil || ActionsProviderCatalog.hasManagedPrefix(source) else { return nil }
+        guard let catalog = actionsProviderCatalog else { return "The Actions resource is required for this document's managed declarations." }
+        return catalog.buildIssue(source: source, session: actionsProviderSession, mode: languageMode.rawValue,
+                                  now: Date(), targetOS: actionsProviderTargetOS)
+    }
+
+    @MainActor
+    private func importActionsProvider(_ data: Data) {
+        do {
+            let inventory = try ActionsProviderInventory.decode(data, now: Date(), targetOS: actionsProviderTargetOS)
+            actionsProviderSession.importInventory(inventory)
+            actionsProviderNotice = "Inventory imported. Explicitly enable Actions to add visible declarations."
+        } catch {
+            // Do not keep an earlier enabled record after a failed replacement.
+            actionsProviderSession.rejectInventory()
+            actionsProviderNotice = "The inventory is invalid, stale, or does not match this iOS target and Actions 4.0.1."
+        }
+    }
+
+    @MainActor
+    private func activateActionsProvider() async {
+        guard !isBusy, !Task.isCancelled,
+              let catalog = actionsProviderCatalog,
+              let inventory = actionsProviderSession.inventory else { return }
+        let request = document.beginEditorAction()
+        let providerGeneration = actionsProviderSession.generation
+        let mode = languageMode.rawValue
+        let selectedFileURL = fileURL
+        isActivatingActionsProvider = true
+        defer { isActivatingActionsProvider = false }
+        do {
+            let installed = try await ActionsProviderActivation.prepare(
+                catalog: catalog, inventory: inventory, source: request.source,
+                mode: mode, targetOS: actionsProviderTargetOS, now: { Date() },
+                prepareAssets: { try await projectAssets.prepare(fileURL: selectedFileURL) },
+                currentRequest: { currentBuildRequest },
+                isCurrent: {
+                    document.acceptsEditorAction(request)
+                        && providerGeneration == actionsProviderSession.generation
+                        && mode == languageMode.rawValue && selectedFileURL == fileURL
+                },
+                compile: { buildRequest, signed in
+                    try await CherriCompiler.compile(request: buildRequest, signed: signed)
+                }
+            )
+            guard !Task.isCancelled, document.acceptsEditorAction(request),
+                  providerGeneration == actionsProviderSession.generation,
+                  mode == languageMode.rawValue, selectedFileURL == fileURL,
+                  installed.request == currentBuildRequest else { return }
+            try inventory.validate(now: Date(), targetOS: actionsProviderTargetOS)
+            actionsProviderSession.activate(block: installed.block)
+            document.text = installed.source
+            actionsProviderNotice = "Actions is enabled. Place the caret after the visible declaration block to insert a supported call."
+        } catch is CancellationError {
+            return
+        } catch {
+            guard !Task.isCancelled, document.acceptsEditorAction(request),
+                  providerGeneration == actionsProviderSession.generation,
+                  mode == languageMode.rawValue, selectedFileURL == fileURL else { return }
+            actionsProviderNotice = (error as? ActionsProviderFailure)?.message
+                ?? (error as? CompilationDiagnostic)?.message
+                ?? "The existing source could not be checked. No Actions declarations were inserted."
+        }
+    }
+
+    @MainActor
+    private func expireActionsProviderIfNeeded() {
+        if actionsProviderSession.expireIfNeeded(now: Date(), targetOS: actionsProviderTargetOS) {
+            actionsProviderNotice = "The Actions inventory expired. Import a fresh record and reactivate; source text is unchanged."
+        }
+    }
+
+    @MainActor
+    private func invalidateProviderResults() {
+        guard actionsProviderSession.managedBlock != nil || ActionsProviderCatalog.hasManagedPrefix(document.text) else { return }
+        buildRequestGeneration &+= 1
+        previewEditGeneration += 1
+        isApplyingPreviewEdit = false
+        isCompiling = false
+        isSigning = false
+        compiled = nil
+        signedURL = nil
+        publishedBuildRequest = nil
+        diagnostics = []
+        diagnostic = nil
+        lastBuildOutcome = ""
+    }
+
     private var currentBuildRequest: CherriEditorBuildRequest {
         CherriEditorBuildRequest(
             source: document.text, mode: languageMode.rawValue, name: fileDisplayName,
@@ -386,9 +554,24 @@ struct WorkspaceView: View {
     private func formatSource() async {
         guard !isBusy, !Task.isCancelled else { return }
         let request = document.beginEditorAction()
+        let providerGeneration = actionsProviderSession.generation
+        let mode = languageMode.rawValue
         do {
-            let formatted = try await CherriCompiler.format(source: request.source)
-            guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
+            // The native formatter is canonical V2. Never reinterpret valid
+            // Legacy source or rewrite it while leaving Legacy mode selected.
+            try CherriCompiler.requireFormattingMode(mode)
+            if let issue = providerBuildIssue(source: request.source) {
+                throw ActionsProviderCatalog.failure(issue)
+            }
+            let parts = try actionsProviderCatalog?.formattingParts(
+                source: request.source, session: actionsProviderSession, mode: mode,
+                now: Date(), targetOS: actionsProviderTargetOS
+            ) ?? (prefix: "", body: request.source)
+            let formatted = parts.prefix + (try await CherriCompiler.format(source: parts.body, mode: mode))
+            guard !Task.isCancelled, document.acceptsEditorAction(request),
+                  providerGeneration == actionsProviderSession.generation,
+                  mode == languageMode.rawValue,
+                  providerBuildIssue(source: request.source) == nil else { return }
             guard !document.text.utf16.elementsEqual(formatted.utf16) else { return }
             document.text = formatted
             compiled = nil
@@ -396,17 +579,28 @@ struct WorkspaceView: View {
             diagnostic = nil
             diagnostics = []
         } catch let failure as CompilationDiagnostic {
-            guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
+            guard !Task.isCancelled, document.acceptsEditorAction(request),
+                  providerGeneration == actionsProviderSession.generation,
+                  mode == languageMode.rawValue else { return }
             diagnostic = failure
         } catch {
-            guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
+            guard !Task.isCancelled, document.acceptsEditorAction(request),
+                  providerGeneration == actionsProviderSession.generation,
+                  mode == languageMode.rawValue else { return }
             diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
         }
     }
 
     @MainActor
     private func build(signed: Bool, liveBuild: Bool = false) async {
-        guard !Task.isCancelled, !isApplyingPreviewEdit else { return }
+        guard !Task.isCancelled, !isApplyingPreviewEdit, !isActivatingActionsProvider else { return }
+        if let issue = currentProviderBuildIssue {
+            compiled = nil
+            signedURL = nil
+            diagnostic = CompilationDiagnostic(message: issue, line: 1, column: 1)
+            return
+        }
+        let providerGeneration = actionsProviderSession.generation
         buildRequestGeneration += 1
         let generation = buildRequestGeneration
         // The same generation owns busy state during project preparation and
@@ -430,7 +624,9 @@ struct WorkspaceView: View {
             // compiler failure for whichever document is now selected.
             return
         } catch {
-            guard !Task.isCancelled, generation == buildRequestGeneration else { return }
+            guard !Task.isCancelled, generation == buildRequestGeneration,
+                  providerGeneration == actionsProviderSession.generation,
+                  currentProviderBuildIssue == nil else { return }
             let failure = error as? CompilationDiagnostic
                 ?? CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
             compiled = nil
@@ -441,14 +637,18 @@ struct WorkspaceView: View {
             diagnostics = [failure]
             return
         }
-        guard !Task.isCancelled, generation == buildRequestGeneration else { return }
+        guard !Task.isCancelled, generation == buildRequestGeneration,
+                  providerGeneration == actionsProviderSession.generation,
+                  currentProviderBuildIssue == nil else { return }
         let request = currentBuildRequest
 
         do {
             let result = try await CherriCompiler.compile(request: request, signed: signed)
 
             guard !Task.isCancelled, generation == buildRequestGeneration,
-                  request == currentBuildRequest
+                  request == currentBuildRequest,
+                  providerGeneration == actionsProviderSession.generation,
+                  providerBuildIssue(source: request.source) == nil
             else { return }
 
             compiled = result
@@ -460,14 +660,18 @@ struct WorkspaceView: View {
             await refreshActionCatalog()
 
             guard !Task.isCancelled, generation == buildRequestGeneration,
-                  request == currentBuildRequest
+                  request == currentBuildRequest,
+                  providerGeneration == actionsProviderSession.generation,
+                  providerBuildIssue(source: request.source) == nil
             else { return }
             if let signedData = result.signedShortcut {
                 signedURL = try writeSignedShortcut(signedData, name: result.name)
             }
         } catch let compilerError as CompilationDiagnostic {
             guard !Task.isCancelled, generation == buildRequestGeneration,
-                  request == currentBuildRequest
+                  request == currentBuildRequest,
+                  providerGeneration == actionsProviderSession.generation,
+                  providerBuildIssue(source: request.source) == nil
             else { return }
             let analysis = try? await CherriCompiler.analyze(source: request.source)
 #if DEBUG
@@ -476,7 +680,9 @@ struct WorkspaceView: View {
             )
 #endif
             guard !Task.isCancelled, generation == buildRequestGeneration,
-                  request == currentBuildRequest
+                  request == currentBuildRequest,
+                  providerGeneration == actionsProviderSession.generation,
+                  providerBuildIssue(source: request.source) == nil
             else {
 #if DEBUG
                 CherriEditorDeliveryObservation.shared?.didDiscard(
@@ -517,7 +723,9 @@ struct WorkspaceView: View {
 #endif
         } catch {
             guard !Task.isCancelled, generation == buildRequestGeneration,
-                  request == currentBuildRequest
+                  request == currentBuildRequest,
+                  providerGeneration == actionsProviderSession.generation,
+                  providerBuildIssue(source: request.source) == nil
             else { return }
             let diag = CompilationDiagnostic(
                 message: error.localizedDescription,
@@ -537,7 +745,7 @@ struct WorkspaceView: View {
     private func refreshActionCatalog() async {
         if let actions = try? await CherriCompiler.actionCatalog() {
             actionCatalog = actions
-            previewActionMetadataJSON = Self.previewMetadataJSON(from: actions)
+            previewActionMetadataJSON = Self.previewMetadataJSON(from: actions, provider: actionsProviderCatalog)
         }
     }
 
@@ -545,7 +753,7 @@ struct WorkspaceView: View {
     // titles plus catalog-derived parameter label maps (plist key -> name)
     // let unknown/new actions render meaningful cards without a second
     // hand-maintained preview database.
-    static func previewMetadataJSON(from actions: [CherriActionInfo]) -> String? {
+    static func previewMetadataJSON(from actions: [CherriActionInfo], provider: ActionsProviderCatalog? = nil) -> String? {
         var metadata: [String: [String: Any]] = [:]
         for action in actions {
             guard let identifier = action.shortcutIdentifier,
@@ -564,6 +772,12 @@ struct WorkspaceView: View {
                 entry["params"] = parameterLabels
             }
             metadata[identifier] = entry
+        }
+        for action in provider?.actions ?? [] {
+            if let identifier = action.shortcutActionIdentifier, metadata[identifier] == nil {
+                // Provider titles are metadata only. No native parameter map is inferred.
+                metadata[identifier] = ["title": action.title]
+            }
         }
         guard !metadata.isEmpty,
               let data = try? JSONSerialization.data(withJSONObject: metadata) else { return nil }
@@ -587,7 +801,7 @@ struct WorkspaceView: View {
 
     @MainActor
     private func handlePreviewEdit(_ edit: ShortcutPreviewEdit, rendered: CompiledShortcut? = nil) {
-        guard !isBusy, let current = compiled else { return }
+        guard !isBusy, currentProviderBuildIssue == nil, let current = compiled else { return }
         let original = rendered ?? current
         guard original.id == current.id, original.sourceRequest == currentBuildRequest else {
             diagnostic = CompilationDiagnostic(message: "The preview is out of date. Build the current source before editing it.", line: 1, column: 1)
@@ -609,7 +823,7 @@ struct WorkspaceView: View {
 
     @MainActor
     private func previewEditIsCurrent(_ transaction: CherriPreviewEditTransaction) -> Bool {
-        !isImporting && transaction.matches(
+        !isImporting && currentProviderBuildIssue == nil && transaction.matches(
             compiled: compiled, request: currentBuildRequest,
             buildGeneration: buildRequestGeneration, editGeneration: previewEditGeneration
         )

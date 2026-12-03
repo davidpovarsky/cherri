@@ -1,4 +1,5 @@
 import CherriCore
+import CryptoKit
 import Foundation
 
 struct CompilationDiagnostic: Error, Identifiable, Equatable, Sendable {
@@ -50,6 +51,53 @@ struct CompiledShortcut: Sendable {
     let signedShortcut: Data?
     let sourceRequest: CherriEditorBuildRequest
     let previewSourceMap: CherriPreviewSourceMap?
+    let sourceSymbols: CherriDocumentCallableSymbols?
+
+    init(name: String, actualMode: String, plist: Data, signedShortcut: Data?,
+         sourceRequest: CherriEditorBuildRequest, previewSourceMap: CherriPreviewSourceMap?,
+         sourceSymbols: CherriDocumentCallableSymbols? = nil) {
+        self.name = name
+        self.actualMode = actualMode
+        self.plist = plist
+        self.signedShortcut = signedShortcut
+        self.sourceRequest = sourceRequest
+        self.previewSourceMap = previewSourceMap
+        self.sourceSymbols = sourceSymbols
+    }
+
+    func validatedCallableNames() throws -> Set<String> {
+        guard let sourceSymbols else {
+            throw CompilationDiagnostic(message: "This compiler did not return source-bound callable names. Actions declarations were not added.", line: 1, column: 1)
+        }
+        return try sourceSymbols.validatedNames(for: sourceRequest, actualMode: actualMode)
+    }
+}
+
+/// Optional metadata from the same successful native compilation. It is never
+/// replaced with a later read of process-wide mutable compiler state.
+struct CherriDocumentCallableSymbols: Decodable, Sendable {
+    let schema: String
+    let sourceSha256: String
+    let mode: String
+    let callableNames: [String]
+
+    func validatedNames(for request: CherriEditorBuildRequest, actualMode: String) throws -> Set<String> {
+        let digest = SHA256.hash(data: Data(request.source.utf8)).map { String(format: "%02x", $0) }.joined()
+        guard schema == "cherri.document-callables/v1", sourceSha256 == digest,
+              mode == actualMode, mode == "v2" || mode == "legacy",
+              request.mode == "auto" || request.mode == mode else {
+            throw CompilationDiagnostic(message: "Compiler callable metadata does not match this source and language mode.", line: 1, column: 1)
+        }
+        // Go sorts UTF-8 strings by bytes. Swift's locale-independent String
+        // comparison still has canonical Unicode equivalence, so compare bytes.
+        for (index, name) in callableNames.enumerated() {
+            guard !name.isEmpty, !name.utf8.contains(0),
+                  index == 0 || callableNames[index - 1].utf8.lexicographicallyPrecedes(name.utf8) else {
+                throw CompilationDiagnostic(message: "Compiler callable metadata is not a sorted unique inventory.", line: 1, column: 1)
+            }
+        }
+        return Set(callableNames)
+    }
 }
 
 /// Compiler-produced UTF-8 spans are opaque to the Swift editor. Only the
@@ -224,6 +272,7 @@ private struct CompilerBridgeResponse: Decodable {
     let plistBase64: String?
     let signedBase64: String?
     let previewSourceMap: CherriPreviewSourceMap?
+    let sourceSymbols: CherriDocumentCallableSymbols?
     let document: CherriDocumentCompileContext?
     let source: String?
     let error: String?
@@ -450,10 +499,23 @@ enum CherriCompiler {
         }.value
     }
 
-    static func format(source: String) async throws -> String {
-        try await Task.detached(priority: .userInitiated) {
+    static func requireFormattingMode(_ mode: String) throws {
+        guard mode == "v2" else {
+            let message = mode == "legacy"
+                ? "Source formatting currently supports V2. This Legacy document is unchanged."
+                : "Select V2 before formatting. Automatic mode does not choose a formatting dialect."
+            throw CompilationDiagnostic(message: message, line: 1, column: 1)
+        }
+    }
+
+    static func format(source: String, mode: String = "v2") async throws -> String {
+        try requireFormattingMode(mode)
+        try Task.checkCancellation()
+        let formatted = try await Task.detached(priority: .userInitiated) {
             try callFormatBridge(source: source)
         }.value
+        try Task.checkCancellation()
+        return formatted
     }
 
     static func editSourceNode(source: String, actionIndex: Int, paramLabel: String, newExpr: String) async throws -> CherriSourceEditResponse {
@@ -561,6 +623,9 @@ enum CherriCompiler {
         guard let actualMode = response.mode, actualMode == "v2" || actualMode == "legacy" else {
             throw CompilationDiagnostic(message: "Compiler response did not identify its selected language mode.", line: 1, column: 1)
         }
+        if let sourceSymbols = response.sourceSymbols {
+            _ = try sourceSymbols.validatedNames(for: request, actualMode: actualMode)
+        }
         let signedData = response.signedBase64.flatMap { Data(base64Encoded: $0) }
         return CompiledShortcut(
             name: response.name ?? request.name,
@@ -568,7 +633,8 @@ enum CherriCompiler {
             plist: plist,
             signedShortcut: signedData,
             sourceRequest: request,
-            previewSourceMap: response.previewSourceMap
+            previewSourceMap: response.previewSourceMap,
+            sourceSymbols: response.sourceSymbols
         )
     }
 

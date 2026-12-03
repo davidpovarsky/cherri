@@ -2039,5 +2039,139 @@ class E07PostTapSelectionObservationTests(unittest.TestCase):
                 self.assertNotIn("PRIVATE_CANARY", actual)
 
 
+class ActionsProviderCatalogRetentionTests(unittest.TestCase):
+    collect = IOSTestEvidenceTests.collect
+    transaction = PreviewTransactionRetentionTests.transaction
+    suite = "ActionsProviderCatalogTests"
+    methods = (
+        'testBundledResourcePreservesCompleteDisabledInventory',
+        'testResourceRetainsExactSharedDataProvenance',
+        'testCorruptResourcePayloadCannotLoad',
+        'testResourceCannotClaimProviderActivation',
+        'testDuplicateResourceIdentityIsRejected',
+        'testUnprovedRowCannotCarryDeclarations',
+        'testResourceRejectsCallableIdentityWithTrailingLineBreak',
+        'testImportRequiresSeparateExplicitActivation',
+        'testMacInventoryCannotActivateIOS',
+        'testInventoryRejectsWrongProviderIdentityAndVersion',
+        'testInventoryBooleanCannotBeReplacedByNumber',
+        'testInventoryRejectsStaleFutureAndZonelessObservations',
+        'testTargetOSUsesExactNumericVersionEquivalence',
+        'testInventoryRejectsBadDigestAndOversizedInput',
+        'testInventoryRejectsDigestWithTrailingLineBreak',
+        'testIOSAvailabilityHonorsPlatformOverride',
+        'testParameterizedAndUnknownActionsStayNoninsertable',
+        'testOptionalInstallationFlagIsNotInvented',
+        'testBothDialectTemplatesUseObservedDescriptor',
+        'testActivationPreservesOriginalVisibleUnicodeSource',
+        'testExactLeadingBlockIsReusedWithoutDuplication',
+        'testEditedAndWrongModeManagedBlocksAreRejected',
+        'testMarkerTextInsideStringOrCommentIsNotActivation',
+        'testCallableCollisionRefusesDeclarationInsertion',
+        'testAutomaticModeDoesNotGuessDeclarationDialect',
+        'testInsertionUsesVisibleUTF16SourceAfterNonBMPText',
+        'testInsertionRejectsStaleSourceCaretSessionAndMode',
+        'testInsertionRejectsDeclarationRangeAndSplitSurrogate',
+        'testExpiryStopsCompletionAndBuildWithoutChangingSource',
+        'testReplacementInventoryInvalidatesCapturedInsertion',
+        'testOrdinaryUserExternalSyntaxKeepsExistingCompilerBehavior',
+        'testDocumentResetDropsActivationAndInvalidatesGeneration',
+        'testChangedManagedBlockBlocksBuildAndProviderCompletion',
+        'testCompilerSymbolsBindBothModesAndExactUTF8Source',
+        'testCompilerSymbolsRejectWrongSchemaAndSourceHash',
+        'testCompilerSymbolsRejectWrongRequestedAndActualModes',
+        'testCompilerSymbolsRejectDuplicateAndUnsortedNames',
+        'testMissingCompilerSymbolsCannotAuthorizeProviderActivation',
+        'testActivationUsesPreparedDocumentContextAndUnsignedCompileForBothModes',
+        'testActivationStaleAfterAssetPreparationNeverCompiles',
+        'testActivationRejectsAssetRevisionChangedDuringCompile',
+        'testActivationRejectsSessionReplacementDuringCompile',
+        'testActivationRejectsCompilerResponseFromAnotherDocument',
+        'testActivationUsesSameCompileNamesForCollisionRejection',
+        'testActivationRejectsMissingSymbolsFromSuccessfulCompile',
+        'testActivationRejectsInventoryThatExpiresDuringCompile',
+        'testLegacyFormattingRefusesWithoutChangingSource',
+        'testAutomaticFormattingDoesNotGuessDialect',
+    )
+
+    def test_all_forty_eight_source_methods_keep_exact_outcomes_without_credit(self):
+        import re
+        source = (SCRIPT.parents[1] / "CherriTests" / (self.suite + ".swift")).read_text()
+        self.assertEqual(re.findall(r"func (test[A-Za-z0-9_]+)\(", source), list(self.methods))
+        for status, exit_code in (("passed", 0), ("failed", 65)):
+            with self.subTest(status=status):
+                diagnostic, records, outputs = self.collect(
+                    "".join(self.transaction(name, status=status) for name in self.methods), exit_code)
+                self.assertEqual(diagnostic["runStatus"], status.upper())
+                self.assertEqual(diagnostic["testResults"], [
+                    {"testId": self.suite + "/" + name, "observedStatus": status}
+                    for name in sorted(self.methods)])
+                self.assertEqual(len(diagnostic["testResults"]), 48)
+                self.assertEqual(records, [])
+                self.assertEqual(outputs["xcodetest.log"].count("Test Case '"), 96)
+
+    def test_actions_catalog_failure_keeps_location_without_private_payload(self):
+        method = self.methods[0]
+        failure = (f"/Users/runner/{self.suite}.swift:89: error: "
+                   f"-[CherriTests.{self.suite} {method}] : XCTAssertTrue failed - PRIVATE_CANARY")
+        diagnostic, records, outputs = self.collect(
+            self.transaction(status="failed", body=failure), 65)
+        self.assertEqual(diagnostic["testResults"], [
+            {"testId": self.suite + "/" + method, "observedStatus": "failed"}])
+        self.assertEqual(diagnostic["uiFailures"], [{
+            "testId": self.suite + "/" + method, "sourceLine": 89,
+            "failureCategory": "ASSERTION_FAILURE"}])
+        self.assertEqual(records, [])
+        self.assertNotIn("PRIVATE_CANARY", "".join(outputs.values()))
+        self.assertNotIn("/Users/runner", "".join(outputs.values()))
+
+    def test_actions_catalog_failure_requires_exact_bundle_class_file_and_active_case(self):
+        method = self.methods[0]
+        failure = (f"/Users/runner/{self.suite}.swift:89: error: "
+                   f"-[CherriTests.{self.suite} {method}] : PRIVATE_CANARY")
+        variants = [
+            ("wrong-bundle", self.transaction(target="CherriUITests." + self.suite,
+                                              body=failure.replace("CherriTests.", "CherriUITests."))),
+            ("class-suffix", self.transaction(target="CherriTests." + self.suite + "Other",
+                                              body=failure.replace(self.suite, self.suite + "Other"))),
+            ("wrong-file", self.transaction(body=failure.replace(self.suite + ".swift", "Other.swift"))),
+            ("file-prefix", self.transaction(body=failure.replace(self.suite + ".swift", "Other" + self.suite + ".swift"))),
+            ("outside-case", failure),
+            ("after-terminal", self.transaction() + failure),
+            ("other-active-case", self.transaction(self.methods[1], body=failure)),
+        ]
+        for label, log in variants:
+            with self.subTest(label=label):
+                diagnostic, records, outputs = self.collect(log, 65)
+                self.assertEqual(diagnostic["uiFailures"], [])
+                self.assertEqual(records, [])
+                self.assertNotIn("PRIVATE_CANARY", "".join(outputs.values()))
+                if label in {"wrong-bundle", "class-suffix", "outside-case"}:
+                    self.assertEqual(diagnostic["testResults"], [])
+
+    def test_actions_catalog_nonpassing_cases_block_existing_mapped_credit(self):
+        original = IOSTestEvidenceTests()
+        mapped = original.block(body=original.checkpoint)
+        diagnostic, records, _ = self.collect(mapped + self.transaction())
+        self.assertEqual(diagnostic["runStatus"], "PASSED")
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["requirements"], ["E01"])
+        variants = [
+            ("failed", self.transaction(status="failed")),
+            ("incomplete", self.transaction(status="skipped")),
+            ("ambiguous", self.transaction() + self.transaction()),
+            ("incomplete", f"Test Case '-[CherriTests.{self.suite} {self.methods[0]}]' started.\n"),
+        ]
+        for expected_status, extra in variants:
+            with self.subTest(expected_status=expected_status):
+                diagnostic, records, _ = self.collect(mapped + extra)
+                self.assertEqual(records, [])
+                self.assertEqual(diagnostic["runStatus"], "NOT_RUN_OR_INCOMPLETE")
+                self.assertIn({"testId": self.suite + "/" + self.methods[0],
+                               "observedStatus": expected_status}, diagnostic["testResults"])
+                self.assertIn({"testId": "CherriEditorUITests/" + original.ui_method,
+                               "observedStatus": "passed"}, diagnostic["testResults"])
+
+
 if __name__ == "__main__":
     unittest.main()
