@@ -1,0 +1,71 @@
+{
+  "R23": null,
+  "apiPublicMapOriginal": {
+    "bytes": 2474093,
+    "path": "/tmp/cherri-ci-fixture-editor-integration-20261203-01/publication-on-8556248d-01/api-publication-01/published-file-map.original.json",
+    "sha256": "f828533bd3ee58ff8ae444dfe475f764e7632106d59f2420435c22fa2001348c"
+  },
+  "apiPublicationOriginal": {
+    "bytes": 9667,
+    "path": "/tmp/cherri-ci-fixture-editor-integration-20261203-01/publication-on-8556248d-01/api-publication-01/result.original.json",
+    "sha256": "c9c9e185839384f600edc029747c232d84ba8c47f16276e35a0f615b8276bc65"
+  },
+  "fileCount": 8631,
+  "filesSHA256": "2a6a0f2398f2b317ebd6e48b9ee607ad8108b39dd4259bba17df6198702d9d15",
+  "formalAcceptance": false,
+  "gitPush": null,
+  "normalConstructor": null,
+  "normalOriginalObjectPublisher": null,
+  "originalApiOperations": [
+    {
+      "bytes": 215712,
+      "path": "/tmp/cherri-ci-fixture-editor-integration-20261203-01/publication-on-8556248d-01/api-publication-01/mutation01-tree.original.json",
+      "sha256": "d5f29987039470606bec110e660f15b4c5e09865c3d2d8c21bfa1102d2023c76"
+    },
+    {
+      "bytes": 988,
+      "path": "/tmp/cherri-ci-fixture-editor-integration-20261203-01/publication-on-8556248d-01/api-publication-01/mutation02-implementation-commit.original.json",
+      "sha256": "e36b64de65cb15d48178730d98efa72b3969ec8697b6163f9654efdc677c9d6b"
+    },
+    {
+      "bytes": 403148,
+      "path": "/tmp/cherri-ci-fixture-editor-integration-20261203-01/publication-on-8556248d-01/api-publication-01/mutation03-provenance-tree.original.json",
+      "sha256": "5bb93eef158892c0b596b3527fc31b23d093556454ae295c3ac9a2a40cdb40d6"
+    },
+    {
+      "bytes": 902,
+      "path": "/tmp/cherri-ci-fixture-editor-integration-20261203-01/publication-on-8556248d-01/api-publication-01/mutation04-provenance-commit.original.json",
+      "sha256": "fab36a04631e8a238ac0637c079b22d0bbc8f6bad1a1dabadb0dafa6a327c4f7"
+    },
+    {
+      "bytes": 500,
+      "path": "/tmp/cherri-ci-fixture-editor-integration-20261203-01/publication-on-8556248d-01/api-publication-01/mutation05-branch.original.json",
+      "sha256": "52c8a2a2cf6e14c73d58e8e2641a9456da1ac13a76f4d36dc771c1c1b8e08059"
+    }
+  ],
+  "originalPublicationSchema": "cherri-integrated-CI-repair-source-api-development-publication-originals/1",
+  "originalPublicationStatus": "PASS_API_DEVELOPMENT_PUBLICATION_ONLY",
+  "parents": [
+    "e68bdf91c468d2842439d5809c31b7e9703045f8"
+  ],
+  "preservedGCPConstructorRefusal": {
+    "floorUnchanged": true,
+    "initialFreeFloorBytes": 5368709120,
+    "invocations": 0,
+    "scope": "Historical original 413da4a9 source construction refusal; not a current cb888e51 invocation or current capacity observation."
+  },
+  "publicationClassificationMapping": {
+    "basis": "Authenticated five API mutations, actual public commit/tree/branch and complete unchanged-ref census; API-created development source remains unqualified. Original publication bytes and status are preserved.",
+    "originalResultUnchanged": true,
+    "originalStatus": "PASS_API_DEVELOPMENT_PUBLICATION_ONLY",
+    "schema": "cherri-api-publication-classification-mapping/1",
+    "sourceQualificationPerformed": false,
+    "typedAuthorityClassification": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE"
+  },
+  "publicationStatus": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE",
+  "schema": "cherri-api-source-hosted-authority/1",
+  "source": "cb888e51148218da7ecf13d73d0c74aaefce69a7",
+  "sourceQualification": null,
+  "sourceRef": "refs/heads/agent/cherri-p10r15-ci-fixture-editor-repairs-20261203",
+  "tree": "e9afd24b627d4e76eddcc104b9e927efb50314a3"
+}
