@@ -284,6 +284,9 @@ struct WorkspaceView: View {
                         Task { @MainActor in
                             handlePreviewEdit(edit, rendered: compiled)
                         }
+                    },
+                    onStructureEdit: { operation in
+                        handleStructureEdit(operation, rendered: compiled)
                     }
                 )
                 .allowsHitTesting(!isBusy)
@@ -604,6 +607,50 @@ struct WorkspaceView: View {
         isApplyingPreviewEdit = true
         Task { @MainActor in
             await syncPreviewEditToSource(edit, transaction: transaction)
+        }
+    }
+
+    @MainActor
+    private func handleStructureEdit(_ operation: NativeStructureOperation, rendered: CompiledShortcut) {
+        guard !isBusy, let current = compiled else { return }
+        guard current.id == rendered.id, rendered.sourceRequest == currentBuildRequest else {
+            diagnostic = CompilationDiagnostic(message: NativeStructureError.stale.localizedDescription, line: 1, column: 1)
+            return
+        }
+        previewEditGeneration += 1
+        buildRequestGeneration += 1
+        let transaction = CherriPreviewEditTransaction(
+            original: rendered, buildGeneration: buildRequestGeneration, editGeneration: previewEditGeneration
+        )
+        isApplyingPreviewEdit = true
+        Task { @MainActor in
+            defer {
+                if transaction.editGeneration == previewEditGeneration {
+                    isApplyingPreviewEdit = false
+                }
+            }
+            do {
+                let published = try await NativeShortcutStructureEditor.apply(
+                    operation, transaction: transaction, operations: .live,
+                    isCurrent: { previewEditIsCurrent(transaction) },
+                    publish: { source, rebuilt in
+                        if sourceBeforePreviewEdits == nil {
+                            sourceBeforePreviewEdits = rendered.sourceRequest.source
+                        }
+                        document.text = source
+                        compiled = rebuilt
+                        diagnostic = nil
+                        diagnostics = []
+                        signedURL = nil
+                        publishedBuildRequest = rebuilt.sourceRequest
+                        lastBuildOutcome = "Build succeeded"
+                    }
+                )
+                if published { await refreshActionCatalog() }
+            } catch {
+                guard !Task.isCancelled, previewEditIsCurrent(transaction) else { return }
+                diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
+            }
         }
     }
 

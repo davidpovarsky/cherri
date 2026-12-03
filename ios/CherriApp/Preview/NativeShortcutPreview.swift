@@ -8,8 +8,13 @@ struct NativeShortcutPreview: View {
     let compiled: CompiledShortcut
     let catalog: [CherriActionInfo]
     let onEdit: (ShortcutPreviewEdit) -> Void
+    var onStructureEdit: (NativeStructureOperation) -> Void = { _ in }
 
     @State private var selection: ParameterSelection?
+    @State private var pendingStructureEdit: NativeStructureOperation?
+    @State private var pendingStructureCompilationID: UUID?
+    @State private var showStructureConfirmation = false
+    @State private var structureError: String?
     private let presentation = NativeShortcutPresentation.bundled
 
     private struct ParameterSelection: Identifiable {
@@ -22,10 +27,16 @@ struct NativeShortcutPreview: View {
 
     var body: some View {
         if let actions = try? NativeShortcutAction.decode(compiled.plist) {
+            let planner = try? NativeShortcutStructureEditor(compiled: compiled)
             ScrollView {
                 LazyVStack(spacing: 10) {
                     ForEach(actions) { action in
-                        card(action)
+                        card(action, planner: planner)
+                            .modifier(NativeStructureDropTarget(
+                                compilationID: compiled.id, index: action.id,
+                                enabled: planner?.canEdit(action.id) == true,
+                                receive: { requestStructureEdit($0, planner: planner) }
+                            ))
                             .padding(.leading, CGFloat(min(action.depth, 5)) * 15)
                     }
                 }
@@ -38,12 +49,62 @@ struct NativeShortcutPreview: View {
                     onEdit(.actionParameter(actionIndex: item.actionIndex, key: item.key, value: value))
                 }
             }
+            .alert("Confirm shortcut edit", isPresented: $showStructureConfirmation) {
+                Button("Cancel", role: .cancel) {
+                    pendingStructureEdit = nil
+                    pendingStructureCompilationID = nil
+                }
+                Button("Apply", role: .destructive) {
+                    if pendingStructureCompilationID == compiled.id, let operation = pendingStructureEdit {
+                        onStructureEdit(operation)
+                    } else {
+                        structureError = NativeStructureError.stale.localizedDescription
+                    }
+                    pendingStructureEdit = nil
+                    pendingStructureCompilationID = nil
+                }
+            } message: {
+                Text(compiled.actualMode == "legacy"
+                     ? "Legacy source will be regenerated. Formatting and comments may change. The rebuilt action graph must match."
+                     : "Remove the selected authored action from the source?")
+            }
+            .alert("Cannot edit shortcut", isPresented: Binding(
+                get: { structureError != nil },
+                set: { if !$0 { structureError = nil } }
+            )) {
+                Button("OK", role: .cancel) { structureError = nil }
+            } message: {
+                Text(structureError ?? "")
+            }
         } else {
             ContentUnavailableView("Preview Unavailable", systemImage: "exclamationmark.triangle")
         }
     }
 
-    private func card(_ action: NativeShortcutAction) -> some View {
+    @discardableResult
+    private func requestStructureEdit(_ operation: NativeStructureOperation, planner: NativeShortcutStructureEditor?) -> Bool {
+        do {
+            guard let planner else { throw NativeStructureError.unsupported }
+            _ = try planner.plan(operation)
+            if compiled.actualMode == "legacy" {
+                pendingStructureEdit = operation
+                pendingStructureCompilationID = compiled.id
+                showStructureConfirmation = true
+            } else if case .remove = operation {
+                pendingStructureEdit = operation
+                pendingStructureCompilationID = compiled.id
+                showStructureConfirmation = true
+            } else {
+                onStructureEdit(operation)
+            }
+            return true
+        } catch {
+            structureError = error.localizedDescription
+            return false
+        }
+    }
+
+    private func card(_ action: NativeShortcutAction, planner: NativeShortcutStructureEditor?) -> some View {
         let model = WorkflowAction(identifier: action.identifier, controlFlowMode: action.controlMode.flatMap(WorkflowAction.ControlFlowMode.init(rawValue:)))
         let definition = presentation?.descriptor(for: action.identifier)
         let entries = catalog.filter { $0.shortcutIdentifier == action.identifier }
@@ -58,6 +119,43 @@ struct NativeShortcutPreview: View {
                 NativeActionIcon(identifier: action.identifier)
                 Text(title).font(.headline)
                 Spacer(minLength: 0)
+                if let planner, planner.canEdit(action.id) {
+                    Image(systemName: "line.3.horizontal")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .padding(8)
+                        .contentShape(Rectangle())
+                        .draggable(NativeStructureDragPayload(compilationID: compiled.id, index: action.id))
+                        .accessibilityLabel("Drag action")
+                        .accessibilityIdentifier("nativeActionDrag_\(action.id)")
+                    Menu {
+                        if let previous = planner.neighbor(of: action.id, after: false) {
+                            Button("Move Up", systemImage: "arrow.up") {
+                                requestStructureEdit(.move(action.id, relativeTo: previous, after: false), planner: planner)
+                            }
+                        }
+                        if let next = planner.neighbor(of: action.id, after: true) {
+                            Button("Move Down", systemImage: "arrow.down") {
+                                requestStructureEdit(.move(action.id, relativeTo: next, after: true), planner: planner)
+                            }
+                        }
+                        if planner.canDuplicate(action.id) {
+                            Button("Duplicate", systemImage: "plus.square.on.square") {
+                                requestStructureEdit(.duplicate(action.id), planner: planner)
+                            }
+                        }
+                        Button("Delete", systemImage: "trash", role: .destructive) {
+                            requestStructureEdit(.remove(action.id), planner: planner)
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis")
+                            .font(.body.weight(.semibold))
+                            .padding(6)
+                    }
+                    .modifier(CherriEditorControlStyle())
+                    .accessibilityLabel("Action options")
+                    .accessibilityIdentifier("nativeActionOptions_\(action.id)")
+                }
             }
             ForEach(keys, id: \.self) { key in
                 let label = parameterTitle(key, descriptor: definition, entries: entries)
