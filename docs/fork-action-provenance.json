@@ -4383,6 +4383,19 @@
       "change": "Correct ten assertions to the actual ValueError contract and anchor each rejection code to the entire error string. Preserve all 54 test methods, mutated fixtures, subtests and production calls; leave signing and native code unchanged.",
       "evidence": "Original full discovery run 47030124458 retains 23 Q5 error records across nine rejection codes (stderr SHA-256 ca9af597137094f7affee19f105b12e7866cc4d32def8c0f19185a91818b9f65). Independent source review 868d2e40b651c151761fee6f3dbc172e8fa4fc8c8e766987d30a1255155ff27b verifies the exact original/candidate inverse and unchanged production bytes.",
       "note": "Source-only test repair. The corrected controls have not yet run on the integrated source. Full discovery after the independent supplement and optional Git-write corrections remains required; no signing, native or release acceptance is granted."
+    },
+    {
+      "change": "Introduce the explicit cherri-native-supplement-source-symbols/1 authority profile in the original Go exporter and Python collector. Bind the two independently reviewed Go5 compiler bytes; preserve the original v1 and trigger-input authority maps, all other 14 compiler authorities, three event authorities, all 14 parent tests, 13 cases, 456 events, producer functions, collector functions, oracles and command/resource bounds. Retain eight authority tests and add two negative controls for relabelled and mixed compiler authority maps.",
+      "evidence": "Original full discovery 47030124458 retains ORIGINAL_SUPPLEMENT_SOURCE_CHANGED in stderr SHA-256 ca9af597137094f7affee19f105b12e7866cc4d32def8c0f19185a91818b9f65. ROOT source review 4e844122b5b725ebd513ed7d39911b2ccd1920eeefa4d03189c06160049bd773 joined the exact Go5 before/after sources, all 16+3 authority pins, three full inverses and preserved historical records.",
+      "firstForkCommit": "20e7ff0407e5d31d6bc933dc0688320eefdfd14e",
+      "locations": [
+        "p15_native_complete_supplement_export_test.go",
+        "tools/shortcuts-simulator-qa/native_complete_supplement_fixtures.py",
+        "tools/shortcuts-simulator-qa/test_native_complete_supplement_authority.py"
+      ],
+      "name": "P10R15 supplement authority profile for atomic mobile source symbols",
+      "note": "Source-only authority correction; no fresh supplement, Python, native or final acceptance has yet been observed. The integrated source requires the original full 14-parent/456-event export and collector plus complete Python discovery. Historical Go13 is not fresh supplement evidence. The enrolled root Go exporter changes both canonical input fingerprints, so matching fresh C1/C2 producer evidence remains required.",
+      "reason": "The genuine full Linux discovery failed the supplement import because its strict source authority still pinned the pre-sourceSymbols build_profile.go and language_emit_adapter.go. The Go exporter retained the same stale pins, so changing only the Python fixture would leave the producer inconsistent."
     }
   ]
 }
