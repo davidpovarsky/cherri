@@ -263,6 +263,8 @@ struct CherriEditorView: View {
                     .accessibilityIdentifier("renameButton")
                     .buttonStyle(.borderless)
 
+#if DEBUG
+                    if CommandLine.arguments.contains("--uitesting") {
                     Button {
                         let request = beginAction()
                         Task {
@@ -280,6 +282,8 @@ struct CherriEditorView: View {
                     }
                     .accessibilityIdentifier("visualEditButton")
                     .buttonStyle(.borderless)
+                    }
+#endif
 
                     Button {
                         text = ""

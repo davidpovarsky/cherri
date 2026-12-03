@@ -301,7 +301,9 @@ struct WorkspaceView: View {
                 .allowsHitTesting(false)
             }
 
-            if compiled != nil {
+#if DEBUG
+            // Explicit UI-test hooks, never part of the shipping workspace.
+            if compiled != nil && CommandLine.arguments.contains("--uitesting") {
                 HStack(spacing: 8) {
                     Button("Edit Preview Param") {
                         handleShowResultPreviewEdit()
@@ -321,6 +323,7 @@ struct WorkspaceView: View {
                 .padding(.vertical, 4)
                 .background(.bar)
             }
+#endif
         }
     }
 
@@ -353,7 +356,7 @@ struct WorkspaceView: View {
             } else if let compiled {
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundStyle(.green)
-                Text("Compiled · \(compiled.actualMode.uppercased()) · \(actionCatalog.count) actions · Preview editable")
+                Text(CherriWorkspaceStatus.compiledTitle(mode: compiled.actualMode, plist: compiled.plist))
                     .accessibilityIdentifier("compiledStatusText")
                     .accessibilityValue(lastBuildOutcome)
             } else {
