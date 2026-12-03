@@ -363,7 +363,11 @@ class NativeFileDiagnosticControls(unittest.TestCase):
 
 
 class NativeFileExistingAMD64SigningControls(unittest.TestCase):
-    """Synthetic decoded records only; no real signer or native proof is made."""
+    """Synthetic decoded records only; no real signer or native proof is made.
+
+    Signing guards use native_caller_input_owner.require, which raises ValueError.
+    Match that contract and the exact code; trace/graph guards use FixtureRejected.
+    """
     def fixture(self):
         ident={"st_dev":1,"st_ino":2,"st_mode":0o100775,"st_uid":1001,"st_gid":1000,
                "st_nlink":1,"st_size":signing.AMD64_BINARY_PIN["bytes"],"st_mtime_ns":3,"st_ctime_ns":4}
@@ -396,21 +400,21 @@ class NativeFileExistingAMD64SigningControls(unittest.TestCase):
 
     def test_wrong_amd64_signer_source_is_not_relabelled(self):
         b,c,a=self.fixture();a["signerSource"]["commitSha"]="0"*40
-        with self.assertRaisesRegex(protocol.FixtureRejected,"ACTUAL_AMD64_SIGNER_SOURCE"):
+        with self.assertRaisesRegex(ValueError,r"\AACTUAL_AMD64_SIGNER_SOURCE\Z"):
             signing.validate_amd64_build_records(b,c,a)
 
     def test_amd64_build_custody_cannot_change_the_binary(self):
         b,c,a=self.fixture();c["binaries"]["fork"]["file"]["sha256"]="0"*64
-        with self.assertRaisesRegex(protocol.FixtureRejected,"AMD64_BUILD_CUSTODY_BINARY_JOIN"):
+        with self.assertRaisesRegex(ValueError,r"\AAMD64_BUILD_CUSTODY_BINARY_JOIN\Z"):
             signing.validate_amd64_build_records(b,c,a)
 
     def test_amd64_build_requires_every_original_process_and_closing_group(self):
         for field,value in (("exitCode",1),("timedOut",True),("wholeDeadlineExceeded",True)):
             b,c,a=self.fixture();b["commands"][0][field]=value
-            with self.subTest(field=field),self.assertRaisesRegex(protocol.FixtureRejected,"AMD64_ORIGINAL_BUILD_PROCESS_CLOSURE"):
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,r"\AAMD64_ORIGINAL_BUILD_PROCESS_CLOSURE\Z"):
                 signing.validate_amd64_build_records(b,c,a)
         b,c,a=self.fixture();c["groups"][0]["observation"]["state"]="LIVE"
-        with self.assertRaisesRegex(protocol.FixtureRejected,"AMD64_ORIGINAL_AND_CUSTODY_GROUP_CLOSURE"):
+        with self.assertRaisesRegex(ValueError,r"\AAMD64_ORIGINAL_AND_CUSTODY_GROUP_CLOSURE\Z"):
             signing.validate_amd64_build_records(b,c,a)
 
     def test_amd64_identity_cannot_inherit_historical_signer_path_or_owner(self):
@@ -420,7 +424,7 @@ class NativeFileExistingAMD64SigningControls(unittest.TestCase):
         signing.validate_amd64_runtime_identity(actual,binary)
         for field,value in (("path","/mnt/development/projects/agent-workspaces/cherri-remote/old/cherri"),
                             ("uid",1002),("mode",0o700),("ino",999)):
-            with self.subTest(field=field),self.assertRaisesRegex(protocol.FixtureRejected,"ACTUAL_AMD64_SIGNER_RUNTIME_IDENTITY"):
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,r"\AACTUAL_AMD64_SIGNER_RUNTIME_IDENTITY\Z"):
                 signing.validate_amd64_runtime_identity(dict(actual,**{field:value}),binary)
 
     def test_amd64_mode_must_equal_actual_0775_not_guessed_0755(self):
@@ -431,13 +435,13 @@ class NativeFileExistingAMD64SigningControls(unittest.TestCase):
         changed["binaries"]["fork"]["file"]["identity"]["st_mode"]=0o100755
         changed_custody=copy.deepcopy(c)
         changed_custody["binaries"]=copy.deepcopy(changed["binaries"])
-        with self.assertRaisesRegex(protocol.FixtureRejected,"ACTUAL_AMD64_BINARY_PHYSICAL_KIND"):
+        with self.assertRaisesRegex(ValueError,r"\AACTUAL_AMD64_BINARY_PHYSICAL_KIND\Z"):
             signing.validate_amd64_build_records(changed,changed_custody,a)
         i=binary["identity"]
         actual={"path":binary["path"],"bytes":binary["bytes"],"sha256":binary["sha256"],
             "uid":1001,"gid":1000,"mode":0o755,"dev":i["st_dev"],"ino":i["st_ino"],
             "mtime_ns":i["st_mtime_ns"],"ctime_ns":i["st_ctime_ns"]}
-        with self.assertRaisesRegex(protocol.FixtureRejected,"ACTUAL_AMD64_SIGNER_RUNTIME_IDENTITY"):
+        with self.assertRaisesRegex(ValueError,r"\AACTUAL_AMD64_SIGNER_RUNTIME_IDENTITY\Z"):
             signing.validate_amd64_runtime_identity(actual,binary)
 
     def actor_fixture(self):
@@ -464,11 +468,11 @@ class NativeFileExistingAMD64SigningControls(unittest.TestCase):
         for stage in ("signingActorBefore","signingActorAfter"):
             for field,value in (("name","chatgpt-agent"),("uid",1002),("gid",1003)):
                 result,prepared=self.actor_fixture();result[stage][field]=value
-                with self.subTest(stage=stage,field=field),self.assertRaisesRegex(protocol.FixtureRejected,"AMD64_EXISTING_ACTOR_BEFORE_AFTER"):
+                with self.subTest(stage=stage,field=field),self.assertRaisesRegex(ValueError,r"\AAMD64_EXISTING_ACTOR_BEFORE_AFTER\Z"):
                     signing.expected_argv(result,prepared)
         for field,value in (("path","/other/cherri"),("sha256","0"*64),("uid",1002),("gid",1002),("mode",0o755)):
             result,prepared=self.actor_fixture();result["signerBinary"][field]=value
-            with self.subTest(field=field),self.assertRaisesRegex(protocol.FixtureRejected,"AMD64_ACTOR_EXACT_BINARY_AUTHORITY"):
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,r"\AAMD64_ACTOR_EXACT_BINARY_AUTHORITY\Z"):
                 signing.expected_argv(result,prepared)
 
     def test_historical_signer_argv_keeps_original_chatgpt_agent_actor(self):
@@ -484,7 +488,7 @@ class NativeFileExistingAMD64SigningControls(unittest.TestCase):
             "restoredPairAuthorityReused":False,"formalAcceptanceGranted":False,"originals":{
                 "buildResult":dict(signing.AMD64_BUILD_PIN,base64=base64.b64encode(b"{}").decode()),
                 "buildCustody":dict(signing.AMD64_CUSTODY_PIN,base64=base64.b64encode(b"{}").decode())}}
-        with self.assertRaisesRegex(protocol.FixtureRejected,"AMD64_AUTHENTIC_ORIGINAL_BYTES"):
+        with self.assertRaisesRegex(ValueError,r"\AAMD64_AUTHENTIC_ORIGINAL_BYTES\Z"):
             signing.decode_amd64_build_authority(authority,{},b"")
 
 
