@@ -9,6 +9,14 @@ struct NativeShortcutPreview: View {
     let catalog: [CherriActionInfo]
     let onEdit: (ShortcutPreviewEdit) -> Void
     var onStructureEdit: (NativeStructureOperation) -> Void = { _ in }
+    var onSourceParameterEdit: (NativeSourceParameterEdit) async throws -> Bool = { _ in false }
+
+    private struct SourceSelection: Identifiable {
+        let id = UUID()
+        let compiled: CompiledShortcut
+        let regions: [NativeSourceExpressionIndex.Region]
+    }
+    @State private var sourceSelection: SourceSelection?
 
     @State private var selection: ParameterSelection?
     @State private var pendingStructureEdit: NativeStructureOperation?
@@ -28,10 +36,22 @@ struct NativeShortcutPreview: View {
     var body: some View {
         if let actions = try? NativeShortcutAction.decode(compiled.plist) {
             let planner = try? NativeShortcutStructureEditor(compiled: compiled)
+            let sourceRegions = NativeSourceParameterTransaction.regions(compiled: compiled, catalog: catalog)
+            let mapped = NativeSourceParameterTransaction.mappedRegions(compiled: compiled, all: sourceRegions, actions: actions)
             ScrollView {
                 LazyVStack(spacing: 10) {
+                    if !sourceRegions.isEmpty {
+                        Button {
+                            sourceSelection = .init(compiled: compiled, regions: sourceRegions)
+                        } label: {
+                            Label("Script Parameters", systemImage: "slider.horizontal.3")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .modifier(CherriEditorControlStyle())
+                        .accessibilityIdentifier("nativeSourceParameters")
+                    }
                     ForEach(actions) { action in
-                        card(action, planner: planner)
+                        card(action, planner: planner, mapped: mapped[action.id] ?? [])
                             .modifier(NativeStructureDropTarget(
                                 compilationID: compiled.id, index: action.id,
                                 enabled: planner?.canEdit(action.id) == true,
@@ -44,6 +64,10 @@ struct NativeShortcutPreview: View {
             }
             .background(.quaternary.opacity(0.15))
             .accessibilityIdentifier("nativeShortcutPreview")
+            .sheet(item: $sourceSelection) { item in
+                NativeSourceParameterBrowser(compiled: item.compiled, regions: item.regions,
+                                             onSave: onSourceParameterEdit)
+            }
             .sheet(item: $selection) { item in
                 NativeParameterEditor(label: item.label, value: item.value) { value in
                     onEdit(.actionParameter(actionIndex: item.actionIndex, key: item.key, value: value))
@@ -104,7 +128,8 @@ struct NativeShortcutPreview: View {
         }
     }
 
-    private func card(_ action: NativeShortcutAction, planner: NativeShortcutStructureEditor?) -> some View {
+    private func card(_ action: NativeShortcutAction, planner: NativeShortcutStructureEditor?,
+                      mapped: [NativeSourceExpressionIndex.Region]) -> some View {
         let model = WorkflowAction(identifier: action.identifier, controlFlowMode: action.controlMode.flatMap(WorkflowAction.ControlFlowMode.init(rawValue:)))
         let definition = presentation?.descriptor(for: action.identifier)
         let entries = catalog.filter { $0.shortcutIdentifier == action.identifier }
@@ -119,6 +144,16 @@ struct NativeShortcutPreview: View {
                 NativeActionIcon(identifier: action.identifier)
                 Text(title).font(.headline)
                 Spacer(minLength: 0)
+                if !mapped.isEmpty {
+                    Button {
+                        sourceSelection = .init(compiled: compiled, regions: mapped)
+                    } label: {
+                        Image(systemName: "curlybraces")
+                    }
+                    .modifier(CherriEditorControlStyle())
+                    .accessibilityLabel("Edit script parameters")
+                    .accessibilityIdentifier("nativeSourceAction_\(action.id)")
+                }
                 if let planner, planner.canEdit(action.id) {
                     Image(systemName: "line.3.horizontal")
                         .font(.body.weight(.semibold))
