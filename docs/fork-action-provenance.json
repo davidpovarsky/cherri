@@ -4422,6 +4422,22 @@
       "change": "Retain a durable provisional result, inspect the actual cancellation/alarm/deadline around promotion, demote only the owned original after late failure, and check the latch after helper cleanup and stdout flush. Restrict signal deferral to atomic rename and state bookkeeping so blocking I/O remains interruptible. Update the existing strict Go consumer driver hash to the exact corrected source and retain all other validation predicates and resource limits.",
       "evidence": "ROOT Q02 source review 55f7e45aa2ef613a611890e9bb265cc30c92154732e7523a7921531f1df16a67; actual 27 focused synthetic controls 6c9a866c332a8dd18d954a479fde041c0ddcb7f7e4f71ba006a56202a2aa2e9d; exact three-path C1/C2/full56 membership closure 6ecad8ee1817aaf304be2aa0c6f5a6a2eb1342158a054293ef05485a58ba72c5.",
       "note": "The 27 local controls passed once with zero failures/errors/skips and unchanged source/tool inputs. This is control-source integration, not a live-signing or native execution. Genuine GitHub Actions producer originals remain required by the unchanged consumer. New-source qualification and final full56/native/full179 evidence remain separate; original semantic S, Docs D, binaries and capture provenance are not restamped."
+    },
+    {
+      "name": "P10R15 complete149 and dedicated53 exact named import copies",
+      "firstForkCommit": "4aba01e30375e5a9836398439cfa3698baf52c64",
+      "locations": [
+        "tools/language-acceptance/final_gate_complete_case_import.go",
+        "tools/language-acceptance/final_gate_complete_case_import_test.go",
+        "tools/language-acceptance/final_gate_complete_case_owner.go",
+        "tools/shortcuts-simulator-qa/native_complete_cohort_owner.py",
+        "tools/shortcuts-simulator-qa/native_dedicated53_case_owner.py",
+        "tools/shortcuts-simulator-qa/test_native_named_import_routes.py"
+      ],
+      "reason": "The tracked native owners dispatched a generic signed.original.shortcut basename while their strict import identity required the packet-specific workflow name. The genuine File diagnostic exposed that condition, and all thirteen retained supplement plists omit WFWorkflowName.",
+      "change": "Reuse the unchanged named-copy helper to create one owned byte-identical import copy per workflow name, retain the original signed artifact, and close copy identity before and after use. Preserve strict UI/library/name gates and all packet selections, signer commands and resource profiles. The Go consumer authenticates the exact named URI, copy receipt, original bytes and physical identity, and its critical-source inventory includes the unchanged helper and protocol.",
+      "evidence": "Independent six-file source review f4816434b8944535637ddaf73e62ac91d1ebf1f3282f037c49b5e7c0ec38b47e; complete source-map and canonical-selection proof f0b0f3e3ed27cda421bc9141bbfdc6ccc17c25dfb8656c2011377099ea523212. Actual focused-control and publication receipts are retained separately.",
+      "note": "This change authors 26 Python controls and four Go parent tests. Publication requires the one genuine Python control run. Go controls remain unexecuted until source-matched full CI records run=1/pass=1/fail=0/skip=0 for each parent on both platforms. No native execution, final acceptance or newer-source credit is inferred from the historical K0 H56 report. Original S/S/D manifest and compiler facts remain unchanged."
     }
   ]
 }
