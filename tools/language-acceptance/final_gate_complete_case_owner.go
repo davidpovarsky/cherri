@@ -48,7 +48,8 @@ func completeNativeCaseCritical(kind string) []string {
 	names := []string{"native_complete_cohort_owner.py", "native_complete_cohort_bundle.py", "native_complete_harness_build.py",
 		"native_complete_cohort_observation.py", "native_complete_cohort_replay.py", "native_complete_cohort_semantics.py",
 		"native_complete_cohorts.py", "native_caller_input_owner.py", "native_caller_input_observation.py",
-		"shortcut_library_identity.py", "source_binding_observation.py", "project_prerequisite_observation.py",
+		"shortcut_library_identity.py", "native_file_diagnostic_inputs.py", "native_file_diagnostic_protocol.py",
+		"source_binding_observation.py", "project_prerequisite_observation.py",
 		"simulator_phase_boundary.py", "simulator_session_recovery.py", "function_envelope_observer.py", "run_differential_batch.py"}
 	if kind == "dedicated53" {
 		names = append(names, "native_dedicated53_case_owner.py", "native_dedicated53_bundle.py", "dedicated53_packets.py",

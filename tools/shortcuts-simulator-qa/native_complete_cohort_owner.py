@@ -31,6 +31,7 @@ import native_complete_cohort_replay as replay
 import native_complete_cohort_semantics as semantics
 import native_complete_cohorts as cohorts
 import native_complete_harness_build as harness
+import native_file_diagnostic_inputs as named_inputs
 from simulator_session_recovery import defer_cancellation_signals
 
 native, capture, library, binding = base.native, base.capture, base.library, base.source_binding
@@ -58,6 +59,7 @@ CRITICAL = tuple("tools/shortcuts-simulator-qa/" + n for n in
      "native_complete_cohort_replay.py", "native_complete_cohort_semantics.py",
      "native_complete_cohorts.py", "native_caller_input_owner.py",
      "native_caller_input_observation.py", "shortcut_library_identity.py",
+     "native_file_diagnostic_inputs.py", "native_file_diagnostic_protocol.py",
      "source_binding_observation.py", "project_prerequisite_observation.py",
      "simulator_phase_boundary.py", "simulator_session_recovery.py",
      "function_envelope_observer.py", "run_differential_batch.py"))
@@ -130,14 +132,36 @@ def current_library_rows(before, after, expected, dispatch):
     return {"before": left, "after": right}
 
 
+def named_import_copy(owner, expected, signed):
+    """Preserve the signed custody original and copy its bytes under the UI name."""
+    raw, _ = named_inputs.current_original(signed, named_inputs.MAX_INPUT_BYTES)
+    require(sha(raw) == expected["signedSHA256"], "NAMED_IMPORT_SIGNED_CONTEXT")
+    copied = named_inputs.materialize_named_signed_import(signed, expected["expectedName"],
+        {"bytes": len(raw), "sha256": expected["signedSHA256"]})
+    # Register the copy before retaining its receipt: later failure must still
+    # re-read this invocation's original and named file during input closure.
+    owner.named_imports.append(copied)
+    record(Path(signed).parent / "named-import-copy.original.json", copied)
+    return named_inputs.validate_named_signed_import(copied)
+
+
+def close_named_imports(owner):
+    for copied in owner.named_imports:
+        named_inputs.validate_named_signed_import(copied)
+        receipt = Path(copied["original"]["path"]).parent / "named-import-copy.original.json"
+        require(read(receipt) == library.canonical(copied) + b"\n",
+                "NAMED_IMPORT_RECEIPT_CHANGED")
+
+
 def imported_unique(owner, expected, unsigned, signed):
     """Original Add-only import, with the existing optional native-model proof."""
     before_dir = owner.folder / (expected["phaseId"] + "-library-before")
     before = library.observe(owner.device_data_path, expected, "before", unsigned, signed,
                              before_dir, native_probe_config=owner.native_probe)
     library.admit_absence(before, expected)
+    import_copy = named_import_copy(owner, expected, signed)
     dispatched = caller.dispatch_ui(owner, expected["phaseId"], "import", expected["expectedName"],
-        caller.import_dispatch_argv(owner, expected["phaseId"], signed))
+        caller.import_dispatch_argv(owner, expected["phaseId"], import_copy))
     ui = native.differential.wait_file(owner.folder / ("ack-" + expected["phaseId"] + ".json"),
                                       90, owner.xctest)
     require(ui.get("id") == expected["phaseId"] and ui.get("operation") == "import" and
@@ -181,6 +205,7 @@ class CompleteCaseObservation(base.NativeCallerObservation):
         self.xctest = self.test_log = self.documents = self.build = self.before = None
         self.products_before = self.prepared = self.selected = None
         self.unsigned = self.signed = self.signed_pin = None
+        self.named_imports = []
         self.device = self.device_data_path = self.device_record = None
         self.native_probe = None
         self.import_receipt = self.library_before = self.context = self.dispatch = None
@@ -1097,6 +1122,7 @@ class CompleteCaseObservation(base.NativeCallerObservation):
                     "SIGNER_CHANGED_BEFORE_CASE_CLOSURE")
         require(read(self.unsigned) == self.selected["unsigned"] and
                 read(self.signed) == self.selected["signed"], "EXECUTED_PACKET_CHANGED")
+        close_named_imports(self)
         self.summary["preparedInputsUnchanged"] = True
 
 

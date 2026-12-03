@@ -86,8 +86,9 @@ def imported_unique(owner, expected, unsigned, signed, *, native_probe=None, emp
     before = library.observe(owner.device_data_path, expected, "before", unsigned, signed,
                              before_dir, native_probe_config=native_probe, empty_target=empty_target)
     library.admit_absence(before, expected, empty_target=empty_target)
+    import_copy = common.named_import_copy(owner, expected, signed)
     dispatched = caller.dispatch_ui(owner, expected["phaseId"], "import", expected["expectedName"],
-        caller.import_dispatch_argv(owner, expected["phaseId"], signed))
+        caller.import_dispatch_argv(owner, expected["phaseId"], import_copy))
     ui = native.differential.wait_file(owner.folder / ("ack-" + expected["phaseId"] + ".json"),
                                       90, owner.xctest)
     require(ui.get("id") == expected["phaseId"] and ui.get("operation") == "import" and
@@ -130,6 +131,7 @@ class Dedicated53CaseObservation(common.CompleteCaseObservation):
         self.xctest = self.test_log = self.documents = self.build = self.before = None
         self.products_before = self.prepared = self.selected = None
         self.unsigned = self.signed = self.signed_pin = None
+        self.named_imports = []
         self.device = self.device_data_path = self.device_record = None
         self.native_probe = None
         self.import_receipt = self.library_before = self.context = self.dispatch = None
@@ -627,6 +629,7 @@ class Dedicated53CaseObservation(common.CompleteCaseObservation):
             item = self.workflows[role]
             require(read(item["unsigned"]) == self.selected["workflows"][role]["raw"] and
                     read(item["signed"]) == item["signedBytes"], "EXECUTED_ROLE_PACKET_CHANGED")
+        common.close_named_imports(self)
         self.summary["preparedInputsUnchanged"] = True
 
     def run(self):

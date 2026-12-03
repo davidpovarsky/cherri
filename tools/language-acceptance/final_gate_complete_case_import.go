@@ -8,6 +8,8 @@ import (
 	"reflect"
 	"strings"
 	"time"
+	"unicode"
+	"unicode/utf8"
 )
 
 type completeNativeImportedWorkflow struct {
@@ -96,6 +98,89 @@ func completeNativeImportExecutable(r *completeNativeCaseRetained, phase string,
 	return nil
 }
 
+// Match the source-owned named_signed_import_filename policy. Preserve valid
+// Unicode, including RTL text, byte for byte; never normalize the UI identity.
+func completeNativeNamedImportFilename(name string) (string, error) {
+	if name == "" || !utf8.ValidString(name) || strings.TrimSpace(name) != name ||
+		name == "." || name == ".." || strings.HasSuffix(name, ".") ||
+		strings.ContainsAny(name, "/\\:") || len(name)+len(".shortcut") > 255 {
+		return "", fmt.Errorf("COMPLETE_NATIVE_NAMED_IMPORT_NAME")
+	}
+	for _, r := range name {
+		if unicode.IsControl(r) || unicode.Is(unicode.Cf, r) || unicode.Is(unicode.Cs, r) ||
+			unicode.Is(unicode.Zl, r) || unicode.Is(unicode.Zp, r) {
+			return "", fmt.Errorf("COMPLETE_NATIVE_NAMED_IMPORT_NAME")
+		}
+	}
+	return name + ".shortcut", nil
+}
+
+// A source-bound owner retains a separate exact-byte import copy. This receipt
+// does not replace the signer, its signed original, the actual dispatch, or the
+// later unique library/UI proof. Bind both archive bodies before using its URI.
+func completeNativeNamedImportCopy(archive *completeNativeArchive, observed *completeNativeCaseObservation,
+	signed *completeNativeSignedWorkflow, roleFolder string) (string, error) {
+	filename, err := completeNativeNamedImportFilename(signed.Name)
+	if err != nil {
+		return "", err
+	}
+	if !completeNativePath(roleFolder) || signed.Signed.Bytes <= 0 || signed.Signed.Bytes > 16*1024*1024 ||
+		!finalProvenanceHex(signed.Signed.SHA256, 64) {
+		return "", fmt.Errorf("COMPLETE_NATIVE_NAMED_IMPORT_SELECTION")
+	}
+	r := observed.Retained
+	receipt, err := r.object("runtime/" + roleFolder + "/named-import-copy.original.json")
+	if err != nil {
+		return "", err
+	}
+	if !completeNativeKeys(receipt, "schema", "expectedName", "original", "copy", "signingRepeated", "nativeAcceptanceGranted") ||
+		finalProvenanceString(receipt, "schema") != "cherri-named-signed-import-copy/1" ||
+		finalProvenanceString(receipt, "expectedName") != signed.Name ||
+		!finalProvenanceBool(receipt, "signingRepeated", false) ||
+		!finalProvenanceBool(receipt, "nativeAcceptanceGranted", false) {
+		return "", fmt.Errorf("COMPLETE_NATIVE_NAMED_IMPORT_RECEIPT")
+	}
+	names := []string{path.Join(roleFolder, "signed.original.shortcut"), path.Join(roleFolder, "named-import", filename)}
+	identities := make([][2]int64, 0, 2)
+	for i, role := range []string{"original", "copy"} {
+		row := finalProvenanceObject(receipt, role)
+		size, okay := finalProvenanceNumber(row, "bytes")
+		if !completeNativeKeys(row, "path", "bytes", "sha256", "identity") || !okay ||
+			size != signed.Signed.Bytes || finalProvenanceString(row, "sha256") != signed.Signed.SHA256 ||
+			finalProvenanceString(row, "path") != path.Join(observed.Runtime, names[i]) {
+			return "", fmt.Errorf("COMPLETE_NATIVE_NAMED_IMPORT_FILE_BINDING")
+		}
+		identity := finalProvenanceObject(row, "identity")
+		fields := []string{"st_dev", "st_ino", "st_mode", "st_uid", "st_gid", "st_size", "st_mtime_ns", "st_ctime_ns", "st_nlink"}
+		if !completeNativeKeys(identity, fields...) {
+			return "", fmt.Errorf("COMPLETE_NATIVE_NAMED_IMPORT_FILE_IDENTITY")
+		}
+		stat := map[string]int64{}
+		for _, field := range fields {
+			value, okay := finalProvenanceNumber(identity, field)
+			if !okay || value < 0 {
+				return "", fmt.Errorf("COMPLETE_NATIVE_NAMED_IMPORT_STAT")
+			}
+			stat[field] = value
+		}
+		if stat["st_ino"] == 0 || stat["st_mode"]&0170000 != 0100000 || stat["st_nlink"] != 1 || stat["st_size"] != size {
+			return "", fmt.Errorf("COMPLETE_NATIVE_NAMED_IMPORT_REGULAR_SINGLE_LINK")
+		}
+		identities = append(identities, [2]int64{stat["st_dev"], stat["st_ino"]})
+		original, err := r.bound("runtime/"+names[i], signed.Signed)
+		if err != nil {
+			return "", err
+		}
+		if err := completeNativeSameOriginal(archive, original, signed.Signed); err != nil {
+			return "", err
+		}
+	}
+	if identities[0] == identities[1] {
+		return "", fmt.Errorf("COMPLETE_NATIVE_NAMED_IMPORT_DISTINCT_COPY")
+	}
+	return path.Join(observed.Runtime, names[1]), nil
+}
+
 func completeNativeImportDispatch(archive *completeNativeArchive, observed *completeNativeCaseObservation,
 	phase string, signed *completeNativeSignedWorkflow, originalSet map[string]any,
 	lower, upper time.Time, executable completeNativeOriginal) (*completeNativeImportedWorkflow, error) {
@@ -147,8 +232,11 @@ func completeNativeImportDispatch(archive *completeNativeArchive, observed *comp
 	if signed.Role != "" {
 		roleFolder = path.Join(roleFolder, signed.Role)
 	}
-	argv := []string{"xcrun", "simctl", "openurl", observed.Device,
-		completeNativeFileURI(path.Join(observed.Runtime, roleFolder, "signed.original.shortcut"))}
+	importPath, err := completeNativeNamedImportCopy(archive, observed, signed, roleFolder)
+	if err != nil {
+		return nil, err
+	}
+	argv := []string{"xcrun", "simctl", "openurl", observed.Device, completeNativeFileURI(importPath)}
 	actual, okay := completeNativeStringArray(result["argv"])
 	if !completeNativeKeys(result, "argv", "observation", "details", "interruptionType") ||
 		!completeNativeNull(result, "interruptionType") || !okay || !reflect.DeepEqual(argv, actual) {
