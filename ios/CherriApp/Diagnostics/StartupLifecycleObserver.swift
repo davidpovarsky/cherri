@@ -34,6 +34,7 @@ final class CherriStartupLifecycleObserver: @unchecked Sendable {
             "CherriEditorUITests/testD03CurrentDocumentationSearchUI",
             "CherriEditorUITests/testE01CompletionDisplayAndInsertionUI",
             "CherriEditorUITests/testE07VisualParameterEditingCanvasUI",
+            "NativeShortcutStructureUITests/testNativeDragThenMenuMovesActualSourceAndCompiledPreview",
         ]
         let nonce: String
         let testID: String

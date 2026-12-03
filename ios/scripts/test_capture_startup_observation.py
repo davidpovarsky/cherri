@@ -321,6 +321,36 @@ class StartupObservationControls(unittest.TestCase):
         self.assertNotIn("PRIVATE", collector.bounded_log(raw)[0])
 
 
+    def test_structural_case_class_and_owned_nonce_remain_exact(self):
+        test = "NativeShortcutStructureUITests/testNativeDragThenMenuMovesActualSourceAndCompiledPreview"
+        cls, method = test.split("/")
+        raw = "\n".join([
+            f"Test Case '-[CherriUITests.{cls} {method}]' started.",
+            session(test=test), session("after-launch", test=test, uptime=2000),
+            session("readiness-start", test=test, uptime=2002),
+            f"Test Case '-[CherriUITests.{cls} {method}]' failed (28.1 seconds).",
+        ]) + "\n"
+        parsed, private = capture.test_observations(raw)
+        self.assertTrue(parsed[test]["uniqueTestInvocation"])
+        self.assertEqual(parsed[test]["caseConclusions"], ["failed"])
+        self.assertEqual(len(parsed[test]["sessions"]), 3)
+        self.assertEqual(private, [])
+        rows = [dict(row, testId=test) for row in events()]
+        observed, health = capture.validate_app_events(event_bytes(rows), test, NONCE)
+        self.assertEqual(observed, rows)
+        self.assertFalse(health["absenceProvesMainThreadBlocked"])
+        for wrong_class in ("CherriEditorUITests", "ForeignUITests"):
+            with self.subTest(wrong_class=wrong_class):
+                crossed, _ = capture.test_observations(raw.replace(f"CherriUITests.{cls} ", f"CherriUITests.{wrong_class} "))
+                self.assertEqual(crossed[test]["caseStarts"], 0)
+                self.assertEqual(crossed[test]["sessions"], [])
+        for key, value in (("nonce", "b" * 32), ("testId", TEST)):
+            bad = [dict(row) for row in rows]
+            bad[2][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                capture.validate_app_events(event_bytes(bad), test, NONCE)
+
+
 class ActualCaptureControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

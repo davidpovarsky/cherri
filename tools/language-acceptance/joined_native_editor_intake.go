@@ -105,6 +105,7 @@ var joinedNativeSourcePaths = []string{
 	"ios/CherriTests/NativeShortcutStructureDragTests.swift",
 	"ios/CherriTests/NativeShortcutStructureEditTests.swift",
 	"ios/CherriUITests/NativeShortcutStructureUITests.swift",
+	"ios/CherriUITests/LocalDocumentBrowserStartup.swift",
 	"ios/CherriApp/App/CherriWorkspaceStatus.swift",
 	"ios/CherriApp/Editor/CherriEditorControlStyle.swift",
 	"ios/CherriApp/Preview/NativePreviewValue.swift",

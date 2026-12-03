@@ -22,6 +22,7 @@ TESTS = {
     "CherriEditorUITests/testD03CurrentDocumentationSearchUI": "d03",
     "CherriEditorUITests/testE01CompletionDisplayAndInsertionUI": "e01",
     "CherriEditorUITests/testE07VisualParameterEditingCanvasUI": "e07",
+    "NativeShortcutStructureUITests/testNativeDragThenMenuMovesActualSourceAndCompiledPreview": "native-structure",
 }
 PHASES = {"before-launch", "after-launch", "readiness-start", "teardown-start", "teardown-finished"}
 APP_PHASES = {
@@ -37,7 +38,7 @@ DOMAINS = {"XCTestErrorDomain", "NSCocoaErrorDomain", "NSPOSIXErrorDomain", "AXE
 ISSUE_TYPES = {"assertionFailure", "performanceRegression", "system", "uncaughtException",
                "thrownError", "unmatchedExpectedFailure"}
 NONCE = re.compile(r"[0-9a-f]{32}")
-CASE = re.compile(r"Test Case '-\[CherriUITests\.CherriEditorUITests (test[A-Za-z0-9_]+)\]' (started\.|(?:passed|failed) \([0-9.]+ seconds\)\.)")
+CASE = re.compile(r"Test Case '-\[CherriUITests\.(CherriEditorUITests|NativeShortcutStructureUITests) (test[A-Za-z0-9_]+)\]' (started\.|(?:passed|failed) \([0-9.]+ seconds\)\.)")
 SOURCES = (
     "ios/CherriApp/Diagnostics/StartupLifecycleObserver.swift",
     "ios/CherriApp/Diagnostics/StartupContainerWitness.swift",
@@ -47,6 +48,8 @@ SOURCES = (
     "ios/CherriApp/Editor/CherriEditorView.swift",
     "ios/CherriUITests/CherriEditorUITests.swift",
     "ios/CherriUITests/EditorStartupDeadline.swift",
+    "ios/CherriUITests/LocalDocumentBrowserStartup.swift",
+    "ios/CherriUITests/NativeShortcutStructureUITests.swift",
     "ios/scripts/capture_startup_observation.py",
     "ios/scripts/collect_ios_test_evidence.py",
     ".github/workflows/ios-build.yml",
@@ -168,13 +171,13 @@ def test_observations(text):
         if line.startswith("Test Case '"):
             active = None
             if match := CASE.fullmatch(line):
-                test = "CherriEditorUITests/" + match.group(1)
+                test = match.group(1) + "/" + match.group(2)
                 if test in tests:
-                    if match.group(2) == "started.":
+                    if match.group(3) == "started.":
                         tests[test]["caseStarts"] += 1
                         active = test
                     else:
-                        tests[test]["caseConclusions"].append(match.group(2).split(" ", 1)[0])
+                        tests[test]["caseConclusions"].append(match.group(3).split(" ", 1)[0])
             continue
         if not active or not line.startswith((SESSION, ISSUE)):
             continue

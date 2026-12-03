@@ -74,6 +74,10 @@ final class CherriJoinedContractUITests: XCTestCase {
         var deadline = CherriEditorStartupDeadline()
         let window = app.windows.firstMatch
         let windowReady = window.waitForExistence(timeout: deadline.remaining(maximum: 10))
+        guard windowReady, CherriLocalDocumentBrowserStartup.prepare(app, deadline: deadline.diagnosticStartedAt + CherriEditorStartupDeadline.budgetSeconds) else {
+            XCTFail("The real local Cherri folder must be selected within the original startup budget")
+            throw Stop.failed
+        }
         let first = startupControls(.documentAndEditor)
         guard windowReady, first.state.windowExists, first.state.appRunningForeground,
               deadline.remaining() > 0 else {

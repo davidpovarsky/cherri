@@ -2,16 +2,49 @@ import XCTest
 
 /// New structural behavior, not a replay of any protected editor test.
 final class NativeShortcutStructureUITests: XCTestCase {
+    private var startupObservationNonce: String?
+    private let startupObservationTestID = "NativeShortcutStructureUITests/testNativeDragThenMenuMovesActualSourceAndCompiledPreview"
+
+    private func recordStartupObservationSession(_ phase: String, readinessStartedAt: TimeInterval? = nil) {
+        guard let nonce = startupObservationNonce else { return }
+        var row: [String: Any] = [
+            "schemaVersion": "1", "nonce": nonce, "testId": startupObservationTestID, "phase": phase,
+            "uptimeMs": Int((ProcessInfo.processInfo.systemUptime * 1_000).rounded(.down)),
+        ]
+        if let readinessStartedAt {
+            row["readinessStartedAtMs"] = Int((readinessStartedAt * 1_000).rounded(.down))
+        }
+        if let bytes = try? JSONSerialization.data(withJSONObject: row, options: [.sortedKeys]),
+           let json = String(data: bytes, encoding: .utf8) {
+            print("[CHERRI_UI_OBSERVATION_SESSION] \(json)")
+        }
+    }
+
+    override func tearDownWithError() throws {
+        recordStartupObservationSession("teardown-start")
+        recordStartupObservationSession("teardown-finished")
+        startupObservationNonce = nil
+    }
+
     func testNativeDragThenMenuMovesActualSourceAndCompiledPreview() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting", "-Cherri.livePreview", "NO",
                                "-AppleLanguages", "(en)", "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')"]
+        let nonce = UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
+        startupObservationNonce = nonce
+        app.launchEnvironment["CHERRI_STARTUP_OBSERVATION_NONCE"] = nonce
+        app.launchEnvironment["CHERRI_STARTUP_OBSERVATION_TEST"] = startupObservationTestID
+        recordStartupObservationSession("before-launch")
         app.launch()
+        recordStartupObservationSession("after-launch")
         let editor = app.textViews["cherriCodeEditor"]
         let creation = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label == %@",
                                                          "Create Document", "Create Document"))
         let deadline = ProcessInfo.processInfo.systemUptime + 28
+        recordStartupObservationSession("readiness-start", readinessStartedAt: deadline - 28)
+        XCTAssertTrue(CherriLocalDocumentBrowserStartup.prepare(app, deadline: deadline),
+                      "The real local Cherri folder must be selected within the original startup budget")
         let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             if editor.exists && editor.isHittable { return true }
             return creation.allElementsBoundByAccessibilityElement.filter { $0.isHittable }.count == 1

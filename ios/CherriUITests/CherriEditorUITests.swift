@@ -301,6 +301,11 @@ final class CherriEditorUITests: XCTestCase {
         trace.mark(.windowWait, .entered, value: true)
         let windowReady = window.waitForExistence(timeout: deadline.remaining(maximum: 10))
         trace.mark(.windowWait, .returned, value: windowReady)
+        guard windowReady, CherriLocalDocumentBrowserStartup.prepare(app, deadline: deadline.diagnosticStartedAt + CherriEditorStartupDeadline.budgetSeconds) else {
+            recordStartupTiming(trace)
+            XCTFail("The real local Cherri folder must be selected within the original startup budget")
+            return editor
+        }
         let completedWindowWait = CherriCompletedStartupWindowWait(completed: windowReady)
         let windowControls = observeStartupControls(trace: trace, phase: .windowSnapshot,
                                                    completedWindowWait: completedWindowWait)
