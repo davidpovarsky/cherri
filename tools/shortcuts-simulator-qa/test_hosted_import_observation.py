@@ -258,15 +258,20 @@ class HostedImportObservationTests(unittest.TestCase):
                 "currentNamedCellCount": 1, "queryCandidateCount": 1, "candidates": [{"exists": True,
                     "hittable": True, "queryIndex": 0, "snapshot": node}], "current": {"children": [node]},
                 "observedUTC": stamp(i + 2), "deadlineUTC": stamp(32)}
-        action_hash = hosted.library.action_input(self.unsigned)[1]
+        actions, action_hash = hosted.library.action_input(self.unsigned)
+        action_count = len(actions)
         before = {"schema": hosted.library.SCHEMA, "status": "OBSERVED", "stage": "before", "context": self.context,
             "actualPlatform": "darwin", "queryOnly": True, "sourceSQLWrites": 0, "formalAcceptanceGranted": False,
             "unsignedSHA256": self.context["unsignedSHA256"], "signedSHA256": self.context["signedSHA256"],
             "query": hosted.library.QUERY, "queryName": self.fixture, "records": [], "matchingRecordCount": 0,
             "activeRecordCount": 0, "readStartedUTC": stamp(0), "readCompletedUTC": stamp(1),
-            "expectedActionsTypedSHA256": action_hash}
+            "expectedActionsTypedSHA256": action_hash, "expectedActionCount": action_count,
+            "nativeActionModelProbeInvocationCount": 0}
         row = {"rowId": 1, "workflowUUID": "00000000-0000-0000-0000-000000000002", "name": self.fixture,
-            "actionCount": 1, "hidden": False, "tombstoned": False, "actionsMatchUnsigned": True,
+            "actionCount": action_count, "cachedActionCount": action_count,
+            "storedActionCount": action_count, "expectedActionCount": action_count,
+            "cachedActionCountMatchesStored": True, "countValidation": "CACHED_MATCHES_STORED",
+            "hidden": False, "tombstoned": False, "actionsMatchUnsigned": True,
             "actionsTypedSHA256": action_hash, "createdUTC": stamp(2), "modifiedUTC": stamp(2)}
         after = {**before, "stage": "after", "records": [row], "matchingRecordCount": 1,
             "activeRecordCount": 1, "readStartedUTC": stamp(5), "readCompletedUTC": stamp(6)}
@@ -286,6 +291,14 @@ class HostedImportObservationTests(unittest.TestCase):
         self.assertTrue(actual["importIdentityAuthenticated"])
         self.assertFalse(actual["runtimeExecuted"])
         self.assertFalse(actual["formalAcceptanceGranted"])
+        record = hosted.library.strict_json(hosted.read(self.root, "native-record.original.json"))["nativeRecord"]
+        action_count = len(hosted.library.action_input(self.unsigned)[0])
+        self.assertEqual([record[key] for key in (
+            "actionCount", "cachedActionCount", "storedActionCount", "expectedActionCount")],
+            [action_count] * 4)
+        self.assertIs(record["cachedActionCountMatchesStored"], True)
+        self.assertEqual(record["countValidation"], "CACHED_MATCHES_STORED")
+        self.assertNotIn("nativeActionModel", record)
 
     def test_admission_rejects_missing_raw_projection_wrong_ui_and_ambiguous_record(self):
         changes = ("raw_stream", "projection", "ui_owner", "ui_name", "replace", "duplicate_ax", "wrong_ax_cell", "record_count", "record_actions", "old_record")
@@ -324,6 +337,91 @@ class HostedImportObservationTests(unittest.TestCase):
                     self.assertFalse(result["runtimeExecuted"])
                 finally:
                     case.doCleanups()
+
+    def assert_observation_rejected(self, stage, mutate, expected_error):
+        # Begin with valid authored observations so each negative reaches its
+        # intended guard. Neither observe() nor an Apple/native probe executes.
+        case = HostedImportObservationTests("runTest")
+        case.setUp()
+        try:
+            after = case.admission_inputs()
+            before_path = case.root / "library-before/result.original.json"
+            before = hosted.library.strict_json(before_path.read_bytes())
+            self.assertEqual(hosted.library.validate_observation(before, case.context, "before"), [])
+            self.assertEqual(len(hosted.library.validate_observation(after, case.context, "after")), 1)
+            mutate(before if stage == "before" else after)
+            if stage == "before":
+                before_path.write_bytes(hosted.canonical(before))
+            with mock.patch.object(hosted, "source"), mock.patch.object(hosted.library, "observe", return_value=after):
+                self.assertFalse(hosted.verify(case.root))
+            result = hosted.library.strict_json(hosted.read(case.root, "admission.original.json"))
+            self.assertEqual(result["errorType"], "ValueError")
+            self.assertEqual(result["error"], expected_error)
+            self.assertFalse(result["importIdentityAuthenticated"])
+            self.assertFalse(result["runtimeExecuted"])
+            self.assertFalse(result["formalAcceptanceGranted"])
+            self.assertFalse((case.root / "native-record.original.json").exists())
+        finally:
+            case.doCleanups()
+
+    def test_admission_rejects_missing_invalid_or_unjoined_action_counts(self):
+        missing = object()
+        def change(value, key, replacement):
+            if replacement is missing:
+                value.pop(key, None)
+            else:
+                value[key] = replacement
+        for stage in ("before", "after"):
+            for label, value in (("missing", missing), ("boolean", True), ("empty", 0), ("excess", 5001)):
+                with self.subTest(stage=stage, field="expectedActionCount", case=label):
+                    self.assert_observation_rejected(stage,
+                        lambda observed, value=value: change(observed, "expectedActionCount", value),
+                        "LIBRARY_EXPECTED_ACTION_COUNT")
+        row_cases = (
+            ("actionCount", True, "LIBRARY_COUNT_EVIDENCE"),
+            ("cachedActionCount", missing, "LIBRARY_COUNT_EVIDENCE"),
+            ("cachedActionCount", True, "LIBRARY_COUNT_EVIDENCE"),
+            ("cachedActionCount", 2, "LIBRARY_COUNT_EVIDENCE"),
+            ("storedActionCount", missing, "LIBRARY_COUNT_EVIDENCE"),
+            ("storedActionCount", True, "LIBRARY_COUNT_EVIDENCE"),
+            ("storedActionCount", 0, "LIBRARY_COUNT_EVIDENCE"),
+            ("storedActionCount", 5001, "LIBRARY_COUNT_EVIDENCE"),
+            ("expectedActionCount", missing, "LIBRARY_COUNT_EVIDENCE"),
+            ("expectedActionCount", True, "LIBRARY_COUNT_EVIDENCE"),
+            ("expectedActionCount", 2, "LIBRARY_COUNT_EVIDENCE"),
+            ("cachedActionCountMatchesStored", missing, "LIBRARY_CACHED_COUNT_STATE"),
+            ("cachedActionCountMatchesStored", False, "LIBRARY_CACHED_COUNT_STATE"),
+            ("cachedActionCountMatchesStored", 1, "LIBRARY_CACHED_COUNT_STATE"),
+            ("countValidation", missing, "LIBRARY_COUNT_EVIDENCE"),
+            ("countValidation", "UNVERIFIED", "LIBRARY_COUNT_EVIDENCE"),
+        )
+        for index, (key, value, error) in enumerate(row_cases):
+            with self.subTest(stage="after", field=key, case=index):
+                self.assert_observation_rejected("after",
+                    lambda observed, key=key, value=value: change(observed["records"][0], key, value), error)
+
+    def test_admission_rejects_unbound_native_resources_or_probe_claims(self):
+        # Schema1 uses the unchanged original resource profile. A schema2 label
+        # or count-discrepancy label cannot replace its independent native proof.
+        for stage in ("before", "after"):
+            changes = (
+                ("resources_on_v1", lambda value: value.update(nativeModelResources={}), "LIBRARY_RESOURCE_PROFILE"),
+                ("v2_without_proof", lambda value: value.update(schema=hosted.library.SCHEMA_V2), "LIBRARY_RESOURCE_PROFILE"),
+                ("unobserved_probe", lambda value: value.update(nativeActionModelProbeInvocationCount=1), "LIBRARY_NATIVE_PROBE_COUNT"),
+                ("boolean_probe", lambda value: value.update(nativeActionModelProbeInvocationCount=True), "LIBRARY_NATIVE_PROBE_COUNT"),
+            )
+            for name, mutate, error in changes:
+                with self.subTest(stage=stage, case=name):
+                    self.assert_observation_rejected(stage, mutate, error)
+        with self.subTest(case="extra_native_model_on_matching_counts"):
+            self.assert_observation_rejected("after",
+                lambda value: value["records"][0].update(nativeActionModel={}), "LIBRARY_COUNT_EVIDENCE")
+        def unproved_discrepancy(value):
+            value["records"][0].update(actionCount=2, cachedActionCount=2,
+                cachedActionCountMatchesStored=False,
+                countValidation="NATIVE_ACTION_MODEL_CONFIRMED_METADATA_DISCREPANCY")
+        with self.subTest(case="discrepancy_without_native_originals"):
+            self.assert_observation_rejected("after", unproved_discrepancy, "NATIVE_MODEL_EVIDENCE_FIELDS")
 
     def test_actual_owned_posix_child_cancellation_keeps_cleanup_and_skips_new_git(self):
         lock_path, ready = self.base / "child.lock", self.base / "child.ready"
@@ -410,12 +508,47 @@ class HostedImportObservationTests(unittest.TestCase):
         self.assertIn('if [ "$HOSTED_IMPORT_IDENTITY" = "true" ]; then', shell)
         self.assertIn('--build-exit-code "$XCODEBUILD_BUILD_RC"', shell)
         self.assertIn('[ "$HOSTED_IMPORT_ADMITTED" = "true" ]', shell)
-        self.assertIn('seal_hosted_import; rm -rf', shell)
+        self.assertIn("trap 'stop_http_probe; cleanup_handshake; seal_hosted_import; cleanup_qa_scratch' EXIT", shell)
         import subprocess
         result = subprocess.run(["bash", "-n", str(repo / "scripts/ios27_shortcuts_simulator_qa.sh")],
                                 capture_output=True, timeout=5)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+
+    def test_cleanup_retains_originals_before_removal_and_stops_on_failure(self):
+        repo = Path(__file__).resolve().parents[2]
+        shell = (repo / "scripts/ios27_shortcuts_simulator_qa.sh").read_text()
+        start = shell.index("cleanup_qa_scratch() {\n")
+        end = shell.index("\n}", start) + 2
+        cleanup = shell[start:end]
+        # Execute only the unchanged helper. Both effects are synthetic shell
+        # functions: no xcresult, native command, or filesystem removal occurs.
+        program = r'''retain_xcresult_originals() { printf 'retain\n'; return "$RETAIN_RC"; }
+rm() {
+  [ "$#" -eq 2 ] && [ "$1" = "-rf" ] && [ "$2" = "$QA_SCRATCH_DIR" ] || return 71
+  printf 'remove\n'
+  return "$REMOVE_RC"
+}
+''' + cleanup + r'''
+XCTEST_SCRATCH_CLEANED="false"
+cleanup_qa_scratch
+result=$?
+printf 'cleaned=%s\n' "$XCTEST_SCRATCH_CLEANED"
+exit "$result"
+'''
+        import subprocess
+        cases = ((0, 0, 0, ["retain", "remove", "cleaned=true"]),
+                 (1, 0, 70, ["retain", "cleaned=false"]),
+                 (0, 1, 70, ["retain", "remove", "cleaned=false"]))
+        for retain_rc, remove_rc, expected_rc, expected_lines in cases:
+            with self.subTest(retention=retain_rc, removal=remove_rc):
+                environment = dict(os.environ, RETAIN_RC=str(retain_rc), REMOVE_RC=str(remove_rc),
+                                   QA_SCRATCH_DIR=str(self.base / "synthetic-cleanup"))
+                result = subprocess.run(["bash", "-c", program], env=environment,
+                                        capture_output=True, text=True, timeout=5)
+                self.assertEqual(result.returncode, expected_rc, result.stderr)
+                self.assertEqual(result.stdout.splitlines(), expected_lines)
+                self.assertEqual(result.stderr, "")
 
 if __name__ == "__main__":
     unittest.main()
