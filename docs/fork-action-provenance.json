@@ -4282,6 +4282,38 @@
       "name": "P10R15 source-bound callable metadata for native editor activation",
       "note": "Bind firstForkCommit only after actual implementation creation. Preserve all existing174 infrastructure rows and77 action rows. This Go delta changes canonical C1/C2 inputs; raw505/C0/C1/C2 and final source tests must be regenerated/qualified honestly. Swift consumer integration, native runtime and179 acceptance remain separate.",
       "reason": "The native provider activation used a V2-only, URI-less analyzer for every document. Valid Legacy and rooted project imports could not activate safely, and a later global catalog request cannot prove which names belonged to a prior compilation."
+    },
+    {
+      "change": "Project the shared catalog and its two original dialect libraries into a verified bundled resource; require explicit current iOS inventory and visible declarations; use the real unsigned document compilation and same-source callable inventory for activation in V2 and Legacy; preserve offsets and stale-result guards; expose the existing language mode and explicitly refuse unsupported Legacy formatting.",
+      "evidence": "The unchanged exporter scope retains its actual 12 Python passes, result 07c2df5168007a77a94b2a5eff65d1486e2be520b1dce87c53ecc8bafff05644. The 48 Swift methods are authored and unexecuted; all original 33 bodies are exact. Separate ROOT Go implementation and real qualification are required.",
+      "firstForkCommit": "2efcfee91d13d0ea9dd0413c4b722debb8269e08",
+      "locations": [
+        "ios/scripts/build_actions_provider_catalog.py",
+        "ios/CherriApp/Resources/Actions/actions-provider-catalog.json",
+        "ios/CherriApp/Editor/ActionsProviderCatalog.swift",
+        "ios/CherriApp/Editor/ActionPaletteView.swift",
+        "ios/CherriApp/Editor/CherriEditorView.swift",
+        "ios/CherriApp/App/WorkspaceView.swift",
+        "ios/project.yml",
+        "ios/CherriTests/ActionsProviderCatalogTests.swift",
+        "tools/actions-app/tests/test_editor_catalog.py",
+        "ios/CherriApp/Compiler/CherriCompiler.swift"
+      ],
+      "name": "P10R15 native Actions catalog consumer with same-compile frontend identity",
+      "note": "No actual iOS provider inventory, Swift/app build, native execution or final tuple acceptance is claimed. The core ABI functions are unchanged; the optional response field is required for this activation. CI must bind the real implementation SHA and preserve all 175 existing infrastructure rows and 77 actions. Apple owns additive collector enrollment and native execution.",
+      "reason": "The native editor lacked the shared provider consumer, and the initially proposed text-only V2 analyzer could not validate Legacy or rooted project imports. Same-compile source/context identity avoids guessing declarations or reading later mutable global state."
+    },
+    {
+      "change": "Add the real48-method source inventory to the existing collector and focused collector controls. Preserve all prior test definitions and evidence maps.",
+      "evidence": "Independent collector source review1370/48f4161f binds publication manifest2696/f8e71ece and exact final48 inventory4638/f035bc64. Python collector tests and Swift/native tests have not executed on this source.",
+      "firstForkCommit": "2efcfee91d13d0ea9dd0413c4b722debb8269e08",
+      "locations": [
+        "ios/scripts/collect_ios_test_evidence.py",
+        "ios/scripts/test_collect_ios_test_evidence.py"
+      ],
+      "name": "P10R15 native Actions tests enrolled in the retained iOS evidence collector",
+      "note": "This additive collector accompanies the same actual native consumer implementation. It does not establish a successful app build, provider inventory, native execution or final157 acceptance. Bind firstForkCommit only to the real implementation.",
+      "reason": "The native consumer adds48 source-authored ActionsProviderCatalogTests methods. Original evidence collection must account for the complete prospective157-method Cherri suite without dropping any existing tests or acceptance predicates."
     }
   ]
 }
