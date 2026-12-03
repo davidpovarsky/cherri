@@ -21,6 +21,16 @@ import test_native_caller_input_owner as original_controls
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def system_control_executable(name):
+    """Use a real POSIX control from the system search path, never a PATH override."""
+    if name not in ("true", "false"):
+        raise AssertionError("UNKNOWN_SYSTEM_PROCESS_CONTROL")
+    selected = shutil.which(name, path=os.defpath)
+    if selected is None:
+        raise AssertionError("MISSING_SYSTEM_PROCESS_CONTROL:" + name)
+    return str(Path(selected).resolve(strict=True))
+
+
 class HostedCallerControllerTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -159,7 +169,7 @@ class HostedCallerControllerTests(unittest.TestCase):
         current.latch = subject.base.InterruptionLatch()
         current.state = {"nativeChildInvocations": 0, "nativeOwnerInvocations": 0, "processes": []}
         with mock.patch.object(current, "capacity", return_value=8*1024**3):
-            observed, _ = current.command("metadata-control", ["/bin/true"], 2)
+            observed, _ = current.command("metadata-control", [system_control_executable("true")], 2)
         self.assertEqual(observed["result"], "PASS")
         self.assertEqual(current.state["nativeChildInvocations"], 0)
         process = current.state["processes"][0]["process"]
@@ -168,7 +178,7 @@ class HostedCallerControllerTests(unittest.TestCase):
         current.execution_deadline = time.monotonic()
         with mock.patch.object(subject.base.capture, "capture") as launch:
             with self.assertRaisesRegex(ValueError, "HOSTED_COMMAND_BUDGET"):
-                current.command("metadata-control", ["/bin/true"], 2)
+                current.command("metadata-control", [system_control_executable("true")], 2)
             launch.assert_not_called()
         self.assertEqual(current.state["nativeChildInvocations"], 0)
 
@@ -247,7 +257,7 @@ class HostedCallerControllerTests(unittest.TestCase):
             self.assertEqual(signal.getitimer(signal.ITIMER_REAL), (0.0, 0.0))
             with mock.patch.object(subject.base.capture, "capture") as launch:
                 with self.assertRaisesRegex(ValueError, "HOSTED_COMMAND_BUDGET"):
-                    current.command("must-not-launch-after-inner-signal", ["/bin/true"], 1)
+                    current.command("must-not-launch-after-inner-signal", [system_control_executable("true")], 1)
                 launch.assert_not_called()
             finished = json.loads((owner.folder / "xctest-process.finished.original.json").read_bytes())
             self.assertTrue(finished["parentReaped"])

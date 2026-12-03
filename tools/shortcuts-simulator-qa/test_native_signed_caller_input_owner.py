@@ -195,7 +195,7 @@ class SignedCallerOriginalTests(unittest.TestCase):
     def test_changed_bytes_and_directory_redirect_cannot_reuse_an_intake_pin(self):
         intake, files, plan, checked = fixture()
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary) / "bundle"
+            root = Path(temporary).resolve(strict=True) / "bundle"
             root.mkdir()
             pin = write_bundle(root, intake, files)
             selected = root / "cases/nested_false/signed.original.shortcut"
@@ -203,7 +203,7 @@ class SignedCallerOriginalTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "ORIGINAL_BYTES_CHANGED"):
                 signed.load_bundle(root, pin)
             selected.write_bytes(files["cases/nested_false/signed.original.shortcut"])
-            moved = Path(temporary) / "moved"
+            moved = root.parent / "moved"
             (root / "cases").rename(moved)
             (root / "cases").symlink_to(moved, target_is_directory=True)
             with self.assertRaisesRegex(ValueError, "SIGNING_DIRECTORY_REDIRECT"):
@@ -231,7 +231,7 @@ class SignedCallerOriginalTests(unittest.TestCase):
     def test_signature_step_retains_exact_originals_without_any_process_or_resigning(self):
         intake, files, plan, checked = fixture()
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve(strict=True)
             bundle = root / "bundle"; bundle.mkdir()
             pin = write_bundle(bundle, intake, files)
             folder = root / "runtime"; folder.mkdir()

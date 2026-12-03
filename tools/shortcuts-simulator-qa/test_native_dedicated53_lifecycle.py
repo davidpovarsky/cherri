@@ -64,7 +64,7 @@ class Dedicated53LifecycleControls(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="d53-control-", dir=os.environ.get("CHERRI_D53_CONTROL_TMP"))
         self.addCleanup(self.tmp.cleanup)
-        self.root = Path(self.tmp.name)
+        self.root = Path(self.tmp.name).resolve(strict=True)
         self.addCleanup(mock.patch.stopall)
         mock.patch("subprocess.Popen", side_effect=AssertionError("NO_CHILD_IN_D53_CONTROLS")).start()
         mock.patch("os.execv", side_effect=AssertionError("NO_EXEC_IN_D53_CONTROLS")).start()

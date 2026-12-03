@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import shutil
 import sys
 import tempfile
 import time
@@ -21,6 +22,16 @@ import native_caller_input_observation as subject
 
 TOKEN = "1234567890abcdef1234567890abcdef"
 NONCE = "fedcba0987654321fedcba0987654321"
+
+
+def system_control_executable(name):
+    """Use a real POSIX control from the system search path, never a PATH override."""
+    if name not in ("true", "false"):
+        raise AssertionError("UNKNOWN_SYSTEM_PROCESS_CONTROL")
+    selected = shutil.which(name, path=os.defpath)
+    if selected is None:
+        raise AssertionError("MISSING_SYSTEM_PROCESS_CONTROL:" + name)
+    return str(Path(selected).resolve(strict=True))
 
 
 def canonical_exports():
@@ -107,7 +118,9 @@ def control_directory(label):
         yield str(folder)
     else:
         with tempfile.TemporaryDirectory() as name:
-            yield name
+            # Only this freshly created fixture is canonicalized. Production
+            # inputs and later directory redirects keep their strict guards.
+            yield str(Path(name).resolve(strict=True))
 
 
 class NativeCallerInputTests(unittest.TestCase):
@@ -269,7 +282,7 @@ class NativeCallerInputTests(unittest.TestCase):
                     subject.validate_library_rows(ui, dispatch, bad, phase="import-test", name="Workflow")
 
     def test_actual_owned_dispatch_retains_success_and_nonzero_process_originals(self):
-        for executable, passes in (("/bin/true", True), ("/bin/false", False)):
+        for executable, passes in ((system_control_executable("true"), True), (system_control_executable("false"), False)):
             with self.subTest(executable=executable), control_directory("dispatch-" + Path(executable).name) as name:
                 owner = SimpleNamespace(folder=Path(name), deadline=time.monotonic() + 70)
                 if passes:
@@ -333,7 +346,7 @@ class NativeCallerInputTests(unittest.TestCase):
                 if path.name == "dispatch-phase.json":
                     rows.append(copy.deepcopy(value))
             with mock.patch.object(subject.differential, "atomic_json", side_effect=publish):
-                result = subject.dispatch_ui(owner, "phase", "runtime", "Workflow", ["/bin/true"])
+                result = subject.dispatch_ui(owner, "phase", "runtime", "Workflow", [system_control_executable("true")])
             launched = [row for row in rows if row["outcome"] == "LAUNCHED"]
             subject.record(owner.folder / "launch-receipts.original.json", launched)
             self.assertEqual(len(launched), 2)
@@ -354,7 +367,7 @@ class NativeCallerInputTests(unittest.TestCase):
         with control_directory("literal-import-command") as name:
             folder = Path(name)
             tools = folder / "synthetic-tools"; tools.mkdir()
-            harmless = Path("/bin/true").resolve(strict=True)
+            harmless = Path(system_control_executable("true")).resolve(strict=True)
             (tools / "xcrun").symlink_to(harmless)
             signed = folder / "synthetic-only.shortcut"
             signed.write_bytes(b"SYNTHETIC PROCESS CONTROL; NOT A SHORTCUT")
@@ -395,8 +408,8 @@ class NativeCallerInputTests(unittest.TestCase):
             owner = SimpleNamespace(folder=folder, deadline=time.monotonic() + 70,
                                     device="synthetic-device")
             signed = folder / "synthetic-only.shortcut"; signed.write_bytes(b"control")
-            harmless = Path("/bin/true").resolve(strict=True)
-            other = str(Path("/bin/false").resolve(strict=True))
+            harmless = Path(system_control_executable("true")).resolve(strict=True)
+            other = str(Path(system_control_executable("false")).resolve(strict=True))
             for label, resolved in (("missing", None), ("relative", "xcrun"), ("shadowed", other)):
                 with self.subTest(case=label), mock.patch.object(subject, "IMPORT_XCRUN", harmless), \
                      mock.patch.object(subject.shutil, "which", return_value=resolved), \

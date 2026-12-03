@@ -28,7 +28,7 @@ class NativeCallerOwnerTests(unittest.TestCase):
             self.base.mkdir(mode=0o700)
         else:
             self.temporary = tempfile.TemporaryDirectory()
-            self.base = Path(self.temporary.name)
+            self.base = Path(self.temporary.name).resolve(strict=True)
 
     def tearDown(self):
         if self.temporary is not None:

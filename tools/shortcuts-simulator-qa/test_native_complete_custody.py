@@ -18,7 +18,7 @@ import native_complete_sentinel_launcher as launcher
 class CompleteCustodyControls(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve(strict=True)
         self.block_child = patch("subprocess.Popen", side_effect=AssertionError("NO_CHILD_CONTROL"))
         self.block_child.start(); self.addCleanup(self.block_child.stop)
         self.block_exec = patch("os.execv", side_effect=AssertionError("NO_EXEC_CONTROL"))

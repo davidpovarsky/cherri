@@ -75,7 +75,7 @@ class CompleteProjectInventoryControls(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve(strict=True)
         self.sequence = 0
         self.no_child = patch("subprocess.Popen", side_effect=AssertionError("NO_CONTROL_CHILD"))
         self.child_mock = self.no_child.start()
