@@ -1,0 +1,40 @@
+name: Preserve the existing failed macOS job original log
+"on": create
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cherri-original-macos-job-144275719401-log-20261203
+  cancel-in-progress: false
+jobs:
+  preserve-existing-original:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-original-macos-log-855-20261203' &&
+      github.ref == 'refs/heads/probe/cherri-p10r15-original-macos-log-855-20261203' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact isolated delivery controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Preserve original job metadata and full log once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 -I -B controller/tools/ci/original_job_log/capture.py
+      - name: Retain original log and bounded delivery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-job-144275719401-log-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-original-macos-log-${{ github.run_id }}-1
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
