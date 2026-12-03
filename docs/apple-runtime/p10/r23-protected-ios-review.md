@@ -483,3 +483,27 @@ raw505 -> C0 -> C1 -> C2 generation before the tracked 56-gate report is refresh
 All four default --verify-commit artifacts remain required. No previous
 report's fingerprint or source SHA is restamped, no historical result is
 relabeled, and no verification scope or original gate selection is reduced.
+
+
+## Native-only implementation review metadata for 9d6cb628f32f054f38d8a6ec18f8823be9935c3c
+
+This append-only entry binds the actual two-parent implementation merge; it does not name its future metadata child as the reviewed implementation or as a feature origin.
+
+- Implementation commit: `9d6cb628f32f054f38d8a6ec18f8823be9935c3c`.
+- Implementation tree: `e511cd8e0e09bf8db7b1efd57e326eaaf5063f39`.
+- Ordered parents: `dcc34dcb6286d8c524b0bf7f3c8be051b8692e1a`, `32c8a74cec66aeb17b37dce961e56bf4977b2d28`.
+- Publication receipt SHA-256: `77c266d777c9cb414b7af9a505716e4f354f951ca9cf0e950a1b2420e6e90242`; complete 8763-file map SHA-256: `cfcc8932b814c1aa98e070eddd67cedc962de9fbf8a1d151892387d6b5c54ea9`.
+- Protected file: `ios/CherriUITests/CherriEditorUITests.swift`; Git blob `e1208da1522fa37ee8530171b64da30f76241bd4`; SHA-256 `ba9d148b569710d83addc55b32160fe110eb8da7ce9ed641fe44a17dd6236c69`.
+- Fixed baseline: `76d722502e20db977e84a095444d0172442655b8`. The complete baseline object, all nine baseline identities, all thirteen current identities and the second protected record are unchanged.
+
+### Independent source review chain
+
+The native E07 migration was reviewed in `10302dc7f134d406c154b43f627145b7430134baca9a35fa28e79a60b667c936`. It retained the semantic assertions, original timing budgets and negative coverage while requiring actual native preview observations. The local DocumentGroup startup successor was independently reviewed in `dd1cccdf4c2dfac151cf324552f06939c128a23243b897a3a29362b5c4567ea7`; all thirteen protected method bodies remain exact to that native predecessor, and only their common setup uses the real local-folder prerequisite. The complex integration review `2b7f27b7a2d1ac213496f5bb6cd64e371abd60d8d9392bbd6881e48d17bcc856` verifies that the published implementation retains the resulting protected bytes unchanged.
+
+The existing reason and all complete historical Markdown bytes above are preserved. No baseline is reset, no test is removed or skipped, and no historical runtime receipt is relabeled as current.
+
+### Provenance and current validation scope
+
+The fork registry retains all 77 action entries and all 187 earlier infrastructure entries byte-equivalent in their existing order. Eight appended records attribute the exact union of 160 changed implementation paths to the actual introducing commits: `02dde0028e8fc08fb88d5040e036b3fb346b8ce0`, `1cdd232a7c6d7afe07d35bf3e292d4b07a3c3c47`, `8cfa92f2ec8e819dfa78cb84e6ece7ed428741ec`, `3ea4b55eba6cbc44f76dec62aaf0cf04679fb53c`, `18913e572d00a349d7a807d0e595faf63e9b7ebe`, `dcc34dcb6286d8c524b0bf7f3c8be051b8692e1a`, `32c8a74cec66aeb17b37dce961e56bf4977b2d28`, `9d6cb628f32f054f38d8a6ec18f8823be9935c3c`. The metadata child is unbound and contributes no implementation origin.
+
+The separately retained presentation-generation receipt `08aa955f2bbaf55c272ff2eb9ba635cd2d44f98b35cdf2d310e7dde914a85b30` records real byte equality for 106 generated resources. The single startup diagnostic Python control remains separately scoped. The original 56-method run remains a 55-pass/one-failure result with its separately corrected Git-fixture control; neither result is restamped. Thirteen complex unit methods are source-authored and remain unexecuted. Real focused startup UI, the complete native cohort, current canonical/ordinary/full-CI checks and release acceptance remain pending and must use their genuine source identities.
