@@ -1,0 +1,38 @@
+{
+  "fileCount": 8631,
+  "filesSHA256": "849e919083d61179ee6a7107d8340ab17c4854f2635812a04db92e4145af4a6a",
+  "kind": "NORMAL_ORIGINAL_OBJECT_PUBLICATION",
+  "originalAdoptionResult": {
+    "bytes": 1653,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/c1-cb888e51-47149341922-original-intake-01/artifact-originals/adoption/result.original.json",
+    "sha256": "73421e85c1d01755a407535c88f15333b3da3548c15b69fa7fd2fa2adf294167"
+  },
+  "originalPublisherCustody": {
+    "bytes": 8184,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/c1-original-publication-47154392452-original-intake-01/accepted-custody-01/result.original.json",
+    "sha256": "614bf2c44cc557bf09413dcdcfe7352a1fc371f39622706d201a5f1c4a956bed"
+  },
+  "originalPublisherResult": {
+    "bytes": 78844,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/c1-original-publication-47154392452-original-intake-01/artifact-originals/result.original.json",
+    "sha256": "978cd4b9d6540850cdfa0b10ec25dc54f903ffd80f22c141833392fc8c0f194e"
+  },
+  "parents": [
+    "cb888e51148218da7ecf13d73d0c74aaefce69a7"
+  ],
+  "publicSourceClosure": {
+    "bytes": 4628,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/c1-original-object-88b35a7f-bound-01/api-publication-01/original-s1-public-closure.original.json",
+    "sha256": "5cfec0cd248c1c6b90038275580fd7a565c9adb119cfe9e9a2ce32b8907bdd57"
+  },
+  "rawCommitOriginal": {
+    "bytes": 352,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/c1-original-publication-47154392452-original-intake-01/artifact-originals/target-commit.original.txt",
+    "sha256": "4565e5e234c708ed4489560db949cfcc729dad99b71b083e7a7f956ee839e180"
+  },
+  "schema": "cherri-original-object-hosted-qualification-authority/1",
+  "source": "88b35a7fa60dc73a6ba3182f75924f274dfa2a60",
+  "sourceRef": "refs/heads/proof/cherri-p10r15-canonical-c1-original-cb888e51-20261203",
+  "tree": "183f18147c1b8bf33f3af78e898efb0c1fb0b72e",
+  "upstreamPublicationAccepted": true
+}
