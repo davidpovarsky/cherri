@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceSha": "147d443b25cace2befe4243f901c01d2ab266ea5",
-  "sourceFingerprint": "a84642568ec5b3acd275e36c762f0d24138588d09de64160f81b36dcbe9e4351",
+  "sourceSha": "cb888e51148218da7ecf13d73d0c74aaefce69a7",
+  "sourceFingerprint": "f297bee1dd1d6523b35d6c5aa379644f6995f2d53d4e85e62b644e86fb71e31e",
   "command": [
     "go",
     "test",
@@ -16,6 +16,6 @@
   "testExecuted": "TestP10_VerifyAndRecord505CatalogExecution",
   "executionEvidenceSha256": "ba24723f8a6f39212a959aaf6930a69e798a07f662d012d72df6643f541aa342",
   "localLog": "dist/p10r15/catalog-contract-execution.log",
-  "localLogSha256": "2310c17fda0deabeab5cc0eae7ece9720f852d2b3c944a495760bbdcdc93b96f",
+  "localLogSha256": "e7e15e36845392a618b4a4da027b830984bcb93783b522e53abca0514deb2439",
   "scope": "Synthetic compiler/decompiler cases, not Apple runtime or private corpus"
 }
