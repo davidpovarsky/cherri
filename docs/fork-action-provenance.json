@@ -4360,6 +4360,18 @@
       "change": "Add seven diagnostic and control files for strict signed-input admission, owned process lifecycle, fixed native observation protocol, and separate signing authority. Preserve all existing source files, protected receiver engine bodies, the registered105 fixture and production debugExport behavior.",
       "evidence": "Source reviews 56bb967b327a09c25cf9ac060b4c72c32369866bdfcfd6690d94b2ad8552914f and 0b33440b8ab548e15fdc4c8f36d727ceb43cb0d8cc8066fee4cf2fd4911f69ea, resolved successor review a54487b245815b332cf2005bfb0ee5091846f1fdc33310d53bf8bc809b6e3729, and exact seven-file publication binding review ea5a152b1504e17845525e44772784bc3f53980038930c7ace32a50adfef6690. All 44 authored unit controls remain unexecuted in this publication.",
       "note": "Development infrastructure only. No signing, device operation, native invocation, File-class success, cohort acceptance or final release acceptance is granted. A real separate signing producer and own-source qualification remain required."
+    },
+    {
+      "name": "P10R15 native AMD64 compiler and existing owner authority for File diagnostic signing",
+      "firstForkCommit": "c46b835157490b8f2c0139d85f6b8aba91fe8db5",
+      "locations": [
+        "tools/shortcuts-simulator-qa/native_file_diagnostic_signing.py",
+        "tools/shortcuts-simulator-qa/test_native_file_diagnostic.py"
+      ],
+      "reason": "The retained historical signer is ARM64. The existing authenticated K compiler is native AMD64, and its original private build directories belong to the existing d_povarsky account. The diagnostic reader needs an explicit authority for these real original records.",
+      "change": "Add a validated K AMD64 build and custody authority with the actual executable mode 0775 and exact binary owner/group. Require signingActorBefore and signingActorAfter to match the existing d_povarsky UID 1001/GID 1002 account, and require that account only for the exact pinned K compiler argv. Preserve the historical signing actor, all 44 original controls, the other five diagnostic files and all receiver/source guards. Add ten focused controls, for 54 authored methods total.",
+      "evidence": "The substantive Q3 review 9a52e8a79a9d62dcd3beed8b0a29f4e846a9a53d4fd8ed00964b031c5e6f83c0 found one original mode mismatch; Q4 review 8d3ed45197a11c5673298a041c60f1acb70feba04493f9d8f34aa95caf14fa4c closes it. Q5 independent review 83c24ffdb711c6ccf67ff5f0bbbe2ac0fb54eaa148547af0384d4708a9c502cf joins the genuine existing account and ancestor metadata and preserves all 51 Q4 controls. All 54 authored methods are unexecuted at source publication.",
+      "note": "This source change does not create an account, change permissions or relocate the binary. Actual current-source qualification, full cross-platform QA, a separately admitted one-case signing producer, and native File-class evidence remain required. No signing, native or release success is inferred."
     }
   ]
 }
