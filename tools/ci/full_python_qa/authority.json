@@ -1,0 +1,80 @@
+{
+  "actualTestCount": null,
+  "controllerCommit": null,
+  "controllerRef": "refs/heads/probe/cherri-p10r15-full-python-qa-147d443b-20261203",
+  "controllerRun": null,
+  "fileCount": 8628,
+  "formal179Acceptance": false,
+  "full56Acceptance": false,
+  "nativeAcceptance": false,
+  "originalStatusMapping": "ownQualificationStatus is copied from the actual ordinary qualification result. Publication and accepted-custody original statuses remain separate and unchanged.",
+  "ownOrdinaryR23Custody": {
+    "bytes": 141070,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/hosted-api-147d443b-qualification-47037112289-original-intake-01/accepted-custody-01/result.original.json",
+    "sha256": "7ec788abf2831ab74b119e5b17446377956dc8bfd3186b4553b882e1a6ae2cc3"
+  },
+  "ownOrdinaryR23CustodyOriginalStatus": "PASS_ORIGINALS",
+  "ownQualification": {
+    "bytes": 61121,
+    "path": "/home/runner/work/_temp/cherri-api-source-r23-47037112289-1/evidence/qualification/result.original.json",
+    "sha256": "049ee06b54d5f9c84cda823c66aff535bb754c4856c3b3038a89b2807ab2ff6f"
+  },
+  "ownQualificationLocalCopy": {
+    "bytes": 61121,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/hosted-api-147d443b-qualification-47037112289-original-intake-01/artifact-originals/qualification/result.original.json",
+    "sha256": "049ee06b54d5f9c84cda823c66aff535bb754c4856c3b3038a89b2807ab2ff6f"
+  },
+  "ownQualificationSchema": "cherri-api-source-hosted-ordinary-qualification/1",
+  "ownQualificationStatus": "PASS",
+  "parents": [
+    "20e7ff0407e5d31d6bc933dc0688320eefdfd14e"
+  ],
+  "physicalMapOriginal": {
+    "bytes": 2473291,
+    "path": "/home/runner/work/_temp/cherri-api-source-r23-47037112289-1/evidence/qualification/source-file-map.original.json",
+    "sha256": "f382eb651da2081c0e3f9e7146f61eec2d815a601833536e8056c61f8b74a9e9"
+  },
+  "profile": {
+    "cleanupSeconds": 8,
+    "closingReserveSeconds": 60,
+    "installSeconds": 120,
+    "metadataSeconds": 20,
+    "ownerMinutes": 21,
+    "testSeconds": 900,
+    "venvSeconds": 30,
+    "wholeSeconds": 1200,
+    "workflowMinutes": 25
+  },
+  "schema": "cherri-full-linux-python-qa-authority/1",
+  "source": "147d443b25cace2befe4243f901c01d2ab266ea5",
+  "sourceMapOriginal": {
+    "bytes": 2473291,
+    "path": "/tmp/cherri-native-supplement-source-repair-20261203-01/publication-on-b785da92-01/api-publication-01/published-file-map.original.json",
+    "sha256": "f382eb651da2081c0e3f9e7146f61eec2d815a601833536e8056c61f8b74a9e9"
+  },
+  "sourcePublication": {
+    "bytes": 6481,
+    "path": "/tmp/cherri-native-supplement-source-repair-20261203-01/publication-on-b785da92-01/api-publication-01/result.original.json",
+    "sha256": "e41b3aac24378fd50c701997d1ef72d9e9ccd6a10c5b7e89ef197020ae05c851"
+  },
+  "sourcePublicationOriginalStatus": "PASS_API_DEVELOPMENT_PUBLICATION_ONLY",
+  "sourcePublicationSchema": "cherri-supplement-source-api-development-publication-originals/1",
+  "sourceRawCommitOriginal": {
+    "bytes": 551,
+    "path": "/home/runner/work/_temp/cherri-api-source-r23-47037112289-1/evidence/qualification/raw-commit.original.txt",
+    "sha256": "9dcbfe7ebd88d1c10efba1d74c8be513173477f843ba88b9481639380e84a8d9"
+  },
+  "sourceRef": "refs/heads/agent/cherri-p10r15-supplement-source-symbols-profile-20261203",
+  "sourceReview": {
+    "bytes": 2787,
+    "path": "/tmp/cherri-combined-python-qa-20261203-01/linux-proposal-03/docs-independent-source-review-01/result.original.json",
+    "sha256": "26cf0e99209f6bd8fb8a505733c82e0edf4cf84bcc0daee4843b01d254cd3d80"
+  },
+  "standaloneR23Original": {
+    "bytes": 65696,
+    "path": "/home/runner/work/_temp/cherri-api-source-r23-47037112289-1/evidence/r23/result.original.json",
+    "sha256": "252421d1822ed4be64607632e860d9e4f0d29869eafff61ba0824c3421df327d"
+  },
+  "standaloneR23OriginalStatus": "PASS_R23_SOURCE_PRESERVATION_ONLY",
+  "tree": "4dae588b94ce3f20d2501c8f7fe84566b7b60aca"
+}
