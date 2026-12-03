@@ -1,0 +1,61 @@
+{
+  "R23": null,
+  "apiPublicMapOriginal": {
+    "bytes": 2511699,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/native-post-implementation-metadata-publication-01/api-publication-01/published-file-map.original.json",
+    "sha256": "a6bd012e0d52b95872d7be0006fe198e8525a82151d7a852db9fe0db44175c78"
+  },
+  "apiPublicationOriginal": {
+    "bytes": 8192,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/native-post-implementation-metadata-publication-01/api-publication-01/result.original.json",
+    "sha256": "4609ccd4143c062ed078887d1a91ad0030f08a1ed5a5ca09e93972863198988a"
+  },
+  "fileCount": 8763,
+  "filesSHA256": "26f3f40a864e1ca26a96cc67a1d73af10eee7cabe61a67fae363ee3bb5863299",
+  "formalAcceptance": false,
+  "gitPush": null,
+  "normalConstructor": null,
+  "normalOriginalObjectPublisher": null,
+  "originalApiOperations": [
+    {
+      "bytes": 468971,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/native-post-implementation-metadata-publication-01/api-publication-01/mutation-01.original.json",
+      "sha256": "5eb40a5ede538765c853494756ed92e0dabf80055f7cbe95f08b79351174572c"
+    },
+    {
+      "bytes": 1295,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/native-post-implementation-metadata-publication-01/api-publication-01/mutation-02.original.json",
+      "sha256": "825ebf73583c46f66d099d19b3935cb7182f1dcdb1486525f2d3ba99ade8f243"
+    },
+    {
+      "bytes": 533,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/native-post-implementation-metadata-publication-01/api-publication-01/mutation-03.original.json",
+      "sha256": "e46a8e0d436b8b18fa29c647df28322c38aaa2fce0e026c72509083305ac1845"
+    }
+  ],
+  "originalPublicationSchema": "cherri-native-post-implementation-metadata-api-publication/1",
+  "originalPublicationStatus": "PASS_NATIVE_IMPLEMENTATION_REVIEW_METADATA_PUBLICATION_PENDING_QUALIFICATION",
+  "parents": [
+    "9d6cb628f32f054f38d8a6ec18f8823be9935c3c"
+  ],
+  "preservedGCPConstructorRefusal": {
+    "floorUnchanged": true,
+    "initialFreeFloorBytes": 5368709120,
+    "invocations": 0,
+    "scope": "Historical original 413da4a9 source construction refusal; not a current aadac2ce invocation or current capacity observation."
+  },
+  "publicationClassificationMapping": {
+    "basis": "Authenticated three original API mutations create the metadata tree and single-parent commit then update the owned ref with the expected implementation parent; complete before/readback/after originals preserve all other refs and both mains. The original sourceCommit/sourceTree map and publication schema/status are retained. This working API-created source remains unqualified.",
+    "originalResultUnchanged": true,
+    "originalStatus": "PASS_NATIVE_IMPLEMENTATION_REVIEW_METADATA_PUBLICATION_PENDING_QUALIFICATION",
+    "schema": "cherri-api-publication-classification-mapping/1",
+    "sourceQualificationPerformed": false,
+    "typedAuthorityClassification": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE"
+  },
+  "publicationStatus": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE",
+  "schema": "cherri-api-source-hosted-authority/1",
+  "source": "aadac2ce2898f0fbdbc0e524c895e648d13a41a0",
+  "sourceQualification": null,
+  "sourceRef": "refs/heads/agent/cherri-p10r15-native-editor-integration-20261203",
+  "tree": "2c1dc34ced5ceeca396b94d1c1903fee4ce6c318"
+}
