@@ -4396,6 +4396,19 @@
       "name": "P10R15 supplement authority profile for atomic mobile source symbols",
       "note": "Source-only authority correction; no fresh supplement, Python, native or final acceptance has yet been observed. The integrated source requires the original full 14-parent/456-event export and collector plus complete Python discovery. Historical Go13 is not fresh supplement evidence. The enrolled root Go exporter changes both canonical input fingerprints, so matching fresh C1/C2 producer evidence remains required.",
       "reason": "The genuine full Linux discovery failed the supplement import because its strict source authority still pinned the pre-sourceSymbols build_profile.go and language_emit_adapter.go. The Go exporter retained the same stale pins, so changing only the Python fixture would leave the producer inconsistent."
+    },
+    {
+      "name": "P10R15 byte-identical named signed-import staging",
+      "firstForkCommit": "7480057fa4df4935365775b1f942c4be3396ce64",
+      "locations": [
+        "tools/shortcuts-simulator-qa/native_file_diagnostic_inputs.py",
+        "tools/shortcuts-simulator-qa/native_file_diagnostic_owner.py",
+        "tools/shortcuts-simulator-qa/test_native_file_diagnostic.py"
+      ],
+      "reason": "The genuine Q5 import attempt reached the strict Add Shortcut identity guard with sheet name signed.original, inherited from the custody artifact basename, and stopped before runtime dispatch.",
+      "change": "Create an exclusive named-import copy from the authenticated signed original using the exact expected shortcut name and .shortcut extension. Preserve Unicode names without normalization or truncation; reject unsafe names, excessive UTF-8 filename length, existing namespaces, symlinks and hardlinks. Recheck original/copy bytes and physical identity before and after use. Preserve the original signed custody file and the strict native UI name guard. Retain all 54 original controls and add eight meaningful named-file controls.",
+      "evidence": "ROOT independent source review bcbc0df32dc020d7bfe4a7a999c6040a9250e82de19d2ea4b07e22e12fca51de verifies all eight operations and three full inverses. CI source-only membership receipt 7527206e82fffc2f7cbc2631a3079f306a75da7fc449fbcc0253a167d4547e1d joins the exact actual S1 preimages and unchanged 1171/964 canonical dependency selections.",
+      "note": "This entry records source integration only. The 62 authored focused controls, fresh own-source qualification and a separately admitted native attempt are not claimed by publication. Original Q5 failure and zero runtime dispatches remain historical; no signing is repeated, no native or formal acceptance is granted, and no canonical report source SHA is relabelled."
     }
   ]
 }
