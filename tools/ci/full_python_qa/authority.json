@@ -1,0 +1,80 @@
+{
+  "actualTestCount": null,
+  "controllerCommit": null,
+  "controllerRef": "refs/heads/probe/cherri-p10r15-full-python-qa-d59c9a90-20261203",
+  "controllerRun": null,
+  "fileCount": 8628,
+  "formal179Acceptance": false,
+  "full56Acceptance": false,
+  "nativeAcceptance": false,
+  "originalStatusMapping": "ownQualificationStatus is copied from the actual ordinary qualification result. Publication and accepted-custody original statuses remain separate and unchanged.",
+  "ownOrdinaryR23Custody": {
+    "bytes": 141061,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/hosted-api-d59c9a90-qualification-47025120983-original-intake-01/accepted-custody-01/result.original.json",
+    "sha256": "3ced12c9bed688aa84e703f2856908544c3c8d6547d19cea95f22ae8647dc47c"
+  },
+  "ownOrdinaryR23CustodyOriginalStatus": "PASS_ORIGINALS",
+  "ownQualification": {
+    "bytes": 61072,
+    "path": "/home/runner/work/_temp/cherri-api-source-r23-47025120983-1/evidence/qualification/result.original.json",
+    "sha256": "aebe461938ab090f11063bdaec2e3ef23b75a02057d016299ef2c5cdb1ddd38b"
+  },
+  "ownQualificationLocalCopy": {
+    "bytes": 61072,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/hosted-api-d59c9a90-qualification-47025120983-original-intake-01/artifact-originals/qualification/result.original.json",
+    "sha256": "aebe461938ab090f11063bdaec2e3ef23b75a02057d016299ef2c5cdb1ddd38b"
+  },
+  "ownQualificationSchema": "cherri-api-source-hosted-ordinary-qualification/1",
+  "ownQualificationStatus": "PASS",
+  "parents": [
+    "c46b835157490b8f2c0139d85f6b8aba91fe8db5"
+  ],
+  "physicalMapOriginal": {
+    "bytes": 2473290,
+    "path": "/home/runner/work/_temp/cherri-api-source-r23-47025120983-1/evidence/qualification/source-file-map.original.json",
+    "sha256": "76f44b4265cb83329eac448ab778fbc14b1c357ab23bcf9d77dc986a047431c7"
+  },
+  "profile": {
+    "cleanupSeconds": 8,
+    "closingReserveSeconds": 60,
+    "installSeconds": 120,
+    "metadataSeconds": 20,
+    "ownerMinutes": 21,
+    "testSeconds": 900,
+    "venvSeconds": 30,
+    "wholeSeconds": 1200,
+    "workflowMinutes": 25
+  },
+  "schema": "cherri-full-linux-python-qa-authority/1",
+  "source": "d59c9a9075fa9c9ad7be84b5436d40853dd9e873",
+  "sourceMapOriginal": {
+    "bytes": 2473290,
+    "path": "/tmp/cherri-native-file-diagnostic-adapter-20261203/publication-amd64-actor-on-6de4633c-03/api-publication-01/published-file-map.original.json",
+    "sha256": "76f44b4265cb83329eac448ab778fbc14b1c357ab23bcf9d77dc986a047431c7"
+  },
+  "sourcePublication": {
+    "bytes": 7834,
+    "path": "/tmp/cherri-native-file-diagnostic-adapter-20261203/publication-amd64-actor-on-6de4633c-03/api-publication-01/result.original.json",
+    "sha256": "a167f0bc1175f3baa2bee5e17b7192b1c902ea435ebe010997659b82f71766d2"
+  },
+  "sourcePublicationOriginalStatus": "PASS_API_DEVELOPMENT_PUBLICATION_ONLY",
+  "sourcePublicationSchema": "cherri-native-file-amd64-actor-api-development-publication-originals/1",
+  "sourceRawCommitOriginal": {
+    "bytes": 565,
+    "path": "/home/runner/work/_temp/cherri-api-source-r23-47025120983-1/evidence/qualification/raw-commit.original.txt",
+    "sha256": "944db6af93fdf741e720f5b3dcf0a62d0a1ade4162d143569a221ffd4e771505"
+  },
+  "sourceRef": "refs/heads/agent/cherri-p10r15-native-file-amd64-authority-20261203",
+  "sourceReview": {
+    "bytes": 1636,
+    "path": "/tmp/cherri-combined-python-qa-20261203-01/linux-proposal-02/root-independent-source-review-01/result.original.json",
+    "sha256": "adaa885997a52dbd3357a2cfd890a713024be8831fd71855585786a4a31abcce"
+  },
+  "standaloneR23Original": {
+    "bytes": 65660,
+    "path": "/home/runner/work/_temp/cherri-api-source-r23-47025120983-1/evidence/r23/result.original.json",
+    "sha256": "6242d7a42e3c3197962f1ece2c1d289c68bf49d8f65c8c418c91d2fc850abba4"
+  },
+  "standaloneR23OriginalStatus": "PASS_R23_SOURCE_PRESERVATION_ONLY",
+  "tree": "1def0b56d9a4879db77fdcb7c4e59254b55647a2"
+}

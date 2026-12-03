@@ -1,0 +1,57 @@
+name: Complete Linux shortcuts Python QA
+
+"on": create
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cherri-full-python-qa-d59c9a90-20261203
+  cancel-in-progress: false
+
+jobs:
+  full-python-qa:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-full-python-qa-d59c9a90-20261203' &&
+      github.ref == 'refs/heads/probe/cherri-p10r15-full-python-qa-d59c9a90-20261203' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the exact event controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the qualified implementation
+        uses: actions/checkout@v6
+        with:
+          ref: d59c9a9075fa9c9ad7be84b5436d40853dd9e873
+          path: producer
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up the source-declared Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: producer/go.mod
+          cache: false
+
+      - name: Run complete original Python discovery once
+        timeout-minutes: 21
+        run: /usr/bin/python3 -I -B controller/tools/ci/full_python_qa/run.py
+
+      - name: Retain actual streams, source closure and process results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-python-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-full-python-qa-${{ github.run_id }}-1/evidence
+          if-no-files-found: error
+          retention-days: 30
