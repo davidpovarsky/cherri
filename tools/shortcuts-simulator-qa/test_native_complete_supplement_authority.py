@@ -25,17 +25,59 @@ class SupplementAuthorityProfileTests(unittest.TestCase):
     def test_current_profile_preserves_the_complete_historical_authority_map(self):
         supplement.validate_authority_profile(self.value)
         self.assertEqual(self.value["schema"], "cherri-native-complete-supplement-fixture/2")
-        self.assertEqual(self.value["sourceAuthorityProfile"], "cherri-native-supplement-trigger-input/1")
+        self.assertEqual(self.value["sourceAuthorityProfile"], "cherri-native-supplement-source-symbols/1")
+        self.assertEqual(supplement.TRIGGER_INPUT_AUTHORITY_PROFILE,
+                         "cherri-native-supplement-trigger-input/1")
         self.assertEqual(len(supplement.HISTORICAL_AUTHORITIES), 16)
         self.assertEqual(supplement.HISTORICAL_AUTHORITIES["language_emit_adapter.go"],
                          "3d5b6845843e352322cc3849d751ba3292943c597b436ce25e5dbcd905e2e4b9")
-        self.assertEqual(supplement.AUTHORITIES["language_emit_adapter.go"],
-                         "4b94b127c5c6544325fa71fa90dc1d154642fdc49882fc41ee9363687bcc5ab7")
+        trigger = copy.deepcopy(supplement.HISTORICAL_AUTHORITIES)
+        trigger["language_emit_adapter.go"] = "4b94b127c5c6544325fa71fa90dc1d154642fdc49882fc41ee9363687bcc5ab7"
+        self.assertEqual(supplement.TRIGGER_INPUT_AUTHORITIES, trigger)
+        current = copy.deepcopy(trigger)
+        current["build_profile.go"] = "5c7b65dd3ef50a3be1e3f375eb1858d02d1b12a09f223ef574b97654ee08bf7e"
+        current["language_emit_adapter.go"] = "f42cdf1c287bd646575c5852c170f0c5aebe57885e70c9fcfa8246ffa8b48d30"
+        self.assertEqual(supplement.AUTHORITIES, current)
         differences = {key for key in supplement.HISTORICAL_AUTHORITIES
                        if supplement.HISTORICAL_AUTHORITIES[key] != supplement.AUTHORITIES[key]}
-        self.assertEqual(differences, {"language_emit_adapter.go"})
+        self.assertEqual(differences, {"build_profile.go", "language_emit_adapter.go"})
         self.assertEqual(set(supplement.HISTORICAL_AUTHORITIES), set(supplement.AUTHORITIES))
+        self.assertIsNot(supplement.HISTORICAL_AUTHORITIES, supplement.TRIGGER_INPUT_AUTHORITIES)
+        self.assertIsNot(supplement.TRIGGER_INPUT_AUTHORITIES, supplement.AUTHORITIES)
         self.assertIsNot(supplement.HISTORICAL_AUTHORITIES, supplement.AUTHORITIES)
+
+    def test_previous_trigger_input_records_cannot_be_relabelled_as_current(self):
+        previous = {
+            "schema": supplement.EXPORT_SCHEMA,
+            "sourceAuthorityProfile": supplement.TRIGGER_INPUT_AUTHORITY_PROFILE,
+            "sourceAuthorities": copy.deepcopy(supplement.TRIGGER_INPUT_AUTHORITIES),
+        }
+        variants = {"unchanged_previous_record": previous}
+        profile_only = copy.deepcopy(previous)
+        profile_only["sourceAuthorityProfile"] = supplement.AUTHORITY_PROFILE
+        variants["current_profile_on_previous_bytes"] = profile_only
+        map_only = copy.deepcopy(previous)
+        map_only["sourceAuthorities"] = copy.deepcopy(supplement.AUTHORITIES)
+        variants["previous_profile_on_current_bytes"] = map_only
+        for label, value in variants.items():
+            with self.subTest(record=label):
+                before = json.dumps(value, sort_keys=True)
+                with self.assertRaisesRegex(FixtureRejected, "SUPPLEMENT_SOURCE_AUTHORITY_PROFILE"):
+                    supplement.validate_authority_profile(value)
+                self.assertEqual(json.dumps(value, sort_keys=True), before)
+
+    def test_mixed_reviewed_compiler_revisions_cannot_supply_current_authority(self):
+        for path in ("build_profile.go", "language_emit_adapter.go"):
+            previous_digests = {supplement.HISTORICAL_AUTHORITIES[path],
+                                supplement.TRIGGER_INPUT_AUTHORITIES[path]}
+            for digest in sorted(previous_digests):
+                with self.subTest(path=path, previousDigest=digest):
+                    value = copy.deepcopy(self.value)
+                    value["sourceAuthorities"][path] = digest
+                    before = json.dumps(value, sort_keys=True)
+                    with self.assertRaisesRegex(FixtureRejected, "SUPPLEMENT_SOURCE_AUTHORITY_PROFILE"):
+                        supplement.validate_authority_profile(value)
+                    self.assertEqual(json.dumps(value, sort_keys=True), before)
 
     def test_unknown_or_relabelled_historical_profiles_are_rejected_without_mutation(self):
         mutations = {

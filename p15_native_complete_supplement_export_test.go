@@ -20,7 +20,8 @@ import (
 
 const p15NativeCompleteSupplementHistoricalSchema = "cherri-native-complete-supplement-fixture/1"
 const p15NativeCompleteSupplementSchema = "cherri-native-complete-supplement-fixture/2"
-const p15NativeCompleteSupplementAuthorityProfile = "cherri-native-supplement-trigger-input/1"
+const p15NativeCompleteSupplementTriggerInputAuthorityProfile = "cherri-native-supplement-trigger-input/1"
+const p15NativeCompleteSupplementAuthorityProfile = "cherri-native-supplement-source-symbols/1"
 const p15NativeCompleteSupplementInputPath = "tests/language-v2/rp26-partial-marker-inputs.json"
 const p15NativeCompleteSupplementInputSHA = "daaf59cfe0961598548c8d6f7756cd9adb1f118b0161e029ab337b6c8dbd8433"
 
@@ -45,14 +46,27 @@ var p15NativeCompleteSupplementHistoricalAuthorities = map[string]string{
 	"tests/runtime_poc/CherriBindingCapturePOC.cherri":     "4c649f8d53ed164b73a0324b7941999e5c9e849d28670655fafc13c87cee5558",
 }
 
-// The only reviewed authority delta is TriggerOutput support in the existing
-// adapter. Source/oracle/event authorities keep their original exact byte pins.
-var p15NativeCompleteSupplementAuthorities = func() map[string]string {
+// Preserve the TriggerOutput-era authority separately from current records.
+// Its original source pins never identify the later source-symbols revision.
+var p15NativeCompleteSupplementTriggerInputAuthorities = func() map[string]string {
 	var current = make(map[string]string, len(p15NativeCompleteSupplementHistoricalAuthorities))
 	for path, digest := range p15NativeCompleteSupplementHistoricalAuthorities {
 		current[path] = digest
 	}
 	current["language_emit_adapter.go"] = "4b94b127c5c6544325fa71fa90dc1d154642fdc49882fc41ee9363687bcc5ab7"
+	return current
+}()
+
+// The reviewed source-symbols change adds a request-owned optional output sink.
+// The original scenario programs, graph oracles and event authorities are exact.
+// Fresh exports identify these actual compiler files under a distinct profile.
+var p15NativeCompleteSupplementAuthorities = func() map[string]string {
+	var current = make(map[string]string, len(p15NativeCompleteSupplementTriggerInputAuthorities))
+	for path, digest := range p15NativeCompleteSupplementTriggerInputAuthorities {
+		current[path] = digest
+	}
+	current["build_profile.go"] = "5c7b65dd3ef50a3be1e3f375eb1858d02d1b12a09f223ef574b97654ee08bf7e"
+	current["language_emit_adapter.go"] = "f42cdf1c287bd646575c5852c170f0c5aebe57885e70c9fcfa8246ffa8b48d30"
 	return current
 }()
 
