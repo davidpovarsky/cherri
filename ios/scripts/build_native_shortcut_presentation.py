@@ -133,10 +133,20 @@ def verify_wheel_install(cache, lock):
                 raise ValueError("WHEEL_MEMBER_PATH_OR_SIZE")
             if name.endswith(".dist-info/RECORD"):
                 continue  # pip records its own installation paths here.
-            installed, before = read_regular(site / name)
+            parts = Path(name).parts
+            if parts and parts[0].endswith(".data"):
+                # pip --target spreads wheel .data/data payloads beneath the
+                # private target. Validate their real installed bytes there;
+                # do not require the uninstalled archive layout to remain.
+                if len(parts) < 3 or parts[1] != "data":
+                    raise ValueError("FONTTOOLS_WHEEL_DATA_SCHEME")
+                installed_path = site.joinpath(*parts[2:])
+            else:
+                installed_path = site / name
+            installed, before = read_regular(installed_path)
             if installed != archive.read(item):
                 raise ValueError("FONTTOOLS_INSTALLED_FILE_CHANGED:" + name)
-            snapshots.append((site / name, before))
+            snapshots.append((installed_path, before))
         expected_modules = {i.filename for i in archive.infolist()
                             if i.filename.startswith("fontTools/") and not i.is_dir()}
     actual_modules = {p.relative_to(site).as_posix() for p in (site / "fontTools").rglob("*") if p.is_file()}
@@ -151,7 +161,7 @@ def require_unchanged(snapshots):
             raise ValueError("SOURCE_OR_DEPENDENCY_CHANGED:" + str(path))
 
 
-def storage_bounds(cache, output):
+def storage_bounds(cache, output, *, cache_is_mutating=False):
     totals = {}
     for root, limit in ((cache, PROFILE["cacheBytes"]), (output, PROFILE["runBytes"])):
         count, size = 0, 0
@@ -161,7 +171,16 @@ def storage_bounds(cache, output):
             for directory, dirs, files in os.walk(root, followlinks=False):
                 for name in dirs + files:
                     path = Path(directory, name)
-                    entry = path.lstat()
+                    try:
+                        entry = path.lstat()
+                    except FileNotFoundError:
+                        # Package managers remove temporary extraction entries
+                        # while the owned child is active. Only this live cache
+                        # observation tolerates an entry that has disappeared.
+                        # Output logs and all pre/post-command scans stay strict.
+                        if cache_is_mutating and root == cache:
+                            continue
+                        raise
                     count += 1
                     if count > PROFILE["treeEntries"]:
                         raise ValueError("STORAGE_ENTRY_BOUND")
@@ -196,8 +215,8 @@ def run_command(helper, argv, *, cwd, output, cache, name, budget, seconds=None)
     env.pop("PYTHONPATH", None)
     env.pop("PYTHONHOME", None)
     env.pop("NODE_OPTIONS", None)
-    def monitor():
-        storage_bounds(cache, output)
+    def monitor(cache_is_mutating=False):
+        storage_bounds(cache, output, cache_is_mutating=cache_is_mutating)
         for suffix in ("stdout.original", "stderr.original"):
             path = output / (name + "." + suffix)
             if path.exists() and path.stat().st_size > PROFILE["streamBytes"]:
@@ -205,7 +224,7 @@ def run_command(helper, argv, *, cwd, output, cache, name, budget, seconds=None)
     monitor()
     row = helper.run_owned([str(a) for a in argv], cwd=cwd, env=env, output=output,
                            name=name, budget=budget, seconds=seconds or PROFILE["commandSeconds"],
-                           monitor=monitor)
+                           monitor=lambda: monitor(cache_is_mutating=True))
     helper.require_success(row)
     monitor()
     for key in ("stdout", "stderr"):

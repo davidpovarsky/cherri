@@ -149,5 +149,126 @@ class NativePresentationBuildControls(unittest.TestCase):
                 BUILD.storage_bounds(self.committed, self.generated)
 
 
+    def test_mutating_cache_scan_tolerates_a_removed_temporary_entry(self):
+        cache = self.root / "live-cache"
+        temporary = cache / "npm-cache/_cacache/tmp/extraction/react/cjs/icon.js"
+        temporary.parent.mkdir(parents=True)
+        temporary.write_bytes(b"temporary package entry")
+        retained = cache / "retained"
+        retained.write_bytes(b"retained")
+        original_lstat = Path.lstat
+        removed = []
+
+        def remove_after_enumeration(path, *args, **kwargs):
+            if path == temporary and not removed:
+                path.unlink()
+                removed.append(path)
+            return original_lstat(path, *args, **kwargs)
+
+        with patch.object(Path, "lstat", remove_after_enumeration):
+            observed = BUILD.storage_bounds(cache, self.generated, cache_is_mutating=True)
+        self.assertEqual(removed, [temporary])
+        self.assertEqual(observed["trees"][str(cache)]["bytes"], len(b"retained"))
+        # Once the child stops, the normal strict scan still succeeds on the
+        # complete remaining tree; no missing input is manufactured or restored.
+        BUILD.storage_bounds(cache, self.generated)
+
+    def test_removed_entries_remain_errors_in_strict_or_output_scans(self):
+        for name, live, location in (("strict", False, "cache"), ("output", True, "output")):
+            with self.subTest(name=name):
+                cache = self.root / (name + "-cache")
+                output = self.root / (name + "-output")
+                cache.mkdir()
+                output.mkdir()
+                removed_path = (cache if location == "cache" else output) / "removed"
+                removed_path.write_bytes(b"must not disappear in this scope")
+                original_lstat = Path.lstat
+                removed = []
+
+                def remove_after_enumeration(path, *args, **kwargs):
+                    if path == removed_path and not removed:
+                        path.unlink()
+                        removed.append(path)
+                    return original_lstat(path, *args, **kwargs)
+
+                with patch.object(Path, "lstat", remove_after_enumeration):
+                    with self.assertRaises(FileNotFoundError):
+                        BUILD.storage_bounds(cache, output, cache_is_mutating=live)
+                self.assertEqual(removed, [removed_path])
+
+    def test_mutating_cache_scan_preserves_other_failures_and_limits(self):
+        cache = self.root / "bounded-live-cache"
+        cache.mkdir()
+        retained = cache / "retained"
+        retained.write_bytes(b"retained")
+        original_lstat = Path.lstat
+
+        def deny_stat(path, *args, **kwargs):
+            if path == retained:
+                raise PermissionError("causal permission refusal")
+            return original_lstat(path, *args, **kwargs)
+
+        with patch.object(Path, "lstat", deny_stat):
+            with self.assertRaises(PermissionError):
+                BUILD.storage_bounds(cache, self.generated, cache_is_mutating=True)
+        for setting, message in (("cacheBytes", "STORAGE_BYTE_BOUND"),
+                                 ("treeEntries", "STORAGE_ENTRY_BOUND")):
+            with self.subTest(setting=setting), patch.dict(BUILD.PROFILE, {setting: 0}):
+                with self.assertRaisesRegex(ValueError, message):
+                    BUILD.storage_bounds(cache, self.generated, cache_is_mutating=True)
+        escaped = cache / "external"
+        escaped.symlink_to(self.committed, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "DEPENDENCY_SYMLINK_ESCAPE"):
+            BUILD.storage_bounds(cache, self.generated, cache_is_mutating=True)
+        escaped.unlink()
+        usage = type("Usage", (), {"free": 0})()
+        with patch.object(BUILD.shutil, "disk_usage", return_value=usage):
+            with self.assertRaisesRegex(ValueError, "PRIVATE_STORAGE_FREE_SPACE"):
+                BUILD.storage_bounds(cache, self.generated, cache_is_mutating=True)
+
+    def test_wheel_data_payload_uses_its_real_installed_path(self):
+        cache, wheel, lock = self.wheel_fixture()
+        member = "fonttools-1.0.data/data/share/man/man1/ttx.1"
+        manual = b"authentic fixture manual payload\n"
+        with zipfile.ZipFile(wheel, "a") as archive:
+            archive.writestr(member, manual)
+        lock["fontTools"]["sha256"] = hashlib.sha256(wheel.read_bytes()).hexdigest()
+        installed = cache / "site-packages/share/man/man1/ttx.1"
+        installed.parent.mkdir(parents=True)
+        installed.write_bytes(manual)
+        snapshots = BUILD.verify_wheel_install(cache, lock)
+        self.assertIn(installed, [path for path, _ in snapshots])
+        BUILD.require_unchanged(snapshots)
+        installed.write_bytes(b"changed manual")
+        with self.assertRaisesRegex(ValueError, "FONTTOOLS_INSTALLED_FILE_CHANGED"):
+            BUILD.verify_wheel_install(cache, lock)
+        installed.unlink()
+        with self.assertRaises(FileNotFoundError):
+            BUILD.verify_wheel_install(cache, lock)
+        # Merely leaving an unspread archive-shaped copy cannot substitute for
+        # the genuine installed destination that must be snapshotted.
+        unspread = cache / "site-packages" / member
+        unspread.parent.mkdir(parents=True)
+        unspread.write_bytes(manual)
+        with self.assertRaises(FileNotFoundError):
+            BUILD.verify_wheel_install(cache, lock)
+
+    def test_wheel_data_mapping_rejects_unsupported_or_escaping_members(self):
+        cache, wheel, lock = self.wheel_fixture()
+        module = (cache / "site-packages/fontTools/__init__.py").read_bytes()
+        cases = (
+            ("fonttools-1.0.data/scripts/ttx", "FONTTOOLS_WHEEL_DATA_SCHEME"),
+            ("fonttools-1.0.data/data/../../outside", "WHEEL_MEMBER_PATH_OR_SIZE"),
+            ("/fonttools-1.0.data/data/outside", "WHEEL_MEMBER_PATH_OR_SIZE"),
+        )
+        for member, message in cases:
+            with self.subTest(member=member):
+                with zipfile.ZipFile(wheel, "w") as archive:
+                    archive.writestr("fontTools/__init__.py", module)
+                    archive.writestr(member, b"must be refused")
+                lock["fontTools"]["sha256"] = hashlib.sha256(wheel.read_bytes()).hexdigest()
+                with self.assertRaisesRegex(ValueError, message):
+                    BUILD.verify_wheel_install(cache, lock)
+
 if __name__ == "__main__":
     unittest.main()
