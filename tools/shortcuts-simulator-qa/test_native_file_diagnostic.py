@@ -8,6 +8,8 @@ import copy
 import hashlib
 import json
 import plistlib
+import os
+import tempfile
 from pathlib import Path
 import unittest
 
@@ -490,6 +492,123 @@ class NativeFileExistingAMD64SigningControls(unittest.TestCase):
                 "buildCustody":dict(signing.AMD64_CUSTODY_PIN,base64=base64.b64encode(b"{}").decode())}}
         with self.assertRaisesRegex(ValueError,r"\AAMD64_AUTHENTIC_ORIGINAL_BYTES\Z"):
             signing.decode_amd64_build_authority(authority,{},b"")
+
+
+class NativeFileNamedImportControls(unittest.TestCase):
+    """Real temporary-file controls, with no signer, simulator or native claim."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="cherri-named-import-control-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name).resolve()
+        self.original = self.root / "signed.original.shortcut"
+        self.raw = b"Synthetic copy-control bytes; this is not a signed shortcut.\x00\xff"
+        self.original.write_bytes(self.raw)
+        self.pin = {"bytes": len(self.raw), "sha256": hashlib.sha256(self.raw).hexdigest()}
+
+    def test_named_copy_preserves_exact_bytes_and_original_for_ascii_and_unicode(self):
+        for name in ("qa-file-archive-zip-diagnostic-v2", "קיצור בדיקה 🍒", "Cafe\u0301", "report.v2"):
+            with self.subTest(name=name), tempfile.TemporaryDirectory(dir=self.root) as folder:
+                original = Path(folder) / "signed.original.shortcut"
+                original.write_bytes(self.raw)
+                before = inputs.identity(original)
+                receipt = inputs.materialize_named_signed_import(original, name, self.pin)
+                target = inputs.validate_named_signed_import(receipt)
+                self.assertEqual(target.name, name + ".shortcut")
+                self.assertEqual(target.stem, name)
+                self.assertEqual(receipt["expectedName"], name)
+                self.assertEqual(target.read_bytes(), self.raw)
+                self.assertEqual(original.read_bytes(), self.raw)
+                self.assertEqual(inputs.identity(original), before)
+                self.assertNotEqual(receipt["original"]["identity"]["st_ino"],
+                                    receipt["copy"]["identity"]["st_ino"])
+                self.assertFalse(receipt["signingRepeated"])
+                self.assertFalse(receipt["nativeAcceptanceGranted"])
+
+    def test_unsafe_or_ambiguous_name_is_rejected_before_creating_an_import_directory(self):
+        invalid = ("", ".", "..", "../escape", "a/b", "a\\b", "/absolute", "a:b",
+                   "trailing.", " leading", "trailing ", "line\nfeed", "nul\0suffix",
+                   "tab\tname", "delete\x7f", "next\x85line", "line\u2028separator",
+                   "paragraph\u2029separator", "right\u202ename", "surrogate\ud800",
+                   None, 7, True)
+        for name in invalid:
+            with self.subTest(name=repr(name)):
+                with self.assertRaisesRegex(protocol.FixtureRejected, r"\ANAMED_SIGNED_IMPORT_NAME\Z"):
+                    inputs.materialize_named_signed_import(self.original, name, self.pin)
+                self.assertFalse((self.root / "named-import").exists())
+        self.assertEqual(self.original.read_bytes(), self.raw)
+
+    def test_filename_bound_counts_utf8_bytes_without_truncating_the_name(self):
+        name = "א" * 123  # 246 UTF-8 bytes, plus the nine-byte extension.
+        self.assertEqual(inputs.named_signed_import_filename(name), name + ".shortcut")
+        with self.assertRaisesRegex(protocol.FixtureRejected, r"\ANAMED_SIGNED_IMPORT_FILENAME_BOUND\Z"):
+            inputs.materialize_named_signed_import(self.original, name + "א", self.pin)
+        self.assertFalse((self.root / "named-import").exists())
+
+    def test_original_hash_mismatch_cannot_produce_a_named_import(self):
+        altered = dict(self.pin, sha256="0" * 64)
+        with self.assertRaisesRegex(protocol.FixtureRejected, r"\ANAMED_SIGNED_IMPORT_ORIGINAL_PIN\Z"):
+            inputs.materialize_named_signed_import(self.original, "קיצור", altered)
+        self.assertFalse((self.root / "named-import").exists())
+        self.assertEqual(self.original.read_bytes(), self.raw)
+
+    def test_existing_import_namespace_is_not_overwritten_or_reused(self):
+        receipt = inputs.materialize_named_signed_import(self.original, "קיצור", self.pin)
+        target = inputs.validate_named_signed_import(receipt)
+        before = inputs.identity(target)
+        with self.assertRaises(FileExistsError):
+            inputs.materialize_named_signed_import(self.original, "קיצור אחר", self.pin)
+        self.assertEqual(inputs.identity(target), before)
+        self.assertEqual(target.read_bytes(), self.raw)
+        self.assertEqual(sorted(p.name for p in target.parent.iterdir()), [target.name])
+
+    def test_changed_copy_or_original_cannot_pass_closing_byte_identity_checks(self):
+        for changed in ("original", "copy"):
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory(dir=self.root) as folder:
+                original = Path(folder) / "signed.original.shortcut"
+                original.write_bytes(self.raw)
+                receipt = inputs.materialize_named_signed_import(original, "קיצור", self.pin)
+                path = Path(receipt[changed]["path"])
+                path.write_bytes(b"X" + self.raw[1:])
+                with self.assertRaisesRegex(protocol.FixtureRejected, r"\ANAMED_SIGNED_IMPORT_CHANGED\Z"):
+                    inputs.validate_named_signed_import(receipt)
+
+    def test_symlink_or_hardlink_cannot_substitute_for_the_original_or_import_copy(self):
+        for replacement in ("symlink-original", "hardlink-original", "symlink-copy"):
+            with self.subTest(replacement=replacement), tempfile.TemporaryDirectory(dir=self.root) as folder:
+                original = Path(folder) / "signed.original.shortcut"
+                original.write_bytes(self.raw)
+                if replacement == "symlink-copy":
+                    receipt = inputs.materialize_named_signed_import(original, "קיצור", self.pin)
+                    target = Path(receipt["copy"]["path"])
+                    target.unlink()
+                    target.symlink_to(original)
+                    with self.assertRaisesRegex(protocol.FixtureRejected,
+                                                r"\ADIAGNOSTIC_REGULAR_SINGLE_LINK_INPUT\Z"):
+                        inputs.validate_named_signed_import(receipt)
+                else:
+                    target = Path(folder) / "substituted.shortcut"
+                    if replacement == "symlink-original":
+                        target.symlink_to(original)
+                    else:
+                        os.link(original, target)
+                    with self.assertRaisesRegex(protocol.FixtureRejected,
+                                                r"\ADIAGNOSTIC_REGULAR_SINGLE_LINK_INPUT\Z"):
+                        inputs.materialize_named_signed_import(target, "קיצור", self.pin)
+                    self.assertFalse((Path(folder) / "named-import").exists())
+
+    def test_copy_receipt_cannot_relabel_the_expected_ui_name_or_move_the_path(self):
+        receipt = inputs.materialize_named_signed_import(self.original, "קיצור", self.pin)
+        changed_name = copy.deepcopy(receipt)
+        changed_name["expectedName"] = "שם אחר"
+        changed_path = copy.deepcopy(receipt)
+        changed_path["copy"]["path"] = str(self.root / "other" / "קיצור.shortcut")
+        for altered in (changed_name, changed_path):
+            with self.subTest(altered=altered):
+                with self.assertRaisesRegex(protocol.FixtureRejected,
+                                            r"\ANAMED_SIGNED_IMPORT_EXACT_PATH\Z"):
+                    inputs.validate_named_signed_import(altered)
+        self.assertEqual(inputs.validate_named_signed_import(receipt).read_bytes(), self.raw)
 
 
 if __name__ == "__main__":

@@ -190,6 +190,7 @@ class FileDiagnosticObservation(base.NativeCallerObservation):
         self.xctest = self.test_log = self.documents = self.build = self.before = None
         self.products_before = self.prepared = self.selected = None
         self.unsigned = self.signed = self.signed_pin = None
+        self.named_import = None
         self.device = self.device_data_path = self.device_record = None
         self.native_probe = None
         self.import_receipt = self.library_before = self.context = self.dispatch = None
@@ -355,6 +356,9 @@ class FileDiagnosticObservation(base.NativeCallerObservation):
         original(self.signed, signed)
         self.signed_pin = bundle.file_pin(self.signed)
         self.selected["signed"], self.selected["signature"] = signed, receipt
+        self.named_import = diagnostic_inputs.materialize_named_signed_import(
+            self.signed, self.selected["name"], self.signed_pin)
+        record(self.unsigned.parent / "named-import-copy.original.json", self.named_import)
         record(self.unsigned.parent / "signing-receipt.original.json", receipt)
         self.summary["signingOriginals"] = {"intakeSHA256":sha(intake_raw), "files":intake["files"],
             "binding":receipt, "signingPerformedByNativeOwner":False}
@@ -522,8 +526,13 @@ class FileDiagnosticObservation(base.NativeCallerObservation):
             expected[library.NATIVE_PROBE_CONTEXT_KEY] = self.plan["nativeProbeConfig"]["configuration"]["sha256"]
         self.import_context = library.context(expected)
         record(self.folder / "import-context.original.json", self.import_context)
+        named_signed = diagnostic_inputs.validate_named_signed_import(self.named_import)
+        require(self.named_import["expectedName"] == expected["expectedName"]
+                and self.named_import["original"]["path"] == str(self.signed)
+                and diagnostic_inputs.pin_same_bytes(self.named_import["original"], self.signed_pin),
+                "NAMED_SIGNED_IMPORT_CONTEXT")
         self.import_receipt, self.library_before = imported_unique(
-            self, self.import_context, self.unsigned, self.signed)
+            self, self.import_context, self.unsigned, named_signed)
         row = self.import_receipt["nativeRecord"]
         self.context = {"compilerCommitSha": expected["compilerCommitSha"],
             "compilerTreeSha": self.plan["compilerSource"]["treeSha"],
@@ -984,6 +993,8 @@ class FileDiagnosticObservation(base.NativeCallerObservation):
             require(read(self.unsigned) == self.selected["unsigned"], "EXECUTED_UNSIGNED_CHANGED")
         if self.signed_pin is not None:
             require(read(self.signed) == self.selected["signed"], "EXECUTED_SIGNED_CHANGED")
+        if self.named_import is not None:
+            diagnostic_inputs.validate_named_signed_import(self.named_import)
         self.summary["preparedInputsUnchanged"] = True
 
 

@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import unicodedata
 
 import native_complete_cohort_bundle as bundle
 import native_complete_cohort_observation as observation
@@ -65,6 +66,89 @@ def current_original(path, maximum):
     finally:
         os.close(fd)
     return raw, before
+
+
+def named_signed_import_filename(name):
+    """Keep the requested UI identity verbatim in one portable filename."""
+    require(type(name) is str and name and name == name.strip()
+            and name not in (".", "..") and not name.endswith(".")
+            and not any(c in "/\\:" or unicodedata.category(c) in
+                        ("Cc", "Cf", "Cs", "Zl", "Zp") for c in name),
+            "NAMED_SIGNED_IMPORT_NAME")
+    filename = name + ".shortcut"
+    require(len(filename.encode("utf-8")) <= 255,
+            "NAMED_SIGNED_IMPORT_FILENAME_BOUND")
+    return filename
+
+
+def validate_named_signed_import(binding):
+    """Re-read both distinct files; a copy never replaces signing authority."""
+    keys(binding, {"schema", "expectedName", "original", "copy",
+                   "signingRepeated", "nativeAcceptanceGranted"},
+         "NAMED_SIGNED_IMPORT_BINDING_KEYS")
+    require(binding["schema"] == "cherri-named-signed-import-copy/1"
+            and binding["signingRepeated"] is False
+            and binding["nativeAcceptanceGranted"] is False,
+            "NAMED_SIGNED_IMPORT_BINDING_SCOPE")
+    filename = named_signed_import_filename(binding["expectedName"])
+    rows = [binding[k] for k in ("original", "copy")]
+    for row in rows:
+        keys(row, {"path", "bytes", "sha256", "identity"},
+             "NAMED_SIGNED_IMPORT_FILE_KEYS")
+        require(type(row["path"]) is str and Path(row["path"]).is_absolute()
+                and ".." not in Path(row["path"]).parts
+                and type(row["bytes"]) is int and 0 < row["bytes"] <= MAX_INPUT_BYTES
+                and type(row["sha256"]) is str
+                and re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) is not None,
+                "NAMED_SIGNED_IMPORT_FILE_PIN")
+    source, target = (Path(row["path"]) for row in rows)
+    require(target == source.parent / "named-import" / filename
+            and target.name == filename and target.stem == binding["expectedName"],
+            "NAMED_SIGNED_IMPORT_EXACT_PATH")
+    raw = []
+    for row in rows:
+        data, physical = current_original(row["path"], MAX_INPUT_BYTES)
+        require(physical == row["identity"] and len(data) == row["bytes"]
+                and sha(data) == row["sha256"], "NAMED_SIGNED_IMPORT_CHANGED")
+        raw.append(data)
+    require(raw[0] == raw[1] and rows[0]["bytes"] == rows[1]["bytes"]
+            and rows[0]["sha256"] == rows[1]["sha256"]
+            and (rows[0]["identity"]["st_dev"], rows[0]["identity"]["st_ino"]) !=
+                (rows[1]["identity"]["st_dev"], rows[1]["identity"]["st_ino"]),
+            "NAMED_SIGNED_IMPORT_DISTINCT_IDENTICAL_COPY")
+    return target
+
+
+def materialize_named_signed_import(original_path, expected_name, expected_pin):
+    """Create a named import copy while retaining the exact custody original."""
+    filename = named_signed_import_filename(expected_name)
+    keys(expected_pin, {"bytes", "sha256"}, "NAMED_SIGNED_IMPORT_EXPECTED_PIN_KEYS")
+    require(type(expected_pin["bytes"]) is int and 0 < expected_pin["bytes"] <= MAX_INPUT_BYTES
+            and type(expected_pin["sha256"]) is str
+            and re.fullmatch(r"[0-9a-f]{64}", expected_pin["sha256"]) is not None,
+            "NAMED_SIGNED_IMPORT_EXPECTED_PIN")
+    source = Path(original_path)
+    require(source.is_absolute() and ".." not in source.parts,
+            "NAMED_SIGNED_IMPORT_ORIGINAL_PATH")
+    raw, source_identity = current_original(source, MAX_INPUT_BYTES)
+    require(len(raw) == expected_pin["bytes"] and sha(raw) == expected_pin["sha256"],
+            "NAMED_SIGNED_IMPORT_ORIGINAL_PIN")
+    directory = source.parent / "named-import"
+    directory.mkdir(mode=0o700)
+    target = directory / filename
+    fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "wb") as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    copied, copy_identity = current_original(target, MAX_INPUT_BYTES)
+    require(copied == raw, "NAMED_SIGNED_IMPORT_COPY_BYTES")
+    binding = {"schema": "cherri-named-signed-import-copy/1", "expectedName": expected_name,
+        "original": dict(expected_pin, path=str(source), identity=source_identity),
+        "copy": dict(expected_pin, path=str(target), identity=copy_identity),
+        "signingRepeated": False, "nativeAcceptanceGranted": False}
+    validate_named_signed_import(binding)
+    return binding
 
 
 def pin_same_bytes(left, right):
