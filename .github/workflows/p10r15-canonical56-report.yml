@@ -1,0 +1,51 @@
+name: Original canonical 56-gate report production
+
+on:
+  create:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canonical56-probe-cherri-p10r15-canonical56-c4877c6f-20261203
+  cancel-in-progress: false
+
+jobs:
+  canonical56-report:
+    if: ${{ github.event.ref_type == 'branch' && github.ref == 'refs/heads/probe/cherri-p10r15-canonical56-c4877c6f-20261203' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out exact controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Check out genuine C2 source
+        uses: actions/checkout@v6
+        with:
+          ref: c4877c6f75222e0800428077793a9a4d10edd293
+          path: producer
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Set up original Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Set up original Go runtime
+        uses: actions/setup-go@v3
+        with:
+          go-version: '1.24.13'
+      - name: Produce original tracked 56-gate report once
+        timeout-minutes: 21
+        run: python3 -I -B controller/tools/ci/canonical56_report/produce.py
+      - name: Retain complete originals including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: canonical56-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/canonical56-report-${{ github.run_id }}-${{ github.run_attempt }}/evidence
+          if-no-files-found: error
+          retention-days: 14
