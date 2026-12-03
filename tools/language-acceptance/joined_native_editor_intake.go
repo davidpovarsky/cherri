@@ -98,6 +98,10 @@ func joinedNativeEditorUIAssertions(id string) map[string]string {
 }
 
 var joinedNativeSourcePaths = []string{
+	"ios/CherriApp/Preview/NativeSourceExpressionIndex.swift",
+	"ios/CherriApp/Preview/NativeSourceParameterBrowser.swift",
+	"ios/CherriApp/Preview/NativeSourceParameterTransaction.swift",
+	"ios/CherriTests/NativeSourceParameterTests.swift",
 	"ios/CherriApp/Preview/NativeShortcutStructureDrag.swift",
 	"ios/CherriApp/Preview/NativeShortcutStructureEdit.swift",
 	"ios/CherriApp/Preview/NativeShortcutStructureTransaction.swift",

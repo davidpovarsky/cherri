@@ -67,6 +67,10 @@ PROFILES = {
     },
 }
 SOURCE_PATHS = sorted({
+    "ios/CherriApp/Preview/NativeSourceExpressionIndex.swift",
+    "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift",
+    "ios/CherriApp/Preview/NativeSourceParameterTransaction.swift",
+    "ios/CherriTests/NativeSourceParameterTests.swift",
     "ios/CherriApp/Preview/NativeShortcutStructureDrag.swift",
     "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift",
     "ios/CherriApp/Preview/NativeShortcutStructureTransaction.swift",

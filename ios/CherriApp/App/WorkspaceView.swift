@@ -353,6 +353,9 @@ struct WorkspaceView: View {
                     },
                     onStructureEdit: { operation in
                         handleStructureEdit(operation, rendered: compiled)
+                    },
+                    onSourceParameterEdit: { edit in
+                        try await handleSourceParameterEdit(edit, rendered: compiled)
                     }
                 )
                 // Draft values and focus belong to this immutable compilation.
@@ -826,6 +829,41 @@ struct WorkspaceView: View {
         Task { @MainActor in
             await syncPreviewEditToSource(edit, transaction: transaction)
         }
+    }
+
+    @MainActor
+    private func handleSourceParameterEdit(_ edit: NativeSourceParameterEdit, rendered: CompiledShortcut) async throws -> Bool {
+        guard !isBusy, currentProviderBuildIssue == nil,
+              let current = compiled, current.id == rendered.id,
+              rendered.sourceRequest == currentBuildRequest else {
+            throw NativeSourceExpressionIndex.Failure.stale
+        }
+        previewEditGeneration += 1
+        buildRequestGeneration += 1
+        let transaction = CherriPreviewEditTransaction(
+            original: rendered, buildGeneration: buildRequestGeneration, editGeneration: previewEditGeneration
+        )
+        isApplyingPreviewEdit = true
+        defer {
+            if transaction.editGeneration == previewEditGeneration { isApplyingPreviewEdit = false }
+        }
+        let published = try await NativeSourceParameterTransaction.apply(
+            edit, transaction: transaction, catalog: actionCatalog,
+            compile: { try await CherriCompiler.compile(request: $0) },
+            isCurrent: { previewEditIsCurrent(transaction) },
+            publish: { source, rebuilt in
+                if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
+                document.text = source
+                compiled = rebuilt
+                diagnostic = nil
+                diagnostics = []
+                signedURL = nil
+                publishedBuildRequest = rebuilt.sourceRequest
+                lastBuildOutcome = "Build succeeded"
+            }
+        )
+        if published { await refreshActionCatalog() }
+        return published
     }
 
     @MainActor
