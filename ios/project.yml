@@ -11,6 +11,10 @@ packages:
     url: https://github.com/mchakravarty/CodeEditorView.git
     revision: 5386056ab53d43363083cb96069715a9608aa048
 
+  SwiftShortcuts:
+    url: https://github.com/Aeastr/SwiftShortcuts.git
+    revision: d95c0d5b6efaa5bbab7fc3ab5a8794f897ef384e
+
 targets:
   Cherri:
     type: application
@@ -21,7 +25,8 @@ targets:
         excludes:
           - Resources/PreviewShortcut
           - Resources/Documentation
-      - path: CherriApp/Resources/PreviewShortcut
+          - Resources/ShortcutPresentation
+      - path: CherriApp/Resources/ShortcutPresentation
         type: folder
         buildPhase: resources
       - path: CherriApp/Resources/Documentation
@@ -42,6 +47,15 @@ targets:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        "UISupportedInterfaceOrientations~ipad":
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         UISupportsDocumentBrowser: true
         LSSupportsOpeningDocumentsInPlace: true
         CFBundleDocumentTypes:
@@ -81,7 +95,10 @@ targets:
         product: CodeEditorView
       - package: CodeEditorView
         product: LanguageSupport
+      - package: SwiftShortcuts
+        product: SwiftShortcuts
       - framework: Vendor/CherriCore.xcframework
+        embed: false
 
   CherriTests:
     type: bundle.unit-test

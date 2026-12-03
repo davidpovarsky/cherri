@@ -277,12 +277,9 @@ struct WorkspaceView: View {
     private var previewPane: some View {
         VStack(spacing: 0) {
             if let compiled {
-                ShortcutPreviewView(
-                    plist: compiled.plist,
-                    name: compiled.name,
-                    compilationID: compiled.id,
-                    actionMetadataJSON: previewActionMetadataJSON,
-                    isPresented: horizontalSizeClass == .regular || selectedPane == .preview,
+                NativeShortcutPreview(
+                    compiled: compiled,
+                    catalog: actionCatalog,
                     onEdit: { edit in
                         Task { @MainActor in
                             handlePreviewEdit(edit, rendered: compiled)

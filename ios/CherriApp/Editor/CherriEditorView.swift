@@ -194,7 +194,7 @@ struct CherriEditorView: View {
                             .labelStyle(.titleAndIcon)
                     }
                     .accessibilityIdentifier("actionsButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
                     .disabled(actions.isEmpty)
 
                     Divider()
@@ -214,7 +214,7 @@ struct CherriEditorView: View {
                         Image(systemName: "info.circle")
                     }
                     .accessibilityIdentifier("hoverButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
 
                     Button {
                         let (line, col) = effectiveSignaturePosition()
@@ -230,7 +230,7 @@ struct CherriEditorView: View {
                         Image(systemName: "function")
                     }
                     .accessibilityIdentifier("signatureButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
 
                     Button {
                         let (line, col) = effectivePosition()
@@ -250,7 +250,7 @@ struct CherriEditorView: View {
                         Image(systemName: "arrow.up.forward.app")
                     }
                     .accessibilityIdentifier("definitionButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
 
                     Button {
                         renameTargetPosition = effectivePosition()
@@ -261,7 +261,7 @@ struct CherriEditorView: View {
                         Image(systemName: "pencil.and.outline")
                     }
                     .accessibilityIdentifier("renameButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
 
 #if DEBUG
                     if CommandLine.arguments.contains("--uitesting") {
@@ -281,7 +281,7 @@ struct CherriEditorView: View {
                         Image(systemName: "slider.horizontal.3")
                     }
                     .accessibilityIdentifier("visualEditButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
                     }
 #endif
 
@@ -291,7 +291,7 @@ struct CherriEditorView: View {
                         Image(systemName: "trash")
                     }
                     .accessibilityIdentifier("clearEditorButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
 
                 }
             }
