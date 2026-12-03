@@ -105,8 +105,15 @@ records do not enter the external library.
 Consumers should use `canInsert`, `insertionSnippet`, `authoringStatus` and
 `nativeRuntimeStatus`, and should not treat discovery as execution evidence.
 This adapter's catalog is separate from the compiler's canonical built-in count.
-Wiring these opt-in records into the native iOS palette and other consumers is a
-separate integration step.
+The shared producer also supplies the repository and packaged Skill/OpenMinis
+commands, plus the native iOS editor's generated provider resource. The native
+palette displays discovery records and enables only eligible calls after an
+explicit inventory import and activation. Its visible declaration block uses
+the selected V2 or Legacy dialect; the compiler checks the current document's
+callable names before the block is added. See the
+[mobile language and provider guide](../../ios/README.md#language-and-provider-actions)
+for activation, formatting and stale-result behavior. A Mac inventory does not
+activate iOS, and this source integration does not establish native execution.
 
 ## Compilation
 
@@ -222,6 +229,8 @@ The six identifiers absent from the original main-app extraction are present in
 the newly captured extension metadata and retained original native descriptors:
 `ColorIntent`, `IsConnectedToVPNIntent`, `GetDeviceDetailsExtended`,
 `IsLowPowerModeIntent`, `IsOnlineIntent` and `SortListIntent`.
-Their discovery and descriptor gaps are resolved. Parameter wire encoding for
-the two parameterized intents, consumer integration and signed runtime
-qualification remain separate work.
+Their discovery and descriptor gaps are resolved. The shared CLI/Skill and
+native palette consumers preserve the same eligibility limits. Parameter wire
+encoding for the two parameterized intents and signed runtime qualification
+remain separate work; importing provider metadata does not perform a new
+installation or execution check.

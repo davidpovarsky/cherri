@@ -82,6 +82,39 @@ to V2, matching the Skill's normal authoring workflow.
 
 Compilation does not sign, import or run the Shortcut. Preserve the normal
 explicit signing and target-device validation steps before claiming runtime
-success. The native iOS palette needs its own real provider inventory and an
-integration that inserts the declaration context with the call; an exported
-catalog alone does not establish that native integration.
+success.
+
+## Hand off to the native iOS editor
+
+The native palette consumes a resource generated from this same shared producer.
+Select **Options → Language → V2** or **Legacy** to match the source being handed
+off. V2 is the editor default. Changing the selection does not translate source;
+Automatic compilation mode cannot activate Actions.
+
+In the action palette, choose **Import iOS Inventory**, then **Enable Actions for
+This Document** and confirm **Enable and Add Declarations**. Supply a real,
+current inventory for the target iOS device; importing the file does not probe
+installation. The existing document must compile successfully in the selected
+mode before activation can add declarations. That unsigned compilation uses the
+document's project context and returns source-bound callable names for collision
+checking. Missing or mismatched metadata, source errors and stale requests leave
+the document unchanged.
+
+Activation adds a visible leading declaration block. Keep it intact and put the
+caret after it when inserting an eligible call. Discovery-only, unsupported
+parameterized and platform-ineligible rows remain unavailable for insertion.
+Do not pass a document that already contains these declarations to the Actions
+compile wrapper, which adds declarations itself. Use ordinary
+`build.sh --unsigned` with the matching mode for a complete source that already
+contains its declarations.
+
+The native **Format Source** command supports explicit V2. It preserves the
+exact managed block and formats only the authored body. Legacy and Automatic
+formatting requests are refused without changing the text; this is not a
+Legacy-to-V2 migration command. Disabling Actions, changing mode or allowing the
+inventory to expire preserves visible source, but a document containing a
+managed block cannot use it again until activation and the block are valid.
+The existing contextual language-service APIs remain V2-oriented; Legacy
+compilation and provider activation do not imply complete Legacy editor-service
+support. Source integration and metadata validation do not establish a new
+native run, installed provider or released app version.
