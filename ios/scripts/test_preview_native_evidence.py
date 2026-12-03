@@ -6,6 +6,7 @@ import copy
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -45,7 +46,7 @@ def ui_values():
     ui = preview.expected_contract()["ui"]
     values = []
     for index, stage in enumerate(ui["stages"]):
-        value = {"schema": "cherri-native-preview-ui/1", "testId": preview.UI,
+        value = {"schema": "cherri-native-preview-ui/1", "renderer": "swiftui", "testId": preview.UI,
                  "stage": stage, "sourceSha256": ui["sourceSha256"] if index == 0 else ui["updatedSourceSha256"]}
         if index == 1:
             value["elapsedSeconds"] = 4.5
@@ -311,6 +312,74 @@ class PreviewNativeIntakeControls(unittest.TestCase):
                             preview.source_pins(root, "a" * 40)
                 with mock.patch.object(preview, "SOURCE_PATHS", ["producer.py", "missing.py"]), self.assertRaises(preview.Rejected):
                     preview.source_pins(root, "a" * 40)
+
+
+class PreviewNativeRendererControls(unittest.TestCase):
+    def renderer_log(self, renderers):
+        self.assertEqual(len(renderers), 4)
+        original = model_log()
+        self.assertEqual([event["renderer"] for event in parsed(original)["uiEvents"]],
+                         ["swiftui"] * 4)
+        lines = original.splitlines()
+        indices = [i for i, line in enumerate(lines) if line.startswith(preview.UI_PREFIX)]
+        self.assertEqual(len(indices), 4)
+        for index, renderer in zip(indices, renderers):
+            event = json.loads(lines[index][len(preview.UI_PREFIX):])
+            if renderer is None:
+                del event["renderer"]
+            else:
+                event["renderer"] = renderer
+            lines[index] = preview.UI_PREFIX + json.dumps(event, sort_keys=True)
+        return "\n".join(lines) + "\n"
+
+    def test_missing_renderer_at_every_original_stage_is_rejected(self):
+        for stage in range(4):
+            renderers = ["swiftui"] * 4
+            renderers[stage] = None
+            changed = self.renderer_log(renderers)
+            with self.subTest(stage=stage), self.assertRaisesRegex(preview.Rejected, "REJECTED_LOG"):
+                parsed(changed)
+
+    def test_wrong_renderer_for_the_whole_cohort_is_rejected(self):
+        for renderer in ("webkit", "SwiftUI", "", True):
+            changed = self.renderer_log([renderer] * 4)
+            with self.subTest(renderer=renderer), self.assertRaisesRegex(preview.Rejected, "REJECTED_LOG"):
+                parsed(changed)
+
+    def test_mixed_renderer_at_every_original_stage_is_rejected(self):
+        for stage in range(4):
+            renderers = ["swiftui"] * 4
+            renderers[stage] = "webkit"
+            changed = self.renderer_log(renderers)
+            with self.subTest(stage=stage), self.assertRaisesRegex(preview.Rejected, "REJECTED_LOG"):
+                parsed(changed)
+
+    def test_native_source_inventory_matches_independent_go_and_shared_resources(self):
+        source = (ROOT / "tools/language-acceptance/preview_native_intake.go").read_text()
+        match = re.search(r"var previewNativeSourcePaths = \[\]string\{(.*?)\n\}", source, re.S)
+        self.assertIsNotNone(match)
+        go_paths = re.findall(r'"([^"\n]+)"', match.group(1))
+        self.assertEqual(len(go_paths), len(set(go_paths)))
+        self.assertEqual(sorted(go_paths), preview.SOURCE_PATHS)
+        required = {
+            "ios/CherriApp/App/CherriWorkspaceStatus.swift",
+            "ios/CherriApp/Editor/CherriEditorControlStyle.swift",
+            "ios/CherriApp/Preview/NativePreviewValue.swift",
+            "ios/CherriApp/Preview/NativeShortcutPresentation.swift",
+            "ios/CherriApp/Preview/NativeShortcutPreview.swift",
+            "ios/CherriUITests/UIReadinessTrace.swift",
+            "ios/scripts/export_native_shortcut_presentation.py",
+        }
+        presentation = ROOT / "ios/CherriApp/Resources/ShortcutPresentation"
+        assets = ROOT / "ios/CherriApp/Resources/Assets.xcassets"
+        shared_files = [path for path in presentation.rglob("*") if path.is_file()]
+        icon_files = [path for icon in assets.glob("cherri-icon-*.imageset")
+                      for path in icon.iterdir() if path.is_file()]
+        self.assertTrue(shared_files)
+        self.assertTrue(icon_files)
+        required.update(str(path.relative_to(ROOT)) for path in shared_files + icon_files)
+        self.assertTrue(required.issubset(set(preview.SOURCE_PATHS)),
+                        "The exact native producer and shared presentation inputs must be source-bound")
 
 
 if __name__ == "__main__":

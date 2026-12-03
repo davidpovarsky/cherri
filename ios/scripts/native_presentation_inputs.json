@@ -1,0 +1,1026 @@
+{
+  "fontTools": {
+    "filename": "fonttools-4.69.1-py3-none-any.whl",
+    "historicalToolVersionRecovered": false,
+    "metadata": "https://pypi.org/project/fonttools/4.69.1/",
+    "newReproducibleEnvironment": true,
+    "requiresPython": ">=3.11",
+    "sha256": "20e9dfac71694d9eeae48bb53c877bdf43b914794d69a769940728a1929cc835",
+    "version": "4.69.1"
+  },
+  "framework7Icons": {
+    "filename": "framework7-icons-5.0.5.tgz",
+    "fontSHA256": "f623d3f8c23d57f560dd9131a3fb8818ca08503a2b82b13f3ba5e8596aa0b8a9",
+    "originalYarnReference": "https://registry.yarnpkg.com/framework7-icons/-/framework7-icons-5.0.5.tgz#a067709755054c69c22318de94c92bca40f3a908",
+    "sha512Base64": "bvHMLyujV9TFuudehd3ORZ/EvNp19Ir3ckVzYAOf3MkLymHba/9oHLsgopCh0x5UsrYZUpkrE+fd7ggj5y4wRw==",
+    "url": "https://registry.yarnpkg.com/framework7-icons/-/framework7-icons-5.0.5.tgz",
+    "version": "5.0.5"
+  },
+  "nativeExporter": {
+    "bytes": 4771,
+    "sha256": "43d69f4df6dd85c3083bdc485f6f137d1135eda517efe17c2089bf793324b6c6"
+  },
+  "outputs": {
+    "Assets.xcassets/cherri-icon-airplane.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-airplane.imageset/icon.svg": {
+      "bytes": 500,
+      "sha256": "ebe1ef2d242e496a465438bbd53c649e2208462410b127f15dad0e7f6792cb06"
+    },
+    "Assets.xcassets/cherri-icon-antenna_radiowaves_left_right.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-antenna_radiowaves_left_right.imageset/icon.svg": {
+      "bytes": 1019,
+      "sha256": "b9f4f83e2f65b369a836d3fd6dcce6378588ca61d9189b5f974bfc88baa5a183"
+    },
+    "Assets.xcassets/cherri-icon-arrow_2_circlepath_circle_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-arrow_2_circlepath_circle_fill.imageset/icon.svg": {
+      "bytes": 813,
+      "sha256": "4cbb9def88d1f7ecf9224385d780cae9d4cf69b6d9c92fb0112604dc1a454ffd"
+    },
+    "Assets.xcassets/cherri-icon-arrow_2_squarepath.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-arrow_2_squarepath.imageset/icon.svg": {
+      "bytes": 559,
+      "sha256": "1e578dea85eca185e17eb8be46cb1c5ec6602ca7c6e95ab2f1a724dd7cda21a9"
+    },
+    "Assets.xcassets/cherri-icon-arrow_branch.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-arrow_branch.imageset/icon.svg": {
+      "bytes": 593,
+      "sha256": "a22150648c103571447ea85b4cf03a7bf0529f06808aa4082cfd20c3aae5ff47"
+    },
+    "Assets.xcassets/cherri-icon-arrow_down_doc_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-arrow_down_doc_fill.imageset/icon.svg": {
+      "bytes": 610,
+      "sha256": "94c9292894ee87608607ba45d9976e56d98c373aa51c65d8452417bbef8b7e28"
+    },
+    "Assets.xcassets/cherri-icon-arrow_up_right.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-arrow_up_right.imageset/icon.svg": {
+      "bytes": 433,
+      "sha256": "f6bbcadba6930feb20f29cd58a22ac0209fd85667213a418ff8523a9bb36590d"
+    },
+    "Assets.xcassets/cherri-icon-arrow_up_right_square_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-arrow_up_right_square_fill.imageset/icon.svg": {
+      "bytes": 441,
+      "sha256": "e2788581f959da35800430eff5828f6092455e70f797fbf7eb80812c3372211d"
+    },
+    "Assets.xcassets/cherri-icon-battery_100.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-battery_100.imageset/icon.svg": {
+      "bytes": 656,
+      "sha256": "b6cc31d3f40363181efbacaf6c3aafded04a0eee28604ae937deddaff1e086e7"
+    },
+    "Assets.xcassets/cherri-icon-battery_25.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-battery_25.imageset/icon.svg": {
+      "bytes": 660,
+      "sha256": "e843a66e553f0497ef81f5d19b68797df4fa8fe4df93f66c0ba949b1da25c509"
+    },
+    "Assets.xcassets/cherri-icon-bell_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-bell_fill.imageset/icon.svg": {
+      "bytes": 684,
+      "sha256": "7827cf9795dc81ae2dadd142b3cc796978e5bcc4d53f8be49257212df949f9c6"
+    },
+    "Assets.xcassets/cherri-icon-book_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-book_fill.imageset/icon.svg": {
+      "bytes": 441,
+      "sha256": "e857fbe8e85484604ffb87bd6239e541137889ac09f58366e82311d72c26ca53"
+    },
+    "Assets.xcassets/cherri-icon-calendar.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-calendar.imageset/icon.svg": {
+      "bytes": 1126,
+      "sha256": "1f48d641a0ad08cce2a035aaea8d0e625efc7ffefa5398ddb6862d015f9bd7af"
+    },
+    "Assets.xcassets/cherri-icon-circle_lefthalf_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-circle_lefthalf_fill.imageset/icon.svg": {
+      "bytes": 393,
+      "sha256": "9be52f99bc53b085dbf7ee2f87bd829a19f46b076179b2a7f5c59379639677cf"
+    },
+    "Assets.xcassets/cherri-icon-desktopcomputer.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-desktopcomputer.imageset/icon.svg": {
+      "bytes": 655,
+      "sha256": "bc01135d8a082b2917edeac5f32a33c5b874c986d2aca52498c677024483723f"
+    },
+    "Assets.xcassets/cherri-icon-doc_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-doc_fill.imageset/icon.svg": {
+      "bytes": 301,
+      "sha256": "c8d6fe54622040208233e7a67d5410535891a340fbecddccf43b1559724a041e"
+    },
+    "Assets.xcassets/cherri-icon-doc_on_doc_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-doc_on_doc_fill.imageset/icon.svg": {
+      "bytes": 493,
+      "sha256": "1139bebb326b64e14e334e40be8e074013f073a714d7a1f4caf329e0edee4587"
+    },
+    "Assets.xcassets/cherri-icon-doc_text_search.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-doc_text_search.imageset/icon.svg": {
+      "bytes": 958,
+      "sha256": "6735842fdfbacdc4b23d07df7870e914f5e673b01e5c151fd1f4dd0a439a88bd"
+    },
+    "Assets.xcassets/cherri-icon-envelope_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-envelope_fill.imageset/icon.svg": {
+      "bytes": 432,
+      "sha256": "6201fb59d8df3f55c61c16b3fee2c0a218c11cdd0e6688c0e0388a397649508d"
+    },
+    "Assets.xcassets/cherri-icon-eye_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-eye_fill.imageset/icon.svg": {
+      "bytes": 771,
+      "sha256": "c725fc074c179c4d5aeaa5a65f6f9b1976ee567e1ed2d72cf4efb9be2344e66c"
+    },
+    "Assets.xcassets/cherri-icon-f_cursive.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-f_cursive.imageset/icon.svg": {
+      "bytes": 553,
+      "sha256": "a646fbe87e43fbe2253b1b7351d9c1c4728d3cd96d730f8a853b947a23ddf40f"
+    },
+    "Assets.xcassets/cherri-icon-f_cursive_circle.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-f_cursive_circle.imageset/icon.svg": {
+      "bytes": 879,
+      "sha256": "b979cae79c4c4140939bef5c0c86991d0b562cd27f1cb338cb5c778febfaca9d"
+    },
+    "Assets.xcassets/cherri-icon-folder_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-folder_fill.imageset/icon.svg": {
+      "bytes": 283,
+      "sha256": "76ae556a6f2a9070f5d810e6469280fc2ba9d4b596fe9e506cac18c559892436"
+    },
+    "Assets.xcassets/cherri-icon-folder_fill_badge_plus.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-folder_fill_badge_plus.imageset/icon.svg": {
+      "bytes": 772,
+      "sha256": "c989baa06b932ef9715272905d4e2e3da3b78a1ee16bfb9615e7df6feddd3ed7"
+    },
+    "Assets.xcassets/cherri-icon-gear.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-gear.imageset/icon.svg": {
+      "bytes": 1775,
+      "sha256": "8d82450c40b9872f10a5dcbad4bf30dfa34990c58144375a0038841dbb10331d"
+    },
+    "Assets.xcassets/cherri-icon-globe.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-globe.imageset/icon.svg": {
+      "bytes": 1105,
+      "sha256": "40b2b5c0befa1f17b9d9d5a39cfe89b326093209b03ab80fc2c65bba7984c5ba"
+    },
+    "Assets.xcassets/cherri-icon-hexagon_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-hexagon_fill.imageset/icon.svg": {
+      "bytes": 344,
+      "sha256": "dcdcfa068a9349e70866022c38237c26947daffc62649d5f5b86768985e5697a"
+    },
+    "Assets.xcassets/cherri-icon-hourglass.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-hourglass.imageset/icon.svg": {
+      "bytes": 1038,
+      "sha256": "7d9d0f8df489fbc36bc605da77513b65a3841d44aaa0052f10f55d4c66922d3b"
+    },
+    "Assets.xcassets/cherri-icon-link.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-link.imageset/icon.svg": {
+      "bytes": 737,
+      "sha256": "6df2c3b3dd9b6039c3be7cc8b4ec0c28abca2d8409140b29cd4ee0c54cb2e3c0"
+    },
+    "Assets.xcassets/cherri-icon-list_bullet.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-list_bullet.imageset/icon.svg": {
+      "bytes": 1073,
+      "sha256": "2c1967365a41365512268095a402a3f8372e5c1d58b4d6a4215769647854b8a9"
+    },
+    "Assets.xcassets/cherri-icon-macwindow.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-macwindow.imageset/icon.svg": {
+      "bytes": 824,
+      "sha256": "ca9610280a1b41e33a13d2f2202cfd6bad2864792e7461f6dd894984cd328bcd"
+    },
+    "Assets.xcassets/cherri-icon-map_pin.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-map_pin.imageset/icon.svg": {
+      "bytes": 578,
+      "sha256": "28c577abe1fba0dcd70f4b6ac89046aafc78cc49d5fe10ea1d501a3f35e1d70c"
+    },
+    "Assets.xcassets/cherri-icon-moon_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-moon_fill.imageset/icon.svg": {
+      "bytes": 470,
+      "sha256": "6c7c07f5696fe8b97e3ddc5f62b70cd060a0d124edc03503c17f69bdf38f47f1"
+    },
+    "Assets.xcassets/cherri-icon-number.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-number.imageset/icon.svg": {
+      "bytes": 746,
+      "sha256": "3745e3a4c6c51a6add7563eb362a1871ab8752156b7950ca8318f85806262b94"
+    },
+    "Assets.xcassets/cherri-icon-number_circle_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-number_circle_fill.imageset/icon.svg": {
+      "bytes": 890,
+      "sha256": "c6dca512946d28f69ccb8e1773b7045ba7c88765299bca9bd50c8cd708938af5"
+    },
+    "Assets.xcassets/cherri-icon-phone_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-phone_fill.imageset/icon.svg": {
+      "bytes": 498,
+      "sha256": "1d585e1ac0f044a39c7d4c40056d7f95e9f868a468a5eb0e4327d666a6aa9ac5"
+    },
+    "Assets.xcassets/cherri-icon-plus_bubble_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-plus_bubble_fill.imageset/icon.svg": {
+      "bytes": 516,
+      "sha256": "03d7a09645f07e0c2b5ed64557fcf59a450d0bbb1ad3b7ef41872914bce43c9e"
+    },
+    "Assets.xcassets/cherri-icon-plus_slash_minus.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-plus_slash_minus.imageset/icon.svg": {
+      "bytes": 557,
+      "sha256": "0cada81d6ff3a2d454769c90361af405ad654b8f9d039ba54a264a45d3ea73a9"
+    },
+    "Assets.xcassets/cherri-icon-question_diamond_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-question_diamond_fill.imageset/icon.svg": {
+      "bytes": 913,
+      "sha256": "2968a62b7540603efd0e4053a6dc76a06e74f1c3b7fe39ca35de8d49411bbe80"
+    },
+    "Assets.xcassets/cherri-icon-speaker_3_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-speaker_3_fill.imageset/icon.svg": {
+      "bytes": 729,
+      "sha256": "6a01d2fe7766cbcbd8fa75f1a5addb99d1a3add4e4e487f32bf827433fa052e3"
+    },
+    "Assets.xcassets/cherri-icon-square_arrow_down.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-square_arrow_down.imageset/icon.svg": {
+      "bytes": 648,
+      "sha256": "4eb5604f591a8c8dd0b4f1e046d2942733a5199416f1302e1a1f9cbf11c4efe2"
+    },
+    "Assets.xcassets/cherri-icon-square_arrow_left.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-square_arrow_left.imageset/icon.svg": {
+      "bytes": 631,
+      "sha256": "730217fabc3dfc160ac4c1a6c8c11ad224f7634a130bf9d643eec0fc84ef0842"
+    },
+    "Assets.xcassets/cherri-icon-square_list.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-square_list.imageset/icon.svg": {
+      "bytes": 1328,
+      "sha256": "177f439f5651a30582d0c65ffac1df0a7497eada4752d85fe70feac5a76076c8"
+    },
+    "Assets.xcassets/cherri-icon-square_list_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-square_list_fill.imageset/icon.svg": {
+      "bytes": 1233,
+      "sha256": "3f76a28c15be791e4469defbe823be4fdfae8c5ffc811770896f16a8fb9bc771"
+    },
+    "Assets.xcassets/cherri-icon-stop_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-stop_fill.imageset/icon.svg": {
+      "bytes": 297,
+      "sha256": "3da4fc2d26bfb11d2a558890264dace320a61116c3d6713518eb5875397e6e6f"
+    },
+    "Assets.xcassets/cherri-icon-sum.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-sum.imageset/icon.svg": {
+      "bytes": 495,
+      "sha256": "f48e77dc8b58faa9e4cc2214e52a7f1731e70274af662a304e6ff26b8ec4f79d"
+    },
+    "Assets.xcassets/cherri-icon-sun_max_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-sun_max_fill.imageset/icon.svg": {
+      "bytes": 1615,
+      "sha256": "60e27c21b564e51b07f4fdcd008457b8f539ccf71b79d19580125878ba6fc840"
+    },
+    "Assets.xcassets/cherri-icon-text_cursor.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-text_cursor.imageset/icon.svg": {
+      "bytes": 520,
+      "sha256": "24fa894cea6b60950d856dcfafa9c527a3aae251ca6256c95a160c0cabdb3f41"
+    },
+    "Assets.xcassets/cherri-icon-trash_fill.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-trash_fill.imageset/icon.svg": {
+      "bytes": 959,
+      "sha256": "ce497a87db8876fbb08467afa84c8d02b00de27b480b3315af3987acde056b00"
+    },
+    "Assets.xcassets/cherri-icon-viewfinder.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-viewfinder.imageset/icon.svg": {
+      "bytes": 585,
+      "sha256": "d0e2c065fb4cfbbb42d55285a0b9304461d60ca7a3a7648227971e1ecefc76fa"
+    },
+    "Assets.xcassets/cherri-icon-wifi.imageset/Contents.json": {
+      "bytes": 260,
+      "sha256": "bf314d9e7a0eb2ef3e08f730e0ef90eb12bf8d2d2bb5603e6b8460f9cabfa8a2"
+    },
+    "Assets.xcassets/cherri-icon-wifi.imageset/icon.svg": {
+      "bytes": 682,
+      "sha256": "bc45d18b1dc5cf5cc71aabad50f4c6dd6fabc2fce1a006553e0c2ae196267aa6"
+    },
+    "ShortcutPresentation/Framework7Icons-LICENSE.txt": {
+      "bytes": 1087,
+      "sha256": "61afeee2f1d59f21412901a0015ccbec0315ae4806e3f4fbd167201ebb17b2f8"
+    },
+    "ShortcutPresentation/icons.json": {
+      "bytes": 1249,
+      "sha256": "88678bd862e8db89e8508730214c4a51cb0c4670a7097228d27303d463ec7b3e"
+    },
+    "ShortcutPresentation/presentation-receipt.json": {
+      "bytes": 155,
+      "sha256": "93a43d96fa33b6f605fca3c0501ab81aa7057814b901e860050cfd7bd658161f"
+    },
+    "ShortcutPresentation/presentation.json": {
+      "bytes": 10813,
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf"
+    }
+  },
+  "requirements": {
+    "bytes": 176,
+    "sha256": "90743e77d94d53dbaaf014ae848cc07a013377eb299803dc17dff9d6eb32efc0"
+  },
+  "schema": "cherri-native-presentation-build-inputs/1",
+  "sharedPresentation": {
+    "commit": "3c8e19cb2c331d0572394fcbd3a1b385dfaaf3a3",
+    "files": {
+      ".github/FUNDING.yml": {
+        "bytes": 864,
+        "gitBlob": "3c9c49630d175b6131fd74f2b1fe8bd85b74d427",
+        "mode": "100644"
+      },
+      ".github/workflows/vite.yml": {
+        "bytes": 532,
+        "gitBlob": "5a0a4568d98f7288ff2ae0ce23e58d3ab055a368",
+        "mode": "100644"
+      },
+      ".gitignore": {
+        "bytes": 236,
+        "gitBlob": "0dfab6bc366e4c6545f6a67c81ef13d45aa9cb2a",
+        "mode": "100644"
+      },
+      "LICENSE": {
+        "bytes": 1070,
+        "gitBlob": "6b254b885f4b12f0d7485bc2ff3e0e8d5670b10f",
+        "mode": "100644"
+      },
+      "README.md": {
+        "bytes": 4467,
+        "gitBlob": "5ce0073518403250620b287af4c6126f093aa766",
+        "mode": "100644"
+      },
+      "package.json": {
+        "bytes": 1749,
+        "gitBlob": "194e34526c5f8459913cdaae76c25253984515d3",
+        "mode": "100644"
+      },
+      "presentation/presentation-receipt.json": {
+        "bytes": 155,
+        "gitBlob": "578b5a42ad92afbef19684f27380cfbfbe2c955b",
+        "mode": "100644"
+      },
+      "presentation/presentation.json": {
+        "bytes": 10813,
+        "gitBlob": "9967249fd8ffc0b1124e9542e988149e5346c2aa",
+        "mode": "100644"
+      },
+      "scripts/export-presentation.mjs": {
+        "bytes": 2768,
+        "gitBlob": "888d9a5f98055de3ffd0021483aef9d2760cd5c1",
+        "mode": "100644"
+      },
+      "src/action-icons.css": {
+        "bytes": 1011909,
+        "gitBlob": "f9aad22674b35968a43ea7e3b6c264bf19f5112c",
+        "mode": "100644"
+      },
+      "src/actions.ts": {
+        "bytes": 8100,
+        "gitBlob": "4f76fe6b8f8798455184bcdcc8c6aa287f5b0977",
+        "mode": "100644"
+      },
+      "src/actions/add-to-variable.ts": {
+        "bytes": 614,
+        "gitBlob": "3297757d8761d2eb1fd220b52cd945cdafc5a12a",
+        "mode": "100644"
+      },
+      "src/actions/ask-for-input.ts": {
+        "bytes": 1023,
+        "gitBlob": "81a81edbf6a19c321e58af7b13632d37b372c8a3",
+        "mode": "100644"
+      },
+      "src/actions/ask-llm.ts": {
+        "bytes": 1515,
+        "gitBlob": "a0203d34755967ac6311631c195647d3982aa70a",
+        "mode": "100644"
+      },
+      "src/actions/base64-encode.ts": {
+        "bytes": 764,
+        "gitBlob": "e621ee9bb7d7b5ea5a5f8d13b39ae349212313af",
+        "mode": "100644"
+      },
+      "src/actions/calculate-expression.ts": {
+        "bytes": 552,
+        "gitBlob": "ce16ff2b55cacb66bcd559459ef2961119f3a394",
+        "mode": "100644"
+      },
+      "src/actions/choose-from-list.ts": {
+        "bytes": 1023,
+        "gitBlob": "34299577de1a95d7c7333d4813c898ca5cd5fb2b",
+        "mode": "100644"
+      },
+      "src/actions/choose-from-menu.ts": {
+        "bytes": 2588,
+        "gitBlob": "9aa55484f2012d5ae89ce65d51d7dcc7dc45b7c8",
+        "mode": "100644"
+      },
+      "src/actions/combine-text.ts": {
+        "bytes": 778,
+        "gitBlob": "686c7b9066ecd2735f758b9e470aa134cb544e91",
+        "mode": "100644"
+      },
+      "src/actions/comment.ts": {
+        "bytes": 1001,
+        "gitBlob": "4d5d14809c7f2997654e07e42256701321100a3a",
+        "mode": "100644"
+      },
+      "src/actions/copy-to-clipboard.ts": {
+        "bytes": 873,
+        "gitBlob": "2db13338aaef61430cc98a1eef190cfe25572944",
+        "mode": "100644"
+      },
+      "src/actions/count.ts": {
+        "bytes": 621,
+        "gitBlob": "0a2cf985ef1499391c326613632f36f20f89f4e5",
+        "mode": "100644"
+      },
+      "src/actions/create-folder.ts": {
+        "bytes": 569,
+        "gitBlob": "454478d515cf562cad29c014a24d4e36656fccb9",
+        "mode": "100644"
+      },
+      "src/actions/date.ts": {
+        "bytes": 568,
+        "gitBlob": "cee19f37193b9ec3dcecaa324c1a83a8ad153482",
+        "mode": "100644"
+      },
+      "src/actions/delete-files.ts": {
+        "bytes": 756,
+        "gitBlob": "e86183fce75259803ce02e4e319ed63731384af7",
+        "mode": "100644"
+      },
+      "src/actions/detect-language.ts": {
+        "bytes": 477,
+        "gitBlob": "8bf110fa6310dd8e78b5ce5ce36c1f77710276d8",
+        "mode": "100644"
+      },
+      "src/actions/detect-text.ts": {
+        "bytes": 504,
+        "gitBlob": "527497150ee1765097aea1a04a1fe1fc0121a825",
+        "mode": "100644"
+      },
+      "src/actions/dictionary.ts": {
+        "bytes": 1230,
+        "gitBlob": "d83423d652ac7dc26cc6a4131500a904e9824812",
+        "mode": "100644"
+      },
+      "src/actions/download-url.ts": {
+        "bytes": 2607,
+        "gitBlob": "107402667705ce6cac60f0aa486379f5ca2645e1",
+        "mode": "100644"
+      },
+      "src/actions/email-address.ts": {
+        "bytes": 1026,
+        "gitBlob": "0dcaa76f47a3cee6665b88109b53225a7f325c5a",
+        "mode": "100644"
+      },
+      "src/actions/file-select.ts": {
+        "bytes": 717,
+        "gitBlob": "5cf05677f4b59e07623e10622dae80cf872ecf69",
+        "mode": "100644"
+      },
+      "src/actions/file.ts": {
+        "bytes": 811,
+        "gitBlob": "aabcb0c251760de3c452504f0dfa6b5ee0bbc341",
+        "mode": "100644"
+      },
+      "src/actions/get-battery-level.ts": {
+        "bytes": 522,
+        "gitBlob": "fae2fc32fc41e540276e25aa5645436e48aca945",
+        "mode": "100644"
+      },
+      "src/actions/get-contents-of-webpage.ts": {
+        "bytes": 517,
+        "gitBlob": "67ea76652c0c69274f6012fbeb445d18812222d7",
+        "mode": "100644"
+      },
+      "src/actions/get-device-details.ts": {
+        "bytes": 506,
+        "gitBlob": "4d5cc6f7f4fce3a2357e6a76e900e20fd3e77255",
+        "mode": "100644"
+      },
+      "src/actions/get-dictionary-value.ts": {
+        "bytes": 878,
+        "gitBlob": "be5f02679a1a6061d1674ca653c94b4aca69a1c6",
+        "mode": "100644"
+      },
+      "src/actions/get-dictionary.ts": {
+        "bytes": 536,
+        "gitBlob": "7d5cec7ffa7dd6b50d0642c29af1ae64f943e5f9",
+        "mode": "100644"
+      },
+      "src/actions/get-file-from-folder.ts": {
+        "bytes": 968,
+        "gitBlob": "8eece64160f379426872a77981a06263da0137b4",
+        "mode": "100644"
+      },
+      "src/actions/get-ip-address.ts": {
+        "bytes": 727,
+        "gitBlob": "c4ab6c52505de8162b85fb634162532318210178",
+        "mode": "100644"
+      },
+      "src/actions/get-item-from-list.ts": {
+        "bytes": 1323,
+        "gitBlob": "e00a0652499bfc4985c6cf44d133b3f5315dad67",
+        "mode": "100644"
+      },
+      "src/actions/get-location.ts": {
+        "bytes": 752,
+        "gitBlob": "3d455555df6834dc930786648011c7889cd4a335",
+        "mode": "100644"
+      },
+      "src/actions/get-numbers.ts": {
+        "bytes": 538,
+        "gitBlob": "49c21a5039aacf9afe4b329ebfcc26600f8cf55d",
+        "mode": "100644"
+      },
+      "src/actions/get-shortcuts.ts": {
+        "bytes": 450,
+        "gitBlob": "4c0d9a46e6f596227ef261d47b7366aef137901b",
+        "mode": "100644"
+      },
+      "src/actions/get-type.ts": {
+        "bytes": 573,
+        "gitBlob": "794ac2cefb63409e31f72b768c77138ec0a294e2",
+        "mode": "100644"
+      },
+      "src/actions/get-variable.ts": {
+        "bytes": 480,
+        "gitBlob": "f0076fadce5a9e7474d120835638077c5bc4839d",
+        "mode": "100644"
+      },
+      "src/actions/if-otherwise.ts": {
+        "bytes": 4898,
+        "gitBlob": "c5e3c817c35ce5005de06e329b4b416b0c456071",
+        "mode": "100644"
+      },
+      "src/actions/list.ts": {
+        "bytes": 1510,
+        "gitBlob": "8e8d951052b1f1e829da937428140f8ec7f59b6f",
+        "mode": "100644"
+      },
+      "src/actions/math.ts": {
+        "bytes": 681,
+        "gitBlob": "3a2d48a46630eaab8abf5b1f29f5355d72e81794",
+        "mode": "100644"
+      },
+      "src/actions/nothing.ts": {
+        "bytes": 354,
+        "gitBlob": "1b628756f875e890dd75d53b0539d69d252b89a3",
+        "mode": "100644"
+      },
+      "src/actions/number.ts": {
+        "bytes": 477,
+        "gitBlob": "e491a1e8d336affa32ac17fd52195e593deaad9a",
+        "mode": "100644"
+      },
+      "src/actions/open-app.ts": {
+        "bytes": 479,
+        "gitBlob": "de0f7935158d5106fa29db4a62c13efb1f1b881c",
+        "mode": "100644"
+      },
+      "src/actions/open-url.ts": {
+        "bytes": 467,
+        "gitBlob": "aa412860725d04f9e5aa20a5ca2796794fd5d121",
+        "mode": "100644"
+      },
+      "src/actions/output.ts": {
+        "bytes": 784,
+        "gitBlob": "2fb2a16fa3ea3b03d9b5847ad221c7213435f5bc",
+        "mode": "100644"
+      },
+      "src/actions/phone-number.ts": {
+        "bytes": 1016,
+        "gitBlob": "aabf562f7169f94789b8ca132eaeeb42940a34b5",
+        "mode": "100644"
+      },
+      "src/actions/quicklook.ts": {
+        "bytes": 534,
+        "gitBlob": "57a7a01ce0fc4d6ac01c5f1198739ec29795c60f",
+        "mode": "100644"
+      },
+      "src/actions/repeat-with-each.ts": {
+        "bytes": 1033,
+        "gitBlob": "5bf15676567c2ee7a5a61bafcef29dff82c66799",
+        "mode": "100644"
+      },
+      "src/actions/repeat.ts": {
+        "bytes": 1017,
+        "gitBlob": "35cd6797a357ccfbd65e6054b96502db48f4d73a",
+        "mode": "100644"
+      },
+      "src/actions/replace-text.ts": {
+        "bytes": 1156,
+        "gitBlob": "3dcf51e4fa319f6e7af0c2cb7f42b0cc7de7fa05",
+        "mode": "100644"
+      },
+      "src/actions/run-shortcut.ts": {
+        "bytes": 877,
+        "gitBlob": "a7b4de7376987021ea42b56cfee336f51718c8b7",
+        "mode": "100644"
+      },
+      "src/actions/save-file.ts": {
+        "bytes": 1178,
+        "gitBlob": "b04618b3613139423c881f8a60e5303eeb60f7d4",
+        "mode": "100644"
+      },
+      "src/actions/save-to-camera-roll.ts": {
+        "bytes": 645,
+        "gitBlob": "d266663c2536db35a1cb6abbd19f5d624a2ce1ca",
+        "mode": "100644"
+      },
+      "src/actions/select-photo.ts": {
+        "bytes": 604,
+        "gitBlob": "603db783506556e4f6087c8b85bb045869c9c112",
+        "mode": "100644"
+      },
+      "src/actions/set-airplane-mode.ts": {
+        "bytes": 379,
+        "gitBlob": "80a96ebe3739deef00fb4b204012f16fc5742eab",
+        "mode": "100644"
+      },
+      "src/actions/set-appearance.ts": {
+        "bytes": 725,
+        "gitBlob": "9b11e7518fbb77141c358a9505ce97d03e15a87e",
+        "mode": "100644"
+      },
+      "src/actions/set-bluetooth.ts": {
+        "bytes": 418,
+        "gitBlob": "0638d994e83a9fe91e8141877e302754a3a6890c",
+        "mode": "100644"
+      },
+      "src/actions/set-brightness.ts": {
+        "bytes": 691,
+        "gitBlob": "cab17229d96d9fb06d4823ad5d5c994b99e9a756",
+        "mode": "100644"
+      },
+      "src/actions/set-cellulardata.ts": {
+        "bytes": 398,
+        "gitBlob": "ddadf10dc223bfb6a4fefb9e9696996999cff146",
+        "mode": "100644"
+      },
+      "src/actions/set-dictionary-value.ts": {
+        "bytes": 812,
+        "gitBlob": "a57b7ea59dd9563dcfb4dd8a9ff9006086763f5c",
+        "mode": "100644"
+      },
+      "src/actions/set-focus-mode.ts": {
+        "bytes": 1614,
+        "gitBlob": "7a84e116606fa1974a5e8d5c55ea6d139e5d72cc",
+        "mode": "100644"
+      },
+      "src/actions/set-lower-power-mode.ts": {
+        "bytes": 382,
+        "gitBlob": "980f152d50f90bdde5f65dff8afdfa74cd1751d1",
+        "mode": "100644"
+      },
+      "src/actions/set-name.ts": {
+        "bytes": 877,
+        "gitBlob": "86564a249c08baac5aba50629290cec6b8512912",
+        "mode": "100644"
+      },
+      "src/actions/set-variable.ts": {
+        "bytes": 680,
+        "gitBlob": "15b860db0f2490d7ee905a81ef8d7c461a8c43b0",
+        "mode": "100644"
+      },
+      "src/actions/set-volume.ts": {
+        "bytes": 661,
+        "gitBlob": "b76d8ded04b7322830bb1f054e586804fe08eb02",
+        "mode": "100644"
+      },
+      "src/actions/set-wifi.ts": {
+        "bytes": 357,
+        "gitBlob": "c72e8dea88cdb2f2ac49eb7a4fc92c437af0045e",
+        "mode": "100644"
+      },
+      "src/actions/show-alert.ts": {
+        "bytes": 872,
+        "gitBlob": "b044bb10b7b1a953db16ec265fc8d8621bb0488f",
+        "mode": "100644"
+      },
+      "src/actions/show-notification.ts": {
+        "bytes": 981,
+        "gitBlob": "60e00f2909649be8737bdc3db598a1299af41aba",
+        "mode": "100644"
+      },
+      "src/actions/show-result.ts": {
+        "bytes": 495,
+        "gitBlob": "8f82a8c7b383c007db0462396d55b91c243a64ae",
+        "mode": "100644"
+      },
+      "src/actions/show-webpage.ts": {
+        "bytes": 477,
+        "gitBlob": "ec40591fd61e11ee91631ce11a0d48158e02a062",
+        "mode": "100644"
+      },
+      "src/actions/split-text.ts": {
+        "bytes": 894,
+        "gitBlob": "b2a8477fe5be7e3c9fa0594c312888cd7c7ab90c",
+        "mode": "100644"
+      },
+      "src/actions/stop.ts": {
+        "bytes": 138,
+        "gitBlob": "a87725de6d3d3b8a3e1d346a902913ee29b51cde",
+        "mode": "100644"
+      },
+      "src/actions/text.ts": {
+        "bytes": 1009,
+        "gitBlob": "9308351654fa7265cdb4a3ee1021af03872366f9",
+        "mode": "100644"
+      },
+      "src/actions/translate.ts": {
+        "bytes": 1573,
+        "gitBlob": "971da79922fbabdd4202ba340e238163ed3e011a",
+        "mode": "100644"
+      },
+      "src/actions/url-encode.ts": {
+        "bytes": 513,
+        "gitBlob": "82f232e971f3978690d748e3823ea956c5e90023",
+        "mode": "100644"
+      },
+      "src/actions/url.ts": {
+        "bytes": 943,
+        "gitBlob": "0e3135ed8f8db9617e2f4b39f8d1e126f69971cc",
+        "mode": "100644"
+      },
+      "src/actions/wait.ts": {
+        "bytes": 740,
+        "gitBlob": "ed57e779b1c99dac4aff937e8c99f494c1f60d11",
+        "mode": "100644"
+      },
+      "src/colors.ts": {
+        "bytes": 203,
+        "gitBlob": "8bab4d5784e33642ad2509b7826079ae0d12e383",
+        "mode": "100644"
+      },
+      "src/element.ts": {
+        "bytes": 1052,
+        "gitBlob": "960b52d1974469e0ee50d8bfc318c688ade6566b",
+        "mode": "100644"
+      },
+      "src/generic-card.ts": {
+        "bytes": 1676,
+        "gitBlob": "b7b4b51884de6ee28d20864b1e458ee9b9210028",
+        "mode": "100644"
+      },
+      "src/main.ts": {
+        "bytes": 7486,
+        "gitBlob": "f8890df838fe8a0f9048ec1d30dd5ef78d2e2b66",
+        "mode": "100644"
+      },
+      "src/metadata.ts": {
+        "bytes": 2141,
+        "gitBlob": "9ed25628837b29c4df048b0192ceaf958010582f",
+        "mode": "100644"
+      },
+      "src/presentation.ts": {
+        "bytes": 599,
+        "gitBlob": "e8370982a2fbc573ac70dbe8c5c5ddd3485f7846",
+        "mode": "100644"
+      },
+      "src/render.ts": {
+        "bytes": 30607,
+        "gitBlob": "0bfe996db2768136a8614141b781e5266ada7d51",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/LICENSE": {
+        "bytes": 1258,
+        "gitBlob": "40ad24793db5e8b75f1c0be55486ceb49aa6c50f",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/README.md": {
+        "bytes": 3584,
+        "gitBlob": "1ca75c47afc88ceb31225ab187cf40e985b3d381",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/VENDORED.md": {
+        "bytes": 354,
+        "gitBlob": "6c4febe66116983016525dbc39f53be72c8d6ac7",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/demo.html": {
+        "bytes": 29165,
+        "gitBlob": "702bb02cc861ae29df1a30d139fceae1a5bc80fe",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/ios12-glyphs.png": {
+        "bytes": 234602,
+        "gitBlob": "341a65dc071ae5d4e142e4f99d826c2e0f8997a0",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/ios13-glyphs.png": {
+        "bytes": 228291,
+        "gitBlob": "75e76b4d59fbcba469b2bf346a8ecb5a53b71cdb",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/ios14-glyphs.png": {
+        "bytes": 315170,
+        "gitBlob": "2049dd87715c1b33448a3229450039edf21d8e16",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/ios15-glyphs.png": {
+        "bytes": 394303,
+        "gitBlob": "cae136778a3fae66e3efdd5a53a8bfdf8b9da66a",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/ios16-glyphs.png": {
+        "bytes": 395333,
+        "gitBlob": "f5a2b80f042ae83e11a2b427313d1a5a3ecb72d1",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/ios17-glyphs.png": {
+        "bytes": 394887,
+        "gitBlob": "65a22d9707c65b4a0482167a0a556e103616c2be",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/ios18-glyphs.png": {
+        "bytes": 572005,
+        "gitBlob": "134fc53276abe7c5e49cb1ca4b6bfb77516c380b",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/ios26-glyphs.png": {
+        "bytes": 670876,
+        "gitBlob": "fe2e7a09e4ef57da7e3f1907a4fd84467d20e113",
+        "mode": "100644"
+      },
+      "src/shortcut-icons/shortcut-icons.css": {
+        "bytes": 39168,
+        "gitBlob": "16c2199482b96fb103d7d1500ab496878ac5b68d",
+        "mode": "100644"
+      },
+      "src/style.css": {
+        "bytes": 12977,
+        "gitBlob": "5f308c2d47ee27d59ce2607af88fe2dd673e12b7",
+        "mode": "100644"
+      },
+      "src/value.ts": {
+        "bytes": 9048,
+        "gitBlob": "96eafedf5d7d398ae44953bad3b63f5905425613",
+        "mode": "100644"
+      },
+      "test/generic-card.test.ts": {
+        "bytes": 4115,
+        "gitBlob": "6215bc74f78fbf495bc212d6a651ac27d2014757",
+        "mode": "100644"
+      },
+      "test/metadata.test.ts": {
+        "bytes": 2073,
+        "gitBlob": "5a815c2192f36db168487d0766c0b64eb6d8935f",
+        "mode": "100644"
+      },
+      "test/presentation.test.ts": {
+        "bytes": 1578,
+        "gitBlob": "64ddf9a650468e82a13108b25985e935110e63b1",
+        "mode": "100644"
+      },
+      "tsconfig.json": {
+        "bytes": 602,
+        "gitBlob": "0f505f8317b6d361e3406dca281eaa1d87bec150",
+        "mode": "100644"
+      },
+      "vite.config.ts": {
+        "bytes": 1497,
+        "gitBlob": "6c386775463439da155daafe756d169db30cba90",
+        "mode": "100644"
+      },
+      "yarn.lock": {
+        "bytes": 44917,
+        "gitBlob": "f988e455e569d2135fbc186432561dd0cc4d9930",
+        "mode": "100644"
+      }
+    },
+    "repository": "https://github.com/davidpovarsky/preview-shortcut.git",
+    "tree": "4ecf1d630fe4a2a5569ed80b52a5987fe6960d72"
+  }
+}

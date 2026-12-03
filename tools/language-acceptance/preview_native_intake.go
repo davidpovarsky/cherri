@@ -41,6 +41,127 @@ var previewNativeMethods = []string{
 	"CherriPreviewDocumentUITests/testBRG28ActualWebKitFieldEditAndNumericRejectionUI",
 }
 var previewNativeSourcePaths = []string{
+	"ios/CherriApp/Preview/NativeShortcutStructureDrag.swift",
+	"ios/CherriApp/Preview/NativeShortcutStructureEdit.swift",
+	"ios/CherriApp/Preview/NativeShortcutStructureTransaction.swift",
+	"ios/CherriApp/Preview/NativeStructureSourceRegion.swift",
+	"ios/CherriTests/NativeShortcutStructureDragTests.swift",
+	"ios/CherriTests/NativeShortcutStructureEditTests.swift",
+	"ios/CherriUITests/NativeShortcutStructureUITests.swift",
+	"ios/CherriApp/App/CherriWorkspaceStatus.swift",
+	"ios/CherriApp/Editor/CherriEditorControlStyle.swift",
+	"ios/CherriApp/Preview/NativePreviewValue.swift",
+	"ios/CherriApp/Preview/NativeShortcutPresentation.swift",
+	"ios/CherriApp/Preview/NativeShortcutPreview.swift",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-airplane.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-airplane.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-antenna_radiowaves_left_right.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-antenna_radiowaves_left_right.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-arrow_2_circlepath_circle_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-arrow_2_circlepath_circle_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-arrow_2_squarepath.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-arrow_2_squarepath.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-arrow_branch.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-arrow_branch.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-arrow_down_doc_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-arrow_down_doc_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-arrow_up_right.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-arrow_up_right.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-arrow_up_right_square_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-arrow_up_right_square_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-battery_100.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-battery_100.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-battery_25.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-battery_25.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-bell_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-bell_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-book_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-book_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-calendar.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-calendar.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-circle_lefthalf_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-circle_lefthalf_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-desktopcomputer.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-desktopcomputer.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-doc_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-doc_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-doc_on_doc_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-doc_on_doc_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-doc_text_search.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-doc_text_search.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-envelope_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-envelope_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-eye_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-eye_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-f_cursive.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-f_cursive.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-f_cursive_circle.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-f_cursive_circle.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-folder_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-folder_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-folder_fill_badge_plus.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-folder_fill_badge_plus.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-gear.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-gear.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-globe.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-globe.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-hexagon_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-hexagon_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-hourglass.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-hourglass.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-link.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-link.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-list_bullet.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-list_bullet.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-macwindow.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-macwindow.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-map_pin.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-map_pin.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-moon_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-moon_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-number.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-number.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-number_circle_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-number_circle_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-phone_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-phone_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-plus_bubble_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-plus_bubble_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-plus_slash_minus.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-plus_slash_minus.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-question_diamond_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-question_diamond_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-speaker_3_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-speaker_3_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-square_arrow_down.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-square_arrow_down.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-square_arrow_left.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-square_arrow_left.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-square_list.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-square_list.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-square_list_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-square_list_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-stop_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-stop_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-sum.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-sum.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-sun_max_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-sun_max_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-text_cursor.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-text_cursor.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-trash_fill.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-trash_fill.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-viewfinder.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-viewfinder.imageset/icon.svg",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-wifi.imageset/Contents.json",
+	"ios/CherriApp/Resources/Assets.xcassets/cherri-icon-wifi.imageset/icon.svg",
+	"ios/CherriApp/Resources/ShortcutPresentation/Framework7Icons-LICENSE.txt",
+	"ios/CherriApp/Resources/ShortcutPresentation/PROVENANCE.md",
+	"ios/CherriApp/Resources/ShortcutPresentation/icons.json",
+	"ios/CherriApp/Resources/ShortcutPresentation/presentation-receipt.json",
+	"ios/CherriApp/Resources/ShortcutPresentation/presentation.json",
+	"ios/CherriUITests/UIReadinessTrace.swift",
+	"ios/scripts/export_native_shortcut_presentation.py",
 	".github/workflows/ios-build.yml",
 	"action.go",
 	"actions_std.go",
@@ -96,9 +217,9 @@ func previewNativeProfileFor(test string) (previewNativeProfile, bool) {
 	case "CherriPreviewDocumentContextTests/testBRG28ActualPreviewTransactionPreservesDocumentAndRejectsContextRelabels":
 		return previewNativeProfile{Tier: "integration", Fixture: "ios/CherriTests/CherriPreviewDocumentContextTests.swift", Scope: "Dedicated native Swift/C ABI cohort verifies saved and unsaved document context, both dialects' relative resource origins, missing and escaping resource rejection, exact preview transaction source/context, URI/UUID/revision/asset-revision relabel rejection, coordinated same-size/same-mtime asset invalidation and pre-entry cancellation without an artifact. It does not claim interruption inside a running C call, Shortcut execution or physical-device performance.", Assertions: map[string]string{"same_run_seven_dedicated_methods": "true", "native_document_and_asset_context_bound": "true", "native_preview_transaction_source_exact": "true", "context_relabels_rejected": "true", "both_dialects_relative_resources": "true", "missing_unsaved_escape_rejected": "true", "same_metadata_asset_invalidation_observed": "true", "pre_entry_cancellation_no_artifact": "true"}}, true
 	case "CherriPreviewDocumentUITests/testBRG28ActualWebKitFieldEditAndNumericRejectionUI":
-		return previewNativeProfile{Tier: "ios-ui", Fixture: "ios/CherriUITests/CherriPreviewDocumentUITests.swift", Scope: "Dedicated XCUITest types a fixed Unicode/comment source in an actual document, builds it, edits the actual WebKit contentEditable Text field through the keyboard, blurs through another actual field, checks exact source and rebuilt graph, then rejects invalid numeric DOM input while retaining the committed source and no stale signature. Convenience preview buttons and generic E07 results supply no BRG28 tier.", Assertions: map[string]string{"same_run_seven_dedicated_methods": "true", "actual_webkit_contenteditable_keyboard": "true", "only_intended_source_node_changed": "true", "comments_unicode_and_other_nodes_preserved": "true", "native_rebuild_and_render_observed": "true", "invalid_numeric_dom_edit_rejected": "true", "no_stale_signed_artifact": "true"}}, true
+		return previewNativeProfile{Tier: "ios-ui", Fixture: "ios/CherriUITests/CherriPreviewDocumentUITests.swift", Scope: "Dedicated XCUITest types a fixed Unicode/comment source in an actual document, builds it, edits the actual SwiftUI Text parameter field through the keyboard, blurs through another actual field, checks exact source and rebuilt graph, then rejects invalid numeric input while retaining the committed source and no stale signature. Convenience preview buttons and generic E07 results supply no BRG28 tier.", Assertions: map[string]string{"same_run_seven_dedicated_methods": "true", "actual_native_parameter_keyboard": "true", "only_intended_source_node_changed": "true", "comments_unicode_and_other_nodes_preserved": "true", "native_rebuild_and_render_observed": "true", "invalid_numeric_input_rejected": "true", "no_stale_signed_artifact": "true"}}, true
 	case "CherriPreviewDocumentContextTests/testBRG28NativeSmallLargeAndEmbeddedAssetMeasurements":
-		return previewNativeProfile{Tier: "benchmark", Fixture: "ios/CherriTests/CherriPreviewDocumentContextTests.swift", Scope: "Dedicated native Swift/C ABI benchmark records twenty actual compile durations each for a one-action source, a 200-action source and a 2MiB embedded asset across distinct unrelated source revisions, with exact fixture/sample hashes, OS/model, independently checked p50/p95 and cache reads/encodes/hits. It measures compilation, not WebKit rendering, Shortcut runtime, a latency budget or the separate physical iPad Debug/Release comparison.", Assertions: map[string]string{"same_run_seven_dedicated_methods": "true", "sixty_original_native_compile_samples": "true", "small_large_embedded_fixture_hashes": "true", "independently_recomputed_p50_p95": "true", "actual_native_cache_deltas": "true", "recorded_os_and_simulator_model": "true"}}, true
+		return previewNativeProfile{Tier: "benchmark", Fixture: "ios/CherriTests/CherriPreviewDocumentContextTests.swift", Scope: "Dedicated native Swift/C ABI benchmark records twenty actual compile durations each for a one-action source, a 200-action source and a 2MiB embedded asset across distinct unrelated source revisions, with exact fixture/sample hashes, OS/model, independently checked p50/p95 and cache reads/encodes/hits. It measures compilation, not UI rendering, Shortcut runtime, a latency budget or the separate physical iPad Debug/Release comparison.", Assertions: map[string]string{"same_run_seven_dedicated_methods": "true", "sixty_original_native_compile_samples": "true", "small_large_embedded_fixture_hashes": "true", "independently_recomputed_p50_p95": "true", "actual_native_cache_deltas": "true", "recorded_os_and_simulator_model": "true"}}, true
 	}
 	return previewNativeProfile{}, false
 }
@@ -191,7 +312,7 @@ func validatePreviewNativeUIEvent(value map[string]any, index int) error {
 	if index > 0 {
 		source = strings.Replace(source, `show("BRG28_EDIT")`, `show("BRG28_CHANGED")`, 1)
 	}
-	expected := map[string]any{"schema": "cherri-native-preview-ui/1", "testId": previewNativeUI,
+	expected := map[string]any{"schema": "cherri-native-preview-ui/1", "renderer": "swiftui", "testId": previewNativeUI,
 		"stage": previewNativeStages[index], "sourceSha256": nativeEncodingDigest([]byte(source))}
 	if index == 1 {
 		if _, ok := previewNativePositive(value["elapsedSeconds"]); !ok {
@@ -200,7 +321,7 @@ func validatePreviewNativeUIEvent(value map[string]any, index int) error {
 		expected["elapsedSeconds"] = value["elapsedSeconds"]
 	}
 	if !reflect.DeepEqual(value, expected) {
-		return fmt.Errorf("PREVIEW_UI: exact original stage order or source differs")
+		return fmt.Errorf("PREVIEW_UI: exact renderer, original stage order or source differs")
 	}
 	return nil
 }

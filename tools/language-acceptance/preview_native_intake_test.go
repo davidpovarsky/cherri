@@ -77,7 +77,7 @@ func previewNativeControlLog(t *testing.T, methods []string) []byte {
 				if i > 0 {
 					source = strings.Replace(source, "BRG28_EDIT", "BRG28_CHANGED", 1)
 				}
-				event := map[string]any{"schema": "cherri-native-preview-ui/1", "testId": previewNativeUI,
+				event := map[string]any{"schema": "cherri-native-preview-ui/1", "renderer": "swiftui", "testId": previewNativeUI,
 					"stage": stage, "sourceSha256": nativeEncodingDigest([]byte(source))}
 				if i == 1 {
 					event["elapsedSeconds"] = 1.25
@@ -236,7 +236,7 @@ func TestPreviewNativeOriginalIntakeCorruptions(t *testing.T) {
 			case "scope":
 				m.record.Detail = "Physical iPad runtime benchmark"
 			case "assertion":
-				delete(m.record.Assertions, "actual_webkit_contenteditable_keyboard")
+				delete(m.record.Assertions, "actual_native_parameter_keyboard")
 			case "fixture":
 				m.record.FixtureSHA256 = strings.Repeat("0", 64)
 			case "missing_artifact":
@@ -596,6 +596,70 @@ func TestPreviewNativeEquivalentFiniteJSONMeasurements(t *testing.T) {
 	m.changeLog(strings.Replace(text, "1.25e0", "1.250001e0", 1))
 	m.seal(t)
 	previewNativeRequireRejected(t, m, "PREVIEW_PROOF")
+}
+
+
+func TestPreviewNativeRendererBindingAllOriginalStages(t *testing.T) {
+	cases := []struct {
+		name  string
+		stage int
+		mode  string
+	}{{"all-wrong-renderer", -1, "wrong"}}
+	for stage := range previewNativeStages {
+		for _, mode := range []string{"missing", "mixed", "proof-only"} {
+			cases = append(cases, struct {
+				name  string
+				stage int
+				mode  string
+			}{fmt.Sprintf("%s-stage-%d", mode, stage), stage, mode})
+		}
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			m := newPreviewNativeControlModel(t, previewNativeUI)
+			if err := validatePreviewNativeRecord("BRG28", m.record, m.manifest); err != nil {
+				t.Fatal("causal native-renderer baseline:", err)
+			}
+			want := "PREVIEW_UI"
+			if tc.mode == "proof-only" {
+				events := m.proof["observations"].(map[string]any)["uiEvents"].([]any)
+				event := events[tc.stage].(map[string]any)
+				if event["renderer"] != "swiftui" {
+					t.Fatal("native renderer absent from healthy original proof")
+				}
+				event["renderer"] = "webkit"
+				want = "PREVIEW_PROOF"
+			} else {
+				lines := strings.Split(string(m.raw), "\n")
+				stage, changed := 0, 0
+				for index, line := range lines {
+					if !strings.HasPrefix(line, previewNativeUIPrefix) {
+						continue
+					}
+					event, err := decodeNativeEncodingObject([]byte(strings.TrimPrefix(line, previewNativeUIPrefix)))
+					if err != nil || event["renderer"] != "swiftui" {
+						t.Fatal("native renderer absent from healthy original log:", err)
+					}
+					if tc.mode == "wrong" || stage == tc.stage {
+						if tc.mode == "missing" {
+							delete(event, "renderer")
+						} else {
+							event["renderer"] = "webkit"
+						}
+						lines[index] = strings.TrimSuffix(previewNativeJSONLine(t, previewNativeUIPrefix, event), "\n")
+						changed++
+					}
+					stage++
+				}
+				if stage != 4 || (tc.mode == "wrong" && changed != 4) || (tc.mode != "wrong" && changed != 1) {
+					t.Fatal("renderer control did not change exactly its original event scope")
+				}
+				m.changeLog(strings.Join(lines, "\n"))
+			}
+			m.seal(t)
+			previewNativeRequireRejected(t, m, want)
+		})
+	}
 }
 
 func TestPreviewNativeTerminalTargetOnlyRelabels(t *testing.T) {

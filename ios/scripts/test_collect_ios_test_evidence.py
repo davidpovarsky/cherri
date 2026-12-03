@@ -1261,16 +1261,16 @@ class UIReadinessObservationTests(unittest.TestCase):
     def row(self, boundary="brg25-malformed-sign", completed=False):
         sign = boundary.startswith("brg25-")
         return {
-            "schema": "cherri-ui-readiness-observation/1",
+            "schema": "cherri-ui-readiness-observation/1" if sign else "cherri-ui-readiness-observation/2",
             "testId": self.sign_test if sign else self.field_test,
             "boundary": boundary,
-            "query": "button:signButton" if sign else "firstWebView:Text",
+            "query": "button:signButton" if sign else "nativeShortcutPreview:Text",
             "budgetMilliseconds": 5000 if sign else 8000,
             "elapsedMilliseconds": 5001 if sign else 8001,
             "observations": 5, "observationsClamped": False,
             "waitCompleted": completed,
             "state": ({"exists": True, "hittable": completed, "enabled": True if completed else None}
-                      if sign else {"webExists": True, "candidateCount": 2,
+                      if sign else {"nativeExists": True, "candidateCount": 2,
                                     "matchingCount": 1 if completed else 0, "countsClamped": False}),
             **({} if sign else {"pane": {"target": "Preview", "exists": True,
                                          "hittable": True, "tapIssued": True,
@@ -1325,7 +1325,7 @@ class UIReadinessObservationTests(unittest.TestCase):
         for present, candidates, matches, clamped in cases:
             with self.subTest(case=(present, candidates, matches, clamped)):
                 row = self.row("brg28-first-text")
-                row["state"] = dict(webExists=present, candidateCount=candidates,
+                row["state"] = dict(nativeExists=present, candidateCount=candidates,
                                     matchingCount=matches, countsClamped=clamped)
                 _, _, outputs = self.collect(self.block(row), 65)
                 self.assertEqual(self.admitted(outputs["xcodetest.log"]), [self.line(row)])
@@ -1367,7 +1367,7 @@ class UIReadinessObservationTests(unittest.TestCase):
             ("boolean-count", lambda r: r["state"].update(candidateCount=True)),
             ("negative-count", lambda r: r["state"].update(matchingCount=-1)),
             ("too-many-matches", lambda r: r["state"].update(matchingCount=3)),
-            ("missing-web-with-fields", lambda r: r["state"].update(webExists=False)),
+            ("missing-native-with-fields", lambda r: r["state"].update(nativeExists=False)),
             ("wrong-pane", lambda r: r["pane"].update(target="Code")),
             ("invented-selection", lambda r: r["pane"].update(selectionObserved=True)),
             ("tap-without-match", lambda r: r["pane"].update(exists=False, hittable=None)),
@@ -1412,6 +1412,38 @@ class UIReadinessObservationTests(unittest.TestCase):
         self.assertLessEqual(outputs["xcodetest.log"].count(self.rejected), 8)
         self.assertEqual(diagnostic["testResults"], [{"testId": self.sign_test, "observedStatus": "failed"}])
         self.assertEqual(records, [])
+
+    def test_native_v2_and_sign_v1_reject_crossed_schema_query_and_state(self):
+        import copy
+        for boundary in ("brg25-type-sign", "brg25-malformed-sign", "brg28-first-text", "brg28-kept-text"):
+            sign = boundary.startswith("brg25-")
+            original = self.row(boundary, completed=True)
+            diagnostic, records, outputs = self.collect(self.block(original, status="passed"), 0)
+            self.assertEqual(self.admitted(outputs["xcodetest.log"]), [self.line(original)])
+            self.assertEqual(diagnostic["testResults"], [{"testId": original["testId"], "observedStatus": "passed"}])
+            self.assertEqual(records, [])
+            mutations = (
+                [("native-version-for-sign", lambda r: r.update(schema="cherri-ui-readiness-observation/2")),
+                 ("native-query-for-sign", lambda r: r.update(query="nativeShortcutPreview:Text")),
+                 ("native-state-in-sign", lambda r: r["state"].update(nativeExists=True))]
+                if sign else
+                [("legacy-field-version", lambda r: r.update(schema="cherri-ui-readiness-observation/1")),
+                 ("unknown-field-version", lambda r: r.update(schema="cherri-ui-readiness-observation/3")),
+                 ("legacy-field-query", lambda r: r.update(query="firstWebView:Text")),
+                 ("legacy-state-key", lambda r: r["state"].update(webExists=r["state"].pop("nativeExists"))),
+                 ("mixed-state-keys", lambda r: r["state"].update(webExists=True)),
+                 ("missing-native-state", lambda r: r["state"].pop("nativeExists")),
+                 ("native-exists-not-bool", lambda r: r["state"].update(nativeExists=1))]
+            )
+            for label, mutate in mutations:
+                with self.subTest(boundary=boundary, mutation=label):
+                    changed = copy.deepcopy(original)
+                    mutate(changed)
+                    diagnostic, records, outputs = self.collect(self.block(changed, status="failed"), 65)
+                    self.assertEqual(self.admitted(outputs["xcodetest.log"]), [])
+                    self.assertIn(self.rejected, outputs["xcodetest.log"])
+                    self.assertEqual(diagnostic["testResults"], [{"testId": original["testId"], "observedStatus": "failed"}])
+                    self.assertEqual(records, [])
 
 
 

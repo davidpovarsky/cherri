@@ -37,10 +37,10 @@ final class CherriUIReadinessTrace {
         ]
     }
 
-    func fields(webExists: Bool, candidateCount: Int, matchingCount: Int) {
+    func fields(nativeExists: Bool, candidateCount: Int, matchingCount: Int) {
         observations += 1
         state = [
-            "webExists": webExists,
+            "nativeExists": nativeExists,
             "candidateCount": min(255, candidateCount),
             "matchingCount": min(255, matchingCount),
             "countsClamped": candidateCount > 255 || matchingCount > 255,
@@ -51,9 +51,9 @@ final class CherriUIReadinessTrace {
         let elapsed = ProcessInfo.processInfo.systemUptime - startedAt
         guard elapsed.isFinite, elapsed >= 0 else { return }
         var row: [String: Any] = [
-            "schema": "cherri-ui-readiness-observation/1",
+            "schema": boundary.isSign ? "cherri-ui-readiness-observation/1" : "cherri-ui-readiness-observation/2",
             "testId": boundary.testID, "boundary": boundary.rawValue,
-            "query": boundary.isSign ? "button:signButton" : "firstWebView:Text",
+            "query": boundary.isSign ? "button:signButton" : "nativeShortcutPreview:Text",
             "budgetMilliseconds": boundary.isSign ? 5_000 : 8_000,
             "elapsedMilliseconds": Int(min(elapsed * 1_000, 120_000)),
             "observations": min(observations, 128),

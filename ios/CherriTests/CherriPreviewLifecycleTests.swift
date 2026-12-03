@@ -67,6 +67,16 @@ final class CherriPreviewLifecycleTests: XCTestCase {
         return result
     }
 
+    private func nativeScalarFields(_ value: String, in view: UIView) -> [UIView] {
+        let textFields = descendants(UITextField.self, in: view).filter {
+            $0.text?.utf16.elementsEqual(value.utf16) == true
+        }.map { $0 as UIView }
+        let textViews = descendants(UITextView.self, in: view).filter {
+            $0.text?.utf16.elementsEqual(value.utf16) == true
+        }.map { $0 as UIView }
+        return textFields + textViews
+    }
+
     private func waitForHierarchy(timeout: TimeInterval, _ predicate: () -> Bool) async throws -> Bool {
         let deadline = ProcessInfo.processInfo.systemUptime + timeout
         repeat {
@@ -98,13 +108,15 @@ final class CherriPreviewLifecycleTests: XCTestCase {
         defer { mounted.close() }
         let previewMounted = try await waitForHierarchy(timeout: 10) {
             !self.descendants(UITextView.self, in: mounted.controller.view).isEmpty
-                && self.descendants(WKWebView.self, in: mounted.controller.view).count == 1
+                && self.nativeScalarFields("PREVIEW_STARTUP_CONTROL", in: mounted.controller.view).count == 1
+                && self.descendants(WKWebView.self, in: mounted.controller.view).isEmpty
         }
-        XCTAssertTrue(previewMounted, "Nonempty source must still compile into an actual WebKit preview")
+        XCTAssertTrue(previewMounted, "Nonempty source must compile into an actual native scalar field with the exact fixture value")
         guard previewMounted else { return }
         model.document.text = ""
         let previewRemoved = try await waitForHierarchy(timeout: 5) {
             !self.descendants(UITextView.self, in: mounted.controller.view).isEmpty
+                && self.nativeScalarFields("PREVIEW_STARTUP_CONTROL", in: mounted.controller.view).isEmpty
                 && self.descendants(WKWebView.self, in: mounted.controller.view).isEmpty
         }
         XCTAssertTrue(previewRemoved, "Clearing source must remove stale compiled preview while retaining the editor")
@@ -120,6 +132,7 @@ final class CherriPreviewLifecycleTests: XCTestCase {
         XCTAssertTrue(editorMounted)
         try await Task.sleep(for: .milliseconds(1000))
         XCTAssertTrue(descendants(WKWebView.self, in: mounted.controller.view).isEmpty)
+        XCTAssertTrue(nativeScalarFields("MANUAL_BUILD_ONLY", in: mounted.controller.view).isEmpty)
         XCTAssertEqual(model.document.text, "text(\"MANUAL_BUILD_ONLY\")\n")
     }
 }

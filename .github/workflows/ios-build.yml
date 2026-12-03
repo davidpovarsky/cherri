@@ -223,6 +223,11 @@ jobs:
           npm install --no-audit --no-fund
           npm run build
 
+      - name: Prepare pinned native presentation dependencies
+        run: |
+          python3 -I -B -m unittest discover -s ios/scripts -p 'test_build_native_shortcut_presentation.py' -v
+          python3 -I -B ios/scripts/build_native_shortcut_presentation.py prepare
+
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
@@ -541,6 +546,17 @@ jobs:
           name: startup-lifecycle-observation
           path: ios/.build/startup-observation-public
           if-no-files-found: error
+          retention-days: 14
+
+      - name: Preserve native presentation build originals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-presentation-build-evidence
+          path: |
+            ios/.build/native-presentation/prepare-*/
+            ios/.build/native-presentation/verify-*/
+          if-no-files-found: ignore
           retention-days: 14
 
       - name: Upload iOS test evidence

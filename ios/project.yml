@@ -11,6 +11,10 @@ packages:
     url: https://github.com/mchakravarty/CodeEditorView.git
     revision: 5386056ab53d43363083cb96069715a9608aa048
 
+  SwiftShortcuts:
+    url: https://github.com/Aeastr/SwiftShortcuts.git
+    revision: d95c0d5b6efaa5bbab7fc3ab5a8794f897ef384e
+
 targets:
   Cherri:
     type: application
@@ -22,16 +26,22 @@ targets:
           - Resources/PreviewShortcut
           - Resources/Documentation
           - Resources/Actions
-      - path: CherriApp/Resources/PreviewShortcut
-        type: folder
-        buildPhase: resources
+          - Resources/ShortcutPresentation
+          - Preview/ShortcutPreviewView.swift
       - path: CherriApp/Resources/Documentation
         type: folder
         buildPhase: resources
       - path: CherriApp/Resources/Actions
         type: folder
         buildPhase: resources
+      - path: CherriApp/Resources/ShortcutPresentation
+        type: folder
+        buildPhase: resources
     preBuildScripts:
+      - name: Regenerate and verify pinned native presentation
+        script: |
+          python3 -I -B "$SRCROOT/scripts/build_native_shortcut_presentation.py" verify
+        basedOnDependencyAnalysis: false
       - name: Verify shared Actions provider metadata
         script: |
           python3 -I -B "$SRCROOT/scripts/build_actions_provider_catalog.py" --verify-output \
@@ -51,6 +61,15 @@ targets:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        "UISupportedInterfaceOrientations~ipad":
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         UISupportsDocumentBrowser: true
         LSSupportsOpeningDocumentsInPlace: true
         CFBundleDocumentTypes:
@@ -68,6 +87,10 @@ targets:
               public.filename-extension:
                 - cherri
               public.mime-type: text/x-cherri
+          - UTTypeIdentifier: org.cherrilang.native-structure-action
+            UTTypeDescription: Cherri Action
+            UTTypeConformsTo:
+              - public.json
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.Cherri
@@ -90,7 +113,10 @@ targets:
         product: CodeEditorView
       - package: CodeEditorView
         product: LanguageSupport
+      - package: SwiftShortcuts
+        product: SwiftShortcuts
       - framework: Vendor/CherriCore.xcframework
+        embed: false
 
   CherriTests:
     type: bundle.unit-test

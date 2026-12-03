@@ -1,6 +1,6 @@
 import XCTest
 
-/// Actual native WebKit field editing with the existing bounded document startup.
+/// Actual native SwiftUI field editing with the existing bounded document startup.
 final class CherriPreviewDocumentUITests: XCTestCase {
     private var app: XCUIApplication!
     private enum Stop: Error { case failed }
@@ -128,8 +128,8 @@ final class CherriPreviewDocumentUITests: XCTestCase {
         }
     }
 
-    private func expectSource(_ editor: XCUIElement, _ source: String) throws {
-        let matched = wait {
+    private func expectSource(_ editor: XCUIElement, _ source: String, timeout: TimeInterval = 5) throws {
+        let matched = wait(timeout) {
             guard editor.exists, let value = editor.value as? String else { return false }
             return value.utf16.elementsEqual(source.utf16)
         }
@@ -166,7 +166,18 @@ final class CherriPreviewDocumentUITests: XCTestCase {
         try require(clear.waitForExistence(timeout: 2) && clear.isHittable,
                     "Preview requires the existing Clear action")
         clear.tap()
-        try expectSource(editor, "")
+        let resetDeadline = ProcessInfo.processInfo.systemUptime + 5
+        let confirm = app.alerts["Clear Document?"].buttons["Clear Document"]
+        try require(wait(max(0, resetDeadline - ProcessInfo.processInfo.systemUptime)) {
+            confirm.exists && confirm.isHittable
+        } && ProcessInfo.processInfo.systemUptime < resetDeadline,
+                    "The real Clear confirmation must fit the original reset budget")
+        confirm.tap()
+        let remaining = resetDeadline - ProcessInfo.processInfo.systemUptime
+        try require(remaining > 0, "Clear must leave time for the original empty-source observation")
+        try expectSource(editor, "", timeout: remaining)
+        try require(ProcessInfo.processInfo.systemUptime <= resetDeadline,
+                    "Clear confirmation and empty source must share the original five seconds")
         try require(wait {
             !self.app.staticTexts["diagnosticStatusText"].exists
                 && !self.app.staticTexts["diagnosticItem_0"].exists
@@ -228,17 +239,18 @@ final class CherriPreviewDocumentUITests: XCTestCase {
 
     private func fields(_ key: String, value: String,
                         trace: CherriUIReadinessTrace? = nil) -> [XCUIElement] {
-        let web = app.webViews.firstMatch
-        let webExists = web.exists
-        guard webExists else {
-            trace?.fields(webExists: webExists, candidateCount: 0, matchingCount: 0)
+        let native = app.scrollViews["nativeShortcutPreview"]
+        let nativeExists = native.exists
+        guard nativeExists else {
+            trace?.fields(nativeExists: nativeExists, candidateCount: 0, matchingCount: 0)
             return []
         }
-        let predicate = NSPredicate(format: "label == %@ OR identifier == %@", key, key)
-        let candidates = web.textViews.matching(predicate).allElementsBoundByAccessibilityElement
-            + web.textFields.matching(predicate).allElementsBoundByAccessibilityElement
+        let predicate = NSPredicate(format: "identifier BEGINSWITH %@ AND (label == %@ OR identifier ENDSWITH %@)",
+                                    "nativeParameter_", key, "_" + key)
+        let candidates = native.textViews.matching(predicate).allElementsBoundByAccessibilityElement
+            + native.textFields.matching(predicate).allElementsBoundByAccessibilityElement
         let matches = candidates.filter { ($0.value as? String)?.utf16.elementsEqual(value.utf16) == true }
-        trace?.fields(webExists: webExists, candidateCount: candidates.count, matchingCount: matches.count)
+        trace?.fields(nativeExists: nativeExists, candidateCount: candidates.count, matchingCount: matches.count)
         return matches
     }
 
@@ -253,24 +265,25 @@ final class CherriPreviewDocumentUITests: XCTestCase {
         }
         trace?.finish(waitCompleted: fieldReady)
         try require(fieldReady,
-                    "Exactly one actual WebKit editable field must expose key \(key) and synthetic value \(value); last observed matches: \(lastObservedMatchCount.map { String($0) } ?? "NOT_OBSERVED")")
+                    "Exactly one actual native editable field must expose key \(key) and synthetic value \(value); last observed matches: \(lastObservedMatchCount.map { String($0) } ?? "NOT_OBSERVED")")
         return try XCTUnwrap(fields(key, value: value).first)
     }
 
-    /// Uses the DOM's actual contentEditable control. No compiler call, JS
-    /// injection, app-state injection or convenience preview button is used.
+    /// Uses the actual native text control. No compiler call, JS injection,
+    /// app-state injection or convenience preview button is used.
     private func replaceField(_ field: XCUIElement, old: String, new: String) throws {
-        try require(field.isHittable, "The actual WebKit field must be hittable")
+        try require(field.isHittable, "The actual native field must be hittable")
         field.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
         try require(app.keyboards.firstMatch.waitForExistence(timeout: 3), "Real field editing requires the keyboard")
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.utf16.count) + new)
         try require(wait { (field.value as? String)?.utf16.elementsEqual(new.utf16) == true },
-                    "The original WebKit field must contain the exact typed value before blur")
+                    "The original native field must contain the exact typed value before blur")
     }
 
     private func previewStage(_ stage: String, source: String, elapsed: Double? = nil) throws {
         var value: [String: Any] = [
             "schema": "cherri-native-preview-ui/1", "stage": stage,
+            "renderer": "swiftui",
             "sourceSha256": CherriJoinedContract.digest(source),
             "testId": "CherriPreviewDocumentUITests/testBRG28ActualWebKitFieldEditAndNumericRejectionUI",
         ]
@@ -291,8 +304,8 @@ final class CherriPreviewDocumentUITests: XCTestCase {
         let kept = try field("Text", value: "BRG28_KEEP", boundary: .keptText, pane: initialPane)
         let started = ProcessInfo.processInfo.systemUptime
         try replaceField(target, old: "BRG28_EDIT", new: "BRG28_CHANGED")
-        // Blur through another real DOM textbox; this invokes the existing
-        // WebKit message -> native source-map -> rebuild -> publication route.
+        // Blur through another real native field; this invokes the existing
+        // checked source-map -> rebuild -> atomic publication route.
         kept.tap()
         try pane("Code")
         try expectSource(editor, updated)
@@ -316,11 +329,11 @@ final class CherriPreviewDocumentUITests: XCTestCase {
         try expectSource(editor, updated)
         try require(app.staticTexts["compiledStatusText"].exists
                     && !app.buttons["shareSignedShortcutButton"].exists,
-                    "Rejected numeric DOM input must preserve the committed source and preview")
+                    "Rejected numeric native input must preserve the committed source and preview")
         try previewStage("invalid-dom-number-preserved-source", source: updated)
         print("CHERRI_NATIVE_PREVIEW_UI_CHECKPOINT=BRG28_WEBKIT_FIELDS_COMPLETE")
     }
-    /// RP41 owns this actual mapped-and-generated WebKit workflow. The complete
+    /// RP41 owns this actual mapped-and-generated native workflow. The complete
     /// source, comments and unrelated calls are checked through the real editor.
     func testRP41ActualMappedAndGeneratedPreviewSourceUI() throws {
         let contract = try CherriJoinedContract(
@@ -360,7 +373,7 @@ final class CherriPreviewDocumentUITests: XCTestCase {
         let generatedAgain = try field("WFNumberActionNumber", value: "1")
 
         // The Bool condition's Number action is compiler-generated. Editing its
-        // actual DOM field must reach the native source-map rejection, not a
+        // actual native field must reach the source-map rejection, not a
         // test convenience button or an invented out-of-range action index.
         try replaceField(generatedAgain, old: "1", new: "0")
         (try field("WFDelayTime", value: "9")).tap()
@@ -378,7 +391,7 @@ final class CherriPreviewDocumentUITests: XCTestCase {
                            observedSource: observedSource(editor))
 
         // Rebuilding that unchanged document independently confirms which value
-        // remains authoritative after the rejected DOM candidate.
+        // remains authoritative after the rejected native candidate.
         try build(editor, source: fixture.expectedSource, succeeds: true)
         try pane("Preview")
         _ = try field("WFNumberActionNumber", value: "1")
@@ -390,6 +403,69 @@ final class CherriPreviewDocumentUITests: XCTestCase {
         try contract.stage("unchanged-source-native-rebuild-confirmed", inputSource: fixture.source,
                            observedSource: observedSource(editor))
         try contract.finish()
+    }
+
+    /// New route coverage supplements, rather than substitutes for, the original
+    /// BRG28/RP41 contracts. The historical method identities above remain exact.
+    func testNativeOnlyFieldsAndClearConfirmationPreserveSourceUI() throws {
+        let source = "// Native source remains exact\nshow(\"NATIVE_KEEP\")\nshow(\"NATIVE_EDIT\")\n// שלום 🍒 preserve tail\n"
+        let updated = source.replacingOccurrences(of: "show(\"NATIVE_EDIT\")", with: "show(\"NATIVE_CHANGED\")")
+        let editor = try openedEditor()
+        try replaceSource(editor, source)
+        try build(editor, source: source, succeeds: true)
+        try pane("Preview")
+        let native = app.scrollViews["nativeShortcutPreview"]
+        try require(wait(3) { native.exists && native.isHittable },
+                    "The shipping preview route must expose a real native container")
+        try require(!app.webViews.firstMatch.exists, "The native editor must not create a WebView")
+        try require(native.otherElements["nativeAction_0"].exists,
+                    "The native container must expose an actual original action row")
+        let target = try field("Text", value: "NATIVE_EDIT")
+        let kept = try field("Text", value: "NATIVE_KEEP")
+        try replaceField(target, old: "NATIVE_EDIT", new: "NATIVE_CHANGED")
+        kept.tap()
+        try pane("Code")
+        try expectSource(editor, updated)
+        try require(app.staticTexts["compiledStatusText"].exists
+                    && !app.staticTexts["diagnosticStatusText"].exists
+                    && !app.buttons["shareSignedShortcutButton"].exists,
+                    "A committed native field requires its current rebuild and no stale signed artifact")
+        try pane("Preview")
+        _ = try field("Text", value: "NATIVE_CHANGED")
+        _ = try field("Text", value: "NATIVE_KEEP")
+        try require(fields("Text", value: "NATIVE_EDIT").isEmpty && !app.webViews.firstMatch.exists,
+                    "Recompiled native state must replace the old field and remain WebView-free")
+        try pane("Code")
+
+        let clear = app.buttons["clearEditorButton"]
+        try require(clear.exists && clear.isHittable, "Clear must be the real user action")
+        clear.tap()
+        let cancelDeadline = ProcessInfo.processInfo.systemUptime + 5
+        let alert = app.alerts["Clear Document?"]
+        let cancel = alert.buttons["Cancel"]
+        try require(wait(max(0, cancelDeadline - ProcessInfo.processInfo.systemUptime)) {
+            alert.exists && cancel.exists && cancel.isHittable
+        } && ProcessInfo.processInfo.systemUptime < cancelDeadline,
+                    "Destructive Clear must present a real cancel option")
+        try require((editor.value as? String)?.utf16.elementsEqual(updated.utf16) == true,
+                    "Presenting Clear must not alter source before confirmation")
+        cancel.tap()
+        let cancelRemaining = cancelDeadline - ProcessInfo.processInfo.systemUptime
+        try require(cancelRemaining > 0, "Cancel must finish within its bounded transition")
+        try expectSource(editor, updated, timeout: cancelRemaining)
+        try require(ProcessInfo.processInfo.systemUptime <= cancelDeadline && !alert.exists,
+                    "Cancel must dismiss the actual confirmation and preserve the entire source")
+        try require(app.staticTexts["compiledStatusText"].exists,
+                    "Cancelling Clear must retain the current compiled preview")
+
+        // This helper uses the same destructive confirmation, not a fixture hook.
+        try replaceSource(editor, "")
+        try pane("Preview")
+        try require(!native.exists && !app.webViews.firstMatch.exists,
+                    "Confirmed Clear must remove the stale native graph without creating a WebView")
+        try pane("Code")
+        try expectSource(editor, "")
+        print("CHERRI_NATIVE_PREVIEW_UI_CHECKPOINT=NATIVE_ONLY_FIELDS_AND_CONFIRMED_CLEAR_COMPLETE")
     }
 
 }

@@ -41,6 +41,7 @@ struct CherriEditorView: View {
     @State private var signatureText: String?
     @State private var definitionText: String?
     @State private var showRenameAlert = false
+    @State private var showClearConfirmation = false
     @State private var renameNewName = ""
     @State private var renameTargetPosition: (line: Int, column: Int)?
     @State private var renameRequest: CherriEditorActionRequest?
@@ -224,7 +225,7 @@ struct CherriEditorView: View {
                             .labelStyle(.titleAndIcon)
                     }
                     .accessibilityIdentifier("actionsButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
                     .disabled(actions.isEmpty && providerCatalog == nil)
 
                     Divider()
@@ -244,7 +245,7 @@ struct CherriEditorView: View {
                         Image(systemName: "info.circle")
                     }
                     .accessibilityIdentifier("hoverButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
 
                     Button {
                         let (line, col) = effectiveSignaturePosition()
@@ -260,7 +261,7 @@ struct CherriEditorView: View {
                         Image(systemName: "function")
                     }
                     .accessibilityIdentifier("signatureButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
 
                     Button {
                         let (line, col) = effectivePosition()
@@ -280,7 +281,7 @@ struct CherriEditorView: View {
                         Image(systemName: "arrow.up.forward.app")
                     }
                     .accessibilityIdentifier("definitionButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
 
                     Button {
                         renameTargetPosition = effectivePosition()
@@ -291,33 +292,43 @@ struct CherriEditorView: View {
                         Image(systemName: "pencil.and.outline")
                     }
                     .accessibilityIdentifier("renameButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
 
-                    Button {
-                        let request = beginAction()
-                        Task {
-                            let response = try? await CherriCompiler.editSourceNode(
-                                source: request.source, actionIndex: 0,
-                                paramLabel: "text", newExpr: "\"VisualParamUpdated\""
-                            )
-                            guard !Task.isCancelled, acceptsAction(request) else { return }
-                            if let response, response.ok, let newSource = response.source {
-                                text = newSource
+#if DEBUG
+                    if CommandLine.arguments.contains("--uitesting") {
+                        Button {
+                            let request = beginAction()
+                            Task {
+                                let response = try? await CherriCompiler.editSourceNode(
+                                    source: request.source, actionIndex: 0,
+                                    paramLabel: "text", newExpr: "\"VisualParamUpdated\""
+                                )
+                                guard !Task.isCancelled, acceptsAction(request) else { return }
+                                if let response, response.ok, let newSource = response.source {
+                                    text = newSource
+                                }
                             }
+                        } label: {
+                            Image(systemName: "slider.horizontal.3")
                         }
-                    } label: {
-                        Image(systemName: "slider.horizontal.3")
+                        .accessibilityIdentifier("visualEditButton")
+                        .modifier(CherriEditorControlStyle())
                     }
-                    .accessibilityIdentifier("visualEditButton")
-                    .buttonStyle(.borderless)
+#endif
 
                     Button {
-                        text = ""
+                        showClearConfirmation = true
                     } label: {
                         Image(systemName: "trash")
                     }
                     .accessibilityIdentifier("clearEditorButton")
-                    .buttonStyle(.borderless)
+                    .modifier(CherriEditorControlStyle())
+                    .alert("Clear Document?", isPresented: $showClearConfirmation) {
+                        Button("Clear Document", role: .destructive) { text = "" }
+                        Button("Cancel", role: .cancel) {}
+                    } message: {
+                        Text("This removes the source from the current document.")
+                    }
 
                 }
             }

@@ -31,7 +31,8 @@ struct ActionPaletteView: View {
                     dismiss()
                 } label: {
                     VStack(alignment: .leading, spacing: 4) {
-                        HStack(alignment: .firstTextBaseline) {
+                        HStack(alignment: .center) {
+                            NativeActionIcon(identifier: action.shortcutIdentifier ?? action.name)
                             Text(action.title?.isEmpty == false ? action.title! : action.name)
                                 .font(.headline)
                                 .foregroundStyle(.primary)

@@ -3,6 +3,7 @@ import copy
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -280,6 +281,37 @@ class JoinedEvidenceControls(unittest.TestCase):
             with self.subTest(options=options):
                 _, records, _ = self.collect(raw, **options)
                 self.assertEqual(records, [])
+
+
+class JoinedNativeSourceParityControls(unittest.TestCase):
+    def test_native_source_inventory_matches_independent_go_and_shared_resources(self):
+        source = (ROOT / "tools/language-acceptance/joined_native_editor_intake.go").read_text()
+        constants = dict(re.findall(r'^const (\w+) = "([^"\n]+)"$', source, re.M))
+        match = re.search(r"var joinedNativeSourcePaths = \[\]string\{(.*?)\n\}", source, re.S)
+        self.assertIsNotNone(match)
+        tokens = re.findall(r'"[^"\n]+"|\b[A-Za-z_]\w*\b', match.group(1))
+        go_paths = [json.loads(token) if token.startswith('"') else constants[token] for token in tokens]
+        self.assertEqual(len(go_paths), len(set(go_paths)))
+        self.assertEqual(sorted(go_paths), joined.SOURCE_PATHS)
+        required = {
+            "ios/CherriApp/App/CherriWorkspaceStatus.swift",
+            "ios/CherriApp/Editor/CherriEditorControlStyle.swift",
+            "ios/CherriApp/Preview/NativePreviewValue.swift",
+            "ios/CherriApp/Preview/NativeShortcutPresentation.swift",
+            "ios/CherriApp/Preview/NativeShortcutPreview.swift",
+            "ios/CherriUITests/UIReadinessTrace.swift",
+            "ios/scripts/export_native_shortcut_presentation.py",
+        }
+        presentation = ROOT / "ios/CherriApp/Resources/ShortcutPresentation"
+        assets = ROOT / "ios/CherriApp/Resources/Assets.xcassets"
+        shared_files = [path for path in presentation.rglob("*") if path.is_file()]
+        icon_files = [path for icon in assets.glob("cherri-icon-*.imageset")
+                      for path in icon.iterdir() if path.is_file()]
+        self.assertTrue(shared_files)
+        self.assertTrue(icon_files)
+        required.update(str(path.relative_to(ROOT)) for path in shared_files + icon_files)
+        self.assertTrue(required.issubset(set(joined.SOURCE_PATHS)),
+                        "RP41 must bind the actual native field and shared presentation inputs")
 
 
 if __name__ == "__main__":

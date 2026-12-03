@@ -396,7 +396,24 @@ final class CherriEditorUITests: XCTestCase {
             return false
         }
         clearBtn.tap()
-        let cleared = waitForEditorValue(editor) { $0.isEmpty }
+        let resetDeadline = ProcessInfo.processInfo.systemUptime + 5
+        let confirm = app.alerts["Clear Document?"].buttons["Clear Document"]
+        let confirmationReady = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            confirm.exists && confirm.isHittable
+        }, object: app)
+        guard XCTWaiter.wait(for: [confirmationReady], timeout: max(0, resetDeadline - ProcessInfo.processInfo.systemUptime)) == .completed,
+              ProcessInfo.processInfo.systemUptime < resetDeadline else {
+            XCTFail("The real Clear confirmation must be available within the original reset budget")
+            return false
+        }
+        confirm.tap()
+        let remaining = resetDeadline - ProcessInfo.processInfo.systemUptime
+        guard remaining > 0 else {
+            XCTFail("Clear confirmation must leave time for the original empty-source observation")
+            return false
+        }
+        let cleared = waitForEditorValue(editor, timeout: remaining) { $0.isEmpty }
+            && ProcessInfo.processInfo.systemUptime <= resetDeadline
         XCTAssertTrue(cleared, "Editor reset must expose an empty source before synthetic typing")
         syntheticSourceResetVerified = cleared
         if cleared { recordEditorReceipt(stage: "empty-reset") }
@@ -834,7 +851,7 @@ final class CherriEditorUITests: XCTestCase {
         print("[CHECKPOINT:E06_UNICODE_VERIFIED] Hebrew diacritics and emoji graphemes preserved with exact offsets")
     }
 
-    // E07 & RP41 & BRG28: Visual parameter editing and fallback rendering in preview canvas
+    // E07 & RP41 & BRG28: Visual parameter editing in the actual native preview canvas
     /// E07 observes only fixed controls in its already-reset synthetic document.
     /// Readiness and selection share the original three-second pane budget.
     private func selectE07Pane(_ name: String, stage: String,
@@ -843,7 +860,7 @@ final class CherriEditorUITests: XCTestCase {
         let deadline = started + 3
         let selectors = app.segmentedControls
         let editor = app.textViews["cherriCodeEditor"]
-        let preview = app.webViews.firstMatch
+        let preview = app.scrollViews["nativeShortcutPreview"]
         var control: XCUIElement?
         var dualPane = false
         var targetSelected = false
@@ -931,9 +948,10 @@ final class CherriEditorUITests: XCTestCase {
         // Switch to Preview pane if segmented picker is present (compact layout)
         guard selectE07Pane("Preview", stage: "initial-preview") else { return }
 
-        // Verify WebKit preview canvas element exists
-        let webView = app.webViews.firstMatch
-        XCTAssertTrue(webView.waitForExistence(timeout: 8), "Shortcut preview canvas WebView must exist and render")
+        // Verify the real native preview container; no WebView substitutes for it.
+        let nativePreview = app.scrollViews["nativeShortcutPreview"]
+        XCTAssertTrue(nativePreview.waitForExistence(timeout: 8), "Shortcut native preview canvas must exist and render")
+        XCTAssertFalse(app.webViews.firstMatch.exists, "The native editor must not instantiate a WebView")
 
         // Perform real user interaction on visual parameter edit control
         let previewEditBtn = app.buttons["previewParamEditButton"]
@@ -972,7 +990,8 @@ final class CherriEditorUITests: XCTestCase {
 
         // Persistence: toggle preview again and confirm persistence
         guard selectE07Pane("Preview", stage: "reopened-preview") else { return }
-        XCTAssertTrue(webView.waitForExistence(timeout: 5), "Preview must persist across view transitions")
+        XCTAssertTrue(nativePreview.waitForExistence(timeout: 5), "Preview must persist across view transitions")
+        XCTAssertFalse(app.webViews.firstMatch.exists, "Reopening the native preview must not create a WebView")
         guard selectE07Pane("Code", stage: "reopened-code") else { return }
         XCTAssertTrue(waitForEditorValue(editor) { $0.utf16.elementsEqual(updatedSource.utf16) },
                       "Reopened Code pane must expose the exact preserved source")

@@ -2072,7 +2072,7 @@ func (r *Runner) runRecoveryGates(gates *GatesContractFile) {
 		if g.ID == "BRG28" {
 			r.results[g.ID] = CaseResult{ID: g.ID, Group: "recovery_gate", Requirement: g.Title,
 				TestLevel: strings.Join(g.MinimumEvidenceTiers, "+"), Status: "NOT_RUN",
-				Detail: "Requires the dedicated source-bound seven-method iOS Build cohort: native document/context transaction, actual WebKit field editing and all sixty compile measurements. Generic E07, local graph tests and labels do not execute these native tiers."}
+				Detail: "Requires the dedicated source-bound seven-method iOS Build cohort: native document/context transaction, actual native parameter-field editing and all sixty compile measurements. Generic E07, local graph tests and labels do not execute these native tiers."}
 			continue
 		}
 		if r.runJoinedPublicRequirement(g) {

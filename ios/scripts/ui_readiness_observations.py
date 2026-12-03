@@ -1,4 +1,4 @@
-"""Retain only closed diagnostics from existing Sign and WebKit predicates.
+"""Retain only closed diagnostics from existing Sign and native field predicates.
 
 No row contributes acceptance or changes an observed test result.
 """
@@ -11,8 +11,8 @@ FIELD_TEST = "CherriPreviewDocumentUITests/testBRG28ActualWebKitFieldEditAndNume
 BOUNDARIES = {
     "brg25-type-sign": (SIGN_TEST, "button:signButton", 5000),
     "brg25-malformed-sign": (SIGN_TEST, "button:signButton", 5000),
-    "brg28-first-text": (FIELD_TEST, "firstWebView:Text", 8000),
-    "brg28-kept-text": (FIELD_TEST, "firstWebView:Text", 8000),
+    "brg28-first-text": (FIELD_TEST, "nativeShortcutPreview:Text", 8000),
+    "brg28-kept-text": (FIELD_TEST, "nativeShortcutPreview:Text", 8000),
 }
 
 
@@ -47,7 +47,7 @@ def parse(raw_line, active_test):
             "elapsedMilliseconds", "observations", "observationsClamped",
             "waitCompleted", "state"}
     require(set(row) == keys | (set() if sign else {"pane"}))
-    require(row["schema"] == "cherri-ui-readiness-observation/1" and
+    require(row["schema"] == ("cherri-ui-readiness-observation/1" if sign else "cherri-ui-readiness-observation/2") and
             row["testId"] == active_test == test and row["query"] == query)
     require(type(row["budgetMilliseconds"]) is int and row["budgetMilliseconds"] == budget)
     require(integer(row["elapsedMilliseconds"], 0, 120000) and
@@ -68,15 +68,15 @@ def parse(raw_line, active_test):
         if row["waitCompleted"]:
             require(all(state[k] is True for k in ("exists", "hittable", "enabled")))
     else:
-        require(set(state) == {"webExists", "candidateCount", "matchingCount", "countsClamped"})
-        require(type(state["webExists"]) is bool and type(state["countsClamped"]) is bool)
+        require(set(state) == {"nativeExists", "candidateCount", "matchingCount", "countsClamped"})
+        require(type(state["nativeExists"]) is bool and type(state["countsClamped"]) is bool)
         require(integer(state["candidateCount"], 0, 255) and
                 integer(state["matchingCount"], 0, state["candidateCount"]))
         require(not state["countsClamped"] or state["candidateCount"] == 255)
-        if not state["webExists"]:
+        if not state["nativeExists"]:
             require(state["candidateCount"] == state["matchingCount"] == 0 and not state["countsClamped"])
         if row["waitCompleted"]:
-            require(state["webExists"] and state["matchingCount"] == 1)
+            require(state["nativeExists"] and state["matchingCount"] == 1)
     if not sign:
         pane = row["pane"]
         require(type(pane) is dict and set(pane) ==

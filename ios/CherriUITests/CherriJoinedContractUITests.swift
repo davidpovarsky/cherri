@@ -156,8 +156,8 @@ final class CherriJoinedContractUITests: XCTestCase {
         }
     }
 
-    private func expectSource(_ editor: XCUIElement, _ source: String) throws {
-        let matched = wait {
+    private func expectSource(_ editor: XCUIElement, _ source: String, timeout: TimeInterval = 5) throws {
+        let matched = wait(timeout) {
             guard editor.exists, let value = editor.value as? String else { return false }
             return value.utf16.elementsEqual(source.utf16)
         }
@@ -197,7 +197,18 @@ final class CherriJoinedContractUITests: XCTestCase {
         try require(clear.waitForExistence(timeout: 2) && clear.isHittable,
                     "Joined requires the existing Clear action")
         clear.tap()
-        try expectSource(editor, "")
+        let resetDeadline = ProcessInfo.processInfo.systemUptime + 5
+        let confirm = app.alerts["Clear Document?"].buttons["Clear Document"]
+        try require(wait(max(0, resetDeadline - ProcessInfo.processInfo.systemUptime)) {
+            confirm.exists && confirm.isHittable
+        } && ProcessInfo.processInfo.systemUptime < resetDeadline,
+                    "The real Clear confirmation must fit the original reset budget")
+        confirm.tap()
+        let remaining = resetDeadline - ProcessInfo.processInfo.systemUptime
+        try require(remaining > 0, "Clear must leave time for the original empty-source observation")
+        try expectSource(editor, "", timeout: remaining)
+        try require(ProcessInfo.processInfo.systemUptime <= resetDeadline,
+                    "Clear confirmation and empty source must share the original five seconds")
         try require(wait {
             !self.app.staticTexts["diagnosticStatusText"].exists
                 && !self.app.staticTexts["diagnosticItem_0"].exists
