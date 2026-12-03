@@ -4343,6 +4343,23 @@
       "change": "Repair the positive fixture and causal retained-evidence cleanup assertion against unchanged production contracts. Preserve all 15 existing tests, with 13 original test bodies byte-exact, and add three negative or cleanup controls for 18 authored tests.",
       "evidence": "Independent ROOT source review 6204/3259a136868ef22b6f34d9013ed79ed673f4697eb561cf8d1199130debbfa15e authenticates the seven-operation whole inverse and retained original tests. This source publication executes no tests.",
       "note": "Test-only repair. No production guard, signing, native invocation, process closure, File-class outcome, or final acceptance is granted. Linux and macOS validation remain pending."
+    },
+    {
+      "name": "P10R15 stored-workflow File diagnostic with strict source and input admission",
+      "firstForkCommit": "02abd66b2542d1375a174759b03f17647f183ffe",
+      "locations": [
+        "tools/shortcuts-simulator-qa/native_file_diagnostic_admission.py",
+        "tools/shortcuts-simulator-qa/native_file_diagnostic_case_job.py",
+        "tools/shortcuts-simulator-qa/native_file_diagnostic_inputs.py",
+        "tools/shortcuts-simulator-qa/native_file_diagnostic_owner.py",
+        "tools/shortcuts-simulator-qa/native_file_diagnostic_protocol.py",
+        "tools/shortcuts-simulator-qa/native_file_diagnostic_signing.py",
+        "tools/shortcuts-simulator-qa/test_native_file_diagnostic.py"
+      ],
+      "reason": "Existing public callback fields do not establish the internal File content class, and the registered archive fixture requires a separate source-bound diagnostic without changing retained acceptance producers.",
+      "change": "Add seven diagnostic and control files for strict signed-input admission, owned process lifecycle, fixed native observation protocol, and separate signing authority. Preserve all existing source files, protected receiver engine bodies, the registered105 fixture and production debugExport behavior.",
+      "evidence": "Source reviews 56bb967b327a09c25cf9ac060b4c72c32369866bdfcfd6690d94b2ad8552914f and 0b33440b8ab548e15fdc4c8f36d727ceb43cb0d8cc8066fee4cf2fd4911f69ea, resolved successor review a54487b245815b332cf2005bfb0ee5091846f1fdc33310d53bf8bc809b6e3729, and exact seven-file publication binding review ea5a152b1504e17845525e44772784bc3f53980038930c7ace32a50adfef6690. All 44 authored unit controls remain unexecuted in this publication.",
+      "note": "Development infrastructure only. No signing, device operation, native invocation, File-class success, cohort acceptance or final release acceptance is granted. A real separate signing producer and own-source qualification remain required."
     }
   ]
 }
