@@ -4267,6 +4267,21 @@
       "reason": "The existing compiler catalog and installed Skill did not expose the separate Actions catalog. A named provider call also needs its original declarations; metadata discovery alone must not make unknown descriptors or parameter encodings insertable.",
       "evidence": "Twenty local focused controls passed on 2026-12-02 in 1.1599550069986435 seconds, result 4301 bytes / 92f03a9319d0cae4dd1899b2579a29e8bc5f2912107ecec061543a82a0d6268c. Controls exercise actual shared metadata/provider logic, exact source ZIP creation/verification/extraction in a synthetic temporary Git repository, unpacked wrapper search and eligible snippet selection, both declaration dialects, and negative stale/wrong-platform/wrong-version/unknown/ambiguous/missing/corrupt cases. Proposal02 result 4850 bytes / 37f3d6128e17a64c2c62957af40a557daadfe6fe674b167971bc790085ccfcc6; full patch 35881 bytes / dff65bb88deecffa6ee2e9fc4614376c7f9d76bd9288877e8450991dd9a3b79d.",
       "note": "Provider inventories and the package repository are explicitly synthetic test fixtures. Compile delegation was observed with a unit spy, not a new compiler run. No native/signing/import/current installed Skill/Docs-site/iOS-palette/full179 claim. The shared producer and reviewed metadata are unchanged. Actual target inventory, final compiler/Docs/Skill tuple and native integration remain separate. All six paths are excluded by the current C1/C2 selectors; no canonical run or final56 acceptance is inferred."
+    },
+    {
+      "change": "Return optional sourceSymbols with raw-source SHA256, actual frontend and copied callable names from the same successful mobile compilation. Capture the already analyzed V2 registry/program using a private request-owned sink, and copy the actual Legacy maps under the existing compiler locks. Do not change C function signatures or native plist output.",
+      "evidence": "Independent five-path source review 1337/2555fbf3 and actual official Go1.27 gofmt result3924/abb78914; narrow formatted-byte review1866/d4f9caa7. Five new production-test parents authored for both dialects/auto, rooted imports, failure wire omission, concurrent isolation and exact plist invariance; tests have not yet executed.",
+      "firstForkCommit": "6c7fa9929a76203efea401c78de425dafeb740f4",
+      "locations": [
+        "build_profile.go",
+        "language_emit_adapter.go",
+        "mobile_compiler.go",
+        "mobile_source_symbols.go",
+        "p15_mobile_source_symbols_test.go"
+      ],
+      "name": "P10R15 source-bound callable metadata for native editor activation",
+      "note": "Bind firstForkCommit only after actual implementation creation. Preserve all existing174 infrastructure rows and77 action rows. This Go delta changes canonical C1/C2 inputs; raw505/C0/C1/C2 and final source tests must be regenerated/qualified honestly. Swift consumer integration, native runtime and179 acceptance remain separate.",
+      "reason": "The native provider activation used a V2-only, URI-less analyzer for every document. Valid Legacy and rooted project imports could not activate safely, and a later global catalog request cannot prove which names belonged to a prior compilation."
     }
   ]
 }
