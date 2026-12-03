@@ -1,7 +1,7 @@
 # Cherri P10 — Compiler-Supported Catalog Report (`505` Entries)
 
-- **Source Commit**: `88b35a7fa60dc73a6ba3182f75924f274dfa2a60`
-- **Input Dependency Fingerprint**: `d641b4e7cf0af831af3f0d7b70319f655ea03793c8249ee06f8282b0d3c5651b`
+- **Source Commit**: `aadac2ce2898f0fbdbc0e524c895e648d13a41a0`
+- **Input Dependency Fingerprint**: `25cb155310b584b9a2b74ce3dd0b7120bfa158957590011d21ea640120db4895`
 - **Total Catalog Entries**: `505` (`497` callable actions + `8` compiler constructs)
 - **Legacy Compiler Verified (`LEGACY_COMPILE_PASS`)**: `505 / 505`
 - **V2 Compiler Verified (`V2_COMPILE_PASS`)**: `505 / 505`
