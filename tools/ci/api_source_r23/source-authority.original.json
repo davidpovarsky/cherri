@@ -1,0 +1,71 @@
+{
+  "R23": null,
+  "apiPublicMapOriginal": {
+    "bytes": 2471473,
+    "path": "/tmp/cherri-actions-consumer-integration-20261202-01/ios-consumer-proposal-02/integration-on-1c51822a-01/api-publication-01/published-file-map.original.json",
+    "sha256": "eb60f72c0b0f042c19dfea11cc67569683c9fc7842037617191996b2cbc853f9"
+  },
+  "apiPublicationOriginal": {
+    "bytes": 6598,
+    "path": "/tmp/cherri-actions-consumer-integration-20261202-01/ios-consumer-proposal-02/integration-on-1c51822a-01/api-publication-01/result.original.json",
+    "sha256": "d6d15990874dc3180d0d89648ae43b1bde3094d862acf9f59ceff2e91b560966"
+  },
+  "fileCount": 8621,
+  "filesSHA256": "de144ed9c7017484cd16c0204cde8198c2e96fb6b3b20391db8f5166d4ae29b5",
+  "formalAcceptance": false,
+  "gitPush": null,
+  "normalConstructor": null,
+  "normalOriginalObjectPublisher": null,
+  "originalApiOperations": [
+    {
+      "bytes": 636624,
+      "path": "/tmp/cherri-actions-consumer-integration-20261202-01/ios-consumer-proposal-02/integration-on-1c51822a-01/api-publication-01/mutation-01.original.json",
+      "sha256": "91bbeeb5f4838866a3986ba2429ef5f959a8a75ff64aa1548e35259e38fdc7a1"
+    },
+    {
+      "bytes": 1119,
+      "path": "/tmp/cherri-actions-consumer-integration-20261202-01/ios-consumer-proposal-02/integration-on-1c51822a-01/api-publication-01/mutation-02.original.json",
+      "sha256": "e9905de9647ec9482b76cf95e2cdbea857fc2ad97170134170a77bc0268febdd"
+    },
+    {
+      "bytes": 383675,
+      "path": "/tmp/cherri-actions-consumer-integration-20261202-01/ios-consumer-proposal-02/integration-on-1c51822a-01/api-publication-01/mutation-03.original.json",
+      "sha256": "ff0dd7ea199accf125f0734b822ae06b723dfae2d09943ff6428372e930684c9"
+    },
+    {
+      "bytes": 842,
+      "path": "/tmp/cherri-actions-consumer-integration-20261202-01/ios-consumer-proposal-02/integration-on-1c51822a-01/api-publication-01/mutation-04.original.json",
+      "sha256": "148a84d56952b71a5301048c50f68eccc4a7da06a2dc2c3414ffa7349524411a"
+    },
+    {
+      "bytes": 488,
+      "path": "/tmp/cherri-actions-consumer-integration-20261202-01/ios-consumer-proposal-02/integration-on-1c51822a-01/api-publication-01/mutation-05.original.json",
+      "sha256": "276ad84eb1a0efdbcae91fc70abad3c2420334789f98647320a68432a7fcfa37"
+    }
+  ],
+  "originalPublicationSchema": "cherri-native12-api-development-publication-originals/1",
+  "originalPublicationStatus": "PASS_PUBLIC_SOURCE_UNQUALIFIED_DEVELOPMENT",
+  "parents": [
+    "2efcfee91d13d0ea9dd0413c4b722debb8269e08"
+  ],
+  "preservedGCPConstructorRefusal": {
+    "floorUnchanged": true,
+    "initialFreeFloorBytes": 5368709120,
+    "invocations": 0,
+    "scope": "Historical original 413da4a9 source construction refusal; not a current f9bb invocation or current capacity observation."
+  },
+  "publicationClassificationMapping": {
+    "basis": "Authenticated five API mutations, actual public commit/tree/branch and complete unchanged-ref census; API-created development source remains unqualified. Original publication bytes and status are preserved.",
+    "originalResultUnchanged": true,
+    "originalStatus": "PASS_PUBLIC_SOURCE_UNQUALIFIED_DEVELOPMENT",
+    "schema": "cherri-api-publication-classification-mapping/1",
+    "sourceQualificationPerformed": false,
+    "typedAuthorityClassification": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE"
+  },
+  "publicationStatus": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE",
+  "schema": "cherri-api-source-hosted-authority/1",
+  "source": "f9bbf6907eb668c495afac021cad196fc58596e0",
+  "sourceQualification": null,
+  "sourceRef": "refs/heads/agent/cherri-p10r15-ios-actions-consumer-20261202",
+  "tree": "6413bab566011c573c5d0db2766c76f77786df65"
+}
