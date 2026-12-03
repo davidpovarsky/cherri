@@ -1,0 +1,54 @@
+name: Dispatch Existing Full iOS Build
+
+"on": create
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: cherri-ios-full157-1f9e034e-macos15intel-20261203
+  cancel-in-progress: false
+
+jobs:
+  dispatch-existing:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-ios-full157-1f9e034e-macos15intel-20261203' &&
+      github.ref == 'refs/heads/probe/cherri-p10r15-ios-full157-1f9e034e-macos15intel-20261203' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact event controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the exact diagnostic implementation
+        uses: actions/checkout@v6
+        with:
+          ref: 1f9e034ef3b780008152d4bf2b59b49cf6c1b908
+          path: producer
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Dispatch the unchanged full iOS workflow once
+        timeout-minutes: 7
+        env:
+          CHERRI_FINAL_IOS_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 -I -B controller/tools/ci/final_ios_dispatch/dispatch.py
+
+      - name: Retain original dispatch and source closure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-ios-dispatch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-final-ios-dispatch-${{ github.run_id }}-1/evidence
+          if-no-files-found: error
+          retention-days: 30
