@@ -14,6 +14,7 @@ import unittest
 import native_file_diagnostic_protocol as protocol
 import native_file_diagnostic_inputs as inputs
 import native_file_diagnostic_admission as admission
+import native_file_diagnostic_signing as signing
 import native_complete_cohort_replay as replay
 import shortcut_library_identity as library
 
@@ -358,6 +359,133 @@ class NativeFileDiagnosticControls(unittest.TestCase):
             with self.subTest(role=repr(name)):
                 with self.assertRaisesRegex(protocol.FixtureRejected, "COORDINATION_ORIGINAL_NAME"):
                     admission.coordination_role_name(name)
+
+
+
+class NativeFileExistingAMD64SigningControls(unittest.TestCase):
+    """Synthetic decoded records only; no real signer or native proof is made."""
+    def fixture(self):
+        ident={"st_dev":1,"st_ino":2,"st_mode":0o100775,"st_uid":1001,"st_gid":1000,
+               "st_nlink":1,"st_size":signing.AMD64_BINARY_PIN["bytes"],"st_mtime_ns":3,"st_ctime_ns":4}
+        binary=dict(signing.AMD64_BINARY_PIN,path=signing.AMD64_BINARY_PATH,identity=ident)
+        fork={"source":signing.AMD64_SOURCE,"tree":signing.AMD64_TREE,"file":binary,
+              "buildInfo":dict(signing.AMD64_INFO_PIN)}
+        commands=[];groups=[]
+        for i,name in enumerate(signing.AMD64_COMMAND_NAMES,100):
+            commands.append({"name":name,"pid":i,"pgid":i,"sid":i,"status":"PASS","exitCode":0,
+                "error":None,"cancelled":False,"timedOut":False,"wholeDeadlineExceeded":False,
+                "cleanup":{"parentReaped":True,"after":{"state":"ABSENT"},"errors":[]},
+                "stdout":{"complete":True},"stderr":{"complete":True}})
+            groups.append({"name":name,"pgid":i,"observation":{"state":"ABSENT"}})
+        build={"schema":"cherri-performance-same-go-two-builds/1",
+            "status":"PASS_TWO_SAME_GO127_NATIVE_AMD64_BUILDS","failures":[],"sourceMutations":0,
+            "binaries":{"fork":fork,"upstream":{"synthetic":True}},"commands":commands,"groups":groups}
+        custody={"schema":"cherri-performance-two-builds-original-custody/1",
+            "status":"PASS_ORIGINAL_TWO_BUILDS_CURRENT_SOURCE_CUSTODY","failures":[],
+            "sourceAndGitUnchanged":True,"toolsUnchanged":True,"buildsRepeated":0,"actualBuilds":2,
+            "actualMetadataCommands":2,"binaries":copy.deepcopy(build["binaries"]),"groups":copy.deepcopy(groups)}
+        admitted={"signerSource":{"commitSha":signing.AMD64_SOURCE,"treeSha":signing.AMD64_TREE,
+            "sourceReceiptSHA256":signing.AMD64_CUSTODY_PIN["sha256"]},
+            "signerBinary":dict(signing.AMD64_BINARY_PIN),"signerBuildInfo":dict(signing.AMD64_INFO_PIN)}
+        return build,custody,admitted
+
+    def test_distinct_amd64_build_schema_preserves_actual_source_role(self):
+        b,c,a=self.fixture()
+        self.assertEqual(signing.validate_amd64_build_records(b,c,a),b["binaries"]["fork"]["file"])
+        self.assertNotEqual(b["status"],"PASS_ORIGINAL_PAIR_RESTORED_AND_ACTUAL_CAPABILITIES")
+
+    def test_wrong_amd64_signer_source_is_not_relabelled(self):
+        b,c,a=self.fixture();a["signerSource"]["commitSha"]="0"*40
+        with self.assertRaisesRegex(protocol.FixtureRejected,"ACTUAL_AMD64_SIGNER_SOURCE"):
+            signing.validate_amd64_build_records(b,c,a)
+
+    def test_amd64_build_custody_cannot_change_the_binary(self):
+        b,c,a=self.fixture();c["binaries"]["fork"]["file"]["sha256"]="0"*64
+        with self.assertRaisesRegex(protocol.FixtureRejected,"AMD64_BUILD_CUSTODY_BINARY_JOIN"):
+            signing.validate_amd64_build_records(b,c,a)
+
+    def test_amd64_build_requires_every_original_process_and_closing_group(self):
+        for field,value in (("exitCode",1),("timedOut",True),("wholeDeadlineExceeded",True)):
+            b,c,a=self.fixture();b["commands"][0][field]=value
+            with self.subTest(field=field),self.assertRaisesRegex(protocol.FixtureRejected,"AMD64_ORIGINAL_BUILD_PROCESS_CLOSURE"):
+                signing.validate_amd64_build_records(b,c,a)
+        b,c,a=self.fixture();c["groups"][0]["observation"]["state"]="LIVE"
+        with self.assertRaisesRegex(protocol.FixtureRejected,"AMD64_ORIGINAL_AND_CUSTODY_GROUP_CLOSURE"):
+            signing.validate_amd64_build_records(b,c,a)
+
+    def test_amd64_identity_cannot_inherit_historical_signer_path_or_owner(self):
+        b,c,a=self.fixture();binary=signing.validate_amd64_build_records(b,c,a);i=binary["identity"]
+        actual={"path":binary["path"],"bytes":binary["bytes"],"sha256":binary["sha256"],"uid":1001,
+            "gid":1000,"mode":0o775,"dev":i["st_dev"],"ino":i["st_ino"],"mtime_ns":3,"ctime_ns":4}
+        signing.validate_amd64_runtime_identity(actual,binary)
+        for field,value in (("path","/mnt/development/projects/agent-workspaces/cherri-remote/old/cherri"),
+                            ("uid",1002),("mode",0o700),("ino",999)):
+            with self.subTest(field=field),self.assertRaisesRegex(protocol.FixtureRejected,"ACTUAL_AMD64_SIGNER_RUNTIME_IDENTITY"):
+                signing.validate_amd64_runtime_identity(dict(actual,**{field:value}),binary)
+
+    def test_amd64_mode_must_equal_actual_0775_not_guessed_0755(self):
+        b,c,a=self.fixture()
+        binary=signing.validate_amd64_build_records(b,c,a)
+        self.assertEqual(binary["identity"]["st_mode"],0o100775)
+        changed=copy.deepcopy(b)
+        changed["binaries"]["fork"]["file"]["identity"]["st_mode"]=0o100755
+        changed_custody=copy.deepcopy(c)
+        changed_custody["binaries"]=copy.deepcopy(changed["binaries"])
+        with self.assertRaisesRegex(protocol.FixtureRejected,"ACTUAL_AMD64_BINARY_PHYSICAL_KIND"):
+            signing.validate_amd64_build_records(changed,changed_custody,a)
+        i=binary["identity"]
+        actual={"path":binary["path"],"bytes":binary["bytes"],"sha256":binary["sha256"],
+            "uid":1001,"gid":1000,"mode":0o755,"dev":i["st_dev"],"ino":i["st_ino"],
+            "mtime_ns":i["st_mtime_ns"],"ctime_ns":i["st_ctime_ns"]}
+        with self.assertRaisesRegex(protocol.FixtureRejected,"ACTUAL_AMD64_SIGNER_RUNTIME_IDENTITY"):
+            signing.validate_amd64_runtime_identity(actual,binary)
+
+    def actor_fixture(self):
+        b,c,a=self.fixture()
+        binary=signing.validate_amd64_build_records(b,c,a)
+        result={"signerCompilerCommitSha":signing.AMD64_SOURCE,"compilerCommitSha":"a"*40,
+            "signerBinary":dict(signing.AMD64_BINARY_PIN,path=signing.AMD64_BINARY_PATH,
+                uid=1001,gid=1000,mode=0o775),
+            "signingActorBefore":dict(signing.AMD64_SIGNING_ACTOR),
+            "signingActorAfter":dict(signing.AMD64_SIGNING_ACTOR)}
+        prepared={"unsigned":"/owned/public.unsigned.shortcut","signed":"/owned/public.shortcut",
+            "source":"/owned/source.original.cherri","manifest":"/owned/provenance.original.json"}
+        return result,prepared
+
+    def test_amd64_signing_argv_uses_exact_existing_owner_actor(self):
+        result,prepared=self.actor_fixture()
+        argv=signing.expected_argv(result,prepared)
+        self.assertEqual(argv[:5],["/usr/sbin/runuser","-u","d_povarsky","--",signing.AMD64_BINARY_PATH])
+        self.assertEqual(argv[5:],["sign",prepared["unsigned"],"--output",prepared["signed"],
+            "--signing-server",signing.SIGNING_SERVER,"--source-file",prepared["source"],
+            "--compiler-sha",result["compilerCommitSha"],"--manifest-out",prepared["manifest"]])
+
+    def test_amd64_actor_and_binary_identity_cannot_be_relabelled(self):
+        for stage in ("signingActorBefore","signingActorAfter"):
+            for field,value in (("name","chatgpt-agent"),("uid",1002),("gid",1003)):
+                result,prepared=self.actor_fixture();result[stage][field]=value
+                with self.subTest(stage=stage,field=field),self.assertRaisesRegex(protocol.FixtureRejected,"AMD64_EXISTING_ACTOR_BEFORE_AFTER"):
+                    signing.expected_argv(result,prepared)
+        for field,value in (("path","/other/cherri"),("sha256","0"*64),("uid",1002),("gid",1002),("mode",0o755)):
+            result,prepared=self.actor_fixture();result["signerBinary"][field]=value
+            with self.subTest(field=field),self.assertRaisesRegex(protocol.FixtureRejected,"AMD64_ACTOR_EXACT_BINARY_AUTHORITY"):
+                signing.expected_argv(result,prepared)
+
+    def test_historical_signer_argv_keeps_original_chatgpt_agent_actor(self):
+        result,prepared=self.actor_fixture()
+        result["signerCompilerCommitSha"]="9eed0d556c6b11c78100c99daf8e0a73bb864a26"
+        del result["signingActorBefore"];del result["signingActorAfter"]
+        self.assertEqual(signing.expected_argv(result,prepared)[:4],
+            ["/usr/sbin/runuser","-u","chatgpt-agent","--"])
+
+    def test_amd64_wrapper_rejects_altered_original_bytes_before_schema_join(self):
+        authority={"schema":signing.AMD64_BUILD_SCHEMA,
+            "scope":"EXISTING_K69AF_NATIVE_AMD64_BUILD_ORIGINALS_ONLY","nativeSigningObserved":False,
+            "restoredPairAuthorityReused":False,"formalAcceptanceGranted":False,"originals":{
+                "buildResult":dict(signing.AMD64_BUILD_PIN,base64=base64.b64encode(b"{}").decode()),
+                "buildCustody":dict(signing.AMD64_CUSTODY_PIN,base64=base64.b64encode(b"{}").decode())}}
+        with self.assertRaisesRegex(protocol.FixtureRejected,"AMD64_AUTHENTIC_ORIGINAL_BYTES"):
+            signing.decode_amd64_build_authority(authority,{},b"")
 
 
 if __name__ == "__main__":

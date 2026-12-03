@@ -6,6 +6,7 @@ The source-qualified one-case signing authority must be bound before use.
 """
 from __future__ import annotations
 from pathlib import Path, PurePosixPath
+import base64
 import re
 import native_caller_input_owner as base
 
@@ -22,6 +23,17 @@ CASE_INPUTS = ("packet.derived.json", "source.original.cherri", "unsigned.origin
 CASE_OUTPUTS = ("signed.original.shortcut", "provenance.original.json")
 MAX_BUNDLE_BYTES = 16 * 1024 * 1024
 require, sha, strict = base.require, base.sha, base.library.strict_json
+
+AMD64_BUILD_SCHEMA = "cherri-native-file-existing-amd64-build-authority/1"
+AMD64_SOURCE = "69af0c7809511e6ef052ecbae7ce653fc21c22e9"
+AMD64_TREE = "3b85b439f769719f502aad66339d4f5584339829"
+AMD64_BINARY_PATH = "/mnt/development/projects/agent-workspaces/cherri-performance-K69af-go127-20261202-01/fork/bin/cherri"
+AMD64_BINARY_PIN = {"bytes": 28841329, "sha256": "6efac755a2b703ca8193a465209f3ea61f9e26b1203710bda6daaf93ccd5fac7"}
+AMD64_BUILD_PIN = {"bytes": 11936, "sha256": "ae4aa3b9b48f9755ff08c293b86a9b66ef4d26e6b2a94b50d3ea6b1156ae76be"}
+AMD64_CUSTODY_PIN = {"bytes": 8871, "sha256": "1e421f4ca13cc32f1102c029fee357015b024fa6ca5d75ed58c39700a84cc4f5"}
+AMD64_INFO_PIN = {"bytes": 3473, "sha256": "20993c0155e34ff7c8f4767fa0e44d385c9acfc4b4a8efe691d9af9ee0570e08"}
+AMD64_COMMAND_NAMES = ("fork-build", "fork-vcs-build-info", "upstream-build", "upstream-vcs-build-info")
+AMD64_SIGNING_ACTOR = {"name": "d_povarsky", "uid": 1001, "gid": 1002}
 
 
 def validate_authority(value, plan):
@@ -114,12 +126,118 @@ def original_json(files, name):
 
 
 def expected_argv(result, prepared):
-    return ["/usr/sbin/runuser", "-u", "chatgpt-agent", "--",
+    role = "chatgpt-agent"
+    if result.get("signerCompilerCommitSha") == AMD64_SOURCE:
+        binary = result.get("signerBinary")
+        require(type(binary) is dict and binary.get("path") == AMD64_BINARY_PATH
+            and {k: binary.get(k) for k in ("bytes", "sha256")} == AMD64_BINARY_PIN
+            and binary.get("uid") == 1001 and binary.get("gid") == 1000
+            and binary.get("mode") == 0o775, "AMD64_ACTOR_EXACT_BINARY_AUTHORITY")
+        require(result.get("signingActorBefore") == AMD64_SIGNING_ACTOR
+            and result.get("signingActorAfter") == AMD64_SIGNING_ACTOR,
+            "AMD64_EXISTING_ACTOR_BEFORE_AFTER")
+        role = AMD64_SIGNING_ACTOR["name"]
+    return ["/usr/sbin/runuser", "-u", role, "--",
         result["signerBinary"]["path"], "sign", prepared["unsigned"],
         "--output", prepared["signed"], "--signing-server", SIGNING_SERVER,
         "--source-file", prepared["source"], "--compiler-sha", result["compilerCommitSha"],
         "--manifest-out", prepared["manifest"]]
 
+
+
+
+def validate_amd64_build_records(build, custody, admitted):
+    """Join genuine already-built K products; no restoration or signing claim."""
+    require(type(build) is dict and type(custody) is dict
+        and build.get("schema") == "cherri-performance-same-go-two-builds/1"
+        and build.get("status") == "PASS_TWO_SAME_GO127_NATIVE_AMD64_BUILDS"
+        and build.get("failures") == [] and build.get("sourceMutations") == 0
+        and custody.get("schema") == "cherri-performance-two-builds-original-custody/1"
+        and custody.get("status") == "PASS_ORIGINAL_TWO_BUILDS_CURRENT_SOURCE_CUSTODY"
+        and custody.get("failures") == [] and custody.get("sourceAndGitUnchanged") is True
+        and custody.get("toolsUnchanged") is True and custody.get("buildsRepeated") == 0
+        and custody.get("actualBuilds") == 2 and custody.get("actualMetadataCommands") == 2,
+        "ACTUAL_AMD64_BUILD_AND_CUSTODY")
+    require(type(build.get("binaries")) is dict and set(build["binaries"]) == {"fork", "upstream"}
+        and build["binaries"] == custody.get("binaries"), "AMD64_BUILD_CUSTODY_BINARY_JOIN")
+    row = build["binaries"]["fork"]
+    require(type(row) is dict and row.get("source") == AMD64_SOURCE and row.get("tree") == AMD64_TREE
+        and admitted["signerSource"] == {"commitSha": AMD64_SOURCE, "treeSha": AMD64_TREE,
+            "sourceReceiptSHA256": AMD64_CUSTODY_PIN["sha256"]}
+        and admitted["signerBinary"] == AMD64_BINARY_PIN
+        and admitted["signerBuildInfo"] == AMD64_INFO_PIN, "ACTUAL_AMD64_SIGNER_SOURCE")
+    binary, info = row.get("file"), row.get("buildInfo")
+    require(type(binary) is dict and type(info) is dict
+        and binary.get("path") == AMD64_BINARY_PATH
+        and {k: binary.get(k) for k in ("bytes", "sha256")} == AMD64_BINARY_PIN
+        and {k: info.get(k) for k in ("bytes", "sha256")} == AMD64_INFO_PIN,
+        "ACTUAL_AMD64_BINARY_AND_BUILD_INFO")
+    ident = binary.get("identity")
+    require(type(ident) is dict and set(ident) == {"st_dev", "st_ino", "st_mode", "st_uid", "st_gid",
+        "st_nlink", "st_size", "st_mtime_ns", "st_ctime_ns"}
+        and all(type(v) is int for v in ident.values())
+        and ident["st_uid"] == 1001 and ident["st_gid"] == 1000 and ident["st_mode"] == 0o100775
+        and ident["st_nlink"] == 1 and ident["st_size"] == AMD64_BINARY_PIN["bytes"],
+        "ACTUAL_AMD64_BINARY_PHYSICAL_KIND")
+    commands = build.get("commands")
+    require(type(commands) is list and len(commands) == 4
+        and tuple(v.get("name") for v in commands) == AMD64_COMMAND_NAMES, "AMD64_FOUR_ORIGINAL_COMMANDS")
+    owned = set()
+    for command in commands:
+        require(type(command.get("pid")) is int and command["pid"] > 1
+            and command["pid"] == command.get("pgid") == command.get("sid")
+            and command["pid"] not in owned and command.get("status") == "PASS"
+            and command.get("exitCode") == 0 and command.get("error") is None
+            and all(command.get(k) is False for k in ("cancelled", "timedOut", "wholeDeadlineExceeded"))
+            and command.get("cleanup", {}).get("parentReaped") is True
+            and command.get("cleanup", {}).get("after", {}).get("state") == "ABSENT"
+            and command.get("cleanup", {}).get("errors") == []
+            and all(command.get(k, {}).get("complete") is True for k in ("stdout", "stderr")),
+            "AMD64_ORIGINAL_BUILD_PROCESS_CLOSURE")
+        owned.add(command["pid"])
+    for receipt in (build, custody):
+        groups = receipt.get("groups")
+        require(type(groups) is list and len(groups) == 4
+            and tuple(g.get("name") for g in groups) == AMD64_COMMAND_NAMES
+            and {g.get("pgid") for g in groups} == owned
+            and all(g.get("observation", {}).get("state") == "ABSENT" for g in groups),
+            "AMD64_ORIGINAL_AND_CUSTODY_GROUP_CLOSURE")
+    return binary
+
+
+def decode_amd64_build_authority(authority, admitted, info_raw):
+    require(type(authority) is dict and set(authority) == {"schema", "scope", "originals",
+        "nativeSigningObserved", "restoredPairAuthorityReused", "formalAcceptanceGranted"}
+        and authority["schema"] == AMD64_BUILD_SCHEMA
+        and authority["scope"] == "EXISTING_K69AF_NATIVE_AMD64_BUILD_ORIGINALS_ONLY"
+        and all(authority[k] is False for k in ("nativeSigningObserved", "restoredPairAuthorityReused",
+                                               "formalAcceptanceGranted")), "AMD64_BUILD_WRAPPER_SCHEMA")
+    originals = authority["originals"]
+    require(type(originals) is dict and set(originals) == {"buildResult", "buildCustody"},
+            "AMD64_TWO_AUTHENTIC_BUILD_ORIGINALS")
+    decoded = {}
+    for name, expected in (("buildResult", AMD64_BUILD_PIN), ("buildCustody", AMD64_CUSTODY_PIN)):
+        row = originals[name]
+        require(type(row) is dict and set(row) == {"bytes", "sha256", "base64"}
+            and {k: row[k] for k in ("bytes", "sha256")} == expected
+            and type(row["base64"]) is str, "AMD64_ORIGINAL_DECLARED_PIN")
+        raw = base64.b64decode(row["base64"], validate=True)
+        require(len(raw) == expected["bytes"] and sha(raw) == expected["sha256"],
+                "AMD64_AUTHENTIC_ORIGINAL_BYTES")
+        decoded[name] = strict(raw)
+    require(len(info_raw) == AMD64_INFO_PIN["bytes"] and sha(info_raw) == AMD64_INFO_PIN["sha256"]
+        and all(value in info_raw for value in (b"GOOS=linux", b"GOARCH=amd64", b"CGO_ENABLED=0",
+            b"vcs.modified=false", b"vcs.revision=" + AMD64_SOURCE.encode())), "AMD64_ACTUAL_BUILD_INFO_BYTES")
+    return validate_amd64_build_records(decoded["buildResult"], decoded["buildCustody"], admitted)
+
+
+def validate_amd64_runtime_identity(before, binary):
+    ident = binary["identity"]
+    expected = {"path": binary["path"], "bytes": binary["bytes"], "sha256": binary["sha256"],
+        "uid": ident["st_uid"], "gid": ident["st_gid"], "mode": ident["st_mode"] & 0o7777,
+        "dev": ident["st_dev"], "ino": ident["st_ino"], "mtime_ns": ident["st_mtime_ns"],
+        "ctime_ns": ident["st_ctime_ns"]}
+    require(type(before) is dict and before == expected, "ACTUAL_AMD64_SIGNER_RUNTIME_IDENTITY")
 
 
 def validate_originals(intake, files, plan, checked, admitted):
@@ -165,12 +283,17 @@ def validate_originals(intake, files, plan, checked, admitted):
             result.get("signerBuildAuthoritySHA256") and
             sha(files["signer-build-info.original.txt"]) == BUILD_INFO_SHA256 ==
             result.get("signerBuildInfoSHA256"), "SIGNER_AUTHORITY_ORIGINALS")
-    require(authority.get("status") == "PASS_ORIGINAL_PAIR_RESTORED_AND_ACTUAL_CAPABILITIES"
-            and authority.get("compilerSource") == SIGNER_SOURCE
-            and authority.get("sourceUnchanged") is True
-            and authority["products"]["cherri"]["sha256"] == SIGNER_SHA256
-            and authority["products"]["cherri"]["bytes"] == SIGNER_BYTES,
-            "AUTHENTICATED_SIGNER_BUILD")
+    amd64_binary = None
+    if authority.get("schema") == AMD64_BUILD_SCHEMA:
+        amd64_binary = decode_amd64_build_authority(authority, admitted,
+                                                   files["signer-build-info.original.txt"])
+    else:
+        require(authority.get("status") == "PASS_ORIGINAL_PAIR_RESTORED_AND_ACTUAL_CAPABILITIES"
+                and authority.get("compilerSource") == SIGNER_SOURCE
+                and authority.get("sourceUnchanged") is True
+                and authority["products"]["cherri"]["sha256"] == SIGNER_SHA256
+                and authority["products"]["cherri"]["bytes"] == SIGNER_BYTES,
+                "AUTHENTICATED_SIGNER_BUILD")
     before = original_json(files, "signer-before.original.json")
     after = original_json(files, "signer-after.original.json")
     require(before == after == result.get("signerBinary") and
@@ -178,10 +301,13 @@ def validate_originals(intake, files, plan, checked, admitted):
             result.get("signerCompilerCommitSha") == intake.get("signerCompilerCommitSha") ==
             SIGNER_SOURCE and intake.get("signerBinarySHA256") == SIGNER_SHA256,
             "SIGNER_DISTINCT_SOURCE_AND_BYTES")
-    require(type(before.get("path")) is str and before["path"].startswith(
-            "/mnt/development/projects/agent-workspaces/cherri-remote/") and
-            Path(before["path"]).name == "cherri" and before.get("uid") == 1002 and
-            before.get("mode") == 0o700, "ORIGINAL_SIGNER_EXECUTABLE")
+    if amd64_binary is not None:
+        validate_amd64_runtime_identity(before, amd64_binary)
+    else:
+        require(type(before.get("path")) is str and before["path"].startswith(
+                "/mnt/development/projects/agent-workspaces/cherri-remote/") and
+                Path(before["path"]).name == "cherri" and before.get("uid") == 1002 and
+                before.get("mode") == 0o700, "ORIGINAL_SIGNER_EXECUTABLE")
     processes, completed = result.get("processes"), result.get("cases")
     require(type(processes) is list and len(processes) == len(attempt_cases) and
             [p.get("name") for p in processes] == ["sign-" + c for c in attempt_cases]
