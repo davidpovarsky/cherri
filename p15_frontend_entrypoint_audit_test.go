@@ -342,6 +342,9 @@ const p15RP52ApprovedSwiftCompiledShortcut = `private static func compiledShortc
         guard let actualMode = response.mode, actualMode == "v2" || actualMode == "legacy" else {
             throw CompilationDiagnostic(message: "Compiler response did not identify its selected language mode.", line: 1, column: 1)
         }
+        if let sourceSymbols = response.sourceSymbols {
+            _ = try sourceSymbols.validatedNames(for: request, actualMode: actualMode)
+        }
         let signedData = response.signedBase64.flatMap { Data(base64Encoded: $0) }
         return CompiledShortcut(
             name: response.name ?? request.name,
@@ -349,7 +352,8 @@ const p15RP52ApprovedSwiftCompiledShortcut = `private static func compiledShortc
             plist: plist,
             signedShortcut: signedData,
             sourceRequest: request,
-            previewSourceMap: response.previewSourceMap
+            previewSourceMap: response.previewSourceMap,
+            sourceSymbols: response.sourceSymbols
         )
     }`
 
@@ -617,6 +621,8 @@ func TestP15RP52EntrypointSourceBoundaries(t *testing.T) {
 		{"response_map_context_dropped", "response.previewSourceMap == nil || response.previewSourceMap?.document == request.document", "true"},
 		{"response_source_request_relabel", "sourceRequest: request,", "sourceRequest: CherriEditorBuildRequest(source: \"\", mode: \"legacy\", name: \"\"),"},
 		{"response_mode_validation_dropped", "actualMode == \"v2\" || actualMode == \"legacy\"", "actualMode == actualMode"},
+		{"response_source_symbols_validation_dropped", "_ = try sourceSymbols.validatedNames(for: request, actualMode: actualMode)", "_ = sourceSymbols"},
+		{"response_source_symbols_forwarding_dropped", "sourceSymbols: response.sourceSymbols", "sourceSymbols: nil"},
 		{"response_ok_validation_dropped", p15RP52ApprovedSwiftDecode, strings.Replace(p15RP52ApprovedSwiftDecode, "guard response.ok else {", "guard true else {", 1)},
 		{"response_memory_release_dropped", p15RP52ApprovedSwiftDecode, strings.Replace(p15RP52ApprovedSwiftDecode, "defer { CherriFree(resultPointer) }", "defer { _ = resultPointer }", 1)},
 		{"request_cancellation_check_dropped", "try Task.checkCancellation()", "_ = Task.isCancelled"},

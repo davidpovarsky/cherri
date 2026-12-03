@@ -189,7 +189,10 @@ func p15ExtractedFixture(t *testing.T, requirement string, install bool) *p15Ext
 	if err := os.MkdirAll(fixtureRepo, 0755); err != nil {
 		t.Fatal(err)
 	}
-	archiveBytes := p15ExtractedGit(t, root, "archive", f.sourceSHA, "skills/cherri-shortcuts", "LICENSE")
+	// The current Skill wrapper consumes the committed shared Actions provider.
+	// Preserve that source tree in the disposable repository so the production
+	// packager can enforce its own exact payload inventory without fixture drift.
+	archiveBytes := p15ExtractedGit(t, root, "archive", f.sourceSHA, "skills/cherri-shortcuts", "tools/actions-app", "LICENSE")
 	reader := tar.NewReader(bytes.NewReader(archiveBytes))
 	for {
 		header, err := reader.Next()
@@ -209,7 +212,7 @@ func p15ExtractedFixture(t *testing.T, requirement string, install bool) *p15Ext
 			continue
 		}
 		clean := filepath.ToSlash(filepath.Clean(header.Name))
-		if header.Typeflag != tar.TypeReg || (clean != "LICENSE" && !strings.HasPrefix(clean, "skills/cherri-shortcuts/")) || clean != header.Name || strings.Contains(clean, "..") || header.Size > 4<<20 {
+		if header.Typeflag != tar.TypeReg || (clean != "LICENSE" && !strings.HasPrefix(clean, "skills/cherri-shortcuts/") && !strings.HasPrefix(clean, "tools/actions-app/")) || clean != header.Name || strings.Contains(clean, "..") || header.Size > 4<<20 {
 			t.Fatalf("unexpected committed Skill archive entry: %+v", header)
 		}
 		data, err := io.ReadAll(reader)

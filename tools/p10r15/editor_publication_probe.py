@@ -46,7 +46,12 @@ DOCUMENT_CONTROL_NAMES = {
     "observer_cancellation_does_not_publish_diagnostic",
     "observer_revision_captured_after_preparation",
 }
-CONTROL_NAMES = ORIGINAL_CONTROL_NAMES | DOCUMENT_CONTROL_NAMES
+PROVIDER_CONTROL_NAMES = {
+    "provider_activation_blocks_build", "provider_issue_blocks_build",
+    "provider_generation_discards_build", "provider_issue_discards_build",
+    "provider_generation_discards_completion", "provider_filters_completion",
+}
+CONTROL_NAMES = ORIGINAL_CONTROL_NAMES | DOCUMENT_CONTROL_NAMES | PROVIDER_CONTROL_NAMES
 
 # The portable producer compiles without -D DEBUG. Preserve these exact three
 # production observation blocks in its generated source; they remain inactive.

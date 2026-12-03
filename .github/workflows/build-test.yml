@@ -423,7 +423,7 @@ jobs:
 
     - name: Build the current source in this isolated checkout
       run: |
-        go build -v ./...
+        go build -v -trimpath -buildvcs=false ./...
         go build -o cherri .
 
     - name: Reserve this shard's current-run evidence
@@ -500,12 +500,17 @@ jobs:
       run: |
         set -euo pipefail
         if [ -n "$(find "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" -type f -print -quit)" ]; then
-          extra=()
-          if [ "$RUNNER_OS" = Linux ]; then extra+=(--tuples-only); fi
-          python3 -B tools/p10r15/collect_editor_contract_evidence.py \
-            --root "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" \
-            --output "$RUNNER_TEMP/acceptance-editor-capture" \
-            --source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" "${extra[@]}"
+          if [ "$RUNNER_OS" = Linux ]; then
+            python3 -B tools/p10r15/collect_editor_contract_evidence.py \
+              --root "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" \
+              --output "$RUNNER_TEMP/acceptance-editor-capture" \
+              --source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --tuples-only
+          else
+            python3 -B tools/p10r15/collect_editor_contract_evidence.py \
+              --root "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" \
+              --output "$RUNNER_TEMP/acceptance-editor-capture" \
+              --source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+          fi
         fi
 
     - name: Upload original public acceptance producer evidence

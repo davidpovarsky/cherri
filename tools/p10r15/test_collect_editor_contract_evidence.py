@@ -187,5 +187,65 @@ class PublicEditorCaptureTests(unittest.TestCase):
         with zipfile.ZipFile(self.output / "public-editor-evidence.zip") as archive:
             self.assertEqual(archive.namelist(), [])
 
+
+    @unittest.skipUnless(os.name == "posix", "This GitHub collector step runs on Linux and macOS")
+    def test_workflow_collector_platform_arguments_and_failure_propagation(self):
+        # Exercise the actual workflow shell with the system /bin/bash named
+        # by the original GitHub job log. Only the collector is an argv recorder;
+        # this is not evidence of an editor, Swift, or native execution.
+        workflow = (Path(__file__).resolve().parents[2]
+                    / ".github/workflows/build-test.yml").read_text(encoding="utf-8")
+        marker = "    - name: Collect this shard's original editor observations when present\n"
+        self.assertEqual(workflow.count(marker), 1)
+        step = workflow.split(marker, 1)[1].split("\n    - name: ", 1)[0]
+        self.assertEqual(step.count("      run: |\n"), 1)
+        lines = step.split("      run: |\n", 1)[1].splitlines()
+        self.assertTrue(all(not line or line.startswith("        ") for line in lines))
+        script = "\n".join(line[8:] if line else "" for line in lines) + "\n"
+        recorder = ('python3() { printf \'%s\\0\' "$@" > "$CAPTURED_ARGV"; '
+                    'return "$COLLECTOR_STATUS"; }\n')
+        for runner in ("Linux", "macOS"):
+            for present, status in ((False, 0), (True, 0), (True, 7)):
+                with self.subTest(runner=runner, present=present, status=status):
+                    case = self.base / (runner + "-" + str(present) + "-" + str(status))
+                    evidence = case / "editor evidence with spaces"
+                    evidence.mkdir(parents=True)
+                    runner_temp = case / "runner temp with spaces"
+                    runner_temp.mkdir()
+                    recorded = case / "recorded-argv.original"
+                    if present:
+                        (evidence / "receipt.json").write_bytes(b"failed original retained\n")
+                    env = dict(os.environ)
+                    env.pop("BASH_ENV", None)
+                    env.update({
+                        "RUNNER_OS": runner,
+                        "RUNNER_TEMP": str(runner_temp),
+                        "CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT": str(evidence),
+                        "GITHUB_SHA": "a" * 40,
+                        "GITHUB_RUN_ID": "1234",
+                        "CAPTURED_ARGV": str(recorded),
+                        "COLLECTOR_STATUS": str(status),
+                    })
+                    result = subprocess.run(
+                        ["/bin/bash", "--noprofile", "--norc", "-e", "-o", "pipefail", "-c", recorder + script],
+                        env=env, capture_output=True, timeout=5, check=False)
+                    self.assertEqual(result.returncode, status if present else 0, result.stderr)
+                    self.assertEqual(result.stdout, b"")
+                    self.assertEqual(result.stderr, b"")
+                    if not present:
+                        self.assertFalse(recorded.exists())
+                        continue
+                    expected = [
+                        "-B", "tools/p10r15/collect_editor_contract_evidence.py",
+                        "--root", str(evidence),
+                        "--output", str(runner_temp / "acceptance-editor-capture"),
+                        "--source", "a" * 40, "--run-id", "1234",
+                    ]
+                    if runner == "Linux":
+                        expected.append("--tuples-only")
+                    self.assertEqual(recorded.read_bytes(),
+                                     b"".join(argument.encode("utf-8") + b"\0" for argument in expected))
+                    self.assertEqual((evidence / "receipt.json").read_bytes(), b"failed original retained\n")
+
 if __name__ == "__main__":
     unittest.main()

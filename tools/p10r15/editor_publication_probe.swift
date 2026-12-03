@@ -134,6 +134,10 @@ struct ProbePreparationPlan: Sendable {
     }
 }
 
+struct ProbeProviderSession {
+    var generation: UInt64 = 0
+}
+
 @MainActor final class WorkspaceHarness {
     // Controlled document state only. The build request/context value types and
     // current request getter are production source; no file adapter runs here.
@@ -161,6 +165,10 @@ struct ProbePreparationPlan: Sendable {
     var isSigning = false
     var isCompiling = false
     var isApplyingPreviewEdit = false
+    var isActivatingActionsProvider = false
+    var actionsProviderSession = ProbeProviderSession()
+    var providerBuildIssues: [String: String] = [:]
+    var currentProviderBuildIssue: String? { providerBuildIssue(source: document.text) }
     var compiled: CompiledShortcut?
     var diagnostic: CompilationDiagnostic?
     var diagnostics: [CompilationDiagnostic] = []
@@ -169,6 +177,7 @@ struct ProbePreparationPlan: Sendable {
     var catalogStarted: ProbeGate?
     var catalogRelease: ProbeGate?
     var signedWrites = 0
+    func providerBuildIssue(source: String) -> String? { providerBuildIssues[source] }
     func refreshActionCatalog() async {
         if let started = catalogStarted, let release = catalogRelease {
             catalogStarted = nil; catalogRelease = nil
@@ -185,7 +194,11 @@ struct ProbePreparationPlan: Sendable {
     var completionRequest: CherriCompletionRequest
     var contextualCompletions: [CherriCompletionItem] = []
     var completedRequest: CherriCompletionRequest?
+    var providerSession = ProbeProviderSession()
+    var completedProviderGeneration: UInt64 = 0
+    var deniedProviderCompletions: Set<String> = []
     init(_ request: CherriCompletionRequest) { completionRequest = request }
+    func providerPermitsCompletion(_ name: String) -> Bool { !deniedProviderCompletions.contains(name) }
     __ACTUAL_COMPLETION_METHOD__
 }
 
@@ -594,12 +607,88 @@ struct ProbePreparationPlan: Sendable {
         }
     }
 
+    static func providerControls() async {
+        do {
+            let harness = WorkspaceHarness()
+            harness.isActivatingActionsProvider = true
+            let before = CherriCompiler.compileCalls
+            await harness.build(signed: false, liveBuild: true)
+            emit("provider_activation_blocks_build",
+                 CherriCompiler.compileCalls == before && harness.projectAssets.calls == 0
+                 && harness.diagnostic == nil && !harness.isCompiling, observe(harness))
+            reset()
+        }
+        do {
+            let harness = WorkspaceHarness()
+            harness.document.text = "provider-source"
+            harness.providerBuildIssues["provider-source"] = "PROVIDER_REQUIRES_ACTIVATION"
+            harness.compiled = CompiledShortcut(name: "OLD", plist: Data(), signedShortcut: Data())
+            harness.signedURL = URL(fileURLWithPath: "/controlled-no-file-write/OLD")
+            let before = CherriCompiler.compileCalls
+            await harness.build(signed: true)
+            var observation = observe(harness)
+            observation["hasSignedURL"] = harness.signedURL != nil
+            emit("provider_issue_blocks_build",
+                 CherriCompiler.compileCalls == before && harness.projectAssets.calls == 0
+                 && harness.compiled == nil && harness.signedURL == nil
+                 && harness.diagnostic?.message == "PROVIDER_REQUIRES_ACTIVATION"
+                 && !harness.isSigning, observation)
+            reset()
+        }
+        for changeGeneration in [true, false] {
+            let harness = WorkspaceHarness()
+            harness.document.text = "provider-source"
+            let plan = ProbeCompilePlan(source: "provider-source", outcome: .success("STALE"))
+            CherriCompiler.compilePlans.append(plan)
+            let task = Task { await harness.build(signed: false, liveBuild: true) }
+            await plan.started.wait()
+            if changeGeneration {
+                harness.actionsProviderSession.generation += 1
+            } else {
+                harness.providerBuildIssues["provider-source"] = "PROVIDER_BECAME_UNAVAILABLE"
+            }
+            await plan.release.release()
+            await task.value
+            var observation = observe(harness)
+            observation["providerGeneration"] = harness.actionsProviderSession.generation
+            observation["providerBuildIssue"] = harness.currentProviderBuildIssue ?? ""
+            emit(changeGeneration ? "provider_generation_discards_build" : "provider_issue_discards_build",
+                 harness.compiled == nil && harness.publishedBuildRequest == nil
+                 && harness.diagnostic == nil && !harness.isCompiling, observation)
+            reset()
+        }
+        let request = CherriCompletionRequest(source: "sho", selection: NSRange(location: 3, length: 0))
+        for changeGeneration in [true, false] {
+            let harness = CompletionHarness(request)
+            harness.providerSession.generation = 1
+            let label = "CONTROLLED_PROVIDER_ITEM"
+            if !changeGeneration { harness.deniedProviderCompletions.insert(label) }
+            let plan = ProbeCompletionPlan(source: request.source, label: label)
+            CherriCompiler.completionPlans.append(plan)
+            let task = Task { await harness.refreshContextualCompletions(for: request) }
+            await plan.started.wait()
+            if changeGeneration { harness.providerSession.generation += 1 }
+            await plan.release.release()
+            await task.value
+            let published = harness.completedRequest == request
+            let expectedGeneration: UInt64 = changeGeneration ? 0 : 1
+            emit(changeGeneration ? "provider_generation_discards_completion" : "provider_filters_completion",
+                 harness.contextualCompletions.isEmpty && published == !changeGeneration
+                 && harness.completedProviderGeneration == expectedGeneration,
+                 ["items": harness.contextualCompletions.map(\.label), "completed": published,
+                  "completedGeneration": harness.completedProviderGeneration,
+                  "providerGeneration": harness.providerSession.generation])
+            reset()
+        }
+    }
+
     static func main() async {
         await workspaceControls()
         await additionalWorkspaceControls()
         await documentContextControls()
         await completionControls()
-        precondition(controls == 38)
+        await providerControls()
+        precondition(controls == 44)
         print("{\"event\":\"summary\",\"controls\":\(controls),\"failed\":\(failures),\"uiExecuted\":false,\"realCompilerExecuted\":false}")
         if failures != 0 { exit(1) }
     }

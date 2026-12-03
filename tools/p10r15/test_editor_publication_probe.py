@@ -23,7 +23,15 @@ class EditorPublicationProbeIntakeTests(unittest.TestCase):
         controls, summary = probe.inspect_output("\n".join(json.dumps(row) for row in self.control_rows()).encode())
         self.assertEqual(len(probe.ORIGINAL_CONTROL_NAMES), 26)
         self.assertEqual(len(probe.DOCUMENT_CONTROL_NAMES), 12)
-        self.assertEqual(len(controls), 38)
+        prior_names = probe.ORIGINAL_CONTROL_NAMES | probe.DOCUMENT_CONTROL_NAMES
+        self.assertEqual(len(prior_names), 38)
+        observed_names = {row["name"] for row in controls}
+        self.assertEqual(observed_names - prior_names, {
+            "provider_activation_blocks_build", "provider_issue_blocks_build",
+            "provider_generation_discards_build", "provider_issue_discards_build",
+            "provider_generation_discards_completion", "provider_filters_completion",
+        })
+        self.assertEqual(len(controls), 44)
         self.assertEqual(summary["failed"], 0)
 
     def test_rejects_selection_scope_and_summary_mutations(self):
