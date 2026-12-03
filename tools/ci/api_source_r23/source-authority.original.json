@@ -1,0 +1,62 @@
+{
+  "R23": null,
+  "apiPublicMapOriginal": {
+    "bytes": 2473493,
+    "path": "/tmp/cherri-final-source-convergence-20261203-01/publication-proposal-01/api-publication-01/published-file-map.original.json",
+    "sha256": "4ba7078a45bd593b2e595a15f1d6f6c69c14213fa89a679ec642f372af347b1a"
+  },
+  "apiPublicationOriginal": {
+    "bytes": 5707,
+    "path": "/tmp/cherri-final-source-convergence-20261203-01/publication-proposal-01/api-publication-01/result.original.json",
+    "sha256": "7b836fa272b1eb2ecd229ab4c527519651b629db6d4e9c39bb7ad5b8797b0967"
+  },
+  "fileCount": 8628,
+  "filesSHA256": "5c33dc92ef34534c4674b217dcb361f503e5bb9fcb8f412f52bbe8eb7eed2f3c",
+  "formalAcceptance": false,
+  "gitPush": null,
+  "normalConstructor": null,
+  "normalOriginalObjectPublisher": null,
+  "originalApiOperations": [
+    {
+      "bytes": 1826,
+      "path": "/tmp/cherri-final-source-convergence-20261203-01/publication-proposal-01/api-publication-01/mutation-01.original.json",
+      "sha256": "6f52e684d125ee95c30fa5090f025c055811cb421566b8a32d8d10a3510fb68e"
+    },
+    {
+      "bytes": 808,
+      "path": "/tmp/cherri-final-source-convergence-20261203-01/publication-proposal-01/api-publication-01/mutation-02.original.json",
+      "sha256": "f7e3cbe623074c6e17633af8104e1da077a685fffaec8c07178e251801b8c07e"
+    },
+    {
+      "bytes": 518,
+      "path": "/tmp/cherri-final-source-convergence-20261203-01/publication-proposal-01/api-publication-01/mutation-03.original.json",
+      "sha256": "5af2c10f2db13f40067d98cb6eb344817cc18dfbbeec354c698f3bc551804f48"
+    }
+  ],
+  "originalPublicationSchema": "cherri-final-source-convergence-api-publication/1",
+  "originalPublicationStatus": "PASS_SOURCE_CONVERGENCE_PUBLICATION_PENDING_OWN_QUALIFICATION",
+  "parents": [
+    "0273c59f62a1adf331e87a9721ee838a37c8f4c2",
+    "47b74f3aee053faaf7ca7b1af485326446206204"
+  ],
+  "preservedGCPConstructorRefusal": {
+    "floorUnchanged": true,
+    "initialFreeFloorBytes": 5368709120,
+    "invocations": 0,
+    "scope": "Historical original 413da4a9 source construction refusal; not a current ebf9e655f64b88c20e65f3c2fb91f68d87261374 invocation or current capacity observation."
+  },
+  "publicationClassificationMapping": {
+    "basis": "Authenticated three original timestamped tree/commit/branch journals, actual ordered merge parents, all public blobs/directories, exact seven-product union and complete unchanged-ref census; substantive convergence remains unqualified. Original publication bytes and status are preserved.",
+    "originalResultUnchanged": true,
+    "originalStatus": "PASS_SOURCE_CONVERGENCE_PUBLICATION_PENDING_OWN_QUALIFICATION",
+    "schema": "cherri-api-publication-classification-mapping/1",
+    "sourceQualificationPerformed": false,
+    "typedAuthorityClassification": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE"
+  },
+  "publicationStatus": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE",
+  "schema": "cherri-api-source-hosted-authority/1",
+  "source": "ebf9e655f64b88c20e65f3c2fb91f68d87261374",
+  "sourceQualification": null,
+  "sourceRef": "refs/heads/agent/cherri-p10r15-canonical-named-import-convergence-20261203",
+  "tree": "04187931ea39b703d2f19584fd5370eb91f39427"
+}
