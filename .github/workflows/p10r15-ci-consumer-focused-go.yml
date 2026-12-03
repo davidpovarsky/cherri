@@ -1,0 +1,51 @@
+name: Focused mobile source-symbol Go qualification
+
+on:
+  create:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-symbols-official-go-f9bbf690-20261203
+  cancel-in-progress: false
+
+jobs:
+  consumer-focused-go:
+    if: ${{ github.event.ref_type == 'branch' && github.ref == 'refs/heads/probe/cherri-p10r15-mobile-symbols-official-go-f9bbf690-20261203' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out exact controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Check out genuine integrated source
+        uses: actions/checkout@v6
+        with:
+          ref: f9bbf6907eb668c495afac021cad196fc58596e0
+          path: producer
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Set up original Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Set up original Go runtime
+        uses: actions/setup-go@v3
+        with:
+          go-version: '1.24.13'
+      - name: Run the exact thirteen mobile source-symbol parents once
+        timeout-minutes: 21
+        run: python3 -I -B controller/tools/ci/consumer_focused_go/qualify.py
+      - name: Retain complete originals including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: consumer-focused-go-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/consumer-focused-go-${{ github.run_id }}-${{ github.run_attempt }}/evidence
+          if-no-files-found: error
+          retention-days: 14
