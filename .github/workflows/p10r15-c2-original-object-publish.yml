@@ -1,0 +1,51 @@
+name: P10R15 Publish Original C2 Commit
+"on": create
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cherri-c2-original-object-publication-47b74f3a-20261203
+  cancel-in-progress: false
+
+jobs:
+  publish-original-c2:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-c2-original-object-47b74f3a-20261203' &&
+      github.ref == 'refs/heads/probe/cherri-p10r15-c2-original-object-47b74f3a-20261203' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact event controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the unchanged original producer source
+        uses: actions/checkout@v6
+        with:
+          ref: 01c7fb00d3e1f37632df16ef45e204bd437edba8
+          path: producer
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Publish the single exact original adoption object
+        timeout-minutes: 7
+        run: /usr/bin/python3 -I -B controller/tools/ci/c2_original_publish/publish.py
+
+      - name: Retain publication originals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c2-original-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-c2-original-publish-${{ github.run_id }}-1/evidence
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
