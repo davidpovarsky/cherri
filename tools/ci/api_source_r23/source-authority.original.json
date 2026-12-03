@@ -1,0 +1,71 @@
+{
+  "R23": null,
+  "apiPublicMapOriginal": {
+    "bytes": 2473550,
+    "path": "/tmp/cherri-live-signing-terminal-repair-20261203-01/publication-on-ebf9e655-01/api-publication-01/published-file-map.original.json",
+    "sha256": "ff0608ead36d9bb40e03d88b79df01b2c5ec305849ec27d8e0d8160bb09c1d88"
+  },
+  "apiPublicationOriginal": {
+    "bytes": 6664,
+    "path": "/tmp/cherri-live-signing-terminal-repair-20261203-01/publication-on-ebf9e655-01/api-publication-01/result.original.json",
+    "sha256": "cc42841b404edc8198b63353789fbe0196ce55e7a4ccfa7f3c01b5557e935017"
+  },
+  "fileCount": 8629,
+  "filesSHA256": "645306a28db16a8424f9c6482bc6274e8a252be73348696a32d6c5dcd5309439",
+  "formalAcceptance": false,
+  "gitPush": null,
+  "normalConstructor": null,
+  "normalOriginalObjectPublisher": null,
+  "originalApiOperations": [
+    {
+      "bytes": 75804,
+      "path": "/tmp/cherri-live-signing-terminal-repair-20261203-01/publication-on-ebf9e655-01/api-publication-01/mutation01-tree.original.json",
+      "sha256": "fdd3d30398375364638ca45fc0789f106ff29f7f02677246455980aeee7e14a8"
+    },
+    {
+      "bytes": 876,
+      "path": "/tmp/cherri-live-signing-terminal-repair-20261203-01/publication-on-ebf9e655-01/api-publication-01/mutation02-implementation-commit.original.json",
+      "sha256": "2d4ffb08ff5e732eb615e442af4f188e5bf19847871614f727bbfe5dcd04b9af"
+    },
+    {
+      "bytes": 398100,
+      "path": "/tmp/cherri-live-signing-terminal-repair-20261203-01/publication-on-ebf9e655-01/api-publication-01/mutation03-provenance-tree.original.json",
+      "sha256": "c2a1a3f317c493924889668f89bf0af4fe4652fdc9083be308f4c892124a0734"
+    },
+    {
+      "bytes": 818,
+      "path": "/tmp/cherri-live-signing-terminal-repair-20261203-01/publication-on-ebf9e655-01/api-publication-01/mutation04-provenance-commit.original.json",
+      "sha256": "786cf3bcbcebbdd64ffb0b3db34363f0534f4c088eb6b9982e0539f686331f66"
+    },
+    {
+      "bytes": 492,
+      "path": "/tmp/cherri-live-signing-terminal-repair-20261203-01/publication-on-ebf9e655-01/api-publication-01/mutation05-branch.original.json",
+      "sha256": "12b3025456c997b1433d0a008b0e4b363bffdda4d2b5fb14d39176eab83c0cef"
+    }
+  ],
+  "originalPublicationSchema": "cherri-live-terminal-source-api-development-publication-originals/1",
+  "originalPublicationStatus": "PASS_API_DEVELOPMENT_PUBLICATION_ONLY",
+  "parents": [
+    "40d85f853861b9f932a01f53ce17934ce079b206"
+  ],
+  "preservedGCPConstructorRefusal": {
+    "floorUnchanged": true,
+    "initialFreeFloorBytes": 5368709120,
+    "invocations": 0,
+    "scope": "Historical original 413da4a9 source construction refusal; not a current 74a4a637 invocation or current capacity observation."
+  },
+  "publicationClassificationMapping": {
+    "basis": "Authenticated five API mutations, actual public commit/tree/branch and complete unchanged-ref census; API-created development source remains unqualified. Original publication bytes and status are preserved.",
+    "originalResultUnchanged": true,
+    "originalStatus": "PASS_API_DEVELOPMENT_PUBLICATION_ONLY",
+    "schema": "cherri-api-publication-classification-mapping/1",
+    "sourceQualificationPerformed": false,
+    "typedAuthorityClassification": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE"
+  },
+  "publicationStatus": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE",
+  "schema": "cherri-api-source-hosted-authority/1",
+  "source": "74a4a63708399959e1452538ae7709bfd5637b80",
+  "sourceQualification": null,
+  "sourceRef": "refs/heads/agent/cherri-p10r15-live-signing-terminal-20261203",
+  "tree": "e23b6f5af8222fc6cbd6e0109e95a5d1b75d4a49"
+}
