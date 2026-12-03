@@ -4314,6 +4314,24 @@
       "name": "P10R15 native Actions tests enrolled in the retained iOS evidence collector",
       "note": "This additive collector accompanies the same actual native consumer implementation. It does not establish a successful app build, provider inventory, native execution or final157 acceptance. Bind firstForkCommit only to the real implementation.",
       "reason": "The native consumer adds48 source-authored ActionsProviderCatalogTests methods. Original evidence collection must account for the complete prospective157-method Cherri suite without dropping any existing tests or acceptance predicates."
+    },
+    {
+      "change": "Resolve real true/false executables through os.defpath rather than user PATH, and canonicalize only newly created test-owned temporary roots. Preserve retained external roots, all original assertions and production path/process guards.",
+      "evidence": "Actual failed run46999813405 original job log1353b816cd2870948954b5663b272e3bba6414f9c7bcc158b3d92b928b36a76a; eight source files preserve all113 test methods and their assertion AST. New tests are not yet executed.",
+      "firstForkCommit": "50f004086e2c0b5f77f1a08fbb3699c3e4424079",
+      "locations": [
+        "tools/shortcuts-simulator-qa/test_native_caller_hosted_run.py",
+        "tools/shortcuts-simulator-qa/test_native_caller_input_observation.py",
+        "tools/shortcuts-simulator-qa/test_native_caller_input_owner.py",
+        "tools/shortcuts-simulator-qa/test_native_complete_controller.py",
+        "tools/shortcuts-simulator-qa/test_native_complete_custody.py",
+        "tools/shortcuts-simulator-qa/test_native_complete_project_inventory.py",
+        "tools/shortcuts-simulator-qa/test_native_dedicated53_lifecycle.py",
+        "tools/shortcuts-simulator-qa/test_native_signed_caller_input_owner.py"
+      ],
+      "name": "P10R15 hosted QA control portability without guard relaxation",
+      "note": "Test scaffolding repair only. No native invocation, process closure, File-class outcome or formal acceptance granted. Existing177 infrastructure rows and77 actions must remain unchanged, and firstForkCommit must bind the real implementation.",
+      "reason": "Actual xcode-27 preflight exposed missing hardcoded /bin control binaries and symlinked operating-system temporary paths before the intended negative/positive assertions."
     }
   ]
 }
