@@ -496,6 +496,9 @@ func buildLegacySourceForEntry(entry catalogActionInfo, actionCategoryMap map[st
 	}
 
 	switch entry.Name {
+	case "deleteShortcuts":
+		b.WriteString("#include 'actions/shortcuts'\ndeleteShortcuts(getShortcuts())\n")
+		return b.String()
 	case "convertMeasurement":
 		b.WriteString("convertMeasurement(Ask, \"Length\", \"m\")\n")
 		return b.String()
@@ -557,6 +560,9 @@ func buildV2SourceForEntry(entry catalogActionInfo, reg *schema.Registry) string
 	}
 
 	switch entry.Name {
+	case "deleteShortcuts":
+		b.WriteString("deleteShortcuts(getShortcuts())\n")
+		return b.String()
 	case "mustOutput":
 		b.WriteString("mustOutput(\"sample\", response: \"resp\")\n")
 		return b.String()

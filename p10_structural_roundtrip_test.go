@@ -987,6 +987,9 @@ func verifyCatalogActionParameterContract(entry catalogActionInfo, reg *schema.R
 	} else if !entry.Builtin && entry.Category != "" && entry.Category != "basic" && entry.Category != "builtin" {
 		fmt.Fprintf(&header, "#include 'actions/%s'\n", entry.Category)
 	}
+	if entry.Name == "deleteShortcuts" {
+		header.WriteString("#include 'actions/shortcuts'\n")
+	}
 	hdr := header.String()
 
 	lastReq := lastRequiredParamIndex(entry)
@@ -1433,7 +1436,11 @@ func verifyCatalogActionParameterContract(entry catalogActionInfo, reg *schema.R
 				callArgs = []string{"@dynVar", "\"Length\"", "\"m\""}
 			} else if entry.Name == "measurement" && dynParamIdx == 0 {
 				callArgs = []string{"@dynVar", "\"Length\"", "\"m\""}
+			} else if entry.Name == "deleteShortcuts" && dynParamIdx == 0 {
+				varInit = "const dynVar = getShortcuts()"
+				callArgs = []string{"dynVar"}
 			}
+			dynReference := callArgs[dynParamIdx]
 			dynSrc := hdr + varInit + "\n" + fmt.Sprintf("%s(%s)\n", entry.Name, strings.Join(callArgs, ", "))
 			dynResp := compileForMobileMode(dynSrc, "DynRef_"+entry.Name, "legacy", false)
 			if !dynResp.OK {
@@ -1442,10 +1449,10 @@ func verifyCatalogActionParameterContract(entry catalogActionInfo, reg *schema.R
 					SubKind:          "DYNAMIC_VARIABLE_ACCEPTED",
 					TestName:         "DynamicReference_" + entry.Name,
 					TestInput:        strings.TrimSpace(dynSrc),
-					ExpectedBehavior: fmt.Sprintf("parameter %s (%s) accepts dynamic variable @dynVar", pDyn.Name, pDyn.Type),
+					ExpectedBehavior: fmt.Sprintf("parameter %s (%s) accepts dynamic variable %s", pDyn.Name, pDyn.Type, dynReference),
 					ActualBehavior:   "compile failed: " + dynResp.Error,
 					EvidenceRef:      "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#DynamicReference",
-					FailureReason:    fmt.Sprintf("dynamic variable @dynVar rejected for parameter %s: %s", pDyn.Name, dynResp.Error),
+					FailureReason:    fmt.Sprintf("dynamic variable %s rejected for parameter %s: %s", dynReference, pDyn.Name, dynResp.Error),
 				}
 			} else {
 				dynPlist, _ := base64.StdEncoding.DecodeString(dynResp.PlistBase64)
@@ -1459,7 +1466,7 @@ func verifyCatalogActionParameterContract(entry catalogActionInfo, reg *schema.R
 						ExpectedBehavior: "emitted plist preserves dynamic variable attachment (VariableName/OutputUUID)",
 						ActualBehavior:   "emitted plist lost dynamic reference to dynVar",
 						EvidenceRef:      "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#DynamicReference",
-						FailureReason:    fmt.Sprintf("dynamic reference @dynVar was lost in emitted plist for %s", entry.Name),
+						FailureReason:    fmt.Sprintf("dynamic reference %s was lost in emitted plist for %s", dynReference, entry.Name),
 					}
 				} else {
 					res.DynamicReference = DimensionCheckEvidence{
@@ -1467,7 +1474,7 @@ func verifyCatalogActionParameterContract(entry catalogActionInfo, reg *schema.R
 						SubKind:          "DYNAMIC_VARIABLE_ACCEPTED",
 						TestName:         "DynamicReference_" + entry.Name,
 						TestInput:        strings.TrimSpace(dynSrc),
-						ExpectedBehavior: fmt.Sprintf("parameter %s accepts @dynVar and serializes dynamic reference token", pDyn.Name),
+						ExpectedBehavior: fmt.Sprintf("parameter %s accepts %s and serializes dynamic reference token", pDyn.Name, dynReference),
 						ActualBehavior:   "verified dynamic variable token in emitted plist",
 						EvidenceRef:      "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#DynamicReference",
 					}

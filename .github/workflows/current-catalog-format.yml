@@ -3,7 +3,7 @@ name: Current catalog source formatting
 on:
   push:
     branches:
-      - agent/cherri-p10r15-late-language-source-20261204
+      - agent/cherri-p10r15-catalog-fixture-source-20261204
 
 permissions:
   contents: read
@@ -40,11 +40,11 @@ jobs:
           from pathlib import Path
           import hashlib, importlib.util, json, os, platform, re, shutil, stat, sys
           
-          EXPECTED_BRANCH = 'refs/heads/agent/cherri-p10r15-late-language-source-20261204'
+          EXPECTED_BRANCH = 'refs/heads/agent/cherri-p10r15-catalog-fixture-source-20261204'
           WORKFLOW = '.github/workflows/current-catalog-format.yml'
-          EXPECTED_INPUTS = {'actions_std.go': {'bytes': 119136, 'gitBlob': 'a9e4dec677d981246f081d6b83f07ac7c9527d24', 'mode': '100644', 'sha256': '3528e80c733f347ffb38db74609b29bc8155479e52e3c53a33745d3f7c79d6d6'}, 'apple_app_intents_delete_shortcuts_test.go': {'bytes': 21829, 'gitBlob': '3ab56b72d6565fbf6b84844d6f224dc50b7e31f9', 'mode': '100644', 'sha256': 'f5f20417f1e6c22e3701020a5a40c354de3ab79d9005dc6c4e9c175b3dba91f8'}, 'catalog_completion_propagation_test.go': {'bytes': 1632, 'gitBlob': '66fe595b42b4907052b2e0253e76d76615a54f2f', 'mode': '100644', 'sha256': '8722aff5ba85188559907d92cae66ef6a66b65f38700f18ade2bfe46955c6cc5'}}
-          SOURCE_PROPOSAL = {'bytes': 3828, 'sha256': '0f7b8ed5fbb18609e974bb523f723572f2b8b3e8a622f629ae2b3132d031ef4f'}
-          SOURCE_MANIFEST = {'bytes': 81930, 'sha256': 'ce71153465c06ba35f0e085eb68eab05571cd9f89f40909eb6839973eb110ee8'}
+          EXPECTED_INPUTS = {'p10_catalog_execution_test.go': {'bytes': 28024, 'gitBlob': 'f8c5b54833f1c706b6a6246a1d249a1a6777ac9f', 'mode': '100644', 'sha256': '338ef7ad36d5f824fc8bc4c00ba8f029c5f05f535d9ba131d9ba0ad96442c0ee'}, 'p10_delete_shortcuts_catalog_fixture_test.go': {'bytes': 6831, 'gitBlob': 'a365fb80b66b1d235c89948e401922e65eafa2ee', 'mode': '100644', 'sha256': 'e0078525ac89f64805f6070dba458cdd03859a8c1668e9192779e00d6636c0b2'}, 'p10_structural_roundtrip_test.go': {'bytes': 90633, 'gitBlob': '00ff702f915d1670af0a24b37124a22f65c337bd', 'mode': '100644', 'sha256': 'b17ede607d84781cf9dc27aaef01a56d8e382d2653cf7fb53794bda9d3719f22'}}
+          SOURCE_PROPOSAL = {'bytes': 4891, 'sha256': '3f0714bff13a166fc1b3a87841a15dea9d42fe9b13d5fcd8e1696abc16bf800e'}
+          SOURCE_MANIFEST = {'bytes': 3411, 'sha256': 'ef649eeef0bab3eb3fa3280bf6bfe27eb6b96813fa4ffb817d5054319e5593bd'}
           HELPER_SHA256 = '4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85'
           EXPECTED_GO_VERSION = 'go1.27.4'
           
