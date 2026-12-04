@@ -7,6 +7,7 @@ struct NativeSourceParameterBrowser: View {
     var direct: Bool = false
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var query = ""
     @State private var active: NativeSourceExpressionIndex.Region?
 
@@ -41,7 +42,7 @@ struct NativeSourceParameterBrowser: View {
                                 .font(.caption).foregroundStyle(.secondary)
                             Text(verbatim: expression(region))
                                 .font(.system(.subheadline, design: .monospaced))
-                                .foregroundStyle(.secondary).lineLimit(2)
+                                .foregroundStyle(.secondary).lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                                 .environment(\.layoutDirection, .leftToRight)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -98,6 +99,7 @@ struct NativeSourceExpressionView: View {
     let onSave: (String) async throws -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var draft: String
     @State private var child: Child?
     @State private var error: String?
@@ -273,7 +275,7 @@ struct NativeSourceExpressionView: View {
         } label: {
             Text(verbatim: value)
                 .font(.system(.subheadline, design: .monospaced))
-                .lineLimit(2)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                 .foregroundStyle(.tint)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .environment(\.layoutDirection, .leftToRight)

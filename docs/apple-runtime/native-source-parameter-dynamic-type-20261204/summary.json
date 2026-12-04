@@ -1,0 +1,121 @@
+{
+  "schema": "native-source-parameter-dynamic-type-source-summary/v1",
+  "status": "SOURCE_ONLY",
+  "date": "2026-12-04",
+  "source": {
+    "base": "67a4d4e4f3c46d91a31d214008469ccb4b721e90",
+    "baseTree": "4ed121a86970dbbdc3d386f934cf8f00c6d513cc",
+    "separatelyInspectedCurrentPublicSource": "48fdd93b6843fad6c8045b6cffe7fc10e0525d78",
+    "currentFileEqualsIsolatedPreimage": true,
+    "implementation": "2b30f7704a5dcf637c2f87bb5e00b0350d38a5fd",
+    "tree": "91fe0ca98c7b4363261c01856137cb2f6eb23ba2",
+    "path": "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift",
+    "mode": "100644",
+    "before": {
+      "bytes": 15926,
+      "sha256": "7be886fa45fa2bc745c831ee8e111172de9282a38b32cfb3ce7a948f538f9189"
+    },
+    "after": {
+      "bytes": 16142,
+      "sha256": "42b554bc85fb2e480de90f514a11b5483b2df0280e3c62c6f0cbfdfa21d6c268",
+      "gitBlob": "958337a5d05bd0c414ccf763063f69cdeb43a537"
+    },
+    "changedFiles": 1,
+    "environmentReadersAdded": 2,
+    "conditionalLineLimits": 2,
+    "completeInverseRestoresPreimage": true
+  },
+  "behavior": {
+    "sourceProvenPriorState": "Both existing previews used an unconditional lineLimit(2).",
+    "nonAccessibilitySizeLineLimit": 2,
+    "accessibilitySizeLineLimit": null,
+    "scope": [
+      "Source parameter row expression",
+      "Nested expression value"
+    ],
+    "unchanged": [
+      "Verbatim expression/value bytes",
+      "Local code LTR direction",
+      "Full accessibility labels and hints",
+      "Field identifiers",
+      "Navigation and editor controls",
+      "Validation and edit handlers",
+      "Source ranges",
+      "Localization resources",
+      "Existing test files"
+    ],
+    "actualNativeClippingObservation": false,
+    "visualOrVoiceOverAcceptance": false
+  },
+  "qualification": {
+    "newTestMethods": 0,
+    "executedTestMethods": 0,
+    "runtimeInvocations": 0,
+    "swiftCompilerInvocations": 0,
+    "cherriCompilerInvocations": 0,
+    "sdkTypechecks": 0,
+    "nativeUIRuns": 0,
+    "voiceOverRuns": 0,
+    "astProductTests": 0,
+    "ownerStaticReview": {
+      "sha256": "95b001869b36573f0659bc6a55b39104667d74a6336211be7350dd58b7dde14c",
+      "checks": 85,
+      "materializedBodies": 72,
+      "leafIdentities": 9332
+    },
+    "independentSourceReview": {
+      "sha256": "fe505a4be10a32a5821fa8b2225676e03cb0de90249d23489c9f71ac70ec1f9a",
+      "status": "PASS_SOURCE_ONLY",
+      "checks": 104,
+      "recordReads": 90,
+      "materializedBodies": 72,
+      "leafIdentities": 9332,
+      "findings": []
+    },
+    "identityBoundary": "All path/mode/Git leaf identities were compared; 72 materialized bodies were read. This is not 9332 blob-body reads or test executions.",
+    "unchangedTestBindings": {
+      "ios/CherriUITests/NativeSourceParameterUITests.swift": "64f1be726ba66ccbfb317646df66cf1dba8fecbde767692d4421d082033aad66",
+      "ios/CherriUITests/NativeSourceParameterLocalizationUITests.swift": "acf7f622d58d6b8695b59c256f4e8f82f9d62d6c6726f08f98c50fc760c1df51"
+    },
+    "existingTestsReplayed": false,
+    "nativeAdoption": "Existing native integration owner retains runtime qualification; no new global waiting condition."
+  },
+  "apiSources": [
+    "https://developer.apple.com/documentation/swiftui/environmentvalues/dynamictypesize",
+    "https://developer.apple.com/documentation/swiftui/dynamictypesize/isaccessibilitysize",
+    "https://developer.apple.com/documentation/swiftui/environmentvalues/linelimit"
+  ],
+  "ownerVerifiedPublication": {
+    "sourceClassifiedBeforeRemoteObjects": true,
+    "classificationSHA256": "691e00863ada40c8156daf94b7ad4a48e8424edc0fbbee916a076854c2933dff",
+    "canonicalReadbackSHA256": "c6a5a70ca35aeff05f704f83efaff817b995dd00fa5fc81304fd4c31fb37141c",
+    "leafIdentityCount": 9332,
+    "changedBodyReadbacks": 1,
+    "parentAndBranchExact": true,
+    "localCanonicalCommitHashMatched": true,
+    "attribution": "Owner Git/source readback, not a repeated independent peer or native test."
+  },
+  "ownerVerifiedPrivateCustody": {
+    "archiveSHA256": "6173391f09b8eb6f0316cf27a93e8c6d88aba3df60e06cacc42b79e5c2c3c62e",
+    "archiveBytes": 2840474,
+    "recordCount": 59,
+    "archiveMemberCountIncludingInventory": 60,
+    "allMembersByteVerified": true,
+    "saveAcknowledged": true,
+    "originalPendingSealUnchanged": true,
+    "attribution": "Owner archive-member verification and later actual provider acknowledgement; no second peer archive replay."
+  },
+  "retainedFailures": [
+    "Intake reader type assumption before source authoring; the original transcript boundary is recorded.",
+    "Independent review helper counted both opening and closing hunk markers; the failed record and helper preimage are retained.",
+    "Initial update of an absent branch returned 422; subsequent dedicated branch creation succeeded. The rejected response was not restamped."
+  ],
+  "limits": [
+    "No native baseline clipping or geometry measurement.",
+    "No final layout, scroll visibility or VoiceOver acceptance.",
+    "No Swift, SDK, XCTest, Cherri compiler, signing or native runtime execution for this component.",
+    "The isolated base is not the complete current primary application composition.",
+    "No combined-application, compiler-semantic, release or deployment acceptance.",
+    "Only authored source and two summaries are public; raw evidence and provider identifiers remain excluded."
+  ]
+}
