@@ -17,13 +17,14 @@ struct DocumentationSearchView: View {
                 if let index {
                     VStack(spacing: 0) {
                         HStack {
-                            Text("Include migration reference")
+                            Text(DocumentationText.text("Include migration reference"))
                             Spacer()
                             // Keep the native switch's interaction area separate from the row label.
-                            Toggle("Include migration reference", isOn: $includeMigration)
+                            Toggle(DocumentationText.text("Include migration reference"), isOn: $includeMigration)
                                 .labelsHidden()
                                 .toggleStyle(.switch)
                                 .fixedSize()
+                                .accessibilityHint(DocumentationText.text("Includes historical examples in search results."))
                                 .accessibilityIdentifier("docsMigrationToggle")
                         }
                         .font(.subheadline)
@@ -46,10 +47,11 @@ struct DocumentationSearchView: View {
                                     .accessibilityLabel(Text(section.title + ", " + section.documentTitle))
                                     // Grouping the row must retain its actionable navigation role.
                                     .accessibilityAddTraits(.isButton)
+                                    .accessibilityHint(DocumentationText.text("Opens this documentation section."))
                                     .accessibilityIdentifier("docsResult_" + section.id)
                                 }
                             } footer: {
-                                Text("Cherri \(index.languageVersion) documentation · Available offline")
+                                Text(DocumentationText.offlineSummary(version: index.languageVersion))
                             }
                         }
                         // A new query starts at its highest-ranked result, rather
@@ -63,23 +65,24 @@ struct DocumentationSearchView: View {
                         }
                     }
                 } else if let loadError {
-                    ContentUnavailableView("Documentation Unavailable",
+                    ContentUnavailableView(DocumentationText.text("Documentation Unavailable"),
                                            systemImage: "doc.text.magnifyingglass",
                                            description: Text(loadError))
                         .accessibilityIdentifier("docsLoadError")
                 } else {
-                    ProgressView("Loading documentation…")
+                    ProgressView(DocumentationText.text("Loading documentation…"))
                 }
             }
-            .navigationTitle("Documentation")
+            .navigationTitle(DocumentationText.text("Documentation"))
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: "Search current documentation")
+                        prompt: Text(DocumentationText.text("Search current documentation")))
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(DocumentationText.text("Done")) { dismiss() }
+                        .accessibilityHint(DocumentationText.text("Closes documentation and returns to the editor."))
                         .accessibilityIdentifier("docsDoneButton")
                 }
             }
@@ -96,7 +99,7 @@ struct DocumentationSearchView: View {
                 } catch is CancellationError {
                     return
                 } catch {
-                    loadError = error.localizedDescription
+                    loadError = DocumentationText.errorDescription(error)
                 }
             }
         }
@@ -127,7 +130,7 @@ private struct DocumentationSectionView: View {
                     .font(.title2.bold())
                     .accessibilityIdentifier("docsSectionTitle")
                 if section.migrationOnly {
-                    Label("Migration reference", systemImage: "arrow.triangle.branch")
+                    Label(DocumentationText.text("Migration reference"), systemImage: "arrow.triangle.branch")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -135,7 +138,7 @@ private struct DocumentationSectionView: View {
                     if block.kind == "code" {
                         VStack(alignment: .leading, spacing: 6) {
                             if block.language == "cherri-legacy" {
-                                Text("Legacy example · Migration only")
+                                Text(DocumentationText.text("Legacy example · Migration only"))
                                     .font(.caption.bold())
                             }
                             ScrollView(.horizontal) {
