@@ -1,0 +1,61 @@
+name: Produce Current Original 56 Gates
+
+"on": create
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cherri-full56-native202-06bc39dd-20261204
+  cancel-in-progress: false
+
+jobs:
+  original-full56:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-full56-native202-06bc39dd-20261204' &&
+      github.ref == 'refs/heads/probe/cherri-p10r15-full56-native202-06bc39dd-20261204' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out the exact event controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the qualified original source
+        uses: actions/checkout@v6
+        with:
+          ref: 06bc39dd245e7fafb4f641d6eb8035bec01b23cb
+          path: producer
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up the observed Python version
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.15.2'
+
+      - name: Set up the unchanged CI Go version
+        uses: actions/setup-go@v3
+        with:
+          go-version: '1.24.13'
+
+      - name: Produce and verify the original current-source 56-gate report
+        timeout-minutes: 32
+        run: python3 -I -B controller/tools/ci/full56_original/run_full56.py
+
+      - name: Retain complete original producer and source closure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full56-original-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-full56-original-${{ github.run_id }}-1/evidence
+          if-no-files-found: error
+          retention-days: 30
