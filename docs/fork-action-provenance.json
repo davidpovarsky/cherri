@@ -1793,6 +1793,98 @@
         "This is an original share-extension action, not an AppIntentDescriptor action.",
         "No photo was posted or user content queried; tests verify authoring and structural native fidelity."
       ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "3b1ecca09f4de3a72f52624efa8724fda10788c3",
+      "evidence": "docs/apple-runtime/builtins-media-settings-20261204.md; tests/apple-builtin-media-settings-metadata-20261204.json; 152 distinct named focused PASS checks including 96 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "setAlwaysOnDisplay",
+      "identifier": "is.workflow.actions.display.always-on.set",
+      "upstreamLocation": "actions/settings.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/settings.cherri",
+        "builtin_actions_media_settings_test.go",
+        "tests/apple-builtin-media-settings-metadata-20261204.json"
+      ],
+      "change": "Add native Always On Display setting through the original toggleSet macro with OnValue, optional ShowWhenRun and verified Desktop exclusion.",
+      "reason": "The native Apple definition and generated parameter states exist, but the canonical catalog lacked the set callable.",
+      "notes": [
+        "The original macro keeps status required and omits the native default operation key; its behavior is unchanged.",
+        "ShowWhenRun keeps the observed true default. Hardware capability and signed execution remain unverified."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "3b1ecca09f4de3a72f52624efa8724fda10788c3",
+      "evidence": "docs/apple-runtime/builtins-media-settings-20261204.md; tests/apple-builtin-media-settings-metadata-20261204.json; 152 distinct named focused PASS checks including 96 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "toggleAlwaysOnDisplay",
+      "identifier": "is.workflow.actions.display.always-on.set",
+      "upstreamLocation": "actions/settings.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/settings.cherri",
+        "builtin_actions_media_settings_test.go",
+        "tests/apple-builtin-media-settings-metadata-20261204.json"
+      ],
+      "change": "Expose the native toggle variant through the same original macro and action identifier, with operation toggle and no OnValue.",
+      "reason": "Native state serialization verifies a distinct toggle variant of the missing Always On Display action.",
+      "notes": [
+        "Two callables share one native identifier and are selected by their original parameter shapes.",
+        "The definition is excluded from macOS authoring using the existing !mac modifier; no display setting was changed."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "3b1ecca09f4de3a72f52624efa8724fda10788c3",
+      "evidence": "docs/apple-runtime/builtins-media-settings-20261204.md; tests/apple-builtin-media-settings-metadata-20261204.json; 152 distinct named focused PASS checks including 96 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "getiTunesArtistDetail",
+      "identifier": "is.workflow.actions.properties.itunesartist",
+      "upstreamLocation": "actions/media.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/media.cherri",
+        "builtin_actions_media_settings_test.go",
+        "tests/apple-builtin-media-settings-metadata-20261204.json"
+      ],
+      "change": "Add the native artist-property getter with WFInput, seven observed property keys and a consumable dynamic output.",
+      "reason": "Apple exposes a public WFContentItemPropertiesAction for iTunes artists without a matching named callable in the catalog.",
+      "notes": [
+        "The native enumeration is taken from the original generated parameter definition, not inferred from another content type.",
+        "Compilation and strict native import preserve output UUID references; no store service request was executed."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "3b1ecca09f4de3a72f52624efa8724fda10788c3",
+      "evidence": "docs/apple-runtime/builtins-media-settings-20261204.md; tests/apple-builtin-media-settings-metadata-20261204.json; 152 distinct named focused PASS checks including 96 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "getiTunesProductDetail",
+      "identifier": "is.workflow.actions.properties.itunesstore",
+      "upstreamLocation": "actions/media.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/media.cherri",
+        "builtin_actions_media_settings_test.go",
+        "tests/apple-builtin-media-settings-metadata-20261204.json"
+      ],
+      "change": "Add the native iTunes-product property getter with fifteen exact native property keys and the existing variable-input and result contracts.",
+      "reason": "The original Apple provider and state serializer verify a missing public iTunes-product callable.",
+      "notes": [
+        "Artist and product property domains remain distinct, including their invalid-choice rejection cases.",
+        "No default property, OS version, App Intent descriptor, Team identifier or UUID was invented."
+      ]
     }
   ],
   "infrastructure": [
