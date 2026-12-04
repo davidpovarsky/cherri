@@ -1,0 +1,135 @@
+{
+  "schema": "inspector-action-container-hints-qualification/v1",
+  "status": "QUALIFIED_COMPONENT_IMPLEMENTATION_PUBLISHED",
+  "sourceBase": "2507fda144880e9891c03eff67da041f7bb0d3d8",
+  "sourceImplementationCommit": "c34716569851ce784d700b231e40d08bda21758c",
+  "scope": "Four original container-hint truthiness conditions require literal Boolean true. Existing grouping, identity, raw observations, coverage and geometry logic remain unchanged.",
+  "source": {
+    "tools/shortcuts-simulator-qa/editor_inspector.py": {
+      "sha256": "61a901f9f6c07803d0a5d8814bdfdd6ecd5f91cad46ba82c88b9695aeed363f6",
+      "gitBlob": "b4f37c9cd48583a9f445b1015986cbba67a8506a",
+      "bytes": 37094
+    },
+    "tools/shortcuts-simulator-qa/test_editor_action_container_hints.py": {
+      "sha256": "b9937d085952c7ee0f528b774b559daf2f53733df5af5c46a01681c4c387b0a3",
+      "gitBlob": "cdc3022a354bc2af81e640c80bbabb03fe51cf80",
+      "bytes": 11483
+    }
+  },
+  "intake": {
+    "observations": 20,
+    "falsePassMatchObservations": 2,
+    "phantomParameterCardObservations": 2,
+    "wrapperSuppressingRealChildrenObservations": 2,
+    "synthetic": true,
+    "newAppleCapture": false,
+    "originalReceiptSHA256": "fddd18bd06c589f02c259d5411e90a3bafa9b80dad58a16ef5f13a9847481046",
+    "originalObservationSHA256": "c35d01a50d72f03e9a519d98689c8770a138b3df6ae4f0d82a6e91fe8182ed66",
+    "causalObservations": 6,
+    "qualificationMethodsAreSeparateFromIntakeObservations": true,
+    "phantomAndWrapperCasesRemainNeedsReviewOnOriginal": true
+  },
+  "qualification": {
+    "baseline": {
+      "methods": 14,
+      "passed": 10,
+      "failedMethods": 4,
+      "failureSubcases": 24,
+      "errors": 0,
+      "skipped": 0,
+      "exitCode": 1,
+      "startedAt": "2026-12-04T16:16:35.008828+00:00",
+      "finishedAt": "2026-12-04T16:16:35.230200+00:00",
+      "receiptSHA256": "e4c282d041f08264fe451329eb7de98516a2f3a4b1556457e8e9dc4219d664e1"
+    },
+    "candidate": {
+      "methods": 181,
+      "passed": 181,
+      "failedMethods": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "startedAt": "2026-12-04T16:16:45.397244+00:00",
+      "finishedAt": "2026-12-04T16:17:01.648220+00:00",
+      "receiptSHA256": "d93b07929ce6c7c1f0849ca397f5b33b314584be4e4ebe8773cc1c456fbcbadc"
+    },
+    "existingMethodsByteExact": 167,
+    "existingWholeFilesByteExact": 12,
+    "newMethods": 14,
+    "inputFilesPerLane": 401,
+    "inputMapsBeforeAfterExact": true,
+    "rawCommandStreams": 4,
+    "baselineExistingSuiteReplayed": false,
+    "candidateRunCount": 1,
+    "newCausalMethods": 4,
+    "newControlMethods": 10,
+    "originalFailuresPreserved": true,
+    "positiveBaselineControlMethods": 10,
+    "driverSHA256": "3e56e35967b387c616d1c604a23c5b47197224c50dcce2ce2ab51bb106b7736a",
+    "manifestSHA256": "1631c80356b8387f9567acb32c7eea656983f8a4abc3074c4f3ea684e24cd5d9",
+    "unchangedCollectorSHA256": "41b8e50d57ffee16bd7d60f5dc19d67f770ff5080f03c41cdd78fa289b25b274"
+  },
+  "newTestIDs": [
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_equal_adjacent_hinted_actions_remain_distinct",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_false_and_missing_hints_remain_unproven",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_legacy_true_false_and_missing_hint_policy_is_preserved",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_malformed_hints_do_not_promote_parameter_cells",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_malformed_wrapper_hints_keep_real_children",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_nested_card_native_identity_remains_independent_of_hint",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_numeric_and_container_hints_do_not_promote_other_nodes",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_original_canvas_groups_do_not_require_a_true_hint",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_string_hints_do_not_promote_other_nodes",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_true_hint_does_not_override_editor_coverage",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_true_hint_does_not_override_visibility_or_geometry",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_true_hint_preserves_exact_action_and_value_evidence",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_true_outer_hint_preserves_existing_wrapper_policy",
+    "test_editor_action_container_hints.EditorActionContainerHintTests.test_true_parameter_hint_does_not_invent_native_identity"
+  ],
+  "sourcePeer": {
+    "sha256": "da364a533f948efb61b27ddf4f75445fddf4e9269a5b4f989b9dbcc742face91",
+    "scope": "Source/driver only; no execution by peer."
+  },
+  "executionPeer": {
+    "sha256": "c07e67e3db725a2bad4e3e57fbaa1f24c7fa40894d362d90dced03d29b7c4da0",
+    "scope": "Independent original-output readback: 70 checks, 817 files, 13,668,393 bytes; actual IDs, four streams, both complete 401-file maps, prior 12 whole test files and 167 method bodies. No import or test replay.",
+    "reviewerToolCorrection": "A private readback helper initially matched the word skipped inside a passing method name. Its retained preimage was corrected to unittest outcome suffixes; product, tests, original outputs and qualification were unchanged."
+  },
+  "ownerVerifiedCanonicalReadback": {
+    "sha256": "32183a9c4ac65d6bdd60f902ba9b47ddd3c9ae841e448ae9f024eaa4389d2ed3",
+    "leafCount": 8844,
+    "fullTreeExact": true,
+    "parentAndBranchExact": true,
+    "twoChangedBodiesExact": true,
+    "verificationAttribution": "Implementation owner; separate from the source and original-output peer reviews."
+  },
+  "ownerVerifiedPrivateCustody": {
+    "archiveSHA256": "2d7ced3de1fdbbfe2541208d0255b29fc6c08f87eadf6cebcf7f4f8db09a1eaf",
+    "archiveBytes": 2096560,
+    "originalFiles": 48,
+    "inventoryFiles": 1,
+    "archiveMembers": 49,
+    "allMemberBytesAndHashesExact": true,
+    "durableSaveConfirmed": true,
+    "providerReceiptSHA256": "e94e6ddc0e9aebda9f21e88185ef5d6394d80d29f5f18e24ab54eaf3b9c66f63",
+    "verificationAttribution": "Archive construction, member readback, canonical Git readback and actual save confirmation are owner verification; the peers did not replay these operations.",
+    "historicalArchiveRecord": "The original archive-readback record was written before upload and retains PENDING; the later original provider success receipt is separate."
+  },
+  "limits": [
+    "Local Python component qualification with synthetic hint mutations and replay of the existing saved AX fixture.",
+    "No new Apple capture, XCTest, simulator, signing, compiler, full QA, zero-action, TestFlight, release or combined integration credit.",
+    "A valid explicit true hint retains the existing container policy; no expected plist values or counts are used to invent identity."
+  ],
+  "sourceImplementationTree": "5b3e2748edde7324fd5a18fd9682921c55a0a115",
+  "compatibility": [
+    "Literal True, False, missing and falsey hints retain their existing behavior.",
+    "Actual grouping and native identity remain independent evidence; a malformed hint does not erase them.",
+    "Existing wrapper policy for a real True hint is preserved.",
+    "Raw observations, source identities, duplicate adjacent actions, coverage and geometry gates are unchanged."
+  ],
+  "publication": {
+    "contents": "Two source files and two authored summaries only. Raw receipts, AX observations, logs, private reviews and the original archive are excluded from the public addition.",
+    "sourceClassificationSHA256": "ed3bc63bef203340121d4c03a06c7e1d88c61c2213e48e3a20c6259c47f0db4f",
+    "sourceClassificationBeforeRemoteObjects": true,
+    "finalMetadataCommitNotSelfReferenced": true
+  }
+}
