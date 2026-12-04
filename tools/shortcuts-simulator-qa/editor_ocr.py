@@ -183,6 +183,9 @@ def supplement(observed, comparison, documents, screenshot_manifest):
     observed, comparison = copy.deepcopy(observed), copy.deepcopy(comparison)
     if not isinstance(screenshot_manifest, list) or any(not isinstance(e, dict) for e in screenshot_manifest):
         raise OCRError("SCREENSHOT_MANIFEST_INVALID")
+    if any(type(entry.get("pageIndex")) is not int or entry["pageIndex"] < 1
+           for entry in screenshot_manifest):
+        raise OCRError("SCREENSHOT_PAGE_INDEX_INVALID")
     manifest = {entry.get("pageIndex"): entry for entry in screenshot_manifest}
     if len(manifest) != len(screenshot_manifest):
         raise OCRError("DUPLICATE_SCREENSHOT_PAGE")
@@ -194,6 +197,8 @@ def supplement(observed, comparison, documents, screenshot_manifest):
         if any(document.get(key) != observed.get(key) for key in ("runId", "fixtureId", "compilerSha")):
             raise OCRError("OCR_RUN_BINDING_MISMATCH")
         page = document.get("pageIndex")
+        if type(page) is not int or page < 1:
+            raise OCRError("OCR_PAGE_INDEX_INVALID")
         entry = manifest.get(page)
         if page in seen_pages:
             raise OCRError("DUPLICATE_OCR_PAGE")
