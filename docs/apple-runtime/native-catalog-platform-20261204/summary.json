@@ -1,0 +1,151 @@
+{
+  "schema": "cherri-native-catalog-platform-source-delivery/v1",
+  "status": "SOURCE_REVIEWED_SWIFT_QUALIFICATION_NOT_RUN",
+  "implementation": {
+    "commit": "24047ed75ff22c765b73bebbbab408acf7685f31",
+    "tree": "d6384d387b1cf8afcab7b6965fff4de39c21bb15",
+    "parent": "726df1e9388a02693e4225af04b449bbfd2b6ee5",
+    "branch": "supplementary/native-catalog-platform-67096aab",
+    "files": [
+      {
+        "path": "ios/CherriApp/Compiler/CherriCompiler.swift",
+        "bytes": 34676,
+        "sha256": "cf3c7ccd1d98ac40d99b7db87d3c044011ffc1b2ff2b42cb66bd28d25128e438",
+        "gitBlob": "70152ff6b5c9cbe2d516bc4c5642bf8bd9971efc"
+      },
+      {
+        "path": "ios/CherriTests/CherriActionPlatformVersionTests.swift",
+        "bytes": 11468,
+        "sha256": "82159f7623bbc2ff2ad429c48a15b555be5f80a5776ec74609748ecfa640ad04",
+        "gitBlob": "c0516606ef202cc596d426928845dfa1c2390df1"
+      }
+    ],
+    "fullTreeLeaves": 9180,
+    "unchangedExistingLeaves": 9178,
+    "ownerCanonicalReadback": true
+  },
+  "scope": {
+    "perPlatformMinMax": "optional original String values",
+    "platformMap": "optional dictionary; default preserves existing memberwise calls",
+    "globalMinMax": "original optional Double values unchanged",
+    "wholeCompilerFileInverseExact": true,
+    "availabilityFiltering": false,
+    "versionComparison": false,
+    "crossPlatformFallback": false,
+    "compilerOrCatalogMutation": false,
+    "uiBehaviorMutation": false,
+    "projectSchemeCollectorMutation": false
+  },
+  "originalCatalog": {
+    "sourceCommit": "59f630b8af3aa8974ef821b3237773171f1c165a",
+    "sha256": "ae688ec325c5e61d24f6917d59d3cc6dd3c1d5d43c781ca1894084d77f2ce7f3",
+    "bytes": 254921,
+    "totalRows": 530,
+    "namedRows": 522,
+    "compilerConstructRows": 8,
+    "commandExitCode": 0,
+    "commandStartedUTC": "2026-12-04T15:45:34.076085+00:00",
+    "commandFinishedUTC": "2026-12-04T15:45:34.335650+00:00",
+    "overallAttemptStatus": "INCOMPLETE",
+    "overallAttemptError": "PROCESS_FAILED:consumer-provenance-tests",
+    "wholeAttemptPassClaim": false,
+    "newProducerInvocation": false,
+    "journalClaim": false,
+    "selectedRows": [
+      {
+        "name": "changeNotesFolderView",
+        "byteOffset": 21790,
+        "bytes": 949,
+        "sha256": "e54f768ee2fa95767531266548041ac008d4596c88dcc8e5e2e4803c74e6651b",
+        "platformVersions": {
+          "ios": {
+            "minVersion": "16.0"
+          },
+          "macos": {
+            "minVersion": "13.0"
+          },
+          "visionos": {
+            "minVersion": "1.0"
+          }
+        },
+        "hasPlatformVersions": true
+      },
+      {
+        "name": "changeNotesSetting",
+        "byteOffset": 22740,
+        "bytes": 862,
+        "sha256": "068720e0b7870bddb91ed59f273e86bb362ddc0e8eb5a601d4b963f0677c20d0",
+        "platformVersions": null,
+        "hasPlatformVersions": false
+      },
+      {
+        "name": "emphasizeNotesSelection",
+        "byteOffset": 49167,
+        "bytes": 774,
+        "sha256": "db9fcb8aa61e783973964f684b58b9ce3be85066527b94b74e73ff764018cc65",
+        "platformVersions": {
+          "ios": {
+            "minVersion": "18.0"
+          },
+          "macos": {
+            "minVersion": "15.0"
+          },
+          "visionos": {
+            "minVersion": "2.0"
+          }
+        },
+        "hasPlatformVersions": true
+      }
+    ]
+  },
+  "preparedTests": {
+    "count": 8,
+    "executed": 0,
+    "status": "NOT_RUN",
+    "ids": [
+      "CherriTests/CherriActionPlatformVersionTests/testOriginalCatalogNotesRowsPreservePlatformFactsAndExistingMetadata",
+      "CherriTests/CherriActionPlatformVersionTests/testOriginalCatalogRowWithoutFacetsDoesNotAcquirePlatformBounds",
+      "CherriTests/CherriActionPlatformVersionTests/testMissingNullAndEmptyPlatformMapsRemainDistinct",
+      "CherriTests/CherriActionPlatformVersionTests/testPerPlatformBoundsPreserveExactStringsAndLegacyNumericBounds",
+      "CherriTests/CherriActionPlatformVersionTests/testMissingFacetAndBoundsDoNotInheritOtherVersionFields",
+      "CherriTests/CherriActionPlatformVersionTests/testNonStringPlatformBoundsAreRejectedWithoutNumericCoercion",
+      "CherriTests/CherriActionPlatformVersionTests/testOriginalMemberwiseInitializerDoesNotRequirePlatformVersions",
+      "CherriTests/CherriActionPlatformVersionTests/testPlatformBoundsParticipateInValueEqualityAndRemainIndependent"
+    ],
+    "methodsUsingOriginalCatalogSlices": 2,
+    "authoredControlMethods": 6,
+    "existingTestDirectoryInclusionReviewed": true,
+    "existingTestsReplayed": false
+  },
+  "independentSourceReview": {
+    "status": "PASS_SOURCE_ONLY",
+    "artifactSHA256": "8c782a65ad6d749bc176000564805ce9c6f62fc92d1991c8f6ce88d141a1fe79",
+    "checks": 82,
+    "boundReads": 23,
+    "findings": [],
+    "runtimeCredit": false
+  },
+  "privateOriginalPreparationCustody": {
+    "archiveSHA256": "b2c990e6e1d4c14668d70849e8ab49c150b7b9c2f31cf043b21927a4d9359142",
+    "archiveBytes": 1460281,
+    "members": 49,
+    "ownerVerifiedAllMembers": true,
+    "durableSaveConfirmed": true,
+    "originalPreUploadRecordRetained": "PENDING",
+    "laterSaveReceiptSeparate": true,
+    "scope": "Preparation originals only; later independent review and publication records retained separately",
+    "independentPeerRepeatedArchiveOrRemoteGitVerification": false
+  },
+  "runtimeAndRelease": {
+    "swiftCompile": "NOT_RUN",
+    "sdkTypecheck": "NOT_RUN",
+    "xctest": "NOT_RUN",
+    "nativeAppAcceptance": "NOT_RUN",
+    "macSimulatorCITestFlightDispatches": 0,
+    "newGoCompilerInvocations": 0,
+    "remainingOwner": "Current primary native integration owner",
+    "newWorkflowRequired": false,
+    "releaseAcceptanceClaim": false
+  },
+  "publicEvidenceBoundary": "Only source/test changes and authored summaries. Full raw catalog output, command receipts, ownership/provider records and private review originals are excluded."
+}
