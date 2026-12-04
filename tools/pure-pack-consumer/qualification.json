@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_PREPARED_RUNTIME_NOT_RUN",
+  "baseCommit": "e58e8e46df64b485c9c25f97e5498f023747e261",
+  "plannedNewOriginalProducerCalls": 3,
+  "plannedUniqueFocusedMethods": 24,
+  "plannedCases": [
+    {"id": "success", "consumerReturnCode": 0, "compilerExit": 0, "publication": true},
+    {"id": "dynamic-priority", "consumerReturnCode": 1, "compilerExit": 0, "publication": false},
+    {"id": "compiler-error", "consumerReturnCode": 1, "compilerExit": 1, "publication": false}
+  ],
+  "invocationBoundary": "Exact public main(argv) consumer entry; original executable actually invoked only by the unchanged existing owned-process helper. The qualifying driver introduces no competing outer compiler timeout.",
+  "previousSuitesReplayed": false,
+  "originalSourceModified": false,
+  "installed": false,
+  "signingCalls": 0,
+  "nativeRuntimeCredit": false,
+  "broaderPure15Complete": false,
+  "complexFiltersSupported": false
+}
