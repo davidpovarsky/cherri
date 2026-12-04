@@ -1965,6 +1965,8 @@ var actions = map[string]*actionDefinition{
 			},
 		},
 	},
+	"findPlaces":         newFindPlacesAction(),
+	"getOnScreenContext": newOnScreenContextAction(),
 	"getWindows": {
 		doc: selfDoc{
 			title:       "Get Windows",
