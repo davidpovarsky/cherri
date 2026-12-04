@@ -1,0 +1,3 @@
+#include '../notes_setters.cherri'
+const reminder = "public synthetic reminder placeholder"
+pureSetReminderNotes(reminder, {"notes": "not text"})

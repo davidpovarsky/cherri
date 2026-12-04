@@ -1,0 +1,20 @@
+#include '../notes_setters.cherri'
+
+// Compile-only placeholders, never executed as Calendar or Reminders objects.
+const event = "public synthetic event placeholder"
+const reminder = "public synthetic reminder placeholder"
+const notes = "שלום 🌸"
+
+const eventLiteral = pureSetEventNotes(event, "Remove")
+const eventEmpty = pureSetEventNotes(event, "")
+const eventMultiline = pureSetEventNotes(event, "first\nsecond")
+const eventDynamic = pureSetEventNotes(event, notes)
+const eventInterpolated = pureSetEventNotes(event, "🌸 שלום {notes} / {notes}")
+const eventChained = pureSetEventNotes(eventLiteral, "after first event")
+
+const reminderLiteral = pureSetReminderNotes(reminder, "Remove")
+const reminderEmpty = pureSetReminderNotes(reminder, "")
+const reminderMultiline = pureSetReminderNotes(reminder, "first\nsecond")
+const reminderDynamic = pureSetReminderNotes(reminder, notes)
+const reminderInterpolated = pureSetReminderNotes(reminder, "🌸 שלום {notes} / {notes}")
+const reminderChained = pureSetReminderNotes(reminderLiteral, "after first reminder")

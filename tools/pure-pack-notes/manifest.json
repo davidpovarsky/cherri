@@ -1,0 +1,86 @@
+{
+  "schema": "cherri-pure-notes-setters/1",
+  "version": "0.1.0",
+  "optIn": true,
+  "pureSourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+  "requiredPureBinarySHA256": "f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5",
+  "frozenPackCommit": "141b9cc96cf1df3f9d1593548dc49ae8a46a256a",
+  "changesPureOrFrozenPack": false,
+  "replacesUpstreamNames": false,
+  "module": {
+    "path": "notes_setters.cherri",
+    "sha256": "fabf58f262394762a9227d7443a2e62288bffe857a1d3bd2f3831eeb0d36555c"
+  },
+  "sharedVerifier": {
+    "path": "../pure-pack-setters/verify_title_setters.py",
+    "canonicalCommit": "c82267efe08b267f7b1a49a66efb96237d45195e",
+    "sha256": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e",
+    "scope": "Unmodified identity, earlier named producer, input attachment and native text UTF-16/range guards."
+  },
+  "nativeEvidence": {
+    "repository": "davidpovarsky/cherri",
+    "retrievedAtCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+    "scope": "Retained native macOS 27 parameter metadata and state serialization probes; not Calendar/Reminders action runtime execution.",
+    "sources": [
+      {
+        "path": "docs/apple-runtime/macos-27/apple-runtime-snapshot.json",
+        "sha256": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/parameter-encodings.json",
+        "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-table.json",
+        "sha256": "b9dd843f63ba90e24739027017178cbf09ef602538b1f9337d92e4407d5138fc"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-roundtrips.json",
+        "sha256": "4dd8d47dffe0fb6dbf3c1dbf2bcf135fc7e0168dc4db1c5222d5a7f8e1490cdd"
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "callable": "pureSetEventNotes",
+      "identifier": "is.workflow.actions.setters.calendarevents",
+      "notesKey": "WFCalendarEventContentItemNotes",
+      "fixedParameters": {
+        "WFContentItemPropertyName": "Notes",
+        "Mode": "Set",
+        "ValueLabel": true
+      }
+    },
+    {
+      "callable": "pureSetReminderNotes",
+      "identifier": "is.workflow.actions.setters.reminders",
+      "notesKey": "WFReminderContentItemNotes",
+      "fixedParameters": {
+        "WFContentItemPropertyName": "Notes",
+        "Mode": "Set"
+      }
+    }
+  ],
+  "unsupported": [
+    "General/dynamic property or mode; Remove and RemoveSpecifiedValue",
+    "Other Calendar/Reminder fields or mixed setter-property workflows in this bounded Notes verifier",
+    "Mutable variables, aggrandizements, external/forward references, producers without matching explicit CustomOutputName",
+    "ShortcutInput: original Pure emits an additional VariableName not established by retained native probe",
+    "Non-text Notes values, AppIntentDescriptor emission and per-AppIntent UUID machinery",
+    "Signing, native runtime execution, physical iPadOS acceptance and consumer release promotion"
+  ],
+  "verification": {
+    "status": "PASS_BOUNDED_ORIGINAL_PURE_WIRE",
+    "qualification": "qualification.json",
+    "qualificationSHA256": "e807f9ee67b7b43488a6a03e215bf07f76479a9ed1981d7e3cf1d1f1e4d1498f",
+    "nativeRuntimeCredit": false,
+    "physicalIPadOSCredit": false,
+    "publicRawArtifacts": false,
+    "distinctComponentMethods": 12,
+    "actualGraphActionCount": 15,
+    "notesSetterCount": 12,
+    "originalCompileReceiptSHA256": "7276ee93f9b0a912f5a82e4f20a909b1c03b9a0001b1a7abc9badaa955e8edcd",
+    "actualArtifactControlsReceiptSHA256": "e0d4395d5493fb3d26bae25372e6efc1d69bd340ce218e6ed02f1fd6e65b7c65",
+    "testedManifestSHA256BeforeResultsMetadata": "bb6006f50911ea15f596b3befe8eb7d4d8b5da939ddaeda6f30de806f62c9c92"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "cherri-pure-notes-qualification/1",
+  "scope": "Two opt-in external Notes/Set aliases; partial Go-only setter coverage; no native runtime or physical-device acceptance.",
+  "sourceBaseCommit": "6c32145a6c8726b9134c9becffa91b34f33946dc",
+  "implementationInputsSHA256": {
+    "tools/pure-pack-notes/fixtures/acceptance.cherri": "4b08dd61658b986ee98a8471dec6783fd472f6218c2f901ad5f21b1c3c5442f1",
+    "tools/pure-pack-notes/fixtures/original-event-notes.cherri": "851edd09c4c60ae025f171404feda849316b495c85df14b1508f998fb4942ec8",
+    "tools/pure-pack-notes/fixtures/reject-extra-mode.cherri": "8440301f58f85ea6efe6062cd83c7306c7c1dbbb078940097fa70d7a91fdfa7f",
+    "tools/pure-pack-notes/fixtures/reject-structured-notes.cherri": "0227d31d9c19f797cdb76f7f85c284421cdfa2273235f3c7340edb4a055cfed0",
+    "tools/pure-pack-notes/fixtures/shortcut-input.cherri": "81abe63c07d7b39213180eee1885c78b21d3cbbb16684275caaa050359c44a36",
+    "tools/pure-pack-notes/notes_setters.cherri": "fabf58f262394762a9227d7443a2e62288bffe857a1d3bd2f3831eeb0d36555c",
+    "tools/pure-pack-notes/run_original_pure.py": "80f0a1b8d00a0ee677c93b57c19b6fc30ad7b607f260cd72ecb9377dbd943920",
+    "tools/pure-pack-notes/test_notes_setters.py": "25de9f4c9643c6c8d68c56ce4f9d6156bb02b717841b2b606ee88b083075ef43",
+    "tools/pure-pack-notes/verify_notes_setters.py": "c338246fa922d1ffe62f22e7f2b0bc9828e75378a3c39cfab6651d9dcff2de6a"
+  },
+  "nativeEvidenceManifestSHA256AtExecution": "bb6006f50911ea15f596b3befe8eb7d4d8b5da939ddaeda6f30de806f62c9c92",
+  "originalCalendarSource": {
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "path": "actions/calendar.cherri",
+    "sha256": "a5630933a0f0a9b1d5357d286750479858db8cd9e444f2be2d458cb56f0f57ce",
+    "enumLines31To44": "enum editEventDetail {\n    'Start Date',\n    'End Date',\n    'Is All Day',\n    'Location',\n    'Duration',\n    'My Status',\n    'Attendees',\n    'URL',\n    'Title',\n    'Notes',\n    'Attachments',\n}\n",
+    "declarationLine52": "action 'setters.calendarevents' editEvent(variable event: 'WFInput', editEventDetail detail: 'WFContentItemPropertyName', text newValue: 'WFCalendarEventContentItemStartDate')"
+  },
+  "originalPure": {
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "binarySHA256": "f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5",
+    "sourceCleanBeforeAndAfter": true,
+    "architecture": "aarch64",
+    "startedUTC": "2026-12-04T11:13:40.483512+00:00",
+    "finishedUTC": "2026-12-04T11:13:40.669843+00:00",
+    "compilerInvocations": 5,
+    "compilerBuilds": 0,
+    "signingCalls": 0,
+    "nativeExecutions": 0,
+    "protectedFileCount": 43,
+    "protectedFilesUnchanged": true,
+    "receiptSHA256": "7276ee93f9b0a912f5a82e4f20a909b1c03b9a0001b1a7abc9badaa955e8edcd",
+    "admissionSHA256": "5cb70a0f5c2271da08c517dafaafba7f5f24205ea3f8c5d6bb06a0f24d2ca6fc",
+    "transportSHA256": "a4126d218bc71c84de65927d6bfb5fcb58351a0fb6ae2af4bd4bf1d2bf88e6b0",
+    "steps": [
+      {
+        "name": "acceptance",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "timedOut": false,
+        "sourceSHA256": "4b08dd61658b986ee98a8471dec6783fd472f6218c2f901ad5f21b1c3c5442f1",
+        "sourceUnchanged": true,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "original-event-notes",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "timedOut": false,
+        "sourceSHA256": "851edd09c4c60ae025f171404feda849316b495c85df14b1508f998fb4942ec8",
+        "sourceUnchanged": true,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "reject-extra-mode",
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "timedOut": false,
+        "sourceSHA256": "8440301f58f85ea6efe6062cd83c7306c7c1dbbb078940097fa70d7a91fdfa7f",
+        "sourceUnchanged": true,
+        "stdoutSHA256": "2da7b9391ab6c647568c84cd7c47fa2f49cb8c1ed3fc7744c4f4fbff6a6b7325",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "reject-structured-notes",
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "timedOut": false,
+        "sourceSHA256": "0227d31d9c19f797cdb76f7f85c284421cdfa2273235f3c7340edb4a055cfed0",
+        "sourceUnchanged": true,
+        "stdoutSHA256": "b14c342db9adffe534979504e776f6a01dd17f2c973d98d360c0d00fb9f6eb5a",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "shortcut-input",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "timedOut": false,
+        "sourceSHA256": "81abe63c07d7b39213180eee1885c78b21d3cbbb16684275caaa050359c44a36",
+        "sourceUnchanged": true,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "actualGraphComparison": {
+    "allParametersAndTypesCompared": true,
+    "baselineHeaderCompared": true,
+    "compilerBuilds": 0,
+    "nativeRuntimeCredit": false,
+    "notesSetters": 12,
+    "originalReceiptSHA256": "7276ee93f9b0a912f5a82e4f20a909b1c03b9a0001b1a7abc9badaa955e8edcd",
+    "physicalIPadOSCredit": false,
+    "signingCalls": 0,
+    "status": "PASS_ORIGINAL_PURE_GRAPH_AND_BOUNDARIES",
+    "totalActions": 15,
+    "unsignedSHA256": "9a4b733c02350577a6ea0ea48acdd8da9e80f153454820bdaaa5003e64beadbb"
+  },
+  "componentControls": {
+    "distinctMethods": 12,
+    "syntheticRun": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "receiptSHA256": "c1fe711b30b301159a33187800a1cf7c70e625e9ff282e2ba4bd864435dcb82e"
+    },
+    "actualArtifactRun": {
+      "passed": 12,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "inputCount": 16,
+      "originalCount": 20,
+      "inputsUnchanged": true,
+      "originalsUnchanged": true,
+      "receiptSHA256": "e0d4395d5493fb3d26bae25372e6efc1d69bd340ce218e6ed02f1fd6e65b7c65"
+    },
+    "note": "These are the same twelve methods in two explicitly separate input modes, not 24 distinct test identities."
+  },
+  "sourceReview": {
+    "sha256": "19c8058c6bdd07f5844f3dbabaeaed817daa59f9ac752b44ce2379e13b6d5496",
+    "scope": "Independent root source review; fifteen inputs, native source mappings and timeout/postflight custody fixes."
+  },
+  "custody": {
+    "privateOriginalFileCount": 25,
+    "privateOriginalBytes": 45846,
+    "privateTransferManifestSHA256": "fdabc971849b30b81d0dcb638f1251f9eb7b5fae2caf997707e70d0929182eee",
+    "publicRawArtifacts": false,
+    "note": "Original process logs, unsigned files and transfer records remain in restricted project evidence custody; this document publishes bounded results and hashes only."
+  },
+  "initialFailuresRetained": [
+    "GCP x86_64 refused the original ARM64 ELF with Exec format error before a compiler process began.",
+    "The first strict SSH read had a shell quoting error before Python or any compiler started; the corrected stdin transport preserved pinned host verification and the approved UID."
+  ],
+  "remaining": [
+    "Original full 15-action task remains open; two Notes aliases are partial field coverage.",
+    "Other property/mode dispatch, complex values, App Intent descriptors and Shortcut Input remain outside this module.",
+    "Native Calendar/Reminders execution, physical iPadOS acceptance, signing and release promotion remain NOT_RUN."
+  ],
+  "metadataAfterQualification": {
+    "testedManifestSHA256": "bb6006f50911ea15f596b3befe8eb7d4d8b5da939ddaeda6f30de806f62c9c92",
+    "changedPaths": [
+      "tools/pure-pack-notes/manifest.json",
+      "tools/pure-pack-notes/README.md"
+    ],
+    "scope": "Results/documentation only. Native evidence, module/profile/shared-verifier fields and all implementation/test/fixture bytes remain unchanged; final summary metadata was not itself rerun as an acceptance suite."
+  },
+  "executionReview": {
+    "sha256": "0b3ca422f871269bec1d24f56679f4b82c02264a5531f6fee65e86087dd1b13a",
+    "scope": "Independent root readback of all25 originals, compiler streams, admission/transport, full graph/reference/type comparison, same12 controls per input mode and metadata-only final changes. No tests rerun."
+  }
+}

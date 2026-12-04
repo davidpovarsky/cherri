@@ -1,0 +1,20 @@
+// Opt-in Notes setters for unchanged Original Cherri.
+// Native metadata/serialization evidence and limits: manifest.json / README.md.
+// "Remove" and empty text remain Notes values; neither changes the fixed mode.
+
+action 'setters.calendarevents' pureSetEventNotes(
+    variable event: 'WFInput',
+    text notes: 'WFCalendarEventContentItemNotes'
+): variable {
+    "WFContentItemPropertyName": "Notes",
+    "Mode": "Set",
+    "ValueLabel": true
+}
+
+action 'setters.reminders' pureSetReminderNotes(
+    variable reminder: 'WFInput',
+    text notes: 'WFReminderContentItemNotes'
+): variable {
+    "WFContentItemPropertyName": "Notes",
+    "Mode": "Set"
+}
