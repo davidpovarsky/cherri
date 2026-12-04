@@ -1817,6 +1817,8 @@ var actions = map[string]*actionDefinition{
 			}
 		},
 	},
+	"getDropboxFile":      newGetDropboxFileAction(),
+	"appendToDropboxFile": newAppendToDropboxFileAction(),
 	"getFileFromFolder": {
 		doc: selfDoc{
 			title:       "Get File From Folder",

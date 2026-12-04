@@ -2569,6 +2569,58 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "getDropboxFile",
+      "identifier": "is.workflow.actions.dropbox.open",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "actions_builtin_dropbox.go",
+        "builtin_dropbox_native_test.go",
+        "tests/apple-builtin-dropbox-metadata-20261204.json",
+        "docs/apple-runtime/builtins-dropbox-20261204.md"
+      ],
+      "firstForkCommit": "0c1a1628009cf2ac7878adafaf0337d4433261b8",
+      "reason": "The original WFBundledActionProvider definition, independent public ToolKit registration and native parameter-state metadata agree on this identifier and contract, absent from the canonical callable catalog and recorded upstream baseline.",
+      "evidence": "tests/apple-builtin-dropbox-metadata-20261204.json binds original native26f3c9df, ToolKit79274716 and parameter-encodings9b153807. docs/apple-runtime/builtins-dropbox-qualification-20261204.json records exact source0c1a1628, hosted run47416431969, controller33c2aa98, original receipt0698717f and independent root intaked92d4551.",
+      "notes": [
+        "One original Linux gate passed build/catalog/schema and all 241 unique named tests (214 leaves and 27 actual parents), including 176 strict XML/binary Legacy/V2 whole-tree cells; all 8,812 physical source files were unchanged. No prior test or private corpus replay was performed.",
+        "Optional compiler defaults are absent; native defaults are documented separately. No AppIntentDescriptor, Bundle ID, Team ID or UUID was fabricated. Existing saveToDropbox/saveToDropboxPrompt and generic compiler/importer/Pure/Duration/UI behavior are unchanged.",
+        "The open action has one retained original private Boolean-pair witness with only authorized flags disclosed; append has native metadata evidence. Native runtime, Dropbox service access and signing are NOT_RUN. Shared consumer integration and broad project acceptance remain separate."
+      ],
+      "supersededByUpstream": null,
+      "history": [],
+      "change": "Add the Apple-bundled Dropbox open action as a canonical callable with five optional native fields, preserving omission, inactive picker/path-related fields and original generated file-output references."
+    },
+    {
+      "name": "appendToDropboxFile",
+      "identifier": "is.workflow.actions.dropbox.appendfile",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "actions_builtin_dropbox.go",
+        "builtin_dropbox_native_test.go",
+        "tests/apple-builtin-dropbox-metadata-20261204.json",
+        "docs/apple-runtime/builtins-dropbox-20261204.md"
+      ],
+      "firstForkCommit": "0c1a1628009cf2ac7878adafaf0337d4433261b8",
+      "reason": "The original WFBundledActionProvider definition, independent public ToolKit registration and native parameter-state metadata agree on this identifier and contract, absent from the canonical callable catalog and recorded upstream baseline.",
+      "evidence": "tests/apple-builtin-dropbox-metadata-20261204.json binds original native26f3c9df, ToolKit79274716 and parameter-encodings9b153807. docs/apple-runtime/builtins-dropbox-qualification-20261204.json records exact source0c1a1628, hosted run47416431969, controller33c2aa98, original receipt0698717f and independent root intaked92d4551.",
+      "notes": [
+        "One original Linux gate passed build/catalog/schema and all 241 unique named tests (214 leaves and 27 actual parents), including 176 strict XML/binary Legacy/V2 whole-tree cells; all 8,812 physical source files were unchanged. No prior test or private corpus replay was performed.",
+        "Optional compiler defaults are absent; native defaults are documented separately. No AppIntentDescriptor, Bundle ID, Team ID or UUID was fabricated. Existing saveToDropbox/saveToDropboxPrompt and generic compiler/importer/Pure/Duration/UI behavior are unchanged.",
+        "The open action has one retained original private Boolean-pair witness with only authorized flags disclosed; append has native metadata evidence. Native runtime, Dropbox service access and signing are NOT_RUN. Shared consumer integration and broad project acceptance remain separate."
+      ],
+      "supersededByUpstream": null,
+      "history": [],
+      "change": "Add the Apple-bundled Dropbox append action with required path/text, optional native Append/Prepend and new-line Boolean, action-local required-nil validation and original dynamic text/file-output encoding."
     }
   ],
   "infrastructure": [
