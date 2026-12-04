@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `02c4b4b6ace9d91a36d5402c55d186d52a4fc4ca734e0fc2ed8de9143cafb3f0`  
-**Total Actions:** 537  
+**Schema Fingerprint:** `2155bc2a9b14a74106355fdc7f9b54e50141e2628e696a877b8bc7545c497316`  
+**Total Actions:** 543  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -14,8 +14,8 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Calendar](#module-calendar) (10 actions)
 - [Contacts](#module-contacts) (4 actions)
 - [Controlflow](#module-controlflow) (7 actions)
-- [Device](#module-device) (10 actions)
-- [Documents](#module-documents) (21 actions)
+- [Device](#module-device) (13 actions)
+- [Documents](#module-documents) (23 actions)
 - [General](#module-general) (446 actions)
 - [Intelligence](#module-intelligence) (1 actions)
 - [Location](#module-location) (1 actions)
@@ -23,7 +23,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Math](#module-math) (4 actions)
 - [Media](#module-media) (6 actions)
 - [Pdf](#module-pdf) (1 actions)
-- [Scripting](#module-scripting) (2 actions)
+- [Scripting](#module-scripting) (3 actions)
 - [Settings](#module-settings) (5 actions)
 - [Sharing](#module-sharing) (1 actions)
 - [Shortcuts](#module-shortcuts) (6 actions)
@@ -554,6 +554,24 @@ openApp(appID: Text, slideOver?: Bool)
 
 ---
 
+### `pingMyIPhone`
+
+**Title:** Ping My iPhone  
+**Apple Identifier:** `com.apple.NanoSettings.NPRFPingMyPhoneIntent`  
+
+Plays a sound on the paired iPhone. Lights controls whether its flashlight pulses.
+
+```cherri
+pingMyIPhone(lights: Text, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `lights` | `Text` | Yes | - | `state` | off, on |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
 ### `quitAllApps`
 
 **Title:** Quit All Apps  
@@ -607,6 +625,44 @@ searchSpotlight(criteria: Text)
 
 ---
 
+### `setWatchTheaterMode`
+
+**Title:** Set Theater Mode  
+**Apple Identifier:** `com.apple.NanoSettings.NPRFSetTheaterModeIntent`  
+
+Sets or toggles Theater Mode on the paired Apple Watch. State applies to the set operation.
+
+```cherri
+setWatchTheaterMode(operation: Text, state?: Text, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | set, toggle |
+| `state` | `Text` | No | - | `state` | off, on |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setWatchWaterLock`
+
+**Title:** Set Water Lock  
+**Apple Identifier:** `com.apple.NanoSettings.NPRFSetWaterLockIntent`  
+
+Sets or toggles Water Lock on the paired Apple Watch. State applies to the set operation.
+
+```cherri
+setWatchWaterLock(operation: Text, state?: Text, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | set, toggle |
+| `state` | `Text` | No | - | `state` | off, on |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
 ### `splitApps`
 
 **Title:** Split Apps  
@@ -627,6 +683,27 @@ splitApps(firstAppID: Text, secondAppID: Text, ratio?: Text = "half")
 ---
 
 ## Module: Documents
+
+### `appendToDropboxFile`
+
+**Title:** Append to Dropbox Text File  
+**Apple Identifier:** `is.workflow.actions.dropbox.appendfile`  
+**Returns:** `AnyContent`  
+
+Adds text to a Dropbox file and returns the file. Mode accepts Append or Prepend. Omitting mode or newLine leaves the native defaults Append and true to Apple. If the file does not exist, Apple creates it. Requires a Dropbox account configured in Shortcuts.
+
+```cherri
+appendToDropboxFile(path: Text, text: Text, mode?: Text, newLine?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `path` | `Text` | Yes | - | `WFFilePath` | - |
+| `text` | `Text` | Yes | - | `WFInput` | - |
+| `mode` | `Text` | No | - | `WFAppendFileWriteMode` | Append, Prepend |
+| `newLine` | `Bool` | No | - | `WFAppendOnNewLine` | - |
+
+---
 
 ### `changeBookAppearance`
 
@@ -801,6 +878,28 @@ filterFiles(files: AnyContent, filter?: AnyContent, limit?: Number, sortBy?: Tex
 | `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
 | `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | File Size, File Extension, Creation Date, File Path, Last Modified Date, Name, Random |
 | `orderBy` | `Text` | No | - | `WFContentItemSortOrder` | Smallest First, Biggest First, Latest First, Oldest First, A to Z, Z to A |
+
+---
+
+### `getDropboxFile`
+
+**Title:** Get Dropbox File  
+**Apple Identifier:** `is.workflow.actions.dropbox.open`  
+**Returns:** `AnyContent`  
+
+Gets files from Dropbox. Set showDocumentPicker to false and supply path to retrieve a file directly. Select Multiple applies to the picker; Error If Not Found applies to a path. Omitted fields stay absent; Apple's defaults are picker on, multiple selection off, and error if not found on. Requires a Dropbox account configured in Shortcuts.
+
+```cherri
+getDropboxFile(showDocumentPicker?: Bool, selectMultiple?: Bool, path?: Text, initialPath?: Text, errorIfNotFound?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `showDocumentPicker` | `Bool` | No | - | `WFShowFilePicker` | - |
+| `selectMultiple` | `Bool` | No | - | `SelectMultiple` | - |
+| `path` | `Text` | No | - | `WFGetFilePath` | - |
+| `initialPath` | `Text` | No | - | `WFGetFileInitialDirectoryPath` | - |
+| `errorIfNotFound` | `Bool` | No | - | `WFFileErrorIfNotFound` | - |
 
 ---
 
@@ -8788,6 +8887,25 @@ getPDFText(pdfFile: AnyContent, richText?: Bool = false, combinePages?: Bool = t
 ---
 
 ## Module: Scripting
+
+### `deleteShortcuts`
+
+**Title:** Delete Shortcuts  
+**Apple Identifier:** `com.apple.shortcuts.DeleteWorkflowAction`  
+
+Deletes shortcuts from a shortcut-producing action output. Literal entities and lists are not supported.
+
+```cherri
+deleteShortcuts(shortcuts: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `shortcuts` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteWorkflowAction` (Bundle: `com.apple.shortcuts`)
+
+---
 
 ### `generateShortcut`
 
