@@ -13,11 +13,11 @@ import (
 // The fixture is a public provider metadata projection. It does not establish
 // custody of the complete provider dump, signing, import or Apple execution.
 type p15CatalogNativeIdentityCorrection struct {
-	ArchivedIdentifier string `json:"archivedIdentifier"`
-	CurrentIdentifier string `json:"currentIdentifier"`
-	MetadataFixture string `json:"metadataFixture"`
+	ArchivedIdentifier    string `json:"archivedIdentifier"`
+	CurrentIdentifier     string `json:"currentIdentifier"`
+	MetadataFixture       string `json:"metadataFixture"`
 	MetadataFixtureSHA256 string `json:"metadataFixtureSha256"`
-	EvidenceScope string `json:"evidenceScope"`
+	EvidenceScope         string `json:"evidenceScope"`
 }
 
 const p15RemindersMetadataPath = "tests/apple-builtin-metadata-20261204.json"
@@ -46,11 +46,11 @@ func p15ReviewCatalogNativeIdentity(previous, current catalogActionInfo) (*p15Ca
 			return nil, fmt.Errorf("reviewed Reminders metadata projection changed")
 		}
 		return &p15CatalogNativeIdentityCorrection{
-			ArchivedIdentifier: previous.ShortcutIdentifier,
-			CurrentIdentifier: current.ShortcutIdentifier,
-			MetadataFixture: p15RemindersMetadataPath,
+			ArchivedIdentifier:    previous.ShortcutIdentifier,
+			CurrentIdentifier:     current.ShortcutIdentifier,
+			MetadataFixture:       p15RemindersMetadataPath,
 			MetadataFixtureSHA256: p15RemindersMetadataSHA256,
-			EvidenceScope: "REVIEWED_PROVIDER_METADATA_PROJECTION_ONLY",
+			EvidenceScope:         "REVIEWED_PROVIDER_METADATA_PROJECTION_ONLY",
 		}, nil
 	}
 	if previous.ShortcutIdentifier != current.ShortcutIdentifier {

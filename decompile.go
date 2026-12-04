@@ -3116,11 +3116,11 @@ func matchAction(action *ShortcutAction) (name string, definition actionDefiniti
 }
 
 type actionMatch struct {
-	params           uint
-	values           uint
-	addValues        uint
+	params            uint
+	values            uint
+	addValues         uint
 	addParamsViolated bool
-	action           actionValue
+	action            actionValue
 }
 
 func matchSplitAction(splitActions *[]actionValue, parameters map[string]any, identifier *string, definition *actionDefinition) {

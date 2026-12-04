@@ -21,7 +21,7 @@ var standardActionSourcePatches = map[string][]standardActionSourcePatch{
 		{
 			before: `action 'showlist' openRemindersList(variable list: 'WFList')
 `,
-			after:  `action 'reminders.showlist' openRemindersList(variable list: 'WFList')
+			after: `action 'reminders.showlist' openRemindersList(variable list: 'WFList')
 `,
 		},
 		// reviewed Calendar optional native compose-sheet parameter; no compiler default.
@@ -39,7 +39,7 @@ action 'addnewevent' addEvent(
     variable ?alertCustomTime: 'WFAlertCustomTime'
 )
 `,
-			after:  `// [Doc]: [Calendars] Add Event: Add a new calendar event. Omit showWhenRun to use the native Show Compose Sheet default (true).
+			after: `// [Doc]: [Calendars] Add Event: Add a new calendar event. Omit showWhenRun to use the native Show Compose Sheet default (true).
 action 'addnewevent' addEvent(
     text title: 'WFCalendarItemTitle',
     variable ?startDate: 'WFCalendarItemStartDate',
@@ -61,7 +61,7 @@ action 'addnewevent' addEvent(
 			before: `
 // [Doc]: [Device] Start Screensaver
 `,
-			after:  `
+			after: `
 enum musicImportEncoder {
     'Default',
     'AAC',
@@ -88,7 +88,7 @@ action mac 'importaudiofiles' importAudioFiles(
 			before: `
 enum audioQuality {
 `,
-			after:  `
+			after: `
 enum iTunesArtistDetail {
     'Genre',
     'Type',
@@ -131,7 +131,7 @@ enum audioQuality {
 			before: `
 // [Doc]: [Podcasts] Play Podcast
 `,
-			after:  `
+			after: `
 // [Doc]: [Podcasts] Follow Podcast: Follows a podcast or podcast feed URL. Accepts literal URLs and dynamic podcast input.
 action 'podcasts.subscribe' followPodcast(text podcast: 'WFInput'): variable
 
@@ -144,7 +144,7 @@ action 'podcasts.subscribe' followPodcast(text podcast: 'WFInput'): variable
 // [Doc]: [Voice Memos] Search Voice Memos
 action 'com.apple.VoiceMemos.SearchRecordings' searchVoiceMemos(text search: 'searchPhrase'): array
 `,
-			after:  ``,
+			after: ``,
 		},
 	},
 	"actions/photos.cherri": {
@@ -153,7 +153,7 @@ action 'com.apple.VoiceMemos.SearchRecordings' searchVoiceMemos(text search: 'se
 			before: `
 // [Doc]: Create Album
 `,
-			after:  `
+			after: `
 // [Doc]: Post to Shared Album: Opens the native shared-album posting interface for the supplied photos. Requires Photos and user interaction.
 action 'com.apple.mobileslideshow.StreamShareService' postToSharedAlbum(variable photos: 'ImageInput')
 
@@ -167,7 +167,7 @@ action 'com.apple.mobileslideshow.StreamShareService' postToSharedAlbum(variable
 			before: `
 // [Doc]: [Wallpaper] Get Wallpapers: Get device wallpapers.
 `,
-			after:  `
+			after: `
 // [Doc]: [Wallpaper] Switch Between Wallpapers: Switches to a supplied Lock Screen wallpaper on devices that support wallpaper switching. A linked Focus is activated too.
 action 'posters.switch' switchWallpaper(variable wallpaper: 'WFPoster')
 
@@ -179,7 +179,7 @@ action 'posters.switch' switchWallpaper(variable wallpaper: 'WFPoster')
 			before: `
 // [Doc]: [Display] Night Shift
 `,
-			after:  `
+			after: `
 // [Doc]: [Display] Always On Display: Set or toggle Always On Display on a supported iPhone. Show When Run keeps the native default.
 action toggleSet !mac 'display.always-on.set' AlwaysOnDisplay 'OnValue'(bool ?showWhenRun: 'ShowWhenRun' = true)
 
@@ -194,7 +194,7 @@ action toggleSet !mac 'display.always-on.set' AlwaysOnDisplay 'OnValue'(bool ?sh
 action v16.4 'com.apple.shortcuts.CreateWorkflowAction' makeShortcut(text name, bool ?open: 'OpenWhenRun' = true)
 
 `,
-			after:  ``,
+			after: ``,
 		},
 	},
 }

@@ -83,31 +83,31 @@ type documentationConsumerReport struct {
 }
 
 type documentationSiteBuild struct {
-	FormatVersion                int      `json:"formatVersion"`
-	BaseURL                      string   `json:"baseUrl"`
-	PublicationOrigin            string   `json:"publicationOrigin"`
-	CurrentSearchRoutes          []string `json:"currentSearchRoutes"`
-	VerifiedLocalLinks           int      `json:"verifiedLocalLinks"`
-	HistoricalSearchEntries      *int     `json:"historicalSearchEntries"`
-	DocsCommit                   string   `json:"docsCommit"`
-	CompilerCommit               string   `json:"compilerCommit"`
-	SourceTreeClean              bool     `json:"sourceTreeClean"`
-	SourceReferenceSHA256        string   `json:"sourceReferenceSha256"`
-	RenderedActionPage           string   `json:"renderedActionPage"`
-	RenderedActionPageSHA256     string   `json:"renderedActionPageSha256"`
-	SearchIndexSHA256            string   `json:"searchIndexSha256"`
-	SchemaFingerprints           []string `json:"schemaFingerprints"`
-	NativeActionCount            int      `json:"nativeActionCount"`
-	RenderedReferenceSignatures  int      `json:"renderedReferenceSignatures"`
-	SearchEntries                int      `json:"searchEntries"`
-	ActionSearchEntries          int      `json:"actionSearchEntries"`
-	SitePublished                *bool    `json:"sitePublished"`
-	SourceTriggerReferenceSHA256 string   `json:"sourceTriggerReferenceSha256"`
-	RenderedTriggerPage          string   `json:"renderedTriggerPage"`
-	RenderedTriggerPageSHA256    string   `json:"renderedTriggerPageSha256"`
-	TriggerFingerprint           string   `json:"triggerFingerprint"`
-	TriggerFamilyCount           int      `json:"triggerFamilyCount"`
-	TriggerSearchEntries         int      `json:"triggerSearchEntries"`
+	FormatVersion                int             `json:"formatVersion"`
+	BaseURL                      string          `json:"baseUrl"`
+	PublicationOrigin            string          `json:"publicationOrigin"`
+	CurrentSearchRoutes          []string        `json:"currentSearchRoutes"`
+	VerifiedLocalLinks           int             `json:"verifiedLocalLinks"`
+	HistoricalSearchEntries      *int            `json:"historicalSearchEntries"`
+	DocsCommit                   string          `json:"docsCommit"`
+	CompilerCommit               string          `json:"compilerCommit"`
+	SourceTreeClean              bool            `json:"sourceTreeClean"`
+	SourceReferenceSHA256        string          `json:"sourceReferenceSha256"`
+	RenderedActionPage           string          `json:"renderedActionPage"`
+	RenderedActionPageSHA256     string          `json:"renderedActionPageSha256"`
+	SearchIndexSHA256            string          `json:"searchIndexSha256"`
+	SchemaFingerprints           []string        `json:"schemaFingerprints"`
+	NativeActionCount            int             `json:"nativeActionCount"`
+	RenderedReferenceSignatures  int             `json:"renderedReferenceSignatures"`
+	SearchEntries                int             `json:"searchEntries"`
+	ActionSearchEntries          int             `json:"actionSearchEntries"`
+	SitePublished                *bool           `json:"sitePublished"`
+	SourceTriggerReferenceSHA256 string          `json:"sourceTriggerReferenceSha256"`
+	RenderedTriggerPage          string          `json:"renderedTriggerPage"`
+	RenderedTriggerPageSHA256    string          `json:"renderedTriggerPageSha256"`
+	TriggerFingerprint           string          `json:"triggerFingerprint"`
+	TriggerFamilyCount           int             `json:"triggerFamilyCount"`
+	TriggerSearchEntries         int             `json:"triggerSearchEntries"`
 	ActionHeadingCount           json.RawMessage `json:"actionHeadingCount,omitempty"`
 	ActionSearchSectionCount     json.RawMessage `json:"actionSearchSectionCount,omitempty"`
 	ActionPageSearchEntries      json.RawMessage `json:"actionPageSearchEntries,omitempty"`
@@ -151,7 +151,6 @@ func documentationSiteActionIdentities(build documentationSiteBuild) (*documenta
 	}
 	return &counts, nil
 }
-
 
 func documentationDocsRepository(pins documentationPins) (string, error) {
 	var root = os.Getenv("CHERRI_D03_DOCS_REPO")

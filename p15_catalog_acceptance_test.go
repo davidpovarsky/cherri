@@ -32,17 +32,17 @@ type p15CatalogParameterMigration struct {
 }
 
 type p15CatalogMigration struct {
-	Name                     string                         `json:"name"`
-	AppleIdentifier          string                         `json:"appleIdentifier"`
-	CompilerConstruct        bool                           `json:"compilerConstruct"`
-	BaselineDefinitionSHA256 string                         `json:"baselineDefinitionSha256,omitempty"`
-	CurrentDefinitionSHA256  string                         `json:"currentDefinitionSha256"`
+	Name                     string                              `json:"name"`
+	AppleIdentifier          string                              `json:"appleIdentifier"`
+	CompilerConstruct        bool                                `json:"compilerConstruct"`
+	BaselineDefinitionSHA256 string                              `json:"baselineDefinitionSha256,omitempty"`
+	CurrentDefinitionSHA256  string                              `json:"currentDefinitionSha256"`
 	NativeIdentityCorrection *p15CatalogNativeIdentityCorrection `json:"nativeIdentityCorrection,omitempty"`
-	Disposition              string                         `json:"disposition"`
-	Changes                  []p15CatalogDelta              `json:"changes,omitempty"`
-	Parameters               []p15CatalogParameterMigration `json:"parameterDispositions,omitempty"`
-	BaselineAmbiguousLabels  []string                       `json:"baselineAmbiguousLabels,omitempty"`
-	CurrentAmbiguousLabels   []string                       `json:"currentAmbiguousLabels,omitempty"`
+	Disposition              string                              `json:"disposition"`
+	Changes                  []p15CatalogDelta                   `json:"changes,omitempty"`
+	Parameters               []p15CatalogParameterMigration      `json:"parameterDispositions,omitempty"`
+	BaselineAmbiguousLabels  []string                            `json:"baselineAmbiguousLabels,omitempty"`
+	CurrentAmbiguousLabels   []string                            `json:"currentAmbiguousLabels,omitempty"`
 }
 
 type p15CatalogAliasGroup struct {
