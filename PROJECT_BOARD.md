@@ -547,3 +547,10 @@ RemoteBuilder qualification and live rollout remain separate release gates.
 - Require positive exact-integer page IDs before OCR manifest indexing and document lookup, preserving original AX decisions and OCR-only evidence. Source `e97c7514`.
 - Actual focused qualification: 22 methods PASS with zero skips (7 new and 15 unchanged OCR methods); the original 7-method baseline retains 2 control passes and 5 distinct nonpass methods. No replay of the closed 181-method suite.
 - Independent source/output reviews and private original custody are complete. See `docs/apple-runtime/shortcuts-simulator-qa/inspector-ocr-page-identity-20261204`. Native/device/full Inspector acceptance remains open.
+
+
+### 2026-12-04 — Inspector AX node and parent identities
+
+- Source `8a8006e6fb83dfd11982c951df46f95fc1cd21ed` rejects malformed AX node/parent identities before relationship lookup; native integer contract and existing diagnostics remain.
+- One affected qualification: baseline 7 preserves two PASS / five distinct nonpass; candidate 38 PASS (21 unchanged Inspector + 10 unchanged AX groups + 7 new), zero skips, all 403 inputs per lane unchanged.
+- Independent source and original-output reviews closed. [Scope, evidence and limits](docs/apple-runtime/shortcuts-simulator-qa/inspector-node-identity-20261204/README.md). Full Inspector/device/integration/release acceptance remains open.
