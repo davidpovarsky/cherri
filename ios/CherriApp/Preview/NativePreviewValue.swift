@@ -89,6 +89,11 @@ enum NativePreviewToken {
             ?? ((object["Variable"] as? [String: Any])?["Value"] as? [String: Any])
         guard let value, value["attachmentsByRange"] == nil,
               let kind = value["Type"] as? String else { return nil }
+        // A typed dictionary must not acquire a variable badge from a name
+        // alone. Reuse the complete rich-reference validation before labeling it.
+        guard let rich = NativeRichValue.decode(object, context: .init(actions: [])),
+              rich.segments.count == 1,
+              case .reference = rich.segments[0] else { return nil }
         for key in ["VariableName", "OutputName", "PropertyName"] {
             if let name = value[key] as? String, !name.isEmpty { return name }
         }
