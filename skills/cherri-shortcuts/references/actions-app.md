@@ -5,6 +5,12 @@ metadata used by the repository. It works from an unpacked source or runtime
 package without a compiler checkout. Search and reference generation need
 Python 3; compilation also uses the Skill's validated Cherri installation.
 
+- [Search before selecting](#search-before-selecting)
+- [Activate the intended target](#activate-the-intended-target)
+- [Select a named call and compile](#select-a-named-call-and-compile)
+- [Inspect and supply observed parameters](#inspect-and-supply-observed-parameters)
+- [Hand off to the native iOS editor](#hand-off-to-the-native-ios-editor)
+
 ## Search before selecting
 
 ```sh
@@ -83,6 +89,42 @@ to V2, matching the Skill's normal authoring workflow.
 Compilation does not sign, import or run the Shortcut. Preserve the normal
 explicit signing and target-device validation steps before claiming runtime
 success.
+
+## Inspect and supply observed parameters
+
+Read complete original parameter metadata for an exact intent before authoring:
+
+```sh
+sh "$SKILL_DIR/scripts/actions-app.sh" describe SortListIntent
+```
+
+Use `parameterDetails` to distinguish metadata optionality and defaults from
+the narrower `observedWireProfile`. Preserve tagged metadata defaults; never
+copy them into Shortcut values or invent enum cases. Discovery-only identifiers
+remain unavailable for authoring.
+
+Request a parameterized fragment with explicit activation and exact arguments:
+
+```sh
+sh "$SKILL_DIR/scripts/actions-app.sh" snippet appActionsCreateColorImage \
+  --arguments-json '{"color":{"reference":"seed"},"width":"32","height":"24"}' \
+  --mode v2 --enable-actions-app --enable-observed-parameters \
+  --provider-state /private/path/actions-provider.json --platform macos
+```
+
+Use only the supported `observedParameterProfile` returned by the shared catalog.
+Reference objects name existing source bindings; do not generate UUIDs or raw
+plist. Insert `sourceFragment` after its `requiredBindings` have been defined.
+The returned `standaloneSource` is null and `sourceBindingsVerified` is false:
+the producer identities must still be verified by compilation. Keep every
+observed argument explicit even when the metadata calls it optional.
+
+Compile the combined source through `actions-app.sh compile` with
+`--enable-observed-parameters` and the same provider, platform and mode flags.
+Do not paste the returned declarations when using this route. The adapter
+adds its original definitions and validates the actual compiler output,
+including each producer reference. A successful snippet is not compilation
+or native execution. These profiles do not enable blank native palette insertion.
 
 ## Hand off to the native iOS editor
 
