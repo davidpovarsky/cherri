@@ -29,7 +29,9 @@ from urllib.parse import urlsplit
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", required=True)
-    parser.add_argument("--lane", choices=("ipad-he-light", "iphone-en-dark"), required=True)
+    parser.add_argument("--lane", required=True, help="Exact lane declared in the selected manifest")
+    parser.add_argument("--manifest", type=Path, default=Path("NativeWorkspaceAcceptance/manifest.json"),
+                        help="Acceptance manifest inside ios; default preserves the workspace cases")
     parser.add_argument("--profile", required=True, help="Existing prepared mac-storage build profile")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=1)
@@ -39,8 +41,23 @@ def main() -> int:
 
     ios = Path(__file__).resolve().parents[1]
     root = ios.parent
-    manifest = json.loads((ios / "NativeWorkspaceAcceptance/manifest.json").read_text())
-    lane = manifest["lanes"][args.lane]
+    manifest_path = (ios / args.manifest).resolve()
+    try:
+        manifest_path.relative_to(ios)
+        manifest = json.loads(manifest_path.read_text())
+        lane = manifest["lanes"][args.lane]
+        tests = lane["tests"]
+        if (not isinstance(tests, list) or not tests
+                or not all(isinstance(test, str) and len(test.split("/")) == 3
+                           and test.split("/")[-1].startswith("test") and "*" not in test for test in tests)
+                or len(set(tests)) != len(tests)):
+            raise ValueError("A lane must name distinct, explicit test methods")
+        test_source = (ios / manifest.get("testSourceDirectory", "NativeWorkspaceAcceptance")).resolve()
+        test_source.relative_to(ios)
+        if not test_source.is_dir():
+            raise ValueError("The declared test source directory must exist inside ios")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error("Invalid acceptance manifest or lane: " + str(error))
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     environment = dict(os.environ)
@@ -48,6 +65,8 @@ def main() -> int:
     receipt = {
         "schema": manifest["schema"], "status": "RUNNING", "lane": args.lane,
         "device": args.device, "tests": lane["tests"], "commands": [],
+        "manifest": str(manifest_path.relative_to(root)),
+        "testSourceDirectory": str(test_source.relative_to(root)),
         "startedUTC": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
 
@@ -102,8 +121,8 @@ def main() -> int:
         receipt["sourceStatus"] = run("source-status", ["git", "status", "--short"], timeout=15)
         inputs = sorted(set((ios / "CherriApp").rglob("*.swift"))
                         | set((ios / "CherriApp/Resources").rglob("*.strings"))
-                        | set((ios / "NativeWorkspaceAcceptance").rglob("*"))
-                        | {ios / "project.yml", ios / manifest["projectSpec"], Path(__file__).resolve(),
+                        | set(test_source.rglob("*")) | set(ios.glob("project*.yml"))
+                        | {manifest_path, ios / "project.yml", ios / manifest["projectSpec"], Path(__file__).resolve(),
                            ios / "CherriTests/CherriWorkspaceLayoutTests.swift"})
         source_hashes = {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
                          for path in inputs if path.is_file()}
@@ -152,7 +171,7 @@ def main() -> int:
         if receipt["installedAppBinariesSHA256"] != receipt["buildAppBinariesSHA256"]:
             raise ValueError("Installed executable and debug implementation must match the build product")
         if fixture.read_bytes() != original_source:
-            raise ValueError("The source document changed during layout-only acceptance")
+            raise ValueError("The source document changed during read-only product acceptance")
         receipt["sourceBytesPreserved"] = True
         summary_text = run("result-summary", ["xcrun", "xcresulttool", "get", "test-results", "summary",
                            "--path", str(result_bundle)], timeout=30)
