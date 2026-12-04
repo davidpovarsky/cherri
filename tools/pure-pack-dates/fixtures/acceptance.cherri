@@ -1,0 +1,25 @@
+#include 'actions/calendar'
+#include '../date_setters.cherri'
+
+// Wire-only placeholders, never executed as Calendar or Reminders objects.
+// Empty, Remove and interpolated text prove preservation, not valid date parsing.
+const event = "public synthetic event placeholder"
+const reminder = "public synthetic reminder placeholder"
+const dateText = "2026-12-04T18:45:00+02:00"
+const nativeDate = date("December 4, 2026")
+
+const eventLiteral = pureSetEventEndDate(event, "2026-12-04T18:45:00+02:00")
+const eventEmpty = pureSetEventEndDate(event, "")
+const eventRemoveText = pureSetEventEndDate(event, "Remove")
+const eventDynamicText = pureSetEventEndDate(event, dateText)
+const eventDateOutput = pureSetEventEndDate(event, "{nativeDate}")
+const eventInterpolated = pureSetEventEndDate(event, "🌸 שלום {dateText} / {dateText}")
+const eventChained = pureSetEventEndDate(eventLiteral, "2026-12-05T10:00:00Z")
+
+const reminderLiteral = pureSetReminderDueDate(reminder, "2026-12-04T18:45:00+02:00")
+const reminderEmpty = pureSetReminderDueDate(reminder, "")
+const reminderRemoveText = pureSetReminderDueDate(reminder, "Remove")
+const reminderDynamicText = pureSetReminderDueDate(reminder, dateText)
+const reminderDateOutput = pureSetReminderDueDate(reminder, "{nativeDate}")
+const reminderInterpolated = pureSetReminderDueDate(reminder, "🌸 שלום {dateText} / {dateText}")
+const reminderChained = pureSetReminderDueDate(reminderLiteral, "2026-12-05T10:00:00Z")

@@ -1,0 +1,628 @@
+{
+  "schema": "cherri-peer-original-evidence-review/v1",
+  "reviewer": "/root/native_ui",
+  "reviewedUTC": "2026-12-04T10:35:33.872085+00:00",
+  "status": "PASS_BOUNDED_ORIGINAL_EVIDENCE_REVIEW",
+  "scope": "Read-only inspection of original local Python qualification and source binding. No unittest, compiler, native app, collector or benchmark execution by reviewer.",
+  "sourceReview": {
+    "path": "/workspace/scratch/829c3c5d0c51/inspector-observation-continuity-source-review.json",
+    "sha256": "65582639ad45d787faf2b905bced78cd20c33a555baba507855cd59c20572e23"
+  },
+  "qualificationRunnerSHA256": "b3b9e77dfd6e50704279e2183b7738f3ba578e66ab1bc73fe89d1d6b10dbdf7f",
+  "originals": [
+    {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-observation-continuity-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/baseline-red01/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-observation-continuity-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/baseline-red01/stderr.original.log",
+      "sha256": "f0f6556ee87ba74c2fb9db193e195624419e2a2ee2f4e4b30c06d3e837ce054f",
+      "bytes": 6432
+    },
+    {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-observation-continuity-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/baseline-red01/execution.original.json",
+      "sha256": "2dadd6d2931eb33c916364f0a66fc38416860630243740c580e14de9dfe142e0",
+      "bytes": 1571
+    },
+    {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-observation-continuity-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/candidate-green01/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-observation-continuity-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/candidate-green01/stderr.original.log",
+      "sha256": "36b01db4e45c13bfb0666030816e1dfb44efe708fca8259110ccd36531561a93",
+      "bytes": 18866
+    },
+    {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-observation-continuity-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/candidate-green01/execution.original.json",
+      "sha256": "5d2d41b2aceb536a72490ae214a37bf676fa1f1f82c37165f19f538abe24d238",
+      "bytes": 58194
+    }
+  ],
+  "results": {
+    "baseline-red01": {
+      "receiptSHA256": "2dadd6d2931eb33c916364f0a66fc38416860630243740c580e14de9dfe142e0",
+      "startedAt": "2026-12-04T10:32:46.883400+00:00",
+      "finishedAt": "2026-12-04T10:32:46.971275+00:00",
+      "exitCode": 1,
+      "inputCount": 3,
+      "workingTreeOverlayRecorded": false,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_editor_observation_continuity"
+      ],
+      "cases": [
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_alias_cannot_hide_changed_complete_value",
+          "result": "FAIL"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_alias_cannot_hide_reordered_page",
+          "result": "FAIL"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_an_identifier_alias_reused_for_another_uuid_is_not_a_match",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_conflicting_native_kind_is_not_bridged_by_uuid_alias",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_every_original_identifier_and_hierarchy_remains_in_its_capture",
+          "result": "FAIL"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_expected_plist_cannot_change_the_observed_alias_join",
+          "result": "FAIL"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_missing_ax_identifier_still_prevents_cross_page_identity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_missing_or_multiple_observed_uuids_cannot_use_alias_continuity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_observed_uuid_continues_transient_identifiers_without_collapsing_equal_actions",
+          "result": "FAIL"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_returning_to_an_earlier_identifier_keeps_one_occurrence",
+          "result": "FAIL"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_two_occurrences_of_one_uuid_on_a_page_are_retained",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_two_old_aliases_on_one_page_cannot_collapse_duplicate_cards",
+          "result": "ok"
+        }
+      ]
+    },
+    "candidate-green01": {
+      "receiptSHA256": "5d2d41b2aceb536a72490ae214a37bf676fa1f1f82c37165f19f538abe24d238",
+      "startedAt": "2026-12-04T10:32:51.302377+00:00",
+      "finishedAt": "2026-12-04T10:33:08.343122+00:00",
+      "exitCode": 0,
+      "inputCount": 209,
+      "workingTreeOverlayRecorded": true,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_editor_observation_continuity",
+        "test_editor_structural_evidence",
+        "test_editor_parameter_evidence",
+        "test_editor_capture_consistency",
+        "test_editor_inspector",
+        "test_editor_ax_groups",
+        "test_editor_ocr",
+        "test_public_artifacts"
+      ],
+      "cases": [
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_alias_cannot_hide_changed_complete_value",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_alias_cannot_hide_reordered_page",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_an_identifier_alias_reused_for_another_uuid_is_not_a_match",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_conflicting_native_kind_is_not_bridged_by_uuid_alias",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_every_original_identifier_and_hierarchy_remains_in_its_capture",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_expected_plist_cannot_change_the_observed_alias_join",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_missing_ax_identifier_still_prevents_cross_page_identity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_missing_or_multiple_observed_uuids_cannot_use_alias_continuity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_observed_uuid_continues_transient_identifiers_without_collapsing_equal_actions",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_returning_to_an_earlier_identifier_keeps_one_occurrence",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_two_occurrences_of_one_uuid_on_a_page_are_retained",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_observation_continuity.EditorObservationContinuityTests.test_two_old_aliases_on_one_page_cannot_collapse_duplicate_cards",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_structural_evidence.EditorStructuralEvidenceTests.test_if_otherwise_end_cards_do_not_prove_their_native_group_relationship",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_structural_evidence.EditorStructuralEvidenceTests.test_native_group_membership_cannot_be_borrowed_from_action_uuid",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_names_do_not_inherit_visible_parameter_evidence",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_uuid_is_not_verified_by_the_action_uuid",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_structural_evidence.EditorStructuralEvidenceTests.test_parameterless_action_with_only_its_uuid_remains_verified",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_structural_evidence.EditorStructuralEvidenceTests.test_text_value_and_scroll_identity_keep_the_existing_positive_contract",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_additional_hidden_parameter_prevents_invented_binding",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_canonical_unicode_equivalence_cannot_substitute_value",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_card_title_cannot_verify_a_wrong_parameter_value",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_complete_pages_keep_their_own_value_evidence",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_control_label_cannot_replace_its_different_value",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_invalid_or_secure_second_control_keeps_assignment_unverified",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_missing_or_redacted_value_never_falls_back_to_label",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_one_value_control_cannot_verify_two_native_parameters",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_parameterless_identified_action_retains_matching_behavior",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_partial_capture_cannot_supply_a_later_complete_value",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_positive_match_binds_the_actual_value_node",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_repeated_value_controls_remain_ambiguous",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_two_unmapped_controls_cannot_prove_parameter_assignment",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_unreadable_second_control_cannot_disappear_from_binding",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_value_geometry_must_be_valid_and_inside_card_and_canvas",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_changed_complete_value_cannot_match_an_earlier_capture",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_cli_preserves_hierarchy_and_returns_nonzero_for_changed_capture",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_existing_publication_gate_scans_new_nested_observations",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_expected_values_never_fill_missing_observed_controls",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_hierarchy_retains_actual_nested_controls_and_source_page",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_inspection_keeps_original_inputs_unchanged",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_parameter_evidence_identifies_complete_observation",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_partial_expected_value_cannot_mask_complete_changed_value",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_partial_observation_does_not_invent_a_content_conflict",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_reordered_overlap_does_not_disappear_during_deduplication",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_same_text_set_does_not_hide_swapped_control_values",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_unchanged_controls_survive_scroll_and_transient_node_indices",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_conflicting_native_identifiers_cannot_verify_a_card",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_corrupted_visible_value_cannot_pass",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_duplicate_missing_card_cannot_pass",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_empty_tree_no_pass",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_equal_adjacent_cards_remain_distinct",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_hidden_structured_parameter_not_visually_verified",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_multiple_native_uuids_on_one_card_are_ambiguous",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_negative_mutations_zero_false_pass",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_nonfinite_or_partial_geometry_never_passes",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_reordered_identical_actions_need_instance_identity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_reordering_native_actions_is_detected",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_same_title_elsewhere_does_not_verify_value",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_scroll_overlap_does_not_resolve_ambiguous_identity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_scroll_overlap_keeps_conflicting_descendant_identity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_scroll_overlap_requires_unique_identity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_stale_run_and_wrong_editor_fail_closed",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_toolbar_text_is_never_a_card",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_unexposed_native_identity_is_unknown",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_unicode_rtl_values_are_exact",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_unique_native_identifier_can_match_without_uuid",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_inspector.EditorInspectorTests.test_virtualized_reused_container_never_collapses_new_card",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_dictionary_rows_never_become_actions_when_header_is_unexposed",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_duplicate_node_identity_rejects_page",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_expected_plan_cannot_supply_missing_native_identity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_geometry_overlap_cannot_be_silently_accepted",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_input_array_order_does_not_change_geometry_observation",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_number_editable_title_requires_actual_nested_button",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_real_outer_groups_replace_nested_dictionary_rows",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_repeated_page_keeps_observations_separate_without_native_identity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_sibling_order_disagreement_is_reported",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_visible_anchor_is_not_a_native_parameter_match_without_identity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_ambiguous_geometry_not_assigned",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_ax_text_takes_precedence",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_confident_wrong_text_remains_redacted_and_unverified",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_duplicate_pages_and_missing_capture_hash_rejected",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_engine_version_mismatch_blocks_before_recognition",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_fallback_only_for_unavailable_language_or_platform",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_hebrew_marks_emoji_and_confidence_retained_exactly",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_invalid_geometry_and_confidence_rejected",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_model_bytes_must_match_pinned_checksum",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_ocr_cannot_supply_missing_native_identity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_raw_ocr_quarantined_and_renamed_raw_ocr_blocked",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_run_image_and_page_mutations_rejected",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_seven_and_twenty_one_page_overlap_is_not_ocr_identity",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_tesseract_tsv_uses_reported_word_confidence_and_bounds",
+          "result": "ok"
+        },
+        {
+          "id": "test_editor_ocr.EditorOCRTests.test_visible_ocr_supplement_does_not_promote_hidden_parameter",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_ax_callback_plist_nested_json_canaries_block_or_quarantine",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_duplicate_decoded_keys_cannot_discard_private_values",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_long_ax_tree_compact_lossless_and_pretty_exceeds_privacy_limit",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_nested_auth_secret_is_blocked",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_nested_path_alias_hash_and_identity_mutations_are_rejected",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_nested_raw_ocr_markers_are_blocked_in_json_and_jsonl",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_nested_source_symlink_and_directory_symlink_are_not_trusted",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_nested_source_trust_is_explicit_relative_and_content_bound",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_output_never_overwrites_existing_evidence",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_png_metadata_and_raw_plist_not_uploaded",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_positive_synthetic_json_published",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_private_manifest_and_failed_existing_gate_blocked",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_provenance_not_self_assertion",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_raster_disguised_as_json_and_xcresult_stay_local",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_raster_secret_english_hebrew_low_contrast_quarantined",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_unicode_escaped_json_secrets_are_blocked_without_echo",
+          "result": "ok"
+        },
+        {
+          "id": "test_public_artifacts.PublicArtifactTests.test_unknown_paths_quarantined",
+          "result": "ok"
+        }
+      ]
+    }
+  },
+  "prior99Binding": {
+    "receiptSHA256": "c77b0fbfc5560581d9dcd41542d882ac216be45cb3d6e5d5bb44b83e233f3568",
+    "stderrSHA256": "a4e1425d1c4489fc23218a14b370548a062c0eea79e98c6d8d9074035fbb4c89",
+    "actualUniqueMethods": 99,
+    "allRetainedIDs": true
+  },
+  "checks": [
+    "Exact recorded qualification runner",
+    "baseline-red01 original receipt hash",
+    "baseline-red01 original exit",
+    "baseline-red01 full original input membership unchanged",
+    "baseline-red01 exact input count",
+    "baseline-red01 every original input hash matches current readback",
+    "baseline-red01 original runner binding",
+    "baseline-red01 canonical base retained",
+    "baseline-red01 stdout original stream hash",
+    "baseline-red01 stderr original stream hash",
+    "baseline-red01 unique actual method IDs",
+    "baseline-red01 no skipped/error methods",
+    "baseline-red01 actual method count matches summary",
+    "baseline-red01 original failure count",
+    "baseline-red01 terminal unittest status",
+    "candidate-green01 original receipt hash",
+    "candidate-green01 original exit",
+    "candidate-green01 full original input membership unchanged",
+    "candidate-green01 exact input count",
+    "candidate-green01 every original input hash matches current readback",
+    "candidate-green01 original runner binding",
+    "candidate-green01 canonical base retained",
+    "candidate-green01 stdout original stream hash",
+    "candidate-green01 stderr original stream hash",
+    "candidate-green01 unique actual method IDs",
+    "candidate-green01 no skipped/error methods",
+    "candidate-green01 actual method count matches summary",
+    "candidate-green01 original failure count",
+    "candidate-green01 terminal unittest status",
+    "Prior original99 qualification receipt exact",
+    "Prior original99 log byte-bound",
+    "Prior original99 unique methods PASS",
+    "Candidate exact set equals all prior99 methods plus same new12",
+    "Same new test bytes staged in both lanes"
+  ],
+  "runnerSourceDifference": "--- prior-qualified-runner\n+++ continuity-runner\n@@ -10,7 +10,7 @@\n \n ROOT = Path(__file__).resolve().parents[4]\n EVIDENCE = Path(__file__).resolve().parent\n-BASE = \"7d492b054e43c35fbb350ed3a1d6792fc2fc18eb\"\n+BASE = \"27e570ac08f987904f7f94fda293d31f29177e78\"\n \n \n def sha(data):\n@@ -21,16 +21,16 @@\n     destination = EVIDENCE / label\n     destination.mkdir(exist_ok=False)\n     if label == \"baseline-red01\":\n-        working = ROOT.parent / \"inspector-structural-baseline-67096aab\"\n+        working = ROOT.parent / \"inspector-continuity-baseline-67096aab\"\n         paths = sorted(working.glob(\"*.py\"))\n-        names = [\"test_editor_structural_evidence\"]\n+        names = [\"test_editor_observation_continuity\"]\n         relative_root = working\n     elif label == \"candidate-green01\":\n         working = ROOT / \"tools/shortcuts-simulator-qa\"\n-        original = ROOT / \"docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/candidate-green02/execution.original.json\"\n+        original = ROOT / \"docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/candidate-green01/execution.original.json\"\n         paths = [ROOT / path for path in json.loads(original.read_text())[\"inputsBefore\"]]\n-        paths.append(working / \"test_editor_structural_evidence.py\")\n-        names = [\"test_editor_structural_evidence\", \"test_editor_parameter_evidence\",\n+        paths.append(working / \"test_editor_observation_continuity.py\")\n+        names = [\"test_editor_observation_continuity\", \"test_editor_structural_evidence\", \"test_editor_parameter_evidence\",\n                  \"test_editor_capture_consistency\", \"test_editor_inspector\", \"test_editor_ax_groups\",\n                  \"test_editor_ocr\", \"test_public_artifacts\"]\n         relative_root = ROOT\n",
+  "limits": [
+    "Local Python component/privacy qualification only; no Apple runtime, XCTest, UI, signing, final integration, CI or release claim.",
+    "Baseline remains6 failed methods and6 passing methods. Candidate111 unique methods is exactly prior99 plus same new12.",
+    "Original canonical-base and overlay fields are preserved; results were not restamped to a later implementation commit.",
+    "Source peer separately compared98 prior tracked QA test files to canonical base. File count differs from99 prior executed methods."
+  ]
+}

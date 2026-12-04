@@ -1,0 +1,122 @@
+{
+  "source": {
+    "kind": "Apple WFBundledActionProvider metadata; no Shortcut execution",
+    "capturedAt": "2026-12-04T13:44:23.187622+00:00",
+    "macOS": "27.0",
+    "build": "26A428",
+    "extractorRepository": "https://github.com/frontboat/shortcutkit",
+    "extractorCommit": "ee52c32937053268e4a035eba4b372fe77ec6411",
+    "nativeActions": 432,
+    "nativeJSONSHA256": "26f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3",
+    "runtimeExecuted": false
+  },
+  "actions": {
+    "is.workflow.actions.podcasts.subscribe": {
+      "ActionClass": "WFSubscribeToPodcastAction",
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.podcasts"
+      },
+      "Input": {
+        "Multiple": true,
+        "ParameterKey": "WFInput",
+        "Required": true,
+        "Types": [
+          "WFURLContentItem",
+          "WFPodcastShowContentItem"
+        ]
+      },
+      "InputPassthrough": true,
+      "Name": "Follow Podcast",
+      "Parameters": [
+        {
+          "AllowsMultipleValues": true,
+          "AutocapitalizationType": "None",
+          "Class": "WFTextInputParameter",
+          "DisableAutocorrection": true,
+          "Key": "WFInput",
+          "KeyboardType": "URL",
+          "Label": "Podcast URL",
+          "TextContentType": "URL"
+        }
+      ]
+    },
+    "is.workflow.actions.importaudiofiles": {
+      "ActionClass": "WFImportAudioFilesAction",
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.Music"
+      },
+      "DisabledOnPlatforms": [
+        "Phone",
+        "Pad",
+        "Watch"
+      ],
+      "Input": {
+        "Multiple": true,
+        "ParameterKey": "WFInput",
+        "Required": true,
+        "Types": [
+          "public.audio"
+        ]
+      },
+      "Name": "Import Audio Files into Music",
+      "Output": {
+        "Multiple": true,
+        "OutputName": "Imported Items",
+        "Types": [
+          "MPMediaItem"
+        ]
+      },
+      "Parameters": [
+        {
+          "Class": "WFFilePickerParameter",
+          "Key": "WFInput",
+          "Label": "Audio Files",
+          "Placeholder": "Audio Files"
+        },
+        {
+          "Class": "WFSwitchParameter",
+          "DefaultValue": false,
+          "Key": "WFImportAudioFilesReencode",
+          "Label": "Re-encode"
+        },
+        {
+          "Class": "WFEnumerationParameter",
+          "DefaultValue": "Default",
+          "Items": [
+            "Default",
+            "AAC",
+            "AIFF",
+            "Lossless",
+            "MP3",
+            "WAV"
+          ],
+          "Key": "WFImportAudioFilesEncoder",
+          "Label": "Encoder",
+          "Placeholder": "Encoder",
+          "RequiredResources": [
+            {
+              "WFParameterKey": "WFImportAudioFilesReencode",
+              "WFParameterValue": true,
+              "WFResourceClass": "WFParameterRelationResource"
+            }
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.reminders.showlist": {
+      "ActionClass": "WFShowRemindersListAction",
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.reminders"
+      },
+      "Name": "Open Reminders List",
+      "Parameters": [
+        {
+          "Class": "WFRemindersListPickerParameter",
+          "Description": "The list to show",
+          "Key": "WFList",
+          "Label": "List"
+        }
+      ]
+    }
+  }
+}

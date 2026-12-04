@@ -1,0 +1,133 @@
+{
+  "schema": "cherri-inspector-bottom-evidence-qualified-summary/1",
+  "status": "PASS_BOUNDED_LOCAL_COMPONENT",
+  "implementationCommit": "89e5e22da3c2a72876e8b92d84c2968a7ab1f125",
+  "implementationTree": "42beee2ac6a28e344326dacd46c1ccf38a382094",
+  "baseCommit": "82d8a40136f1e55ed899c89e18a25650a71b564d",
+  "branch": "supplementary/inspector-bottom-evidence-67096aab",
+  "sourceFiles": [
+    {
+      "path": "tools/shortcuts-simulator-qa/editor_inspector.py",
+      "bytes": 36588,
+      "sha256": "d6800e9d78cb99a2a4b3814f57497c846e18c6df723e1604001fb7bb708d7933",
+      "gitBlob": "2c6736337c6cef2a03d8d5a09f683f879fd1a5ea"
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_editor_bottom_evidence.py",
+      "bytes": 9831,
+      "sha256": "a46074a2a1194d651da8a35ef0c0e8df67fda375744fce46a6383a88fef58033",
+      "gitBlob": "7ab44c77741fabf29690750baae2142c2c7ad177"
+    }
+  ],
+  "actualCollector": {
+    "path": "tools/shortcuts-simulator-qa/XcodeProject/UITests/CherriSimulatorQAUITests.swift",
+    "sha256": "41b8e50d57ffee16bd7d60f5dc19d67f770ff5080f03c41cdd78fa289b25b274",
+    "schemaVersion": "1.5",
+    "pageLoop": "1...maxPages; one snapshot and manifest entry per page"
+  },
+  "contract": {
+    "scope": "Consistency of declared current capture terminal metadata with the actual collector terminal strings, final page and stall predicate. It does not independently recompute AX digest or prove that UIKit reached the bottom.",
+    "singlePage": "SINGLE_PAGE_NO_SCROLL_CONTAINER requires totalPagesCaptured=1.",
+    "multiPage": "MULTI_SIGNAL_STALL_AT_PAGE_N requires N to equal the recorded complete final page, N>1, unique known signal names, and either two distinct signals or IDENTICAL_VISIBLE_LABEL_FRAME_DIGEST.",
+    "signals": [
+      "IDENTICAL_VISIBLE_LABEL_FRAME_DIGEST",
+      "ZERO_LAST_CARD_Y_DELTA",
+      "BOTTOM_ANCHOR_28_VISIBLE"
+    ],
+    "legacy": "The prior unversioned path with none of the explicit completion fields is unchanged. Explicit completion fields still use the current consistency checks.",
+    "outputSchema": "1.6",
+    "observations": "No card, raw observation, value, group, source, UUID or expected action count is synthesized or changed."
+  },
+  "qualification": {
+    "commandScope": "Local Python unittest component; no new Apple capture or simulator execution.",
+    "driverSHA256": "3d5bef5b165fae3a9335242130faa1e841b940510f19fd9fb0f24e421d509faf",
+    "manifestSHA256": "92096c99985298b77c22cd70a62af13990d41b343524363a465fdd04865d1a42",
+    "originalTestMethods": 127,
+    "originalWholeTestFiles": 9,
+    "newTestMethods": 14,
+    "newTestIDs": [
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_actual_identical_digest_only_stall_is_supported_after_page_one",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_actual_multi_signal_terminals_preserve_repeated_actions",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_actual_partial_legacy_fixture_keeps_its_valid_terminal_but_stays_partial",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_actual_single_page_terminal_remains_supported",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_blocked_unknown_missing_and_nonstring_terminals_are_unverified",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_cli_rejects_a_wrong_terminal_page_and_retains_its_observations",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_explicit_completion_fields_cannot_bypass_bottom_checks_without_a_version",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_first_page_cannot_claim_a_scroll_stall",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_invalid_bottom_preserves_the_original_observed_cards_and_values",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_malformed_duplicate_and_unknown_stall_signals_are_unverified",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_multiple_pages_cannot_claim_a_single_page_terminal",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_one_non_digest_signal_cannot_establish_the_collector_stall_rule",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_original_unversioned_bottom_contract_is_unchanged",
+      "test_editor_bottom_evidence.EditorBottomEvidenceTests.test_terminal_page_must_match_the_recorded_complete_inventory"
+    ],
+    "inputFilesPerLane": 212,
+    "onlyProductionDifferenceBetweenLanes": "tools/shortcuts-simulator-qa/editor_inspector.py",
+    "lanes": {
+      "baseline-red01": {
+        "originalReceiptSHA256": "d42e1b4c4a6131c6d42d4f4b42ab3254463331c4e6551af8174888b8d835d05c",
+        "exitCode": 1,
+        "startedAt": "2026-12-04T13:23:27.510362+00:00",
+        "finishedAt": "2026-12-04T13:23:27.707067+00:00",
+        "uniqueMethods": 14,
+        "passedMethods": 5,
+        "failedMethods": 9,
+        "errors": 0,
+        "skips": 0,
+        "inputsBeforeAfterAndCurrentExact": 212
+      },
+      "candidate-green01": {
+        "originalReceiptSHA256": "a4a7990ac8f155ddc2545ce091f6da35e0d7fe31959a01afbd555561f35b1d56",
+        "exitCode": 0,
+        "startedAt": "2026-12-04T13:23:34.558819+00:00",
+        "finishedAt": "2026-12-04T13:23:51.097987+00:00",
+        "uniqueMethods": 141,
+        "passedMethods": 141,
+        "failedMethods": 0,
+        "errors": 0,
+        "skips": 0,
+        "inputsBeforeAfterAndCurrentExact": 212
+      }
+    }
+  },
+  "intake": {
+    "initialImportFailureRetained": true,
+    "initialImportFailureExecutedInspector": false,
+    "correctedImportPathSameScript": true,
+    "observations": 10,
+    "validControlPass": 1,
+    "contradictoryFalsePass": 9,
+    "scope": "Synthetic current-schema mutations against the actual Inspector; no new Apple observation."
+  },
+  "independentReviews": {
+    "sourceDriverSHA256": "34c0809e5c0c03937f63d0941e674ed5e6d2cabccebbf4f7923315f93ded8edc",
+    "executionSHA256": "b257d8ee84dbeaf52676e1cae649d1be22aacfa128fc599922278f70f3196d3d",
+    "executionReadFiles": 441,
+    "executionReadBytes": 10280658,
+    "executionTestsReplayed": 0
+  },
+  "ownerVerifiedPublication": {
+    "implementationRawSourceBodies": 2,
+    "fullGitTreeLeaves": 8835,
+    "fullGitLeafMapSHA256": "15fb3485272582085e13415409391d38385b52e086f66d7a1a81de158fab9b2d",
+    "refParentAndTreeExact": true,
+    "independentlyRecheckedByExecutionPeer": false
+  },
+  "privateCustody": {
+    "archiveSHA256": "43cbcd468fdce69a766032923a4704e818ce449d5a546e95f7e7010087e00bff",
+    "archiveBytes": 1908725,
+    "archiveMembers": 242,
+    "inventorySHA256": "3ebadf6c66f05ae178341cbdabc58c4bad7c1fb2f21aebe6cee65951b24d0f06",
+    "allArchiveMemberBytesOwnerVerified": true,
+    "durableSaveConfirmed": true,
+    "fullPeerArtifactsRetained": true,
+    "publicRawArtifacts": false,
+    "independentlyDownloadedByExecutionPeer": false
+  },
+  "limits": [
+    "Current metadata consistency only; no claim of independently observed end-of-scroll UI.",
+    "The existing partial legacy AX fixture remains partial and NEEDS_REVIEW.",
+    "No new Apple capture, signing, OCR, compiler, app, simulator, release, TestFlight or full Inspector acceptance.",
+    "No empty-workflow acceptance or new group/UUID/source mapping."
+  ]
+}

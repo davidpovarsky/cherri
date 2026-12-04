@@ -1,0 +1,20 @@
+// Opt-in URL setters for unchanged Original Cherri.
+// Native WFURLStringParameterState evidence and boundaries: manifest.json.
+// All strings, including empty and "Remove", remain values in fixed Set mode.
+
+action 'setters.calendarevents' pureSetEventURL(
+    variable event: 'WFInput',
+    text url: 'WFCalendarEventContentItemURL'
+): variable {
+    "WFContentItemPropertyName": "URL",
+    "Mode": "Set",
+    "ValueLabel": true
+}
+
+action 'setters.reminders' pureSetReminderURL(
+    variable reminder: 'WFInput',
+    text url: 'WFReminderContentItemURL'
+): variable {
+    "WFContentItemPropertyName": "URL",
+    "Mode": "Set"
+}

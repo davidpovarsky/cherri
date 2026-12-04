@@ -1,0 +1,56 @@
+{
+  "scope": "Inspector component only; no native, rendered UI, physical-device or release acceptance",
+  "implementationCommit": "d6ea35fb40d6f207736bec62b329db20a733191c",
+  "baseCommit": "7d492b054e43c35fbb350ed3a1d6792fc2fc18eb",
+  "implementationTree": "0843ade6e6815885dbcf5c24ea2fc6f891014f5f",
+  "productionSha256": "bc1989d8bfa6f77031be7b534d3805b309ead4e6f8b8115b74330351815c0650",
+  "testSha256": "53b4d4a6814a72edd122c3737eebc86c9b6ac12747d3c86ef441426cf5eeaca9",
+  "baseline": {
+    "methods": 8,
+    "failedMethods": 6,
+    "assertionFailuresIncludingSubtests": 22,
+    "passedMethods": 2,
+    "errors": 0,
+    "exitCode": 1,
+    "receipt": "baseline-red01/execution.original.json",
+    "receiptSha256": "d855c0279c4e5ecd2aac7541c18d0608639ef3ed437f6c6b867fa651d2e629d0"
+  },
+  "candidate": {
+    "methods": 99,
+    "passedMethods": 99,
+    "failedMethods": 0,
+    "skippedMethods": 0,
+    "newMethods": 8,
+    "priorMethods": 91,
+    "inputCount": 208,
+    "inputsUnchanged": true,
+    "exitCode": 0,
+    "startedAt": "2026-12-04T09:58:25.559626+00:00",
+    "finishedAt": "2026-12-04T09:58:41.541113+00:00",
+    "receipt": "candidate-green01/execution.original.json",
+    "receiptSha256": "c77b0fbfc5560581d9dcd41542d882ac216be45cb3d6e5d5bb44b83e233f3568"
+  },
+  "sourceReviewSha256": "ddfe614d7738224da2139d61a6307e4d255058c01762ada8ae21da38c25ff4ae",
+  "unverifiedNativeFields": [
+    "GroupingIdentifier",
+    "WFControlFlowMode",
+    "OutputUUID",
+    "CustomOutputName",
+    "OutputName"
+  ],
+  "unchanged": [
+    "schemaVersion1.6",
+    "UUID identity path",
+    "original91 regression methods",
+    "raw native and AX inputs",
+    "collector and OCR implementation",
+    "compiler and output semantics"
+  ],
+  "limitations": [
+    "No new observed field-to-native-key or group mapping is fabricated.",
+    "These structural/output fields remain AX_UNEXPOSED until independent observations support a binding.",
+    "The new control-flow specimens are synthetic component controls, not Apple Shortcuts captures.",
+    "The existing UI S adoption and Inspector PR9 remain independent."
+  ],
+  "executionReviewSha256": "0ab87d8e4936214f24a7f91955d408885e961f4840ef5c450079d93c86981d67"
+}

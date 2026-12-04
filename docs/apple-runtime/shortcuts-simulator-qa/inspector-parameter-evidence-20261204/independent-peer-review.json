@@ -1,0 +1,301 @@
+{
+  "schema": "cherri-peer-review/inspector-parameter-evidence-v1",
+  "reviewer": "/root/native_ui",
+  "reviewedAtUTC": "2026-12-04T09:31:00.363825+00:00",
+  "conversationID": "conv-67096aab4fcf4c208a0587c6f0d9327e",
+  "status": "PASS_BOUNDED_SOURCE_AND_ORIGINAL_EVIDENCE_REVIEW",
+  "sourceBase": "f2dd9ffea255c57a0ca8cfb55edac0edd1296157",
+  "baselineInspectorSHA256": "66c4c000f55918d9d6db70344e29d8b7957ff768cd0403e57a0be6a6de3619c5",
+  "criticalInputHashes": {
+    "editor_inspector.py": "9ab116599836cb30f88ef8a3e6f314dfb3ebecc778b8c2a2c024648474375336",
+    "test_editor_parameter_evidence.py": "9f00b6bc6781fd182ef57d954004b5a518f81f9115b16ab20f9b7645765eb96b",
+    "test_editor_inspector.py": "23e2b507c976bd84d409b09cba0b584063f8995d7c4be4c6fab51e772a9c367d",
+    "test_editor_capture_consistency.py": "3d6212619101f19dbd93758242c4342b802ca7196b0023abdf5c956c933ca7a4",
+    "test_editor_ax_groups.py": "08b7d8e817f98d6731f27b29e7da09e4bacf047d3270a3e53ce88d60310f3e42",
+    "test_editor_ocr.py": "00fa4f1fcc8c357a8fdaf183697bccceeeb600c0dca8dde0afeb654ff8542903",
+    "test_public_artifacts.py": "623e0a20125adf7050de1be060d8d9eb963ea1287ea18afba60fbe5ab77c04d2",
+    "prepare_public_artifacts.py": "a1c575af90a111dd1828825fae049276650a38e5eac411e3e1b49b1662ba1043",
+    "testdata/legacy-ax-groups-44238251950.json": "b52918b9409457a9a6a5a15c71137e7ea08a7501372543f983c40eb4a87ff126"
+  },
+  "sourceChecks": [
+    "Only visible descendants of the actual observed card enter the control inventory; that inventory is counted before readability or geometry filtering.",
+    "A second empty, redacted, missing-frame, nonfinite, zero-height, out-of-card, or SecureTextField control cannot disappear from assignment ambiguity.",
+    "Positive control evidence is restricted to readable TextView/TextField.value with valid geometry fully within both the observed card and canvas. SecureTextField is never positive value evidence.",
+    "MATCH additionally requires an existing bound action identity, at least one complete capture, one native scalar value, no hidden native parameters, and exactly one observed/eligible control in every complete capture.",
+    "Expected plist values are compared exactly against independently observed control values; labels and text-union observations do not supply value credit.",
+    "The exact valueEvidence points to the observed value node with field=value. Existing schema 1.6 and capture-level evidence remain compatible.",
+    "The new valueControls copies only eligible values already present in the original observed axTree; node references, roles, counts and booleans add no new raw identity or native value.",
+    "No collector, signing, OCR, compiler or original test source was modified."
+  ],
+  "resolvedReviewFindings": [
+    "Count controls before readability filtering.",
+    "SecureTextField must not receive value credit.",
+    "Count visible descendants before frame/intersection filtering."
+  ],
+  "sourceClosure": {
+    "declaredInputs": 207,
+    "beforeAfterCurrentReadbackExact": true,
+    "inputSetDigestSHA256": "76aa04ef4ddaede4837d874748b5e366e2121b410598b9f4f0a41eb87bc6070f",
+    "scope": "All 207 inputs recorded by candidate-green02; critical selected module/test and legacy AX fixture membership verified. This is not a claim that unrelated native QA source files were executed."
+  },
+  "candidate": {
+    "label": "candidate-green02",
+    "receiptSHA256": "6a77351bdde0a3ec33e82a0923e0dd9b3827566ca447b1c4ae84827b0b42cb25",
+    "executedMethods": 91,
+    "uniqueIDs": 91,
+    "passedMethods": 91,
+    "skips": 0,
+    "identitySetEqualsDeclaredSourceMethods": true,
+    "newParameterMethods": 16,
+    "originalInspectorMethods": 58,
+    "originalPublicationMethods": 17,
+    "actualIDs": [
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_dictionary_rows_never_become_actions_when_header_is_unexposed",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_duplicate_node_identity_rejects_page",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_expected_plan_cannot_supply_missing_native_identity",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_geometry_overlap_cannot_be_silently_accepted",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_input_array_order_does_not_change_geometry_observation",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_number_editable_title_requires_actual_nested_button",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_real_outer_groups_replace_nested_dictionary_rows",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_repeated_page_keeps_observations_separate_without_native_identity",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_sibling_order_disagreement_is_reported",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_visible_anchor_is_not_a_native_parameter_match_without_identity",
+      "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_changed_complete_value_cannot_match_an_earlier_capture",
+      "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_cli_preserves_hierarchy_and_returns_nonzero_for_changed_capture",
+      "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_existing_publication_gate_scans_new_nested_observations",
+      "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_expected_values_never_fill_missing_observed_controls",
+      "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_hierarchy_retains_actual_nested_controls_and_source_page",
+      "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_inspection_keeps_original_inputs_unchanged",
+      "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_parameter_evidence_identifies_complete_observation",
+      "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_partial_expected_value_cannot_mask_complete_changed_value",
+      "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_partial_observation_does_not_invent_a_content_conflict",
+      "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_reordered_overlap_does_not_disappear_during_deduplication",
+      "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_same_text_set_does_not_hide_swapped_control_values",
+      "test_editor_capture_consistency.EditorCaptureConsistencyTests.test_unchanged_controls_survive_scroll_and_transient_node_indices",
+      "test_editor_inspector.EditorInspectorTests.test_conflicting_native_identifiers_cannot_verify_a_card",
+      "test_editor_inspector.EditorInspectorTests.test_corrupted_visible_value_cannot_pass",
+      "test_editor_inspector.EditorInspectorTests.test_duplicate_missing_card_cannot_pass",
+      "test_editor_inspector.EditorInspectorTests.test_empty_tree_no_pass",
+      "test_editor_inspector.EditorInspectorTests.test_equal_adjacent_cards_remain_distinct",
+      "test_editor_inspector.EditorInspectorTests.test_hidden_structured_parameter_not_visually_verified",
+      "test_editor_inspector.EditorInspectorTests.test_multiple_native_uuids_on_one_card_are_ambiguous",
+      "test_editor_inspector.EditorInspectorTests.test_negative_mutations_zero_false_pass",
+      "test_editor_inspector.EditorInspectorTests.test_nonfinite_or_partial_geometry_never_passes",
+      "test_editor_inspector.EditorInspectorTests.test_reordered_identical_actions_need_instance_identity",
+      "test_editor_inspector.EditorInspectorTests.test_reordering_native_actions_is_detected",
+      "test_editor_inspector.EditorInspectorTests.test_same_title_elsewhere_does_not_verify_value",
+      "test_editor_inspector.EditorInspectorTests.test_scroll_overlap_does_not_resolve_ambiguous_identity",
+      "test_editor_inspector.EditorInspectorTests.test_scroll_overlap_keeps_conflicting_descendant_identity",
+      "test_editor_inspector.EditorInspectorTests.test_scroll_overlap_requires_unique_identity",
+      "test_editor_inspector.EditorInspectorTests.test_stale_run_and_wrong_editor_fail_closed",
+      "test_editor_inspector.EditorInspectorTests.test_toolbar_text_is_never_a_card",
+      "test_editor_inspector.EditorInspectorTests.test_unexposed_native_identity_is_unknown",
+      "test_editor_inspector.EditorInspectorTests.test_unicode_rtl_values_are_exact",
+      "test_editor_inspector.EditorInspectorTests.test_unique_native_identifier_can_match_without_uuid",
+      "test_editor_inspector.EditorInspectorTests.test_virtualized_reused_container_never_collapses_new_card",
+      "test_editor_ocr.EditorOCRTests.test_ambiguous_geometry_not_assigned",
+      "test_editor_ocr.EditorOCRTests.test_ax_text_takes_precedence",
+      "test_editor_ocr.EditorOCRTests.test_confident_wrong_text_remains_redacted_and_unverified",
+      "test_editor_ocr.EditorOCRTests.test_duplicate_pages_and_missing_capture_hash_rejected",
+      "test_editor_ocr.EditorOCRTests.test_engine_version_mismatch_blocks_before_recognition",
+      "test_editor_ocr.EditorOCRTests.test_fallback_only_for_unavailable_language_or_platform",
+      "test_editor_ocr.EditorOCRTests.test_hebrew_marks_emoji_and_confidence_retained_exactly",
+      "test_editor_ocr.EditorOCRTests.test_invalid_geometry_and_confidence_rejected",
+      "test_editor_ocr.EditorOCRTests.test_model_bytes_must_match_pinned_checksum",
+      "test_editor_ocr.EditorOCRTests.test_ocr_cannot_supply_missing_native_identity",
+      "test_editor_ocr.EditorOCRTests.test_raw_ocr_quarantined_and_renamed_raw_ocr_blocked",
+      "test_editor_ocr.EditorOCRTests.test_run_image_and_page_mutations_rejected",
+      "test_editor_ocr.EditorOCRTests.test_seven_and_twenty_one_page_overlap_is_not_ocr_identity",
+      "test_editor_ocr.EditorOCRTests.test_tesseract_tsv_uses_reported_word_confidence_and_bounds",
+      "test_editor_ocr.EditorOCRTests.test_visible_ocr_supplement_does_not_promote_hidden_parameter",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_additional_hidden_parameter_prevents_invented_binding",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_canonical_unicode_equivalence_cannot_substitute_value",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_card_title_cannot_verify_a_wrong_parameter_value",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_complete_pages_keep_their_own_value_evidence",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_control_label_cannot_replace_its_different_value",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_invalid_or_secure_second_control_keeps_assignment_unverified",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_missing_or_redacted_value_never_falls_back_to_label",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_one_value_control_cannot_verify_two_native_parameters",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_parameterless_identified_action_retains_matching_behavior",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_partial_capture_cannot_supply_a_later_complete_value",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_positive_match_binds_the_actual_value_node",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_repeated_value_controls_remain_ambiguous",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_two_unmapped_controls_cannot_prove_parameter_assignment",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_unreadable_second_control_cannot_disappear_from_binding",
+      "test_editor_parameter_evidence.EditorParameterEvidenceTests.test_value_geometry_must_be_valid_and_inside_card_and_canvas",
+      "test_public_artifacts.PublicArtifactTests.test_ax_callback_plist_nested_json_canaries_block_or_quarantine",
+      "test_public_artifacts.PublicArtifactTests.test_duplicate_decoded_keys_cannot_discard_private_values",
+      "test_public_artifacts.PublicArtifactTests.test_long_ax_tree_compact_lossless_and_pretty_exceeds_privacy_limit",
+      "test_public_artifacts.PublicArtifactTests.test_nested_auth_secret_is_blocked",
+      "test_public_artifacts.PublicArtifactTests.test_nested_path_alias_hash_and_identity_mutations_are_rejected",
+      "test_public_artifacts.PublicArtifactTests.test_nested_raw_ocr_markers_are_blocked_in_json_and_jsonl",
+      "test_public_artifacts.PublicArtifactTests.test_nested_source_symlink_and_directory_symlink_are_not_trusted",
+      "test_public_artifacts.PublicArtifactTests.test_nested_source_trust_is_explicit_relative_and_content_bound",
+      "test_public_artifacts.PublicArtifactTests.test_output_never_overwrites_existing_evidence",
+      "test_public_artifacts.PublicArtifactTests.test_png_metadata_and_raw_plist_not_uploaded",
+      "test_public_artifacts.PublicArtifactTests.test_positive_synthetic_json_published",
+      "test_public_artifacts.PublicArtifactTests.test_private_manifest_and_failed_existing_gate_blocked",
+      "test_public_artifacts.PublicArtifactTests.test_provenance_not_self_assertion",
+      "test_public_artifacts.PublicArtifactTests.test_raster_disguised_as_json_and_xcresult_stay_local",
+      "test_public_artifacts.PublicArtifactTests.test_raster_secret_english_hebrew_low_contrast_quarantined",
+      "test_public_artifacts.PublicArtifactTests.test_unicode_escaped_json_secrets_are_blocked_without_echo",
+      "test_public_artifacts.PublicArtifactTests.test_unknown_paths_quarantined"
+    ]
+  },
+  "originalTestSources": [
+    {
+      "module": "test_editor_capture_consistency",
+      "methods": 12,
+      "sha256": "3d6212619101f19dbd93758242c4342b802ca7196b0023abdf5c956c933ca7a4",
+      "byteExactToBase": true
+    },
+    {
+      "module": "test_editor_inspector",
+      "methods": 21,
+      "sha256": "23e2b507c976bd84d409b09cba0b584063f8995d7c4be4c6fab51e772a9c367d",
+      "byteExactToBase": true
+    },
+    {
+      "module": "test_editor_ax_groups",
+      "methods": 10,
+      "sha256": "08b7d8e817f98d6731f27b29e7da09e4bacf047d3270a3e53ce88d60310f3e42",
+      "byteExactToBase": true
+    },
+    {
+      "module": "test_editor_ocr",
+      "methods": 15,
+      "sha256": "00fa4f1fcc8c357a8fdaf183697bccceeeb600c0dca8dde0afeb654ff8542903",
+      "byteExactToBase": true
+    },
+    {
+      "module": "test_public_artifacts",
+      "methods": 17,
+      "sha256": "623e0a20125adf7050de1be060d8d9eb963ea1287ea18afba60fbe5ab77c04d2",
+      "byteExactToBase": true
+    }
+  ],
+  "baseline": {
+    "label": "baseline-red03",
+    "sameFinal16MethodTestSource": true,
+    "productionByteExactToBase": true,
+    "ranMethods": 16,
+    "failedMethods": 13,
+    "assertionFailuresIncludingSubtests": 29,
+    "errorMethods": [
+      "test_complete_pages_keep_their_own_value_evidence",
+      "test_positive_match_binds_the_actual_value_node"
+    ],
+    "errorCount": 2,
+    "passedMethods": [
+      "test_parameterless_identified_action_retains_matching_behavior"
+    ],
+    "missingNewMetadataErrors": [
+      "valueEvidence",
+      "observedValuePresent"
+    ],
+    "skipCount": 0
+  },
+  "originalReceipts": [
+    {
+      "label": "baseline-red",
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-red/execution.original.json",
+      "sha256": "a594cb8eb647db2d73b69ccf1f30d8ab07b8ec9ec3f62790dbae65cf9a059067",
+      "exitCode": 1,
+      "inputsBeforeAfterEqual": true,
+      "originalStreams": {
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "373a2d5ffc3dc9eed3633c94e1ad24d6a886cce76ad495accffd5606f1d3dc3d",
+          "bytes": 23717
+        }
+      }
+    },
+    {
+      "label": "baseline-red02",
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-red02/execution.original.json",
+      "sha256": "5863eb218e94750093090683e21963c317a345b58177f834822dca1b2b43cdf9",
+      "exitCode": 1,
+      "inputsBeforeAfterEqual": true,
+      "originalStreams": {
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "8f14619edda6ff283952acc24e013a9a8ffd3c07d50044be839bfa61c7c6ce65",
+          "bytes": 36487
+        }
+      }
+    },
+    {
+      "label": "baseline-red03",
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-red03/execution.original.json",
+      "sha256": "ee6f549ce751cb3fb8b8211c2dcc5093877f31ae632028cac468c36ea8aefda1",
+      "exitCode": 1,
+      "inputsBeforeAfterEqual": true,
+      "originalStreams": {
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "d65c48befef7126a7c934b62b8b06df21de1c8d966be5051f9b76871ce85c6f5",
+          "bytes": 40408
+        }
+      }
+    },
+    {
+      "label": "candidate-green01",
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/candidate-green01/execution.original.json",
+      "sha256": "c5d373ebceaeccfba4a1b3fba3799976e7fc1c818079557c4652263ce29b5f10",
+      "exitCode": 1,
+      "inputsBeforeAfterEqual": true,
+      "originalStreams": {
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "7f289c9513a02a3bf45e0ad8e53bcc6c958b55415121f0ddd4809ff8d7b56250",
+          "bytes": 16738
+        }
+      }
+    },
+    {
+      "label": "candidate-green02",
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/candidate-green02/execution.original.json",
+      "sha256": "6a77351bdde0a3ec33e82a0923e0dd9b3827566ca447b1c4ae84827b0b42cb25",
+      "exitCode": 0,
+      "inputsBeforeAfterEqual": true,
+      "originalStreams": {
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "sha256": "e4087d178e8c0a43e418fc770267b5c9f0d47c47c4554ff6202ce6c1c49315c9",
+          "bytes": 14875
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "This is source review and review of original local Python unittest evidence; the reviewer ran no tests.",
+    "These tests do not provide new simulator, Apple Shortcuts runtime, OCR, or signing acceptance.",
+    "General multi-parameter key-to-control mapping remains unverified; the new positive path is intentionally limited to the single-parameter/single-control shape.",
+    "Historical failures are preserved and are not recast as passes; 29 baseline assertion failures occurred across 13 methods, plus two missing-new-metadata errors and one passing method.",
+    "Canonical Git publication remains the owner responsibility; the original receipts retain their base commit and explicit working-tree-overlay fields."
+  ],
+  "findings": [],
+  "reviewerActions": {
+    "productEdits": 0,
+    "testRuns": 0,
+    "builds": 0,
+    "uiActions": 0,
+    "debuggerAttaches": 0
+  }
+}

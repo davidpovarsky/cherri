@@ -1,0 +1,91 @@
+{
+  "scope": "Explicit existing publication helper text checks, not full stage() acceptance",
+  "helperSha256": "a1c575af90a111dd1828825fae049276650a38e5eac411e3e1b49b1662ba1043",
+  "files": [
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/README.md",
+      "sha256": "9cd78bb4a6e980588f0d81e8f6f0baac1ef48722358a079ad59a37308c1e3d51",
+      "bytes": 4419,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/baseline-red01/execution.original.json",
+      "sha256": "d855c0279c4e5ecd2aac7541c18d0608639ef3ed437f6c6b867fa651d2e629d0",
+      "bytes": 1562,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/baseline-red01/stderr.original.log",
+      "sha256": "9ea74b618cb69a9d0d386cec9077b58cd7ccfa2d22e5e4e60e43c4dcc41a14e6",
+      "bytes": 27281,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/baseline-red01/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/candidate-green01/execution.original.json",
+      "sha256": "c77b0fbfc5560581d9dcd41542d882ac216be45cb3d6e5d5bb44b83e233f3568",
+      "bytes": 57865,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/candidate-green01/stderr.original.log",
+      "sha256": "a4e1425d1c4489fc23218a14b370548a062c0eea79e98c6d8d9074035fbb4c89",
+      "bytes": 16485,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/candidate-green01/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/independent-execution-review.json",
+      "sha256": "0ab87d8e4936214f24a7f91955d408885e961f4840ef5c450079d93c86981d67",
+      "bytes": 19640,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/independent-source-review.json",
+      "sha256": "ddfe614d7738224da2139d61a6307e4d255058c01762ada8ae21da38c25ff4ae",
+      "bytes": 24186,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/initial-reproduction.stdout.original.json",
+      "sha256": "72e044a68419fff5c77a07415663ec4b3d7a5f09783731bc81b1f0977a34a045",
+      "bytes": 959,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/qualification-runner.py",
+      "sha256": "2d3f018da3d58b2efedbc1e0b0309d37ecbf1ac90621b48650bed668beabdb13",
+      "bytes": 3136,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/qualification.json",
+      "sha256": "f4f181936315e69eeb7585e9b69fb19d4d54541adf03c5f521fd9ef0ea943aff",
+      "bytes": 2206,
+      "status": "PASS",
+      "reasons": []
+    }
+  ],
+  "status": "PASS"
+}

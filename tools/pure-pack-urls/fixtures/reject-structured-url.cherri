@@ -1,0 +1,3 @@
+#include '../urls_setters.cherri'
+const reminder = "public synthetic reminder placeholder"
+pureSetReminderURL(reminder, {"url": "https://example.test/"})

@@ -1,0 +1,31 @@
+{
+  "recordType": "actual-local-Python-unittest",
+  "sourceCommit": "f2dd9ffea255c57a0ca8cfb55edac0edd1296157",
+  "workingTreeOverlayRecorded": true,
+  "label": "baseline-red02",
+  "startedAt": "2026-12-04T09:25:33.292208+00:00",
+  "finishedAt": "2026-12-04T09:25:33.395213+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_editor_parameter_evidence"
+  ],
+  "cwd": "docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests",
+  "exitCode": 1,
+  "inputsBefore": {
+    "docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/editor_inspector.py": "66c4c000f55918d9d6db70344e29d8b7957ff768cd0403e57a0be6a6de3619c5",
+    "docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_inspector.py": "23e2b507c976bd84d409b09cba0b584063f8995d7c4be4c6fab51e772a9c367d",
+    "docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py": "88672fe352e86dd8609febf16f1785021d912bf15ec433fbcf5d34283dfcb430"
+  },
+  "inputsAfter": {
+    "docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/editor_inspector.py": "66c4c000f55918d9d6db70344e29d8b7957ff768cd0403e57a0be6a6de3619c5",
+    "docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_inspector.py": "23e2b507c976bd84d409b09cba0b584063f8995d7c4be4c6fab51e772a9c367d",
+    "docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py": "88672fe352e86dd8609febf16f1785021d912bf15ec433fbcf5d34283dfcb430"
+  },
+  "unchanged": true,
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "8f14619edda6ff283952acc24e013a9a8ffd3c07d50044be839bfa61c7c6ce65",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+}

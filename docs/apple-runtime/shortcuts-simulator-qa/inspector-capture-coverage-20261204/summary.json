@@ -1,0 +1,112 @@
+{
+  "schema": "cherri-inspector-capture-coverage-summary/1",
+  "scope": "Local Python Inspector component qualification; no new Apple capture or native acceptance",
+  "baseCommit": "13b2afed88dc5651622758fc3cfdb89e827d4c5f",
+  "implementationCommit": "88e0f07fe67d462e03345081dce00d6436d6f7ea",
+  "implementationTree": "d8b6c01d48ff98f6e56b9c4d36e16ff5f99e5c9c",
+  "sourceFiles": {
+    "tools/shortcuts-simulator-qa/editor_inspector.py": {
+      "sha256": "c1fe496c406ff282c14dea606a6204a87b8c1ccb5f85df9e67648849a169b1a3",
+      "gitBlob": "957d96d44e069791ca15f023102c169dc7396d0c"
+    },
+    "tools/shortcuts-simulator-qa/test_editor_capture_coverage.py": {
+      "sha256": "b002e0e478cf7f2d284bec8c3b7d3088dd298fa882960275dbf2d4cfab5c5bfe",
+      "gitBlob": "c79d001366c7c2ae97d1438f64e9b1932d71ede2"
+    }
+  },
+  "collector": {
+    "path": "tools/shortcuts-simulator-qa/XcodeProject/UITests/CherriSimulatorQAUITests.swift",
+    "sha256": "41b8e50d57ffee16bd7d60f5dc19d67f770ff5080f03c41cdd78fa289b25b274",
+    "declaredSchema": "1.5",
+    "modified": false
+  },
+  "contract": {
+    "requiresPersistedAXTree": true,
+    "completeStatus": "EDITOR_CAPTURE_COMPLETE",
+    "pageCounts": "Positive exact integers; booleans rejected; totalPagesCaptured <= maxEditorPages",
+    "pageInventory": "Unique observed sourceScreenIndex values must equal 1...totalPagesCaptured; repeated nodes on one page are normal",
+    "legacyCompatibility": "Unversioned callers with none of the four completion fields preserve the existing contract. Explicit completion fields cannot bypass verification by omitting schemaVersion.",
+    "outputSchema": "1.6 unchanged",
+    "emptyWorkflowAcceptanceAdded": false
+  },
+  "baseline": {
+    "startedAtUTC": "2026-12-04T12:54:05.214924+00:00",
+    "finishedAtUTC": "2026-12-04T12:54:05.446156+00:00",
+    "actualMethods": 16,
+    "positivePassMethods": 4,
+    "uniqueNonpassMethods": 12,
+    "assertionFailures": 62,
+    "errorSubcases": 4,
+    "originalExitCode": 1,
+    "originalQualificationChecksPassed": false,
+    "rawParentCaptions": 19,
+    "duplicateParentCompletionCaptions": 3,
+    "receiptSHA256": "72e671916a4fb4397ca4276756185cf9a073a58f239a84b47617f145620da1b9",
+    "captionReadbackSHA256": "e634a2459ae839f06e398daf9a21f49cbb3b469e0486372b4d3bf74e18fe9a5f",
+    "rerun": false,
+    "explanation": "The original parser counted repeated parent captions after failed subtests. A separately reviewed readback reconciles the same raw log with Ran 16; the original false qualification flag and exit 1 remain intact."
+  },
+  "candidate": {
+    "startedAtUTC": "2026-12-04T12:56:35.891628+00:00",
+    "finishedAtUTC": "2026-12-04T12:56:51.762278+00:00",
+    "uniqueMethods": 127,
+    "passed": 127,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "existingMethods": 111,
+    "newMethods": 16,
+    "existingWholeTestFilesUnchanged": 8,
+    "inputsBeforeAfterUnchanged": 211,
+    "originalExitCode": 0,
+    "qualificationChecksPassed": true,
+    "receiptSHA256": "1f1f04524776669694d3461605563af44adbc776333e7b2731e1dd0f773f618e"
+  },
+  "newTestIDs": [
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_actual_legacy_subtree_fixture_is_not_a_complete_page_inventory",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_cli_returns_nonzero_for_failed_persistence_and_retains_observations",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_complete_capture_keeps_repeated_actions_and_page_observations",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_completion_metadata_never_grants_empty_workflow_acceptance",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_declared_current_schema_requires_every_completion_field",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_explicit_failed_or_unproven_persistence_cannot_pass",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_explicit_fields_cannot_bypass_checks_by_omitting_schema_version",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_invalid_page_indices_are_rejected_without_coercion_or_sorting_crash",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_missing_middle_page_cannot_be_hidden_by_matching_action_count",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_page_inventory_must_start_at_one_and_end_at_declared_total",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_page_limit_requires_a_positive_integer_and_covers_declared_total",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_partial_blocked_or_unknown_capture_status_cannot_pass",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_single_page_complete_capture_remains_supported",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_total_pages_requires_a_positive_integer_without_boolean_coercion",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_unknown_declared_schema_does_not_borrow_current_completion_contract",
+    "test_editor_capture_coverage.EditorCaptureCoverageTests.test_unversioned_callers_without_completion_fields_keep_original_contract"
+  ],
+  "proofHashes": {
+    "driver": "3d5bef5b165fae3a9335242130faa1e841b940510f19fd9fb0f24e421d509faf",
+    "inputManifest": "d50cd44d72b947f4c32c0577fae43ac35d0532124d1419a0f1edf0916383d6fc",
+    "original111TestBodyMap": "4cf7e22d56e6f26ff1ee66d23713f09db88360ee189244fe206341410a930323",
+    "sourceDriverPeer": "0aab9ba652385ad701205b788c15bb2294cc3026f1482d53814f364a8cd617c5",
+    "baselineCaptionPeer": "c5a8e2219b525e06bbdf607444c52c3bdf6a9c28a084dbb54ea1d178c63b93ad",
+    "executionPeer": "ac6600a4a6c11654413a78bae75e2c36dfa70c2c721983b12ce7b0b23eba9021",
+    "sourceReadback": "831cb79198386584f9f866fd40c6ca1b088b11aa4b06645286d8a2a32660628a"
+  },
+  "privateOriginalCustody": {
+    "archiveSHA256": "65337cb0a6abae034af13f733c56909e2c98b8d5f448ed810e8ff538364fa551",
+    "archiveBytes": 2017240,
+    "memberCount": 244,
+    "originalFileCount": 243,
+    "inventorySHA256": "0165278b613e1c449ec81592ddf7bce1eb001609158c3a141d6816df2295fcec",
+    "allMembersVerifiedByOwner": true,
+    "durableSaveConfirmed": true,
+    "publication": "Raw logs, AX fixture, recipes, full source snapshots and peer reports retained privately; no raw evidence added to this branch."
+  },
+  "ownerVerifiedPublication": {
+    "fullLeafEntriesMatched": 8832,
+    "exactRawSourceBodiesMatched": 2,
+    "refAndParentMatched": true
+  },
+  "limitations": [
+    "This is a local component qualification, not an end-to-end Apple Shortcuts Inspector acceptance.",
+    "No signing, screenshot capture, OCR, compiler, simulator, release, or CI pipeline was run or changed.",
+    "The existing partial legacy AX fixture remains a partial observation and does not acquire missing page or action identities."
+  ]
+}

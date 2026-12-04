@@ -1,0 +1,3 @@
+#include '../urls_setters.cherri'
+const event = "public synthetic event placeholder"
+pureSetEventURL(event, "https://example.test/", "Remove")

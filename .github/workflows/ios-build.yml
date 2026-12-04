@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - agent/cherri-p10r15-native32-hosted-diagnostic-20261204
+      - agent/cherri-p10r15-native-integrated-20261204
   workflow_dispatch:
     inputs:
       documentation_component_only:
@@ -89,7 +89,7 @@ jobs:
 
   ios-build:
     if: ${{ inputs.documentation_component_only != true }}
-    runs-on: ${{ inputs.runner_label || (github.ref == 'refs/heads/agent/cherri-p10r15-native32-hosted-diagnostic-20261204' && 'xcode-27') || 'macos-15' }}
+    runs-on: ${{ inputs.runner_label || (github.ref == 'refs/heads/agent/cherri-p10r15-native-integrated-20261204' && 'macos-26') || 'macos-15' }}
     # R2 Intel run 44634890917 reached 35m after 8m12s of setup/build
     # and 26m57s in native tests. Preserve all tests and per-test bounds;
     # allow finite time for completion, evidence and the device build.

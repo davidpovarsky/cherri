@@ -1,0 +1,3 @@
+#include '../notes_setters.cherri'
+const event = "public synthetic event placeholder"
+pureSetEventNotes(event, "notes", "Remove")

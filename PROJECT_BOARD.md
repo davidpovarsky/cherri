@@ -555,3 +555,28 @@ See [the original outcomes and qualification boundary](docs/apple-runtime/native
 Web probe setup failures remain failures with zero executed cases. This small
 successor leaves the earlier group-parity commits and the primary S freeze intact.
 
+
+
+## 2026-12-04 current compiler and native source integration
+
+The working source combines the reviewed Legacy source-preserving compiler and
+Swift transactions with Boolean, reference-name and token presentation, localized
+documentation and workspace status, the complete Inspector evidence sequence,
+Calendar/Reminders Notes, switch/date/URL opt-in helpers, and the reviewed builtin
+authoring and lossless JSON-number changes. Original provenance rows and their
+actual introduction commits are preserved. The ordinary native source inventory
+and all four evidence-source memberships are derived from these actual files.
+
+The previous 29a ordinary Go suites passed on Linux and macOS, including all 49
+Legacy parents. Eleven conditional acceptance skips remain explicit. Its release
+gate failed on four stale generated reports; the current source requires real
+raw catalog, action-contract and catalog-ledger regeneration and full gate runs.
+The earlier 726 native diagnostic was cancelled before receiving a runner and
+executed no tests. This new branch retains the full native suite and uses the
+reviewed macos-26 route; no native success or final release is claimed here.
+
+The Inspector record retains its original failures and composed corrections.
+The URL continuation and full native behavior remain unexecuted where originally
+reported. Historical component Foundation/SDK proofs retain their original scope.
+New coverage and Inspector heads observed in the current census require separate
+source disposition before this working integration can be designated final.

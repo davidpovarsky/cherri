@@ -1,0 +1,206 @@
+{
+  "schema": "cherri-inspector-geometry-public-summary/1",
+  "scope": "Standalone Python Inspector geometry validation; no Apple capture or application acceptance.",
+  "implementation": {
+    "base": "01640c4a7afdf660ceb541a16c2e449cb54d9e33",
+    "commit": "110707769d8f1b65db8392479f24a0c6162dae00",
+    "tree": "b95ee281a0166122c9a57208270f03fe96136b74",
+    "files": [
+      {
+        "path": "tools/shortcuts-simulator-qa/editor_inspector.py",
+        "sha256": "8c5e6b10d66cc026eb39f494698df386657af4b64a2254d0b1400da4ce3dcbb2"
+      },
+      {
+        "path": "tools/shortcuts-simulator-qa/test_editor_geometry_evidence.py",
+        "sha256": "85bd7b0957d9ebb34e3d454ac52beeef4d33ab54c964b4fb00fabe1870ea1107"
+      }
+    ]
+  },
+  "behavior": [
+    "Require a frame object containing all x, y, width and height fields.",
+    "Accept only actual Python int or float components; reject Boolean, nonnumeric and unrepresentable values.",
+    "Require finite components and finite x+width/y+height extents.",
+    "Retain existing positive-dimension checks, valid integer/fractional geometry and original unversioned behavior.",
+    "Preserve the existing observation projection: an invalid frame is represented by frame=null and geometryValid=false while readable authored text and original input objects remain unchanged."
+  ],
+  "producerReferences": {
+    "geometrySource": "XcodeProject/Shared/EvidenceGeometry.swift",
+    "geometrySHA256": "8fbeb078a3dea40c362757b7834620c88444e82c932f4dda4e4495e105338a30",
+    "collectorSource": "XcodeProject/UITests/CherriSimulatorQAUITests.swift",
+    "collectorSHA256": "41b8e50d57ffee16bd7d60f5dc19d67f770ff5080f03c41cdd78fa289b25b274",
+    "producerEdited": false
+  },
+  "intake": {
+    "receiptSHA256": "3f2c74da106d80c2d0223593f3b7bf3f339d6bebf852dd363659baf0e5fe07c9",
+    "falsePassCases": 8,
+    "exceptionCases": 1,
+    "validControlPassed": true,
+    "actualAppleCapture": false
+  },
+  "qualification": {
+    "status": "PASS_COMPOSED_155_UNCHANGED_PLUS_2_TARGETED",
+    "distinctSuccessfulMethods": 157,
+    "unchangedSuccessfulMethodsFromOriginalCandidate": 155,
+    "finalTargetedSuccessfulMethods": 2,
+    "oneAllPass157Run": false,
+    "baseline03Executed": false,
+    "original141MethodsAnd10WholeTestFilesUnchanged": true,
+    "originalCandidateFailuresPreserved": true,
+    "finalProductionUnchangedAcrossCandidateRuns": true,
+    "composedEvidenceSHA256": "00555d62c1dc2043345fea4bd9c19fe19cd686c2b572162ddf91a6b02979be8a",
+    "baseline02ReuseBindingSHA256": "c7d1c7015b1445673d3c6132a8995f1dedafe6dfbaf371e398159c312de0c9c2",
+    "lanes": [
+      {
+        "label": "baseline-red01",
+        "receiptSHA256": "e1e23f79775bcf10825b851f33406b9eb4780aa06e24a425ea8802c302715ce6",
+        "startedUTC": "2026-12-04T14:18:09.994706+00:00",
+        "finishedUTC": "2026-12-04T14:18:10.214213+00:00",
+        "executedDistinctMethods": 16,
+        "passedMethods": 5,
+        "failedParentMethods": 8,
+        "erroredParentMethods": 3,
+        "skippedMethods": 0,
+        "failureSubcases": 16,
+        "errorSubcases": 10,
+        "childExitCode": 1,
+        "qualificationChecksPassed": true,
+        "sourceInputs": 399,
+        "sourceMapsExact": true,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "4b0c6539acbfaad1beaefa7bdb230fa062dab5d3b578fcde591eca1bfc944eef"
+      },
+      {
+        "label": "candidate-green01",
+        "receiptSHA256": "c6adc09156d60d870b33640a9bb047e63f20a6bb71e9ed6108fb9c6aa2a212da",
+        "startedUTC": "2026-12-04T14:18:15.319401+00:00",
+        "finishedUTC": "2026-12-04T14:18:31.870597+00:00",
+        "executedDistinctMethods": 157,
+        "passedMethods": 155,
+        "failedParentMethods": 1,
+        "erroredParentMethods": 1,
+        "skippedMethods": 0,
+        "failureSubcases": 2,
+        "errorSubcases": 2,
+        "childExitCode": 1,
+        "qualificationChecksPassed": false,
+        "sourceInputs": 399,
+        "sourceMapsExact": true,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "46a05391d03375d1f08491677ec6bf3db937c8e1bf21008363e4c184772a0fb3"
+      },
+      {
+        "label": "baseline-red02",
+        "receiptSHA256": "3a95aa61ea050c15d4580fe4dc86973d3697fcdfa4138d327f8ab26eb9639bc9",
+        "startedUTC": "2026-12-04T14:26:56.083643+00:00",
+        "finishedUTC": "2026-12-04T14:26:56.264078+00:00",
+        "executedDistinctMethods": 2,
+        "passedMethods": 0,
+        "failedParentMethods": 2,
+        "erroredParentMethods": 0,
+        "skippedMethods": 0,
+        "failureSubcases": 4,
+        "errorSubcases": 0,
+        "childExitCode": 1,
+        "qualificationChecksPassed": true,
+        "sourceInputs": 399,
+        "sourceMapsExact": true,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "aef0557a718e09cdf5f629da73c9ccd89168f18935d255b3c4f5f92ba37eb785"
+      },
+      {
+        "label": "candidate-green02",
+        "receiptSHA256": "dc69f8ba1b841447982de23bb343f726ae8a0c8557b7f8c980fcf09491fa9570",
+        "startedUTC": "2026-12-04T14:27:00.694603+00:00",
+        "finishedUTC": "2026-12-04T14:27:00.834576+00:00",
+        "executedDistinctMethods": 2,
+        "passedMethods": 0,
+        "failedParentMethods": 0,
+        "erroredParentMethods": 2,
+        "skippedMethods": 0,
+        "failureSubcases": 0,
+        "errorSubcases": 4,
+        "childExitCode": 1,
+        "qualificationChecksPassed": false,
+        "sourceInputs": 399,
+        "sourceMapsExact": true,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "ad669056984f26424c38e6a91c59e48291d1c17e48cf4718ba5620df47a3c2af"
+      },
+      {
+        "label": "candidate-green03",
+        "receiptSHA256": "6805557dc47b1ff0c3b398435b039f760a3a43f73b7b245b8e364b60b4dd0b7a",
+        "startedUTC": "2026-12-04T14:31:02.339601+00:00",
+        "finishedUTC": "2026-12-04T14:31:02.493481+00:00",
+        "executedDistinctMethods": 2,
+        "passedMethods": 2,
+        "failedParentMethods": 0,
+        "erroredParentMethods": 0,
+        "skippedMethods": 0,
+        "failureSubcases": 0,
+        "errorSubcases": 0,
+        "childExitCode": 0,
+        "qualificationChecksPassed": true,
+        "sourceInputs": 399,
+        "sourceMapsExact": true,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "753d4b13f4ea9b8f927c23189abcb22d4ce6486f7df887874c393c05fd200a90"
+      }
+    ],
+    "newMethodIDs": [
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_valid_integer_and_fractional_current_frames_remain_verified",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_original_unversioned_valid_geometry_remains_verified",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_missing_canvas_coordinates_cannot_invent_an_origin",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_missing_scroll_ancestor_coordinates_cannot_establish_a_canvas",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_missing_card_fields_are_rejected_without_sorting_errors",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_missing_value_control_coordinates_do_not_verify_parameters",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_boolean_canvas_coordinates_are_not_numeric_evidence",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_boolean_card_coordinate_is_not_numeric_evidence",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_boolean_value_control_dimensions_cannot_verify_a_parameter",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_finite_components_with_overflowing_extents_are_unverified",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_nonobject_frames_and_unrepresentable_json_integers_do_not_crash",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_later_complete_capture_cannot_reuse_a_value_with_invalid_geometry",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_original_nonfinite_and_zero_dimension_controls_remain_unverified",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_extra_geometry_metadata_and_authored_values_remain_unchanged",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_actual_legacy_fixture_retains_all_observations_without_identity_credit",
+      "test_editor_geometry_evidence.EditorGeometryEvidenceTests.test_cli_rejects_boolean_geometry_and_preserves_input_files"
+    ]
+  },
+  "testCorrectionHistory": [
+    "The first candidate retained155 successful methods but one new method failed and one errored: the fixture tuple was assigned instead of its contained list, and the expected parameter status disagreed with the existing HIDDEN contract.",
+    "After correcting those two new methods only, the targeted candidate still errored because its extra assertions expected a raw invalid output frame. The original Inspector deliberately projects that frame as null with geometryValid=false.",
+    "The final two-method candidate corrected only those derived-observation expectations, additionally retaining source-input and authored-value preservation checks. It passed both exact identities. The other155 successful method bodies were unchanged and were not replayed.",
+    "The targeted02 baseline already failed before the final assertion-tail changes. Exact prefix binding permits reuse of those original negative results; no targeted03 baseline was dispatched."
+  ],
+  "independentReviews": {
+    "sourceDriver": "d19e1e85304ed3fcfff5998b8ad59ef64b55513d1410231577865f2fc50c36c8",
+    "firstTwoMethodCorrection": "20737782fbc97b753938184ad3c8a969ba747161f8efa82ce791a79184342e52",
+    "finalTwoMethodCorrection": "3c6a9a9dfe332c4891b2762cf78fb5c967eb823ed6c1f8f6896ea2fbc773b774",
+    "originalExecutionComposition": "6f26d30c586d60c4057f1a6879369c2def0366004e43d5914313c3ca28cd3e51",
+    "executionPeerReadFiles": 2014,
+    "executionPeerReadBytes": 33173875,
+    "replayedTestsByPeer": false
+  },
+  "ownerVerifiedCustody": {
+    "archiveSHA256": "7d391e8c802d78b450418b0112e5d6220267dc413d7e83f295c1cc23278000a2",
+    "archiveBytes": 9345875,
+    "originalFiles": 2045,
+    "inventoryFiles": 1,
+    "totalMembers": 2046,
+    "allMemberBytesVerified": true,
+    "durableSaveConfirmed": true,
+    "rawArtifactsPublished": false,
+    "attribution": "Archive assembly, full-member verification and durable save were performed by the owner; they are distinct from independent execution review."
+  },
+  "ownerVerifiedPublication": {
+    "fullLeafCount": 8838,
+    "sourceBodiesTreeRefAndParentExact": true,
+    "readbackSHA256": "2a28661283367f7056820243f6e40d18e26c89fb40aa511e6cbef9a56230f121",
+    "attribution": "Canonical publication readback is owner verification, not an additional test execution."
+  },
+  "limits": [
+    "Synthetic current-schema and legacy controls plus the original legacy fixture qualify the standalone Inspector only.",
+    "No collector, screenshot, OCR, signing, UUID/group map, compiler or source-edit behavior changed.",
+    "No Apple Shortcuts capture, native UI, full application, integration, TestFlight or deployment acceptance is claimed.",
+    "This is a composition of original unchanged successes and a targeted correction, not a replacement or restamping of failed receipts."
+  ]
+}

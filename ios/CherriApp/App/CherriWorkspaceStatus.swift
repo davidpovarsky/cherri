@@ -12,9 +12,15 @@ enum CherriWorkspaceStatus {
         return actions.count
     }
 
-    static func compiledTitle(mode: String, plist: Data) -> String {
-        let prefix = "Compiled · \(mode.uppercased())"
+    static func compiledTitle(mode: String, plist: Data, bundle: Bundle = .main) -> String {
+        let prefix = "\(localized("Compiled", bundle: bundle)) · \(mode.uppercased())"
         guard let count = actionCount(plist: plist) else { return prefix }
-        return "\(prefix) · \(count) \(count == 1 ? "action" : "actions")"
+        let unit = localized(count == 1 ? "action" : "actions", bundle: bundle)
+        // Keep the original decimal count and mode token; localize only chrome.
+        return "\(prefix) · \(count) \(unit)"
+    }
+
+    private static func localized(_ text: String, bundle: Bundle) -> String {
+        bundle.localizedString(forKey: text, value: text, table: "WorkspaceStatus")
     }
 }

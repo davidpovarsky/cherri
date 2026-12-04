@@ -17,12 +17,16 @@ enum NativePreviewScalar {
         return nil
     }
 
-    static func text(_ value: ShortcutPreviewValue) -> String {
+    static func text(_ value: ShortcutPreviewValue, bundle: Bundle = .main) -> String {
         switch value {
         case .string(let value): return value
         case .integer(let value): return String(value)
         case .real(let value): return String(value)
-        case .bool(let value): return value ? "On" : "Off"
+        case .bool(let value):
+            // Only the read-only Boolean label is localized. Editable Booleans
+            // use Toggle; string and number drafts retain their original bytes.
+            let key = value ? "On" : "Off"
+            return bundle.localizedString(forKey: key, value: key, table: "PreviewValues")
         }
     }
 
@@ -85,6 +89,11 @@ enum NativePreviewToken {
             ?? ((object["Variable"] as? [String: Any])?["Value"] as? [String: Any])
         guard let value, value["attachmentsByRange"] == nil,
               let kind = value["Type"] as? String else { return nil }
+        // A typed dictionary must not acquire a variable badge from a name
+        // alone. Reuse the complete rich-reference validation before labeling it.
+        guard let rich = NativeRichValue.decode(object, context: .init(actions: [])),
+              rich.segments.count == 1,
+              case .reference = rich.segments[0] else { return nil }
         for key in ["VariableName", "OutputName", "PropertyName"] {
             if let name = value[key] as? String, !name.isEmpty { return name }
         }

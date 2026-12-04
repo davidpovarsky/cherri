@@ -1,0 +1,3 @@
+#include 'actions/calendar'
+const event = "public synthetic event placeholder"
+editEvent(event, "URL", "https://example.test/דוגמה/🌸/é?keep=%2F&empty=#חלק")

@@ -1,0 +1,81 @@
+{
+  "implementationCommit": "d6ea35fb40d6f207736bec62b329db20a733191c",
+  "baseCommit": "7d492b054e43c35fbb350ed3a1d6792fc2fc18eb",
+  "files": [
+    {
+      "path": "docs/fork-action-provenance.json",
+      "bytes": 423645,
+      "sha256": "15cc5312547a040022e1b7952c96318651eceae7fe03c4bee6ec3e96dcc86bdd"
+    },
+    {
+      "path": "PROJECT_BOARD.md",
+      "bytes": 61749,
+      "sha256": "ca85071c3e489ec3338d47fc2ffb8d977de8412166a3377defff8b3fc837bc88"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/README.md",
+      "bytes": 4419,
+      "sha256": "9cd78bb4a6e980588f0d81e8f6f0baac1ef48722358a079ad59a37308c1e3d51"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/baseline-red01/execution.original.json",
+      "bytes": 1562,
+      "sha256": "d855c0279c4e5ecd2aac7541c18d0608639ef3ed437f6c6b867fa651d2e629d0"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/baseline-red01/stderr.original.log",
+      "bytes": 27281,
+      "sha256": "9ea74b618cb69a9d0d386cec9077b58cd7ccfa2d22e5e4e60e43c4dcc41a14e6"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/baseline-red01/stdout.original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/candidate-green01/execution.original.json",
+      "bytes": 57865,
+      "sha256": "c77b0fbfc5560581d9dcd41542d882ac216be45cb3d6e5d5bb44b83e233f3568"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/candidate-green01/stderr.original.log",
+      "bytes": 16485,
+      "sha256": "a4e1425d1c4489fc23218a14b370548a062c0eea79e98c6d8d9074035fbb4c89"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/candidate-green01/stdout.original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/independent-execution-review.json",
+      "bytes": 19640,
+      "sha256": "0ab87d8e4936214f24a7f91955d408885e961f4840ef5c450079d93c86981d67"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/independent-source-review.json",
+      "bytes": 24186,
+      "sha256": "ddfe614d7738224da2139d61a6307e4d255058c01762ada8ae21da38c25ff4ae"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/initial-reproduction.stdout.original.json",
+      "bytes": 959,
+      "sha256": "72e044a68419fff5c77a07415663ec4b3d7a5f09783731bc81b1f0977a34a045"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/publication-text-check.json",
+      "bytes": 3723,
+      "sha256": "ea21e891318f884037ccdb8537e59b8c9363a141f79519e44f8d68161d246d8d"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/qualification-runner.py",
+      "bytes": 3136,
+      "sha256": "2d3f018da3d58b2efedbc1e0b0309d37ecbf1ac90621b48650bed668beabdb13"
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204/qualification.json",
+      "bytes": 2206,
+      "sha256": "f4f181936315e69eeb7585e9b69fb19d4d54541adf03c5f521fd9ef0ea943aff"
+    }
+  ]
+}

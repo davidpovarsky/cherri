@@ -1,0 +1,28 @@
+{
+  "recordType": "actual-local-Python-unittest",
+  "scope": "original Inspector against new value-control regression tests",
+  "sourceCommit": "f2dd9ffea255c57a0ca8cfb55edac0edd1296157",
+  "startedAt": "2026-12-04T09:21:56.932368+00:00",
+  "finishedAt": "2026-12-04T09:21:57.050527+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_editor_parameter_evidence"
+  ],
+  "cwd": "tools/shortcuts-simulator-qa",
+  "exitCode": 1,
+  "inputsBefore": {
+    "tools/shortcuts-simulator-qa/editor_inspector.py": "66c4c000f55918d9d6db70344e29d8b7957ff768cd0403e57a0be6a6de3619c5",
+    "tools/shortcuts-simulator-qa/test_editor_parameter_evidence.py": "df5a6e786dd3add92f3e1d28b320c0a2b3545b074e7f840f2eaf69757fcee804"
+  },
+  "inputsAfter": {
+    "tools/shortcuts-simulator-qa/editor_inspector.py": "66c4c000f55918d9d6db70344e29d8b7957ff768cd0403e57a0be6a6de3619c5",
+    "tools/shortcuts-simulator-qa/test_editor_parameter_evidence.py": "df5a6e786dd3add92f3e1d28b320c0a2b3545b074e7f840f2eaf69757fcee804"
+  },
+  "unchanged": true,
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "373a2d5ffc3dc9eed3633c94e1ad24d6a886cce76ad495accffd5606f1d3dc3d",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+}

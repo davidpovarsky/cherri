@@ -1,0 +1,18 @@
+// Opt-in Boolean setters for original Pure; fixed property and Mode=Set.
+// These declarations do not replace editEvent, editReminder or any compiler code.
+
+action 'setters.calendarevents' pureSetEventAllDay(variable event: 'WFInput', bool enabled: 'WFCalendarEventContentItemIsAllDay'): variable {
+    "WFContentItemPropertyName": "Is All Day",
+    "Mode": "Set",
+    "ValueLabel": true
+}
+
+action 'setters.reminders' pureSetReminderCompleted(variable reminder: 'WFInput', bool completed: 'WFReminderContentItemIsCompleted'): variable {
+    "WFContentItemPropertyName": "Is Completed",
+    "Mode": "Set"
+}
+
+action 'setters.reminders' pureSetReminderFlagged(variable reminder: 'WFInput', bool flagged: 'WFReminderContentItemIsFlagged'): variable {
+    "WFContentItemPropertyName": "Is Flagged",
+    "Mode": "Set"
+}

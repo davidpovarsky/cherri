@@ -1,0 +1,168 @@
+{
+  "schema": "cherri-pure-date-setters-qualification/1",
+  "status": "PASS_ORIGINAL_PURE_WIRE_QUALIFICATION",
+  "runtimeScope": "Original Pure compilation and complete typed wire-graph comparison only; no Date interpretation or native action execution.",
+  "originalPure": {
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "binarySHA256": "f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5",
+    "startedUTC": "2026-12-04T12:20:48.216549+00:00",
+    "finishedUTC": "2026-12-04T12:20:48.442039+00:00",
+    "invocations": 5,
+    "protectedInstalledFiles": 43,
+    "protectedFilesUnchanged": true,
+    "ordinarySourceCleanBeforeAfter": true,
+    "sharedRunnerUnchanged": true,
+    "compilerBuilds": 0,
+    "signingCalls": 0,
+    "nativeExecutions": 0,
+    "receiptSHA256": "424fb82d2e9640fdd0adf475a063d0fd5ad51b71a955f4ac1d8c41b67fd32976",
+    "steps": [
+      {
+        "name": "acceptance",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "timedOut": false,
+        "sourceSHA256": "0f779651e55c83bb1cd246763c9281ac731f9446fccafcbf6e50d47db056285d",
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unsignedSHA256": "78a3c09f31d3d0e70d1307bfca7ce35e14378cb684db03081c0a484e8fa6d5d8",
+        "unsignedBytes": 16393
+      },
+      {
+        "name": "original-event-end-date",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "timedOut": false,
+        "sourceSHA256": "90b7c6af357a9578ef7866c5b0134c4bd430367075fd0d21d6de50f484130990",
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unsignedSHA256": "fb81658af20135f442ccb93b46fbbfd8c36078fe6ab6a7a93d957a29f77f257e",
+        "unsignedBytes": 2944
+      },
+      {
+        "name": "reject-extra-mode",
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "timedOut": false,
+        "sourceSHA256": "2c8a40a415faadc7e22e210235c9ee9f680561d0b812a619beae8fe6c79abd0a",
+        "stdoutSHA256": "46c2d13ff52accb2004e0f6e48ad4e2e742548ecc60dffdb281b76074218a759",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "reject-structured-date",
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "timedOut": false,
+        "sourceSHA256": "155d896279e13d9e79ab9876e37c0a14862f98f85c917b963b21f0ae1b0328fe",
+        "stdoutSHA256": "e0eda64989c8f3b704647ea0a0b37048a5bc0ffee4987551fd112a84732c3f8d",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "shortcut-input",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "timedOut": false,
+        "sourceSHA256": "60929f4c7c3bcabd40068a7d04d6e96802b18ccf3ea1d38348cd88963f8c05bb",
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unsignedSHA256": "ed37906d80458677462e7effc2e5459b69e9c9ed6c7396cba4edd160e916717d",
+        "unsignedBytes": 2565
+      }
+    ]
+  },
+  "graph": {
+    "allParametersAndTypesCompared": true,
+    "baselineHeaderCompared": true,
+    "dateParsingOrEvaluationVerified": false,
+    "dateSetterCalls": 14,
+    "nativeRuntimeCredit": false,
+    "originalDateProducerRetained": true,
+    "originalReceiptSHA256": "424fb82d2e9640fdd0adf475a063d0fd5ad51b71a955f4ac1d8c41b67fd32976",
+    "physicalIPadOSCredit": false,
+    "status": "PASS_ORIGINAL_PURE_GRAPH_AND_BOUNDARIES",
+    "totalActions": 18,
+    "unsignedSHA256": "78a3c09f31d3d0e70d1307bfca7ce35e14378cb684db03081c0a484e8fa6d5d8"
+  },
+  "componentMethods": {
+    "distinctMethods": 9,
+    "syntheticPass": 9,
+    "originalArtifactPass": 9,
+    "failure": 0,
+    "error": 0,
+    "skip": 0,
+    "note": "The same nine methods ran once synthetically and once on actual artifacts; not eighteen distinct methods.",
+    "syntheticReceiptSHA256": "58474e98e3af9901497af3db90e993ba6155fc1b9f50c6e63351bb1ebd6a66f7",
+    "originalArtifactReceiptSHA256": "cdc3d8f42381022615b6a0d2ce358db85083d3a9a0c0df11d6a95b1040c23be2",
+    "originalStdoutSHA256": "83e4907204172d0d13dbb0fda774215de180579b93461a42be93af8544cfd638",
+    "originalStderrSHA256": "3ca5a44fada8c84670753a3a8e0f43f605e8dacbc7dd7d3c71ea74e4da4baffa",
+    "sourceInputsBeforeAfterExact": 17,
+    "originalOutputFilesBeforeAfterExact": 21
+  },
+  "sourceInputsAtQualification": {
+    "tools/pure-pack-dates/README.md": "13ef4ca15d8f759dfca158e7fa4951a1065227b54caff3be42737a99ed66ede0",
+    "tools/pure-pack-dates/date_setters.cherri": "4ab7e1482196f7eb97f0f07fc6ef5270a088227bb29edf84ce8f22995b0c623f",
+    "tools/pure-pack-dates/fixtures/acceptance.cherri": "0f779651e55c83bb1cd246763c9281ac731f9446fccafcbf6e50d47db056285d",
+    "tools/pure-pack-dates/fixtures/original-event-end-date.cherri": "90b7c6af357a9578ef7866c5b0134c4bd430367075fd0d21d6de50f484130990",
+    "tools/pure-pack-dates/fixtures/reject-extra-mode.cherri": "2c8a40a415faadc7e22e210235c9ee9f680561d0b812a619beae8fe6c79abd0a",
+    "tools/pure-pack-dates/fixtures/reject-structured-date.cherri": "155d896279e13d9e79ab9876e37c0a14862f98f85c917b963b21f0ae1b0328fe",
+    "tools/pure-pack-dates/fixtures/shortcut-input.cherri": "60929f4c7c3bcabd40068a7d04d6e96802b18ccf3ea1d38348cd88963f8c05bb",
+    "tools/pure-pack-dates/manifest.json": "5d906f71a7b802a2ddc7b295865fda85d71b80731acf2480273505233f84713c",
+    "tools/pure-pack-dates/run_original_pure.py": "2060626226c52dc421da8677740d8098fca6c1f93eb675648add16da4abc9184",
+    "tools/pure-pack-dates/test_date_setters.py": "ab52f2ffafa4abacf08a9256f2e4b9ab0059e53707ec90dc59fe6786c19b03e9",
+    "tools/pure-pack-dates/verify_date_setters.py": "cbc75769305afb3ff3a4e7a84ed97ddbc07d5491f383cd55e89555a410c50689",
+    "tools/pure-pack-setters/verify_title_setters.py": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e",
+    "tools/pure-pack-notes/run_original_pure.py": "80f0a1b8d00a0ee677c93b57c19b6fc30ad7b607f260cd72ecb9377dbd943920",
+    "docs/apple-runtime/macos-27/apple-runtime-snapshot.json": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f",
+    "docs/apple-runtime/macos-27/encoding-roundtrips.json": "4dd8d47dffe0fb6dbf3c1dbf2bcf135fc7e0168dc4db1c5222d5a7f8e1490cdd",
+    "docs/apple-runtime/macos-27/encoding-table.json": "b9dd843f63ba90e24739027017178cbf09ef602538b1f9337d92e4407d5138fc",
+    "docs/apple-runtime/macos-27/parameter-encodings.json": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+  },
+  "metadataChronology": {
+    "testedREADME": "13ef4ca15d8f759dfca158e7fa4951a1065227b54caff3be42737a99ed66ede0",
+    "testedManifest": "5d906f71a7b802a2ddc7b295865fda85d71b80731acf2480273505233f84713c",
+    "postQualificationChanges": "Only verification result metadata, this qualification summary and README status; implementation, tests, fixtures and dependencies unchanged.",
+    "preimagesRetained": true
+  },
+  "custody": {
+    "transferredOriginalFiles": 33,
+    "transferredOriginalBytes": 69568,
+    "transferInventorySHA256": "df434e924d11e012d4fca30b71b0a8376f42783342b33709ede07a881aa272fc",
+    "admissionSHA256": "83fd893724b46bfb0bcc99d42d03175b39c6a3b833311514bb3294a1cca580b9",
+    "transportSHA256": "4228f638442ee08d03a8da568cdec33fcb2f037cba5a88240fdf091e98aa730f",
+    "transportSourceSHA256": "8d6f8c7b67ee638da03232a1f2f17a8596cf95ad303dfd0a445efeed22958f85",
+    "rawFilesPublished": false,
+    "originalRestrictedProjectOutputRetained": true,
+    "transportFailures": 0,
+    "localFilesIncludingTransferInventory": 34,
+    "localBytesIncludingTransferInventory": 75255,
+    "privateEvidenceArchive": {
+      "sha256": "c39a683204ea83a540228087a9b0957c90582f88b68f4070eff77c3f0c2968f4",
+      "bytes": 39878,
+      "originalFiles": 35,
+      "membersIncludingInventory": 36,
+      "originalBytes": 105839,
+      "inventorySHA256": "83ae377e48dc960fc74bfc966a39c13e7b672f71a2d867c6df252a5f58c3d87d",
+      "allMemberBytesAndCRCsVerified": true,
+      "durablySaved": true,
+      "repositoryBackedSourceCopiesExcluded": true,
+      "sourceAndExecutionReviewsIncluded": true
+    }
+  },
+  "independentReview": {
+    "sourceReviewSHA256": "4c0b00cd8caa8ee51ef6bcf10a1c1c883d9a209c1ad90a03558d266f96192ac9",
+    "executionReview": "PASS_BOUNDED_ORIGINAL_EVIDENCE_REVIEW",
+    "executionReviewSHA256": "e41c0217388a0b68b80fed91bec95db98475a24f93131424e09b46a657356b8b"
+  },
+  "limits": [
+    "Native metadata and state serialization are evidence of wire forms, not Date interpretation, Calendar/Reminders runtime or minimum OS availability.",
+    "Literal strings, including empty/Remove text, are preserved with fixed Mode Set; no validity or date parsing result is claimed.",
+    "Named Text outputs and explicit original Date-output interpolation retain native token-string attachments; no date-value evaluation is performed.",
+    "Synthetic Text placeholders do not represent real Calendar/Reminder objects and must not be run.",
+    "Raw output attachments, structured dates and unsupported native state forms fail closed.",
+    "Original generic editEvent still writes text to StartDate for End Date; this retained baseline is rejected by the new read-only gate.",
+    "ShortcutInput and other or mixed setter properties remain unsupported by this bounded verifier.",
+    "No Pure, frozen Pack, original run/date, existing Title/Notes/Boolean modules, installed wrapper, compiler semantics, outputMode or Nothing changes.",
+    "No signing, physical iPadOS, native action runtime, release or TestFlight acceptance.",
+    "The fifteen-action task remains open."
+  ]
+}

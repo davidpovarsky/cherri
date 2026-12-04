@@ -19,6 +19,7 @@ VERSION = "1.6"
 STRUCTURAL_KEYS = {"UUID", "OutputUUID", "GroupingIdentifier", "WFControlFlowMode",
                    "CustomOutputName", "OutputName"}
 CHROME_ROLES = {"NavigationBar", "Toolbar", "TabBar", "Keyboard", "SearchField"}
+TEXT_VALUE_ROLES = {"TextView", "TextField"}
 
 
 def digest(value):
@@ -26,9 +27,20 @@ def digest(value):
 
 
 def frame(node):
-    values = node.get("frame", {})
-    result = tuple(values.get(key, 0) for key in ("x", "y", "width", "height"))
-    if any(not isinstance(v, (int, float)) or not math.isfinite(v) for v in result):
+    values = node.get("frame")
+    keys = ("x", "y", "width", "height")
+    if not isinstance(values, dict) or any(key not in values for key in keys):
+        return None
+    result = tuple(values[key] for key in keys)
+    if any(type(value) not in (int, float) for value in result):
+        return None
+    # Match the collector's finite CGRect components and extents. Missing
+    # coordinates and Python's numeric Bool must not manufacture AX geometry.
+    try:
+        if not all(math.isfinite(value) for value in (
+                *result, result[0] + result[2], result[1] + result[3])):
+            return None
+    except OverflowError:
         return None
     return result
 
@@ -218,12 +230,12 @@ def extract_cards(nodes, coverage):
         for node in page_nodes:
             bounds = frame(node)
             role = node.get("elementTypeName")
-            if not node.get("visible") or node.get("geometryValid") is False or chrome_ancestor(node) or not canvas_ancestor(node):
+            if node.get("visible") is not True or node.get("geometryValid") is False or chrome_ancestor(node) or not canvas_ancestor(node):
                 continue
-            if role != "Cell" and not node.get("actionContainerHint", False) and node["nodeIndex"] not in group_ids:
+            if role != "Cell" and node.get("actionContainerHint") is not True and node["nodeIndex"] not in group_ids:
                 continue
             if (role == "Cell" and nested_parameter_table(node)
-                    and not (node.get("actionContainerHint") or node.get("nativeActionIdentifier") or node.get("nativeUUIDDigests"))):
+                    and not (node.get("actionContainerHint") is True or node.get("nativeActionIdentifier") or node.get("nativeUUIDDigests"))):
                 continue
             if not bounds or not intersects(canvas, bounds) or bounds[2] < canvas[2] * .45:
                 continue
@@ -238,10 +250,10 @@ def extract_cards(nodes, coverage):
             containing = [p for p, descendants_ in candidates if p is not node and node in descendants_]
             if containing:
                 innermost_parent = min(containing, key=lambda p: frame(p)[2] * frame(p)[3])
-                if innermost_parent.get("actionContainerHint") or innermost_parent["nodeIndex"] in group_ids:
+                if innermost_parent.get("actionContainerHint") is True or innermost_parent["nodeIndex"] in group_ids:
                     continue
             inner_cards = [n for n, _ in candidates if n is not node and n in nested]
-            if inner_cards and not node.get("actionContainerHint") and node["nodeIndex"] not in group_ids:
+            if inner_cards and node.get("actionContainerHint") is not True and node["nodeIndex"] not in group_ids:
                 continue
             visible = [n for n in [node] + nested if n.get("visible") and intersects(canvas, frame(n))]
             texts = []
@@ -250,6 +262,18 @@ def extract_cards(nodes, coverage):
                     value = n.get(key)
                     if readable(value) and value not in texts:
                         texts.append(value)
+            # Labels remain useful observations, but a card title or control
+            # label cannot prove the current value of a native parameter.
+            observed_value_controls = [n for n in nested if n.get("visible") is True
+                                       and n.get("elementTypeName") in TEXT_VALUE_ROLES | {"SecureTextField"}]
+            value_controls = [
+                {"nodeId": f"p{page}:n{n['nodeIndex']}",
+                 "role": n.get("elementTypeName"), "value": n["value"]}
+                for n in observed_value_controls if n.get("elementTypeName") in TEXT_VALUE_ROLES
+                and n.get("geometryValid") is not False
+                and contains(frame(node), frame(n)) and contains(canvas, frame(n))
+                and readable(n.get("value"))
+            ]
             identities = sorted(set(node.get("nativeUUIDDigests", [])))
             native_ids = [node["nativeActionIdentifier"]] if node.get("nativeActionIdentifier") else []
             # Descendant hints never establish the card's identity, but a
@@ -270,9 +294,12 @@ def extract_cards(nodes, coverage):
                 "observationConflicts": [],
                 "observations": [{
                     "page": page, "nodeId": f"p{page}:n{node['nodeIndex']}",
+                    "stableIdentifierDigest": node.get("identifierDigest"),
                     "frame": node.get("frame"), "texts": list(texts),
                     "fullyVisible": contains(canvas, frame(node)),
                     "axTree": observation_tree(node, nested, page),
+                    "valueControls": value_controls,
+                    "observedValueControlCount": len(observed_value_controls),
                 }],
                 "evidence": [{"kind": "AX", "page": page, "nodeId": f"p{page}:n{node['nodeIndex']}"}],
             })
@@ -292,11 +319,32 @@ def extract_cards(nodes, coverage):
     observed = []
     for page_cards in by_page:
         page_positions = []
+        page_uuid_counts = Counter(uuid for card in page_cards for uuid in card["nativeUUIDDigests"])
         for card in page_cards:
             stable = card.get("stableIdentifierDigest")
             same_page_count = sum(c.get("stableIdentifierDigest") == stable for c in page_cards)
-            prior = [c for c in observed if stable and c.get("stableIdentifierDigest") == stable]
-            if stable and same_page_count == 1 and len(prior) == 1 and prior[0]["page"] != card["page"]:
+            # Preserve every observed identifier alias. A later capture may
+            # return to an earlier identifier, or reuse it for another action.
+            prior = [c for c in observed if stable and any(
+                capture["stableIdentifierDigest"] == stable for capture in c["observations"])]
+            if not prior and stable and same_page_count == 1 and len(card["nativeUUIDDigests"]) == 1:
+                uuid = card["nativeUUIDDigests"][0]
+                uuid_candidates = [c for c in observed if uuid in c["nativeUUIDDigests"]]
+                if page_uuid_counts[uuid] == 1 and len(uuid_candidates) == 1:
+                    candidate = uuid_candidates[0]
+                    # The existing collector records the UUID separately
+                    # from the whole AX identifier. A changed identifier can
+                    # continue that occurrence only while both remain unique.
+                    # Missing identifiers or ambiguous identities never gain
+                    # continuity from text, expected order or native counts.
+                    if (candidate["nativeUUIDDigests"] == [uuid]
+                            and candidate["nativeIdentifiers"] == card["nativeIdentifiers"]
+                            and not candidate["nativeIdentifierConflicts"]
+                            and not card["nativeIdentifierConflicts"]
+                            and all(capture["stableIdentifierDigest"] for capture in candidate["observations"])):
+                        prior = [candidate]
+            if (stable and same_page_count == 1 and len(prior) == 1
+                    and not any(capture["page"] == card["page"] for capture in prior[0]["observations"])):
                 previous = prior[0]
                 if not card["nativeUUIDDigests"] or previous["nativeUUIDDigests"] != card["nativeUUIDDigests"] or previous["nativeIdentifiers"] != card["nativeIdentifiers"]:
                     issues.append("REUSED_AX_IDENTIFIER_WITH_DIFFERENT_IDENTITY")
@@ -342,7 +390,15 @@ def extract_cards(nodes, coverage):
 def scalar_parameters(params):
     visible, hidden = [], []
     for key, value in params.items():
+        if key == "UUID":
+            # The card's instance identity is checked independently below.
+            continue
         if key in STRUCTURAL_KEYS:
+            # A matched action UUID does not establish its group, branch mode,
+            # output reference or output name. The AX collector exposes no
+            # independent field binding for these keys; keep that gap explicit.
+            hidden.append({"key": key, "status": "AX_UNEXPOSED",
+                           "reason": "structural/output field is not proven by action identity or visible text"})
             continue
         if isinstance(value, str) and value:
             visible.append({"key": key, "value": value, "nativeType": "string"})
@@ -356,10 +412,61 @@ def scalar_parameters(params):
     return visible, hidden
 
 
+def capture_coverage_issues(nodes, coverage):
+    """Check the existing collector's completion claim without inventing pages."""
+    fields = ("axTreePersisted", "captureStatus", "totalPagesCaptured", "maxEditorPages")
+    # Historic in-memory callers did not declare a collector schema or these
+    # fields. Preserve that contract, but never ignore explicit partial claims.
+    if "schemaVersion" not in coverage and not any(key in coverage for key in fields):
+        return []
+    issues = []
+    if "schemaVersion" in coverage and coverage["schemaVersion"] != "1.5":
+        issues.append("AX_CAPTURE_SCHEMA_UNSUPPORTED")
+    if coverage.get("axTreePersisted") is not True:
+        issues.append("AX_TREE_PERSISTENCE_UNVERIFIED")
+    if coverage.get("captureStatus") != "EDITOR_CAPTURE_COMPLETE":
+        issues.append("EDITOR_CAPTURE_INCOMPLETE")
+    total = coverage.get("totalPagesCaptured")
+    maximum = coverage.get("maxEditorPages")
+    valid_total = type(total) is int and total > 0
+    if not valid_total:
+        issues.append("AX_CAPTURE_PAGE_COUNT_INVALID")
+    if type(maximum) is not int or maximum <= 0 or (valid_total and total > maximum):
+        issues.append("AX_CAPTURE_PAGE_LIMIT_INVALID")
+    pages = [node.get("sourceScreenIndex") for node in nodes]
+    if any(type(page) is not int or page < 1 for page in pages):
+        issues.append("AX_CAPTURE_PAGE_INDEX_INVALID")
+    elif valid_total:
+        # Each captured page contributes many AX nodes. Check the unique page
+        # set against 1...N, without allocating a range from untrusted totals.
+        observed = set(pages)
+        if len(observed) != total or min(observed, default=0) != 1 or max(observed, default=0) != total:
+            issues.append("AX_CAPTURE_PAGE_INVENTORY_MISMATCH")
+    bottom = coverage.get("bottomReachedEvidence")
+    valid_bottom = bottom == "SINGLE_PAGE_NO_SCROLL_CONTAINER" and valid_total and total == 1
+    # The collector appends the terminal page before recording this marker.
+    # Bound the numeric formatting by the observed nodes, not an untrusted total.
+    if isinstance(bottom, str) and valid_total and 1 < total <= len(nodes):
+        marker, separator, payload = bottom.partition(":")
+        signals = payload.split("+", 3)
+        allowed_signals = {"IDENTICAL_VISIBLE_LABEL_FRAME_DIGEST",
+                           "ZERO_LAST_CARD_Y_DELTA", "BOTTOM_ANCHOR_28_VISIBLE"}
+        valid_bottom = (separator == ":" and marker == f"MULTI_SIGNAL_STALL_AT_PAGE_{total}"
+                        and len(signals) == len(set(signals))
+                        and set(signals).issubset(allowed_signals)
+                        and (len(signals) >= 2 or "IDENTICAL_VISIBLE_LABEL_FRAME_DIGEST" in signals))
+    if not valid_bottom:
+        issues.append("EDITOR_BOTTOM_UNVERIFIED")
+    return issues
+
+
 def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=None):
     native = document.get("WFWorkflowActions", [])
     identifier_counts = Counter(action.get("WFWorkflowActionIdentifier") for action in native)
-    cards, issues = extract_cards(nodes, coverage)
+    capture_issues = capture_coverage_issues(nodes, coverage)
+    # Invalid page types cannot establish a page identity or be safely sorted.
+    cards, issues = ([], []) if "AX_CAPTURE_PAGE_INDEX_INVALID" in capture_issues else extract_cards(nodes, coverage)
+    issues.extend(capture_issues)
     expected_uuids = [a.get("WFWorkflowActionParameters", {}).get("UUID") for a in native]
     expected_uuids = [str(value).lower() for value in expected_uuids if value]
     if len(set(expected_uuids)) != len(expected_uuids):
@@ -368,7 +475,8 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
         issues.append(node_error)
     if not nodes:
         issues.append("AX_TREE_MISSING_OR_EMPTY")
-    if not coverage.get("editorOpened") or not coverage.get("editorIdentityVerified") or coverage.get("expectedShortcutName") != fixture:
+    if (coverage.get("editorOpened") is not True or coverage.get("editorIdentityVerified") is not True
+            or coverage.get("expectedShortcutName") != fixture):
         issues.append("EDITOR_IDENTITY_NOT_VERIFIED")
     if coverage.get("runId") != run_id:
         issues.append("AX_RUN_ID_UNVERIFIED")
@@ -410,14 +518,34 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
                 # history, never as synthetic evidence for a complete card.
                 seen = (all(parameter["value"] in capture["texts"] for capture in complete_captures)
                         if complete_captures else parameter["value"] in card["texts"])
-                value_evidence = [evidence for evidence in card["evidence"]
-                                  if not complete_captures or any(
-                                      capture["page"] == evidence["page"] and
-                                      capture["nodeId"] == evidence["nodeId"] for capture in complete_captures)]
+                captures = complete_captures or card["observations"]
+                value_seen = all(any(control["value"] == parameter["value"]
+                                     for control in capture["valueControls"])
+                                 for capture in captures)
+                # Without a source-independent field-to-key mapping, two
+                # parameters or two controls cannot establish an assignment.
+                # Never infer that mapping from the expected plist's values.
+                single_value_binding = bool(complete_captures) and len(values) == 1 and not hidden and all(
+                    capture["observedValueControlCount"] == 1 and len(capture["valueControls"]) == 1
+                    for capture in complete_captures)
+                value_evidence = [
+                    {"kind": "AX", "page": capture["page"], "nodeId": control["nodeId"],
+                     "role": control["role"], "field": "value"}
+                    for capture in captures for control in capture["valueControls"]
+                    if control["value"] == parameter["value"]
+                ] if value_seen else []
+                # Preserve the existing capture-level evidence contract;
+                # valueEvidence adds the exact control/field proof separately.
+                capture_evidence = [evidence for evidence in card["evidence"]
+                                    if any(capture["page"] == evidence["page"] and
+                                           capture["nodeId"] == evidence["nodeId"] for capture in captures)]
                 parameter_status = ("AMBIGUOUS" if capture_conflict else
-                    "MATCH" if seen and identity_bound else "AX_UNEXPOSED" if seen else "HIDDEN")
+                    "MATCH" if value_seen and single_value_binding and identity_bound else
+                    "AX_UNEXPOSED" if seen or value_seen else "HIDDEN")
                 row["visibleParameters"].append({**parameter, "status": parameter_status,
-                    "observedTextPresent": seen, "evidence": value_evidence if seen else []})
+                    "observedTextPresent": seen, "observedValuePresent": value_seen,
+                    "binding": "SINGLE_VISIBLE_VALUE_CONTROL" if single_value_binding else "UNPROVEN_PARAMETER_ASSIGNMENT",
+                    "evidence": capture_evidence if value_seen else [], "valueEvidence": value_evidence})
             all_values_seen = all(p["status"] == "MATCH" for p in row["visibleParameters"])
             if identity_conflict:
                 row["status"] = "MISMATCH"

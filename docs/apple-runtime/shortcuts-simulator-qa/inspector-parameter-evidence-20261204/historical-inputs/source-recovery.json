@@ -1,0 +1,14 @@
+{
+  "purpose": "Preserve byte-exact historical source inputs for already recorded failed attempts, without rerunning or restamping any result.",
+  "recovery": "Initial14 test and green01 implementation recovered by exact inverse of retained source edits, then verified against their original execution input hashes. Intermediate16 test copied byte-for-byte from the retained baseline staging input.",
+  "inputs": {
+    "initial-14-test-methods.py": "df5a6e786dd3add92f3e1d28b320c0a2b3545b074e7f840f2eaf69757fcee804",
+    "intermediate-16-test-methods.py": "88672fe352e86dd8609febf16f1785021d912bf15ec433fbcf5d34283dfcb430",
+    "candidate-green01-inspector.py": "fdd99a4aca70a79b24a5fe7a7f0ad6990c0cd854307310dbd950ae50d7f37910"
+  },
+  "baselineProduction": {
+    "commit": "f2dd9ffea255c57a0ca8cfb55edac0edd1296157",
+    "path": "tools/shortcuts-simulator-qa/editor_inspector.py",
+    "sha256": "66c4c000f55918d9d6db70344e29d8b7957ff768cd0403e57a0be6a6de3619c5"
+  }
+}

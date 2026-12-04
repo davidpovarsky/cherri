@@ -1630,6 +1630,75 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "followPodcast",
+      "identifier": "is.workflow.actions.podcasts.subscribe",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/media.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/media.cherri",
+        "builtin_actions_native_test.go",
+        "tests/apple-builtin-metadata-20261204.json"
+      ],
+      "firstForkCommit": "56dbb1bdb7d43df2b5469892d7df502e37d65bda",
+      "change": "Added the native Follow Podcast callable with the WFInput Text codec and input-passthrough output.",
+      "reason": "Current Apple provider metadata publishes podcasts.subscribe, but the canonical catalog had no matching native identifier.",
+      "evidence": "docs/apple-runtime/builtins-authoring-20261204.md; Apple metadata SHA25626f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3; TestAppleBuiltin suite108 named pass events, no device execution.",
+      "notes": [
+        "Definitions remain authoritative; the bounded native metadata projection is an independent test oracle.",
+        "Shared generated registry is coordinator-owned; component V2 tests use the original generator through a derived Go overlay."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "importAudioFiles",
+      "identifier": "is.workflow.actions.importaudiofiles",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/mac.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/mac.cherri",
+        "builtin_actions_native_test.go",
+        "tests/apple-builtin-metadata-20261204.json"
+      ],
+      "firstForkCommit": "56dbb1bdb7d43df2b5469892d7df502e37d65bda",
+      "change": "Added macOS Import Audio Files into Music with native input, optional re-encoding, verified encoder enum and native defaults.",
+      "reason": "Current Apple bundled-provider metadata defines a supported named action missing from the canonical Cherri catalog.",
+      "evidence": "docs/apple-runtime/builtins-authoring-20261204.md; tests/apple-builtin-metadata-20261204.json; TestAppleBuiltin suite108 named pass events across metadata, authored graphs, strict import and negative arguments.",
+      "notes": [
+        "Phone, Pad and Watch are disabled in the original Apple definition; this callable is macOS-only.",
+        "Music-library mutation and signed device execution were not performed."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openRemindersList",
+      "identifier": "is.workflow.actions.reminders.showlist",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/calendar.cherri",
+      "forkLocations": [
+        "actions/calendar.cherri",
+        "builtin_actions_native_test.go",
+        "tests/apple-builtin-metadata-20261204.json"
+      ],
+      "firstForkCommit": "56dbb1bdb7d43df2b5469892d7df502e37d65bda",
+      "change": "Corrected the native identifier from is.workflow.actions.showlist to is.workflow.actions.reminders.showlist without changing the public callable or WFList parameter.",
+      "reason": "The upstream identifier is absent from the current Apple registry; the native WFShowRemindersListAction publishes reminders.showlist.",
+      "evidence": "docs/apple-runtime/builtins-authoring-20261204.md; native Apple metadata fixture; exact Legacy/V2 XML/binary import round trips recover the named callable.",
+      "notes": [
+        "This is an identifier correction to an existing upstream action, not an extra alias or newly counted callable.",
+        "No Reminders UI or user list was opened."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
@@ -5089,6 +5158,130 @@
       "change": "Return nil for the derived mode of a CFBoolean while preserving its raw parameter and all other decoding behavior. Preserve the six existing methods with only the declared Boolean expectation correction; add one title-contract method using the original SwiftShortcuts model and exact unchanged private title-function projection.",
       "evidence": "Actual Mac1 Darwin Foundation/XCTest original receipt SHA256 bcdc58df4c2b14f1aa75cd441398e620454349c14f90137e6edd966c87e068af: both Swift compiles0; baseline two Boolean methods fail plus five pass (seven assertions), candidate seven distinct methods pass with zero skips. Model79def06bcb543e8054cf2d4e264ed131deffe409bc331091b8f3d8f1f7968ea4; tests8750037c39954047209c9b9256505706cd6d3533c0c303513d2242743087de05; original d95c SwiftShortcuts Git blobs and unchanged generated resource e5d7c9b0 bound in the proof.",
       "note": "Separate metadata child of a stable successor; prior7bf3/6c1 history remains intact. The title test is a projection plus library fallback, not full SwiftUI or metadata/catalog branch execution. Two web setup failures retain zero executed cases; a pre-driver Foundation launch failure is also preserved. No compiler/source semantics, catalog pins, main/deploy/TestFlight or primary S gate changes."
+    },
+    {
+      "name": "Editor Inspector native parameter value-control evidence",
+      "firstForkCommit": "ced07373fd9b7c1966cf5a33b9982ccf6d44b251",
+      "locations": [
+        "tools/shortcuts-simulator-qa/editor_inspector.py",
+        "tools/shortcuts-simulator-qa/test_editor_parameter_evidence.py",
+        "docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204"
+      ],
+      "reason": "Card text pooled titles, labels and values, allowing incorrect values or an unproven assignment to receive positive native parameter credit.",
+      "change": "Bind positive parameter matches to an actual complete, readable TextView/TextField value with one native parameter and one observed value control; retain ambiguity, masked fields, exact Unicode, original capture evidence and additive value-node evidence.",
+      "evidence": "Actual91-method candidate-green02 PASS:16 new,58 unchanged Inspector/capture/group/OCR and17 unchanged publication/privacy methods,0 skips. Same final16-method baseline:13 assertion-failing methods,2 missing-metadata errors,1 parameterless compatibility PASS. Source/execution peer5971005f, final receipt6a77351b and all original failures are retained under the evidence directory.",
+      "note": "No compiler, source map, native AX collector, OCR, signing or Apple controller change. Synthetic source/CLI proof only; no native/physical, final integration or release credit. Prior Inspector PR9 and primary four-domain UI/S freeze remain separate."
+    },
+    {
+      "name": "Editor Inspector unobserved structure and output fields",
+      "firstForkCommit": "d6ea35fb40d6f207736bec62b329db20a733191c",
+      "locations": [
+        "tools/shortcuts-simulator-qa/editor_inspector.py",
+        "tools/shortcuts-simulator-qa/test_editor_structural_evidence.py",
+        "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204"
+      ],
+      "reason": "Action UUID or visible text was incorrectly sufficient for whole-card MATCH while native group, branch or output fields were skipped without independent observations.",
+      "change": "Keep the existing UUID identity path; record all five other existing structural/output keys as AX_UNEXPOSED, preserving raw input and prior observation/schema contracts.",
+      "evidence": "Actual99 unique Python methods PASS,0FAIL,0SKIP:8new+91unchanged. The same8 new methods against canonical7d492 produce6failed methods/22assertions plus2positivePASS; originals and source/execution reviews are retained in the evidence directory.",
+      "note": "No observed field mapping is fabricated; structure/output evidence remains incomplete. No compiler, AX collector, OCR, signing, native/physical, final integration or release credit; no new primary UI S prerequisite."
+    },
+    {
+      "name": "Editor Inspector UUID-backed observation continuity",
+      "firstForkCommit": "6f0bcbdcf8c392044b1518088785705e6d275115",
+      "locations": [
+        "tools/shortcuts-simulator-qa/editor_inspector.py",
+        "tools/shortcuts-simulator-qa/test_editor_observation_continuity.py",
+        "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204"
+      ],
+      "reason": "Repeated captures of the same observed UUID were counted as additional actions when the full AX identifier changed between pages.",
+      "change": "Preserve each observed identifier alias and join only unique UUID occurrences with complete identity evidence, retaining same-page duplicates, all captures and the existing content/order conflict checks.",
+      "evidence": "Actual111 unique Python methods PASS,0FAIL,0SKIP:12new plus all99prior. The same12 new methods against canonical27e570 yield6FAIL/6PASS; original logs and independent source/execution reviews retained.",
+      "note": "No expected-plist-derived observation mapping, collector/compiler/signing/OCR change, native/device acceptance or additional primary UI S prerequisite."
+    },
+    {
+      "name": "Lossless JSON numeric range validation",
+      "firstForkCommit": "18924ccca5949b8e26cbfeb40f3a4958b7329913",
+      "locations": [
+        "import_fidelity.go",
+        "json_numeric_fidelity_test.go",
+        "docs/apple-runtime/p10r15/json-numeric-fidelity-20261204.md"
+      ],
+      "reason": "JSON integers outside the supported native integer range could become rounded reals, real overflow could become strings, and nonzero real underflow could become zero.",
+      "change": "Reject unrepresentable numeric values with recursive source locations through both original decoding paths; retain supported integer and real kinds, subnormals, and real signed zero.",
+      "evidence": "Sixteen negative decoding cases reproduced on base0ad88122. Final focused Go1.24.13 gate passed51 named identities with0 failures/skips and unchanged source hashes; original test stream SHA2569597371bdd964ce2547984bccdb42b5cdee1bbb039c0f8806d3a275ae714d963. See the scoped evidence document.",
+      "note": "Synthetic JSON boundary and original compiler/plist checks only; no Apple runtime, signing or private corpus replay. Original Pure and Nothing/outputMode semantics are unchanged."
+    },
+    {
+      "name": "Pure opt-in URL setter source checkpoint; original qualification pending",
+      "firstForkCommit": "5c0661653f1a07875e2940756c8dc439e12a96a2",
+      "locations": [
+        "tools/pure-pack-urls/urls_setters.cherri",
+        "tools/pure-pack-urls/verify_url_setters.py",
+        "tools/pure-pack-urls/run_original_pure.py",
+        "tools/pure-pack-urls/test_url_setters.py",
+        "tools/pure-pack-urls/fixtures",
+        "tools/pure-pack-urls/manifest.json",
+        "tools/pure-pack-urls/qualification.json",
+        "tools/pure-pack-urls/README.md"
+      ],
+      "reason": "Native Calendar and Reminder parameter metadata declares their separate URL keys as WFURLParameter/WFURLStringParameterState. Original Pure Calendar editEvent exposes URL but binds the value to StartDate; the corresponding original Reminder declaration is absent. Existing original text encoding can represent the observed URL string and token-string shapes.",
+      "change": "Add two fixed URL/Set aliases and a read-only wire gate through the original Pure extension DSL, preserving literal URL spelling, token envelopes and proven earlier UUID references. Keep the compiler, frozen Pack, previous aliases, output behavior, signing and native infrastructure unchanged. This is a source-only checkpoint, not an accepted original-Pure feature.",
+      "evidence": "Initial original batch17fceb5119ce2ff129986d4bb568e3209773ef21d8a41da2770855dd4361c90d remains FAIL: acceptance compiled with exit0 and emitted17 actions; the baseline fixture then failed with exit1 because its include path used double quotes. All43 protected installed files remained unchanged. Eleven distinct component methods passed only on synthetic fixtures in receipt9fdfeeb965c858bfa151e31d066d9448ab247d639c1e36ab382ac1069cff651a. Source and continuation peers reviewed the corrected quote, immutable receipt binding and four selected remaining cases; the continuation was not dispatched because access was blocked.",
+      "note": "Four continuation calls, original-artifact controls and complete strict graph comparison are NOT_RUN. Two actual compiler calls exist; if the reviewed continuation later runs, there will be six actual calls across five fixture identities, including the preserved parser failure. The first source peer missed that fixture quote, and its original finding history is retained. No URL normalization, native setter execution, minimum-OS, physical-iPadOS, signing, full fifteen-action coverage or full-task completion is claimed. Public files contain authored source, minimal synthetic fixtures and sanitized summaries only; raw originals and route evidence are excluded from this checkpoint."
+    },
+    {
+      "name": "Pure opt-in Calendar and Reminder Boolean setters",
+      "firstForkCommit": "5b3182a5a9830c5b05fd603486c65d390526a2ea",
+      "locations": [
+        "tools/pure-pack-switches/switch_setters.cherri",
+        "tools/pure-pack-switches/verify_switch_setters.py",
+        "tools/pure-pack-switches/run_original_pure.py",
+        "tools/pure-pack-switches/test_switch_setters.py",
+        "tools/pure-pack-switches/fixtures",
+        "tools/pure-pack-switches/manifest.json",
+        "tools/pure-pack-switches/qualification.json",
+        "tools/pure-pack-switches/README.md"
+      ],
+      "reason": "Original Pure editEvent includes Is All Day but binds text to StartDate, and the frozen external Pack has Reminder property enums without these setter calls. Native retained probes identify the three WFSwitchParameter/WFBooleanSubstitutableState keys.",
+      "change": "Add three required-bool opt-in original-DSL aliases for fixed Is All Day/Is Completed/Is Flagged and Mode Set. Reuse unchanged Title reference validation and Notes original-Pure custody primitives. Preserve Pure source/binary, frozen Pack, existing Title/Notes, original run, installed wrappers and compiler semantics.",
+      "evidence": "One original ARM64 Pure six-invocation batch, expected exits 0/0/1/1/1/0, receipt 00b211d85a8d3c2297821d19042f64fb204deec160dc5c8adaf4e80799ee2061, 43 protected files unchanged and no build/sign/native execution. Complete 19-action graph with 15 switch calls, all parameter types/header/UUID links compared. Literal false stays Boolean, dynamic references remain native attachments. Ten distinct component methods pass on actual artifacts (same 10 also synthetic, not 20), receipt c79676ddc62507c1a4fa5e3e3da409b1d61b318d6d9bb5f780e6ae9020f400ad. Independent source 00885545f760bd079c0f17665a54e46e10f34f489c9e0b9a15a384255cecbd68 and execution 9456008962b3735f3a9f56461b226c46d0fe5a0df07fe238efa946290be65806 closed without replay.",
+      "note": "Partial property coverage only; observed native parameter/state serialization does not prove Calendar/Reminders runtime, false native execution, minimum OS availability or physical iPadOS acceptance. Numeric states, dynamic properties/modes, mixed setter profiles and unproven references remain outside this module contract. Original 15-action task stays open. Only authored source/minimal synthetic fixtures/sanitized summary hashes newly published; raw originals remain restricted and privately archived."
+    },
+    {
+      "name": "Pure opt-in Calendar End Date and Reminder Due Date setters",
+      "firstForkCommit": "1c5fe37fe602512825140140e38336e5d1fa667f",
+      "locations": [
+        "tools/pure-pack-dates/date_setters.cherri",
+        "tools/pure-pack-dates/verify_date_setters.py",
+        "tools/pure-pack-dates/run_original_pure.py",
+        "tools/pure-pack-dates/test_date_setters.py",
+        "tools/pure-pack-dates/fixtures",
+        "tools/pure-pack-dates/manifest.json",
+        "tools/pure-pack-dates/qualification.json",
+        "tools/pure-pack-dates/README.md"
+      ],
+      "reason": "Original Pure editEvent includes End Date but always binds text to StartDate; the frozen Pack supplies the Reminder Due Date enum without this setter. Retained native metadata maps the two exact keys to WFDateFieldParameterState with string/tokenString roundtrips and raw attachment rejection.",
+      "change": "Add two required-text, fixed-property, Mode Set aliases through unchanged original Pure DSL. Preserve the native Date producer and explicit Date-output token interpolation. Reuse frozen Title UTF-16/reference guards and Notes custody primitives; no new parser, runtime engine, serializer, Pure/Pack/installed-wrapper or compiler-semantic change.",
+      "evidence": "One original ARM64 Pure five-invocation batch, expected exits 0/0/1/1/0, receipt 424fb82d2e9640fdd0adf475a063d0fd5ad51b71a955f4ac1d8c41b67fd32976, 43 protected files unchanged and zero build/sign/native execution. Independent complete 18-action graph oracle preserves four producers including original date(), all 14 setter calls/types/header/UUID links, literal empty/Remove strings and Hebrew/emoji ranges. Nine distinct component methods PASS on actual artifacts (same 9 synthetic, not 18), receipt cdc3d8f42381022615b6a0d2ce358db85083d3a9a0c0df11d6a95b1040c23be2. Independent source 4c0b00cd8caa8ee51ef6bcf10a1c1c883d9a209c1ad90a03558d266f96192ac9 and execution e41c0217388a0b68b80fed91bec95db98475a24f93131424e09b46a657356b8b reviewed originals without replay.",
+      "note": "Partial property wire coverage only. String/token serialization does not establish date interpretation, locale/timezone behavior, native Calendar/Reminders execution, minimum OS or physical iPadOS. Other/mixed properties, raw output attachments, mutable/global/unproven references, nested filter rawAction and AppIntent authoring remain unsupported. Original fifteen-action task stays open. Public additions are authored source/minimal synthetic fixtures/sanitized summaries only; original unsigned outputs/logs and both full peer reports are privately archived."
+    },
+    {
+      "name": "Pure opt-in Calendar and Reminder Notes setters",
+      "firstForkCommit": "c159fc352814524254411a712e5c61663f5d42fc",
+      "locations": [
+        "tools/pure-pack-notes/notes_setters.cherri",
+        "tools/pure-pack-notes/verify_notes_setters.py",
+        "tools/pure-pack-notes/run_original_pure.py",
+        "tools/pure-pack-notes/test_notes_setters.py",
+        "tools/pure-pack-notes/fixtures",
+        "tools/pure-pack-notes/manifest.json",
+        "tools/pure-pack-notes/qualification.json",
+        "tools/pure-pack-notes/README.md"
+      ],
+      "reason": "Original Pure editEvent accepts Notes but serializes its value under WFCalendarEventContentItemStartDate. Native retained parameter probes identify distinct Notes keys, and the frozen external Pack does not implement these fixed Notes setters.",
+      "change": "Add two opt-in original-DSL aliases for fixed Notes/Set. Reuse the unchanged published Title wire verifier primitives for native text, UUID, earlier named producer and UTF-16 attachment checks; add only exact Notes profile checks. Preserve Pure source/binary, Pack 141b9cc, Title module, original run and installed wrappers.",
+      "evidence": "One original ARM64 Pure batch, five invocations, receipt 7276ee93f9b0a912f5a82e4f20a909b1c03b9a0001b1a7abc9badaa955e8edcd, no build/sign/native execution. Exact 15-action graph with 12 Notes setters, all parameter types/header/reference identities compared; original wrong-key and ShortcutInput outputs rejected; extra mode/dictionary Notes rejected by original compiler. The same 12 component methods pass in synthetic and actual-artifact modes, not 24 distinct identities. Actual-artifact receipt e0d4395d5493fb3d26bae25372e6efc1d69bd340ce218e6ed02f1fd6e65b7c65; independent source 19c8058c6bdd07f5844f3dbabaeaed817daa59f9ac752b44ce2379e13b6d5496 and execution 0b3ca422f871269bec1d24f56679f4b82c02264a5531f6fee65e86087dd1b13a.",
+      "note": "Partial field coverage only. Metadata/parameter-state probes are not native Calendar/Reminders execution or physical iPadOS acceptance. Named producers are an authoring restriction. Unsupported property/mode/complex/input/AppIntent forms remain fail closed; original 15-action task stays open. Raw logs/unsigned artifacts remain in restricted custody, with only source and bounded summary/hash metadata newly published."
     }
   ]
 }

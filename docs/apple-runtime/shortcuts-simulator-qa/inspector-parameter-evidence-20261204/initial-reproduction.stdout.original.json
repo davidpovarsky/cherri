@@ -1,0 +1,76 @@
+[
+  {
+    "case": "expected_parameter_present_only_as_card_title",
+    "status": "PASS",
+    "parameters": [
+      {
+        "key": "WFTextActionText",
+        "value": "Text",
+        "nativeType": "string",
+        "status": "MATCH",
+        "observedTextPresent": true,
+        "evidence": [
+          {
+            "kind": "AX",
+            "page": 1,
+            "nodeId": "p1:n1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "text_control_label_matches_but_value_differs",
+    "status": "PASS",
+    "parameters": [
+      {
+        "key": "WFTextActionText",
+        "value": "requested value",
+        "nativeType": "string",
+        "status": "MATCH",
+        "observedTextPresent": true,
+        "evidence": [
+          {
+            "kind": "AX",
+            "page": 1,
+            "nodeId": "p1:n1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "one_observed_control_reused_for_two_expected_parameters",
+    "status": "PASS",
+    "parameters": [
+      {
+        "key": "WFTextActionText",
+        "value": "requested value",
+        "nativeType": "string",
+        "status": "MATCH",
+        "observedTextPresent": true,
+        "evidence": [
+          {
+            "kind": "AX",
+            "page": 1,
+            "nodeId": "p1:n1"
+          }
+        ]
+      },
+      {
+        "key": "WFSecondParameter",
+        "value": "requested value",
+        "nativeType": "string",
+        "status": "MATCH",
+        "observedTextPresent": true,
+        "evidence": [
+          {
+            "kind": "AX",
+            "page": 1,
+            "nodeId": "p1:n1"
+          }
+        ]
+      }
+    ]
+  }
+]

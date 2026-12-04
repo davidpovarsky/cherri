@@ -98,6 +98,21 @@ func joinedNativeEditorUIAssertions(id string) map[string]string {
 }
 
 var joinedNativeSourcePaths = []string{
+	"ios/CherriApp/Documentation/DocumentationSearchView.swift",
+	"ios/CherriApp/Documentation/DocumentationText.swift",
+	"ios/CherriApp/Resources/en.lproj/Documentation.strings",
+	"ios/CherriApp/Resources/en.lproj/PreviewValues.strings",
+	"ios/CherriApp/Resources/en.lproj/WorkspaceStatus.strings",
+	"ios/CherriApp/Resources/he.lproj/Documentation.strings",
+	"ios/CherriApp/Resources/he.lproj/PreviewValues.strings",
+	"ios/CherriApp/Resources/he.lproj/WorkspaceStatus.strings",
+	"ios/CherriTests/CherriWorkspaceStatusLocalizationTests.swift",
+	"ios/CherriTests/CherriWorkspaceStatusTests.swift",
+	"ios/CherriTests/DocumentationTextTests.swift",
+	"ios/CherriTests/NativeLegacySourcePreservationTests.swift",
+	"ios/CherriTests/NativePreviewScalarLocalizationTests.swift",
+	"ios/CherriTests/NativePreviewTokenTests.swift",
+	"ios/CherriTests/NativeRichReferenceNameTests.swift",
 	"ios/CherriTests/NativeShortcutLayoutParityTests.swift",
 	"ios/CherriApp/Editor/ActionPaletteLocalization.swift",
 	"ios/CherriApp/Editor/ActionPaletteSearch.swift",

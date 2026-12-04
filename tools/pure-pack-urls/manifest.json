@@ -1,0 +1,175 @@
+{
+  "schema": "cherri-pure-url-setters/1",
+  "version": "0.1.0",
+  "optIn": true,
+  "pureSourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+  "requiredPureBinarySHA256": "f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5",
+  "frozenPackCommit": "141b9cc96cf1df3f9d1593548dc49ae8a46a256a",
+  "changesPureOrFrozenPack": false,
+  "replacesUpstreamNames": false,
+  "module": {
+    "path": "urls_setters.cherri",
+    "sha256": "f3d1bb57a335d9f8c178ac42f6d8d415d3906cc547959bac9d0631644be3ac16"
+  },
+  "runner": {
+    "path": "run_original_pure.py",
+    "sha256": "a42a51b6ad91b2d6c7b73668672f1a470f91947a9f585d286e6956468886dc89"
+  },
+  "sharedVerifier": {
+    "path": "../pure-pack-setters/verify_title_setters.py",
+    "canonicalCommit": "c82267efe08b267f7b1a49a66efb96237d45195e",
+    "sha256": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e",
+    "scope": "Unmodified identity, earlier named producer, input attachment and native string/tokenString UTF-16/range guards."
+  },
+  "sharedRunner": {
+    "path": "../pure-pack-notes/run_original_pure.py",
+    "canonicalCommit": "c159fc352814524254411a712e5c61663f5d42fc",
+    "sha256": "80f0a1b8d00a0ee677c93b57c19b6fc30ad7b607f260cd72ecb9377dbd943920",
+    "scope": "Unchanged original-binary, ordinary source Git, protected-files/process admission, timeout partial-stream and postflight primitives."
+  },
+  "nativeEvidence": {
+    "repository": "davidpovarsky/cherri",
+    "retrievedAtCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+    "scope": "Retained native macOS27 URL parameter metadata and state serialization probes only. No URL parsing/normalization/network access or Calendar/Reminders action runtime execution.",
+    "sources": [
+      {
+        "path": "docs/apple-runtime/macos-27/apple-runtime-snapshot.json",
+        "sha256": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/parameter-encodings.json",
+        "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-table.json",
+        "sha256": "b9dd843f63ba90e24739027017178cbf09ef602538b1f9337d92e4407d5138fc"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-roundtrips.json",
+        "sha256": "4dd8d47dffe0fb6dbf3c1dbf2bcf135fc7e0168dc4db1c5222d5a7f8e1490cdd"
+      }
+    ],
+    "declarationBoundary": {
+      "source": "docs/apple-runtime/macos-27/parameter-encodings.json",
+      "actionMap": "actionParameters",
+      "matchingRule": "Select each exact profile identifier and its exact valueKey.",
+      "parameterClass": "WFURLParameter",
+      "singleStateClass": "WFURLStringParameterState",
+      "observedDefault": null,
+      "modeRule": "Mode default is Set on both actions. Calendar ValueLabel default true; Reminder has no ValueLabel parameter.",
+      "propertySpellingSources": [
+        "Original Pure actions/calendar.cherri editEventDetail includes URL",
+        "Frozen Pack modules/calendar.cherri editReminderDetail includes URL"
+      ],
+      "requiredTextArgumentIsModuleContract": true
+    },
+    "serializationBoundary": {
+      "source": "docs/apple-runtime/macos-27/encoding-table.json",
+      "urlOutputTokenProbe": [
+        "stateClasses",
+        "WFURLStringParameterState",
+        "variable:ActionOutput"
+      ],
+      "inputReferenceProbe": [
+        "stateClasses",
+        "WFVariableParameterState",
+        "variable:ActionOutput"
+      ],
+      "roundtripSource": "docs/apple-runtime/macos-27/encoding-roundtrips.json",
+      "roundtripResults": [
+        "results",
+        "WFURLStringParameterState"
+      ],
+      "verifiedForms": [
+        "string",
+        "tokenString"
+      ],
+      "rejectedNativeProbeForms": [
+        "attachment(output)",
+        "attachment(variable)",
+        "number",
+        "bool",
+        "wrappedSubject"
+      ],
+      "textStateEnvelopeMatchesButURLClassIsDistinct": true,
+      "scope": "Envelope acceptance only. No URI scheme/escaping/normalization, reachable network resource, URL coercion, minimum OS or action runtime is inferred."
+    }
+  },
+  "profiles": [
+    {
+      "callable": "pureSetEventURL",
+      "identifier": "is.workflow.actions.setters.calendarevents",
+      "property": "URL",
+      "valueKey": "WFCalendarEventContentItemURL",
+      "fixedParameters": {
+        "WFContentItemPropertyName": "URL",
+        "Mode": "Set",
+        "ValueLabel": true
+      }
+    },
+    {
+      "callable": "pureSetReminderURL",
+      "identifier": "is.workflow.actions.setters.reminders",
+      "property": "URL",
+      "valueKey": "WFReminderContentItemURL",
+      "fixedParameters": {
+        "WFContentItemPropertyName": "URL",
+        "Mode": "Set"
+      }
+    }
+  ],
+  "upstreamSourceEvidence": {
+    "calendarModuleSHA256": "a5630933a0f0a9b1d5357d286750479858db8cd9e444f2be2d458cb56f0f57ce",
+    "shortcutgenSHA256": "4bd305db92ac345ff9eaa24466e445a43faf6de63dad8c4d6d248c133cdc8b54",
+    "frozenPackCalendarSHA256": "698f4f676fb213288719a3a03a0edf0fab35951615f85e8ba86a553a248cf97c",
+    "originalSetterDeclaration": "action 'setters.calendarevents' editEvent(variable event: 'WFInput', editEventDetail detail: 'WFContentItemPropertyName', text newValue: 'WFCalendarEventContentItemStartDate')",
+    "originalReminderEnumPresent": false,
+    "originalReminderSetterPresent": false,
+    "meaning": "Original calendar enum exposes URL, but generic editEvent binds all text to StartDate. Frozen Pack provides the Reminder URL property enum but no setter. The new aliases use original text/reference encoding; original definitions and the frozen Pack remain unchanged."
+  },
+  "contracts": {
+    "namedReferenceProducer": "The existing strict adapter accepts earlier unique ActionOutput UUIDs with an explicit matching CustomOutputName. This is an authoring restriction, not a newly asserted native Apple requirement.",
+    "stringPreservation": "Every literal and token-string segment is preserved byte-for-byte; empty and Remove remain URL values in fixed Set mode. There is no syntax validation, normalization, percent decoding, Unicode normalization or automatic scheme.",
+    "modulePortability": "The .cherri module uses original action DSL and compiles in original Pure without the fork, a second compiler or a runtime generator. The read-only wire verifier is a separate required qualification tool.",
+    "otherActions": "All actions remain counted. Their parameters are not certified by this profile; whole-graph artifact comparison covers the synthetic acceptance fixture separately."
+  },
+  "unsupported": [
+    "Dynamic property or mode, Remove/RemoveSpecifiedValue dispatch",
+    "Raw ActionOutput/Variable attachments as URL values, numeric/Boolean/nil/dictionary/array values, inferred conversions",
+    "URI parsing, validation, normalization, percent decoding, URL fetching/network or native data access",
+    "Mutable/global/aggrandized references, external/forward UUIDs or producers without a matching explicit output name",
+    "ShortcutInput: original Pure adds VariableName not established by the retained native input probe",
+    "Other or mixed properties in this bounded URL-only verifier",
+    "New AppIntentDescriptor/nested filter encoding, signing, native action runtime, physical iPadOS or release promotion"
+  ],
+  "verification": {
+    "status": "SOURCE_CHECKPOINT_CONTINUATION_NOT_RUN",
+    "qualification": "qualification.json",
+    "nativeRuntimeCredit": false,
+    "physicalIPadOSCredit": false,
+    "urlParsingOrNormalizationVerified": false,
+    "availability": "Observed macOS27 metadata only; no minimum OS availability invented.",
+    "expectedCompilerExits": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "plannedWholeGraphActions": 17,
+    "plannedURLSetterCalls": 14,
+    "plannedDistinctComponentMethods": 11,
+    "retainedInitialFailureReceiptSHA256": "17fceb5119ce2ff129986d4bb568e3209773ef21d8a41da2770855dd4361c90d",
+    "continuationCases": [
+      "original-event-url",
+      "reject-extra-mode",
+      "reject-structured-url",
+      "shortcut-input"
+    ],
+    "plannedActualCompilerInvocations": 6,
+    "plannedUniqueFixtureIdentities": 5,
+    "checkpointScope": "Implemented source plus retained failed initial batch. No complete original-artifact or native qualification.",
+    "actualCompilerInvocations": 2,
+    "originalArtifactControlsStatus": "NOT_RUN"
+  }
+}
