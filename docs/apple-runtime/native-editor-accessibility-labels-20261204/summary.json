@@ -1,0 +1,164 @@
+{
+  "schema": "cherri-native-editor-accessibility-labels/source-only-v1",
+  "status": "SOURCE_ONLY",
+  "implementationCommit": "08f3b2c328ed9f9f1188025c0c7dcf45a0e8e214",
+  "implementationTree": "178a5693815f50e428e7ce07bdc817ccff1ff897",
+  "parentCommit": "5fe96e4007d7895a150f614cec5aeccda75bbf86",
+  "branch": "supplementary/native-editor-accessibility-labels-67096aab",
+  "sourceFiles": [
+    {
+      "path": "ios/CherriApp/Editor/CherriEditorView.swift",
+      "bytes": 32002,
+      "sha256": "253e828ffac881354a0a76dcb07b393f089f2ade9c36af3bf762f1c8a09f8593",
+      "gitBlob": "c02eaea595063dea5620aa6b5cf3b2816c75c807"
+    },
+    {
+      "path": "ios/CherriApp/Resources/en.lproj/EditorAccessibility.strings",
+      "bytes": 135,
+      "sha256": "6331151f80499bd7ff513c29ccb6089c819dd606ac1ac6d9c4ceb58ace769e1f",
+      "gitBlob": "955195e9184acc67f794a09f78db1e15328020be"
+    },
+    {
+      "path": "ios/CherriApp/Resources/he.lproj/EditorAccessibility.strings",
+      "bytes": 167,
+      "sha256": "7509d9494c3e0aa105182907f3c2f60606a2f9da106de1e3cffc49b4fdbf68e7",
+      "gitBlob": "cdc34ecb24026b4cd49509b5e4bfdabbc7adb3b3"
+    }
+  ],
+  "labels": [
+    {
+      "identifier": "hoverButton",
+      "key": "Show Symbol Information",
+      "en": "Show Symbol Information",
+      "he": "הצגת מידע על המזהה",
+      "table": "EditorAccessibility",
+      "newKey": true
+    },
+    {
+      "identifier": "signatureButton",
+      "key": "Show Call Signature",
+      "en": "Show Call Signature",
+      "he": "הצגת חתימת הקריאה",
+      "table": "EditorAccessibility",
+      "newKey": true
+    },
+    {
+      "identifier": "renameButton",
+      "key": "Rename Symbol",
+      "en": "Rename Symbol",
+      "he": "שינוי שם המזהה",
+      "table": "Localizable",
+      "newKey": false
+    },
+    {
+      "identifier": "clearEditorButton",
+      "key": "Clear Source",
+      "en": "Clear Source",
+      "he": "ניקוי המקור",
+      "table": "EditorAccessibility",
+      "newKey": true
+    }
+  ],
+  "sourceGap": "Four existing image-only buttons had no explicit action accessibility label in the bound source. Their actual synthesized or spoken labels were not measured.",
+  "preservation": {
+    "modifiersAdded": 4,
+    "newDedicatedKeysPerLanguage": 3,
+    "unchangedDefaultKeysPerLanguage": 28,
+    "wholeEditorInverseExact": true,
+    "existingActionHandlersPositionsImagesAndIdentifiersUnchanged": true,
+    "testFilesChanged": 0,
+    "projectFilesChanged": 0,
+    "existingUIFilesByteExact": 16,
+    "sourceEditingTransactionsUnchanged": true,
+    "CodeEditorViewPin": "5386056ab53d43363083cb96069715a9608aa048",
+    "SwiftShortcutsPin": "d95c0d5b6efaa5bbab7fc3ab5a8794f897ef384e"
+  },
+  "sourceBinding": {
+    "publicCurrentCommit": "c7c4ede48a6b3e9d784d7a5d3c9c28ba8e741576",
+    "publicCurrentTree": "b8710c3e1a5d0cfd1c1118c52eca171570b6c825",
+    "publicCurrentLeafIdentities": 9412,
+    "currentEditorPreimageSHA256": "22bf58b98d5089323c07e3b5e2c8f74c09e8005977087f42bac7f4bb9ec54bae",
+    "selectedComponentBodies": 64,
+    "selectedAppSwiftBodies": 47,
+    "selectedUISwiftBodies": 16,
+    "projectBodies": 1,
+    "otherSelectedBodiesUnchanged": 63,
+    "currentVsIsolatedBoundary": "The isolated parent retains an older Session body. The current primary Session correction and assembled app are outside this four-label successor.",
+    "renameDependency": "Rename Symbol reuses the key inherited from the completed Rename resource successor in this isolated parent. The inspected active Apple workspace-localization component had 23 keys; this component does not claim that later default-table additions are already adopted.",
+    "activeDefaultResourceFilesChanged": false
+  },
+  "sourceContracts": {
+    "accessibilityModifier": "Explicit SwiftUI accessibilityLabel(Text(...)) after the unchanged accessibilityIdentifier modifier.",
+    "localization": "Three literal keys use the new EditorAccessibility table; Rename Symbol uses the existing default Localizable table.",
+    "APIReferences": [
+      "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilitylabel(_:)-2gu84",
+      "https://developer.apple.com/documentation/swiftui/text/init(_:tablename:bundle:comment:)"
+    ],
+    "projectInclusion": "Existing CherriApp source declaration includes these resource paths; no generated project or built-bundle inspection.",
+    "selectorBoundary": "Existing tests continue to select the four controls by stable accessibility identifiers; test bodies and their language setup remain unchanged.",
+    "clearBoundary": "Clear Source labels the icon button only. The existing Clear Document confirmation title, buttons, message and behavior remain unchanged."
+  },
+  "ownerStaticInspection": {
+    "sha256": "6295b10337d28185bec8920405dfb02aabef635bb1573d5e215bb11021ae42b9",
+    "status": "PASS_STATIC_SOURCE_ONLY",
+    "checks": 164,
+    "readFiles": 74,
+    "reusedPassedPreStagingChecks": 172,
+    "revalidatedPriorReadFiles": 73,
+    "retainedPreStagingSHA256": "9f4604cb41c410483b329e1ccb9fc1295f3ed544a5d85e35ebc05dc66ffd0851",
+    "notAProductTestRun": true
+  },
+  "independentSourceReview": {
+    "sha256": "82c66d0d972677c2c532157dd5620b56ff54b2c0d495bcdfeddcb3327084c4bc",
+    "status": "PASS_SOURCE_ONLY",
+    "checks": 84,
+    "readFiles": 37,
+    "findings": [],
+    "sourceHebrewSelectorsOnly": true,
+    "runtimeInvocations": 0
+  },
+  "ownerCanonicalReadback": {
+    "sha256": "8ee44b2fb8475d0f5f7938523972e53526f1790b20c248f26b772aae5a889789",
+    "leafIdentities": 9330,
+    "baseLeafIdentities": 9328,
+    "changedExistingLeaves": 1,
+    "newLeaves": 2,
+    "changedBodyReadbacks": 3,
+    "parentAndRefExact": true,
+    "allInheritedBlobBodiesFetched": false,
+    "canonicalCommitImportedOnlyAfterExactGitHash": true
+  },
+  "actualExecution": {
+    "newTestMethods": 0,
+    "executedTestMethods": 0,
+    "swiftCompilation": 0,
+    "sdkTypecheck": 0,
+    "foundationBundleLookup": 0,
+    "nativeApp": 0,
+    "visual": 0,
+    "voiceOver": 0,
+    "rtl": 0,
+    "simulatorDevice": 0,
+    "ciDispatch": 0
+  },
+  "retainedHistory": {
+    "ownerStaticReader": "First reader expected a Boolean where the accepted scope stored the two protected resource paths; original failure and correction retained.",
+    "localStaging": "Plain git add refused the two new sparse resource paths after staging EditorView. A separate continuation revalidated prior inputs and staged exactly the three owned files with --sparse. No source bytes changed.",
+    "providerRead": "Fresh context-provider failure retained as a failed read; no inactivity inference.",
+    "recordTransport": "A single oversized argument used to save already fetched originals was rejected before child creation; bounded record writes then succeeded without remote refetch.",
+    "productOrNativeFailureClaims": false
+  },
+  "ownerVerifiedCustody": {
+    "archiveSHA256": "cd3a6f0dbe277ee9f067b577103fc059c558397015cdc7cfd5ef9a8fb67e03ec",
+    "archiveBytes": 4018920,
+    "originalRecords": 78,
+    "archiveMembers": 79,
+    "allMembersVerified": true,
+    "durableSaveSucceeded": true,
+    "providerReceiptSHA256": "cf6687e1d91efede647816df9a29bb087377576e989d11a7cc86f9f1457b017b",
+    "preSavePendingRecordPreserved": true,
+    "reviewedIndependently": false
+  },
+  "publicBoundary": "Three classified source files and two authored summaries only; raw provider, ownership, peer, recipe and archive records remain excluded.",
+  "adoption": "Existing primary native owner retains integration, SDK/bundle/UI/VoiceOver qualification and final acceptance. This source delivery creates no new S/release waiting condition and claims no main merge, release or native acceptance."
+}

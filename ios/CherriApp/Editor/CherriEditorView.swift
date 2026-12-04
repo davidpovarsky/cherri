@@ -273,6 +273,7 @@ struct CherriEditorView: View {
                         Image(systemName: "info.circle")
                     }
                     .accessibilityIdentifier("hoverButton")
+                    .accessibilityLabel(Text("Show Symbol Information", tableName: "EditorAccessibility"))
                     .modifier(CherriEditorControlStyle())
 
                     Button {
@@ -289,6 +290,7 @@ struct CherriEditorView: View {
                         Image(systemName: "function")
                     }
                     .accessibilityIdentifier("signatureButton")
+                    .accessibilityLabel(Text("Show Call Signature", tableName: "EditorAccessibility"))
                     .modifier(CherriEditorControlStyle())
 
                     Button {
@@ -336,6 +338,7 @@ struct CherriEditorView: View {
                         Image(systemName: "pencil.and.outline")
                     }
                     .accessibilityIdentifier("renameButton")
+                    .accessibilityLabel(Text("Rename Symbol"))
                     .modifier(CherriEditorControlStyle())
 
 #if DEBUG
@@ -366,6 +369,7 @@ struct CherriEditorView: View {
                         Image(systemName: "trash")
                     }
                     .accessibilityIdentifier("clearEditorButton")
+                    .accessibilityLabel(Text("Clear Source", tableName: "EditorAccessibility"))
                     .modifier(CherriEditorControlStyle())
                     .alert("Clear Document?", isPresented: $showClearConfirmation) {
                         Button("Clear Document", role: .destructive) {
