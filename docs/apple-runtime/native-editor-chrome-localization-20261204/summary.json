@@ -1,0 +1,151 @@
+{
+  "schema": "cherri-native-editor-chrome-localization/source-only-v1",
+  "status": "SOURCE_ONLY",
+  "implementationCommit": "167e97b704d8b1758f2282149157c63f96971f44",
+  "implementationTree": "88090abbe200dfdf2bfb7c170a67f98505c66c82",
+  "parentCommit": "2abb2749a4d7fa8aea502abfdceb2b77cf2489a9",
+  "branch": "supplementary/native-editor-chrome-localization-67096aab",
+  "resources": [
+    {
+      "path": "ios/CherriApp/Resources/en.lproj/Localizable.strings",
+      "bytes": 1419,
+      "sha256": "36effda61064dc19fae25894189f1004763d64ebaf5ba9e985916003322ca563",
+      "gitBlob": "35396a3366c6bb15c747d2bda9e4076db043d5d3"
+    },
+    {
+      "path": "ios/CherriApp/Resources/he.lproj/Localizable.strings",
+      "bytes": 1865,
+      "sha256": "bf6bf7f456794c47176fb75870eccf718ad6bdc4d605ebf6ddf7b1e5c56b3cfd",
+      "gitBlob": "3c42a3f4c3caa2a634f8ee5755dbbebbc98d0807"
+    }
+  ],
+  "keys": [
+    {
+      "key": "Dismiss",
+      "en": "Dismiss",
+      "he": "סגירה",
+      "consumerCount": 2,
+      "identifiers": [
+        "dismissHoverButton",
+        "dismissSignatureButton"
+      ]
+    },
+    {
+      "key": "Actions",
+      "en": "Actions",
+      "he": "פעולות",
+      "consumerCount": 1,
+      "identifiers": [
+        "actionsButton"
+      ]
+    }
+  ],
+  "preservation": {
+    "oldKeysPerLanguage": 26,
+    "newKeysPerLanguage": 2,
+    "totalKeysPerLanguage": 28,
+    "oldCompleteBytePrefixes": true,
+    "allEnglishValuesEqualKeys": true,
+    "keyOrderEqualAcrossLanguages": true,
+    "swiftFilesChanged": 0,
+    "testFilesChanged": 0,
+    "projectFilesChanged": 0,
+    "sourceAndCompilerResponsesChanged": false,
+    "dedicatedTablesChanged": false,
+    "buttonActionsIdentifiersAndLayoutChanged": false
+  },
+  "deferred": [
+    "Build",
+    "Options",
+    "Clear Document?",
+    "Clear Document",
+    "This removes the source from the current document.",
+    "Protected structural error messages",
+    "Dynamic source/action-name strings"
+  ],
+  "sourceBinding": {
+    "publicCurrentCommit": "1d64b2f7e6a53ae2509eaaa606392a745176509e",
+    "publicCurrentTree": "c8ec60fc1c28fd2d08e028e2dfadd5870cef74f6",
+    "publicCurrentLeafIdentities": 9356,
+    "currentOwnerMapFiles": 9412,
+    "currentLateChangedPaths": 59,
+    "currentLateIOSChangedPaths": 0,
+    "boundedCurrentBodyReads": {
+      "appSwift": 47,
+      "uiSwift": 16,
+      "project": 1,
+      "total": 64
+    },
+    "componentBaseDifference": "The exact parent retains its older Session body. The primary Session API correction is outside this two-resource successor; this is not the current integrated app.",
+    "intakeSHA256": "925fcf535cefbb6179c544b167ffafd125e52766363b77ac0a73cd6189d89fef"
+  },
+  "consumers": {
+    "literalNativeTitles": 3,
+    "uiIdentifierReferences": 7,
+    "cohorts": [
+      "CherriEditorUITests",
+      "NativeActionPaletteSearchUITests"
+    ],
+    "cohortsExplicitEnglish": true,
+    "uiHelpersChanged": false,
+    "defaultTableContract": "Documented source-level SwiftUI localized title and Text lookup; no actual SDK overload resolution or bundle execution.",
+    "projectInclusion": "Original project.yml declaration only, no generated project or built bundle read."
+  },
+  "ownerStaticInspection": {
+    "sha256": "3ed08a7ae386af62299e851c4428e0d0480f535734a7cd5e1cd2a4c35210e17b",
+    "checks": 214,
+    "readFiles": 67,
+    "status": "PASS_STATIC_SOURCE_ONLY"
+  },
+  "independentSourceReview": {
+    "sha256": "451472c94679f21df823599c123a6ed4355ffd3660f163816ef2c3752bc24152",
+    "checks": 125,
+    "readFiles": 71,
+    "status": "PASS_SOURCE_ONLY_NO_RUNTIME",
+    "findings": [],
+    "sourceAndHebrewOnly": true,
+    "exploratorySearchLimitationsRetained": true,
+    "archiveAndPublicationReplay": false
+  },
+  "ownerCanonicalReadback": {
+    "sha256": "176bca25de6970dafe5bb1d141ee434b082b53ce0642e85842322444e5c503ec",
+    "leafIdentities": 9326,
+    "changedBodyReads": 2,
+    "parentAndRefExact": true,
+    "allUnchangedBlobBodiesFetched": false,
+    "canonicalCommitImportedAfterExactGitHash": true
+  },
+  "actualExecution": {
+    "newTestMethods": 0,
+    "executedTestMethods": 0,
+    "swiftCompilation": 0,
+    "sdkTypecheck": 0,
+    "foundationBundleLookup": 0,
+    "nativeApp": 0,
+    "visual": 0,
+    "voiceOver": 0,
+    "rtl": 0,
+    "simulatorDevice": 0,
+    "ciDispatch": 0
+  },
+  "retainedHistory": {
+    "sourcePreparationFirstAttempt": "FileNotFound for the two already-public parent summary bodies omitted by sparse patterns; stopped before resource edits.",
+    "continuation": "Exact Git-bound parent document materialization, followed by two resource appends.",
+    "readHelperIssues": "Original malformed response assumption, unavailable V8 helper, wrong metadata surface and missing sparse board body retained; bounded original reads then completed.",
+    "reviewerSearchIssues": "Sparse exploratory limitations authored in the peer; original tool transcript was not reconstructed into a replacement original log.",
+    "productTestsRunInThoseAttempts": false
+  },
+  "ownerVerifiedCustody": {
+    "archiveSHA256": "80a1646f8fac438314a65741dd1e2d0707843dd2142c590f9ac51154ad8d3efb",
+    "archiveBytes": 4282917,
+    "originalRecords": 53,
+    "archiveMembers": 54,
+    "allMembersVerified": true,
+    "durableSaveSucceeded": true,
+    "providerReceiptSHA256": "5344f1323f4c30d8c56f1bb01eb5e660b8c08b1cf0e21e98e8c502fb843e145a",
+    "preSavePendingRecordPreserved": true,
+    "reviewedIndependently": false
+  },
+  "publicBoundary": "Two resource files and two authored summaries only. Raw/provider/ownership/review/recipe records excluded.",
+  "adoption": "Existing primary native owner retains qualification and integration. No new S/release gate, no main merge or release claim."
+}
