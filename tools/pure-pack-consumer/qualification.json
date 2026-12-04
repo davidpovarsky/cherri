@@ -1,20 +1,495 @@
 {
   "schemaVersion": 1,
-  "status": "SOURCE_PREPARED_RUNTIME_NOT_RUN",
+  "status": "PASS_BOUNDED_UNSIGNED_CONSUMER",
+  "implementationCommit": "374c24ddd9ee4960215777349449e52708b703f2",
   "baseCommit": "e58e8e46df64b485c9c25f97e5498f023747e261",
-  "plannedNewOriginalProducerCalls": 3,
-  "plannedUniqueFocusedMethods": 24,
-  "plannedCases": [
-    {"id": "success", "consumerReturnCode": 0, "compilerExit": 0, "publication": true},
-    {"id": "dynamic-priority", "consumerReturnCode": 1, "compilerExit": 0, "publication": false},
-    {"id": "compiler-error", "consumerReturnCode": 1, "compilerExit": 1, "publication": false}
+  "implementationTree": "006fae74661988d5e092e0372fbce4923042fc31",
+  "scope": {
+    "unsignedOnly": true,
+    "installedWrapperModified": false,
+    "serviceInstalled": false,
+    "compilerSourceModified": false,
+    "componentSourcesModified": false,
+    "newCompilerBuilds": 0,
+    "signingCalls": 0,
+    "nativeRuntimeCredit": false,
+    "completeGoOnly15Acceptance": false,
+    "complexFiltersSupported": false
+  },
+  "originalAttempt": {
+    "status": "FAIL",
+    "startedUTC": "2026-12-04T21:26:32.241978+00:00",
+    "finishedUTC": "2026-12-04T21:26:32.517483+00:00",
+    "result": {
+      "bytes": 89323,
+      "sha256": "b69847b628dd2f3faf52e6d00ae7d8ca327118d597d1cd252f01e58795a34cb7"
+    },
+    "outer": {
+      "bytes": 4869,
+      "sha256": "0f57a40ba2c26c1396ab7f5e42128c7ac3897c694b2ebeef33fce1ebd45b6302"
+    },
+    "consumerReceipt": {
+      "bytes": 18575,
+      "sha256": "c45f7efac3a5b468f680d61b3d91c28686f644a34c567ae3308e5b4554cfc6cb"
+    },
+    "compilerAttempts": 0,
+    "compilerCalls": 0,
+    "testMethods": 0,
+    "reason": "Existing helper refused missing fcntl sealing constants in default Python3.12.16.",
+    "previousOutput": {
+      "bytes": 28,
+      "sha256": "aebef59969afcbc87c2163a6f73c19befa31499edc1720c61f9761f2b57933f8"
+    },
+    "outputAfter": {
+      "bytes": 28,
+      "sha256": "aebef59969afcbc87c2163a6f73c19befa31499edc1720c61f9761f2b57933f8"
+    },
+    "preservedFileMembers": 114
+  },
+  "qualifiedContinuation": {
+    "status": "PASS_THREE_ORIGINAL_CONSUMERS_AND_FOCUSED_BOUNDARIES",
+    "startedUTC": "2026-12-04T21:33:11.418346+00:00",
+    "finishedUTC": "2026-12-04T21:33:13.937857+00:00",
+    "result": {
+      "bytes": 210748,
+      "sha256": "2ac7ad75f26d8c9fde1fc0296e042389575be6d0ab7653da79d1a2994b148b29"
+    },
+    "outer": {
+      "bytes": 5078,
+      "sha256": "dc45f9ff613aee2f1224dfbf691ccc6abcc9449583070c1228cb8926ffc3c9ad"
+    },
+    "newCompilerCalls": 3,
+    "consumerInvocations": 3,
+    "consumerExits": [
+      0,
+      1,
+      1
+    ],
+    "compilerExits": [
+      0,
+      0,
+      1
+    ],
+    "cases": [
+      {
+        "case": "success",
+        "consumerExit": 0,
+        "compilerExit": 0,
+        "compilerCalls": 1,
+        "consumerStatus": "PUBLISHED_UNSIGNED_VALIDATED_SNAPSHOT",
+        "publicationCommitted": true,
+        "receipt": {
+          "bytes": 20554,
+          "sha256": "95a31f4dfc1426aa51a18b5913aaffd8425e8f5c7bce4f52c48077f0c6f6b69d"
+        },
+        "output": {
+          "bytes": 6018,
+          "sha256": "b5f4cd8c9255cc94c35c8b9775e29e0870324d24457e34b6d25e986b8373f9cb"
+        },
+        "previousOutput": {
+          "bytes": 28,
+          "sha256": "aebef59969afcbc87c2163a6f73c19befa31499edc1720c61f9761f2b57933f8"
+        },
+        "error": null,
+        "ownedProcessGroupGone": true,
+        "signalsSent": [],
+        "cancelled": false,
+        "timedOut": false
+      },
+      {
+        "case": "dynamic-priority",
+        "consumerExit": 1,
+        "compilerExit": 0,
+        "compilerCalls": 1,
+        "consumerStatus": "FAILED",
+        "publicationCommitted": false,
+        "receipt": {
+          "bytes": 19276,
+          "sha256": "17936c3d20bfe0fcdd61aa677b38eb05fcb7780b05487caee0d5e5d5d8571a67"
+        },
+        "output": {
+          "bytes": 37,
+          "sha256": "067e2571feb4edbb6912fd176a86464373a143e7cd5ac7f4163578932891401a"
+        },
+        "previousOutput": {
+          "bytes": 37,
+          "sha256": "067e2571feb4edbb6912fd176a86464373a143e7cd5ac7f4163578932891401a"
+        },
+        "error": {
+          "message": "E_PRIORITY_VALUE at action index 2",
+          "type": "WireError"
+        },
+        "ownedProcessGroupGone": true,
+        "signalsSent": [],
+        "cancelled": false,
+        "timedOut": false
+      },
+      {
+        "case": "compiler-error",
+        "consumerExit": 1,
+        "compilerExit": 1,
+        "compilerCalls": 1,
+        "consumerStatus": "FAILED",
+        "publicationCommitted": false,
+        "receipt": {
+          "bytes": 18935,
+          "sha256": "022c21048f3ab0d263387479ad559ab2734ebaf2d5ffc3b3f9aaf5c1b993bbf7"
+        },
+        "output": {
+          "bytes": 35,
+          "sha256": "715ff9334b9981df2342a1d41362880f7a002218bed9f11604a695b6c72a3908"
+        },
+        "previousOutput": {
+          "bytes": 35,
+          "sha256": "715ff9334b9981df2342a1d41362880f7a002218bed9f11604a695b6c72a3908"
+        },
+        "error": {
+          "message": "E_COMPILER_FAILED",
+          "type": "ConsumerError"
+        },
+        "ownedProcessGroupGone": true,
+        "signalsSent": [],
+        "cancelled": false,
+        "timedOut": false
+      }
+    ],
+    "interpreter": {
+      "executable": "/usr/bin/python3.13",
+      "fcntlFAddSeals": true,
+      "fcntlFGetSeals": true,
+      "fcntlSeals": {
+        "F_SEAL_GROW": 4,
+        "F_SEAL_SEAL": 1,
+        "F_SEAL_SHRINK": 2,
+        "F_SEAL_WRITE": 8
+      },
+      "identity": {
+        "bytes": 6832784,
+        "sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+      },
+      "osMFDAllowSealing": true,
+      "osMemfdCreate": true,
+      "platform": "linux",
+      "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]"
+    },
+    "testProcess": {
+      "bytes": 449,
+      "sha256": "ae6cf532b5227af5322e0eae70cc814f8056ffbd9ac9bf507f819468221834fc"
+    },
+    "testStdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "testStderr": {
+      "bytes": 3631,
+      "sha256": "1e7236ac1e8f13c7571d95afee427ccb95f29938b6717df7167cf5ca729de029"
+    },
+    "uniqueMethodCount": 24,
+    "syntheticBoundaryMethods": 21,
+    "retainedOriginalOutputMethods": 3,
+    "passed": 24,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "methodResults": [
+      {
+        "id": "ConsumerBoundaryTests.test_atomic_replace_failure_preserves_output",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_authored_change_during_compile_is_not_published",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_compiler_exit_preserves_existing_output",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_destination_change_is_never_overwritten",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_dispatch_attempts_do_not_invent_spawned_compiler_calls",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_external_dependencies_are_refused_before_compiler",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_full_document_filter_gate_is_not_bypassed",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_index_and_module_collisions_are_refused",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_malformed_present_parameters_are_rejected",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_missing_duplicate_and_embedded_include_collisions_are_refused",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_output_lease_rejects_another_consumer",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_package_change_during_compile_is_not_published",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_parameterless_nothing_publishes_exact_snapshot",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_postcommit_receipt_failure_reports_committed_output",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_postrename_read_failure_remains_committed",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_prepublication_receipt_failure_preserves_output",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_producer_postflight_failure_is_not_published",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_replaced_compiler_artifact_after_validation_is_rejected",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_symlink_output_and_protected_destination_are_refused",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_timeout_and_cancellation_preserve_existing_output",
+        "status": "ok"
+      },
+      {
+        "id": "ConsumerBoundaryTests.test_unclassifiable_interrupted_rename_reports_unknown",
+        "status": "ok"
+      },
+      {
+        "id": "OriginalConsumerOutputTests.test_original_compiler_error_cannot_replace_destination",
+        "status": "ok"
+      },
+      {
+        "id": "OriginalConsumerOutputTests.test_original_dynamic_value_compiles_but_cannot_replace_destination",
+        "status": "ok"
+      },
+      {
+        "id": "OriginalConsumerOutputTests.test_original_success_preserves_all_typed_actions_and_source",
+        "status": "ok"
+      }
+    ]
+  },
+  "successfulWholeDocument": {
+    "actions": 7,
+    "producerUUIDs": 6,
+    "composedSetters": 4,
+    "backwardReferences": 5,
+    "utf16AttachmentRanges": [
+      "{9, 1}"
+    ],
+    "headerBaseline": {
+      "bytes": 2313,
+      "sha256": "613029fad971ef46a1f1af6c8f1e5b286af4718dc72e86f1e2ad8d938eab1796"
+    },
+    "validatedAndPublishedArtifact": {
+      "bytes": 6018,
+      "sha256": "b5f4cd8c9255cc94c35c8b9775e29e0870324d24457e34b6d25e986b8373f9cb"
+    },
+    "validatorResult": {
+      "availableProfileCount": 16,
+      "checkedActionIndices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "checkedSetterCount": 4,
+      "checkedStatusGetterIndices": [],
+      "componentLockSHA256": "d81c3be33c83bea3f4ad8185664c794b2b1b0da49bfad19385e75ba7fb263b2d",
+      "inputBytes": 6018,
+      "inputSHA256": "b5f4cd8c9255cc94c35c8b9775e29e0870324d24457e34b6d25e986b8373f9cb",
+      "nativeRuntimeCredit": false,
+      "otherActionParametersVerified": false,
+      "profileCounts": {
+        "pureSetEventLocation": 1,
+        "pureSetEventTitle": 1,
+        "pureSetReminderPriority": 1,
+        "pureSetReminderURL": 1
+      },
+      "quantityForms": {},
+      "runtimeValueEvaluationVerified": false,
+      "status": "PASS_BOUNDED_COMPOSED_SETTER_WIRE",
+      "totalActionCount": 7,
+      "uniqueProducerUUIDs": 6
+    },
+    "allParametersAndTypesComparedInFixtureOracle": true,
+    "universalOtherActionParameterValidationClaimed": false
+  },
+  "preservation": {
+    "directInputs": 16,
+    "packageMembers": 70,
+    "producerSources": 112,
+    "earlierAttemptBindings": 122,
+    "inputsUnchanged": true,
+    "postflightReadErrors": [],
+    "sourceManifest": {
+      "bytes": 33174,
+      "sha256": "9fffa90acf801cf14f0b63a6a80f55d1d95c0337d19bb8e8ce31749a4728663e"
+    },
+    "continuationBinding": {
+      "bytes": 41284,
+      "sha256": "3f7558f15b37cceeab714e28468938c473d34146ec00cb7c2b6ae6db25c4ad79"
+    },
+    "compilerBinary": {
+      "bytes": 20085218,
+      "sha256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09"
+    },
+    "noCompletedJobReplay": true,
+    "allFourOwnedGroupsGone": true,
+    "cleanupSignalsSent": 0,
+    "outputFilesBeforeFinalReceipt": 347
+  },
+  "independentReviews": {
+    "sourceDriver": {
+      "record": {
+        "bytes": 164912,
+        "sha256": "1a9b1056a2a5cb53f24ad70941a4bcff9f6ddd8f1d636d55a075ae4aaae5cdbf"
+      },
+      "checks": 270,
+      "readFiles": 237,
+      "runtimeByReviewer": false
+    },
+    "systemPythonContinuation": {
+      "record": {
+        "bytes": 45449,
+        "sha256": "b173e163909452e7a03f5df1d3a0a257ebcae3d40269c63aba02e45d1011f57d"
+      },
+      "checks": 32,
+      "readBindings": 144,
+      "runtimeByReviewer": false
+    },
+    "originalOutputs": {
+      "status": "PASS_BOUNDED_ORIGINAL_OUTPUT",
+      "record": {
+        "bytes": 362134,
+        "sha256": "8e81e48540f7d1536763b56da66048aeba0996c9671378345dc395aea02afa3e"
+      },
+      "checks": 1182,
+      "readFiles": 676,
+      "readBytes": 30755139,
+      "actualContinuationStreamsRead": 16,
+      "runtimeOrTestReplayByReviewer": false,
+      "attribution": "Independent original-output, typed graph, process, stream and input-custody review. Canonical Git publication and later archive saving are owner verification."
+    }
+  },
+  "ownerCanonicalReadback": {
+    "record": {
+      "bytes": 3116,
+      "sha256": "f532e965adf9520eaba41527421757004a565c1c9d97f94ef7c527cd501f5db7"
+    },
+    "completeLeaves": 8934,
+    "exactFiles": 9,
+    "attribution": "Owner Git publication verification; separate from independent original-output review."
+  },
+  "privateOriginalCustody": {
+    "status": "PROVIDER_SAVE_CONFIRMED",
+    "archiveSHA256": "9adabb3b8e8530720b1b307e9c6ac29421b4e7c66cab291a4a7c3ba6989a6aab",
+    "archiveBytes": 2213466,
+    "originalFiles": 561,
+    "archiveMembers": 562,
+    "originalBytes": 12151405,
+    "inventory": {
+      "bytes": 206929,
+      "sha256": "6652f085e71289d300c300eced8afac53078fa05b65e029f105b6bac3bef0f72"
+    },
+    "archiveReadback": {
+      "bytes": 830,
+      "sha256": "0b2d52c1e2e0bd8b52e66664ef89afce71f7ae386150257e751c7a0b48a46435"
+    },
+    "providerResponse": {
+      "bytes": 887,
+      "sha256": "286543c660a91b66d1108bb472f137bafd97e1e3b16e1a1d061929aa41fb563c"
+    },
+    "ownerSaveReadback": {
+      "bytes": 968,
+      "sha256": "0ae55cf0c7acc6eebfca461aa1c081e8c82688a08ab758a8d171d7e7fdfcd18f"
+    },
+    "allMembersCheckedLocally": true,
+    "providerReportedSuccess": true,
+    "attribution": "Owner verified the complete archive membership and local bytes, then obtained provider success for that exact archive. This saving and canonical publication are separate from the independent original-output review; no independent remote-download claim is made.",
+    "boundary": "The immutable pre-save inventory still says save-pending. The subsequent provider receipt records success. Final metadata/ref/PR and this wording review are preserved separately after delivery."
+  },
+  "limits": [
+    "No signing, service/launcher installation or active wrapper replacement.",
+    "No Apple Shortcuts runtime, physical iPadOS, minimum-OS, TestFlight or complete action coverage credit.",
+    "Only the pinned original-source Linux amd64 producer/package/interpreter route was executed.",
+    "Complex predicate/AND-OR/dynamic filters remain refused by the unchanged guard.",
+    "Atomic publication is a cooperating-writer contract, not protection from an arbitrary same-authority adversary.",
+    "A postcommit receipt failure reports committed output; an unclassifiable interrupted rename reports unknown, not rollback."
   ],
-  "invocationBoundary": "Exact public main(argv) consumer entry; original executable actually invoked only by the unchanged existing owned-process helper. The qualifying driver introduces no competing outer compiler timeout.",
-  "previousSuitesReplayed": false,
-  "originalSourceModified": false,
-  "installed": false,
-  "signingCalls": 0,
-  "nativeRuntimeCredit": false,
-  "broaderPure15Complete": false,
-  "complexFiltersSupported": false
+  "implementationFiles": {
+    "tools/pure-pack-consumer/compile_pack.py": {
+      "bytes": 24264,
+      "sha256": "85693e302768b6e597f3ff81b861867ade7928ad0339d2b2ee89b754fee5d7b0",
+      "gitBlob": "5389a5309d9353f58e1a2751cd20aad0b354dada",
+      "classification": "authored-source-or-summary"
+    },
+    "tools/pure-pack-consumer/consumer.lock.json": {
+      "bytes": 1990,
+      "sha256": "202dd235ca329112b7b35c16c8f79f05b9adb86c2abf184a2773a81897fe530c",
+      "gitBlob": "4c0f4eb8cfa80f9ac06cd1475c3d3acbd8f9bb52",
+      "classification": "authored-source-or-summary"
+    },
+    "tools/pure-pack-consumer/fixtures/compiler-error/main.cherri": {
+      "bytes": 67,
+      "sha256": "3a51b5214d15973d011faf82e3f855a80b342b39b628a3e0040e1f4021bd1f61",
+      "gitBlob": "508a1131cf2150f80fb967927e8cc4e0e70133f2",
+      "classification": "authored-source-or-summary"
+    },
+    "tools/pure-pack-consumer/fixtures/dynamic-priority/main.cherri": {
+      "bytes": 188,
+      "sha256": "1c9f7c363a42f5945f1c522709f987b8c97a0995060a21c8a7b8880d79cae12a",
+      "gitBlob": "2bffe5b02091f8f786de66059d6c879e42ae0ee6",
+      "classification": "authored-source-or-summary"
+    },
+    "tools/pure-pack-consumer/fixtures/success/main.cherri": {
+      "bytes": 466,
+      "sha256": "0f9446cda3751d0d33bc8897fc676e313c4a8a4f02abc338b5860ad62b934b02",
+      "gitBlob": "0274876d9203a03977426a7c6f3d437b5977a4da",
+      "classification": "authored-source-or-summary"
+    },
+    "tools/pure-pack-consumer/fixtures/success/parts/values.cherri": {
+      "bytes": 71,
+      "sha256": "4a521fb4c3468e10ca857723e3cbf03f55be3e60799c90986a0171b5e54cf290",
+      "gitBlob": "58558353d2971e7d25aae170ff884bf55f8eb1f4",
+      "classification": "authored-source-or-summary"
+    },
+    "tools/pure-pack-consumer/test_compile_pack.py": {
+      "bytes": 25293,
+      "sha256": "857fe24126326a0eccf02daf0e21e59cefbffd36d70dad1e8d5d13517bea445e",
+      "gitBlob": "deb97986faf1dad7ec309eaca42cb9b9738733b1",
+      "classification": "authored-source-or-summary"
+    }
+  },
+  "metadataOnlyAfterQualification": {
+    "qualifiedSnapshotCommit": "374c24ddd9ee4960215777349449e52708b703f2",
+    "paths": [
+      "tools/pure-pack-consumer/README.md",
+      "tools/pure-pack-consumer/qualification.json",
+      "docs/fork-action-provenance.json",
+      "PROJECT_BOARD.md"
+    ],
+    "sevenImplementationBodiesUnchanged": true
+  }
 }

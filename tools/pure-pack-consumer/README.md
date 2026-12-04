@@ -20,6 +20,11 @@ reused runtime files. The package is the deterministic 70-file result of
 `e58e8e46df64b485c9c25f97e5498f023747e261`. Its manifest SHA-256 is
 `983057c2f80ed9522829f5a0a1716e63dacd0b6c265291d4511f272ba0f935d9`.
 
+Use the [composed package assembly instructions](../pure-pack-integration/README.md)
+to produce that immutable package from its pinned original inputs before invoking
+this consumer. The consumer consumes the existing package; it does not regenerate
+or install it.
+
 The qualified producer input is the separately built, unchanged public Pure
 source `bcc0095754e2cc0baaeb4d93dae172b8153b4716`, tree
 `4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5`, with 112 tracked files. The Linux
@@ -55,10 +60,17 @@ resolves nested includes against the main source directory. The complete package
 including its original verifier files, is retained separately in the evidence
 directory.
 
+Use a Linux Python interpreter exposing `os.memfd_create`,
+`os.MFD_ALLOW_SEALING`, `fcntl.F_ADD_SEALS`, `fcntl.F_GET_SEALS` and the four
+file-sealing constants. The qualified execution used the existing system Python
+3.13.5 at `/usr/bin/python3`. The initial default Python 3.12.16 did not expose
+those `fcntl` constants and was refused before any compiler call. No constants,
+service code or compiler bytes were patched to make that attempt proceed.
+
 From a checkout containing this command and its pinned sibling runtime files:
 
 ```sh
-python3 -I -B tools/pure-pack-consumer/compile_pack.py \
+/usr/bin/python3 -I -B tools/pure-pack-consumer/compile_pack.py \
   --package /absolute/path/to/verified-composed-package \
   --producer-root /absolute/path/to/original-pure-producer \
   --build-receipt /absolute/path/to/original-build-receipt.json \
@@ -137,15 +149,53 @@ Calendar/Reminder strings are actual native objects.
 
 ## Verification status
 
-Source and focused verification are being prepared. No consumer runtime result is
-claimed until `qualification.json` records the original execution receipts and
-independent review. The planned qualification uses three new authored jobs once:
-a local-include/mixed-setter success, a dynamic Priority value which Pure compiles
-but the bounded guard refuses, and an original compiler error. The previous output
-must remain exact in the latter two cases. Focused synthetic boundary tests reuse
-the real package/filter/workflow guards but do not claim producer acceptance.
+The original system-Python continuation completed three actual compiler jobs
+once, followed by 24 distinct focused methods: 21 synthetic boundary controls
+and three checks of those retained original outputs. All 24 passed without skips.
+The successful source used a real local include and four composed setter profiles.
+Its complete seven-action document, six producer UUIDs, five backward references,
+typed parameters and retained baseline header matched the expected graph. The
+UTF-16 attachment at `{9, 1}`, decomposed location text, raw URL and omitted
+Nothing parameters were preserved.
+
+| Case | Original compiler exit | Consumer exit | Destination outcome |
+| --- | ---: | ---: | --- |
+| Local include and mixed setters | 0 | 0 | Published the validated 6,018-byte snapshot |
+| Dynamic Priority value | 0 | 1 | `E_PRIORITY_VALUE`; previous 37 bytes preserved |
+| Unknown action | 1 | 1 | `E_COMPILER_FAILED`; previous 35 bytes preserved |
+
+The successful destination, retained unsigned artifact and validator input have
+the same SHA-256, `b5f4cd8c9255cc94c35c8b9775e29e0870324d24457e34b6d25e986b8373f9cb`.
+The other two consumer receipts remain failed receipts; their expected refusal is
+part of the passing qualification, not a successful publication.
+
+The first qualification remains a failure. It stopped at the existing sealed-FD
+capability check with zero compiler attempts, zero compiler calls and zero test
+methods; its previous 28-byte output stayed exact. The later continuation used a
+different, explicitly pinned existing interpreter and a new output directory.
+All 114 files from the first attempt, its source/recipe/receipt bindings and the
+original failure were retained. Thus there were four consumer invocations in
+total, exactly three actual compiler calls, and one 24-method run. No completed
+producer job or accepted test cohort was replayed.
+
+The qualification retained all 16 direct inputs, 70 package files, 112 original
+producer source files, the original compiler binary and system interpreter, and
+all 122 bound earlier-attempt records unchanged. All four process groups—the
+three compiler children and focused test process—finished without timeout,
+cancellation or cleanup signals.
+
+Independent source, continuation and original-output reviews are recorded in
+`qualification.json`. The output review checked 1,182 conditions across 676 files,
+including the 16 original continuation streams, without rerunning the component.
+The owner verified a private archive of 561 originals plus its inventory and
+received provider confirmation for that exact archive. Canonical implementation is
+`374c24ddd9ee4960215777349449e52708b703f2`; its exact nine source/fixture/summary
+files were verified in the complete 8,934-leaf Git tree. Publication and archival
+custody are owner verification, separate from independent execution review.
 
 The original Pack suites, individual component suites, 22-method composition
 qualification, signing, installed-wrapper deployment, native Apple execution,
 iPadOS, all 15 Go-only actions and the broad action matrix are not rerun or closed
-by this consumer scope.
+by this consumer scope. These are unsigned compile/wire and local publication
+results; synthetic Calendar/Reminder strings do not establish native object
+validity or runtime behavior.
