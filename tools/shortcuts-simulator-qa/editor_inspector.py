@@ -27,9 +27,20 @@ def digest(value):
 
 
 def frame(node):
-    values = node.get("frame", {})
-    result = tuple(values.get(key, 0) for key in ("x", "y", "width", "height"))
-    if any(not isinstance(v, (int, float)) or not math.isfinite(v) for v in result):
+    values = node.get("frame")
+    keys = ("x", "y", "width", "height")
+    if not isinstance(values, dict) or any(key not in values for key in keys):
+        return None
+    result = tuple(values[key] for key in keys)
+    if any(type(value) not in (int, float) for value in result):
+        return None
+    # Match the collector's finite CGRect components and extents. Missing
+    # coordinates and Python's numeric Bool must not manufacture AX geometry.
+    try:
+        if not all(math.isfinite(value) for value in (
+                *result, result[0] + result[2], result[1] + result[3])):
+            return None
+    except OverflowError:
         return None
     return result
 
