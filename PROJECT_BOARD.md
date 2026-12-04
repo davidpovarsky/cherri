@@ -1,3 +1,16 @@
+## 2026-12-04 — Pure Boolean setters, bounded external module
+
+Implemented `pureSetEventAllDay`, `pureSetReminderCompleted` and
+`pureSetReminderFlagged` using original required-bool DSL declarations in
+`tools/pure-pack-switches`, source `5b3182a5a9830c5b05fd603486c65d390526a2ea`.
+The unchanged Pure binary passed one six-invocation batch; the complete
+19-action graph with 15 setter calls retains exact Boolean literals and native
+producer links. Ten distinct component methods passed on the actual artifact.
+Original wrong-key/ShortcutInput outputs and non-Boolean source inputs remain
+rejected. Native Calendar/Reminders runtime, physical iPadOS and the rest of
+the 15-action task stay open. No Pure/Pack/existing module/installed-wrapper
+change; only authored source and sanitized summaries newly published.
+
 ## 2026-12-04 — Pure Notes setters, bounded external module
 
 Implemented `pureSetEventNotes` and `pureSetReminderNotes` as opt-in original

@@ -4898,6 +4898,24 @@
       "change": "Add two opt-in original-DSL aliases for fixed Notes/Set. Reuse the unchanged published Title wire verifier primitives for native text, UUID, earlier named producer and UTF-16 attachment checks; add only exact Notes profile checks. Preserve Pure source/binary, Pack 141b9cc, Title module, original run and installed wrappers.",
       "evidence": "One original ARM64 Pure batch, five invocations, receipt 7276ee93f9b0a912f5a82e4f20a909b1c03b9a0001b1a7abc9badaa955e8edcd, no build/sign/native execution. Exact 15-action graph with 12 Notes setters, all parameter types/header/reference identities compared; original wrong-key and ShortcutInput outputs rejected; extra mode/dictionary Notes rejected by original compiler. The same 12 component methods pass in synthetic and actual-artifact modes, not 24 distinct identities. Actual-artifact receipt e0d4395d5493fb3d26bae25372e6efc1d69bd340ce218e6ed02f1fd6e65b7c65; independent source 19c8058c6bdd07f5844f3dbabaeaed817daa59f9ac752b44ce2379e13b6d5496 and execution 0b3ca422f871269bec1d24f56679f4b82c02264a5531f6fee65e86087dd1b13a.",
       "note": "Partial field coverage only. Metadata/parameter-state probes are not native Calendar/Reminders execution or physical iPadOS acceptance. Named producers are an authoring restriction. Unsupported property/mode/complex/input/AppIntent forms remain fail closed; original 15-action task stays open. Raw logs/unsigned artifacts remain in restricted custody, with only source and bounded summary/hash metadata newly published."
+    },
+    {
+      "name": "Pure opt-in Calendar and Reminder Boolean setters",
+      "firstForkCommit": "5b3182a5a9830c5b05fd603486c65d390526a2ea",
+      "locations": [
+        "tools/pure-pack-switches/switch_setters.cherri",
+        "tools/pure-pack-switches/verify_switch_setters.py",
+        "tools/pure-pack-switches/run_original_pure.py",
+        "tools/pure-pack-switches/test_switch_setters.py",
+        "tools/pure-pack-switches/fixtures",
+        "tools/pure-pack-switches/manifest.json",
+        "tools/pure-pack-switches/qualification.json",
+        "tools/pure-pack-switches/README.md"
+      ],
+      "reason": "Original Pure editEvent includes Is All Day but binds text to StartDate, and the frozen external Pack has Reminder property enums without these setter calls. Native retained probes identify the three WFSwitchParameter/WFBooleanSubstitutableState keys.",
+      "change": "Add three required-bool opt-in original-DSL aliases for fixed Is All Day/Is Completed/Is Flagged and Mode Set. Reuse unchanged Title reference validation and Notes original-Pure custody primitives. Preserve Pure source/binary, frozen Pack, existing Title/Notes, original run, installed wrappers and compiler semantics.",
+      "evidence": "One original ARM64 Pure six-invocation batch, expected exits 0/0/1/1/1/0, receipt 00b211d85a8d3c2297821d19042f64fb204deec160dc5c8adaf4e80799ee2061, 43 protected files unchanged and no build/sign/native execution. Complete 19-action graph with 15 switch calls, all parameter types/header/UUID links compared. Literal false stays Boolean, dynamic references remain native attachments. Ten distinct component methods pass on actual artifacts (same 10 also synthetic, not 20), receipt c79676ddc62507c1a4fa5e3e3da409b1d61b318d6d9bb5f780e6ae9020f400ad. Independent source 00885545f760bd079c0f17665a54e46e10f34f489c9e0b9a15a384255cecbd68 and execution 9456008962b3735f3a9f56461b226c46d0fe5a0df07fe238efa946290be65806 closed without replay.",
+      "note": "Partial property coverage only; observed native parameter/state serialization does not prove Calendar/Reminders runtime, false native execution, minimum OS availability or physical iPadOS acceptance. Numeric states, dynamic properties/modes, mixed setter profiles and unproven references remain outside this module contract. Original 15-action task stays open. Only authored source/minimal synthetic fixtures/sanitized summary hashes newly published; raw originals remain restricted and privately archived."
     }
   ]
 }
