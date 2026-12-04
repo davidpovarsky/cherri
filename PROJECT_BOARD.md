@@ -1,3 +1,16 @@
+## 2026-12-04 — Pure textual Calendar Location extension
+
+Implemented `pureSetEventLocation` in the original external DSL, canonical
+source `013197e67df4a6e109fc402e283f9d0cf293438b`. The native Calendar field is text;
+no structured location/geocoding or compiler change is involved. One bounded
+original-source amd64 batch has five expected compiler exits and eleven distinct
+artifact-mode methods PASS. All nine actions/seven setters, scalar types, UUID
+references, UTF-16 offsets and the whole header match the independent oracle.
+The original generic setter still emits the wrong StartDate key and is retained
+as a rejected baseline. See `tools/pure-pack-location/qualification.json` for
+producer, review and private evidence hashes. Native Calendar/physical iPadOS
+and the rest of the action matrix remain open.
+
 ## 2026-12-04 — Pure Calendar Duration quantity extension
 
 Implemented `pureSetEventDuration` through the original `qty` encoder, with a

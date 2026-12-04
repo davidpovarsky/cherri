@@ -176,9 +176,17 @@
     ],
     "componentMethods": 11,
     "compareWholeGraphAndHeader": true,
-    "status": "NOT_RUN",
+    "status": "EXECUTED_ONCE_ORIGINALS_VERIFIED",
     "compilerBuilds": 0,
     "nativeExecutions": 0,
     "signingCalls": 0
+  },
+  "verifiedQualification": {
+    "summary": "qualification.json",
+    "implementationCommit": "013197e67df4a6e109fc402e283f9d0cf293438b",
+    "qualificationReceiptSHA256": "42d0b900b1a19eb0f33e07c9e9f50b952e25de07e6e5ca6351a9caed3dfcfb5d",
+    "distinctMethods": 11,
+    "originalCompilerInvocations": 5,
+    "nativeRuntimeCredit": false
   }
 }

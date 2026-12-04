@@ -4,9 +4,12 @@
 Original Cherri's existing action-definition DSL. It writes the actual Calendar
 Location parameter while retaining the original compiler and its encoder.
 
-This component is being qualified. The implementation and qualification plan
-below do not yet claim a successful original-compiler run. See
-`qualification.json` for the recorded status.
+This bounded component passed one original-Pure qualification on 2026-12-04:
+five compiler invocations and eleven distinct methods on the actual artifacts.
+The complete nine-action graph, all parameters and scalar types, the workflow
+header and reference links matched the independent oracle. Native Calendar
+execution and physical iPadOS acceptance remain open. Exact results and source
+bindings are recorded in `qualification.json`.
 
 ## Problem and scope
 
@@ -93,9 +96,10 @@ parameters and workflow behavior are not generally certified by its PASS
 result. The focused acceptance oracle separately compares all nine actions and
 the entire workflow header, including unrelated Text producer fields.
 
-## Qualification plan
+## Original qualification
 
-One bounded original-compiler batch contains five fixtures:
+One bounded original-compiler batch executed these five fixtures once. Each
+actual exit matched the expected exit shown below:
 
 | Fixture | Expected compiler exit | Purpose |
 | --- | ---: | --- |
@@ -110,9 +114,9 @@ serialization probes plus explicitly authored fixture literals. It compares
 every field and scalar type of all nine actions, all nine action identities,
 all reference links and the whole header from the original-declaration
 baseline. Repeated text tokens follow a non-BMP emoji and Hebrew text at UTF-16
-offsets 9 and 18. Eleven named methods then exercise these same original
-artifacts and causal malformed-value controls. They are eleven distinct
-methods, not an additive count of a synthetic run and an artifact-mode run.
+offsets 9 and 18. Eleven named methods then passed on these same original artifacts and causal
+malformed-value controls, with zero failures, errors or skips. No separate
+synthetic test run was performed. The count is eleven distinct methods.
 
 The selected producer is a distinct Linux amd64 build of the exact original
 upstream source. Its prior build receipt is pinned to
@@ -155,3 +159,38 @@ encoder boundaries, the frozen shared verifier, producer identity, exact test
 identities and the narrow supported profile. Raw unsigned workflows, compiler
 streams and execution receipts belong in the existing private evidence
 custody. Only reviewed source and authored sanitized summaries are public.
+
+## Published source and independent review
+
+The exact tested implementation is canonical commit
+`013197e67df4a6e109fc402e283f9d0cf293438b` (tree
+`5d7e26c693f183a43b4e875168f69908bd2a34f0`). The owner read back all
+8,870 tree leaves and the twelve new file bodies. Subsequent delivery changes
+update authored summaries and non-circular provenance; the three Python files,
+module and five fixtures remain byte-identical to that commit. The original
+metadata preimages remain available at the implementation commit.
+
+Independent source/driver review: `f9b15668b5eb9b1877ade463b372d40cf04360b56551859440e977d963776ac0`.
+Independent original-output review: `3078119be9d89ff6e220462653d2f7b4957f4600c5a1c45001233d824d7c170d`.
+The second review read the retained artifacts without importing or replaying
+the compiler or tests. It reconstructed all nine actions and ten backward
+named-reference links. Canonical publication and archival custody are separate
+owner verification.
+
+The original compile-only receipt is
+`482c5c749b5691e867389832b7f61ba02642d4f43b9630515d073e8d00b4a77d`;
+its `wireComparisonPassed=false` correctly records the compiler-only phase.
+The final receipt
+`42d0b900b1a19eb0f33e07c9e9f50b952e25de07e6e5ca6351a9caed3dfcfb5d`
+adds the separate whole-graph and eleven-method PASS. An owner-only readback
+initially omitted the observed `VariableName` field when inspecting the
+unsupported Shortcut Input artifact; that readback assumption was corrected.
+The original component had already rejected the complete form with
+`E_REFERENCE`; no source, fixture, assertion or execution was changed.
+
+The private evidence archive has 50 original files plus its inventory,
+1,192,601 bytes, SHA-256
+`a860fd11940184e04576a04772dd5bc174417c8d9d532089b2ae2a9c0d2872f7`.
+The owner checked every member, byte count, hash and CRC and received successful
+durable-save confirmation. Raw artifacts are excluded from public Git. Later
+publication and delivery records are retained in a separate closing addendum.
