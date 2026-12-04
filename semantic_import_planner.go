@@ -3820,9 +3820,15 @@ func (ctx *semanticImportContext) verifyAndStabilizePlan(plan *HybridImportPlan)
 	if err != nil {
 		return err
 	}
+	// Repairing V2 may demote shared decisions after Legacy has compiled them.
+	// Keep the cached Legacy map only when it still describes this exact plan.
+	legacyDecisions := append([]HybridActionDecision{}, plan.Decisions...)
 	cachedV2Map, err := ctx.ensureDialectCompilesCleanly(plan, false)
 	if err != nil {
 		return err
+	}
+	if !reflect.DeepEqual(legacyDecisions, plan.Decisions) {
+		cachedLegMap = nil
 	}
 
 	// Iteratively compare compiled output actions across BOTH Legacy and V2 and demote mismatches.
@@ -3845,6 +3851,9 @@ func (ctx *semanticImportContext) verifyAndStabilizePlan(plan *HybridImportPlan)
 					return bErr
 				}
 				cachedLegMap = m
+				// Legacy repair may also change the shared plan before a cached
+				// V2 result has been consumed.
+				cachedV2Map = nil
 				continue
 			}
 		}
