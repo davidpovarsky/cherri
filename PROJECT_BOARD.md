@@ -561,3 +561,10 @@ RemoteBuilder qualification and live rollout remain separate release gates.
 - Source `cb21a3c9126ba0406b7163839ddc7292bbf78ff8` retains distinct Cell/hinted/group cards while marking unresolved same-page geometry ambiguous; later clean captures cannot erase the conflict. Native group diagnostics, one-point tolerance, repeated equal cards and action counts remain intact.
 - Actual focused qualification: baseline 6 methods, 1 PASS and 5 failed methods (8 assertion subcases); candidate 23/23 PASS, no skips. Source/driver and original-output reviews closed; no native, OCR, Go, signing or TestFlight execution.
 - Details: [Inspector card overlap](docs/apple-runtime/shortcuts-simulator-qa/inspector-card-overlap-20261204/README.md). Full Inspector and device acceptance remain open.
+
+
+### 2026-12-04 — Inspector AX sibling-order validation
+
+- Source `3bece736216c5273a92cb33c393d5dde6591fceb` checks explicit sibling orders before hierarchy sorting; absent legacy fields, zero/sparse indices, repeated actions and valid later pages retain their original behavior.
+- One actual focused qualification: baseline seven methods retains 3 PASS and 4 distinct nonpass; candidate 38 PASS (21 original Inspector + 10 original group + 7 new), zero skips. Six frozen QA inputs per lane stayed exact.
+- Independent source/driver and original-output reviews closed. [Scope, original outcomes and limits](docs/apple-runtime/shortcuts-simulator-qa/inspector-sibling-order-20261204/README.md). No new Apple/OCR/compiler/device execution; full Inspector and integrated acceptance remain open.
