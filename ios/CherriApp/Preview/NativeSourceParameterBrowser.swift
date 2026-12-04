@@ -262,8 +262,10 @@ struct NativeSourceExpressionView: View {
         } else if let text = plainString(draft) {
             TextField("Text", text: Binding(get: { plainString(draft) ?? text },
                                             set: { draft = NativeSourceExpressionIndex.quoted($0) }), axis: .vertical)
+                .accessibilityIdentifier("nativeSourceScalarInput")
         } else {
             TextField("Expression", text: $draft, axis: .vertical)
+                .accessibilityIdentifier("nativeSourceScalarInput")
                 .font(.system(.body, design: .monospaced))
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
