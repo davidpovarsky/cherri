@@ -4789,6 +4789,49 @@
       "change": "Compose five existing Swift files and the new self-contained UI test; preserve all193 earlier method identities and declare196 methods for genuine native validation.",
       "evidence": "Actual ordered two-parent publication1205d5853ffcf40e448d7ac1def021c8c7e4695f14aaee0ac5b3ec3b86c6dd85; exact identifier peer6bf92bd76e6046cf82c7c86cb81efaa0cf610116ec1998c4a143228f5b46e15a and UI peer0479d1aeeca313005c81d7cf528109c1cfe71c8a01261a23135d68b88097a1fe.",
       "note": "All Swift bytes remain unchanged by this provenance child. The four evidence arrays are metadata enrollment of the genuine two support-file origins, not a new product implementation origin. Current native, full CI and final acceptance remain pending."
+    },
+    {
+      "name": "External native variable references and shared presentation metadata",
+      "firstForkCommit": "f1b7454dfc0e900b8670361852da6cd7ae773561",
+      "locations": [
+        "ios/CherriApp/Preview/NativeRichValue.swift",
+        "ios/CherriApp/Preview/NativeRichValueView.swift",
+        "ios/CherriApp/Preview/NativeShortcutPreview.swift",
+        "ios/CherriApp/Resources/ShortcutPresentation/PROVENANCE.md",
+        "ios/CherriApp/Resources/ShortcutPresentation/variable-presentation.json",
+        "ios/CherriTests/NativeRichValueTests.swift",
+        "ios/CherriUITests/NativeSourceParameterUITests.swift",
+        "ios/scripts/export_native_variable_presentation.py"
+      ],
+      "reason": "Expose existing Shortcuts variable attachments and rich text in the native preview, including navigation to an unambiguous producing action.",
+      "change": "Introduce the native rich reference model and view, shared-source variable metadata exporter/resource, six unit test identities and an actual source-parameter UI extension.",
+      "evidence": "Authenticated external commit f1b7454dfc0e900b8670361852da6cd7ae773561 (original f27f4d7f9b99d04250a6a59bfce17653d870f1e9e9ad4eae98e6ba3c4cb1a4d5), eight-body intake e84d338089be6a94628feff701f04a3bd6c4d8fc56711be1d81c534066704100.",
+      "note": "This records the actual external origin. Its author-reported native and physical-device successes are not adopted; current-source integration and correction are recorded separately."
+    },
+    {
+      "name": "Guarded native variable integration and complete offline generation closure",
+      "firstForkCommit": "3d30c93a751a62af43ce4f0ed2a6e069b4c76ff0",
+      "locations": [
+        "ios/CherriApp/Preview/NativeRichValue.swift",
+        "ios/CherriApp/Preview/NativeRichValueView.swift",
+        "ios/CherriApp/Preview/NativeShortcutPreview.swift",
+        "ios/CherriApp/Resources/ShortcutPresentation/PROVENANCE.md",
+        "ios/CherriApp/Resources/ShortcutPresentation/variable-presentation.json",
+        "ios/CherriTests/NativeRichValueTests.swift",
+        "ios/CherriUITests/NativeSourceParameterUITests.swift",
+        "ios/scripts/build_native_shortcut_presentation.py",
+        "ios/scripts/export_native_variable_presentation.py",
+        "ios/scripts/joined_editor_evidence.py",
+        "ios/scripts/native_variable_presentation_inputs.json",
+        "ios/scripts/preview_native_evidence.py",
+        "ios/scripts/test_build_native_shortcut_presentation.py",
+        "tools/language-acceptance/joined_native_editor_intake.go",
+        "tools/language-acceptance/preview_native_intake.go"
+      ],
+      "reason": "Integrate the external variable preview without discarding current editor/startup behavior, hiding unsupported wire fields or omitting the additional generated resource from verification.",
+      "change": "Preserve all 196 prior native method identities and add six unit identities; reject unsupported or wrong-typed wrappers/modifiers to the full typed view; use finite SwiftUI layout measurements and real Preview navigation. Pin the current shared inputs, retain the original 106-output dependency/cache identity, and verify the exact 107-output union. Enroll the full generator/source closure in matching Python/Go preview181 and joined173 evidence inventories.",
+      "evidence": "Actual implementation publication ae4be27d9eec69b63a3c5dc9f9c41e86093337d3d63dcad4f11a0839bec5eed5; independent product source review 8c1237af1ecb978aa1609a9272a2a56d6296128b530444fcd13fcaf7eb259a11; independent four-array review d4d2f51f9d50acc7d869255a9ebe1d571e98c212c15b36c0269385ecc6f3fca5; composed source proposal 5ed59e50c94e63366074ebaa0b37266860e9803eb7e2730ed5d0f5787d564582.",
+      "note": "This metadata child references the stable implementation commit and changes no implementation, tests, generator or evidence-consumer bytes. Source review and declared inventory do not establish native, generator, CI or final acceptance; actual run originals are separate evidence."
     }
   ]
 }
