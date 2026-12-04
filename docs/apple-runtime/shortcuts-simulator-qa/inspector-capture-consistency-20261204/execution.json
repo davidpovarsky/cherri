@@ -1,0 +1,26 @@
+{
+  "recordType": "actual-execution",
+  "startedUTC": "2026-12-04T06:00:45.734365+00:00",
+  "finishedUTC": "2026-12-04T06:00:46.144524+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_editor_capture_consistency",
+    "test_editor_inspector",
+    "test_editor_ax_groups",
+    "test_editor_ocr"
+  ],
+  "exitCode": 0,
+  "logSha256": "67ffa20696390dd3d6714f831203ca798ff302187dcc78e787dd988b93be4932",
+  "logBytes": 9285,
+  "inputs": {
+    "editor_inspector.py": "66c4c000f55918d9d6db70344e29d8b7957ff768cd0403e57a0be6a6de3619c5",
+    "test_editor_capture_consistency.py": "3d6212619101f19dbd93758242c4342b802ca7196b0023abdf5c956c933ca7a4",
+    "test_editor_inspector.py": "23e2b507c976bd84d409b09cba0b584063f8995d7c4be4c6fab51e772a9c367d",
+    "test_editor_ax_groups.py": "08b7d8e817f98d6731f27b29e7da09e4bacf047d3270a3e53ce88d60310f3e42",
+    "test_editor_ocr.py": "00fa4f1fcc8c357a8fdaf183697bccceeeb600c0dca8dde0afeb654ff8542903",
+    "prepare_public_artifacts.py": "a1c575af90a111dd1828825fae049276650a38e5eac411e3e1b49b1662ba1043"
+  }
+}
