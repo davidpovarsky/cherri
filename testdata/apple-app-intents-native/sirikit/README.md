@@ -99,7 +99,35 @@ XML/binary lossless round trips, named import for supported states and raw
 fallback for deliberately unsupported states. Synthetic negative cases are
 labelled in the test source.
 
-**Verification status:** source prepared; focused compiler gate pending.
+**Verification status:** the compiler component is qualified for the supported
+source and wire forms above. The original build, 541-entry catalog and derived
+schema generation passed. The initial focused gate retains **71 named passes
+and 7 named failures, including two failed parents**. Its unchanged receipt is
+SHA256 `f991e577b86db2bd797a777cb28960952a5ef08f12c177f060764fc2ff1a22fe`.
+
+A local required-nil guard repair and the exact enum projection oracle correction
+were independently reviewed. [The affected-only Linux CI continuation](https://github.com/davidpovarsky/cherri/actions/runs/47413043530)
+passed **all 21 required leaf cases plus three real top-level parents: 24 named
+tests, zero failures, skips or unterminated tests**. It reused the unchanged
+original generated schema, SHA256
+`030353dc8b7c2fec74bb0e737aa908ed27ef7772ee235f839cc07c80fb9fc7ea`.
+The earlier passing cases and prior App Intent/Delete suites were not replayed.
+These counts overlap and must not be added together.
+
+The CI checked implementation
+`e58a05d42e605f62511ca034dc5ef8313567a037` with Go 1.24.13 on Linux.
+All 8,810 physical source records were unchanged before and after; the 14 owned
+commands exited successfully and left no owned process groups running. The
+original CI receipt is SHA256
+`361f27ba765b7836bc9e6cf152800acf8f01379cd9e8680b23ada5fdfd8d1e90`;
+the independent intake is SHA256
+`31cc0a662c4398656d4d56235337b9e5ea858978283d58841b9f28960e2704c8`.
+The CI controller commit is
+`3534ec7e7ba3ce0600d0ac76623d7105e0463aa6`; the original artifact archive is
+SHA256 `4d9ae8533b34427221601aebb525f75d62b504d95375759508e48ea73ad5bd0d`.
+Shared consumer integration and broader product/release acceptance remain
+separate owner-controlled gates.
+
 Native action execution, Apple signing, installation and device acceptance are
 **NOT_RUN**. Structural and compiler checks must not be reported as execution
 on an Apple Watch or iPhone.
