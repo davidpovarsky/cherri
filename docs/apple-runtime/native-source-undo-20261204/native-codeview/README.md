@@ -71,6 +71,29 @@ this run does not certify a new compiler build, final native inventory, Apple
 Shortcuts execution, physical devices, or TestFlight. The earlier 15 Foundation
 tests and their retained failures remain unchanged in the parent evidence.
 
-An additional non-first-responder/Visual-mode lifecycle control is being handed
-off separately. This record claims only the first-responder native tests that
-actually completed above.
+## Visual mode before first responder
+
+The separate `visual-mode/integration-result.json` records one additional actual
+passing XCTest on the same dedicated iPhone Simulator. It hosts the original
+CodeEditor in the new workspace layout, changes Code to Visual, ends editing,
+and verifies that the editor is not first responder without having typed into it
+or called `becomeFirstResponder`. A→B→undo A→redo B preserves exact UTF-8 source
+in both the document and native editor, with two restore callbacks, zero
+rejections, and matching session/native manager availability.
+
+The exact test source is retained under `visual-mode/` as an adoption artifact,
+not enrolled into this branch's test target: it depends on the separate layout
+implementation. The primary integrator can enroll it after adopting that layout;
+it must not be counted as an additional ordinary-suite test before then. The
+previous two first-responder tests and their results remain unchanged.
+
+- Workspace layout SHA-256: `cb7cc80405ec2b58aa69ec795735a078d9d6617892813471ef9e625a1d17c42c`.
+- Exact additional test SHA-256: `acb3f02b70bc8e10e11641d8bfcbe2becc1f5c1fc2ad218bc549fb71d7cd305a`.
+- Acquired result SHA-256: `ebbf749e72f5ca797ea2a329b9f237fff64564d46a7a3083934073790c8d8be0`.
+- Original XCResult summary SHA-256: `264cc3253bdc5dfb935af1c0eae8a970cea562a5af44ffccaff8a722762cb108`.
+- Original xcodebuild log SHA-256: `0ee32b0be20ee84cdfcdbf095541ff4d7f8bf2209d2d751657c28b1aafcb2e64`.
+
+The original result bundle is
+`/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-visual-undo01/native-visual-undo.xcresult`.
+This closes the focused non-first-responder lifecycle question, without claiming
+the final Workspace publication/toolbar integration or overall product acceptance.

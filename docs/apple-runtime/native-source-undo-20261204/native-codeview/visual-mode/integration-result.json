@@ -1,0 +1,105 @@
+{
+  "run": {
+    "state": "complete",
+    "exit": 0,
+    "log": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-visual-undo01/xcodebuild.log",
+    "borrowedSimulator": "D7230AC8-D2DF-4834-83A8-F533BABECD74",
+    "fixtureBefore": {
+      "Documents/NativeComplexFixture.cherri": {
+        "sha256": "48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d",
+        "bytes": 80
+      }
+    },
+    "fixtureAfter": {
+      "Documents/NativeComplexFixture.cherri": {
+        "sha256": "48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d",
+        "bytes": 80
+      }
+    },
+    "fixtureUnchanged": true,
+    "finished": "2026-12-04T07:07:11.794573+00:00"
+  },
+  "summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "D7230AC8-D2DF-4834-83A8-F533BABECD74",
+          "deviceName": "Cherri complex source acceptance supplementary layout 67096aab iPhone",
+          "modelName": "iPhone 18 Pro",
+          "osBuildNumber": "24A434",
+          "osVersion": "27.0",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 1,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "Cherri · Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1796368025.532,
+    "passedTests": 1,
+    "result": "Passed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796367999.34,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - Cherri",
+    "topInsights": [],
+    "totalTestCount": 1
+  },
+  "summarySHA256": "264cc3253bdc5dfb935af1c0eae8a970cea562a5af44ffccaff8a722762cb108",
+  "logSHA256": "0ee32b0be20ee84cdfcdbf095541ff4d7f8bf2209d2d751657c28b1aafcb2e64",
+  "sourceHashes": {
+    "ios/CherriApp/App/CherriWorkspaceLayout.swift": "cb7cc80405ec2b58aa69ec795735a078d9d6617892813471ef9e625a1d17c42c",
+    "ios/CherriTests/CherriNativeSourceUndoVisualModeTests.swift": "acb3f02b70bc8e10e11641d8bfcbe2becc1f5c1fc2ad218bc549fb71d7cd305a",
+    "ios/CherriApp/Editor/CherriSourceUndoHistory.swift": "5c077fec79a3cd2ff56f2e7c85b1e96faf4d08f252fe31fce1ab02d52ae14c1d",
+    "ios/CherriApp/Editor/CherriNativeEditorSession.swift": "1b23b7f3d4a6e751df5c61d9395115707d0fcd0b277547d94ccf972fd888aebe"
+  },
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/cherri-editor-navigation-67096aab/source",
+    "--project",
+    "Cherri",
+    "--profile",
+    "editor-navigation-67096aab",
+    "--need-gib",
+    "8",
+    "--margin-gib",
+    "8",
+    "--",
+    "xcodebuild",
+    "test",
+    "-project",
+    "ios/Cherri.xcodeproj",
+    "-scheme",
+    "Cherri",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "platform=iOS Simulator,id=D7230AC8-D2DF-4834-83A8-F533BABECD74",
+    "-only-testing:CherriTests/CherriNativeSourceUndoVisualModeTests",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "1",
+    "-resultBundlePath",
+    "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-visual-undo01/native-visual-undo.xcresult",
+    "CODE_SIGNING_ALLOWED=NO"
+  ],
+  "events": [
+    "Test Case '-[CherriTests.CherriNativeSourceUndoVisualModeTests testVisualModeCanUndoAndRedoSourceBeforeFirstResponderOrTyping]' started.",
+    "[CHERRI_NATIVE_VISUAL_UNDO] endEditingResult=true firstResponder=false restored=2 rejected=0 canUndo=true canRedo=false exactDocument=true exactEditor=true",
+    "Test Case '-[CherriTests.CherriNativeSourceUndoVisualModeTests testVisualModeCanUndoAndRedoSourceBeforeFirstResponderOrTyping]' passed (5.530 seconds)."
+  ]
+}
