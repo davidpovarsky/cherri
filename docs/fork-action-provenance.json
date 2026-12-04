@@ -4832,6 +4832,27 @@
       "change": "Preserve all 196 prior native method identities and add six unit identities; reject unsupported or wrong-typed wrappers/modifiers to the full typed view; use finite SwiftUI layout measurements and real Preview navigation. Pin the current shared inputs, retain the original 106-output dependency/cache identity, and verify the exact 107-output union. Enroll the full generator/source closure in matching Python/Go preview181 and joined173 evidence inventories.",
       "evidence": "Actual implementation publication ae4be27d9eec69b63a3c5dc9f9c41e86093337d3d63dcad4f11a0839bec5eed5; independent product source review 8c1237af1ecb978aa1609a9272a2a56d6296128b530444fcd13fcaf7eb259a11; independent four-array review d4d2f51f9d50acc7d869255a9ebe1d571e98c212c15b36c0269385ecc6f3fca5; composed source proposal 5ed59e50c94e63366074ebaa0b37266860e9803eb7e2730ed5d0f5787d564582.",
       "note": "This metadata child references the stable implementation commit and changes no implementation, tests, generator or evidence-consumer bytes. Source review and declared inventory do not establish native, generator, CI or final acceptance; actual run originals are separate evidence."
+    },
+    {
+      "name": "Native action palette search, Hebrew chrome and guarded keyboard selection",
+      "firstForkCommit": "0e4c66b7cfa4d652f47c58a390b85ed3cd531294",
+      "locations": [
+        "ios/CherriApp/Editor/ActionPaletteView.swift",
+        "ios/CherriApp/Editor/ActionPaletteSearch.swift",
+        "ios/CherriApp/Editor/ActionPaletteLocalization.swift",
+        "ios/CherriApp/Resources/en.lproj/ActionPalette.strings",
+        "ios/CherriApp/Resources/he.lproj/ActionPalette.strings",
+        "ios/CherriTests/ActionPaletteSearchTests.swift",
+        "ios/CherriTests/ActionPaletteLocalizationTests.swift",
+        "ios/NativeActionPaletteAcceptance",
+        "ios/project-action-palette-acceptance.yml",
+        "docs/language-v2/native-action-palette-20261204.md",
+        "docs/language-v2/evidence/native-action-palette-20261204"
+      ],
+      "reason": "The original native palette omitted compiler Shortcuts identifiers from search, lacked Hebrew chrome and treated catalog grouping, empty results and keyboard selection incompletely.",
+      "change": "Search only the original compiler/provider rows by name, identifier and supplied metadata; preserve aliases with array indices and stable ranking. Group only existing categories, display true catalog counts, retain unavailable provider rows and the original activation/insertion guards. Add native search keyboard handling, Hebrew chrome, code LTR and accessibility sizing. Preserve the original source-edit callbacks and every existing accessibility identifier.",
+      "evidence": "Actual unchanged06bc compiler --actions-json:505 rows, SHA256 db38d60757f43274bafb1ce75ce3801eea2b1bfbd27fb69018e997a519344966. Final search helper:10 actual search cases PASS at attempt03, with9 unchanged method bodies reused for the final test source; final async real-catalog case reran alone and PASS at attempt04. Three unchanged localization cases PASS at attempt02. Original archive ae15589ca82c0c0cd8a7183de1100f2189f630e3f4dd38a970952f4770a6e8e1 and final catalog/typecheck archive fb145aa4af4d9b0d8d17669f573010fbebcf055d262691d66ed087f0f2e5fbb2 preserve original streams, input hashes and failures. iOS SDK typecheck receipt acf6b284fed9ce1439790e8d74efaa6cd27164ce078587061f53090881bda8e6 uses the actual Cherri module and original compiler/provider model source hashes, without stubs. Independent bounded source review242cf878b708d38a7810602628ed94ebdf44232c306ef0430365dd7d19a63f3b binds production and the preceding synchronous test form; final test-only async delta is separately executed and retained.",
+      "note": "Append this record only after publishing the actual implementation SHA. Preserve all201 prior infrastructure records and all other registry fields. Native UI cases are prepared, not executed at this checkpoint; Foundation and SDK typecheck do not establish iPhone/iPad focus, keyboard, insertion, provider runtime, full acceptance or release. Read-only native cases preserve the original shared fixture. Insertion requires a separately created document and its own exact-file evidence. Compiler semantics, CodeEditorView, primary schemes/collectors, original fixture helper and provider/catalog resources are unchanged. Retain the initial XCTest overlay setup failure, the real Hebrew normalization failure and the first dual-header SDK typecheck failure."
     }
   ]
 }
