@@ -1,0 +1,117 @@
+{
+  "schema": "cherri.native-shortcut-layout-parity-source-review/v1",
+  "status": "PASS_SOURCE_REVIEW_EXECUTION_PENDING",
+  "conversationId": "conv-67096aab4fcf4c208a0587c6f0d9327e",
+  "reviewerAgent": "agent-43c13e1a466e475fab5732407d7dc8d7",
+  "authorization": {
+    "coordinationComment": "1221161029540913",
+    "scope": "Independent successor outside the frozen four-domain wave; not a primary S publication dependency"
+  },
+  "source": {
+    "root": "/workspace/scratch/829c3c5d0c51/cherri-native-layout-parity-67096aab",
+    "branch": "supplementary/native-layout-parity-67096aab",
+    "base": "d637de748bc11fcdd56bff87f4e342e8d5bb3e71",
+    "originalModelSHA256": "b1c1398e8e5875330116d16096eebf8ba9f3a0ffea8047af3b6263c6f03c9b80",
+    "files": {
+      "ios/CherriApp/Preview/NativeShortcutPresentation.swift": {
+        "bytes": 3984,
+        "sha256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b"
+      },
+      "ios/CherriTests/NativeShortcutLayoutParityTests.swift": {
+        "bytes": 7759,
+        "sha256": "b2742ff4eaae11dcf8950e6c08f431e39d06b2a6efbec2fb6a4797aac910c6b3"
+      }
+    },
+    "observedGitStatusOnlyTheseTwoPaths": true
+  },
+  "reference": {
+    "repo": "davidpovarsky/preview-shortcut",
+    "commit": "d6b4dae19ce7ec5c9bddf2f55beab3196d5ec5d0",
+    "path": "src/action-layout.ts",
+    "sha256": "6bddf203506e1ba518ddf9f75198268b5a6e8b4735acbd74ef3068b74d163fd2",
+    "generatedNativePresentationPath": "ios/CherriApp/Resources/ShortcutPresentation/presentation.json",
+    "generatedNativePresentationSHA256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf",
+    "currentGroupFamilies": [
+      "conditional",
+      "choosefrommenu",
+      "repeat.count",
+      "repeat.each"
+    ]
+  },
+  "checks": [
+    {
+      "name": "authoritative-layout",
+      "result": "PASS",
+      "details": "Only a group contract in the existing generated actions dictionary can affect hierarchy; defaultHeader is never a grouping authority. No second action registry."
+    },
+    {
+      "name": "family-identity",
+      "result": "PASS",
+      "details": "The same existing is.workflow.actions. prefix normalization is shared by descriptor lookup and group identity; original identifiers remain stored unchanged. A boundary must match both normalized action family and the top group's identity."
+    },
+    {
+      "name": "exact-group-identity",
+      "result": "PASS",
+      "details": "Nonempty GroupingIdentifier strings are compared by UTF8 bytes for duplicate detection and boundary matching; NFC/NFD-equivalent strings are not merged."
+    },
+    {
+      "name": "markers-and-nesting",
+      "result": "PASS",
+      "details": "Valid starts push, matching ends pop once, supported branches dedent without popping, and nested If/Menu/Repeat counts remain intact. Unmatched, crossing or duplicate markers leave stack/depth unchanged."
+    },
+    {
+      "name": "invalid-and-opaque-fields",
+      "result": "PASS",
+      "details": "Opaque/non-group action fields do not open or close groups. Invalid modes have no transition; NSNumber CFBoolean is excluded from hierarchy interpretation while raw values remain retained."
+    },
+    {
+      "name": "branch-capability",
+      "result": "PASS",
+      "details": "Mode1 requires a nonempty middle label. This matches shared renderer truthiness, including the absent/empty distinction."
+    },
+    {
+      "name": "raw-preservation-and-count",
+      "result": "PASS",
+      "details": "The original enumerate/map path retains one row per original action and stable index identities. Parameters, raw controlMode property, original action identifiers, UUID references, repeated actions and end markers are not rewritten or filtered."
+    },
+    {
+      "name": "per-decode-state",
+      "result": "PASS",
+      "details": "Group stack is local to each decode; an earlier malformed/unclosed workflow cannot contaminate a later decode."
+    },
+    {
+      "name": "test-source-relevance",
+      "result": "PASS",
+      "details": "Six real XCTest methods call the production decoder on binary PropertyListSerialization output with the actual bundled generated presentation. They compare original decoded parameter dictionaries, action indices/count, precise UTF8 values and UUID references; no mirrored layout implementation."
+    },
+    {
+      "name": "ownership-and-boundary",
+      "result": "PASS",
+      "details": "Observed diff contains only the authorized model and new test file. No compiler, plist output, source map, generated resource, Workspace/Editor, protected collector, or release changes."
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "id": "empty-middle-truthiness",
+      "draftSHA256": "396a40886d423888b4f4cbe9bb9b6f2d64f3be2a090461885f554239234b043b",
+      "finding": "Draft accepted an empty middle string while the shared renderer rejects it.",
+      "resolution": "Final model uses contract.layout.middle?.isEmpty == false.",
+      "finalSHA256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b"
+    }
+  ],
+  "outstandingFindings": [],
+  "sourceTestIDs": [
+    "CherriTests/NativeShortcutLayoutParityTests/testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions",
+    "CherriTests/NativeShortcutLayoutParityTests/testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup",
+    "CherriTests/NativeShortcutLayoutParityTests/testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups",
+    "CherriTests/NativeShortcutLayoutParityTests/testBooleanControlModesRemainRawValuesWithoutChangingHierarchy",
+    "CherriTests/NativeShortcutLayoutParityTests/testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference",
+    "CherriTests/NativeShortcutLayoutParityTests/testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible"
+  ],
+  "qualificationLimits": [
+    "Review establishes source-level depth/stack parity for the existing generated group contract, not equivalence of all rendered UI, role metadata or diagnostics.",
+    "Native preview does not gain shared renderer diagnostics or role fields in this two-file change; existing raw controlMode and title behavior are preserved.",
+    "No tests, compiler invocation, Swift typecheck, build, simulator interaction, or native runtime was performed by this reviewer.",
+    "Owner-run original/fixed Foundation XCTest proof and immutable publication binding remain separate pending evidence."
+  ]
+}

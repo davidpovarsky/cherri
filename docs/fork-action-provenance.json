@@ -4832,6 +4832,19 @@
       "change": "Preserve all 196 prior native method identities and add six unit identities; reject unsupported or wrong-typed wrappers/modifiers to the full typed view; use finite SwiftUI layout measurements and real Preview navigation. Pin the current shared inputs, retain the original 106-output dependency/cache identity, and verify the exact 107-output union. Enroll the full generator/source closure in matching Python/Go preview181 and joined173 evidence inventories.",
       "evidence": "Actual implementation publication ae4be27d9eec69b63a3c5dc9f9c41e86093337d3d63dcad4f11a0839bec5eed5; independent product source review 8c1237af1ecb978aa1609a9272a2a56d6296128b530444fcd13fcaf7eb259a11; independent four-array review d4d2f51f9d50acc7d869255a9ebe1d571e98c212c15b36c0269385ecc6f3fca5; composed source proposal 5ed59e50c94e63366074ebaa0b37266860e9803eb7e2730ed5d0f5787d564582.",
       "note": "This metadata child references the stable implementation commit and changes no implementation, tests, generator or evidence-consumer bytes. Source review and declared inventory do not establish native, generator, CI or final acceptance; actual run originals are separate evidence."
+    },
+    {
+      "name": "Generated-contract native group depth and identity parity",
+      "firstForkCommit": "7bf3eff1aa0b227e9c3208db3e2e548b9e398dbe",
+      "locations": [
+        "ios/CherriApp/Preview/NativeShortcutPresentation.swift",
+        "ios/CherriTests/NativeShortcutLayoutParityTests.swift",
+        "docs/apple-runtime/native-group-layout-parity-20261204/README.md"
+      ],
+      "reason": "Prevent opaque or non-group actions with control-flow-shaped parameters from indenting later native cards, and prevent mismatched families, duplicate identities or Boolean modes from altering valid group nesting.",
+      "change": "Use the existing generated action layout contract and canonical identifier prefix normalization to govern the native stack. Require exact UTF-8 group identity and matching action family for middle/end markers, require a nonempty middle template, and preserve all rows, raw parameters, UUID references and original controlMode values.",
+      "evidence": "Actual Darwin Foundation/XCTest comparison on Mac1, original receipt SHA256 363055afbd5f792db33b54702f96fd716093d3c1a00da5b1bca3a84a06b537eb: both Swift compiles exit0; original five failed methods plus one valid nested pass (six assertion failures), candidate six distinct passes with zero skips. Same tests b2742ff4eaae11dcf8950e6c08f431e39d06b2a6efbec2fb6a4797aac910c6b3 and unchanged generated Bundle.main resource e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf. Independent execution review SHA256 9582e501bf2704a2b6cb4f20511e0f5c9a9ff74ae4cdce252a479a1c5bd670ce.",
+      "note": "Metadata child of the stable implementation; original setup failures and raw result statuses are preserved. Bounded native model depth/stack evidence only, with no iOS UI, Cherri compiler, performance, full-suite, final S/D/C or TestFlight claim. Generated resource/source pins and compiler/source-edit semantics are unchanged. This successor is outside the four frozen supplementary UI scopes and primary S must not await it."
     }
   ]
 }

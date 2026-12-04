@@ -25,6 +25,21 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+### 2026-12-04 — Derive native group depth from generated contracts
+
+Implementation `7bf3eff1aa0b227e9c3208db3e2e548b9e398dbe` prevents opaque
+actions with control-flow-shaped parameters from changing native preview depth.
+The existing generated layout contract, normalized action family and exact
+UTF-8 group identity govern the stack; all rows, end markers, Nothing actions
+and raw parameters remain visible. A real Darwin Foundation/XCTest comparison
+ran the same six methods and resource against original and fixed production:
+the original has five failed methods plus the valid nested case passing, and
+the candidate has six passes with zero skips. See the
+[bounded proof and preserved setup failures](docs/apple-runtime/native-group-layout-parity-20261204/README.md).
+This establishes model depth/stack behavior; matching-source iOS qualification
+and adoption remain separate. It is a successor outside the four frozen UI
+scopes and does not delay primary S or change shared pins/deployment.
+
 ### 2026-11-29 — Source-proven pure nested-List cache extension
 
 Implementation `d15225652032d2f2ac6ff66ca9e7957c1ac603d5`
