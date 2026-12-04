@@ -1,0 +1,588 @@
+{
+  "source": {
+    "nativeJSONSHA256": "26f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3",
+    "toolkitRegistrySHA256": "79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f",
+    "parameterEncodingsSHA256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969",
+    "observedPlatform": "macOS 27.0 (26A428)",
+    "runtimeExecuted": false,
+    "newNativeActionSerializationObserved": false,
+    "metadataOnly": true
+  },
+  "actions": {
+    "is.workflow.actions.dropbox.open": {
+      "nativeDefinition": {
+        "ActionClass": "WFGetDropboxFileAction",
+        "ActionKeywords": "pick|select|file|document|filepicker.io|filepicker|ink",
+        "Description": {
+          "DescriptionSummary": "Gets files from Dropbox. Turn off “Show Document Picker” to specify a path to retrieve."
+        },
+        "FillingProvider": "WFBundledActionProvider",
+        "IconName": "Dropbox",
+        "Name": "Get Dropbox File",
+        "Output": {
+          "DisclosureLevel": "Public",
+          "Multiple": true,
+          "OutputName": "File",
+          "Types": [
+            "public.data"
+          ]
+        },
+        "Parameters": [
+          {
+            "Class": "WFSwitchParameter",
+            "DefaultValue": true,
+            "Key": "WFShowFilePicker",
+            "Label": "Show Document Picker"
+          },
+          {
+            "Class": "WFSwitchParameter",
+            "DefaultValue": false,
+            "Key": "SelectMultiple",
+            "Label": "Select Multiple",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFShowFilePicker",
+                "WFParameterValue": true,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          {
+            "AutocapitalizationType": "None",
+            "Class": "WFTextInputParameter",
+            "Description": "The path to retrieve, such as “/folder/file.txt”",
+            "DisableAutocorrection": true,
+            "Key": "WFGetFilePath",
+            "KeyboardType": "WebSearch",
+            "Label": "File Path",
+            "Placeholder": "example.txt",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFShowFilePicker",
+                "WFParameterValue": false,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ],
+            "TextAlignment": "Left"
+          },
+          {
+            "AutocapitalizationType": "None",
+            "Class": "WFTextInputParameter",
+            "DisableAutocorrection": true,
+            "Key": "WFGetFileInitialDirectoryPath",
+            "KeyboardType": "WebSearch",
+            "Label": "Initial Path",
+            "Optional": true,
+            "Placeholder": "optional",
+            "TextAlignment": "Left"
+          },
+          {
+            "Class": "WFSwitchParameter",
+            "DefaultValue": true,
+            "Key": "WFFileErrorIfNotFound",
+            "Label": "Error If Not Found",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFShowFilePicker",
+                "WFParameterValue": false,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          }
+        ],
+        "RequiredResources": [
+          {
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFShowFilePicker",
+                "WFParameterValue": true,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ],
+            "WFResourceClass": "WFUserInteractionResource"
+          },
+          "WFDropboxAccessResource",
+          "WFRemoteServerAccessResource"
+        ],
+        "UserInterfaceClasses": {
+          "AppKit": "WFCatalystHostingActionUserInterface",
+          "UIKit": "WFGetDropboxFileActionUIKitUserInterface"
+        },
+        "UserInterfaces": [
+          "UIKit",
+          "AppKit"
+        ]
+      },
+      "toolkit": [
+        {
+          "app": {
+            "bundleIdentifier": "com.apple.shortcuts",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Shortcuts",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": null,
+          "attribution": null,
+          "classification": "builtin_visible",
+          "configuration": false,
+          "description": "Gets files from Dropbox. Turn off “Show Document Picker” to specify a path to retrieve.",
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 0,
+          "hidden": false,
+          "identifier": "is.workflow.actions.dropbox.open",
+          "key": "com_apple_shortcuts_get_dropbox_file",
+          "keywords": [
+            "pick",
+            "select",
+            "file",
+            "document",
+            "filepicker.io",
+            "filepicker",
+            "ink",
+            "iCloud",
+            "Drive",
+            "Dropbox"
+          ],
+          "name": "Get Dropbox File",
+          "outputName": "File",
+          "outputNameSource": "resultLabel",
+          "outputTypeNames": [],
+          "outputTypes": [
+            "file"
+          ],
+          "parameters": [
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": null,
+              "flags": 0,
+              "key": "WFShowFilePicker",
+              "kind": "bool",
+              "name": "Show Document Picker",
+              "order": 0,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": null,
+              "flags": 0,
+              "key": "SelectMultiple",
+              "kind": "bool",
+              "name": "Select Multiple",
+              "order": 1,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            },
+            {
+              "description": "The path to retrieve, such as “/folder/file.txt”",
+              "flags": 0,
+              "key": "WFGetFilePath",
+              "kind": "text",
+              "name": "File Path",
+              "order": 2,
+              "type": {
+                "kind": "primitive",
+                "primitive": "string"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "WFGetFileInitialDirectoryPath",
+              "kind": "text",
+              "name": "Initial Path",
+              "order": 3,
+              "type": {
+                "kind": "primitive",
+                "primitive": "string"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": null,
+              "flags": 0,
+              "key": "WFFileErrorIfNotFound",
+              "kind": "bool",
+              "name": "Error If Not Found",
+              "order": 4,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            }
+          ],
+          "protocols": [],
+          "provider": "WFBundledActionProvider",
+          "synthesized": false,
+          "toolType": "action",
+          "visibilityFlags": 7
+        }
+      ],
+      "parameterEncodings": [
+        {
+          "class": "WFSwitchParameter",
+          "default": true,
+          "key": "WFShowFilePicker",
+          "singleStateClass": "WFBooleanSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFSwitchParameter",
+          "default": false,
+          "key": "SelectMultiple",
+          "singleStateClass": "WFBooleanSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFTextInputParameter",
+          "default": null,
+          "key": "WFGetFilePath",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFTextInputParameter",
+          "default": null,
+          "key": "WFGetFileInitialDirectoryPath",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFSwitchParameter",
+          "default": true,
+          "key": "WFFileErrorIfNotFound",
+          "singleStateClass": "WFBooleanSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.dropbox.appendfile": {
+      "nativeDefinition": {
+        "ActionClass": "WFAppendDropboxFileAction",
+        "ActionKeywords": "add|text|prepend",
+        "Description": {
+          "DescriptionNote": "If no file exists yet at the specified path, a new file will be created. Make sure to include a file extension (usually .txt) at the end of your path.",
+          "DescriptionResult": "The file that was appended to",
+          "DescriptionSummary": "Adds the text passed as input to the end of the specified file."
+        },
+        "FillingProvider": "WFBundledActionProvider",
+        "IconName": "Dropbox",
+        "Input": {
+          "Multiple": false,
+          "ParameterKey": "WFInput",
+          "Required": true,
+          "Types": [
+            "WFStringContentItem"
+          ]
+        },
+        "Name": "Append to Dropbox Text File",
+        "Output": {
+          "Multiple": false,
+          "OutputName": "Appended File",
+          "Types": [
+            "public.data"
+          ]
+        },
+        "ParameterCollapsingBehavior": "Never",
+        "Parameters": [
+          {
+            "AutocapitalizationType": "None",
+            "Class": "WFTextInputParameter",
+            "Description": "The name or path of the file to retrieve. For example, if you are appending a file called “notes.txt” in a folder called “Public”, use “/Public/notes.txt”.",
+            "DisableAutocorrection": true,
+            "Key": "WFFilePath",
+            "KeyboardType": "WebSearch",
+            "Label": "File Path",
+            "Placeholder": "example.txt",
+            "Prefix": "/Shortcuts/",
+            "TextAlignment": "Left"
+          },
+          {
+            "Class": "WFEnumerationParameter",
+            "DefaultValue": "Append",
+            "Items": [
+              "Append",
+              "Prepend"
+            ],
+            "Key": "WFAppendFileWriteMode",
+            "Label": "Mode"
+          },
+          {
+            "Class": "WFSwitchParameter",
+            "DefaultValue": true,
+            "Key": "WFAppendOnNewLine",
+            "Label": "Make New Line"
+          },
+          {
+            "Class": "WFTextInputParameter",
+            "Key": "WFInput",
+            "Label": "Text",
+            "Multiline": true
+          }
+        ],
+        "ParameterSummary": {
+          "format": "${WFAppendFileWriteMode} ${WFInput}"
+        },
+        "RequiredResources": [
+          "WFDropboxAccessResource",
+          "WFRemoteServerAccessResource"
+        ]
+      },
+      "toolkit": [
+        {
+          "app": {
+            "bundleIdentifier": "com.apple.shortcuts",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Shortcuts",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": null,
+          "attribution": null,
+          "classification": "builtin_visible",
+          "configuration": false,
+          "description": "Adds the text passed as input to the end of the specified file.",
+          "descriptionNote": "If no file exists yet at the specified path, a new file will be created. Make sure to include a file extension (usually .txt) at the end of your path.",
+          "descriptionResult": "The file that was appended to",
+          "flags": 0,
+          "hidden": false,
+          "identifier": "is.workflow.actions.dropbox.appendfile",
+          "key": "com_apple_shortcuts_append_to_dropbox_text_file",
+          "keywords": [
+            "add",
+            "text",
+            "prepend",
+            "iCloud",
+            "Drive",
+            "Dropbox"
+          ],
+          "name": "Append to Dropbox Text File",
+          "outputName": "Appended File",
+          "outputNameSource": "resultLabel",
+          "outputTypeNames": [],
+          "outputTypes": [
+            "file"
+          ],
+          "parameters": [
+            {
+              "description": "The name or path of the file to retrieve. For example, if you are appending a file called “notes.txt” in a folder called “Public”, use “/Public/notes.txt”.",
+              "flags": 0,
+              "key": "WFFilePath",
+              "kind": "text",
+              "name": "File Path",
+              "order": 0,
+              "type": {
+                "kind": "primitive",
+                "primitive": "string"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "WFAppendFileWriteMode",
+              "kind": "string",
+              "name": "Mode",
+              "order": 1,
+              "type": {
+                "bundleIdentifier": "com.apple.shortcuts",
+                "cases": [
+                  {
+                    "id": "Append",
+                    "title": "Append"
+                  },
+                  {
+                    "id": "Prepend",
+                    "title": "Prepend"
+                  }
+                ],
+                "kind": "enum",
+                "name": "is.workflow.actions.dropbox.appendfile.WFAppendFileWriteMode"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": null,
+              "flags": 0,
+              "key": "WFAppendOnNewLine",
+              "kind": "bool",
+              "name": "Make New Line",
+              "order": 2,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "WFInput",
+              "kind": "text",
+              "name": "Text",
+              "order": 3,
+              "type": {
+                "kind": "primitive",
+                "primitive": "string"
+              }
+            }
+          ],
+          "protocols": [],
+          "provider": "WFBundledActionProvider",
+          "synthesized": false,
+          "toolType": "action",
+          "visibilityFlags": 7
+        }
+      ],
+      "parameterEncodings": [
+        {
+          "class": "WFTextInputParameter",
+          "default": null,
+          "key": "WFFilePath",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFEnumerationParameter",
+          "default": "Append",
+          "key": "WFAppendFileWriteMode",
+          "singleStateClass": "WFStringSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFSwitchParameter",
+          "default": true,
+          "key": "WFAppendOnNewLine",
+          "singleStateClass": "WFBooleanSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFTextInputParameter",
+          "default": null,
+          "key": "WFInput",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ]
+    }
+  },
+  "originalShortcutObservation": {
+    "sourceSHA256": "3897b4331e8aad1d0c0a9ff771393fa7ad6727bd1516ded86b2e7e67737fc5c9",
+    "manifestSHA256": "766ac82ef7d92f50a894e50bc84d3fed9cc2d375f81ffe2771dbe8a5a6de5f39",
+    "manifestIndex": 21,
+    "actionIndex": 36,
+    "identifier": "is.workflow.actions.dropbox.open",
+    "parameterKeys": [
+      "UUID",
+      "WFFileErrorIfNotFound",
+      "WFShowFilePicker"
+    ],
+    "parameterShapes": {
+      "WFShowFilePicker": {
+        "type": "boolean"
+      },
+      "WFFileErrorIfNotFound": {
+        "type": "boolean"
+      },
+      "UUID": {
+        "type": "string"
+      }
+    },
+    "whitelistedBooleanFlags": {
+      "WFShowFilePicker": true,
+      "WFFileErrorIfNotFound": false
+    },
+    "descriptorPresent": false,
+    "receiptSHA256": "344a46308f7a4a3f81d820e35481aaf32359081c1747f8c0293ebc402534a38d",
+    "privateValuesRetained": false,
+    "runtimeExecuted": false
+  }
+}
