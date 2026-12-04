@@ -1,4 +1,4 @@
-"""Qualify the fixed Focus Enabled source with original process and stream custody."""
+"""Qualify only the corrected Focus empty-dictionary oracle with original custody."""
 import argparse
 import hashlib
 import importlib.util
@@ -13,7 +13,7 @@ import sys
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 CONTRACT = json.loads((HERE / "focus-contract.json").read_text())
-SOURCE = "06b36c6408473fa5dd6303cff51d3afcf62c8962"
+SOURCE = "487849cf6680f5f572bb09b6e74b5c1a4ca0cdc9"
 HELPER_SHA = "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85"
 
 def digest(path):
@@ -35,9 +35,9 @@ def check_events(paths):
     named_events = [e for e in events if e.get("Test")]
     package_terminals = [e for e in events if e.get("Action") == "pass" and not e.get("Test")]
     require(all(e.get("Package") == CONTRACT["package"] for e in named_events + package_terminals), "EXACT_PACKAGE_IDENTITY")
-    require(len(expected_leaves) == CONTRACT["expectedLeafCount"] == 235, "EXPECTED_235_LEAVES")
-    require(len(expected_all) == CONTRACT["expectedNamedCount"] == 266, "EXPECTED_266_NAMED_TESTS")
-    require({name.split("/", 1)[0] for name in expected_all} == set(CONTRACT["expectedRootNames"]) and len(CONTRACT["expectedRootNames"]) == 6, "EXACT_SIX_ROOTS")
+    require(len(expected_leaves) == CONTRACT["expectedLeafCount"] == 8, "EXPECTED_8_AFFECTED_LEAVES")
+    require(len(expected_all) == CONTRACT["expectedNamedCount"] == 10, "EXPECTED_10_AFFECTED_NAMED_TESTS")
+    require({name.split("/", 1)[0] for name in expected_all} == set(CONTRACT["expectedRootNames"]) and len(CONTRACT["expectedRootNames"]) == 1, "EXACT_ONE_ROOT")
     require(set(started) == expected_all and len(started) == len(expected_all), "EXACT_STARTED_IDENTITIES")
     require(set(passed) == expected_all and len(passed) == len(expected_all), "EXACT_PASSED_IDENTITIES")
     observed_leaves = {name for name in started if not any(other.startswith(name + "/") for other in started)}
@@ -148,6 +148,7 @@ def main():
             catalog = json.loads(catalog_bytes)
             require(catalog.get("ok") is True and type(catalog.get("count")) is int and isinstance(catalog.get("actions"), list), "ORIGINAL_CATALOG_SHAPE")
             require(catalog["count"] == len(catalog["actions"]) == CONTRACT["expectedCatalogCount"], "EXACT_CANDIDATE_CATALOG_COUNT")
+            require(hashlib.sha256(catalog_bytes).hexdigest() == CONTRACT["expectedCatalogSHA256"], "UNCHANGED_ORIGINAL_CATALOG_REQUIRED")
             receipt["catalog"] = {"entries": catalog["count"], "bytes": len(catalog_bytes),
                                   "sha256": hashlib.sha256(catalog_bytes).hexdigest()}
             schema_copy = output / "generated_registry.go"
