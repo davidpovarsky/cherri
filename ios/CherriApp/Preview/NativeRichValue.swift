@@ -146,7 +146,6 @@ struct NativeRichValue {
         }
         if type == "Variable", name?.isEmpty != false { return nil }
         if let label = context.metadata?.globalLabels[type] { name = label }
-        if let label = name.flatMap({ context.metadata?.globalLabels[$0] }) { name = label }
         var label = name ?? type
         if let prompt = raw["Prompt"] as? String, !prompt.isEmpty { label += ": \"\(prompt)\"" }
         var modifiers: [String] = []
