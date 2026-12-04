@@ -179,6 +179,57 @@
       "shortcutActionIdentifier": "com.sindresorhus.Actions.SortListIntent",
       "sourceActionIndex": 760,
       "sourceInputSha256": "4b7e8b9f467a2ddd992e95d5ec4030132058121448845cf9584792146eb5b5bf"
+    },
+    {
+      "appIntentDescriptor": {
+        "AppIntentIdentifier": "RandomEmojiIntent",
+        "BundleIdentifier": "com.sindresorhus.Actions",
+        "Name": "Actions",
+        "TeamIdentifier": "YG56YK5RN5"
+      },
+      "observedParameterKeys": [],
+      "publicSource": {
+        "authorPage": "https://sindresorhus.com/actions",
+        "recordRetrievedAt": "2026-12-04T16:04:55Z",
+        "recordSha256": "1a6d3493bb237fdb2b2c031de4ee56618e531a685d351b9feb3f0664a50a3ae9",
+        "shortcutURL": "https://www.icloud.com/shortcuts/e3b39e37d8d6439db9119ebbff626958",
+        "workflowClientVersion": "3514.0.4.200"
+      },
+      "shortcutActionIdentifier": "com.sindresorhus.Actions.RandomEmojiIntent",
+      "sourceActionIndex": 0,
+      "sourceInputSha256": "0282743867de08deb393a91066976fde9beb5161ed3fca6c7eb92dc367635566"
+    },
+    {
+      "appIntentDescriptor": {
+        "AppIntentIdentifier": "UseSystemFontInRichTextIntent",
+        "BundleIdentifier": "com.sindresorhus.Actions",
+        "Name": "Actions",
+        "TeamIdentifier": "YG56YK5RN5"
+      },
+      "observedParameterKeys": [
+        "richText"
+      ],
+      "parameterWireProfile": {
+        "allObservedParametersRequired": true,
+        "nativeRuntimeVerified": false,
+        "parameters": [
+          {
+            "name": "richText",
+            "wireType": "output-attachment"
+          }
+        ],
+        "referenceProducerPrecedesConsumer": true
+      },
+      "publicSource": {
+        "authorPage": "https://sindresorhus.com/actions",
+        "recordRetrievedAt": "2026-12-04T16:04:54Z",
+        "recordSha256": "7e6315eac454862b32531c8556a281d89b503bd97e4e8c54822a23ee75cc32f1",
+        "shortcutURL": "https://www.icloud.com/shortcuts/03aecdb46eca496aaf996ebc625a0c54",
+        "workflowClientVersion": "3514.0.4.200"
+      },
+      "shortcutActionIdentifier": "com.sindresorhus.Actions.UseSystemFontInRichTextIntent",
+      "sourceActionIndex": 2,
+      "sourceInputSha256": "7f6b71ddbd2e99e5327d984ae4500c1d7b1d9dca06ef37f3cb0e22d72967f380"
     }
   ],
   "originalsInspectedAt": "2026-12-02T22:18:22.799605+00:00",

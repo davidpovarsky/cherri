@@ -538,3 +538,13 @@ whereas Legacy rejects invalid literals in the compiler. Keep the guard in the
 provider path; this observation does not establish generic V2 enum validation.
 See [the source and qualification boundary](tools/actions-app/README.md#native-enum-qualification).
 Native/provider execution and final shared consumer integration remain separate.
+
+## CHERRI-ACTION-COVERAGE-PRO — original public Actions examples (2026-12-04)
+
+- Owner: conv-ca9ecd5fa1ee4608b4b1e077d699ebac / agent-116ea75951204f34b8045004246dc826; Actions task 1220372963578685, scoped claim 1221173858456409.
+- Isolated branch: coverage/actions-public-examples-ca9ecd5f, base ffa37ee1a03047ed5a904e563d04485cecc147f4; provider-only source and focused tests. No Pure, Duration, Go/importer, native UI or canonical catalog edits.
+- Two original author-linked Apple iCloud binary plists establish exact RandomEmojiIntent and UseSystemFontInRichTextIntent identities/descriptors. Original assets: 0282743867de08deb393a91066976fde9beb5161ed3fca6c7eb92dc367635566 and 7f6b71ddbd2e99e5327d984ae4500c1d7b1d9dca06ef37f3cb0e22d72967f380. No identifier/Team/UUID inference; original provider version remains unknown.
+- Existing external DSL/attachment guard enables the no-argument call and required richText output reference. Eleven observations, 107 descriptor rows, 120 discovery-only rows, 5 parameter profiles; the 227/570 discovery and 99/301 historical extraction remain exact. The full prior-nine projection remains 96b6cda9; native source 714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166.
+- Qualification: 54 static methods passed, then 2 strict comparison controls; 2 authored workflows (Legacy/V2), 24 mutated-product refusals, 4 original-public typed-Plist lossless comparisons and 4 prior-output-preserving rejection cases. Qualified source S binary af4957363f22a8633106522fafb53073ed497c1c12dbedff1b05b552b6a991b0; no rebuild/native execution.
+- Retained initial test failures 8732dc01 and 176c6493 were fixture/comparison/rejection-layer issues. One representative diagnostic 9a6ad0d8 proved zero typed-value differences; corrected final single-case receipt 13141060035072a528931147fc40ed9cbb678d88269554e9f091f6e3afde345e. No binary byte-identity claim. Total 31 CLI invocations including failed batches and diagnostic.
+- Evidence is retained outside the repository at the shared actions-public-authoring/attempt01 folder. Raw public workflows, expiring asset URLs, private corpus and runtime inventories are not distributable metadata. Peer review/publication tracked in Asana; broad Actions and native runtime acceptance remain open.

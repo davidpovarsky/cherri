@@ -252,7 +252,7 @@ def main(argv=None):
     build.add_argument("--compiler", type=Path, required=True)
     build.add_argument("--mode", choices=("legacy", "v2"), default="v2")
     build.add_argument("--enable-observed-parameters", action="store_true",
-                       help="Enable the four source-proven parameter profiles, with compiler-output validation")
+                       help="Enable source-proven parameter profiles, with compiler-output validation")
     search.add_argument("--enable-observed-parameters", action="store_true")
     for command in (search, snippet, build, describe):
         command.add_argument("--enable-actions-app", action="store_true")

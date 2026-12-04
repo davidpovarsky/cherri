@@ -32,14 +32,21 @@ of `ActionRequiresAppInstallation`. The first three are eligible on macOS;
 the VPN intent is excluded on macOS and remains gated by a real iOS provider
 inventory for iOS authoring.
 
-The **88 parameterized intents** retain `NEEDS_PARAMETER_WIRE_EVIDENCE` for
-general insertion. Four now additionally expose a bounded, explicit parameter
-profile: `ColorIntent`, `CreateColorImageIntent`, `PickColorIntent` and
-`SortListIntent`. These profiles support only shapes observed in the original
+Two original examples linked from the Actions author's public site establish
+`RandomEmojiIntent` (no parameters) and `UseSystemFontInRichTextIntent` (one
+required `richText` output reference). Their observed outer identifiers and full
+descriptors are retained exactly; both omit `ActionRequiresAppInstallation`.
+The examples establish native authoring shapes, not a new installed-provider or
+runtime qualification. Their provider version at creation remains unknown.
+
+The **89 parameterized intents** retain `NEEDS_PARAMETER_WIRE_EVIDENCE` for
+general insertion. Five additionally expose a bounded, explicit parameter
+profile: `ColorIntent`, `CreateColorImageIntent`, `PickColorIntent`,
+`SortListIntent` and `UseSystemFontInRichTextIntent`. These profiles support only shapes observed in the original
 Shortcuts, as described below. The existing SortList string wire shape also
 accepts its exact native metadata enum cases. These profiles do not enable blank palette snippets or
-unobserved parameters. The remaining **122 extension
-records**, including **25 parameterless intents**, stay
+unobserved parameters. The remaining **120 extension
+records**, including **24 parameterless intents**, stay
 `NEEDS_NATIVE_DESCRIPTOR_EVIDENCE`, with no generated call name, descriptor or
 insertion snippet. Their Swift identifiers and container bundle identity alone
 do not establish native descriptors or parameter encoding. A valid inventory
@@ -97,18 +104,18 @@ python3 tools/actions-app/actions_app.py catalog --enable-actions-app \
 ```
 
 The catalog uses `cherri.actions-app-catalog/v2`. Its first 99 records preserve
-the reviewed original records and authoring behavior; six observed native
-extension descriptors follow. The remaining 122 extension records have null
+the reviewed original records and authoring behavior; eight observed native
+extension descriptors follow. The remaining 120 extension records have null
 `cherriName`, `shortcutActionIdentifier` and `appIntentDescriptor`; clients must
 not construct these values from a Swift type or container bundle identifier.
-`descriptorSourceCount` (105), `discoveryOnlyCount` (122), `metadataContainers`,
+`descriptorSourceCount` (107), `discoveryOnlyCount` (120), `metadataContainers`,
 `discoverySha256` and `nativeDescriptorsSha256` identify the evidence sets.
 
 The original descriptor source plus the observed native descriptors produce the
-temporary external definitions. Seventeen records have no parameters; platform
-availability leaves 16 eligible on macOS. Discovery-only and parameterized
+temporary external definitions. Eighteen records have no parameters; platform
+availability leaves 17 eligible on macOS. Discovery-only and parameterized
 records do not enter the default external library. Explicit
-`--enable-observed-parameters` adds only the four bounded profiles.
+`--enable-observed-parameters` adds only the five bounded profiles.
 Consumers should use `canInsert`, `insertionSnippet`, `authoringStatus` and
 `nativeRuntimeStatus`, and should not treat discovery as execution evidence.
 This adapter's catalog is separate from the compiler's canonical built-in count.
@@ -171,6 +178,7 @@ additional option is selected by an authoring caller.
 | `appActionsCreateColorImage` | `color`, `width`, `height` | One ActionOutput text token and two positive decimal strings |
 | `appActionsPickColor` | `initialColor` | Direct ActionOutput attachment |
 | `appActionsSortList` | `list`, `sortType` | Direct ActionOutput attachment and a string enum; observed `natural`, with four cases verified in native metadata |
+| `appActionsUseSystemFontInRichText` | `richText` | Direct ActionOutput attachment |
 
 Every argument in the table is required. `sortType` accepts the original
 `SortTypeAppEnum` case identifiers: `natural`, `localized`,
@@ -218,8 +226,8 @@ and all other compiler output remain untouched.
 
 `catalog` and consumer `search` expose `observedParameterProfile`, including
 source hash/index and `unobservedParameters`. With the extra flag and a valid
-inventory, `canCompileWithParameters` reports four eligible profiles on macOS;
-`parameterizedCallableCount` reports those separately from the existing 16
+inventory, `canCompileWithParameters` reports five eligible profiles on macOS;
+`parameterizedCallableCount` reports those separately from the 17
 parameterless insertion calls. `canInsert` remains false for parameterized
 calls because a consumer must supply real arguments. The iOS resource producer
 continues generating only the existing descriptor-only declarations.
@@ -257,7 +265,7 @@ while `requiredForObservedProfile` describes the narrower, observed wire
 profile. Metadata defaults are not wire defaults and are never inserted
 automatically. Discovery-only actions remain unavailable for authoring.
 
-For any of the four profiles above, provide the exact observed argument names:
+For any supported profile above, provide the exact observed argument names:
 
 ```sh
 python3 tools/actions-app/consumer.py snippet appActionsCreateColorImage \
@@ -292,6 +300,51 @@ provider inventory. The native palette's `canInsert` and ordinary default
 declarations remain unchanged. The packaged Skill uses this same implementation
 through `scripts/actions-app.sh describe` and `snippet`; no parallel parameter
 catalog is maintained.
+
+## Original public examples
+
+The [Actions author](https://sindresorhus.com/actions) links these original Apple
+iCloud Shortcuts. The retained Apple records and their binary-plist assets were
+read directly; no action identifier, descriptor or TeamIdentifier was derived
+from a Swift type. The source observations retain the public share URL, original
+record and asset SHA-256, action index, record retrieval time and the workflow's
+reported client version, `3514.0.4.200`. That client version does not establish the
+Actions provider version or an operating-system version.
+
+| Observed intent | Original public Shortcut | Action index | Binary-plist SHA-256 |
+| --- | --- | --- | --- |
+| `RandomEmojiIntent` | [Refresh example](https://www.icloud.com/shortcuts/e3b39e37d8d6439db9119ebbff626958) | 0 | `0282743867de08deb393a91066976fde9beb5161ed3fca6c7eb92dc367635566` |
+| `UseSystemFontInRichTextIntent` | [System font example](https://www.icloud.com/shortcuts/03aecdb46eca496aaf996ebc625a0c54) | 2 | `7f6b71ddbd2e99e5327d984ae4500c1d7b1d9dca06ef37f3cb0e22d72967f380` |
+
+The full public workflows and temporary asset download URLs are retained only
+with the evidence. The distributable observation file contains descriptor
+shapes and provenance, with no original UUIDs, text values or variable names.
+Its original first-nine projection retains SHA-256
+`96b6cda935025ee357ea06c2e448007f0135304e30960aa54a99c42e7de8a9dd`.
+
+The no-argument call is `appActionsRandomEmoji()`. The original rich-text
+example references an earlier `is.workflow.actions.getrichtextfrommarkdown`
+producer through `WFTextTokenAttachment`; the shared adapter already supports
+that wire shape. A complete authored V2 source is:
+
+```cherri
+let rich = getRichTextFromMarkdown("**Actions provider fixture**")
+let formatted = appActionsUseSystemFontInRichText(rich)
+let emoji = appActionsRandomEmoji()
+show(formatted)
+show(emoji)
+```
+
+For Legacy, prepend `#include 'actions/text'` and use `const` bindings.
+Compile with `--enable-observed-parameters` and a real current provider
+inventory. For a consumer fragment, supply
+`--arguments-json '{"richText":{"reference":"rich"}}'`.
+The consumer's JSON argument must name a source reference. The original Legacy
+compiler may also lower a literal source argument into an earlier named producer;
+the adapter validates that resulting attachment without changing compiler rules.
+The existing compiler creates producer identities; the adapter verifies them.
+The 4.0.1 metadata remains the version boundary even if the public website
+offers a newer release. No 4.2.1 metadata or native runtime coverage is inferred.
 
 ## Source and focused verification
 
@@ -328,13 +381,15 @@ The loader verifies this separately from the historical descriptor source and
 compares all 99 main-app metadata records with their original authoring facts.
 Full parameter metadata is retained without inventing native parameter encodings.
 
-`source/4.0.1/actions-app-native-descriptors.json` records nine public descriptor
+`source/4.0.1/actions-app-native-descriptors.json` records eleven descriptor
 shapes observed in retained original binary-plist Shortcuts. Three match existing
-main-app records; six establish the additional extension descriptors. It contains
+main-app records; eight establish additional extension descriptors. The first
+nine observations and all their original metadata remain byte-exact when the two
+public-author observations are removed and the original JSON format is restored. It contains
 no original Shortcut bodies, user values, variable names or private filenames.
 Original input hashes and action positions preserve the evidence join. Its digest
-is `96b6cda935025ee357ea06c2e448007f0135304e30960aa54a99c42e7de8a9dd`.
-The descriptor rows are preserved; the four `parameterWireProfile` additions
+is `714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166`.
+The descriptor rows are preserved; the five `parameterWireProfile` additions
 record the bounded observations used by the shared external declaration producer.
 The adapter checks that native descriptor identity agrees with the current
 metadata before adding authoring rows. It never adds an installation flag absent
@@ -418,7 +473,7 @@ the newly captured extension metadata and retained original native descriptors:
 `IsLowPowerModeIntent`, `IsOnlineIntent` and `SortListIntent`.
 Their discovery and descriptor gaps are resolved. The shared CLI/Skill and
 native palette consumers preserve the same default eligibility limits. General
-parameter coverage beyond the four observed profiles and signed runtime
+parameter coverage beyond the five observed profiles and signed runtime
 qualification remain separate work; importing provider metadata does not perform a new
 installation or execution check.
 
@@ -457,3 +512,50 @@ negative expected the wrong rejection layer. Only those test expectations and
 fixtures were corrected; production source and the passed static controls stayed
 unchanged. Native runtime, signing, import and physical-device acceptance remain
 unverified for the additional enum values.
+
+## Public example qualification
+
+Run the bounded new cases with retained original assets and a verified compiler:
+
+```sh
+PYTHONPATH=tools/actions-app/tests \
+CHERRI_ACTIONS_PUBLIC_EXAMPLES=/absolute/path/to/native-assets \
+CHERRI_BIN=/absolute/path/cherri \
+  python3 -B -m unittest test_public_native_examples -v
+```
+
+On 2026-12-04, 54 static regression methods passed with no skips. Two further
+comparison controls verified that Boolean, integer, real, signed-zero bits,
+Date, Data and UID types remain distinct, and that descriptor, UUID and action
+order changes are detected. Legacy and V2 authored workflows each compiled two
+calls to each new action, with exact descriptors, distinct compiler-created
+UUIDs and earlier producer references. Twelve mutations of each compiled
+workflow were rejected by the existing wire/descriptor guards.
+
+Both original public workflows were imported losslessly and recompiled in each
+dialect through Cherri's original CLI. All four comparisons preserved every
+typed Plist value, action order, descriptor, UUID, reference and workflow field.
+This is value fidelity, not identical binary object-table bytes. Four actual
+refusal cases preserved prior output: missing arguments in both modes, a Legacy
+extra argument, and a V2 override of its internal descriptor binding. The
+last case is rejected by the descriptor guard; the other three are compiler
+rejections.
+
+The exact compiler source was `ffa37ee1a03047ed5a904e563d04485cecc147f4`,
+binary SHA-256
+`af4957363f22a8633106522fafb53073ed497c1c12dbedff1b05b552b6a991b0`.
+Provider inventories and newly authored values were synthetic test inputs.
+The two original-public lossless inputs retain their independently recorded
+hashes. No Go build, signing, native import, provider execution or device
+acceptance was performed.
+
+Two initial failed test batches remain retained. The first fixture omitted
+Legacy's required text include, incorrectly treated valid Legacy literal
+lowering as invalid, and compared binary object-table sharing instead of typed
+Plist values. One representative diagnostic established zero typed-value
+mismatches before correcting the comparison. The second batch expected the
+wrong rejection layer for V2's descriptor override. Only that remaining case
+was rerun after its expectation was corrected; passed round trips and products
+were retained. Production compiler, adapter guards and encoders were unchanged.
+The qualification used 31 CLI invocations in total, including both failed
+batches, the two-invocation diagnostic and the final single-case check.
