@@ -85,32 +85,20 @@ func TestP15BRG32InstalledAIHarness(t *testing.T) {
 	}
 	paths := strings.Fields(string(output))
 	sort.Strings(paths)
-	expected := []string{
-		"tools/language-ai-eval/README.md",
-		"tools/language-ai-eval/anthropic-adapter.md",
-		"tools/language-ai-eval/anthropic_adapter.py",
-		"tools/language-ai-eval/evaluation_bundle.py",
-		"tools/language-ai-eval/evaluation_intake.py",
-		"tools/language-ai-eval/fresh-instance-protocol-v2.md",
-		"tools/language-ai-eval/fresh-instance-protocol.md",
-		"tools/language-ai-eval/graph_validator.py",
-		"tools/language-ai-eval/runner.py",
-		"tools/language-ai-eval/tasks.json",
-		"tools/language-ai-eval/test_anthropic_adapter.py",
-		"tools/language-ai-eval/test_evaluation_bundle.py",
-		"tools/language-ai-eval/test_evaluation_intake.py",
-		"tools/language-ai-eval/test_graph_validator.py",
-		"tools/language-ai-eval/test_process_group_cleanup.py",
-		"tools/language-ai-eval/test_process_group_darwin.py",
-		"tools/language-ai-eval/test_runner.py",
-		"tools/language-ai-eval/test_sealed_runner.py",
-		"tools/language-ai-eval/testdata/reviewed-guides/legacy.md",
-		"tools/language-ai-eval/testdata/reviewed-guides/provenance.json",
-		"tools/language-ai-eval/testdata/reviewed-guides/v2-reviewed-20261201.md",
-		"tools/language-ai-eval/testdata/reviewed-guides/v2.md",
-	}
+	expected := append([]string(nil), brg32InstalledAIHarnessFiles...)
+	sort.Strings(expected)
 	if !reflect.DeepEqual(paths, expected) {
 		t.Fatalf("installed harness selection is not the complete tracked package: %v", paths)
+	}
+	var packageDependencies []string
+	for _, path := range supplementalProductionScenarios["BRG32"].ProductionPaths {
+		if strings.HasPrefix(path, "tools/language-ai-eval/") {
+			packageDependencies = append(packageDependencies, path)
+		}
+	}
+	sort.Strings(packageDependencies)
+	if !reflect.DeepEqual(packageDependencies, paths) {
+		t.Fatalf("BRG32 source evidence omits or duplicates tracked installed package files: %v", packageDependencies)
 	}
 	installed := filepath.Join(t.TempDir(), "installed", "language-ai-eval")
 	if err := os.MkdirAll(installed, 0700); err != nil {

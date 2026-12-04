@@ -14,6 +14,35 @@ type supplementalProductionScenario struct {
 	ProductionPaths []string
 }
 
+// Keep the installed package and BRG32 source evidence on one explicit inventory.
+// The installed control still compares it with every actually tracked package
+// file, so unreviewed additions, removals and duplicate enrollments fail closed.
+var brg32InstalledAIHarnessFiles = []string{
+	"tools/language-ai-eval/README.md",
+	"tools/language-ai-eval/anthropic-adapter.md",
+	"tools/language-ai-eval/anthropic_adapter.py",
+	"tools/language-ai-eval/evaluation_bundle.py",
+	"tools/language-ai-eval/evaluation_intake.py",
+	"tools/language-ai-eval/fresh-instance-protocol-v2.md",
+	"tools/language-ai-eval/fresh-instance-protocol.md",
+	"tools/language-ai-eval/graph_validator.py",
+	"tools/language-ai-eval/runner.py",
+	"tools/language-ai-eval/tasks.json",
+	"tools/language-ai-eval/test_anthropic_adapter.py",
+	"tools/language-ai-eval/test_committed_compiler.py",
+	"tools/language-ai-eval/test_evaluation_bundle.py",
+	"tools/language-ai-eval/test_evaluation_intake.py",
+	"tools/language-ai-eval/test_graph_validator.py",
+	"tools/language-ai-eval/test_process_group_cleanup.py",
+	"tools/language-ai-eval/test_process_group_darwin.py",
+	"tools/language-ai-eval/test_runner.py",
+	"tools/language-ai-eval/test_sealed_runner.py",
+	"tools/language-ai-eval/testdata/reviewed-guides/legacy.md",
+	"tools/language-ai-eval/testdata/reviewed-guides/provenance.json",
+	"tools/language-ai-eval/testdata/reviewed-guides/v2-reviewed-20261201.md",
+	"tools/language-ai-eval/testdata/reviewed-guides/v2.md",
+}
+
 // These are independent executions of the complete supplemental scenarios.
 // Related original IDs are navigation only and never supply an inherited pass.
 var supplementalProductionScenarios = map[string]supplementalProductionScenario{
@@ -81,7 +110,7 @@ var supplementalProductionScenarios = map[string]supplementalProductionScenario{
 			"TestAIEvaluationHarnessCannotChangeRequiredTiers",
 		},
 		Tiers: []string{"unit", "integration", "repository"},
-		ProductionPaths: []string{
+		ProductionPaths: append([]string{
 			"tests/language-v2/acceptance-contract.json", "tests/language-v2/repair-regression-plan.json",
 			"tests/language-v2/backend-recovery-gates.json", "tools/language-acceptance/main.go",
 			"tools/language-acceptance/aggregate_contracts.go", "tools/language-acceptance/evidence_map.go",
@@ -89,24 +118,7 @@ var supplementalProductionScenarios = map[string]supplementalProductionScenario{
 			"tools/language-acceptance/verification_contract_test.go", "tools/language-acceptance/main_test.go",
 			"tools/language-acceptance/obligation_harness_execution_test.go",
 			"tools/language-acceptance/ai_evaluation_execution.go", "tools/language-acceptance/ai_evaluation_execution_test.go",
-			"tools/language-ai-eval/README.md",
-			"tools/language-ai-eval/anthropic-adapter.md",
-			"tools/language-ai-eval/anthropic_adapter.py",
-			"tools/language-ai-eval/evaluation_bundle.py",
-			"tools/language-ai-eval/evaluation_intake.py",
-			"tools/language-ai-eval/fresh-instance-protocol-v2.md",
-			"tools/language-ai-eval/fresh-instance-protocol.md",
-			"tools/language-ai-eval/graph_validator.py",
-			"tools/language-ai-eval/runner.py",
-			"tools/language-ai-eval/tasks.json",
-			"tools/language-ai-eval/test_anthropic_adapter.py",
-			"tools/language-ai-eval/test_evaluation_bundle.py",
-			"tools/language-ai-eval/test_evaluation_intake.py",
-			"tools/language-ai-eval/test_graph_validator.py",
-			"tools/language-ai-eval/test_process_group_cleanup.py",
-			"tools/language-ai-eval/test_runner.py",
-			"tools/language-ai-eval/test_sealed_runner.py",
-		},
+		}, brg32InstalledAIHarnessFiles...),
 	},
 	"RP27": {
 		PackagePath: ".", ModulePath: "github.com/electrikmilk/cherri",

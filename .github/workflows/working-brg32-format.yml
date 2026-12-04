@@ -1,0 +1,234 @@
+name: BRG32 source formatting
+
+on:
+  push:
+    branches:
+      - agent/cherri-p10r15-working-history-integration-20261204
+
+permissions:
+  contents: read
+
+concurrency:
+  group: working-brg32-format-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  working-brg32-format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up the source formatter toolchain
+        uses: actions/setup-go@v3
+        with:
+          go-version: '1.27.4'
+          check-latest: false
+          cache: false
+
+      - name: Capture exact BRG32 source formatting
+        id: legacy_gofmt
+        timeout-minutes: 4
+        env:
+          CHERRI_LEGACY_FORMAT_EVIDENCE: ${{ runner.temp }}/cherri-brg32-gofmt-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import hashlib, importlib.util, json, os, platform, re, shutil, stat, sys
+          
+          EXPECTED_BRANCH = 'refs/heads/agent/cherri-p10r15-working-history-integration-20261204'
+          WORKFLOW = '.github/workflows/working-brg32-format.yml'
+          EXPECTED_INPUTS = {'tools/language-acceptance/obligation_harness_execution_test.go': {'bytes': 9041, 'gitBlob': 'b011cd4f54efa2978d61a3feab40fa1e9aae9e0d', 'mode': '100644', 'sha256': '6811e022a1cbc65165b63f1962e1a92460258ffaca0be7ae53618b15e554dea2'}, 'tools/language-acceptance/supplemental_execution.go': {'bytes': 26323, 'gitBlob': '20972b1d237b93a8dcb461263b2dd860546e5830', 'mode': '100644', 'sha256': '428335fb81e6642b75e3402f1080f9bd0ec4fd2047c4155dff55d895013c3580'}}
+          SOURCE_PROPOSAL = {'path': '/tmp/cherri-brg32-harness-enrollment-docs-20261204-01/proposal-01/result.original.json', 'bytes': 3458, 'sha256': '3cd5f8cf0f9f39233d22ee04c8cd442b661aed9a13216ae1a6d8416480b0d8ed'}
+          SOURCE_MANIFEST = {'bytes': 2902, 'path': '/tmp/cherri-brg32-harness-enrollment-docs-20261204-01/proposal-01/source-manifest.original.json', 'sha256': '181faca8b528f4113d7ed8da3be62eb0de3ec3ecc698c544518d3d3e9604e22e'}
+          HELPER_SHA256 = '4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85'
+          EXPECTED_GO_VERSION = 'go1.27.4'
+          
+          root = Path.cwd().resolve(strict=True)
+          assert os.name == 'posix' and platform.system() == 'Linux'
+          assert os.environ['GITHUB_REF'] == EXPECTED_BRANCH
+          assert re.fullmatch(r'[0-9a-f]{40}', os.environ['GITHUB_SHA'])
+          assert len(EXPECTED_INPUTS) == 2 and len(set(EXPECTED_INPUTS)) == 2
+          output = Path(os.environ['CHERRI_LEGACY_FORMAT_EVIDENCE'])
+          temporary = Path(os.environ['RUNNER_TEMP']).resolve(strict=True)
+          assert output.is_absolute() and output.parent.resolve(strict=True) == temporary
+          assert not os.path.lexists(output)
+          output.mkdir(mode=0o700)
+          assert output.resolve(strict=True) == output
+          
+          def identity(info):
+              return [info.st_dev, info.st_ino, info.st_mode, info.st_uid, info.st_gid,
+                      info.st_nlink, info.st_size, info.st_mtime_ns, info.st_ctime_ns]
+          
+          def stable(path):
+              path = Path(path)
+              before = path.lstat()
+              assert path.resolve(strict=True) == path and stat.S_ISREG(before.st_mode)
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+              try:
+                  assert identity(os.fstat(fd)) == identity(before)
+                  with os.fdopen(fd, 'rb', closefd=False) as stream:
+                      raw = stream.read()
+                  assert identity(os.fstat(fd)) == identity(before) == identity(path.lstat())
+              finally:
+                  os.close(fd)
+              return {'path': str(path), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
+                      'gitBlob': hashlib.sha1(('blob %d\0' % len(raw)).encode() + raw).hexdigest(),
+                      'mode': '100755' if before.st_mode & 0o111 else '100644', 'identity': identity(before)}, raw
+          
+          helper_path = root / 'tools/ci/distinct_functions/owned_source_process.py'
+          helper_pin, helper_bytes = stable(helper_path)
+          assert helper_pin['bytes'] == 13465 and helper_pin['sha256'] == HELPER_SHA256
+          assert helper_pin['gitBlob'] == '1b9eb163cbf01bedf7087a896ebaf37a6568249c'
+          spec = importlib.util.spec_from_file_location('legacy_hosted_formatter_owned_process', helper_path)
+          helper = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(helper)
+          
+          paths = sorted(EXPECTED_INPUTS) + ['tools/ci/distinct_functions/owned_source_process.py', WORKFLOW]
+          assert len(set(paths)) == len(paths)
+          go_path = Path(shutil.which('go')).resolve(strict=True)
+          gofmt_path = Path(shutil.which('gofmt')).resolve(strict=True)
+          assert go_path.parent == gofmt_path.parent and go_path.parent.name == 'bin'
+          env = dict(os.environ)
+          env.update(GOTOOLCHAIN='local', GOPROXY='off', GOSUMDB='off', GOWORK='off', PYTHONDONTWRITEBYTECODE='1')
+          result = {'schema': 'cherri-brg32-hosted-gofmt-originals/1', 'status': 'FAIL',
+                    'source': os.environ['GITHUB_SHA'], 'ref': os.environ['GITHUB_REF'],
+                    'runId': os.environ['GITHUB_RUN_ID'], 'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                    'host': {'provider': 'GitHub Actions', 'system': platform.system(), 'machine': platform.machine()},
+                    'sourceProposal': SOURCE_PROPOSAL, 'sourceManifest': SOURCE_MANIFEST,
+                    'profile': {'wholeSeconds': 180, 'formatterChildSeconds': 5, 'metadataChildSeconds': 10,
+                                'cleanupSeconds': 5, 'finalReserveSeconds': 30, 'outputBytes': 16777216},
+                    'commands': [], 'formatted': [], 'testsExecuted': 0, 'buildsExecuted': 0,
+                    'checkoutMutations': 0, 'OracleQualification': False, 'wholeProjectAcceptance': False}
+          before = None
+          tools_before = None
+          
+          def snapshot():
+              return {path: stable(root / path)[0] for path in paths}
+          
+          def monitor():
+              assert sum(p.stat().st_size for p in output.rglob('*') if p.is_file()) <= 16777216
+          
+          def run(name, argv, seconds):
+              row = helper.run_owned(argv, cwd=root, env=env, output=output, name=name,
+                                     budget=budget, seconds=seconds, monitor=monitor)
+              result['commands'].append(row)
+              return helper.require_success(row)
+          
+          try:
+              with helper.WholeBudget(180, cleanup_seconds=5, final_reserve=30) as budget:
+                  try:
+                      before = snapshot()
+                      for path, expected in EXPECTED_INPUTS.items():
+                          assert all(before[path][key] == expected[key] for key in ('bytes', 'sha256', 'gitBlob', 'mode')), path
+                      assert before['tools/ci/distinct_functions/owned_source_process.py'] == helper_pin
+                      tools_before = {'go': stable(go_path)[0], 'gofmt': stable(gofmt_path)[0]}
+                      helper.original(output / 'source.before.original.json', before)
+                      helper.original(output / 'tools.before.original.json', tools_before)
+                      for path in paths:
+                          destination = output / 'input-originals' / path
+                          destination.parent.mkdir(parents=True, exist_ok=True)
+                          pin, raw = stable(root / path)
+                          assert pin == before[path]
+                          helper.original(destination, raw)
+                      run('source-before', ['git', 'log', '-1', '--format=%H%n%T'], 10)
+                      head = (output / 'source-before.stdout.original').read_text().splitlines()
+                      assert len(head) == 2 and head[0] == result['source'] and re.fullmatch(r'[0-9a-f]{40}', head[1])
+                      result['tree'] = head[1]
+                      run('index-before', ['git', 'ls-files', '-s', '-z', '--', *paths], 10)
+                      index_rows = (output / 'index-before.stdout.original').read_bytes().split(b'\0')
+                      assert index_rows[-1] == b''
+                      indexed = {}
+                      for raw in index_rows[:-1]:
+                          prefix, name = raw.split(b'\t', 1)
+                          mode, git_blob, stage = prefix.decode().split()
+                          name = name.decode('utf-8')
+                          assert stage == '0' and name not in indexed
+                          indexed[name] = {'mode': mode, 'gitBlob': git_blob}
+                      assert set(indexed) == set(paths)
+                      assert all(indexed[p] == {key: before[p][key] for key in ('mode', 'gitBlob')} for p in paths)
+                      run('source-status-before', ['git', 'status', '--porcelain=v1', '--untracked-files=all'], 10)
+                      assert not (output / 'source-status-before.stdout.original').read_bytes()
+                      run('go-version', [str(go_path), 'version'], 10)
+                      version = (output / 'go-version.stdout.original').read_text().strip()
+                      assert version == 'go version ' + EXPECTED_GO_VERSION + ' linux/amd64'
+                      result['goVersion'] = version
+                      for number, path in enumerate(sorted(EXPECTED_INPUTS), 1):
+                          name = 'gofmt-%02d-%s' % (number, Path(path).name)
+                          row = run(name, [str(gofmt_path), str(root / path)], 5)
+                          assert row['stderr']['bytes'] == 0
+                          formatted = (output / (name + '.stdout.original')).read_bytes()
+                          assert len(formatted) > 0
+                          pin, original = stable(root / path)
+                          assert pin == before[path]
+                          destination = output / 'formatted-originals' / path
+                          destination.parent.mkdir(parents=True, exist_ok=True)
+                          output_pin = helper.original(destination, formatted)
+                          result['formatted'].append({'repositoryPath': path, 'input': before[path],
+                                                      'formatted': dict(output_pin, path=str(destination)),
+                                                      'sourceIdentical': formatted == original, 'process': row})
+                      run('source-diff-after', ['git', 'diff', '--exit-code', 'HEAD', '--'], 10)
+                      run('source-status-after', ['git', 'status', '--porcelain=v1', '--untracked-files=all'], 10)
+                      assert not (output / 'source-status-after.stdout.original').read_bytes()
+                      run('source-after', ['git', 'log', '-1', '--format=%H%n%T'], 10)
+                      assert (output / 'source-after.stdout.original').read_bytes() == (output / 'source-before.stdout.original').read_bytes()
+                      assert len(result['formatted']) == 2 and len(result['commands']) == 9
+                      result['status'] = ('PASS_HOSTED_GOFMT_ORIGINALS_SOURCE_IDENTICAL'
+                                          if all(row['sourceIdentical'] for row in result['formatted'])
+                                          else 'FORMATTED_SOURCE_DIFFERS')
+                  except BaseException as error:
+                      result['status'] = 'FAIL'
+                      result['error'] = {'type': type(error).__name__, 'message': str(error)}
+                  finally:
+                      with budget.finalizing():
+                          after = snapshot()
+                          tools_after = {'go': stable(go_path)[0], 'gofmt': stable(gofmt_path)[0]}
+                          helper.original(output / 'source.after.original.json', after)
+                          helper.original(output / 'tools.after.original.json', tools_after)
+                          result['sourceUnchanged'] = before is not None and before == after
+                          result['toolsUnchanged'] = tools_before is not None and tools_before == tools_after
+                          if not result['sourceUnchanged'] or not result['toolsUnchanged']:
+                              result['status'] = 'FAIL'
+                          observed_names = set()
+                          for process_path in sorted(output.glob('*.process.original.json')):
+                              row = json.loads(process_path.read_bytes())
+                              assert row['name'] not in observed_names
+                              observed_names.add(row['name'])
+                              assert row['cleanup']['parentReaped'] and row['cleanup']['noLiveGroupMembers']
+                              assert helper.group_observation(row['pgid'])['state'] == 'ABSENT'
+                              assert row['stdout']['complete'] and row['stderr']['complete']
+                              assert not row['cancelled'] and not row['timedOut'] and not row['wholeDeadlineExceeded']
+                              for stream in ('stdout', 'stderr'):
+                                  raw = (output / (row['name'] + '.' + stream + '.original')).read_bytes()
+                                  assert len(raw) == row[stream]['bytes'] and hashlib.sha256(raw).hexdigest() == row[stream]['sha256']
+                          assert observed_names == {row['name'] for row in result['commands']}
+                          result['allOwnedProcessesClosedWithCompleteStreams'] = True
+                          monitor()
+                          budget.check()
+                          helper.original(output / 'result.pending.original.json', result)
+                          budget.check()
+                          with budget.defer():
+                              (output / 'result.pending.original.json').rename(output / 'result.original.json')
+                          budget.check()
+              budget.check()
+          except BaseException:
+              accepted = output / 'result.original.json'
+              if accepted.exists():
+                  accepted.rename(output / 'result.terminal-unaccepted.original.json')
+              raise
+          raise SystemExit(0 if result['status'] == 'PASS_HOSTED_GOFMT_ORIGINALS_SOURCE_IDENTICAL' else 1)
+          PY
+
+      - name: Upload complete original formatting evidence
+        if: always() && steps.legacy_gofmt.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-brg32-gofmt-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-brg32-gofmt-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
