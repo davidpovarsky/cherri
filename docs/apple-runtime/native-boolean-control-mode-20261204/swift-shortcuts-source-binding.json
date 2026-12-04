@@ -1,0 +1,37 @@
+{
+  "acquisition": "Authenticated GitHub connector exact commit tree and fetch_file bodies; all four reconstructed Git blob hashes equal the original tree entries.",
+  "commit": "d95c0d5b6efaa5bbab7fc3ab5a8794f897ef384e",
+  "files": [
+    {
+      "bytes": 6140,
+      "gitBlob": "3bb08d4f2b8fab325e7dc9f7c55274dea922bafd",
+      "localPath": "SwiftShortcuts/WorkflowAction.swift",
+      "sha256": "f69dbce88665d819f5001c399806fc2505e40189f6dff1188ce5967d1ed31d0d",
+      "upstreamPath": "Sources/SwiftShortcuts/Models/WorkflowAction.swift"
+    },
+    {
+      "bytes": 14601,
+      "gitBlob": "b97321d0be70f5cd25d33041453fa4d14802d2e5",
+      "localPath": "SwiftShortcuts/ActionMappings.swift",
+      "sha256": "01aac1108923775a6596a6a2f1ee5b3be8f6eb0db059f36c8eeb1abe32d29c84",
+      "upstreamPath": "Sources/SwiftShortcuts/Mappings/ActionMappings.swift"
+    },
+    {
+      "bytes": 3313,
+      "gitBlob": "24ab5ed7a691281cd5ed45b23e943e72ad9bfc8f",
+      "localPath": "SwiftShortcuts/CommonWords.swift",
+      "sha256": "d9739820306176f567a24e67fbccdf793b1bd9be7be7858235d059e4a986a8ac",
+      "upstreamPath": "Sources/SwiftShortcuts/Mappings/CommonWords.swift"
+    },
+    {
+      "bytes": 1063,
+      "gitBlob": "cb6f3bb3addd10b9dd217f48351da6421a836253",
+      "localPath": "SwiftShortcuts/LICENSE",
+      "sha256": "a29b8bca5c59a3fecbe1071619a23921006fb9c300fd1b842a080b121d10f6a5",
+      "upstreamPath": "LICENSE"
+    }
+  ],
+  "repository": "Aeastr/SwiftShortcuts",
+  "schema": "cherri-control-mode-original-library-binding/1",
+  "scope": "Test-only original Foundation source closure, no replacement model, catalog or app dependency patch."
+}

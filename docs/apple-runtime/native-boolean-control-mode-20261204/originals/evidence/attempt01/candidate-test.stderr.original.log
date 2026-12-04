@@ -1,0 +1,17 @@
+Test Suite 'NativeShortcutLayoutParityTests' started at 2026-12-04 10:51:44.373.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanControlModesRemainRawValuesWithoutChangingHierarchy]' started.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanControlModesRemainRawValuesWithoutChangingHierarchy]' passed (0.002 seconds).
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise]' started.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise]' passed (0.000 seconds).
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup]' started.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup]' passed (0.000 seconds).
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible]' started.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible]' passed (0.000 seconds).
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference]' started.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference]' passed (0.001 seconds).
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions]' started.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions]' passed (0.000 seconds).
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups]' started.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups]' passed (0.000 seconds).
+Test Suite 'NativeShortcutLayoutParityTests' passed at 2026-12-04 10:51:44.378.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds

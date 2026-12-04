@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-04T09:50:44.364598+00:00",
+  "diskFreeBytes": 51210547200,
+  "diskMarginBytes": 2147483648,
+  "estimatedIncrementalBytesAtMost": 262144000,
+  "incrementalBudgetBytes": 1073741824,
+  "memoryFreeInactiveSpeculativeBytes": 4321230848,
+  "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 51%\n",
+  "moduleCache": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/.build/module-cache",
+  "ownProcessOverlaps": [],
+  "policy": "Compatible isolated host work is allowed; only this workspace/cache/lock are used.",
+  "sharedSimulator": false,
+  "workspace": "/Users/m1/builds/cherri-native-control-mode-67096aab",
+  "workspaceLock": "/Users/m1/.local/state/mac-storage/locks/2495b9fcbfbc5cacc54d1b78.workspace.lock"
+}

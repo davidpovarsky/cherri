@@ -4845,6 +4845,19 @@
       "change": "Use the existing generated action layout contract and canonical identifier prefix normalization to govern the native stack. Require exact UTF-8 group identity and matching action family for middle/end markers, require a nonempty middle template, and preserve all rows, raw parameters, UUID references and original controlMode values.",
       "evidence": "Actual Darwin Foundation/XCTest comparison on Mac1, original receipt SHA256 363055afbd5f792db33b54702f96fd716093d3c1a00da5b1bca3a84a06b537eb: both Swift compiles exit0; original five failed methods plus one valid nested pass (six assertion failures), candidate six distinct passes with zero skips. Same tests b2742ff4eaae11dcf8950e6c08f431e39d06b2a6efbec2fb6a4797aac910c6b3 and unchanged generated Bundle.main resource e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf. Independent execution review SHA256 9582e501bf2704a2b6cb4f20511e0f5c9a9ff74ae4cdce252a479a1c5bd670ce.",
       "note": "Metadata child of the stable implementation; original setup failures and raw result statuses are preserved. Bounded native model depth/stack evidence only, with no iOS UI, Cherri compiler, performance, full-suite, final S/D/C or TestFlight claim. Generated resource/source pins and compiler/source-edit semantics are unchanged. This successor is outside the four frozen supplementary UI scopes and primary S must not await it."
+    },
+    {
+      "name": "Boolean-safe derived native control modes and original title fallback",
+      "firstForkCommit": "5175d7fb890b93b56af49b4cc0dffa833812f582",
+      "locations": [
+        "ios/CherriApp/Preview/NativeShortcutPresentation.swift",
+        "ios/CherriTests/NativeShortcutLayoutParityTests.swift",
+        "docs/apple-runtime/native-boolean-control-mode-20261204/README.md"
+      ],
+      "reason": "The group stack rejected plist Booleans, but derived controlMode still exposed true as integer1 to WorkflowAction and groupTitle, allowing the native conditional title to become Otherwise.",
+      "change": "Return nil for the derived mode of a CFBoolean while preserving its raw parameter and all other decoding behavior. Preserve the six existing methods with only the declared Boolean expectation correction; add one title-contract method using the original SwiftShortcuts model and exact unchanged private title-function projection.",
+      "evidence": "Actual Mac1 Darwin Foundation/XCTest original receipt SHA256 bcdc58df4c2b14f1aa75cd441398e620454349c14f90137e6edd966c87e068af: both Swift compiles0; baseline two Boolean methods fail plus five pass (seven assertions), candidate seven distinct methods pass with zero skips. Model79def06bcb543e8054cf2d4e264ed131deffe409bc331091b8f3d8f1f7968ea4; tests8750037c39954047209c9b9256505706cd6d3533c0c303513d2242743087de05; original d95c SwiftShortcuts Git blobs and unchanged generated resource e5d7c9b0 bound in the proof.",
+      "note": "Separate metadata child of a stable successor; prior7bf3/6c1 history remains intact. The title test is a projection plus library fallback, not full SwiftUI or metadata/catalog branch execution. Two web setup failures retain zero executed cases; a pre-driver Foundation launch failure is also preserved. No compiler/source semantics, catalog pins, main/deploy/TestFlight or primary S gate changes."
     }
   ]
 }

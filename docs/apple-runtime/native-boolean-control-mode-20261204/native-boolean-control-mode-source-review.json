@@ -1,0 +1,95 @@
+{
+  "schema": "cherri-native-boolean-control-mode-source-review/v1",
+  "status": "PASS_BOUNDED_SOURCE_REVIEW_EXECUTION_PENDING",
+  "reviewedAtUTC": "2026-12-04T09:51:10.871372+00:00",
+  "reviewer": "/root/native_ui",
+  "conversationID": "conv-67096aab4fcf4c208a0587c6f0d9327e",
+  "inputs": {
+    "production": {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-native-control-mode-67096aab/ios/CherriApp/Preview/NativeShortcutPresentation.swift",
+      "bytes": 4166,
+      "sha256": "79def06bcb543e8054cf2d4e264ed131deffe409bc331091b8f3d8f1f7968ea4"
+    },
+    "tests": {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-native-control-mode-67096aab/ios/CherriTests/NativeShortcutLayoutParityTests.swift",
+      "bytes": 9551,
+      "sha256": "8750037c39954047209c9b9256505706cd6d3533c0c303513d2242743087de05"
+    },
+    "originalPreviewForProjection": {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-native-control-mode-67096aab/ios/CherriApp/Preview/NativeShortcutPreview.swift",
+      "bytes": 25732,
+      "sha256": "964284d472c1ad49878bee656b16564c17b20d6b567fe900acc6b78fd9ae9984"
+    },
+    "generatedPresentation": {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-native-control-mode-67096aab/ios/CherriApp/Resources/ShortcutPresentation/presentation.json",
+      "bytes": 10813,
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf"
+    },
+    "driver": {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-native-control-mode-evidence/proof_driver.py",
+      "bytes": 9718,
+      "sha256": "b1a9a51e592bd4a5b52d463140723df17eaa3dd915d728ee92d53cd307270f90"
+    },
+    "manifest": {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-native-control-mode-evidence/input-manifest.json",
+      "bytes": 2996,
+      "sha256": "af28166e0a68fe314f8012ef6c5c24f48027b8049550909f90b567801e8f31a8"
+    },
+    "main": {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-native-control-mode-evidence/main.swift",
+      "bytes": 387,
+      "sha256": "e2073b92d9f88182a99545b1887912463db1799cd45b032ce42784360501157f"
+    },
+    "SwiftShortcuts/WorkflowAction.swift": {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-native-control-mode-evidence/SwiftShortcuts/WorkflowAction.swift",
+      "bytes": 6140,
+      "sha256": "f69dbce88665d819f5001c399806fc2505e40189f6dff1188ce5967d1ed31d0d"
+    },
+    "SwiftShortcuts/ActionMappings.swift": {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-native-control-mode-evidence/SwiftShortcuts/ActionMappings.swift",
+      "bytes": 14601,
+      "sha256": "01aac1108923775a6596a6a2f1ee5b3be8f6eb0db059f36c8eeb1abe32d29c84"
+    },
+    "SwiftShortcuts/CommonWords.swift": {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-native-control-mode-evidence/SwiftShortcuts/CommonWords.swift",
+      "bytes": 3313,
+      "sha256": "d9739820306176f567a24e67fbccdf793b1bd9be7be7858235d059e4a986a8ac"
+    },
+    "SwiftShortcuts/LICENSE": {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-native-control-mode-evidence/SwiftShortcuts/LICENSE",
+      "bytes": 1063,
+      "sha256": "a29b8bca5c59a3fecbe1071619a23921006fb9c300fd1b842a080b121d10f6a5"
+    }
+  },
+  "changedTrackedFiles": [
+    "ios/CherriApp/Preview/NativeShortcutPresentation.swift",
+    "ios/CherriTests/NativeShortcutLayoutParityTests.swift"
+  ],
+  "projectionExact": true,
+  "projectionSHA256": "161bddcaaf412c7a6c4f1a5dafec18ae812c83af2835dbde5d19df2ddeadf0d8",
+  "findings": [
+    "The production delta only makes the derived controlMode nil when the original parameter has the Core Foundation Boolean type. Original opaque parameters, action identifiers, references, action count, group stack and matching rules are unchanged.",
+    "The existing Boolean-preservation method now explicitly requires nil for the derived Boolean mode while still comparing every raw parameter against the decoded original plist. The remaining original test assertions were not removed.",
+    "The additional title case uses the original WorkflowAction interface and exact unchanged groupTitle method body for true, false and integer 0/1/2. It is causally expected to fail against the previous derived Boolean-to-Int conversion.",
+    "The standalone driver supplies the same full test file, presentation resource and three library source files to both original and candidate. XCTest and Foundation are linked by the declared Darwin toolchain commands; no decoder or XCTest stubs appear in the driver.",
+    "The manifest names seven methods; the driver reads actual XCTest lines, rejects missing/ambiguous/skipped outcomes for PASS, and requires the two Boolean methods to fail on the baseline while the nested marker case passes.",
+    "The manifest honestly records zero web execution after browser setup failure. The source inspection does not convert that failure into web acceptance."
+  ],
+  "requiredTestMethods": [
+    "testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions",
+    "testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup",
+    "testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups",
+    "testBooleanControlModesRemainRawValuesWithoutChangingHierarchy",
+    "testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise",
+    "testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference",
+    "testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible"
+  ],
+  "reviewerExecution": false,
+  "reviewerProductEdits": false,
+  "limits": [
+    "No original or candidate test was executed by this reviewer. Runtime receipts must be reviewed separately before asserting a native comparison PASS.",
+    "The title test runs the exact private groupTitle projection plus WorkflowAction, not SwiftUI rendering. The real card also contains metadata/catalog fallback branches that this bounded projection does not execute.",
+    "The local full library file hashes match the manifest. Their upstream d95c Git blob provenance is supplied by the owner and has not been independently fetched in this review.",
+    "This review does not establish web-renderer or native UI parity for all group roles, malformed values or accessibility behavior."
+  ]
+}

@@ -25,6 +25,20 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+### 2026-12-04 — Keep Boolean parameters out of derived card modes
+
+Implementation `5175d7fb890b93b56af49b4cc0dffa833812f582` preserves the raw
+plist Boolean while returning no derived integer control mode. This prevents
+`true` from selecting Otherwise through native title consumers after the
+group stack already rejected it. A real Foundation/XCTest comparison runs the
+same seven methods, original SwiftShortcuts model and generated resource:
+baseline two Boolean methods fail and five pass; candidate seven pass with
+zero skips. The title check uses the exact unchanged private function as a
+projection, with the original library fallback; it is not SwiftUI rendering.
+See [the original outcomes and qualification boundary](docs/apple-runtime/native-boolean-control-mode-20261204/README.md).
+Web probe setup failures remain failures with zero executed cases. This small
+successor leaves the earlier group-parity commits and the primary S freeze intact.
+
 ### 2026-12-04 — Derive native group depth from generated contracts
 
 Implementation `7bf3eff1aa0b227e9c3208db3e2e548b9e398dbe` prevents opaque
