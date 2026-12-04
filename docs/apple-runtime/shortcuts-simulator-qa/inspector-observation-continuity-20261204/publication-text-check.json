@@ -1,0 +1,91 @@
+{
+  "scope": "Explicit existing publication helper text checks, not full stage() acceptance",
+  "helperSha256": "a1c575af90a111dd1828825fae049276650a38e5eac411e3e1b49b1662ba1043",
+  "files": [
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/README.md",
+      "sha256": "06d75cfbb36acdf1f6ce8c3ce6953f15c2e5c717abb03c1b8f1fce7df17b4b48",
+      "bytes": 4296,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/baseline-red01/execution.original.json",
+      "sha256": "2dadd6d2931eb33c916364f0a66fc38416860630243740c580e14de9dfe142e0",
+      "bytes": 1571,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/baseline-red01/stderr.original.log",
+      "sha256": "f0f6556ee87ba74c2fb9db193e195624419e2a2ee2f4e4b30c06d3e837ce054f",
+      "bytes": 6432,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/baseline-red01/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/candidate-green01/execution.original.json",
+      "sha256": "5d2d41b2aceb536a72490ae214a37bf676fa1f1f82c37165f19f538abe24d238",
+      "bytes": 58194,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/candidate-green01/stderr.original.log",
+      "sha256": "36b01db4e45c13bfb0666030816e1dfb44efe708fca8259110ccd36531561a93",
+      "bytes": 18866,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/candidate-green01/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/independent-execution-review.json",
+      "sha256": "320ed4c5a97af6455f32160cc8eba3a79540779899fc5f3c775945a37fdcbb75",
+      "bytes": 29773,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/independent-source-review.json",
+      "sha256": "65582639ad45d787faf2b905bced78cd20c33a555baba507855cd59c20572e23",
+      "bytes": 3340,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/intake.original.json",
+      "sha256": "e121ab176bfe234bb6a1e724e669b54bfe6d15e63d17e4a1cd452c006a4b2e96",
+      "bytes": 396,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/qualification-runner.py",
+      "sha256": "b3b9e77dfd6e50704279e2183b7738f3ba578e66ab1bc73fe89d1d6b10dbdf7f",
+      "bytes": 3181,
+      "status": "PASS",
+      "reasons": []
+    },
+    {
+      "path": "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204/qualification.json",
+      "sha256": "e343af5bc989ac0212d2efef29b72a5fae7bf1fa6bcaf273ddaa92eb947200f4",
+      "bytes": 14030,
+      "status": "PASS",
+      "reasons": []
+    }
+  ],
+  "status": "PASS"
+}

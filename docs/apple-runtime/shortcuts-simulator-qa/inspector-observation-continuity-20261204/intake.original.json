@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-04T10:26:59.671628+00:00",
+  "case": "same two independently observed native UUIDs with distinct full AX identifier digests across three pages",
+  "expectedActionCount": 2,
+  "observedCardCount": 6,
+  "report_status": "NEEDS_REVIEW",
+  "issues": [
+    "ACTION_COUNT_MISMATCH"
+  ],
+  "capture_counts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "input_unchanged": true
+}

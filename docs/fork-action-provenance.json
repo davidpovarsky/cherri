@@ -4871,6 +4871,19 @@
       "change": "Keep the existing UUID identity path; record all five other existing structural/output keys as AX_UNEXPOSED, preserving raw input and prior observation/schema contracts.",
       "evidence": "Actual99 unique Python methods PASS,0FAIL,0SKIP:8new+91unchanged. The same8 new methods against canonical7d492 produce6failed methods/22assertions plus2positivePASS; originals and source/execution reviews are retained in the evidence directory.",
       "note": "No observed field mapping is fabricated; structure/output evidence remains incomplete. No compiler, AX collector, OCR, signing, native/physical, final integration or release credit; no new primary UI S prerequisite."
+    },
+    {
+      "name": "Editor Inspector UUID-backed observation continuity",
+      "firstForkCommit": "6f0bcbdcf8c392044b1518088785705e6d275115",
+      "locations": [
+        "tools/shortcuts-simulator-qa/editor_inspector.py",
+        "tools/shortcuts-simulator-qa/test_editor_observation_continuity.py",
+        "docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204"
+      ],
+      "reason": "Repeated captures of the same observed UUID were counted as additional actions when the full AX identifier changed between pages.",
+      "change": "Preserve each observed identifier alias and join only unique UUID occurrences with complete identity evidence, retaining same-page duplicates, all captures and the existing content/order conflict checks.",
+      "evidence": "Actual111 unique Python methods PASS,0FAIL,0SKIP:12new plus all99prior. The same12 new methods against canonical27e570 yield6FAIL/6PASS; original logs and independent source/execution reviews retained.",
+      "note": "No expected-plist-derived observation mapping, collector/compiler/signing/OCR change, native/device acceptance or additional primary UI S prerequisite."
     }
   ]
 }

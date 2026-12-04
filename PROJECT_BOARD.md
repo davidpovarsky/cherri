@@ -533,3 +533,10 @@ RemoteBuilder qualification and live rollout remain separate release gates.
 - Implemented `d6ea35fb40d6f207736bec62b329db20a733191c`: matched card identity no longer silently verifies unseen group, branch, output-reference or output-name fields. Existing UUID identity, schema and raw inputs remain intact.
 - Actual qualification: 99 distinct Python methods PASS, zero skips (8 new plus all preceding91). The original8-method baseline retains6failed methods/22assertions and2positivePASS. Evidence: `docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204`.
 - Structure/output fields remain explicitly unverified pending independent AX bindings. This is component evidence only, with no new primary UI S gate or Apple/runtime/release claim.
+
+
+## 2026-12-04 — Inspector observation continuity
+
+- Implemented `6f0bcbdcf8c392044b1518088785705e6d275115`: unique UUID-backed observations can retain one action across changes in the full AX identifier. Every original alias and capture remains; same-page duplicates and content/order conflicts remain unverified.
+- Actual qualification:111 distinct Python methods PASS, zero skips (12new plus all99prior); baseline12 retains6failed and6passed methods. All98 previously tracked QA test files are unchanged. Evidence: `docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204`.
+- Component-only synthetic AX evidence; full Inspector/native/device acceptance remains open. No extra primary UI S prerequisite or changes to compiler, collector, signing or OCR.

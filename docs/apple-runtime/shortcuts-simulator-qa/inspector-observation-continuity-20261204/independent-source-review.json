@@ -1,0 +1,44 @@
+{
+  "schema": "cherri-peer-source-review/v1",
+  "reviewer": "/root/native_ui",
+  "reviewedUTC": "2026-12-04T10:33:49.939825+00:00",
+  "status": "SOURCE_REVIEW_CLEAR",
+  "scope": "Read-only review of Inspector UUID-backed observation continuity. No tests, builds, native operation or collector execution by reviewer.",
+  "baseCommit": "27e570ac08f987904f7f94fda293d31f29177e78",
+  "sources": {
+    "tools/shortcuts-simulator-qa/editor_inspector.py": "b6f95f4afac75c1059a114b940b6608a433f76f5cd228c9d38ef2e7e69241ee5",
+    "tools/shortcuts-simulator-qa/test_editor_observation_continuity.py": "4482fa8666929e07028be5427ae7ea1ae6fcbb68a7b4e54e5a2dc9b632c9c73a"
+  },
+  "baselineSourceSHA256": "bc1989d8bfa6f77031be7b534d3805b309ead4e6f8b8115b74330351815c0650",
+  "sameNewTestBytesAtBaseline": true,
+  "priorTrackedTestFilesCompared": 98,
+  "priorTrackedTestFilesChanged": [],
+  "newUniqueTestMethods": [
+    "test_observed_uuid_continues_transient_identifiers_without_collapsing_equal_actions",
+    "test_every_original_identifier_and_hierarchy_remains_in_its_capture",
+    "test_returning_to_an_earlier_identifier_keeps_one_occurrence",
+    "test_missing_ax_identifier_still_prevents_cross_page_identity",
+    "test_missing_or_multiple_observed_uuids_cannot_use_alias_continuity",
+    "test_two_occurrences_of_one_uuid_on_a_page_are_retained",
+    "test_alias_cannot_hide_reordered_page",
+    "test_alias_cannot_hide_changed_complete_value",
+    "test_an_identifier_alias_reused_for_another_uuid_is_not_a_match",
+    "test_two_old_aliases_on_one_page_cannot_collapse_duplicate_cards",
+    "test_conflicting_native_kind_is_not_bridged_by_uuid_alias",
+    "test_expected_plist_cannot_change_the_observed_alias_join"
+  ],
+  "checks": [
+    "Every capture retains its actual AX identifier digest together with original page/node identity, AX tree, text and value-control evidence.",
+    "Historical aliases are considered before UUID fallback; any alias collision prevents silently choosing a different UUID occurrence.",
+    "Fallback requires a present current AX identifier, exactly one observed UUID, one current-page occurrence and one prior candidate; native kind lists must agree, identifier conflicts must be absent, and every previous capture must retain an identifier.",
+    "Final merge guard checks all previous capture pages, so two old aliases on one page cannot collapse duplicate visible cards.",
+    "Existing complete-content signatures, order conflicts, missing-identifier refusal and reused-identifier identity rejection remain active. No expected Plist text, sequence or count drives continuity.",
+    "All prior tracked QA test bytes equal canonical base. Baseline and candidate contain the same twelve new method bytes.",
+    "New cases cover distinct equal Hebrew actions, raw hierarchy/alias retention, alias return, missing/multiple identities, duplicate UUID/same-page aliases, changed order/content/kind, reused alias collision, and expected-source independence."
+  ],
+  "limits": [
+    "Source review does not replace owner qualification; no runtime result is asserted here.",
+    "The join uses only existing collector UUID/AX projections; no new native collection, signing or Apple runtime evidence.",
+    "No compiler, UI source, generated catalog, collector, integration gate or test infrastructure change."
+  ]
+}
