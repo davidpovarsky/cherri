@@ -232,10 +232,10 @@ def extract_cards(nodes, coverage):
             role = node.get("elementTypeName")
             if node.get("visible") is not True or node.get("geometryValid") is False or chrome_ancestor(node) or not canvas_ancestor(node):
                 continue
-            if role != "Cell" and not node.get("actionContainerHint", False) and node["nodeIndex"] not in group_ids:
+            if role != "Cell" and node.get("actionContainerHint") is not True and node["nodeIndex"] not in group_ids:
                 continue
             if (role == "Cell" and nested_parameter_table(node)
-                    and not (node.get("actionContainerHint") or node.get("nativeActionIdentifier") or node.get("nativeUUIDDigests"))):
+                    and not (node.get("actionContainerHint") is True or node.get("nativeActionIdentifier") or node.get("nativeUUIDDigests"))):
                 continue
             if not bounds or not intersects(canvas, bounds) or bounds[2] < canvas[2] * .45:
                 continue
@@ -250,10 +250,10 @@ def extract_cards(nodes, coverage):
             containing = [p for p, descendants_ in candidates if p is not node and node in descendants_]
             if containing:
                 innermost_parent = min(containing, key=lambda p: frame(p)[2] * frame(p)[3])
-                if innermost_parent.get("actionContainerHint") or innermost_parent["nodeIndex"] in group_ids:
+                if innermost_parent.get("actionContainerHint") is True or innermost_parent["nodeIndex"] in group_ids:
                     continue
             inner_cards = [n for n, _ in candidates if n is not node and n in nested]
-            if inner_cards and not node.get("actionContainerHint") and node["nodeIndex"] not in group_ids:
+            if inner_cards and node.get("actionContainerHint") is not True and node["nodeIndex"] not in group_ids:
                 continue
             visible = [n for n in [node] + nested if n.get("visible") and intersects(canvas, frame(n))]
             texts = []
