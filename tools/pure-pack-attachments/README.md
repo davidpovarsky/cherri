@@ -43,24 +43,36 @@ Source and native probe hashes are recorded in `manifest.json`.
 
 ## Qualification
 
-Current status: **NOT_RUN**. The source, oracle and driver are awaiting independent
-review before one bounded execution. No fixture or test result is claimed here.
+Current status: **EXECUTED_PASS** for this bounded original-compiler component.
+Canonical implementation `9dd990ceea0155e4843bbfe288a2e1e626d21727` contains
+exactly the source bytes that were qualified. The source and original outputs
+were independently reviewed without a second compiler or test run.
 
-The planned batch has seven distinct fixture invocations: the full acceptance
-graph, the unchanged upstream baseline, three compiler rejection cases, and two
-compiler-accepted forms that the wire gate must reject. The expected exits are
-`0, 0, 1, 1, 1, 0, 0`, respectively. `nil` omission and `ShortcutInput` remain
-unsupported even if the compiler exits successfully.
+One batch on 2026-12-04 executed seven distinct fixtures with the expected exits
+`0, 0, 1, 1, 1, 0, 0`: the acceptance graph, unchanged upstream baseline, three
+compiler rejection cases, and two compiler-accepted forms that the wire gate
+rejected. `nil` omission and `ShortcutInput` remain unsupported even when the
+compiler exits successfully. The actual diagnostics and all original outcomes
+are retained; no result is substituted for a failed preparation step.
 
-The acceptance oracle independently composes all seven expected actions from
-native probe envelopes and the authored fixture: one synthetic Text producer,
-two original File pickers, and four setter calls. It compares every action,
-parameter, scalar type, UUID link, and the complete header against the original
-baseline. Repeated calls must retain distinct UUIDs and identical payloads;
-the chained event must reference its actual earlier setter. Ten focused methods
-then operate on that exact original artifact, including negative mutations and
-an unchanged-byte CLI check. Synthetic mode is available for development but
-is not original-compiler acceptance.
+The independent oracle matched every parameter and scalar type in all seven
+actions: one synthetic Text producer, two original File pickers, and four setter
+calls. All seven UUIDs, eight backward named references and the entire original
+baseline header matched. Repeated calls kept distinct UUIDs and identical payloads;
+the chained event referenced its actual earlier setter. Ten distinct methods then
+passed against that same original artifact, with no failure, error or skip.
+There was no second synthetic-method run. The compiler-phase receipt deliberately
+keeps `wireComparisonPassed: false`; the later artifact qualification supplies
+whole-graph credit.
+
+The 19 component inputs, 112 original producer source files, binary and process
+helper remained unchanged. The original 34 output files were unchanged across the
+ten-method phase. `qualification.json` records exact receipts, tests, independent
+review hashes and the owner-verified canonical tree/custody boundaries. Preparation
+and readback helper issues are retained separately from the passing component run.
+Raw outputs and reviews are privately preserved; the public branch contains only
+authored source, synthetic fixtures and summaries. Git-backed source copies remain
+recoverable from the canonical commit.
 
 The driver requires explicit paths to the separately verified original upstream
 checkout, its existing amd64 binary, its build receipt, and the unchanged process

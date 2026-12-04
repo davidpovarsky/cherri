@@ -4970,6 +4970,24 @@
       "change": "Add only pureSetEventLocation through the existing original DSL with fixed Location/Set and Boolean ValueLabel. Reuse the frozen text/reference/UTF-16 gate and original compiler encoder; no coordinate parsing, geocoding, normalization or compiler changes.",
       "evidence": "One distinct original-source amd64 batch produced five expected exits 0/0/1/1/0 and eleven unique original-artifact methods passed. The whole nine-action graph, seven setters, nine UUIDs, ten backward named links, every parameter/type and baseline header were compared. Final receipt 42d0b900b1a19eb0f33e07c9e9f50b952e25de07e6e5ca6351a9caed3dfcfb5d; independent output peer 3078119be9d89ff6e220462653d2f7b4957f4600c5a1c45001233d824d7c170d. Native probes and exact producer source/binary/build receipt are pinned in the component manifest.",
       "note": "Named-producer checks are conservative component authoring policy, not an Apple requirement. Empty and Remove remain literal Set values. Original wrong-key and unsupported ShortcutInput outputs remain retained. No signing, native Calendar/physical iPadOS, historical ARM64 producer or full15-action acceptance is claimed."
+    },
+    {
+      "name": "Pure opt-in Calendar Attachments variable setter",
+      "firstForkCommit": "9dd990ceea0155e4843bbfe288a2e1e626d21727",
+      "locations": [
+        "tools/pure-pack-attachments/attachment_setter.cherri",
+        "tools/pure-pack-attachments/verify_attachment_setter.py",
+        "tools/pure-pack-attachments/run_original_pure.py",
+        "tools/pure-pack-attachments/test_attachment_setter.py",
+        "tools/pure-pack-attachments/manifest.json",
+        "tools/pure-pack-attachments/qualification.json",
+        "tools/pure-pack-attachments/README.md",
+        "tools/pure-pack-attachments/fixtures"
+      ],
+      "reason": "Original bcc009 editEvent accepts Attachments but routes its text newValue to WFCalendarEventContentItemStartDate. Native Calendar parameter metadata maps WFCalendarEventContentItemAttachments to WFVariablePickerParameter/WFVariableParameterState.",
+      "change": "Add only pureSetEventAttachments through the original external DSL with fixed Attachments/Set and Boolean ValueLabel. Reuse the frozen exact variable-attachment/reference guard and original Pure encoder; no file reading, serialization fork, or compiler change.",
+      "evidence": "One original-source amd64 batch executed seven expected exits0/0/1/1/1/0/0; ten unique artifact-mode methods passed. Every parameter/type, all seven actions/four setters/seven UUIDs/eight named backward links and the full baseline header matched. Receipt 118e456671b21bf2422b4fba0813f66e037a8f93101c2223fae64f6f71fb6bd4; independent original-output peer d1c8531da5a1d7cea75c772e38bd2b7d1533c18cdfd32662dcb2791289553daf. Native/state/source/binary/build pins are in the component manifest.",
+      "note": "Earlier named producers are an adapter restriction, not the native variable universe. The File pickers and synthetic event are compile-only. Original wrong StartDate, global and nil outcomes are retained and fail the component gate. No signing, native Calendar/File, physical iPadOS, minimum OS, historical ARM64 or whole15-action acceptance credit."
     }
   ]
 }

@@ -1,3 +1,17 @@
+## 2026-12-04 — Pure Calendar Attachments variable extension
+
+Implemented `pureSetEventAttachments` through the unchanged original DSL,
+canonical source `9dd990ceea0155e4843bbfe288a2e1e626d21727`. Native Attachments is a
+variable-state parameter; both input references use the existing exact attachment
+encoder and named-producer guard. One seven-invocation batch had the expected
+exits and ten unique original-artifact methods PASS. All seven actions/four
+setters, Boolean File-picker parameters, seven UUIDs/eight backward links and
+whole baseline header matched. The original generic setter still emits the
+wrong StartDate key; global and nil outputs remain explicitly unsupported.
+No file picker or Calendar operation ran. See `tools/pure-pack-attachments/`
+for source, qualification and producer/review hashes. Native/physical acceptance
+and remaining action coverage stay open.
+
 ## 2026-12-04 — Pure textual Calendar Location extension
 
 Implemented `pureSetEventLocation` in the original external DSL, canonical
