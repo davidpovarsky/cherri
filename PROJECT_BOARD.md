@@ -1,3 +1,24 @@
+## 2026-12-04 — Pure URL setters: source checkpoint, qualification pending
+
+Canonical source `5c0661653f1a07875e2940756c8dc439e12a96a2` adds two opt-in fixed URL setters and a
+strict read-only wire gate in `tools/pure-pack-urls`. The module uses the original
+Pure text encoder and native Calendar/Reminder URL parameter keys. It preserves
+literal URL spelling and typed token references; Pure and the frozen Pack are
+unchanged.
+
+The initial original compiler batch remains FAIL. The acceptance fixture
+compiled to 17 actions, then the baseline fixture failed because its include
+path used double quotes. That fixture is corrected in the checkpoint. Eleven
+distinct component methods passed on synthetic data only; the complete strict
+comparison against actual original artifacts has not run.
+
+The reviewed continuation selects only the corrected baseline and three
+previously unstarted cases. All four are NOT_RUN after transport access was
+blocked before compiler dispatch. There are two actual compiler calls so far.
+The original failure, streams, source preimages and exact continuation packet
+are preserved. This is a reviewable pending checkpoint, with no native runtime,
+physical iPadOS, signing or full action-matrix acceptance claim.
+
 ## 2026-12-04 — Pure Calendar Duration quantity extension
 
 Implemented `pureSetEventDuration` through the original `qty` encoder, with a
