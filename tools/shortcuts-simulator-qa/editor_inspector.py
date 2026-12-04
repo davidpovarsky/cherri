@@ -431,6 +431,21 @@ def capture_coverage_issues(nodes, coverage):
         observed = set(pages)
         if len(observed) != total or min(observed, default=0) != 1 or max(observed, default=0) != total:
             issues.append("AX_CAPTURE_PAGE_INVENTORY_MISMATCH")
+    bottom = coverage.get("bottomReachedEvidence")
+    valid_bottom = bottom == "SINGLE_PAGE_NO_SCROLL_CONTAINER" and valid_total and total == 1
+    # The collector appends the terminal page before recording this marker.
+    # Bound the numeric formatting by the observed nodes, not an untrusted total.
+    if isinstance(bottom, str) and valid_total and 1 < total <= len(nodes):
+        marker, separator, payload = bottom.partition(":")
+        signals = payload.split("+", 3)
+        allowed_signals = {"IDENTICAL_VISIBLE_LABEL_FRAME_DIGEST",
+                           "ZERO_LAST_CARD_Y_DELTA", "BOTTOM_ANCHOR_28_VISIBLE"}
+        valid_bottom = (separator == ":" and marker == f"MULTI_SIGNAL_STALL_AT_PAGE_{total}"
+                        and len(signals) == len(set(signals))
+                        and set(signals).issubset(allowed_signals)
+                        and (len(signals) >= 2 or "IDENTICAL_VISIBLE_LABEL_FRAME_DIGEST" in signals))
+    if not valid_bottom:
+        issues.append("EDITOR_BOTTOM_UNVERIFIED")
     return issues
 
 
