@@ -81,6 +81,9 @@ action 'appearance' toggleAppearance() {
     "operation": "toggle"
 }
 
+// [Doc]: [Display] Always On Display: Set or toggle Always On Display on a supported iPhone. Show When Run keeps the native default.
+action toggleSet !mac 'display.always-on.set' AlwaysOnDisplay 'OnValue'(bool ?showWhenRun: 'ShowWhenRun' = true)
+
 // [Doc]: [Display] Night Shift
 action toggleSet 'nightshift.set' NightShift 'OnValue'
 

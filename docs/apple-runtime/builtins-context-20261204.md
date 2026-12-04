@@ -136,7 +136,8 @@ guard now uses the same registered native unit enum without changing quantity or
 Duration semantics elsewhere. Its two previously failing unit cases now pass in
 both dialects through the production embedded API.
 
-The component build exported 511 canonical callables. The original schema
+The component build exported 511 canonical catalog entries: 503 named callables
+and eight compiler constructs. The original schema
 generator produced a derived registry used through a Go overlay; shared tracked
 outputs are generated once by the integration owner. The retained extraction
 binary predates the final action-local unit guard and is not a release binary.

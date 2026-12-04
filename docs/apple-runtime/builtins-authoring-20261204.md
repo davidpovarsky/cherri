@@ -32,11 +32,15 @@ an independent evidence fixture and is never used to build a product catalog.
 ## Refreshed inventory boundary
 
 The clean baseline
-`0ad88122d5ad35cd939f5e1a47fcedaae460a819` exposes 505 named catalog entries
-and 390 distinct native identifiers. The installed provider contains 432
-definitions: 392 bundled-provider and 40 legacy intent-provider definitions.
-316 have a matching named identifier in the baseline; 116 do not. Of those
-116, 78 belong to the bundled provider and 38 to the legacy intent provider.
+`0ad88122d5ad35cd939f5e1a47fcedaae460a819` exposes 505 catalog entries:
+497 named callables and eight compiler constructs. Their identifier fields have
+390 distinct values, 382 among named callables. Those catalog field values are
+not independently verified native identities merely because they are present.
+The installed provider contains 432 definitions: 392 bundled-provider and 40
+legacy intent-provider definitions. Of those, 316 native identifiers are
+represented in the baseline: 308 by named callables and eight by compiler
+constructs. The remaining 116 are unrepresented; 78 belong to the bundled
+provider and 38 to the legacy intent provider.
 
 The historical 118 gap is therefore not the current raw comparison. The
 116 comparison also includes third-party integrations, discontinued actions,
@@ -50,7 +54,8 @@ The isolated component was verified on the baseline above before committing.
 The recorded source hashes pin the three changed definition files, the test
 file and the metadata fixture. All four steps passed:
 
-1. Build the original compiler and export its live catalog (507 entries).
+1. Build the original compiler and export its live catalog (507 entries:
+   499 named callables and eight compiler constructs).
 2. Run the original `tools/language-schema` generator against that live
    catalog, writing its derived output to an evidence directory.
 3. Supply that generated registry through Go's file overlay mechanism, without
