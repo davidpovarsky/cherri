@@ -263,3 +263,17 @@ The existing contextual language-service APIs remain V2-oriented; Legacy
 compilation and provider activation do not imply complete Legacy editor-service
 support. Source integration and metadata validation do not establish a new
 native run, installed provider or released app version.
+
+### Apply Capture Date with a named image output
+
+When `describe` exposes the observed `image-output` variant for the existing
+ApplyCaptureDate intent, choose its exact native ID with `--parameter-variant`
+and keep observed-parameter opt-in and the normal provider activation gates.
+Supply the image as `{"reference":"renamedImage"}` and the observed JSON integer
+`1`; use the returned declarations and fragment through the original compiler.
+The document must define the earlier named output, and the compiler-output
+guard verifies its actual identity and order. A snippet alone does not verify
+that binding. Leaving the selector unset preserves the prior ShortcutInput
+profile. Do not coerce Boolean/default metadata into a wire value or select the
+unverified formatted CurrentDate shape. This is a source-bound provider shape,
+not native execution or installation evidence.
