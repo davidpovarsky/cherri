@@ -1,0 +1,6 @@
+#include 'apple-actions-pack-index.cherri'
+
+// Original Pure accepts this dynamic value; the bounded literal profile must reject it.
+const reminder = "public synthetic reminder"
+const priority = "High"
+const invalidDynamicPriority = pureSetReminderPriority(reminder, priority)
