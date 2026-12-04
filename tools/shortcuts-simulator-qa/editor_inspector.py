@@ -19,6 +19,7 @@ VERSION = "1.6"
 STRUCTURAL_KEYS = {"UUID", "OutputUUID", "GroupingIdentifier", "WFControlFlowMode",
                    "CustomOutputName", "OutputName"}
 CHROME_ROLES = {"NavigationBar", "Toolbar", "TabBar", "Keyboard", "SearchField"}
+TEXT_VALUE_ROLES = {"TextView", "TextField"}
 
 
 def digest(value):
@@ -250,6 +251,18 @@ def extract_cards(nodes, coverage):
                     value = n.get(key)
                     if readable(value) and value not in texts:
                         texts.append(value)
+            # Labels remain useful observations, but a card title or control
+            # label cannot prove the current value of a native parameter.
+            observed_value_controls = [n for n in nested if n.get("visible") is True
+                                       and n.get("elementTypeName") in TEXT_VALUE_ROLES | {"SecureTextField"}]
+            value_controls = [
+                {"nodeId": f"p{page}:n{n['nodeIndex']}",
+                 "role": n.get("elementTypeName"), "value": n["value"]}
+                for n in observed_value_controls if n.get("elementTypeName") in TEXT_VALUE_ROLES
+                and n.get("geometryValid") is not False
+                and contains(frame(node), frame(n)) and contains(canvas, frame(n))
+                and readable(n.get("value"))
+            ]
             identities = sorted(set(node.get("nativeUUIDDigests", [])))
             native_ids = [node["nativeActionIdentifier"]] if node.get("nativeActionIdentifier") else []
             # Descendant hints never establish the card's identity, but a
@@ -273,6 +286,8 @@ def extract_cards(nodes, coverage):
                     "frame": node.get("frame"), "texts": list(texts),
                     "fullyVisible": contains(canvas, frame(node)),
                     "axTree": observation_tree(node, nested, page),
+                    "valueControls": value_controls,
+                    "observedValueControlCount": len(observed_value_controls),
                 }],
                 "evidence": [{"kind": "AX", "page": page, "nodeId": f"p{page}:n{node['nodeIndex']}"}],
             })
@@ -410,14 +425,34 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
                 # history, never as synthetic evidence for a complete card.
                 seen = (all(parameter["value"] in capture["texts"] for capture in complete_captures)
                         if complete_captures else parameter["value"] in card["texts"])
-                value_evidence = [evidence for evidence in card["evidence"]
-                                  if not complete_captures or any(
-                                      capture["page"] == evidence["page"] and
-                                      capture["nodeId"] == evidence["nodeId"] for capture in complete_captures)]
+                captures = complete_captures or card["observations"]
+                value_seen = all(any(control["value"] == parameter["value"]
+                                     for control in capture["valueControls"])
+                                 for capture in captures)
+                # Without a source-independent field-to-key mapping, two
+                # parameters or two controls cannot establish an assignment.
+                # Never infer that mapping from the expected plist's values.
+                single_value_binding = bool(complete_captures) and len(values) == 1 and not hidden and all(
+                    capture["observedValueControlCount"] == 1 and len(capture["valueControls"]) == 1
+                    for capture in complete_captures)
+                value_evidence = [
+                    {"kind": "AX", "page": capture["page"], "nodeId": control["nodeId"],
+                     "role": control["role"], "field": "value"}
+                    for capture in captures for control in capture["valueControls"]
+                    if control["value"] == parameter["value"]
+                ] if value_seen else []
+                # Preserve the existing capture-level evidence contract;
+                # valueEvidence adds the exact control/field proof separately.
+                capture_evidence = [evidence for evidence in card["evidence"]
+                                    if any(capture["page"] == evidence["page"] and
+                                           capture["nodeId"] == evidence["nodeId"] for capture in captures)]
                 parameter_status = ("AMBIGUOUS" if capture_conflict else
-                    "MATCH" if seen and identity_bound else "AX_UNEXPOSED" if seen else "HIDDEN")
+                    "MATCH" if value_seen and single_value_binding and identity_bound else
+                    "AX_UNEXPOSED" if seen or value_seen else "HIDDEN")
                 row["visibleParameters"].append({**parameter, "status": parameter_status,
-                    "observedTextPresent": seen, "evidence": value_evidence if seen else []})
+                    "observedTextPresent": seen, "observedValuePresent": value_seen,
+                    "binding": "SINGLE_VISIBLE_VALUE_CONTROL" if single_value_binding else "UNPROVEN_PARAMETER_ASSIGNMENT",
+                    "evidence": capture_evidence if value_seen else [], "valueEvidence": value_evidence})
             all_values_seen = all(p["status"] == "MATCH" for p in row["visibleParameters"])
             if identity_conflict:
                 row["status"] = "MISMATCH"
