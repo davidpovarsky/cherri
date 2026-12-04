@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "observationKind": "sanitized-native-shortcut-parameter-shapes",
+  "runtimeExecution": "NOT_RUN",
+  "privateValuesIncluded": false,
+  "sourceManifestSHA256": "766ac82ef7d92f50a894e50bc84d3fed9cc2d375f81ffe2771dbe8a5a6de5f39",
+  "source": {
+    "manifestIndex": 26,
+    "sha256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+    "bytes": 328270,
+    "transport": "binary-plist"
+  },
+  "sanitizedLedgerSHA256": "032d0a5d9aee77031c1b7458cc076cda7b38bb115b5c8a4a4619d6b8a0c73d52",
+  "metadata": {
+    "macOS": {
+      "path": "docs/apple-runtime/macos-27/app-provided-actions.json",
+      "sha256": "26b3124606eda104fe071321d21ac5f59c19ded7a545323c8f9e6fbeeaa08204",
+      "version": "27.0.1",
+      "build": "26A434",
+      "generatedAt": "2026-10-15T22:00:21.170387+00:00"
+    },
+    "publicRegistry": {
+      "path": "docs/apple-runtime/macos-27/toolkit-apple-actions.json",
+      "sha256": "f2f5765641e6700c29f481fa6d589ccd8a378adb8b231ddfab2fcbbef95a34b0"
+    },
+    "iOS": {
+      "platform": {
+        "name": "iOS",
+        "version": "27.0",
+        "build": "24A434"
+      },
+      "simulatorLaunch": "NOT_PERFORMED",
+      "source": {
+        "bundleIdentifier": "com.apple.shortcuts",
+        "bundlePath": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/Applications/Shortcuts.app",
+        "version": "10.0",
+        "build": "5037.109",
+        "metadataPath": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/Applications/Shortcuts.app/Metadata.appintents/extract.actionsdata",
+        "metadataSHA256": "930413f36e811d0345f4c451ec33085d9f1f849c5773907810a3dde807310889",
+        "infoPlistSHA256": "73611c44e93207f30681d8c0e217379a7104091035355fe1e9f3ae44fe9a192d",
+        "actions": 14
+      },
+      "action": {
+        "intent": "DeleteWorkflowAction",
+        "discoverable": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "capabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "types": [
+          {
+            "array": {
+              "wrapper": {
+                "capabilities": 3,
+                "memberValueType": {
+                  "entity": {
+                    "wrapper": {
+                      "typeName": "WFWorkflowReference"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "records": [
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 447,
+      "outerIdentifier": "com.apple.shortcuts.DeleteWorkflowAction",
+      "parametersPresent": true,
+      "parameterKeys": [
+        "AppIntentDescriptor",
+        "UUID",
+        "entities"
+      ],
+      "descriptorPresent": true,
+      "observedDescriptor": {
+        "Name": "Shortcuts",
+        "BundleIdentifier": "com.apple.shortcuts",
+        "AppIntentIdentifier": "DeleteWorkflowAction",
+        "TeamIdentifier": "0000000000"
+      },
+      "parameterShapes": {
+        "UUID": {
+          "type": "string"
+        },
+        "entities": {
+          "type": "dictionary",
+          "fields": {
+            "Value": {
+              "type": "dictionary",
+              "fields": {
+                "OutputUUID": {
+                  "type": "string"
+                },
+                "Type": {
+                  "type": "string",
+                  "nativeWireToken": "ActionOutput"
+                },
+                "OutputName": {
+                  "type": "string"
+                }
+              }
+            },
+            "WFSerializationType": {
+              "type": "string",
+              "nativeWireToken": "WFTextTokenAttachment"
+            }
+          }
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "defaults": "NOT_INFERRED",
+      "runtimeExecution": "NOT_RUN",
+      "observedBooleanArguments": {},
+      "observedOperation": {}
+    },
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 452,
+      "outerIdentifier": "com.apple.shortcuts.DeleteWorkflowAction",
+      "parametersPresent": true,
+      "parameterKeys": [
+        "AppIntentDescriptor",
+        "UUID",
+        "entities"
+      ],
+      "descriptorPresent": true,
+      "observedDescriptor": {
+        "Name": "Shortcuts",
+        "BundleIdentifier": "com.apple.shortcuts",
+        "AppIntentIdentifier": "DeleteWorkflowAction",
+        "TeamIdentifier": "0000000000"
+      },
+      "parameterShapes": {
+        "UUID": {
+          "type": "string"
+        },
+        "entities": {
+          "type": "dictionary",
+          "fields": {
+            "Value": {
+              "type": "dictionary",
+              "fields": {
+                "OutputUUID": {
+                  "type": "string"
+                },
+                "Type": {
+                  "type": "string",
+                  "nativeWireToken": "ActionOutput"
+                },
+                "OutputName": {
+                  "type": "string"
+                }
+              }
+            },
+            "WFSerializationType": {
+              "type": "string",
+              "nativeWireToken": "WFTextTokenAttachment"
+            }
+          }
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "defaults": "NOT_INFERRED",
+      "runtimeExecution": "NOT_RUN",
+      "observedBooleanArguments": {},
+      "observedOperation": {}
+    }
+  ],
+  "supportedAuthoringSubset": "ActionOutput references generated by the original compiler; literal entities and lists, Ask and other reference kinds are not established by these observations.",
+  "syntheticTests": "Compiler-authored workflows supply their own UUIDs and output names. Negative mutations are deliberately synthetic and are not Apple observations."
+}

@@ -2462,6 +2462,32 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "deleteShortcuts",
+      "identifier": "com.apple.shortcuts.DeleteWorkflowAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_delete_shortcuts_test.go",
+        "testdata/apple-app-intents-native/corpus/delete-shortcuts-observation.json",
+        "testdata/apple-app-intents-native/corpus/README.md"
+      ],
+      "firstForkCommit": "9c231efbad97aec23eb0ece123b2415c73b8f268",
+      "change": "Add Apple's original DeleteWorkflowAction with its native descriptor and required entities array, using the original plain action-output encoder and an action-local reference guard.",
+      "reason": "Two original Apple shortcut records and independent first-party macOS/iOS source metadata verify a missing canonical action and its supported output-attachment wire contract.",
+      "evidence": "Original native descriptor and parameter shape: testdata/apple-app-intents-native/corpus/delete-shortcuts-observation.json (source26 SHA5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351, action indices447/452); public outer-ID registration and required workflow-reference array contract: docs/apple-runtime/macos-27/{toolkit-apple-actions.json,app-provided-actions.json}; retained iOS27 metadata projection and exact hashes in the sanitized fixture; compiler and verification boundaries in the corpus README.",
+      "notes": [
+        "Original compiler/catalog/schema steps passed; the affected-only continuation passed all18 required leaf cases (30 named tests including parents), without failures, skips or unterminated tests. Receipt4fa126bd616f9f5fb65626f92d356d7f902b4523f180a35b105df16bbaf207a6 preserves the original failed oracle receipt and earlier passing evidence. Counts overlap and are not cumulative; prior161 App Intent cases were not replayed.",
+        "Accepts only plain ActionOutput references through the existing compiler, including original immutable V2 snapshots. The wire shape and producer link do not statically establish runtime Shortcut entity contents.",
+        "Unsupported direct literal entity/list, mutable/global, Ask and selected/coerced attachment shapes remain rejected by named authoring and preserved by the existing exact lossless raw import path.",
+        "Native action execution, deletion, signing and device acceptance NOT_RUN. Private workflow UUIDs, names, values and original files are excluded from public artifacts."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
