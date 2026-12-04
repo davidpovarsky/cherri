@@ -3,6 +3,7 @@ package main
 import (
 	"archive/zip"
 	"encoding/json"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -1556,4 +1557,252 @@ func TestFinalProvenancePublicationFormatDispatch(t *testing.T) {
 			t.Fatal(err)
 		}
 	})
+}
+
+// The six workflow cohorts below are synthetic intake controls sized like a
+// complete release, including branch/main Build artifacts and local products.
+// They are not real publication, privacy, native, or acceptance evidence.
+func finalProvenanceReleaseArtifactFixture(t *testing.T) (*finalProvenanceFixture, publicationSecurityExpected) {
+	t.Helper()
+	f := finalProvenanceFixtureNew(t)
+	security := publicationSecurityExpected{
+		ArtifactLists:  map[string]string{},
+		PublicArchives: map[string]map[string]publicationPublicMember{},
+	}
+	groups := []struct {
+		key, role, workflow, event string
+		count                      int
+	}{
+		{"build", "implementation", "build-test.yml", "push", 25},
+		{"build-main", "implementation", "build-test.yml", "push", 25},
+		{"skill", "implementation", "openminis-skill.yml", "workflow_dispatch", 8},
+		{"app", "implementation", "ios-build.yml", "workflow_dispatch", 6},
+		{"runtime", "implementation", "ios-shortcuts-runtime-poc.yml", "workflow_dispatch", 3},
+		{"pages", "docs", "pages.yml", "workflow_dispatch", 1},
+	}
+	for index, group := range groups {
+		source := f.expected.Sources[group.role]
+		run := finalProvenanceRun{
+			Original: group.key + "-run", Repository: source.Repository, ID: int64(9001 + index),
+			Attempt: 1, WorkflowID: int64(7001 + index), WorkflowPath: ".github/workflows/" + group.workflow,
+			Event: group.event, SourceSHA: source.SHA, Status: "completed", Conclusion: "success",
+		}
+		metadata := group.key + "-artifact-list"
+		if index == 0 {
+			run = f.expected.Runs["build"]
+			metadata = "artifacts"
+		}
+		f.expected.Runs[group.key] = run
+		runURL := fmt.Sprintf("https://github.com/%s/actions/runs/%d", run.Repository, run.ID)
+		f.put(t, run.Original, map[string]any{
+			"id": run.ID, "run_attempt": run.Attempt, "workflow_id": run.WorkflowID,
+			"head_sha": run.SourceSHA, "repository": map[string]any{"full_name": run.Repository},
+			"path": run.WorkflowPath, "event": run.Event, "status": run.Status,
+			"conclusion": run.Conclusion, "html_url": runURL,
+		})
+		rows := make([]any, 0, group.count)
+		for ordinal := 0; ordinal < group.count; ordinal++ {
+			id := fmt.Sprintf("%s-artifact-%02d", group.key, ordinal)
+			fileID, artifactID := id+"-bytes", int64(8100+index*100+ordinal)
+			if index == 0 && ordinal == 0 {
+				id, fileID, artifactID = "build-evidence", "implementation-artifact", 8001
+			}
+			body := []byte(fmt.Sprintf("{\"synthetic\":true,\"cohort\":%q,\"ordinal\":%d}\n", group.key, ordinal))
+			archive, members := ciTestZIP(t, map[string][]byte{"public-metadata.json": body}, zip.Store)
+			f.putBytes(t, fileID, archive)
+			pin := f.expected.Files[fileID]
+			apiURL := fmt.Sprintf("https://api.github.com/repos/%s/actions/artifacts/%d", run.Repository, artifactID)
+			rows = append(rows, map[string]any{
+				"id": artifactID, "name": id, "expired": false, "size_in_bytes": pin.Bytes,
+				"digest":       "sha256:" + pin.SHA256,
+				"workflow_run": map[string]any{"id": run.ID, "head_sha": run.SourceSHA},
+				"url":          apiURL, "archive_download_url": apiURL + "/zip",
+			})
+			f.expected.Artifacts[id] = finalProvenanceArtifact{
+				File: fileID, Role: group.role, SourceSHA: source.SHA, Availability: "github",
+				Run: group.key, Metadata: metadata, ID: artifactID, Name: id,
+				URL: fmt.Sprintf("%s/artifacts/%d", runURL, artifactID),
+			}
+			security.PublicArchives[id] = publicationTestMembers(members, "public-metadata")
+		}
+		f.put(t, metadata, map[string]any{"total_count": group.count, "artifacts": rows})
+		security.ArtifactLists[group.key] = metadata
+	}
+	if len(f.expected.Runs) != 6 || len(f.expected.Artifacts) != 70 || len(security.PublicArchives) != 68 {
+		t.Fatal("synthetic complete release inventory changed")
+	}
+	f.pin(t)
+	return f, security
+}
+
+func TestFinalProvenanceReleaseArtifactCapacity(t *testing.T) {
+	t.Run("complete release preserves every artifact and original failed ledger", func(t *testing.T) {
+		f, _ := finalProvenanceReleaseArtifactFixture(t)
+		before, err := os.ReadFile(f.manifest.Files["report"])
+		if err != nil {
+			t.Fatal(err)
+		}
+		result := f.evaluate()
+		if result.Status != "PASSED" || len(result.Artifacts) != 70 || len(result.Runs) != 6 {
+			t.Fatalf("complete release delivery: %s %s; artifacts=%d runs=%d", result.Status, result.Detail, len(result.Artifacts), len(result.Runs))
+		}
+		if result.FormalAcceptanceGranted || result.CheckoutProvenanceGranted || result.OriginalClosureComplete ||
+			result.StatusCounts["FAILED"] != 2 || result.StatusCounts["NOT_RUN"] != 1 || len(result.Ledger) != 179 {
+			t.Fatal("larger inventory promoted or discarded original failed facts")
+		}
+		after, err := os.ReadFile(f.manifest.Files["report"])
+		if err != nil || !reflect.DeepEqual(before, after) {
+			t.Fatal("original local ledger changed")
+		}
+	})
+
+	for _, consumer := range []string{"CI03", "CI04"} {
+		t.Run(consumer+" loads complete independently pinned inventory", func(t *testing.T) {
+			f, security := finalProvenanceReleaseArtifactFixture(t)
+			f.expected.Ledger = nil
+			f.manifest.Ledger, f.manifest.Limitations = nil, nil
+			var manifest, expected any
+			if consumer == "CI03" {
+				manifest = ciIdentityManifest{Schema: "cherri-ci03-locators/1", Bindings: f.manifest}
+			} else {
+				manifest = publicationSecurityManifest{Schema: "cherri-ci04-locators/1", Bindings: f.manifest}
+			}
+			mraw, err := json.Marshal(manifest)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err = os.WriteFile(f.config.ManifestPath, mraw, 0600); err != nil {
+				t.Fatal(err)
+			}
+			if consumer == "CI03" {
+				expected = ciIdentityExpected{Schema: "cherri-ci03-expected/1", ManifestSHA256: finalProvenanceDigest(mraw), Bindings: f.expected}
+			} else {
+				expected = publicationSecurityExpected{Schema: "cherri-ci04-expected/1", ManifestSHA256: finalProvenanceDigest(mraw), Bindings: f.expected}
+			}
+			eraw, err := json.Marshal(expected)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err = os.WriteFile(f.config.ExpectedPath, eraw, 0600); err != nil {
+				t.Fatal(err)
+			}
+			var in *finalProvenanceInputs
+			if consumer == "CI03" {
+				in, _, err = ciIdentityLoad(ciIdentityConfig{f.config.ExpectedPath, finalProvenanceDigest(eraw), f.config.ManifestPath}, f.output)
+			} else {
+				in, _, err = publicationSecurityLoad(publicationSecurityConfig{f.config.ExpectedPath, finalProvenanceDigest(eraw), f.config.ManifestPath}, f.output)
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(in.Expected.Artifacts) != 70 || len(in.Expected.Runs) != 6 {
+				t.Fatal("a consumer truncated the complete inventory")
+			}
+			if err = finalProvenanceValidateRunsAndArtifacts(in); err != nil {
+				t.Fatal(err)
+			}
+			if err = publicationValidateArtifactInventory(in, security); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+
+	for _, scenario := range []string{"missing last bytes", "tampered last bytes", "wrong last source", "duplicate published identity", "wrong independent authority"} {
+		t.Run(scenario, func(t *testing.T) {
+			f, _ := finalProvenanceReleaseArtifactFixture(t)
+			key := "pages-artifact-00"
+			artifact := f.expected.Artifacts[key]
+			switch scenario {
+			case "missing last bytes":
+				if err := os.Remove(f.manifest.Files[artifact.File]); err != nil {
+					t.Fatal(err)
+				}
+			case "tampered last bytes":
+				if err := os.WriteFile(f.manifest.Files[artifact.File], []byte("tampered synthetic artifact\n"), 0600); err != nil {
+					t.Fatal(err)
+				}
+			case "wrong last source":
+				artifact.SourceSHA = strings.Repeat("e", 40)
+				f.expected.Artifacts[key] = artifact
+				f.pin(t)
+			case "duplicate published identity":
+				copy := f.expected.Artifacts["build-evidence"]
+				copy.Name = "duplicate-public-identity"
+				f.expected.Artifacts[key] = copy
+				f.pin(t)
+			case "wrong independent authority":
+				f.config.ExpectedSHA256 = strings.Repeat("e", 64)
+			}
+			if result := f.evaluate(); result.Status == "PASSED" {
+				t.Fatalf("%s acquired delivery credit beyond the old artifact boundary", scenario)
+			}
+		})
+	}
+
+	for _, scenario := range []string{"published artifact omitted", "current run list omitted", "known raw payload beyond old boundary"} {
+		t.Run(scenario, func(t *testing.T) {
+			f, security := finalProvenanceReleaseArtifactFixture(t)
+			in, err := finalProvenanceLoad(f.config, f.output)
+			if err != nil {
+				t.Fatal(err)
+			}
+			switch scenario {
+			case "published artifact omitted":
+				delete(in.Expected.Artifacts, "pages-artifact-00")
+				delete(security.PublicArchives, "pages-artifact-00")
+				if err = publicationValidateArtifactInventory(in, security); err == nil || err.Error() != "CI04_PUBLISHED_ARTIFACT_OMITTED" {
+					t.Fatalf("full public inventory omission: %v", err)
+				}
+			case "current run list omitted":
+				delete(security.ArtifactLists, "pages")
+				if err = publicationValidateArtifactInventory(in, security); err == nil {
+					t.Fatal("last current run omitted from privacy scope")
+				}
+			case "known raw payload beyond old boundary":
+				key := "pages-artifact-00"
+				artifact := in.Expected.Artifacts[key]
+				data, err := os.ReadFile(in.Manifest.Files[artifact.File])
+				if err != nil {
+					t.Fatal(err)
+				}
+				members := security.PublicArchives[key]
+				member := members["public-metadata.json"]
+				raw := map[string]int64{member.SHA256: member.Bytes}
+				_, _, err = publicationInspectMembers(data, members, raw, 0, &ciExpandedBudget{Limit: 1024 * 1024})
+				if err == nil || !strings.Contains(err.Error(), "KNOWN_RAW") {
+					t.Fatalf("known raw payload escaped privacy inspection: %v", err)
+				}
+			}
+		})
+	}
+
+	for _, scenario := range []string{"513 artifacts", "513 files", "33 runs", "empty artifacts"} {
+		t.Run(scenario, func(t *testing.T) {
+			f, _ := finalProvenanceReleaseArtifactFixture(t)
+			switch scenario {
+			case "513 artifacts":
+				for len(f.expected.Artifacts) < 513 {
+					key := fmt.Sprintf("bounded-artifact-%03d", len(f.expected.Artifacts))
+					f.expected.Artifacts[key] = f.expected.Artifacts["compiler-artifact"]
+				}
+			case "513 files":
+				for len(f.expected.Files) < 513 {
+					key := fmt.Sprintf("bounded-file-%03d", len(f.expected.Files))
+					f.expected.Files[key] = f.expected.Files["compiler-artifact"]
+					f.manifest.Files[key] = f.manifest.Files["compiler-artifact"]
+				}
+			case "33 runs":
+				for len(f.expected.Runs) < 33 {
+					key := fmt.Sprintf("bounded-run-%02d", len(f.expected.Runs))
+					f.expected.Runs[key] = f.expected.Runs["build"]
+				}
+			case "empty artifacts":
+				f.expected.Artifacts = map[string]finalProvenanceArtifact{}
+			}
+			f.pin(t)
+			if _, err := finalProvenanceLoad(f.config, f.output); err == nil || err.Error() != "incomplete independent delivery inventory" {
+				t.Fatalf("bounded inventory rejected at the wrong boundary: %v", err)
+			}
+		})
+	}
 }

@@ -790,3 +790,79 @@ func TestDocumentationCanonicalGeneratorUsesPinnedInputs(t *testing.T) {
 		}
 	})
 }
+
+// These are synthetic intake controls. They exercise the real strict manifest
+// parser and immutable Git-byte binding, not an actual compiler or D03 release.
+func TestDocumentationManifestCompilerBinaryPinCompatibility(t *testing.T) {
+	var digest = strings.Repeat("b", 64)
+	for _, test := range []struct {
+		name      string
+		present   bool
+		value     any
+		unknown   bool
+		duplicate bool
+		tamper    bool
+		wantError string
+	}{
+		{name: "historical-omitted"},
+		{name: "current-committed-digest", present: true, value: digest},
+		{name: "empty-digest", present: true, value: "", wantError: "invalid compiler binary digest"},
+		{name: "null-digest", present: true, value: nil, wantError: "invalid compiler binary digest"},
+		{name: "short-digest", present: true, value: strings.Repeat("b", 63), wantError: "invalid compiler binary digest"},
+		{name: "uppercase-digest", present: true, value: strings.Repeat("B", 64), wantError: "invalid compiler binary digest"},
+		{name: "number-digest", present: true, value: 42, wantError: "invalid compiler binary digest"},
+		{name: "array-digest", present: true, value: []string{digest}, wantError: "invalid compiler binary digest"},
+		{name: "unknown-field-still-rejected", present: true, value: digest, unknown: true, wantError: "unknown field"},
+		{name: "duplicate-digest-still-rejected", present: true, value: digest, duplicate: true, wantError: "invalid documentation compatibility manifest"},
+		{name: "artifact-digest-must-match-commit", present: true, value: digest, tamper: true, wantError: "manifest artifact differs"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			var model = newDocumentationIntakeModel(t)
+			var manifest map[string]any
+			if err := json.Unmarshal(model.appBytes["documentation-compatibility-manifest.json"], &manifest); err != nil {
+				t.Fatal(err)
+			}
+			if test.present {
+				manifest["compilerBinarySHA256"] = test.value
+			}
+			if test.unknown {
+				manifest["unreviewedCompilerAuthority"] = digest
+			}
+			var data = documentationModelJSON(t, manifest)
+			if test.duplicate {
+				data = append(bytes.TrimSuffix(bytes.TrimSpace(data), []byte("}")), []byte(`,"compilerBinarySHA256":"`+digest+`"}`)...)
+			}
+			if !json.Valid(data) {
+				t.Fatal("manifest control must remain syntactically valid JSON")
+			}
+			var root = resolveRepoRoot()
+			documentationModelWrite(t, filepath.Join(root, "skills/cherri-shortcuts/compatibility-manifest.json"), data)
+			documentationModelGit(t, root, "add", "skills/cherri-shortcuts/compatibility-manifest.json")
+			documentationModelGit(t, root, "commit", "--allow-empty", "-q", "-m", "Synthetic manifest binary pin control")
+			var implementation = documentationModelGit(t, root, "rev-parse", "HEAD")
+			model.app.ImplementationSHA, model.manifest.ImplementationSHA = implementation, implementation
+			if test.tamper {
+				manifest["compilerBinarySHA256"] = strings.Repeat("c", 64)
+				data = documentationModelJSON(t, manifest)
+			}
+			var pins, err = documentationManifestPins(model.app, &model.manifest, data)
+			if test.wantError != "" {
+				if err == nil || !strings.Contains(err.Error(), test.wantError) {
+					t.Fatalf("expected %q, got %v", test.wantError, err)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if test.present {
+				var actual string
+				if err := json.Unmarshal(pins.CompilerBinarySHA256, &actual); err != nil || actual != digest {
+					t.Fatalf("committed digest was not retained: %s, %v", pins.CompilerBinarySHA256, err)
+				}
+			} else if len(pins.CompilerBinarySHA256) != 0 {
+				t.Fatal("historical manifest acquired an invented compiler digest")
+			}
+		})
+	}
+}

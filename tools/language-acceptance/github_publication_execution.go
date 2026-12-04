@@ -117,6 +117,8 @@ func ownedBaselinePublicationContext(expected baselineExpected) bool {
 		return strings.HasPrefix(s.PublishedRef, "refs/heads/agent/") && len(expected.Files) == 64
 	case githubCreateOnlyFormat:
 		return githubOwnedRef(s.PublishedRef) && githubPublicationInventory(p, expected.Files, true)
+	case githubBlobCreateOnlyFormat:
+		return githubOwnedRef(s.PublishedRef) && githubBlobPublicationInventory(p, expected.Files, true)
 	default:
 		return false
 	}

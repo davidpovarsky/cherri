@@ -24,6 +24,11 @@ const finalProvenanceTestID = "tools/language-acceptance:verifyFinalDelivery"
 const finalProvenanceScope = "Repository delivery integrity only; no CI03, CI04, RP49, BRG31, Apple, model-quality, or global closure credit"
 const finalProvenanceTrustBoundary = "independent authenticated operator context; file hashes are integrity checks, not authentication"
 
+// A complete release includes branch/main workflow artifacts and local products.
+// Artifact metadata shares the existing pinned-file inventory bound; per-file
+// byte limits and every independent integrity/privacy check remain unchanged.
+const finalProvenanceInventoryLimit = 512
+
 var finalProvenanceEnvironment = []string{
 	"CHERRI_FINAL_PROVENANCE_EXPECTED", "CHERRI_FINAL_PROVENANCE_EXPECTED_SHA256", "CHERRI_FINAL_PROVENANCE_MANIFEST",
 }
@@ -34,6 +39,8 @@ var finalProvenanceSources = []string{
 	"tools/language-acceptance/final_provenance_execution_test.go",
 	"tools/language-acceptance/github_publication_execution.go",
 	"tools/language-acceptance/github_publication_execution_test.go",
+	"tools/language-acceptance/github_blob_publication_execution.go",
+	"tools/language-acceptance/github_blob_publication_execution_test.go",
 	"tools/language-acceptance/ci_identity_execution.go",
 	"tools/language-acceptance/ci_identity_execution_test.go",
 	"tools/language-acceptance/main.go", "tools/language-acceptance/evidence_map.go",
@@ -457,7 +464,7 @@ func finalProvenanceLoadBindings(in *finalProvenanceInputs, outputDirectory stri
 	if in.Bytes == nil {
 		in.Bytes = map[string][]byte{}
 	}
-	if len(e.Sources) != 3 || len(e.Publications) != 3 || len(e.Files) == 0 || len(e.Files) > 512 || len(e.Artifacts) == 0 || len(e.Artifacts) > 64 || len(e.Runs) == 0 || len(e.Runs) > 32 {
+	if len(e.Sources) != 3 || len(e.Publications) != 3 || len(e.Files) == 0 || len(e.Files) > finalProvenanceInventoryLimit || len(e.Artifacts) == 0 || len(e.Artifacts) > finalProvenanceInventoryLimit || len(e.Runs) == 0 || len(e.Runs) > 32 {
 		return fmt.Errorf("incomplete independent delivery inventory")
 	}
 	for _, role := range []string{"implementation", "compiler", "docs"} {
@@ -583,6 +590,8 @@ func finalProvenanceValidatePublication(in *finalProvenanceInputs, role string) 
 	switch p.Format {
 	case githubCreateOnlyFormat:
 		return finalProvenanceGitHubPublication(in, p, s, o)
+	case githubBlobCreateOnlyFormat:
+		return finalProvenanceGitHubBlobPublication(in, p, s, o)
 	case "oracle-atomic-create-only/1":
 		return finalProvenanceOraclePublication(in, p, s, o)
 	case "windows-create-only-reconciled/1":

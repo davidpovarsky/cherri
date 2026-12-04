@@ -36,16 +36,17 @@ var documentationLanguage = regexp.MustCompile("^[a-z0-9_+-]*$")
 var documentationHex = regexp.MustCompile("^[0-9a-f]+$")
 
 type documentationPins struct {
-	SkillVersion         string `json:"skillVersion"`
-	LanguageVersion      string `json:"languageVersion"`
-	CatalogSchemaVersion string `json:"catalogSchemaVersion"`
-	SchemaFingerprint    string `json:"schemaFingerprint"`
-	CodecFingerprint     string `json:"codecFingerprint"`
-	CompilerRepo         string `json:"compilerRepo"`
-	CompilerCommit       string `json:"compilerCommit"`
-	DocsRepo             string `json:"docsRepo"`
-	DocsCommit           string `json:"docsCommit"`
-	MacroFingerprint     string `json:"macroFingerprint"`
+	SkillVersion         string          `json:"skillVersion"`
+	LanguageVersion      string          `json:"languageVersion"`
+	CatalogSchemaVersion string          `json:"catalogSchemaVersion"`
+	SchemaFingerprint    string          `json:"schemaFingerprint"`
+	CodecFingerprint     string          `json:"codecFingerprint"`
+	CompilerRepo         string          `json:"compilerRepo"`
+	CompilerCommit       string          `json:"compilerCommit"`
+	CompilerBinarySHA256 json.RawMessage `json:"compilerBinarySHA256,omitempty"`
+	DocsRepo             string          `json:"docsRepo"`
+	DocsCommit           string          `json:"docsCommit"`
+	MacroFingerprint     string          `json:"macroFingerprint"`
 }
 
 type documentationSourceFile struct {
@@ -166,6 +167,15 @@ func documentationManifestPins(record EvidenceRecord, manifest *EvidenceManifest
 		!documentationHash(pins.DocsCommit, 40) || !documentationHash(pins.SchemaFingerprint, 64) ||
 		!documentationHash(pins.CodecFingerprint, 64) || !documentationHash(pins.MacroFingerprint, 64) {
 		return pins, fmt.Errorf("non-canonical or incomplete documentation pins")
+	}
+	// Historical manifests predate this field. If present, it must be one
+	// complete string digest; null, empty, non-string and malformed values fail.
+	// The immutable Git-byte comparison below binds the field to this source.
+	if len(pins.CompilerBinarySHA256) != 0 {
+		var digest string
+		if err := json.Unmarshal(pins.CompilerBinarySHA256, &digest); err != nil || !documentationHash(digest, 64) {
+			return pins, fmt.Errorf("invalid compiler binary digest in documentation pins")
+		}
 	}
 	var source, err = documentationGitBlob(resolveRepoRoot(), record.ImplementationSHA, "skills/cherri-shortcuts/compatibility-manifest.json")
 	if err != nil || !bytes.Equal(data, source) {
