@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -23,12 +24,13 @@ def load_adapter():
     return module
 
 
-def shared_catalog(adapter, provider_path=None, enabled=False, platform="macos", include_observed_parameters=False):
+def shared_catalog(adapter, provider_path=None, enabled=False, platform="macos", include_observed_parameters=False,
+                   parameter_variants=None):
     rows = adapter.load_authoring_source()
     state = None
     if enabled or provider_path is not None:
         state = adapter.provider_state(provider_path, enabled, platform)
-    return rows, state, adapter.catalog(rows, state, include_observed_parameters)
+    return rows, state, adapter.catalog(rows, state, include_observed_parameters, parameter_variants)
 
 
 def search_catalog(catalog, query="", eligible_only=False):
@@ -53,7 +55,7 @@ def provenance(catalog, state):
               ("schema", "sourceSha256", "discoverySha256", "nativeDescriptorsSha256",
                "providerVersion", "count", "parameterCount", "descriptorSourceCount",
                "discoveryOnlyCount", "callableCount", "observedParameterProfileCount",
-               "parameterizedCallableCount", "enumCount")}
+               "parameterizedCallableCount", "enumCount", "observedParameterVariantCount")}
     # An installation's private bundle path is unnecessary for a consumer result.
     result["target"] = None if state is None else {
         key: state[key] for key in ("platform", "osVersion", "observedAt", "evidenceKind")}
@@ -147,6 +149,16 @@ def parameterized_call(adapter, item, arguments, mode):
             # These are existing compiler globals, not caller-defined producers.
             expressions.append(system if kind == "system-input-attachment" else
                                (('f' if mode == "v2" else '') + '"{CurrentDate}"'))
+        elif kind == "repeat-item-text-token":
+            if (type(value) is not dict or set(value) != {"system"}
+                    or type(value["system"]) is not str or value["system"] != parameter["sourceGlobal"]):
+                raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply the observed repeat-item system reference for " + parameter["name"])
+            expressions.append(('f' if mode == "v2" else '') + '"{' + parameter["sourceGlobal"] + '}"')
+        elif kind == "observed-real":
+            if (type(value) is not float or not math.isfinite(value)
+                    or value.hex() not in {v.hex() for v in parameter["values"]}):
+                raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply an observed real number for " + parameter["name"])
+            expressions.append(json.dumps(value, allow_nan=False))
         elif kind == "observed-integer":
             if type(value) is not int or value not in parameter["values"]:
                 raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply an observed integer for " + parameter["name"])
@@ -189,11 +201,14 @@ def selected_snippet(adapter, rows, state, catalog, name, mode, arguments=None):
     original = [row for row in rows if row["shortcutActionIdentifier"] == item["shortcutActionIdentifier"]]
     if len(original) != 1:
         raise adapter.GateError("E_ACTION_SELECTION", "The selected action lacks a unique authoring definition")
-    declarations = adapter.library(original, state, mode, parameterized)
+    variant = item.get("selectedParameterVariant")
+    variants = {item["shortcutActionIdentifier"]: variant} if variant is not None else None
+    declarations = adapter.library(original, state, mode, parameterized, variants)
+    repeat_context = (item.get("observedParameterProfile") or {}).get("requiredRepeatContext", [])
     result = {"schema": "cherri.actions-app-consumer-snippet/v1", "mode": mode,
               "catalog": provenance(catalog, state), "action": item,
               "insertionSnippet": call, "declarations": declarations,
-              "standaloneSource": None if bindings else declarations + "\n" + call + "\n",
+              "standaloneSource": None if bindings or repeat_context else declarations + "\n" + call + "\n",
               "signed": False, "imported": False, "executed": False,
               "nativeRuntimeVerified": False}
     if parameterized:
@@ -203,6 +218,8 @@ def selected_snippet(adapter, rows, state, catalog, name, mode, arguments=None):
                        "requiredBindings": bindings, "sourceFragment": call + "\n",
                        "observedParameterProfilesEnabled": True,
                        "sourceBindingsVerified": False})
+        if repeat_context:
+            result.update({"requiredRepeatContext": repeat_context, "sourceControlFlowVerified": False})
     return result
 
 
@@ -300,15 +317,18 @@ def main(argv=None):
         command.add_argument("--enable-actions-app", action="store_true")
         command.add_argument("--provider-state", type=Path)
         command.add_argument("--platform", choices=("macos", "ios", "visionos"), default="macos")
+        command.add_argument("--parameter-variant", action="append", default=[], metavar="NATIVE_ID=VARIANT",
+                             help="Select an observed alternative for one exact native action ID")
     docs = sub.add_parser("reference", help="Render a metadata-only Markdown reference from the same catalog")
     docs.add_argument("--query", default="")
     args = parser.parse_args(argv)
     try:
         adapter = load_adapter()
+        variants = adapter.parse_parameter_variants(getattr(args, "parameter_variant", None))
         rows, state, catalog = shared_catalog(adapter, getattr(args, "provider_state", None),
                                              getattr(args, "enable_actions_app", False),
                                              getattr(args, "platform", "macos"),
-                                             getattr(args, "enable_observed_parameters", False))
+                                             getattr(args, "enable_observed_parameters", False), variants)
         if args.command == "reference":
             print(reference(catalog, args.query), end="")
             return 0
@@ -328,6 +348,8 @@ def main(argv=None):
             if state is None:
                 raise adapter.GateError("E_PROVIDER_DISABLED", "Enable Actions and supply a current target-device inventory")
             options = {"include_observed_parameters": True} if args.enable_observed_parameters else {}
+            if variants:
+                options["parameter_variants"] = variants
             result = adapter.compile_source(args.compiler, args.source, args.output, args.mode, rows, state, **options)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0

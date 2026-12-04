@@ -441,6 +441,73 @@
     }
   ],
   "originalsInspectedAt": "2026-12-02T22:18:22.799605+00:00",
+  "parameterVariants": [
+    {
+      "appIntentDescriptor": {
+        "AppIntentIdentifier": "CreateColorImageIntent",
+        "BundleIdentifier": "com.sindresorhus.Actions",
+        "Name": "Actions",
+        "TeamIdentifier": "YG56YK5RN5"
+      },
+      "observedParameterKeys": [
+        "color",
+        "height",
+        "opacity",
+        "width"
+      ],
+      "parameterSourceProducerIndices": {
+        "height": 12,
+        "width": 12
+      },
+      "parameterWireProfile": {
+        "allObservedParametersRequired": true,
+        "nativeRuntimeVerified": false,
+        "parameters": [
+          {
+            "name": "color",
+            "nativeVariableName": "Repeat Item 3",
+            "sourceGlobal": "RepeatItem3",
+            "wireType": "repeat-item-text-token"
+          },
+          {
+            "name": "width",
+            "wireType": "output-attachment"
+          },
+          {
+            "name": "height",
+            "wireType": "output-attachment"
+          },
+          {
+            "name": "opacity",
+            "values": [
+              1.0
+            ],
+            "wireType": "observed-real"
+          }
+        ],
+        "referenceProducerPrecedesConsumer": true,
+        "requiredRepeatContext": [
+          "is.workflow.actions.repeat.count",
+          "is.workflow.actions.repeat.count",
+          "is.workflow.actions.repeat.each"
+        ]
+      },
+      "publicSource": {
+        "issueCreatedAt": "2024-01-07T17:15:12Z",
+        "issueRecordSha256": "e67e1a80a130ef66fdf9eced721f5635ae53a423d8fe5c9da1281f9e464bda9d",
+        "issueURL": "https://github.com/sindresorhus/Actions/issues/214",
+        "issueUpdatedAt": "2024-01-22T18:26:14Z",
+        "recordRetrievedAt": "2026-12-04T16:48:29.284280+00:00",
+        "recordSha256": "887ceddeae88b069415fe28253dcc5666f8c22f56620010771f284d09810517c",
+        "shortcutURL": "https://www.icloud.com/shortcuts/699a34a04f3e4f869ec91813c0f18d10",
+        "workflowClientVersion": "2206.0.6"
+      },
+      "shortcutActionIdentifier": "com.sindresorhus.Actions.CreateColorImageIntent",
+      "sourceActionIndex": 20,
+      "sourceInputSha256": "dea0989ac03859654a7f50319ebbb28dc611b1981d8ba47fa67fcf5f3d591783",
+      "variantIdentifier": "repeat-item-dimensions"
+    }
+  ],
   "parameterWireProfileScope": "Only observed parameter shapes and the independently published natural enum value; no private literals, output names, UUIDs, filenames or Shortcut bodies.",
   "parameterWireProfilesInspectedAt": "2026-12-04T05:59:34.721432+00:00",
   "providerVersionAtCreation": null,

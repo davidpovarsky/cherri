@@ -7,6 +7,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import plistlib
@@ -21,7 +22,7 @@ SOURCE_SHA256 = "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c06
 DISCOVERY = Path(__file__).parent / "source/4.0.1/actions-app-discovery.json"
 DISCOVERY_SHA256 = "b7ae529497094cf7f7636802918a090118da7348a7a7c14c16358bf2e2d62c04"
 NATIVE_DESCRIPTORS = Path(__file__).parent / "source/4.0.1/actions-app-native-descriptors.json"
-NATIVE_DESCRIPTORS_SHA256 = "ed62e119b92b2d01bd38346a352e9ace79f433f070a0d7344000e2f744d81ad0"
+NATIVE_DESCRIPTORS_SHA256 = "fd11ade245635df58640da202e7edc76540d81244c75cf33e1d612a979fed7bb"
 VERSION = "4.0.1"
 BUNDLE = "com.sindresorhus.Actions"
 TEAM = "YG56YK5RN5"
@@ -188,12 +189,12 @@ def load_authoring_source() -> list[dict]:
     return rows
 
 
-def parameter_profiles() -> dict[str, dict]:
+def _parameter_profiles(observations: list[dict]) -> dict[str, dict]:
     """Join bounded native observations to metadata, without inferring defaults."""
     discovery = load_discovery()
     metadata = {row["intentIdentifier"]: row for row in discovery["actions"]}
     result = {}
-    for observation in load_native_descriptors()["observations"]:
+    for observation in observations:
         profile = observation.get("parameterWireProfile")
         if profile is None:
             continue
@@ -212,8 +213,22 @@ def parameter_profiles() -> dict[str, dict]:
             if parameter["wireType"] not in {"single-output-text-token", "output-attachment",
                                              "positive-decimal-text", "observed-enum",
                                              "literal-text", "literal-boolean", "observed-integer",
-                                             "system-input-attachment", "current-date-text-token"}:
+                                             "system-input-attachment", "current-date-text-token",
+                                             "observed-real", "repeat-item-text-token"}:
                 raise GateError("E_PARAMETER_EVIDENCE", "The observed parameter shape is not supported")
+            if parameter["wireType"] == "observed-real":
+                values = parameter.get("values")
+                if (type(values) is not list or not values
+                        or any(type(v) is not float or not math.isfinite(v) for v in values)
+                        or len({v.hex() for v in values}) != len(values)):
+                    raise GateError("E_PARAMETER_EVIDENCE", "The observed real profile lacks exact real evidence")
+            if parameter["wireType"] == "repeat-item-text-token":
+                if (parameter.get("sourceGlobal") != "RepeatItem3"
+                        or parameter.get("nativeVariableName") != "Repeat Item 3"
+                        or profile.get("requiredRepeatContext") != [
+                            "is.workflow.actions.repeat.count", "is.workflow.actions.repeat.count",
+                            "is.workflow.actions.repeat.each"]):
+                    raise GateError("E_PARAMETER_EVIDENCE", "The repeat-item profile lacks its observed loop context")
             if parameter["wireType"] == "observed-integer":
                 values = parameter.get("values")
                 if (type(values) is not list or not values
@@ -241,12 +256,79 @@ def parameter_profiles() -> dict[str, dict]:
                             or any(re.fullmatch(r"[A-Za-z][A-Za-z0-9_ -]*", v) is None for v in accepted)):
                         raise GateError("E_PARAMETER_EVIDENCE", "Native enum metadata contradicts the observed string wire values")
             parameters.append(parameter)
+        if ("requiredRepeatContext" in profile
+                and not any(p["wireType"] == "repeat-item-text-token" for p in parameters)):
+            raise GateError("E_PARAMETER_EVIDENCE", "A repeat context requires an observed repeat-item parameter")
         result[observation["shortcutActionIdentifier"]] = {
             **profile, "parameters": parameters, "sourceSha256": NATIVE_DESCRIPTORS_SHA256,
             "sourceInputSha256": observation["sourceInputSha256"],
             "sourceActionIndex": observation["sourceActionIndex"],
             "unobservedParameters": [p["name"] for p in native["parameters"] if p["name"] not in names]}
     return result
+
+
+def parameter_variant_profiles() -> dict[str, dict[str, dict]]:
+    """Read alternatives for existing action identities from the same source."""
+    native = load_native_descriptors()
+    originals = {row["shortcutActionIdentifier"]: row for row in native["observations"]}
+    observations = native.get("parameterVariants", [])
+    if type(observations) is not list:
+        raise GateError("E_PARAMETER_VARIANT", "Native parameter variants must be an observation list")
+    result = {}
+    for observation in observations:
+        if type(observation) is not dict:
+            raise GateError("E_PARAMETER_VARIANT", "A native parameter variant must be an observation")
+        identifier, variant = observation.get("shortcutActionIdentifier"), observation.get("variantIdentifier")
+        original = originals.get(identifier) if type(identifier) is str else None
+        if (original is None or "parameterWireProfile" not in original
+                or type(variant) is not str or re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", variant) is None
+                or variant in result.get(identifier, {})
+                or json.dumps(observation.get("appIntentDescriptor"), sort_keys=True) !=
+                   json.dumps(original["appIntentDescriptor"], sort_keys=True)):
+            raise GateError("E_PARAMETER_VARIANT", "The variant lacks a unique existing native action identity")
+        profiles = _parameter_profiles([observation])
+        if identifier not in profiles:
+            raise GateError("E_PARAMETER_VARIANT", "The native variant has no parameter profile")
+        result.setdefault(identifier, {})[variant] = {**profiles[identifier], "variantIdentifier": variant}
+    return result
+
+
+def parameter_profiles(parameter_variants: dict[str, str] | None = None) -> dict[str, dict]:
+    """Keep original profiles unless the caller explicitly selects an alternative."""
+    profiles = _parameter_profiles(load_native_descriptors()["observations"])
+    if parameter_variants is None:
+        return profiles
+    if (type(parameter_variants) is not dict
+            or any(type(k) is not str or type(v) is not str for k, v in parameter_variants.items())):
+        raise GateError("E_PARAMETER_VARIANT", "Select parameter variants by exact native action identifier")
+    variants = parameter_variant_profiles() if parameter_variants else {}
+    for identifier, variant in parameter_variants.items():
+        if identifier not in profiles or variant not in variants.get(identifier, {}):
+            raise GateError("E_PARAMETER_VARIANT", "The requested native parameter variant is unavailable")
+        profiles[identifier] = variants[identifier][variant]
+    return profiles
+
+
+def parse_parameter_variants(values: list[str] | None) -> dict[str, str]:
+    if values is not None and type(values) is not list:
+        raise GateError("E_PARAMETER_VARIANT", "Parameter variant selections must be a list")
+    result = {}
+    for value in values or []:
+        if type(value) is not str or value.count("=") != 1:
+            raise GateError("E_PARAMETER_VARIANT", "Use an exact native action identifier and variant separated by =")
+        identifier, variant = value.split("=", 1)
+        if not identifier or not variant or identifier in result:
+            raise GateError("E_PARAMETER_VARIANT", "Each exact action identifier may select one nonempty variant")
+        result[identifier] = variant
+    return result
+
+
+def enabled_parameter_profiles(include_observed_parameters: bool,
+                               parameter_variants: dict[str, str] | None = None) -> dict[str, dict]:
+    if parameter_variants and not include_observed_parameters:
+        raise GateError("E_PARAMETER_VARIANT_DISABLED", "A native variant also requires observed-parameter opt-in")
+    profiles = parameter_profiles(parameter_variants)
+    return profiles if include_observed_parameters else {}
 
 
 def version_parts(value: str) -> tuple[int, ...]:
@@ -317,12 +399,16 @@ def callable_name(row: dict) -> str:
     return "appActions" + suffix
 
 
-def catalog(rows: list[dict], state: dict | None = None, include_observed_parameters: bool = False) -> dict:
+def catalog(rows: list[dict], state: dict | None = None, include_observed_parameters: bool = False,
+            parameter_variants: dict[str, str] | None = None) -> dict:
     discovery = load_discovery()
     metadata_rows = {row["intentIdentifier"]: row for row in discovery["actions"]}
     expected_rows = {row["shortcutActionIdentifier"]: row for row in load_authoring_source()}
     original_ids = [row["appIntentDescriptor"]["AppIntentIdentifier"] for row in rows]
-    profiles = parameter_profiles()
+    if parameter_variants and not include_observed_parameters:
+        raise GateError("E_PARAMETER_VARIANT_DISABLED", "A native variant also requires observed-parameter opt-in")
+    profiles = parameter_profiles(parameter_variants)
+    variants = parameter_variant_profiles()
     if (len(original_ids) != len(set(original_ids))
             or {row["shortcutActionIdentifier"] for row in rows} != set(expected_rows)):
         raise GateError("E_DISCOVERY_MAIN_SOURCE", "The authoring source does not match its reviewed evidence")
@@ -343,6 +429,8 @@ def catalog(rows: list[dict], state: dict | None = None, include_observed_parame
                         "authoringStatus": "NEEDS_PARAMETER_WIRE_EVIDENCE" if has_wire_parameters else "DESCRIPTOR_ONLY_CALL",
                         "nativeRuntimeStatus": "NOT_EXECUTED",
                         "observedParameterProfile": profiles.get(row["shortcutActionIdentifier"]),
+                        "observedParameterVariants": variants.get(row["shortcutActionIdentifier"], {}),
+                        "selectedParameterVariant": (parameter_variants or {}).get(row["shortcutActionIdentifier"]),
                         "canCompileWithParameters": bool(include_observed_parameters and state is not None
                             and row["shortcutActionIdentifier"] in profiles
                             and available(row, state["platform"], state["osVersion"]))})
@@ -360,6 +448,7 @@ def catalog(rows: list[dict], state: dict | None = None, include_observed_parame
                         "availableOnTarget": None if state is None else available(row, state["platform"], state["osVersion"]),
                         "authoringStatus": "NEEDS_NATIVE_DESCRIPTOR_EVIDENCE",
                         "nativeRuntimeStatus": "NOT_EXECUTED", "observedParameterProfile": None,
+                        "observedParameterVariants": {}, "selectedParameterVariant": None,
                         "canCompileWithParameters": False})
     return {"schema": "cherri.actions-app-catalog/v2", "sourceSha256": SOURCE_SHA256,
             "discoverySha256": DISCOVERY_SHA256, "metadataContainers": discovery["containers"],
@@ -369,15 +458,17 @@ def catalog(rows: list[dict], state: dict | None = None, include_observed_parame
             "descriptorSourceCount": len(rows), "discoveryOnlyCount": len(actions) - len(rows),
             "callableCount": sum(a["canInsert"] for a in actions),
             "observedParameterProfileCount": len(profiles),
+            "observedParameterVariantCount": sum(len(v) for v in variants.values()),
             "parameterizedCallableCount": sum(a["canCompileWithParameters"] for a in actions),
             "actions": actions}
 
 
-def library(rows: list[dict], state: dict, mode: str = "legacy", include_observed_parameters: bool = False) -> str:
+def library(rows: list[dict], state: dict, mode: str = "legacy", include_observed_parameters: bool = False,
+            parameter_variants: dict[str, str] | None = None) -> str:
     if mode not in {"legacy", "v2"}:
         raise GateError("E_MODE", "The compiler mode must be legacy or v2")
     definitions = []
-    profiles = parameter_profiles() if include_observed_parameters else {}
+    profiles = enabled_parameter_profiles(include_observed_parameters, parameter_variants)
     for row in rows:
         profile = profiles.get(row["shortcutActionIdentifier"])
         if (row["parameters"] and profile is None) or not available(row, state["platform"], state["osVersion"]):
@@ -387,7 +478,8 @@ def library(rows: list[dict], state: dict, mode: str = "legacy", include_observe
             kind = parameter["wireType"]
             value_type = ("variable" if kind in {"output-attachment", "system-input-attachment"} else
                           "bool" if kind == "literal-boolean" else
-                          "number" if kind == "observed-integer" else "text")
+                          "number" if kind == "observed-integer" else
+                          "float" if kind == "observed-real" else "text")
             if kind == "observed-enum":
                 value_type = callable_name(row) + parameter["name"][0].upper() + parameter["name"][1:] + "Observed"
                 definitions.append("enum " + value_type + " { " + ", ".join("'" + v + "'" for v in parameter_enum_values(parameter)) + " }")
@@ -405,7 +497,8 @@ def library(rows: list[dict], state: dict, mode: str = "legacy", include_observe
     return "// Generated from the pinned Actions 4.0.1 extraction.\n" + "\n\n".join(definitions) + "\n"
 
 
-def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, action_index: int) -> None:
+def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, action_index: int,
+                             repeat_context: list[str] | None = None) -> None:
     """Validate compiler output only; native parameter emission stays in Cherri."""
     observed = {p["name"] for p in profile["parameters"]}
     if set(parameters) - {"AppIntentDescriptor", "UUID", "CustomOutputName"} != observed:
@@ -425,20 +518,29 @@ def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, a
         elif kind == "observed-integer":
             # The native integer is distinct from Boolean metadata and defaults.
             valid = type(value) is int and value in parameter["values"]
-        elif kind in {"system-input-attachment", "current-date-text-token"}:
-            serialization = ("WFTextTokenString" if kind == "current-date-text-token"
-                             else "WFTextTokenAttachment")
+        elif kind == "observed-real":
+            valid = (type(value) is float and math.isfinite(value)
+                     and value.hex() in {v.hex() for v in parameter["values"]})
+        elif kind in {"system-input-attachment", "current-date-text-token", "repeat-item-text-token"}:
+            serialization = ("WFTextTokenAttachment" if kind == "system-input-attachment"
+                             else "WFTextTokenString")
             valid = (type(value) is dict and set(value) == {"Value", "WFSerializationType"}
                      and value["WFSerializationType"] == serialization and type(value["Value"]) is dict)
             reference = value["Value"] if valid else {}
-            if valid and kind == "current-date-text-token":
+            if valid and kind != "system-input-attachment":
                 valid = (set(reference) == {"string", "attachmentsByRange"} and reference["string"] == "\ufffc"
                          and type(reference["attachmentsByRange"]) is dict
                          and set(reference["attachmentsByRange"]) == {"{0, 1}"})
                 reference = reference["attachmentsByRange"]["{0, 1}"] if valid else {}
-            expected = "CurrentDate" if kind == "current-date-text-token" else "ExtensionInput"
-            valid = (valid and type(reference) is dict and set(reference) == {"Type"}
-                     and reference["Type"] == expected)
+            if kind == "repeat-item-text-token":
+                valid = (valid and type(reference) is dict and set(reference) == {"Type", "VariableName"}
+                         and reference["Type"] == "Variable"
+                         and reference["VariableName"] == parameter["nativeVariableName"]
+                         and repeat_context == profile["requiredRepeatContext"])
+            else:
+                expected = "CurrentDate" if kind == "current-date-text-token" else "ExtensionInput"
+                valid = (valid and type(reference) is dict and set(reference) == {"Type"}
+                         and reference["Type"] == expected)
         else:
             serialization = "WFTextTokenString" if kind == "single-output-text-token" else "WFTextTokenAttachment"
             valid = (type(value) is dict and set(value) == {"Value", "WFSerializationType"}
@@ -463,12 +565,41 @@ def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, a
             raise GateError("E_PARAMETER_WIRE", "The compiled parameter is outside the supported profile: " + parameter["name"])
 
 
-def verify_descriptors(data: bytes, rows: list[dict], state: dict, include_observed_parameters: bool = False) -> int:
-    profiles = parameter_profiles() if include_observed_parameters else {}
+def repeat_contexts(actions: list[dict]) -> dict[int, list[str]]:
+    """Read native loop structure for the opted-in observed repeat-item profile."""
+    kinds = {"is.workflow.actions.repeat.count", "is.workflow.actions.repeat.each"}
+    stack, seen, contexts = [], set(), {}
+    for index, action in enumerate(actions):
+        contexts[index] = [entry[0] for entry in stack]
+        identifier = action.get("WFWorkflowActionIdentifier")
+        if identifier not in kinds:
+            continue
+        params = action.get("WFWorkflowActionParameters", {})
+        mode, group = params.get("WFControlFlowMode"), params.get("GroupingIdentifier")
+        if (type(mode) is not int or mode not in {0, 2} or type(group) is not str
+                or re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", group) is None):
+            raise GateError("E_PARAMETER_CONTEXT", "The observed repeat context requires native loop markers")
+        identity = group.casefold()
+        if mode == 0:
+            if identity in seen:
+                raise GateError("E_PARAMETER_CONTEXT", "A native repeat group is reused")
+            seen.add(identity)
+            stack.append((identifier, identity))
+        elif not stack or stack.pop() != (identifier, identity):
+            raise GateError("E_PARAMETER_CONTEXT", "The native repeat groups are not correctly nested")
+    if stack:
+        raise GateError("E_PARAMETER_CONTEXT", "The native repeat groups are not closed")
+    return contexts
+
+
+def verify_descriptors(data: bytes, rows: list[dict], state: dict, include_observed_parameters: bool = False,
+                       parameter_variants: dict[str, str] | None = None) -> int:
+    profiles = enabled_parameter_profiles(include_observed_parameters, parameter_variants)
     expected = {row["shortcutActionIdentifier"]: row["appIntentDescriptor"] for row in rows
                 if (not row["parameters"] or row["shortcutActionIdentifier"] in profiles)
                 and available(row, state["platform"], state["osVersion"])}
     actions = plistlib.loads(data).get("WFWorkflowActions", [])
+    contexts = repeat_contexts(actions) if any("requiredRepeatContext" in p for p in profiles.values()) else {}
     producers = {}
     for index, action in enumerate(actions):
         params = action.get("WFWorkflowActionParameters", {})
@@ -485,7 +616,8 @@ def verify_descriptors(data: bytes, rows: list[dict], state: dict, include_obser
         if identifier not in expected or json.dumps(descriptor, sort_keys=True) != json.dumps(expected[identifier], sort_keys=True):
             raise GateError("E_DESCRIPTOR", "The compiled Actions descriptor is unsupported or differs from the original: " + identifier)
         if identifier in profiles:
-            verify_parameter_profile(action["WFWorkflowActionParameters"], profiles[identifier], producers, index)
+            verify_parameter_profile(action["WFWorkflowActionParameters"], profiles[identifier], producers, index,
+                                     contexts.get(index))
         count += 1
     return count
 
@@ -506,7 +638,8 @@ def capture_provider(app: Path) -> dict:
 
 
 def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: list[dict], state: dict,
-                   include_observed_parameters: bool = False) -> dict:
+                   include_observed_parameters: bool = False,
+                   parameter_variants: dict[str, str] | None = None) -> dict:
     compiler = compiler.resolve(strict=True)
     compiler_sha = digest(compiler.read_bytes())
     source = source.resolve(strict=True)
@@ -516,7 +649,7 @@ def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: 
     if mode not in {"legacy", "v2"}:
         raise GateError("E_MODE", "The compiler mode must be legacy or v2")
     original = source.read_bytes()
-    declarations = library(rows, state, mode, include_observed_parameters).encode()
+    declarations = library(rows, state, mode, include_observed_parameters, parameter_variants).encode()
     # Keep the source's directory so relative includes retain their original base.
     fd, prepared = tempfile.mkstemp(prefix=".cherri-actions-app-", suffix=".cherri", dir=source.parent)
     try:
@@ -534,7 +667,7 @@ def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: 
             if source.read_bytes() != original:
                 raise GateError("E_SOURCE_CHANGED", "The source changed during compilation")
             compiled = staged.read_bytes()
-            action_count = verify_descriptors(compiled, rows, state, include_observed_parameters)
+            action_count = verify_descriptors(compiled, rows, state, include_observed_parameters, parameter_variants)
             product_sha = digest(compiled)
             if digest(compiler.read_bytes()) != compiler_sha:
                 raise GateError("E_COMPILER_CHANGED", "The compiler changed during compilation")
@@ -545,6 +678,7 @@ def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: 
                 "compilerSha256": compiler_sha, "outputSha256": product_sha,
                 "providerActionCount": action_count,
                 "observedParameterProfilesEnabled": include_observed_parameters,
+                "selectedParameterVariants": dict(parameter_variants or {}),
                 "nativeDescriptorsSha256": NATIVE_DESCRIPTORS_SHA256,
                 "signed": False, "imported": False, "executed": False, "nativeRuntimeVerified": False}
     finally:
@@ -565,6 +699,8 @@ def main() -> int:
         command.add_argument("--platform", choices=PLATFORMS, default="macos")
         command.add_argument("--enable-observed-parameters", action="store_true",
                              help="Enable only observed parameter profiles; native runtime remains unverified")
+        command.add_argument("--parameter-variant", action="append", default=[], metavar="NATIVE_ID=VARIANT",
+                             help="Select an observed alternative for one exact native action ID; defaults stay unchanged")
     build.add_argument("source", type=Path)
     build.add_argument("--output", type=Path, required=True)
     build.add_argument("--compiler", type=Path, required=True)
@@ -579,8 +715,9 @@ def main() -> int:
             state = None
             if args.command == "compile" or args.enable_actions_app or args.provider_state:
                 state = provider_state(args.provider_state, args.enable_actions_app, args.platform)
-            result = catalog(rows, state, args.enable_observed_parameters) if args.command == "catalog" else compile_source(
-                args.compiler, args.source, args.output, args.mode, rows, state, args.enable_observed_parameters)
+            variants = parse_parameter_variants(args.parameter_variant)
+            result = catalog(rows, state, args.enable_observed_parameters, variants) if args.command == "catalog" else compile_source(
+                args.compiler, args.source, args.output, args.mode, rows, state, args.enable_observed_parameters, variants)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except (GateError, OSError, ValueError, subprocess.SubprocessError) as exc:

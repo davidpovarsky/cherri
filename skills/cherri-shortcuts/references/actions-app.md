@@ -205,6 +205,30 @@ These two shapes come from the original Apple export linked in provider issue
 The original99 SetImageCaptureDate descriptor retains its installation flag;
 the source-native descriptor is preserved separately without that flag.
 
+### Explicit Color Image variant
+
+The shared action retains its original three-argument profile by default. For the
+separately observed repeat-item/attachment/opacity shape, pass
+`--parameter-variant com.sindresorhus.Actions.CreateColorImageIntent=repeat-item-dimensions`
+to `search`, `describe`, `snippet` or `compile`, together with
+the existing parameter opt-in. The same selector must accompany compilation;
+it selects one profile for that native identity throughout the compilation.
+
+Use arguments
+`{"color":{"system":"RepeatItem3"},"width":{"reference":"dimension"},"height":{"reference":"dimension"},"opacity":1.0}`.
+The real `1.0` is required. Integer, Boolean, string, other opacity values
+and implicit metadata defaults are refused. Define the named dimension producer
+earlier in the source and place the call inside the exact nested count/count/each
+loop context reported by `requiredRepeatContext`. The fragment is not
+standalone and cannot verify those bindings until the original compiler and
+provider guard inspect the result. No loop scaffolding or native UUIDs are invented.
+
+The existing source observation comes from issue214's original Apple export,
+action20; the version of Actions at creation is unknown. The prior sixteen
+observations and all original metadata are unchanged. Provider activation,
+original descriptor authority and unavailable native runtime acceptance remain
+separate. Blank native palette insertion is not enabled by this variant.
+
 ## Hand off to the native iOS editor
 
 The native palette consumes a resource generated from this same shared producer.

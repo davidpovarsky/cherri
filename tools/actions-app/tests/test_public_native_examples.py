@@ -83,7 +83,8 @@ class PublicNativeContract(unittest.TestCase):
     def test_all_prior_observation_bytes_and_metadata_sources_stay_exact(self):
         native = adapter.load_native_descriptors()
         self.assertEqual(16, len(native["observations"]))
-        projection = {**native, "observations": native["observations"][:9]}
+        projection = {k: v for k, v in native.items() if k != "parameterVariants"}
+        projection["observations"] = native["observations"][:9]
         data = (json.dumps(projection, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
         self.assertEqual(ORIGINAL_NINE_SHA256, digest(data))
         self.assertEqual(ORIGINAL_MAIN_SHA256, digest(adapter.SOURCE.read_bytes()))
