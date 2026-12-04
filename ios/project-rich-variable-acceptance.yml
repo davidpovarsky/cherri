@@ -1,0 +1,33 @@
+# Opt-in UI acceptance using the original app and its existing document flow.
+# The original Cherri test scheme and formal acceptance inventory are unchanged.
+include:
+  - project.yml
+
+targets:
+  CherriRichVariableAcceptanceTests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: NativeRichVariableAcceptance
+        excludes:
+          - manifest.json
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriRichVariableAcceptanceTests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriRichVariableAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriRichVariableAcceptanceTests: [test]
+    test:
+      targets:
+        - CherriRichVariableAcceptanceTests
+    run:
+      config: Debug

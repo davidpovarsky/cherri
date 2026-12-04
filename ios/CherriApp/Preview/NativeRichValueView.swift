@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// SwiftUI layout wraps literal text and magic-variable chips, with no WebView.
-private struct NativeReferenceFlow: Layout {
+struct NativeReferenceFlow: Layout {
     var spacing: CGFloat = 5
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
@@ -73,6 +73,8 @@ struct NativeRichValueView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(reference.title)
+                    .accessibilityValue(NativeRichVariableText.typeValue(reference.type))
+                    .accessibilityHint(NativeRichVariableText.text("Shows details, properties, and available actions for this variable."))
                     .accessibilityIdentifier("nativeVariableReference")
                 }
             }
@@ -84,32 +86,37 @@ struct NativeRichValueView: View {
                     if item.reference.producerIndex != nil || onEdit != nil {
                         Section {
                             if let index = item.reference.producerIndex {
-                                Button("Show Producing Action", systemImage: "arrow.turn.down.right") {
+                                Button(NativeRichVariableText.text("Show Producing Action"), systemImage: "arrow.turn.down.right") {
                                     selected = nil
                                     onJump(index)
                                 }
                                 .accessibilityIdentifier("nativeVariableJump")
+                                .accessibilityHint(NativeRichVariableText.text("Moves to the action that produced this value."))
                             }
                             if let onEdit {
-                                Button("Edit Source Expression", systemImage: "curlybraces") {
+                                Button(NativeRichVariableText.text("Edit Source Expression"), systemImage: "curlybraces") {
                                     selected = nil
                                     onEdit()
                                 }
                                 .accessibilityIdentifier("nativeVariableEditSource")
+                                .accessibilityHint(NativeRichVariableText.text("Opens the corresponding source expression for editing."))
                             }
                         }
                     }
                     Section {
                         Label(item.reference.title, systemImage: "function")
-                        LabeledContent("Type", value: item.reference.type)
+                        LabeledContent(NativeRichVariableText.text("Type"), value: item.reference.type)
                         if let uuid = item.reference.outputUUID {
-                            DisclosureGroup("Reference Details") {
+                            DisclosureGroup(NativeRichVariableText.text("Reference Details")) {
                                 Text(uuid).font(.caption.monospaced()).textSelection(.enabled)
+                                    .environment(\.layoutDirection, .leftToRight)
+                                    .accessibilityHint(NativeRichVariableText.text("The exact identifier stored in this reference."))
+                                    .accessibilityIdentifier("nativeVariableUUID")
                             }
                         }
                     }
                     if !item.reference.modifiers.isEmpty {
-                        Section("Properties") {
+                        Section(NativeRichVariableText.text("Properties")) {
                             ForEach(Array(item.reference.modifiers.enumerated()), id: \.offset) { _, value in
                                 Text(value)
                             }
@@ -117,11 +124,12 @@ struct NativeRichValueView: View {
                     }
 
                 }
-                .navigationTitle("Variable")
+                .navigationTitle(NativeRichVariableText.text("Variable"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") { selected = nil }
+                        Button(NativeRichVariableText.text("Done")) { selected = nil }
+                            .accessibilityIdentifier("nativeVariableDone")
                     }
                 }
             }

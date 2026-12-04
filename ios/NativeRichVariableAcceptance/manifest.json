@@ -1,0 +1,21 @@
+{
+  "schema": "cherri-native-rich-variable-acceptance/1",
+  "projectSpec": "project-rich-variable-acceptance.yml",
+  "project": "Cherri.xcodeproj",
+  "scheme": "CherriRichVariableAcceptance",
+  "testSourceDirectory": "NativeRichVariableAcceptance",
+  "fixtureScript": "scripts/prepare_native_source_ui_fixture.py",
+  "fixtureFilename": "NativeComplexFixture.cherri",
+  "deviceNamePrefix": "Cherri complex source acceptance",
+  "lanes": {
+    "ipad-he-light": {
+      "family": "iPad",
+      "language": "he",
+      "region": "IL",
+      "appearance": "light",
+      "tests": [
+        "CherriRichVariableAcceptanceTests/NativeRichVariableLocalizationUITests/testPreparedHebrewVariablePopoverPreservesSourceAndReference"
+      ]
+    }
+  }
+}
