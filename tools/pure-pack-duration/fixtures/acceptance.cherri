@@ -1,0 +1,13 @@
+#include '../duration_setter.cherri'
+
+// Wire-only placeholder: never execute this as a Calendar object.
+const event = "public synthetic event placeholder"
+const minutes = 15
+const zero = 0
+
+const literalZero = pureSetEventDuration(event, qty(0, "min"))
+const literalFifteen = pureSetEventDuration(event, qty(15, "min"))
+const repeatedFifteen = pureSetEventDuration(event, qty(15, "min"))
+const dynamicMinutes = pureSetEventDuration(event, qty(minutes, "min"))
+const dynamicZero = pureSetEventDuration(event, qty(zero, "min"))
+const chained = pureSetEventDuration(literalFifteen, qty(120, "min"))

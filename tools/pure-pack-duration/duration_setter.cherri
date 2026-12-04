@@ -1,0 +1,14 @@
+// Opt-in Calendar Duration through unchanged Original Cherri's qty() encoder.
+// Minutes are this bounded module's contract, not Apple's complete unit set.
+enum pureEventDurationUnit {
+    'min'
+}
+
+action 'setters.calendarevents' pureSetEventDuration(
+    variable event: 'WFInput',
+    #pureEventDurationUnit duration: 'WFCalendarEventContentItemDuration'
+): variable {
+    "WFContentItemPropertyName": "Duration",
+    "Mode": "Set",
+    "ValueLabel": true
+}
