@@ -3198,9 +3198,15 @@ var actions = map[string]*actionDefinition{
 				key:       "Event",
 				optional:  true,
 			},
+			{
+				name:      "enabled",
+				validType: Bool,
+				key:       "Enabled",
+				optional:  true,
+			},
 		},
 		appendParamsFunc: func(args []actionArgument) map[string]any {
-			if len(args) > 0 {
+			if len(args) > 0 && args[0].valueType != Nil {
 				var mode = getArgValue(args[0]).(string)
 				if fm, found := focusModes[mode]; found {
 					return map[string]any{

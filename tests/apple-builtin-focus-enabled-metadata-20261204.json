@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "nativeJSONSHA256": "26f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3",
+    "toolkitRegistrySHA256": "79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f",
+    "parameterEncodingsSHA256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969",
+    "booleanAuthoringEvidence": "Original installed parameter metadata; no native Boolean action-instance serialization observed.",
+    "nativeBooleanInstanceObserved": false,
+    "runtimeExecuted": false,
+    "metadataOnlyForBooleanAuthoring": true
+  },
+  "nativeDefinition": {
+    "ActionClass": "WFToggleDoNotDisturbAction",
+    "ActionKeywords": "dnd|toggle|turn|do|not|disturb|silence",
+    "Description": {
+      "DescriptionSummary": "Sets the specified Focus on or off."
+    },
+    "FillingProvider": "WFBundledActionProvider",
+    "IconColor": "Indigo",
+    "IconSymbol": "moon.fill",
+    "InputPassthrough": true,
+    "IntentIdentifier": "sirikit.intents.custom.com.apple.DoNotDisturb.Intents.DNDToggleDoNotDisturbIntent",
+    "Name": "Set Focus",
+    "Parameters": [
+      {
+        "Class": "WFEnumerationParameter",
+        "DefaultValue": "Turn",
+        "IntentSlotName": "state",
+        "Items": [
+          "Turn",
+          "Toggle"
+        ],
+        "Key": "Operation",
+        "Label": "Operation"
+      },
+      {
+        "Class": "WFSwitchParameter",
+        "DefaultValue": false,
+        "IntentSlotName": "state",
+        "Key": "Enabled",
+        "Label": "State",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "Operation",
+            "WFParameterValue": "Turn",
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ]
+      },
+      {
+        "Class": "WFEnumerationParameter",
+        "DefaultValue": "Turned Off",
+        "DisallowedVariableTypes": [
+          "Variable"
+        ],
+        "Items": [
+          "Turned Off",
+          "Time",
+          "I Leave",
+          "Event Ends"
+        ],
+        "Key": "AssertionType",
+        "Label": "Until",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "Operation",
+            "WFParameterValue": "Turn",
+            "WFResourceClass": "WFParameterRelationResource"
+          },
+          {
+            "WFParameterKey": "Enabled",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ]
+      },
+      {
+        "Class": "WFVariablePickerParameter",
+        "Description": "The event after which to turn off the Focus",
+        "IntentSlotName": "event",
+        "Key": "Event",
+        "Label": "Event",
+        "Placeholder": "Event",
+        "RequiredResources": [
+          [
+            {
+              "WFParameterKey": "Operation",
+              "WFParameterValue": "Turn",
+              "WFResourceClass": "WFParameterRelationResource"
+            }
+          ],
+          {
+            "WFParameterKey": "Enabled",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          },
+          {
+            "WFParameterKey": "AssertionType",
+            "WFParameterValue": "Event Ends",
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ]
+      },
+      {
+        "Class": "WFDateFieldParameter",
+        "Description": "The time after which to turn off the Focus",
+        "HintDisplayMode": "Always",
+        "IntentSlotName": "duration",
+        "Key": "Time",
+        "Label": "Time",
+        "Placeholder": "7 PM",
+        "RequiredResources": [
+          [
+            {
+              "WFParameterKey": "Operation",
+              "WFParameterValue": "Turn",
+              "WFResourceClass": "WFParameterRelationResource"
+            }
+          ],
+          {
+            "WFParameterKey": "Enabled",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          },
+          {
+            "WFParameterKey": "AssertionType",
+            "WFParameterValue": "Time",
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ],
+        "TextAlignment": "Right"
+      },
+      {
+        "Class": "WFFocusModesPickerParameter",
+        "Key": "FocusModes",
+        "Label": "Focus"
+      }
+    ],
+    "ParameterSummary": {
+      "possibleValues": [
+        {
+          "format": "${Operation} ${FocusModes}",
+          "key": "Operation(Toggle),FocusModes",
+          "requiredValues": {
+            "Operation": "Toggle"
+          }
+        },
+        {
+          "format": "${Operation} ${FocusModes} ${Enabled}",
+          "key": "Operation(Turn),FocusModes,Enabled",
+          "requiredValues": {
+            "Operation": "Turn"
+          }
+        },
+        {
+          "format": "${Operation} ${FocusModes} ${Enabled} until ${AssertionType} ${Event}",
+          "key": "Operation(Turn),FocusModes,Enabled(1),AssertionType(Event Ends),Event",
+          "requiredValues": {
+            "AssertionType": "Event Ends",
+            "Enabled": "1",
+            "Operation": "Turn"
+          }
+        },
+        {
+          "format": "${Operation} ${FocusModes} ${Enabled} until ${AssertionType}",
+          "key": "Operation(Turn),FocusModes,Enabled(1),AssertionType(I Leave)",
+          "requiredValues": {
+            "AssertionType": "I Leave",
+            "Enabled": "1",
+            "Operation": "Turn"
+          }
+        },
+        {
+          "format": "${Operation} ${FocusModes} ${Enabled} until ${AssertionType} ${Time}",
+          "key": "Operation(Turn),FocusModes,Enabled(1),AssertionType(Time),Time",
+          "requiredValues": {
+            "AssertionType": "Time",
+            "Enabled": "1",
+            "Operation": "Turn"
+          }
+        },
+        {
+          "format": "${Operation} ${FocusModes} ${Enabled} until ${AssertionType}",
+          "key": "Operation(Turn),FocusModes,Enabled(1),AssertionType(Turned Off)",
+          "requiredValues": {
+            "AssertionType": "Turned Off",
+            "Enabled": "1",
+            "Operation": "Turn"
+          }
+        }
+      ]
+    },
+    "SkipSiriExecution": true
+  },
+  "toolkit": [
+    {
+      "app": {
+        "bundleIdentifier": "com.apple.DoNotDisturb.Intents",
+        "containerType": 3,
+        "isApple": true,
+        "name": "DoNotDisturbIntents",
+        "origin": -1,
+        "teamId": "0000000000"
+      },
+      "appIntentIdentifier": null,
+      "attribution": null,
+      "classification": "builtin_visible",
+      "configuration": false,
+      "description": "Sets the specified Focus on or off.",
+      "descriptionNote": null,
+      "descriptionResult": null,
+      "flags": 0,
+      "hidden": false,
+      "identifier": "is.workflow.actions.dnd.set",
+      "key": "com_apple_do_not_disturb_intents_set_focus",
+      "keywords": [
+        "dnd",
+        "toggle",
+        "turn",
+        "do",
+        "not",
+        "disturb",
+        "silence"
+      ],
+      "name": "Set Focus",
+      "outputName": null,
+      "outputNameSource": null,
+      "outputTypeNames": [],
+      "outputTypes": [
+        "none"
+      ],
+      "parameters": [
+        {
+          "description": null,
+          "flags": 0,
+          "key": "Operation",
+          "kind": "string",
+          "name": "Operation",
+          "order": 0,
+          "type": {
+            "bundleIdentifier": "com.apple.DoNotDisturb.Intents",
+            "cases": [
+              {
+                "id": "Toggle",
+                "title": "Toggle"
+              },
+              {
+                "id": "Turn",
+                "title": "Turn"
+              }
+            ],
+            "kind": "enum",
+            "name": "is.workflow.actions.dnd.set.Operation"
+          }
+        },
+        {
+          "booleanLabels": {
+            "false": "Off",
+            "true": "On"
+          },
+          "description": null,
+          "flags": 0,
+          "key": "Enabled",
+          "kind": "bool",
+          "name": "State",
+          "order": 1,
+          "type": {
+            "kind": "primitive",
+            "primitive": "bool"
+          }
+        },
+        {
+          "description": null,
+          "flags": 0,
+          "key": "AssertionType",
+          "kind": "string",
+          "name": "Until",
+          "order": 2,
+          "type": {
+            "bundleIdentifier": "com.apple.DoNotDisturb.Intents",
+            "cases": [
+              {
+                "id": "Event Ends",
+                "title": "Event Ends"
+              },
+              {
+                "id": "I Leave",
+                "title": "I Leave"
+              },
+              {
+                "id": "Time",
+                "title": "Time"
+              },
+              {
+                "id": "Turned Off",
+                "title": "Turned Off"
+              }
+            ],
+            "kind": "enum",
+            "name": "is.workflow.actions.dnd.set.AssertionType"
+          }
+        },
+        {
+          "description": "The event after which to turn off the Focus",
+          "flags": 0,
+          "key": "Event",
+          "kind": "any",
+          "name": "Event",
+          "order": 3,
+          "type": {
+            "bundleIdentifier": "com.apple.shortcuts",
+            "kind": "entity",
+            "name": "WFContentItem"
+          }
+        },
+        {
+          "description": "The time after which to turn off the Focus",
+          "flags": 0,
+          "key": "Time",
+          "kind": "any",
+          "name": "Time",
+          "order": 4,
+          "type": {
+            "kind": "primitive",
+            "primitive": "date"
+          }
+        },
+        {
+          "description": null,
+          "flags": 0,
+          "key": "FocusModes",
+          "kind": "any",
+          "name": "Focus",
+          "order": 5,
+          "type": {
+            "bundleIdentifier": "com.apple.shortcuts",
+            "kind": "entity",
+            "name": "WFFocusModeContentItem"
+          }
+        }
+      ],
+      "protocols": [
+        "siriKitIntent"
+      ],
+      "provider": "WFBundledActionProvider",
+      "synthesized": false,
+      "toolType": "siriIntent",
+      "visibilityFlags": 7
+    }
+  ],
+  "parameterEncodings": [
+    {
+      "class": "WFEnumerationParameter",
+      "default": "Turn",
+      "key": "Operation",
+      "singleStateClass": "WFStringSubstitutableState",
+      "variableTypes": [
+        "ActionOutput",
+        "Ask",
+        "ExtensionInput",
+        "TriggerOutput",
+        "Variable"
+      ]
+    },
+    {
+      "class": "WFSwitchParameter",
+      "default": false,
+      "key": "Enabled",
+      "singleStateClass": "WFBooleanSubstitutableState",
+      "variableTypes": [
+        "ActionOutput",
+        "Ask",
+        "ExtensionInput",
+        "TriggerOutput",
+        "Variable"
+      ]
+    },
+    {
+      "class": "WFEnumerationParameter",
+      "default": "Turned Off",
+      "key": "AssertionType",
+      "singleStateClass": "WFStringSubstitutableState",
+      "variableTypes": [
+        "Ask"
+      ]
+    },
+    {
+      "class": "WFVariablePickerParameter",
+      "default": null,
+      "key": "Event",
+      "singleStateClass": "WFVariableParameterState",
+      "variableTypes": [
+        "ActionOutput",
+        "Clipboard",
+        "CurrentApp",
+        "CurrentDate",
+        "DeviceDetails",
+        "ExtensionInput",
+        "TriggerOutput",
+        "Variable"
+      ]
+    },
+    {
+      "class": "WFDateFieldParameter",
+      "default": null,
+      "key": "Time",
+      "singleStateClass": "WFDateFieldParameterState",
+      "variableTypes": [
+        "ActionOutput",
+        "Ask",
+        "Clipboard",
+        "CurrentApp",
+        "CurrentDate",
+        "DeviceDetails",
+        "ExtensionInput",
+        "TriggerOutput",
+        "Variable"
+      ]
+    },
+    {
+      "class": "WFFocusModesPickerParameter",
+      "default": null,
+      "key": "FocusModes",
+      "singleStateClass": "WFINObjectSubstitutableState",
+      "variableTypes": [
+        "ActionOutput",
+        "Ask",
+        "ExtensionInput",
+        "TriggerOutput",
+        "Variable"
+      ]
+    }
+  ],
+  "previousCatalog": {
+    "sourceCommit": "add4dc78a3e36ac70187e8e857dcb1ad8837f834",
+    "sourceSHA256": "46888352cae8fbb4bad55ef4e47d00c03d403ce6f10c1f8923a4dcb781ebb129",
+    "catalogEntryCount": 543,
+    "action": {
+      "name": "setFocusMode",
+      "shortcutIdentifier": "is.workflow.actions.dnd.set",
+      "title": "Set Focus Mode",
+      "description": "Set a default focus mode on or off. If setting to on, optionally set until with optional arguments for time or event.",
+      "category": "settings",
+      "subcategory": "Notifications",
+      "parameters": [
+        {
+          "name": "focusMode",
+          "type": "text",
+          "optional": true,
+          "enum": "focusModes",
+          "enumValues": [
+            "Do Not Disturb",
+            "Personal",
+            "Work",
+            "Sleep",
+            "Driving"
+          ],
+          "default": "Do Not Disturb"
+        },
+        {
+          "name": "until",
+          "key": "AssertionType",
+          "type": "text",
+          "optional": true,
+          "enum": "focusUntil",
+          "enumValues": [
+            "Turned Off",
+            "Time",
+            "I Leave",
+            "Event Ends"
+          ],
+          "default": "Turned Off"
+        },
+        {
+          "name": "time",
+          "key": "Time",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "name": "event",
+          "key": "Event",
+          "type": "variable",
+          "optional": true
+        }
+      ],
+      "emittedKeys": [
+        "FocusModes"
+      ],
+      "builtin": true,
+      "insertionSnippet": "setFocusMode()"
+    },
+    "toggleAction": {
+      "name": "toggleFocusMode",
+      "shortcutIdentifier": "is.workflow.actions.dnd.set",
+      "title": "Toggle Focus Mode",
+      "description": "Toggle a focus mode.",
+      "category": "settings",
+      "subcategory": "Notifications",
+      "parameters": [
+        {
+          "name": "focusMode",
+          "type": "text",
+          "optional": true,
+          "enum": "focusModes",
+          "enumValues": [
+            "Do Not Disturb",
+            "Personal",
+            "Work",
+            "Sleep",
+            "Driving"
+          ],
+          "default": "Do Not Disturb"
+        }
+      ],
+      "emittedKeys": [
+        "FocusModes",
+        "Operation"
+      ],
+      "builtin": true,
+      "insertionSnippet": "toggleFocusMode()"
+    },
+    "booleanProducer": {
+      "name": "isCharging",
+      "shortcutIdentifier": "is.workflow.actions.getbatterylevel",
+      "title": "Is Charging",
+      "description": "Determines if the device is currently charging.",
+      "subcategory": "Battery",
+      "emittedKeys": [
+        "Subject"
+      ],
+      "outputType": "bool",
+      "minVersion": 16.2,
+      "custom": true,
+      "insertionSnippet": "isCharging()",
+      "staticParameters": {
+        "Subject": "Is Charging"
+      }
+    }
+  },
+  "privateShapeObservation": {
+    "projectionSHA256": "2596494c479da5cb4331191bb9be1e98744ddcda1635e23c9def997d92aa5d1b",
+    "sourceSHA256": "4b7e8b9f467a2ddd992e95d5ec4030132058121448845cf9584792146eb5b5bf",
+    "observations": [
+      {
+        "actionIndex": 501,
+        "identifier": "is.workflow.actions.dnd.set",
+        "parameterKeys": [
+          "Enabled"
+        ],
+        "parameterTypes": {
+          "Enabled": "int"
+        },
+        "whitelistedFields": {
+          "Enabled": {
+            "present": true,
+            "type": "int",
+            "valueRedacted": true
+          },
+          "Operation": {
+            "present": false
+          },
+          "AssertionType": {
+            "present": false
+          }
+        }
+      },
+      {
+        "actionIndex": 504,
+        "identifier": "is.workflow.actions.dnd.set",
+        "parameterKeys": [],
+        "parameterTypes": {},
+        "whitelistedFields": {
+          "Enabled": {
+            "present": false
+          },
+          "Operation": {
+            "present": false
+          },
+          "AssertionType": {
+            "present": false
+          }
+        }
+      }
+    ],
+    "sourceUnchanged": true,
+    "fullShortcutEmbedded": false,
+    "originalIntegerValuePublished": false,
+    "runtimeExecuted": false,
+    "testScope": "Only the empty-dictionary shape is reproduced exactly. Numeric boundary values in tests are synthetic and do not claim the withheld original integer value."
+  }
+}
