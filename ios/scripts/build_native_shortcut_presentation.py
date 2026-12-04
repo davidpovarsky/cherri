@@ -3,8 +3,9 @@
 
 ``prepare`` is the only network-capable phase. Xcode's ``verify`` phase requires
 its completed private dependency directory and never installs or fetches inputs.
-Both exporters are the original pinned sources. Generated output is compared to
-every checked-in resource; it never overwrites the working tree.
+All exporters and their shared inputs are pinned. The original 106 outputs and
+one variable metadata output share a single exact comparison; verification
+never overwrites the working tree.
 """
 import argparse
 import base64
@@ -315,14 +316,43 @@ def prepare(helper, repo, cache, lock, lock_hash, output, budget, shared_source)
     return {"reused": False, "cache": str(cache), "ready": ready}
 
 
+def variable_inputs(repo, source, lock):
+    # The existing dependency manifest and ready/cache identity stay exact.
+    # This additive manifest enrolls one output in the same offline closure.
+    path = repo / "ios/scripts/native_variable_presentation_inputs.json"
+    body, before = read_regular(path)
+    value = json.loads(body)
+    if (set(value) != {"schema", "sharedCommit", "sourceFiles", "nativeExporter", "outputs"}
+            or value["schema"] != "cherri-native-variable-presentation-build-inputs/1"
+            or value["sharedCommit"] != lock["sharedPresentation"]["commit"]
+            or set(value["sourceFiles"]) != {"src/value.ts", "src/render.ts"}
+            or set(value["outputs"]) != {"ShortcutPresentation/variable-presentation.json"}):
+        raise ValueError("VARIABLE_PRESENTATION_INPUT_SCHEMA_OR_SOURCE")
+    if set(value["outputs"]) & set(lock["outputs"]):
+        raise ValueError("VARIABLE_PRESENTATION_OUTPUT_COLLISION")
+    snapshots = [(path, before)]
+    for name, pin in value["sourceFiles"].items():
+        data, current = checked_file(source / name, pin)
+        original = lock["sharedPresentation"]["files"][name]
+        blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        if len(data) != original["bytes"] or blob != original["gitBlob"]:
+            raise ValueError("VARIABLE_INPUT_OUTSIDE_PINNED_SHARED_SOURCE")
+        snapshots.append((source / name, current))
+    exporter = repo / "ios/scripts/export_native_variable_presentation.py"
+    _, current = checked_file(exporter, value["nativeExporter"])
+    snapshots.append((exporter, current))
+    return exporter, {**lock["outputs"], **value["outputs"]}, snapshots
+
+
 def verify(helper, repo, cache, lock, lock_hash, output, budget):
     ready, source, site, font, dependency_snapshots = validate_ready(cache, lock, lock_hash)
     resources = repo / "ios/CherriApp/Resources"
-    snapshots = list(dependency_snapshots)
+    variable_exporter, expected_outputs, variable_snapshots = variable_inputs(repo, source, lock)
+    snapshots = list(dependency_snapshots) + variable_snapshots
     exporter = repo / "ios/scripts/export_native_shortcut_presentation.py"
     _, before = checked_file(exporter, lock["nativeExporter"])
     snapshots.append((exporter, before))
-    for name, pin in lock["outputs"].items():
+    for name, pin in expected_outputs.items():
         _, before = checked_file(resources / name, pin)
         snapshots.append((resources / name, before))
     # The existing Node setup is reused. Both required APIs must really exist.
@@ -347,10 +377,16 @@ def verify(helper, repo, cache, lock, lock_hash, output, budget):
                          "--icon-package", font, "--resources", generated],
                 cwd=repo, output=output, cache=cache, name="native-generation", budget=budget,
                 seconds=PROFILE["generationSeconds"])
-    snapshots += compare_outputs(generated, resources, lock["outputs"])
+    run_command(helper, [sys.executable, "-I", "-B", variable_exporter,
+                         source / "src/value.ts", source / "src/render.ts",
+                         generated / "ShortcutPresentation/variable-presentation.json"],
+                cwd=repo, output=output, cache=cache, name="variable-generation", budget=budget,
+                seconds=PROFILE["generationSeconds"])
+    snapshots += compare_outputs(generated, resources, expected_outputs)
     require_unchanged(snapshots)
     budget.check()
-    return {"cache": str(cache), "ready": ready, "generatedFiles": len(lock["outputs"]),
+    return {"cache": str(cache), "ready": ready, "generatedFiles": len(expected_outputs),
+            "baseGeneratedFiles": len(lock["outputs"]), "variableGeneratedFiles": 1,
             "allGeneratedBytesEqualCheckedIn": True, "sourceAndDependencyMetadataUnchanged": True,
             "runtimeJSOrWebViewAdded": False, "newFontToolsEnvironment": True}
 

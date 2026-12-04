@@ -67,6 +67,17 @@ PROFILES = {
     },
 }
 SOURCE_PATHS = sorted({
+    "ios/CherriApp/Preview/NativeRichValue.swift",
+    "ios/CherriApp/Preview/NativeRichValueView.swift",
+    "ios/CherriApp/Resources/ShortcutPresentation/variable-presentation.json",
+    "ios/CherriTests/NativeRichValueTests.swift",
+    "ios/scripts/build_native_shortcut_presentation.py",
+    "ios/scripts/export_native_variable_presentation.py",
+    "ios/scripts/native-presentation-requirements.txt",
+    "ios/scripts/native_presentation_inputs.json",
+    "ios/scripts/native_variable_presentation_inputs.json",
+    "ios/scripts/test_build_native_shortcut_presentation.py",
+    "tools/ci/distinct_functions/owned_source_process.py",
     "ios/CherriUITests/NativeSourceParameterUITests.swift",
     "ios/scripts/prepare_native_source_ui_fixture.py",
     "ios/CherriApp/Preview/NativeSourceExpressionIndex.swift",
