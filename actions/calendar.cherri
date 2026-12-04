@@ -255,7 +255,7 @@ action 'gettimebetweendates' getTimeBetweenDates(
     timeBetweenDatesUnit ?unit: 'WFTimeUntilUnit'
 ): number
 
-// [Doc]: [Calendars] Add Event: Add a new calendar event.
+// [Doc]: [Calendars] Add Event: Add a new calendar event. Omit showWhenRun to use the native Show Compose Sheet default (true).
 action 'addnewevent' addEvent(
     text title: 'WFCalendarItemTitle',
     variable ?startDate: 'WFCalendarItemStartDate',
@@ -265,7 +265,8 @@ action 'addnewevent' addEvent(
     variable ?calendar: 'WFCalendarDescriptor',
     text ?notes: 'WFCalendarItemNotes',
     text ?alertTime: 'WFAlertTime',
-    variable ?alertCustomTime: 'WFAlertCustomTime'
+    variable ?alertCustomTime: 'WFAlertCustomTime',
+    bool ?showWhenRun: 'ShowWhenRun'
 )
 
 enum alertCondition {

@@ -343,7 +343,10 @@
       "forkLocations": [
         "actions/calendar.cherri",
         "action.go",
-        "date_field_codec.go"
+        "date_field_codec.go",
+        "builtin_calendar_compose_test.go",
+        "tests/apple-builtin-calendar-metadata-20261204.json",
+        "docs/apple-runtime/builtins-calendar-20261204.md"
       ],
       "firstForkCommit": "ea304e0217d18e28ac63a9de575a751221d238f1",
       "change": "Added getTimeBetweenDates, addEvent, and addReminder action definitions with enum arguments to actions/calendar.cherri.",
@@ -352,7 +355,8 @@
       "notes": [],
       "supersededByUpstream": null,
       "history": [
-        "2026-11-20 e259c829fa0345702e0989a25b5bbac1296d1fa6: getTimeBetweenDates only: encode both Date reference fields through the existing WFTextTokenString encoder after actual native parameter-state A/B run44696174000; preserve explicit native bytes, literals/omission, public argument types and defaults. Clean local37-outcome replay and P12_PAR_09 strict dual roundtrip passed; original27-field runtime replay remains pending."
+        "2026-11-20 e259c829fa0345702e0989a25b5bbac1296d1fa6: getTimeBetweenDates only: encode both Date reference fields through the existing WFTextTokenString encoder after actual native parameter-state A/B run44696174000; preserve explicit native bytes, literals/omission, public argument types and defaults. Clean local37-outcome replay and P12_PAR_09 strict dual roundtrip passed; original27-field runtime replay remains pending.",
+        "2026-12-04 5e438a09b52d435f91110b92d01c9de18d68a5eb: addEvent only: append optional showWhenRun mapped to the original ShowWhenRun Boolean, with no Cherri default so omitted/nil fields stay absent. Preserve all nine previous parameter contracts and output/availability semantics. Original macOS27 provider definition26f3c9df proves WFSwitchParameter/native default true; action serialization/execution not observed. One focused build/schema gate passes101 named cases, including10 authored variants,80 strict Legacy/V2 XML/binary round-trip cells and8 invalid-input refusals; receipt a13f4c85b3e8a63cfac7281c2084bb681a8de64b66483a21813a460998f1e2b2. Independent source peer accepted. No generic compiler, Pure or Duration changes."
       ]
     },
     {
