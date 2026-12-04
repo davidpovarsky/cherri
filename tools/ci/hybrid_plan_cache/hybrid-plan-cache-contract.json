@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "sourceCommit": "9eabf28f880bfcb205a9e0200506715725401c00",
+  "sourceBase": "16068fa0fb406f565214f87819b51fddab380b86",
+  "sourceTree": "4331b5a459b0df097f68844664db0dff41018d15",
+  "cohort": "baseline",
+  "goVersion": "1.24.13",
+  "package": "github.com/electrikmilk/cherri",
+  "sourceSHA256": {
+    "actions_apple_app_intents.go": "1888fe64f194ce35fc238a21cf8a540c68ff75cc18a524ae912daf4bbf13bf8f",
+    "apple_app_intents_native_test.go": "e03fd7ca28c22adf2b5066f2d285b071c9743191b480d3ab770fec6113474519",
+    "go.mod": "34c29861931deaf11572abd63be752e5edbad045fad721f9d7c7b33dce016f53",
+    "go.sum": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c",
+    "hybrid_import.go": "57501c8d6372ca4dfb7f21bb8eccfbe1f6e44a4af5f03d250070d9fecb843fcb",
+    "import_fidelity.go": "cbc4e5e517a9b80991ee9f4825b5e23d470395ee7b9287246c6015029a7f9ead",
+    "native_trigger_decompile.go": "5212dc1bbbe558cae967c504e36343f30451f27e2686e77def99f2cb1c49fa89",
+    "p10r10_semantic_hybrid_test.go": "b4aeb863447e0414c28bb4c5a7aa05119303336ff8c75c997ddc79d852690059",
+    "p12_baseline_truth_test.go": "747651d7b4bf87f7995435be718956629406f6591e0b4c2926c87079bb38bc61",
+    "raw_actions.go": "620f01e09623d3be7218a32feeef3709158843b039562181ac0cee9d34699706",
+    "testdata/apple-app-intents-native/books-native.json": "1ab9cbcbd4e8d3c36941d99df968f1ac9865a3df041cdb206fd2296be95c0d16",
+    "testdata/apple-app-intents-native/calculator-native.json": "2917b2ff3c3595935b8251f9bd9e3c60cab516f9a3cf89c645813474c4efb15f",
+    "testdata/apple-app-intents-native/mail-native.json": "17fbf617ddfb8233ac183f41d6ae2c7945e8bcdf5de9310d59a7f6ca42623e9b",
+    "testdata/apple-app-intents-native/notes-native.json": "330d56f720d748f975fe1ec66fb1de252a680725e7109f33223a6a5e5dd0e2be",
+    "testdata/apple-app-intents-native/shortcuts-native.json": "a787645787c49852af11611dca9da3a3dc891ad9da743c981f06ee179d68c854",
+    "testdata/apple-app-intents-native/voicememos-native.json": "52c85c732b5a3365877936328fbde21ae9fbb9d0a2e89c548fcf2b6a440f672a",
+    "third_party/go-plist/plist.go": "1b38553db4a1f94152ac45077828a87c4a311de394c62f85947549686e9e996e",
+    "tools/ci/distinct_functions/owned_source_process.py": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85",
+    "tools/shortcut-runtime/probe_app_intent_metadata.py": "5df21eb5f5681ecc6c2fb21bcd76fb2ae3a0acb2726c24f7cc8c785f08b38b21",
+    "semantic_import_cache_coherence_test.go": "e8466050b1e0c54b03bc68e761910c332f50f9aff9a2e389692aa06dba10c95d",
+    "semantic_import_planner.go": "cd9f77244205b1ebe8686a29a1662b0f8717d3ef80cdbbc5639dc3a4c8a0f142"
+  },
+  "selector": "^(TestSemanticHybridDialectRepairInvalidatesCompiledPlan|TestSemanticHybridRawParityStillFailsClosed|TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState)$",
+  "expectedRootNames": [
+    "TestSemanticHybridDialectRepairInvalidatesCompiledPlan",
+    "TestSemanticHybridRawParityStillFailsClosed",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState"
+  ],
+  "expectedParentNames": [
+    "TestSemanticHybridDialectRepairInvalidatesCompiledPlan",
+    "TestSemanticHybridRawParityStillFailsClosed",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState"
+  ],
+  "expectedLeafNames": [
+    "TestSemanticHybridDialectRepairInvalidatesCompiledPlan/format=1/brokenLegacy=false",
+    "TestSemanticHybridDialectRepairInvalidatesCompiledPlan/format=1/brokenLegacy=true",
+    "TestSemanticHybridDialectRepairInvalidatesCompiledPlan/format=2/brokenLegacy=false",
+    "TestSemanticHybridDialectRepairInvalidatesCompiledPlan/format=2/brokenLegacy=true",
+    "TestSemanticHybridRawParityStillFailsClosed/format=1",
+    "TestSemanticHybridRawParityStillFailsClosed/format=2",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenDefaultCollectionIntent/unknown-key",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenDefaultCollectionIntent/different-value",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenDefaultCollectionIntent/unobserved-scalar",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenDefaultCollectionIntent/unknown-option",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenDefaultCollectionIntent/wrong-type",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenDefaultCollectionIntent/array-value",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenDefaultCollectionIntent/other-key",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenTabBarItemIntent/unknown-key",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenTabBarItemIntent/different-value",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenTabBarItemIntent/unobserved-scalar",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenTabBarItemIntent/unknown-option",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenTabBarItemIntent/wrong-type",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenTabBarItemIntent/array-value",
+    "TestAppleNativeAppIntentDynamicOptionsPreserveUnknownState/com.apple.iBooksX.OpenTabBarItemIntent/other-key"
+  ],
+  "expectedNamedCount": 23,
+  "expectedLeafCount": 20,
+  "expectedCatalogCount": 549,
+  "originalProcessHelper": {
+    "path": "tools/ci/distinct_functions/owned_source_process.py",
+    "sha256": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85"
+  },
+  "originalRoundTripHelper": {
+    "path": "p12_baseline_truth_test.go",
+    "sha256": "747651d7b4bf87f7995435be718956629406f6591e0b4c2926c87079bb38bc61"
+  },
+  "originalPlistFormats": {
+    "path": "third_party/go-plist/plist.go",
+    "sha256": "1b38553db4a1f94152ac45077828a87c4a311de394c62f85947549686e9e996e",
+    "XMLFormat": 1,
+    "BinaryFormat": 2
+  },
+  "sourcePeerReceiptSHA256": "a936040a212a3d161e722c1d98fca004cb44512712a7dc0ee8947e61cd454cef",
+  "sourceProposal": {
+    "bytes": 5010,
+    "sha256": "4f3ced1999852f2e9b66ddbc6c67893c9a2e89e16f43868047bdb67980f0a5d0"
+  },
+  "sourceReview": {
+    "bytes": 4069,
+    "sha256": "a936040a212a3d161e722c1d98fca004cb44512712a7dc0ee8947e61cd454cef"
+  },
+  "controllerBasis": {
+    "commit": "abb706d20c5ee86c00445ccd2e9142961aef92ef",
+    "path": "tools/ci/action_coverage_openapp/run_openapp.py",
+    "sha256": "51f0cac146cac1bae5f57b928610e24cd28933683909229684c8f7c059a28e00"
+  },
+  "buildCatalogSchemaRequired": true,
+  "baselineFailureMustRemainFailed": true,
+  "sameRegressionBodyForBothSources": {
+    "path": "semantic_import_cache_coherence_test.go",
+    "bytes": 5023,
+    "gitBlob": "f0195a609b3ea52d8e84c8ba19fde5449546632c",
+    "mode": "100644",
+    "sha256": "e8466050b1e0c54b03bc68e761910c332f50f9aff9a2e389692aa06dba10c95d"
+  },
+  "historicalRuntimeReused": false,
+  "appleRuntimeExecution": "NOT_RUN",
+  "applicationLaunchExecution": "NOT_RUN",
+  "qualification": "UNBOUND_NOT_RUN",
+  "baselineExpectedCausalCases": [
+    "TestSemanticHybridDialectRepairInvalidatesCompiledPlan/format=1/brokenLegacy=false",
+    "TestSemanticHybridDialectRepairInvalidatesCompiledPlan/format=2/brokenLegacy=false"
+  ],
+  "coverageLimits": [
+    "brokenLegacy=true is the initial-Legacy-repair symmetry control; it does not alone execute the later-Legacy cache-invalidation branch.",
+    "The fourteen existing Books leaves are selected unchanged; their exact current-G outcome must be observed.",
+    "A baseline nonzero test command remains FAILED; the original JSON stream must establish the causal cases without recoding failure as PASS."
+  ]
+}
