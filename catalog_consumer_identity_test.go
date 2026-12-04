@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"maps"
@@ -110,7 +111,18 @@ func p10CatalogConsumerIdentityError(want map[string]string, cli, mobile []catal
 		if err != nil {
 			return fmt.Errorf("schema facts for %s: %w", entry.Name, err)
 		}
-		if string(expected) != string(actual) {
+		var expectedFacts, actualFacts any
+		for _, item := range []struct {
+			raw   []byte
+			value *any
+		}{{expected, &expectedFacts}, {actual, &actualFacts}} {
+			decoder := json.NewDecoder(bytes.NewReader(item.raw))
+			decoder.UseNumber()
+			if err := decoder.Decode(item.value); err != nil {
+				return fmt.Errorf("decode catalog facts for %s: %w", entry.Name, err)
+			}
+		}
+		if !reflect.DeepEqual(expectedFacts, actualFacts) {
 			return fmt.Errorf("schema source facts differ for %s\nCLI: %s\nschema: %s", entry.Name, expected, actual)
 		}
 	}
