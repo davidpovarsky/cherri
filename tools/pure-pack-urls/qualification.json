@@ -1,0 +1,55 @@
+{
+  "schema": "pure-urls-qualification/1",
+  "status": "SOURCE_CHECKPOINT_CONTINUATION_NOT_RUN",
+  "originalCompileReceiptSHA256": "17fceb5119ce2ff129986d4bb568e3209773ef21d8a41da2770855dd4361c90d",
+  "originalArtifactControlsReceiptSHA256": null,
+  "nativeRuntimeCredit": false,
+  "physicalIPadOSCredit": false,
+  "scope": "Original acceptance compiled once; original baseline parser failure preserved. Corrected baseline plus three unstarted cases and whole-graph qualification remain pending. No native execution.",
+  "originalReceiptStatus": "FAIL",
+  "initialActualExits": [
+    0,
+    1
+  ],
+  "firstAcceptanceUnsignedSHA256": "3686901fd83bffad021b3a3cf67ef4b8e9342eed9dd69b98f463fe81a785cf69",
+  "continuationStatus": "NOT_RUN",
+  "syntheticComponentControls": {
+    "status": "PASS",
+    "distinctMethods": 11,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "receiptSHA256": "9fdfeeb965c858bfa151e31d066d9448ab247d639c1e36ab382ac1069cff651a",
+    "scope": "Original synthetic method bodies only; not additional original-artifact execution."
+  },
+  "initialActualCompilerInvocations": 2,
+  "originalArtifactControlsStatus": "NOT_RUN",
+  "wholeGraphQualificationStatus": "NOT_RUN",
+  "sourceReview": {
+    "initialSHA256": "7fbe3c6126513dde6309fdfcddbab7eb6ce0019eaac610dcff7733dc8294e1e5",
+    "continuationSHA256": "46db23901fa4403c8f389b488e7b8db6095166a2398474bd9c2d0343819be0b8",
+    "scope": "Read-only source and transport review. Initial review missed the authored include quote; source review is not compiler acceptance."
+  },
+  "blocker": {
+    "kind": "AUTHORIZED_ROUTE_UNAVAILABLE_BEFORE_CONTINUATION_DISPATCH",
+    "toolUsagePauseObserved": true,
+    "existingSSHIdentityControlPassed": true,
+    "subsequentWindowsConnectTimeout": true,
+    "otherWrapperInternalErrors": "INCONCLUSIVE",
+    "compilerDispatchThroughFallback": false,
+    "settingsCredentialsOrConnectorChanged": false
+  },
+  "remainingCases": [
+    "original-event-url",
+    "reject-extra-mode",
+    "reject-structured-url",
+    "shortcut-input"
+  ],
+  "remainingChecks": [
+    "Fresh authorized host/process/source/binary admission",
+    "Exactly four reviewed original-Pure invocations in new output custody; no acceptance replay",
+    "Same11 component IDs against both immutable receipts and complete17-action typed graph/header",
+    "Independent original-execution review"
+  ],
+  "publicArtifactScope": "Authored source and sanitized summaries only; no raw output, log, archive, screenshot, host configuration or private custody identifier."
+}

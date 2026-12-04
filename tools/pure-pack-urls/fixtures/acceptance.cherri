@@ -1,0 +1,22 @@
+#include '../urls_setters.cherri'
+
+// Compile-only placeholders; never executed as Calendar/Reminders objects.
+const event = "public synthetic event placeholder"
+const reminder = "public synthetic reminder placeholder"
+const urlText = "https://example.test/שלום?q=%2F#fragment"
+
+const eventLiteral = pureSetEventURL(event, "https://example.test/דוגמה/🌸/é?keep=%2F&empty=#חלק")
+const eventDuplicate = pureSetEventURL(event, "https://example.test/דוגמה/🌸/é?keep=%2F&empty=#חלק")
+const eventEmpty = pureSetEventURL(event, "")
+const eventRemove = pureSetEventURL(event, "Remove")
+const eventDynamic = pureSetEventURL(event, urlText)
+const eventInterpolated = pureSetEventURL(event, "https://example.test/🌸?first={urlText}&second={urlText}")
+const eventChained = pureSetEventURL(eventLiteral, "https://example.test/after/event")
+
+const reminderLiteral = pureSetReminderURL(reminder, "https://example.test/דוגמה/🌸/é?keep=%2F&empty=#חלק")
+const reminderDuplicate = pureSetReminderURL(reminder, "https://example.test/דוגמה/🌸/é?keep=%2F&empty=#חלק")
+const reminderEmpty = pureSetReminderURL(reminder, "")
+const reminderRemove = pureSetReminderURL(reminder, "Remove")
+const reminderDynamic = pureSetReminderURL(reminder, urlText)
+const reminderInterpolated = pureSetReminderURL(reminder, "https://example.test/🌸?first={urlText}&second={urlText}")
+const reminderChained = pureSetReminderURL(reminderLiteral, "https://example.test/after/reminder")
