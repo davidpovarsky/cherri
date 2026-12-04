@@ -68,9 +68,11 @@ struct NativeShortcutAction: Identifiable {
         return actions.enumerated().map { index, action in
             let identifier = action["WFWorkflowActionIdentifier"] as? String ?? "Unknown Action"
             let parameters = action["WFWorkflowActionParameters"] as? [String: Any] ?? [:]
-            let mode = parameters["WFControlFlowMode"] as? Int
             let booleanMode = (parameters["WFControlFlowMode"] as? NSNumber)
                 .map { CFGetTypeID($0) == CFBooleanGetTypeID() } ?? false
+            // This derived value also selects native card titles. A plist Bool
+            // remains raw data, never an integer control-flow presentation mode.
+            let mode = booleanMode ? nil : parameters["WFControlFlowMode"] as? Int
             var depth = groups.count
             // Opaque actions can own these parameter names without a group contract.
             if !booleanMode, let contract = presentation?.group(for: identifier),

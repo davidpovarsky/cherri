@@ -3,6 +3,7 @@ import Foundation
 import XCTest
 #if !NATIVE_LAYOUT_PARITY_STANDALONE
 @testable import Cherri
+import SwiftShortcuts
 #endif
 
 final class NativeShortcutLayoutParityTests: XCTestCase {
@@ -53,6 +54,23 @@ final class NativeShortcutLayoutParityTests: XCTestCase {
             let value = try XCTUnwrap(decoded[index].parameters["WFControlFlowMode"] as? NSNumber)
             XCTAssertEqual(CFGetTypeID(value), CFBooleanGetTypeID())
         }
+    }
+
+    func testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise() throws {
+        let modes: [Any] = [true, false, 0, 1, 2]
+        let decoded = try rows(modes.map {
+            action("conditional", ["WFControlFlowMode": $0, "GroupingIdentifier": "title"])
+        })
+        let presentation = try XCTUnwrap(NativeShortcutPresentation.bundled)
+        let titles = decoded.map { row in
+            let model = WorkflowAction(identifier: row.identifier,
+                                       controlFlowMode: row.controlMode.flatMap(WorkflowAction.ControlFlowMode.init(rawValue:)))
+            let descriptor = presentation.descriptor(for: row.identifier)
+            return groupTitle(descriptor, mode: row.controlMode) ?? descriptor.title ?? model.displayName
+        }
+        XCTAssertEqual(titles, ["If", "If", "If", "Otherwise", "End If"])
+        XCTAssertNil(decoded[0].controlMode)
+        XCTAssertNil(decoded[1].controlMode)
     }
 
     func testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference() throws {
@@ -118,6 +136,19 @@ final class NativeShortcutLayoutParityTests: XCTestCase {
         action(name, ["WFControlFlowMode": mode, "GroupingIdentifier": group])
     }
 
+    // Exact projection of the unchanged NativeShortcutPreview.groupTitle method.
+    // Together with the original SwiftShortcuts model, this checks the title
+    // contract without claiming that a SwiftUI card was rendered by this test.
+    private func groupTitle(_ descriptor: NativeShortcutPresentation.Descriptor?, mode: Int?) -> String? {
+        guard let group = descriptor?.layout else { return nil }
+        switch mode {
+        case 0: return group.start
+        case 1: return group.middle
+        case 2: return group.end
+        default: return nil
+        }
+    }
+
     private func rows(_ workflow: [[String: Any]], file: StaticString = #filePath,
                       line: UInt = #line) throws -> [NativeShortcutAction] {
         let presentation = try XCTUnwrap(NativeShortcutPresentation.bundled, file: file, line: line)
@@ -141,7 +172,12 @@ final class NativeShortcutLayoutParityTests: XCTestCase {
                            file: file, line: line)
             let parameters = source["WFWorkflowActionParameters"] as? [String: Any] ?? [:]
             XCTAssertEqual(row.parameters as NSDictionary, parameters as NSDictionary, file: file, line: line)
-            XCTAssertEqual(row.controlMode, parameters["WFControlFlowMode"] as? Int, file: file, line: line)
+            if let value = parameters["WFControlFlowMode"] as? NSNumber,
+               CFGetTypeID(value) == CFBooleanGetTypeID() {
+                XCTAssertNil(row.controlMode, file: file, line: line)
+            } else {
+                XCTAssertEqual(row.controlMode, parameters["WFControlFlowMode"] as? Int, file: file, line: line)
+            }
         }
         return result
     }
