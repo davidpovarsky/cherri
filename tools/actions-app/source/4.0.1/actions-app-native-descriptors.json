@@ -12,6 +12,17 @@
       "observedParameterKeys": [
         "color"
       ],
+      "parameterWireProfile": {
+        "allObservedParametersRequired": true,
+        "nativeRuntimeVerified": false,
+        "parameters": [
+          {
+            "name": "color",
+            "wireType": "single-output-text-token"
+          }
+        ],
+        "referenceProducerPrecedesConsumer": true
+      },
       "shortcutActionIdentifier": "com.sindresorhus.Actions.ColorIntent",
       "sourceActionIndex": 1132,
       "sourceInputSha256": "ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81"
@@ -28,6 +39,25 @@
         "height",
         "width"
       ],
+      "parameterWireProfile": {
+        "allObservedParametersRequired": true,
+        "nativeRuntimeVerified": false,
+        "parameters": [
+          {
+            "name": "color",
+            "wireType": "single-output-text-token"
+          },
+          {
+            "name": "width",
+            "wireType": "positive-decimal-text"
+          },
+          {
+            "name": "height",
+            "wireType": "positive-decimal-text"
+          }
+        ],
+        "referenceProducerPrecedesConsumer": true
+      },
       "shortcutActionIdentifier": "com.sindresorhus.Actions.CreateColorImageIntent",
       "sourceActionIndex": 1114,
       "sourceInputSha256": "ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81"
@@ -102,6 +132,17 @@
       "observedParameterKeys": [
         "initialColor"
       ],
+      "parameterWireProfile": {
+        "allObservedParametersRequired": true,
+        "nativeRuntimeVerified": false,
+        "parameters": [
+          {
+            "name": "initialColor",
+            "wireType": "output-attachment"
+          }
+        ],
+        "referenceProducerPrecedesConsumer": true
+      },
       "shortcutActionIdentifier": "com.sindresorhus.Actions.PickColorIntent",
       "sourceActionIndex": 1133,
       "sourceInputSha256": "ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81"
@@ -117,12 +158,32 @@
         "list",
         "sortType"
       ],
+      "parameterWireProfile": {
+        "allObservedParametersRequired": true,
+        "nativeRuntimeVerified": false,
+        "parameters": [
+          {
+            "name": "list",
+            "wireType": "output-attachment"
+          },
+          {
+            "name": "sortType",
+            "values": [
+              "natural"
+            ],
+            "wireType": "observed-enum"
+          }
+        ],
+        "referenceProducerPrecedesConsumer": true
+      },
       "shortcutActionIdentifier": "com.sindresorhus.Actions.SortListIntent",
       "sourceActionIndex": 760,
       "sourceInputSha256": "4b7e8b9f467a2ddd992e95d5ec4030132058121448845cf9584792146eb5b5bf"
     }
   ],
   "originalsInspectedAt": "2026-12-02T22:18:22.799605+00:00",
+  "parameterWireProfileScope": "Only observed parameter shapes and the independently published natural enum value; no private literals, output names, UUIDs, filenames or Shortcut bodies.",
+  "parameterWireProfilesInspectedAt": "2026-12-04T05:59:34.721432+00:00",
   "providerVersionAtCreation": null,
   "schema": "cherri.actions-app-native-descriptor-observations/v1"
 }
