@@ -4789,6 +4789,19 @@
       "change": "Compose five existing Swift files and the new self-contained UI test; preserve all193 earlier method identities and declare196 methods for genuine native validation.",
       "evidence": "Actual ordered two-parent publication1205d5853ffcf40e448d7ac1def021c8c7e4695f14aaee0ac5b3ec3b86c6dd85; exact identifier peer6bf92bd76e6046cf82c7c86cb81efaa0cf610116ec1998c4a143228f5b46e15a and UI peer0479d1aeeca313005c81d7cf528109c1cfe71c8a01261a23135d68b88097a1fe.",
       "note": "All Swift bytes remain unchanged by this provenance child. The four evidence arrays are metadata enrollment of the genuine two support-file origins, not a new product implementation origin. Current native, full CI and final acceptance remain pending."
+    },
+    {
+      "name": "Lossless JSON numeric range validation",
+      "firstForkCommit": "18924ccca5949b8e26cbfeb40f3a4958b7329913",
+      "locations": [
+        "import_fidelity.go",
+        "json_numeric_fidelity_test.go",
+        "docs/apple-runtime/p10r15/json-numeric-fidelity-20261204.md"
+      ],
+      "reason": "JSON integers outside the supported native integer range could become rounded reals, real overflow could become strings, and nonzero real underflow could become zero.",
+      "change": "Reject unrepresentable numeric values with recursive source locations through both original decoding paths; retain supported integer and real kinds, subnormals, and real signed zero.",
+      "evidence": "Sixteen negative decoding cases reproduced on base0ad88122. Final focused Go1.24.13 gate passed51 named identities with0 failures/skips and unchanged source hashes; original test stream SHA2569597371bdd964ce2547984bccdb42b5cdee1bbb039c0f8806d3a275ae714d963. See the scoped evidence document.",
+      "note": "Synthetic JSON boundary and original compiler/plist checks only; no Apple runtime, signing or private corpus replay. Original Pure and Nothing/outputMode semantics are unchanged."
     }
   ]
 }
