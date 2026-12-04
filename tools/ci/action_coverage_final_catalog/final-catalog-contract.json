@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "sourceCommit": "add4dc78a3e36ac70187e8e857dcb1ad8837f834",
+  "sourceTree": "1f83e5aef7a778591ed762890cf4aea0dbddef7f",
+  "scope": "Final clean-source compiler and migrator identity; original shared catalog, schema, documentation and provider checks; focused original consumer contracts.",
+  "originalProcessHelper": {
+    "path": "tools/ci/distinct_functions/owned_source_process.py",
+    "sha256": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85"
+  },
+  "originalGenerators": [
+    {
+      "path": "tools/language-schema/main.go",
+      "sha256": "78367ace1ab0bf9ff339068d3cf4a5d8197b950cec1caf0dc13c3dfd1521b2ad"
+    },
+    {
+      "path": "tools/language-docs/main.go",
+      "sha256": "2ea2bdf736429a9fc3004b8ff69538610016b7ed45f0cbbdfca148faf98a97a1"
+    },
+    {
+      "path": "ios/scripts/build_actions_provider_catalog.py",
+      "sha256": "2c672e0d6dbcaba366eb2501ff0d8b68906cf984cd59716ee89e1e7b8fec4673"
+    }
+  ],
+  "sourceSHA256": {
+    "actions_std.go": "d659cde36d49db4fba4cfd4fff255b3bba672738ad2eab3958969348420307a7",
+    "actions_builtin_dropbox.go": "8346fdf13102159364991fe466d783cb78dba20d186c2cc2fb68b1db0c9c2911",
+    "tools/actions-app/actions_app.py": "713e27e494d1367bfaa35563aa493e0a05ff4286ca161522bcafa93c3f3cac89",
+    "tools/actions-app/consumer.py": "c2e083f63798413df41b1c804f7f31665de7deb504f1815290220d4411ac8465",
+    "tools/actions-app/source/4.0.1/actions-app-native-descriptors.json": "d1799d190b7e7ba90e8d053ed3af8d2fefe6f921b1aa36ee59ca2fed02ed5994",
+    "actions_apple_watch_sirikit.go": "4ede61e3e8091df82e1092c41028a140c8cf73060651077acda74ce2bafbdeca",
+    "catalog_completion_propagation_test.go": "8722aff5ba85188559907d92cae66ef6a66b65f38700f18ade2bfe46955c6cc5",
+    "catalog_consumer_identity_test.go": "71f8a044b7a3f9f8b2d2351ff5d5a7e05e376c85381c8e3bd22cd87a19283cae",
+    "docs/fork-action-provenance.json": "b0e808765eae1bfb8ef45ffbedbf76bb25e8947b2b458e2ba9cc3c6cadc37da5",
+    "docs/language-v2/actions-reference.md": "8b00ce89c356e800604cf2dc427ff49063524e638ce2629ea40f83c83ce20b4a",
+    "fork_provenance_test.go": "9112dfa74f45aeaccbd2a092b4e61866f7b404933c1284cffed45dcdf1319720",
+    "internal/language/schema/generated_registry.go": "1ad8ac8105604bdb06336fd91ecadf08836e3f1abb30d5a14d1ad01a0b006a49",
+    "ios/CherriApp/Resources/Actions/actions-provider-catalog.json": "6ab9b03029eba74411cced23cf8af1828e721fcd437a075089d1d89b6afc894c",
+    "p10_ssot_propagation_test.go": "027c44160d4e86670d75946a5718a308071c85930c2334bc6821692f6abdbb38",
+    "tools/actions-app/tests/test_editor_catalog.py": "28f1a81e454f1bfdc161c4f0d8751be40fabfd881a1d35b79a000f8d059989a4",
+    "tools/ci/distinct_functions/owned_source_process.py": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85"
+  },
+  "expectedCatalogCount": 543,
+  "expectedCatalogSHA256": "46888352cae8fbb4bad55ef4e47d00c03d403ce6f10c1f8923a4dcb781ebb129",
+  "expectedSchemaFingerprint": "2155bc2a9b14a74106355fdc7f9b54e50141e2628e696a877b8bc7545c497316",
+  "originalGeneration": {
+    "run": 47422250077,
+    "sourceCommit": "63a5d4791ee1ccad32a22145343b2f5e5c582816",
+    "receiptSHA256": "73879c7b058ebff4fb3ac9e7a6d129c713b62750c6d4c63eec118f51a86b30d6",
+    "sourceApplicationReceiptSHA256": "8fea70b106128e5b85b57f9261ee8b77069cd7398a66aa9e42dce643b00b570a"
+  },
+  "goVersion": "go version go1.24.13 linux/amd64",
+  "package": "github.com/electrikmilk/cherri",
+  "goSelector": "^(TestP10_CatalogCLIAndMobileRegistryParity|TestP10_CatalogConsumerIdentityRejectsDrift|TestP10_MobileCatalogPlatformVersionIsolation|TestP10_MobileCompletionUsesCanonicalActions|TestForkActionProvenanceRegistry)$",
+  "expectedGoNamedNames": [
+    "TestForkActionProvenanceRegistry",
+    "TestP10_CatalogCLIAndMobileRegistryParity",
+    "TestP10_CatalogConsumerIdentityRejectsDrift",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/all_consumers_omit_canonical_action",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/cli_duplicate_name_same_count",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/mobile_duplicate_name_same_count",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/schema_duplicate_name_same_count",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/schema_foreign_name_same_count",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/schema_missing_app_intent",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/schema_parameter_key_drift",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/schema_wrong_identifier_same_count",
+    "TestP10_MobileCatalogPlatformVersionIsolation",
+    "TestP10_MobileCompletionUsesCanonicalActions"
+  ],
+  "expectedGoLeafNames": [
+    "TestForkActionProvenanceRegistry",
+    "TestP10_CatalogCLIAndMobileRegistryParity",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/all_consumers_omit_canonical_action",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/cli_duplicate_name_same_count",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/mobile_duplicate_name_same_count",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/schema_duplicate_name_same_count",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/schema_foreign_name_same_count",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/schema_missing_app_intent",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/schema_parameter_key_drift",
+    "TestP10_CatalogConsumerIdentityRejectsDrift/schema_wrong_identifier_same_count",
+    "TestP10_MobileCatalogPlatformVersionIsolation",
+    "TestP10_MobileCompletionUsesCanonicalActions"
+  ],
+  "expectedGoParentNames": [
+    "TestP10_CatalogConsumerIdentityRejectsDrift"
+  ],
+  "providerTestPath": "tools/actions-app/tests/test_editor_catalog.py",
+  "providerTestClass": "ActionsEditorCatalogTests",
+  "expectedProviderMethods": [
+    "test_complete_inventory_and_metadata_are_preserved",
+    "test_current_producer_bytes_are_part_of_the_resource_identity",
+    "test_default_resource_contains_no_activation_or_native_claim",
+    "test_optional_installation_flag_is_preserved_as_absent",
+    "test_real_verify_cli_works_outside_repository_and_fails_closed",
+    "test_resource_is_exact_deterministic_shared_projection",
+    "test_shared_data_corruption_is_refused_before_projection",
+    "test_template_witness_does_not_override_ios_availability",
+    "test_templates_are_exact_original_library_in_both_dialects",
+    "test_unavailable_metadata_does_not_get_a_template_target",
+    "test_unknown_and_parameterized_rows_have_no_declarations",
+    "test_verifier_refuses_a_stale_resource_without_rewriting_it"
+  ],
+  "generatedProducts": {
+    "internal/language/schema/generated_registry.go": "1ad8ac8105604bdb06336fd91ecadf08836e3f1abb30d5a14d1ad01a0b006a49",
+    "docs/language-v2/actions-reference.md": "8b00ce89c356e800604cf2dc427ff49063524e638ce2629ea40f83c83ce20b4a",
+    "ios/CherriApp/Resources/Actions/actions-provider-catalog.json": "6ab9b03029eba74411cced23cf8af1828e721fcd437a075089d1d89b6afc894c"
+  },
+  "nativeRuntimeExecution": "NOT_RUN",
+  "broadAcceptance": "NOT_INCLUDED",
+  "installedConsumerOrReleaseAcceptance": "NOT_INCLUDED"
+}

@@ -1,0 +1,51 @@
+name: Cherri Action Coverage Final Catalog
+
+on:
+  push:
+    branches:
+      - coverage/action-component-ci-ca9ecd5f
+    paths:
+      - .github/workflows/action-coverage-final-catalog.yml
+      - tools/ci/action_coverage_final_catalog/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cherri-final-catalog-ca9ecd5f
+  cancel-in-progress: false
+
+jobs:
+  generate-fixed-source-consumers:
+    if: github.ref == 'refs/heads/coverage/action-component-ci-ca9ecd5f'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: add4dc78a3e36ac70187e8e857dcb1ad8837f834
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache: false
+      - name: Run original producers against the fixed source
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 controller/tools/ci/action_coverage_final_catalog/run_final_catalog.py --source source --output "$RUNNER_TEMP/cherri-final-catalog-original"
+      - name: Retain complete original producer evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-final-catalog-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-final-catalog-original
+          if-no-files-found: error
+          retention-days: 30
