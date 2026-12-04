@@ -1,3 +1,22 @@
+## 2026-12-04 — Checked consumer for the composed Pure Pack
+
+`tools/pure-pack-consumer` stages an authored project with the real index and
+modules, invokes the unchanged pinned Pure producer, validates the whole unsigned
+document, and atomically publishes the retained validated bytes. Existing output
+is preserved on precommit failure; committed/unknown postcommit outcomes are
+reported explicitly. The old installed wrapper remains a separate deployment path.
+
+An initial Python capability refusal made zero compiler calls. A new system-Python
+continuation made three original calls with exits 0/0/1, and the 24 focused methods
+passed once. One 6,018-byte file was published; expected guard/compiler refusals
+kept their previous outputs. Full source/package/producer and earlier evidence
+bindings stayed exact. See the result summary and implementation
+`374c24ddd9ee4960215777349449e52708b703f2`.
+
+Independent complete-output review passed, and the original evidence was preserved.
+Signing, installation, complex filters and native Apple/iPadOS acceptance remain
+outside this component's completed compile/wire/publication scope.
+
 # Project Board
 
 ### 2026-11-23 — Pagination macro result and V2 main completion
