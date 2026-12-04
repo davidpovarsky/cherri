@@ -378,6 +378,119 @@ Plist object tables. Independent source review corrected one negative fixture
 before the first test run so it did not assume an output UUID on an unbound call;
 production source did not change during qualification.
 
+## Explicit Color Image parameter variant
+
+CreateColorImage has one action identity and two independently observed parameter
+shapes. The original three-argument profile remains the default: a named color
+output token, decimal-string width and height, and no emitted opacity. Selecting
+the alternative does not add another action row or change its callable name.
+
+The original Apple export linked from provider issue 214, SHA-256
+`dea0989ac03859654a7f50319ebbb28dc611b1981d8ba47fa67fcf5f3d591783`,
+contains another shape at action 20. Its color is the native Variable token
+`Repeat Item 3` inside nested count/count/each loops. Both dimensions
+are ActionOutput attachments to the earlier math action 12, and opacity is a
+Plist Real `1.0`. The same observation file retains this as a
+`parameterVariants` entry for the existing ID. Removing only that
+new top-level field restores the complete prior sixteen-observation object,
+SHA-256 `ed62e119b92b2d01bd38346a352e9ace79f433f070a0d7344000e2f744d81ad0`.
+The original99 extraction and all discovery records remain unchanged.
+
+The original export's open loop context at action 20 is count/count/each.
+Its group identifiers close in the original nested order, but the count loop
+beginning at action 14 ends at action 30 with a repeat.each identifier. That
+source end-kind difference is retained exactly. It is separate from the
+canonical, kind-matched loop closures required for newly authored output and
+produced by both existing-compiler representation probes. Lossless import
+preserves the original export; the provider guard does not normalize it.
+
+Select the variant by its exact native ID in the shared consumer or adapter:
+
+```sh
+python3 tools/actions-app/consumer.py snippet appActionsCreateColorImage \
+  --mode v2 --enable-actions-app --provider-state /private/path/provider.json \
+  --enable-observed-parameters \
+  --parameter-variant com.sindresorhus.Actions.CreateColorImageIntent=repeat-item-dimensions \
+  --arguments-json '{"color":{"system":"RepeatItem3"},"width":{"reference":"dimension"},"height":{"reference":"dimension"},"opacity":1.0}'
+```
+
+Use the same selector with `compile`. A selection applies to that
+action throughout one compilation. Unknown, duplicate or non-native selector
+keys are refused. Provider activation, target availability and the existing
+observed-parameter flag are still required.
+
+The fragment requires a real earlier named `dimension` producer and
+the exact enclosing loop context. It returns `requiredBindings`,
+`requiredRepeatContext` and no `standaloneSource`. For example,
+the authored V2 body can use the original compiler syntax:
+
+```cherri
+let dimension = calculate("abs(x)", 32)
+let colors = list("FF0000")
+repeat 1 {
+    repeat 1 {
+        for color in colors {
+            appActionsCreateColorImage(f"{RepeatItem3}", dimension, dimension, 1.0)
+        }
+    }
+}
+```
+
+The declaration uses the original text, variable and float parameter bindings.
+The compiler remains the only encoder. The existing provider output validator
+checks exact token keys, strict Real `1.0`, unique earlier named output
+references, and balanced native loop groups with active count/count/each scope.
+The integer `1`, Boolean, string, another real value, another repeat
+item, missing opacity, dimension strings and incorrect loop context are
+refused. Metadata bounds and the tagged double default remain metadata; no
+default value is inserted. The original99 installation flag remains in newly
+authored descriptors while the native source's omission is retained separately.
+
+This is a bounded observed alternative, not an exhaustive Color Image contract.
+The provider version at creation is unknown and native execution is unverified.
+The already qualified original issue214 lossless roundtrips were retained without
+replay; this component does not claim a new native import or byte-identical workflow.
+
+On 2026-12-04, 68 static, source and consumer controls passed without skips. The
+four pre-change declaration outputs (Legacy/V2, with and without parameters)
+remained byte-identical, and the complete previous sixteen-observation object
+and all original metadata stayed exact.
+
+Two authored dialect products preserved the variant's typed parameters against
+the original source with explicitly recorded earlier-producer reference mapping
+and the existing original99 descriptor authority. Fifty-eight causal mutations
+were rejected. Four actual unsupported source cases compiled successfully and
+then reached `E_PARAMETER_WIRE` for the wrong real value or missing active loop
+context; each preserved the previous output.
+
+The first six-call batch remains retained as failed because the Legacy test
+fixture used double-quoted include paths. Its positive and two attempted
+negative cases stopped at the same include parser error, so the old Legacy
+refusals received no parameter/context acceptance. Only the fixture quotes and
+the refusal test structure/assertions changed. The three affected Legacy calls
+then passed; all V2 and static results were retained without replay. Qualification
+therefore used nine candidate CLI calls plus the two earlier, separately labeled
+representability calls. Production adapter, consumer and native metadata stayed
+unchanged through those gates.
+
+The qualified existing compiler source was
+`10b79140dbd3293faa67461b8178b26bf9e00765`, binary SHA-256
+`8be7f80d6bc9a4f2e7f9977b3f40143968b743d8c5a3954e4f621c55fe040529`.
+Static receipt `9f076977`, affected Legacy receipt `1ae909f3` and
+consolidated qualification `fe9e65e6` retain the exact inputs, returned
+streams, products, exclusions and comparisons. Provider inventories and authored
+values were explicit test fixtures. No Go build, signing, Apple execution or
+device acceptance was performed.
+
+Run the focused component with retained source evidence and an existing compiler:
+
+```sh
+PYTHONPATH=tools/actions-app/tests \
+CHERRI_ACTIONS_PUBLIC_ISSUES=/absolute/path/to/retained-public-issues \
+CHERRI_BIN=/absolute/path/cherri \
+  python3 -B -m unittest test_color_parameter_variant -v
+```
+
 ## Generate a call with observed arguments
 
 Use consumer `describe` to inspect an exact intent, Cherri name or observed
@@ -519,17 +632,18 @@ The loader verifies this separately from the historical descriptor source and
 compares all 99 main-app metadata records with their original authoring facts.
 Full parameter metadata is retained without inventing native parameter encodings.
 
-`source/4.0.1/actions-app-native-descriptors.json` records fourteen descriptor
-shapes observed in retained original binary-plist Shortcuts. Six match existing
-main-app records; eight establish additional extension descriptors. The complete
-prior eleven-observation object is byte-exact when the three public-issue
-observations are removed and the original JSON format is restored. Its SHA-256
-remains `714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166`. It contains
-no original Shortcut bodies, user values, variable names or private filenames.
-Original input hashes and action positions preserve the evidence join. Its digest
-is `38fe5cac3550e7faea42604cd6b5da58746ac674c69f00ab040720672b0f8aeb`.
-The descriptor rows are preserved; the eight `parameterWireProfile` additions
-record the bounded observations used by the shared external declaration producer.
+`source/4.0.1/actions-app-native-descriptors.json` records sixteen descriptor
+shapes and one explicit parameter variant observed in retained original
+binary-plist Shortcuts. Seven descriptors match existing main-app records; nine
+establish additional extension descriptors. The complete prior sixteen-observation
+object remains byte-exact when only `parameterVariants` is removed, as described
+above. The source contains no original Shortcut bodies, user values, private
+filenames or output UUIDs. The newly retained repeat-item name is an exact
+compiler system constant. Original input hashes and action positions preserve
+the evidence join. Its current digest is
+`fd11ade245635df58640da202e7edc76540d81244c75cf33e1d612a979fed7bb`.
+Ten default `parameterWireProfile` records and one explicitly selected variant
+describe bounded observations used by the same external declaration producer.
 The adapter checks that native descriptor identity agrees with the current
 metadata before adding authoring rows. New rows preserve optional descriptor
 fields exactly. Existing main-app authoring rows remain identical to the original

@@ -151,7 +151,8 @@ class NativeEnumContract(unittest.TestCase):
 
     def test_original_wire_observations_and_native_enum_evidence_stay_distinct(self):
         native = ADAPTER.load_native_descriptors()
-        prior = {**native, "observations": native["observations"][:9]}
+        prior = {k: v for k, v in native.items() if k != "parameterVariants"}
+        prior["observations"] = native["observations"][:9]
         prior_bytes = (json.dumps(prior, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
         self.assertEqual(ORIGINAL_OBSERVATIONS_SHA256, hashlib.sha256(prior_bytes).hexdigest())
         original = next(r for r in ADAPTER.load_native_descriptors()["observations"]

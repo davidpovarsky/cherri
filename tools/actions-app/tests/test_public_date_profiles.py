@@ -80,7 +80,8 @@ class PublicDateContract(unittest.TestCase):
     def test_prior_fourteen_and_all_original_metadata_remain_exact(self):
         native = adapter.load_native_descriptors()
         self.assertEqual(16, len(native["observations"]))
-        prior = {**native, "observations": native["observations"][:14]}
+        prior = {k: v for k, v in native.items() if k != "parameterVariants"}
+        prior["observations"] = native["observations"][:14]
         self.assertEqual(PRIOR_FOURTEEN_SHA256,
                          digest((json.dumps(prior, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()))
         self.assertEqual(MAIN_SHA256, digest(adapter.SOURCE.read_bytes()))

@@ -72,7 +72,8 @@ class PublicParameterContract(unittest.TestCase):
     def test_complete_prior_source_and_all_original_metadata_are_unchanged(self):
         native = adapter.load_native_descriptors()
         self.assertEqual(16, len(native["observations"]))
-        projection = {**native, "observations": native["observations"][:11]}
+        projection = {k: v for k, v in native.items() if k != "parameterVariants"}
+        projection["observations"] = native["observations"][:11]
         data = (json.dumps(projection, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
         self.assertEqual(PRIOR_ELEVEN_SHA256, digest(data))
         self.assertEqual(MAIN_SHA256, digest(adapter.SOURCE.read_bytes()))
