@@ -5006,6 +5006,24 @@
       "change": "Add pureSetEventStatus through the original external DSL with fixed My Status/Set and Boolean ValueLabel. Reuse the original attachment encoder and frozen reference guard; require an earlier unchanged My Status getter instead of inventing literal enums.",
       "evidence": "One original-source amd64 batch executed six expected exits 0/0/1/1/0/0; eleven unique artifact-mode methods passed. All eight actions/two getters/four setters/eight UUIDs/ten named backward links and the whole baseline header matched. Result a3f1db4b724c2bc3e9cbb526ae1a5993b1a063a6a825545c0bef7673b21e2b5e; independent output peer 615fe0c3af1ca0a58008311f26616065f8af2e5b12bcaca04a8aec6512dbd17c. Native and producer pins are in the component manifest.",
       "note": "Named getter provenance is a bounded authoring restriction, not the complete native enum or variable universe. The synthetic event and Calendar actions are compile-only. Original wrong StartDate, ShortcutInput and nil outcomes remain retained and gated. No native, signing, physical iPadOS, minimum OS, historical ARM64 or whole-task acceptance credit."
+    },
+    {
+      "name": "Pure opt-in Reminder Priority literal enum setter",
+      "firstForkCommit": "8321d0ac2ae283145ddc332b90faec8b9fbf7b59",
+      "locations": [
+        "tools/pure-pack-reminder-priority/reminder_priority_setter.cherri",
+        "tools/pure-pack-reminder-priority/verify_reminder_priority.py",
+        "tools/pure-pack-reminder-priority/run_original_pure.py",
+        "tools/pure-pack-reminder-priority/test_reminder_priority.py",
+        "tools/pure-pack-reminder-priority/manifest.json",
+        "tools/pure-pack-reminder-priority/qualification.json",
+        "tools/pure-pack-reminder-priority/README.md",
+        "tools/pure-pack-reminder-priority/fixtures"
+      ],
+      "reason": "Original bcc009 has no editReminder action. The retained native Reminder setter maps Priority to WFReminderContentItemPriority, a WFEnumerationParameter/WFStringSubstitutableState with exact string case IDs High, Low, Medium and None.",
+      "change": "Add pureSetReminderPriority through the original external action DSL with fixed Priority/Set, no default and no invented ValueLabel. Reuse the unchanged original encoder and frozen named ActionOutput reference guard; keep the existing Pack addReminder enum unchanged.",
+      "evidence": "One original-source amd64 batch executed eight expected exits 0/0/1/1/1/1/0/0; twelve unique original-artifact methods passed. All eight accepted actions/six setters/eight UUIDs/six backward links, exact types and whole baseline header matched; all four unsigned documents were independently reconstructed. Result e8c13e5aa1dce2022c1f2fe9037d0c84998e4ee3d8fb17cd02721b117b25c45d; independent output peer 32baa2ecc145e86cf0fb439392ef1554bb4f93b45a5d44ac391d298facd9cdec.",
+      "note": "Only exact native literal IDs are supported by this component. Dynamic/nil outputs compile under original rules but fail the component gate. UUID uniqueness and matching nonempty producer names are authoring restrictions; names need not be globally unique. This is an includable module, not frozen Pack installation/index integration. No native Reminder, signing, physical iPadOS, minimum OS, future enum universe or whole-task acceptance credit."
     }
   ]
 }

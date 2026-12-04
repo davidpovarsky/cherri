@@ -1,3 +1,18 @@
+## 2026-12-04 — Pure Reminder Priority literal enum extension
+
+Implemented `pureSetReminderPriority` through the original external DSL,
+canonical source `8321d0ac2ae283145ddc332b90faec8b9fbf7b59`. Exact native case IDs
+High/Low/Medium/None remain strings under fixed Priority/Set, with no default
+or invented ValueLabel. One eight-call batch produced the expected exits
+0/0/1/1/1/1/0/0; twelve unique original-artifact methods passed. All eight
+accepted actions/six setters, UUIDs, backward links and full baseline header
+matched; dynamic and nil originals remain retained and explicitly rejected
+by the companion gate. The original missing editReminder action is unchanged.
+See `tools/pure-pack-reminder-priority/` for the module, actual result summary and
+independent review hashes. This separate include module is not installed or
+indexed in frozen AppleActionsPack0.1.1. Package integration, native/physical
+acceptance and the remaining action matrix remain open.
+
 ## 2026-12-04 — Pure Calendar My Status dynamic extension
 
 Implemented `pureSetEventStatus` using the original external DSL and encoder,

@@ -1,10 +1,291 @@
 {
   "schema": "pure-reminder-priority-qualification-summary/1",
-  "status": "NOT_RUN",
-  "plannedCompilerInvocations": 8,
-  "plannedOriginalArtifactMethods": 12,
-  "nativeRuntimeCredit": false,
-  "physicalIPadOSCredit": false,
-  "packInstallationCredit": false,
-  "newCompilerBuilds": 0
+  "status": "PASS_ORIGINAL_PURE_REMINDER_PRIORITY_COMPONENT",
+  "implementationCommit": "8321d0ac2ae283145ddc332b90faec8b9fbf7b59",
+  "startedUTC": "2026-12-04T19:31:04.925986+00:00",
+  "finishedUTC": "2026-12-04T19:31:05.884028+00:00",
+  "producer": {
+    "repository": "https://github.com/electrikmilk/cherri.git",
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "sourceTree": "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+    "sourceFileCount": 112,
+    "binarySHA256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09",
+    "buildReceiptSHA256": "98573d54cc3d17739062d77e24c8cebf4400fc2c0dc00d2815971644c50460c3",
+    "architecture": "linux/amd64",
+    "goVersion": "go1.24.13",
+    "historicalARM64ProducerCredit": false,
+    "sourceBoundaryEvidence": [
+      {
+        "path": "action.go",
+        "bytes": 37925,
+        "sha256": "340c28df353b285b7522084219ee994fefc4e5ad5e6d8412967fb4f33592d7f8",
+        "boundaries": [
+          "collectEnumerationType",
+          "checkEnum",
+          "typeCheck"
+        ]
+      },
+      {
+        "path": "shortcutgen.go",
+        "bytes": 34346,
+        "sha256": "4bd305db92ac345ff9eaa24466e445a43faf6de63dad8c4d6d248c133cdc8b54",
+        "boundaries": [
+          "argumentValue",
+          "paramValue",
+          "attachmentValues"
+        ]
+      },
+      {
+        "path": "parser.go",
+        "bytes": 47510,
+        "sha256": "2039a1b2c667abf6139d818af4a722dcc176be0158e5c724755a1e25dcfe81f7",
+        "boundaries": [
+          "collectAction"
+        ]
+      },
+      {
+        "path": "actions/calendar.cherri",
+        "bytes": 5531,
+        "sha256": "a5630933a0f0a9b1d5357d286750479858db8cd9e444f2be2d458cb56f0f57ce",
+        "boundaries": [
+          "Original declarations have no editReminder or WFReminderContentItemPriority"
+        ]
+      }
+    ]
+  },
+  "compilerInvocations": 8,
+  "compiledArtifacts": 4,
+  "expectedCompilerRejections": 4,
+  "compilerCases": [
+    {
+      "fixture": "acceptance",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "source": {
+        "bytes": 621,
+        "sha256": "d9c7e5b1d59d50122060d312395c406e8fca60cd452ecd5ec61bc614d063f214"
+      },
+      "unsignedArtifact": {
+        "bytes": 6943,
+        "sha256": "888e202909d7561dd090128d3a013292fac7f083c56d30621a80fe522398819a"
+      }
+    },
+    {
+      "fixture": "original-baseline",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "source": {
+        "bytes": 176,
+        "sha256": "59b63cbe47ee3b613f57d61a6de7b1994cee848e6d343584ce7722c08ad4ff00"
+      },
+      "unsignedArtifact": {
+        "bytes": 2561,
+        "sha256": "23fa04b3e7b6e9010ad7872caca967219b0570c1b1dce83d7144e3c176556e8f"
+      }
+    },
+    {
+      "fixture": "original-missing-action",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "source": {
+        "bytes": 131,
+        "sha256": "879b9643300f2da1104099f5d130ec144237925c567084f354f4d5551413a40a"
+      }
+    },
+    {
+      "fixture": "reject-unknown-priority",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "source": {
+        "bytes": 148,
+        "sha256": "87968565fe8e8438ced2d4f410767f24ada129f8747fce50370bf6823f3a72bf"
+      }
+    },
+    {
+      "fixture": "reject-number-priority",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "source": {
+        "bytes": 143,
+        "sha256": "6ab35b4b5c5c1b72d32d27e09cd64fc67875bb298c8f2048ccc39c9e5b7e2566"
+      }
+    },
+    {
+      "fixture": "reject-boolean-priority",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "source": {
+        "bytes": 146,
+        "sha256": "5187d6f594d3dbef0a6ed5b2af771b998d39a978a97dfa519bf6f1647c209973"
+      }
+    },
+    {
+      "fixture": "dynamic-priority",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "source": {
+        "bytes": 174,
+        "sha256": "73e915060700d66c35cfdb40ee6fe49c1448484684bb76bb3ac86456329fb541"
+      },
+      "unsignedArtifact": {
+        "bytes": 3613,
+        "sha256": "66eb1085bd8b41979ac0e0df670e7d4138216a7678fcf29eed43dc6bb49da9ee"
+      }
+    },
+    {
+      "fixture": "nil-priority",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "source": {
+        "bytes": 145,
+        "sha256": "78678eeebcead617336011a194b4fdc1f99518ebbdea1e4eda7dd70139c2ab20"
+      },
+      "unsignedArtifact": {
+        "bytes": 2882,
+        "sha256": "87047d3f1b4bc88ce54a842c5beb319438ea6b5d15b9e5b27104e267c9b9b033"
+      }
+    }
+  ],
+  "originalArtifactMethods": {
+    "inputMode": "ORIGINAL_PURE_ARTIFACT",
+    "status": "PASS",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "testIDs": [
+      "__main__.ReminderPriorityWireTests.test_all_four_literals_repeated_calls_and_chained_inputs_preserve_identities",
+      "__main__.ReminderPriorityWireTests.test_cli_reads_exact_original_or_synthetic_bytes_without_modification",
+      "__main__.ReminderPriorityWireTests.test_duplicate_forward_and_invalid_uuid_references_are_rejected",
+      "__main__.ReminderPriorityWireTests.test_global_mutable_aggrandized_and_extra_reference_fields_fail_closed",
+      "__main__.ReminderPriorityWireTests.test_literal_values_are_exact_strings_without_case_space_or_numeric_coercion",
+      "__main__.ReminderPriorityWireTests.test_malformed_workflows_actions_and_absent_profile_fail_closed",
+      "__main__.ReminderPriorityWireTests.test_missing_or_fabricated_producer_names_and_ids_are_rejected",
+      "__main__.ReminderPriorityWireTests.test_native_case_ids_string_state_and_mode_are_observed_without_value_label",
+      "__main__.ReminderPriorityWireTests.test_native_sources_module_and_frozen_reference_guard_have_exact_hashes",
+      "__main__.ReminderPriorityWireTests.test_property_mode_missing_keys_and_extra_value_label_are_rejected",
+      "__main__.ReminderPriorityWireTests.test_uuid_case_aliases_resolve_without_rewriting_input",
+      "__main__.ReminderPriorityWireTests.test_whole_graph_rejects_changed_types_values_links_header_and_missing_actions"
+    ],
+    "note": "Twelve unique methods in one original-artifact invocation. Mutation controls and read-only CLI checks are not extra compiler or native calls."
+  },
+  "wholeGraphComparison": {
+    "allParametersAndTypesCompared": true,
+    "backwardInputReferences": 6,
+    "baselineHeaderCompared": true,
+    "compileReceiptSHA256": "d178a1e1bd22c6632ca2ceb1c543fc84f374ce679ad43a6374d9b96a1ae1d189",
+    "compilerInvocations": 8,
+    "compilerRejectionDiagnostics": {
+      "original-missing-action": "Undefined action 'editReminder()'",
+      "reject-boolean-priority": "Invalid value",
+      "reject-number-priority": "Invalid value",
+      "reject-unknown-priority": "Invalid value 'high'"
+    },
+    "nativeRuntimeCredit": false,
+    "physicalIPadOSCredit": false,
+    "qualifiedFixtureExits": {
+      "acceptance": 0,
+      "dynamic-priority": 0,
+      "nil-priority": 0,
+      "original-baseline": 0,
+      "original-missing-action": 1,
+      "reject-boolean-priority": 1,
+      "reject-number-priority": 1,
+      "reject-unknown-priority": 1
+    },
+    "reminderPrioritySetters": 6,
+    "status": "PASS_ORIGINAL_PURE_GRAPH_AND_BOUNDARIES",
+    "totalActions": 8,
+    "uniqueActionUUIDs": 8,
+    "unsignedSHA256": "888e202909d7561dd090128d3a013292fac7f083c56d30621a80fe522398819a",
+    "unsupportedWireErrors": [
+      "E_PRIORITY_VALUE at action index 2",
+      "E_SETTER_KEYS at action index 1"
+    ]
+  },
+  "additionalWholeDocumentsCompared": [
+    "original-baseline",
+    "dynamic-priority",
+    "nil-priority"
+  ],
+  "compileReceipt": {
+    "sha256": "d178a1e1bd22c6632ca2ceb1c543fc84f374ce679ad43a6374d9b96a1ae1d189",
+    "status": "EXECUTED_ORIGINAL_SOURCE_AMD64_EIGHT_CASES",
+    "wireComparisonPassed": false,
+    "note": "This original compile-only receipt remains false. The separate original-artifact comparison and independent readback establish the final bounded PASS."
+  },
+  "qualificationReceiptSHA256": "e8c13e5aa1dce2022c1f2fe9037d0c84998e4ee3d8fb17cd02721b117b25c45d",
+  "sourceClosure": {
+    "qualifiedInputs": 21,
+    "upstreamSourceFiles": 112,
+    "pretestOutputFiles": 38,
+    "allBeforeAfterBytesUnchanged": true,
+    "compilerAndMethodStreams": 18,
+    "outerProcessStreams": 2,
+    "inputManifestSHA256": "fcdbfed67172f6ec9e07e349b77da36562231a87f100de983aef554518784b1c",
+    "binarySHA256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09",
+    "processHelperSHA256": "f14022765a0ee23f98c98da66bad0717c466fe607ad4ae016275fd47cda3256a",
+    "processGroupsDrained": true
+  },
+  "independentReviews": {
+    "sourceAndDriver": {
+      "sha256": "ed0cbb0d48300cbdb0b7dc0b09baf6c4c5f8fbbc08a6f4736279efea0fcd73aa",
+      "status": "PASS_SOURCE_DRIVER_REVIEW_EXECUTION_PENDING",
+      "checks": 394,
+      "filesRead": 169,
+      "scope": "Pre-execution read-only source, native joins, original producer and driver review; no runtime by reviewer."
+    },
+    "originalOutputs": {
+      "sha256": "32baa2ecc145e86cf0fb439392ef1554bb4f93b45a5d44ac391d298facd9cdec",
+      "status": "PASS_ORIGINAL_ARTIFACT_READ_ONLY",
+      "checks": 480,
+      "filesRead": 185,
+      "scope": "Independently reconstructed all four original unsigned documents with native envelopes, exact primitive types and baseline header; no product/test imports or runtime replay."
+    }
+  },
+  "retainedPreparationIssues": [
+    "An authoring-only native-state lookup used the wrong key and failed before any compiler run; corrected from the actual original variable:ActionOutput entry.",
+    "The unexecuted outer wrapper was corrected to return failure if post-child stream custody failed; an intermediate quote-matching edit assertion was retained.",
+    "Pre-execution documentation clarified UUID uniqueness and matching producer names without claiming globally unique names.",
+    "Two source-review construction assumptions and two original-output review filename guesses were retained separately from product outcomes.",
+    "Two early Asana writes returned network errors. They are not presented as successful claims or as compiler failures.",
+    "A later owner read-only display command applied len() to a receipt count and failed; originals, product and actual results were unchanged."
+  ],
+  "canonicalSourceReadback": {
+    "commit": "8321d0ac2ae283145ddc332b90faec8b9fbf7b59",
+    "tree": "9636758bde3a6418601ba24768ff715bd91ab1a8",
+    "treeLeavesCompared": 8912,
+    "sourceBodiesCompared": 15,
+    "sha256": "faf5df38592d0d3dbf23cfca73506538c67a31bf0d89962603f55c63030f80b7",
+    "attribution": "Owner verification, separate from independent source and original-output reviews. The implementation commit retains its pre-execution summary; this later delivery metadata records the actual result without rewriting that commit."
+  },
+  "privateOriginalCustody": {
+    "archiveSHA256": "50c5119a1f9b9b647f809a4d02733bed3521f733e1e9eaf38047d283d497177d",
+    "archiveBytes": 732750,
+    "retainedRecords": 94,
+    "membersIncludingInventory": 95,
+    "gitBackedSourceItemsExcluded": 14,
+    "allMemberBytesReadBack": true,
+    "crcVerified": true,
+    "durableSaveConfirmed": true,
+    "providerStatus": "succeeded",
+    "originalPendingSealPreserved": true,
+    "attribution": "Archive assembly, full member-byte readback, canonical source readback and provider save are owner verification. The original seal recorded save pending; a later successful provider receipt establishes durable custody. Public delivery contains source and authored summaries only."
+  },
+  "boundaries": {
+    "sourceSemanticsChanged": false,
+    "newCompilerBuilds": 0,
+    "signingCalls": 0,
+    "nativeRuntimeCredit": false,
+    "physicalIPadOSCredit": false,
+    "runtimeReminderTypeValidated": false,
+    "historicalARM64ProducerCredit": false,
+    "packInstallationCredit": false,
+    "frozenPackIndexUpdated": false,
+    "mixedSetterWorkflowQualified": false,
+    "allFutureNativeEnumValuesVerified": false,
+    "minimumOSInferred": false,
+    "wholeFifteenActionTaskCompleted": false,
+    "manualUse": "Include reminder_priority_setter.cherri with the original Pure compiler, then run the pinned read-only validator on the exact emitted file. Frozen Pack141b9 installation/index integration is a separate scope."
+  }
 }

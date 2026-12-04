@@ -1,6 +1,6 @@
 {
   "schema": "pure-reminder-priority-module/1",
-  "status": "SOURCE_READY_ORIGINAL_QUALIFICATION_NOT_RUN",
+  "status": "QUALIFIED_ORIGINAL_PURE_LITERAL_REMINDER_PRIORITY_COMPONENT",
   "module": {
     "path": "reminder_priority_setter.cherri",
     "bytes": 443,
@@ -165,7 +165,19 @@
     "__main__.ReminderPriorityWireTests.test_whole_graph_rejects_changed_types_values_links_header_and_missing_actions"
   ],
   "verification": {
-    "status": "NOT_RUN",
+    "status": "PASS_ORIGINAL_PURE_REMINDER_PRIORITY_COMPONENT",
+    "implementationCommit": "8321d0ac2ae283145ddc332b90faec8b9fbf7b59",
+    "qualificationSummary": "qualification.json",
+    "qualificationReceiptSHA256": "e8c13e5aa1dce2022c1f2fe9037d0c84998e4ee3d8fb17cd02721b117b25c45d",
+    "compilerInvocations": 8,
+    "compiledArtifacts": 4,
+    "expectedCompilerRejections": 4,
+    "originalArtifactMethods": 12,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "compileReceiptWireComparisonPassed": false,
+    "separateOriginalArtifactComparisonPassed": true,
     "nativeRuntimeCredit": false,
     "physicalIPadOSCredit": false,
     "packInstallationCredit": false,

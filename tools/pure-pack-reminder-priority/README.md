@@ -5,10 +5,11 @@ the original Pure Cherri action DSL and value encoder. It edits the observed
 Reminder `Priority` field with the exact string IDs `High`, `Low`, `Medium`, and
 `None`. The input and priority are required; the module adds no default.
 
-**Qualification status: NOT_RUN.** Source metadata and the compiler contract
-have been inspected. Original compiler calls and the focused artifact checks
-are planned, not claimed as passed. See [qualification.json](qualification.json)
-for the current component result.
+**Qualification status: PASS for the bounded original-Pure component.** One
+eight-call batch completed with the expected outcomes, and twelve distinct
+original-artifact methods passed with no failures, errors, or skips. Independent
+source and original-output reviews are closed. See
+[qualification.json](qualification.json) for exact receipts and scope.
 
 ## Use the real module
 
@@ -92,8 +93,9 @@ incompatible numeric/Boolean arguments use its existing validation. The source
 also shows that enum checks skip variable arguments and allow `nil` through
 type checking. Under its original encoder a dynamic string becomes a token
 string, and `nil` omits the parameter. The companion verifier rejects both for
-this literal profile. The pending qualification retains their actual outcomes;
-the original compiler will not be modified to impose a different rule.
+this literal profile. The actual qualification retained both emitted graphs:
+the dynamic form fails with `E_PRIORITY_VALUE`, and the omitted nil field fails
+with `E_SETTER_KEYS`. The original compiler remains unchanged.
 
 Unknown or differently cased strings, extra whitespace, lookalike Unicode,
 numeric or Boolean values, dynamic values, nil, global or mutable inputs,
@@ -111,10 +113,10 @@ original 112-source map, build receipt, and existing process helper. Explicit
 paths are required. It creates a fresh output directory and invokes no compiler
 build, service installation, external signature, Oracle route, or native action.
 
-The eight planned fixture calls cover the accepted script, an unchanged
+The eight actual fixture calls covered the accepted script, an unchanged
 two-producer/header baseline, the missing original action, three invalid literal
 types/values, a dynamic priority, and nil. Twelve distinct component methods
-then consume the retained original acceptance bytes. Their independent oracle
+then consumed the retained original acceptance bytes. Their independent oracle
 compares all eight actions, six setters, exact parameter/scalar types, eight
 unique UUIDs, six backward input links, and the complete original header.
 It also checks the full unsupported dynamic and nil action graphs, original
@@ -122,8 +124,8 @@ diagnostics/artifact absence, mutation controls, and read-only CLI behavior.
 
 All original outputs, stdout/stderr, failure statuses, source maps, and process
 cleanup records are preserved. The compile-only receipt deliberately keeps
-`wireComparisonPassed: false`; a separate original-artifact comparison must
-earn the final component result. Synthetic mutation controls are not additional
+`wireComparisonPassed: false`; the separate original-artifact comparison
+earned the final bounded component PASS. Synthetic mutation controls are not additional
 compiler calls or native executions.
 
 The source, existing Pack, and compiler remain unchanged outside this new
@@ -131,3 +133,50 @@ component and its later provenance metadata. Runtime Reminder types, edits to
 real reminders, native Shortcuts execution, signing, physical iPadOS acceptance,
 full Pack installation, and completion of all fifteen Go-only actions remain
 unverified by this component.
+
+## Delivered evidence
+
+Canonical implementation: `8321d0ac2ae283145ddc332b90faec8b9fbf7b59`.
+The one original-source Linux amd64 batch ran on 2026-12-04 from
+19:31:04.925986 to 19:31:05.884028 UTC, including its original-artifact checks.
+
+| Fixture | Original compiler exit | Bounded outcome |
+| --- | ---: | --- |
+| acceptance | 0 | Eight actions, six Priority setters; full typed graph and header match |
+| original-baseline | 0 | Original two-producer baseline retained and compared |
+| original-missing-action | 1 | Original `editReminder` remains undefined |
+| reject-unknown-priority | 1 | Lowercase `high` is rejected by the original enum check |
+| reject-number-priority | 1 | Numeric argument rejected by the original compiler |
+| reject-boolean-priority | 1 | Boolean argument rejected by the original compiler |
+| dynamic-priority | 0 | Original token-string output retained; component rejects it |
+| nil-priority | 0 | Original omitted-key output retained; component rejects it |
+
+These are four compiled artifacts and four expected compiler rejections. The
+twelve unique methods are a separate original-artifact test invocation, not
+twelve further compiler calls. The accepted graph preserves all eight UUIDs
+and six backward input links. The independent output reviewer reconstructed all
+four unsigned documents, including the unsupported dynamic/nil graphs, without
+importing the candidate or replaying tests.
+
+Final original result SHA-256:
+`e8c13e5aa1dce2022c1f2fe9037d0c84998e4ee3d8fb17cd02721b117b25c45d`.
+Source/driver peer: 394 checks, 169 files, SHA-256
+`ed0cbb0d48300cbdb0b7dc0b09baf6c4c5f8fbbc08a6f4736279efea0fcd73aa`.
+Original-output peer: 480 checks, 185 files, SHA-256
+`32baa2ecc145e86cf0fb439392ef1554bb4f93b45a5d44ac391d298facd9cdec`.
+
+The owner verified all 8,912 canonical tree leaves and 15 implementation bodies.
+Private original evidence has 94 retained records plus an inventory, 95 archive
+members in total, with all bytes and CRC read back. The 732,750-byte archive
+SHA-256 is `50c5119a1f9b9b647f809a4d02733bed3521f733e1e9eaf38047d283d497177d`;
+its later provider save succeeded. The earlier pending-save seal remains intact.
+These Git and custody checks are owner verification, separate from the
+independent source/output review. Raw outputs, logs and private identifiers are
+not part of this public delivery.
+
+Pre-execution authoring and review corrections are retained and distinguished
+from the eight actual outcomes. They include the corrected native-state lookup,
+the outer wrapper's failure return after a custody error, and precise UUID/name
+wording. Earlier coordination write failures and a later read-only display error
+are not counted as product failures or successful coordination writes. No
+repeated compiler batch was needed.
