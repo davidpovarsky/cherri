@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_COMPILER_AND_NATIVE_WIRE_COMPONENT",
+  "sourceCommit": "0c1a1628009cf2ac7878adafaf0337d4433261b8",
+  "sourceTree": "0b115e8a99961e4769394e3c76a04fff4c7cf983",
+  "controllerCommit": "33c2aa983e1eb52086a3b0edeb3d98d69a8302ed",
+  "runURL": "https://github.com/davidpovarsky/cherri/actions/runs/47416431969",
+  "runID": 47416431969,
+  "artifactID": 15882824056,
+  "archiveSHA256": "eb593ad616c09c1bcb7d7b02226a85f1953efcff8615cf9f091b7898dd07caeb",
+  "originalReceiptSHA256": "0698717f475199ab6a56852bf96b2972f27f79e46430d39a0151ebea98ae4a1e",
+  "rootIntakeSHA256": "d92d455107d48196868dc54f238b046911d16db6bfc18d6b0c7514991cb1351b",
+  "componentOwnerReadbackSHA256": "dab010d3e940b53226984b327828ceab765ce564ca921a8bd37a6b16c12bf61e",
+  "startedAt": "2026-12-04T20:14:08.411999+00:00",
+  "finishedAt": "2026-12-04T20:15:02.434427+00:00",
+  "sourcePhysicalFiles": 8812,
+  "sourceUnchanged": true,
+  "ownedCommands": 18,
+  "originalBuildCatalogSchema": "PASS",
+  "canonicalEntries": 539,
+  "distinctAllEntryIdentifiers": 423,
+  "focusedTests": {
+    "named": 241,
+    "leaves": 214,
+    "realParents": 27,
+    "failures": 0,
+    "skips": 0,
+    "unexpected": 0,
+    "unterminated": 0,
+    "strictWholeTreeRoundTripCells": 176,
+    "testStdoutSHA256": "10454c5dc530d4883dbdfd4a1db71a6ab842cadcabb4d45ef51da1dc1e59c571"
+  },
+  "compilerBinarySHA256": "8e5299ab862eec6e0c1aff555f06ddea8397db93b4ba91dee5e32ee6c8adee7c",
+  "canonicalCatalogSHA256": "ece79badf039130e9bb3a99a497287dbf1d700991a23fc83b12ede1aed233f79",
+  "sourcePeerReceiptSHA256": "80f9bc1a3b0627f9eab80757aa8fcedf09e15a2296a37d8885eb0d9449951d6d",
+  "controllerPeerReceiptSHA256": "1adc9cef8847f2583eec2cdb2cb7fa1f47bcecadee4581aed2fd2551b819a7c7",
+  "phaseCommands": [
+    {
+      "name": "build",
+      "exitCode": 0,
+      "elapsedSeconds": 27.716704545000084
+    },
+    {
+      "name": "catalog",
+      "exitCode": 0,
+      "elapsedSeconds": 0.05103388100008033
+    },
+    {
+      "name": "schema",
+      "exitCode": 0,
+      "elapsedSeconds": 0.25144372800002657
+    },
+    {
+      "name": "focused-tests",
+      "exitCode": 0,
+      "elapsedSeconds": 23.982518396000046
+    }
+  ],
+  "sharedGeneratedConsumerIntegration": "OWNER_CONTROLLED_PENDING",
+  "appleRuntimeExecution": "NOT_RUN",
+  "dropboxServiceExecution": "NOT_RUN",
+  "signing": "NOT_RUN",
+  "fullCoverageAcceptance": false,
+  "note": "The public source was qualified once in hosted Linux CI. Original private shortcut input was not compiled or replayed. All actual native-tree receipt flags are exact_tree=true and runtime_observed=false. These two callables are Apple-bundled Dropbox integrations; historical Apple or third-party inventory completion is not claimed."
+}

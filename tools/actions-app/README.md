@@ -39,13 +39,15 @@ descriptors are retained exactly; both omit `ActionRequiresAppInstallation`.
 The examples establish native authoring shapes, not a new installed-provider or
 runtime qualification. Their provider version at creation remains unknown.
 
-The **89 parameterized intents** retain `NEEDS_PARAMETER_WIRE_EVIDENCE` for
-general insertion. Five additionally expose a bounded, explicit parameter
+The **90 parameterized intents** retain `NEEDS_PARAMETER_WIRE_EVIDENCE` for
+general insertion. Ten additionally expose a bounded, explicit parameter
 profile: `ColorIntent`, `CreateColorImageIntent`, `PickColorIntent`,
-`SortListIntent` and `UseSystemFontInRichTextIntent`. These profiles support only shapes observed in the original
+`SortListIntent`, `UseSystemFontInRichTextIntent`, `GetImageLocation`,
+`GetDominantColorsOfImage`, `ShowNotificationIntent`, `ApplyCaptureDateIntent`
+and `SetImageCaptureDate`. These profiles support only shapes observed in the original
 Shortcuts, as described below. The existing SortList string wire shape also
 accepts its exact native metadata enum cases. These profiles do not enable blank palette snippets or
-unobserved parameters. The remaining **120 extension
+unobserved parameters. The remaining **119 extension
 records**, including **24 parameterless intents**, stay
 `NEEDS_NATIVE_DESCRIPTOR_EVIDENCE`, with no generated call name, descriptor or
 insertion snippet. Their Swift identifiers and container bundle identity alone
@@ -104,18 +106,18 @@ python3 tools/actions-app/actions_app.py catalog --enable-actions-app \
 ```
 
 The catalog uses `cherri.actions-app-catalog/v2`. Its first 99 records preserve
-the reviewed original records and authoring behavior; eight observed native
-extension descriptors follow. The remaining 120 extension records have null
+the reviewed original records and authoring behavior; nine observed native
+extension descriptors follow. The remaining 119 extension records have null
 `cherriName`, `shortcutActionIdentifier` and `appIntentDescriptor`; clients must
 not construct these values from a Swift type or container bundle identifier.
-`descriptorSourceCount` (107), `discoveryOnlyCount` (120), `metadataContainers`,
+`descriptorSourceCount` (108), `discoveryOnlyCount` (119), `metadataContainers`,
 `discoverySha256` and `nativeDescriptorsSha256` identify the evidence sets.
 
 The original descriptor source plus the observed native descriptors produce the
 temporary external definitions. Eighteen records have no parameters; platform
 availability leaves 17 eligible on macOS. Discovery-only and parameterized
 records do not enter the default external library. Explicit
-`--enable-observed-parameters` adds only the five bounded profiles.
+`--enable-observed-parameters` adds only the ten bounded profiles.
 Consumers should use `canInsert`, `insertionSnippet`, `authoringStatus` and
 `nativeRuntimeStatus`, and should not treat discovery as execution evidence.
 This adapter's catalog is separate from the compiler's canonical built-in count.
@@ -179,6 +181,11 @@ additional option is selected by an authoring caller.
 | `appActionsPickColor` | `initialColor` | Direct ActionOutput attachment |
 | `appActionsSortList` | `list`, `sortType` | Direct ActionOutput attachment and a string enum; observed `natural`, with four cases verified in native metadata |
 | `appActionsUseSystemFontInRichText` | `richText` | Direct ActionOutput attachment |
+| `appActionsGetImageLocation` | `image` | Direct ActionOutput attachment |
+| `appActionsGetDominantColorsOfImage` | `image`, `count` | Direct ActionOutput attachment and a positive decimal string |
+| `appActionsShowNotification` | `title`, `subtitle`, `body`, `isTimeSensitive` | Three literal strings and an actual Plist Boolean |
+| `appActionsApplyCaptureDate` | `images`, `setModificationDate` | Exact ShortcutInput attachment and observed integer `1` |
+| `appActionsSetImageCaptureDate` | `captureDate`, `images` | Bare CurrentDate text token and exact ShortcutInput attachment |
 
 Every argument in the table is required. `sortType` accepts the original
 `SortTypeAppEnum` case identifiers: `natural`, `localized`,
@@ -213,8 +220,8 @@ python3 tools/actions-app/consumer.py compile example.cherri \
 
 The compiler still owns every emitted action and parameter. Before publishing
 the unsigned file, the adapter checks the native descriptor, exact observed
-parameter keys, envelopes, token ranges, enum values and dimension types. Each
-reference must identify one earlier producer with the matching explicit
+parameter keys, envelopes, token ranges, enum values and scalar types. Each
+ActionOutput reference must identify one earlier producer with the matching explicit
 `CustomOutputName`; inferred display labels alone are not accepted.
 This explicit-name rule is a conservative adapter authoring restriction for
 compiler-generated named producers. The native originals reference ordinary
@@ -226,7 +233,7 @@ and all other compiler output remain untouched.
 
 `catalog` and consumer `search` expose `observedParameterProfile`, including
 source hash/index and `unobservedParameters`. With the extra flag and a valid
-inventory, `canCompileWithParameters` reports five eligible profiles on macOS;
+inventory, `canCompileWithParameters` reports ten eligible profiles on macOS;
 `parameterizedCallableCount` reports those separately from the 17
 parameterless insertion calls. `canInsert` remains false for parameterized
 calls because a consumer must supply real arguments. The iOS resource producer
@@ -239,6 +246,250 @@ independently published `natural` enum value and hashes were retained. Private
 literal values, output names, UUIDs and full Shortcut bodies are absent.
 Provider version at original creation remains unknown; these profiles establish
 compiler wire compatibility, not installed Actions runtime acceptance.
+
+## Public issue parameter qualification
+
+Three original Apple iCloud exports linked from the provider's public issue
+tracker establish the additional image and notification wire shapes:
+
+| Public source | Observed action index | Original SHA-256 |
+| --- | ---: | --- |
+| [Issue 304](https://github.com/sindresorhus/Actions/issues/304) | 1 | `6439fd7e0d2c405e3b0c0949d135c7462294ea7056a2e8e2b5e55c49444076a6` |
+| [Issue 214](https://github.com/sindresorhus/Actions/issues/214) | 16 | `dea0989ac03859654a7f50319ebbb28dc611b1981d8ba47fa67fcf5f3d591783` |
+| [Issue 330](https://github.com/sindresorhus/Actions/issues/330) | 2 | `7f1c386ef62c32ad8976e203c93e78b5882cca46336d67374289555a944668f9` |
+
+These are issue-reporter reproduction workflows, not new runtime tests or proof
+of the installed provider version. Their workflow client versions differ, and
+the provider version at creation is unknown. The original record hashes, public
+share URLs and source positions are retained in the existing observation source;
+expiring asset URLs and workflow bodies are not distributed.
+
+`image` reuses the existing direct ActionOutput attachment contract.
+`count` remains a positive decimal **string**, even though discovery metadata
+describes a numeric parameter. No `excludeWhite` or `excludeBlack` default
+is inferred. Notification authoring requires all four observed arguments.
+`isTimeSensitive` accepts only JSON/Plist Boolean values; integers, real
+numbers and strings are refused. The other fourteen notification parameters,
+including timing, Duration and attachments, remain outside this profile.
+
+The three original main-app authoring descriptors contain
+`ActionRequiresAppInstallation: true`; the newly inspected native exports
+omit that optional field. Both evidence sources remain exact. Authored output
+is compared with the original 99-entry registry, while lossless import preserves
+the original native descriptor and UUIDs. Those are separate equality claims.
+
+Literal text uses the original dialect syntax. V2 ordinary strings preserve
+braces, apostrophes, quotes, Unicode, line endings and backslashes without
+interpolation. Legacy uses escaped ordinary strings when there are no braces,
+and raw single quotes for braces. A Legacy value combining braces with CR or a
+terminal backslash is refused explicitly; use V2 for that value. Invalid Plist
+characters and isolated UTF-16 surrogates are refused rather than rewritten.
+
+Focused qualification retained 49 static contract passes across the initial
+48-pass/one-stale-identity-expectation batch and its single corrected case.
+Both authored dialect products preserve exact typed values and reject 28
+causal product mutations. Four actual compiler refusals preserve prior output.
+The three original public workflows round-trip in both dialects with complete
+type-sensitive Plist equality, including descriptors, UUIDs and list order.
+Binary object-table byte identity is not claimed.
+
+The first compiler batch correctly exposed Legacy raw-CR normalization.
+Selecting its existing escaped-string path fixed this adapter issue without
+compiler changes. The failed receipt `b51c10c1` and all original/output
+bytes remain retained. Only the affected Legacy product and two literal
+controls were rerun; their receipt is
+`da5f6513df3ab41db5a425107d5d68fb4c386a2d8ab40396a2c8f993ba5156cc`.
+There were 19 actual CLI calls including the failed batch, and no Go build,
+signing, import into Shortcuts, notification delivery or native execution.
+
+
+## Public date system references
+
+[Issue 316](https://github.com/sindresorhus/Actions/issues/316) links one original
+Apple iCloud export, SHA-256
+`612818d590ff0043a283293521b7ed4d8e76953ea866e1da014b15faaaef8753`.
+Action 0 proves `ApplyCaptureDateIntent` with an `ExtensionInput` attachment
+and **integer `1`**. Action 1 proves `SetImageCaptureDate` with the same input
+attachment and exactly one bare `CurrentDate` text token. The two retained
+observations join their exact outer identifiers and complete native descriptors
+to the existing 4.0.1 metadata; the provider version at creation remains unknown.
+
+Request the supported system globals explicitly:
+
+```sh
+python3 tools/actions-app/consumer.py snippet appActionsApplyCaptureDate \
+  --arguments-json '{"images":{"system":"ShortcutInput"},"setModificationDate":1}' \
+  --mode v2 --enable-actions-app --enable-observed-parameters \
+  --provider-state /private/path/actions-provider.json --platform macos
+
+python3 tools/actions-app/consumer.py snippet appActionsSetImageCaptureDate \
+  --arguments-json '{"captureDate":{"system":"CurrentDate"},"images":{"system":"ShortcutInput"}}' \
+  --mode v2 --enable-actions-app --enable-observed-parameters \
+  --provider-state /private/path/actions-provider.json --platform macos
+```
+
+These expressions use Cherri's existing globals and serializer. They have no
+caller-defined `requiredBindings`; their `standaloneSource` is still unsigned
+and uncompiled. The author must supply the intended Shortcut input at runtime.
+System references do not create an ActionOutput producer or UUID. The guard
+requires the exact observed token envelope and keys, with no conversions,
+formatting, extra attachments or inferred date values.
+
+The modification argument accepts only integer `1`. Boolean values, real
+numbers, strings, `0` and other integers are refused. Its metadata still records
+a Boolean type and tagged integer-zero default; neither becomes a wire value or
+an omitted argument. The other original workflow variants, including formatted
+CurrentDate and ActionOutput image references, remain evidence only.
+
+The new extension descriptor stays exactly as observed. SetImageCaptureDate
+retains its original 99-entry authoring descriptor, including its installation
+flag; the original native export omits that field. Lossless import preserves
+the native descriptor, while new provider authoring preserves the original99
+authority. All prior fourteen observations and original discovery records remain
+unchanged. Native provider execution, signing and device acceptance remain
+unverified.
+
+Focused checks use retained originals and an already qualified compiler:
+
+```sh
+PYTHONPATH=tools/actions-app/tests \
+CHERRI_ACTIONS_PUBLIC_ISSUES=/absolute/path/to/intake01 \
+CHERRI_BIN=/absolute/path/cherri \
+  python3 -B -m unittest test_public_date_profiles -v
+```
+
+On 2026-12-04, the focused date qualification passed 53 static contract methods
+and four compiler methods with no skips or failed batches. The two authored
+Legacy/V2 products preserve the exact system envelopes and integer value; twenty
+causal mutations per product are rejected. Four actual compilations of an
+unobserved zero or literal date reach the adapter's wire refusal and preserve
+the previous output. The original five-action workflow was imported and
+recompiled in each dialect with complete type-sensitive Plist equality,
+including descriptors, UUIDs, date-format fields and action order. Unsupported
+authoring variants remain preserved by ordinary lossless import.
+
+All ten original CLI invocations and their input/output bytes were retained,
+including the four products refused by the adapter. The compiler was qualified
+source `ffa37ee1a03047ed5a904e563d04485cecc147f4`, binary SHA-256
+`af4957363f22a8633106522fafb53073ed497c1c12dbedff1b05b552b6a991b0`.
+No Go rebuild or provider execution was performed. Provider inventories were
+explicitly synthetic. Full typed-value equality does not imply identical binary
+Plist object tables. Independent source review corrected one negative fixture
+before the first test run so it did not assume an output UUID on an unbound call;
+production source did not change during qualification.
+
+## Explicit Color Image parameter variant
+
+CreateColorImage has one action identity and two independently observed parameter
+shapes. The original three-argument profile remains the default: a named color
+output token, decimal-string width and height, and no emitted opacity. Selecting
+the alternative does not add another action row or change its callable name.
+
+The original Apple export linked from provider issue 214, SHA-256
+`dea0989ac03859654a7f50319ebbb28dc611b1981d8ba47fa67fcf5f3d591783`,
+contains another shape at action 20. Its color is the native Variable token
+`Repeat Item 3` inside nested count/count/each loops. Both dimensions
+are ActionOutput attachments to the earlier math action 12, and opacity is a
+Plist Real `1.0`. The same observation file retains this as a
+`parameterVariants` entry for the existing ID. Removing only that
+new top-level field restores the complete prior sixteen-observation object,
+SHA-256 `ed62e119b92b2d01bd38346a352e9ace79f433f070a0d7344000e2f744d81ad0`.
+The original99 extraction and all discovery records remain unchanged.
+
+The original export's open loop context at action 20 is count/count/each.
+Its group identifiers close in the original nested order, but the count loop
+beginning at action 14 ends at action 30 with a repeat.each identifier. That
+source end-kind difference is retained exactly. It is separate from the
+canonical, kind-matched loop closures required for newly authored output and
+produced by both existing-compiler representation probes. Lossless import
+preserves the original export; the provider guard does not normalize it.
+
+Select the variant by its exact native ID in the shared consumer or adapter:
+
+```sh
+python3 tools/actions-app/consumer.py snippet appActionsCreateColorImage \
+  --mode v2 --enable-actions-app --provider-state /private/path/provider.json \
+  --enable-observed-parameters \
+  --parameter-variant com.sindresorhus.Actions.CreateColorImageIntent=repeat-item-dimensions \
+  --arguments-json '{"color":{"system":"RepeatItem3"},"width":{"reference":"dimension"},"height":{"reference":"dimension"},"opacity":1.0}'
+```
+
+Use the same selector with `compile`. A selection applies to that
+action throughout one compilation. Unknown, duplicate or non-native selector
+keys are refused. Provider activation, target availability and the existing
+observed-parameter flag are still required.
+
+The fragment requires a real earlier named `dimension` producer and
+the exact enclosing loop context. It returns `requiredBindings`,
+`requiredRepeatContext` and no `standaloneSource`. For example,
+the authored V2 body can use the original compiler syntax:
+
+```cherri
+let dimension = calculate("abs(x)", 32)
+let colors = list("FF0000")
+repeat 1 {
+    repeat 1 {
+        for color in colors {
+            appActionsCreateColorImage(f"{RepeatItem3}", dimension, dimension, 1.0)
+        }
+    }
+}
+```
+
+The declaration uses the original text, variable and float parameter bindings.
+The compiler remains the only encoder. The existing provider output validator
+checks exact token keys, strict Real `1.0`, unique earlier named output
+references, and balanced native loop groups with active count/count/each scope.
+The integer `1`, Boolean, string, another real value, another repeat
+item, missing opacity, dimension strings and incorrect loop context are
+refused. Metadata bounds and the tagged double default remain metadata; no
+default value is inserted. The original99 installation flag remains in newly
+authored descriptors while the native source's omission is retained separately.
+
+This is a bounded observed alternative, not an exhaustive Color Image contract.
+The provider version at creation is unknown and native execution is unverified.
+The already qualified original issue214 lossless roundtrips were retained without
+replay; this component does not claim a new native import or byte-identical workflow.
+
+On 2026-12-04, 68 static, source and consumer controls passed without skips. The
+four pre-change declaration outputs (Legacy/V2, with and without parameters)
+remained byte-identical, and the complete previous sixteen-observation object
+and all original metadata stayed exact.
+
+Two authored dialect products preserved the variant's typed parameters against
+the original source with explicitly recorded earlier-producer reference mapping
+and the existing original99 descriptor authority. Fifty-eight causal mutations
+were rejected. Four actual unsupported source cases compiled successfully and
+then reached `E_PARAMETER_WIRE` for the wrong real value or missing active loop
+context; each preserved the previous output.
+
+The first six-call batch remains retained as failed because the Legacy test
+fixture used double-quoted include paths. Its positive and two attempted
+negative cases stopped at the same include parser error, so the old Legacy
+refusals received no parameter/context acceptance. Only the fixture quotes and
+the refusal test structure/assertions changed. The three affected Legacy calls
+then passed; all V2 and static results were retained without replay. Qualification
+therefore used nine candidate CLI calls plus the two earlier, separately labeled
+representability calls. Production adapter, consumer and native metadata stayed
+unchanged through those gates.
+
+The qualified existing compiler source was
+`10b79140dbd3293faa67461b8178b26bf9e00765`, binary SHA-256
+`8be7f80d6bc9a4f2e7f9977b3f40143968b743d8c5a3954e4f621c55fe040529`.
+Static receipt `9f076977`, affected Legacy receipt `1ae909f3` and
+consolidated qualification `fe9e65e6` retain the exact inputs, returned
+streams, products, exclusions and comparisons. Provider inventories and authored
+values were explicit test fixtures. No Go build, signing, Apple execution or
+device acceptance was performed.
+
+Run the focused component with retained source evidence and an existing compiler:
+
+```sh
+PYTHONPATH=tools/actions-app/tests \
+CHERRI_ACTIONS_PUBLIC_ISSUES=/absolute/path/to/retained-public-issues \
+CHERRI_BIN=/absolute/path/cherri \
+  python3 -B -m unittest test_color_parameter_variant -v
+```
 
 ## Generate a call with observed arguments
 
@@ -381,19 +632,23 @@ The loader verifies this separately from the historical descriptor source and
 compares all 99 main-app metadata records with their original authoring facts.
 Full parameter metadata is retained without inventing native parameter encodings.
 
-`source/4.0.1/actions-app-native-descriptors.json` records eleven descriptor
-shapes observed in retained original binary-plist Shortcuts. Three match existing
-main-app records; eight establish additional extension descriptors. The first
-nine observations and all their original metadata remain byte-exact when the two
-public-author observations are removed and the original JSON format is restored. It contains
-no original Shortcut bodies, user values, variable names or private filenames.
-Original input hashes and action positions preserve the evidence join. Its digest
-is `714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166`.
-The descriptor rows are preserved; the five `parameterWireProfile` additions
-record the bounded observations used by the shared external declaration producer.
+`source/4.0.1/actions-app-native-descriptors.json` records sixteen descriptor
+shapes and one explicit parameter variant observed in retained original
+binary-plist Shortcuts. Seven descriptors match existing main-app records; nine
+establish additional extension descriptors. The complete prior sixteen-observation
+object remains byte-exact when only `parameterVariants` is removed, as described
+above. The source contains no original Shortcut bodies, user values, private
+filenames or output UUIDs. The newly retained repeat-item name is an exact
+compiler system constant. Original input hashes and action positions preserve
+the evidence join. Its current digest is
+`fd11ade245635df58640da202e7edc76540d81244c75cf33e1d612a979fed7bb`.
+Ten default `parameterWireProfile` records and one explicitly selected variant
+describe bounded observations used by the same external declaration producer.
 The adapter checks that native descriptor identity agrees with the current
-metadata before adding authoring rows. It never adds an installation flag absent
-from an observed descriptor.
+metadata before adding authoring rows. New rows preserve optional descriptor
+fields exactly. Existing main-app authoring rows remain identical to the original
+99-entry extraction; their installation flag is not copied into native evidence
+that omits it, nor removed from the original authoring descriptor.
 
 To reproduce discovery from an authorized existing installation, write a new file:
 
@@ -473,7 +728,7 @@ the newly captured extension metadata and retained original native descriptors:
 `IsLowPowerModeIntent`, `IsOnlineIntent` and `SortListIntent`.
 Their discovery and descriptor gaps are resolved. The shared CLI/Skill and
 native palette consumers preserve the same default eligibility limits. General
-parameter coverage beyond the five observed profiles and signed runtime
+parameter coverage beyond the ten observed profiles and signed runtime
 qualification remain separate work; importing provider metadata does not perform a new
 installation or execution check.
 
@@ -559,3 +814,76 @@ was rerun after its expectation was corrected; passed round trips and products
 were retained. Production compiler, adapter guards and encoders were unchanged.
 The qualification used 31 CLI invocations in total, including both failed
 batches, the two-invocation diagnostic and the final single-case check.
+
+## Observed Apply Capture Date image-output variant
+
+The existing `com.sindresorhus.Actions.ApplyCaptureDateIntent` row also exposes
+the explicit selection
+`--parameter-variant com.sindresorhus.Actions.ApplyCaptureDateIntent=image-output`.
+Keep the normal provider activation and `--include-observed-parameters` gates.
+The default profile still accepts `ShortcutInput`; selecting this alternative
+requires a named earlier action output for `images` and the observed integer
+`1` for `setModificationDate`.
+
+Pass `{"images":{"reference":"renamedImage"},"setModificationDate":1}` to the
+existing consumer. Its fragment is `appActionsApplyCaptureDate(renamedImage, 1)`;
+the caller must supply the earlier `renamedImage` binding. The consumer marks
+that binding unverified and does not present the fragment as standalone.
+For example, use the original `setName` action as the producer:
+
+```cherri
+let renamedImage = setName(ShortcutInput, "Coverage image")
+appActionsApplyCaptureDate(renamedImage, 1)
+```
+
+Legacy loads its basic actions automatically and uses `const` syntax:
+
+```cherri
+const renamedImage = setName(ShortcutInput, "Coverage image")
+appActionsApplyCaptureDate(renamedImage, 1)
+```
+
+The selector applies to every occurrence of this native identity in the same
+compilation. It does not automatically choose a profile from an argument.
+The existing Color Image selector can be selected independently in the same
+catalog. The default declarations and both Color Image variant declaration
+outputs remain unchanged; the original compiler remains the only encoder.
+
+This additional shape comes from the retained issue316 Apple export, action4,
+whose image attachment refers to the earlier native `setitemname` action2.
+The compiler-output comparison maps only that attachment's `OutputUUID` and
+`OutputName` to the actual named producer. The native descriptor is preserved
+exactly, including omission of `ActionRequiresAppInstallation`: this particular
+intent is absent from the original99, so its existing authoring descriptor
+comes from the verified native observation. The metadata Boolean and zero
+default do not replace the observed Plist Integer1.
+
+The guard rejects system-input/literal images under this selected profile,
+missing, duplicate, unnamed or later producers, unexpected reference keys and
+unobserved integer/Boolean/real values. The existing default profile remains
+available by leaving the selector unset. The formatted CurrentDate shape at
+source3 is still evidence-only; this extension does not promote date formatting,
+new defaults, provider-version equivalence or native runtime support.
+
+Focused component qualification accepted 18 static methods and four compiler
+methods against source `10b79140dbd3293faa67461b8178b26bf9e00765`
+(binary SHA256 `8be7f80d6bc9a4f2e7f9977b3f40143968b743d8c5a3954e4f621c55fe040529`).
+Both dialect products preserve the observed typed parameter payload, with only
+the documented producer-reference mapping. Forty-six causal output mutations
+are rejected. Four compiled unsupported sources reach `E_PARAMETER_WIRE` and
+preserve the previous output.
+
+The original six-call batch remains failed: all three Legacy calls stopped
+at a redundant `actions/basic` include, so those attempted refusals are
+excluded from acceptance. The original compiler already includes its basic
+actions. A test/example-only repair removed the duplicate include; only the
+two affected Legacy methods and their three CLI calls were repeated and passed.
+Passed static and V2 results were retained. The nine actual candidate CLI calls,
+including the three excluded initial calls, are preserved in the receipts.
+
+The source and fixture repair received independent reviews, followed by a
+read-only review of the retained evidence. Consolidated qualification:
+`ad610ef72b9ce5bd8e0789eb100ae70cb19b7376e6be03581f84d63c3e998c94`.
+The already accepted original issue316 whole-workflow import/round-trip evidence
+is reused with its original scope; it was not replayed here. No Go rebuild,
+signing, native import, provider execution or new runtime support is claimed.

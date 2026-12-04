@@ -1,0 +1,4 @@
+#include '../reminder_priority_setter.cherri'
+const reminder = "public synthetic reminder"
+const priority = "High"
+const result = pureSetReminderPriority(reminder, priority)

@@ -151,7 +151,8 @@ class NativeEnumContract(unittest.TestCase):
 
     def test_original_wire_observations_and_native_enum_evidence_stay_distinct(self):
         native = ADAPTER.load_native_descriptors()
-        prior = {**native, "observations": native["observations"][:9]}
+        prior = {k: v for k, v in native.items() if k != "parameterVariants"}
+        prior["observations"] = native["observations"][:9]
         prior_bytes = (json.dumps(prior, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
         self.assertEqual(ORIGINAL_OBSERVATIONS_SHA256, hashlib.sha256(prior_bytes).hexdigest())
         original = next(r for r in ADAPTER.load_native_descriptors()["observations"]
@@ -175,7 +176,7 @@ class NativeEnumContract(unittest.TestCase):
                          parameter["metadataEnum"]["metadataSourceSha256"])
         self.assertFalse(parameter["metadataEnum"]["nativeRuntimeVerified"])
         self.assertEqual(["ascending"], profiles[SORT_IDENTIFIER]["unobservedParameters"])
-        self.assertEqual(5, len(profiles))
+        self.assertEqual(10, len(profiles))
 
     def test_describe_supplies_metadata_choices_without_new_descriptors_or_defaults(self):
         result = CONSUMER.describe_action(ADAPTER, self.catalog, "SortListIntent")
@@ -194,7 +195,7 @@ class NativeEnumContract(unittest.TestCase):
         self.assertIsNone(other["action"]["appIntentDescriptor"])
         self.assertIsNone(other["action"]["shortcutActionIdentifier"])
         self.assertFalse(other["action"]["canCompileWithParameters"])
-        self.assertEqual(120, self.catalog["discoveryOnlyCount"])
+        self.assertEqual(119, self.catalog["discoveryOnlyCount"])
 
     def test_all_four_native_values_generate_both_dialect_snippets(self):
         declaration = "enum appActionsSortListSortTypeObserved { 'natural', 'localized', 'localizedCaseInsensitive', 'number' }"

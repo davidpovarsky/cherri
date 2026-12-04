@@ -75,6 +75,31 @@ func actionInstanceUUID() map[string]any {
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
+	"setWatchAlwaysOn": newAppleWatchSiriKitAction(
+		"NPRFSetAlwaysOnIntent", "Set Always On",
+		"Sets or toggles Always On display on the paired Apple Watch. State applies to the set operation.", true),
+	"setWatchAutoLaunchAudioApps": newAppleWatchSiriKitAction(
+		"NPRFSetAutoLaunchAudioAppsIntent", "Set Auto-Launch Audio Apps",
+		"Sets or toggles Auto-Launch Audio Apps on the paired Apple Watch. State applies to the set operation.", true),
+	"setWatchFlashlight": newAppleWatchSiriKitAction(
+		"NPRFSetFlashLightIntent", "Set Flashlight",
+		"Sets or toggles the flashlight on the paired Apple Watch. State applies to the set operation.", true),
+	"setWatchSchooltime": newAppleWatchSchooltimeAction(),
+	"setWatchSilentMode": newAppleWatchSiriKitAction(
+		"NPRFSetSilentModeIntent", "Set Silent Mode",
+		"Sets or toggles Silent Mode on the paired Apple Watch. State applies to the set operation.", true),
+	"setWatchWakeOnWristRaise": newAppleWatchSiriKitAction(
+		"NPRFSetWakeOnWristRaiseIntent", "Set Wake on Wrist Raise",
+		"Sets or toggles Wake on Wrist Raise on the paired Apple Watch. State applies to the set operation.", true),
+	"setWatchTheaterMode": newAppleWatchSiriKitAction(
+		"NPRFSetTheaterModeIntent", "Set Theater Mode",
+		"Sets or toggles Theater Mode on the paired Apple Watch. State applies to the set operation.", true),
+	"setWatchWaterLock": newAppleWatchSiriKitAction(
+		"NPRFSetWaterLockIntent", "Set Water Lock",
+		"Sets or toggles Water Lock on the paired Apple Watch. State applies to the set operation.", true),
+	"pingMyIPhone": newAppleWatchSiriKitAction(
+		"NPRFPingMyPhoneIntent", "Ping My iPhone",
+		"Plays a sound on the paired iPhone. Lights controls whether its flashlight pulses.", false),
 	"createJournalAudioEntry": {
 		doc: selfDoc{
 			title:       "Create Audio Journal Entry",
@@ -1808,6 +1833,8 @@ var actions = map[string]*actionDefinition{
 			}
 		},
 	},
+	"getDropboxFile":      newGetDropboxFileAction(),
+	"appendToDropboxFile": newAppendToDropboxFileAction(),
 	"getFileFromFolder": {
 		doc: selfDoc{
 			title:       "Get File From Folder",
@@ -2110,9 +2137,13 @@ var actions = map[string]*actionDefinition{
 				key:       "WFOpenInSlideOver",
 				optional:  true,
 			},
+			openAppWindowingFormatParameter(),
 		},
 		check: func(args []actionArgument, definition *actionDefinition) {
-			replaceAppIDs(args, definition)
+			// Only appID is an application identifier; windowingFormat is a native enum.
+			if len(args) > 0 {
+				replaceAppIDs(args[:1], definition)
+			}
 		},
 		appendParamsFunc: func(args []actionArgument) map[string]any {
 			if len(args) == 0 {

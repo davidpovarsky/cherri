@@ -1,0 +1,13 @@
+// Opt-in Reminder Priority setter using the original Pure action DSL.
+// Exact native enum case IDs; the companion gate accepts literal strings only.
+enum pureReminderPriority {
+    'High',
+    'Low',
+    'Medium',
+    'None',
+}
+
+action 'setters.reminders' pureSetReminderPriority(variable reminder: 'WFInput', pureReminderPriority priority: 'WFReminderContentItemPriority') {
+    "WFContentItemPropertyName": "Priority",
+    "Mode": "Set"
+}

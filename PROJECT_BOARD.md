@@ -631,3 +631,92 @@ Working source integration based on 1d64b2f7e6a53ae2509eaaa606392a745176509e.
 - Preserve every existing working-source row except the three declared append/insertion changes: actions_std.go, this board and docs/fork-action-provenance.json. All current Apple test identities, fixtures, code and the Undo API correction remain intact. Append the six original provenance records without replacing existing records or unrelated branch work.
 
 Pending on the combined source: original catalog/schema/reference generation, all compiler controls, raw505/C0/C1/C2 and 56 release gates, Apple/native qualification and complete 179-item acceptance. Branch ancestry retains the admitted component heads; it does not qualify their other generated consumer data or replace independent late Apple/Docs/consumer integration. This checkpoint is not a final release or a pass claim for the combined candidate.
+
+## CHERRI-ACTION-COVERAGE-PRO — public Actions parameter profiles (2026-12-04)
+
+- Owner: conv-ca9ecd5fa1ee4608b4b1e077d699ebac / agent-116ea75951204f34b8045004246dc826; Actions task 1220372963578685, scoped claim 1221175891124989.
+- Isolated branch coverage/actions-public-parameters-ca9ecd5f, immutable base f998507648a6cfc396fee7931ff347d5342e0f83. Scope is existing provider adapter/consumer, observation source, focused tests and provider documentation only.
+- Original public issue exports 304/214/330 establish GetImageLocation/image attachment, GetDominantColorsOfImage/image attachment plus decimal-string count, and ShowNotificationIntent/title/subtitle/body literal strings plus actual Boolean isTimeSensitive. All arguments remain required; no other parameter, default, Duration, Pure or native UI change.
+- Fourteen native observations SHA38fe5cac3550e7faea42604cd6b5da58746ac674c69f00ab040720672b0f8aeb; entire prior eleven-observation object remains714d9336. Original99/301 and complete227/570 discovery remain byte-exact;107 descriptor rows/120 discovery-only rows/8 bounded parameter profiles. Actual source-native omission of the installation flag remains separate from original99 authoring descriptor authority.
+- Static qualification:48 original passes plus one corrected stale identity-set expectation; exact1-case receipt fd6a2a6dddcb83cc55de0de77a6788d1af5f3187edca1c05dcdab68ac9781159. Failed original49-method batch retained391aa873.
+- First real compiler batch b51c10c1e1a69510fec3842f372ad56814065834e44efe185c6111d47a97187e passed V2 authored values/14 mutations,4 refused authored cases and6 complete original public lossless roundtrips, but exposed Legacy raw-CR normalization. Consumer now selects original escaped literals when braces are absent and explicitly refuses unrepresentable brace+CR/terminal-backslash combinations in Legacy.
+- Targeted Legacy rerun plus2 affected literal controls PASS: da5f6513df3ab41db5a425107d5d68fb4c386a2d8ab40396a2c8f993ba5156cc. Both final authored products retain exact typed values and28 total causal product refusals. No importer/compiler changes.19 actual CLI calls including initial failure; source-qualified S binary af4957363f22a8633106522fafb53073ed497c1c12dbedff1b05b552b6a991b0, no Go rebuild.
+- All original/compiled bytes and failures remain in evidence/actions-public-parameters/attempt01; whole typed Plist equality is distinct from binary-container byte identity. Synthetic inventory is test-only. Signing/native Shortcuts import/provider execution/notification delivery NOT_RUN. Broad Actions task remains OPEN; existing owners retain native UI/Preview and root owns generated projection/package integration.
+
+
+### 2026-12-04 — Actions public date profiles (coverage component)
+
+- Owner: CHERRI-ACTION-COVERAGE-PRO, agent-116ea75951204f34b8045004246dc826; Asana 1220372963578685, scoped claim 1221177136254420.
+- Isolated branch coverage/actions-public-dates-ca9ecd5f from published 175c62c704d27d698c2ddda204c475dada439f33.
+- Append only the two original issue316 observations at source indices 0/1, SHA256 612818d590ff0043a283293521b7ed4d8e76953ea866e1da014b15faaaef8753. Preserve the complete prior fourteen observations and original99/301 plus227/570 metadata.
+- Existing provider source exposes ApplyCaptureDateIntent with exact ShortcutInput and integer1, plus SetImageCaptureDate with exact ShortcutInput and bare CurrentDate. Only explicit system objects and the observed integer value are supported; Boolean/default/date-format coercion remains unavailable.
+- Original compiler still owns serialization; original99 descriptor authority remains distinct from the optional flag omitted by native exports. No new IDs, native encoder, Pure, Duration, Go engine, UI or generated catalog edits.
+- Component qualification: independent source peer a087aaf1 and retained-evidence peer0e8d4ed6 accepted. 53 static methods and4 focused compiler methods passed with no skips/failing batches; actual10 qualified-S CLI invocations retained. Two dialect products preserve exact types/envelopes and reject40 causal mutations; four compiled unsupported products are refused without replacing prior output. The complete five-action original round-trips in both dialects with exact typed Plist values, descriptors and UUIDs; binary object-table identity is not claimed. A test-only bare-call UUID assumption was corrected during source peer review before any execution. No Go rebuild or native execution/signing/device acceptance; broad task remains open. Shared generated consumer/package propagation remains ROOT-owned.
+
+### 2026-12-04 — Explicit native Color Image parameter variant
+
+- Owner: conv-ca9ecd5fa1ee4608b4b1e077d699ebac / agent-116ea75951204f34b8045004246dc826; Actions task1220372963578685, scoped claim1221179966678200. Branch coverage/actions-color-variant-ca9ecd5f from published e68ff7db.
+- The existing public issue214 Apple export dea0989a, action20, proves a distinct CreateColorImage shape: Repeat Item3 text token inside count/count/each, earlier math ActionOutput dimensions and strict real1.0. Source version at creation remains unknown.
+- One authoritative action row retains the original three-argument default. The same native observation source adds one explicitly selectable parameter variant. Full prior16-object digest ed62e119 and original99/discovery are preserved; descriptor counts and blank native insertion are unchanged.
+- Exact-ID variant selection is threaded through the existing provider catalog, declaration producer, output guard and CLI/Skill consumer. The original compiler emits all parameters and loop controls. The guard rejects incompatible loop context, types, references and unobserved values while preserving previous output.
+- Independent source peerd4db8eab, Legacy fixture-repair peerc67b30af and closing evidence peerced2b241 accepted. All original issue214 bytes and earlier whole-workflow roundtrip results remain preserved; this component did not replay them. Native execution, signing and device acceptance remain NOT_RUN. Root owns subsequent generated projection/package integration.
+- Independent pre-gate source review found that native issue214's count begin14 closes at30 with a repeat.each identifier and the same original group ID. The exact source-evidence oracle now proves open context at20 and group-ID closure separately and asserts that retained end-kind difference. Authored-output canonical guards and all original bytes remain unchanged; no candidate test had run before this correction.
+- Component qualification completed with68 static controls,2 typed dialect products,58 causal output mutations and4 actual E_PARAMETER_WIRE refusals preserving previous output. All four pre-change declaration blobs and the prior16 source object stay exact. Qualified S2 source10b79140/binary8be7f80d; consolidated receiptfe9e65e6.
+- The first6-call compiler batch794071a0 remains FAILED for Legacy fixture include quoting. Its three Legacy calls (including two noncausal attempted refusals) are excluded. Only3 affected Legacy calls were repeated and passed1ae909f3 after independent test repair peerc67b30af. Passed static/V2 cases were retained. Total9 candidateCLI calls plus2 earlier representation probes; no Go/native/old-roundtrip replay or production guard change.
+## 2026-12-04 — Pure Reminder Priority literal enum extension
+
+Implemented `pureSetReminderPriority` through the original external DSL,
+canonical source `8321d0ac2ae283145ddc332b90faec8b9fbf7b59`. Exact native case IDs
+High/Low/Medium/None remain strings under fixed Priority/Set, with no default
+or invented ValueLabel. One eight-call batch produced the expected exits
+0/0/1/1/1/1/0/0; twelve unique original-artifact methods passed. All eight
+accepted actions/six setters, UUIDs, backward links and full baseline header
+matched; dynamic and nil originals remain retained and explicitly rejected
+by the companion gate. The original missing editReminder action is unchanged.
+See `tools/pure-pack-reminder-priority/` for the module, actual result summary and
+independent review hashes. This separate include module is not installed or
+indexed in frozen AppleActionsPack0.1.1. Package integration, native/physical
+acceptance and the remaining action matrix remain open.
+
+
+### 2026-12-04 — Explicit Apply Capture Date image-output variant
+
+- Owner: conv-ca9ecd5fa1ee4608b4b1e077d699ebac / agent-116ea75951204f34b8045004246dc826; real delegated implementation lane; claim1221183791123915. Branch coverage/actions-date-output-ca9ecd5f from published697aa4c8.
+- Retained issue316 Apple export612818d5, action4, proves the existing ApplyCaptureDate identity can receive an ActionOutput image attachment from earlier native setitemname2 with strict Integer1. Add only this explicit image-output alternative to the authoritative native observation source.
+- Reuse accepted selector/output-attachment/integer guards and the original compiler. Preserve all16 prior observations, the complete Color variant object and all six prior declaration outputs. Original99/discovery and consumer code remain unchanged; this intent's native descriptor omission is preserved in authoring.
+- Source peer bcb3c4be, test/example-only repair peer a068d282 and closing evidence peer 5623d122 accepted the exact scoped component. Qualification ad610ef7 combines 18 static methods, 4 accepted compiler methods, 2 exact typed dialect products, 46 causal mutations and4 actual E_PARAMETER_WIRE refusals preserving previous output. All16 prior observations, the Color variant and all six original declaration blobs remain unchanged.
+- The initial six-call compiler batch ffd4e4fa remains FAILED; its three Legacy calls stopped at the redundant actions/basic include and are excluded from causal acceptance. Only 2 affected Legacy methods/3 CLI were repeated and passed702094a5. Passed static/V2 results were retained. Total 9 candidate CLI; compiler S2 source 10b79140/binary8be7f80d, no Go build.
+- No whole316 replay, native execution, signing, Pure, Duration, UI, shared projection or package pin change. Formatted CurrentDate at source 3 remains evidence-only. ROOT owns subsequent shared consumer/package propagation and broader acceptance.
+## 2026-12-04 — Composed Pure external Actions Pack
+
+The frozen 20-module Pack can now be assembled with ten existing opt-in modules
+through `tools/pure-pack-integration`, yielding one deterministic 30-module
+package and metadata derived from the original 16 setter profiles. The composed
+gate reuses the original value validators and retains every action and UUID.
+Original Nothing may omit its parameter map; a present invalid map still fails.
+
+Three original compiler calls succeeded. The first artifact run recorded
+8 passing, 9 failing and 5 errored methods; those receipts remain unchanged.
+The repaired gate passed the same 22 methods on the same three original artifacts
+with zero further compiler calls. Independent whole-graph/header review passed.
+See its qualification record and implementation `8f9be67d7803768e66f5a805bca52e89ee0a9e95`.
+
+The entry script must be beside the generated index/modules in a working copy.
+The old installed wrapper's 20-module assumption remains a distinct deployment
+boundary; installation and native Calendar/Reminder/iPadOS acceptance are open.
+
+
+
+## Current source integration preparation (2026-12-04)
+
+The reviewed Watch family, Dropbox definitions, Actions parameter/date/color and
+DateOutput metadata, native Inspector/platform/localization/accessibility changes,
+and Pure component integration are composed with the preserved catalog fixture
+repairs and original published provenance additions. The propagation control
+checks its real isolated catalog baseline. Historical component proof retains
+its original source scope and immutable Pure component locks. OpenApp includes
+the reviewed optional window-format field and narrow carrier correction; its
+original failed run is retained and corrected execution remains required. The
+shared registry, reference, and native Actions resource require actual generation
+from this selected source. No combined compiler, native, Pack installation, or
+final acceptance is claimed.

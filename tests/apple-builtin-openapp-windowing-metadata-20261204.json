@@ -1,0 +1,363 @@
+{
+  "source": {
+    "nativeJSONSHA256": "26f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3",
+    "toolkitRegistrySHA256": "79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f",
+    "parameterEncodingsSHA256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969",
+    "runtimeExecuted": false,
+    "windowingExportObserved": true,
+    "metadataOnly": false
+  },
+  "nativeDefinition": {
+    "ActionClass": "WFOpenAppAction",
+    "ActionKeywords": "launch|run|switch",
+    "Description": {
+      "DescriptionSummary": "Opens the specified app."
+    },
+    "FillingProvider": "WFBundledActionProvider",
+    "IconColor": "Indigo",
+    "IconSymbol": "arrow.up.forward",
+    "MightSuppressRunningProgress": true,
+    "Name": "Open App",
+    "Output": {
+      "DisclosureLevel": "Public",
+      "Multiple": false,
+      "OutputName": "App",
+      "Types": [
+        "WFAppContentItem"
+      ]
+    },
+    "Parameters": [
+      {
+        "AppSearchType": "OpenApp",
+        "Class": "WFAppPickerParameter",
+        "Key": "WFSelectedApp",
+        "Label": "App",
+        "UseLegacyIdentifiers": true
+      },
+      {
+        "Class": "WFTextInputParameter",
+        "Hidden": true,
+        "Key": "WFAppName",
+        "Label": "App Name"
+      },
+      {
+        "Class": "WFEnumerationParameter",
+        "DefaultValue": "Full Screen",
+        "Items": [
+          "Full Screen",
+          "Left",
+          "Right",
+          "Top",
+          "Bottom",
+          "Top Leading",
+          "Top Trailing",
+          "Bottom Leading",
+          "Bottom Trailing",
+          "Left Third",
+          "Middle Third",
+          "Right Third"
+        ],
+        "Key": "WFWindowingFormat",
+        "Label": "Window Location & Size",
+        "RequiredResources": [
+          {
+            "resource": "WFDeviceIdiomResource"
+          }
+        ]
+      }
+    ],
+    "ParameterSummary": {
+      "format": "Open ${WFSelectedApp}"
+    },
+    "RequiredResources": [
+      "WFURLOpenResource"
+    ],
+    "RequiresUnlock": true
+  },
+  "toolkit": [
+    {
+      "app": {
+        "bundleIdentifier": "com.apple.shortcuts",
+        "containerType": 1,
+        "isApple": true,
+        "name": "Shortcuts",
+        "origin": -1,
+        "teamId": null
+      },
+      "appIntentIdentifier": null,
+      "attribution": null,
+      "classification": "builtin_visible",
+      "configuration": false,
+      "description": "Opens the specified app.",
+      "descriptionNote": null,
+      "descriptionResult": null,
+      "flags": 0,
+      "hidden": false,
+      "identifier": "is.workflow.actions.openapp",
+      "key": "com_apple_shortcuts_open_app",
+      "keywords": [
+        "launch",
+        "run",
+        "switch"
+      ],
+      "name": "Open App",
+      "outputName": "App",
+      "outputNameSource": "resultLabel",
+      "outputTypeNames": [],
+      "outputTypes": [
+        "app"
+      ],
+      "parameters": [
+        {
+          "description": null,
+          "flags": 0,
+          "key": "WFSelectedApp",
+          "kind": "any",
+          "name": "App",
+          "order": 0,
+          "type": {
+            "bundleIdentifier": "com.apple.shortcuts",
+            "kind": "entity",
+            "name": "WFAppDescriptorParameterState"
+          }
+        },
+        {
+          "description": null,
+          "flags": 1,
+          "key": "WFAppName",
+          "kind": "text",
+          "name": "App Name",
+          "order": 1,
+          "type": {
+            "kind": "primitive",
+            "primitive": "string"
+          }
+        },
+        {
+          "description": null,
+          "flags": 0,
+          "key": "WFWindowingFormat",
+          "kind": "string",
+          "name": "Window Location & Size",
+          "order": 2,
+          "type": {
+            "bundleIdentifier": "com.apple.shortcuts",
+            "cases": [
+              {
+                "id": "Bottom",
+                "title": "Bottom"
+              },
+              {
+                "id": "Bottom Leading",
+                "title": "Bottom Leading"
+              },
+              {
+                "id": "Bottom Trailing",
+                "title": "Bottom Trailing"
+              },
+              {
+                "id": "Full Screen",
+                "title": "Full Screen"
+              },
+              {
+                "id": "Left",
+                "title": "Left"
+              },
+              {
+                "id": "Left Third",
+                "title": "Left Third"
+              },
+              {
+                "id": "Middle Third",
+                "title": "Middle Third"
+              },
+              {
+                "id": "Right",
+                "title": "Right"
+              },
+              {
+                "id": "Right Third",
+                "title": "Right Third"
+              },
+              {
+                "id": "Top",
+                "title": "Top"
+              },
+              {
+                "id": "Top Leading",
+                "title": "Top Leading"
+              },
+              {
+                "id": "Top Trailing",
+                "title": "Top Trailing"
+              }
+            ],
+            "kind": "enum",
+            "name": "is.workflow.actions.openapp.WFWindowingFormat"
+          }
+        }
+      ],
+      "protocols": [],
+      "provider": "WFBundledActionProvider",
+      "synthesized": false,
+      "toolType": "action",
+      "visibilityFlags": 7
+    }
+  ],
+  "parameterEncodings": [
+    {
+      "class": "WFAppPickerParameter",
+      "default": null,
+      "key": "WFSelectedApp",
+      "singleStateClass": "WFAppDescriptorParameterState",
+      "variableTypes": [
+        "ActionOutput",
+        "Ask",
+        "ExtensionInput",
+        "TriggerOutput",
+        "Variable"
+      ]
+    },
+    {
+      "class": "WFTextInputParameter",
+      "default": null,
+      "key": "WFAppName",
+      "singleStateClass": "WFVariableStringParameterState",
+      "variableTypes": [
+        "ActionOutput",
+        "Ask",
+        "Clipboard",
+        "CurrentApp",
+        "CurrentDate",
+        "DeviceDetails",
+        "ExtensionInput",
+        "TriggerOutput",
+        "Variable"
+      ]
+    },
+    {
+      "class": "WFEnumerationParameter",
+      "default": "Full Screen",
+      "key": "WFWindowingFormat",
+      "singleStateClass": "WFStringSubstitutableState",
+      "variableTypes": [
+        "ActionOutput",
+        "Ask",
+        "ExtensionInput",
+        "TriggerOutput",
+        "Variable"
+      ]
+    }
+  ],
+  "previousCatalog": {
+    "sourceSHA256": "31a6c671987e3c3b59a51a1b71b96a508a2ea7cf8a57b2f5947af1abfa106daa",
+    "action": {
+      "name": "openApp",
+      "shortcutIdentifier": "is.workflow.actions.openapp",
+      "title": "Open App",
+      "description": "Open an app.",
+      "category": "device",
+      "subcategory": "Apps",
+      "parameters": [
+        {
+          "name": "appID",
+          "key": "WFAppIdentifier",
+          "type": "text"
+        },
+        {
+          "name": "slideOver",
+          "key": "WFOpenInSlideOver",
+          "type": "bool",
+          "optional": true
+        }
+      ],
+      "emittedKeys": [
+        "WFAppName",
+        "WFSelectedApp",
+        "WFWindowingFormat"
+      ],
+      "builtin": true,
+      "insertionSnippet": "openApp(<#appID#>)"
+    }
+  },
+  "publicOriginal": {
+    "sourceSHA256": "c191e7f7d62bc49e3c8a2b83fe162a5962de5379b3a326dbb979df52bee0dd3a",
+    "attributionReceiptSHA256": "fab4ebc612e0bb8ccd6986b43215db1e55a50b78bbbcb6f54cc2889bbef7f23f",
+    "identifier": "is.workflow.actions.openapp",
+    "actionIndex": 0,
+    "parameters": {
+      "WFAppIdentifier": "com.sindresorhus.Actions",
+      "WFSelectedApp": {
+        "BundleIdentifier": "com.sindresorhus.Actions",
+        "Name": "Actions",
+        "TeamIdentifier": "YG56YK5RN5"
+      }
+    },
+    "windowingPresent": false,
+    "wholeShortcutRetained": false,
+    "runtimeExecuted": false
+  },
+  "publicWindowingOriginal": {
+    "sourceSHA256": "9733dd614a8c71c69b57af5406099a9c138c305fb5e3a441d6939f471ec3d122",
+    "authorPageSHA256": "efbf68d0fce3a72628f7fa08a2d99ea5aed385faf3f4b5b95f474c5a6731a447",
+    "recordSHA256": "8eb55d0bfff10733cd3251e467f8cea33e11d94603338cc6ca9d16797442635a",
+    "attributionReceiptSHA256": "c91ccb67b9986fa014142482e47020d49c8e31a22e317c11a89ed5384ebebae2",
+    "identifier": "is.workflow.actions.openapp",
+    "actionIndex": 7,
+    "actionCount": 8,
+    "fullShortcutEmbedded": false,
+    "runtimeExecuted": false,
+    "parameterKeys": [
+      "UUID",
+      "WFSelectedApp",
+      "WFWindowingFormat"
+    ],
+    "fields": {
+      "WFWindowingFormat": {
+        "keys": [
+          "Value",
+          "WFSerializationType"
+        ],
+        "serializationType": "WFTextTokenAttachment",
+        "referenceKeys": [
+          "OutputName",
+          "OutputUUID",
+          "Type"
+        ],
+        "referenceType": "ActionOutput",
+        "referenceValueTypes": {
+          "OutputUUID": "str",
+          "Type": "str",
+          "OutputName": "str"
+        },
+        "producer": {
+          "index": 4,
+          "identifier": "is.workflow.actions.text.match"
+        }
+      },
+      "WFSelectedApp": {
+        "keys": [
+          "Value",
+          "WFSerializationType"
+        ],
+        "serializationType": "WFTextTokenAttachment",
+        "referenceKeys": [
+          "OutputName",
+          "OutputUUID",
+          "Type"
+        ],
+        "referenceType": "ActionOutput",
+        "referenceValueTypes": {
+          "OutputUUID": "str",
+          "Type": "str",
+          "OutputName": "str"
+        },
+        "producer": {
+          "index": 6,
+          "identifier": "is.workflow.actions.getcurrentapp"
+        }
+      }
+    },
+    "windowingFieldIsSeparateFromSelectedApp": true
+  }
+}

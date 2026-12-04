@@ -1,0 +1,142 @@
+# Six additional Apple Watch SiriKit actions
+
+These six callables use the existing canonical action registry and original
+parameter/UUID encoders. Their source contracts come from Apple's retained
+NanoSettings intent definition, public ToolKit registrations and generated
+ActionKit parameter-state metadata. They are legacy SiriKit actions; they do
+not receive a modern AppIntentDescriptor.
+
+| Callable | Observed native identifier | Declared callable output |
+| --- | --- | --- |
+| setWatchAlwaysOn | com.apple.NanoSettings.NPRFSetAlwaysOnIntent | None |
+| setWatchAutoLaunchAudioApps | com.apple.NanoSettings.NPRFSetAutoLaunchAudioAppsIntent | None |
+| setWatchFlashlight | com.apple.NanoSettings.NPRFSetFlashLightIntent | None |
+| setWatchSchooltime | com.apple.NanoSettings.NPRFSetSchoolTimeIntent | Text |
+| setWatchSilentMode | com.apple.NanoSettings.NPRFSetSilentModeIntent | None |
+| setWatchWakeOnWristRaise | com.apple.NanoSettings.NPRFSetWakeOnWristRaiseIntent | None |
+
+Each signature has a required operation, optional state and optional
+showWhenRun. Operation accepts the original strings set and toggle. State
+accepts off and on, and is accepted only with operation set. The original
+managed combinations include operation alone for every action. Flashlight's
+second native combination is recorded as state,operation; its original
+parameter order remains operation followed by state.
+
+Omitted arguments and explicit optional nil holes remain absent in the
+compiled parameters. Apple declares set, on and true as the operation,
+state and ShowWhenRun defaults; these values are documented separately and
+are not injected into an omitted argument. Nil is rejected for the required
+operation. The reserved raw enum member unknown is not a public choice.
+Dynamic/Ask operation and state are outside the qualified named-authoring
+subset. The original lossless import route preserves unsupported forms.
+
+## Compiler examples derived from observed metadata
+
+~~~cherri
+setWatchAlwaysOn("set", "on")
+setWatchAutoLaunchAudioApps("set", "off", false)
+setWatchFlashlight("toggle")
+setWatchSilentMode("toggle", nil, false)
+setWatchWakeOnWristRaise("set", nil, true)
+~~~
+
+Schooltime has a distinct result contract. The original iOS definition
+explicitly designates response state as its output. Independent ToolKit
+metadata reports a string result named Is On. Its underlying SiriKit response
+enum is still recorded as Integer/BoolSettingState; it is not converted to a
+Boolean or numeric authoring result.
+
+A V2 composition can bind that result through the original variable path:
+
+~~~cherri
+let result = setWatchSchooltime("set", "on", false)
+getVariable(result)
+~~~
+
+Legacy uses const in place of let. The result's actual device-returned value
+and its serialized response envelope were not observed. The compiler does not
+manufacture a response parameter or assert that a device returns a particular
+literal. The other five intents contain state response parameters for Siri
+dialogs but do not designate an output; they retain their no-output contract.
+
+## Original evidence
+
+The public files are read directly by the focused metadata checks:
+
+| Original source | SHA256 |
+| --- | --- |
+| docs/apple-runtime/macos-27/toolkit-registry.json | 79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f |
+| docs/apple-runtime/macos-27/parameter-encodings.json | 9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969 |
+| docs/apple-runtime/macos-27/builtin-actions.json | 8fb303591888bcb01fe5935b1571d590add428c9bd044f0ab52dcdf99490571a |
+| Fresh 432-record native provider capture | 26f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3 |
+| Original iOS NanoSettings Intents.intentdefinition, 73,113 bytes | 61482e5cd7b74c5d9470217810f45a176572648dcccabecd628c454790a6a6f5 |
+
+The iOS file was retained from the already observed iOS 27 runtime at
+System/Library/PrivateFrameworks/WorkflowKit.framework/BundledIntentDefinitions/com.apple.NanoSettings/Base.lproj/Intents.intentdefinition.
+Its six class records and two original enum definitions are projected in
+nano-settings-additional-observation.json. The exact provider IntentName
+joins those class names to already observed outer action identifiers.
+
+The native parameter classes are WFCustomIntentEnumerationParameter with
+WFStringSubstitutableState for operation/state, and WFSwitchParameter with
+WFBooleanSubstitutableState for ShowWhenRun. The original underlying Integer
+enum declaration is retained alongside that observed string parameter state.
+The fixture does not relabel the native declaration.
+
+No complete serialized action-default entry was retained for these six
+actions, and the sanitized 38-source identity index has no matching occurrence.
+These metadata-derived compiler examples are not represented as original
+exported shortcut instances, native responses, action executions or device
+acceptance. No private workflow UUID, name or value is included. Synthetic
+UUIDs are generated by the original compiler.
+
+## Platform and qualification boundary
+
+The non-Mac authoring restriction is a conservative source-qualification
+boundary based on the retained iOS definitions. It does not assert universal
+macOS incompatibility. No per-action minimum version was found, and no minimum
+is inferred from framework, model or tool versions. A 27.0 target in a
+synthetic test is the test's target, not a newly declared action requirement.
+
+**Verification status:** the isolated Linux compiler gate passed on the exact
+implementation commit
+[9f4eb7c4ac0203a33afd87dbf7f1eafd8b6cf23b](https://github.com/davidpovarsky/cherri/commit/9f4eb7c4ac0203a33afd87dbf7f1eafd8b6cf23b).
+The [original CI run](https://github.com/davidpovarsky/cherri/actions/runs/47422249997)
+used controller fbc6a3cc31ebad3e1704a557d1d995590a36a1da and Go 1.24.13
+on Linux/amd64. Its original receipt records completion at
+2026-12-04T20:49:37.791941Z.
+
+All 180 focused leaves and 26 actual parent tests passed: 206 named tests,
+with no failures, skips, unexpected tests or unterminated tests. The original
+compiler build, 547-entry canonical catalog and original schema generator
+also passed. The count includes all canonical entries and compiler constructs;
+it is not an App Intent eligibility denominator. All 18 owned commands exited
+successfully and their process groups were absent after cleanup. All 8,814
+physical source records remained identical before and after the gate.
+
+The tests cover all six identities, metadata/default/enum projection, exact
+omission and literal input encoding, Schooltime output UUID binding, complete
+XML/binary Legacy/V2 round trips, causal negative inputs, conservative
+platform rejection and unknown native fallback. Every composition is
+explicitly labelled metadata-derived or synthetic. The prior three actions
+and their 71/7 and 21/24 test evidence are unchanged; those groups and previous
+App Intent/Delete suites were not replayed or added to this component's counts.
+
+| Qualification evidence | SHA256 |
+| --- | --- |
+| Independent source peer | a88f425cfb5f3c011e40c8b66d8dbefe51c61e68fc1af912d9900f18f50016c7 |
+| Independent controller peer | 54460e00681db42aaa3b2af940be02ec45c2af39f40b486bf9422cca4240a3cf |
+| Original CI receipt | 2f638d4d8429871f7ee95deddae590577f20a7aa91e42146db235a72556b2f67 |
+| Independent original-artifact intake | 6df72ac493e22d648994b5127a0c8f36b0a1c276ab91119d192f397ce0ee153c |
+| Original artifact ZIP, 78 members | 7c02da51e4aa94b5b6f7fd8555e12d58da7825a8b889bd1e2a7fc11b5d037180 |
+| Original 547-entry catalog | 43e4e94a048cc0da5fa85777faeda9b5b8e5d336cf7919f5dc883bababad7f16 |
+
+The retained artifact has 78 original files totaling 40,556,907 bytes. Its
+17,606,676-byte ZIP and original streams remain in protected evidence custody.
+No compiler or native action was replayed to create this qualification record.
+
+The accepted existing family factory, parser, generic codecs/importers,
+Nothing/outputMode semantics and shared generated consumers are unchanged.
+Shared consumer integration remains a separate owner-controlled gate.
+Apple action execution, signing, installation and device acceptance are
+NOT_RUN.

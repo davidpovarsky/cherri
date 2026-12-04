@@ -82,8 +82,9 @@ class PublicNativeContract(unittest.TestCase):
 
     def test_all_prior_observation_bytes_and_metadata_sources_stay_exact(self):
         native = adapter.load_native_descriptors()
-        self.assertEqual(11, len(native["observations"]))
-        projection = {**native, "observations": native["observations"][:9]}
+        self.assertEqual(16, len(native["observations"]))
+        projection = {k: v for k, v in native.items() if k != "parameterVariants"}
+        projection["observations"] = native["observations"][:9]
         data = (json.dumps(projection, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
         self.assertEqual(ORIGINAL_NINE_SHA256, digest(data))
         self.assertEqual(ORIGINAL_MAIN_SHA256, digest(adapter.SOURCE.read_bytes()))
@@ -112,7 +113,7 @@ class PublicNativeContract(unittest.TestCase):
                 self.assertEqual(adapter.BUNDLE + ".Intents-Extension", row["metadataContainerBundleIdentifier"])
 
     def test_shared_catalog_enables_only_the_observed_additions(self):
-        self.assertEqual((227, 570, 107, 120, 5, 17, 5),
+        self.assertEqual((227, 570, 108, 119, 10, 17, 10),
                          tuple(self.catalog[key] for key in ("count", "parameterCount", "descriptorSourceCount",
                                "discoveryOnlyCount", "observedParameterProfileCount", "callableCount",
                                "parameterizedCallableCount")))

@@ -207,6 +207,11 @@ struct CherriAppIntent: Decodable, Hashable, Sendable {
     let requiresAppInstallation: Bool?
 }
 
+struct CherriActionPlatformVersionBounds: Decodable, Hashable, Sendable {
+    let minVersion: String?
+    let maxVersion: String?
+}
+
 struct CherriActionInfo: Decodable, Identifiable, Hashable, Sendable {
     var id: String { name }
 
@@ -226,11 +231,13 @@ struct CherriActionInfo: Decodable, Identifiable, Hashable, Sendable {
     let appIntent: CherriAppIntent?
     let emittedKeys: [String]?
     let catalogInsertionSnippet: String?
+    // A default keeps existing memberwise initializer calls source-compatible.
+    var platformVersions: [String: CherriActionPlatformVersionBounds]? = nil
 
     enum CodingKeys: String, CodingKey {
         case name, shortcutIdentifier, title, description, category, subcategory
         case parameters, outputType, macOnly, nonMacOnly, minVersion, maxVersion
-        case compilerConstruct, appIntent, emittedKeys
+        case compilerConstruct, appIntent, emittedKeys, platformVersions
         case catalogInsertionSnippet = "insertionSnippet"
     }
 

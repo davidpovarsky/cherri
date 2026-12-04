@@ -1,0 +1,74 @@
+{
+  "schema": "inspector-node-parent-identity-verification/1",
+  "dateUTC": "2026-12-04",
+  "sourceCommit": "8a8006e6fb83dfd11982c951df46f95fc1cd21ed",
+  "sourceTree": "3ad693e640e4484eb951f59bec464fe5ea901157",
+  "parentCommit": "e489be5f0fe1b787540d409ad469f4841b3a72b7",
+  "sourceLeafCount": 8850,
+  "sourceFiles": {
+    "tools/shortcuts-simulator-qa/editor_inspector.py": "f3d6ed89e87b65670fe669a78ed4226cfb8b9f8fdb1e9f9a8d5be503ae70fe27",
+    "tools/shortcuts-simulator-qa/test_editor_node_identity.py": "be2f33497705a2032637be356f2701c94b688ca1d59393aac356fda5eab71e3d"
+  },
+  "originalProbe": {
+    "sha256": "36b63db0ce1abc3ada583698dfd855bac88c05dcd096f68081a46f9fce30fdb9",
+    "observations": 20,
+    "validPASS": 3,
+    "malformedFalsePASS": 10,
+    "unhandledTypeErrors": 4,
+    "previousInvalidNEEDS_REVIEW": 3,
+    "syntheticReceipts": true
+  },
+  "qualification": {
+    "baseline": {
+      "receiptSHA256": "5b8f738442b4c497b47f402d8193ef499a1f724aaefd9f361a44fc52716ab650",
+      "exitCode": 1,
+      "executedMethods": 7,
+      "passedMethods": 2,
+      "distinctNonpassMethods": 5,
+      "failMethodCount": 4,
+      "errorMethodCount": 3,
+      "overlappingFailErrorMethodCount": 2,
+      "assertionFailureSubcases": 15,
+      "typeErrorSubcases": 7,
+      "skips": 0,
+      "originalFailureRetained": true
+    },
+    "candidate": {
+      "receiptSHA256": "c7cf854ca2da939a4275fcd833c1a1050cb3853abba3310bf3fe4158086b7299",
+      "exitCode": 0,
+      "executedMethods": 38,
+      "passedMethods": 38,
+      "unchangedInspectorMethods": 21,
+      "unchangedAXGroupMethods": 10,
+      "newMethods": 7,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "inputFilesPerLane": 403,
+    "allInputBytesUnchanged": true,
+    "manifestSHA256": "cdac830e322dd72ad57f0a836b739b88c3010104bb5e1ca24bb875b7bd1789e6",
+    "driverSHA256": "3e56e35967b387c616d1c604a23c5b47197224c50dcce2ce2ab51bb106b7736a",
+    "driverByteExactReuse": true,
+    "historicalReceiptBaseCommitPreserved": true,
+    "nativeAcceptanceGranted": false
+  },
+  "independentReview": {
+    "sourceDriverSHA256": "930556944cd0fc26c5732e32268874aad9b6b54bf8af9c1d7b90cbbf00e567a9",
+    "originalExecutionSHA256": "4d9e54aa25c5b3982901e2242d033cdcbddd09b5930734e75f1def3b2276e984",
+    "findings": [],
+    "reviewPerformedWithoutReplay": true
+  },
+  "notRun": [
+    "broad181InspectorReplay",
+    "closed22OCRReplay",
+    "AppleDevice",
+    "Simulator",
+    "OCREngine",
+    "GoCompiler",
+    "SignedShortcut",
+    "NativeUI",
+    "CombinedIntegration",
+    "TestFlight"
+  ]
+}

@@ -558,6 +558,47 @@ func TestP10_RealSSoTSourceToConsumersPropagation(t *testing.T) {
 		t.Fatalf("read basic.cherri: %v", err)
 	}
 
+	// Capture the real canonical catalog before changing the isolated source.
+	// Keep this export in a subprocess: ordinary-suite parents may run in parallel.
+	baselineCmd := exec.Command("go", "run", "-mod=readonly", ".", "--actions-json", "--no-ansi")
+	baselineCmd.Dir = ws
+	var baselineStderr bytes.Buffer
+	baselineCmd.Stderr = &baselineStderr
+	baselineJSON, err := baselineCmd.Output()
+	if err != nil {
+		t.Fatalf("export pre-edit canonical catalog: %v\n%s", err, baselineStderr.String())
+	}
+	var baselinePayload struct {
+		OK      bool                `json:"ok"`
+		Count   int                 `json:"count"`
+		Actions []catalogActionInfo `json:"actions"`
+	}
+	if err := json.Unmarshal(baselineJSON, &baselinePayload); err != nil {
+		t.Fatalf("decode pre-edit canonical catalog: %v", err)
+	}
+	if !baselinePayload.OK || baselinePayload.Count != len(baselinePayload.Actions) || len(baselinePayload.Actions) == 0 {
+		t.Fatal("pre-edit canonical catalog is unsuccessful, empty, or inconsistent")
+	}
+	expectedCatalogIDs := make(map[string]string, len(baselinePayload.Actions)+1)
+	for _, entry := range baselinePayload.Actions {
+		if _, duplicate := expectedCatalogIDs[entry.Name]; entry.Name == "" || duplicate {
+			t.Fatalf("pre-edit canonical catalog has empty or duplicate name %q", entry.Name)
+		}
+		expectedCatalogIDs[entry.Name] = entry.ShortcutIdentifier
+	}
+	if _, exists := expectedCatalogIDs["syntheticPropagationProbe"]; exists {
+		t.Fatal("pre-edit canonical catalog already contains syntheticPropagationProbe")
+	}
+	baselineCount := len(expectedCatalogIDs)
+	expectedCatalogIDs["syntheticPropagationProbe"] = "is.workflow.actions.synthetic.propagation.probe"
+	expectedCatalogJSON, err := json.Marshal(expectedCatalogIDs)
+	if err != nil {
+		t.Fatalf("encode baseline-plus-one catalog identities: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(ws, "ssot-expected-catalog.json"), expectedCatalogJSON, 0600); err != nil {
+		t.Fatalf("write baseline-plus-one catalog identities: %v", err)
+	}
+
 	// Stage 1: Edit ONLY actions/basic.cherri to add syntheticProbeMode + syntheticPropagationProbe
 	synthDeclV1 := `
 
@@ -640,7 +681,7 @@ action 'synthetic.propagation.probe' syntheticPropagationProbe(text prompt: 'WFS
 		}
 	}
 
-	// Stage 3, 12, 14, 15, 16: CLI --actions-json (506 entries, Docs/Skill/Preview metadata)
+	// Stage 3, 12, 14, 15, 16: CLI --actions-json (canonical baseline + one action, Docs/Skill/Preview metadata)
 	jsonCmd := exec.Command(binPath, "--actions-json", "--no-ansi")
 	jsonCmd.Dir = ws
 	jsonOut, err := jsonCmd.CombinedOutput()
@@ -653,8 +694,16 @@ action 'synthetic.propagation.probe' syntheticPropagationProbe(text prompt: 'WFS
 	if err := json.Unmarshal(jsonOut, &catPayload); err != nil {
 		t.Fatalf("Stage 12: unmarshal --actions-json: %v", err)
 	}
-	if len(catPayload.Actions) != 506 {
-		t.Fatalf("Stage 3/12: expected 506 actions (505 + syntheticPropagationProbe), got %d", len(catPayload.Actions))
+	if len(catPayload.Actions) != len(expectedCatalogIDs) {
+		t.Fatalf("Stage 3/12: expected %d actions (%d canonical + syntheticPropagationProbe), got %d", len(expectedCatalogIDs), baselineCount, len(catPayload.Actions))
+	}
+	seenCatalogIDs := make(map[string]bool, len(catPayload.Actions))
+	for _, entry := range catPayload.Actions {
+		identifier, known := expectedCatalogIDs[entry.Name]
+		if !known || seenCatalogIDs[entry.Name] || entry.ShortcutIdentifier != identifier {
+			t.Fatalf("Stage 3/12: CLI catalog lost the exact baseline-plus-one identity for %q: %q", entry.Name, entry.ShortcutIdentifier)
+		}
+		seenCatalogIDs[entry.Name] = true
 	}
 	var probeCat *catalogActionInfo
 	for i := range catPayload.Actions {
@@ -679,6 +728,8 @@ action 'synthetic.propagation.probe' syntheticPropagationProbe(text prompt: 'WFS
 
 import (
 	"encoding/base64"
+	"encoding/json"
+	"os"
 	"strings"
 	"testing"
 
@@ -723,8 +774,27 @@ func TestIsolatedWorkspaceConsumers(t *testing.T) {
 
 	// Stage 13: Mobile / iOS Bridge Catalog (currentMobileActionCatalog)
 	mobCat := currentMobileActionCatalog()
-	if len(mobCat) != 506 {
-		t.Fatalf("Stage 13: expected 506 entries in currentMobileActionCatalog(), got %d", len(mobCat))
+	expectedCatalogJSON, err := os.ReadFile("ssot-expected-catalog.json")
+	if err != nil {
+		t.Fatalf("Stage 13: read pre-edit baseline-plus-one identities: %v", err)
+	}
+	var expectedCatalogIDs map[string]string
+	if err := json.Unmarshal(expectedCatalogJSON, &expectedCatalogIDs); err != nil {
+		t.Fatalf("Stage 13: decode pre-edit baseline-plus-one identities: %v", err)
+	}
+	if len(expectedCatalogIDs) == 0 || expectedCatalogIDs["syntheticPropagationProbe"] != "is.workflow.actions.synthetic.propagation.probe" {
+		t.Fatal("Stage 13: baseline-plus-one identity oracle is empty or missing the synthetic action")
+	}
+	if len(mobCat) != len(expectedCatalogIDs) {
+		t.Fatalf("Stage 13: expected %d baseline-plus-one entries in currentMobileActionCatalog(), got %d", len(expectedCatalogIDs), len(mobCat))
+	}
+	seenCatalogIDs := make(map[string]bool, len(mobCat))
+	for _, entry := range mobCat {
+		identifier, known := expectedCatalogIDs[entry.Name]
+		if !known || seenCatalogIDs[entry.Name] || entry.ShortcutIdentifier != identifier {
+			t.Fatalf("Stage 13: mobile catalog lost the exact baseline-plus-one identity for %q: %q", entry.Name, entry.ShortcutIdentifier)
+		}
+		seenCatalogIDs[entry.Name] = true
 	}
 	foundMob := false
 	for _, item := range mobCat {

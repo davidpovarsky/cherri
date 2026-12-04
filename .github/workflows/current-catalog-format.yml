@@ -3,7 +3,7 @@ name: Current catalog source formatting
 on:
   push:
     branches:
-      - agent/cherri-p10r15-catalog-fixture-source-20261204
+      - agent/cherri-p10r15-native-actions-union-20261204
 
 permissions:
   contents: read
@@ -40,11 +40,11 @@ jobs:
           from pathlib import Path
           import hashlib, importlib.util, json, os, platform, re, shutil, stat, sys
           
-          EXPECTED_BRANCH = 'refs/heads/agent/cherri-p10r15-catalog-fixture-source-20261204'
+          EXPECTED_BRANCH = 'refs/heads/agent/cherri-p10r15-native-actions-union-20261204'
           WORKFLOW = '.github/workflows/current-catalog-format.yml'
-          EXPECTED_INPUTS = {'p10_catalog_execution_test.go': {'bytes': 28024, 'gitBlob': 'f8c5b54833f1c706b6a6246a1d249a1a6777ac9f', 'mode': '100644', 'sha256': '338ef7ad36d5f824fc8bc4c00ba8f029c5f05f535d9ba131d9ba0ad96442c0ee'}, 'p10_delete_shortcuts_catalog_fixture_test.go': {'bytes': 6831, 'gitBlob': 'a365fb80b66b1d235c89948e401922e65eafa2ee', 'mode': '100644', 'sha256': 'e0078525ac89f64805f6070dba458cdd03859a8c1668e9192779e00d6636c0b2'}, 'p10_structural_roundtrip_test.go': {'bytes': 90633, 'gitBlob': '00ff702f915d1670af0a24b37124a22f65c337bd', 'mode': '100644', 'sha256': 'b17ede607d84781cf9dc27aaef01a56d8e382d2653cf7fb53794bda9d3719f22'}}
-          SOURCE_PROPOSAL = {'bytes': 4891, 'sha256': '3f0714bff13a166fc1b3a87841a15dea9d42fe9b13d5fcd8e1696abc16bf800e'}
-          SOURCE_MANIFEST = {'bytes': 3411, 'sha256': 'ef649eeef0bab3eb3fa3280bf6bfe27eb6b96813fa4ffb817d5054319e5593bd'}
+          EXPECTED_INPUTS = {'actions_apple_watch_sirikit.go': {'bytes': 3243, 'gitBlob': 'c235b00152ab8fca6fc3820e6a14bfa56a532e2a', 'mode': '100644', 'sha256': '4ede61e3e8091df82e1092c41028a140c8cf73060651077acda74ce2bafbdeca'}, 'actions_apple_watch_sirikit_additional.go': {'bytes': 732, 'gitBlob': '6f41afec43f4644d007d781b83c93714f90eed63', 'mode': '100644', 'sha256': '7d283eacc8d400e7b2697e36edb8db7676f88962fa78662e4f4884e9ef9b59de'}, 'actions_builtin_dropbox.go': {'bytes': 3047, 'gitBlob': '9a5d2fb23d17f95a2e5f865f6934e54abb78e35d', 'mode': '100644', 'sha256': '8346fdf13102159364991fe466d783cb78dba20d186c2cc2fb68b1db0c9c2911'}, 'actions_builtin_openapp.go': {'bytes': 685, 'gitBlob': 'd809bb7295203fe2447495dec6e6f1bde621fdb4', 'mode': '100644', 'sha256': '01fb1dff59c1869a65cebb8c504369baddf598a8327b26cef59eedd023547c56'}, 'actions_std.go': {'bytes': 121120, 'gitBlob': 'e8653003511bde31eae517df08de7685f3731745', 'mode': '100644', 'sha256': '4f8c48cb1c2baf014b7b6207bb4890166463a31f26f19c976ae8743c443c5328'}, 'apple_watch_sirikit_additional_test.go': {'bytes': 24309, 'gitBlob': '4a906c464df0c843f4c40200fb5acf9f66e0fbb5', 'mode': '100644', 'sha256': '7a30a396e822b304cb88e1758734822c08c64ea5e85b454b96afa85137397b75'}, 'apple_watch_sirikit_test.go': {'bytes': 24412, 'gitBlob': '580c4111da71ff030247e51aa51973b0bb629df6', 'mode': '100644', 'sha256': 'c2af6781b51a82eb209dae39b9613280db6d31b6bafb414e19a9c5309658d9aa'}, 'builtin_dropbox_native_test.go': {'bytes': 20487, 'gitBlob': 'd11762a90f4b07a04fd8dfd04aede4c8bfac1e5c', 'mode': '100644', 'sha256': '6fde5cd0c99a981de82da01f0a257cda3bc0cb16fce14848f32e5bff9ead1468'}, 'builtin_openapp_windowing_native_test.go': {'bytes': 20262, 'gitBlob': '866bee9e2a5e262d23c435fa2519d2ac706f961f', 'mode': '100644', 'sha256': '6f79c5ecf87718c96addc82ea867ad46af1f91e46b7244ad0b227fa2bf3d6b87'}, 'p10_ssot_propagation_test.go': {'bytes': 48879, 'gitBlob': '7cfc235d506a08ca7ef9b4e61ac992b6707ec98f', 'mode': '100644', 'sha256': '1b02c85aba91c31c9fc8358dd24a078aee54f06a3dd1441a9413897437477d30'}, 'text_parameter_codec.go': {'bytes': 1486, 'gitBlob': 'a0cbb3feef1f2491c78fa29e301b2663be950620', 'mode': '100644', 'sha256': '044264b8663718edab0f1ea05964332ba26bd22a43497e004279b5b184e534f5'}, 'tools/language-acceptance/joined_native_editor_intake.go': {'bytes': 39135, 'gitBlob': '7944d661fab4376f7547be620a0088ad978c0c07', 'mode': '100644', 'sha256': 'e9d04abf8708a0608d568c6984d2d245ed1d50173b5ef4457b1d61c00c956148'}, 'tools/language-acceptance/preview_native_intake.go': {'bytes': 43350, 'gitBlob': '122ca86e476c05a8e2e6194b9ed9639bd8b010df', 'mode': '100644', 'sha256': '55251bf58171eb35bde3fff4b9e4b41e2483e7246252febceb66608e197aa95a'}}
+          SOURCE_PROPOSAL = {'bytes': 7827, 'sha256': 'ee38f8d470d765920596da8fcf878806d71a59b83529a1a00847e9625eefcb4f'}
+          SOURCE_MANIFEST = {'bytes': 81939, 'sha256': 'b9ad741cc0050261d7281c16ade90b506fb2bc9d26e116ad3cd6c347055d49ee'}
           HELPER_SHA256 = '4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85'
           EXPECTED_GO_VERSION = 'go1.27.4'
           

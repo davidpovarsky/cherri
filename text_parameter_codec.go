@@ -11,6 +11,12 @@ func argumentUsesAttachmentCarrier(arg actionArgument, parameter parameterDefini
 	if isNumericOrTextImageParamKey(parameter.key) {
 		return true
 	}
+	// The native Open App window selector stores dynamic values as an
+	// attachment, as observed in the original exported windowing action.
+	// This enum field is not an authored text interpolation envelope.
+	if getFullActionIdentifier() == "is.workflow.actions.openapp" && parameter.key == "WFWindowingFormat" {
+		return true
+	}
 	value, ok := arg.value.(varValue)
 	if !ok {
 		return false

@@ -1,0 +1,186 @@
+{
+  "schema": "pure-reminder-priority-module/1",
+  "status": "QUALIFIED_ORIGINAL_PURE_LITERAL_REMINDER_PRIORITY_COMPONENT",
+  "module": {
+    "path": "reminder_priority_setter.cherri",
+    "bytes": 443,
+    "sha256": "6df93594f1edcf5c95605fabe78f92bd603523b398df4834f0cb2f8028844e3f"
+  },
+  "alias": "pureSetReminderPriority",
+  "identifier": "is.workflow.actions.setters.reminders",
+  "property": "Priority",
+  "parameterKey": "WFReminderContentItemPriority",
+  "enumName": "pureReminderPriority",
+  "literalEnumCaseIDs": [
+    "High",
+    "Low",
+    "Medium",
+    "None"
+  ],
+  "requiredArguments": [
+    "reminder",
+    "priority"
+  ],
+  "fixedParameters": {
+    "WFContentItemPropertyName": "Priority",
+    "Mode": "Set"
+  },
+  "nativeEvidence": {
+    "sources": [
+      {
+        "path": "docs/apple-runtime/macos-27/apple-runtime-snapshot.json",
+        "bytes": 4856262,
+        "sha256": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/parameter-encodings.json",
+        "bytes": 520474,
+        "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-table.json",
+        "bytes": 31463,
+        "sha256": "b9dd843f63ba90e24739027017178cbf09ef602538b1f9337d92e4407d5138fc"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-roundtrips.json",
+        "bytes": 18417,
+        "sha256": "4dd8d47dffe0fb6dbf3c1dbf2bcf135fc7e0168dc4db1c5222d5a7f8e1490cdd"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/toolkit-registry.json",
+        "bytes": 5690409,
+        "sha256": "79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f"
+      }
+    ],
+    "toolkitSetterIndex": 1984,
+    "toolkitParameterIndex": 4,
+    "toolkitGetterIndex": 1930,
+    "toolkitPropertyCaseIndex": 16,
+    "sourceContractSHA256": "dc8123a1c1879eefc5bef9e99655c214eac69ddd24a085daaec2a5cfd48b894e",
+    "parameterClass": "WFEnumerationParameter",
+    "singleStateClass": "WFStringSubstitutableState",
+    "nativePriorityDefault": null,
+    "nativeModeDefault": "Set",
+    "nativeValueLabelPresent": false,
+    "literalStringRoundtrip": "roundtrip",
+    "enumCaseSource": "Native case id, not title or ordinal inference",
+    "nativeRuntimeCredit": false
+  },
+  "sharedVerifier": {
+    "path": "tools/pure-pack-setters/verify_title_setters.py",
+    "bytes": 6641,
+    "sha256": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e"
+  },
+  "authoringContract": {
+    "literalValuesOnly": true,
+    "allFutureNativeEnumValuesVerified": false,
+    "inputMustBeEarlierUUIDUniqueNamedActionOutput": true,
+    "namedOutputIsExtensionRestrictionNotNativeRequirement": true,
+    "noNormalization": true,
+    "NoneIsLiteralStringUnderSet": true,
+    "dynamicValuesSupported": false,
+    "nilSupported": false,
+    "otherReminderSetterProfilesSupportedByStandaloneGate": false,
+    "runtimeReminderTypeValidated": false
+  },
+  "producer": {
+    "repository": "https://github.com/electrikmilk/cherri.git",
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "sourceTree": "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+    "sourceFileCount": 112,
+    "binarySHA256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09",
+    "buildReceiptSHA256": "98573d54cc3d17739062d77e24c8cebf4400fc2c0dc00d2815971644c50460c3",
+    "architecture": "linux/amd64",
+    "goVersion": "go1.24.13",
+    "historicalARM64ProducerCredit": false,
+    "sourceBoundaryEvidence": [
+      {
+        "path": "action.go",
+        "bytes": 37925,
+        "sha256": "340c28df353b285b7522084219ee994fefc4e5ad5e6d8412967fb4f33592d7f8",
+        "boundaries": [
+          "collectEnumerationType",
+          "checkEnum",
+          "typeCheck"
+        ]
+      },
+      {
+        "path": "shortcutgen.go",
+        "bytes": 34346,
+        "sha256": "4bd305db92ac345ff9eaa24466e445a43faf6de63dad8c4d6d248c133cdc8b54",
+        "boundaries": [
+          "argumentValue",
+          "paramValue",
+          "attachmentValues"
+        ]
+      },
+      {
+        "path": "parser.go",
+        "bytes": 47510,
+        "sha256": "2039a1b2c667abf6139d818af4a722dcc176be0158e5c724755a1e25dcfe81f7",
+        "boundaries": [
+          "collectAction"
+        ]
+      },
+      {
+        "path": "actions/calendar.cherri",
+        "bytes": 5531,
+        "sha256": "a5630933a0f0a9b1d5357d286750479858db8cd9e444f2be2d458cb56f0f57ce",
+        "boundaries": [
+          "Original declarations have no editReminder or WFReminderContentItemPriority"
+        ]
+      }
+    ]
+  },
+  "processHelper": {
+    "path": "tools/pure_remote/service.py",
+    "sha256": "f14022765a0ee23f98c98da66bad0717c466fe607ad4ae016275fd47cda3256a",
+    "reuse": "Pinned original owned-process groups and draining, without modifying installation"
+  },
+  "existingPack": {
+    "commit": "141b9cc96cf1df3f9d1593548dc49ae8a46a256a",
+    "archiveSHA256": "428991eec7ec779385066d5ddea4182354a21bd24859ab08b591a61af3357dc7",
+    "moduleCount": 20,
+    "setterIdentifierAbsent": true,
+    "existingAddReminderEnumPreserved": true,
+    "newModuleInstalled": false,
+    "newModuleIndexed": false,
+    "integrationStatus": "SEPARATE_SCOPE_NOT_IMPLEMENTED"
+  },
+  "plannedCompilerInvocations": 8,
+  "plannedOriginalArtifactMethods": 12,
+  "componentTestIDs": [
+    "__main__.ReminderPriorityWireTests.test_all_four_literals_repeated_calls_and_chained_inputs_preserve_identities",
+    "__main__.ReminderPriorityWireTests.test_cli_reads_exact_original_or_synthetic_bytes_without_modification",
+    "__main__.ReminderPriorityWireTests.test_duplicate_forward_and_invalid_uuid_references_are_rejected",
+    "__main__.ReminderPriorityWireTests.test_global_mutable_aggrandized_and_extra_reference_fields_fail_closed",
+    "__main__.ReminderPriorityWireTests.test_literal_values_are_exact_strings_without_case_space_or_numeric_coercion",
+    "__main__.ReminderPriorityWireTests.test_malformed_workflows_actions_and_absent_profile_fail_closed",
+    "__main__.ReminderPriorityWireTests.test_missing_or_fabricated_producer_names_and_ids_are_rejected",
+    "__main__.ReminderPriorityWireTests.test_native_case_ids_string_state_and_mode_are_observed_without_value_label",
+    "__main__.ReminderPriorityWireTests.test_native_sources_module_and_frozen_reference_guard_have_exact_hashes",
+    "__main__.ReminderPriorityWireTests.test_property_mode_missing_keys_and_extra_value_label_are_rejected",
+    "__main__.ReminderPriorityWireTests.test_uuid_case_aliases_resolve_without_rewriting_input",
+    "__main__.ReminderPriorityWireTests.test_whole_graph_rejects_changed_types_values_links_header_and_missing_actions"
+  ],
+  "verification": {
+    "status": "PASS_ORIGINAL_PURE_REMINDER_PRIORITY_COMPONENT",
+    "implementationCommit": "8321d0ac2ae283145ddc332b90faec8b9fbf7b59",
+    "qualificationSummary": "qualification.json",
+    "qualificationReceiptSHA256": "e8c13e5aa1dce2022c1f2fe9037d0c84998e4ee3d8fb17cd02721b117b25c45d",
+    "compilerInvocations": 8,
+    "compiledArtifacts": 4,
+    "expectedCompilerRejections": 4,
+    "originalArtifactMethods": 12,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "compileReceiptWireComparisonPassed": false,
+    "separateOriginalArtifactComparisonPassed": true,
+    "nativeRuntimeCredit": false,
+    "physicalIPadOSCredit": false,
+    "packInstallationCredit": false,
+    "sourceSemanticsChanged": false
+  }
+}

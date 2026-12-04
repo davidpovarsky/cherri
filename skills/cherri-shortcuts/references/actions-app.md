@@ -171,8 +171,10 @@ sh "$SKILL_DIR/scripts/actions-app.sh" snippet appActionsCreateColorImage \
 Use only the supported `observedParameterProfile` returned by the shared catalog.
 Reference objects name existing source bindings; do not generate UUIDs or raw
 plist. Insert `sourceFragment` after its `requiredBindings` have been defined.
-The returned `standaloneSource` is null and `sourceBindingsVerified` is false:
-the producer identities must still be verified by compilation. Keep every
+For a fragment with references, `standaloneSource` is null and
+`sourceBindingsVerified` is false: the producer identities must still be verified
+by compilation. A profile containing only scalar literals or supported system globals can return a complete
+`standaloneSource`; that is still uncompiled. Keep every
 observed argument explicit even when the metadata calls it optional.
 
 Compile the combined source through `actions-app.sh compile` with
@@ -199,6 +201,84 @@ object rather than a JSON text literal. It does not insert a font default or
 make this parameterized call eligible for blank palette insertion. Provider activation and version checks still apply.
 The historical public workflows do not establish the Actions version at creation;
 compilation and lossless import are separate from native execution.
+
+### Public issue image and notification parameters
+
+Three additional profiles reuse the same original provider source and guard:
+`appActionsGetImageLocation(image)`,
+`appActionsGetDominantColorsOfImage(image, count)` and
+`appActionsShowNotification(title, subtitle, body, isTimeSensitive)`.
+
+Request image arguments as existing source references:
+`{"image":{"reference":"image"},"count":"3"}`.
+The color count is a decimal string, not a JSON number. Do not add white/black
+exclusion defaults. Notification arguments are three literal strings and one
+actual JSON Boolean, for example
+`{"title":"Title","subtitle":"Subtitle","body":"Body","isTimeSensitive":false}`.
+All four are required; timing, Duration, attachment and other unobserved fields
+remain unsupported. Request these through the same `snippet` command with
+both opt-in flags and a valid inventory.
+
+Preserve text exactly. V2 is required for a literal combining braces with CR or
+a terminal backslash, which Legacy cannot represent through the existing
+literal syntax; the consumer refuses that combination. Strings with invalid
+Plist characters or isolated UTF-16 surrogates are also refused.
+
+The public originals come from provider issue reports 304, 214 and 330. They
+prove observed shapes, not the provider's version at creation or native
+execution. Their optional installation flag is absent, while the original99
+authoring descriptors retain their existing flag. Keep both sources unchanged;
+lossless import and newly authored output have their respective original
+descriptor authorities. Compiling the notification profile does not send it.
+
+
+### Public date system references
+
+The same producer exposes `appActionsApplyCaptureDate` and
+`appActionsSetImageCaptureDate` through the explicit parameter flag. The supported
+arguments are respectively
+`{"images":{"system":"ShortcutInput"},"setModificationDate":1}` and
+`{"captureDate":{"system":"CurrentDate"},"images":{"system":"ShortcutInput"}}`.
+
+Pass the exact system objects to `snippet` with `--enable-observed-parameters`,
+the provider activation flags and the intended mode. These use the original
+compiler's ShortcutInput and CurrentDate globals, so they require no named
+source producer and can return `standaloneSource`. Supply the intended Shortcut
+input when running it; snippet generation does not supply images or evaluate
+the current date.
+
+The modification flag is observed as integer `1`; JSON Boolean, real, string,
+`0` and other values are rejected. Keep its separate Boolean metadata and
+tagged zero default unchanged. Only bare CurrentDate is supported: formatted
+date tokens, alternate references and implicit defaults remain unavailable.
+These two shapes come from the original Apple export linked in provider issue
+316. The provider version at creation and native execution remain unverified.
+The original99 SetImageCaptureDate descriptor retains its installation flag;
+the source-native descriptor is preserved separately without that flag.
+
+### Explicit Color Image variant
+
+The shared action retains its original three-argument profile by default. For the
+separately observed repeat-item/attachment/opacity shape, pass
+`--parameter-variant com.sindresorhus.Actions.CreateColorImageIntent=repeat-item-dimensions`
+to `search`, `describe`, `snippet` or `compile`, together with
+the existing parameter opt-in. The same selector must accompany compilation;
+it selects one profile for that native identity throughout the compilation.
+
+Use arguments
+`{"color":{"system":"RepeatItem3"},"width":{"reference":"dimension"},"height":{"reference":"dimension"},"opacity":1.0}`.
+The real `1.0` is required. Integer, Boolean, string, other opacity values
+and implicit metadata defaults are refused. Define the named dimension producer
+earlier in the source and place the call inside the exact nested count/count/each
+loop context reported by `requiredRepeatContext`. The fragment is not
+standalone and cannot verify those bindings until the original compiler and
+provider guard inspect the result. No loop scaffolding or native UUIDs are invented.
+
+The existing source observation comes from issue214's original Apple export,
+action20; the version of Actions at creation is unknown. The prior sixteen
+observations and all original metadata are unchanged. Provider activation,
+original descriptor authority and unavailable native runtime acceptance remain
+separate. Blank native palette insertion is not enabled by this variant.
 
 ## Hand off to the native iOS editor
 
@@ -234,3 +314,17 @@ The existing contextual language-service APIs remain V2-oriented; Legacy
 compilation and provider activation do not imply complete Legacy editor-service
 support. Source integration and metadata validation do not establish a new
 native run, installed provider or released app version.
+
+### Apply Capture Date with a named image output
+
+When `describe` exposes the observed `image-output` variant for the existing
+ApplyCaptureDate intent, choose its exact native ID with `--parameter-variant`
+and keep observed-parameter opt-in and the normal provider activation gates.
+Supply the image as `{"reference":"renamedImage"}` and the observed JSON integer
+`1`; use the returned declarations and fragment through the original compiler.
+The document must define the earlier named output, and the compiler-output
+guard verifies its actual identity and order. A snippet alone does not verify
+that binding. Leaving the selector unset preserves the prior ShortcutInput
+profile. Do not coerce Boolean/default metadata into a wire value or select the
+unverified formatted CurrentDate shape. This is a source-bound provider shape,
+not native execution or installation evidence.

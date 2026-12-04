@@ -1,0 +1,66 @@
+{
+  "schema": "inspector-card-overlap-verification/v1",
+  "dateUTC": "2026-12-04",
+  "sourceCommit": "cb21a3c9126ba0406b7163839ddc7292bbf78ff8",
+  "sourceTree": "b35c1b2bcdeef9a8d57365323d81b9a92626e13e",
+  "parentCommit": "13f33a3a0cf09aff7dc66e9de29cb86409374fc9",
+  "sourceLeafCount": 8853,
+  "sourceFiles": {
+    "tools/shortcuts-simulator-qa/editor_inspector.py": "58235b814349590e9f5b57927391b4921b86ba0699da652129e816575b3ad7f8",
+    "tools/shortcuts-simulator-qa/test_editor_card_overlap.py": "cf0a10f86497d3cc9e34dd548384d517e58ec1a8d644e611ef9ab1f4e67501c8"
+  },
+  "originalProbe": {
+    "observations": 7,
+    "conflictingGeometryFalsePasses": 3,
+    "validControlPasses": 4,
+    "receiptSHA256": "c4441f2f9f14aad9aa33a14c791362a9512be6b6eaafb5770572d6c3ed8f9bff",
+    "earlierFixturePreparationFailureRetained": true,
+    "nativeExecution": false
+  },
+  "qualification": {
+    "baseline": {
+      "methods": 6,
+      "passes": 1,
+      "failedMethods": 5,
+      "assertionFailureSubcases": 8,
+      "errors": 0,
+      "skips": 0,
+      "exitCode": 1,
+      "receiptSHA256": "53b5516dec7eca1b200853f0feb515bf8b5eb2a064e913d8068abe35779344ee"
+    },
+    "candidate": {
+      "methods": 23,
+      "passes": 23,
+      "newMethods": 6,
+      "unchangedSelectedMethods": 17,
+      "errors": 0,
+      "skips": 0,
+      "exitCode": 0,
+      "receiptSHA256": "c7def8d33bc5de9dee3b80c4a5dd7dd30ef4852b068968a9b7cb9c2d3d64dcc5"
+    },
+    "sourceFilesPerLane": 404,
+    "inputMapsUnchanged": true,
+    "driverSHA256": "3e56e35967b387c616d1c604a23c5b47197224c50dcce2ce2ab51bb106b7736a",
+    "manifestSHA256": "979a1fe616b6dbd62b040b127859dfdad187fdbe6a6faba689425d5ec335031e"
+  },
+  "independentReviews": {
+    "sourceDriverSHA256": "251c406533d779d46c8a4823a0c0a75cce8700b088fe5e9de01ab6362cd15a1d",
+    "originalExecutionSHA256": "6970d4990024d2c882a868df47f9e1896ef9c51c4a2fa2dca87af50b30e8d0fd",
+    "testsReplayedByReviewers": false
+  },
+  "ownerPublicReadback": {
+    "receiptSHA256": "15b8657bd54a3de286ce0144cd60e3342da007870e50780efe7f4b072f9ecb8f",
+    "allLeafIdentitiesVerified": true,
+    "bothQualifiedSourceBodiesVerified": true
+  },
+  "notRun": [
+    "new Apple capture or human screenshot ground truth",
+    "Apple Shortcuts runtime",
+    "OCR engine",
+    "signing",
+    "Swift or SDK build",
+    "Go compiler",
+    "TestFlight upload",
+    "full project acceptance"
+  ]
+}

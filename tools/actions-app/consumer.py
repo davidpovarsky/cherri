@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -23,12 +24,13 @@ def load_adapter():
     return module
 
 
-def shared_catalog(adapter, provider_path=None, enabled=False, platform="macos", include_observed_parameters=False):
+def shared_catalog(adapter, provider_path=None, enabled=False, platform="macos", include_observed_parameters=False,
+                   parameter_variants=None):
     rows = adapter.load_authoring_source()
     state = None
     if enabled or provider_path is not None:
         state = adapter.provider_state(provider_path, enabled, platform)
-    return rows, state, adapter.catalog(rows, state, include_observed_parameters)
+    return rows, state, adapter.catalog(rows, state, include_observed_parameters, parameter_variants)
 
 
 def search_catalog(catalog, query="", eligible_only=False):
@@ -53,7 +55,7 @@ def provenance(catalog, state):
               ("schema", "sourceSha256", "discoverySha256", "nativeDescriptorsSha256",
                "providerVersion", "count", "parameterCount", "descriptorSourceCount",
                "discoveryOnlyCount", "callableCount", "observedParameterProfileCount",
-               "parameterizedCallableCount", "enumCount")}
+               "parameterizedCallableCount", "enumCount", "observedParameterVariantCount")}
     # An installation's private bundle path is unnecessary for a consumer result.
     result["target"] = None if state is None else {
         key: state[key] for key in ("platform", "osVersion", "observedAt", "evidenceKind")}
@@ -95,6 +97,30 @@ def parse_arguments(adapter, value):
     return arguments
 
 
+def literal_text_expression(adapter, value, mode):
+    """Use existing source literals; never interpolate or repair native values."""
+    if type(value) is not str:
+        raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply literal text for this parameter")
+    # The original compiler's Plist string path cannot preserve invalid XML
+    # characters or isolated UTF-16 surrogates. Refuse, rather than rewrite.
+    if any(not (ord(char) in (9, 10, 13) or 0x20 <= ord(char) <= 0xD7FF
+                or 0xE000 <= ord(char) <= 0xFFFD or 0x10000 <= ord(char) <= 0x10FFFF)
+           for char in value):
+        raise adapter.GateError("E_ACTION_ARGUMENTS", "Literal text contains an unrepresentable Plist character")
+    if mode == "legacy" and ("{" in value or "}" in value):
+        # Legacy double quotes interpolate braces. Raw quotes preserve braces
+        # but cannot terminate after a backslash; source line normalization also
+        # changes a literal CR. Refuse those combined forms instead of changing
+        # their values. Escaped ordinary quotes preserve CR when braces are absent.
+        if value.endswith("\\") or "\r" in value:
+            raise adapter.GateError("E_ACTION_ARGUMENTS",
+                                    "Legacy cannot represent literal braces with CR or a trailing backslash; use V2")
+        return "'" + value.replace("'", "\\'") + "'"
+    # V2 plain strings never interpolate. The Legacy fallback has no braces.
+    # Actual Unicode avoids Legacy's unsupported JSON \u escape interpretation.
+    return json.dumps(value, ensure_ascii=False)
+
+
 def parameterized_call(adapter, item, arguments, mode):
     profile = item.get("observedParameterProfile")
     if item.get("canCompileWithParameters") is not True or not profile:
@@ -115,6 +141,34 @@ def parameterized_call(adapter, item, arguments, mode):
                 bindings.append(name)
             expressions.append((('f' if mode == "v2" else '') + '"{' + name + '}"')
                                if kind == "single-output-text-token" else name)
+        elif kind in {"system-input-attachment", "current-date-text-token"}:
+            system = "ShortcutInput" if kind == "system-input-attachment" else "CurrentDate"
+            if (type(value) is not dict or set(value) != {"system"}
+                    or type(value["system"]) is not str or value["system"] != system):
+                raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply the observed system reference for " + parameter["name"])
+            # These are existing compiler globals, not caller-defined producers.
+            expressions.append(system if kind == "system-input-attachment" else
+                               (('f' if mode == "v2" else '') + '"{CurrentDate}"'))
+        elif kind == "repeat-item-text-token":
+            if (type(value) is not dict or set(value) != {"system"}
+                    or type(value["system"]) is not str or value["system"] != parameter["sourceGlobal"]):
+                raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply the observed repeat-item system reference for " + parameter["name"])
+            expressions.append(('f' if mode == "v2" else '') + '"{' + parameter["sourceGlobal"] + '}"')
+        elif kind == "observed-real":
+            if (type(value) is not float or not math.isfinite(value)
+                    or value.hex() not in {v.hex() for v in parameter["values"]}):
+                raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply an observed real number for " + parameter["name"])
+            expressions.append(json.dumps(value, allow_nan=False))
+        elif kind == "observed-integer":
+            if type(value) is not int or value not in parameter["values"]:
+                raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply an observed integer for " + parameter["name"])
+            expressions.append(str(value))
+        elif kind == "literal-text":
+            expressions.append(literal_text_expression(adapter, value, mode))
+        elif kind == "literal-boolean":
+            if type(value) is not bool:
+                raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply a Boolean for " + parameter["name"])
+            expressions.append("true" if value else "false")
         elif kind == "positive-decimal-text":
             if type(value) is not str or re.fullmatch(r"0*[1-9][0-9]*", value) is None:
                 raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply positive decimal text for " + parameter["name"])
@@ -147,11 +201,14 @@ def selected_snippet(adapter, rows, state, catalog, name, mode, arguments=None):
     original = [row for row in rows if row["shortcutActionIdentifier"] == item["shortcutActionIdentifier"]]
     if len(original) != 1:
         raise adapter.GateError("E_ACTION_SELECTION", "The selected action lacks a unique authoring definition")
-    declarations = adapter.library(original, state, mode, parameterized)
+    variant = item.get("selectedParameterVariant")
+    variants = {item["shortcutActionIdentifier"]: variant} if variant is not None else None
+    declarations = adapter.library(original, state, mode, parameterized, variants)
+    repeat_context = (item.get("observedParameterProfile") or {}).get("requiredRepeatContext", [])
     result = {"schema": "cherri.actions-app-consumer-snippet/v1", "mode": mode,
               "catalog": provenance(catalog, state), "action": item,
               "insertionSnippet": call, "declarations": declarations,
-              "standaloneSource": None if bindings else declarations + "\n" + call + "\n",
+              "standaloneSource": None if bindings or repeat_context else declarations + "\n" + call + "\n",
               "signed": False, "imported": False, "executed": False,
               "nativeRuntimeVerified": False}
     if parameterized:
@@ -161,6 +218,8 @@ def selected_snippet(adapter, rows, state, catalog, name, mode, arguments=None):
                        "requiredBindings": bindings, "sourceFragment": call + "\n",
                        "observedParameterProfilesEnabled": True,
                        "sourceBindingsVerified": False})
+        if repeat_context:
+            result.update({"requiredRepeatContext": repeat_context, "sourceControlFlowVerified": False})
     return result
 
 
@@ -258,15 +317,18 @@ def main(argv=None):
         command.add_argument("--enable-actions-app", action="store_true")
         command.add_argument("--provider-state", type=Path)
         command.add_argument("--platform", choices=("macos", "ios", "visionos"), default="macos")
+        command.add_argument("--parameter-variant", action="append", default=[], metavar="NATIVE_ID=VARIANT",
+                             help="Select an observed alternative for one exact native action ID")
     docs = sub.add_parser("reference", help="Render a metadata-only Markdown reference from the same catalog")
     docs.add_argument("--query", default="")
     args = parser.parse_args(argv)
     try:
         adapter = load_adapter()
+        variants = adapter.parse_parameter_variants(getattr(args, "parameter_variant", None))
         rows, state, catalog = shared_catalog(adapter, getattr(args, "provider_state", None),
                                              getattr(args, "enable_actions_app", False),
                                              getattr(args, "platform", "macos"),
-                                             getattr(args, "enable_observed_parameters", False))
+                                             getattr(args, "enable_observed_parameters", False), variants)
         if args.command == "reference":
             print(reference(catalog, args.query), end="")
             return 0
@@ -286,6 +348,8 @@ def main(argv=None):
             if state is None:
                 raise adapter.GateError("E_PROVIDER_DISABLED", "Enable Actions and supply a current target-device inventory")
             options = {"include_observed_parameters": True} if args.enable_observed_parameters else {}
+            if variants:
+                options["parameter_variants"] = variants
             result = adapter.compile_source(args.compiler, args.source, args.output, args.mode, rows, state, **options)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0

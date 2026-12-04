@@ -69,6 +69,11 @@ PROFILES = {
     },
 }
 SOURCE_PATHS = sorted({
+    "ios/CherriApp/Resources/en.lproj/EditorAccessibility.strings",
+    "ios/CherriApp/Resources/he.lproj/EditorAccessibility.strings",
+    "ios/CherriApp/Resources/en.lproj/Localizable.strings",
+    "ios/CherriApp/Resources/he.lproj/Localizable.strings",
+    "ios/CherriTests/CherriActionPlatformVersionTests.swift",
     "ios/CherriApp/Documentation/DocumentationSearchView.swift",
     "ios/CherriApp/Documentation/DocumentationText.swift",
     "ios/CherriApp/Resources/en.lproj/Documentation.strings",

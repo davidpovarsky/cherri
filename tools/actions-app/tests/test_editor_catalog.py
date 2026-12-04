@@ -48,10 +48,16 @@ class ActionsEditorCatalogTests(unittest.TestCase):
         self.assertEqual(json.loads(body), self.projected)
 
     def test_complete_inventory_and_metadata_are_preserved(self):
-        self.assertEqual((self.projected["count"], self.projected["parameterCount"],
-                          self.projected["descriptorSourceCount"], self.projected["discoveryOnlyCount"]),
-                         (227, 570, 105, 122))
-        self.assertEqual(len({row["id"] for row in self.projected["actions"]}), 227)
+        for field in ("count", "parameterCount", "descriptorSourceCount", "discoveryOnlyCount"):
+            self.assertEqual(self.projected[field], self.shared[field])
+        expected_ids = [
+            row.get("shortcutActionIdentifier")
+            or row["metadataContainerBundleIdentifier"] + ":" + row["intentIdentifier"]
+            for row in self.shared["actions"]
+        ]
+        self.assertGreater(len(expected_ids), 0)
+        self.assertEqual([row["id"] for row in self.projected["actions"]], expected_ids)
+        self.assertEqual(len(set(expected_ids)), self.projected["count"])
         for original, projected in zip(self.shared["actions"], self.projected["actions"]):
             for field in ("title", "description", "availability", "authoringStatus"):
                 self.assertEqual(projected[field], original[field])
@@ -67,7 +73,7 @@ class ActionsEditorCatalogTests(unittest.TestCase):
 
     def test_unknown_and_parameterized_rows_have_no_declarations(self):
         unknown = [row for row in self.projected["actions"] if row["authoringStatus"] == "NEEDS_NATIVE_DESCRIPTOR_EVIDENCE"]
-        self.assertEqual(len(unknown), 122)
+        self.assertEqual(len(unknown), self.shared["discoveryOnlyCount"])
         for row in self.projected["actions"]:
             if row["authoringStatus"] != "DESCRIPTOR_ONLY_CALL":
                 self.assertEqual(row["declarations"], {})
@@ -77,11 +83,17 @@ class ActionsEditorCatalogTests(unittest.TestCase):
 
     def test_templates_are_exact_original_library_in_both_dialects(self):
         originals = {row["shortcutActionIdentifier"]: row for row in self.adapter.load_authoring_source()}
-        count = 0
+        expected = {
+            identifier for identifier, source in originals.items()
+            if not source["parameters"] and EXPORT.template_target(self.adapter, source) is not None
+        }
+        self.assertGreater(len(expected), 0)
+        self.assertEqual(len(originals), self.shared["descriptorSourceCount"])
+        observed = set()
         for row in self.projected["actions"]:
             if not row["declarations"]:
                 continue
-            count += 1
+            observed.add(row["shortcutActionIdentifier"])
             source = originals[row["shortcutActionIdentifier"]]
             target = EXPORT.template_target(self.adapter, source)
             self.assertIsNotNone(target)
@@ -89,7 +101,7 @@ class ActionsEditorCatalogTests(unittest.TestCase):
             self.assertTrue(self.adapter.available(source, **{"platform": target["platform"], "os_version": target["osVersion"]}))
             for mode in ("legacy", "v2"):
                 self.assertEqual(row["declarations"][mode], self.adapter.library([source], target, mode))
-        self.assertEqual(count, 17)
+        self.assertEqual(observed, expected)
 
     def test_optional_installation_flag_is_preserved_as_absent(self):
         row = next(row for row in self.projected["actions"] if row["cherriName"] == "appActionsIsOnline")

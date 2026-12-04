@@ -51,7 +51,7 @@ class ProviderContract(unittest.TestCase):
         self.assertEqual({adapter.BUNDLE}, {x["bundleIdentifier"] for x in self.original_rows})
         self.assertEqual(99, len({adapter.callable_name(x) for x in self.original_rows}))
         self.assertEqual(13, sum(not x["parameters"] for x in self.original_rows))
-        self.assertEqual(107, len(self.rows))
+        self.assertEqual(108, len(self.rows))
         self.assertEqual(18, sum(not x["parameters"] for x in self.rows))
 
     def test_corrupt_extraction_fails_before_generation(self):
@@ -96,8 +96,8 @@ class ProviderContract(unittest.TestCase):
         self.assertEqual("cherri.actions-app-catalog/v2", result["schema"])
         self.assertEqual(227, result["count"])
         self.assertEqual(570, result["parameterCount"])
-        self.assertEqual(107, result["descriptorSourceCount"])
-        self.assertEqual(120, result["discoveryOnlyCount"])
+        self.assertEqual(108, result["descriptorSourceCount"])
+        self.assertEqual(119, result["discoveryOnlyCount"])
         self.assertEqual(0, result["callableCount"])
         self.assertTrue(all(x["insertionSnippet"] is None for x in result["actions"]))
 
@@ -105,7 +105,7 @@ class ProviderContract(unittest.TestCase):
         state = adapter.provider_state(self.record, True, "macos")
         result = adapter.catalog(self.rows, state)
         self.assertEqual(17, result["callableCount"])
-        self.assertEqual(89, sum(x["authoringStatus"] == "NEEDS_PARAMETER_WIRE_EVIDENCE" for x in result["actions"]))
+        self.assertEqual(90, sum(x["authoringStatus"] == "NEEDS_PARAMETER_WIRE_EVIDENCE" for x in result["actions"]))
         for mode in ("legacy", "v2"):
             code = adapter.library(self.rows, state, mode)
             for row in result["actions"]:
@@ -119,8 +119,8 @@ class ProviderContract(unittest.TestCase):
     def test_extension_discovery_never_invents_a_native_descriptor(self):
         result = adapter.catalog(self.rows, self.state)
         extension = [r for r in result["actions"] if r["appIntentDescriptor"] is None]
-        self.assertEqual(120, len(extension))
-        self.assertEqual(262, sum(len(r["parameters"]) for r in extension))
+        self.assertEqual(119, len(extension))
+        self.assertEqual(260, sum(len(r["parameters"]) for r in extension))
         self.assertEqual(24, sum(not r["parameters"] for r in extension))
         for row in extension:
             self.assertFalse(row["canInsert"])
@@ -158,7 +158,7 @@ class ProviderContract(unittest.TestCase):
 
     def test_original_native_descriptors_are_joined_without_inventing_optional_flags(self):
         observed = adapter.load_native_descriptors()["observations"]
-        self.assertEqual(11, len(observed))
+        self.assertEqual(16, len(observed))
         rows = {r["shortcutActionIdentifier"]: r for r in self.rows}
         for observation in observed:
             row = rows[observation["shortcutActionIdentifier"]]

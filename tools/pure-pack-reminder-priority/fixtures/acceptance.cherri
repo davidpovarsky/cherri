@@ -1,0 +1,11 @@
+#include '../reminder_priority_setter.cherri'
+
+// Compile-only synthetic placeholders; these are not runtime Reminder objects.
+const reminderA = "public synthetic reminder A"
+const reminderB = "public synthetic reminder B"
+const priorityNone = pureSetReminderPriority(reminderA, "None")
+const priorityLow = pureSetReminderPriority(reminderA, "Low")
+const priorityMedium = pureSetReminderPriority(reminderB, "Medium")
+const priorityHigh = pureSetReminderPriority(reminderA, "High")
+const priorityRepeated = pureSetReminderPriority(reminderA, "High")
+const priorityChained = pureSetReminderPriority(priorityHigh, "Medium")
