@@ -1,0 +1,51 @@
+name: Cherri Action Coverage Notes Filter
+
+on:
+  push:
+    branches:
+      - coverage/action-component-ci-ca9ecd5f
+    paths:
+      - .github/workflows/action-coverage-notes-filter.yml
+      - tools/ci/action_coverage_notes_filter/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cherri-notes-filter-ca9ecd5f
+  cancel-in-progress: false
+
+jobs:
+  notes-filter-source-qualified:
+    if: github.ref == 'refs/heads/coverage/action-component-ci-ca9ecd5f'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 7b723d54878b9e2224d9aa7ab5ebbf952f9549c1
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache: false
+      - name: Build and qualify the fixed Notes Filter source
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 controller/tools/ci/action_coverage_notes_filter/run_notes_filter.py --source source --output "$RUNNER_TEMP/cherri-notes-filter-original"
+      - name: Retain complete original focused evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-notes-filter-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-notes-filter-original
+          if-no-files-found: error
+          retention-days: 30
