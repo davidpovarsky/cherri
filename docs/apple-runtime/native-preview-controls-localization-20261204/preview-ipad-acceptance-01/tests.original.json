@@ -1,0 +1,53 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+      "deviceName" : "Cherri complex source acceptance supplementary layout 67096aab iPad",
+      "modelName" : "iPad Air 13-inch (M4)",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "55s",
+                  "durationInSeconds" : 55.86343502998352,
+                  "name" : "testPreparedHebrewNativePreviewControlsPreserveSource()",
+                  "nodeIdentifier" : "NativePreviewControlLocalizationUITests/testPreparedHebrewNativePreviewControlsPreserveSource()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriPreviewControlAcceptanceTests/NativePreviewControlLocalizationUITests/testPreparedHebrewNativePreviewControlsPreserveSource",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "NativePreviewControlLocalizationUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriPreviewControlAcceptanceTests/NativePreviewControlLocalizationUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "CherriPreviewControlAcceptanceTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriPreviewControlAcceptanceTests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "CherriPreviewControlAcceptance",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+--- a/ios/CherriApp/Preview/NativeShortcutPreview.swift
++++ b/ios/CherriApp/Preview/NativeShortcutPreview.swift
+@@ -258,6 +258,7 @@
+                             NativeRichValueView(value: rich, onJump: onJump,
+                                                 onEdit: richEdit(action: action, key: key, mapped: mapped))
+                         }
++                        .accessibilityElement(children: .contain)
+                         .accessibilityIdentifier("nativeStructuredParameter_\(action.id)_\(key)")
+                     } else {
+                         VStack(alignment: .leading, spacing: 4) {

@@ -4851,6 +4851,23 @@
       "change": "Add a native mode toolbar menu and bounded persistent split geometry with RTL dragging, localized English/Hebrew labels and accessibility adjustments. Isolate prepared-document product acceptance in its own target; bind actual runs to source, framework and installed application implementation hashes.",
       "evidence": "docs/apple-runtime/p10r15/native-workspace-layout-20261204/README.md; publication.json verifies the authenticated branch, implementation tree and all nine blobs. Original-CodeView native 3/3, initial geometry/native 6/6, iPad Hebrew/light 2/2 and iPhone English/dark 1/1 receipts retain exact test identities and no skips. The original 80-byte fixture SHA256 48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d is unchanged.",
       "note": "This non-circular metadata child references the stable implementation commit. UI qualification reuses the approved f1b7454 compiler framework and does not establish current compiler, full VoiceOver, physical-device, native202, signing or TestFlight acceptance. Original failed diagnostic bundles remain failed and retained."
+    },
+    {
+      "name": "Native preview interface localization and distinct variable accessibility",
+      "firstForkCommit": "fa2785edae195a27e568b266e9f1ff8dd1f24fdf",
+      "locations": [
+        "ios/CherriApp/Preview/NativePreviewControlText.swift",
+        "ios/CherriApp/Preview/NativeShortcutPreview.swift",
+        "ios/CherriApp/Resources/en.lproj/PreviewControls.strings",
+        "ios/CherriApp/Resources/he.lproj/PreviewControls.strings",
+        "ios/NativePreviewControlAcceptance/NativePreviewControlLocalizationUITests.swift",
+        "ios/NativePreviewControlAcceptance/manifest.json",
+        "ios/project-preview-controls-acceptance.yml"
+      ],
+      "reason": "Provide native Hebrew and original English preview controls without changing compiler catalog metadata, authored source or variable identity. Prevent a structured parameter container identifier from replacing its native variable button identifier.",
+      "change": "Localize 39 interface keys through a dedicated English/Hebrew table, preserve ungrouped count formatting and exact authored Unicode, and contain rich parameter accessibility children. Add two opt-in prepared-document acceptance cases using the existing guarded native runner.",
+      "evidence": "docs/apple-runtime/native-preview-controls-localization-20261204/README.md; publication.json verifies all seven canonical blobs and all 50 recorded source inputs from each original native run. Foundation 13/13 and iPad Hebrew/light 1/1 plus iPhone English/dark 1/1 passed with zero skips, actual variable popover interaction, exact 80-byte source and installed executable/debug-dylib equality.",
+      "note": "This non-circular metadata child references immutable implementation fa2785edae195a27e568b266e9f1ff8dd1f24fdf. Original count-format failure and capacity refusal remain retained. UI qualification reuses the approved f1b7454 compiler framework; it does not establish current compiler, full VoiceOver, physical-device, older-runtime, native202/224, signing or TestFlight acceptance."
     }
   ]
 }
