@@ -14,6 +14,40 @@ action searchAppStore(
 // [Doc]: Show In iTunes
 action 'showinstore' showIniTunes(variable product: 'WFProduct')
 
+enum iTunesArtistDetail {
+    'Genre',
+    'Type',
+    'Store ID',
+    'Store URL',
+    'Artwork',
+    'Artwork URL',
+    'Name',
+}
+
+// [Doc]: [iTunes] Get iTunes Artist Detail: Get a native detail of an iTunes artist.
+action 'properties.itunesartist' getiTunesArtistDetail(variable artist: 'WFInput', iTunesArtistDetail detail: 'WFContentItemPropertyName'): variable
+
+enum iTunesProductDetail {
+    'Artist',
+    'Price',
+    'Currency Code',
+    'Formatted Price',
+    'Release Date',
+    'Genre',
+    'Duration',
+    'Streamable',
+    'Is Explicit',
+    'Description',
+    'Store ID',
+    'Store URL',
+    'Artwork',
+    'Artwork URL',
+    'Name',
+}
+
+// [Doc]: [iTunes] Get iTunes Product Detail: Get a native detail of an iTunes Store product.
+action 'properties.itunesstore' getiTunesProductDetail(variable product: 'WFInput', iTunesProductDetail detail: 'WFContentItemPropertyName'): variable
+
 enum audioQuality {
 	'Normal',
 	'Very High',

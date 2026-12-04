@@ -1,0 +1,435 @@
+{
+  "source": {
+    "nativeJSONSHA256": "26f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3",
+    "parameterStatesSHA256": "ad1b586c89c0dd1471933eb19e2501cd9004d7910529b64cdf894da48cf8c1eb",
+    "wireSHA256": "6a3843722529f491e221bd11f73f7aed6e7a35755596e7e7aae7a6b040099041",
+    "os": "macOS 27.0",
+    "build": "26A428",
+    "collectedOn": "2026-12-04",
+    "runtimeExecuted": false,
+    "method": "Original WFBundledActionProvider definitions and native parameter states; action construction and serialization only."
+  },
+  "actions": {
+    "is.workflow.actions.display.always-on.set": {
+      "ActionClass": "WFSetAlwaysOnDisplayAction",
+      "ActionKeywords": "display|aod",
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.Preferences"
+      },
+      "Description": {
+        "DescriptionSummary": "Sets the Always On Display setting of your iPhone to on or off.",
+        "FocusFilterDescription": "Turn Always On Display on or off while in this Focus."
+      },
+      "DisabledOnPlatforms": [
+        "Watch",
+        "Desktop"
+      ],
+      "FillingProvider": "WFBundledActionProvider",
+      "IconColor": "Blue",
+      "IconSymbol": "iphone.always.on.display",
+      "InputPassthrough": true,
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.ActionKit.BundledIntentHandler.WFSetAlwaysOnDisplayIntent",
+      "ParameterOverrides": {
+        "state": {
+          "Key": "OnValue",
+          "Label": "Always On Display",
+          "Placeholder": "State",
+          "Prompt": "State"
+        }
+      },
+      "RequiredResources": [
+        {
+          "resource": "WFDeviceCapabilityResource"
+        },
+        {
+          "resource": "WFDeviceIdiomResource"
+        }
+      ]
+    },
+    "is.workflow.actions.properties.itunesartist": {
+      "ActionClass": "WFContentItemPropertiesAction",
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.MobileStore"
+      },
+      "FillingProvider": "WFBundledActionProvider",
+      "Name": "Get Details of iTunes Artist",
+      "Output": {
+        "DisclosureLevel": "Public"
+      },
+      "ResidentCompatible": true,
+      "WFContentItemClass": "WFiTunesArtistContentItem"
+    },
+    "is.workflow.actions.properties.itunesstore": {
+      "ActionClass": "WFContentItemPropertiesAction",
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.MobileStore"
+      },
+      "FillingProvider": "WFBundledActionProvider",
+      "Name": "Get Details of iTunes Product",
+      "Output": {
+        "DisclosureLevel": "Public"
+      },
+      "ResidentCompatible": true,
+      "WFContentItemClass": "WFiTunesProductContentItem"
+    }
+  },
+  "parameterStates": {
+    "is.workflow.actions.display.always-on.set": {
+      "actionClass": "WFSetAlwaysOnDisplayAction",
+      "isMissing": false,
+      "parameters": [
+        {
+          "class": "WFCustomIntentEnumerationParameter",
+          "default": "set",
+          "key": "operation",
+          "possibleStates": [
+            "set",
+            "toggle"
+          ],
+          "variableTypes": [
+            "Ask"
+          ]
+        },
+        {
+          "class": "WFSwitchParameter",
+          "default": true,
+          "key": "OnValue",
+          "possibleStates": [],
+          "variableTypes": [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class": "WFSwitchParameter",
+          "key": "ShowWhenRun",
+          "variableTypes": [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.properties.itunesartist": {
+      "actionClass": "WFContentItemPropertiesAction",
+      "isMissing": false,
+      "parameters": [
+        {
+          "class": "WFEnumerationParameter",
+          "default": null,
+          "key": "WFContentItemPropertyName",
+          "possibleStates": [
+            "Genre",
+            "Type",
+            "Store ID",
+            "Store URL",
+            "Artwork",
+            "Artwork URL",
+            "Name"
+          ],
+          "variableTypes": [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class": "WFVariablePickerParameter",
+          "key": "WFInput",
+          "variableTypes": [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.properties.itunesstore": {
+      "actionClass": "WFContentItemPropertiesAction",
+      "isMissing": false,
+      "parameters": [
+        {
+          "class": "WFEnumerationParameter",
+          "default": null,
+          "key": "WFContentItemPropertyName",
+          "possibleStates": [
+            "Artist",
+            "Price",
+            "Currency Code",
+            "Formatted Price",
+            "Release Date",
+            "Genre",
+            "Duration",
+            "Streamable",
+            "Is Explicit",
+            "Description",
+            "Store ID",
+            "Store URL",
+            "Artwork",
+            "Artwork URL",
+            "Name"
+          ],
+          "variableTypes": [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class": "WFVariablePickerParameter",
+          "key": "WFInput",
+          "variableTypes": [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        }
+      ]
+    }
+  },
+  "parameterDefinitions": {
+    "is.workflow.actions.display.always-on.set": [
+      {
+        "key": "operation",
+        "stateClass": "WFStringSubstitutableState",
+        "definition": {
+          "Class": "WFCustomIntentEnumerationParameter",
+          "DefaultValue": "set",
+          "DisallowedVariableTypes": [
+            "Variable",
+            "ExtensionInput",
+            "TriggerOutput",
+            "ActionOutput",
+            "CurrentDate",
+            "Clipboard"
+          ],
+          "IntentSlotName": "operation",
+          "Key": "operation"
+        }
+      },
+      {
+        "key": "OnValue",
+        "stateClass": "WFBooleanSubstitutableState",
+        "definition": {
+          "Class": "WFSwitchParameter",
+          "DefaultValue": true,
+          "IntentSlotName": "state",
+          "Key": "OnValue",
+          "RequiredResources": [
+            {
+              "WFParameterKey": "operation",
+              "WFParameterValues": [
+                "set"
+              ],
+              "WFResourceClass": "WFParameterRelationResource"
+            }
+          ]
+        }
+      },
+      {
+        "key": "ShowWhenRun",
+        "stateClass": "WFBooleanSubstitutableState",
+        "default": true,
+        "definition": {
+          "Class": "WFSwitchParameter",
+          "DefaultValue": true,
+          "Key": "ShowWhenRun"
+        }
+      }
+    ],
+    "is.workflow.actions.properties.itunesartist": [
+      {
+        "key": "WFContentItemPropertyName",
+        "stateClass": "WFStringSubstitutableState",
+        "definition": {
+          "Class": "WFEnumerationParameter",
+          "Items": [
+            "Genre",
+            "Type",
+            "Store ID",
+            "Store URL",
+            "Artwork",
+            "Artwork URL",
+            "Name"
+          ],
+          "Key": "WFContentItemPropertyName"
+        }
+      },
+      {
+        "key": "WFInput",
+        "stateClass": "WFVariableParameterState",
+        "definition": {
+          "Class": "WFVariablePickerParameter",
+          "Key": "WFInput"
+        }
+      }
+    ],
+    "is.workflow.actions.properties.itunesstore": [
+      {
+        "key": "WFContentItemPropertyName",
+        "stateClass": "WFStringSubstitutableState",
+        "definition": {
+          "Class": "WFEnumerationParameter",
+          "Items": [
+            "Artist",
+            "Price",
+            "Currency Code",
+            "Formatted Price",
+            "Release Date",
+            "Genre",
+            "Duration",
+            "Streamable",
+            "Is Explicit",
+            "Description",
+            "Store ID",
+            "Store URL",
+            "Artwork",
+            "Artwork URL",
+            "Name"
+          ],
+          "Key": "WFContentItemPropertyName"
+        }
+      },
+      {
+        "key": "WFInput",
+        "stateClass": "WFVariableParameterState",
+        "definition": {
+          "Class": "WFVariablePickerParameter",
+          "Key": "WFInput"
+        }
+      }
+    ]
+  },
+  "wireCases": [
+    {
+      "name": "artist_store_url",
+      "actionSerialization": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.properties.itunesartist",
+        "WFWorkflowActionParameters": {
+          "WFContentItemPropertyName": "Store URL",
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      },
+      "identifier": "is.workflow.actions.properties.itunesartist",
+      "isMissing": false,
+      "serialized": {
+        "WFContentItemPropertyName": "Store URL",
+        "WFInput": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "submitted": {
+        "WFContentItemPropertyName": "Store URL",
+        "WFInput": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "name": "product_artist",
+      "actionSerialization": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.properties.itunesstore",
+        "WFWorkflowActionParameters": {
+          "WFContentItemPropertyName": "Artist",
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      },
+      "identifier": "is.workflow.actions.properties.itunesstore",
+      "isMissing": false,
+      "serialized": {
+        "WFContentItemPropertyName": "Artist",
+        "WFInput": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "submitted": {
+        "WFContentItemPropertyName": "Artist",
+        "WFInput": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "name": "always_on_set",
+      "actionSerialization": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.display.always-on.set",
+        "WFWorkflowActionParameters": {
+          "OnValue": false,
+          "ShowWhenRun": false
+        }
+      },
+      "identifier": "is.workflow.actions.display.always-on.set",
+      "isMissing": false,
+      "serialized": {
+        "OnValue": false,
+        "ShowWhenRun": false
+      },
+      "submitted": {
+        "OnValue": false,
+        "ShowWhenRun": false
+      }
+    },
+    {
+      "name": "always_on_toggle",
+      "actionSerialization": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.display.always-on.set",
+        "WFWorkflowActionParameters": {
+          "operation": "toggle",
+          "ShowWhenRun": false
+        }
+      },
+      "identifier": "is.workflow.actions.display.always-on.set",
+      "isMissing": false,
+      "serialized": {
+        "operation": "toggle",
+        "ShowWhenRun": false
+      },
+      "submitted": {
+        "operation": "toggle",
+        "ShowWhenRun": false
+      }
+    }
+  ]
+}
