@@ -1,0 +1,27 @@
+{
+  "schema": "cherri-native-action-palette-insertion-contract/v1",
+  "status": "PREPARED_NOT_RUN",
+  "projectSpec": "project-action-palette-acceptance.yml",
+  "project": "Cherri.xcodeproj",
+  "scheme": "CherriActionPaletteAcceptance",
+  "case": "CherriActionPaletteAcceptanceTests/NativeActionPaletteSearchUITests/testNewDocumentPaletteTapAndReturnReplaceOnlyOwnPrefixes",
+  "expectedFinalUTF8": "nothing()",
+  "preconditions": [
+    "The real native document browser creates an independently owned, exactly empty document.",
+    "Preserve snapshots of every preexisting local .cherri file before typing.",
+    "Do not invoke the shared fixture helper to reset, modify or replace existing content.",
+    "The separate test-artifact closure must bind the unchanged passing common-runner receipt, built/installed XCTRunner and full .xctest bundle, generated xctestrun/project configuration and complete current source membership."
+  ],
+  "requiredPostconditions": [
+    "Every preexisting regular *.cherri file below both verified local document roots has exactly the same bytes; unrelated file types are outside this document snapshot.",
+    "Exactly one new local document exists, containing exactly expectedFinalUTF8.",
+    "The original 80-byte NativeComplexFixture.cherri is unchanged.",
+    "The actual XCResult reports one passed case, zero failed and zero skipped."
+  ],
+  "remainingGap": "A new attempt must capture both verified local document stores before the existing native UI route. Shared UI04 remains an overall persistence FAIL because it did not take the Files group before snapshot; its UI route alone passed. This palette case has not yet run.",
+  "runner": "NativeActionPaletteAcceptance/run_insertion_acceptance.py",
+  "documentStores": [
+    "org.cherrilang.Cherri data/Documents",
+    "com.apple.DocumentsApp group.com.apple.FileProvider.LocalStorage/File Provider Storage"
+  ]
+}

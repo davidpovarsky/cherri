@@ -29,6 +29,15 @@ struct ActionPaletteView: View {
         let providerRows = filteredProviderActions
         NavigationStack {
             VStack(spacing: 0) {
+                ActionPaletteSearchField(
+                    query: $query,
+                    prompt: ActionPaletteText.value("Action name or description"),
+                    canHandleEscape: { !showProviderImporter && !confirmProviderActivation },
+                    onSubmit: submitUniqueSearchResult,
+                    onEscape: { dismiss() }
+                )
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
                 Text(verbatim: ActionPaletteText.compilerCount(matching: compilerRows.count, total: actions.count))
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -66,11 +75,6 @@ struct ActionPaletteView: View {
             }
             .navigationTitle(ActionPaletteText.value("Cherri Actions"))
             .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: ActionPaletteText.value("Action name or description"))
-            .textInputAutocapitalization(.never)
-            .autocorrectionDisabled()
-            .onSubmit(of: .search, submitUniqueSearchResult)
             .fileImporter(isPresented: $showProviderImporter, allowedContentTypes: [.json], allowsMultipleSelection: false) { result in
                 do {
                     let urls = try result.get()
@@ -99,10 +103,10 @@ struct ActionPaletteView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(ActionPaletteText.value("Done")) { dismiss() }
                         .keyboardShortcut(.cancelAction)
+                        .disabled(showProviderImporter || confirmProviderActivation)
                         .accessibilityIdentifier("actionPaletteDoneButton")
                 }
             }
-            .modifier(ActionPaletteSearchToolbarVisibility())
         }
     }
 
@@ -321,16 +325,5 @@ private struct ActionPaletteCodeDirection: ViewModifier {
     func body(content: Content) -> some View {
         content.frame(maxWidth: .infinity, alignment: .leading)
             .environment(\.layoutDirection, .leftToRight)
-    }
-}
-
-private struct ActionPaletteSearchToolbarVisibility: ViewModifier {
-    @ViewBuilder
-    func body(content: Content) -> some View {
-        if #available(iOS 17.1, *) {
-            content.searchPresentationToolbarBehavior(.avoidHidingContent)
-        } else {
-            content
-        }
     }
 }

@@ -1,0 +1,46 @@
+{
+  "schema": "cherri-native-action-palette-keyboard-diagnostic/v1",
+  "baseCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+  "projectSpec": "project-action-palette-acceptance.yml",
+  "scheme": "CherriActionPaletteAcceptance",
+  "originalFixtureReadOnly": true,
+  "compilerCatalogCount": 505,
+  "compilerCatalogSHA256": "db38d60757f43274bafb1ce75ce3801eea2b1bfbd27fb69018e997a519344966",
+  "lanes": {
+    "ipad-keyboard-controls": {
+      "family": "iPad",
+      "language": "en",
+      "appearance": "light",
+      "region": "US",
+      "tests": [
+        "CherriActionPaletteAcceptanceTests/NativeActionPaletteSearchUITests/testPreparedSearchCommandAKeyRoutingDiagnostic",
+        "CherriActionPaletteAcceptanceTests/NativeActionPaletteSearchUITests/testPreparedSearchArrowKeyRoutingDiagnostic"
+      ]
+    },
+    "ipad-search-responder-preflight": {
+      "family": "iPad",
+      "language": "en",
+      "appearance": "light",
+      "region": "US",
+      "tests": [
+        "CherriActionPaletteAcceptanceTests/NativeActionPaletteSearchUITests/testPreparedSearchArrowKeyRoutingDiagnostic"
+      ]
+    },
+    "ipad-escape-delivery-diagnostic": {
+      "family": "iPad",
+      "language": "en",
+      "appearance": "light",
+      "region": "US",
+      "tests": [
+        "CherriActionPaletteAcceptanceTests/NativeActionPaletteSearchUITests/testPreparedPaletteEscapePreservesSource"
+      ]
+    }
+  },
+  "status": "EXPLICIT_TEST_CONTRACT_NOT_EXECUTION_RECEIPT",
+  "project": "Cherri.xcodeproj",
+  "testSourceDirectory": "NativeActionPaletteAcceptance",
+  "deviceNamePrefix": "Cherri complex source acceptance",
+  "fixtureScript": "scripts/prepare_native_source_ui_fixture.py",
+  "fixtureFilename": "NativeComplexFixture.cherri",
+  "scope": "Read-only key-routing controls, a one-case responder preflight and the unchanged Escape case with DEBUG-only delivery observation. Diagnostic metadata is separate from the original XCTest result and cannot replace a failing Escape assertion."
+}

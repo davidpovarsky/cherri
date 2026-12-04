@@ -6,6 +6,18 @@ import XCTest
 final class NativeActionPaletteSearchUITests: XCTestCase {
     private let fixture = "let settings = {\"age\": 25, \"values\": [\"first\", \"second\"]}\nshow(settings[\"age\"])\n"
     private var app: XCUIApplication!
+    private var capturedFailure = false
+
+    override func record(_ issue: XCTIssue) {
+        if !capturedFailure, let app, app.state == .runningForeground {
+            capturedFailure = true
+            let hierarchy = XCTAttachment(string: app.debugDescription)
+            hierarchy.name = "Native palette failure hierarchy"
+            hierarchy.lifetime = .keepAlways
+            add(hierarchy)
+        }
+        super.record(issue)
+    }
 
     private func wait(_ seconds: TimeInterval = 8, _ condition: @escaping () -> Bool) -> Bool {
         XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in condition() },
@@ -43,6 +55,16 @@ final class NativeActionPaletteSearchUITests: XCTestCase {
         app = XCUIApplication()
         app.activate()
         let query = app.textViews.matching(identifier: "cherriCodeEditor")
+        // A failed prior case can leave its known palette open. Close only
+        // that native sheet, after checking the original source behind it;
+        // the actual Escape assertion below never uses this cleanup path.
+        let previousPalette = app.buttons.matching(identifier: "actionPaletteDoneButton")
+        if previousPalette.firstMatch.exists {
+            XCTAssertTrue(query.firstMatch.exists && sourceMatches(query.firstMatch),
+                          "Prior modal cleanup must still belong to the exact shared fixture")
+            try button("actionPaletteDoneButton").tap()
+            XCTAssertTrue(previousPalette.firstMatch.waitForNonExistence(timeout: 5))
+        }
         XCTAssertTrue(wait { self.visible(query) != nil })
         let editor = try XCTUnwrap(visible(query))
         XCTAssertTrue(sourceMatches(editor), "Only the exact original synthetic fixture may be inspected")
@@ -77,8 +99,19 @@ final class NativeActionPaletteSearchUITests: XCTestCase {
         search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: identifier.utf16.count))
         search.typeText("noPaletteResult67096aab")
         XCTAssertTrue(wait { search.value as? String == "noPaletteResult67096aab" })
-        let noResults = app.descendants(matching: .any).matching(identifier: "actionPaletteNoResults")
-        XCTAssertTrue(wait { self.visible(noResults) != nil })
+        // ContentUnavailableView propagates its identifier to noninteractive
+        // text/image children. Its visible title is not a tap target.
+        let noResults = app.staticTexts.matching(identifier: "actionPaletteNoResults").matching(
+            NSPredicate(format: "label CONTAINS %@", "noPaletteResult67096aab"))
+        let list = app.collectionViews["actionPaletteList"]
+        XCTAssertTrue(wait {
+            guard noResults.count == 1, noResults.firstMatch.exists, list.exists else { return false }
+            let frame = noResults.firstMatch.frame
+            return frame.minX.isFinite && frame.minY.isFinite
+                && frame.width.isFinite && frame.height.isFinite
+                && frame.width > 0 && frame.height > 0
+                && frame.intersects(list.frame) && frame.intersects(self.app.windows.firstMatch.frame)
+        })
         XCTAssertEqual(counter.label, "Compiler catalog: 0 of 505 actions")
         // Import stays part of the native list; the empty state is not an overlay.
         XCTAssertTrue(app.buttons["actionsProviderImportButton"].exists)
@@ -107,24 +140,77 @@ final class NativeActionPaletteSearchUITests: XCTestCase {
         print("[CHERRI_ACTION_PALETTE_ESCAPE] nativeEscape=true sourceUnchanged=true")
     }
 
+    // Selected only by the diagnostic manifest. These controls distinguish
+    // general native key delivery from the separate Escape requirement; neither
+    // substitutes for the unchanged Escape assertion or edits the document.
+    func testPreparedSearchCommandAKeyRoutingDiagnostic() throws {
+        let editor = try preparedEditor()
+        try button("actionsButton").tap()
+        let searches = app.searchFields
+        XCTAssertTrue(wait { self.visible(searches) != nil })
+        let search = try XCTUnwrap(visible(searches))
+        search.tap()
+        search.typeText("workflow")
+        XCTAssertTrue(wait { search.value as? String == "workflow" })
+        search.typeKey("a", modifierFlags: .command)
+        search.typeText("abcd")
+        XCTAssertTrue(wait { search.value as? String == "abcd" },
+                      "The Command-A control must select the existing query before replacement")
+        attach("Native palette Command-A diagnostic")
+        try button("actionPaletteDoneButton").tap()
+        XCTAssertTrue(app.buttons["actionPaletteDoneButton"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(wait { self.sourceMatches(editor) })
+        print("[CHERRI_PALETTE_KEY_DIAGNOSTIC] commandA=true exactQuery=abcd sourceUnchanged=true")
+    }
+
+    func testPreparedSearchArrowKeyRoutingDiagnostic() throws {
+        let editor = try preparedEditor()
+        try button("actionsButton").tap()
+        let searches = app.searchFields
+        XCTAssertTrue(wait { self.visible(searches) != nil })
+        let search = try XCTUnwrap(visible(searches))
+        search.tap()
+        search.typeText("abcd")
+        XCTAssertTrue(wait { search.value as? String == "abcd" })
+        search.typeKey(.leftArrow, modifierFlags: [])
+        search.typeText("X")
+        XCTAssertTrue(wait { search.value as? String == "abcXd" },
+                      "The Left Arrow control must move the insertion point exactly once")
+        attach("Native palette Left Arrow diagnostic")
+        try button("actionPaletteDoneButton").tap()
+        XCTAssertTrue(app.buttons["actionPaletteDoneButton"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(wait { self.sourceMatches(editor) })
+        print("[CHERRI_PALETTE_KEY_DIAGNOSTIC] leftArrow=true exactQuery=abcXd sourceUnchanged=true")
+    }
+
     func testNewDocumentPaletteTapAndReturnReplaceOnlyOwnPrefixes() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["--uitesting", "-AppleLanguages", "(en)"]
+        app.launchArguments = ["--uitesting", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+                               "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')", "-Cherri.livePreview", "NO"]
         app.launch()
         XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 8))
+        let deadline = ProcessInfo.processInfo.systemUptime + 28
         let editors = app.textViews.matching(identifier: "cherriCodeEditor")
-        XCTAssertEqual(editors.count, 0,
-                       "Start at the real document browser; never reuse or clear an existing document")
-        XCTAssertTrue(CherriLocalDocumentBrowserStartup.prepare(
-            app, deadline: ProcessInfo.processInfo.systemUptime + 15))
-        XCTAssertEqual(editors.count, 0)
-        let createControls = app.descendants(matching: .any).matching(
-            NSPredicate(format: "identifier == %@ OR label == %@", "Create Document", "Create Document"))
-        XCTAssertTrue(wait { self.visible(createControls) != nil })
-        let create = try XCTUnwrap(visible(createControls))
+        // Reuse the observed UI04 document-browser route. Closing an existing
+        // editor does not authorize typing into it; only the new empty editor
+        // below does. The runner snapshots both app and Files local storage.
+        if visible(editors) != nil {
+            let back = app.navigationBars.buttons.matching(identifier: "BackButton")
+            XCTAssertTrue(wait(5) { self.visible(back) != nil })
+            try XCTUnwrap(visible(back)).tap()
+            XCTAssertTrue(wait(5) { self.visible(editors) == nil })
+        }
+        let browse = app.buttons.matching(NSPredicate(format: "label == %@", "Browse")).firstMatch
+        XCTAssertTrue(browse.waitForExistence(timeout: max(0, deadline - ProcessInfo.processInfo.systemUptime)))
+        XCTAssertTrue(browse.isHittable)
+        browse.tap()
+        let create = app.buttons.matching(identifier: "Create Document").firstMatch
+        XCTAssertTrue(create.waitForExistence(timeout: max(0, deadline - ProcessInfo.processInfo.systemUptime)))
+        XCTAssertTrue(create.isHittable)
+        XCTAssertNil(visible(editors), "Never reuse or clear an existing document")
         create.tap()
-        XCTAssertTrue(wait { self.visible(editors) != nil })
+        XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) { self.visible(editors) != nil })
         let editor = try XCTUnwrap(visible(editors))
         XCTAssertEqual(editor.value as? String, "",
                        "Only the newly created empty document authorizes synthetic typing")
@@ -171,6 +257,11 @@ final class NativeActionPaletteSearchUITests: XCTestCase {
         XCTAssertTrue(wait { exact("nothing()") }, "Return must use the same current prefix replacement callback")
         XCTAssertEqual(app.webViews.count, 0)
         attach("Unique Return insertion into the same owned document")
-        print("[CHERRI_ACTION_PALETTE_INSERTION] realDocumentCreation=true initiallyEmpty=true exactTapInsertion=true exactReturnInsertion=true sharedFixtureUsed=false")
+        let back = app.navigationBars.buttons.matching(identifier: "BackButton").firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5))
+        XCTAssertTrue(back.isHittable)
+        back.tap()
+        XCTAssertTrue(wait { self.visible(editors) == nil })
+        print("[CHERRI_ACTION_PALETTE_INSERTION] realDocumentCreation=true initiallyEmpty=true exactTapInsertion=true exactReturnInsertion=true sharedFixtureUsed=false closedThroughNativeBrowser=true")
     }
 }

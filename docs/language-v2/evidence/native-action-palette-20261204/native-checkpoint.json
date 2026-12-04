@@ -1,0 +1,374 @@
+{
+  "schema": "cherri-native-action-palette-public-checkpoint/v1",
+  "status": "NATIVE_ACCEPTANCE_INCOMPLETE",
+  "checkpointBranch": "supplementary/action-palette-escape-checkpoint-67096aab",
+  "parentCommit": "6594d42ceccddb810db7f3d139e82fec1bd23d84",
+  "priorSearchImplementationCommit": "0e4c66b7cfa4d652f47c58a390b85ed3cd531294",
+  "sourceBaseCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+  "frozenInputs": {
+    "ios/CherriApp/Editor/ActionPaletteView.swift": {
+      "bytes": 17204,
+      "sha256": "64d42d88e5a3a1799875aeea19536a0366c663e479cba75a6aee93e609190524"
+    },
+    "ios/CherriApp/Editor/ActionPaletteSearchField.swift": {
+      "bytes": 10509,
+      "sha256": "2e2384bb262125fdffd7a0be98c833cd3ae4b7a09bee200aaff41356f3514b50"
+    },
+    "ios/CherriApp/Editor/ActionPaletteSearch.swift": {
+      "bytes": 4587,
+      "sha256": "02c2c11d9e915b591d58fe951e1f3f79d403c84554a40b5f2ad9ba80adcbdbf8"
+    },
+    "ios/CherriApp/Editor/ActionPaletteLocalization.swift": {
+      "bytes": 771,
+      "sha256": "bef17cef14f13dc916add8a64b95d370ca1337a36ee26d62db098ddd3995c22b"
+    },
+    "ios/CherriApp/Resources/en.lproj/ActionPalette.strings": {
+      "bytes": 2897,
+      "sha256": "07ef8e658ba170cd40519b94c06d6f45a2ab97bc61f46abd9cfd1a1b4e8b93d8"
+    },
+    "ios/CherriApp/Resources/he.lproj/ActionPalette.strings": {
+      "bytes": 3539,
+      "sha256": "4c477ddb496411027dbbed702774ace6627976e11128e9905f193690a84d21e9"
+    },
+    "ios/CherriTests/ActionPaletteSearchTests.swift": {
+      "bytes": 8591,
+      "sha256": "ce5513fdf953b9702f1cd6d4bed77139272489f96eb54e65e9e69c531980f99d"
+    },
+    "ios/CherriTests/ActionPaletteLocalizationTests.swift": {
+      "bytes": 2806,
+      "sha256": "fd26e522ea9ea8eb80ecb0cac96ae6aa4e1b87fcb540a107481706c4ea8ac758"
+    },
+    "ios/NativeActionPaletteAcceptance/NativeActionPaletteSearchUITests.swift": {
+      "bytes": 14640,
+      "sha256": "57ead0b63e1db335464a87d529c89384f8e2047dbf14a34e0ab1294855672efe"
+    },
+    "ios/NativeActionPaletteAcceptance/manifest.json": {
+      "bytes": 1858,
+      "sha256": "be25c4dbad722b263cad7eb139d75110c4a3f8a0e6ef4c8fa071a80dcb2f894d"
+    },
+    "ios/NativeActionPaletteAcceptance/keyboard-diagnostic-manifest.json": {
+      "bytes": 1990,
+      "sha256": "de2d61c9baa81975ab0f15108488f39853baa4806bcc6bbbdf6f2338c5747b93"
+    },
+    "ios/NativeActionPaletteAcceptance/insertion-contract.json": {
+      "bytes": 1904,
+      "sha256": "fe64a2a45613f9c0172bdb6848191fabb9a319276531342ca6ad45563c57329d"
+    },
+    "ios/NativeActionPaletteAcceptance/run_insertion_acceptance.py": {
+      "bytes": 14349,
+      "sha256": "3974f417b3cb2429d49222577fce4804e315a54acb8ac7717db56dcf10639a3f"
+    },
+    "ios/NativeActionPaletteAcceptance/test_artifact_closure.py": {
+      "bytes": 9292,
+      "sha256": "7e404a76a61faeec9acbb99eba510af275738a4e7aabe217e727deea2dd23412"
+    },
+    "ios/project-action-palette-acceptance.yml": {
+      "bytes": 797,
+      "sha256": "c646894a1cccd5a390aef7652c849e773acd62740f689d69ae065216f5785211"
+    }
+  },
+  "latestNative": {
+    "kind": "COMPARATIVE_TOOLBAR_CONTROL_NOT_FINAL_ACCEPTANCE",
+    "archive": "palette-toolbar-cancel-control-01-originals.zip",
+    "receiptSHA256": "99cc7b66d3c7c066026544296273f5b72cdfac14aa4ab531f8a70f7e27739b0d",
+    "artifactSidecarSHA256": "b404476469f4eb20268288607a5903b61ea2ec017dcc95be93edf1ba927b19b1",
+    "originalResult": "FAIL",
+    "build": "PASS",
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "tests": [
+      "CherriActionPaletteAcceptanceTests/NativeActionPaletteSearchUITests/testPreparedPaletteEscapePreservesSource"
+    ],
+    "finishedUTC": "2026-12-04T10:33:44Z",
+    "sourceMembershipCount": 51,
+    "fixtureBytesPreserved": true,
+    "sourceFixtureSHA256": "48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d",
+    "appBuildBinariesSHA256": {
+      "Cherri": "d9cad70f5e392378923bbda563e2f16f99923180692263d46dd736f82571ebd0",
+      "Cherri.debug.dylib": "03f8eb4c19283575c9795fd6b511f4f795583b5d460c2e92d8bec02f64a01e10"
+    },
+    "appInstalledBinariesSHA256": {
+      "Cherri": "d9cad70f5e392378923bbda563e2f16f99923180692263d46dd736f82571ebd0",
+      "Cherri.debug.dylib": "03f8eb4c19283575c9795fd6b511f4f795583b5d460c2e92d8bec02f64a01e10"
+    },
+    "sourceCommitRecordedByOriginalRunner": "6594d42ceccddb810db7f3d139e82fec1bd23d84",
+    "sourceCommitNote": "The original run records parent6594 plus its exact dirty-source hashes. This checkpoint publication does not rewrite that original receipt.",
+    "postFailureAX": {
+      "member": "palette-toolbar-cancel-control-01/attachments/5F2BCE53-A643-4EC1-878D-C13C92A10CE2.txt",
+      "bytes": 29197,
+      "sha256": "eb200c26bef5a8129e7b88f2f85a2c4b5770e3435397cab98d91e9ca4dfeb8d9",
+      "observed": "workflow remains keyboard-focused; Done remains present; catalog417/505."
+    },
+    "boundedObservation": "Only editingDidBegin was observed. The public hooks also missed known ordinary typing, so no conclusion about OS consumption or Escape delivery is justified."
+  },
+  "priorBoundedSuccess": [
+    "13 distinct Foundation search/localization cases, with retained original failure and exact-source reuse; see prior publication.",
+    "iPad05 on recorded db0716/55d85 source: identifier search/focus/count/empty state, Command-A and Left Arrow PASS; original Escape FAIL. This is not a full pass of the current two-modifier checkpoint.",
+    "Responder preflight02 on its exact original source/product: one Arrow PASS and fresh first-responder, target identity, eligibility, PID and binary binding."
+  ],
+  "currentCandidateFullFourCaseLane": "NOT_RUN_AFTER_TWO_MODIFIER_CONTROL",
+  "remainingGates": [
+    "Resolve original single-Escape failure without weakening its assertion or using Done/two Escapes as a substitute.",
+    "Finalize one justified cancellation route; current source intentionally retains the comparative dual-route state for reproduction.",
+    "Pass unchanged iPad search/Escape/control lane and complete source/app/XCTest artifact closure on the final chosen product.",
+    "Run the separately gated native new-document insertion/Return/persistence contract with exact new9-byte file and all preexisting .cherri bytes preserved.",
+    "Run the dedicated iPhone search lane on its recorded product.",
+    "Obtain ordinary project integration/full native/release gates; no TestFlight promotion is authorized by this checkpoint result."
+  ],
+  "notChanged": [
+    "compiler",
+    "language semantics",
+    "outputMode",
+    "Nothing",
+    "CodeEditorView",
+    "CherriEditorView source guards",
+    "WorkspaceView",
+    "provider declarations/catalog",
+    "original shared fixture helper",
+    "common acceptance runner bytes"
+  ],
+  "independentKeyboardPath": {
+    "status": "NO_VERIFIED_EXISTING_SCOPED_PATH",
+    "observedUTC": "2026-12-04T10:40:14.354294+00:00",
+    "eventSent": false,
+    "TCCOrSecurityOrGlobalKeyboardSettingsChanged": false,
+    "limitation": "No Simulator/Device Hub process/window was available; current Sentinel process AX/post-event permission was false; no Mac2 RDC device identified. This is not a general impossibility claim.",
+    "evidenceCustodyKey": "palette-independent-keyboard-path-discovery.original.json"
+  },
+  "resourceHandoff": {
+    "macBuildAndUILease": "RELEASED_TO_ROOT",
+    "ownedBuildXCTestOrDebuggerLeftRunning": false,
+    "furtherNativeRuns": "NONE_BY_THIS_WORKER_AFTER_HANDOFF"
+  },
+  "publicationScope": "Reviewed source and bounded summary/hash metadata only. No newly introduced raw native evidence is included in this public checkpoint tree.",
+  "privateEvidenceCustody": {
+    "hostRole": "Authorized Mac2 original evidence area; exact paths retained in restricted custody index",
+    "originalsPreserved": true,
+    "archives": [
+      {
+        "custodyKey": "escape-diagnostics-06-07-originals.zip",
+        "sha256": "136f18081e04f7da191ee7550821f4d7ce8500fccdacc8aa0b4d558cdaa3f9e2",
+        "bytes": 39162,
+        "memberClassCounts": {
+          "TEXT_.lldb": 2,
+          "TEXT_.json": 11,
+          "TEXT_.log": 5,
+          "TEXT_.txt": 7
+        }
+      },
+      {
+        "custodyKey": "escape-diagnostics-pre06-originals.zip",
+        "sha256": "2954b9aca9359c4aa6b7ed04404cae73586b6f08a9a057ce901e5faa1c1cfd05",
+        "bytes": 53848,
+        "memberClassCounts": {
+          "TEXT_.lldb": 8,
+          "TEXT_.json": 22,
+          "TEXT_.log": 10,
+          "TEXT_.py": 1
+        }
+      },
+      {
+        "custodyKey": "palette-escape-delivery-01-originals.zip",
+        "sha256": "41d4c0d04b136306cfc97151954b6cc4657ca65b293ad476770a093c5ccc0bd1",
+        "bytes": 85588,
+        "memberClassCounts": {
+          "TEXT_.swift": 3,
+          "TEXT_.json": 11,
+          "TEXT_.log": 20,
+          "TEXT_.txt": 7,
+          "TEXT_.py": 1
+        }
+      },
+      {
+        "custodyKey": "palette-ipad-01-review-originals.zip",
+        "sha256": "52b4e8ed70a61ea08495b738f741907608c5306a528b434f2686ec82de14d25c",
+        "bytes": 631205,
+        "memberClassCounts": {
+          "TEXT_.json": 9,
+          "TEXT_.log": 2,
+          "PNG": 1,
+          "TEXT_.txt": 3,
+          "TEXT_.swift": 1,
+          "TEXT_.py": 2,
+          "TEXT_.xctestrun": 1
+        }
+      },
+      {
+        "custodyKey": "palette-ipad-02-03-originals.zip",
+        "sha256": "97ff6573ac39960a7757a863b4f38914f457d36b79d209172be390e6a5043e0c",
+        "bytes": 117409,
+        "memberClassCounts": {
+          "TEXT_.swift": 3,
+          "TEXT_.json": 11,
+          "TEXT_.py": 2,
+          "TEXT_.yml": 1,
+          "TEXT_.log": 40
+        }
+      },
+      {
+        "custodyKey": "palette-ipad-04-originals.zip",
+        "sha256": "60a7813e6db73457287d4f19a51b3f72741bdc6c6ba8d3d002686e192522d4bc",
+        "bytes": 64701,
+        "memberClassCounts": {
+          "TEXT_.swift": 3,
+          "TEXT_.json": 7,
+          "TEXT_.log": 20
+        }
+      },
+      {
+        "custodyKey": "palette-ipad-05-originals.zip",
+        "sha256": "4efce00d40dbc607106a7f55f097f6e97cb5607fef23b3da51c6068063786c09",
+        "bytes": 102573,
+        "memberClassCounts": {
+          "TEXT_.swift": 3,
+          "TEXT_.json": 10,
+          "TEXT_.py": 1,
+          "TEXT_.log": 20,
+          "TEXT_.txt": 11
+        }
+      },
+      {
+        "custodyKey": "palette-keyboard-controls-01-originals.zip",
+        "sha256": "4934a0170aea95678a3cae1b7965e32e632317e853a5c194c5979592871790ff",
+        "bytes": 54476,
+        "memberClassCounts": {
+          "TEXT_.swift": 1,
+          "TEXT_.json": 7,
+          "TEXT_.log": 20
+        }
+      },
+      {
+        "custodyKey": "palette-search-responder-preflight-01-public-originals.zip",
+        "sha256": "ecc7ff4bafb70ac61c13a48ce88ea10dd3dd503f8c28b9ce0c5354b2ab25b7e4",
+        "bytes": 70945,
+        "memberClassCounts": {
+          "TEXT_.swift": 3,
+          "TEXT_.json": 9,
+          "TEXT_.log": 20,
+          "TEXT_.txt": 1,
+          "TEXT_.py": 1
+        }
+      },
+      {
+        "custodyKey": "palette-search-responder-preflight-02-originals.zip",
+        "sha256": "4b1a3587822b2e6254dadb734d7d815a15454e6b7506e80a315f5d6077f102a6",
+        "bytes": 66450,
+        "memberClassCounts": {
+          "TEXT_.swift": 3,
+          "TEXT_.json": 9,
+          "TEXT_.py": 1,
+          "TEXT_.log": 20
+        }
+      },
+      {
+        "custodyKey": "palette-toolbar-cancel-control-01-originals.zip",
+        "sha256": "1dc3103b0c96385b5a6bb9ad1f69297f4b5f894287dc8cc722ff298f9ac98056",
+        "bytes": 86133,
+        "memberClassCounts": {
+          "TEXT_.swift": 3,
+          "TEXT_.json": 11,
+          "TEXT_.log": 20,
+          "TEXT_.txt": 7,
+          "TEXT_.py": 1
+        }
+      }
+    ],
+    "reviewAndObservationIdentities": {
+      "action-palette-artifact-review-03.json": {
+        "sha256": "3a9ffc8df07dde35b013aa446698de0492e40205ba67fcb8cc05d36a41a3161e",
+        "bytes": 9102
+      },
+      "action-palette-escape-api-review.json": {
+        "sha256": "6f03b93c058bd81132cd4c76cd4295b810e8fb1b959081e82ac4715f9decaba9",
+        "bytes": 3694
+      },
+      "action-palette-escape-diagnostic-review.json": {
+        "sha256": "7ac56dc14b750c584ecb70609699c9f6e0e3a0e2d4529a14421f4f2ee715650b",
+        "bytes": 5446
+      },
+      "action-palette-escape-diagnostic06-review.json": {
+        "sha256": "e41092ac042083fc894897e762cb9ea365422845e91709f514b3bea1bd113ff3",
+        "bytes": 4063
+      },
+      "action-palette-escape-source-review.json": {
+        "sha256": "17ffb986f4ef9e4b46e3d93c262b223f13ab003324ba98d9fe2f4dd3d02a0c68",
+        "bytes": 3960
+      },
+      "action-palette-insertion-native-review-02.json": {
+        "sha256": "84056647c6a1a9705d922d3f9b4291897e850427095983c13c9a224136da3bfe",
+        "bytes": 5615
+      },
+      "action-palette-insertion-native-review.json": {
+        "sha256": "c62e6592022baf863885a233294e064ab76ea4d62165506da4a66a880ba30c23",
+        "bytes": 5809
+      },
+      "action-palette-keyboard-controls-peer-review.json": {
+        "sha256": "25cf079d26326e57c26b9244f0c4746b2c3e1de01929cce93b499fdf6b3d0f91",
+        "bytes": 5448
+      },
+      "action-palette-owned-search-source-review.json": {
+        "sha256": "25658c56bf37629a8de757fffbf43afe2d439b8182d18dd58c1f2a0e0bcec5e0",
+        "bytes": 4669
+      },
+      "action-palette-search-text-field-source-review.json": {
+        "sha256": "6ea40bb780bb2649640e4bf8623578f9c971278656d935bdb6d8518b58a2bab9",
+        "bytes": 5747
+      },
+      "action-palette-ui-assertion-review.json": {
+        "sha256": "6195e27853e57b920ad5d45fbdc993d412209096de77bb787e40d6b76fa5425f",
+        "bytes": 4377
+      },
+      "independent-review-final.json": {
+        "sha256": "74edefe4b2bc8919bae66bf95fb070203daec81aef8d8a8a8aff821912fa082a",
+        "bytes": 3562
+      },
+      "palette-escape-delivery-execution-review.json": {
+        "sha256": "683c9afa1f854b4df07a719f92f896dcfa1bbe0f5210d8fb0dd8c79de0be4edf",
+        "bytes": 8347
+      },
+      "palette-escape-delivery-source-review.json": {
+        "sha256": "a02548bc15bae5d37c12cc800a7c3676b36046f89af275a3da026ff0b4008f84",
+        "bytes": 5477
+      },
+      "palette-independent-keyboard-path-discovery.original.json": {
+        "sha256": "f9e548358841d14ec3093898348942c5be38f6a6a87866141f52220df0650daf",
+        "bytes": 8302
+      },
+      "palette-ipad05-failure-evidence-review.json": {
+        "sha256": "2eae4c36ffa17ac17a411e7ab3958e3f82e0f1ab7d8fbfd573bf4b67f5b2e855",
+        "bytes": 7625
+      },
+      "palette-search-accessibility-trait-review.json": {
+        "sha256": "ac9bc2fb0e996c568975a023fcd8b8d3de9728f4cfb5d1aa9e3434c4482747a4",
+        "bytes": 8980
+      },
+      "palette-search-responder-preflight-driver-review.json": {
+        "sha256": "f516fed49e92c92cea76a106eff8e6b75c24205606c9265fb539d160855f2bc2",
+        "bytes": 4615
+      },
+      "palette-search-responder-preflight-execution-review.json": {
+        "sha256": "7c39e46c5b65451cd73aa53697bae39d3402f06c16652785e9803027c0ac2132",
+        "bytes": 15431
+      },
+      "palette-toolbar-cancel-control-execution-review.json": {
+        "sha256": "723282f7cfa651acdc2e19b38e5fa98039d1b05d506e313fd1fbaccc8988dc11",
+        "bytes": 7604
+      },
+      "palette-toolbar-cancel-control-source-review.json": {
+        "sha256": "697e85eaecbbfa7c32e119fb4aeca8f1d83596a066314925ee48c07ac94d0630",
+        "bytes": 1610
+      }
+    }
+  },
+  "publicationPolicyCheck": {
+    "policySource": "tools/shortcuts-simulator-qa/prepare_public_artifacts.py",
+    "policySHA256": "a1c575af90a111dd1828825fae049276650a38e5eac411e3e1b49b1662ba1043",
+    "originalStageResult": "SYNTHETIC_PROVENANCE_MISSING",
+    "originalStagePassed": false,
+    "rasterFilesInRejectedOriginalArchives": 1,
+    "limitation": "Hash/summary metadata is not an original acceptance receipt. Public source/metadata review does not grant native acceptance or assert that raw archives were sanitized.",
+    "rawArchivesExcludedFromThisChange": 11,
+    "newRawArchivesOrAXOrLogsOrMediaIncludedInThisChange": false
+  }
+}
