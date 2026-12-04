@@ -1,0 +1,3 @@
+#include 'actions/calendar'
+const reminder = "public synthetic reminder"
+const result = editReminder(reminder, "Priority", "High")
