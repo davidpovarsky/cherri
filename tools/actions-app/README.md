@@ -226,6 +226,60 @@ literal values, output names, UUIDs and full Shortcut bodies are absent.
 Provider version at original creation remains unknown; these profiles establish
 compiler wire compatibility, not installed Actions runtime acceptance.
 
+## Generate a call with observed arguments
+
+Use consumer `describe` to inspect an exact intent, Cherri name or observed
+Shortcut action identifier. It works without activation and reads the same
+hash-checked discovery data:
+
+```sh
+python3 tools/actions-app/consumer.py describe SortListIntent
+```
+
+The result includes complete original `parameterMetadata` for the selected
+action and `parameterDetails` that distinguish absent defaults from explicitly
+present defaults. Tagged native metadata values remain tagged; for example an
+integer wrapper is not converted into a Boolean. Enum type references are
+preserved without inventing their cases. `metadataOptional` describes discovery,
+while `requiredForObservedProfile` describes the narrower, observed wire
+profile. Metadata defaults are not wire defaults and are never inserted
+automatically. Discovery-only actions remain unavailable for authoring.
+
+For any of the four profiles above, provide the exact observed argument names:
+
+```sh
+python3 tools/actions-app/consumer.py snippet appActionsCreateColorImage \
+  --arguments-json '{"color":{"reference":"seed"},"width":"32","height":"24"}' \
+  --mode v2 --enable-actions-app --enable-observed-parameters \
+  --provider-state /private/path/actions-provider.json --platform macos
+```
+
+The `insertionSnippet` is `appActionsCreateColorImage(f"{seed}", "32", "24")`.
+Select `--mode legacy` for Legacy interpolation. Reference arguments use
+`{"reference":"name"}` and must name existing Cherri producer bindings in the
+author's source. They are not UUIDs or raw plist values. Strings retain their
+exact accepted text; the observed dimensions require positive decimal strings,
+and `sortType` accepts only the observed `natural` enum value. Missing or extra
+arguments, duplicate JSON keys, unsupported types, and source injection are
+rejected before generation.
+
+Parameterized results use `cherri.actions-app-consumer-snippet/v2` and return
+`sourceFragment`, `requiredBindings`, the shared declarations, and
+`sourceBindingsVerified: false`. Because they depend on the caller's document,
+`standaloneSource` is null; the consumer never fabricates producer actions or
+identities. Insert the fragment after the named producers and compile through
+the adapter with `--enable-observed-parameters`. Its original compiler-output
+verification then checks the actual producer identities and wire values.
+If compiling through this adapter, do not also paste the returned declarations:
+the adapter supplies those declarations itself.
+
+The original no-argument snippet result retains its v1 schema and standalone
+source. Parameterized snippets require the additional opt-in even with a current
+provider inventory. The native palette's `canInsert` and ordinary default
+declarations remain unchanged. The packaged Skill uses this same implementation
+through `scripts/actions-app.sh describe` and `snippet`; no parallel parameter
+catalog is maintained.
+
 ## Source and focused verification
 
 `source/4.0.1/actions-app-intents.json` remains the byte-exact public metadata recovered
@@ -324,6 +378,24 @@ UUID count as duplicate identities, and a label without an explicitly named
 producer is rejected. All five parameter contract tests passed with 20 total
 corruption controls. The final guard also accepted all three retained real
 compiler products without rerunning compilation.
+
+To qualify generated argument-aware snippets and their shared consumer without
+rerunning all parameterless compiler fixtures:
+
+```sh
+PYTHONPATH=tools/actions-app/tests CHERRI_BIN=/absolute/path/cherri \
+  python3 -m unittest test_parameterized_snippets test_actions_consumers -v
+```
+
+On 2026-12-04, these 35 tests passed with no skips against compiler source
+`0ad88122d5ad35cd939f5e1a47fcedaae460a819`, binary SHA-256
+`23c72e97ff7b5e2ab96964a9a2ebc9f10f9469112a997af8784c1699a91537f8`.
+The generated fragments compiled in both dialects with exact descriptor and
+parameter comparisons. Undefined producer references failed without replacing
+previous output. The checks also covered all 570 original parameter records,
+argument refusals, the Skill wrapper and exact source-package contents.
+Provider inventories and authored values were synthetic test inputs; the
+retained outputs are unsigned, with native execution unverified.
 
 The six identifiers absent from the original main-app extraction are present in
 the newly captured extension metadata and retained original native descriptors:
