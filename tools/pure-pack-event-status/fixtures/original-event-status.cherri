@@ -1,0 +1,4 @@
+#include 'actions/calendar'
+const event = "public synthetic calendar event"
+const status = getEventDetail(event, "My Status")
+const result = editEvent(event, "My Status", status)

@@ -1,0 +1,13 @@
+#include 'actions/calendar'
+#include '../event_status_setter.cherri'
+
+// Compile-only synthetic inputs; no Calendar getter or setter is executed.
+const eventA = "public synthetic calendar event A"
+const eventB = "public synthetic calendar event B"
+const statusA = getEventDetail(eventA, "My Status")
+const statusB = getEventDetail(eventB, "My Status")
+
+const eventFirst = pureSetEventStatus(eventA, statusA)
+const eventRepeated = pureSetEventStatus(eventA, statusA)
+const eventOther = pureSetEventStatus(eventB, statusB)
+const eventChained = pureSetEventStatus(eventFirst, statusB)

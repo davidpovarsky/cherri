@@ -1,0 +1,179 @@
+{
+  "schema": "pure-calendar-event-status-module/1",
+  "status": "SOURCE_CANDIDATE_EXECUTION_PENDING",
+  "module": {
+    "path": "event_status_setter.cherri",
+    "bytes": 458,
+    "sha256": "be7cbc0bf6f954ca4d0b646bc4576520dcfaceefc92703a472e266f4c064148e",
+    "alias": "pureSetEventStatus",
+    "actionIdentifier": "is.workflow.actions.setters.calendarevents",
+    "parameterKey": "WFCalendarEventContentItemMyStatus",
+    "fixedProperty": "My Status",
+    "fixedMode": "Set",
+    "fixedValueLabel": true
+  },
+  "sourceBase": "f9502eb832790d512a15be309e59eef22c3970b1",
+  "sharedVerifier": {
+    "path": "tools/pure-pack-setters/verify_title_setters.py",
+    "bytes": 6641,
+    "sha256": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e",
+    "unchanged": true
+  },
+  "producer": {
+    "repository": "https://github.com/electrikmilk/cherri.git",
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "sourceTree": "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+    "sourceFileCount": 112,
+    "binarySHA256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09",
+    "buildReceiptSHA256": "98573d54cc3d17739062d77e24c8cebf4400fc2c0dc00d2815971644c50460c3",
+    "architecture": "x86_64",
+    "goVersion": "go version go1.24.13 linux/amd64",
+    "buildsForThisComponent": 0,
+    "historicalARM64ProducerCredit": false
+  },
+  "processHelper": {
+    "repository": "davidpovarsky/cherri",
+    "path": "tools/pure_remote/service.py",
+    "sourceCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+    "sha256": "f14022765a0ee23f98c98da66bad0717c466fe607ad4ae016275fd47cda3256a",
+    "unchanged": true
+  },
+  "nativeEvidence": {
+    "scope": "Existing parameter-class/state/default metadata and same-class serialization/roundtrip probes; no new native Calendar getter/setter execution.",
+    "sources": [
+      {
+        "path": "docs/apple-runtime/macos-27/apple-runtime-snapshot.json",
+        "sha256": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f",
+        "bytes": 4856262
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/parameter-encodings.json",
+        "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969",
+        "bytes": 520474
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-table.json",
+        "sha256": "b9dd843f63ba90e24739027017178cbf09ef602538b1f9337d92e4407d5138fc",
+        "bytes": 31463
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-roundtrips.json",
+        "sha256": "4dd8d47dffe0fb6dbf3c1dbf2bcf135fc7e0168dc4db1c5222d5a7f8e1490cdd",
+        "bytes": 18417
+      }
+    ],
+    "parameterRecordPath": "actionParameters.is.workflow.actions.setters.calendarevents[12]",
+    "parameterClass": "WFEnumerationParameter",
+    "singleStateClass": "WFStringSubstitutableState",
+    "serializationProbePath": "stateClasses.WFStringSubstitutableState.variable:ActionOutput",
+    "roundtripPath": "results.WFStringSubstitutableState.attachment(output)",
+    "originalGetterIdentifier": "is.workflow.actions.properties.calendarevents",
+    "getterRecordPath": "actionParameters.is.workflow.actions.properties.calendarevents",
+    "nativeRuntimeCredit": false
+  },
+  "upstreamEvidence": {
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "sources": [
+      {
+        "path": "actions/calendar.cherri",
+        "sha256": "a5630933a0f0a9b1d5357d286750479858db8cd9e444f2be2d458cb56f0f57ce",
+        "bytes": 5531,
+        "sourceBoundaries": [
+          {
+            "startLine": 1,
+            "endLine": 55
+          }
+        ]
+      },
+      {
+        "path": "action.go",
+        "sha256": "340c28df353b285b7522084219ee994fefc4e5ad5e6d8412967fb4f33592d7f8",
+        "bytes": 37925,
+        "sourceBoundaries": [
+          {
+            "startLine": 240,
+            "endLine": 263
+          },
+          {
+            "startLine": 423,
+            "endLine": 475
+          }
+        ]
+      },
+      {
+        "path": "shortcutgen.go",
+        "sha256": "4bd305db92ac345ff9eaa24466e445a43faf6de63dad8c4d6d248c133cdc8b54",
+        "bytes": 34346,
+        "sourceBoundaries": [
+          {
+            "startLine": 392,
+            "endLine": 395
+          },
+          {
+            "startLine": 396,
+            "endLine": 482
+          },
+          {
+            "startLine": 655,
+            "endLine": 693
+          }
+        ]
+      }
+    ],
+    "limitation": "Both original Calendar property enums contain My Status. Original getEventDetail is reused unchanged. Generic editEvent binds text newValue to WFCalendarEventContentItemStartDate, even for My Status."
+  },
+  "authoringContract": {
+    "eventInputForm": "Earlier uniquely named ActionOutput in exact WFTextTokenAttachment envelope",
+    "statusInputForm": "Earlier uniquely named original getEventDetail(event, My Status) output; its exact two parameters and backward event reference are checked",
+    "restrictionIsNativeUniverse": false,
+    "literalEnumUniverseVerified": false,
+    "runtimeContentTypesVerified": false,
+    "globalMutableAggrandizedAndNilInputs": "UNSUPPORTED_FAIL_CLOSED",
+    "literalListDictionaryAndTokenStringInputs": "UNSUPPORTED_FAIL_CLOSED",
+    "fixedOperation": "Set",
+    "sourceOrValueNormalization": false,
+    "minimumOSClaim": false
+  },
+  "plannedQualification": {
+    "expectedFixtureExitCodes": {
+      "acceptance": 0,
+      "original-event-status": 0,
+      "reject-literal-status": 1,
+      "reject-structured-status": 1,
+      "shortcut-status": 0,
+      "nil-status": 0
+    },
+    "originalCompilerInvocations": 6,
+    "originalArtifactMethods": 11,
+    "completeExpectedActions": 8,
+    "originalGetterCalls": 2,
+    "setterCalls": 4,
+    "uniqueUUIDs": 8,
+    "namedBackwardReferences": 10,
+    "wholeHeaderCompared": true,
+    "allParametersAndScalarTypesCompared": true,
+    "nativeRuntimeCredit": false
+  },
+  "componentTestIDs": [
+    "__main__.EventStatusWireTests.test_cli_reads_exact_original_or_synthetic_bytes_without_modification",
+    "__main__.EventStatusWireTests.test_duplicate_forward_and_invalid_uuid_references_are_rejected",
+    "__main__.EventStatusWireTests.test_global_mutable_aggrandized_and_extra_envelope_fields_fail_closed",
+    "__main__.EventStatusWireTests.test_literal_and_unproven_native_shapes_fail_closed_without_inventing_enum_values",
+    "__main__.EventStatusWireTests.test_missing_or_fabricated_producer_names_and_ids_are_rejected",
+    "__main__.EventStatusWireTests.test_native_enumeration_getter_state_and_fixed_defaults_are_observed",
+    "__main__.EventStatusWireTests.test_native_sources_module_and_frozen_reference_guard_have_exact_hashes",
+    "__main__.EventStatusWireTests.test_property_mode_wrong_key_and_boolean_value_label_are_strict",
+    "__main__.EventStatusWireTests.test_repeated_status_outputs_and_chained_events_preserve_identities",
+    "__main__.EventStatusWireTests.test_status_getter_identifier_property_keys_and_receiver_are_proven",
+    "__main__.EventStatusWireTests.test_whole_graph_rejects_changed_types_parameters_links_and_header"
+  ],
+  "verification": {
+    "status": "NOT_RUN",
+    "originalCompilerInvocations": 0,
+    "originalArtifactMethodsExecuted": 0,
+    "nativeRuntimeCredit": false,
+    "signingCalls": 0,
+    "physicalIPadOSCredit": false,
+    "historical15ActionTaskComplete": false
+  }
+}
