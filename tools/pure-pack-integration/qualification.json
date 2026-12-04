@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_COMPOSED_GUARD_ON_UNCHANGED_ORIGINAL_PURE_ARTIFACTS",
+  "implementationCommit": "8f9be67d7803768e66f5a805bca52e89ee0a9e95",
+  "implementationTree": "b565393c1f69d4144e813ae438eed4ddbcd10c3d",
+  "qualifiedSourceFiles": [
+    {
+      "path": "tools/pure-pack-integration/README.md",
+      "bytes": 8819,
+      "sha256": "cd9f8fb6b7abf9a7e3641ee63ecd514eaca4a6f8cd7f08f323887e33e6d53a00",
+      "gitBlobSHA1": "461789cbf0217eb02b71a47bcf68845f3d545bfb"
+    },
+    {
+      "path": "tools/pure-pack-integration/assemble_pack.py",
+      "bytes": 11501,
+      "sha256": "c95bad4e385aa91cfad0097b987d9f88f91b57fe6578f308ceb851fd87936c6c",
+      "gitBlobSHA1": "df90d6b79f6d612d4881428bd600029394f9c00a"
+    },
+    {
+      "path": "tools/pure-pack-integration/base-pack.lock.json",
+      "bytes": 5192,
+      "sha256": "ee343a52e781653be12cf69acc90564acf3a9fe2c6a74800c1fe1b48ee326a18",
+      "gitBlobSHA1": "bd4a20a3134049b72c8cc86bbedb02bcdecc6999"
+    },
+    {
+      "path": "tools/pure-pack-integration/components.lock.json",
+      "bytes": 10367,
+      "sha256": "d81c3be33c83bea3f4ad8185664c794b2b1b0da49bfad19385e75ba7fb263b2d",
+      "gitBlobSHA1": "57a6c75d9b95cbfa58b9378dd8cf848be1db91e5"
+    },
+    {
+      "path": "tools/pure-pack-integration/fixtures/dynamic-priority.cherri",
+      "bytes": 277,
+      "sha256": "abd3c6dda07e4a413b964e0c5af450cbc5407c58063e94878f4114e43d5c637b",
+      "gitBlobSHA1": "1b74ae1ed6baa990fbecdb5c46be2a3372f75232"
+    },
+    {
+      "path": "tools/pure-pack-integration/fixtures/mixed.cherri",
+      "bytes": 1725,
+      "sha256": "ce7de3033abe011935e842be784ce22552e092023a6c8a843d62b8331cc3e06a",
+      "gitBlobSHA1": "733b6399e3adc2230c78a6c898f29373ec720e2e"
+    },
+    {
+      "path": "tools/pure-pack-integration/fixtures/original-baseline.cherri",
+      "bytes": 131,
+      "sha256": "761a923556e0ad3d16da957b1f2ef513df55696e3cd52ae3087b49f4ac24025f",
+      "gitBlobSHA1": "2033fd7cb7b3fc0ef220c8d4ff56d6dc54210b0f"
+    },
+    {
+      "path": "tools/pure-pack-integration/registry.py",
+      "bytes": 8433,
+      "sha256": "6e7073185817c7e0151e9a9591518686fa1c81efd7880b4f94916a1109d0d4ad",
+      "gitBlobSHA1": "492740052d63f12c4a14e471ea5fba9923a21f57"
+    },
+    {
+      "path": "tools/pure-pack-integration/run_existing_artifacts.py",
+      "bytes": 9260,
+      "sha256": "5a32323f8b1589b9336c116bd43902588dc31bae781c98960862a565bc6a8b01",
+      "gitBlobSHA1": "24a0da41e3b5383a6e19ba3506d08caad1d4e909"
+    },
+    {
+      "path": "tools/pure-pack-integration/run_original_pure.py",
+      "bytes": 11062,
+      "sha256": "6176bc05701ec802f8ed7988ad82e527531e30edaa9ed73f1691ee65b87ab85c",
+      "gitBlobSHA1": "3287cc95ce430e840e13ca4325f1e53012c8230d"
+    },
+    {
+      "path": "tools/pure-pack-integration/test_integration.py",
+      "bytes": 21919,
+      "sha256": "9e600359ff5051b42b0f9505a3c8560dee2d6ee5d91b51bcf055ca7c9a78dfe0",
+      "gitBlobSHA1": "0b9ff37760c0f3d3f9eefa7e9f14a860fe24f4a1"
+    },
+    {
+      "path": "tools/pure-pack-integration/verify_workflow.py",
+      "bytes": 5523,
+      "sha256": "147a85278df5e8699d790cce5d8bd6ff6897db7d7061a44c01e6d2b6e2b209fd",
+      "gitBlobSHA1": "297ab70476d698e67451b3c75f14c5649bccba80"
+    }
+  ],
+  "sources": {
+    "originalPureCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "originalPureTree": "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+    "originalPureSourceFiles": 112,
+    "originalPureBinarySHA256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09",
+    "goVersion": "go1.24.13",
+    "architecture": "linux/amd64",
+    "existingBuildReceiptSHA256": "98573d54cc3d17739062d77e24c8cebf4400fc2c0dc00d2815971644c50460c3",
+    "basePackCommit": "141b9cc96cf1df3f9d1593548dc49ae8a46a256a",
+    "componentInputLock": "components.lock.json",
+    "basePackInputLock": "base-pack.lock.json",
+    "nineComponentTriplesCommit": "8321d0ac2ae283145ddc332b90faec8b9fbf7b59",
+    "urlComponentTripleCommit": "c05e9005dd94d00bacbab72c2606ba6989e15555",
+    "publicationParentCommit": "eaa8e918164cae68ca804665df9c3fbfa1f235ef",
+    "publicationParentOnlyAdoptsClosedPriorityMetadata": true
+  },
+  "originalExecution": {
+    "firstSetup": {
+      "status": "FAIL_BEFORE_COMPILER",
+      "fixtureCalls": 0,
+      "reason": "The adapter category expression excluded the digit in the original a11y category.",
+      "resultSHA256": "8a990f1a239faee1bbc722900c5f8ee873bcd449a866bb888ef8ec0df9e98933"
+    },
+    "compilerBatch": {
+      "fixtureCalls": 3,
+      "exitCodes": [
+        0,
+        0,
+        0
+      ],
+      "receiptSHA256": "755461585c018b73416acb3240d5f2776403d8ccc3b11d429068a5105b92d306",
+      "originalWireComparisonPassed": false,
+      "originalReceiptUnchanged": true
+    },
+    "firstArtifactTests": {
+      "status": "FAIL",
+      "uniqueMethods": 22,
+      "passedMethods": 8,
+      "failedMethods": 9,
+      "erroredMethods": 5,
+      "failureEventsIncludingSubtests": 15,
+      "reason": "The adapter incorrectly required a parameter dictionary on original Nothing; the actual original artifact omits that field.",
+      "resultSHA256": "a05e4abf3016b874be9893f8a68de4d389e8e195dc4020da467461be2cc50fd3",
+      "unchanged": true
+    }
+  },
+  "unchangedArtifactContinuation": {
+    "status": "PASS_COMPOSED_GUARD_ON_UNCHANGED_ORIGINAL_ARTIFACTS",
+    "startedUTC": "2026-12-04T20:26:57.664855+00:00",
+    "finishedUTC": "2026-12-04T20:26:58.377836+00:00",
+    "resultSHA256": "a7cfd4125d04e8334347745a3167d3067abdebf7a9cba96241f14e76750cf9a0",
+    "outerResultSHA256": "19099eb2d5b919c75fcfedc15b43da9027089e1dc5fe3ea2a2703e6612a1eaec",
+    "newCompilerCalls": 0,
+    "sourceCompilerCallsReused": 3,
+    "compilerBuilds": 0,
+    "tests": 22,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "sameUniqueMethodIDs": true,
+    "unchangedOriginalSourceBinaryInputsAndArtifacts": true,
+    "changedPackageFiles": [
+      "checksums.sha256",
+      "package.json",
+      "verify_workflow.py"
+    ],
+    "noOriginalReceiptOverwritten": true
+  },
+  "originalArtifacts": [
+    {
+      "fixture": "mixed",
+      "sha256": "3626e8914a542d1b1fe821e59176711460846101c850b0b2a0915ffb38d65de0",
+      "bytes": 21060,
+      "actionCount": 26,
+      "namedProducerUUIDs": 25,
+      "setterCount": 18,
+      "setterProfiles": 16,
+      "backwardActionOutputReferences": 28,
+      "nothingPreservedWithParameterFieldAbsent": true,
+      "expectedGuardResult": "PASS"
+    },
+    {
+      "fixture": "original-baseline",
+      "sha256": "613029fad971ef46a1f1af6c8f1e5b286af4718dc72e86f1e2ad8d938eab1796",
+      "bytes": 2313,
+      "actionCount": 2,
+      "namedProducerUUIDs": 1,
+      "setterCount": 0,
+      "expectedGuardResult": "NO_OPT_IN_SETTERS"
+    },
+    {
+      "fixture": "dynamic-priority",
+      "sha256": "73004a384924329f8d0eec98dce0041959eaf3630dd5cf2bf7e59a47743bca55",
+      "bytes": 3629,
+      "actionCount": 3,
+      "namedProducerUUIDs": 3,
+      "setterCount": 1,
+      "expectedGuardResult": "REJECT_UNPROVEN_DYNAMIC_PRIORITY"
+    }
+  ],
+  "assembledPackage": {
+    "fileCount": 70,
+    "baseModules": 20,
+    "supplementaryModules": 10,
+    "totalModules": 30,
+    "setterProfiles": 16,
+    "manifestSHA256": "983057c2f80ed9522829f5a0a1716e63dacd0b6c265291d4511f272ba0f935d9",
+    "archiveSHA256": "d3ce03b87bc3053da8ff607e0edbe8c7471e1785b84bfc99c82af6c8ea8cd42c",
+    "archiveBytes": 67755,
+    "twoIndependentAssembliesByteIdentical": true,
+    "allOriginalModuleAndComponentBytesPreserved": true,
+    "installed": false
+  },
+  "independentReview": {
+    "sourceDriverSHA256": "89608770b89ba2f92a0e1ed47f292825a1d1df40926b897f9bcfb7776819bb8f",
+    "categoryRepairSHA256": "a13ca7be3cb73e48803ef59181fa383787fb176b7540d61d620d51060e655ec0",
+    "nothingOriginalObservationSHA256": "fe4358db4aa378e12aa71ed5caae38685f4a603e174add3e1ffaee8ea2ac6d0d",
+    "omissionRepairSHA256": "f5875ba8fe7bc70521fb360ed969cd3e5132bfaec986b4ab8ac2f837e97f1108",
+    "continuationDriverSHA256": "3de4e5730f19b3b7c1005255b320e575bc9349fbc597d8a9d1d7bb765a30b1b0",
+    "originalOutputSHA256": "1f7ce45dc7c98c2e4bbd5fcddad2e1f9b512725c2f63883eff76653b4dbe11e8",
+    "completeOriginalFilesReviewed": 395,
+    "originalRawRecords": 42,
+    "physicalReadRecords": 600,
+    "readOnlyChecks": 2707,
+    "completeTypedGraphsAndThirteenHeaderFieldsReconstructed": 3,
+    "allFourArchiveMemberBodiesChecked": 280,
+    "newCompilerTestAssemblyOrNativeCalls": 0,
+    "openFindings": []
+  },
+  "privateEvidenceCustody": {
+    "archiveSHA256": "f2a2e9c105e7252e36b45b591ec1d9fcc04e96110e2e05c87db2e8f09fd62b0d",
+    "archiveBytes": 3061579,
+    "originalMembers": 564,
+    "inventoryMembers": 1,
+    "everyMemberVerified": true,
+    "saved": true,
+    "rawEvidencePublic": false,
+    "attribution": "Full archive-member custody, successful save and canonical publication readbacks are owner verification; the separate independent original-output review is identified under independentReview.originalOutputSHA256."
+  },
+  "limitations": [
+    "The three original compiler exits and the later artifact-gate result are separate facts; the original compile receipt retains wireComparisonPassed:false and is not relabeled as passing.",
+    "Standalone original guards reject E_ACTION at Nothing index25 on this complete mixed fixture before property dispatch; that exception alone does not prove property-mixing behavior.",
+    "Synthetic Calendar/Reminder fixtures prove original compilation and bounded wire shapes, not actual Calendar/Reminder object behavior.",
+    "The gate checks the opt-in setter contracts and all producer UUIDs; it does not verify arbitrary non-setter action semantics or all dynamic native values.",
+    "No signing, HubSign, Apple Shortcuts execution, physical iPadOS, minimum-OS availability, TestFlight, installed-service promotion, historical ARM64 or complete15-special-action/505-action matrix credit.",
+    "The original installed Pack wrapper still assumes20 modules; this composed package is separately assembled and is not claimed to replace that installation.",
+    "Entry source must sit beside the generated include index and modules in a separate working copy because original Pure resolves nested includes from the entry source directory."
+  ]
+}

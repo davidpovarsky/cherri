@@ -1,0 +1,30 @@
+#include 'apple-actions-pack-index.cherri'
+
+// Compile-only synthetic inputs. No Calendar, Reminder or File operation runs.
+const event = "public synthetic event"
+const reminder = "public synthetic reminder"
+const label = "שלום 🌸"
+const minutes = 15
+const enabled = true
+const fileOne = selectFile(false)
+const status = getEventDetail(event, "My Status")
+
+const eventTitle = pureSetEventTitle(event, "🌸 {label}")
+const reminderTitle = pureSetReminderTitle(reminder, "Reminder title")
+const eventNotes = pureSetEventNotes(eventTitle, "first\nsecond")
+const reminderNotes = pureSetReminderNotes(reminderTitle, label)
+const eventAllDay = pureSetEventAllDay(eventNotes, enabled)
+const reminderCompleted = pureSetReminderCompleted(reminderNotes, true)
+const reminderFlagged = pureSetReminderFlagged(reminderCompleted, false)
+const eventEndDate = pureSetEventEndDate(eventAllDay, "2026-12-04T18:45:00+02:00")
+const reminderDueDate = pureSetReminderDueDate(reminderFlagged, "2026-12-05T10:00:00Z")
+const eventDuration = pureSetEventDuration(eventEndDate, qty(minutes, "min"))
+const eventLocation = pureSetEventLocation(eventDuration, "🌸 מקום: {label} | {label}")
+const eventAttachments = pureSetEventAttachments(eventLocation, fileOne)
+const eventStatus = pureSetEventStatus(eventAttachments, status)
+const reminderPriorityResult = pureSetReminderPriority(reminderDueDate, "High")
+const eventURL = pureSetEventURL(eventStatus, "https://example.invalid/{label}")
+const reminderURL = pureSetReminderURL(reminderPriorityResult, "https://example.invalid/reminder")
+const eventRepeated = pureSetEventTitle(eventURL, "Repeated title")
+const literalDuration = pureSetEventDuration(eventRepeated, qty(15, "min"))
+nothing()

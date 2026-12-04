@@ -1,3 +1,21 @@
+## 2026-12-04 — Composed Pure external Actions Pack
+
+The frozen 20-module Pack can now be assembled with ten existing opt-in modules
+through `tools/pure-pack-integration`, yielding one deterministic 30-module
+package and metadata derived from the original 16 setter profiles. The composed
+gate reuses the original value validators and retains every action and UUID.
+Original Nothing may omit its parameter map; a present invalid map still fails.
+
+Three original compiler calls succeeded. The first artifact run recorded
+8 passing, 9 failing and 5 errored methods; those receipts remain unchanged.
+The repaired gate passed the same 22 methods on the same three original artifacts
+with zero further compiler calls. Independent whole-graph/header review passed.
+See its qualification record and implementation `8f9be67d7803768e66f5a805bca52e89ee0a9e95`.
+
+The entry script must be beside the generated index/modules in a working copy.
+The old installed wrapper's 20-module assumption remains a distinct deployment
+boundary; installation and native Calendar/Reminder/iPadOS acceptance are open.
+
 ## 2026-12-04 — Pure Reminder Priority literal enum extension
 
 Implemented `pureSetReminderPriority` through the original external DSL,

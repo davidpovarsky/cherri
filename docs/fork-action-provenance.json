@@ -5024,6 +5024,27 @@
       "change": "Add pureSetReminderPriority through the original external action DSL with fixed Priority/Set, no default and no invented ValueLabel. Reuse the unchanged original encoder and frozen named ActionOutput reference guard; keep the existing Pack addReminder enum unchanged.",
       "evidence": "One original-source amd64 batch executed eight expected exits 0/0/1/1/1/1/0/0; twelve unique original-artifact methods passed. All eight accepted actions/six setters/eight UUIDs/six backward links, exact types and whole baseline header matched; all four unsigned documents were independently reconstructed. Result e8c13e5aa1dce2022c1f2fe9037d0c84998e4ee3d8fb17cd02721b117b25c45d; independent output peer 32baa2ecc145e86cf0fb439392ef1554bb4f93b45a5d44ac391d298facd9cdec.",
       "note": "Only exact native literal IDs are supported by this component. Dynamic/nil outputs compile under original rules but fail the component gate. UUID uniqueness and matching nonempty producer names are authoring restrictions; names need not be globally unique. This is an includable module, not frozen Pack installation/index integration. No native Reminder, signing, physical iPadOS, minimum OS, future enum universe or whole-task acceptance credit."
+    },
+    {
+      "name": "Composed Pure external Apple Actions Pack and original-artifact gate",
+      "firstForkCommit": "8f9be67d7803768e66f5a805bca52e89ee0a9e95",
+      "locations": [
+        "tools/pure-pack-integration/assemble_pack.py",
+        "tools/pure-pack-integration/registry.py",
+        "tools/pure-pack-integration/verify_workflow.py",
+        "tools/pure-pack-integration/components.lock.json",
+        "tools/pure-pack-integration/base-pack.lock.json",
+        "tools/pure-pack-integration/run_original_pure.py",
+        "tools/pure-pack-integration/run_existing_artifacts.py",
+        "tools/pure-pack-integration/test_integration.py",
+        "tools/pure-pack-integration/fixtures",
+        "tools/pure-pack-integration/qualification.json",
+        "tools/pure-pack-integration/README.md"
+      ],
+      "reason": "Existing Calendar/Reminder opt-in setters share native identifiers but have distinct property/value contracts. The original installed Pack contains20 modules and cannot claim composition of the ten later opt-in modules.",
+      "change": "Assemble pinned original modules and generated16-profile metadata into a deterministic30-module package. Dispatch to the existing value guards by native identifier/property while retaining the full action and UUID graph, including omitted parameters on original Nothing.",
+      "evidence": "Three original Pure compiler calls exited0. The first22-method artifact run recorded8PASS/9FAIL/5ERROR;15 failure events include subtests. A separate unchanged-artifact continuation passed all22 methods with zero additional compiler calls. Result a7cfd4125d04e8334347745a3167d3067abdebf7a9cba96241f14e76750cf9a0; independent complete-output peer1f7ce45dc7c98c2e4bbd5fcddad2e1f9b512725c2f63883eff76653b4dbe11e8. All26 mixed actions/25UUIDs/18setters/28backward links and original headers matched; the two new archives are byte-identical.",
+      "note": "This is infrastructure composition of existing bounded modules, not new native action coverage or a parallel compiler. All original failures, source/compiler binary/component bytes and standalone guards are preserved. No install, signing, native runtime, physical iPadOS, minimum-OS, TestFlight or complete505/15-action acceptance credit."
     }
   ]
 }
