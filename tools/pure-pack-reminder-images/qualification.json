@@ -1,0 +1,145 @@
+{
+  "schema": "pure-reminder-images-qualification-summary/2",
+  "classification": "Authored summary of retained original executions; not original runtime output",
+  "status": "PASS_ORIGINAL_ARTIFACTS",
+  "sourceCommit": "acbd7c73aa11b37f47d6ed3331d086c7a51704bb",
+  "sourceTree": "d220883793fe74f186ee17ad145ff7ff2c10a730",
+  "sourceBase": "3fb4a4bf3f43290745086e282a0bc526c7c3e1d7",
+  "actualCompilerInvocations": 8,
+  "successfulCompilerInvocations": 4,
+  "expectedCompilerRejections": 3,
+  "initialParserFailureInvocations": 1,
+  "artifactContinuationCompilerInvocations": 0,
+  "firstOriginalArtifactMethods": 11,
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "inputMode": "ORIGINAL_PURE_ARTIFACT",
+    "nativeRuntimeCredit": false,
+    "originalComparison": {
+      "allParametersAndTypesCompared": true,
+      "backwardInputReferences": 8,
+      "baselineHeaderCompared": true,
+      "compileReceiptSHA256": "325274d97ee93e206d801a7be54833bbf175cb294214fb7a80df91a594792a54",
+      "compilerInvocations": 7,
+      "compilerRejectionDiagnostics": {
+        "original-missing-action": "Undefined action 'editReminder()'",
+        "reject-dictionary": "Invalid value",
+        "reject-literal-string": "Invalid value"
+      },
+      "nativeRuntimeCredit": false,
+      "nothingParametersOmitted": true,
+      "physicalIPadOSCredit": false,
+      "qualifiedFixtureExits": {
+        "acceptance": 0,
+        "nil-value": 0,
+        "original-baseline": 0,
+        "original-missing-action": 1,
+        "reject-dictionary": 1,
+        "reject-literal-string": 1,
+        "shortcut-input": 0
+      },
+      "reminderImagesSetters": 4,
+      "runtimeImageContentsValidated": false,
+      "runtimeReminderTypeValidated": false,
+      "status": "PASS_ORIGINAL_PURE_GRAPH_AND_BOUNDARIES",
+      "totalActions": 9,
+      "uniqueActionUUIDs": 8,
+      "unsignedSHA256": "56e9c0cf94b9f6d78035b11bb589fb708f78eaf455cc3c0c95b9bd2e583adb89",
+      "unsupportedWireErrors": [
+        "E_REFERENCE at action index 1",
+        "E_SETTER_KEYS at action index 1"
+      ]
+    },
+    "skips": 0,
+    "status": "PASS",
+    "testIDs": [
+      "__main__.ReminderImagesWireTests.test_cli_reads_original_bytes_without_modification",
+      "__main__.ReminderImagesWireTests.test_duplicate_forward_and_invalid_uuid_references_are_rejected",
+      "__main__.ReminderImagesWireTests.test_global_mutable_aggrandized_and_extra_fields_are_rejected",
+      "__main__.ReminderImagesWireTests.test_missing_or_fabricated_producer_names_and_ids_are_rejected",
+      "__main__.ReminderImagesWireTests.test_native_property_variable_state_and_photo_boolean_contracts",
+      "__main__.ReminderImagesWireTests.test_native_sources_module_and_reference_guard_are_exact",
+      "__main__.ReminderImagesWireTests.test_ordinary_missing_parameters_are_preserved_but_invalid_present_maps_fail",
+      "__main__.ReminderImagesWireTests.test_property_mode_missing_keys_and_value_label_are_rejected",
+      "__main__.ReminderImagesWireTests.test_repeated_photo_outputs_and_chained_reminders_keep_identities",
+      "__main__.ReminderImagesWireTests.test_scalar_structured_and_token_string_values_fail_closed",
+      "__main__.ReminderImagesWireTests.test_whole_graph_rejects_type_parameter_link_header_or_omission_changes"
+    ],
+    "tests": 11
+  },
+  "resultSHA256": "e9658eb44d588a073448b5d3d8009ba4d038039c7e513d9242a54ac847343d15",
+  "originalQualification01": {
+    "status": "FAIL",
+    "compilerInvocations": 1,
+    "testsExecuted": 0,
+    "compileReceiptSHA256": "6b07e82da9c70b0d373bc98272e9d666fbff85134c6bcad675238b901ed2f5e2",
+    "resultSHA256": "07f2333e21f60edf3619bb39d47088894ac83f2634eeec309c78922bc001e111",
+    "cause": "Duplicate explicit actions/basic include; original Pure auto-includes it.",
+    "sixUnstartedCases": true
+  },
+  "originalQualification02": {
+    "status": "FAIL",
+    "compilerInvocations": 7,
+    "expectedExitCodes": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "testsExecuted": 0,
+    "compileReceiptSHA256": "325274d97ee93e206d801a7be54833bbf175cb294214fb7a80df91a594792a54",
+    "resultSHA256": "7bba2cae1ac04a1940b70e9e1a352bc88d67f2e21a525870c56837c9c3f716ec",
+    "cause": "Pre-method oracle expected baseline false for original ShortcutInput header true.",
+    "wireComparisonPassed": false
+  },
+  "sourcePeerSHA256": "126092fa24fa1282556754c5a32c7fe5d9c8d548c1c9996e761957f2f7c769f6",
+  "includeCorrectionPeerSHA256": "51d758ccde1d02e09cfb09e04a48fede5b2c108162d466b07d809592ebffc4d2",
+  "artifactContinuationSourcePeerSHA256": "29db00407b65ac973b9ac2cf4a29d6a3a8fe97a225a09376c0e9a077b3391c88",
+  "independentOriginalOutputPeerSHA256": "137cac1f5452d78a66797b0519a515cb73771bc3f62bfe5440d35bc26dec1457",
+  "sourceAndOutputBoundaries": {
+    "currentSourceInputs": 20,
+    "immutablePreviousSourceInputs": 20,
+    "retainedInputs": 147,
+    "originalProducerSourceFiles": 112,
+    "unchangedNamedMethodBodies": 11,
+    "actualCompiledUnsignedArtifacts": 4,
+    "allOriginalAndSourceBytesUnchanged": true,
+    "all11QualifiedCodeAndFixtureBodiesUnchangedInMetadataChild": true
+  },
+  "nativeRuntimeCredit": false,
+  "runtimeReminderTypeValidated": false,
+  "runtimeImageContentsValidated": false,
+  "physicalIPadOSCredit": false,
+  "signingCredit": false,
+  "installedPackageCredit": false,
+  "packageIntegration": {
+    "componentStandalone": true,
+    "closedModuleCount": 30,
+    "closedProfileCount": 16,
+    "closedFileCount": 70,
+    "releaseLockChanged": false,
+    "newImagesReleaseQualified": false
+  },
+  "privateOriginalCustody": {
+    "status": "DURABLY_SAVED",
+    "archiveSHA256": "49967437cf325ac83a646edd9fcecd08685c8a947169b050b5f8c27504429b81",
+    "archiveBytes": 1455832,
+    "archiveMemberCount": 159,
+    "originalFileCount": 158,
+    "gitBackedSourceCopiesIndexed": 44,
+    "ownerVerification": true,
+    "attribution": "Canonical source and full archival membership/byte readback plus the provider save are owner verification, separate from the independent original-output review. The original local seal remains marked save pending; the subsequent provider receipt establishes durable save.",
+    "rawEvidencePublishedInGit": false
+  },
+  "ownerCanonicalReadback": {
+    "status": "PASS_EXACT_PUBLIC_SOURCE_OBJECTS_NO_REF_MOVEMENT",
+    "leafCount": 8948,
+    "changedBodies": 14,
+    "verificationSHA256": "ba3a7a5d01c308117d00c530da3b246c6a26e99e0a8ed32758e348c3bd1a2be2",
+    "attribution": "Owner Git publication verification is separate from independent original-output review."
+  }
+}
