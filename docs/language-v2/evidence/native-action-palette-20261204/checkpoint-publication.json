@@ -1,0 +1,98 @@
+{
+  "schema": "cherri-palette-checkpoint-canonical-publication/v1",
+  "status": "CANONICAL_SOURCE_AND_METADATA_BYTES_VERIFIED",
+  "repository": "davidpovarsky/cherri",
+  "branch": "supplementary/action-palette-escape-checkpoint-67096aab",
+  "implementationCommit": "07c2c1d5f6e5b8c810896e68ca36418f3c75e71a",
+  "implementationTree": "6bc4f53fa9c072cc49b471c6a5db4f02e7263ed9",
+  "parentCommit": "6594d42ceccddb810db7f3d139e82fec1bd23d84",
+  "verifiedUTC": "2026-12-04T10:51:56.397608+00:00",
+  "files": [
+    {
+      "path": "docs/language-v2/evidence/native-action-palette-20261204/native-checkpoint.json",
+      "bytes": 16059,
+      "sha256": "e151a55a92d6950de07265d00737836192f7bc2d07ce64b0aecd13bb2ffe652a",
+      "gitBlobSHA": "2f02c957ba457b427681eda6f8d4c5d6f306852d",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/language-v2/native-action-palette-20261204.md",
+      "bytes": 26008,
+      "sha256": "9e9ee04fbed2cb89d896f667645c0890213d8bf42596f37bf2afd4ae80cf250c",
+      "gitBlobSHA": "683c763156730351693815bbb1cf13f4ed8b73ec",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/CherriApp/Editor/ActionPaletteSearchField.swift",
+      "bytes": 10509,
+      "sha256": "2e2384bb262125fdffd7a0be98c833cd3ae4b7a09bee200aaff41356f3514b50",
+      "gitBlobSHA": "6349b02dadd38b8ba503fd0d78523e33f8dd7bf3",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/CherriApp/Editor/ActionPaletteView.swift",
+      "bytes": 17204,
+      "sha256": "64d42d88e5a3a1799875aeea19536a0366c663e479cba75a6aee93e609190524",
+      "gitBlobSHA": "3f15631db7c92de580a12ca782ed2d4301d05650",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/NativeActionPaletteAcceptance/NativeActionPaletteSearchUITests.swift",
+      "bytes": 14640,
+      "sha256": "57ead0b63e1db335464a87d529c89384f8e2047dbf14a34e0ab1294855672efe",
+      "gitBlobSHA": "8997db4e0a5fcafd95560c751ea31a0be17a8789",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/NativeActionPaletteAcceptance/insertion-contract.json",
+      "bytes": 1904,
+      "sha256": "fe64a2a45613f9c0172bdb6848191fabb9a319276531342ca6ad45563c57329d",
+      "gitBlobSHA": "a389fe7aeb351267c97d5585f966a401181ee34f",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/NativeActionPaletteAcceptance/keyboard-diagnostic-manifest.json",
+      "bytes": 1990,
+      "sha256": "de2d61c9baa81975ab0f15108488f39853baa4806bcc6bbbdf6f2338c5747b93",
+      "gitBlobSHA": "caef3e2f0ac2b6e3133b46e962ec3f5655a21968",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/NativeActionPaletteAcceptance/manifest.json",
+      "bytes": 1858,
+      "sha256": "be25c4dbad722b263cad7eb139d75110c4a3f8a0e6ef4c8fa071a80dcb2f894d",
+      "gitBlobSHA": "37021403b47787e18131dc53fd6a3050fa8110be",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/NativeActionPaletteAcceptance/run_insertion_acceptance.py",
+      "bytes": 14349,
+      "sha256": "3974f417b3cb2429d49222577fce4804e315a54acb8ac7717db56dcf10639a3f",
+      "gitBlobSHA": "d18d29614a7fea36db23b2ce66cf72ef97a40805",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/NativeActionPaletteAcceptance/test_artifact_closure.py",
+      "bytes": 9292,
+      "sha256": "7e404a76a61faeec9acbb99eba510af275738a4e7aabe217e727deea2dd23412",
+      "gitBlobSHA": "da19e6207909abda014687a08125de878f3cb05f",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/project-action-palette-acceptance.yml",
+      "bytes": 797,
+      "sha256": "c646894a1cccd5a390aef7652c849e773acd62740f689d69ae065216f5785211",
+      "gitBlobSHA": "821d52165f75606c48190b2346d5133dbe2d1cef",
+      "mode": "100644"
+    }
+  ],
+  "newRawArtifactsIncluded": 0,
+  "newSourceAndTestSpecFiles": 9,
+  "newSummaryFiles": 2,
+  "nativeAcceptanceStatus": "INCOMPLETE_SINGLE_ESCAPE_FAIL",
+  "fullNativeOrReleaseClaimed": false,
+  "privateClassificationSHA256": "8f13d6d1bcffa47448b1d118c4096edf33bf936608cd995c6c3cf9df0368b543",
+  "privateSourceSummaryPeerSHA256": "91ec671f5f66dc4f9914705642499cbb3c6204ed304efeddad5d1dc6ede32fb0",
+  "rawPublisherPassClaimed": false,
+  "note": "Original native receipts retain source parent6594 plus their exact dirty input hashes; canonical publication binds the same bytes and does not rewrite execution history. Original staging incident and raw artifact identities are recorded separately in restricted custody."
+}

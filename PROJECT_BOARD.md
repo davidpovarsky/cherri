@@ -1,5 +1,17 @@
 # Project Board
 
+### 2026-12-04 — Native palette checkpoint remains incomplete
+
+Canonical checkpoint `07c2c1d5f6e5b8c810896e68ca36418f3c75e71a` preserves the
+actual single-Escape XCTest failure and exact source/app/test product binding.
+Search and two keyboard controls passed on their recorded earlier candidate;
+that does not turn the latest comparative dual-route checkpoint into a full
+PASS. Insertion/persistence and iPhone remain unrun behind their original
+gates. The owned Mac build/UI window was returned to the primary.
+Only authored source and bounded summary/hash metadata enter this change;
+raw native evidence is referenced through its existing restricted custody.
+See [the precise continuation](docs/language-v2/native-action-palette-20261204.md).
+
 ### 2026-11-23 — Pagination macro result and V2 main completion
 
 The K10 pagination observer rejected the compiler's required terminal Nothing.
