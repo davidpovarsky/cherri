@@ -4,6 +4,7 @@ struct NativeSourceParameterBrowser: View {
     let compiled: CompiledShortcut
     let regions: [NativeSourceExpressionIndex.Region]
     let onSave: (NativeSourceParameterEdit) async throws -> Bool
+    var direct: Bool = false
 
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
@@ -17,6 +18,14 @@ struct NativeSourceParameterBrowser: View {
 
     var body: some View {
         NavigationStack {
+            if direct, regions.count == 1, let region = regions.first {
+                expressionEditor(region)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Cancel") { dismiss() }
+                        }
+                    }
+            } else {
             List {
                 if filtered.isEmpty {
                     ContentUnavailableView.search(text: query)
@@ -48,16 +57,21 @@ struct NativeSourceParameterBrowser: View {
                 }
             }
             .navigationDestination(item: $active) { region in
-                let original = expression(region)
-                NativeSourceExpressionView(title: region.label, original: original,
-                                           context: compiled.sourceRequest.source, offset: region.range.lowerBound) { updated in
-                    let published = try await onSave(NativeSourceParameterEdit(
-                        compilationID: compiled.id, region: region, expectedExpression: original, replacement: updated
-                    ))
-                    guard published else { throw NativeSourceExpressionIndex.Failure.stale }
-                    dismiss()
-                }
+                expressionEditor(region)
             }
+            }
+        }
+    }
+
+    private func expressionEditor(_ region: NativeSourceExpressionIndex.Region) -> some View {
+        let original = expression(region)
+        return NativeSourceExpressionView(title: region.label, original: original,
+                                           context: compiled.sourceRequest.source, offset: region.range.lowerBound) { updated in
+            let published = try await onSave(NativeSourceParameterEdit(
+                compilationID: compiled.id, region: region, expectedExpression: original, replacement: updated
+            ))
+            guard published else { throw NativeSourceExpressionIndex.Failure.stale }
+            dismiss()
         }
     }
 
@@ -258,8 +272,10 @@ struct NativeSourceExpressionView: View {
         } else if let text = plainString(draft) {
             TextField("Text", text: Binding(get: { plainString(draft) ?? text },
                                             set: { draft = NativeSourceExpressionIndex.quoted($0) }), axis: .vertical)
+                .accessibilityIdentifier("nativeSourceScalarInput")
         } else {
             TextField("Expression", text: $draft, axis: .vertical)
+                .accessibilityIdentifier("nativeSourceScalarInput")
                 .font(.system(.body, design: .monospaced))
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)

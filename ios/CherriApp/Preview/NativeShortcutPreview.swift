@@ -18,6 +18,7 @@ struct NativeShortcutPreview: View {
         let id = UUID()
         let compiled: CompiledShortcut
         let regions: [NativeSourceExpressionIndex.Region]
+        var direct = false
     }
     @State private var sourceSelection: SourceSelection?
 
@@ -74,7 +75,7 @@ struct NativeShortcutPreview: View {
             .accessibilityIdentifier("nativeShortcutPreview")
             .sheet(item: $sourceSelection) { item in
                 NativeSourceParameterBrowser(compiled: item.compiled, regions: item.regions,
-                                             onSave: onSourceParameterEdit)
+                                             onSave: onSourceParameterEdit, direct: item.direct)
             }
             .alert("Confirm shortcut edit", isPresented: $showStructureConfirmation) {
                 Button("Cancel", role: .cancel) {
@@ -152,7 +153,7 @@ struct NativeShortcutPreview: View {
                 Spacer(minLength: 0)
                 if !mapped.isEmpty {
                     Button {
-                        sourceSelection = .init(compiled: compiled, regions: mapped)
+                        sourceSelection = .init(compiled: compiled, regions: mapped, direct: true)
                     } label: {
                         Image(systemName: "curlybraces")
                     }
@@ -198,7 +199,43 @@ struct NativeShortcutPreview: View {
                     .accessibilityIdentifier("nativeActionOptions_\(action.id)")
                 }
             }
-            ForEach(keys, id: \.self) { key in
+            if let binding = mapped.first, mapped.count == 1, binding.origin == .binding,
+               let collection = NativeSourceCollection(String(decoding: Array(compiled.sourceRequest.source.utf8)[binding.range], as: UTF8.self)) {
+                Button {
+                    sourceSelection = .init(compiled: compiled, regions: [binding], direct: true)
+                } label: {
+                    VStack(alignment: .leading, spacing: 5) {
+                        ForEach(collection.rows.prefix(5)) { row in
+                            HStack(alignment: .top) {
+                                if let key = row.key {
+                                    Text(collection.index.text(key))
+                                        .foregroundStyle(.secondary)
+                                    Spacer(minLength: 8)
+                                }
+                                Text(collection.index.text(row.value))
+                                    .font(.system(.subheadline, design: .monospaced))
+                                    .foregroundStyle(.tint)
+                                    .lineLimit(2)
+                            }
+                        }
+                        if collection.rows.count > 5 {
+                            Text("+\(collection.rows.count - 5) items")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        if collection.rows.isEmpty {
+                            Label("Add Item", systemImage: "plus.circle")
+                                .foregroundStyle(.tint)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Edit \(binding.label)")
+                .accessibilityIdentifier("nativeSourceCollection_\(action.id)")
+            }
+            ForEach(keys.filter { key in
+                !(key == "WFItems" && mapped.count == 1 && mapped.first?.origin == .binding)
+            }, id: \.self) { key in
                 let label = parameterTitle(key, descriptor: definition, metadata: actionMetadata, entries: entries)
                 if let value = action.parameters[key] {
                     if let scalar = NativePreviewScalar.decode(value) {

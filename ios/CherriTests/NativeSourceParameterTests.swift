@@ -65,12 +65,27 @@ final class NativeSourceParameterTests: XCTestCase {
 
     func testUTF8BoundaryAndStringEscaping() throws {
         let source = "\u{05e9}\u{05dc}\u{05d5}\u{05dd}\u{1f642}"
+        XCTAssertEqual(source.utf8.count, 12)
         XCTAssertThrowsError(try NativeSourceExpressionIndex.replacing(source, range: 1..<2, with: "x"))
         XCTAssertThrowsError(try NativeSourceExpressionIndex.replacing(source, range: 9..<10, with: "x"))
         XCTAssertEqual(Array(try NativeSourceExpressionIndex.replacing(source, range: 8..<12, with: "x").utf8),
                        Array("\u{05e9}\u{05dc}\u{05d5}\u{05dd}x".utf8))
         let quoted = NativeSourceExpressionIndex.quoted("a\"\\\n\t\0\u{05e9}\u{1f642}")
         XCTAssertEqual(quoted, "\"a\\\"\\\\\\n\\t\\0\u{05e9}\u{1f642}\"")
+
+        let hebrew = "\u{05E9}\u{05DC}\u{05D5}\u{05DD}"
+        XCTAssertEqual(hebrew.utf8.count, 8)
+        XCTAssertThrowsError(try NativeSourceExpressionIndex.replacing(hebrew, range: 0..<1, with: "x"))
+        XCTAssertThrowsError(try NativeSourceExpressionIndex.replacing(hebrew, range: 3..<3, with: "x"))
+        XCTAssertEqual(try NativeSourceExpressionIndex.replacing(hebrew, range: 0..<2, with: "x"), "x\u{05DC}\u{05D5}\u{05DD}")
+        let emoji = "a\u{1F352}b"
+        XCTAssertEqual(emoji.utf8.count, 6)
+        for i in 2...4 {
+            XCTAssertThrowsError(try NativeSourceExpressionIndex.replacing(emoji, range: i..<i, with: "x"))
+        }
+        XCTAssertEqual(try NativeSourceExpressionIndex.replacing(emoji, range: 1..<5, with: "x"), "axb")
+        let quotedCherry = NativeSourceExpressionIndex.quoted("a\"\\\n\t\0\u{1F352}")
+        XCTAssertEqual(quotedCherry, "\"a\\\"\\\\\\n\\t\\0\u{1F352}\"")
     }
 
     @MainActor
@@ -245,6 +260,43 @@ final class NativeSourceParameterTests: XCTestCase {
         let result = try await task.value
         XCTAssertFalse(result.0)
         XCTAssertEqual(result.1, 0)
+    }
+
+    @MainActor
+    func testActualCompilerNamedDictionaryAndListCardsLinkToSource() async throws {
+        let source = "let settings = {\"age\": 25, \"values\": [\"first\", \"second\"]}\nlet fruits = [\"apple\", \"pear\"]\nshow(settings[\"age\"])\nshow(fruits[0])\n"
+        let compiled = try await CherriCompiler.compile(source: source, name: "NativeSourceCards", mode: "v2")
+        let catalog = try await CherriCompiler.actionCatalog()
+        let actions = try NativeShortcutAction.decode(compiled.plist)
+        let regions = NativeSourceParameterTransaction.regions(compiled: compiled, catalog: catalog)
+        let mapped = NativeSourceParameterTransaction.mappedRegions(compiled: compiled, all: regions, actions: actions)
+        let settings = try XCTUnwrap(actions.first { ($0.parameters["CustomOutputName"] as? String) == "settings" && $0.identifier == "is.workflow.actions.dictionary" })
+        let fruits = try XCTUnwrap(actions.first { ($0.parameters["CustomOutputName"] as? String) == "fruits" && $0.identifier == "is.workflow.actions.list" })
+        XCTAssertEqual(mapped[settings.id]?.first?.label, "settings")
+        XCTAssertEqual(mapped[fruits.id]?.first?.label, "fruits")
+        XCTAssertEqual(mapped[settings.id]?.first?.origin, .binding)
+        XCTAssertEqual(mapped[fruits.id]?.first?.origin, .binding)
+    }
+
+    func testNamedCollectionLinkDoesNotGuessAmbiguousOrRawOrigins() throws {
+        let source = "let data = [1]\nif true {\n let data = [2]\n}\nlet Dictionary = {\"k\": 1}\nvar mutable = [3]\nlet valid = [4]\n"
+        let index = try NativeSourceExpressionIndex(source)
+        let regions = index.regions(actionNames: [])
+        let unique = index.uniqueTopLevelCollectionBindings(in: regions)
+        XCTAssertEqual(Set(unique.keys), Set([Data("valid".utf8)]))
+        let raw = try NativeSourceExpressionIndex("let valid = [1]\nnative.action(\"some\", {})")
+        XCTAssertTrue(raw.uniqueTopLevelCollectionBindings(in: raw.regions(actionNames: [])).isEmpty)
+
+        let composed = "caf\u{00e9}", decomposed = "cafe\u{0301}"
+        XCTAssertEqual(composed, decomposed, "This fixture exposes canonical String equality")
+        let unicode = try NativeSourceExpressionIndex("let \(composed) = [1]\nlet \(decomposed) = [2]\n")
+        let separate = unicode.uniqueTopLevelCollectionBindings(in: unicode.regions(actionNames: []))
+        XCTAssertEqual(Set(separate.keys), Set([Data(composed.utf8), Data(decomposed.utf8)]))
+        let first = try XCTUnwrap(separate[Data(composed.utf8)])
+        let second = try XCTUnwrap(separate[Data(decomposed.utf8)])
+        XCTAssertEqual(Array(first.label.utf8), Array(composed.utf8))
+        XCTAssertEqual(Array(second.label.utf8), Array(decomposed.utf8))
+        XCTAssertNotEqual(first.range, second.range)
     }
 
     private func contains(_ value: Any, string: String) -> Bool {
