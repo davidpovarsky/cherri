@@ -1,0 +1,114 @@
+{
+  "run": {
+    "state": "complete",
+    "exit": 0,
+    "log": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/xcodebuild.log",
+    "borrowedSimulator": "D7230AC8-D2DF-4834-83A8-F533BABECD74",
+    "fixtureBefore": {
+      "Documents/NativeComplexFixture.cherri": {
+        "sha256": "48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d",
+        "bytes": 80
+      }
+    },
+    "fixtureAfter": {
+      "Documents/NativeComplexFixture.cherri": {
+        "sha256": "48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d",
+        "bytes": 80
+      }
+    },
+    "fixtureUnchanged": true,
+    "finished": "2026-12-04T06:56:50.144346+00:00"
+  },
+  "summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "D7230AC8-D2DF-4834-83A8-F533BABECD74",
+          "deviceName": "Cherri complex source acceptance supplementary layout 67096aab iPhone",
+          "modelName": "iPhone 18 Pro",
+          "osBuildNumber": "24A434",
+          "osVersion": "27.0",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 3,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "Cherri · Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1796367405.2,
+    "passedTests": 3,
+    "result": "Passed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796367366.968,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - Cherri",
+    "topInsights": [],
+    "totalTestCount": 3
+  },
+  "summarySHA256": "6b973fd659b8daa141e3b06ebca88633c1c7eec44f6169bcfa4d0936b5ecf03a",
+  "logSHA256": "28985285a1ad1ea5a8d92940b9d3d4ce8dc20af06249df69f31fa9d8207ad505",
+  "sourceHashes": {
+    "ios/CherriApp/Editor/CherriEditorView.swift": "e4fa9309d5ed7d171f3007ca1cbcc78759c445ed918c780edfea3a6be84aa524",
+    "ios/CherriApp/Editor/CherriSourceNavigation.swift": "47f9ef84e8811df83641db59c8ccbaa6252c780afda671e6e52bc5815dde0d15",
+    "ios/CherriApp/Editor/CherriSourceUndoHistory.swift": "5c077fec79a3cd2ff56f2e7c85b1e96faf4d08f252fe31fce1ab02d52ae14c1d",
+    "ios/CherriApp/Editor/CherriNativeEditorSession.swift": "1b23b7f3d4a6e751df5c61d9395115707d0fcd0b277547d94ccf972fd888aebe",
+    "ios/CherriTests/CherriSourceNavigationTests.swift": "047f5d8f58b43921a808fa7a7fb35128ba9fc103227a3b6772c85a8d0227472a",
+    "ios/CherriTests/CherriNativeSourceUndoTests.swift": "c5e230544829930e7855b41347bf5b92c92cb31a600db69a9770359b706e8ebf"
+  },
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/cherri-editor-navigation-67096aab/source",
+    "--project",
+    "Cherri",
+    "--profile",
+    "editor-navigation-67096aab",
+    "--need-gib",
+    "8",
+    "--margin-gib",
+    "8",
+    "--",
+    "xcodebuild",
+    "test",
+    "-project",
+    "ios/Cherri.xcodeproj",
+    "-scheme",
+    "Cherri",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "platform=iOS Simulator,id=D7230AC8-D2DF-4834-83A8-F533BABECD74",
+    "-only-testing:CherriTests/CherriNativeSourceUndoTests",
+    "-only-testing:CherriTests/CherriSourceNavigationNativeTests/testNativeEditorDiscoveryUsesDocumentIdentityAndRejectsMismatchedSource",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "1",
+    "-resultBundlePath",
+    "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/native-undo.xcresult",
+    "CODE_SIGNING_ALLOWED=NO"
+  ],
+  "events": [
+    "Test Case '-[CherriTests.CherriNativeSourceUndoTests testCanonicalUnicodeChangesPreserveExactDocumentAndNativeEditorBytesAcrossUndoRedo]' started.",
+    "[CHERRI_NATIVE_SOURCE_UNDO] callbacks=4 rejected=0 canUndo=true canRedo=false exactDocument=true exactEditor=true renderedPublication=6",
+    "Test Case '-[CherriTests.CherriNativeSourceUndoTests testCanonicalUnicodeChangesPreserveExactDocumentAndNativeEditorBytesAcrossUndoRedo]' passed (8.796 seconds).",
+    "Test Case '-[CherriTests.CherriNativeSourceUndoTests testOriginalAdapterRestoresTwoEditsAndRedoesAfterNativeBindingUpdates]' started.",
+    "[CHERRI_NATIVE_SOURCE_UNDO] callbacks=4 rejected=0 canUndo=true canRedo=false exactDocument=true exactEditor=true renderedPublication=6",
+    "Test Case '-[CherriTests.CherriNativeSourceUndoTests testOriginalAdapterRestoresTwoEditsAndRedoesAfterNativeBindingUpdates]' passed (7.524 seconds).",
+    "Test Case '-[CherriTests.CherriSourceNavigationNativeTests testNativeEditorDiscoveryUsesDocumentIdentityAndRejectsMismatchedSource]' started.",
+    "[CHERRI_NATIVE_EDITOR_DISCOVERY] callbacks=3 originalEditorRetained=true sourceUnchanged=true",
+    "Test Case '-[CherriTests.CherriSourceNavigationNativeTests testNativeEditorDiscoveryUsesDocumentIdentityAndRejectsMismatchedSource]' passed (1.165 seconds)."
+  ]
+}
