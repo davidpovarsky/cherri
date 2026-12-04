@@ -4847,6 +4847,22 @@
       "change": "Add an explicit opt-in for Color, CreateColorImage, PickColor and SortList profiles derived from original parameter observations. Generate declarations through the existing Legacy/V2 DSL; validate exact keys, envelopes, observed enum values, positive decimal strings and unique earlier producer UUIDs before atomically accepting unsigned output. Preserve default descriptor-only insertion, compiler/Pure behavior and all unobserved parameter gates.",
       "evidence": "Original input hashes ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81 and 4b7e8b9f467a2ddd992e95d5ec4030132058121448845cf9584792146eb5b5bf were inspected in place and independently reviewed. 49 focused compiler/provider/consumer/package tests passed on compiler06bc39dd245e7fafb4f641d6eb8035bec01b23cb built with Go1.24.13. Final guard qualification passed five contract tests with20 corruption controls and revalidated all three retained real compiler products without recompilation. Original result hashes bcf5a8cfb703a11baff26ca508ca03eccd4e0225da45c4049fd57c56d560172e and5fb778a4992a4ecb370a1e9fdb027f92aefa7bd32af02417d423d5026274b146.",
       "note": "Explicit CustomOutputName matching is a conservative adapter authoring restriction, not an observed Apple requirement. Original producers have ordinary native output labels. Historical provider version remains unknown; synthetic inventories and unsigned products do not establish signing, import, installed-provider runtime or physical-device acceptance. iOS payload semantics remain unchanged; the integration owner must refresh generated source hashes."
+    },
+    {
+      "name": "Pure external filter publication gate and exact-file signing snapshots",
+      "firstForkCommit": "be45db6b043c8d70a55b10585b580e6013894bc9",
+      "locations": [
+        "tools/pure_remote/service.py",
+        "tools/pure_remote/test_filter_gate.py",
+        "tools/pure_remote/README.md",
+        "tools/pure_remote/fixtures/pure-filter-static",
+        "tools/pure_remote/fixtures/pure-filter-simple",
+        "docs/language-v2/evidence/pure-filter-wrapper-20261204"
+      ],
+      "reason": "Unchanged Pure accepted a static external filter module while converting its native predicate table into WFDictionaryFieldValue. The external wrapper previously published that output as a successful unsigned artifact; the original --hubsign path recompiles rather than signing a checked artifact.",
+      "change": "Reject unsupported predicate/compound values and unobserved limit/sort shapes before publication. Reuse the existing exact-file signer with explicit executable hash, sealed executable/source/unsigned snapshots, preserved original privacy path semantics and strict returned provenance. Publish only the validated signed/provenance byte snapshots. Preserve original Pure source, binary, frozen Pack, installed 1.0.1, assembler and existing controls.",
+      "evidence": "Two real original Pure synthetic products retain the malformed table and the supported simple typed sort/limit route. Twenty-five focused controls passed; three subsequent privacy controls include two new Unicode-boundary identities. Result hashes f80ff1ac92761c582cbb859090a18e6fa85c7b69604aa8a5b070f2c02f116bcd and 86e4c725ba06241ff8e3ee6cc78c3c19142665a7044d28ef4723927add3729d0. Independent review c65ac1f5520be0532cd1e173610f6e772da70bff92681a7e2e6e2343aeead6b0. Actual isolated Oracle wrapper acceptance c75e9e288860406677d2c50f1310bb47f54733abb50869e55ff5f12db12f5ab8: original assembler,199 verified source/docs files, two Pure invocations, exact full simple graph/types modulo proven fresh UUIDs, and complex exit-zero output rejected before artifact publication.",
+      "note": "Candidate 1.0.2 manifest 1dcfc61ce3dfc2cfe989913d1611dff40d55a3fea9b840beb985f74a1992cc54 reuses original binary f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5 and build receipt 6269d703d441ef22f62dbb7ed3909271d6434b915553109439c5bf381099ff75. No compiler build or external signing was performed. This is bounded unsupported/fail-closed behavior, not completion of complex/dynamic/nested predicate authoring or native/iPadOS acceptance. The live 1.0.1 installation is unchanged."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "schema": "cherri-pure-filter-wrapper-qualification/1",
+  "implementationCommit": "be45db6b043c8d70a55b10585b580e6013894bc9",
+  "controllerTree": "6ccd71b3fb41b5b8bca4dd75b3e333e72a570812",
+  "serviceSHA256": "148d169aa6b197f0688e7a392f9d66c6cd104b81bb2157a9da5eb977518509d6",
+  "candidateManifestSHA256": "1dcfc61ce3dfc2cfe989913d1611dff40d55a3fea9b840beb985f74a1992cc54",
+  "actualWrapperReceiptSHA256": "c75e9e288860406677d2c50f1310bb47f54733abb50869e55ff5f12db12f5ab8",
+  "focusedReceiptSHA256": "f80ff1ac92761c582cbb859090a18e6fa85c7b69604aa8a5b070f2c02f116bcd",
+  "privacyReceiptSHA256": "86e4c725ba06241ff8e3ee6cc78c3c19142665a7044d28ef4723927add3729d0",
+  "independentReviewSHA256": "c65ac1f5520be0532cd1e173610f6e772da70bff92681a7e2e6e2343aeead6b0",
+  "focusedTestMethodUnion": 27,
+  "focusedRuns": "25 methods followed by3 privacy methods,2 newly added; not one27-method run",
+  "actualCompilerInvocations": 2,
+  "compilerBuilds": 0,
+  "externalSigningCalls": 0,
+  "nativeRuntimeCredit": false,
+  "existingInstallationUnchanged": true,
+  "files": [
+    {
+      "path": "actual-wrapper-public-originals.zip",
+      "bytes": 13212,
+      "sha256": "f4eeee67de64715c6fb111a4f22ad8779ba7fb54ea3cff2793a79da7a23ca5fb"
+    },
+    {
+      "path": "focused-controls-public-originals.zip",
+      "bytes": 9380,
+      "sha256": "3ddd8ae389399e4287e03222224ad345281c4df171f4a93993231ecc251ae1c3"
+    },
+    {
+      "path": "independent-review.original.json",
+      "bytes": 3534,
+      "sha256": "c65ac1f5520be0532cd1e173610f6e772da70bff92681a7e2e6e2343aeead6b0"
+    }
+  ]
+}

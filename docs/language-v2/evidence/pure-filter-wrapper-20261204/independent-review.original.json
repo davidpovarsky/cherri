@@ -1,0 +1,78 @@
+{
+  "reviewer": "/root/shared_presentation",
+  "scope": "Read-only independent bounded review, no original source edits and no full suite rerun",
+  "sourceHashes": {
+    "tools/pure_remote/service.py": "148d169aa6b197f0688e7a392f9d66c6cd104b81bb2157a9da5eb977518509d6",
+    "tools/pure_remote/test_filter_gate.py": "2a33ba768cb8916273d43f83710337ecba4daf2e4968cde6076821b189166973",
+    "tools/pure_remote/README.md": "c683fb810326c3e1b3a3d172bcfb5aeaecfd097227df374337bce79a656ef122"
+  },
+  "ownerReportedPublishedCommit": "be45db6b043c8d70a55b10585b580e6013894bc9",
+  "findings": [
+    {
+      "issue": "candidate path could be replaced after signed bytes validation",
+      "initialControl": "pure-signing-independent-candidate-race.json",
+      "resolution": "Published bytes are copied from the single validated in-memory signed snapshot",
+      "fixedControl": "pure-signing-independent-candidate-race-fixed.json"
+    },
+    {
+      "issue": "provenance reread after validation could identify different bytes",
+      "resolution": "Single validated provenance snapshot retained separately and hashed"
+    },
+    {
+      "issue": "Sealed descriptor paths hide original signing path guard context",
+      "resolution": "Original/requested/resolved/staged/preflight paths checked with original pattern before signing"
+    },
+    {
+      "issue": "Python Unicode word boundary differed from Go ASCII boundary",
+      "resolution": "Boundary-only ASCII scope with exact base expression and six observed contrast cases",
+      "cases": {
+        "שלום00.plist.cherri": true,
+        "00.plistשלום": true,
+        "dir/01.plist-input.cherri": true,
+        "public00.plist.cherri": false,
+        "00.plistPublic": false,
+        "public-fixture.cherri": false
+      }
+    }
+  ],
+  "reviewedProperties": [
+    "Pinned Pure and Pack source are unmodified",
+    "No recompile in signing step; signer/input/source use sealed descriptors kept alive through process execution",
+    "Exact source/unsigned/count/signed hash provenance required before publication",
+    "No native runtime or cryptographic verification credit claimed",
+    "Unsupported complex predicates rejected; observed bounded numeric/sort shapes remain explicit conservative support",
+    "Existing original tests and process cleanup guards not weakened"
+  ],
+  "verifiedOwnerReceipts": {
+    "review-fixes": {
+      "sha256": "f80ff1ac92761c582cbb859090a18e6fa85c7b69604aa8a5b070f2c02f116bcd",
+      "exitCode": 0,
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_filter_gate"
+      ]
+    },
+    "privacy-boundaries": {
+      "sha256": "86e4c725ba06241ff8e3ee6cc78c3c19142665a7044d28ef4723927add3729d0",
+      "exitCode": 0,
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_filter_gate.PureFilterPublicationTests.test_original_private_path_beside_hebrew_is_not_hidden_by_unicode_boundary",
+        "test_filter_gate.PureSealedSignerTests.test_signer_privacy_boundaries_match_go_ascii_word_definition",
+        "test_filter_gate.PureSealedSignerTests.test_original_signer_privacy_path_expression_has_not_drifted"
+      ]
+    }
+  },
+  "limitations": [
+    "Review is not Apple runtime acceptance",
+    "Actual remote signing and wrapper installation acceptance remain separate work",
+    "No claim to complete complex predicates, all15specialactions, or physicaliPadacceptance"
+  ],
+  "status": "Reviewed corrections accepted within scope"
+}
