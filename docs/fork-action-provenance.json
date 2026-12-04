@@ -2506,7 +2506,10 @@
       "change": "Catalog v2: publishes emittedKeys (static appendParams keys plus dynamically written keys declared per builtin) and compilerConstruct entries (conditional, menu, repeat, repeat.each, setVariable, appendVariable, dictionaryValue) so --actions-json represents everything the compiler can emit.",
       "reason": "Analyzer and downstream consumers compared observed Shortcut shapes against incomplete key sets, misclassifying most control-flow and builtin emissions as VARIANT/NEW.",
       "evidence": "batch-001 analysis: VARIANT shapes 57 -> 9, occurrences 116 -> 10 after this change; zero regressions.",
-      "note": "Metadata/tooling work, not a new Shortcut action."
+      "note": "Metadata/tooling work, not a new Shortcut action.",
+      "history": [
+        "2026-12-04: source088f3ca20a69e13920f635cf58a6d19626d707b2 carries original-generator schema/docs propagation for537 total entries(529 named callables+8 compiler constructs,421 identifier strings). Original bootstrap/actions and schema/docs generation+verification passed;12 prior named consumer/provenance checks passed in retained aggregate02 receipt860bbf8cd8617d260119948898bf24c1b60cc8a1292a6be8d3573bab104ef85d. The sole completion fixture failure was separately corrected and qualified without replaying those passes. Generator-produced Markdown hard line breaks remain exact. This is canonical source/unsigned structural integration, not native execution, installed consumer or release acceptance."
+      ]
     },
     {
       "name": "windows output path resolution",
@@ -5783,7 +5786,10 @@
       "reason": "Every canonical named action must reach the original mobile completion response producer with the same documentation and insertion snippet.",
       "change": "Exercise completeForMobile against the original buildActionCatalog output; require one function completion per named action, matching descriptions, snippets and the active schema fingerprint. Derive the inventory from the existing canonical catalog rather than maintaining a second action list.",
       "evidence": "Implementation24c3d8ae40e229291422d46808b60975291aa303 was independently source-reviewed; peer receipt SHA25672715a9b179ab8c41d7e84f045a963fc905d33189fb8e328032037cc83453023. Integrated generation and execution are recorded separately.",
-      "note": "This contract tests the original response producer, not the C ABI, SwiftUI decoding, signed Apple import or device execution. No completion engine or UI source is changed."
+      "note": "This contract tests the original response producer, not the C ABI, SwiftUI decoding, signed Apple import or device execution. No completion engine or UI source is changed.",
+      "history": [
+        "2026-12-04: actual original completion gate on implementation088f3ca20a69e13920f635cf58a6d19626d707b2 passed for all529 canonical named actions, exact documentation/snippets, one function identity each and the schema fingerprint. Receipt491d99c7c45b79a55a06e106393d448bb52bb588515617bb50b8ec08d272eff8. Initial aggregate02 retained12 named passes and1 failed new completion case because the fixture used0,0; the original mobile API requires one-based coordinates. The fixture-only1,1 correction was independently reviewed(4f25dbc04d703149e222b69198f3de48fceb166d60557210934824e574df5901), then only that one case reran. Original mobile engine/SwiftUI unchanged; no C-ABI, native UI or Apple runtime acceptance."
+      ]
     },
     {
       "name": "Public Actions image and notification parameter profiles with exact literal text",
