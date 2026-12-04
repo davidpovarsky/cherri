@@ -4934,6 +4934,24 @@
       "change": "Add two required-text, fixed-property, Mode Set aliases through unchanged original Pure DSL. Preserve the native Date producer and explicit Date-output token interpolation. Reuse frozen Title UTF-16/reference guards and Notes custody primitives; no new parser, runtime engine, serializer, Pure/Pack/installed-wrapper or compiler-semantic change.",
       "evidence": "One original ARM64 Pure five-invocation batch, expected exits 0/0/1/1/0, receipt 424fb82d2e9640fdd0adf475a063d0fd5ad51b71a955f4ac1d8c41b67fd32976, 43 protected files unchanged and zero build/sign/native execution. Independent complete 18-action graph oracle preserves four producers including original date(), all 14 setter calls/types/header/UUID links, literal empty/Remove strings and Hebrew/emoji ranges. Nine distinct component methods PASS on actual artifacts (same 9 synthetic, not 18), receipt cdc3d8f42381022615b6a0d2ce358db85083d3a9a0c0df11d6a95b1040c23be2. Independent source 4c0b00cd8caa8ee51ef6bcf10a1c1c883d9a209c1ad90a03558d266f96192ac9 and execution e41c0217388a0b68b80fed91bec95db98475a24f93131424e09b46a657356b8b reviewed originals without replay.",
       "note": "Partial property wire coverage only. String/token serialization does not establish date interpretation, locale/timezone behavior, native Calendar/Reminders execution, minimum OS or physical iPadOS. Other/mixed properties, raw output attachments, mutable/global/unproven references, nested filter rawAction and AppIntent authoring remain unsupported. Original fifteen-action task stays open. Public additions are authored source/minimal synthetic fixtures/sanitized summaries only; original unsigned outputs/logs and both full peer reports are privately archived."
+    },
+    {
+      "name": "Pure opt-in Calendar Duration quantity setter",
+      "firstForkCommit": "1692f4a053a36ee3fbd18ff5b920e74320936dc1",
+      "locations": [
+        "tools/pure-pack-duration/duration_setter.cherri",
+        "tools/pure-pack-duration/verify_duration_setter.py",
+        "tools/pure-pack-duration/run_original_pure.py",
+        "tools/pure-pack-duration/test_duration_setter.py",
+        "tools/pure-pack-duration/fixtures",
+        "tools/pure-pack-duration/manifest.json",
+        "tools/pure-pack-duration/qualification.json",
+        "tools/pure-pack-duration/README.md"
+      ],
+      "reason": "Original Pure editEvent exposes Duration but binds its text value to StartDate. Native Calendar metadata declares WFCalendarEventContentItemDuration as WFDurationQuantityFieldParameter/WFQuantityParameterState. The existing original qty encoder can emit the native quantity envelope and bare referenced magnitude.",
+      "change": "Add one fixed Duration/Set/ValueLabel true alias through original #enum quantity DSL, with a required read-only minutes wire gate. Reuse frozen identity/reference and original-binary custody primitives. Preserve Pure, the frozen Pack, existing aliases, compiler semantics, original Number emission, signing and runtime infrastructure.",
+      "evidence": "Six unique original-Pure compiler invocations: preserved first three exits 0/0/0 under failed receipt0898b72a0288782823383051ffd6bff12394cf46c6db26f4ca862bf0e7223bc7, then only three unstarted cases exits1/1/0 under0076711cefc52945f656c6a03345dede099aa739eaea949faf32aae9c29f59b1. Original43 protected files unchanged. Corrected source-bound complete9-action graph checks integer15/0 Number producers, four string-magnitude quantities, two bare output-magnitude references, repeated unique UUIDs and chained input; all parameters/types/header preserved. Nine distinct component methods PASS with zero failures/errors/skips, controls68e3fec87771023380da516ed54970369dfae4b0179b4d688e301a4c093dbe2e;18source/34artifact hashes unchanged. Sourcepeerf00512d9cad223a4e0f51f5b4fb2a721505e88b700cafd56c0a56d25c1ec4b1f and independent executionpeer71bae5a4de7d2eb7f76f34b5f8b852638d2ac2681cda90abc78eded050a99833 reviewed originals without replay.",
+      "note": "Initial compiler expectation and Number oracle failures remain preserved; intermediate source-anchor observation failed before staging/compiler. Original checkEnum skips non-string quantities and typeCheck permits Float for Integer, so minutes and canonical literal spelling are gate contracts. sec compiles but is rejected with E_DURATION_UNIT; no accepted-set widening, coercion or dynamic magnitude evaluation. This is partial wire coverage, with no native Calendar execution, minimum-OS/full-unit-universe/physical-iPadOS or fifteen-action-task completion claim. Public additions contain authored source/minimal synthetic fixtures/sanitized summaries only; Duration unsigned outputs, streams and original custody are excluded from public Git."
     }
   ]
 }

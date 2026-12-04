@@ -1,3 +1,25 @@
+## 2026-12-04 — Pure Calendar Duration quantity extension
+
+Implemented `pureSetEventDuration` through the original `qty` encoder, with a
+required read-only minutes wire gate in `tools/pure-pack-duration`. Canonical
+source commit: `1692f4a053a36ee3fbd18ff5b920e74320936dc1`.
+
+The six unique original-Pure cases were executed as three initial cases and only
+three previously unstarted continuation cases. The first batch remains FAIL:
+original Pure accepts the quantity unit `sec`; the unchanged gate rejects that
+artifact with `E_DURATION_UNIT`. Source and actual output also corrected the
+independent oracle to distinguish integer Number producers from string quantity
+magnitudes. The original failures and source preimages are retained.
+
+All nine distinct component methods pass on the actual artifacts. The complete
+nine-action graph, every parameter/type/header/reference, all18 qualification
+inputs, all34 retained artifact files and43 protected installed files are bound
+to original receipts. Pure, the frozen Pack and existing aliases are unchanged.
+No compiler build, signing or native Shortcut execution occurred. This extends
+one property and complex-parameter shape; native Calendar/physical iPadOS and
+the remaining action matrix stay open. See the component qualification and
+manifest for exact evidence, contracts and unsupported cases.
+
 ## 2026-12-04 — Pure Date-field setters, bounded external module
 
 Implemented `pureSetEventEndDate` and `pureSetReminderDueDate` using original
