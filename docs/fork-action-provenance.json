@@ -5572,6 +5572,26 @@
       "change": "Copy platform bounds into each mobile catalog result; compare CLI, mobile and typed-schema identities to the original definition map and compiler constructs; verify source facts, causal drift rejection and map isolation. Regenerate the 530-action schema and reference through the existing generators in 9ef887d3bbb2adf7551d2a2a7cc15ba3f156564b.",
       "evidence": "Original build, live catalog extraction, schema generate/verify and reference generate/check passed. The original provenance and mobile isolation methods passed in the first retained gate. After correcting test-only JSON object ordering with exact number tokens, the two affected parity methods and eight causal controls passed: receipt SHA256 e393a707f000543c549106fbecbe4ee3108852b1ed53ce1ce3484b06fc8c5d86. The prior two failures remain retained.",
       "note": "Definitions remain the sole source of truth. This component includes no SwiftUI edit, Nothing/outputMode change, native execution, installed-consumer or release acceptance. Source provenance and the clean final binary require their own final integration receipt."
+    },
+    {
+      "name": "Original public Actions native examples and required rich-text references",
+      "firstForkCommit": "4c657ae85bb24ecfacab20ef4139ea7c5f3e0e66",
+      "locations": [
+        "tools/actions-app/source/4.0.1/actions-app-native-descriptors.json",
+        "tools/actions-app/actions_app.py",
+        "tools/actions-app/consumer.py",
+        "tools/actions-app/tests/test_public_native_examples.py",
+        "tools/actions-app/tests/test_actions_app.py",
+        "tools/actions-app/tests/test_actions_consumers.py",
+        "tools/actions-app/tests/test_observed_parameters.py",
+        "tools/actions-app/tests/test_native_enums.py",
+        "tools/actions-app/README.md",
+        "skills/cherri-shortcuts/references/actions-app.md"
+      ],
+      "reason": "RandomEmojiIntent and UseSystemFontInRichTextIntent existed in the original Actions 4.0.1 extension metadata but lacked reviewed native action identities and parameter wire evidence in the shared adapter.",
+      "change": "Append two sanitized observations from original Apple iCloud examples linked by the Actions author. Preserve the exact outer identifiers and AppIntentDescriptor fields, including the omitted installation flag. Enable the no-argument RandomEmoji call and the required richText direct-output attachment through the unchanged external declaration producer, consumer and compiler-output guards. Keep all prior nine observations, original 99 records and complete 4.0.1 discovery unchanged.",
+      "evidence": "Public original sources https://www.icloud.com/shortcuts/e3b39e37d8d6439db9119ebbff626958 (SHA256 0282743867de08deb393a91066976fde9beb5161ed3fca6c7eb92dc367635566) and https://www.icloud.com/shortcuts/03aecdb46eca496aaf996ebc625a0c54 (SHA256 7f6b71ddbd2e99e5327d984ae4500c1d7b1d9dca06ef37f3cb0e22d72967f380), linked from https://sindresorhus.com/actions. New observation source SHA256 714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166; complete prior-nine projection SHA256 96b6cda935025ee357ea06c2e448007f0135304e30960aa54a99c42e7de8a9dd. 54 static regression methods and two further comparator controls passed. Two authored Legacy/V2 workflows, 24 mutated-product refusals, four original-public typed-Plist round trips and four prior-output-preserving refusals have retained receipts. Exact compiler source ffa37ee1a03047ed5a904e563d04485cecc147f4, binary SHA256 af4957363f22a8633106522fafb53073ed497c1c12dbedff1b05b552b6a991b0. Independent read-only peer receipt SHA256 8ebe3b15dc273565461de245174171f38a9c81755f616fd90681e385f4ac48ff accepted all frozen source hashes, original joins, typed comparisons and failure accounting.",
+      "note": "Original provider version at creation is unknown; the metadata and activation boundary remains 4.0.1. Two initial test batches remain FAILED because of fixture/comparator and rejection-layer expectations; final targeted receipt SHA256 13141060035072a528931147fc40ed9cbb678d88269554e9f091f6e3afde345e passes. There were 31 CLI invocations in total including those attempts and one representative diagnostic. Typed Plist fidelity is verified without claiming binary byte identity. Provider inventories for authored tests were synthetic. No Go rebuild, shared importer/encoder change, signing, native import or execution, device acceptance, Pure, Duration or SwiftUI change. Root-owned generated consumers and release acceptance remain separate."
     }
   ]
 }
