@@ -53,7 +53,7 @@ def provenance(catalog, state):
               ("schema", "sourceSha256", "discoverySha256", "nativeDescriptorsSha256",
                "providerVersion", "count", "parameterCount", "descriptorSourceCount",
                "discoveryOnlyCount", "callableCount", "observedParameterProfileCount",
-               "parameterizedCallableCount")}
+               "parameterizedCallableCount", "enumCount")}
     # An installation's private bundle path is unnecessary for a consumer result.
     result["target"] = None if state is None else {
         key: state[key] for key in ("platform", "osVersion", "observedAt", "evidenceKind")}
@@ -120,8 +120,8 @@ def parameterized_call(adapter, item, arguments, mode):
                 raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply positive decimal text for " + parameter["name"])
             expressions.append(json.dumps(value))
         elif kind == "observed-enum":
-            if type(value) is not str or value not in parameter["values"]:
-                raise adapter.GateError("E_ACTION_ARGUMENTS", "Select an observed enumeration value for " + parameter["name"])
+            if type(value) is not str or value not in adapter.parameter_enum_values(parameter):
+                raise adapter.GateError("E_ACTION_ARGUMENTS", "Select a supported enumeration value for " + parameter["name"])
             expressions.append(json.dumps(value))
         else:
             raise adapter.GateError("E_ACTION_ARGUMENTS", "The shared profile has no supported argument expression")
@@ -167,7 +167,8 @@ def selected_snippet(adapter, rows, state, catalog, name, mode, arguments=None):
 def describe_action(adapter, catalog, name, state=None):
     item = selected_action(adapter, catalog, name, allow_intent_identifier=True)
     identifier = item.get("intentIdentifier") or item["appIntentDescriptor"]["AppIntentIdentifier"]
-    candidates = [row for row in adapter.load_discovery()["actions"] if row["intentIdentifier"] == identifier]
+    discovery = adapter.load_discovery()
+    candidates = [row for row in discovery["actions"] if row["intentIdentifier"] == identifier]
     if len(candidates) != 1:
         raise adapter.GateError("E_ACTION_SELECTION", "The selected action lacks unique discovery metadata")
     native = candidates[0]
@@ -190,13 +191,17 @@ def describe_action(adapter, catalog, name, state=None):
                         "metadataOptional": parameter.get("isOptional", False),
                         "hasDefaultMetadata": default_key in entries,
                         "defaultValueMetadata": entries.get(default_key),
+                        "enumMetadata": adapter.parameter_enumeration(discovery, native, parameter),
+                        "acceptedEnumValues": (adapter.parameter_enum_values(observed[parameter["name"]])
+                            if observed.get(parameter["name"], {}).get("wireType") == "observed-enum" else None),
                         "observedWireProfile": observed.get(parameter["name"]),
                         "requiredForObservedProfile": parameter["name"] in observed})
     return {"schema": "cherri.actions-app-consumer-action/v1",
             "catalog": provenance(catalog, state), "action": item,
             "metadataContainerBundleIdentifier": native["metadataContainerBundleIdentifier"],
             "parameterMetadata": native["parameters"], "parameterDetails": details,
-            "metadataDefaultsAreWireDefaults": False, "nativeRuntimeVerified": False}
+            "metadataDefaultsAreWireDefaults": False, "metadataEnumValuesAreWireObservations": False,
+            "nativeRuntimeVerified": False}
 
 
 def markdown_cell(value):

@@ -5539,6 +5539,24 @@
       "change": "Generate source-safe Legacy/V2 snippets through the existing provider with explicit named references and observed-parameter opt-in; describe all original metadata entries while preserving missing versus null defaults and unknown encodings.",
       "evidence": "Published implementation7f7f1c0a passed35 focused tests with0 skips, including actual original compiler Legacy/V2 parameter/descriptor equality and rejected undefined references without output replacement. Original component receipt SHA2564333f6c256488183fb33b73f39f001f0b6aa9c42cea13c23849405cf7388e9b1; all10 hashed retained files verified independently.",
       "note": "Original73520f11/37e3acde history is preserved as real ancestry in the integration branch. Descriptions cover227 intents and570 metadata parameters; only the original four native profiles gain parameterized snippets. No guessed descriptors/UUIDs, native execution/signing, Pure or Duration changes, or broad99/301 coverage claim."
+    },
+    {
+      "name": "Native Actions enumeration retention and SortList literal support",
+      "firstForkCommit": "93ed734c523ce3533dff39549af00ae11b334a88",
+      "locations": [
+        "tools/actions-app/extract_discovery.py",
+        "tools/actions-app/source/4.0.1/actions-app-discovery.json",
+        "tools/actions-app/actions_app.py",
+        "tools/actions-app/consumer.py",
+        "tools/actions-app/tests/test_native_enums.py",
+        "tools/actions-app/tests/test_observed_parameters.py",
+        "tools/actions-app/README.md",
+        "skills/cherri-shortcuts/references/actions-app.md"
+      ],
+      "reason": "The original Actions 4.0.1 metadata contained 65 container-scoped enum definitions and 484 case records, but discovery omitted them and SortList authoring accepted only its single native-plist-observed value.",
+      "change": "Retain the complete original enums in the existing discovery artifact and expose exact parameter-to-enum links through the shared consumer. Extend only the established SortList string wire profile to the four native metadata case identifiers. Keep natural as the sole observed value, preserve all prior discovery fields and raw native observations, and reject unknown values before accepting output.",
+      "evidence": "Original discovery SHA256 b7ae529497094cf7f7636802918a090118da7348a7a7c14c16358bf2e2d62c04; original main/extension metadata SHA256 e5f1290d1bf43c86728d396bab16e76667aabefd788ef936718a9c2dadbd540d and 9b8ed9df8263aa549e7e649aefb28a363cca9f037176abdaea57123aedc705f3. 31 static controls passed; the corrected two compiler methods passed with exact four-value payloads in Legacy/V2 plus negative output-preservation controls. Reused clean compiler 0ad88122d5ad35cd939f5e1a47fcedaae460a819, binary SHA256 23c72e97ff7b5e2ab96964a9a2ebc9f10f9469112a997af8784c1699a91537f8. Corrected compiler receipt SHA256 e1f718085a4cf0ba5a70bc3b9ca3243c1100154b96cb4aab5b75986edfcfae7b. Independent peer source, original-enum and complete prior-discovery comparison accepted in Asana story 1221172645367471.",
+      "note": "The failed first four-invocation compiler batch remains retained; corrected Text-list fixtures and dialect-specific guard expectations required four further compiler invocations. V2 unknown literals are rejected by the existing adapter wire guard, not claimed as compiler rejection. Only natural was observed in an original Shortcut; the other three string cases are metadata-backed compiler qualification. No new action IDs, descriptors, defaults, native execution, signing, import, device acceptance, Pure, Duration, Go or SwiftUI changes. Shared generated consumer pins remain the integration owner's separate work."
     }
   ]
 }

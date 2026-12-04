@@ -86,7 +86,7 @@ class ObservedParameterContract(unittest.TestCase):
             for call in ("Color", "CreateColorImage", "PickColor", "SortList"):
                 self.assertNotIn(" appActions" + call + "(", default)
                 self.assertIn(" appActions" + call + "(", enabled)
-            self.assertIn("enum appActionsSortListSortTypeObserved { 'natural' }", enabled)
+            self.assertIn("enum appActionsSortListSortTypeObserved { 'natural', 'localized', 'localizedCaseInsensitive', 'number' }", enabled)
             self.assertNotIn("shouldSetOpacity:", enabled)
             self.assertNotIn("opacity:", enabled)
             self.assertNotIn("ascending:", enabled)
@@ -119,7 +119,7 @@ class ObservedParameterContract(unittest.TestCase):
             "numeric width": lambda w: parameters(w, 2).__setitem__("width", 32),
             "zero width": lambda w: parameters(w, 2).__setitem__("width", "0"),
             "negative height": lambda w: parameters(w, 2).__setitem__("height", "-1"),
-            "unobserved enum": lambda w: parameters(w, 4).__setitem__("sortType", "random"),
+            "unknown enum": lambda w: parameters(w, 4).__setitem__("sortType", "random"),
             "extra ascending default": lambda w: parameters(w, 4).__setitem__("ascending", True),
             "wrong envelope": lambda w: parameters(w, 3).__setitem__("initialColor", text_token(reference(SHADE_UUID, "shade"))),
             "unknown reference": lambda w: parameters(w, 1)["color"]["Value"]["attachmentsByRange"]["{0, 1}"].__setitem__("OutputUUID", "BBBBBBBB-CCCC-4DDD-8EEE-FFFFFFFFFFFF"),
