@@ -39,6 +39,8 @@ struct NativeShortcutPreview: View {
             let planner = try? NativeShortcutStructureEditor(compiled: compiled)
             let sourceRegions = NativeSourceParameterTransaction.regions(compiled: compiled, catalog: catalog)
             let mapped = NativeSourceParameterTransaction.mappedRegions(compiled: compiled, all: sourceRegions, actions: actions)
+            let referenceContext = NativeRichValue.Context(actions: actions)
+            ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 10) {
                     if !sourceRegions.isEmpty {
@@ -52,7 +54,11 @@ struct NativeShortcutPreview: View {
                         .accessibilityIdentifier("nativeSourceParameters")
                     }
                     ForEach(actions) { action in
-                        card(action, planner: planner, mapped: mapped[action.id] ?? [])
+                        card(action, planner: planner, mapped: mapped[action.id] ?? [],
+                             referenceContext: referenceContext, onJump: { index in
+                                withAnimation { proxy.scrollTo(index, anchor: .center) }
+                             })
+                            .id(action.id)
                             .modifier(NativeStructureDropTarget(
                                 compilationID: compiled.id, index: action.id,
                                 enabled: planner?.canEdit(action.id) == true,
@@ -65,6 +71,7 @@ struct NativeShortcutPreview: View {
             }
             .background(.quaternary.opacity(0.15))
             .accessibilityIdentifier("nativeShortcutPreview")
+            }
             .sheet(item: $sourceSelection) { item in
                 NativeSourceParameterBrowser(compiled: item.compiled, regions: item.regions,
                                              onSave: onSourceParameterEdit, direct: item.direct)
@@ -130,7 +137,8 @@ struct NativeShortcutPreview: View {
     }
 
     private func card(_ action: NativeShortcutAction, planner: NativeShortcutStructureEditor?,
-                      mapped: [NativeSourceExpressionIndex.Region]) -> some View {
+                      mapped: [NativeSourceExpressionIndex.Region],
+                      referenceContext: NativeRichValue.Context, onJump: @escaping (Int) -> Void) -> some View {
         let model = WorkflowAction(identifier: action.identifier, controlFlowMode: action.controlMode.flatMap(WorkflowAction.ControlFlowMode.init(rawValue:)))
         let definition = presentation?.descriptor(for: action.identifier)
         let entries = catalog.filter { $0.shortcutIdentifier == action.identifier }
@@ -245,6 +253,9 @@ struct NativeShortcutPreview: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("nativeParameter_\(action.id)_\(key)")
+                        } else if key != "WFItems", let rich = NativeRichValue.decode(value, context: referenceContext) {
+                            NativeRichValueView(value: rich, onJump: onJump,
+                                                onEdit: richEdit(action: action, key: key, mapped: mapped))
                         } else {
                             Text(Self.display(value))
                                 .multilineTextAlignment(.trailing)
@@ -261,6 +272,24 @@ struct NativeShortcutPreview: View {
         .overlay { RoundedRectangle(cornerRadius: 15).strokeBorder(.quaternary, lineWidth: 1) }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("nativeAction_\(action.id)")
+    }
+
+    private func richEdit(action: NativeShortcutAction, key: String,
+                          mapped: [NativeSourceExpressionIndex.Region]) -> (() -> Void)? {
+        // mapped already passed the exact source/plist snapshot validation.
+        // A token may be edited only through an exact compiler argument range.
+        let parameters = compiled.previewSourceMap?.entries.filter {
+            $0.actionIndex == action.id && $0.actionIdentifier == action.identifier
+        }.flatMap(\.parameters).filter { $0.wireKey == key } ?? []
+        guard parameters.count == 1, let parameter = parameters.first else { return nil }
+        let matches = mapped.filter {
+            $0.range.lowerBound == parameter.argumentStart && $0.range.upperBound == parameter.argumentEnd
+        }
+        guard matches.count == 1, let region = matches.first,
+              case .argument = region.origin else { return nil }
+        return {
+            sourceSelection = .init(compiled: compiled, regions: [region], direct: true)
+        }
     }
 
     private func groupTitle(_ descriptor: NativeShortcutPresentation.Descriptor?, mode: Int?) -> String? {
@@ -319,6 +348,9 @@ struct NativeShortcutPreview: View {
 
 struct NativeActionIcon: View {
     let identifier: String
+    var size: CGFloat = 34
+
+    static func hasExportedIcon(_ icon: String) -> Bool { exportedIcons.contains(icon) }
     private static let exportedIcons: Set<String> = {
         guard let url = Bundle.main.url(forResource: "icons", withExtension: "json", subdirectory: "ShortcutPresentation"),
               let data = try? Data(contentsOf: url),
@@ -337,15 +369,15 @@ struct NativeActionIcon: View {
                     .renderingMode(.template)
                     .resizable()
                     .scaledToFit()
-                    .padding(7)
+                    .padding(size * 7 / 34)
                     .foregroundStyle(.white)
             } else {
                 Image(systemName: WorkflowAction(identifier: identifier).systemImage)
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(.system(size: size / 2, weight: .semibold))
                     .foregroundStyle(.white)
             }
         }
-        .frame(width: 34, height: 34)
+        .frame(width: size, height: size)
         .accessibilityHidden(true)
     }
 

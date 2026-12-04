@@ -111,5 +111,11 @@ final class NativeSourceParameterUITests: XCTestCase {
         expectSource(editor, fixture.replacingOccurrences(of: "\"first\"", with: "\"changed\""))
         XCTAssertTrue(app.staticTexts["compiledStatusText"].exists)
         XCTAssertFalse(app.webViews.firstMatch.exists)
+        let reference = try button("nativeVariableReference")
+        XCTAssertEqual(reference.label, "settings (age)")
+        reference.tap()
+        try button("nativeVariableJump").tap()
+        XCTAssertTrue(wait { self.visible(collection) != nil && !self.app.buttons["nativeVariableJump"].exists })
+
     }
 }

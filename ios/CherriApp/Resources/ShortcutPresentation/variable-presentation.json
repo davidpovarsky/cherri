@@ -1,0 +1,44 @@
+{
+  "coercions": {
+    "WFAVAssetContentItem": "Media",
+    "WFAppStoreAppContentItem": "App store app",
+    "WFArticleContentItem": "Article",
+    "WFContactContentItem": "Contact",
+    "WFDCMapsLinkContentItem": "Map link",
+    "WFDateContentItem": "Date",
+    "WFDictionaryContentItem": "Dictionary",
+    "WFEmailAddressContentItem": "Email address",
+    "WFFolderContentItem": "Folder",
+    "WFGenericFileContentItem": "File",
+    "WFImageContentItem": "Image",
+    "WFLocationContentItem": "Location",
+    "WFNumberContentItem": "Number",
+    "WFPDFContentItem": "PDF",
+    "WFPhoneNumberContentItem": "Phone number",
+    "WFRichTextContentItem": "Rich Text",
+    "WFSafariWebPageContentItem": "Safari web page",
+    "WFStringContentItem": "Text",
+    "WFURLContentItem": "URL",
+    "WFiTunesProductContentItem": "iTunes Product"
+  },
+  "globalIcons": {
+    "Ask": "text_bubble",
+    "Clipboard": "doc_on_clipboard",
+    "CurrentDate": "calendar",
+    "DeviceDetails": "desktopcomputer",
+    "ExtensionInput": "layers_fill"
+  },
+  "globalLabels": {
+    "Ask": "Ask Each Time",
+    "CurrentDate": "Current Date",
+    "DeviceDetails": "Device Details",
+    "ExtensionInput": "Shortcut Input",
+    "ShortcutInput": "Shortcut Input"
+  },
+  "inputSHA256": {
+    "render.ts": "3d9d7dd0cc55acf2da3992fa9e46cb6e84a54f70051cc77a90dae5083b8b21f8",
+    "value.ts": "6682c4ef8be50d2ecc3c87e9b9c6c0fbb01d550605466d110731109dc21f8fc1"
+  },
+  "source": "davidpovarsky/preview-shortcut@42ee7656e0cc07b00a097ff4d17d90c8eb8b6efd",
+  "version": 1
+}
