@@ -1,0 +1,144 @@
+{
+  "schema": "native-editor-rename-localization-source-summary/v1",
+  "status": "SOURCE_ONLY",
+  "sourceCommit": "c8662b268262ea24eb9a270d848c33c4c83ed573",
+  "parentCommit": "aa445220078e01ab662b60d16a244d7f2fcd250c",
+  "sourceTree": "2c18447d1102a74cff1e0daea127d0910bfb857f",
+  "branch": "supplementary/native-editor-rename-localization-67096aab",
+  "publicSourceBase": "eea0dc214206204fd8efaa25e9a5641b4c4b0043",
+  "scope": {
+    "changedSourcePaths": [
+      "ios/CherriApp/Resources/en.lproj/Localizable.strings",
+      "ios/CherriApp/Resources/he.lproj/Localizable.strings"
+    ],
+    "newKeys": 3,
+    "priorKeysPreserved": 23,
+    "totalKeysPerLanguage": 26,
+    "swiftFilesChanged": 0,
+    "testFilesChanged": 0,
+    "projectFilesChanged": 0
+  },
+  "translations": [
+    {
+      "key": "Rename Symbol",
+      "english": "Rename Symbol",
+      "hebrew": "שינוי שם המזהה"
+    },
+    {
+      "key": "New Name",
+      "english": "New Name",
+      "hebrew": "שם חדש"
+    },
+    {
+      "key": "Rename",
+      "english": "Rename",
+      "hebrew": "שינוי שם"
+    }
+  ],
+  "sourceBindings": {
+    "ios/CherriApp/Resources/en.lproj/Localizable.strings": {
+      "beforeBytes": 1290,
+      "beforeSHA256": "44d62c626ebc4933566a510aada4534a52d4f22647c292ba9cad0df6fdb24931",
+      "beforeGitBlob": "21615c1ecb6d49872c784a65096c3e14b33ea83c",
+      "afterBytes": 1372,
+      "afterSHA256": "c16c778ea5b14a99e8bd7a9ae841c3b9850e8c3e3c0e1010409f6d2e6332da03",
+      "afterGitBlob": "c2786413261fcdcc9cc6ed7327a7bbd7c2781be7",
+      "appendBytes": 82,
+      "appendSHA256": "ced2c312d7f97d514ab82160f74eb976e2ae5e0f26cb9fc254b5bb7e8a1cd191",
+      "newEntries": {
+        "Rename Symbol": "Rename Symbol",
+        "New Name": "New Name",
+        "Rename": "Rename"
+      }
+    },
+    "ios/CherriApp/Resources/he.lproj/Localizable.strings": {
+      "beforeBytes": 1703,
+      "beforeSHA256": "8717227e36b988794ff657d5cf4467442b0e5a7d18ac6e9834ea7916fe575406",
+      "beforeGitBlob": "52d6b3baaee5bfee9ea337bfcd3b80c10435ae40",
+      "afterBytes": 1810,
+      "afterSHA256": "7f6236c1b6fca6e98786c5f1de12403d05495650b168ec19494ee6529bfb7e73",
+      "afterGitBlob": "9643db0a9f0f465587f71420b574cea9ad587e29",
+      "appendBytes": 107,
+      "appendSHA256": "ed65ffa59eaf15de073e341f06c67a89c1471d8eb1687c30e91ea5018cc19212",
+      "newEntries": {
+        "Rename Symbol": "שינוי שם המזהה",
+        "New Name": "שם חדש",
+        "Rename": "שינוי שם"
+      }
+    }
+  },
+  "lookupContract": {
+    "mechanism": "Existing SwiftUI LocalizedStringKey literal consumers use the main bundle default Localizable table. This is source/API inspection, not a bundle lookup or rendered UI run.",
+    "consumers": [
+      "CherriEditorView native Rename Symbol alert title",
+      "CherriEditorView New Name text-field title",
+      "CherriEditorView Rename button title"
+    ],
+    "officialReferences": [
+      "https://developer.apple.com/documentation/swiftui/text/init(_:tablename:bundle:comment:)",
+      "https://developer.apple.com/documentation/swiftui/textfield/init(_:text:)"
+    ],
+    "rawSourceAndUndoNames": "The ordinary String actionName Rename Symbol continues unchanged through publishSource, Workspace, editor session and UndoHistory; no source identifiers or transaction labels are translated by this resource-only change."
+  },
+  "selectorCompatibility": {
+    "englishValuesExact": true,
+    "inspectedEnglishLaunchSuites": [
+      "CherriEditorUITests",
+      "CherriJoinedContractUITests",
+      "CherriRP40UITests"
+    ],
+    "joinedRP39RelaunchRetainsLanguageArguments": true,
+    "uiTestBodiesChanged": 0,
+    "runtimeAcceptance": false
+  },
+  "deferredKeys": [
+    "Clear Document?",
+    "Clear Document",
+    "This removes the source from the current document.",
+    "Build",
+    "Options"
+  ],
+  "deferredReason": "Clear remains grouped with its dialog because four Hebrew-capable fixtures still use literal English selectors; Build/Options retain the previously identified owner dependency. No helper is changed.",
+  "sourceReview": {
+    "reviewer": "Independent root peer",
+    "sha256": "f1a2b63c94341cd0ed944e00b00dd799a18949a724451483780fa2496dfec17e",
+    "staticChecks": 198,
+    "fullReads": 79,
+    "findingCount": 0,
+    "scope": "Resources, literal consumers, original String action-name flow, English selectors, current owner metadata and resource target inclusion. No runtime."
+  },
+  "ownerVerification": {
+    "canonicalReadbackSHA256": "20ff03bef32f8a1801ade15c86795848ed4abe8f726ca00410188d75815630fb",
+    "leafIdentitiesAndModes": 9324,
+    "changedResourceBodiesReadBack": 2,
+    "unchangedSwiftAndProjectBodiesBound": 64,
+    "ownerAttributed": true,
+    "boundary": "All leaf identities/modes were compared. Complete bodies were read for the two changed resources and the bounded 64 unchanged source/test/project inputs, not all repository blobs."
+  },
+  "runtime": {
+    "testMethodsAdded": 0,
+    "testMethodsExecuted": 0,
+    "swiftInvocations": 0,
+    "sdkInvocations": 0,
+    "foundationBundleLookups": 0,
+    "nativeRuns": 0,
+    "visualRTLOrAccessibilityAcceptance": false,
+    "fullAppOrCurrentIntegrationAcceptance": false
+  },
+  "historicalPreparation": {
+    "initialSparseClone": "Failed before source checkout because an inherited blob body was intentionally absent; original failure retained. Exact authenticated existing public Git objects and full tree identities were then used for the owned sparse checkout.",
+    "initialStaticReader": "Failed on the pre-existing one-line block comment in the strings table. Only the static reader was corrected; resource bytes and assertions were unchanged.",
+    "coordinationWrite": "An initial Asana network_error is retained and is not claimed successful. Later thread reconciliation found no matching Rename claim; final handoff records the approved scope without replaying the failed claim."
+  },
+  "privateCustody": {
+    "archiveSHA256": "9abdd923dcd44b10a5f6b336045baf001043c3d09e92ebe9b90dd62260eb7222",
+    "archiveBytes": 3244149,
+    "originalRecords": 46,
+    "archiveMembersIncludingInventory": 47,
+    "ownerReadbackEveryMember": true,
+    "savedSuccessfully": true,
+    "ownerAttributed": true,
+    "boundary": "The original pre-upload record remains SAVE_PENDING. A distinct later successful provider receipt confirms saving; no earlier receipt was rewritten. Raw evidence, current-owner metadata, official-document responses and review artifacts are not part of the public diff."
+  },
+  "integrationBoundary": "Isolated child of the completed 23-key resource delivery. No main merge, release, compiler/source-editor change, native dispatch or added acceptance gate. Native qualification stays with the existing integration owner."
+}
