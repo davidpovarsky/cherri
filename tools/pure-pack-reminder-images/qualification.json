@@ -1,0 +1,86 @@
+{
+  "schema": "pure-reminder-images-qualification-summary/1",
+  "status": "ORIGINAL_ARTIFACT_CONTINUATION_PENDING",
+  "plannedCompilerCases": {
+    "acceptance": 0,
+    "original-baseline": 0,
+    "original-missing-action": 1,
+    "reject-literal-string": 1,
+    "reject-dictionary": 1,
+    "shortcut-input": 0,
+    "nil-value": 0
+  },
+  "plannedOriginalArtifactMethods": [
+    "__main__.ReminderImagesWireTests.test_cli_reads_original_bytes_without_modification",
+    "__main__.ReminderImagesWireTests.test_duplicate_forward_and_invalid_uuid_references_are_rejected",
+    "__main__.ReminderImagesWireTests.test_global_mutable_aggrandized_and_extra_fields_are_rejected",
+    "__main__.ReminderImagesWireTests.test_missing_or_fabricated_producer_names_and_ids_are_rejected",
+    "__main__.ReminderImagesWireTests.test_native_property_variable_state_and_photo_boolean_contracts",
+    "__main__.ReminderImagesWireTests.test_native_sources_module_and_reference_guard_are_exact",
+    "__main__.ReminderImagesWireTests.test_ordinary_missing_parameters_are_preserved_but_invalid_present_maps_fail",
+    "__main__.ReminderImagesWireTests.test_property_mode_missing_keys_and_value_label_are_rejected",
+    "__main__.ReminderImagesWireTests.test_repeated_photo_outputs_and_chained_reminders_keep_identities",
+    "__main__.ReminderImagesWireTests.test_scalar_structured_and_token_string_values_fail_closed",
+    "__main__.ReminderImagesWireTests.test_whole_graph_rejects_type_parameter_link_header_or_omission_changes"
+  ],
+  "plannedGraph": {
+    "actions": 9,
+    "reminderImagesSetters": 4,
+    "uniqueActionUUIDs": 8,
+    "backwardInputReferences": 8,
+    "nothingParametersOmitted": true
+  },
+  "compilerInvocations": 8,
+  "testsExecuted": 0,
+  "nativeRuntimeCredit": false,
+  "runtimeReminderTypeValidated": false,
+  "runtimeImageContentsValidated": false,
+  "installedPackageCredit": false,
+  "initialAttempt": {
+    "status": "FAIL",
+    "compilerInvocations": 1,
+    "testsExecuted": 0,
+    "compileReceiptSHA256": "6b07e82da9c70b0d373bc98272e9d666fbff85134c6bcad675238b901ed2f5e2",
+    "resultSHA256": "07f2333e21f60edf3619bb39d47088894ac83f2634eeec309c78922bc001e111",
+    "cause": "Duplicate explicit actions/basic include; original Pure prepends that include automatically.",
+    "actualExitCodes": [
+      1
+    ],
+    "unsignedArtifactCount": 0,
+    "unstartedCases": 6,
+    "failureRetained": true
+  },
+  "plannedCorrectedBatch": {
+    "newCompilerInvocations": 7,
+    "newOriginalArtifactMethods": 11,
+    "cumulativeCompilerInvocationsIfCompleted": 8,
+    "replaysPreviouslyAcceptedArtifact": false,
+    "productGateOrTestAssertionsChanged": false,
+    "status": "COMPILER_EXECUTED_ARTIFACT_PREFLIGHT_FAILED"
+  },
+  "correctedCompilerBatch": {
+    "compilerInvocations": 7,
+    "compilerExitCodes": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "compileStatus": "EXECUTED_ORIGINAL_SOURCE_AMD64_SEVEN_CASES",
+    "compileReceiptSHA256": "325274d97ee93e206d801a7be54833bbf175cb294214fb7a80df91a594792a54",
+    "qualificationStatus": "FAIL",
+    "resultSHA256": "7bba2cae1ac04a1940b70e9e1a352bc88d67f2e21a525870c56837c9c3f716ec",
+    "testsExecuted": 0,
+    "artifactPreflightFailure": "The original ShortcutInput header flag is true; the prior oracle expected baseline false."
+  },
+  "plannedOriginalArtifactContinuation": {
+    "status": "NOT_RUN",
+    "newCompilerInvocations": 0,
+    "firstMethodsPlanned": 11,
+    "unchangedMethodBodies": true,
+    "usesSameFourOriginalPlists": true
+  }
+}
