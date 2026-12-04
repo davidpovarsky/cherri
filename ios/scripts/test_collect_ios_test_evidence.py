@@ -2205,5 +2205,151 @@ class ActionsProviderCatalogRetentionTests(unittest.TestCase):
                                "observedStatus": "passed"}, diagnostic["testResults"])
 
 
+class LocalDocumentStartupObservationTests(unittest.TestCase):
+    collect = IOSTestEvidenceTests.collect
+
+    def test_local_route_rows_and_all_current_cases_are_bounded_without_acceptance_credit(self):
+        current_cases = [('CherriWorkspaceStatusTests', 'testCountsActualNativeActionsIncludingGeneratedNothing', 'CherriTests'), ('CherriWorkspaceStatusTests', 'testMalformedPlistDoesNotInventCount', 'CherriTests'), ('NativePreviewScalarTests', 'testCanonicalEquivalentStringsRemainDistinctSourceEdits', 'CherriTests'), ('NativeRichValueTests', 'testConditionalWrapperAndGlobalVariable', 'CherriTests'), ('NativeRichValueTests', 'testDuplicateAndDanglingUUIDNeverNavigate', 'CherriTests'), ('NativeRichValueTests', 'testMalformedRangesAndUnknownOpaqueObjectsRemainRaw', 'CherriTests'), ('NativeRichValueTests', 'testMetadataUsesSharedPreviewSource', 'CherriTests'), ('NativeRichValueTests', 'testRealCompilerDictionaryReferenceDecodesWithoutChangingPlist', 'CherriTests'), ('NativeRichValueTests', 'testUTF16RangesPreserveUnicodeAndNativeReferenceOrder', 'CherriTests'), ('NativeShortcutPresentationTests', 'testNativeRowsPreserveEveryWireActionAndNestedMarkers', 'CherriTests'), ('NativeShortcutPresentationTests', 'testSharedPresentationContainsOriginalDescriptorsAndGroups', 'CherriTests'), ('NativeShortcutStructureDragTests', 'testNativeStructuralDragTypeIsDeclaredInBuiltApp', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testActualTypedTokensKeepTargetsAndRejectMalformedOutputUUID', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testActualV2CompilerMoveAndStaleGuard', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testActualV2CompleteIfGroupRebuild', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testAmbiguousSameKindNestedGroupIsReadOnly', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testAssignmentAndInlineMultipleCallsAreNotWholeCalls', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testDuplicateAndRemovePreserveOpaqueReferenceNamedData', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testDuplicateAndRemovePreserveOtherWireValues', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testGraphComparisonDoesNotConflateFalseAndZero', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testMoveTerminalCallPreservesNoFinalNewline', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testNativeReferencesAreRemappedOnlyToTheirCorrespondingAction', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testNestedLegacyGroupMovesAtomicallyAndCrossBranchFails', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testOpaqueOutputUUIDCannotClaimGeneratedPreludeOwnership', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testOpaqueReferenceNamesRemainExactDuringOwnerAndGroupRenaming', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testV2CompleteGroupWithElseAndQuotedBraces', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testV2MovePreservesUnicodeCommentsAndGeneratedNothing', 'CherriTests'), ('NativeSourceParameterTests', 'testActualCompilerNamedDictionaryAndListCardsLinkToSource', 'CherriTests'), ('NativeSourceParameterTests', 'testCancellationBeforeValidationAndAfterRebuildDoesNotPublish', 'CherriTests'), ('NativeSourceParameterTests', 'testCollectionAddDeleteAndComments', 'CherriTests'), ('NativeSourceParameterTests', 'testCompilerParserValidatesComplexExpressions', 'CherriTests'), ('NativeSourceParameterTests', 'testDictionaryAppendAvoidsEscapedAndRawKeyCollisions', 'CherriTests'), ('NativeSourceParameterTests', 'testDictionaryAppendRefusesComputedKeysWithoutMutation', 'CherriTests'), ('NativeSourceParameterTests', 'testDuplicateBindingsAreSeparateSourceRegions', 'CherriTests'), ('NativeSourceParameterTests', 'testNamedCollectionLinkDoesNotGuessAmbiguousOrRawOrigins', 'CherriTests'), ('NativeSourceParameterTests', 'testNestedCompletionContextUsesCurrentDraftAndUTF8Offset', 'CherriTests'), ('NativeSourceParameterTests', 'testNestedDraftEditsPreserveCommentsAndUnicode', 'CherriTests'), ('NativeSourceParameterTests', 'testRealV2SourceDictionaryEditRebuildsNativeValues', 'CherriTests'), ('NativeSourceParameterTests', 'testSourceIndexTreatsStringsAndCommentsAsOpaque', 'CherriTests'), ('NativeSourceParameterTests', 'testStaleAndFailedCompileDoNotPublish', 'CherriTests'), ('NativeSourceParameterTests', 'testUTF8BoundaryAndStringEscaping', 'CherriTests'), ('NativeSourceParameterTests', 'testVariableChoicesPreserveExactUnicodeSpellings', 'CherriTests'), ('NativeShortcutStructureUITests', 'testNativeDragThenMenuMovesActualSourceAndCompiledPreview', 'CherriUITests'), ('NativeSourceParameterUITests', 'testEditNestedListFromDictionaryCardPublishesExactSource', 'CherriUITests')]
+        log = ""
+        for suite, method, bundle in current_cases:
+            log += (f"Test Case '-[{bundle}.{suite} {method}]' started.\n"
+                    f"Test Case '-[{bundle}.{suite} {method}]' passed (0.001 seconds).\n")
+        diagnostic, records, _ = self.collect(log)
+        self.assertEqual({(r["testId"], r["observedStatus"]) for r in diagnostic["testResults"]},
+                         {(suite + "/" + method, "passed") for suite, method, _ in current_cases})
+        self.assertEqual(records, [])
+        active = "NativeShortcutStructureUITests/testNativeDragThenMenuMovesActualSourceAndCompiledPreview"
+        value = {"schemaVersion": "1", "stage": "local-device", "completed": True,
+                 "uptimeMs": 1_000, "deadlineMs": 29_000, "diagnosticOnly": True}
+        line = collector.LOCAL_STARTUP_PREFIX + json.dumps(value)
+        self.assertEqual(collector.safe_local_startup(line, active), {**value, "testId": active})
+        for stage in ("existing-editor", "existing-local-folder", "browse", "on-my-ipad",
+                      "local-device", "cherri-folder", "local-folder-ready"):
+            for completed in (True, False):
+                with self.subTest(stage=stage, completed=completed):
+                    row = {**value, "stage": stage, "completed": completed}
+                    self.assertEqual(collector.safe_local_startup(collector.LOCAL_STARTUP_PREFIX + json.dumps(row), active),
+                                     {**row, "testId": active})
+        bad = [
+            {**value, "schemaVersion": "2"}, {**value, "diagnosticOnly": False},
+            {**value, "completed": 1}, {**value, "uptimeMs": True},
+            {**value, "uptimeMs": -1}, {**value, "uptimeMs": 2**53},
+            {**value, "deadlineMs": 0}, {**value, "deadlineMs": 2**53},
+            {**value, "stage": "PRIVATE_CANARY"}, {**value, "stage": []},
+            {**value, "privateText": "PRIVATE_CANARY"},
+        ]
+        for value_bad in bad:
+            with self.subTest(value=value_bad):
+                self.assertIsNone(collector.safe_local_startup(
+                    collector.LOCAL_STARTUP_PREFIX + json.dumps(value_bad), active))
+        for case in (None, "Other/testFake", "NativeRichValueTests/testFake"):
+            self.assertIsNone(collector.safe_local_startup(line, case))
+        self.assertIsNone(collector.safe_local_startup(
+            collector.LOCAL_STARTUP_PREFIX + '{"schemaVersion":"1","schemaVersion":"1"}', active))
+        self.assertIsNone(collector.safe_local_startup(collector.LOCAL_STARTUP_PREFIX + " " * 513, active))
+        method = active.split("/")[1]
+        block = (f"Test Case '-[CherriUITests.NativeShortcutStructureUITests {method}]' started.\n"
+                 + (line + "\n") * 10
+                 + f"Test Case '-[CherriUITests.NativeShortcutStructureUITests {method}]' failed (0.100 seconds).\n"
+                 + line + "\n")
+        diagnostic, records, output = self.collect(block, 65)
+        self.assertEqual(len(diagnostic["localDocumentStartupObservations"]), 8)
+        self.assertTrue(all(row["testId"] == active for row in diagnostic["localDocumentStartupObservations"]))
+        self.assertEqual(records, [])
+        self.assertEqual(diagnostic["runStatus"], "FAILED")
+        self.assertNotIn("PRIVATE_CANARY", output["xcodetest.log"])
+        for suite, method, bundle in current_cases:
+            failure = f"/Users/runner/{suite}.swift:9: error: -[{bundle}.{suite} {method}] : XCTAssertTrue failed - PRIVATE_CANARY"
+            block = (f"Test Case '-[{bundle}.{suite} {method}]' started.\n" + failure + "\n"
+                     + f"Test Case '-[{bundle}.{suite} {method}]' failed (0.100 seconds).\n")
+            diagnostic, records, output = self.collect(block, 65)
+            self.assertEqual(diagnostic["uiFailures"], [{"testId": suite + "/" + method,
+                              "sourceLine": 9, "failureCategory": "ASSERTION_FAILURE"}])
+            self.assertEqual(records, [])
+            self.assertNotIn("PRIVATE_CANARY", output["xcodetest.log"])
+            self.assertNotIn("/Users/runner", output["xcodetest.log"])
+
+
+class NativeWorkspaceObservationTests(unittest.TestCase):
+    collect = IOSTestEvidenceTests.collect
+
+    def test_native_pane_schema_preserves_order_limits_and_failure_without_acceptance_credit(self):
+        active = collector.NATIVE_WORKSPACE_OBSERVATION_TEST
+        prefix = collector.NATIVE_WORKSPACE_OBSERVATION_PREFIX
+        def row(stage="preview", phase="before-event"):
+            other = stage.startswith("other-")
+            size = 4 if other else 9
+            after = phase == "after-wait"
+            return {
+                "schema": "cherri-workspace-native-presentation-observation/1",
+                "testId": active, "diagnosticOnly": True, "stage": stage, "phase": phase,
+                "budgetMilliseconds": 3000, "elapsedMilliseconds": 1,
+                "waitCompleted": True if after else None, "polls": 1 if after else 0,
+                "lastTerms": [1 if after else -1] * size,
+                "seenTrueMask": (1 << size) - 1 if after else 0, "seenFalseMask": 0,
+                "state": {
+                    "selectedSegment": "PREVIEW", "mountedKey": not other,
+                    "otherPresent": other, "otherKey": other,
+                    "selectorWindow": "MOUNTED", "editorWindow": "MOUNTED",
+                    "previewWindow": "MOUNTED", "previewScrollWindow": "MOUNTED",
+                    "otherInputWindow": "OTHER" if other else "NONE",
+                    "editorFirstResponder": False, "otherInputFirstResponder": other,
+                    "previewFirstResponder": False, "editorInteractionEnabled": True,
+                    "previewInteractionEnabled": True, "previewAccessibilityHidden": False,
+                    "webViewCount": 0,
+                    "mountedResponderViews": {"role": "NONE_OBSERVED", "visited": 1, "matches": 0},
+                    "otherResponderViews": {"role": "OTHER_INPUT" if other else "NO_WINDOW",
+                                            "visited": 1 if other else 0, "matches": 1 if other else 0},
+                },
+            }
+        method = active.split("/")[1]
+        start = f"Test Case '-[CherriTests.CherriWorkspacePresentationTests {method}]' started.\n"
+        end = f"Test Case '-[CherriTests.CherriWorkspacePresentationTests {method}]' failed (0.100 seconds).\n"
+        values = [row(stage, phase) for stage in ("preview", "code", "other-preview", "other-code")
+                  for phase in ("before-event", "after-wait")]
+        log = start + "".join(prefix + json.dumps(value) + "\n" for value in values) + end
+        diagnostic, records, output = self.collect(log, 65)
+        self.assertEqual(diagnostic["nativeWorkspacePresentationObservations"], values)
+        self.assertEqual(diagnostic["workspacePresentationObservations"], [])
+        self.assertEqual(records, [])
+        self.assertEqual(diagnostic["runStatus"], "FAILED")
+        self.assertEqual(diagnostic["testResults"][0]["observedStatus"], "failed")
+        self.assertTrue(all(collector.native_workspace_observation_row(value, active) == value for value in values))
+        invalid = []
+        for key, value in (("schema", "cherri-workspace-presentation-observation/1"),
+                           ("diagnosticOnly", False), ("budgetMilliseconds", 3001),
+                           ("lastTerms", [-1] * 7), ("seenTrueMask", 1),
+                           ("stage", "PRIVATE_CANARY"), ("polls", True)):
+            invalid.append({**row(), key: value})
+        for key, value in (("webViewCount", -1), ("webViewCount", True), ("webViewCount", 513),
+                           ("previewAccessibilityHidden", 0), ("previewScrollWindow", "PRIVATE_CANARY"),
+                           ("webWindow", "MOUNTED"), ("privateText", "PRIVATE_CANARY"),
+                           ("mountedResponderViews", {"role": "WEB", "visited": 1, "matches": 1})):
+            value_row = row(); value_row["state"][key] = value; invalid.append(value_row)
+        missing = row(); del missing["state"]["previewScrollWindow"]; invalid.append(missing)
+        crossed = row("other-preview"); crossed["lastTerms"] = [-1] * 9; invalid.append(crossed)
+        for value in invalid:
+            with self.subTest(value=value):
+                diagnostic, records, output = self.collect(start + prefix + json.dumps(value) + "\n" + end, 65)
+                self.assertEqual(diagnostic["nativeWorkspacePresentationObservations"], [])
+                self.assertEqual(records, [])
+                self.assertEqual(diagnostic["testResults"][0]["observedStatus"], "failed")
+                self.assertNotIn("PRIVATE_CANARY", output["xcodetest.log"])
+                self.assertIn(collector.NATIVE_WORKSPACE_OBSERVATION_REJECTED, output["xcodetest.log"])
+        bad_lines = [prefix + json.dumps(row("code")), prefix + '{"schema":"x","schema":"x"}',
+                     prefix + " " * 4097, prefix + "{", prefix.rstrip()]
+        for bad in bad_lines:
+            diagnostic, records, output = self.collect(start + bad + "\n" + end, 65)
+            self.assertEqual(diagnostic["nativeWorkspacePresentationObservations"], [])
+            self.assertEqual(records, [])
+        diagnostic, records, _ = self.collect(prefix + json.dumps(row()) + "\n" + start + end, 65)
+        self.assertEqual(diagnostic["nativeWorkspacePresentationObservations"], [])
+        self.assertEqual(records, [])
+        diagnostic, records, output = self.collect(start + (prefix + "{\n") * 12 + end, 65)
+        self.assertEqual(output["xcodetest.log"].count(collector.NATIVE_WORKSPACE_OBSERVATION_REJECTED), 8)
+        self.assertEqual(diagnostic["testResults"][0]["observedStatus"], "failed")
+        self.assertEqual(records, [])
+
+
 if __name__ == "__main__":
     unittest.main()

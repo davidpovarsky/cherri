@@ -64,8 +64,8 @@ enum CherriLocalDocumentBrowserStartup {
             return true
         }
         guard tap("browse", { app.buttons.matching(NSPredicate(format: "label == %@", "Browse")).firstMatch }),
-              tap("on-my-ipad", {
-                  app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "On My iPad")).firstMatch
+              tap("local-device", {
+                  app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", ["On My iPhone", "On My iPad"] as NSArray)).firstMatch
               }),
               tap("cherri-folder", {
                   app.collectionViews["File View"].descendants(matching: .any)

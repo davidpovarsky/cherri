@@ -36,7 +36,10 @@ class FullGoSuiteIntegrityTests(unittest.TestCase):
             result = invoke(argv, cwd=cwd, check=check, env=env)
             if streams:
                 group = next(row for row in plan if row["argv"] == argv)
-                streams["stdout"].write(self.events(group["parents"], result.returncode != 0))
+                if group["role"] == "ordinary":
+                    streams["stdout"].write(b"ordinary fixture output\n")
+                else:
+                    streams["stdout"].write(self.events(group["parents"], result.returncode != 0))
             return result
         with tempfile.TemporaryDirectory() as folder:
             return suite.execute_plan(plan, Path("."), capture, output=Path(folder))
@@ -264,6 +267,8 @@ class AcceptancePartitionIntegrityTests(unittest.TestCase):
         if any(arg.startswith("-list=") for arg in argv):
             self.assertEqual(streams["timeout"], 600)
             streams["stdout"].write(self.discovery_bytes())
+        elif streams and "-json" not in argv:
+            streams["stdout"].write(b"ordinary fixture output\n")
         elif streams:
             pattern = next(arg[len("-run="):] for arg in argv if arg.startswith("-run="))
             names = [name for name in sorted(self.names) if re.fullmatch(pattern, name)]
@@ -471,6 +476,88 @@ class AcceptancePartitionIntegrityTests(unittest.TestCase):
         self.assertIn("needs: [build-test-linux, build-test-macos, acceptance-test]", aggregate)
         self.assertIn("--verify-reports", aggregate)
         self.assertNotIn("continue-on-error", aggregate + acceptance)
+
+
+class OrdinaryOriginalStreamIntegrityTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(suite.sys, "platform", "linux"))
+        self.plan = suite.execution_plan(["github.com/electrikmilk/cherri", suite.ACCEPTANCE_PACKAGE], mode="ordinary")
+
+    def test_original_bytes_and_failure_are_retained_without_command_change_or_retry(self):
+        stdout_bytes = b"=== RUN   TestOriginal\r\ninvalid-utf8:\xff\n"
+        stderr_bytes = b"separate diagnostic\x00\r\n"
+        calls = []
+        def invoke(argv, **kwargs):
+            calls.append((argv, kwargs["env"][suite.SUBPROCESS_PARALLEL_ENV]))
+            kwargs["stdout"].write(stdout_bytes)
+            kwargs["stderr"].write(stderr_bytes)
+            return subprocess.CompletedProcess(argv, 7)
+        with contextlib.redirect_stdout(io.StringIO()):
+            result = suite.execute_plan(self.plan, self.root, invoke, output=self.root)
+        self.assertEqual(calls, [(self.plan[0]["argv"], "2")])
+        self.assertEqual(result[0]["exit_code"], 7)
+        self.assertFalse(result[0]["successful"])
+        for stream, content in [("stdout", stdout_bytes), ("stderr", stderr_bytes)]:
+            path = self.root / ("ordinary." + stream + ".original")
+            self.assertEqual(path.read_bytes(), content)
+            self.assertEqual(result[0][stream], suite.file_pin(path))
+        self.assertEqual(result[0]["argv"], self.plan[0]["argv"])
+
+    def test_ordinary_aggregate_requires_both_untampered_owned_original_streams(self):
+        def invoke(argv, **kwargs):
+            kwargs["stdout"].write(b"=== RUN   TestOriginal\n--- PASS: TestOriginal (0.01s)\nPASS\n")
+            kwargs["stderr"].write(b"original stderr\n")
+            return subprocess.CompletedProcess(argv, 0)
+        with contextlib.redirect_stdout(io.StringIO()):
+            rows = suite.execute_plan(self.plan, self.root, invoke, output=self.root)
+        report = {"mode": "ordinary", "invocations": rows}
+        suite.validate_original_streams(report, self.root)
+        for stream in ("stdout", "stderr"):
+            missing = copy.deepcopy(report)
+            del missing["invocations"][0][stream]
+            with self.subTest(stream=stream, mutation="missing pin"), self.assertRaises(ValueError):
+                suite.validate_original_streams(missing, self.root)
+            wrong_name = copy.deepcopy(report)
+            wrong_name["invocations"][0][stream]["file"] = "unrelated.original"
+            with self.subTest(stream=stream, mutation="wrong name"), self.assertRaises(ValueError):
+                suite.validate_original_streams(wrong_name, self.root)
+            path = self.root / ("ordinary." + stream + ".original")
+            original = path.read_bytes()
+            path.write_bytes(original + b"changed")
+            with self.subTest(stream=stream, mutation="changed bytes"), self.assertRaises(ValueError):
+                suite.validate_original_streams(report, self.root)
+            path.unlink()
+            with self.subTest(stream=stream, mutation="missing file"), self.assertRaises(ValueError):
+                suite.validate_original_streams(report, self.root)
+            target = self.root / (stream + "-other.original")
+            target.write_bytes(original)
+            path.symlink_to(target)
+            with self.subTest(stream=stream, mutation="symlink"), self.assertRaises(ValueError):
+                suite.validate_original_streams(report, self.root)
+            path.unlink()
+            path.write_bytes(original)
+        suite.validate_original_streams(report, self.root)
+
+    def test_ordinary_capture_is_create_only_and_both_platform_uploads_retain_streams(self):
+        (self.root / "ordinary.stdout.original").write_bytes(b"previous original")
+        invoke = Mock()
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(FileExistsError):
+            suite.execute_plan(self.plan, self.root, invoke, output=self.root)
+        invoke.assert_not_called()
+        self.assertEqual((self.root / "ordinary.stdout.original").read_bytes(), b"previous original")
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(ValueError):
+            suite.execute_plan(self.plan, self.root, invoke)
+        invoke.assert_not_called()
+        workflow = Path(__file__).resolve().parents[2] / ".github/workflows/build-test.yml"
+        text = workflow.read_text()
+        for section in text.split("    - name: Upload complete Go suite execution receipt\n")[1:]:
+            upload = section.split("    - name:", 1)[0]
+            self.assertIn("if: always()", upload)
+            self.assertIn("ordinary.stdout.original", upload)
+            self.assertIn("ordinary.stderr.original", upload)
+            self.assertIn("if-no-files-found: error", upload)
+        self.assertEqual(text.count("    - name: Upload complete Go suite execution receipt\n"), 2)
 
 
 if __name__ == "__main__":

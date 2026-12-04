@@ -23,7 +23,7 @@ private struct CompactPresentationFixture: View {
 }
 
 /// Component controls for the real SwiftUI/UIKit hierarchy. They do not grant
-/// the existing editor UI or WebKit field-edit acceptance tiers.
+/// the existing editor UI or native parameter-edit acceptance tiers.
 @MainActor
 final class CherriWorkspacePresentationTests: XCTestCase {
     @MainActor
@@ -62,6 +62,41 @@ final class CherriWorkspacePresentationTests: XCTestCase {
         if let match = view as? T { matches.append(match) }
         for child in view.subviews { matches.append(contentsOf: descendants(type, in: child)) }
         return matches
+    }
+
+    /// The same real native scalar input oracle used by the lifecycle controls.
+    /// Match the exact fixture UTF-16 value, never a pane flag or a ready label.
+    private func nativeScalarFields(_ value: String, in view: UIView) -> [UIView] {
+        let fields = descendants(UITextField.self, in: view).filter {
+            $0.text?.utf16.elementsEqual(value.utf16) == true
+        }.map { $0 as UIView }
+        let textViews = descendants(UITextView.self, in: view).filter {
+            $0.text?.utf16.elementsEqual(value.utf16) == true
+        }.map { $0 as UIView }
+        return fields + textViews
+    }
+
+    private func containingScrollView(of view: UIView) -> UIScrollView? {
+        var ancestor = view.superview
+        while let current = ancestor {
+            if let scroll = current as? UIScrollView { return scroll }
+            ancestor = current.superview
+        }
+        return nil
+    }
+
+    /// SwiftUI can apply its hidden accessibility state to an ancestor of the
+    /// native input. Require that actual accessibility flag. Geometry and hit
+    /// testing remain independent; selectedPane is never consulted.
+    private func isNativeAccessibilityHidden(_ view: UIView) -> Bool {
+        var ancestor: UIView? = view
+        while let current = ancestor {
+            if current.accessibilityElementsHidden {
+                return true
+            }
+            ancestor = current.superview
+        }
+        return false
     }
 
     private func wait(_ seconds: TimeInterval, _ predicate: () -> Bool) async throws -> Bool {
@@ -119,14 +154,15 @@ final class CherriWorkspacePresentationTests: XCTestCase {
         }
     }
 
-    /// Synthetic diagnostics only. The snapshot does not re-run hit tests, query
-    /// accessibility, read source/URLs, or issue JavaScript or responder actions.
+    /// Synthetic diagnostics only. The snapshot reads native accessibility flags
+    /// without re-running hit tests, enumerating AX elements, reading source/URLs,
+    /// or issuing responder actions.
     /// Window roles refer to these two fixture windows, never object addresses.
     /// Elapsed time starts at trace creation and includes the before-event
     /// snapshot; it is not the duration or an extension of the unchanged wait.
     private func observePane(_ trace: PaneTrace, phase: String, completed: Bool?,
                              mounted: Mounted, selector: UISegmentedControl,
-                             editor: UITextView, web: WKWebView,
+                             editor: UITextView, preview: UIView, previewScroll: UIScrollView,
                              otherWindow: UIWindow? = nil, otherInput: UITextField? = nil) {
         func relation(_ window: UIWindow?) -> String {
             guard let window else { return "NONE" }
@@ -148,8 +184,8 @@ final class CherriWorkspacePresentationTests: XCTestCase {
                 if view.isFirstResponder {
                     matches += 1
                     if view === editor { role = "EDITOR" }
-                    else if view === web { role = "WEB" }
-                    else if view.isDescendant(of: web) { role = "WEB_DESCENDANT" }
+                    else if view === preview { role = "PREVIEW_INPUT" }
+                    else if view.isDescendant(of: previewScroll) { role = "PREVIEW_DESCENDANT" }
                     else if let otherInput, view === otherInput { role = "OTHER_INPUT" }
                     else { role = "OTHER_VIEW" }
                 }
@@ -170,9 +206,6 @@ final class CherriWorkspacePresentationTests: XCTestCase {
         case 1: segment = "PREVIEW"
         default: segment = "OTHER"
         }
-        let progress = web.estimatedProgress
-        let progressPermille = progress.isFinite && (0...1).contains(progress)
-            ? Int((progress * 1000).rounded()) : -1
         let state: [String: Any] = [
             "selectedSegment": segment,
             "mountedKey": mounted.window.isKeyWindow,
@@ -180,22 +213,21 @@ final class CherriWorkspacePresentationTests: XCTestCase {
             "otherKey": otherWindow?.isKeyWindow ?? false,
             "selectorWindow": relation(selector.window),
             "editorWindow": relation(editor.window),
-            "webWindow": relation(web.window),
+            "previewWindow": relation(preview.window),
+            "previewScrollWindow": relation(previewScroll.window),
             "otherInputWindow": relation(otherInput?.window),
             "editorFirstResponder": editor.isFirstResponder,
             "otherInputFirstResponder": otherInput?.isFirstResponder ?? false,
-            "webFirstResponder": web.isFirstResponder,
+            "previewFirstResponder": preview.isFirstResponder,
             "editorInteractionEnabled": editor.isUserInteractionEnabled,
-            "webInteractionEnabled": web.isUserInteractionEnabled,
-            "webAccessibilityHidden": web.accessibilityElementsHidden,
-            "webLoading": web.isLoading,
-            "webProgressPermille": progressPermille,
-            "webHasURL": web.url != nil,
+            "previewInteractionEnabled": preview.isUserInteractionEnabled,
+            "previewAccessibilityHidden": isNativeAccessibilityHidden(preview),
+            "webViewCount": descendants(WKWebView.self, in: mounted.controller.view).count,
             "mountedResponderViews": responderViews(mounted.window),
             "otherResponderViews": responderViews(otherWindow),
         ]
         let row: [String: Any] = [
-            "schema": "cherri-workspace-presentation-observation/1",
+            "schema": "cherri-workspace-native-presentation-observation/1",
             "testId": "CherriWorkspacePresentationTests/testCompactPaneTransitionsKeepNativeViewsAndDocumentState",
             "diagnosticOnly": true, "stage": trace.stage, "phase": phase,
             "budgetMilliseconds": 3000,
@@ -207,12 +239,15 @@ final class CherriWorkspacePresentationTests: XCTestCase {
         ]
         if let data = try? JSONSerialization.data(withJSONObject: row, options: [.sortedKeys]),
            data.count <= 4000, let text = String(data: data, encoding: .utf8) {
-            print("[CHERRI_WORKSPACE_PRESENTATION] " + text)
+            print("[CHERRI_WORKSPACE_NATIVE_PRESENTATION] " + text)
         }
     }
 
     func testCompactPaneTransitionsKeepNativeViewsAndDocumentState() async throws {
-        let source = "show(\"COMPACT_PRESENTATION_CONTROL\")\n"
+        // A literal Text action produces the real scalar input used by the
+        // native preview. The original selection offset remains six UTF-16 units.
+        let fixtureValue = "COMPACT_PRESENTATION_CONTROL"
+        let source = "text(\"COMPACT_PRESENTATION_CONTROL\")\n"
         let model = PresentationDocument(source: source)
         let mounted = try mount(CompactPresentationFixture(model: model))
         defer { mounted.close() }
@@ -222,18 +257,20 @@ final class CherriWorkspacePresentationTests: XCTestCase {
                 && selectors[0].titleForSegment(at: 0) == "Code"
                 && selectors[0].titleForSegment(at: 1) == "Preview"
                 && !self.descendants(UITextView.self, in: mounted.controller.view).isEmpty
-                && self.descendants(WKWebView.self, in: mounted.controller.view).count == 1
+                && self.nativeScalarFields(fixtureValue, in: mounted.controller.view).count == 1
+                && self.descendants(WKWebView.self, in: mounted.controller.view).isEmpty
         }
         XCTAssertTrue(ready, "A successful live compilation must prepare one real compact preview without replacing the editor")
         guard ready else { return }
         let selector = try XCTUnwrap(descendants(UISegmentedControl.self, in: mounted.controller.view).first)
         let editor = try XCTUnwrap(descendants(UITextView.self, in: mounted.controller.view).first)
-        let web = try XCTUnwrap(descendants(WKWebView.self, in: mounted.controller.view).first)
+        let preview = try XCTUnwrap(nativeScalarFields(fixtureValue, in: mounted.controller.view).first)
+        let previewScroll = try XCTUnwrap(containingScrollView(of: preview))
         XCTAssertEqual(selector.selectedSegmentIndex, 0)
         XCTAssertTrue(hasWindowGeometry(editor, in: mounted))
         XCTAssertTrue(isNativeHitTarget(editor, in: mounted))
-        XCTAssertFalse(isNativeHitTarget(web, in: mounted))
-        XCTAssertTrue(web.accessibilityElementsHidden)
+        XCTAssertFalse(isNativeHitTarget(preview, in: mounted))
+        XCTAssertTrue(isNativeAccessibilityHidden(preview))
         XCTAssertEqual(editor.text, source)
         XCTAssertTrue(editor.becomeFirstResponder())
         let originalSelection = NSRange(location: 6, length: 4)
@@ -247,37 +284,41 @@ final class CherriWorkspacePresentationTests: XCTestCase {
         // actual SwiftUI binding and window hit target change after its event.
         await Task.yield()
         XCTAssertTrue(isNativeHitTarget(editor, in: mounted))
-        XCTAssertFalse(isNativeHitTarget(web, in: mounted))
+        XCTAssertFalse(isNativeHitTarget(preview, in: mounted))
         // The counterfactual yielded to SwiftUI with its binding still on Code.
         // Re-establish the native request immediately before its single event;
         // no intervening await may reconcile this uncommitted control value.
         selector.selectedSegmentIndex = 1
         XCTAssertEqual(selector.selectedSegmentIndex, 1)
-        let previewTrace = PaneTrace(stage: "preview", terms: 7)
+        let previewTrace = PaneTrace(stage: "preview", terms: 9)
         observePane(previewTrace, phase: "before-event", completed: nil, mounted: mounted,
-                    selector: selector, editor: editor, web: web)
+                    selector: selector, editor: editor, preview: preview, previewScroll: previewScroll)
         selector.sendActions(for: .valueChanged)
         let previewSelected = try await wait(3) {
             previewTrace.beginPoll()
             return previewTrace.term(0, selector.selectedSegmentIndex == 1)
-                && previewTrace.term(1, self.hasWindowGeometry(web, in: mounted))
-                && previewTrace.term(2, self.descendants(WKWebView.self, in: mounted.controller.view).first === web)
-                && previewTrace.term(3, self.isNativeHitTarget(web, in: mounted))
+                && previewTrace.term(1, self.hasWindowGeometry(preview, in: mounted))
+                && previewTrace.term(2, self.nativeScalarFields(fixtureValue, in: mounted.controller.view).first === preview)
+                && previewTrace.term(3, self.isNativeHitTarget(preview, in: mounted))
                 && previewTrace.term(4, !self.isNativeHitTarget(editor, in: mounted))
                 && previewTrace.term(5, !editor.isFirstResponder)
-                && previewTrace.term(6, !web.accessibilityElementsHidden)
+                && previewTrace.term(6, !self.isNativeAccessibilityHidden(preview))
+                && previewTrace.term(7, self.containingScrollView(of: preview) === previewScroll)
+                && previewTrace.term(8, self.descendants(WKWebView.self, in: mounted.controller.view).isEmpty)
         }
         observePane(previewTrace, phase: "after-wait", completed: previewSelected, mounted: mounted,
-                    selector: selector, editor: editor, web: web)
+                    selector: selector, editor: editor, preview: preview, previewScroll: previewScroll)
         XCTAssertTrue(previewSelected, "The native segment event must select the real preview and exclude the hidden editor from touch and keyboard input")
         XCTAssertTrue(descendants(UITextView.self, in: mounted.controller.view).contains { $0 === editor })
         XCTAssertEqual(model.document.text, source)
         XCTAssertEqual(editor.text, source)
+        XCTAssertTrue(preview.becomeFirstResponder(), "The selected preview must expose a genuine native input")
+        XCTAssertTrue(preview.isFirstResponder)
 
         selector.selectedSegmentIndex = 0
-        let codeTrace = PaneTrace(stage: "code", terms: 6)
+        let codeTrace = PaneTrace(stage: "code", terms: 9)
         observePane(codeTrace, phase: "before-event", completed: nil, mounted: mounted,
-                    selector: selector, editor: editor, web: web)
+                    selector: selector, editor: editor, preview: preview, previewScroll: previewScroll)
         selector.sendActions(for: .valueChanged)
         let codeSelected = try await wait(3) {
             codeTrace.beginPoll()
@@ -285,13 +326,17 @@ final class CherriWorkspacePresentationTests: XCTestCase {
                 && codeTrace.term(1, self.hasWindowGeometry(editor, in: mounted))
                 && codeTrace.term(2, self.descendants(UITextView.self, in: mounted.controller.view).contains { $0 === editor })
                 && codeTrace.term(3, self.isNativeHitTarget(editor, in: mounted))
-                && codeTrace.term(4, !self.isNativeHitTarget(web, in: mounted))
-                && codeTrace.term(5, web.accessibilityElementsHidden)
+                && codeTrace.term(4, !self.isNativeHitTarget(preview, in: mounted))
+                && codeTrace.term(5, self.isNativeAccessibilityHidden(preview))
+                && codeTrace.term(6, !preview.isFirstResponder)
+                && codeTrace.term(7, self.containingScrollView(of: preview) === previewScroll)
+                && codeTrace.term(8, self.descendants(WKWebView.self, in: mounted.controller.view).isEmpty)
         }
         observePane(codeTrace, phase: "after-wait", completed: codeSelected, mounted: mounted,
-                    selector: selector, editor: editor, web: web)
+                    selector: selector, editor: editor, preview: preview, previewScroll: previewScroll)
         XCTAssertTrue(codeSelected, "Returning to Code must retain the existing native editor and its geometry")
-        XCTAssertTrue(descendants(WKWebView.self, in: mounted.controller.view).contains { $0 === web })
+        XCTAssertTrue(nativeScalarFields(fixtureValue, in: mounted.controller.view).contains { $0 === preview })
+        XCTAssertTrue(containingScrollView(of: preview) === previewScroll)
         XCTAssertEqual(editor.selectedRange, originalSelection)
         XCTAssertEqual(editor.text, source)
         XCTAssertEqual(model.document.text, source)
@@ -315,19 +360,20 @@ final class CherriWorkspacePresentationTests: XCTestCase {
             XCTAssertTrue(otherInput.becomeFirstResponder())
             for target in [1, 0] {
                 selector.selectedSegmentIndex = target
-                let otherTrace = PaneTrace(stage: target == 1 ? "other-preview" : "other-code", terms: 3)
+                let otherTrace = PaneTrace(stage: target == 1 ? "other-preview" : "other-code", terms: 4)
                 observePane(otherTrace, phase: "before-event", completed: nil, mounted: mounted,
-                            selector: selector, editor: editor, web: web,
+                            selector: selector, editor: editor, preview: preview, previewScroll: previewScroll,
                             otherWindow: otherWindow, otherInput: otherInput)
                 selector.sendActions(for: .valueChanged)
                 let changed = try await wait(3) {
                     otherTrace.beginPoll()
-                    return otherTrace.term(0, self.isNativeHitTarget(target == 1 ? web : editor, in: mounted))
-                        && otherTrace.term(1, !self.isNativeHitTarget(target == 1 ? editor : web, in: mounted))
-                        && otherTrace.term(2, web.accessibilityElementsHidden == (target == 0))
+                    return otherTrace.term(0, self.isNativeHitTarget(target == 1 ? preview : editor, in: mounted))
+                        && otherTrace.term(1, !self.isNativeHitTarget(target == 1 ? editor : preview, in: mounted))
+                        && otherTrace.term(2, self.isNativeAccessibilityHidden(preview) == (target == 0))
+                        && otherTrace.term(3, self.descendants(WKWebView.self, in: mounted.controller.view).isEmpty)
                 }
                 observePane(otherTrace, phase: "after-wait", completed: changed, mounted: mounted,
-                            selector: selector, editor: editor, web: web,
+                            selector: selector, editor: editor, preview: preview, previewScroll: previewScroll,
                             otherWindow: otherWindow, otherInput: otherInput)
                 XCTAssertTrue(changed)
                 XCTAssertTrue(otherInput.isFirstResponder)
@@ -340,9 +386,10 @@ final class CherriWorkspacePresentationTests: XCTestCase {
         let cleared = try await wait(5) {
             self.descendants(UITextView.self, in: mounted.controller.view).contains { $0 === editor }
                 && editor.text.isEmpty
+                && self.nativeScalarFields(fixtureValue, in: mounted.controller.view).isEmpty
                 && self.descendants(WKWebView.self, in: mounted.controller.view).isEmpty
         }
-        XCTAssertTrue(cleared, "Clearing compact source must remove its stale compiled WebKit instance without replacing the editor")
+        XCTAssertTrue(cleared, "Clearing compact source must remove its stale native preview without replacing the editor")
     }
 
     func testCompactUncompiledDocumentsDoNotInstantiateWebKit() async throws {
@@ -356,6 +403,7 @@ final class CherriWorkspacePresentationTests: XCTestCase {
             XCTAssertTrue(ready)
             try await Task.sleep(for: .milliseconds(1000))
             XCTAssertTrue(descendants(WKWebView.self, in: mounted.controller.view).isEmpty)
+            XCTAssertTrue(nativeScalarFields("MANUAL_COMPACT_CONTROL", in: mounted.controller.view).isEmpty)
             XCTAssertEqual(model.document.text, source)
 
             let editor = try XCTUnwrap(descendants(UITextView.self, in: mounted.controller.view).first)
@@ -371,6 +419,7 @@ final class CherriWorkspacePresentationTests: XCTestCase {
             XCTAssertTrue(previewSelected)
             XCTAssertTrue(descendants(UITextView.self, in: mounted.controller.view).contains { $0 === editor })
             XCTAssertTrue(descendants(WKWebView.self, in: mounted.controller.view).isEmpty)
+            XCTAssertTrue(nativeScalarFields("MANUAL_COMPACT_CONTROL", in: mounted.controller.view).isEmpty)
             XCTAssertEqual(model.document.text, source)
         }
     }

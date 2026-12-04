@@ -237,16 +237,23 @@ def execute_plan(plan, repo, invoke=None, *, output=None):
     # cancels the remaining disjoint selections or gets retried implicitly.
     invoke = invoke or subprocess.run
     environments = [execution_environment(group) for group in plan]
-    if any(group["role"] == "acceptance" for group in plan) and output is None:
-        raise ValueError("acceptance execution requires an original-stream directory")
+    if plan and output is None:
+        raise ValueError("Go suite execution requires an original-stream directory")
     results = []
     for group, environment in zip(plan, environments):
         print("GO_SUITE_EXECUTE " + json.dumps(group), flush=True)
         started = time.monotonic()
         if group["role"] == "ordinary":
-            result = invoke(group["argv"], cwd=repo, check=False, env=environment)
+            # Preserve the original -v command and both byte streams. Ordinary
+            # output is verbose Go text, never reconstructed Go JSON events.
+            stdout = output / "ordinary.stdout.original"
+            stderr = output / "ordinary.stderr.original"
+            with stdout.open("xb") as out, stderr.open("xb") as err:
+                result = invoke(group["argv"], cwd=repo, check=False, env=environment,
+                                stdout=out, stderr=err)
             results.append({**group, "exit_code": result.returncode, "child_invoked": True,
                             "elapsed_seconds": round(time.monotonic() - started, 3),
+                            "stdout": file_pin(stdout), "stderr": file_pin(stderr),
                             "successful": result.returncode == 0})
             continue
         if not group["parents"]:
@@ -341,8 +348,6 @@ def validate_report(report, source, run_id, run_attempt):
 
 
 def validate_original_streams(report, directory):
-    if report["mode"] == "ordinary":
-        return
     def original(pin, name):
         if pin.get("file") != name:
             raise ValueError("unexpected original stream filename")
@@ -350,6 +355,13 @@ def validate_original_streams(report, directory):
         if path.is_symlink() or not path.is_file() or file_pin(path) != pin:
             raise ValueError("original stream bytes no longer match the receipt")
         return path
+    if report["mode"] == "ordinary":
+        row = report["invocations"][0]
+        if not isinstance(row.get("stdout"), dict) or not isinstance(row.get("stderr"), dict):
+            raise ValueError("ordinary receipt lacks original stdout/stderr")
+        original(row["stdout"], "ordinary.stdout.original")
+        original(row["stderr"], "ordinary.stderr.original")
+        return
     discovery = report["acceptance_discovery"]
     path = original(discovery["stdout"], "acceptance-discovery.jsonl")
     original(discovery["stderr"], "acceptance-discovery.stderr")

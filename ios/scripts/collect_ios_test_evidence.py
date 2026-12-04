@@ -117,13 +117,15 @@ RP40_UI_SCOPE = (
 )
 
 
-CASE_LINE = re.compile(r"^Test Case '-\[(CherriTests\.(?:CherriCoreIntegrationTests|CherriEditorInputTests|CherriPreviewLifecycleTests|CherriPreviewPageStateTests|ActionsProviderCatalogTests|CherriWorkspacePresentationTests|CherriPreviewEditTransactionTests|DocumentationIndexTests|CherriJoinedBridgeTests|CherriCompletionTextEditTests|CherriPreviewDocumentContextTests)|CherriUITests\.(?:CherriEditorUITests|CherriRP40UITests|CherriJoinedContractUITests|CherriPreviewDocumentUITests)) (test[A-Za-z0-9_]+)\]' (started\.|(?:passed|failed) \([0-9.]+ seconds\)\.)$")
+CASE_LINE = re.compile(r"^Test Case '-\[(CherriTests\.(?:CherriCoreIntegrationTests|CherriEditorInputTests|CherriPreviewLifecycleTests|CherriPreviewPageStateTests|ActionsProviderCatalogTests|CherriWorkspacePresentationTests|CherriPreviewEditTransactionTests|DocumentationIndexTests|CherriJoinedBridgeTests|CherriCompletionTextEditTests|CherriPreviewDocumentContextTests|CherriWorkspaceStatusTests|NativePreviewScalarTests|NativeRichValueTests|NativeShortcutPresentationTests|NativeShortcutStructureDragTests|NativeShortcutStructureEditTests|NativeSourceParameterTests)|CherriUITests\.(?:CherriEditorUITests|CherriRP40UITests|CherriJoinedContractUITests|CherriPreviewDocumentUITests|NativeShortcutStructureUITests|NativeSourceParameterUITests)) (test[A-Za-z0-9_]+)\]' (started\.|(?:passed|failed) \([0-9.]+ seconds\)\.)$")
 FAILURE_LINE = re.compile(r"(CherriEditorUITests|CherriRP40UITests|CherriEditorInputTests|CherriPreviewLifecycleTests|CherriJoinedBridgeTests|CherriJoinedContractUITests|CherriCompletionTextEditTests|CherriPreviewDocumentContextTests|CherriPreviewDocumentUITests)\.swift:(\d+): error: -\[(?:CherriUITests|CherriTests)\.\1 (test[A-Za-z0-9_]+)\]")
 # This additional diagnostic class belongs only to the hosted app-test bundle.
 PREVIEW_TRANSACTION_FAILURE_LINE = re.compile(r"(?:^|[/\\])(CherriPreviewEditTransactionTests)\.swift:(\d+): error: -\[CherriTests\.\1 (test[A-Za-z0-9_]+)\]")
 WORKSPACE_PRESENTATION_FAILURE_LINE = re.compile(r"(?:^|[/\\])(CherriWorkspacePresentationTests)\.swift:(\d+): error: -\[CherriTests\.\1 (test[A-Za-z0-9_]+)\]")
 PREVIEW_PAGE_STATE_FAILURE_LINE = re.compile(r"(?:^|[/\\])(CherriPreviewPageStateTests)\.swift:(\d+): error: -\[CherriTests\.\1 (test[A-Za-z0-9_]+)\]")
 ACTIONS_PROVIDER_CATALOG_FAILURE_LINE = re.compile(r"(?:^|[/\\])(ActionsProviderCatalogTests)\.swift:(\d+): error: -\[CherriTests\.\1 (test[A-Za-z0-9_]+)\]")
+CURRENT_NATIVE_UNIT_FAILURE_LINE = re.compile(r"(?:^|[/\\])(CherriWorkspaceStatusTests|NativePreviewScalarTests|NativeRichValueTests|NativeShortcutPresentationTests|NativeShortcutStructureDragTests|NativeShortcutStructureEditTests|NativeSourceParameterTests)\.swift:(\d+): error: -\[CherriTests\.\1 (test[A-Za-z0-9_]+)\]")
+CURRENT_NATIVE_UI_FAILURE_LINE = re.compile(r"(?:^|[/\\])(NativeShortcutStructureUITests|NativeSourceParameterUITests)\.swift:(\d+): error: -\[CherriUITests\.\1 (test[A-Za-z0-9_]+)\]")
 TEST_NAME = re.compile(r"^CherriEditorUITests/(test[A-Za-z0-9_]+)$")
 PRIVATE_TEXT = re.compile(r"(?i)(BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+|sk-[A-Za-z0-9]{16,}|Bearer\s+[A-Za-z0-9._-]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|/Users/[^/\s]+|[A-Z]:\\Users\\[^\\\s]+)")
 STAGES = {"empty-reset", "typed-source", "completion-insertion", "rapid-typed-source", "teardown", "completion-candidates"}
@@ -139,6 +141,10 @@ CHECKPOINTS = {entry[2] for entry in ui_test_map.values()} | {
 RECEIPT_PREFIX = "[CHERRI_UI_RECEIPT] "
 STARTUP_PREFIX = "[CHERRI_UI_STARTUP] "
 STARTUP_TIMING_PREFIX = "[CHERRI_UI_STARTUP_TIMING] "
+LOCAL_STARTUP_PREFIX = "[CHERRI_LOCAL_DOCUMENT_STARTUP] "
+LOCAL_STARTUP_STAGES = {"existing-editor", "existing-local-folder", "browse", "on-my-ipad",
+                        "local-device", "cherri-folder", "local-folder-ready"}
+LOCAL_STARTUP_TEST = re.compile(r"^(?:CherriEditorUITests|CherriJoinedContractUITests|CherriPreviewDocumentUITests|CherriRP40UITests|NativeShortcutStructureUITests|NativeSourceParameterUITests)/test[A-Za-z0-9_]+$")
 STARTUP_STAGES = {"window-wait", "document-wait", "document-check", "editor-wait"}
 STARTUP_BOOL_FIELDS = {"waitCompleted", "windowExists", "appRunningForeground",
                        "createDocumentExists", "createDocumentHittable", "editorExists", "editorHittable"}
@@ -191,6 +197,33 @@ def safe_receipt(line):
     else:
         receipt["sourceOmittedReason"] = "EMPTY_RESET_NOT_VERIFIED"
     return receipt
+
+
+def safe_local_startup(line, active_test):
+    """Keep fixed local-route state only; it never grants acceptance credit."""
+    if (not isinstance(active_test, str) or LOCAL_STARTUP_TEST.fullmatch(active_test) is None
+            or not line.startswith(LOCAL_STARTUP_PREFIX) or len(line.encode("utf-8")) > 512):
+        return None
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("DUPLICATE_LOCAL_STARTUP_FIELD")
+            result[key] = value
+        return result
+    try:
+        raw = json.loads(line[len(LOCAL_STARTUP_PREFIX):], object_pairs_hook=unique)
+    except (ValueError, TypeError):
+        return None
+    if (not isinstance(raw, dict)
+            or set(raw) != {"schemaVersion", "stage", "completed", "uptimeMs", "deadlineMs", "diagnosticOnly"}
+            or raw["schemaVersion"] != "1" or raw["diagnosticOnly"] is not True
+            or not isinstance(raw["stage"], str) or raw["stage"] not in LOCAL_STARTUP_STAGES
+            or type(raw["completed"]) is not bool
+            or type(raw["uptimeMs"]) is not int or not 0 <= raw["uptimeMs"] < 2**53
+            or type(raw["deadlineMs"]) is not int or not 0 < raw["deadlineMs"] < 2**53):
+        return None
+    return {**raw, "testId": active_test}
 
 
 def safe_startup_receipt(line, active_test):
@@ -615,6 +648,159 @@ class WorkspaceObservationGuard:
             return WORKSPACE_OBSERVATION_REJECTED + "INVALID_OBSERVATION:" + reason
 
 
+# Native compact-pane diagnostics have a separate exact schema. Historical
+# WebKit observations and all acceptance maps remain untouched.
+NATIVE_WORKSPACE_OBSERVATION_PREFIX = "[CHERRI_WORKSPACE_NATIVE_PRESENTATION] "
+NATIVE_WORKSPACE_OBSERVATION_REJECTED = "[CHERRI_WORKSPACE_NATIVE_PRESENTATION_REJECTED] "
+NATIVE_WORKSPACE_OBSERVATION_TEST = WORKSPACE_OBSERVATION_TEST
+NATIVE_WORKSPACE_OBSERVATION_TERMS = {
+    "preview": ("segment", "geometry", "identity", "hit", "otherNotHit",
+                "editorNotResponder", "previewNotHidden", "scrollIdentity", "zeroWebViews"),
+    "code": ("segment", "geometry", "identity", "hit", "otherNotHit", "previewHidden",
+             "previewNotResponder", "scrollIdentity", "zeroWebViews"),
+    "other-preview": ("hit", "otherNotHit", "previewVisibility", "zeroWebViews"),
+    "other-code": ("hit", "otherNotHit", "previewVisibility", "zeroWebViews"),
+}
+NATIVE_WORKSPACE_OBSERVATION_REASONS = (WORKSPACE_OBSERVATION_REASONS - {"WEB_PROGRESS"}) | {"WEBVIEW_COUNT"}
+
+
+def native_workspace_observation_row(raw, active_test):
+    def require(value, reason):
+        if not value:
+            raise ValueError(reason)
+
+    keys = {"schema", "testId", "diagnosticOnly", "stage", "phase",
+            "budgetMilliseconds", "elapsedMilliseconds", "waitCompleted",
+            "polls", "lastTerms", "seenTrueMask", "seenFalseMask", "state"}
+    require(isinstance(raw, dict) and set(raw) == keys, "ROOT_SHAPE")
+    require(raw["schema"] == "cherri-workspace-native-presentation-observation/1"
+            and raw["testId"] == active_test == NATIVE_WORKSPACE_OBSERVATION_TEST
+            and raw["diagnosticOnly"] is True, "IDENTITY_OR_CONTEXT")
+    require(isinstance(raw["stage"], str) and raw["stage"] in NATIVE_WORKSPACE_OBSERVATION_TERMS, "STAGE")
+    require(isinstance(raw["phase"], str) and raw["phase"] in {"before-event", "after-wait"}, "PHASE")
+    require(type(raw["budgetMilliseconds"]) is int and raw["budgetMilliseconds"] == 3000, "BUDGET")
+    require(type(raw["elapsedMilliseconds"]) is int and 0 <= raw["elapsedMilliseconds"] <= 120000, "ELAPSED")
+    size = len(NATIVE_WORKSPACE_OBSERVATION_TERMS[raw["stage"]])
+    require(type(raw["polls"]) is int and 0 <= raw["polls"] <= 4096, "POLL_COUNT")
+    last = raw["lastTerms"]
+    require(isinstance(last, list) and len(last) == size
+            and all(type(value) is int and value in (-1, 0, 1) for value in last), "TERM_VECTOR")
+    for key in ("seenTrueMask", "seenFalseMask"):
+        require(type(raw[key]) is int and 0 <= raw[key] < (1 << size), "TERM_MASK")
+    if raw["phase"] == "before-event":
+        require(raw["waitCompleted"] is None and raw["polls"] == 0
+                and last == [-1] * size and raw["seenTrueMask"] == raw["seenFalseMask"] == 0, "BEFORE_EVENT_STATE")
+    else:
+        require(type(raw["waitCompleted"]) is bool and raw["polls"] > 0, "AFTER_WAIT_STATE")
+        # Each poll evaluates a true prefix, optionally one false, then nothing.
+        require(last == [1] * size or any(
+            last == [1] * index + [0] + [-1] * (size - index - 1)
+            for index in range(size)), "TERM_ORDER")
+        require(not raw["waitCompleted"] or last == [1] * size, "COMPLETED_TERM_STATE")
+        for index, value in enumerate(last):
+            if value != -1:
+                mask = raw["seenTrueMask"] if value else raw["seenFalseMask"]
+                require(mask & (1 << index), "TERM_MASK_BINDING")
+    state = raw["state"]
+    booleans = {
+        "mountedKey", "otherPresent", "otherKey", "editorFirstResponder",
+        "otherInputFirstResponder", "previewFirstResponder", "editorInteractionEnabled",
+        "previewInteractionEnabled", "previewAccessibilityHidden",
+    }
+    windows = {"selectorWindow", "editorWindow", "previewWindow", "previewScrollWindow", "otherInputWindow"}
+    responders = {"mountedResponderViews", "otherResponderViews"}
+    require(isinstance(state, dict) and set(state) == booleans | windows | responders | {
+        "selectedSegment", "webViewCount"}, "STATE_SHAPE")
+    require(all(type(state[key]) is bool for key in booleans), "STATE_BOOLEANS")
+    require(isinstance(state["selectedSegment"], str)
+            and state["selectedSegment"] in {"NONE", "CODE", "PREVIEW", "OTHER"}, "SEGMENT")
+    require(all(isinstance(state[key], str)
+                and state[key] in {"NONE", "MOUNTED", "OTHER", "ELSEWHERE"} for key in windows), "WINDOW_RELATIONS")
+    require(type(state["webViewCount"]) is int and 0 <= state["webViewCount"] <= 512, "WEBVIEW_COUNT")
+    roles = {"NO_WINDOW", "NONE_OBSERVED", "EDITOR", "PREVIEW_INPUT", "PREVIEW_DESCENDANT",
+             "OTHER_INPUT", "OTHER_VIEW", "MULTIPLE", "TRUNCATED"}
+    for key in responders:
+        item = state[key]
+        require(isinstance(item, dict) and set(item) == {"role", "visited", "matches"}, "RESPONDER_SHAPE")
+        require(isinstance(item["role"], str) and item["role"] in roles, "RESPONDER_ROLE")
+        require(type(item["visited"]) is int and 0 <= item["visited"] <= 512
+                and type(item["matches"]) is int and 0 <= item["matches"] <= item["visited"], "RESPONDER_COUNTS")
+        if item["role"] == "NO_WINDOW":
+            require(item["visited"] == item["matches"] == 0, "NO_WINDOW_COUNTS")
+        else:
+            require(item["visited"] > 0, "WINDOW_VISIT_COUNT")
+            if item["role"] == "TRUNCATED":
+                require(item["visited"] == 512, "TRUNCATED_VISIT_COUNT")
+            elif item["role"] == "MULTIPLE":
+                require(item["matches"] > 1, "MULTIPLE_RESPONDER_COUNT")
+            else:
+                require(item["matches"] == (0 if item["role"] == "NONE_OBSERVED" else 1), "RESPONDER_ROLE_COUNT")
+    require(state["mountedResponderViews"]["role"] != "NO_WINDOW", "MOUNTED_WINDOW_PRESENT")
+    require(state["otherPresent"] == raw["stage"].startswith("other-"), "OTHER_WINDOW_STAGE")
+    if not state["otherPresent"]:
+        require(not state["otherKey"] and not state["otherInputFirstResponder"]
+                and state["otherInputWindow"] == "NONE"
+                and state["otherResponderViews"]["role"] == "NO_WINDOW"
+                and all(state[key] != "OTHER" for key in windows), "ABSENT_OTHER_WINDOW_STATE")
+    else:
+        require(state["otherResponderViews"]["role"] != "NO_WINDOW", "OTHER_WINDOW_PRESENT")
+    return raw
+
+
+
+class NativeWorkspaceObservationGuard:
+    def __init__(self):
+        self.position = 0
+        self.rejections = 0
+        self.blocked = False
+
+    def observe(self, raw_line, active_test):
+        line = raw_line.strip()
+        if not line.startswith(NATIVE_WORKSPACE_OBSERVATION_PREFIX.rstrip()):
+            return None
+        try:
+            if self.blocked:
+                raise ValueError("BLOCKED_AFTER_REJECTION")
+            if len(raw_line.encode("utf-8")) > 4096:
+                raise ValueError("RAW_SIZE")
+
+            def unique(pairs):
+                value = {}
+                for key, item in pairs:
+                    if key in value:
+                        raise ValueError("JSON_DUPLICATE_KEY")
+                    value[key] = item
+                return value
+
+            if not line.startswith(NATIVE_WORKSPACE_OBSERVATION_PREFIX):
+                raise ValueError("PREFIX")
+            raw = json.loads(line[len(NATIVE_WORKSPACE_OBSERVATION_PREFIX):], object_pairs_hook=unique)
+            native_workspace_observation_row(raw, active_test)
+            order = [(stage, phase) for stage in NATIVE_WORKSPACE_OBSERVATION_TERMS
+                     for phase in ("before-event", "after-wait")]
+            if self.position >= len(order) or (raw["stage"], raw["phase"]) != order[self.position]:
+                raise ValueError("SEQUENCE")
+            self.position += 1
+            return raw_line
+        except (ValueError, TypeError, RecursionError) as error:
+            self.blocked = True
+            if self.rejections >= 8:
+                return ""
+            self.rejections += 1
+            if isinstance(error, json.JSONDecodeError):
+                reason = "JSON_SYNTAX"
+            elif isinstance(error, RecursionError):
+                reason = "JSON_DEPTH"
+            elif (type(error) is ValueError and len(error.args) == 1
+                  and type(error.args[0]) is str
+                  and error.args[0] in NATIVE_WORKSPACE_OBSERVATION_REASONS):
+                reason = error.args[0]
+            else:
+                reason = "UNKNOWN_VALIDATION"
+            return NATIVE_WORKSPACE_OBSERVATION_REJECTED + "INVALID_OBSERVATION:" + reason
+
+
+
 def bounded_log(raw_text):
     lines, receipts, failures = [], [], []
     case_events = 0
@@ -623,6 +809,7 @@ def bounded_log(raw_text):
     original_paste_wait_observed = False
     runtime_events = 0
     startup_events = 0
+    local_startup_events = 0
     startup_timed_tests = set()
     active_test = None
     documentation_events = 0
@@ -633,12 +820,18 @@ def bounded_log(raw_text):
     e07_guard = e07.LogGuard()
     readiness_guard = readiness.LogGuard()
     workspace_guard = WorkspaceObservationGuard()
+    native_workspace_guard = NativeWorkspaceObservationGuard()
     for raw_line in raw_text.splitlines():
         line = raw_line.strip()
         workspace_line = workspace_guard.observe(raw_line, active_test)
         if workspace_line is not None:
             if workspace_line:
                 lines.append(workspace_line)
+            continue
+        native_workspace_line = native_workspace_guard.observe(raw_line, active_test)
+        if native_workspace_line is not None:
+            if native_workspace_line:
+                lines.append(native_workspace_line)
             continue
         readiness_line = readiness_guard.observe(raw_line, active_test)
         if readiness_line is not None:
@@ -667,6 +860,7 @@ def bounded_log(raw_text):
                 lines.append(e07_boundary)
             active_test = (case.group(1).split(".")[1] + "/" + case.group(2)) if case.group(3) == "started." else None
             original_paste_wait_observed = False
+            local_startup_events = 0
             if active_test == RP40_UI_TEST:
                 rp40_ui_stage_index = 0
             case_events += 1
@@ -723,6 +917,11 @@ def bounded_log(raw_text):
                 lines.append(docs.REJECTED_PREFIX + "UNSUPPORTED_TEST_BOUNDARY")
             active_test = None
             original_paste_wait_observed = False
+        elif line.startswith(LOCAL_STARTUP_PREFIX) and local_startup_events < 8:
+            receipt = safe_local_startup(line, active_test)
+            if receipt is not None:
+                local_startup_events += 1
+                lines.append(LOCAL_STARTUP_PREFIX + json.dumps(receipt, sort_keys=True))
         elif line.startswith(STARTUP_TIMING_PREFIX) and len(startup_timed_tests) < 16:
             receipt = safe_startup_timing(line, active_test)
             if receipt and active_test not in startup_timed_tests:
@@ -755,7 +954,9 @@ def bounded_log(raw_text):
                 ((failure := PREVIEW_TRANSACTION_FAILURE_LINE.search(line))
                  or (failure := WORKSPACE_PRESENTATION_FAILURE_LINE.search(line))
                  or (failure := PREVIEW_PAGE_STATE_FAILURE_LINE.search(line))
-                 or (failure := ACTIONS_PROVIDER_CATALOG_FAILURE_LINE.search(line)))
+                 or (failure := ACTIONS_PROVIDER_CATALOG_FAILURE_LINE.search(line))
+                 or (failure := CURRENT_NATIVE_UNIT_FAILURE_LINE.search(line))
+                 or (failure := CURRENT_NATIVE_UI_FAILURE_LINE.search(line)))
                 and active_test == failure.group(1) + "/" + failure.group(3)):
             record = {"testId": failure.group(1) + "/" + failure.group(3), "sourceLine": int(failure.group(2)),
                       "failureCategory": failure_category(line[failure.end():])}
@@ -1034,12 +1235,14 @@ def collect(log_path, output_dir, implementation_sha, run_id, exit_code_path,
         "joinedEditorEvidence": joined_summary,
         "previewNativeEvidence": preview_summary,
         "documentationUIStates": [json.loads(line[len(docs.UI_STATE_PREFIX):]) for line in log_text.splitlines() if line.startswith(docs.UI_STATE_PREFIX)],
+        "localDocumentStartupObservations": [json.loads(line[len(LOCAL_STARTUP_PREFIX):]) for line in log_text.splitlines() if line.startswith(LOCAL_STARTUP_PREFIX)],
         "startupReceipts": [json.loads(line[len(STARTUP_PREFIX):]) for line in log_text.splitlines() if line.startswith(STARTUP_PREFIX)],
         "startupTimingTraces": [json.loads(line[len(STARTUP_TIMING_PREFIX):]) for line in log_text.splitlines() if line.startswith(STARTUP_TIMING_PREFIX)],
         "inputReceipts": [json.loads(line[len(INPUT_PREFIX):]) for line in log_text.splitlines() if line.startswith(INPUT_PREFIX)],
         "stockPasteDiagnostics": [json.loads(line[len(STOCK_PASTE_PREFIX):]) for line in log_text.splitlines() if line.startswith(STOCK_PASTE_PREFIX)],
         "nativeRuntimeEvents": [json.loads(line[len(RUNTIME_PREFIX):]) for line in log_text.splitlines() if line.startswith(RUNTIME_PREFIX)],
         "workspacePresentationObservations": [json.loads(line.strip()[len(WORKSPACE_OBSERVATION_PREFIX):]) for line in log_text.splitlines() if line.strip().startswith(WORKSPACE_OBSERVATION_PREFIX)],
+        "nativeWorkspacePresentationObservations": [json.loads(line.strip()[len(NATIVE_WORKSPACE_OBSERVATION_PREFIX):]) for line in log_text.splitlines() if line.strip().startswith(NATIVE_WORKSPACE_OBSERVATION_PREFIX)],
         "privacy": {"rawLogsPublished": False, "screenshotsPublished": False,
                     "sourceRequiresVerifiedEmptyReset": True, "startupReceiptsContainOnlyKnownControlState": True},
     }
