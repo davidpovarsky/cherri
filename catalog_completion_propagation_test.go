@@ -18,7 +18,8 @@ func TestP10_MobileCompletionUsesCanonicalActions(t *testing.T) {
 	loadStandardActions()
 
 	catalog := buildActionCatalog()
-	response := completeForMobile("", 0, 0)
+	// The mobile API uses one-based line and UTF-16 column coordinates.
+	response := completeForMobile("", 1, 1)
 	registry := schema.DefaultRegistry()
 	if response.SchemaFingerprint != registry.Fingerprint() {
 		t.Fatalf("completion schema fingerprint = %q, want %q", response.SchemaFingerprint, registry.Fingerprint())

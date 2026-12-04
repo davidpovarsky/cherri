@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `ddb37b48da7bf9054efeeedbab0a4f831da4289bea58d253ecb3744d0e67ee52`  
-**Total Actions:** 530  
+**Schema Fingerprint:** `02c4b4b6ace9d91a36d5402c55d186d52a4fc4ca734e0fc2ed8de9143cafb3f0`  
+**Total Actions:** 537  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -15,14 +15,15 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Contacts](#module-contacts) (4 actions)
 - [Controlflow](#module-controlflow) (7 actions)
 - [Device](#module-device) (10 actions)
-- [Documents](#module-documents) (20 actions)
-- [General](#module-general) (442 actions)
+- [Documents](#module-documents) (21 actions)
+- [General](#module-general) (446 actions)
 - [Intelligence](#module-intelligence) (1 actions)
 - [Location](#module-location) (1 actions)
 - [Mac](#module-mac) (1 actions)
 - [Math](#module-math) (4 actions)
 - [Media](#module-media) (6 actions)
 - [Pdf](#module-pdf) (1 actions)
+- [Scripting](#module-scripting) (2 actions)
 - [Settings](#module-settings) (5 actions)
 - [Sharing](#module-sharing) (1 actions)
 - [Shortcuts](#module-shortcuts) (6 actions)
@@ -706,6 +707,21 @@ closeNotesView(target: Text)
 
 ---
 
+### `createJournalAudioEntry`
+
+**Title:** Create Audio Journal Entry  
+**Apple Identifier:** `com.apple.journal.CreateEntryAudioIntent`  
+
+Opens Journal to create a new audio entry.
+
+```cherri
+createJournalAudioEntry()
+```
+
+**App Intent:** `CreateEntryAudioIntent` (Bundle: `com.apple.journal`)
+
+---
+
 ### `createNotesFolder`
 
 **Title:** Create Notes Folder  
@@ -1057,10 +1073,10 @@ addCalendar(name: Text)
 **Title:** Add Event  
 **Apple Identifier:** `is.workflow.actions.addnewevent`  
 
-Add a new calendar event.
+Add a new calendar event. Omit showWhenRun to use the native Show Compose Sheet default (true).
 
 ```cherri
-addEvent(title: Text, startDate?: AnyContent, endDate?: AnyContent, allDay?: Bool, location?: Text, calendar?: AnyContent, notes?: Text, alertTime?: Text, alertCustomTime?: AnyContent)
+addEvent(title: Text, startDate?: AnyContent, endDate?: AnyContent, allDay?: Bool, location?: Text, calendar?: AnyContent, notes?: Text, alertTime?: Text, alertCustomTime?: AnyContent, showWhenRun?: Bool)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
@@ -1074,6 +1090,7 @@ addEvent(title: Text, startDate?: AnyContent, endDate?: AnyContent, allDay?: Boo
 | `notes` | `Text` | No | - | `WFCalendarItemNotes` | - |
 | `alertTime` | `Text` | No | - | `WFAlertTime` | - |
 | `alertCustomTime` | `AnyContent` | No | - | `WFAlertCustomTime` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
 
 ---
 
@@ -4720,6 +4737,44 @@ getWifiDetail(detail: Text)
 
 ---
 
+### `getiTunesArtistDetail`
+
+**Title:** Get iTunes Artist Detail  
+**Apple Identifier:** `is.workflow.actions.properties.itunesartist`  
+**Returns:** `AnyContent`  
+
+Get a native detail of an iTunes artist.
+
+```cherri
+getiTunesArtistDetail(artist: AnyContent, detail: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `artist` | `AnyContent` | Yes | - | `WFInput` | - |
+| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Genre, Type, Store ID, Store URL, Artwork, Artwork URL, Name |
+
+---
+
+### `getiTunesProductDetail`
+
+**Title:** Get iTunes Product Detail  
+**Apple Identifier:** `is.workflow.actions.properties.itunesstore`  
+**Returns:** `AnyContent`  
+
+Get a native detail of an iTunes Store product.
+
+```cherri
+getiTunesProductDetail(product: AnyContent, detail: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `product` | `AnyContent` | Yes | - | `WFInput` | - |
+| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Artist, Price, Currency Code, Formatted Price, Release Date, Genre, Duration, Streamable, Is Explicit, Description, Store ID, Store URL, Artwork, Artwork URL, Name |
+
+---
+
 ### `hash`
 
 **Title:** Hash  
@@ -6694,6 +6749,24 @@ setAirplaneMode(status: Bool)
 
 ---
 
+### `setAlwaysOnDisplay`
+
+**Title:** Set Always On Display  
+**Apple Identifier:** `is.workflow.actions.display.always-on.set`  
+
+Set or toggle Always On Display on a supported iPhone. Show When Run keeps the native default.
+
+```cherri
+setAlwaysOnDisplay(status: Bool, showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `status` | `Bool` | Yes | - | `OnValue` | - |
+| `showWhenRun` | `Bool` | No | `true` | `ShowWhenRun` | - |
+
+---
+
 ### `setAnnounceNotifications`
 
 **Title:** Set Announce Notifications  
@@ -7896,6 +7969,23 @@ toggleAirplaneMode()
 
 ---
 
+### `toggleAlwaysOnDisplay`
+
+**Title:** Toggle Always On Display  
+**Apple Identifier:** `is.workflow.actions.display.always-on.set`  
+
+Set or toggle Always On Display on a supported iPhone. Show When Run keeps the native default.
+
+```cherri
+toggleAlwaysOnDisplay(showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `showWhenRun` | `Bool` | No | `true` | `ShowWhenRun` | - |
+
+---
+
 ### `toggleAnnounceNotifications`
 
 **Title:** Toggle Announce Notifications  
@@ -8694,6 +8784,48 @@ getPDFText(pdfFile: AnyContent, richText?: Bool = false, combinePages?: Bool = t
 | `combinePages` | `Bool` | No | `true` | `WFCombinePages` | - |
 | `headerText` | `Text` | No | - | `WFGetTextFromPDFPageHeader` | - |
 | `footerText` | `Text` | No | - | `WFGetTextFromPDFPageFooter` | - |
+
+---
+
+## Module: Scripting
+
+### `generateShortcut`
+
+**Title:** Generate Shortcut  
+**Apple Identifier:** `com.apple.shortcuts.GenerateShortcutAction`  
+**Returns:** `AnyContent`  
+
+Generates a new shortcut from a text description using Apple Intelligence.
+
+```cherri
+generateShortcut(prompt: Text, answer?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `prompt` | `Text` | Yes | - | `prompt` | - |
+| `answer` | `Text` | No | - | `answer` | - |
+
+**App Intent:** `GenerateShortcutAction` (Bundle: `com.apple.shortcuts`)
+
+---
+
+### `stopRunningShortcut`
+
+**Title:** Stop Running Shortcut  
+**Apple Identifier:** `com.apple.shortcuts.StopWorkflowAction`  
+
+Stops a running shortcut in the macOS Shortcuts app, optionally identifying its running context.
+
+```cherri
+stopRunningShortcut(context?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `context` | `Text` | No | - | `runningContextIdentifier` | - |
+
+**App Intent:** `StopWorkflowAction` (Bundle: `com.apple.shortcuts`)
 
 ---
 
