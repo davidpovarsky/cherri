@@ -257,6 +257,31 @@
         "sha256": "50704404014342d3ff2161428060e80e59b17d63c1a8d6a82d0134b7890bd6ed",
         "gitBlob": "2bc1abee2fc913f1b9d12a3d718354d7dc19e13a"
       }
+    },
+    {
+      "id": "reminder-images",
+      "sourceRepository": "davidpovarsky/cherri",
+      "sourceCommit": "b351b4f342a5530ef5ab4d12554abaa5739e5d13",
+      "manifestShape": "profiles",
+      "valueKind": "attachment",
+      "manifest": {
+        "path": "pure-pack-reminder-images/manifest.json",
+        "bytes": 9659,
+        "sha256": "b2e7933ca37d8314589691af806a0aefd5acf752db8f9ea0957c7f74ca086b16",
+        "gitBlob": "f3709fcd014688fa78d2ba6e3dcc5899979eea0d"
+      },
+      "module": {
+        "path": "pure-pack-reminder-images/reminder_images_setter.cherri",
+        "bytes": 372,
+        "sha256": "1e076f5e40cb2189cc15861688c58af33ba5504c44713d0450fcd0f958131841",
+        "gitBlob": "f69f8d944d995cbc7621d9267a4bb8321c99569a"
+      },
+      "verifier": {
+        "path": "pure-pack-reminder-images/verify_reminder_images.py",
+        "bytes": 4503,
+        "sha256": "3446fb06c98ce9fdbce28de78f5bb8c325e3d9d2911c203cf9d77f0cef452e16",
+        "gitBlob": "330b2509613c2cbd1b3eb212e82ca4f80a2a785b"
+      }
     }
   ]
 }
