@@ -1,0 +1,47 @@
+name: Original-object ordinary physical source qualification
+"on": create
+permissions:
+  contents: read
+concurrency:
+  group: cherri-original-source-qualification-a50114dd-20261203
+  cancel-in-progress: false
+jobs:
+  ordinary-source:
+    if: >-
+      github.repository == 'davidpovarsky/cherri' &&
+      github.event_name == 'create' &&
+      github.event.ref_type == 'branch' &&
+      github.event.ref == 'probe/cherri-p10r15-original-s2-qualification-a50114dd-20261203' &&
+      github.ref == 'refs/heads/probe/cherri-p10r15-original-s2-qualification-a50114dd-20261203' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact event controller
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the published original-object source with full history
+        uses: actions/checkout@v6
+        with:
+          ref: a50114dd7f681c6c007d8b97a487cd256a9cd5f4
+          path: producer
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Qualify the ordinary source and preserve actual Git originals
+        run: /usr/bin/python3 -I -B controller/tools/ci/original_source_qualification/qualify.py qualification
+      - name: Seal all original receipts and streams
+        if: always()
+        run: /usr/bin/python3 -I -B controller/tools/ci/original_source_qualification/qualify.py --seal
+      - name: Retain ordinary physical-source original evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-source-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-original-source-qualification-${{ github.run_id }}-1/evidence
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
