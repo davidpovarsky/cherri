@@ -1,0 +1,61 @@
+{
+  "R23": null,
+  "apiPublicMapOriginal": {
+    "bytes": 2513749,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/native-variable-provenance-publication-01/api-publication-02/published-file-map.original.json",
+    "sha256": "9fb6f85d0915a921c8694ca8161b6d075311102839faeed8ae01bcb967746fa2"
+  },
+  "apiPublicationOriginal": {
+    "bytes": 6006,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/native-variable-provenance-publication-01/api-publication-02/result.original.json",
+    "sha256": "2003a9b3eff241e706a1aae2bde26670cac59a3447456d669272791f7157f160"
+  },
+  "fileCount": 8771,
+  "filesSHA256": "5fd8194e645c6439354b83872e88994d003d643bf8fd472730d41dba94ecfae2",
+  "formalAcceptance": false,
+  "gitPush": null,
+  "normalConstructor": null,
+  "normalOriginalObjectPublisher": null,
+  "originalApiOperations": [
+    {
+      "bytes": 436861,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/native-variable-provenance-publication-01/api-publication-02/mutation-01.original.json",
+      "sha256": "a55aed81e937e8ced6103674134ac6922e313fa424a82065e64ec2abd5e98202"
+    },
+    {
+      "bytes": 874,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/native-variable-provenance-publication-01/api-publication-02/mutation-02.original.json",
+      "sha256": "3fdbc4250cade7a771d7ad0df8243b1698db04d8d452963a97e008bb3e595eff"
+    },
+    {
+      "bytes": 535,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/native-variable-provenance-publication-01/api-publication-02/mutation-03.original.json",
+      "sha256": "b95029227c417fcb729f8a99a2b5b71ad64d50633a32bfa1ec39aec9d6bdcbff"
+    }
+  ],
+  "originalPublicationSchema": "cherri-native-variable-provenance-api-publication/1",
+  "originalPublicationStatus": "PASS_NATIVE_VARIABLE_PROVENANCE_SOURCE_PUBLICATION_PENDING_QUALIFICATION",
+  "parents": [
+    "3d30c93a751a62af43ce4f0ed2a6e069b4c76ff0"
+  ],
+  "preservedGCPConstructorRefusal": {
+    "floorUnchanged": true,
+    "initialFreeFloorBytes": 5368709120,
+    "invocations": 0,
+    "scope": "Historical original413da4a9 source construction refusal; not a current native202 provenance invocation or current capacity observation."
+  },
+  "publicationClassificationMapping": {
+    "basis": "Authenticated three original API mutations create the single fork-registry provenance tree and one-parent child of actual implementation M, then update its owned ref with exact expected head and force false. Complete before/readback/after originals preserve all other refs and both mains. The original changes-list manifest, sourceCommit/sourceTree map, full preimage/candidate, source peer, publication schema/status and actual848 same-count census are retained. R23 keeps genuine reviewed implementation9d6; the fork registry preserves all prior77 actions and199 infrastructure entries and appends the actual external feature and stable implementation origins. All202 Swift identities remain source-only. This API-created provenance source remains unqualified.",
+    "originalResultUnchanged": true,
+    "originalStatus": "PASS_NATIVE_VARIABLE_PROVENANCE_SOURCE_PUBLICATION_PENDING_QUALIFICATION",
+    "schema": "cherri-api-publication-classification-mapping/1",
+    "sourceQualificationPerformed": false,
+    "typedAuthorityClassification": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE"
+  },
+  "publicationStatus": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE",
+  "schema": "cherri-api-source-hosted-authority/1",
+  "source": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+  "sourceQualification": null,
+  "sourceRef": "refs/heads/agent/cherri-p10r15-native-variable-integration-20261204",
+  "tree": "942005a6cef60a022fb8662b1ed42b1cbd8580fd"
+}
