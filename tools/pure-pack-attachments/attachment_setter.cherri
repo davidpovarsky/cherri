@@ -1,0 +1,7 @@
+// Opt-in external module for the original Pure compiler.
+// Native Calendar Attachments uses WFVariableParameterState, not a text value.
+action 'setters.calendarevents' pureSetEventAttachments(variable event: 'WFInput', variable attachments: 'WFCalendarEventContentItemAttachments') {
+    "WFContentItemPropertyName": "Attachments",
+    "Mode": "Set",
+    "ValueLabel": true
+}

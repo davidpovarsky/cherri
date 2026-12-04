@@ -1,0 +1,184 @@
+{
+  "schema": "pure-calendar-attachments-module/1",
+  "status": "SOURCE_READY_EXECUTION_PENDING",
+  "module": {
+    "path": "attachment_setter.cherri",
+    "bytes": 378,
+    "sha256": "99ae42e0ebb8c006176455a954e6be23deb9b3609b08796482938765f6a9fdd1",
+    "alias": "pureSetEventAttachments",
+    "actionIdentifier": "is.workflow.actions.setters.calendarevents",
+    "parameterKey": "WFCalendarEventContentItemAttachments",
+    "fixedProperty": "Attachments",
+    "fixedMode": "Set",
+    "fixedValueLabel": true
+  },
+  "sourceBase": "197a6cb3f9fca5baed094a6821e845b7565e0bde",
+  "sharedVerifier": {
+    "path": "tools/pure-pack-setters/verify_title_setters.py",
+    "bytes": 6641,
+    "sha256": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e",
+    "unchanged": true
+  },
+  "producer": {
+    "repository": "https://github.com/electrikmilk/cherri.git",
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "sourceTree": "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+    "sourceFileCount": 112,
+    "binarySHA256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09",
+    "buildReceiptSHA256": "98573d54cc3d17739062d77e24c8cebf4400fc2c0dc00d2815971644c50460c3",
+    "architecture": "x86_64",
+    "goVersion": "go version go1.24.13 linux/amd64",
+    "buildsForThisComponent": 0,
+    "historicalARM64ProducerCredit": false
+  },
+  "processHelper": {
+    "repository": "davidpovarsky/cherri",
+    "path": "tools/pure_remote/service.py",
+    "sourceCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+    "sha256": "f14022765a0ee23f98c98da66bad0717c466fe607ad4ae016275fd47cda3256a",
+    "unchanged": true
+  },
+  "nativeEvidence": {
+    "scope": "Existing parameter-class/state/default metadata and same-class serialization/roundtrip probes; no new native Calendar/File setter execution.",
+    "sources": [
+      {
+        "path": "docs/apple-runtime/macos-27/apple-runtime-snapshot.json",
+        "sha256": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f",
+        "bytes": 4856262
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/parameter-encodings.json",
+        "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969",
+        "bytes": 520474
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-table.json",
+        "sha256": "b9dd843f63ba90e24739027017178cbf09ef602538b1f9337d92e4407d5138fc",
+        "bytes": 31463
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-roundtrips.json",
+        "sha256": "4dd8d47dffe0fb6dbf3c1dbf2bcf135fc7e0168dc4db1c5222d5a7f8e1490cdd",
+        "bytes": 18417
+      }
+    ],
+    "parameterRecordPath": "actionParameters.is.workflow.actions.setters.calendarevents[4]",
+    "parameterClass": "WFVariablePickerParameter",
+    "singleStateClass": "WFVariableParameterState",
+    "serializationProbePath": "stateClasses.WFVariableParameterState.variable:ActionOutput",
+    "roundtripPath": "results.WFVariableParameterState.attachment(output)",
+    "filePickerIdentifier": "is.workflow.actions.file.select",
+    "filePickerParameter": "SelectMultiple",
+    "nativeRuntimeCredit": false
+  },
+  "upstreamEvidence": {
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "sources": [
+      {
+        "path": "actions/calendar.cherri",
+        "sha256": "a5630933a0f0a9b1d5357d286750479858db8cd9e444f2be2d458cb56f0f57ce",
+        "bytes": 5531,
+        "sourceBoundaries": [
+          {
+            "startLine": 31,
+            "endLine": 53
+          }
+        ]
+      },
+      {
+        "path": "actions/documents.cherri",
+        "sha256": "2729cbd74c60932de13457cfac51fea1350249a3b5e0a81b6ece1838470110d8",
+        "bytes": 5532,
+        "sourceBoundaries": [
+          {
+            "startLine": 46,
+            "endLine": 49
+          }
+        ]
+      },
+      {
+        "path": "action.go",
+        "sha256": "340c28df353b285b7522084219ee994fefc4e5ad5e6d8412967fb4f33592d7f8",
+        "bytes": 37925,
+        "sourceBoundaries": [
+          {
+            "startLine": 240,
+            "endLine": 263
+          },
+          {
+            "startLine": 423,
+            "endLine": 475
+          }
+        ]
+      },
+      {
+        "path": "shortcutgen.go",
+        "sha256": "4bd305db92ac345ff9eaa24466e445a43faf6de63dad8c4d6d248c133cdc8b54",
+        "bytes": 34346,
+        "sourceBoundaries": [
+          {
+            "startLine": 392,
+            "endLine": 395
+          },
+          {
+            "startLine": 396,
+            "endLine": 482
+          },
+          {
+            "startLine": 655,
+            "endLine": 693
+          }
+        ]
+      }
+    ],
+    "limitation": "The original editEvent enum includes Attachments, but its text newValue is bound to WFCalendarEventContentItemStartDate. Original selectFile emits explicit Boolean SelectMultiple through the unchanged parameter encoder."
+  },
+  "authoringContract": {
+    "inputForm": "Earlier named ActionOutput in exact WFTextTokenAttachment envelope",
+    "restrictionIsNativeUniverse": false,
+    "runtimeContentTypesVerified": false,
+    "globalMutableAggrandizedAndNilInputs": "UNSUPPORTED_FAIL_CLOSED",
+    "literalListDictionaryAndTokenStringInputs": "UNSUPPORTED_FAIL_CLOSED",
+    "fixedOperation": "Set",
+    "sourceOrFileNormalization": false,
+    "minimumOSClaim": false
+  },
+  "plannedQualification": {
+    "expectedFixtureExitCodes": {
+      "acceptance": 0,
+      "original-event-attachments": 0,
+      "reject-extra-mode": 1,
+      "reject-literal-attachments": 1,
+      "reject-structured-attachments": 1,
+      "shortcut-input": 0,
+      "nil-attachments": 0
+    },
+    "originalCompilerInvocations": 7,
+    "originalArtifactMethods": 10,
+    "completeExpectedActions": 7,
+    "setterCalls": 4,
+    "uniqueUUIDs": 7,
+    "namedBackwardReferences": 8,
+    "wholeHeaderCompared": true,
+    "allParametersAndScalarTypesCompared": true,
+    "nativeRuntimeCredit": false
+  },
+  "componentTestIDs": [
+    "__main__.AttachmentWireTests.test_cli_reads_exact_original_or_synthetic_bytes_without_modification",
+    "__main__.AttachmentWireTests.test_duplicate_forward_and_invalid_uuid_references_are_rejected",
+    "__main__.AttachmentWireTests.test_global_mutable_aggrandized_and_extra_envelope_fields_fail_closed",
+    "__main__.AttachmentWireTests.test_missing_or_fabricated_producer_names_and_ids_are_rejected",
+    "__main__.AttachmentWireTests.test_native_rejected_scalar_structured_and_token_string_shapes_fail_closed",
+    "__main__.AttachmentWireTests.test_native_sources_module_and_frozen_reference_guard_have_exact_hashes",
+    "__main__.AttachmentWireTests.test_native_variable_state_and_file_picker_boolean_contracts",
+    "__main__.AttachmentWireTests.test_property_mode_wrong_key_and_boolean_value_label_are_strict",
+    "__main__.AttachmentWireTests.test_repeated_file_outputs_and_chained_events_preserve_identities",
+    "__main__.AttachmentWireTests.test_whole_graph_rejects_changed_boolean_types_parameters_links_and_header"
+  ],
+  "verification": {
+    "status": "NOT_RUN",
+    "sourcePeer": "PENDING",
+    "originalCompilerInvocations": 0,
+    "originalArtifactMethodsExecuted": 0
+  }
+}

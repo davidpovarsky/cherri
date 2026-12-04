@@ -1,0 +1,12 @@
+#include 'actions/documents'
+#include '../attachment_setter.cherri'
+
+// Compile-only: the event is synthetic and the File pickers are never executed.
+const event = "public synthetic event placeholder"
+const fileOne = selectFile(false)
+const fileMany = selectFile(true)
+
+const eventSingle = pureSetEventAttachments(event, fileOne)
+const eventRepeated = pureSetEventAttachments(event, fileOne)
+const eventMultiple = pureSetEventAttachments(event, fileMany)
+const eventChained = pureSetEventAttachments(eventSingle, fileMany)

@@ -1,0 +1,3 @@
+#include '../attachment_setter.cherri'
+const event = "public synthetic event placeholder"
+const result = pureSetEventAttachments(event, {"synthetic": true})
