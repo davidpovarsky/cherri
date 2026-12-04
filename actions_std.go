@@ -111,6 +111,69 @@ var actions = map[string]*actionDefinition{
 		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
 		emittedKeys:      []string{"UUID"},
 	},
+	"deleteShortcuts": {
+		doc: selfDoc{
+			title:       "Delete Shortcuts",
+			description: "Deletes shortcuts from a shortcut-producing action output. Literal entities and lists are not supported.",
+			category:    "scripting",
+			subcategory: "Shortcuts",
+		},
+		appIdentifier: "com.apple.shortcuts",
+		identifier:    "DeleteWorkflowAction",
+		appIntent:     appleAppIntent("Shortcuts", "com.apple.shortcuts", "DeleteWorkflowAction"),
+		parameters: []parameterDefinition{
+			{name: "shortcuts", key: "entities", validType: Arr},
+		},
+		check: func(args []actionArgument, _ *actionDefinition) {
+			if len(args) == 0 {
+				return
+			}
+			const unsupported = "deleteShortcuts expects the output of a shortcut-producing action, such as getShortcuts(). Literal entities, lists and Ask are not supported."
+			modified := func(reference varValue) bool {
+				return reference.getAs != "" || reference.coerce != "" || reference.coerceFirst || reference.selected != nil
+			}
+			plainOutput := func(descriptor *ReferenceDescriptor) bool {
+				return descriptor.Kind == "ActionOutput" && descriptor.OutputUUID != "" &&
+					descriptor.OutputName != "" && descriptor.VariableName == "" &&
+					descriptor.TriggerIdentifier == "" && descriptor.Prompt == "" &&
+					len(descriptor.Aggrandizements) == 0
+			}
+			argument := args[0]
+			seen := map[string]bool{}
+			for argument.valueType == Variable {
+				reference, ok := argument.value.(varValue)
+				if !ok || modified(reference) {
+					parserError(unsupported)
+					return
+				}
+				if reference.descriptor != nil {
+					if !plainOutput(reference.descriptor) {
+						parserError(unsupported)
+					}
+					return
+				}
+				name, named := reference.value.(string)
+				source, found := variables[name]
+				if !named || !found || seen[name] || !source.constant || modified(source) {
+					parserError(unsupported)
+					return
+				}
+				seen[name] = true
+				if source.descriptor != nil {
+					if !plainOutput(source.descriptor) {
+						parserError(unsupported)
+					}
+					return
+				}
+				argument = actionArgument{valueType: source.valueType, value: source.value}
+			}
+			if _, ok := argument.value.(action); argument.valueType != Action || !ok {
+				parserError(unsupported)
+			}
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
 	"stopRunningShortcut": {
 		doc: selfDoc{
 			title:       "Stop Running Shortcut",
