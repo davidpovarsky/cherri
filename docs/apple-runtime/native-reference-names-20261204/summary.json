@@ -1,0 +1,161 @@
+{
+  "schema": "qualified-native-preview-component-summary/1",
+  "component": "names",
+  "status": "PASS_FOCUSED_FOUNDATION_AND_SDK_COMPONENT",
+  "implementationCommit": "eb47c870e245a2643a7666739ebc7a0d0a2eea67",
+  "implementationTree": "b83e1b27a9a175241722ad8309571933c87a3822",
+  "baseCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+  "branch": "supplementary/native-reference-names-67096aab",
+  "sourceFiles": [
+    {
+      "path": "ios/CherriApp/Preview/NativeRichValue.swift",
+      "bytes": 9668,
+      "sha256": "cd078173249161f015e1fc40fcbf8b51923336736452b312d7a5b4087eb3ad8e",
+      "gitBlob": "c239d647552ac8ce238daabc1f4fc243f1e4d0a5",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/CherriTests/NativeRichReferenceNameTests.swift",
+      "bytes": 9416,
+      "sha256": "a61dfefaa8b139ef9f497bd00480584b7923569de53c0cf7bcb85924f69b9cc8",
+      "gitBlob": "9a70adecf28d48654d5e26a94956d765c2bf1ef4",
+      "mode": "100644"
+    }
+  ],
+  "qualification": {
+    "executor": "Primary Apple owner; original results reused without replay",
+    "startedUTC": "2026-12-04T13:05:40.060493+00:00",
+    "finishedUTC": "2026-12-04T13:05:51.838892+00:00",
+    "receiptSHA256": "12fc36e2a1690db20d263870e3c45b1f219efe33d5a49e497f4a3bc8ce1da332",
+    "manifestSHA256": "19fd4645ca15336096445663c1e5ecfb42ed719d501979fdc90d854d0d419fd4",
+    "driverSHA256": "5ccba1f21e70ae286294e05d547f7752e61e2a75da8e3caa403c19b6d593dad9",
+    "commands": 11,
+    "commandStreams": 22,
+    "originalCoreFiles": 49,
+    "originalCoreBytes": 916064,
+    "inputFiles": 8,
+    "allInputBytesBeforeAfterAndOwnFrozenRecipeExact": true,
+    "actualSDK": "iPhoneSimulator27.0.sdk",
+    "deploymentTarget": "arm64-apple-ios17.0-simulator",
+    "testTransforms": [
+      {
+        "path": "NativeRichReferenceNameTests.swift",
+        "kind": "Remove exactly one @testable import Cherri line; no method or assertion substitution.",
+        "originalSHA256": "a61dfefaa8b139ef9f497bd00480584b7923569de53c0cf7bcb85924f69b9cc8",
+        "compiledSHA256": "8785d578a0711679699906cc4abc93e705f5a2da589386168a6886e073bfdc7f"
+      }
+    ],
+    "lanes": {
+      "baseline": {
+        "testIDs": [
+          "NativeRichReferenceNameTests/testActionOutputNamesAndProducerFallbackKeepTheirOriginalIdentity",
+          "NativeRichReferenceNameTests/testActualGlobalTypesKeepOriginalLabelsIconsAndPrompt",
+          "NativeRichReferenceNameTests/testAuthoredUnicodeAndModifierTextRemainByteExact",
+          "NativeRichReferenceNameTests/testNamedVariablesKeepAuthoredGlobalSpellingsAcrossOriginalForms",
+          "NativeRichReferenceNameTests/testOpaqueFieldsAndAmbiguousProducersKeepConservativeFallbacks",
+          "NativeRichReferenceNameTests/testTokenNamesPreserveUTF16PositionsAndSurroundingSourceText"
+        ],
+        "outcomes": {
+          "NativeRichReferenceNameTests/testActionOutputNamesAndProducerFallbackKeepTheirOriginalIdentity": "failed",
+          "NativeRichReferenceNameTests/testActualGlobalTypesKeepOriginalLabelsIconsAndPrompt": "passed",
+          "NativeRichReferenceNameTests/testAuthoredUnicodeAndModifierTextRemainByteExact": "passed",
+          "NativeRichReferenceNameTests/testNamedVariablesKeepAuthoredGlobalSpellingsAcrossOriginalForms": "failed",
+          "NativeRichReferenceNameTests/testOpaqueFieldsAndAmbiguousProducersKeepConservativeFallbacks": "failed",
+          "NativeRichReferenceNameTests/testTokenNamesPreserveUTF16PositionsAndSurroundingSourceText": "failed"
+        },
+        "passed": 2,
+        "failed": 4,
+        "skipped": 0,
+        "executableSHA256": "bf8e7c09d6a157040959789a92d763c36ea07982ebdece38b3398d6e2af78ae3",
+        "executableBytesIndependentlyRead": 385768,
+        "actualResourcesMatchStagedInputs": true
+      },
+      "candidate": {
+        "testIDs": [
+          "NativeRichReferenceNameTests/testActionOutputNamesAndProducerFallbackKeepTheirOriginalIdentity",
+          "NativeRichReferenceNameTests/testActualGlobalTypesKeepOriginalLabelsIconsAndPrompt",
+          "NativeRichReferenceNameTests/testAuthoredUnicodeAndModifierTextRemainByteExact",
+          "NativeRichReferenceNameTests/testNamedVariablesKeepAuthoredGlobalSpellingsAcrossOriginalForms",
+          "NativeRichReferenceNameTests/testOpaqueFieldsAndAmbiguousProducersKeepConservativeFallbacks",
+          "NativeRichReferenceNameTests/testTokenNamesPreserveUTF16PositionsAndSurroundingSourceText"
+        ],
+        "outcomes": {
+          "NativeRichReferenceNameTests/testActionOutputNamesAndProducerFallbackKeepTheirOriginalIdentity": "passed",
+          "NativeRichReferenceNameTests/testActualGlobalTypesKeepOriginalLabelsIconsAndPrompt": "passed",
+          "NativeRichReferenceNameTests/testAuthoredUnicodeAndModifierTextRemainByteExact": "passed",
+          "NativeRichReferenceNameTests/testNamedVariablesKeepAuthoredGlobalSpellingsAcrossOriginalForms": "passed",
+          "NativeRichReferenceNameTests/testOpaqueFieldsAndAmbiguousProducersKeepConservativeFallbacks": "passed",
+          "NativeRichReferenceNameTests/testTokenNamesPreserveUTF16PositionsAndSurroundingSourceText": "passed"
+        },
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "executableSHA256": "036e07e88269e8ff41fac213bca959b52aa82db791ebffc03357a9b4b16cab7e",
+        "executableBytesIndependentlyRead": 385448,
+        "actualResourcesMatchStagedInputs": true
+      }
+    }
+  },
+  "sourceDriverPeers": {
+    "sourceSHA256": "35e867f072eea27ac152ff9ae8597e7f3716b9a34a2e73d3d4eae15e3ad38e0a",
+    "driverSHA256": "86015a556fc1089830081b286734fceb75ac5583e85a11a41d9c429cb708c1f5",
+    "executionClaim": "These were pre-execution source/recipe reviews; no test run is attributed to these peers."
+  },
+  "ownerOriginalReadback": {
+    "bindingSHA256": "5d276b741314b1da32bdf1758e4658375248c88867ed56979cf0e4647cb7e567",
+    "primaryHandoffSHA256": "0f267f68b5b154ca902a005e72d43bfde28d6a97b03d156912d5729f96bcec0d",
+    "uniqueFilesAcrossBothComponents": 129,
+    "primaryCoreFilesAcrossBothComponents": 98,
+    "commandStreamsAcrossBothComponents": 44,
+    "actualMachOBinariesReadAcrossBothComponents": 3,
+    "testReplays": 0,
+    "candidateImports": 0,
+    "boundary": "Owner readback of the transferred original bytes; no new app or native acceptance."
+  },
+  "ownerCanonicalReadback": {
+    "fullGitTreeLeaves": 8772,
+    "fullGitLeafMapSHA256": "07184316954aad4a0020f3aaea187cc22faa47163ee13de914bdfb55b7adefba",
+    "allSourceBodiesRefParentAndTreeExact": true,
+    "boundary": "Owner Git publication verification, distinct from the original qualification."
+  },
+  "historicalOwnMac1Attempts": {
+    "status": "NOT_RUN_PRE_SPAWN_BLOCKED",
+    "preservedSeparately": true,
+    "supersededByLaterPrimaryQualification": true,
+    "testExecutionsInThoseAttempts": 0
+  },
+  "privateCustody": {
+    "archiveSHA256": "7fcec0624e433cced6971daf6efaa8adfc5145306d29b39ab8313b4aa6700bdd",
+    "archiveBytes": 3240321,
+    "archiveMembers": 230,
+    "inventorySHA256": "1062312530ecb15df969a45e01fcf7ad53d64788919ab6f8b49370c8ebf21fe5",
+    "allMemberBytesOwnerVerified": true,
+    "durableSaveConfirmed": true,
+    "publicRawArtifacts": false,
+    "boundary": "Combined private originals for both components, including prior blocked attempts and actual test binaries; no raw member is published here."
+  },
+  "limits": [
+    "Focused Foundation XCTest and installed SDK typecheck; no Cherri app, rendered SwiftUI, simulator, iPhone/iPad, accessibility runtime, finalC or TestFlight acceptance.",
+    "No compiler, outputMode, Nothing, action-catalog or source-editor transaction change.",
+    "Original source, test and receipt bytes remain immutable; no qualification rerun."
+  ],
+  "behavior": {
+    "change": "Remove only name-based global-label lookup; keep proven wire Type lookup.",
+    "authoredNames": "Variable and ActionOutput names matching Ask, CurrentDate, DeviceDetails or ShortcutInput remain authored names.",
+    "preserved": "Strict wire validation, UTF16 spans, UUID/producer ownership, Prompt, modifiers, navigation metadata and opaque fallback.",
+    "originalRichTestsSHA256": "e138f892063d86be8ac524107bedadf7cc9dab82dcc3dc86b616d6ee8ba9fdbb",
+    "originalRichTestsExecuted": false,
+    "uniqueNewTestMethods": 6
+  },
+  "modelDependency": {
+    "sourceCommit": "5175d7fb890b93b56af49b4cc0dffa833812f582",
+    "publishedEvidenceTip": "6cbbb9432005a42a869fcee5db985cda04d90103",
+    "path": "ios/CherriApp/Preview/NativeShortcutPresentation.swift",
+    "gitBlob": "c166cef9b970560f92e89d54949fbdd0a6f3caa3",
+    "sha256": "79def06bcb543e8054cf2d4e264ed131deffe409bc331091b8f3d8f1f7968ea4",
+    "sameCompleteModelInBothLanes": true,
+    "publishedInThisPatch": false,
+    "boundary": "The patch is based on06bc; its focused proof explicitly stages the current approved original model from5175/6cbbb. This is not a claim that the untouched full06bc tree or a full app was qualified."
+  },
+  "originalVariableMetadataSHA256": "989eab4cc4f4325554bfe90de2c8e41d72bfbe301e24ef71b586bff0ebd0234e"
+}
