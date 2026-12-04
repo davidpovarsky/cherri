@@ -2057,6 +2057,7 @@ var actions = map[string]*actionDefinition{
 				replaceAppIDs(args[:1], definition)
 			}
 		},
+		makeParams: makeOpenAppParameters,
 		appendParamsFunc: func(args []actionArgument) map[string]any {
 			if len(args) == 0 {
 				return map[string]any{}

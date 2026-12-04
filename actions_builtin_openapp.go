@@ -14,3 +14,15 @@ func openAppWindowingFormatParameter() parameterDefinition {
 		validType: String, enum: "openAppWindowingFormat", optional: true,
 	}
 }
+
+// makeOpenAppParameters preserves the ordinary argument encoder, then gives
+// this native enum its direct reference carrier. The original app-selection
+// callback is still called once by getActionParameters before this map is merged.
+func makeOpenAppParameters(args []actionArgument) map[string]any {
+	params := make(map[string]any)
+	makeActionParams(args, params)
+	if len(args) > 2 && args[2].valueType == Variable {
+		params["WFWindowingFormat"] = paramValue(args[2], Variable)
+	}
+	return params
+}
