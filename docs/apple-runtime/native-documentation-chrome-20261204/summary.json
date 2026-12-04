@@ -1,0 +1,123 @@
+{
+  "schema": "cherri-documentation-chrome-public-summary/v1",
+  "kind": "BOUNDED_SUMMARY_NOT_ORIGINAL_EXECUTION_RECEIPT",
+  "implementationCommit": "f9cf64ae6d679f26ceeb7546a86495e879e53879",
+  "implementationTree": "c42e544e9c85d3e05b8a384ec0d4f8fbc9c60b8a",
+  "parentCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+  "sourceFiles": [
+    {
+      "path": "ios/CherriApp/Documentation/DocumentationSearchView.swift",
+      "bytes": 8230,
+      "sha256": "01192165c4b4b984d1fcdb08100adf0629dc44706265dbd29b744dae9b2f3e29",
+      "gitBlobSHA": "bd0dc7927f2f527c4d07d3c684762f7099952b6e"
+    },
+    {
+      "path": "ios/CherriApp/Documentation/DocumentationText.swift",
+      "bytes": 1259,
+      "sha256": "302b099f28d7d4d96b8d0b21ce7d9938cd4c096aca79a5231f70749e4de22d7f",
+      "gitBlobSHA": "f37f59d66e0472f2574114546a4bacf062b93239"
+    },
+    {
+      "path": "ios/CherriApp/Resources/en.lproj/Documentation.strings",
+      "bytes": 1004,
+      "sha256": "8c64f5e7ddc461ad022b848455f5d512b3bc5d52c0d3c87f0466538518f0a506",
+      "gitBlobSHA": "89f2366af005179ab6835a9779e0952436d447e2"
+    },
+    {
+      "path": "ios/CherriApp/Resources/he.lproj/Documentation.strings",
+      "bytes": 1156,
+      "sha256": "3afa89b61d47de33efa8c29d1d8ac985f7077fa307e985601cc054550b789202",
+      "gitBlobSHA": "c855df75693c53fad2f66f439d92170ce63ee183"
+    },
+    {
+      "path": "ios/CherriTests/DocumentationTextTests.swift",
+      "bytes": 4110,
+      "sha256": "64c0952fd406039245c1744055b96e8179c93a2ea726de68e0f30e7c3ac1a247",
+      "gitBlobSHA": "5890902116e21bc7f18871b584f8f24d84b1b568"
+    }
+  ],
+  "localization": {
+    "tables": [
+      "en",
+      "he"
+    ],
+    "uniqueKeysPerTable": 14,
+    "scope": "Interface chrome and known documentation error presentation only. Original content, source index, examples, query/ranking/filter behavior and native control identities are preserved."
+  },
+  "verification": {
+    "status": "PASS_COMPONENT_ONLY",
+    "originalReceiptSHA256": "1032b9ea318d40c669a283a9be56be845db783019722310ada1e88ad3554a5f4",
+    "manifestSHA256": "e1c3123c336b4c976b7e7758a5253b59ea0dae4c28653e028087425aa3eee9be",
+    "qualificationDriverSHA256": "66e00fdfbef7619dc50d87485e1814395da03c44346876b603029fd2ef51b778",
+    "startedUTC": "2026-12-04T11:02:02.505291+00:00",
+    "finishedUTC": "2026-12-04T11:02:14.252366+00:00",
+    "inputCount": 9,
+    "sourceInputsUnchanged": true,
+    "tests": [
+      {
+        "identity": "DocumentationTextTests/testActualResourcesPreserveEnglishAndTranslateHebrewChrome",
+        "status": "passed"
+      },
+      {
+        "identity": "DocumentationTextTests/testMissingTableFallsBackToReadableEnglish",
+        "status": "passed"
+      },
+      {
+        "identity": "DocumentationTextTests/testOfflineVersionRemainsExactInBothLanguages",
+        "status": "passed"
+      },
+      {
+        "identity": "DocumentationTextTests/testOnlyKnownDocumentationErrorsAreLocalized",
+        "status": "passed"
+      }
+    ],
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "sdk": "iPhoneSimulator27.0",
+    "deploymentTarget": "17.0",
+    "target": "arm64-apple-ios17.0-simulator",
+    "iosTypecheckExit": 0,
+    "resourceLintExits": {
+      "en": 0,
+      "he": 0
+    },
+    "foundationTestImportTransform": "Remove exactly one @testable import Cherri line; compile the unchanged four methods with the original production types in one module.",
+    "testSourceOriginalSHA256": "64c0952fd406039245c1744055b96e8179c93a2ea726de68e0f30e7c3ac1a247",
+    "testSourceCompiledSHA256": "b26c5f3bef2b745d69548ed1fa066ff878f9a79d94410fb5f47fd393a8cc3937",
+    "resourcesInFocusedBundleSHA256": {
+      "en": "8c64f5e7ddc461ad022b848455f5d512b3bc5d52c0d3c87f0466538518f0a506",
+      "he": "3afa89b61d47de33efa8c29d1d8ac985f7077fa307e985601cc054550b789202"
+    }
+  },
+  "reviews": {
+    "sourceSHA256": "40750325a0c06405fafc9048da6ae8752bfd1926ccdb2b12d294bb15dd183262",
+    "driverSHA256": "42be187679b86dd49762ee350e77fe7a6ad7e395d59c14108b527e25345622f7",
+    "executionSHA256": "88c3bbdc6624dd6a84d5c2d558682fec524e0091f8f530cdcda085cc75d71ad1",
+    "executionScope": "Original receipt, all 22 command streams, all 9 recorded inputs before/after/live, transformed test and two bundle resources; no executable byte read or native app run by reviewer."
+  },
+  "preservedOriginalIndexSHA256": "0c18efbdc28dd92af6ad35f4e9b83f183a7245f08cadc48abead7beb324e34e1",
+  "limits": [
+    "Foundation tests load exact production strings files in a minimal test bundle; they do not run the Cherri app.",
+    "The SDK typecheck covers the original complete DocumentationSearchView and DocumentationIndex plus the new helper; it does not link or launch the full app.",
+    "Rendered Hebrew/RTL layout, VoiceOver, iPhone/iPad interaction and the ordinary native/release suites are not claimed by this component proof.",
+    "Native layout direction continues to use the original SwiftUI environment; no custom RTL renderer was added.",
+    "This isolated successor is not an additional waiting condition for primary integration or release."
+  ],
+  "privateCustody": {
+    "originalsPublishedHere": false,
+    "custodyKey": "documentation-chrome-qualification-20261204",
+    "retainedItems": "Original command streams, result, outer admission/execution records, qualification scripts and independent reviews are privately archived. Repository input copies remain in source Git and on the authorized build host; their exact before/after/live hashes are retained. The original executable remains on that host.",
+    "archiveSHA256": "9b1de6af27fe570e6cfd5e5a359f442fce643c36fbfb4295eb76a4f86911890a",
+    "archiveMembers": 43,
+    "originalCommandStreams": 22,
+    "allFiveOuterOriginalsReceived": true,
+    "archiveSaved": true
+  },
+  "sourcePublication": {
+    "canonicalRefAndFiveBlobReadback": "PASS",
+    "rawArchivesOrRasterOrAXOrLogsAdded": false
+  }
+}
