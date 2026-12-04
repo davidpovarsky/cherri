@@ -142,7 +142,12 @@ func appleBuiltinGraphError(root map[string]any, tc appleBuiltinCompileCase, leg
 	}
 	params, ok := action["WFWorkflowActionParameters"].(map[string]any)
 	if !ok {
-		return fmt.Errorf("missing native parameter dictionary")
+		// The original V2 emitter omits an empty parameter dictionary.
+		// Admit that exact field absence only for an all-optional call.
+		if _, present := action["WFWorkflowActionParameters"]; present || len(tc.explicit) != 0 || tc.inputKey != "" {
+			return fmt.Errorf("missing native parameter dictionary")
+		}
+		params = map[string]any{}
 	}
 	allowed := map[string]bool{"UUID": true, "CustomOutputName": true}
 	for key, want := range tc.explicit {

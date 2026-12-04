@@ -2,6 +2,9 @@
 Photos Actions
 */
 
+// [Doc]: Post to Shared Album: Opens the native shared-album posting interface for the supplied photos. Requires Photos and user interaction.
+action 'com.apple.mobileslideshow.StreamShareService' postToSharedAlbum(variable photos: 'ImageInput')
+
 // [Doc]: Create Album
 action 'photos.createalbum' createAlbum(text name: 'AlbumName', variable ?images: 'WFInput')
 

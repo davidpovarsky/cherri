@@ -1,0 +1,719 @@
+{
+  "source": {
+    "nativeJSONSHA256": "26f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3",
+    "parameterStatesSHA256": "06b366298ff47ce08d60120cc09a888a6c34b80e69773bf8642a704e60aacaad",
+    "wireRoundTripSHA256": "b2a27298848ee5ebe4fd4a52411e2c9d50d91d080db902309f17c3f33a29f511",
+    "macOS": "27.0",
+    "build": "26A428",
+    "runtimeExecuted": false,
+    "evidenceKind": "Original Apple definitions and native parameter-state serialization; actions were not executed."
+  },
+  "actions": {
+    "is.workflow.actions.getonscreencontext": {
+      "ActionClass": "WFOnScreenContextAction",
+      "ActionKeywords": "on|screen|context|visible|app|entity|ui|element|text|content|focused|calendar|contact|mail|message|photo|reminder|note|file|voice|memo|web|page",
+      "Description": {
+        "DescriptionResult": "The on-screen content that matches the specified type.",
+        "DescriptionSummary": "Finds content that is currently visible on-screen like images, calendar events, URLs, and more."
+      },
+      "DisabledOnPlatforms": [
+        "Watch"
+      ],
+      "FillingProvider": "WFBundledActionProvider",
+      "IconColor": "Pink",
+      "IconSymbol": "text.viewfinder",
+      "IconSymbolColor": "White",
+      "Name": "Get What’s On Screen",
+      "Output": {
+        "DisclosureLevel": "Public",
+        "Multiple": true,
+        "OutputName": "On-Screen Content",
+        "Types": [
+          "WFContentItem",
+          "WFStringContentItem",
+          "WFURLContentItem",
+          "WFCalendarEventContentItem",
+          "WFContactContentItem",
+          "WFEmailContentItem",
+          "WFMessageContentItem",
+          "WFPhotoMediaContentItem",
+          "WFReminderContentItem",
+          "WFLinkEntityContentItem"
+        ]
+      },
+      "Parameters": [
+        {
+          "AllowsEmptyValue": false,
+          "AllowsMultipleValues": false,
+          "Class": "WFOnScreenContextResultTypePickerParameter",
+          "DefaultValue": "Images",
+          "DisallowedVariableTypes": [
+            "Ask",
+            "Variable"
+          ],
+          "Key": "WFOnScreenContextResultType",
+          "Label": "Type",
+          "Prompt": "What type of context?"
+        },
+        {
+          "Class": "WFEnumerationParameter",
+          "DefaultValue": "All Visible",
+          "DisallowedVariableTypes": [
+            "Ask",
+            "Variable"
+          ],
+          "Items": [
+            "All Visible",
+            "Focused App Only"
+          ],
+          "Key": "WFOnScreenContextScope",
+          "Label": "Scope",
+          "Prompt": "What scope?",
+          "RequiredResources": [
+            {
+              "WFDeviceIdiom": "Desktop",
+              "WFResourceClass": "WFDeviceIdiomResource"
+            }
+          ]
+        },
+        {
+          "Class": "WFSwitchParameter",
+          "DefaultValue": false,
+          "DisallowedVariableTypes": [
+            "Ask",
+            "Variable"
+          ],
+          "Key": "WFOnScreenContextLimitEnabled",
+          "Label": "Limit",
+          "Prompt": "Limit results?"
+        },
+        {
+          "Class": "WFStepperParameter",
+          "DefaultValue": 5,
+          "DisallowedVariableTypes": [
+            "Ask",
+            "Variable"
+          ],
+          "Key": "WFOnScreenContextLimit",
+          "MaximumValue": 100,
+          "MinimumValue": 1,
+          "Prompt": "How many items?",
+          "RequiredResources": [
+            {
+              "WFParameterKey": "WFOnScreenContextLimitEnabled",
+              "WFParameterValue": true,
+              "WFResourceClass": "WFParameterRelationResource"
+            }
+          ],
+          "StepperNoun": "%d Items",
+          "StepperPrefix": "Get"
+        }
+      ],
+      "ParameterSummary": {
+        "format": "Get on-screen ${WFOnScreenContextResultType}"
+      },
+      "RequiredResources": [
+        "WFOnScreenContextAccessResource"
+      ]
+    },
+    "is.workflow.actions.searchlocalbusinesses": {
+      "ActionClass": "WFSearchLocalBusinessesAction",
+      "ActionKeywords": "maps|search|query|place|location|nearby|find|local|businesses",
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.Maps"
+      },
+      "Description": {
+        "DescriptionInput": "A location to search near.",
+        "DescriptionSummary": "Finds nearby places using Maps, and returns the results."
+      },
+      "FillingProvider": "WFBundledActionProvider",
+      "Input": {
+        "Multiple": false,
+        "ParameterKey": "WFInput",
+        "Required": false,
+        "Types": [
+          "CLLocation"
+        ]
+      },
+      "Name": "Find Places",
+      "Output": {
+        "DisclosureLevel": "Public",
+        "Multiple": true,
+        "OutputName": "Local Businesses",
+        "Types": [
+          "MKMapItem"
+        ]
+      },
+      "Parameters": [
+        {
+          "Class": "WFLocationParameter",
+          "DefaultToCurrentLocation": true,
+          "Key": "WFInput",
+          "Label": "Location",
+          "Prompt": "What location would you like to search around?",
+          "SkipProcessingCurrentLocation": true
+        },
+        {
+          "Class": "WFTextInputParameter",
+          "Description": "Keywords used to search for places.",
+          "Key": "WFSearchQuery",
+          "Label": "Search",
+          "Placeholder": "Places",
+          "Prompt": "What are you looking for?",
+          "TextAlignment": "Right"
+        },
+        {
+          "Class": "WFSearchLocalBusinessesRadiusParameter",
+          "Key": "WFSearchRadius",
+          "Label": "Radius",
+          "Prompt": "How far away would you like to search?",
+          "RequiredResources": [
+            {
+              "WFParameterKey": "WFSearchSortOrder",
+              "WFParameterRelation": "!=",
+              "WFParameterValues": [
+                "Relevance"
+              ],
+              "WFResourceClass": "WFParameterRelationResource"
+            }
+          ],
+          "TextAlignment": "Right",
+          "WFUnitType": "Length"
+        },
+        {
+          "Class": "WFEnumerationParameter",
+          "DefaultValue": "Relevance",
+          "Description": "How to order the search results - by relevance, or by distance from the reference location.",
+          "DisallowedVariableTypes": [
+            "Variable",
+            "ExtensionInput"
+          ],
+          "Items": [
+            "Relevance",
+            "Distance"
+          ],
+          "Key": "WFSearchSortOrder",
+          "Label": "Sort By"
+        }
+      ],
+      "ParameterSummary": {
+        "format": "Find ${WFSearchQuery} near ${WFInput}"
+      },
+      "RequiredResources": [
+        "WFMainThreadResource",
+        "WFLocationAccessResource"
+      ],
+      "ResidentCompatible": true
+    },
+    "is.workflow.actions.posters.switch": {
+      "ActionClass": "WFSwitchPosterAction",
+      "ActionKeywords": "photo|lock|home|screen",
+      "Description": {
+        "DescriptionNote": "If the wallpaper has a linked Focus, this action will set the Focus, too.",
+        "DescriptionSummary": "Switches the current Lock Screen wallpaper."
+      },
+      "FillingProvider": "WFBundledActionProvider",
+      "IconName": "Wallpaper",
+      "Input": {
+        "Multiple": false,
+        "ParameterKey": "WFPoster",
+        "Required": true,
+        "Types": [
+          "WFPosterRepresentation"
+        ]
+      },
+      "Name": "Switch Between Wallpapers",
+      "Parameters": [
+        {
+          "Class": "WFPosterPickerParameter",
+          "HandlesDefaultPoster": false,
+          "Key": "WFPoster",
+          "Label": "Wallpaper",
+          "Optional": true,
+          "VisiblePosters": "All"
+        }
+      ],
+      "ParameterSummary": {
+        "format": "Switch to ${WFPoster}"
+      },
+      "RateLimit": {
+        "Delay": 3,
+        "Threshold": 4,
+        "Timeout": 15
+      },
+      "RequiredResources": [
+        "WFWallpaperModificationAccessResource",
+        {
+          "resource": "WFDeviceCapabilityResource"
+        }
+      ]
+    },
+    "com.apple.mobileslideshow.StreamShareService": {
+      "ActionClass": "WFShareExtensionAction",
+      "ActionKeywords": "post|stream|share|with|icloud|photo|sharing",
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.mobileslideshow"
+      },
+      "DisabledOnPlatforms": [
+        "Watch"
+      ],
+      "FillingProvider": "WFBundledActionProvider",
+      "Input": {
+        "Multiple": true,
+        "ParameterKey": "ImageInput",
+        "Required": true,
+        "Types": [
+          "WFImageContentItem",
+          "WFPhotoMediaContentItem"
+        ]
+      },
+      "Name": "Post to Shared Album",
+      "Parameters": [
+        {
+          "Class": "WFVariablePickerParameter",
+          "Key": "ImageInput",
+          "Label": "Images",
+          "Placeholder": "Images"
+        }
+      ],
+      "ParameterSummary": {
+        "format": "Post ${ImageInput} to Shared Album"
+      },
+      "RequiredResources": [
+        "WFUserInteractionResource",
+        {
+          "resource": "WFDeviceIdiomResource"
+        }
+      ],
+      "ShareExtension": {
+        "BundleIdentifier": "com.apple.mobileslideshow.StreamShareService",
+        "InputType": "SLTypes",
+        "SLTypes": [
+          "Image"
+        ]
+      },
+      "UserInterfaceClasses": {
+        "UIKit": "WFShareExtensionActionUIKitUserInterface"
+      }
+    }
+  },
+  "parameterStates": {
+    "is.workflow.actions.getonscreencontext": {
+      "actionClass": "WFOnScreenContextAction",
+      "identifier": "is.workflow.actions.getonscreencontext",
+      "isMissing": false,
+      "parameters": [
+        {
+          "class": "WFOnScreenContextResultTypePickerParameter",
+          "default": "Images",
+          "key": "WFOnScreenContextResultType",
+          "possibleStates": [
+            "Calendar Events",
+            "Contacts",
+            "Email Addresses",
+            "Files",
+            "Images",
+            "Mail",
+            "Messages",
+            "Notes",
+            "Phone Numbers",
+            "Postal Addresses",
+            "Reminders",
+            "Text",
+            "URLs",
+            "Voice Memos",
+            "Web Pages"
+          ],
+          "singleStateClass": "WFStringSubstitutableState",
+          "variableTypes": []
+        },
+        {
+          "class": "WFEnumerationParameter",
+          "default": "All Visible",
+          "key": "WFOnScreenContextScope",
+          "possibleStates": [
+            "All Visible",
+            "Focused App Only"
+          ],
+          "singleStateClass": "WFStringSubstitutableState",
+          "variableTypes": []
+        },
+        {
+          "class": "WFSwitchParameter",
+          "default": false,
+          "key": "WFOnScreenContextLimitEnabled",
+          "singleStateClass": "WFBooleanSubstitutableState",
+          "variableTypes": []
+        },
+        {
+          "class": "WFStepperParameter",
+          "default": 5,
+          "key": "WFOnScreenContextLimit",
+          "singleStateClass": "WFNumberSubstitutableState",
+          "variableTypes": []
+        }
+      ]
+    },
+    "is.workflow.actions.searchlocalbusinesses": {
+      "actionClass": "WFSearchLocalBusinessesAction",
+      "identifier": "is.workflow.actions.searchlocalbusinesses",
+      "isMissing": false,
+      "parameters": [
+        {
+          "class": "WFLocationParameter",
+          "default": {
+            "isCurrentLocation": true
+          },
+          "extensionInputState": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "key": "WFInput",
+          "singleStateClass": "WFLocationParameterState",
+          "variableTypes": [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class": "WFTextInputParameter",
+          "default": null,
+          "key": "WFSearchQuery",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class": "WFSearchLocalBusinessesRadiusParameter",
+          "default": {
+            "Value": {
+              "Magnitude": "1,5",
+              "Unit": "km"
+            },
+            "WFSerializationType": "WFQuantityFieldValue"
+          },
+          "key": "WFSearchRadius",
+          "possibleUnits": [
+            "Mm",
+            "km",
+            "hm",
+            "dam",
+            "m",
+            "dm",
+            "cm",
+            "mm",
+            "µm",
+            "nm",
+            "pm",
+            "in",
+            "ft",
+            "yd",
+            "mi",
+            "smi",
+            "ly",
+            "NM",
+            "ftm",
+            "fur",
+            "ua",
+            "pc"
+          ],
+          "singleStateClass": "WFQuantityParameterState",
+          "unitSymbolMap": {
+            "cm": "<_NSStatic_NSUnitLength>",
+            "dam": "<_NSStatic_NSUnitLength>",
+            "dm": "<_NSStatic_NSUnitLength>",
+            "ft": "<_NSStatic_NSUnitLength>",
+            "ftm": "<_NSStatic_NSUnitLength>",
+            "fur": "<_NSStatic_NSUnitLength>",
+            "hm": "<_NSStatic_NSUnitLength>",
+            "in": "<_NSStatic_NSUnitLength>",
+            "km": "<_NSStatic_NSUnitLength>",
+            "ly": "<_NSStatic_NSUnitLength>",
+            "m": "<_NSStatic_NSUnitLength>",
+            "mi": "<_NSStatic_NSUnitLength>",
+            "mm": "<_NSStatic_NSUnitLength>",
+            "Mm": "<_NSStatic_NSUnitLength>",
+            "nm": "<_NSStatic_NSUnitLength>",
+            "NM": "<_NSStatic_NSUnitLength>",
+            "pc": "<_NSStatic_NSUnitLength>",
+            "pm": "<_NSStatic_NSUnitLength>",
+            "smi": "<_NSStatic_NSUnitLength>",
+            "ua": "<_NSStatic_NSUnitLength>",
+            "yd": "<_NSStatic_NSUnitLength>",
+            "µm": "<_NSStatic_NSUnitLength>"
+          },
+          "variableTypes": [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput"
+          ]
+        },
+        {
+          "class": "WFEnumerationParameter",
+          "default": "Relevance",
+          "key": "WFSearchSortOrder",
+          "possibleStates": [
+            "Relevance",
+            "Distance"
+          ],
+          "singleStateClass": "WFStringSubstitutableState",
+          "variableTypes": [
+            "Ask"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.posters.switch": {
+      "actionClass": "WFSwitchPosterAction",
+      "identifier": "is.workflow.actions.posters.switch",
+      "isMissing": false,
+      "parameters": [
+        {
+          "class": "WFPosterPickerParameter",
+          "extensionInputState": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "key": "WFPoster",
+          "singleStateClass": "WFPosterParameterState",
+          "variableTypes": [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    "com.apple.mobileslideshow.StreamShareService": {
+      "actionClass": "WFShareExtensionAction",
+      "identifier": "com.apple.mobileslideshow.StreamShareService",
+      "isMissing": false,
+      "parameters": [
+        {
+          "class": "WFVariablePickerParameter",
+          "default": null,
+          "extensionInputState": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "key": "ImageInput",
+          "singleStateClass": "WFVariableParameterState",
+          "variableTypes": [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        }
+      ]
+    }
+  },
+  "wireCases": [
+    {
+      "identifier": "is.workflow.actions.getonscreencontext",
+      "isMissing": false,
+      "name": "screen_default",
+      "serialized": {
+        "WFOnScreenContextLimit": 5,
+        "WFOnScreenContextLimitEnabled": false,
+        "WFOnScreenContextResultType": "Images",
+        "WFOnScreenContextScope": "All Visible"
+      },
+      "submitted": {
+        "WFOnScreenContextLimit": 5,
+        "WFOnScreenContextLimitEnabled": false,
+        "WFOnScreenContextResultType": "Images",
+        "WFOnScreenContextScope": "All Visible"
+      },
+      "validity": {
+        "WFOnScreenContextLimit": true,
+        "WFOnScreenContextLimitEnabled": true,
+        "WFOnScreenContextResultType": true,
+        "WFOnScreenContextScope": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.getonscreencontext",
+      "isMissing": false,
+      "name": "screen_limit_zero",
+      "serialized": {
+        "WFOnScreenContextLimit": 0
+      },
+      "submitted": {
+        "WFOnScreenContextLimit": 0
+      },
+      "validity": {
+        "WFOnScreenContextLimit": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.getonscreencontext",
+      "isMissing": false,
+      "name": "screen_limit_large",
+      "serialized": {
+        "WFOnScreenContextLimit": 101
+      },
+      "submitted": {
+        "WFOnScreenContextLimit": 101
+      },
+      "validity": {
+        "WFOnScreenContextLimit": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.searchlocalbusinesses",
+      "isMissing": false,
+      "name": "places_literal",
+      "serialized": {
+        "WFInput": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFSearchQuery": "coffee",
+        "WFSearchRadius": {
+          "Value": {
+            "Magnitude": "2",
+            "Unit": "km"
+          },
+          "WFSerializationType": "WFQuantityFieldValue"
+        },
+        "WFSearchSortOrder": "Distance"
+      },
+      "submitted": {
+        "WFInput": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFSearchQuery": "coffee",
+        "WFSearchRadius": {
+          "Value": {
+            "Magnitude": "2",
+            "Unit": "km"
+          },
+          "WFSerializationType": "WFQuantityFieldValue"
+        },
+        "WFSearchSortOrder": "Distance"
+      },
+      "validity": {
+        "WFInput": true,
+        "WFSearchQuery": true,
+        "WFSearchRadius": true,
+        "WFSearchSortOrder": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.searchlocalbusinesses",
+      "isMissing": false,
+      "name": "places_dynamic",
+      "serialized": {
+        "WFSearchQuery": "coffee",
+        "WFSearchRadius": {
+          "Value": {
+            "Magnitude": {
+              "Type": "ExtensionInput"
+            },
+            "Unit": "mi"
+          },
+          "WFSerializationType": "WFQuantityFieldValue"
+        }
+      },
+      "submitted": {
+        "WFSearchQuery": "coffee",
+        "WFSearchRadius": {
+          "Value": {
+            "Magnitude": {
+              "Type": "ExtensionInput"
+            },
+            "Unit": "mi"
+          },
+          "WFSerializationType": "WFQuantityFieldValue"
+        }
+      },
+      "validity": {
+        "WFSearchQuery": true,
+        "WFSearchRadius": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.posters.switch",
+      "isMissing": false,
+      "name": "wallpaper",
+      "serialized": {
+        "WFPoster": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "submitted": {
+        "WFPoster": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "validity": {
+        "WFPoster": true
+      }
+    },
+    {
+      "identifier": "com.apple.mobileslideshow.StreamShareService",
+      "isMissing": false,
+      "name": "shared_album",
+      "serialized": {
+        "ImageInput": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "submitted": {
+        "ImageInput": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "validity": {
+        "ImageInput": true
+      }
+    }
+  ]
+}

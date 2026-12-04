@@ -65,6 +65,9 @@ action 'wallpaper.set' setWallpaper(
     bool ?smartCrop: 'WFWallpaperSmartCrop'
 )
 
+// [Doc]: [Wallpaper] Switch Between Wallpapers: Switches to a supplied Lock Screen wallpaper on devices that support wallpaper switching. A linked Focus is activated too.
+action 'posters.switch' switchWallpaper(variable wallpaper: 'WFPoster')
+
 // [Doc]: [Wallpaper] Get Wallpapers: Get device wallpapers.
 action default !mac v16.2 'posters.get' getAllWallpapers(): array
 
