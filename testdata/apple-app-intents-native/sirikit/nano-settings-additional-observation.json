@@ -1,0 +1,438 @@
+{
+  "observationKind": "metadata-derived-sirikit-source-contracts",
+  "runtimeExecution": "NOT_RUN",
+  "nativeActionExportObserved": false,
+  "nativeResponseWireObserved": false,
+  "privateValuesIncluded": false,
+  "sources": {
+    "toolkit": {
+      "path": "docs/apple-runtime/macos-27/toolkit-registry.json",
+      "sha256": "79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f"
+    },
+    "parameterEncodings": {
+      "path": "docs/apple-runtime/macos-27/parameter-encodings.json",
+      "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+    },
+    "builtinRegistry": {
+      "path": "docs/apple-runtime/macos-27/builtin-actions.json",
+      "sha256": "8fb303591888bcb01fe5935b1571d590add428c9bd044f0ab52dcdf99490571a"
+    },
+    "freshProvider": {
+      "sha256": "26f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3",
+      "records": 432
+    },
+    "ios": {
+      "sha256": "61482e5cd7b74c5d9470217810f45a176572648dcccabecd628c454790a6a6f5",
+      "bytes": 73113,
+      "simulatorLaunch": "NOT_RUN",
+      "relativePath": "System/Library/PrivateFrameworks/WorkflowKit.framework/BundledIntentDefinitions/com.apple.NanoSettings/Base.lproj/Intents.intentdefinition"
+    },
+    "sanitizedCorpusIndex": {
+      "sha256": "940b2de6b0591987a281f36ca59280bc1040c628f49a5571ae608086970bc95d",
+      "matchingOccurrences": 0
+    }
+  },
+  "iosMetadata": {
+    "model": {
+      "INIntentDefinitionModelVersion": "1.2",
+      "INIntentDefinitionNamespace": "QcaHEd",
+      "INIntentDefinitionSystemVersion": "25E121",
+      "INIntentDefinitionToolsBuildVersion": "17E61c",
+      "INIntentDefinitionToolsVersion": "26.3"
+    },
+    "intents": [
+      {
+        "className": "NPRFSetAlwaysOnIntent",
+        "name": "SetAlwaysOn",
+        "title": "Set Always On",
+        "category": "set",
+        "managedParameterCombinations": [
+          "operation",
+          "operation,state"
+        ],
+        "parameters": [
+          {
+            "name": "operation",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingOperation",
+            "enumNamespace": "QcaHEd",
+            "declaredDefault": "set",
+            "relationship": {},
+            "supportsResolution": true
+          },
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "enumNamespace": "QcaHEd",
+            "declaredDefault": "on",
+            "relationship": {
+              "INIntentParameterRelationshipParentName": "operation",
+              "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+              "INIntentParameterRelationshipPredicateValue": "set"
+            },
+            "supportsResolution": true
+          }
+        ],
+        "responseOutputPresent": false,
+        "responseOutput": "",
+        "responseParameters": [
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "enumNamespace": "QcaHEd"
+          }
+        ],
+        "explicitAvailability": {}
+      },
+      {
+        "className": "NPRFSetAutoLaunchAudioAppsIntent",
+        "name": "SetAutoLaunchAudioApps",
+        "title": "Set Auto-Launch Audio Apps",
+        "category": "set",
+        "managedParameterCombinations": [
+          "operation",
+          "operation,state"
+        ],
+        "parameters": [
+          {
+            "name": "operation",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingOperation",
+            "enumNamespace": "QcaHEd",
+            "declaredDefault": "set",
+            "relationship": {},
+            "supportsResolution": true
+          },
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "enumNamespace": "QcaHEd",
+            "declaredDefault": "on",
+            "relationship": {
+              "INIntentParameterRelationshipParentName": "operation",
+              "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+              "INIntentParameterRelationshipPredicateValue": "set"
+            },
+            "supportsResolution": true
+          }
+        ],
+        "responseOutputPresent": false,
+        "responseOutput": "",
+        "responseParameters": [
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "enumNamespace": "QcaHEd"
+          }
+        ],
+        "explicitAvailability": {}
+      },
+      {
+        "className": "NPRFSetFlashLightIntent",
+        "name": "SetFlashLight",
+        "title": "Set Flashlight",
+        "category": "set",
+        "managedParameterCombinations": [
+          "operation",
+          "state,operation"
+        ],
+        "parameters": [
+          {
+            "name": "operation",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingOperation",
+            "enumNamespace": "QcaHEd",
+            "declaredDefault": "set",
+            "relationship": {},
+            "supportsResolution": true
+          },
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "enumNamespace": "QcaHEd",
+            "declaredDefault": "on",
+            "relationship": {
+              "INIntentParameterRelationshipParentName": "operation",
+              "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+              "INIntentParameterRelationshipPredicateValue": "set"
+            },
+            "supportsResolution": true
+          }
+        ],
+        "responseOutputPresent": false,
+        "responseOutput": "",
+        "responseParameters": [
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "enumNamespace": "QcaHEd"
+          }
+        ],
+        "explicitAvailability": {}
+      },
+      {
+        "className": "NPRFSetSchoolTimeIntent",
+        "name": "SetSchoolTime",
+        "title": "Set Schooltime",
+        "category": "set",
+        "managedParameterCombinations": [
+          "operation",
+          "operation,state"
+        ],
+        "parameters": [
+          {
+            "name": "operation",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingOperation",
+            "enumNamespace": "QcaHEd",
+            "declaredDefault": "set",
+            "relationship": {},
+            "supportsResolution": true
+          },
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "enumNamespace": "QcaHEd",
+            "declaredDefault": "on",
+            "relationship": {
+              "INIntentParameterRelationshipParentName": "operation",
+              "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+              "INIntentParameterRelationshipPredicateValue": "set"
+            },
+            "supportsResolution": true
+          }
+        ],
+        "responseOutputPresent": true,
+        "responseOutput": "state",
+        "responseParameters": [
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "enumNamespace": "QcaHEd"
+          }
+        ],
+        "explicitAvailability": {}
+      },
+      {
+        "className": "NPRFSetSilentModeIntent",
+        "name": "SetSilentMode",
+        "title": "Set Silent Mode",
+        "category": "set",
+        "managedParameterCombinations": [
+          "operation",
+          "operation,state"
+        ],
+        "parameters": [
+          {
+            "name": "operation",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingOperation",
+            "enumNamespace": "QcaHEd",
+            "declaredDefault": "set",
+            "relationship": {},
+            "supportsResolution": true
+          },
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "enumNamespace": "QcaHEd",
+            "declaredDefault": "on",
+            "relationship": {
+              "INIntentParameterRelationshipParentName": "operation",
+              "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+              "INIntentParameterRelationshipPredicateValue": "set"
+            },
+            "supportsResolution": true
+          }
+        ],
+        "responseOutputPresent": false,
+        "responseOutput": "",
+        "responseParameters": [
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "enumNamespace": "QcaHEd"
+          }
+        ],
+        "explicitAvailability": {}
+      },
+      {
+        "className": "NPRFSetWakeOnWristRaiseIntent",
+        "name": "SetWakeOnWristRaise",
+        "title": "Set Wake on Wrist Raise",
+        "category": "set",
+        "managedParameterCombinations": [
+          "operation",
+          "operation,state"
+        ],
+        "parameters": [
+          {
+            "name": "operation",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingOperation",
+            "enumNamespace": "QcaHEd",
+            "declaredDefault": "set",
+            "relationship": {},
+            "supportsResolution": true
+          },
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "enumNamespace": "QcaHEd",
+            "declaredDefault": "on",
+            "relationship": {
+              "INIntentParameterRelationshipParentName": "operation",
+              "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+              "INIntentParameterRelationshipPredicateValue": "set"
+            },
+            "supportsResolution": true
+          }
+        ],
+        "responseOutputPresent": false,
+        "responseOutput": "",
+        "responseParameters": [
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "enumNamespace": "QcaHEd"
+          }
+        ],
+        "explicitAvailability": {}
+      }
+    ],
+    "enums": [
+      {
+        "name": "BoolSettingOperation",
+        "cases": [
+          {
+            "name": "unknown",
+            "displayName": "unknown"
+          },
+          {
+            "name": "set",
+            "displayName": "Turn",
+            "index": 1
+          },
+          {
+            "name": "toggle",
+            "displayName": "Toggle",
+            "index": 2
+          }
+        ]
+      },
+      {
+        "name": "BoolSettingState",
+        "cases": [
+          {
+            "name": "unknown",
+            "displayName": "unknown"
+          },
+          {
+            "name": "on",
+            "displayName": "On",
+            "index": 1
+          },
+          {
+            "name": "off",
+            "displayName": "Off",
+            "index": 2
+          }
+        ]
+      }
+    ]
+  },
+  "currentProvider": [
+    {
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetAlwaysOnIntent",
+      "definition": {
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.NanoSettings"
+        },
+        "Discoverable": 1,
+        "FillingProvider": "WFIntentActionProvider",
+        "IntentIdentifier": "sirikit.intents.custom.com.apple.NanoSettings.NPRFSetAlwaysOnIntent",
+        "IntentName": "NPRFSetAlwaysOnIntent"
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetAutoLaunchAudioAppsIntent",
+      "definition": {
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.NanoSettings"
+        },
+        "Discoverable": 1,
+        "FillingProvider": "WFIntentActionProvider",
+        "IntentIdentifier": "sirikit.intents.custom.com.apple.NanoSettings.NPRFSetAutoLaunchAudioAppsIntent",
+        "IntentName": "NPRFSetAutoLaunchAudioAppsIntent"
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetFlashLightIntent",
+      "definition": {
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.NanoSettings"
+        },
+        "Discoverable": 1,
+        "FillingProvider": "WFIntentActionProvider",
+        "IntentIdentifier": "sirikit.intents.custom.com.apple.NanoSettings.NPRFSetFlashLightIntent",
+        "IntentName": "NPRFSetFlashLightIntent"
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetSchoolTimeIntent",
+      "definition": {
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.NanoSettings"
+        },
+        "Discoverable": 1,
+        "FillingProvider": "WFIntentActionProvider",
+        "IntentIdentifier": "sirikit.intents.custom.com.apple.NanoSettings.NPRFSetSchoolTimeIntent",
+        "IntentName": "NPRFSetSchoolTimeIntent"
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetSilentModeIntent",
+      "definition": {
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.NanoSettings"
+        },
+        "Discoverable": 1,
+        "FillingProvider": "WFIntentActionProvider",
+        "IntentIdentifier": "sirikit.intents.custom.com.apple.NanoSettings.NPRFSetSilentModeIntent",
+        "IntentName": "NPRFSetSilentModeIntent"
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetWakeOnWristRaiseIntent",
+      "definition": {
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.NanoSettings"
+        },
+        "Discoverable": 1,
+        "FillingProvider": "WFIntentActionProvider",
+        "IntentIdentifier": "sirikit.intents.custom.com.apple.NanoSettings.NPRFSetWakeOnWristRaiseIntent",
+        "IntentName": "NPRFSetWakeOnWristRaiseIntent"
+      }
+    }
+  ],
+  "boundaries": [
+    "The six callable identities and parameter/result contracts are observed metadata, not exported original shortcut actions.",
+    "Input and round-trip examples are synthetic compositions made by the original compiler.",
+    "Schooltime has responseOutput=state and an independently registered string result; the other five lack response-output designation. No response serialization is fabricated.",
+    "The original enum declaration remains Integer; registered public parameter strings and WFStringSubstitutableState determine the authored string wire.",
+    "Native defaults are documented separately; omitted source arguments stay omitted.",
+    "Model/framework/tool versions are not action minimum OS versions. Conservative non-Mac qualification does not assert universal macOS incompatibility."
+  ]
+}

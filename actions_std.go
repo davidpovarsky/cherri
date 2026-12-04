@@ -75,6 +75,22 @@ func actionInstanceUUID() map[string]any {
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
+	"setWatchAlwaysOn": newAppleWatchSiriKitAction(
+		"NPRFSetAlwaysOnIntent", "Set Always On",
+		"Sets or toggles Always On display on the paired Apple Watch. State applies to the set operation.", true),
+	"setWatchAutoLaunchAudioApps": newAppleWatchSiriKitAction(
+		"NPRFSetAutoLaunchAudioAppsIntent", "Set Auto-Launch Audio Apps",
+		"Sets or toggles Auto-Launch Audio Apps on the paired Apple Watch. State applies to the set operation.", true),
+	"setWatchFlashlight": newAppleWatchSiriKitAction(
+		"NPRFSetFlashLightIntent", "Set Flashlight",
+		"Sets or toggles the flashlight on the paired Apple Watch. State applies to the set operation.", true),
+	"setWatchSchooltime": newAppleWatchSchooltimeAction(),
+	"setWatchSilentMode": newAppleWatchSiriKitAction(
+		"NPRFSetSilentModeIntent", "Set Silent Mode",
+		"Sets or toggles Silent Mode on the paired Apple Watch. State applies to the set operation.", true),
+	"setWatchWakeOnWristRaise": newAppleWatchSiriKitAction(
+		"NPRFSetWakeOnWristRaiseIntent", "Set Wake on Wrist Raise",
+		"Sets or toggles Wake on Wrist Raise on the paired Apple Watch. State applies to the set operation.", true),
 	"setWatchTheaterMode": newAppleWatchSiriKitAction(
 		"NPRFSetTheaterModeIntent", "Set Theater Mode",
 		"Sets or toggles Theater Mode on the paired Apple Watch. State applies to the set operation.", true),
