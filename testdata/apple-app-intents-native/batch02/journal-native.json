@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "observationKind": "native-descriptor-and-parameter-state-serialization",
+  "actionExecution": "NOT_RUN",
+  "fullWorkflowSerialization": "NOT_OBSERVED",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+  "probeSHA256": "5df21eb5f5681ecc6c2fb21bcd76fb2ae3a0acb2726c24f7cc8c785f08b38b21",
+  "source": {
+    "app": "Journal.app",
+    "bundleIdentifier": "com.apple.journal",
+    "appVersion": "3.0",
+    "metadataPath": "/System/Applications/Journal.app/Contents/Resources/Metadata.appintents/extract.actionsdata",
+    "metadataSHA256": "01c93a56d765ec603042032d58c54be4f30ec869a4bdd7cc8bc2ec26e37860b4",
+    "infoPlistSHA256": "91f6292fc4198e86f4f9cdbdc3ff1221bdbdfea17db37f2d35af52f9a821a766",
+    "actions": [
+      {
+        "outerIdentifier": "com.apple.journal.CreateEntryAudioIntent",
+        "appIntentIdentifier": "CreateEntryAudioIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameIOS": {
+            "introducedVersion": "18.0"
+          },
+          "LNPlatformNameMACOS": {
+            "introducedVersion": "26.0"
+          },
+          "LNPlatformNameTVOS": {
+            "obsoletedVersion": "*"
+          },
+          "LNPlatformNameVISIONOS": {
+            "obsoletedVersion": "*"
+          },
+          "LNPlatformNameWATCHOS": {
+            "obsoletedVersion": "*"
+          },
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": []
+      }
+    ]
+  },
+  "native": [
+    {
+      "outerIdentifier": "com.apple.journal.CreateEntryAudioIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.journal",
+        "Name": "Journal",
+        "AppIntentIdentifier": "CreateEntryAudioIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": []
+    }
+  ]
+}
