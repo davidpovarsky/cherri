@@ -131,6 +131,24 @@ adds its original definitions and validates the actual compiler output,
 including each producer reference. A successful snippet is not compilation
 or native execution. These profiles do not enable blank native palette insertion.
 
+### Public native examples
+
+The shared catalog also exposes `appActionsRandomEmoji()` and the bounded
+`appActionsUseSystemFontInRichText(rich)` profile. Their exact action
+identifiers and descriptors come from the author's original public iCloud
+examples, joined to the same 4.0.1 metadata. Use `describe RandomEmojiIntent`
+or `describe UseSystemFontInRichTextIntent` to inspect their source provenance.
+
+For rich text, define a real earlier producer such as
+`let rich = getRichTextFromMarkdown("**Example**")` and request the fragment
+with `--arguments-json '{"richText":{"reference":"rich"}}'` plus
+`--enable-observed-parameters`. The existing attachment profile verifies
+the compiled producer reference. The snippet API requires a named reference
+object rather than a JSON text literal. It does not insert a font default or
+make this parameterized call eligible for blank palette insertion. Provider activation and version checks still apply.
+The historical public workflows do not establish the Actions version at creation;
+compilation and lossless import are separate from native execution.
+
 ## Hand off to the native iOS editor
 
 The native palette consumes a resource generated from this same shared producer.

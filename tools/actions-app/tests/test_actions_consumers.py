@@ -59,8 +59,8 @@ class ActionsConsumerTests(unittest.TestCase):
     def test_metadata_default_keeps_every_discovery_row_disabled(self):
         rows, state, catalog = CONSUMER.shared_catalog(ADAPTER)
         self.assertIsNone(state)
-        self.assertEqual((len(rows), catalog["count"], catalog["parameterCount"]), (105, 227, 570))
-        self.assertEqual(catalog["discoveryOnlyCount"], 122)
+        self.assertEqual((len(rows), catalog["count"], catalog["parameterCount"]), (107, 227, 570))
+        self.assertEqual(catalog["discoveryOnlyCount"], 120)
         self.assertTrue(all(not row["canInsert"] and row["insertionSnippet"] is None for row in catalog["actions"]))
         self.assertEqual(CONSUMER.search_catalog(catalog, eligible_only=True), [])
 
@@ -96,7 +96,7 @@ class ActionsConsumerTests(unittest.TestCase):
 
     def test_platform_exclusion_uses_shared_eligibility(self):
         rows, state, catalog = self.enabled()
-        self.assertEqual(catalog["callableCount"], 16)
+        self.assertEqual(catalog["callableCount"], 17)
         with self.assertRaisesRegex(ADAPTER.GateError, "not enabled"):
             CONSUMER.selected_snippet(ADAPTER, rows, state, catalog, "appActionsIsConnectedToVPN", "v2")
         rows, state, catalog = self.enabled("ios")
@@ -160,7 +160,7 @@ class ActionsConsumerTests(unittest.TestCase):
         self.assertEqual(compile_call.call_count, 1)
         args = compile_call.call_args.args
         self.assertEqual(args[:4], (Path("compiler"), Path("example.cherri"), Path("out.shortcut"), "v2"))
-        self.assertEqual(len(args[4]), 105)
+        self.assertEqual(len(args[4]), 107)
         self.assertTrue(json.loads(stdout.getvalue())["unitCallObserved"])
 
     def test_compile_without_provider_stops_before_compiler(self):

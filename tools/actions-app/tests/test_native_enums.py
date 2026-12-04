@@ -150,7 +150,10 @@ class NativeEnumContract(unittest.TestCase):
         cls.catalog = ADAPTER.catalog(cls.rows, cls.state, True)
 
     def test_original_wire_observations_and_native_enum_evidence_stay_distinct(self):
-        self.assertEqual(ORIGINAL_OBSERVATIONS_SHA256, hashlib.sha256(ADAPTER.NATIVE_DESCRIPTORS.read_bytes()).hexdigest())
+        native = ADAPTER.load_native_descriptors()
+        prior = {**native, "observations": native["observations"][:9]}
+        prior_bytes = (json.dumps(prior, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
+        self.assertEqual(ORIGINAL_OBSERVATIONS_SHA256, hashlib.sha256(prior_bytes).hexdigest())
         original = next(r for r in ADAPTER.load_native_descriptors()["observations"]
                         if r["shortcutActionIdentifier"] == SORT_IDENTIFIER)
         original_parameter = next(p for p in original["parameterWireProfile"]["parameters"]
@@ -172,7 +175,7 @@ class NativeEnumContract(unittest.TestCase):
                          parameter["metadataEnum"]["metadataSourceSha256"])
         self.assertFalse(parameter["metadataEnum"]["nativeRuntimeVerified"])
         self.assertEqual(["ascending"], profiles[SORT_IDENTIFIER]["unobservedParameters"])
-        self.assertEqual(4, len(profiles))
+        self.assertEqual(5, len(profiles))
 
     def test_describe_supplies_metadata_choices_without_new_descriptors_or_defaults(self):
         result = CONSUMER.describe_action(ADAPTER, self.catalog, "SortListIntent")
@@ -191,7 +194,7 @@ class NativeEnumContract(unittest.TestCase):
         self.assertIsNone(other["action"]["appIntentDescriptor"])
         self.assertIsNone(other["action"]["shortcutActionIdentifier"])
         self.assertFalse(other["action"]["canCompileWithParameters"])
-        self.assertEqual(122, self.catalog["discoveryOnlyCount"])
+        self.assertEqual(120, self.catalog["discoveryOnlyCount"])
 
     def test_all_four_native_values_generate_both_dialect_snippets(self):
         declaration = "enum appActionsSortListSortTypeObserved { 'natural', 'localized', 'localizedCaseInsensitive', 'number' }"

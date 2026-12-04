@@ -21,7 +21,7 @@ SOURCE_SHA256 = "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c06
 DISCOVERY = Path(__file__).parent / "source/4.0.1/actions-app-discovery.json"
 DISCOVERY_SHA256 = "b7ae529497094cf7f7636802918a090118da7348a7a7c14c16358bf2e2d62c04"
 NATIVE_DESCRIPTORS = Path(__file__).parent / "source/4.0.1/actions-app-native-descriptors.json"
-NATIVE_DESCRIPTORS_SHA256 = "96b6cda935025ee357ea06c2e448007f0135304e30960aa54a99c42e7de8a9dd"
+NATIVE_DESCRIPTORS_SHA256 = "714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166"
 VERSION = "4.0.1"
 BUNDLE = "com.sindresorhus.Actions"
 TEAM = "YG56YK5RN5"
@@ -143,8 +143,8 @@ def load_native_descriptors(path: Path = NATIVE_DESCRIPTORS) -> dict:
     rows = result["observations"]
     if (result.get("schema") != "cherri.actions-app-native-descriptor-observations/v1"
             or result.get("evidenceKind") != "original-shortcut-binary-plist"
-            or result.get("nativeRuntimeVerified") is not False or len(rows) != 9
-            or len({row["shortcutActionIdentifier"] for row in rows}) != 9):
+            or result.get("nativeRuntimeVerified") is not False or len(rows) != 11
+            or len({row["shortcutActionIdentifier"] for row in rows}) != 11):
         raise GateError("E_NATIVE_DESCRIPTOR_INVENTORY", "The native descriptor observation inventory is inconsistent")
     return result
 
@@ -182,7 +182,9 @@ def load_authoring_source() -> list[dict]:
                          "sourceSha256": NATIVE_DESCRIPTORS_SHA256,
                          "sourceInputSha256": observation["sourceInputSha256"],
                          "sourceActionIndex": observation["sourceActionIndex"],
-                         "providerVersionAtCreation": native["providerVersionAtCreation"]}})
+                         "providerVersionAtCreation": native["providerVersionAtCreation"],
+                         **({"publicSource": observation["publicSource"]}
+                            if "publicSource" in observation else {})}})
     return rows
 
 
@@ -530,7 +532,7 @@ def main() -> int:
         command.add_argument("--provider-state", type=Path)
         command.add_argument("--platform", choices=PLATFORMS, default="macos")
         command.add_argument("--enable-observed-parameters", action="store_true",
-                             help="Enable only the four observed parameter profiles; native runtime remains unverified")
+                             help="Enable only observed parameter profiles; native runtime remains unverified")
     build.add_argument("source", type=Path)
     build.add_argument("--output", type=Path, required=True)
     build.add_argument("--compiler", type=Path, required=True)
