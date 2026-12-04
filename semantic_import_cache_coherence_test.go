@@ -21,14 +21,14 @@ func TestSemanticHybridDialectRepairInvalidatesCompiledPlan(t *testing.T) {
 						"WFWorkflowActionIdentifier": "is.workflow.actions.comment",
 						"WFWorkflowActionParameters": map[string]any{
 							"WFCommentActionText": original,
-							"UUID": "C165042D-8CDD-4DCB-B592-B8D10B645F08",
+							"UUID":                "C165042D-8CDD-4DCB-B592-B8D10B645F08",
 						},
 					},
 					map[string]any{
 						"WFWorkflowActionIdentifier": "is.workflow.actions.comment",
 						"WFWorkflowActionParameters": map[string]any{
 							"WFCommentActionText": "hybrid-cache-retained",
-							"UUID": "69DA02EC-A1C3-4EF5-8F58-B419088080E2",
+							"UUID":                "69DA02EC-A1C3-4EF5-8F58-B419088080E2",
 						},
 					},
 				}, format)
@@ -104,7 +104,7 @@ func TestSemanticHybridRawParityStillFailsClosed(t *testing.T) {
 					"WFWorkflowActionIdentifier": "is.workflow.actions.comment",
 					"WFWorkflowActionParameters": map[string]any{
 						"WFCommentActionText": "hybrid-raw-original",
-						"UUID": "FBF0E702-057E-4CE7-AE20-266D1FBDECA1",
+						"UUID":                "FBF0E702-057E-4CE7-AE20-266D1FBDECA1",
 					},
 				},
 			}, format)
@@ -135,4 +135,3 @@ func TestSemanticHybridRawParityStillFailsClosed(t *testing.T) {
 		})
 	}
 }
-
