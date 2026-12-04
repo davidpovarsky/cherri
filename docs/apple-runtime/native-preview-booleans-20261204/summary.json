@@ -1,0 +1,149 @@
+{
+  "schema": "qualified-native-preview-component-summary/1",
+  "component": "booleans",
+  "status": "PASS_FOCUSED_FOUNDATION_AND_SDK_COMPONENT",
+  "implementationCommit": "672a7f3a27292d6eeed06ae0ee76582a056aff70",
+  "implementationTree": "c1075e5870c97c496a5e205ddfcbfd361096158a",
+  "baseCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+  "branch": "supplementary/native-preview-booleans-67096aab",
+  "sourceFiles": [
+    {
+      "path": "ios/CherriApp/Preview/NativePreviewValue.swift",
+      "bytes": 4354,
+      "sha256": "a75e86762aecb2d20f33832a7a1d4a764cce96674a58f2a1d46e0c4427debdfe",
+      "gitBlob": "68d081f8de3a2fb3bf9c37cf919d0bce6ebebd3f",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/CherriApp/Resources/en.lproj/PreviewValues.strings",
+      "bytes": 106,
+      "sha256": "157bd2c3941dcc0faa56479df1719feedd5e9e4ea6cfdddd10f73bd1c061125e",
+      "gitBlob": "433322716b7801f35b5dbcea3cbcf32400bc0520",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/CherriApp/Resources/he.lproj/PreviewValues.strings",
+      "bytes": 119,
+      "sha256": "41c47875c957c520aa22915fc0e470df8d51404cc286b87c4b814b65d13efd51",
+      "gitBlob": "db361357af47e02861a110ff714a65ae3d5d9906",
+      "mode": "100644"
+    },
+    {
+      "path": "ios/CherriTests/NativePreviewScalarLocalizationTests.swift",
+      "bytes": 5432,
+      "sha256": "33a2da0c326857494727ffaf7a6ac81c9000df42ac45a1ed99dc64f2143100b9",
+      "gitBlob": "07e05edd1dea14d87b1b0e3ffdc42f1f2e35a46a",
+      "mode": "100644"
+    }
+  ],
+  "qualification": {
+    "executor": "Primary Apple owner; original results reused without replay",
+    "startedUTC": "2026-12-04T13:03:23.411103+00:00",
+    "finishedUTC": "2026-12-04T13:03:33.441173+00:00",
+    "receiptSHA256": "1337f9ddfa3b4d554ac297479d39f1e1a6aaa421ff93501edbadb41a67acb05c",
+    "manifestSHA256": "a61aeab8a265a491211067d38bfb39b5cb10d95bda2f165caa0b8c28df8c18c7",
+    "driverSHA256": "bb7f0b8a07a6a8eb6d0ec5b89a9a0729a87f7af3d1e489c5f01b9180bb881d52",
+    "commands": 11,
+    "commandStreams": 22,
+    "originalCoreFiles": 49,
+    "originalCoreBytes": 280913,
+    "inputFiles": 9,
+    "allInputBytesBeforeAfterAndOwnFrozenRecipeExact": true,
+    "actualSDK": "iPhoneSimulator27.0.sdk",
+    "deploymentTarget": "arm64-apple-ios17.0-simulator",
+    "testTransforms": [
+      {
+        "path": "NativePreviewScalarTests.swift",
+        "kind": "Remove exactly one @testable import Cherri line; no method or assertion substitution.",
+        "originalSHA256": "b9e4b451e4fb197ec24bd20459eec50a0fadbc9d9bbe53106c6a2f01f21911ba",
+        "compiledSHA256": "5a6bc501c0e2cb294f580049262a80300963282c50e37e83e110507186020b63"
+      },
+      {
+        "path": "NativePreviewScalarLocalizationTests.swift",
+        "kind": "Remove exactly one @testable import Cherri line; no method or assertion substitution.",
+        "originalSHA256": "33a2da0c326857494727ffaf7a6ac81c9000df42ac45a1ed99dc64f2143100b9",
+        "compiledSHA256": "b6610bb1991ee225698176faa0bcd54db48e1327582a417c9f8feb2301d0b96e"
+      }
+    ],
+    "lanes": {
+      "candidate": {
+        "testIDs": [
+          "NativePreviewScalarLocalizationTests/testActualLanguageBundlesTranslateOnlyBooleanPresentation",
+          "NativePreviewScalarLocalizationTests/testAuthoredStringsAndNumericDraftsRemainByteExact",
+          "NativePreviewScalarLocalizationTests/testBooleanLabelsNeverBecomeEditableSourceValues",
+          "NativePreviewScalarLocalizationTests/testMissingPresentationTablePreservesOriginalEnglishFallback",
+          "NativePreviewScalarLocalizationTests/testOriginalPlistBooleansRemainTypedBesideZeroAndOne",
+          "NativePreviewScalarTests/testCanonicalEquivalentStringsRemainDistinctSourceEdits"
+        ],
+        "outcomes": {
+          "NativePreviewScalarLocalizationTests/testActualLanguageBundlesTranslateOnlyBooleanPresentation": "passed",
+          "NativePreviewScalarLocalizationTests/testAuthoredStringsAndNumericDraftsRemainByteExact": "passed",
+          "NativePreviewScalarLocalizationTests/testBooleanLabelsNeverBecomeEditableSourceValues": "passed",
+          "NativePreviewScalarLocalizationTests/testMissingPresentationTablePreservesOriginalEnglishFallback": "passed",
+          "NativePreviewScalarLocalizationTests/testOriginalPlistBooleansRemainTypedBesideZeroAndOne": "passed",
+          "NativePreviewScalarTests/testCanonicalEquivalentStringsRemainDistinctSourceEdits": "passed"
+        },
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "executableSHA256": "b919620dff4c69cfe18094fb8bb3853d439dc2dbc57e8f2c68cbb1cd32b08ae6",
+        "executableBytesIndependentlyRead": 191008,
+        "actualResourcesMatchStagedInputs": true
+      }
+    }
+  },
+  "sourceDriverPeers": {
+    "sourceSHA256": "e9de9380f277f28d100473c798d1cdcbb22561a328a27d5513d8da42ababba4f",
+    "driverSHA256": "97fa295364d75a0247d3dd2bf52205480203950e1973ba1f2c5aaaea5d8c3448",
+    "executionClaim": "These were pre-execution source/recipe reviews; no test run is attributed to these peers."
+  },
+  "ownerOriginalReadback": {
+    "bindingSHA256": "5d276b741314b1da32bdf1758e4658375248c88867ed56979cf0e4647cb7e567",
+    "primaryHandoffSHA256": "0f267f68b5b154ca902a005e72d43bfde28d6a97b03d156912d5729f96bcec0d",
+    "uniqueFilesAcrossBothComponents": 129,
+    "primaryCoreFilesAcrossBothComponents": 98,
+    "commandStreamsAcrossBothComponents": 44,
+    "actualMachOBinariesReadAcrossBothComponents": 3,
+    "testReplays": 0,
+    "candidateImports": 0,
+    "boundary": "Owner readback of the transferred original bytes; no new app or native acceptance."
+  },
+  "ownerCanonicalReadback": {
+    "fullGitTreeLeaves": 8774,
+    "fullGitLeafMapSHA256": "91fae1e49012737ac2c84fc80d76b19f254dce8392bb100f644e47cd5d4f4002",
+    "allSourceBodiesRefParentAndTreeExact": true,
+    "boundary": "Owner Git publication verification, distinct from the original qualification."
+  },
+  "historicalOwnMac1Attempts": {
+    "status": "NOT_RUN_PRE_SPAWN_BLOCKED",
+    "preservedSeparately": true,
+    "supersededByLaterPrimaryQualification": true,
+    "testExecutionsInThoseAttempts": 0
+  },
+  "privateCustody": {
+    "archiveSHA256": "7fcec0624e433cced6971daf6efaa8adfc5145306d29b39ab8313b4aa6700bdd",
+    "archiveBytes": 3240321,
+    "archiveMembers": 230,
+    "inventorySHA256": "1062312530ecb15df969a45e01fcf7ad53d64788919ab6f8b49370c8ebf21fe5",
+    "allMemberBytesOwnerVerified": true,
+    "durableSaveConfirmed": true,
+    "publicRawArtifacts": false,
+    "boundary": "Combined private originals for both components, including prior blocked attempts and actual test binaries; no raw member is published here."
+  },
+  "limits": [
+    "Focused Foundation XCTest and installed SDK typecheck; no Cherri app, rendered SwiftUI, simulator, iPhone/iPad, accessibility runtime, finalC or TestFlight acceptance.",
+    "No compiler, outputMode, Nothing, action-catalog or source-editor transaction change.",
+    "Original source, test and receipt bytes remain immutable; no qualification rerun."
+  ],
+  "behavior": {
+    "localizedOnly": "Read-only Bool display through the actual PreviewValues en/he tables; default English On/Off preserved.",
+    "fallback": "Missing table retains original English key; strings and numeric drafts are never localized.",
+    "editing": "Typed Bool, original native Toggle publishing and parse(.bool)==nil preserved.",
+    "preservedOriginalTestSHA256": "b9e4b451e4fb197ec24bd20459eec50a0fadbc9d9bbe53106c6a2f01f21911ba",
+    "realModelSHA256": "1699b168fbb7a3775c2b49e8d69bd7721aa121b74ef6391d00d0b737066cb738",
+    "uniqueTestMethods": 6,
+    "newTestMethods": 5,
+    "originalTestMethods": 1,
+    "baselineLaneExecuted": false
+  }
+}
