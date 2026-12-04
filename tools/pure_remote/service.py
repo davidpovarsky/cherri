@@ -2,6 +2,8 @@
 """Versioned external CLI for the unchanged, pinned upstream Cherri compiler."""
 from __future__ import annotations
 import argparse
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
@@ -16,7 +18,7 @@ import sys
 import tempfile
 import time
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 UPSTREAM = ("bcc0095754e2cc0baaeb4d93dae172b8153b4716",
             "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
             "https://github.com/electrikmilk/cherri.git")
@@ -24,6 +26,13 @@ DOCS = ("4165cc7224b8f4f0500d95129da9fa14eca5458f",
         "f6c3af5143a1bec1a6391c58569fd0aa47673e29",
         "https://github.com/electrikmilk/cherrilang.org.git")
 SCHEMA = "cherri-pure-cli-installation/1"
+# Preserve the existing exact-file signer's path guard before /proc/self/fd
+# hides path names. A focused test binds this expression to signing.go.
+SIGNING_PRIVACY_DENY_PATTERN = r"(?i)(cherri-shortcut-audit-20261110|\b[0-3][0-9]\.plist\b|BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+|sk-[A-Za-z0-9]{16,})"
+# Go regexp uses ASCII word boundaries, including beside Hebrew path names.
+# Scope ASCII mode to boundaries so the original case-insensitive alternatives
+# retain their existing Unicode case-fold behavior.
+SIGNING_PRIVACY_DENY_REGEX = re.compile(SIGNING_PRIVACY_DENY_PATTERN.replace(r"\b", r"(?a:\b)"))
 
 
 class ContractError(RuntimeError):
@@ -194,7 +203,7 @@ def _finish_owned_group(process, pgid, grace=5):
     return result
 
 
-def execute(argv, cwd, output, timeout=90):
+def execute(argv, cwd, output, timeout=90, pass_fds=()):
     started = time.monotonic()
     output = Path(output)
     process = None
@@ -218,7 +227,8 @@ def execute(argv, cwd, output, timeout=90):
         with (output / "stdout.original.bin").open("xb") as stdout, (output / "stderr.original.bin").open("xb") as stderr:
             if cancellation["signal"] is None:
                 process = subprocess.Popen(argv, cwd=cwd, stdin=subprocess.DEVNULL,
-                                           stdout=stdout, stderr=stderr, start_new_session=True)
+                                           stdout=stdout, stderr=stderr, start_new_session=True,
+                                           pass_fds=pass_fds)
                 actual_pgid, actual_sid = os.getpgid(process.pid), os.getsid(process.pid)
                 require(actual_pgid == process.pid and actual_sid == process.pid,
                         "Child did not acquire its private process session")
@@ -285,10 +295,72 @@ def unsigned_actions(data):
     require(all(isinstance(a, dict) and isinstance(a.get("WFWorkflowActionIdentifier"), str)
                 and isinstance(a.get("WFWorkflowActionParameters", {}), dict) for a in actions),
             "Malformed Shortcut action")
+    for index, action in enumerate(actions):
+        identifier = action["WFWorkflowActionIdentifier"]
+        if not identifier.startswith("is.workflow.actions.filter."):
+            continue
+        parameters = action.get("WFWorkflowActionParameters", {})
+        location = "action " + str(index) + " (" + identifier + ")"
+        # The pinned upstream normalizes external action-body dictionaries into
+        # WFDictionaryFieldValue. It cannot preserve a native predicate table.
+        # Do not decode/rewrite that output or treat a plausible raw table as
+        # supported authoring. Complex predicates remain explicitly unavailable.
+        require(not ({"WFContentItemFilter", "WFCompoundType"} & parameters.keys()),
+                "PURE_FILTER_PREDICATE_UNSUPPORTED: " + location +
+                "; native predicates, compound groups and dynamic filters are not supported by pinned Pure")
+        if "WFContentItemLimitNumber" in parameters:
+            require(type(parameters.get("WFContentItemLimitEnabled")) is bool,
+                    "PURE_FILTER_LIMIT_UNSUPPORTED: " + location +
+                    "; a limit value requires an explicit Boolean WFContentItemLimitEnabled")
+            require(type(parameters["WFContentItemLimitNumber"]) is int
+                    and parameters["WFContentItemLimitNumber"] > 0,
+                    "PURE_FILTER_LIMIT_UNSUPPORTED: " + location +
+                    "; only the observed positive literal integer limit shape is supported")
+        if "WFContentItemLimitEnabled" in parameters:
+            require(type(parameters["WFContentItemLimitEnabled"]) is bool and
+                    (not parameters["WFContentItemLimitEnabled"] or "WFContentItemLimitNumber" in parameters),
+                    "PURE_FILTER_LIMIT_UNSUPPORTED: " + location +
+                    "; an enabled limit requires WFContentItemLimitNumber")
+        for key in ("WFContentItemSortProperty", "WFContentItemSortOrder"):
+            if key in parameters:
+                require(type(parameters[key]) is str and bool(parameters[key].strip()),
+                        "PURE_FILTER_SORT_UNSUPPORTED: " + location +
+                        "; only nonempty literal sort strings are supported")
     return len(actions)
 
 
-def compile_source(root, manifest_sha, operation, requested):
+@contextmanager
+def sealed_signing_input(data, name, executable=False):
+    """Give the existing exact-file signer immutable bytes, not a mutable path."""
+    require(hasattr(os, "memfd_create") and hasattr(fcntl, "F_ADD_SEALS"),
+            "PURE_SIGN_EXACT_INPUT_UNAVAILABLE: sealed Linux file descriptors are required")
+    fd = os.memfd_create(name, os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING)
+    try:
+        with os.fdopen(os.dup(fd), "wb") as stream:
+            stream.write(data)
+        os.fchmod(fd, 0o500 if executable else 0o400)
+        os.lseek(fd, 0, os.SEEK_SET)
+        seals = fcntl.F_SEAL_SEAL | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_GROW | fcntl.F_SEAL_WRITE
+        fcntl.fcntl(fd, fcntl.F_ADD_SEALS, seals)
+        require(fcntl.fcntl(fd, fcntl.F_GET_SEALS) & seals == seals,
+                "PURE_SIGN_EXACT_INPUT_UNAVAILABLE: input sealing failed")
+        yield fd, "/proc/self/fd/" + str(fd)
+    finally:
+        os.close(fd)
+
+
+def checked_signer(path, expected_sha):
+    require(path is not None and isinstance(expected_sha, str)
+            and re.fullmatch(r"[0-9a-f]{64}", expected_sha) is not None,
+            "PURE_SIGNER_REQUIRED: provide an explicitly pinned existing exact-file signer")
+    path = Path(path).absolute()
+    require(digest(regular_bytes(path)) == expected_sha and os.access(path, os.X_OK),
+            "PURE_SIGNER_CHANGED: exact-file signer identity differs")
+    return path
+
+
+def compile_source(root, manifest_sha, operation, requested, signer=None, signer_sha256=None):
+    require(operation in ("compile", "sign"), "Unsupported compile operation")
     root = Path(root).resolve(strict=True)
     before = verify_installation(root, manifest_sha)
     jobs, outputs = root / "jobs", root / "outputs"
@@ -304,38 +376,104 @@ def compile_source(root, manifest_sha, operation, requested):
         with target.open("xb") as stream:
             stream.write(data)
     staged_source = stage / source.relative_to(project)
-    argv = [str(root / "bin/cherri"), str(staged_source), "--no-ansi"]
-    if operation == "compile":
-        argv.append("--skip-sign")
-    else:
-        require(operation == "sign", "Unsupported compile operation")
-        argv.extend(["--hubsign", "--output=" + str(output / "signed.shortcut")])
+    argv = [str(root / "bin/cherri"), str(staged_source), "--no-ansi", "--skip-sign"]
     report = {"schema": "cherri-pure-cli-request/1", "wrapperVersion": VERSION, "operation": operation,
               "source": str(source), "sourceSHA256": digest(files[source.relative_to(project).as_posix()]),
               "engine": before, "requestDirectory": str(stage), "outputDirectory": str(output),
               "nativeRuntimeCredit": False, "status": "FAILED"}
     try:
-        report["process"] = execute(argv, stage, output)
-        require(not report["process"]["cancelled"] and not report["process"]["timedOut"]
-                and report["process"]["exitCode"] == 0,
-                "Upstream compiler failed; original output is retained in " + str(output))
+        preflight_output = output
+        if operation == "sign":
+            preflight_output = output / "preflight"
+            preflight_output.mkdir(mode=0o700)
+            report["unsignedPreflight"] = {"outputDirectory": str(preflight_output)}
+        process = execute(argv, stage, preflight_output)
+        if operation == "compile":
+            report["process"] = process
+        else:
+            report["unsignedPreflight"]["process"] = process
+        require(not process["cancelled"] and not process["timedOut"] and process["exitCode"] == 0,
+                "Upstream compiler failed; original output is retained in " + str(preflight_output))
         for name, data in files.items():
             require(regular_bytes(project / name) == data, "Authored project changed during compilation")
+            require(regular_bytes(stage / name) == data, "Staged project changed during compilation")
         require(verify_installation(root, manifest_sha) == before, "Pure installation changed during compilation")
+        generated = list(stage.glob("*_unsigned.shortcut"))
+        require(len(generated) == 1, "Expected exactly one fresh unsigned Shortcut")
+        data = regular_bytes(generated[0], 25 * 1024 * 1024)
+        report["actions"] = unsigned_actions(data)
+        report["filterParameterGate"] = "PASS_BOUNDED_FILTER_SHAPES"
         if operation == "compile":
-            generated = list(stage.glob("*_unsigned.shortcut"))
-            require(len(generated) == 1, "Expected exactly one fresh unsigned Shortcut")
-            data = regular_bytes(generated[0], 25 * 1024 * 1024)
-            report["actions"] = unsigned_actions(data)
             artifact = output / "unsigned.shortcut"
             with artifact.open("xb") as stream:
                 stream.write(data)
             report["status"] = "COMPILED_UNSIGNED_PLIST"
         else:
+            preflight_artifact = preflight_output / "unsigned.shortcut"
+            with preflight_artifact.open("xb") as stream:
+                stream.write(data)
+            report["unsignedPreflight"]["artifact"] = {
+                "path": str(preflight_artifact), "bytes": len(data), "sha256": digest(data)}
+            signer = checked_signer(signer, signer_sha256)
+            require(signer.resolve() != (root / "bin/cherri").resolve(),
+                    "PURE_SIGNER_REQUIRED: pinned Pure has no exact-file signing entrypoint")
+            signer_bytes = regular_bytes(signer)
+            require(digest(signer_bytes) == signer_sha256, "PURE_SIGNER_CHANGED: signer changed before snapshot")
+            report["signer"] = {"kind": "cherri-exact-file-signing-v1", "path": str(signer),
+                                "binarySHA256": signer_sha256, "isPureCompiler": False}
+            signing_output = output / "signing"
+            signing_output.mkdir(mode=0o700)
+            candidate = signing_output / "signed.shortcut"
+            provenance_path = signing_output / "provenance.original.json"
+            original_source = files[source.relative_to(project).as_posix()]
+            for path in (requested, source, staged_source, preflight_artifact):
+                require(SIGNING_PRIVACY_DENY_REGEX.search(str(path)) is None,
+                        "PURE_SIGN_PRIVACY_PATH: existing signer guard rejected an original input path")
+            # The original Pure --hubsign route recompiles and allocates new
+            # UUIDs. Reuse the project's existing explicit-file signing API;
+            # it receives exactly the validated bytes and source through sealed
+            # descriptors, including if their retained disk copies are replaced.
+            with sealed_signing_input(signer_bytes, "cherri-exact-file-signer", executable=True) as (signer_fd, signer_path), \
+                    sealed_signing_input(data, "cherri-pure-unsigned") as (unsigned_fd, unsigned_path), \
+                    sealed_signing_input(original_source, "cherri-pure-source") as (source_fd, source_path):
+                argv = [signer_path, "sign", unsigned_path, "--source-file=" + source_path,
+                        "--output=" + str(candidate), "--manifest-out=" + str(provenance_path),
+                        "--compiler-sha=" + UPSTREAM[0], "--hubsign", "--no-ansi"]
+                report["process"] = execute(argv, stage, output, pass_fds=(signer_fd, unsigned_fd, source_fd))
+            require(not report["process"]["cancelled"] and not report["process"]["timedOut"]
+                    and report["process"]["exitCode"] == 0,
+                    "Exact-file signer failed; original output is retained in " + str(output))
+            for name, original in files.items():
+                require(regular_bytes(project / name) == original, "Authored project changed during signing")
+                require(regular_bytes(stage / name) == original, "Staged project changed during signing")
+            require(verify_installation(root, manifest_sha) == before, "Pure installation changed during signing")
+            checked_signer(signer, signer_sha256)
+            require(regular_bytes(preflight_artifact) == data, "Unsigned preflight copy changed during signing")
+            signed = regular_bytes(candidate, 25 * 1024 * 1024)
+            require(len(signed) > 4 and signed.startswith(b"AEA1"), "Signer did not produce signed-container bytes")
+            provenance_bytes = regular_bytes(provenance_path, 256 * 1024)
+            provenance = json.loads(provenance_bytes)
+            expected = {"schemaVersion": "1.4", "compilerCommitSha": UPSTREAM[0],
+                        "sourceFile": Path(source_path).name, "sourceSha256": digest(original_source),
+                        "unsignedFile": Path(unsigned_path).name, "unsignedPlistSha256": digest(data),
+                        "unsignedByteSize": len(data), "nativeActionCount": report["actions"],
+                        "signedFile": candidate.name, "signedArtifactSha256": digest(signed),
+                        "signedByteSize": len(signed), "headerMagic": "AEA1"}
+            require(isinstance(provenance, dict) and all(
+                type(provenance.get(key)) is type(value) and provenance[key] == value
+                for key, value in expected.items()), "PURE_SIGN_PROVENANCE_MISMATCH: exact input/output binding differs")
             artifact = output / "signed.shortcut"
-            data = regular_bytes(artifact, 25 * 1024 * 1024)
-            require(len(data) > 4 and data.startswith(b"AEA1"), "Upstream did not produce signed-container bytes")
-            report["status"] = "UPSTREAM_AEA1_FORMAT_ONLY"
+            retained_provenance = output / "signing-provenance.json"
+            with retained_provenance.open("xb") as stream:
+                stream.write(provenance_bytes)
+            # Publish the snapshots that passed validation, never a path the
+            # signer could have replaced after our read.
+            with artifact.open("xb") as stream:
+                stream.write(signed)
+            data = signed
+            report["signingProvenance"] = {"path": str(retained_provenance),
+                                           "sha256": digest(provenance_bytes)}
+            report["status"] = "EXACT_FILE_SIGNER_AEA1_FORMAT_ONLY"
             report["cryptographicSignatureVerified"] = False
         report["artifact"] = {"path": str(artifact), "bytes": len(data), "sha256": digest(data)}
         return report
@@ -366,13 +504,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--manifest-sha256", required=True)
+    parser.add_argument("--signer", type=Path, default=os.environ.get("CHERRI_PURE_EXACT_SIGNER"))
+    parser.add_argument("--signer-sha256", default=os.environ.get("CHERRI_PURE_EXACT_SIGNER_SHA256"))
     parser.add_argument("operation", choices=["status", "verify", "docs", "compile", "sign"])
     parser.add_argument("argument", nargs="?")
     args = parser.parse_args(argv)
     try:
         if args.operation in ("compile", "sign"):
             require(args.argument is not None, "A job source is required")
-            result = compile_source(args.root, args.manifest_sha256, args.operation, args.argument)
+            result = compile_source(args.root, args.manifest_sha256, args.operation, args.argument,
+                                    args.signer, args.signer_sha256)
         else:
             result = verify_installation(args.root, args.manifest_sha256)
             if args.operation == "docs":

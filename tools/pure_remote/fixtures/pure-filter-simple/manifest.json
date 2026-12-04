@@ -1,0 +1,22 @@
+{
+  "schema": "cherri-pure-filter-simple-reproduction/1",
+  "source": {
+    "path": "two-calls.cherri",
+    "sha256": "1fa040d4f33871b649c190fc97b4d58f27e0d76118b458896696a0fbe73ae6c5",
+    "bytes": 395
+  },
+  "unsigned": {
+    "path": "two-calls.original.shortcut",
+    "sha256": "c1fa257df3bd9ae64a80e938d7e231bd5e52afe8c851b8838a1f9fcf09305c62",
+    "bytes": 3796
+  },
+  "upstreamSource": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+  "binarySHA256": "f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5",
+  "originalWrapperVersion": "1.0.1",
+  "originalWrapperStatus": "COMPILED_UNSIGNED_PLIST",
+  "nativeRuntimeCredit": false,
+  "actionIdentifier": "is.workflow.actions.filter.files",
+  "expectedFilterCallCount": 2,
+  "expectedActionCount": 3,
+  "originalReceiptSHA256": "db912552fa9265a7940dec0b0a18098066d1a080ac29ca09f265be70f2884413"
+}

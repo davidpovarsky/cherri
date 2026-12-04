@@ -1,0 +1,3 @@
+action 'filter.photos' supplementaryScreenshotPhotos(variable ?photos: 'WFContentItemInputParameter'): array {"WFCompoundType": "1", "WFContentItemFilter": {"Value": {"WFActionParameterFilterPrefix": 1, "WFActionParameterFilterTemplates": [{"Operator": 4, "Property": "Is A Screenshot", "Removable": true, "Values": {"Bool": true}}], "WFContentPredicateBoundedDate": false}, "WFSerializationType": "WFContentPredicateTableTemplate"}, "WFContentItemLimitEnabled": true, "WFContentItemLimitNumber": 5}
+const first = supplementaryScreenshotPhotos()
+const second = supplementaryScreenshotPhotos()

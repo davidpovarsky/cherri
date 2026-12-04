@@ -1,0 +1,43 @@
+{
+  "schema": "cherri-pure-filter-normalization-reproduction/1",
+  "source": {
+    "path": "two-calls.cherri",
+    "sha256": "0ae7a93fffd16a3468523f6e8f7ca7bf843fdfd702c94e498679bdf0afed6cd3",
+    "bytes": 593
+  },
+  "unsigned": {
+    "path": "two-calls.original.shortcut",
+    "sha256": "624a0ab99d87665faddc8f02ca196d0127de4553985f570feffa965f16051c75",
+    "bytes": 11000
+  },
+  "upstreamSource": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+  "binarySHA256": "f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5",
+  "originalWrapperVersion": "1.0.1",
+  "originalWrapperStatus": "COMPILED_UNSIGNED_PLIST",
+  "nativeRuntimeCredit": false,
+  "actionIdentifier": "is.workflow.actions.filter.photos",
+  "expectedCallCount": 2,
+  "expectedParameters": {
+    "WFCompoundType": "1",
+    "WFContentItemFilter": {
+      "Value": {
+        "WFActionParameterFilterPrefix": 1,
+        "WFActionParameterFilterTemplates": [
+          {
+            "Operator": 4,
+            "Property": "Is A Screenshot",
+            "Removable": true,
+            "Values": {
+              "Bool": true
+            }
+          }
+        ],
+        "WFContentPredicateBoundedDate": false
+      },
+      "WFSerializationType": "WFContentPredicateTableTemplate"
+    },
+    "WFContentItemLimitEnabled": true,
+    "WFContentItemLimitNumber": 5
+  },
+  "originalReceiptSHA256": "1b796765ea2514e857d075069f7926c535d57dac17a6765da6d9159b3971133e"
+}
