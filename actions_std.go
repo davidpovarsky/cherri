@@ -508,6 +508,7 @@ var actions = map[string]*actionDefinition{
 		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
 		emittedKeys:      []string{"UUID"},
 	},
+	"filterNotes": newNotesFilterAction(),
 	"changeNotesFolderView": {
 		doc: selfDoc{
 			title:       "Change Notes Folder View",

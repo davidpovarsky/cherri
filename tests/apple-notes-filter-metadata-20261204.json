@@ -1,0 +1,232 @@
+{
+  "nativeAction": {
+    "WFWorkflowActionIdentifier": "is.workflow.actions.filter.notes",
+    "WFWorkflowActionParameters": {
+      "AppIntentDescriptor": {
+        "ActionRequiresAppInstallation": true,
+        "AppIntentIdentifier": "NoteEntity",
+        "BundleIdentifier": "com.apple.mobilenotes",
+        "Name": "Notes",
+        "TeamIdentifier": "0000000000"
+      },
+      "UUID": "7309E37E-D49F-4F67-81FF-A5197D84A547",
+      "WFContentItemFilter": {
+        "Value": {
+          "WFActionParameterFilterPrefix": 1,
+          "WFActionParameterFilterTemplates": [
+            {
+              "Operator": 99,
+              "Property": "Name",
+              "Removable": true,
+              "Values": {
+                "String": {
+                  "Value": {
+                    "attachmentsByRange": {
+                      "{0, 1}": {
+                        "OutputName": "Ask for Input",
+                        "OutputUUID": "BA9CB3E7-8E14-48D8-8B09-06DD8B7F5A78",
+                        "Type": "ActionOutput"
+                      }
+                    },
+                    "string": "\ufffc"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "Unit": 4
+              }
+            }
+          ],
+          "WFContentPredicateBoundedDate": false
+        },
+        "WFSerializationType": "WFContentPredicateTableTemplate"
+      }
+    }
+  },
+  "previousCatalog": {
+    "count": 543,
+    "sha256": "46888352cae8fbb4bad55ef4e47d00c03d403ce6f10c1f8923a4dcb781ebb129",
+    "sourceCommit": "add4dc78a3e36ac70187e8e857dcb1ad8837f834"
+  },
+  "schemaVersion": 1,
+  "source": {
+    "build": "26A428",
+    "fullSixActionWorkflowCompared": true,
+    "galleryExportSHA256": "8b2215656a512d87da2f10b9f8303c9ea9e862f2234d036bf5034b07815c1098",
+    "galleryWorkflowBytes": 3216,
+    "galleryWorkflowSHA256": "ed525039f105c89a7a9e2705a9d51d18edb74ac766c5d376bf40357f77f0ad76",
+    "macOS": "27.0",
+    "nativeExecution": false,
+    "nativeReadReceiptSHA256": "6e1200e148c05cc1fbf5fa16bdfb66547a4c891fa31a7b2fc88c12bf676ce214",
+    "signed": false,
+    "sourceActionIndex": 1,
+    "toolkitRegistrySHA256": "79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f"
+  },
+  "toolkit": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": null,
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": null,
+    "descriptionNote": null,
+    "descriptionResult": "The note that match the criteria.",
+    "flags": 0,
+    "hidden": false,
+    "identifier": "is.workflow.actions.filter.notes",
+    "key": "notes_find_notes",
+    "keywords": [],
+    "name": "Find Notes",
+    "outputName": "Note",
+    "outputNameSource": "resultLabel",
+    "outputTypeNames": [
+      "Note"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.NoteEntity"
+    ],
+    "parameters": [
+      {
+        "description": null,
+        "flags": 0,
+        "key": "WFContentItemFilter",
+        "kind": "any",
+        "name": "",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": null,
+          "kind": "type",
+          "name": null
+        }
+      },
+      {
+        "description": "Optionally, what to sort the note by.",
+        "flags": 0,
+        "key": "WFContentItemSortProperty",
+        "kind": "string",
+        "name": "Sort by",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "cases": [
+            {
+              "id": "Creation Date",
+              "title": "Creation Date"
+            },
+            {
+              "id": "Folder",
+              "title": "Folder"
+            },
+            {
+              "id": "Last Modified Date",
+              "title": "Modification Date"
+            },
+            {
+              "id": "Name",
+              "title": "Name"
+            },
+            {
+              "id": "Random",
+              "title": "Random"
+            }
+          ],
+          "kind": "enum",
+          "name": "NoteEntity.WFContentItemSortProperty"
+        }
+      },
+      {
+        "description": "The order to sort the note in.",
+        "flags": 1,
+        "key": "WFContentItemSortOrder",
+        "kind": "text",
+        "name": "Order",
+        "order": 2,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": "Whether or not to limit the number of note retrieved.",
+        "flags": 0,
+        "key": "WFContentItemLimitEnabled",
+        "kind": "bool",
+        "name": "Limit",
+        "order": 3,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      },
+      {
+        "description": "The maximum number of note.",
+        "flags": 0,
+        "key": "WFContentItemLimitNumber",
+        "kind": "number",
+        "name": "Get",
+        "order": 4,
+        "type": {
+          "kind": "primitive",
+          "primitive": "double"
+        }
+      },
+      {
+        "description": null,
+        "flags": 1,
+        "key": "WFCompoundType",
+        "kind": "string",
+        "name": "",
+        "order": 5,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "cases": [
+            {
+              "id": "0",
+              "title": "Any"
+            },
+            {
+              "id": "1",
+              "title": "All"
+            }
+          ],
+          "kind": "enum",
+          "name": "NoteEntity.WFCompoundType"
+        }
+      },
+      {
+        "description": null,
+        "flags": 0,
+        "key": "WFContentItemInputParameter",
+        "kind": "string",
+        "name": "note",
+        "order": 6,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "cases": [
+            {
+              "id": "Library",
+              "title": "Note"
+            }
+          ],
+          "kind": "enum",
+          "name": "NoteEntity.WFContentItemInputParameter"
+        }
+      }
+    ],
+    "protocols": [],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 7
+  }
+}
