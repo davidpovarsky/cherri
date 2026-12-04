@@ -1,0 +1,51 @@
+name: Cherri Action Coverage OpenApp Windowing
+
+on:
+  push:
+    branches:
+      - coverage/action-component-ci-ca9ecd5f
+    paths:
+      - .github/workflows/action-coverage-openapp.yml
+      - tools/ci/action_coverage_openapp/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cherri-openapp-ca9ecd5f
+  cancel-in-progress: false
+
+jobs:
+  openapp-source-qualified:
+    if: github.ref == 'refs/heads/coverage/action-component-ci-ca9ecd5f'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 41186b701a1d4dbac78363f577363d9049973a5d
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache: false
+      - name: Build and qualify the fixed OpenApp Windowing source
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 controller/tools/ci/action_coverage_openapp/run_openapp.py --source source --output "$RUNNER_TEMP/cherri-openapp-original"
+      - name: Retain complete original focused evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-openapp-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-openapp-original
+          if-no-files-found: error
+          retention-days: 30
