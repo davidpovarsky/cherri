@@ -1,0 +1,486 @@
+{
+  "observationKind": "sanitized-sirikit-metadata-and-native-shapes",
+  "runtimeExecution": "NOT_RUN",
+  "privateValuesIncluded": false,
+  "evidenceLimits": [
+    "Original files were read without loading frameworks or launching the simulator.",
+    "Synthetic compiler cases are not exported Apple workflows or evidence of action execution.",
+    "Ping state values were not retained from the private corpus; only their string shape is asserted.",
+    "No per-action minimum OS version is declared in the retained iOS definitions.",
+    "The non-Mac authoring restriction is a conservative source qualification, not universal macOS incompatibility."
+  ],
+  "sources": {
+    "corpus": {
+      "manifestIndex": 26,
+      "sha256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "sanitizedLedgerSHA256": "032d0a5d9aee77031c1b7458cc076cda7b38bb115b5c8a4a4619d6b8a0c73d52"
+    },
+    "toolkit": {
+      "path": "docs/apple-runtime/macos-27/toolkit-registry.json",
+      "sha256": "79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f"
+    },
+    "parameterEncodings": {
+      "path": "docs/apple-runtime/macos-27/parameter-encodings.json",
+      "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+    },
+    "builtinRegistry": {
+      "path": "docs/apple-runtime/macos-27/builtin-actions.json",
+      "sha256": "8fb303591888bcb01fe5935b1571d590add428c9bd044f0ab52dcdf99490571a"
+    },
+    "currentProvider": {
+      "sha256": "26f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3",
+      "observationKind": "original-ActionKit-metadata-only",
+      "actionCount": 432
+    },
+    "ios": {
+      "runtimeVersion": "27.0",
+      "runtimeBuild": "24A434",
+      "simulatorLaunch": "NOT_RUN",
+      "runtimeRelativePath": "System/Library/PrivateFrameworks/WorkflowKit.framework/BundledIntentDefinitions/com.apple.NanoSettings/Base.lproj/Intents.intentdefinition",
+      "bytes": 73113,
+      "sha256": "61482e5cd7b74c5d9470217810f45a176572648dcccabecd628c454790a6a6f5",
+      "receiptSHA256": "ba1eb4931eec70a27d8adfb95ea60dfd22e47f91e77391a088645015d416b571",
+      "custodyArchiveSHA256": "e1cb8cc605d12d40e657f16d82a6e9787f2ea3998a5ab8c0a6a791a94e9cbeea"
+    }
+  },
+  "iosMetadata": {
+    "modelMetadata": {
+      "INIntentDefinitionModelVersion": "1.2",
+      "INIntentDefinitionNamespace": "QcaHEd",
+      "INIntentDefinitionSystemVersion": "25E121",
+      "INIntentDefinitionToolsBuildVersion": "17E61c",
+      "INIntentDefinitionToolsVersion": "26.3"
+    },
+    "intents": [
+      {
+        "className": "NPRFSetWaterLockIntent",
+        "name": "SetWaterLock",
+        "title": "Set Water Lock",
+        "category": "set",
+        "configurable": true,
+        "ineligibleForSuggestions": true,
+        "managedParameterCombinations": [
+          "operation",
+          "operation,state"
+        ],
+        "parameters": [
+          {
+            "name": "operation",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingOperation",
+            "declaredDefault": "set"
+          },
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "declaredDefault": "on",
+            "relationship": {
+              "INIntentParameterRelationshipParentName": "operation",
+              "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+              "INIntentParameterRelationshipPredicateValue": "set"
+            }
+          }
+        ]
+      },
+      {
+        "className": "NPRFSetTheaterModeIntent",
+        "name": "SetTheaterMode",
+        "title": "Set Theater Mode",
+        "category": "set",
+        "configurable": true,
+        "ineligibleForSuggestions": true,
+        "managedParameterCombinations": [
+          "operation",
+          "operation,state"
+        ],
+        "parameters": [
+          {
+            "name": "operation",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingOperation",
+            "declaredDefault": "set"
+          },
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "declaredDefault": "on",
+            "relationship": {
+              "INIntentParameterRelationshipParentName": "operation",
+              "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+              "INIntentParameterRelationshipPredicateValue": "set"
+            }
+          }
+        ]
+      },
+      {
+        "className": "NPRFPingMyPhoneIntent",
+        "name": "PingMyPhone",
+        "title": "Ping My iPhone",
+        "category": "checkIn",
+        "configurable": true,
+        "ineligibleForSuggestions": true,
+        "managedParameterCombinations": [
+          "state"
+        ],
+        "parameters": [
+          {
+            "name": "state",
+            "underlyingType": "Integer",
+            "enumName": "BoolSettingState",
+            "declaredDefault": "off"
+          }
+        ]
+      }
+    ],
+    "enums": [
+      {
+        "name": "BoolSettingOperation",
+        "cases": [
+          {
+            "name": "unknown",
+            "displayName": "unknown"
+          },
+          {
+            "name": "set",
+            "index": 1,
+            "displayName": "Turn"
+          },
+          {
+            "name": "toggle",
+            "index": 2,
+            "displayName": "Toggle"
+          }
+        ]
+      },
+      {
+        "name": "BoolSettingState",
+        "cases": [
+          {
+            "name": "unknown",
+            "displayName": "unknown"
+          },
+          {
+            "name": "on",
+            "index": 1,
+            "displayName": "On"
+          },
+          {
+            "name": "off",
+            "index": 2,
+            "displayName": "Off"
+          }
+        ]
+      }
+    ]
+  },
+  "currentProvider": [
+    {
+      "outerIdentifier": "com.apple.NanoSettings.NPRFPingMyPhoneIntent",
+      "definition": {
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.NanoSettings"
+        },
+        "Discoverable": 1,
+        "FillingProvider": "WFIntentActionProvider",
+        "IntentIdentifier": "sirikit.intents.custom.com.apple.NanoSettings.NPRFPingMyPhoneIntent",
+        "IntentName": "NPRFPingMyPhoneIntent"
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetTheaterModeIntent",
+      "definition": {
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.NanoSettings"
+        },
+        "Discoverable": 1,
+        "FillingProvider": "WFIntentActionProvider",
+        "IntentIdentifier": "sirikit.intents.custom.com.apple.NanoSettings.NPRFSetTheaterModeIntent",
+        "IntentName": "NPRFSetTheaterModeIntent"
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetWaterLockIntent",
+      "definition": {
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.NanoSettings"
+        },
+        "Discoverable": 1,
+        "FillingProvider": "WFIntentActionProvider",
+        "IntentIdentifier": "sirikit.intents.custom.com.apple.NanoSettings.NPRFSetWaterLockIntent",
+        "IntentName": "NPRFSetWaterLockIntent"
+      }
+    }
+  ],
+  "corpusRecords": [
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 511,
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetTheaterModeIntent",
+      "parameterKeys": [
+        "UUID",
+        "operation"
+      ],
+      "descriptorPresent": false,
+      "parameterShapes": {
+        "operation": {
+          "type": "string"
+        },
+        "UUID": {
+          "type": "string"
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "observedOperation": {
+        "operation": "toggle"
+      }
+    },
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 513,
+      "outerIdentifier": "com.apple.NanoSettings.NPRFPingMyPhoneIntent",
+      "parameterKeys": [
+        "UUID",
+        "state"
+      ],
+      "descriptorPresent": false,
+      "parameterShapes": {
+        "state": {
+          "type": "string"
+        },
+        "UUID": {
+          "type": "string"
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "observedOperation": {}
+    },
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 515,
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetWaterLockIntent",
+      "parameterKeys": [
+        "UUID",
+        "operation"
+      ],
+      "descriptorPresent": false,
+      "parameterShapes": {
+        "operation": {
+          "type": "string"
+        },
+        "UUID": {
+          "type": "string"
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "observedOperation": {
+        "operation": "set"
+      }
+    },
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 1109,
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetTheaterModeIntent",
+      "parameterKeys": [
+        "UUID",
+        "operation"
+      ],
+      "descriptorPresent": false,
+      "parameterShapes": {
+        "operation": {
+          "type": "string"
+        },
+        "UUID": {
+          "type": "string"
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "observedOperation": {
+        "operation": "toggle"
+      }
+    },
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 1111,
+      "outerIdentifier": "com.apple.NanoSettings.NPRFPingMyPhoneIntent",
+      "parameterKeys": [
+        "UUID",
+        "state"
+      ],
+      "descriptorPresent": false,
+      "parameterShapes": {
+        "state": {
+          "type": "string"
+        },
+        "UUID": {
+          "type": "string"
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "observedOperation": {}
+    },
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 1113,
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetWaterLockIntent",
+      "parameterKeys": [
+        "UUID",
+        "operation"
+      ],
+      "descriptorPresent": false,
+      "parameterShapes": {
+        "operation": {
+          "type": "string"
+        },
+        "UUID": {
+          "type": "string"
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "observedOperation": {
+        "operation": "set"
+      }
+    },
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 2058,
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetTheaterModeIntent",
+      "parameterKeys": [
+        "UUID",
+        "operation"
+      ],
+      "descriptorPresent": false,
+      "parameterShapes": {
+        "operation": {
+          "type": "string"
+        },
+        "UUID": {
+          "type": "string"
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "observedOperation": {
+        "operation": "toggle"
+      }
+    },
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 2060,
+      "outerIdentifier": "com.apple.NanoSettings.NPRFPingMyPhoneIntent",
+      "parameterKeys": [
+        "UUID",
+        "state"
+      ],
+      "descriptorPresent": false,
+      "parameterShapes": {
+        "state": {
+          "type": "string"
+        },
+        "UUID": {
+          "type": "string"
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "observedOperation": {}
+    },
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 2062,
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetWaterLockIntent",
+      "parameterKeys": [
+        "UUID",
+        "operation"
+      ],
+      "descriptorPresent": false,
+      "parameterShapes": {
+        "operation": {
+          "type": "string"
+        },
+        "UUID": {
+          "type": "string"
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "observedOperation": {
+        "operation": "set"
+      }
+    },
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 2271,
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetTheaterModeIntent",
+      "parameterKeys": [
+        "UUID",
+        "operation"
+      ],
+      "descriptorPresent": false,
+      "parameterShapes": {
+        "operation": {
+          "type": "string"
+        },
+        "UUID": {
+          "type": "string"
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "observedOperation": {
+        "operation": "toggle"
+      }
+    },
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 2273,
+      "outerIdentifier": "com.apple.NanoSettings.NPRFPingMyPhoneIntent",
+      "parameterKeys": [
+        "UUID",
+        "state"
+      ],
+      "descriptorPresent": false,
+      "parameterShapes": {
+        "state": {
+          "type": "string"
+        },
+        "UUID": {
+          "type": "string"
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "observedOperation": {}
+    },
+    {
+      "manifestIndex": 26,
+      "sourceSHA256": "5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351",
+      "actionIndex": 2275,
+      "outerIdentifier": "com.apple.NanoSettings.NPRFSetWaterLockIntent",
+      "parameterKeys": [
+        "UUID",
+        "operation"
+      ],
+      "descriptorPresent": false,
+      "parameterShapes": {
+        "operation": {
+          "type": "string"
+        },
+        "UUID": {
+          "type": "string"
+        }
+      },
+      "topLevelUUIDPresent": true,
+      "observedOperation": {
+        "operation": "set"
+      }
+    }
+  ]
+}
