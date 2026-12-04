@@ -1,0 +1,61 @@
+{
+  "R23": null,
+  "apiPublicMapOriginal": {
+    "bytes": 2512206,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/final196-provenance-publication-01/api-publication-01/published-file-map.original.json",
+    "sha256": "e8a86cb313e82d7947d7ef94a0a26f72cf71e78b9a6b5117ea1757ef4040a3e2"
+  },
+  "apiPublicationOriginal": {
+    "bytes": 5625,
+    "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/final196-provenance-publication-01/api-publication-01/result.original.json",
+    "sha256": "81be0811927a278b2d05577f7f6355479c02b11ad08b667f7023de3230449df4"
+  },
+  "fileCount": 8765,
+  "filesSHA256": "5f8c21aac9a4123754d49d9dc4aab2b4cc4cb1868ff437e822a2c068ad9535e8",
+  "formalAcceptance": false,
+  "gitPush": null,
+  "normalConstructor": null,
+  "normalOriginalObjectPublisher": null,
+  "originalApiOperations": [
+    {
+      "bytes": 579281,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/final196-provenance-publication-01/api-publication-01/mutation-01.original.json",
+      "sha256": "7f94e6be4b8790da1edfb4636f47cede7b74b1da8427a0f1814a2c87f5f75f42"
+    },
+    {
+      "bytes": 922,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/final196-provenance-publication-01/api-publication-01/mutation-02.original.json",
+      "sha256": "3207a128c73f6ca43b500132f1060c3a948067eac74c70cab35a7e11321b058a"
+    },
+    {
+      "bytes": 533,
+      "path": "/workspace/scratch/cherri-ci-K69af-20261202-resume/UI-R23-56-successor-preparation-01/api-source-alternate-01/final196-provenance-publication-01/api-publication-01/mutation-03.original.json",
+      "sha256": "728701036df217831d564d80788f43536997f135c995c2596ddd292522b5c9b9"
+    }
+  ],
+  "originalPublicationSchema": "cherri-final196-provenance-api-publication/1",
+  "originalPublicationStatus": "PASS_FINAL196_PROVENANCE_SOURCE_PUBLICATION_PENDING_QUALIFICATION",
+  "parents": [
+    "5dcaf0f01fdb6a37208a81f16a2948060c6ce803"
+  ],
+  "preservedGCPConstructorRefusal": {
+    "floorUnchanged": true,
+    "initialFreeFloorBytes": 5368709120,
+    "invocations": 0,
+    "scope": "Historical original 413da4a9 source construction refusal; not a current final196 provenance invocation or current capacity observation."
+  },
+  "publicationClassificationMapping": {
+    "basis": "Authenticated three original API mutations create the five-file provenance tree and one-parent child of actual implementation M, then update its owned ref with exact expected head and force false; complete before/readback/after originals preserve all other refs and both mains. The original sourceCommit/sourceTree map, five complete source preimages and candidates, source peer, publication schema/status and actual same-count census are retained. Existing R23 registry keeps genuine reviewed implementation9d6; the fork registry appends four real origins while all prior data and196 Swift method fixtures remain exact. This API-created provenance source remains unqualified.",
+    "originalResultUnchanged": true,
+    "originalStatus": "PASS_FINAL196_PROVENANCE_SOURCE_PUBLICATION_PENDING_QUALIFICATION",
+    "schema": "cherri-api-publication-classification-mapping/1",
+    "sourceQualificationPerformed": false,
+    "typedAuthorityClassification": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE"
+  },
+  "publicationStatus": "PASS_API_PUBLICATION_UNQUALIFIED_DEVELOPMENT_CANDIDATE",
+  "schema": "cherri-api-source-hosted-authority/1",
+  "source": "0ad88122d5ad35cd939f5e1a47fcedaae460a819",
+  "sourceQualification": null,
+  "sourceRef": "refs/heads/agent/cherri-p10r15-complex-final-integration-20261204",
+  "tree": "63df32b83933f869ac818d232b870817d838339a"
+}
