@@ -2049,9 +2049,13 @@ var actions = map[string]*actionDefinition{
 				key:       "WFOpenInSlideOver",
 				optional:  true,
 			},
+			openAppWindowingFormatParameter(),
 		},
 		check: func(args []actionArgument, definition *actionDefinition) {
-			replaceAppIDs(args, definition)
+			// Only appID is an application identifier; windowingFormat is a native enum.
+			if len(args) > 0 {
+				replaceAppIDs(args[:1], definition)
+			}
 		},
 		appendParamsFunc: func(args []actionArgument) map[string]any {
 			if len(args) == 0 {
