@@ -12,7 +12,9 @@ records** from Actions 4.0.1: **99/301** in the main app and **128/269** in its
 embedded App Intents extension. These sets have no overlapping identifiers in
 the captured version. Discovery enumerates every embedded extension rather than
 assuming all metadata lives in the main app. Parameter metadata remains metadata:
-its numeric type identifiers are not an Apple wire-encoding contract.
+its numeric type identifiers are not an Apple wire-encoding contract. The same
+source retains **65 native enum definitions and 484 cases**, scoped to their
+original metadata containers.
 
 The original main-app extraction contains **13 actions with no parameters**. The adapter can
 declare these as named external Cherri calls using their exact observed
@@ -34,7 +36,8 @@ The **88 parameterized intents** retain `NEEDS_PARAMETER_WIRE_EVIDENCE` for
 general insertion. Four now additionally expose a bounded, explicit parameter
 profile: `ColorIntent`, `CreateColorImageIntent`, `PickColorIntent` and
 `SortListIntent`. These profiles support only shapes observed in the original
-Shortcuts, as described below; they do not enable blank palette snippets or
+Shortcuts, as described below. The existing SortList string wire shape also
+accepts its exact native metadata enum cases. These profiles do not enable blank palette snippets or
 unobserved parameters. The remaining **122 extension
 records**, including **25 parameterless intents**, stay
 `NEEDS_NATIVE_DESCRIPTOR_EVIDENCE`, with no generated call name, descriptor or
@@ -167,10 +170,13 @@ additional option is selected by an authoring caller.
 | `appActionsColor` | `color` | Text containing exactly one ActionOutput token |
 | `appActionsCreateColorImage` | `color`, `width`, `height` | One ActionOutput text token and two positive decimal strings |
 | `appActionsPickColor` | `initialColor` | Direct ActionOutput attachment |
-| `appActionsSortList` | `list`, `sortType` | Direct ActionOutput attachment and the observed enum value `natural` |
+| `appActionsSortList` | `list`, `sortType` | Direct ActionOutput attachment and a string enum; observed `natural`, with four cases verified in native metadata |
 
-Every argument in the table is required. `sortType` is a compiler enum restricted
-to the observed value; it is not a newly inferred default. `ascending`,
+Every argument in the table is required. `sortType` accepts the original
+`SortTypeAppEnum` case identifiers: `natural`, `localized`,
+`localizedCaseInsensitive` and `number`. Only `natural` was observed in a native
+Shortcut; the other cases are verified metadata values using that same string
+wire shape. No default is inserted. `ascending`,
 `shouldSetOpacity`, `opacity`, literal color encodings, token coercions and other
 unobserved forms remain unsupported. The positive dimension strings preserve the
 native representation without guessing a numeric wire type or size limit.
@@ -240,7 +246,13 @@ The result includes complete original `parameterMetadata` for the selected
 action and `parameterDetails` that distinguish absent defaults from explicitly
 present defaults. Tagged native metadata values remain tagged; for example an
 integer wrapper is not converted into a Boolean. Enum type references are
-preserved without inventing their cases. `metadataOptional` describes discovery,
+resolved through `enumMetadata` to their original definitions, case identifiers
+and display metadata. `metadataContainerBundleIdentifier` and
+`metadataSourceSha256` bind each definition to its own container; equal type
+names in different containers do not collapse. `acceptedEnumValues` is present
+only for a supported wire profile; activation is still required to compile. The profile retains `values` and
+`observedValues` as the original observed literals; `metadataEnum` identifies
+the additional native enum contract. `metadataOptional` describes discovery,
 while `requiredForObservedProfile` describes the narrower, observed wire
 profile. Metadata defaults are not wire defaults and are never inserted
 automatically. Discovery-only actions remain unavailable for authoring.
@@ -259,7 +271,8 @@ Select `--mode legacy` for Legacy interpolation. Reference arguments use
 `{"reference":"name"}` and must name existing Cherri producer bindings in the
 author's source. They are not UUIDs or raw plist values. Strings retain their
 exact accepted text; the observed dimensions require positive decimal strings,
-and `sortType` accepts only the observed `natural` enum value. Missing or extra
+and `sortType` accepts the exact cases returned by `acceptedEnumValues`. Case
+identifiers, not localized display titles, are the source values. Missing or extra
 arguments, duplicate JSON keys, unsupported types, and source injection are
 rejected before generation.
 
@@ -310,7 +323,7 @@ The source metadata hashes are:
 | Intents Extension | 128 / 269 | `9b8ed9df8263aa549e7e649aefb28a363cca9f037176abdaea57123aedc705f3` |
 
 The normalized discovery SHA-256 is
-`c97a98e809d03c26333f4fd48aa0a89ce7882825184a154a76452019a377e3eb`.
+`b7ae529497094cf7f7636802918a090118da7348a7a7c14c16358bf2e2d62c04`.
 The loader verifies this separately from the historical descriptor source and
 compares all 99 main-app metadata records with their original authoring facts.
 Full parameter metadata is retained without inventing native parameter encodings.
@@ -338,7 +351,9 @@ python3 tools/actions-app/extract_discovery.py \
 The extractor reads the app and all `.appex` containers in `Extensions` and
 `PlugIns`, including native Mac and iOS bundle layouts. It validates identity and
 version, rejects duplicate JSON keys, bounds file sizes, and preserves intent
-identity per container. It does not launch the app, probe native actions, verify
+identity per container. It retains complete enum records and rejects ambiguous
+cases or parameter enum references missing from their own container. It does
+not launch the app, probe native actions, verify
 the code signature or replace a previous output. Its result is discovery
 evidence, not a provider activation record.
 
@@ -406,3 +421,39 @@ native palette consumers preserve the same default eligibility limits. General
 parameter coverage beyond the four observed profiles and signed runtime
 qualification remain separate work; importing provider metadata does not perform a new
 installation or execution check.
+
+## Native enum qualification
+
+The recovered original bundle metadata contains 36 main-app enum definitions
+(304 cases) and 29 extension definitions (180 cases). The extractor retains the
+complete records in each existing metadata container. All 227 action records and
+570 parameter records remain unchanged. The original SortList string parameter
+accepts four native case identifiers; all other parameter shapes, provider gates
+and default insertion behavior retain their existing boundary.
+
+Use the retained original bundle path only when it is available, and an existing
+verified compiler for the bounded tests:
+
+```sh
+PYTHONPATH=tools/actions-app/tests \\
+CHERRI_ACTIONS_ORIGINAL_BUNDLE=/absolute/path/to/originals/Actions.app \\
+CHERRI_BIN=/absolute/path/cherri \\
+  python3 -B -m unittest test_native_enums -v
+```
+
+On 2026-12-04, 31 static and consumer regression methods passed, including exact
+original enum reproduction and all 65 parameter-to-enum joins. A separate actual
+compiler batch passed two methods: two unsigned workflows contain all four
+SortList modes in Legacy and V2, with exact descriptors, string values and earlier
+producer references. Invalid values preserved previous output in both dialects;
+Legacy rejected them in the compiler, while V2 reached the adapter's wire guard.
+The original compiler remained source `0ad88122d5ad35cd939f5e1a47fcedaae460a819`,
+SHA-256 `23c72e97ff7b5e2ab96964a9a2ebc9f10f9469112a997af8784c1699a91537f8`.
+No compiler rebuild or provider execution was performed.
+
+The first compiler batch is retained as failed: its synthetic numeric list used
+Number arguments where the existing `list` action requires Text, and its V2
+negative expected the wrong rejection layer. Only those test expectations and
+fixtures were corrected; production source and the passed static controls stayed
+unchanged. Native runtime, signing, import and physical-device acceptance remain
+unverified for the additional enum values.

@@ -100,7 +100,12 @@ sh "$SKILL_DIR/scripts/actions-app.sh" describe SortListIntent
 
 Use `parameterDetails` to distinguish metadata optionality and defaults from
 the narrower `observedWireProfile`. Preserve tagged metadata defaults; never
-copy them into Shortcut values or invent enum cases. Discovery-only identifiers
+copy them into Shortcut values or invent enum cases. `enumMetadata` provides the
+original container-bound enum definition and source hash. Use `acceptedEnumValues`
+for supported authoring literals, preserving the exact case identifier rather
+than a display title. `observedWireProfile.values` and `observedValues` still name
+only values seen in an original Shortcut; additional `metadataEnum` cases are
+metadata evidence and do not prove runtime execution. Discovery-only identifiers
 remain unavailable for authoring.
 
 Request a parameterized fragment with explicit activation and exact arguments:

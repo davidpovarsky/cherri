@@ -74,7 +74,7 @@ def extract(app: Path) -> dict:
             containers.append(child)
             if len(containers) > MAX_CONTAINERS:
                 raise ValueError("Too many metadata containers")
-    records, sources, seen = [], [], set()
+    records, sources, seen, seen_enums = [], [], set(), set()
     provider_version = None
     for container in containers:
         contents = container / "Contents" if (container / "Contents/Info.plist").is_file() else container
@@ -99,6 +99,28 @@ def extract(app: Path) -> dict:
         actions = metadata.get("actions")
         if not isinstance(actions, dict):
             raise ValueError("The container has no App Intents action mapping")
+        enums = metadata.get("enums", [])
+        if not isinstance(enums, list):
+            raise ValueError("The container enumeration metadata must be a list")
+        enum_identifiers = set()
+        for enumeration in enums:
+            if (not isinstance(enumeration, dict)
+                    or not isinstance(enumeration.get("identifier"), str)
+                    or not enumeration["identifier"]):
+                raise ValueError("Invalid enumeration identity")
+            identifier = enumeration["identifier"]
+            pair = (bundle, identifier)
+            if pair in seen_enums:
+                raise ValueError("Duplicate container/enumeration identity")
+            seen_enums.add(pair)
+            enum_identifiers.add(identifier)
+            cases = enumeration.get("cases")
+            if (not isinstance(cases, list) or not cases
+                    or any(not isinstance(case, dict)
+                           or not isinstance(case.get("identifier"), str)
+                           or not case["identifier"] for case in cases)
+                    or len({case["identifier"] for case in cases}) != len(cases)):
+                raise ValueError("Invalid or duplicate enumeration cases")
         source = {"bundleIdentifier": bundle, "providerVersion": version,
                   "bundleBuild": info.get("CFBundleVersion"),
                   "supportedPlatforms": info.get("CFBundleSupportedPlatforms", []),
@@ -107,7 +129,8 @@ def extract(app: Path) -> dict:
                   "metadataPath": metadata_path.relative_to(app).as_posix(),
                   "metadataBytes": len(metadata_bytes),
                   "metadataSha256": hashlib.sha256(metadata_bytes).hexdigest(),
-                  "count": len(actions), "parameterCount": 0}
+                  "count": len(actions), "parameterCount": 0,
+                  "enumCount": len(enums), "enums": enums}
         for key, value in sorted(actions.items()):
             if not isinstance(value, dict) or value.get("identifier") != key:
                 raise ValueError("The action mapping key differs from its intent identifier")
@@ -118,6 +141,17 @@ def extract(app: Path) -> dict:
             parameters = value.get("parameters")
             if not isinstance(parameters, list) or any(not isinstance(p, dict) or not isinstance(p.get("name"), str) for p in parameters):
                 raise ValueError("Invalid parameter metadata")
+            for parameter in parameters:
+                value_type = parameter.get("valueType", {})
+                if isinstance(value_type, dict) and "linkEnumeration" in value_type:
+                    link = value_type["linkEnumeration"]
+                    wrapper = link.get("wrapper") if isinstance(link, dict) else None
+                    if (set(value_type) != {"linkEnumeration"}
+                            or not isinstance(link, dict) or set(link) != {"wrapper"}
+                            or not isinstance(wrapper, dict) or set(wrapper) != {"identifier"}
+                            or not isinstance(wrapper["identifier"], str)
+                            or wrapper["identifier"] not in enum_identifiers):
+                        raise ValueError("Parameter enumeration is missing from its container")
             source["parameterCount"] += len(parameters)
             records.append({"app": "Actions", "metadataContainerBundleIdentifier": bundle,
                             "intentIdentifier": key,
@@ -137,6 +171,7 @@ def extract(app: Path) -> dict:
     return {"schema": SCHEMA, "providerBundleIdentifier": BUNDLE,
             "providerVersion": provider_version, "evidenceKind": "appintents-metadata-only",
             "nativeRuntimeVerified": False, "containers": sources,
+            "enumCount": sum(source["enumCount"] for source in sources),
             "count": len(records), "parameterCount": sum(len(r["parameters"]) for r in records),
             "actions": records}
 
@@ -152,7 +187,8 @@ def main() -> int:
         with args.output.open("x", encoding="utf-8") as stream:
             stream.write(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
         print(json.dumps({"count": result["count"], "parameterCount": result["parameterCount"],
-                          "containers": len(result["containers"]), "nativeRuntimeVerified": False}))
+                          "containers": len(result["containers"]), "enumCount": result["enumCount"],
+                          "nativeRuntimeVerified": False}))
         return 0
     except (OSError, ValueError, plistlib.InvalidFileException) as exc:
         print(json.dumps({"ok": False, "error": str(exc)}), file=sys.stderr)

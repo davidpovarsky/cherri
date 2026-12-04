@@ -519,3 +519,22 @@ Real Git controls cover same-filesystem and cross-filesystem staging, including
 reading and checking the clone after its synthetic source has been removed.
 This fixes the reproduced cross-device hardlink failure; the complete
 RemoteBuilder qualification and live rollout remain separate release gates.
+
+
+## 2026-12-04 — Actions enum evidence and bounded authoring
+
+The shared Actions extraction now retains all 65 original enum definitions/484
+cases with their metadata container identity. A type name alone is insufficient:
+TransportType exists in both the main app and its extension. The SortList string
+wire profile resolves four case identifiers from the original extension metadata;
+only natural remains an observed Shortcut value. Preserve this distinction in
+consumer UI and acceptance reports. Discovery metadata enables no new descriptors,
+optional parameters or defaults.
+
+Actual component checks cover original metadata reproduction, all 65 parameter
+joins, both-dialect compilation of four SortList modes, and rejection before
+replacing output. V2 external enum literals can reach the provider's wire guard,
+whereas Legacy rejects invalid literals in the compiler. Keep the guard in the
+provider path; this observation does not establish generic V2 enum validation.
+See [the source and qualification boundary](tools/actions-app/README.md#native-enum-qualification).
+Native/provider execution and final shared consumer integration remain separate.
