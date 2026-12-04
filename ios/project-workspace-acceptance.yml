@@ -1,0 +1,33 @@
+# Opt-in product acceptance. The original project and Cherri scheme are reused
+# unchanged; the prepared-document cases have their own target and scheme.
+include:
+  - project.yml
+
+targets:
+  CherriWorkspaceAcceptanceTests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: NativeWorkspaceAcceptance
+        excludes:
+          - manifest.json
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriWorkspaceAcceptanceTests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriWorkspaceAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriWorkspaceAcceptanceTests: [test]
+    test:
+      targets:
+        - CherriWorkspaceAcceptanceTests
+    run:
+      config: Debug
