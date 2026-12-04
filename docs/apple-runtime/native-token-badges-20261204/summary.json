@@ -1,0 +1,133 @@
+{
+  "schema": "native-token-badges-source-checkpoint/1",
+  "status": "SOURCE_CHECKPOINT_QUALIFICATION_NOT_RUN",
+  "sourceParent": "31b244bda6be2f2e0806d1643ec6585f84a4a2bc",
+  "implementationCommit": "423e604e2ab262c9330a0609ac7716332ee81472",
+  "implementationTree": "c61cadf680f319496c1682bb8d26094d3b1bc7ef",
+  "sourceFiles": {
+    "ios/CherriApp/Preview/NativePreviewValue.swift": {
+      "bytes": 4708,
+      "sha256": "9beef871928403513ee06241fa7738c3864ea0da33e9f7d736264f15cedd8225",
+      "gitBlob": "77f66902753f1ef5b4945e3c71002432243aad07"
+    },
+    "ios/CherriTests/NativePreviewTokenTests.swift": {
+      "bytes": 7355,
+      "sha256": "ef2b0bcc3b123b9af27baab96ccfd32ac159ad804e46b7215a53980e21b638d7",
+      "gitBlob": "f1c36322c850befcee593dca0d080e29b8ac8b12"
+    }
+  },
+  "sourceScope": "Five-line validation through the existing rich decoder before the byte-exact original badge label loop. No view/source transaction/compiler/catalog change.",
+  "sourceOnlyFinding": "Unknown or unproven reference envelopes can receive a label in the original helper; source-derived counterexamples, not an executed Foundation/UI failure.",
+  "producerBoundary": "An empty original Context validates recognized shape and UUID syntax, not actual producing-action existence or navigability.",
+  "preserved": [
+    "Full scalar decoding/parsing and Boolean localization",
+    "Color decoding",
+    "Original name priority and UTF-8 text",
+    "Original full typed dictionary fallback and source data",
+    "Original decoder/model and previous accepted Boolean/Names test bodies"
+  ],
+  "plannedMethodCount": 8,
+  "executedMethodCount": 0,
+  "testIdentities": [
+    "NativePreviewTokenTests/testOpaqueUnwrappedValueDoesNotAcquireVariableBadge",
+    "NativePreviewTokenTests/testUnknownOrContradictorySerializationDoesNotAcquireVariableBadge",
+    "NativePreviewTokenTests/testUnprovenActionOutputDoesNotAcquireVariableBadge",
+    "NativePreviewTokenTests/testUnknownReferenceFieldsAndModifiersRemainOpaque",
+    "NativePreviewTokenTests/testConditionalWrapperRequiresCompleteKnownEnvelope",
+    "NativePreviewTokenTests/testKnownNamedAttachmentsKeepExactOriginalLabel",
+    "NativePreviewTokenTests/testKnownConditionalAndTypeFallbackKeepOriginalLabel",
+    "NativePreviewTokenTests/testTokenStringsAndOrdinaryDictionariesKeepOriginalNoBadgeResult"
+  ],
+  "plannedBaselineFailedMethods": [
+    "NativePreviewTokenTests/testOpaqueUnwrappedValueDoesNotAcquireVariableBadge",
+    "NativePreviewTokenTests/testUnknownOrContradictorySerializationDoesNotAcquireVariableBadge",
+    "NativePreviewTokenTests/testUnprovenActionOutputDoesNotAcquireVariableBadge",
+    "NativePreviewTokenTests/testUnknownReferenceFieldsAndModifiersRemainOpaque",
+    "NativePreviewTokenTests/testConditionalWrapperRequiresCompleteKnownEnvelope"
+  ],
+  "plannedCandidatePassCount": 8,
+  "qualification": {
+    "status": "NOT_RUN",
+    "sourceStaged": false,
+    "compilerOrXCTestDispatched": false,
+    "plannedDeploymentTarget": "17.0",
+    "observedSDK": null,
+    "simulatorExecution": false,
+    "fullParentApplicationBuild": false,
+    "publicDependencyOverlay": [
+      {
+        "input": "inputs/NativeRichValue.swift",
+        "sha256": "cd078173249161f015e1fc40fcbf8b51923336736452b312d7a5b4087eb3ad8e",
+        "publicURL": "https://api.github.com/repos/davidpovarsky/cherri/contents/ios/CherriApp/Preview/NativeRichValue.swift?ref=e94e95b052225a1929aea299cfd93311dff91b15",
+        "source": "Exact decoded bytes from canonical public GitHub file response; no private carrier."
+      },
+      {
+        "input": "inputs/NativeShortcutPresentation.swift",
+        "sha256": "79def06bcb543e8054cf2d4e264ed131deffe409bc331091b8f3d8f1f7968ea4",
+        "publicURL": "https://api.github.com/repos/davidpovarsky/cherri/contents/ios/CherriApp/Preview/NativeShortcutPresentation.swift?ref=5175d7fb890b93b56af49b4cc0dffa833812f582",
+        "source": "Exact decoded bytes from canonical public GitHub file response; no private carrier."
+      },
+      {
+        "input": "inputs/ShortcutPlistEditor.swift",
+        "sha256": "1699b168fbb7a3775c2b49e8d69bd7721aa121b74ef6391d00d0b737066cb738",
+        "publicURL": "https://api.github.com/repos/davidpovarsky/cherri/contents/ios/CherriApp/Preview/ShortcutPlistEditor.swift?ref=31b244bda6be2f2e0806d1643ec6585f84a4a2bc",
+        "source": "Exact decoded bytes from canonical public GitHub file response; no private carrier."
+      },
+      {
+        "input": "inputs/ShortcutPresentation/variable-presentation.json",
+        "sha256": "989eab4cc4f4325554bfe90de2c8e41d72bfbe301e24ef71b586bff0ebd0234e",
+        "publicURL": "https://api.github.com/repos/davidpovarsky/cherri/contents/ios/CherriApp/Resources/ShortcutPresentation/variable-presentation.json?ref=31b244bda6be2f2e0806d1643ec6585f84a4a2bc",
+        "source": "Exact decoded bytes from canonical public GitHub file response; no private carrier."
+      }
+    ],
+    "componentBoundary": "The prepared recipe uses exact original public helper/model/plist/metadata plus authored tests. It does not build the full parent app, and does not rerun prior Boolean/Names suites."
+  },
+  "recipe": {
+    "qualifierSHA256": "965a631f642cc868ce365d8eddf62d4248ccf19f875d322207f42ff0bae87ab4",
+    "manifestSHA256": "9571d1a3d93b71a8f5ef8b62791ac1c64231eb03964520ebc82c79f18218d7f3",
+    "driverSwiftSHA256": "bfda076e33a4e7b91ab263b0660f23ffaff69dfa09d19df57f019a98060c939c",
+    "admissionRecipeSHA256": "19ff6d23512555b0b583f24ccae2c45687a14d3e4fda2faaa29deb1a61e414e8",
+    "boundInputCount": 9,
+    "testTransform": "Remove exactly one @testable import Cherri line; no method/body/assertion replacement.",
+    "plannedExpectedStatusesNotResults": true
+  },
+  "sourcePeer": {
+    "sha256": "0a67c35f7abf99b1a5b4f830454a61c138bc9486794aa1b7419da03036c9188a",
+    "status": "PASS_SOURCE_DRIVER_REVIEW_EXECUTION_PENDING",
+    "actualCheckCount": 24,
+    "executionByReviewer": false
+  },
+  "sourceReadback": {
+    "ownerVerified": true,
+    "receiptSHA256": "3dd88ea29c23ae48af0a6d77739ab0c54c1cb5ca2fb7c2a96ef222df9ca99208",
+    "leafCount": 8777,
+    "allLeafEntriesAndBothChangedBodiesExact": true,
+    "parentAndRefExact": true,
+    "sourceCheckpointOnly": true
+  },
+  "blocker": {
+    "stage": "Read-only host capacity admission",
+    "status": "PRE_SPAWN_BLOCKED",
+    "error": "Errno 35: Resource temporarily unavailable",
+    "noQualificationStarted": true,
+    "unchangedRetries": false
+  },
+  "privateCustody": {
+    "archiveSHA256": "558f4890b9297aaefa62482b2ec6f73161703e52f5411374a97ce5c72e433321",
+    "archiveBytes": 1159481,
+    "originals": 25,
+    "members": 26,
+    "inventorySHA256": "7cbc03d7bf0688ae88b31d41ea65fbd0ec8510227cf1d948b88f77186a46e87e",
+    "allMemberBytesVerifiedByOwner": true,
+    "providerReceiptSHA256": "259d0bb5cecf6a8ae2201f09f5c93e4289814c436c06f109aac85625b0502767",
+    "durableSaveConfirmed": true,
+    "attribution": "Owner verified archive bytes/member inventory and actual provider success. This is source checkpoint custody, not runtime acceptance."
+  },
+  "limits": [
+    "No actual baseline or candidate execution result exists for these eight methods.",
+    "No Foundation compilation, SDK typecheck, simulator/app/UI, keyboard, accessibility, compiler, combined integration, deployment or release acceptance.",
+    "The original method selection is a validation guard only; it does not prove actual source mapping/producer ownership.",
+    "No protected primary source, private qualification carrier or competing native work is included.",
+    "Only two authored summaries are published; original provider/operational evidence and full peer reports remain separate."
+  ]
+}
