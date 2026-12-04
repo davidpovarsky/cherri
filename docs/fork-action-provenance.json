@@ -4832,6 +4832,21 @@
       "change": "Preserve all 196 prior native method identities and add six unit identities; reject unsupported or wrong-typed wrappers/modifiers to the full typed view; use finite SwiftUI layout measurements and real Preview navigation. Pin the current shared inputs, retain the original 106-output dependency/cache identity, and verify the exact 107-output union. Enroll the full generator/source closure in matching Python/Go preview181 and joined173 evidence inventories.",
       "evidence": "Actual implementation publication ae4be27d9eec69b63a3c5dc9f9c41e86093337d3d63dcad4f11a0839bec5eed5; independent product source review 8c1237af1ecb978aa1609a9272a2a56d6296128b530444fcd13fcaf7eb259a11; independent four-array review d4d2f51f9d50acc7d869255a9ebe1d571e98c212c15b36c0269385ecc6f3fca5; composed source proposal 5ed59e50c94e63366074ebaa0b37266860e9803eb7e2730ed5d0f5787d564582.",
       "note": "This metadata child references the stable implementation commit and changes no implementation, tests, generator or evidence-consumer bytes. Source review and declared inventory do not establish native, generator, CI or final acceptance; actual run originals are separate evidence."
+    },
+    {
+      "name": "Evidence-bounded Actions App parameter authoring through the shared external DSL",
+      "firstForkCommit": "73520f11e2adc767810015fe420fbe838a681640",
+      "locations": [
+        "tools/actions-app/actions_app.py",
+        "tools/actions-app/consumer.py",
+        "tools/actions-app/source/4.0.1/actions-app-native-descriptors.json",
+        "tools/actions-app/tests/test_observed_parameters.py",
+        "tools/actions-app/README.md"
+      ],
+      "reason": "Four existing native descriptor records had observed parameter shapes but remained unusable as authored calls. General metadata does not establish native wire encodings or defaults.",
+      "change": "Add an explicit opt-in for Color, CreateColorImage, PickColor and SortList profiles derived from original parameter observations. Generate declarations through the existing Legacy/V2 DSL; validate exact keys, envelopes, observed enum values, positive decimal strings and unique earlier producer UUIDs before atomically accepting unsigned output. Preserve default descriptor-only insertion, compiler/Pure behavior and all unobserved parameter gates.",
+      "evidence": "Original input hashes ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81 and 4b7e8b9f467a2ddd992e95d5ec4030132058121448845cf9584792146eb5b5bf were inspected in place and independently reviewed. 49 focused compiler/provider/consumer/package tests passed on compiler06bc39dd245e7fafb4f641d6eb8035bec01b23cb built with Go1.24.13. Final guard qualification passed five contract tests with20 corruption controls and revalidated all three retained real compiler products without recompilation. Original result hashes bcf5a8cfb703a11baff26ca508ca03eccd4e0225da45c4049fd57c56d560172e and5fb778a4992a4ecb370a1e9fdb027f92aefa7bd32af02417d423d5026274b146.",
+      "note": "Explicit CustomOutputName matching is a conservative adapter authoring restriction, not an observed Apple requirement. Original producers have ordinary native output labels. Historical provider version remains unknown; synthetic inventories and unsigned products do not establish signing, import, installed-provider runtime or physical-device acceptance. iOS payload semantics remain unchanged; the integration owner must refresh generated source hashes."
     }
   ]
 }
