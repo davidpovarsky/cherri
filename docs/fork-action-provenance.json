@@ -5781,6 +5781,26 @@
       "change": "Exercise completeForMobile against the original buildActionCatalog output; require one function completion per named action, matching descriptions, snippets and the active schema fingerprint. Derive the inventory from the existing canonical catalog rather than maintaining a second action list.",
       "evidence": "Implementation24c3d8ae40e229291422d46808b60975291aa303 was independently source-reviewed; peer receipt SHA25672715a9b179ab8c41d7e84f045a963fc905d33189fb8e328032037cc83453023. Integrated generation and execution are recorded separately.",
       "note": "This contract tests the original response producer, not the C ABI, SwiftUI decoding, signed Apple import or device execution. No completion engine or UI source is changed."
+    },
+    {
+      "name": "Public Actions image and notification parameter profiles with exact literal text",
+      "firstForkCommit": "8442a528fdb790f521c0dc2b0d38e1cc00b2ffc6",
+      "locations": [
+        "tools/actions-app/actions_app.py",
+        "tools/actions-app/consumer.py",
+        "tools/actions-app/source/4.0.1/actions-app-native-descriptors.json",
+        "tools/actions-app/tests/test_public_parameter_profiles.py",
+        "tools/actions-app/tests/test_actions_app.py",
+        "tools/actions-app/tests/test_observed_parameters.py",
+        "tools/actions-app/tests/test_native_enums.py",
+        "tools/actions-app/tests/test_public_native_examples.py",
+        "tools/actions-app/README.md",
+        "skills/cherri-shortcuts/references/actions-app.md"
+      ],
+      "reason": "GetImageLocation, GetDominantColorsOfImage and ShowNotificationIntent already had original 4.0.1 authoring descriptors but lacked bounded parameter wire profiles in the shared provider.",
+      "change": "Append three exact observations from original Apple iCloud reproduction workflows linked from public provider issues 304, 214 and 330. Reuse the original external declaration/compiler paths for image output attachments and decimal-string count; extend the existing guard and consumer with strict literal string and Boolean kinds for four observed notification fields. Preserve full prior eleven observations and both original metadata sources. Keep all observed arguments explicit, unobserved fields disabled, and original99 authoring descriptors separate from source-native omission of their optional installation flag. Select the original dialect literal syntax without rewriting values; reject unrepresentable Legacy brace+CR/terminal-backslash strings.",
+      "evidence": "Original issue assets SHA256 6439fd7e0d2c405e3b0c0949d135c7462294ea7056a2e8e2b5e55c49444076a6 (https://github.com/sindresorhus/Actions/issues/304), dea0989ac03859654a7f50319ebbb28dc611b1981d8ba47fa67fcf5f3d591783 (issue214) and 7f1c386ef62c32ad8976e203c93e78b5882cca46336d67374289555a944668f9 (issue330). Native source38fe5cac3550e7faea42604cd6b5da58746ac674c69f00ab040720672b0f8aeb; complete prior11 projection714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166.49 unique static contracts, two authored Legacy/V2 products,28 causal product mutations, four output-preserving actual compiler refusals, six complete original-public type-sensitive Plist round trips. Qualified original compiler sourceffa37ee1a03047ed5a904e563d04485cecc147f4, binary SHA256af4957363f22a8633106522fafb53073ed497c1c12dbedff1b05b552b6a991b0. Frozen source packet6050d3850aecbfabdd4462b0ce51d95e6689393679ba5eb5327c4a625c2a3b27. Independent peer receipt SHA256 2d5cbf6b90bf2a4182c96aff44f5b7ce68825c07b4770271d0e0b203462d1760.",
+      "note": "Provider version at workflow creation is unknown;4.0.1 discovery/provider activation bounds remain unchanged. Static failed receipt391aa873 retains one stale expected identity set corrected by targeted receiptfd6a2a6d. Compiler failed receiptb51c10c1 retains the observed Legacy raw-CR normalization mismatch; the adapter fix passed targeted Legacy and two literal controls in da5f6513df3ab41db5a425107d5d68fb4c386a2d8ab40396a2c8f993ba5156cc without replaying accepted V2/roundtrip cases.19 total actual CLI calls including failure. Native descriptors, UUIDs, value types and order are preserved in lossless comparisons; binary container byte identity is not claimed. Synthetic provider test inventories are not installation evidence. No Go rebuild, importer/native encoder/Pure/Duration/SwiftUI change, signing, native import, provider action execution or notification delivery. Root owns generated consumers, package integration and broader acceptance."
     }
   ]
 }

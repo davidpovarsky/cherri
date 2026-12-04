@@ -158,7 +158,7 @@ class ProviderContract(unittest.TestCase):
 
     def test_original_native_descriptors_are_joined_without_inventing_optional_flags(self):
         observed = adapter.load_native_descriptors()["observations"]
-        self.assertEqual(11, len(observed))
+        self.assertEqual(14, len(observed))
         rows = {r["shortcutActionIdentifier"]: r for r in self.rows}
         for observation in observed:
             row = rows[observation["shortcutActionIdentifier"]]

@@ -95,6 +95,30 @@ def parse_arguments(adapter, value):
     return arguments
 
 
+def literal_text_expression(adapter, value, mode):
+    """Use existing source literals; never interpolate or repair native values."""
+    if type(value) is not str:
+        raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply literal text for this parameter")
+    # The original compiler's Plist string path cannot preserve invalid XML
+    # characters or isolated UTF-16 surrogates. Refuse, rather than rewrite.
+    if any(not (ord(char) in (9, 10, 13) or 0x20 <= ord(char) <= 0xD7FF
+                or 0xE000 <= ord(char) <= 0xFFFD or 0x10000 <= ord(char) <= 0x10FFFF)
+           for char in value):
+        raise adapter.GateError("E_ACTION_ARGUMENTS", "Literal text contains an unrepresentable Plist character")
+    if mode == "legacy" and ("{" in value or "}" in value):
+        # Legacy double quotes interpolate braces. Raw quotes preserve braces
+        # but cannot terminate after a backslash; source line normalization also
+        # changes a literal CR. Refuse those combined forms instead of changing
+        # their values. Escaped ordinary quotes preserve CR when braces are absent.
+        if value.endswith("\\") or "\r" in value:
+            raise adapter.GateError("E_ACTION_ARGUMENTS",
+                                    "Legacy cannot represent literal braces with CR or a trailing backslash; use V2")
+        return "'" + value.replace("'", "\\'") + "'"
+    # V2 plain strings never interpolate. The Legacy fallback has no braces.
+    # Actual Unicode avoids Legacy's unsupported JSON \u escape interpretation.
+    return json.dumps(value, ensure_ascii=False)
+
+
 def parameterized_call(adapter, item, arguments, mode):
     profile = item.get("observedParameterProfile")
     if item.get("canCompileWithParameters") is not True or not profile:
@@ -115,6 +139,12 @@ def parameterized_call(adapter, item, arguments, mode):
                 bindings.append(name)
             expressions.append((('f' if mode == "v2" else '') + '"{' + name + '}"')
                                if kind == "single-output-text-token" else name)
+        elif kind == "literal-text":
+            expressions.append(literal_text_expression(adapter, value, mode))
+        elif kind == "literal-boolean":
+            if type(value) is not bool:
+                raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply a Boolean for " + parameter["name"])
+            expressions.append("true" if value else "false")
         elif kind == "positive-decimal-text":
             if type(value) is not str or re.fullmatch(r"0*[1-9][0-9]*", value) is None:
                 raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply positive decimal text for " + parameter["name"])

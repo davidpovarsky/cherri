@@ -21,7 +21,7 @@ SOURCE_SHA256 = "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c06
 DISCOVERY = Path(__file__).parent / "source/4.0.1/actions-app-discovery.json"
 DISCOVERY_SHA256 = "b7ae529497094cf7f7636802918a090118da7348a7a7c14c16358bf2e2d62c04"
 NATIVE_DESCRIPTORS = Path(__file__).parent / "source/4.0.1/actions-app-native-descriptors.json"
-NATIVE_DESCRIPTORS_SHA256 = "714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166"
+NATIVE_DESCRIPTORS_SHA256 = "38fe5cac3550e7faea42604cd6b5da58746ac674c69f00ab040720672b0f8aeb"
 VERSION = "4.0.1"
 BUNDLE = "com.sindresorhus.Actions"
 TEAM = "YG56YK5RN5"
@@ -143,8 +143,8 @@ def load_native_descriptors(path: Path = NATIVE_DESCRIPTORS) -> dict:
     rows = result["observations"]
     if (result.get("schema") != "cherri.actions-app-native-descriptor-observations/v1"
             or result.get("evidenceKind") != "original-shortcut-binary-plist"
-            or result.get("nativeRuntimeVerified") is not False or len(rows) != 11
-            or len({row["shortcutActionIdentifier"] for row in rows}) != 11):
+            or result.get("nativeRuntimeVerified") is not False or len(rows) != 14
+            or len({row["shortcutActionIdentifier"] for row in rows}) != 14):
         raise GateError("E_NATIVE_DESCRIPTOR_INVENTORY", "The native descriptor observation inventory is inconsistent")
     return result
 
@@ -210,7 +210,8 @@ def parameter_profiles() -> dict[str, dict]:
         for original_parameter in profile["parameters"]:
             parameter = dict(original_parameter)
             if parameter["wireType"] not in {"single-output-text-token", "output-attachment",
-                                             "positive-decimal-text", "observed-enum"}:
+                                             "positive-decimal-text", "observed-enum",
+                                             "literal-text", "literal-boolean"}:
                 raise GateError("E_PARAMETER_EVIDENCE", "The observed parameter shape is not supported")
             if parameter["wireType"] == "observed-enum":
                 values = parameter.get("values")
@@ -377,7 +378,8 @@ def library(rows: list[dict], state: dict, mode: str = "legacy", include_observe
         parameters = []
         for parameter in (profile or {}).get("parameters", []):
             kind = parameter["wireType"]
-            value_type = "variable" if kind == "output-attachment" else "text"
+            value_type = ("variable" if kind == "output-attachment" else
+                          "bool" if kind == "literal-boolean" else "text")
             if kind == "observed-enum":
                 value_type = callable_name(row) + parameter["name"][0].upper() + parameter["name"][1:] + "Observed"
                 definitions.append("enum " + value_type + " { " + ", ".join("'" + v + "'" for v in parameter_enum_values(parameter)) + " }")
@@ -407,6 +409,11 @@ def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, a
             valid = type(value) is str and re.fullmatch(r"0*[1-9][0-9]*", value) is not None
         elif kind == "observed-enum":
             valid = type(value) is str and value in parameter_enum_values(parameter)
+        elif kind == "literal-text":
+            valid = type(value) is str
+        elif kind == "literal-boolean":
+            # A native Boolean is not an integer or a textual true/false value.
+            valid = type(value) is bool
         else:
             serialization = "WFTextTokenString" if kind == "single-output-text-token" else "WFTextTokenAttachment"
             valid = (type(value) is dict and set(value) == {"Value", "WFSerializationType"}
