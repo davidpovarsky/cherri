@@ -1630,6 +1630,75 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "followPodcast",
+      "identifier": "is.workflow.actions.podcasts.subscribe",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/media.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/media.cherri",
+        "builtin_actions_native_test.go",
+        "tests/apple-builtin-metadata-20261204.json"
+      ],
+      "firstForkCommit": "56dbb1bdb7d43df2b5469892d7df502e37d65bda",
+      "change": "Added the native Follow Podcast callable with the WFInput Text codec and input-passthrough output.",
+      "reason": "Current Apple provider metadata publishes podcasts.subscribe, but the canonical catalog had no matching native identifier.",
+      "evidence": "docs/apple-runtime/builtins-authoring-20261204.md; Apple metadata SHA25626f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3; TestAppleBuiltin suite108 named pass events, no device execution.",
+      "notes": [
+        "Definitions remain authoritative; the bounded native metadata projection is an independent test oracle.",
+        "Shared generated registry is coordinator-owned; component V2 tests use the original generator through a derived Go overlay."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "importAudioFiles",
+      "identifier": "is.workflow.actions.importaudiofiles",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/mac.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/mac.cherri",
+        "builtin_actions_native_test.go",
+        "tests/apple-builtin-metadata-20261204.json"
+      ],
+      "firstForkCommit": "56dbb1bdb7d43df2b5469892d7df502e37d65bda",
+      "change": "Added macOS Import Audio Files into Music with native input, optional re-encoding, verified encoder enum and native defaults.",
+      "reason": "Current Apple bundled-provider metadata defines a supported named action missing from the canonical Cherri catalog.",
+      "evidence": "docs/apple-runtime/builtins-authoring-20261204.md; tests/apple-builtin-metadata-20261204.json; TestAppleBuiltin suite108 named pass events across metadata, authored graphs, strict import and negative arguments.",
+      "notes": [
+        "Phone, Pad and Watch are disabled in the original Apple definition; this callable is macOS-only.",
+        "Music-library mutation and signed device execution were not performed."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openRemindersList",
+      "identifier": "is.workflow.actions.reminders.showlist",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/calendar.cherri",
+      "forkLocations": [
+        "actions/calendar.cherri",
+        "builtin_actions_native_test.go",
+        "tests/apple-builtin-metadata-20261204.json"
+      ],
+      "firstForkCommit": "56dbb1bdb7d43df2b5469892d7df502e37d65bda",
+      "change": "Corrected the native identifier from is.workflow.actions.showlist to is.workflow.actions.reminders.showlist without changing the public callable or WFList parameter.",
+      "reason": "The upstream identifier is absent from the current Apple registry; the native WFShowRemindersListAction publishes reminders.showlist.",
+      "evidence": "docs/apple-runtime/builtins-authoring-20261204.md; native Apple metadata fixture; exact Legacy/V2 XML/binary import round trips recover the named callable.",
+      "notes": [
+        "This is an identifier correction to an existing upstream action, not an extra alias or newly counted callable.",
+        "No Reminders UI or user list was opened."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
