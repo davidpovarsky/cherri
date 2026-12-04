@@ -1,0 +1,5 @@
+#include 'actions/documents'
+#include '../attachment_setter.cherri'
+const event = "public synthetic event placeholder"
+const fileOne = selectFile(false)
+const result = pureSetEventAttachments(event, fileOne, "Remove")

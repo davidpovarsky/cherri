@@ -1,0 +1,147 @@
+{
+  "schema": "pure-textual-event-location-public-qualification/1",
+  "status": "PASS_BOUNDED_ORIGINAL_PURE_LOCATION_COMPONENT",
+  "source": {
+    "implementationCommit": "013197e67df4a6e109fc402e283f9d0cf293438b",
+    "implementationTree": "5d7e26c693f183a43b4e875168f69908bd2a34f0",
+    "parent": "e578e0a8e5588cbdb66a732b2e4aed648ff64b71",
+    "canonicalLeavesVerified": 8870,
+    "newBodiesVerified": 12,
+    "readbackSHA256": "87221b07ed74f64c93e3b19b598c892d7130e0f8fc3fdba39fbed455538913c3",
+    "attribution": "Canonical publication/readback are owner verification, separate from independent original-output review. Delivery metadata may change; all nine code/fixture files remain exact implementation bytes."
+  },
+  "execution": {
+    "startedUTC": "2026-12-04T17:14:15.708542+00:00",
+    "finishedUTC": "2026-12-04T17:14:16.406979+00:00",
+    "compileReceiptSHA256": "482c5c749b5691e867389832b7f61ba02642d4f43b9630515d073e8d00b4a77d",
+    "qualificationReceiptSHA256": "42d0b900b1a19eb0f33e07c9e9f50b952e25de07e6e5ca6351a9caed3dfcfb5d",
+    "compilerInvocations": 5,
+    "fixtures": [
+      {
+        "name": "acceptance",
+        "actualExit": 0,
+        "expectedExit": 0
+      },
+      {
+        "name": "original-event-location",
+        "actualExit": 0,
+        "expectedExit": 0
+      },
+      {
+        "name": "reject-extra-mode",
+        "actualExit": 1,
+        "expectedExit": 1
+      },
+      {
+        "name": "reject-structured-location",
+        "actualExit": 1,
+        "expectedExit": 1
+      },
+      {
+        "name": "shortcut-input",
+        "actualExit": 0,
+        "expectedExit": 0
+      }
+    ],
+    "compileOnlyWireComparisonPassed": false,
+    "fullGraphAndHeaderCompared": true,
+    "totalActions": 9,
+    "locationSetters": 7,
+    "uniqueUUIDs": 9,
+    "namedBackwardLinks": 10,
+    "repeatedTokenUTF16Offsets": [
+      9,
+      18
+    ],
+    "wholeParameterAndScalarTypesCompared": true,
+    "originalWrongKeyRetained": "WFCalendarEventContentItemStartDate for Location",
+    "unsupportedWireRejections": [
+      "E_VALUE_LABEL at action index 1",
+      "E_REFERENCE at action index 0"
+    ],
+    "componentMethods": 11,
+    "testIDs": [
+      "__main__.LocationWireTests.test_actual_calendar_location_is_text_state_with_verified_fixed_fields",
+      "__main__.LocationWireTests.test_cli_reads_exact_original_or_synthetic_bytes_without_modification",
+      "__main__.LocationWireTests.test_duplicate_forward_and_invalid_uuid_references_are_rejected",
+      "__main__.LocationWireTests.test_global_mutable_and_aggrandized_references_fail_closed_directly",
+      "__main__.LocationWireTests.test_missing_or_fabricated_output_names_are_rejected",
+      "__main__.LocationWireTests.test_native_sources_module_and_frozen_shared_guard_have_exact_hashes",
+      "__main__.LocationWireTests.test_property_mode_wrong_key_and_boolean_value_label_are_strict",
+      "__main__.LocationWireTests.test_repeated_tokens_require_utf16_offsets_and_all_attachments",
+      "__main__.LocationWireTests.test_seven_calls_preserve_literal_empty_remove_and_duplicate_identity",
+      "__main__.LocationWireTests.test_structured_locations_and_native_rejected_text_shapes_are_rejected",
+      "__main__.LocationWireTests.test_whole_graph_rejects_text_normalization_unknown_values_and_dropped_action"
+    ],
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "inputMode": "ORIGINAL_PURE_ARTIFACT",
+    "syntheticModeRuns": 0,
+    "originalOutputFiles": 29,
+    "originalOutputBytes": 84945,
+    "originalStreams": 12,
+    "componentInputs": 17,
+    "originalSourceFiles": 112,
+    "allInputsAndOriginalOutputsUnchanged": true,
+    "compilerBuilds": 0,
+    "signingCalls": 0,
+    "nativeExecutions": 0
+  },
+  "producer": {
+    "kind": "Distinct original-source Linux amd64 producer",
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "sourceTree": "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+    "originalSourceFiles": 112,
+    "buildReceiptSHA256": "98573d54cc3d17739062d77e24c8cebf4400fc2c0dc00d2815971644c50460c3",
+    "binarySHA256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09",
+    "goVersion": "go1.24.13",
+    "architecture": "linux/amd64",
+    "historicalARM64ProducerCredit": false,
+    "newBuildRequired": false
+  },
+  "independentReviews": [
+    {
+      "scope": "Source/driver/native probe bindings; no execution",
+      "sha256": "f9b15668b5eb9b1877ade463b372d40cf04360b56551859440e977d963776ac0",
+      "checks": 46,
+      "exactReads": 136
+    },
+    {
+      "scope": "Original outputs, full graph, streams, source/binary bindings; no imports or replay",
+      "sha256": "3078119be9d89ff6e220462653d2f7b4957f4600c5a1c45001233d824d7c170d",
+      "checks": 73,
+      "exactReads": 164
+    }
+  ],
+  "ownerReadbackIssue": {
+    "recordSHA256": "66adff2c595f10f653a128975259346eaf6b3206d8dfa8a6e6247cad6d552270",
+    "scope": "An inline owner readback initially expected Type alone in ShortcutInput.Value; the actual retained form also has VariableName. Only that readback assumption was corrected. The original component result/source/tests were unchanged.",
+    "noOriginalStandaloneHelperOrOutputFile": true
+  },
+  "privateOriginalCustody": {
+    "archiveSHA256": "a860fd11940184e04576a04772dd5bc174417c8d9d532089b2ae2a9c0d2872f7",
+    "archiveBytes": 1192601,
+    "originalFiles": 50,
+    "membersIncludingInventory": 51,
+    "fullMemberByteHashCRCVerification": true,
+    "durableSaveConfirmed": true,
+    "attribution": "Archive verification and provider save are owner verification. Raw evidence, private provider IDs and internal paths are excluded from public Git. Subsequent delivery records are retained separately."
+  },
+  "nativeRuntimeCredit": false,
+  "physicalIPadOSCredit": false,
+  "wholePackAcceptanceCredit": false,
+  "unsupported": [
+    "Structured coordinates/geocoding",
+    "Unproven globals and mutable variables",
+    "Aggrandizements",
+    "Mixed Calendar setter properties in the bounded gate",
+    "Additional mode argument"
+  ],
+  "noClaim": [
+    "Minimum operating system version",
+    "Full 15-action coverage",
+    "Apple Calendar runtime",
+    "Historical ARM64 producer execution"
+  ]
+}

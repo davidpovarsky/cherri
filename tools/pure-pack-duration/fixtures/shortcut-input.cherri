@@ -1,0 +1,2 @@
+#include '../duration_setter.cherri'
+const changed = pureSetEventDuration(ShortcutInput, qty(15, "min"))

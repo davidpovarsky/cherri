@@ -2462,6 +2462,32 @@
         "Artist and product property domains remain distinct, including their invalid-choice rejection cases.",
         "No default property, OS version, App Intent descriptor, Team identifier or UUID was invented."
       ]
+    },
+    {
+      "name": "deleteShortcuts",
+      "identifier": "com.apple.shortcuts.DeleteWorkflowAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_delete_shortcuts_test.go",
+        "testdata/apple-app-intents-native/corpus/delete-shortcuts-observation.json",
+        "testdata/apple-app-intents-native/corpus/README.md"
+      ],
+      "firstForkCommit": "9c231efbad97aec23eb0ece123b2415c73b8f268",
+      "change": "Add Apple's original DeleteWorkflowAction with its native descriptor and required entities array, using the original plain action-output encoder and an action-local reference guard.",
+      "reason": "Two original Apple shortcut records and independent first-party macOS/iOS source metadata verify a missing canonical action and its supported output-attachment wire contract.",
+      "evidence": "Original native descriptor and parameter shape: testdata/apple-app-intents-native/corpus/delete-shortcuts-observation.json (source26 SHA5a356f0a0e93a14a8242f6c9880fc3add2706966c085d58b9bfaa42907c7d351, action indices447/452); public outer-ID registration and required workflow-reference array contract: docs/apple-runtime/macos-27/{toolkit-apple-actions.json,app-provided-actions.json}; retained iOS27 metadata projection and exact hashes in the sanitized fixture; compiler and verification boundaries in the corpus README.",
+      "notes": [
+        "Original compiler/catalog/schema steps passed; the affected-only continuation passed all18 required leaf cases (30 named tests including parents), without failures, skips or unterminated tests. Receipt4fa126bd616f9f5fb65626f92d356d7f902b4523f180a35b105df16bbaf207a6 preserves the original failed oracle receipt and earlier passing evidence. Counts overlap and are not cumulative; prior161 App Intent cases were not replayed.",
+        "Accepts only plain ActionOutput references through the existing compiler, including original immutable V2 snapshots. The wire shape and producer link do not statically establish runtime Shortcut entity contents.",
+        "Unsupported direct literal entity/list, mutable/global, Ask and selected/coerced attachment shapes remain rejected by named authoring and preserved by the existing exact lossless raw import path.",
+        "Native action execution, deletion, signing and device acceptance NOT_RUN. Private workflow UUIDs, names, values and original files are excluded from public artifacts."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
@@ -6098,6 +6124,92 @@
       "change": "Append two sanitized observations from original Apple iCloud examples linked by the Actions author. Preserve the exact outer identifiers and AppIntentDescriptor fields, including the omitted installation flag. Enable the no-argument RandomEmoji call and the required richText direct-output attachment through the unchanged external declaration producer, consumer and compiler-output guards. Keep all prior nine observations, original 99 records and complete 4.0.1 discovery unchanged.",
       "evidence": "Public original sources https://www.icloud.com/shortcuts/e3b39e37d8d6439db9119ebbff626958 (SHA256 0282743867de08deb393a91066976fde9beb5161ed3fca6c7eb92dc367635566) and https://www.icloud.com/shortcuts/03aecdb46eca496aaf996ebc625a0c54 (SHA256 7f6b71ddbd2e99e5327d984ae4500c1d7b1d9dca06ef37f3cb0e22d72967f380), linked from https://sindresorhus.com/actions. New observation source SHA256 714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166; complete prior-nine projection SHA256 96b6cda935025ee357ea06c2e448007f0135304e30960aa54a99c42e7de8a9dd. 54 static regression methods and two further comparator controls passed. Two authored Legacy/V2 workflows, 24 mutated-product refusals, four original-public typed-Plist round trips and four prior-output-preserving refusals have retained receipts. Exact compiler source ffa37ee1a03047ed5a904e563d04485cecc147f4, binary SHA256 af4957363f22a8633106522fafb53073ed497c1c12dbedff1b05b552b6a991b0. Independent read-only peer receipt SHA256 8ebe3b15dc273565461de245174171f38a9c81755f616fd90681e385f4ac48ff accepted all frozen source hashes, original joins, typed comparisons and failure accounting.",
       "note": "Original provider version at creation is unknown; the metadata and activation boundary remains 4.0.1. Two initial test batches remain FAILED because of fixture/comparator and rejection-layer expectations; final targeted receipt SHA256 13141060035072a528931147fc40ed9cbb678d88269554e9f091f6e3afde345e passes. There were 31 CLI invocations in total including those attempts and one representative diagnostic. Typed Plist fidelity is verified without claiming binary byte identity. Provider inventories for authored tests were synthetic. No Go rebuild, shared importer/encoder change, signing, native import or execution, device acceptance, Pure, Duration or SwiftUI change. Root-owned generated consumers and release acceptance remain separate."
+    },
+    {
+      "name": "Pure opt-in Calendar Duration quantity setter",
+      "firstForkCommit": "1692f4a053a36ee3fbd18ff5b920e74320936dc1",
+      "locations": [
+        "tools/pure-pack-duration/duration_setter.cherri",
+        "tools/pure-pack-duration/verify_duration_setter.py",
+        "tools/pure-pack-duration/run_original_pure.py",
+        "tools/pure-pack-duration/test_duration_setter.py",
+        "tools/pure-pack-duration/fixtures",
+        "tools/pure-pack-duration/manifest.json",
+        "tools/pure-pack-duration/qualification.json",
+        "tools/pure-pack-duration/README.md"
+      ],
+      "reason": "Original Pure editEvent exposes Duration but binds its text value to StartDate. Native Calendar metadata declares WFCalendarEventContentItemDuration as WFDurationQuantityFieldParameter/WFQuantityParameterState. The existing original qty encoder can emit the native quantity envelope and bare referenced magnitude.",
+      "change": "Add one fixed Duration/Set/ValueLabel true alias through original #enum quantity DSL, with a required read-only minutes wire gate. Reuse frozen identity/reference and original-binary custody primitives. Preserve Pure, the frozen Pack, existing aliases, compiler semantics, original Number emission, signing and runtime infrastructure.",
+      "evidence": "Six unique original-Pure compiler invocations: preserved first three exits 0/0/0 under failed receipt0898b72a0288782823383051ffd6bff12394cf46c6db26f4ca862bf0e7223bc7, then only three unstarted cases exits1/1/0 under0076711cefc52945f656c6a03345dede099aa739eaea949faf32aae9c29f59b1. Original43 protected files unchanged. Corrected source-bound complete9-action graph checks integer15/0 Number producers, four string-magnitude quantities, two bare output-magnitude references, repeated unique UUIDs and chained input; all parameters/types/header preserved. Nine distinct component methods PASS with zero failures/errors/skips, controls68e3fec87771023380da516ed54970369dfae4b0179b4d688e301a4c093dbe2e;18source/34artifact hashes unchanged. Sourcepeerf00512d9cad223a4e0f51f5b4fb2a721505e88b700cafd56c0a56d25c1ec4b1f and independent executionpeer71bae5a4de7d2eb7f76f34b5f8b852638d2ac2681cda90abc78eded050a99833 reviewed originals without replay.",
+      "note": "Initial compiler expectation and Number oracle failures remain preserved; intermediate source-anchor observation failed before staging/compiler. Original checkEnum skips non-string quantities and typeCheck permits Float for Integer, so minutes and canonical literal spelling are gate contracts. sec compiles but is rejected with E_DURATION_UNIT; no accepted-set widening, coercion or dynamic magnitude evaluation. This is partial wire coverage, with no native Calendar execution, minimum-OS/full-unit-universe/physical-iPadOS or fifteen-action-task completion claim. Public additions contain authored source/minimal synthetic fixtures/sanitized summaries only; Duration unsigned outputs, streams and original custody are excluded from public Git."
+    },
+    {
+      "name": "Pure opt-in textual Calendar Location setter",
+      "firstForkCommit": "013197e67df4a6e109fc402e283f9d0cf293438b",
+      "locations": [
+        "tools/pure-pack-location/location_setter.cherri",
+        "tools/pure-pack-location/verify_location_setter.py",
+        "tools/pure-pack-location/run_original_pure.py",
+        "tools/pure-pack-location/test_location_setter.py",
+        "tools/pure-pack-location/manifest.json",
+        "tools/pure-pack-location/qualification.json",
+        "tools/pure-pack-location/README.md",
+        "tools/pure-pack-location/fixtures"
+      ],
+      "reason": "Original bcc009 editEvent accepts Location but routes newValue to WFCalendarEventContentItemStartDate. Retained native Calendar metadata proves WFCalendarEventContentItemLocation is a text parameter using WFVariableStringParameterState.",
+      "change": "Add only pureSetEventLocation through the existing original DSL with fixed Location/Set and Boolean ValueLabel. Reuse the frozen text/reference/UTF-16 gate and original compiler encoder; no coordinate parsing, geocoding, normalization or compiler changes.",
+      "evidence": "One distinct original-source amd64 batch produced five expected exits 0/0/1/1/0 and eleven unique original-artifact methods passed. The whole nine-action graph, seven setters, nine UUIDs, ten backward named links, every parameter/type and baseline header were compared. Final receipt 42d0b900b1a19eb0f33e07c9e9f50b952e25de07e6e5ca6351a9caed3dfcfb5d; independent output peer 3078119be9d89ff6e220462653d2f7b4957f4600c5a1c45001233d824d7c170d. Native probes and exact producer source/binary/build receipt are pinned in the component manifest.",
+      "note": "Named-producer checks are conservative component authoring policy, not an Apple requirement. Empty and Remove remain literal Set values. Original wrong-key and unsupported ShortcutInput outputs remain retained. No signing, native Calendar/physical iPadOS, historical ARM64 producer or full15-action acceptance is claimed."
+    },
+    {
+      "name": "Pure opt-in Calendar Attachments variable setter",
+      "firstForkCommit": "9dd990ceea0155e4843bbfe288a2e1e626d21727",
+      "locations": [
+        "tools/pure-pack-attachments/attachment_setter.cherri",
+        "tools/pure-pack-attachments/verify_attachment_setter.py",
+        "tools/pure-pack-attachments/run_original_pure.py",
+        "tools/pure-pack-attachments/test_attachment_setter.py",
+        "tools/pure-pack-attachments/manifest.json",
+        "tools/pure-pack-attachments/qualification.json",
+        "tools/pure-pack-attachments/README.md",
+        "tools/pure-pack-attachments/fixtures"
+      ],
+      "reason": "Original bcc009 editEvent accepts Attachments but routes its text newValue to WFCalendarEventContentItemStartDate. Native Calendar parameter metadata maps WFCalendarEventContentItemAttachments to WFVariablePickerParameter/WFVariableParameterState.",
+      "change": "Add only pureSetEventAttachments through the original external DSL with fixed Attachments/Set and Boolean ValueLabel. Reuse the frozen exact variable-attachment/reference guard and original Pure encoder; no file reading, serialization fork, or compiler change.",
+      "evidence": "One original-source amd64 batch executed seven expected exits0/0/1/1/1/0/0; ten unique artifact-mode methods passed. Every parameter/type, all seven actions/four setters/seven UUIDs/eight named backward links and the full baseline header matched. Receipt 118e456671b21bf2422b4fba0813f66e037a8f93101c2223fae64f6f71fb6bd4; independent original-output peer d1c8531da5a1d7cea75c772e38bd2b7d1533c18cdfd32662dcb2791289553daf. Native/state/source/binary/build pins are in the component manifest.",
+      "note": "Earlier named producers are an adapter restriction, not the native variable universe. The File pickers and synthetic event are compile-only. Original wrong StartDate, global and nil outcomes are retained and fail the component gate. No signing, native Calendar/File, physical iPadOS, minimum OS, historical ARM64 or whole15-action acceptance credit."
+    },
+    {
+      "name": "Pure opt-in Calendar My Status getter-derived setter",
+      "firstForkCommit": "11f91f64f9ef484aa49da88241adf8c65d4cf040",
+      "locations": [
+        "tools/pure-pack-event-status/event_status_setter.cherri",
+        "tools/pure-pack-event-status/verify_event_status_setter.py",
+        "tools/pure-pack-event-status/run_original_pure.py",
+        "tools/pure-pack-event-status/test_event_status_setter.py",
+        "tools/pure-pack-event-status/manifest.json",
+        "tools/pure-pack-event-status/qualification.json",
+        "tools/pure-pack-event-status/README.md",
+        "tools/pure-pack-event-status/fixtures"
+      ],
+      "reason": "Original bcc009 editEvent accepts My Status but routes its text newValue to WFCalendarEventContentItemStartDate. Native Calendar metadata maps WFCalendarEventContentItemMyStatus to WFEnumerationParameter/WFStringSubstitutableState.",
+      "change": "Add pureSetEventStatus through the original external DSL with fixed My Status/Set and Boolean ValueLabel. Reuse the original attachment encoder and frozen reference guard; require an earlier unchanged My Status getter instead of inventing literal enums.",
+      "evidence": "One original-source amd64 batch executed six expected exits 0/0/1/1/0/0; eleven unique artifact-mode methods passed. All eight actions/two getters/four setters/eight UUIDs/ten named backward links and the whole baseline header matched. Result a3f1db4b724c2bc3e9cbb526ae1a5993b1a063a6a825545c0bef7673b21e2b5e; independent output peer 615fe0c3af1ca0a58008311f26616065f8af2e5b12bcaca04a8aec6512dbd17c. Native and producer pins are in the component manifest.",
+      "note": "Named getter provenance is a bounded authoring restriction, not the complete native enum or variable universe. The synthetic event and Calendar actions are compile-only. Original wrong StartDate, ShortcutInput and nil outcomes remain retained and gated. No native, signing, physical iPadOS, minimum OS, historical ARM64 or whole-task acceptance credit."
+    },
+    {
+      "name": "Canonical mobile completion action propagation",
+      "firstForkCommit": "24c3d8ae40e229291422d46808b60975291aa303",
+      "locations": [
+        "catalog_completion_propagation_test.go"
+      ],
+      "reason": "Every canonical named action must reach the original mobile completion response producer with the same documentation and insertion snippet.",
+      "change": "Exercise completeForMobile against the original buildActionCatalog output; require one function completion per named action, matching descriptions, snippets and the active schema fingerprint. Derive the inventory from the existing canonical catalog rather than maintaining a second action list.",
+      "evidence": "Implementation24c3d8ae40e229291422d46808b60975291aa303 was independently source-reviewed; peer receipt SHA25672715a9b179ab8c41d7e84f045a963fc905d33189fb8e328032037cc83453023. Integrated generation and execution are recorded separately.",
+      "note": "This contract tests the original response producer, not the C ABI, SwiftUI decoding, signed Apple import or device execution. No completion engine or UI source is changed.",
+      "history": [
+        "2026-12-04: actual original completion gate on implementation088f3ca20a69e13920f635cf58a6d19626d707b2 passed for all529 canonical named actions, exact documentation/snippets, one function identity each and the schema fingerprint. Receipt491d99c7c45b79a55a06e106393d448bb52bb588515617bb50b8ec08d272eff8. Initial aggregate02 retained12 named passes and1 failed new completion case because the fixture used0,0; the original mobile API requires one-based coordinates. The fixture-only1,1 correction was independently reviewed(4f25dbc04d703149e222b69198f3de48fceb166d60557210934824e574df5901), then only that one case reran. Original mobile engine/SwiftUI unchanged; no C-ABI, native UI or Apple runtime acceptance."
+      ]
     }
   ]
 }

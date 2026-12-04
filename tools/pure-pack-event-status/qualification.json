@@ -1,0 +1,155 @@
+{
+  "schema": "pure-calendar-event-status-public-qualification/1",
+  "status": "EXECUTED_PASS_BOUNDED_ORIGINAL_PURE_COMPONENT",
+  "canonicalImplementation": {
+    "repository": "davidpovarsky/cherri",
+    "commit": "11f91f64f9ef484aa49da88241adf8c65d4cf040",
+    "tree": "783cd52cbc87fb8e010720d92b29ae53633987af",
+    "parent": "f9502eb832790d512a15be309e59eef22c3970b1",
+    "classifiedSourcePaths": 13,
+    "allServerSourceBodiesReadBack": 13,
+    "fullCanonicalLeafBindings": 8897,
+    "priorLeafBindingsPreserved": 8884,
+    "readbackSHA256": "28e25d975a3ebbea78a87279e38bd24ded20bb649e08209b69783fafc7f9ae67",
+    "attribution": "Canonical publication and tree/content readback are owner verification, separate from independent output review. Qualification used the same parent plus thirteen-file overlay; it was not rerun after publication. This metadata child changes only three authored component summaries and two project provenance records."
+  },
+  "actualExecution": {
+    "startedUTC": "2026-12-04T18:40:44.809755+00:00",
+    "compileFinishedUTC": "2026-12-04T18:40:45.271838+00:00",
+    "finishedUTC": "2026-12-04T18:40:45.682718+00:00",
+    "resultSHA256": "a3f1db4b724c2bc3e9cbb526ae1a5993b1a063a6a825545c0bef7673b21e2b5e",
+    "compileReceiptSHA256": "a73c4d3b899c17bd63ef2936842b498e52e250fd392136e407258a69e43d2b5b",
+    "outerExecutionReceiptSHA256": "80d53fc0717bce67d2877489f65c450ac9caf33d7367001d0f5270e6e3f0514a",
+    "fixtureInvocations": 6,
+    "fixtureExits": [
+      [
+        "acceptance",
+        0
+      ],
+      [
+        "original-event-status",
+        0
+      ],
+      [
+        "reject-literal-status",
+        1
+      ],
+      [
+        "reject-structured-status",
+        1
+      ],
+      [
+        "shortcut-status",
+        0
+      ],
+      [
+        "nil-status",
+        0
+      ]
+    ],
+    "expectedCompilerRejections": 2,
+    "unsignedOutputArtifacts": 4,
+    "originalArtifactMethods": 11,
+    "testIDs": [
+      "__main__.EventStatusWireTests.test_cli_reads_exact_original_or_synthetic_bytes_without_modification",
+      "__main__.EventStatusWireTests.test_duplicate_forward_and_invalid_uuid_references_are_rejected",
+      "__main__.EventStatusWireTests.test_global_mutable_aggrandized_and_extra_envelope_fields_fail_closed",
+      "__main__.EventStatusWireTests.test_literal_and_unproven_native_shapes_fail_closed_without_inventing_enum_values",
+      "__main__.EventStatusWireTests.test_missing_or_fabricated_producer_names_and_ids_are_rejected",
+      "__main__.EventStatusWireTests.test_native_enumeration_getter_state_and_fixed_defaults_are_observed",
+      "__main__.EventStatusWireTests.test_native_sources_module_and_frozen_reference_guard_have_exact_hashes",
+      "__main__.EventStatusWireTests.test_property_mode_wrong_key_and_boolean_value_label_are_strict",
+      "__main__.EventStatusWireTests.test_repeated_status_outputs_and_chained_events_preserve_identities",
+      "__main__.EventStatusWireTests.test_status_getter_identifier_property_keys_and_receiver_are_proven",
+      "__main__.EventStatusWireTests.test_whole_graph_rejects_changed_types_parameters_links_and_header"
+    ],
+    "methodFailures": 0,
+    "methodErrors": 0,
+    "methodSkips": 0,
+    "compileOnlyWireComparisonPassed": false,
+    "finalWholeGraphComparisonPassed": true,
+    "sourceInputsBeforeAfter": 18,
+    "producerSourceFilesBeforeAfter": 112,
+    "originalOutputFilesBoundBeforeAfterTests": 30,
+    "finalOutputFilesReadByPeer": 34,
+    "originalStreamsReadByPeerIncludingOuter": 16,
+    "secondSyntheticMethodRun": false,
+    "compilerBuilds": 0,
+    "signingCalls": 0,
+    "nativeExecutions": 0
+  },
+  "wholeGraph": {
+    "totalActions": 8,
+    "originalCalendarStatusGetters": 2,
+    "setterCalls": 4,
+    "uniqueUUIDs": 8,
+    "namedBackwardReferences": 10,
+    "allParametersAndTypesCompared": true,
+    "wholeOriginalBaselineHeaderCompared": true,
+    "repeatedCallsKeepDistinctUUIDs": true,
+    "eventChainReferencesActualEarlierSetter": true,
+    "statusInputsRequireProvenEarlierMyStatusGetter": true,
+    "acceptanceUnsignedSHA256": "0ee3481c5c791dd2453f08c13a33903220687474f1cd9f89844771ae96acdbf7"
+  },
+  "unsupportedOriginals": {
+    "original-event-status": "Original getEventDetail is unchanged. Original editEvent emits the My Status reference under WFCalendarEventContentItemStartDate as a token string; retained baseline rejected with E_VALUE_LABEL.",
+    "shortcut-status": "Original compiler emits exact ExtensionInput/VariableName attachment; component rejects E_REFERENCE.",
+    "nil-status": "Original compiler omits the My Status parameter; component rejects E_SETTER_KEYS."
+  },
+  "producer": {
+    "repository": "https://github.com/electrikmilk/cherri.git",
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "sourceTree": "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+    "sourceFileCount": 112,
+    "binarySHA256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09",
+    "buildReceiptSHA256": "98573d54cc3d17739062d77e24c8cebf4400fc2c0dc00d2815971644c50460c3",
+    "architecture": "x86_64",
+    "goVersion": "go version go1.24.13 linux/amd64",
+    "buildsForThisComponent": 0,
+    "historicalARM64ProducerCredit": false
+  },
+  "independentReviews": {
+    "sourceAndDriver": {
+      "sha256": "05b8eccfdee0bf6d0a04022b47ca136d137e73a269d9c222bbaf5ea49238108d",
+      "scope": "Exact eighteen inputs, native getter/state joins, original encoder, eleven methods and bounded process/source custody; no reviewer execution."
+    },
+    "originalOutput": {
+      "sha256": "615fe0c3af1ca0a58008311f26616065f8af2e5b12bcaca04a8aec6512dbd17c",
+      "checks": 287,
+      "exactFileReads": 180,
+      "scope": "Existing six calls and eleven original-artifact methods, independently reconstructed full typed graph/header/getter provenance/UUID links, input/source/artifact maps and original streams; no import or rerun."
+    }
+  },
+  "retainedPreparationIssues": [
+    "A draft string-slice authoring error removed oracle functions before source review. Full owner read caught it before imports, tests, compiler execution, peer or publication; the exact bad preimage is retained and the repaired frozen code was qualified.",
+    "A later read-only metadata query assumed a prior component was materialized in this sparse worktree. FileNotFoundError was retained; exact canonical Git objects supplied the previous metadata. No qualification input or result changed."
+  ],
+  "privateOriginalCustody": {
+    "archiveSHA256": "2c8419811ab3f76d95705d67d747aaf42f6b005f88726f7de3d38dad0b6571b1",
+    "archiveBytes": 1045013,
+    "retainedRecords": 64,
+    "membersIncludingInventory": 65,
+    "allMemberBytesReadBack": true,
+    "crcVerified": true,
+    "durableSaveConfirmed": true,
+    "publicGitContainsRawEvidence": false,
+    "excludedGitBackedSourceItems": 12,
+    "excludedSourceRecovery": "Seven execution source copies, three tested summary preimages and two source-payload/provider records are recoverable from the authenticated canonical source; original local files remain unchanged.",
+    "attribution": "Archive construction, complete member readback and provider-confirmed save are owner verification, separate from the independent output review. The original pre-save inventory retains its pending status."
+  },
+  "boundaries": {
+    "wireProfileOnly": true,
+    "getterAndNamedProducerCheckIsComponentRestriction": true,
+    "literalStatusEnumUniverseVerified": false,
+    "runtimeCalendarObjectTypesValidated": false,
+    "nativeGetterOrSetterRuntimeCredit": false,
+    "physicalIPadOSCredit": false,
+    "historicalARM64ProducerCredit": false,
+    "minimumOSClaim": false,
+    "fullPackAcceptanceClaim": false,
+    "historical15ActionTaskComplete": false,
+    "compilerSourceOrBinaryChanged": false,
+    "existingPackOrModuleChanged": false,
+    "outputModeOrNothingChanged": false
+  }
+}

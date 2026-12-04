@@ -1,0 +1,137 @@
+{
+  "schema": "cherri-pure-duration-qualification/1",
+  "status": "PASS_COMPOSED_ORIGINAL_PURE_WIRE_QUALIFICATION",
+  "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+  "binarySHA256": "f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5",
+  "frozenPackCommit": "141b9cc96cf1df3f9d1593548dc49ae8a46a256a",
+  "newAlias": "pureSetEventDuration",
+  "verificationBoundary": "Compiler output/wire only; minutes and canonical literal spelling enforced by unchanged read-only gate, not claimed original enum enforcement.",
+  "compiler": {
+    "totalInvocations": 6,
+    "uniqueCases": 6,
+    "duplicateInvocations": 0,
+    "originalBatches": [
+      {
+        "caseNames": [
+          "acceptance",
+          "original-event-duration",
+          "reject-unit"
+        ],
+        "exitCodes": [
+          0,
+          0,
+          0
+        ],
+        "initialFailedChronologyRetained": true,
+        "receiptSHA256": "0898b72a0288782823383051ffd6bff12394cf46c6db26f4ca862bf0e7223bc7",
+        "status": "FAIL"
+      },
+      {
+        "caseNames": [
+          "reject-direct-number",
+          "reject-dictionary",
+          "shortcut-input"
+        ],
+        "exitCodes": [
+          1,
+          1,
+          0
+        ],
+        "initialFailedChronologyRetained": false,
+        "receiptSHA256": "0076711cefc52945f656c6a03345dede099aa739eaea949faf32aae9c29f59b1",
+        "status": "EXECUTED_ORIGINAL_PURE_BATCH"
+      }
+    ],
+    "caseExits": [
+      {
+        "case": "acceptance",
+        "exitCode": 0
+      },
+      {
+        "case": "original-event-duration",
+        "exitCode": 0
+      },
+      {
+        "case": "reject-unit",
+        "exitCode": 0
+      },
+      {
+        "case": "reject-direct-number",
+        "exitCode": 1
+      },
+      {
+        "case": "reject-dictionary",
+        "exitCode": 1
+      },
+      {
+        "case": "shortcut-input",
+        "exitCode": 0
+      }
+    ],
+    "timedOut": false,
+    "protectedFilesCount": 43,
+    "protectedFilesUnchanged": true,
+    "originalBinaryAndSourceUnchanged": true,
+    "compilerBuilds": 0,
+    "signingCalls": 0,
+    "nativeExecutions": 0
+  },
+  "actualControls": {
+    "receiptSHA256": "68e3fec87771023380da516ed54970369dfae4b0179b4d688e301a4c093dbe2e",
+    "stdoutSHA256": "d38dba428b689d263ff70e0dd3b0e92defd52de879b276e5ae8be499825b9bab",
+    "stderrSHA256": "0f89c7799aa1274ae8086cf840495580111780595cd411441ebabcd5ff487d5e",
+    "distinctMethods": 9,
+    "passed": 9,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "sourceInputCount": 18,
+    "artifactCount": 34,
+    "allInputAndOutputHashesUnchanged": true,
+    "sameMethodIDsAsSynthetic": true,
+    "countsAreNotAdditive": true
+  },
+  "wholeGraph": {
+    "allParametersAndTypesCompared": true,
+    "baselineHeaderCompared": true,
+    "durationSetterCalls": 6,
+    "literalQuantities": 4,
+    "nativeRuntimeCredit": false,
+    "outOfContractUnitCompiledThenRejectedByGate": "E_DURATION_UNIT at action index 1",
+    "physicalIPadOSCredit": false,
+    "quantityEvaluationVerified": false,
+    "referencedMagnitudes": 2,
+    "totalActions": 9,
+    "unsignedSHA256": "81ffbb4f52834208d04f5a057256f811d7665b5fcf0c6acf1ba66e92ef48cb03"
+  },
+  "retainedHistory": {
+    "initialFailedReceiptSHA256": "0898b72a0288782823383051ffd6bff12394cf46c6db26f4ca862bf0e7223bc7",
+    "initialReceiptStillFAIL": true,
+    "initialMismatchSHA256": "0e440f345bb2c450e8b952e1a23ebc84a1dd4c0689e78928b7b71a17eb614874",
+    "correctedExistingGraphSHA256": "5a9519376fc9aaee5173e74278f371bdc0f80e0f63f85338e7f5853889aa8a80",
+    "initialSyntheticControlsSHA256": "826b540803345ae94c77d1fda08fc1cc1c3ef5f85675c415471855af649f4094",
+    "syntheticPassDidNotProveCompilerNumberTypes": true,
+    "prestageSourceObservationFailureSHA256": "be1c802570c697e23b10127cdb70602c379e43f6eab4068121886cdfe151a035",
+    "prestageFailureCompilerInvocations": 0,
+    "correction": "Original checkEnum skips non-string quantity values; makeIntValue emits numbers while makeBoolValue emits strings. Oracle type expectations and bounded continuation were corrected from original source; module/gate unchanged."
+  },
+  "sourceReviews": {
+    "initialSHA256": "bbcb9002e48993ff7c618b0288891c917498832e227612a1c7607af4b572a176",
+    "continuationSHA256": "f00512d9cad223a4e0f51f5b4fb2a721505e88b700cafd56c0a56d25c1ec4b1f",
+    "anchorSHA256": "c1cd7e84f9364b86b49a6f4bd51f3970687c924c9f27ebcb42e196c29db29071",
+    "executionSHA256": "71bae5a4de7d2eb7f76f34b5f8b852638d2ac2681cda90abc78eded050a99833",
+    "executionScope": "Independent original evidence readback and complete graph reconstruction; no candidate import, compiler/test rerun or native execution."
+  },
+  "scopeLimits": {
+    "nativeRuntimeCredit": false,
+    "physicalIPadOSCredit": false,
+    "quantityEvaluationVerified": false,
+    "minimumOSVerified": false,
+    "fullUnitUniverseVerified": false,
+    "otherActionParametersVerifiedByStandaloneGate": false,
+    "completedFifteenActionTask": false,
+    "completed505AcceptanceMatrix": false,
+    "mainOrReleasePromotion": false
+  },
+  "publication": "Authored source and sanitized summaries only; raw unsigned outputs, execution streams and custody records are excluded from the public component."
+}

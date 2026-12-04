@@ -1,0 +1,164 @@
+{
+  "schema": "pure-calendar-attachments-public-qualification/1",
+  "status": "EXECUTED_PASS_BOUNDED_ORIGINAL_PURE_COMPONENT",
+  "canonicalImplementation": {
+    "repository": "davidpovarsky/cherri",
+    "commit": "9dd990ceea0155e4843bbfe288a2e1e626d21727",
+    "tree": "ad3143c4c2ec774123cd194c61218f1bb80afa69",
+    "parent": "197a6cb3f9fca5baed094a6821e845b7565e0bde",
+    "classifiedSourcePaths": 14,
+    "allServerSourceBodiesReadBack": 14,
+    "fullCanonicalLeafBindings": 8884,
+    "priorLeafBindingsPreserved": 8870,
+    "readbackSHA256": "11093a6ee160b92237453f6b7e51d4513c48cda2059d468d168244e9e01b82f2",
+    "attribution": "Canonical publication and tree/content readback are owner verification, separate from the independent output review. Qualification used the exact same base plus fourteen-file overlay; it was not rerun after publication."
+  },
+  "actualExecution": {
+    "startedUTC": "2026-12-04T17:59:02.040862+00:00",
+    "compileFinishedUTC": "2026-12-04T17:59:02.524272+00:00",
+    "finishedUTC": "2026-12-04T17:59:02.933403+00:00",
+    "resultSHA256": "118e456671b21bf2422b4fba0813f66e037a8f93101c2223fae64f6f71fb6bd4",
+    "compileReceiptSHA256": "42ea02d9061f3acfd8600d9b706de6d46d924f4083383934b86125b3d86b236e",
+    "outerExecutionReceiptSHA256": "d5d11aacd1b33c3fc0d074f07343faa6b7cf4b0ede572c0d8f3ce1b8ac317605",
+    "fixtureInvocations": 7,
+    "fixtureExits": [
+      [
+        "acceptance",
+        0
+      ],
+      [
+        "original-event-attachments",
+        0
+      ],
+      [
+        "reject-extra-mode",
+        1
+      ],
+      [
+        "reject-literal-attachments",
+        1
+      ],
+      [
+        "reject-structured-attachments",
+        1
+      ],
+      [
+        "shortcut-input",
+        0
+      ],
+      [
+        "nil-attachments",
+        0
+      ]
+    ],
+    "expectedCompilerRejections": 3,
+    "unsignedOutputArtifacts": 4,
+    "originalArtifactMethods": 10,
+    "testIDs": [
+      "__main__.AttachmentWireTests.test_cli_reads_exact_original_or_synthetic_bytes_without_modification",
+      "__main__.AttachmentWireTests.test_duplicate_forward_and_invalid_uuid_references_are_rejected",
+      "__main__.AttachmentWireTests.test_global_mutable_aggrandized_and_extra_envelope_fields_fail_closed",
+      "__main__.AttachmentWireTests.test_missing_or_fabricated_producer_names_and_ids_are_rejected",
+      "__main__.AttachmentWireTests.test_native_rejected_scalar_structured_and_token_string_shapes_fail_closed",
+      "__main__.AttachmentWireTests.test_native_sources_module_and_frozen_reference_guard_have_exact_hashes",
+      "__main__.AttachmentWireTests.test_native_variable_state_and_file_picker_boolean_contracts",
+      "__main__.AttachmentWireTests.test_property_mode_wrong_key_and_boolean_value_label_are_strict",
+      "__main__.AttachmentWireTests.test_repeated_file_outputs_and_chained_events_preserve_identities",
+      "__main__.AttachmentWireTests.test_whole_graph_rejects_changed_boolean_types_parameters_links_and_header"
+    ],
+    "methodFailures": 0,
+    "methodErrors": 0,
+    "methodSkips": 0,
+    "compileOnlyWireComparisonPassed": false,
+    "finalWholeGraphComparisonPassed": true,
+    "sourceInputsBeforeAfter": 19,
+    "producerSourceFilesBeforeAfter": 112,
+    "originalOutputFilesBoundBeforeAfterTests": 34,
+    "finalOutputFilesReadByPeer": 38,
+    "originalStreamsReadByPeerIncludingOuter": 18,
+    "secondSyntheticMethodRun": false,
+    "compilerBuilds": 0,
+    "signingCalls": 0,
+    "nativeExecutions": 0
+  },
+  "wholeGraph": {
+    "totalActions": 7,
+    "nativeFilePickerProducers": 2,
+    "explicitSelectMultipleValues": [
+      false,
+      true
+    ],
+    "setterCalls": 4,
+    "uniqueUUIDs": 7,
+    "namedBackwardReferences": 8,
+    "allParametersAndTypesCompared": true,
+    "wholeOriginalBaselineHeaderCompared": true,
+    "repeatedCallsKeepDistinctUUIDs": true,
+    "eventChainReferencesActualEarlierSetter": true,
+    "acceptanceUnsignedSHA256": "3cd13c1969e3d6fc57393abf86f0704b5993ce2bf993cee1381545eb5636d1b6"
+  },
+  "unsupportedOriginals": {
+    "original-event-attachments": "Original editEvent still emits Attachments text under WFCalendarEventContentItemStartDate; retained baseline rejected with E_VALUE_LABEL.",
+    "shortcut-input": "Original compiler emits exact ExtensionInput/VariableName attachment envelope; component rejects E_REFERENCE.",
+    "nil-attachments": "Original compiler omits the Attachments parameter; component rejects E_SETTER_KEYS."
+  },
+  "producer": {
+    "repository": "https://github.com/electrikmilk/cherri.git",
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "sourceTree": "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+    "sourceFileCount": 112,
+    "binarySHA256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09",
+    "buildReceiptSHA256": "98573d54cc3d17739062d77e24c8cebf4400fc2c0dc00d2815971644c50460c3",
+    "architecture": "x86_64",
+    "goVersion": "go version go1.24.13 linux/amd64",
+    "buildsForThisComponent": 0,
+    "historicalARM64ProducerCredit": false
+  },
+  "independentReviews": {
+    "sourceAndDriver": {
+      "sha256": "6370a67bee5ac61f0c928e1cbbeec7c274530202fe74c56fbf13464c13ca9309",
+      "scope": "Exact19 inputs, native joins, original encoder, ten methods and bounded process/source custody; no reviewer execution."
+    },
+    "originalOutput": {
+      "sha256": "d1c8531da5a1d7cea75c772e38bd2b7d1533c18cdfd32662dcb2791289553daf",
+      "checks": 93,
+      "exactFileReads": 179,
+      "scope": "Original seven calls/ten methods, full typed graph/header/UUID links, all input/source/artifact maps and streams; no import or rerun."
+    }
+  },
+  "retainedPreparationIssues": [
+    "Initial missing-ref exit-code assumption failed before worktree mutation.",
+    "New sparse worktree selected tracked files were initially unmaterialized; targeted restoration passed before product work.",
+    "Overbroad authoring transform check matched the standard spec_from_file_location API; narrowed before driver creation.",
+    "Source reviewer first used an unmaterialized Location-driver path; then read exact accepted driver from its frozen worktree.",
+    "Publication readback display helper used unavailable TextEncoder; all already-retained server responses were checked without repeating remote reads."
+  ],
+  "privateOriginalCustody": {
+    "archiveSHA256": "f9050478f5272d70fbc107593404fbacae0a13a03f442d0ff462426c561da9b4",
+    "archiveBytes": 662910,
+    "retainedRecords": 57,
+    "membersIncludingInventory": 58,
+    "allMemberBytesReadBack": true,
+    "crcVerified": true,
+    "durableSaveConfirmed": true,
+    "publicGitContainsRawEvidence": false,
+    "excludedGitBackedSourceItems": 9,
+    "excludedSourceRecovery": "Eight execution source copies and the full source publication payload remain exactly recoverable from canonical implementation; original local copies are unchanged.",
+    "attribution": "Archive construction, complete member readback and provider-confirmed save are owner verification. The independent output review covers the prior original execution and does not claim to have performed the later save."
+  },
+  "boundaries": {
+    "wireProfileOnly": true,
+    "namedProducerCheckIsComponentRestriction": true,
+    "runtimeFileContentsOrCalendarObjectTypeValidated": false,
+    "nativeSetterRuntimeCredit": false,
+    "filePickerExecuted": false,
+    "physicalIPadOSCredit": false,
+    "historicalARM64ProducerCredit": false,
+    "minimumOSClaim": false,
+    "fullPackAcceptanceClaim": false,
+    "historical15ActionTaskComplete": false,
+    "compilerSourceOrBinaryChanged": false,
+    "existingPackOrModuleChanged": false,
+    "outputModeOrNothingChanged": false
+  }
+}

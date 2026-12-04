@@ -1,0 +1,8 @@
+// Opt-in Calendar My Status setter using the original Pure action DSL.
+// The paired gate restricts status to a named original My Status getter output.
+// Native metadata proves the wire field and Set default, not an enum universe.
+action 'setters.calendarevents' pureSetEventStatus(variable event: 'WFInput', variable status: 'WFCalendarEventContentItemMyStatus') {
+    "WFContentItemPropertyName": "My Status",
+    "Mode": "Set",
+    "ValueLabel": true
+}

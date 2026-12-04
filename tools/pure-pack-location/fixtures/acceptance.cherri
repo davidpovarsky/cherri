@@ -1,0 +1,13 @@
+#include '../location_setter.cherri'
+
+// Compile-only placeholders, never executed as actual Calendar objects.
+const event = "public synthetic event placeholder"
+const locationText = "Building B — East entrance"
+
+const eventLiteral = pureSetEventLocation(event, "רחוב הדוגמה 5, ירושלים 🌸 é")
+const eventDuplicate = pureSetEventLocation(event, "רחוב הדוגמה 5, ירושלים 🌸 é")
+const eventEmpty = pureSetEventLocation(event, "")
+const eventRemove = pureSetEventLocation(event, "Remove")
+const eventDynamic = pureSetEventLocation(event, locationText)
+const eventInterpolated = pureSetEventLocation(event, "🌸 מקום: {locationText} | שוב: {locationText}")
+const eventChained = pureSetEventLocation(eventLiteral, "Room C / north entrance")

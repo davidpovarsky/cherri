@@ -619,3 +619,15 @@ The component qualification notes above retain their original source scopes.
 Generated registry/reference and catalog reports require real regeneration from
 this combined source; historical 505/530 totals are not current-source acceptance.
 Current hosted failures and native jobs without a runner remain preserved.
+
+
+## P10R15 late language integration — 2026-12-04
+
+Working source integration based on 1d64b2f7e6a53ae2509eaaa606392a745176509e.
+
+- Adopt the canonical deleteShortcuts action and its focused compiler/import tests from 1c2ef5def4de7c4139eb01419698395a7afd0d24 (implementation 9c231efbad97aec23eb0ece123b2415c73b8f268). Its 63-line action definition is the only production Go change in this increment. Existing encoders and import fallbacks remain intact. The supported input is a plain ActionOutput attachment, including existing immutable V2 snapshots; entity contents and native deletion execution are not statically established. The sanitized observation retains no private corpus values. Its historical component runtime receipts are not newly credited by this integration.
+- Adopt the mobile completion propagation test from 10b79140dbd3293faa67461b8178b26bf9e00765. It checks every canonical named action against the real mobile completion response, including documentation, insertion text and schema fingerprint. Historical generated registry/reference outputs on that branch are not adopted as current outputs.
+- Adopt 52 separate opt-in Pure Calendar Duration, Location, Attachments and My Status files from 6a13ed1c398577905b3421210d5c1e1a99525511. Independent original evidence review 4f1d21963185485d881889d10392be2001fa283c49980e227f20e92376b2cd07 authenticates the original Pure compiler source/binary, 24 compiler fixture invocations and 41 artifact methods. The initial Duration unit rejection failure remains part of the record; the final artifact verifier rejects the out-of-scope unit as E_DURATION_UNIT. These are compiler/typed-plist results, with no native runtime, quantity evaluation, signing or device credit. Original Pure and the existing frozen Pack are unchanged.
+- Preserve every existing working-source row except the three declared append/insertion changes: actions_std.go, this board and docs/fork-action-provenance.json. All current Apple test identities, fixtures, code and the Undo API correction remain intact. Append the six original provenance records without replacing existing records or unrelated branch work.
+
+Pending on the combined source: original catalog/schema/reference generation, all compiler controls, raw505/C0/C1/C2 and 56 release gates, Apple/native qualification and complete 179-item acceptance. Branch ancestry retains the admitted component heads; it does not qualify their other generated consumer data or replace independent late Apple/Docs/consumer integration. This checkpoint is not a final release or a pass claim for the combined candidate.

@@ -1,0 +1,3 @@
+#include 'actions/calendar'
+const event = "public synthetic event placeholder"
+const result = editEvent(event, "Attachments", "public synthetic attachment placeholder")
