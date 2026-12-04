@@ -1,0 +1,35 @@
+Test Suite 'CherriSourceUndoHistoryTests' started at 2026-12-04 07:31:06.311.
+Test Case '-[main.CherriSourceUndoHistoryTests testCanonicalUnicodeEquivalenceCannotHideStaleBytes]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testCanonicalUnicodeEquivalenceCannotHideStaleBytes]' passed (0.001 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testConsecutiveEditsUseTheNativeUndoRedoOrder]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testConsecutiveEditsUseTheNativeUndoRedoOrder]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testDifferentDocumentCannotReceiveOldUndo]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testDifferentDocumentCannotReceiveOldUndo]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testDisablingRegistrationInsideRestoreDoesNotReplayRejectedEntry]' started.
+<unknown>:0: error: -[main.CherriSourceUndoHistoryTests testDisablingRegistrationInsideRestoreDoesNotReplayRejectedEntry] : __redoCommonDoSingle:: NSUndoManager 0x1050d2620 is in invalid state, do not invoke this method while undoing
+ (NSInternalInconsistencyException)
+Test Case '-[main.CherriSourceUndoHistoryTests testDisablingRegistrationInsideRestoreDoesNotReplayRejectedEntry]' failed (0.013 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testExistingNativeGroupRemainsOwnedByCaller]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testExistingNativeGroupRemainsOwnedByCaller]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testInvalidationInsideRestoreDoesNotResurrectRedo]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testInvalidationInsideRestoreDoesNotResurrectRedo]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testInvalidationRemovesOnlyOwnedEntries]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testInvalidationRemovesOnlyOwnedEntries]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testInvalidationWhileReadingCurrentSourcePreventsRestoration]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testInvalidationWhileReadingCurrentSourcePreventsRestoration]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testMovingToAnotherManagerDoesNotLeaveOldDocumentActions]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testMovingToAnotherManagerDoesNotLeaveOldDocumentActions]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testNativeUndoRedoPreservesExactSourceCommentsAndIdentities]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testNativeUndoRedoPreservesExactSourceCommentsAndIdentities]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testNoOpAndDisabledRegistrationDoNotInventUndoEntries]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testNoOpAndDisabledRegistrationDoNotInventUndoEntries]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testRegistrationRejectsStaleOriginalWithoutChangingNativeHistory]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testRegistrationRejectsStaleOriginalWithoutChangingNativeHistory]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testRestoreThatDoesNotApplySourceCannotCreateFalseRedo]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testRestoreThatDoesNotApplySourceCannotCreateFalseRedo]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testStaleSourceIsNeverOverwrittenByUndo]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testStaleSourceIsNeverOverwrittenByUndo]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testUnavailableDocumentCannotReceiveOldUndo]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testUnavailableDocumentCannotReceiveOldUndo]' passed (0.000 seconds).
+Test Suite 'CherriSourceUndoHistoryTests' failed at 2026-12-04 07:31:06.332.
+	 Executed 15 tests, with 1 failure (1 unexpected) in 0.016 (0.020) seconds

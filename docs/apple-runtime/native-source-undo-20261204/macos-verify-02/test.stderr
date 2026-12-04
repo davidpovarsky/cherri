@@ -1,0 +1,27 @@
+Test Suite 'CherriSourceUndoHistoryTests' started at 2026-12-04 07:21:03.225.
+Test Case '-[main.CherriSourceUndoHistoryTests testCanonicalUnicodeEquivalenceCannotHideStaleBytes]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testCanonicalUnicodeEquivalenceCannotHideStaleBytes]' passed (0.005 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testConsecutiveEditsUseTheNativeUndoRedoOrder]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testConsecutiveEditsUseTheNativeUndoRedoOrder]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testDifferentDocumentCannotReceiveOldUndo]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testDifferentDocumentCannotReceiveOldUndo]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testExistingNativeGroupRemainsOwnedByCaller]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testExistingNativeGroupRemainsOwnedByCaller]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testInvalidationRemovesOnlyOwnedEntries]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testInvalidationRemovesOnlyOwnedEntries]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testMovingToAnotherManagerDoesNotLeaveOldDocumentActions]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testMovingToAnotherManagerDoesNotLeaveOldDocumentActions]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testNativeUndoRedoPreservesExactSourceCommentsAndIdentities]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testNativeUndoRedoPreservesExactSourceCommentsAndIdentities]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testNoOpAndDisabledRegistrationDoNotInventUndoEntries]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testNoOpAndDisabledRegistrationDoNotInventUndoEntries]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testRegistrationRejectsStaleOriginalWithoutChangingNativeHistory]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testRegistrationRejectsStaleOriginalWithoutChangingNativeHistory]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testRestoreThatDoesNotApplySourceCannotCreateFalseRedo]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testRestoreThatDoesNotApplySourceCannotCreateFalseRedo]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testStaleSourceIsNeverOverwrittenByUndo]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testStaleSourceIsNeverOverwrittenByUndo]' passed (0.000 seconds).
+Test Case '-[main.CherriSourceUndoHistoryTests testUnavailableDocumentCannotReceiveOldUndo]' started.
+Test Case '-[main.CherriSourceUndoHistoryTests testUnavailableDocumentCannotReceiveOldUndo]' passed (0.000 seconds).
+Test Suite 'CherriSourceUndoHistoryTests' passed at 2026-12-04 07:21:03.238.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.006 (0.013) seconds

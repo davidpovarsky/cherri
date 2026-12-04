@@ -1,0 +1,7 @@
+{
+  "compileExit": 0,
+  "diagnostic": "",
+  "testExit": -6,
+  "stdout": "inside undo\npre redo undoing=false redoing=false undo=true redo=true level=0\n",
+  "stderr": "*** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: '__redoCommonDoSingle:: NSUndoManager 0x100fcaad0 is in invalid state, do not invoke this method while undoing\n'\n*** First throw call stack:\n(\n\t0   CoreFoundation                      0x00000001831b28c0 __exceptionPreprocess + 176\n\t1   libobjc.A.dylib                     0x0000000182c1060c objc_exception_throw + 88\n\t2   Foundation                          0x0000000184a07018 -[NSUndoManager undoCount] + 0\n\t3   native-empty-redo-cleanup-control   0x0000000100955110 main + 1016\n\t4   dyld                                0x0000000182cabe80 start + 6688\n)\nlibc++abi: terminating due to uncaught exception of type NSException\n"
+}
