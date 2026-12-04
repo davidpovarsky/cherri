@@ -15,7 +15,7 @@ from pathlib import Path
 import plistlib
 
 
-VERSION = "1.5"
+VERSION = "1.6"
 STRUCTURAL_KEYS = {"UUID", "OutputUUID", "GroupingIdentifier", "WFControlFlowMode",
                    "CustomOutputName", "OutputName"}
 CHROME_ROLES = {"NavigationBar", "Toolbar", "TabBar", "Keyboard", "SearchField"}
@@ -49,6 +49,52 @@ def intersects(a, b):
 
 def readable(value):
     return isinstance(value, str) and bool(value.strip()) and not value.startswith("[REDACTED_")
+
+
+def observation_tree(root, descendants, page):
+    """Retain the observed AX hierarchy without borrowing native-plist data."""
+    nodes = [root] + descendants
+    identities = {node["nodeIndex"] for node in nodes}
+    children = defaultdict(list)
+    for node in descendants:
+        children[node.get("parentIndex")].append(node)
+    records = []
+    for node in nodes:
+        parent = node.get("parentIndex")
+        record = {
+            "nodeId": f"p{page}:n{node['nodeIndex']}",
+            "parentNodeId": f"p{page}:n{parent}" if parent in identities else None,
+            "childNodeIds": [f"p{page}:n{child['nodeIndex']}" for child in sorted(
+                children[node["nodeIndex"]],
+                key=lambda child: (child.get("siblingOrder", child["nodeIndex"]), child["nodeIndex"]))],
+            "role": node.get("elementTypeName"),
+            "visible": node.get("visible") is True,
+            "geometryValid": node.get("geometryValid") is not False and frame(node) is not None,
+            "frame": node.get("frame") if frame(node) is not None else None,
+        }
+        for key in ("label", "value"):
+            if readable(node.get(key)):
+                record[key] = node[key]
+        if isinstance(node.get("enabled"), bool):
+            record["enabled"] = node["enabled"]
+        records.append(record)
+    return {"rootNodeId": f"p{page}:n{root['nodeIndex']}", "nodes": records}
+
+
+def visible_content_signature(tree):
+    """Compare visible controls by relative AX path, not transient node IDs."""
+    indexed = {node["nodeId"]: node for node in tree["nodes"]}
+    pending, seen, content = [(tree["rootNodeId"], ())], set(), []
+    while pending:
+        node_id, path = pending.pop()
+        if node_id in seen:
+            continue
+        seen.add(node_id)
+        node = indexed[node_id]
+        if node["visible"] and ("label" in node or "value" in node):
+            content.append((path, node["role"], node.get("label"), node.get("value")))
+        pending.extend((child, path + (index,)) for index, child in enumerate(node["childNodeIds"]))
+    return sorted(content)
 
 
 def extract_cards(nodes, coverage):
@@ -221,6 +267,13 @@ def extract_cards(nodes, coverage):
                 "nativeIdentifierConflicts": identity_conflicts,
                 "stableIdentifierDigest": node.get("identifierDigest"),
                 "fullyVisible": contains(canvas, frame(node)),
+                "observationConflicts": [],
+                "observations": [{
+                    "page": page, "nodeId": f"p{page}:n{node['nodeIndex']}",
+                    "frame": node.get("frame"), "texts": list(texts),
+                    "fullyVisible": contains(canvas, frame(node)),
+                    "axTree": observation_tree(node, nested, page),
+                }],
                 "evidence": [{"kind": "AX", "page": page, "nodeId": f"p{page}:n{node['nodeIndex']}"}],
             })
         cards.sort(key=lambda c: (c["frame"]["y"], c["frame"]["x"], c["nodeId"]))
@@ -238,6 +291,7 @@ def extract_cards(nodes, coverage):
 
     observed = []
     for page_cards in by_page:
+        page_positions = []
         for card in page_cards:
             stable = card.get("stableIdentifierDigest")
             same_page_count = sum(c.get("stableIdentifierDigest") == stable for c in page_cards)
@@ -247,8 +301,19 @@ def extract_cards(nodes, coverage):
                 if not card["nativeUUIDDigests"] or previous["nativeUUIDDigests"] != card["nativeUUIDDigests"] or previous["nativeIdentifiers"] != card["nativeIdentifiers"]:
                     issues.append("REUSED_AX_IDENTIFIER_WITH_DIFFERENT_IDENTITY")
                     observed.append(card)
+                    page_positions.append(len(observed) - 1)
                     continue
+                page_positions.append(next(i for i, existing in enumerate(observed) if existing is previous))
+                # A union of text from different complete captures can hide a
+                # changed value and wrongly verify the earlier expected text.
+                if card["fullyVisible"] and any(
+                        capture["fullyVisible"] and visible_content_signature(capture["axTree"]) !=
+                        visible_content_signature(card["observations"][0]["axTree"])
+                        for capture in previous["observations"]):
+                    issues.append("AX_CARD_CONTENT_CHANGED_BETWEEN_PAGES")
+                    previous["observationConflicts"].append("CONTENT_CHANGED")
                 previous["evidence"].extend(card["evidence"])
+                previous["observations"].extend(card["observations"])
                 previous["fullyVisible"] = previous["fullyVisible"] or card["fullyVisible"]
                 previous["texts"] = list(dict.fromkeys(previous["texts"] + card["texts"]))
                 previous["nativeIdentifierConflicts"] = sorted(set(
@@ -257,6 +322,16 @@ def extract_cards(nodes, coverage):
                 if prior or (stable and same_page_count > 1):
                     issues.append("NONUNIQUE_AX_IDENTIFIER")
                 observed.append(card)
+                page_positions.append(len(observed) - 1)
+        # Deduplication must not erase a contradictory order in a later page.
+        # Retain first-observation order and reject inconsistent captures rather
+        # than rearranging them to agree with the expected native sequence.
+        if any(left >= right for left, right in zip(page_positions, page_positions[1:])):
+            issues.append("AX_CARD_ORDER_CHANGED_BETWEEN_PAGES")
+            for position in page_positions:
+                observed[position]["observationConflicts"].append("ORDER_CHANGED")
+    for card in observed:
+        card["observationConflicts"] = sorted(set(card["observationConflicts"]))
     # Do not deduplicate equal labels: two equal adjacent actions are real
     # actions. Without stable identity, cross-page overlap is unresolved.
     if len(by_page) > 1 and any(not c.get("stableIdentifierDigest") for c in observed):
@@ -322,20 +397,31 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
             identity_conflict = bool((card["nativeUUIDDigests"] and not uuid_seen) or (card["nativeIdentifiers"] and not id_seen))
             ambiguous_identity = (len(card["nativeUUIDDigests"]) > 1 or
                                   bool(card["nativeIdentifierConflicts"]))
+            capture_conflict = bool(card["observationConflicts"])
             # An action identifier names a kind, not a particular occurrence.
             # Repeated actions require their own UUID; a card with several UUIDs
             # cannot establish which occurrence supplied its visible parameters.
             unique_id_seen = id_seen and identifier_counts[row["nativeIdentifier"]] == 1
             identity_bound = bool((uuid_seen or unique_id_seen) and not identity_conflict and not ambiguous_identity)
+            complete_captures = [capture for capture in card["observations"] if capture["fullyVisible"]]
             for parameter in values:
-                seen = parameter["value"] in card["texts"]
-                parameter_status = "MATCH" if seen and identity_bound else "AX_UNEXPOSED" if seen else "HIDDEN"
+                # A partial earlier capture cannot supply a value missing from
+                # a later complete one. Keep the text union only as observation
+                # history, never as synthetic evidence for a complete card.
+                seen = (all(parameter["value"] in capture["texts"] for capture in complete_captures)
+                        if complete_captures else parameter["value"] in card["texts"])
+                value_evidence = [evidence for evidence in card["evidence"]
+                                  if not complete_captures or any(
+                                      capture["page"] == evidence["page"] and
+                                      capture["nodeId"] == evidence["nodeId"] for capture in complete_captures)]
+                parameter_status = ("AMBIGUOUS" if capture_conflict else
+                    "MATCH" if seen and identity_bound else "AX_UNEXPOSED" if seen else "HIDDEN")
                 row["visibleParameters"].append({**parameter, "status": parameter_status,
-                    "observedTextPresent": seen, "evidence": card["evidence"] if seen else []})
+                    "observedTextPresent": seen, "evidence": value_evidence if seen else []})
             all_values_seen = all(p["status"] == "MATCH" for p in row["visibleParameters"])
             if identity_conflict:
                 row["status"] = "MISMATCH"
-            elif ambiguous_identity:
+            elif ambiguous_identity or capture_conflict:
                 row["status"] = "AMBIGUOUS"
             elif not identity_bound:
                 row["status"] = "AX_UNEXPOSED"
@@ -349,6 +435,7 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
                 "UUID" if identity_bound and uuid_seen else "NATIVE_IDENTIFIER" if identity_bound
                 else "AMBIGUOUS" if ambiguous_identity else "AX_UNEXPOSED"
             )
+            row["observationConflicts"] = card["observationConflicts"]
         rows.append(row)
     counts = Counter(row["status"] for row in rows)
     issues = sorted(set(issues))

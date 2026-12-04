@@ -4832,6 +4832,19 @@
       "change": "Preserve all 196 prior native method identities and add six unit identities; reject unsupported or wrong-typed wrappers/modifiers to the full typed view; use finite SwiftUI layout measurements and real Preview navigation. Pin the current shared inputs, retain the original 106-output dependency/cache identity, and verify the exact 107-output union. Enroll the full generator/source closure in matching Python/Go preview181 and joined173 evidence inventories.",
       "evidence": "Actual implementation publication ae4be27d9eec69b63a3c5dc9f9c41e86093337d3d63dcad4f11a0839bec5eed5; independent product source review 8c1237af1ecb978aa1609a9272a2a56d6296128b530444fcd13fcaf7eb259a11; independent four-array review d4d2f51f9d50acc7d869255a9ebe1d571e98c212c15b36c0269385ecc6f3fca5; composed source proposal 5ed59e50c94e63366074ebaa0b37266860e9803eb7e2730ed5d0f5787d564582.",
       "note": "This metadata child references the stable implementation commit and changes no implementation, tests, generator or evidence-consumer bytes. Source review and declared inventory do not establish native, generator, CI or final acceptance; actual run originals are separate evidence."
+    },
+    {
+      "name": "Editor Inspector capture-consistent AX hierarchy and parameter evidence",
+      "firstForkCommit": "eb3515f1ca3b5eabd3d3f302491bf639bab571e9",
+      "locations": [
+        "tools/shortcuts-simulator-qa/editor_inspector.py",
+        "tools/shortcuts-simulator-qa/test_editor_capture_consistency.py",
+        "docs/apple-runtime/shortcuts-simulator-qa/inspector-capture-consistency-20261204"
+      ],
+      "reason": "Cross-page merging retained first order and unioned values, allowing contradictory full or partial AX captures to pass against a native plist.",
+      "change": "Retain observed per-page control trees, detect contradictory card order and complete content, and require each visible parameter in complete captures while preserving repeated actions and all original evidence.",
+      "evidence": "The exact source hashes, original58-test run and four causal baseline comparisons are committed under docs/apple-runtime/shortcuts-simulator-qa/inspector-capture-consistency-20261204. Three corruption cases PASS on06bc and NEEDS_REVIEW on the candidate; unchanged control PASS on both. Independent source review and two page-order controls completed.",
+      "note": "No compiler, signer, OCR or native controller change. Synthetic source/CLI verification only; no new Apple runtime, physical-device, full integration or release acceptance."
     }
   ]
 }

@@ -1,0 +1,91 @@
+{
+  "recordType": "actual-synthetic-execution",
+  "baselineCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+  "candidateSourceSha256": "66c4c000f55918d9d6db70344e29d8b7957ff768cd0403e57a0be6a6de3619c5",
+  "cases": [
+    {
+      "scenario": "unchanged_real_duplicate_and_unicode",
+      "baseline": {
+        "status": "PASS",
+        "issues": [],
+        "observedCardCount": 2,
+        "actionStatuses": [
+          "MATCH",
+          "MATCH"
+        ]
+      },
+      "candidate": {
+        "status": "PASS",
+        "issues": [],
+        "observedCardCount": 2,
+        "actionStatuses": [
+          "MATCH",
+          "MATCH"
+        ]
+      }
+    },
+    {
+      "scenario": "changed_card_order",
+      "baseline": {
+        "status": "PASS",
+        "issues": [],
+        "observedCardCount": 2,
+        "actionStatuses": [
+          "MATCH",
+          "MATCH"
+        ]
+      },
+      "candidate": {
+        "status": "NEEDS_REVIEW",
+        "issues": [
+          "AX_CARD_ORDER_CHANGED_BETWEEN_PAGES"
+        ],
+        "observedCardCount": 2,
+        "actionStatuses": [
+          "AMBIGUOUS",
+          "AMBIGUOUS"
+        ]
+      }
+    },
+    {
+      "scenario": "changed_complete_control",
+      "baseline": {
+        "status": "PASS",
+        "issues": [],
+        "observedCardCount": 1,
+        "actionStatuses": [
+          "MATCH"
+        ]
+      },
+      "candidate": {
+        "status": "NEEDS_REVIEW",
+        "issues": [
+          "AX_CARD_CONTENT_CHANGED_BETWEEN_PAGES"
+        ],
+        "observedCardCount": 1,
+        "actionStatuses": [
+          "AMBIGUOUS"
+        ]
+      }
+    },
+    {
+      "scenario": "partial_expected_then_complete_changed",
+      "baseline": {
+        "status": "PASS",
+        "issues": [],
+        "observedCardCount": 1,
+        "actionStatuses": [
+          "MATCH"
+        ]
+      },
+      "candidate": {
+        "status": "NEEDS_REVIEW",
+        "issues": [],
+        "observedCardCount": 1,
+        "actionStatuses": [
+          "NEEDS_REVIEW"
+        ]
+      }
+    }
+  ]
+}
