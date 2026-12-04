@@ -1,0 +1,2 @@
+#include '../date_setters.cherri'
+const changed = pureSetReminderDueDate(ShortcutInput, "2026-12-04T18:45:00+02:00")

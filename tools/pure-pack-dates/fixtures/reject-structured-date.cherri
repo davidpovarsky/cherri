@@ -1,0 +1,3 @@
+#include '../date_setters.cherri'
+const reminder = "public synthetic reminder placeholder"
+const changed = pureSetReminderDueDate(reminder, {"date": "2026-12-04"})

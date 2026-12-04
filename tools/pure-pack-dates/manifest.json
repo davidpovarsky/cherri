@@ -1,0 +1,158 @@
+{
+  "schema": "cherri-pure-date-setters/1",
+  "version": "0.1.0",
+  "optIn": true,
+  "pureSourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+  "requiredPureBinarySHA256": "f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5",
+  "frozenPackCommit": "141b9cc96cf1df3f9d1593548dc49ae8a46a256a",
+  "changesPureOrFrozenPack": false,
+  "replacesUpstreamNames": false,
+  "module": {
+    "path": "date_setters.cherri",
+    "sha256": "4ab7e1482196f7eb97f0f07fc6ef5270a088227bb29edf84ce8f22995b0c623f"
+  },
+  "sharedVerifier": {
+    "path": "../pure-pack-setters/verify_title_setters.py",
+    "canonicalCommit": "c82267efe08b267f7b1a49a66efb96237d45195e",
+    "sha256": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e",
+    "scope": "Unmodified identity, earlier named producer, input attachment and native string/tokenString UTF-16/range guards."
+  },
+  "sharedRunner": {
+    "path": "../pure-pack-notes/run_original_pure.py",
+    "canonicalCommit": "c159fc352814524254411a712e5c61663f5d42fc",
+    "sha256": "80f0a1b8d00a0ee677c93b57c19b6fc30ad7b607f260cd72ecb9377dbd943920",
+    "scope": "Unchanged original-binary, ordinary source Git, protected-files/process admission, timeout partial-stream and postflight primitives."
+  },
+  "nativeEvidence": {
+    "repository": "davidpovarsky/cherri",
+    "retrievedAtCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+    "scope": "Retained native macOS 27 parameter metadata and state serialization probes; no Date interpretation or Calendar/Reminders action runtime execution.",
+    "sources": [
+      {
+        "path": "docs/apple-runtime/macos-27/apple-runtime-snapshot.json",
+        "sha256": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/parameter-encodings.json",
+        "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-table.json",
+        "sha256": "b9dd843f63ba90e24739027017178cbf09ef602538b1f9337d92e4407d5138fc"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-roundtrips.json",
+        "sha256": "4dd8d47dffe0fb6dbf3c1dbf2bcf135fc7e0168dc4db1c5222d5a7f8e1490cdd"
+      }
+    ],
+    "declarationBoundary": {
+      "source": "docs/apple-runtime/macos-27/parameter-encodings.json",
+      "actionMap": "actionParameters",
+      "matchingRule": "For each profile, select its exact identifier then the parameter whose key equals valueKey.",
+      "parameterClass": "WFDateFieldParameter",
+      "singleStateClass": "WFDateFieldParameterState",
+      "observedDefault": null,
+      "modeRule": "The same action parameter Mode has default Set; Calendar ValueLabel default true, Reminder has no ValueLabel parameter.",
+      "propertySpellingSources": [
+        "Original Pure actions/calendar.cherri editEventDetail (End Date)",
+        "Frozen Pack modules/calendar.cherri editReminderDetail (Due Date)"
+      ],
+      "requiredTextArgumentIsModuleContract": true
+    },
+    "serializationBoundary": {
+      "source": "docs/apple-runtime/macos-27/encoding-table.json",
+      "dateOutputTokenProbe": [
+        "stateClasses",
+        "WFDateFieldParameterState",
+        "variable:ActionOutput"
+      ],
+      "inputReferenceProbe": [
+        "stateClasses",
+        "WFVariableParameterState",
+        "variable:ActionOutput"
+      ],
+      "roundtripSource": "docs/apple-runtime/macos-27/encoding-roundtrips.json",
+      "roundtripResults": [
+        "results",
+        "WFDateFieldParameterState"
+      ],
+      "verifiedForms": [
+        "string",
+        "tokenString"
+      ],
+      "rejectedNativeProbeForms": [
+        "attachment(output)",
+        "attachment(variable)",
+        "number",
+        "bool",
+        "wrappedSubject"
+      ],
+      "textStateEnvelopeMatchesButDateClassIsDistinct": true,
+      "scope": "Parameter/state serialization only. No date format, locale, timezone, minimum OS or action runtime is inferred."
+    }
+  },
+  "profiles": [
+    {
+      "callable": "pureSetEventEndDate",
+      "identifier": "is.workflow.actions.setters.calendarevents",
+      "property": "End Date",
+      "valueKey": "WFCalendarEventContentItemEndDate",
+      "fixedParameters": {
+        "WFContentItemPropertyName": "End Date",
+        "Mode": "Set",
+        "ValueLabel": true
+      }
+    },
+    {
+      "callable": "pureSetReminderDueDate",
+      "identifier": "is.workflow.actions.setters.reminders",
+      "property": "Due Date",
+      "valueKey": "WFReminderContentItemDueDate",
+      "fixedParameters": {
+        "WFContentItemPropertyName": "Due Date",
+        "Mode": "Set"
+      }
+    }
+  ],
+  "upstreamSourceEvidence": {
+    "calendarModuleSHA256": "a5630933a0f0a9b1d5357d286750479858db8cd9e444f2be2d458cb56f0f57ce",
+    "shortcutgenSHA256": "4bd305db92ac345ff9eaa24466e445a43faf6de63dad8c4d6d248c133cdc8b54",
+    "frozenPackCalendarSHA256": "698f4f676fb213288719a3a03a0edf0fab35951615f85e8ba86a553a248cf97c",
+    "originalSetterDeclaration": "action 'setters.calendarevents' editEvent(variable event: 'WFInput', editEventDetail detail: 'WFContentItemPropertyName', text newValue: 'WFCalendarEventContentItemStartDate')",
+    "originalDateProducerDeclaration": "action date(text date: 'WFDateActionDate'): date {\n\t\"WFDateActionMode\": \"Specified Date\"\n}",
+    "meaning": "Original calendar enum includes End Date but generic editEvent binds text to StartDate. Frozen Pack supplies the Due Date Reminder property enum but no setter. Original date() remains unchanged and is used as a token-string producer, with no runtime evaluation."
+  },
+  "unsupported": [
+    "Dynamic property/mode, Remove and RemoveSpecifiedValue dispatch",
+    "Raw ActionOutput/Variable attachments used as date values, numbers, Booleans, nil, dictionaries/arrays or fabricated date serialization",
+    "Date parsing/validation/evaluation, locale/timezone selection and date-output coercion",
+    "Mutable/global/aggrandized references, external/forward producers or producers without matching explicit CustomOutputName",
+    "ShortcutInput: original Pure adds VariableName not established by the retained native probe",
+    "Other or mixed setter properties including Title/Notes/Boolean in this bounded Date-only verifier",
+    "AppIntentDescriptor authoring, nested filter rawAction encoding, signing, native action runtime, physical iPadOS and release promotion"
+  ],
+  "verification": {
+    "status": "PASS_ORIGINAL_PURE_WIRE_QUALIFICATION",
+    "nativeRuntimeCredit": false,
+    "physicalIPadOSCredit": false,
+    "dateParsingOrEvaluationVerified": false,
+    "availability": "Observed macOS27 metadata only; no minimum OS availability is invented.",
+    "qualification": "qualification.json",
+    "originalCompileReceiptSHA256": "424fb82d2e9640fdd0adf475a063d0fd5ad51b71a955f4ac1d8c41b67fd32976",
+    "originalArtifactControlsReceiptSHA256": "cdc3d8f42381022615b6a0d2ce358db85083d3a9a0c0df11d6a95b1040c23be2",
+    "distinctComponentMethods": 9,
+    "wholeGraphActions": 18,
+    "verifiedDateSetterCalls": 14,
+    "originalDateProducerRetained": true,
+    "allParametersTypesAndHeaderCompared": true,
+    "expectedFiveCompilerExits": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "protectedInstalledFilesUnchanged": 43,
+    "sharedRunnerUnchanged": true
+  }
+}

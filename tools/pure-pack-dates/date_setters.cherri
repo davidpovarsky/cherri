@@ -1,0 +1,20 @@
+// Opt-in Date-field setters for unchanged Original Cherri.
+// Native state evidence and exact scope: manifest.json / README.md.
+// Date-field wire uses text/tokenString, not a raw ActionOutput attachment.
+
+action 'setters.calendarevents' pureSetEventEndDate(
+    variable event: 'WFInput',
+    text dateText: 'WFCalendarEventContentItemEndDate'
+): variable {
+    "WFContentItemPropertyName": "End Date",
+    "Mode": "Set",
+    "ValueLabel": true
+}
+
+action 'setters.reminders' pureSetReminderDueDate(
+    variable reminder: 'WFInput',
+    text dateText: 'WFReminderContentItemDueDate'
+): variable {
+    "WFContentItemPropertyName": "Due Date",
+    "Mode": "Set"
+}
