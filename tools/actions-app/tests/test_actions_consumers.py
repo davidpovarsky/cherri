@@ -45,6 +45,18 @@ def provider(platform="macos", **changes):
     return value
 
 
+def original_consumer_source():
+    """Restore only the declared occurrence forwarding additions for its prior-byte witness."""
+    source = Path(CONSUMER.__file__).read_text()
+    additions = ("    build.add_argument(\"--parameter-variant-at\", action=\"append\", default=[], metavar=\"NATIVE_ID@N=VARIANT\",\n                       help=\"Compile-only observed variant for a one-based exact native action occurrence\")\n",
+                 "            if args.parameter_variant_at:\n                options[\"parameter_variant_occurrences\"] = adapter.parse_parameter_variant_occurrences(args.parameter_variant_at)\n")
+    for addition in additions:
+        if source.count(addition) != 1:
+            raise AssertionError("The consumer has an unexpected occurrence-option delta")
+        source = source.replace(addition, "", 1)
+    return source.encode()
+
+
 class ActionsConsumerTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="cherri-actions-consumer-")
@@ -158,6 +170,7 @@ class ActionsConsumerTests(unittest.TestCase):
                                     "--compiler", "compiler", "--enable-actions-app", "--provider-state", str(path)])
         self.assertEqual(status, 0)
         self.assertEqual(compile_call.call_count, 1)
+        self.assertEqual({}, compile_call.call_args.kwargs)
         args = compile_call.call_args.args
         self.assertEqual(args[:4], (Path("compiler"), Path("example.cherri"), Path("out.shortcut"), "v2"))
         self.assertEqual(len(args[4]), 108)
@@ -171,6 +184,60 @@ class ActionsConsumerTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertEqual(json.loads(stderr.getvalue())["code"], "E_PROVIDER_DISABLED")
         compile_call.assert_not_called()
+
+
+    def test_compile_forwards_exact_occurrence_selections_to_original_adapter(self):
+        identifier = "com.sindresorhus.Actions.ApplyCaptureDateIntent"
+        path = self.root / "provider.json"
+        path.write_text(json.dumps(provider()))
+        for mode in ("legacy", "v2"):
+            with self.subTest(mode=mode), mock.patch.object(CONSUMER, "load_adapter", return_value=ADAPTER), \
+                    mock.patch.object(ADAPTER, "compile_source", return_value={"unitCallObserved": True}) as compile_call, \
+                    contextlib.redirect_stdout(io.StringIO()):
+                status = CONSUMER.main([
+                    "compile", "example.cherri", "--output", "out.shortcut", "--compiler", "compiler",
+                    "--mode", mode, "--enable-actions-app", "--provider-state", str(path),
+                    "--enable-observed-parameters", "--parameter-variant-at", identifier + "@2=image-output"])
+            self.assertEqual(0, status)
+            self.assertEqual(mode, compile_call.call_args.args[3])
+            self.assertEqual({"include_observed_parameters": True,
+                              "parameter_variant_occurrences": {identifier: {2: "image-output"}}},
+                             compile_call.call_args.kwargs)
+
+    def test_duplicate_occurrence_selection_stops_before_original_compiler(self):
+        selection = "com.sindresorhus.Actions.ApplyCaptureDateIntent@2=image-output"
+        path = self.root / "provider.json"
+        path.write_text(json.dumps(provider()))
+        with mock.patch.object(CONSUMER, "load_adapter", return_value=ADAPTER), \
+                mock.patch.object(ADAPTER, "compile_source") as compile_call, \
+                contextlib.redirect_stderr(io.StringIO()) as stderr:
+            status = CONSUMER.main([
+                "compile", "example.cherri", "--output", "out.shortcut", "--compiler", "compiler",
+                "--enable-actions-app", "--provider-state", str(path), "--enable-observed-parameters",
+                "--parameter-variant-at", selection, "--parameter-variant-at", selection])
+        self.assertEqual(1, status)
+        self.assertEqual("E_PARAMETER_OCCURRENCE", json.loads(stderr.getvalue())["code"])
+        compile_call.assert_not_called()
+
+    def test_occurrence_selection_does_not_activate_an_absent_provider(self):
+        with mock.patch.object(CONSUMER, "load_adapter", return_value=ADAPTER), \
+                mock.patch.object(ADAPTER, "compile_source") as compile_call, \
+                contextlib.redirect_stderr(io.StringIO()) as stderr:
+            status = CONSUMER.main([
+                "compile", "example.cherri", "--output", "out.shortcut", "--compiler", "compiler",
+                "--parameter-variant-at", "com.sindresorhus.Actions.ApplyCaptureDateIntent@2=image-output"])
+        self.assertEqual(1, status)
+        self.assertEqual("E_PROVIDER_DISABLED", json.loads(stderr.getvalue())["code"])
+        compile_call.assert_not_called()
+
+    def test_occurrence_option_is_not_a_catalog_or_snippet_selector(self):
+        for command in (["search"], ["reference"], ["describe", "appActionsApplyCaptureDate"],
+                        ["snippet", "appActionsApplyCaptureDate"]):
+            with self.subTest(command=command), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as caught:
+                    CONSUMER.main(command + ["--parameter-variant-at",
+                                             "com.sindresorhus.Actions.ApplyCaptureDateIntent@2=image-output"])
+            self.assertEqual(2, caught.exception.code)
 
 
 @unittest.skipUnless(shutil.which("git"), "source-package controls require real Git")

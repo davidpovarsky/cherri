@@ -312,6 +312,8 @@ def main(argv=None):
     build.add_argument("--mode", choices=("legacy", "v2"), default="v2")
     build.add_argument("--enable-observed-parameters", action="store_true",
                        help="Enable source-proven parameter profiles, with compiler-output validation")
+    build.add_argument("--parameter-variant-at", action="append", default=[], metavar="NATIVE_ID@N=VARIANT",
+                       help="Compile-only observed variant for a one-based exact native action occurrence")
     search.add_argument("--enable-observed-parameters", action="store_true")
     for command in (search, snippet, build, describe):
         command.add_argument("--enable-actions-app", action="store_true")
@@ -350,6 +352,8 @@ def main(argv=None):
             options = {"include_observed_parameters": True} if args.enable_observed_parameters else {}
             if variants:
                 options["parameter_variants"] = variants
+            if args.parameter_variant_at:
+                options["parameter_variant_occurrences"] = adapter.parse_parameter_variant_occurrences(args.parameter_variant_at)
             result = adapter.compile_source(args.compiler, args.source, args.output, args.mode, rows, state, **options)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0

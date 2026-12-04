@@ -887,3 +887,90 @@ read-only review of the retained evidence. Consolidated qualification:
 The already accepted original issue316 whole-workflow import/round-trip evidence
 is reused with its original scope; it was not replayed here. No Go rebuild,
 signing, native import, provider execution or new runtime support is claimed.
+
+## Explicit parameter variants for individual action occurrences
+
+The adapter's compile command accepts repeatable
+`--parameter-variant-at NATIVE_ID@N=VARIANT` selections. `N` is a canonical,
+positive, one-based ordinal among actions with that exact native identifier in
+the emitted workflow action list. Unrelated actions do not affect the ordinal;
+loop iterations do not create additional emitted occurrences. This option
+does not select a profile by inspecting argument values.
+
+For the existing Apply Capture Date profiles, this V2 source can retain the
+ShortcutInput default on its first occurrence and select the observed named
+image-output shape only on its second occurrence:
+
+```cherri
+let renamedImage = setName(ShortcutInput, "Coverage image")
+appActionsApplyCaptureDate(ShortcutInput, 1)
+appActionsApplyCaptureDate(renamedImage, 1)
+```
+
+```sh
+python3 tools/actions-app/actions_app.py compile mixed.cherri \
+  --compiler /path/to/cherri --output mixed.shortcut --mode=v2 \
+  --enable-actions-app --provider-state /private/path/actions-provider.json \
+  --platform macos --enable-observed-parameters \
+  --parameter-variant-at 'com.sindresorhus.Actions.ApplyCaptureDateIntent@2=image-output'
+```
+
+Legacy uses the same option and `const` for the binding. Basic actions are
+already included by the original compiler. Provider activation, observed
+parameter opt-in and the original native descriptor authority still apply.
+
+An occurrence override must produce byte-identical declarations to the
+compilation's normal selection through the original `library()` renderer in
+both Legacy and V2. The existing image-output variant satisfies this condition;
+the Color Image repeat-item/dimensions variant changes its declaration and is
+therefore refused as an occurrence override. That Color variant remains
+available through the existing compilation-wide selector. A global variant for
+a different native ID can coexist with an occurrence override.
+
+Duplicate slots, a global and occurrence selection for the same native ID,
+unknown variants and noncanonical ordinals are rejected. Unspecified slots keep
+the existing default. Every configured slot must be present in the emitted
+workflow before the atomic output replacement can occur. Moving, adding or
+removing an occurrence can require updating the explicit selector; unmatched
+slots do not silently disappear. The original exact parameter and producer
+guards remain in effect.
+
+A successful receipt adds `selectedParameterVariantOccurrences` only when an
+override is supplied. Calls without this option retain their original receipt
+keys. The catalog, snippets and native insertion contract are unchanged. The authoritative
+adapter, shared consumer's `compile` command and original Skill shell wrapper
+all accept this compile-only option. The consumer adds only argument parsing
+and forwarding into the same adapter; the shell and compatibility checks are
+unchanged.
+
+The original fe192 adapter reproduced its mixed-profile refusal in two retained
+Legacy/V2 baseline calls using the qualified S2 compiler. Each compiler emitted
+the exact typed native profiles from the retained issue 316 actions 0/4, then the
+default guard rejected the combined source without replacing previous output.
+Baseline receipt: `c5656ba796ffb2d12e1ef5589d6d9347d9a1ebe93ab5c92ca2018cff7cd93bab`.
+
+Candidate qualification passed 27 static methods, eight core compiler methods
+and two real Skill shell methods. Four authored products match the two native
+action shapes in both dialects after mapping only the output reference to the
+actual earlier producer. The guard rejected 22 causal product mutations and six
+actual wrong-slot, unused-slot or missing-override cases; every refusal preserved
+the previous output.
+
+The first candidate run was interrupted by an outer 20-second transport limit
+after all 27 static methods and three core methods had completed. Its missing
+owner completion receipt remains missing. A source-identical continuation ran
+only the five remaining core methods and the two unstarted shell methods, with
+the unchanged 300-second owned budget inside a 360-second transport limit. It
+completed with the parent reaped and no live group members; passed cases were
+not replayed.
+
+The command ledger contains eight directly captured compiler processes and two
+real shell parents. The original unchanged shell/common path binds one
+capabilities command and one compile command to each parent, for ten compile
+and two capabilities commands in total. Nested temporary arguments and
+standalone capabilities streams were not separately intercepted. The two
+pre-change baseline compiles remain outside those candidate counts.
+Qualification receipt:
+`d140908df4d462ced9a6fd29e6e78f10ca2042e7c0365c130057d809d9374884`.
+No native execution, signing, new provider version or date-format support is
+established by this extension.

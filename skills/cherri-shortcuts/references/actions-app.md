@@ -277,3 +277,27 @@ that binding. Leaving the selector unset preserves the prior ShortcutInput
 profile. Do not coerce Boolean/default metadata into a wire value or select the
 unverified formatted CurrentDate shape. This is a source-bound provider shape,
 not native execution or installation evidence.
+
+### Select a profile for one emitted occurrence
+
+The authoritative adapter `actions_app.py compile` supports
+`--parameter-variant-at NATIVE_ID@N=VARIANT`. It counts the canonical positive
+ordinal only among that exact native action ID in the emitted workflow, not
+among all actions or runtime loop iterations. For Apply Capture Date, choosing
+`com.sindresorhus.Actions.ApplyCaptureDateIntent@2=image-output` keeps the first
+call's ShortcutInput profile and validates an earlier named image output on its
+second call. Both calls still require the observed integer `1`.
+
+Use only an observed variant whose complete original declarations are identical
+to the default in both dialects. The adapter checks this before invoking the
+compiler. The Color Image variant has a different signature and cannot be used
+as an occurrence override. Duplicate slots, global/occurrence conflicts for the
+same ID and slots absent from the emitted workflow are refused without replacing
+an existing output. After editing source, recheck the explicit ordinal.
+
+The shared consumer's `compile` command and `scripts/actions-app.sh compile`
+forward the same option to that adapter. Supply the ordinary provider activation
+flags and current inventory; the shell validates its actual compiler against
+the original compatibility manifest before compilation. Global selection,
+source profiles, catalog and snippets retain their existing authority. Native device execution and provider installation
+must be verified separately; this component does not establish either.

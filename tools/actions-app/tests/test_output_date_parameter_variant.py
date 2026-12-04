@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from test_actions_app import adapter, fixture_state, retain_compiler_case
-from test_actions_consumers import CONSUMER
+from test_actions_consumers import CONSUMER, original_consumer_source
 from test_public_native_examples import typed_plist_value, evidence_directory
 
 IDENTIFIER = "com.sindresorhus.Actions.ApplyCaptureDateIntent"
@@ -22,7 +22,6 @@ SELECTION = {IDENTIFIER: VARIANT}
 COLOR_ID = "com.sindresorhus.Actions.CreateColorImageIntent"
 COLOR_SELECTION = {COLOR_ID: "repeat-item-dimensions"}
 PRIOR_NATIVE_SHA256 = "fd11ade245635df58640da202e7edc76540d81244c75cf33e1d612a979fed7bb"
-PRIOR_ADAPTER_SHA256 = "cb33b3f4dfa73ccde85c3d9b65ab2437afe920f8cca0e5bb381dc90bbe1f113a"
 CONSUMER_SHA256 = "c2e083f63798413df41b1c804f7f31665de7deb504f1815290220d4411ac8465"
 ORIGINAL_SHA256 = "612818d590ff0043a283293521b7ed4d8e76953ea866e1da014b15faaaef8753"
 MAIN_SHA256 = "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c062"
@@ -98,12 +97,11 @@ class OutputDateVariantContract(unittest.TestCase):
         self.assertNotIn("UUID", json.dumps(observation()))
         self.assertNotIn("downloadURL", json.dumps(observation()))
 
-    def test_adapter_changes_only_native_source_fingerprint_and_consumer_is_unchanged(self):
+    def test_native_fingerprint_and_original_consumer_logic_remain_unchanged(self):
         source = Path(adapter.__file__).read_text()
         self.assertEqual(1, source.count(adapter.NATIVE_DESCRIPTORS_SHA256))
-        restored = source.replace(adapter.NATIVE_DESCRIPTORS_SHA256, PRIOR_NATIVE_SHA256)
-        self.assertEqual(PRIOR_ADAPTER_SHA256, digest(restored.encode()))
-        self.assertEqual(CONSUMER_SHA256, digest(Path(CONSUMER.__file__).read_bytes()))
+        self.assertEqual(adapter.NATIVE_DESCRIPTORS_SHA256, digest(adapter.NATIVE_DESCRIPTORS.read_bytes()))
+        self.assertEqual(CONSUMER_SHA256, digest(original_consumer_source()))
 
     def test_all_default_profiles_and_previous_color_variant_are_unchanged(self):
         profiles = copy.deepcopy(adapter.parameter_profiles())
