@@ -124,8 +124,11 @@ func DecodeNativeShortcutDocument(b []byte) (*NativeShortcutDocument, error) {
 		if !ok {
 			return nil, fmt.Errorf("invalid JSON shortcut at root: expected dictionary object")
 		}
-		normalized, _ := normalizeRawJSONNumbers(decodedMap).(map[string]any)
-		raw = normalized
+		normalized, err := normalizeRawJSONNumbers(decodedMap)
+		if err != nil {
+			return nil, fmt.Errorf("invalid JSON shortcut: %w", err)
+		}
+		raw = normalized.(map[string]any)
 	} else {
 		if hasSignedBytes(b) {
 			return nil, fmt.Errorf("signed or unrecognized binary Shortcut container is not supported: expected unsigned bplist00, XML plist, or JSON")
@@ -402,8 +405,11 @@ func decodeShortcutRawMap(b []byte) (map[string]any, error) {
 		if raw == nil {
 			return map[string]any{}, nil
 		}
-		normalized, _ := normalizeRawJSONNumbers(raw).(map[string]any)
-		return normalized, nil
+		normalized, err := normalizeRawJSONNumbers(raw)
+		if err != nil {
+			return nil, fmt.Errorf("invalid JSON shortcut: %w", err)
+		}
+		return normalized.(map[string]any), nil
 	}
 
 	plistInput := trimmed
@@ -420,36 +426,55 @@ func decodeShortcutRawMap(b []byte) (map[string]any, error) {
 	return raw, nil
 }
 
-func normalizeRawJSONNumbers(v any) any {
+func normalizeRawJSONNumbers(v any) (any, error) {
 	switch x := v.(type) {
 	case json.Number:
 		s := x.String()
 		if !strings.ContainsAny(s, ".eE") {
 			if i, err := strconv.ParseInt(s, 10, 64); err == nil {
-				return i
+				return i, nil
 			}
 			if u, err := strconv.ParseUint(s, 10, 64); err == nil {
-				return u
+				return u, nil
 			}
+			// An integer must never become a rounded real or a string merely
+			// because its native integer representation is out of range.
+			return nil, fmt.Errorf("JSON integer is outside the supported plist range")
 		}
-		if f, err := strconv.ParseFloat(s, 64); err == nil {
-			return f
+		f, err := strconv.ParseFloat(s, 64)
+		if err != nil {
+			return nil, fmt.Errorf("JSON real is outside the supported float64 range")
 		}
-		return s
+		mantissa := s
+		if exponent := strings.IndexAny(mantissa, "eE"); exponent >= 0 {
+			mantissa = mantissa[:exponent]
+		}
+		if f == 0 && strings.Trim(mantissa, "-+.0") != "" {
+			return nil, fmt.Errorf("JSON real underflow would discard a nonzero value")
+		}
+		return f, nil
 	case map[string]any:
 		res := make(map[string]any, len(x))
 		for k, val := range x {
-			res[k] = normalizeRawJSONNumbers(val)
+			normalized, err := normalizeRawJSONNumbers(val)
+			if err != nil {
+				return nil, fmt.Errorf("at key %q: %w", k, err)
+			}
+			res[k] = normalized
 		}
-		return res
+		return res, nil
 	case []any:
 		res := make([]any, len(x))
 		for i, val := range x {
-			res[i] = normalizeRawJSONNumbers(val)
+			normalized, err := normalizeRawJSONNumbers(val)
+			if err != nil {
+				return nil, fmt.Errorf("at index %d: %w", i, err)
+			}
+			res[i] = normalized
 		}
-		return res
+		return res, nil
 	default:
-		return v
+		return v, nil
 	}
 }
 
