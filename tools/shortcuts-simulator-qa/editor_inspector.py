@@ -401,10 +401,46 @@ def scalar_parameters(params):
     return visible, hidden
 
 
+def capture_coverage_issues(nodes, coverage):
+    """Check the existing collector's completion claim without inventing pages."""
+    fields = ("axTreePersisted", "captureStatus", "totalPagesCaptured", "maxEditorPages")
+    # Historic in-memory callers did not declare a collector schema or these
+    # fields. Preserve that contract, but never ignore explicit partial claims.
+    if "schemaVersion" not in coverage and not any(key in coverage for key in fields):
+        return []
+    issues = []
+    if "schemaVersion" in coverage and coverage["schemaVersion"] != "1.5":
+        issues.append("AX_CAPTURE_SCHEMA_UNSUPPORTED")
+    if coverage.get("axTreePersisted") is not True:
+        issues.append("AX_TREE_PERSISTENCE_UNVERIFIED")
+    if coverage.get("captureStatus") != "EDITOR_CAPTURE_COMPLETE":
+        issues.append("EDITOR_CAPTURE_INCOMPLETE")
+    total = coverage.get("totalPagesCaptured")
+    maximum = coverage.get("maxEditorPages")
+    valid_total = type(total) is int and total > 0
+    if not valid_total:
+        issues.append("AX_CAPTURE_PAGE_COUNT_INVALID")
+    if type(maximum) is not int or maximum <= 0 or (valid_total and total > maximum):
+        issues.append("AX_CAPTURE_PAGE_LIMIT_INVALID")
+    pages = [node.get("sourceScreenIndex") for node in nodes]
+    if any(type(page) is not int or page < 1 for page in pages):
+        issues.append("AX_CAPTURE_PAGE_INDEX_INVALID")
+    elif valid_total:
+        # Each captured page contributes many AX nodes. Check the unique page
+        # set against 1...N, without allocating a range from untrusted totals.
+        observed = set(pages)
+        if len(observed) != total or min(observed, default=0) != 1 or max(observed, default=0) != total:
+            issues.append("AX_CAPTURE_PAGE_INVENTORY_MISMATCH")
+    return issues
+
+
 def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=None):
     native = document.get("WFWorkflowActions", [])
     identifier_counts = Counter(action.get("WFWorkflowActionIdentifier") for action in native)
-    cards, issues = extract_cards(nodes, coverage)
+    capture_issues = capture_coverage_issues(nodes, coverage)
+    # Invalid page types cannot establish a page identity or be safely sorted.
+    cards, issues = ([], []) if "AX_CAPTURE_PAGE_INDEX_INVALID" in capture_issues else extract_cards(nodes, coverage)
+    issues.extend(capture_issues)
     expected_uuids = [a.get("WFWorkflowActionParameters", {}).get("UUID") for a in native]
     expected_uuids = [str(value).lower() for value in expected_uuids if value]
     if len(set(expected_uuids)) != len(expected_uuids):
