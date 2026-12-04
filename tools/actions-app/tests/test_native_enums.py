@@ -175,7 +175,7 @@ class NativeEnumContract(unittest.TestCase):
                          parameter["metadataEnum"]["metadataSourceSha256"])
         self.assertFalse(parameter["metadataEnum"]["nativeRuntimeVerified"])
         self.assertEqual(["ascending"], profiles[SORT_IDENTIFIER]["unobservedParameters"])
-        self.assertEqual(8, len(profiles))
+        self.assertEqual(10, len(profiles))
 
     def test_describe_supplies_metadata_choices_without_new_descriptors_or_defaults(self):
         result = CONSUMER.describe_action(ADAPTER, self.catalog, "SortListIntent")
@@ -194,7 +194,7 @@ class NativeEnumContract(unittest.TestCase):
         self.assertIsNone(other["action"]["appIntentDescriptor"])
         self.assertIsNone(other["action"]["shortcutActionIdentifier"])
         self.assertFalse(other["action"]["canCompileWithParameters"])
-        self.assertEqual(120, self.catalog["discoveryOnlyCount"])
+        self.assertEqual(119, self.catalog["discoveryOnlyCount"])
 
     def test_all_four_native_values_generate_both_dialect_snippets(self):
         declaration = "enum appActionsSortListSortTypeObserved { 'natural', 'localized', 'localizedCaseInsensitive', 'number' }"

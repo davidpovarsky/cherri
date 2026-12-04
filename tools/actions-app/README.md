@@ -39,14 +39,15 @@ descriptors are retained exactly; both omit `ActionRequiresAppInstallation`.
 The examples establish native authoring shapes, not a new installed-provider or
 runtime qualification. Their provider version at creation remains unknown.
 
-The **89 parameterized intents** retain `NEEDS_PARAMETER_WIRE_EVIDENCE` for
-general insertion. Eight additionally expose a bounded, explicit parameter
+The **90 parameterized intents** retain `NEEDS_PARAMETER_WIRE_EVIDENCE` for
+general insertion. Ten additionally expose a bounded, explicit parameter
 profile: `ColorIntent`, `CreateColorImageIntent`, `PickColorIntent`,
 `SortListIntent`, `UseSystemFontInRichTextIntent`, `GetImageLocation`,
-`GetDominantColorsOfImage` and `ShowNotificationIntent`. These profiles support only shapes observed in the original
+`GetDominantColorsOfImage`, `ShowNotificationIntent`, `ApplyCaptureDateIntent`
+and `SetImageCaptureDate`. These profiles support only shapes observed in the original
 Shortcuts, as described below. The existing SortList string wire shape also
 accepts its exact native metadata enum cases. These profiles do not enable blank palette snippets or
-unobserved parameters. The remaining **120 extension
+unobserved parameters. The remaining **119 extension
 records**, including **24 parameterless intents**, stay
 `NEEDS_NATIVE_DESCRIPTOR_EVIDENCE`, with no generated call name, descriptor or
 insertion snippet. Their Swift identifiers and container bundle identity alone
@@ -105,18 +106,18 @@ python3 tools/actions-app/actions_app.py catalog --enable-actions-app \
 ```
 
 The catalog uses `cherri.actions-app-catalog/v2`. Its first 99 records preserve
-the reviewed original records and authoring behavior; eight observed native
-extension descriptors follow. The remaining 120 extension records have null
+the reviewed original records and authoring behavior; nine observed native
+extension descriptors follow. The remaining 119 extension records have null
 `cherriName`, `shortcutActionIdentifier` and `appIntentDescriptor`; clients must
 not construct these values from a Swift type or container bundle identifier.
-`descriptorSourceCount` (107), `discoveryOnlyCount` (120), `metadataContainers`,
+`descriptorSourceCount` (108), `discoveryOnlyCount` (119), `metadataContainers`,
 `discoverySha256` and `nativeDescriptorsSha256` identify the evidence sets.
 
 The original descriptor source plus the observed native descriptors produce the
 temporary external definitions. Eighteen records have no parameters; platform
 availability leaves 17 eligible on macOS. Discovery-only and parameterized
 records do not enter the default external library. Explicit
-`--enable-observed-parameters` adds only the eight bounded profiles.
+`--enable-observed-parameters` adds only the ten bounded profiles.
 Consumers should use `canInsert`, `insertionSnippet`, `authoringStatus` and
 `nativeRuntimeStatus`, and should not treat discovery as execution evidence.
 This adapter's catalog is separate from the compiler's canonical built-in count.
@@ -183,6 +184,8 @@ additional option is selected by an authoring caller.
 | `appActionsGetImageLocation` | `image` | Direct ActionOutput attachment |
 | `appActionsGetDominantColorsOfImage` | `image`, `count` | Direct ActionOutput attachment and a positive decimal string |
 | `appActionsShowNotification` | `title`, `subtitle`, `body`, `isTimeSensitive` | Three literal strings and an actual Plist Boolean |
+| `appActionsApplyCaptureDate` | `images`, `setModificationDate` | Exact ShortcutInput attachment and observed integer `1` |
+| `appActionsSetImageCaptureDate` | `captureDate`, `images` | Bare CurrentDate text token and exact ShortcutInput attachment |
 
 Every argument in the table is required. `sortType` accepts the original
 `SortTypeAppEnum` case identifiers: `natural`, `localized`,
@@ -217,8 +220,8 @@ python3 tools/actions-app/consumer.py compile example.cherri \
 
 The compiler still owns every emitted action and parameter. Before publishing
 the unsigned file, the adapter checks the native descriptor, exact observed
-parameter keys, envelopes, token ranges, enum values and dimension types. Each
-reference must identify one earlier producer with the matching explicit
+parameter keys, envelopes, token ranges, enum values and scalar types. Each
+ActionOutput reference must identify one earlier producer with the matching explicit
 `CustomOutputName`; inferred display labels alone are not accepted.
 This explicit-name rule is a conservative adapter authoring restriction for
 compiler-generated named producers. The native originals reference ordinary
@@ -230,7 +233,7 @@ and all other compiler output remain untouched.
 
 `catalog` and consumer `search` expose `observedParameterProfile`, including
 source hash/index and `unobservedParameters`. With the extra flag and a valid
-inventory, `canCompileWithParameters` reports eight eligible profiles on macOS;
+inventory, `canCompileWithParameters` reports ten eligible profiles on macOS;
 `parameterizedCallableCount` reports those separately from the 17
 parameterless insertion calls. `canInsert` remains false for parameterized
 calls because a consumer must supply real arguments. The iOS resource producer
@@ -298,6 +301,82 @@ controls were rerun; their receipt is
 `da5f6513df3ab41db5a425107d5d68fb4c386a2d8ab40396a2c8f993ba5156cc`.
 There were 19 actual CLI calls including the failed batch, and no Go build,
 signing, import into Shortcuts, notification delivery or native execution.
+
+
+## Public date system references
+
+[Issue 316](https://github.com/sindresorhus/Actions/issues/316) links one original
+Apple iCloud export, SHA-256
+`612818d590ff0043a283293521b7ed4d8e76953ea866e1da014b15faaaef8753`.
+Action 0 proves `ApplyCaptureDateIntent` with an `ExtensionInput` attachment
+and **integer `1`**. Action 1 proves `SetImageCaptureDate` with the same input
+attachment and exactly one bare `CurrentDate` text token. The two retained
+observations join their exact outer identifiers and complete native descriptors
+to the existing 4.0.1 metadata; the provider version at creation remains unknown.
+
+Request the supported system globals explicitly:
+
+```sh
+python3 tools/actions-app/consumer.py snippet appActionsApplyCaptureDate \
+  --arguments-json '{"images":{"system":"ShortcutInput"},"setModificationDate":1}' \
+  --mode v2 --enable-actions-app --enable-observed-parameters \
+  --provider-state /private/path/actions-provider.json --platform macos
+
+python3 tools/actions-app/consumer.py snippet appActionsSetImageCaptureDate \
+  --arguments-json '{"captureDate":{"system":"CurrentDate"},"images":{"system":"ShortcutInput"}}' \
+  --mode v2 --enable-actions-app --enable-observed-parameters \
+  --provider-state /private/path/actions-provider.json --platform macos
+```
+
+These expressions use Cherri's existing globals and serializer. They have no
+caller-defined `requiredBindings`; their `standaloneSource` is still unsigned
+and uncompiled. The author must supply the intended Shortcut input at runtime.
+System references do not create an ActionOutput producer or UUID. The guard
+requires the exact observed token envelope and keys, with no conversions,
+formatting, extra attachments or inferred date values.
+
+The modification argument accepts only integer `1`. Boolean values, real
+numbers, strings, `0` and other integers are refused. Its metadata still records
+a Boolean type and tagged integer-zero default; neither becomes a wire value or
+an omitted argument. The other original workflow variants, including formatted
+CurrentDate and ActionOutput image references, remain evidence only.
+
+The new extension descriptor stays exactly as observed. SetImageCaptureDate
+retains its original 99-entry authoring descriptor, including its installation
+flag; the original native export omits that field. Lossless import preserves
+the native descriptor, while new provider authoring preserves the original99
+authority. All prior fourteen observations and original discovery records remain
+unchanged. Native provider execution, signing and device acceptance remain
+unverified.
+
+Focused checks use retained originals and an already qualified compiler:
+
+```sh
+PYTHONPATH=tools/actions-app/tests \
+CHERRI_ACTIONS_PUBLIC_ISSUES=/absolute/path/to/intake01 \
+CHERRI_BIN=/absolute/path/cherri \
+  python3 -B -m unittest test_public_date_profiles -v
+```
+
+On 2026-12-04, the focused date qualification passed 53 static contract methods
+and four compiler methods with no skips or failed batches. The two authored
+Legacy/V2 products preserve the exact system envelopes and integer value; twenty
+causal mutations per product are rejected. Four actual compilations of an
+unobserved zero or literal date reach the adapter's wire refusal and preserve
+the previous output. The original five-action workflow was imported and
+recompiled in each dialect with complete type-sensitive Plist equality,
+including descriptors, UUIDs, date-format fields and action order. Unsupported
+authoring variants remain preserved by ordinary lossless import.
+
+All ten original CLI invocations and their input/output bytes were retained,
+including the four products refused by the adapter. The compiler was qualified
+source `ffa37ee1a03047ed5a904e563d04485cecc147f4`, binary SHA-256
+`af4957363f22a8633106522fafb53073ed497c1c12dbedff1b05b552b6a991b0`.
+No Go rebuild or provider execution was performed. Provider inventories were
+explicitly synthetic. Full typed-value equality does not imply identical binary
+Plist object tables. Independent source review corrected one negative fixture
+before the first test run so it did not assume an output UUID on an unbound call;
+production source did not change during qualification.
 
 ## Generate a call with observed arguments
 
@@ -535,7 +614,7 @@ the newly captured extension metadata and retained original native descriptors:
 `IsLowPowerModeIntent`, `IsOnlineIntent` and `SortListIntent`.
 Their discovery and descriptor gaps are resolved. The shared CLI/Skill and
 native palette consumers preserve the same default eligibility limits. General
-parameter coverage beyond the eight observed profiles and signed runtime
+parameter coverage beyond the ten observed profiles and signed runtime
 qualification remain separate work; importing provider metadata does not perform a new
 installation or execution check.
 

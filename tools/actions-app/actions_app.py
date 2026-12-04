@@ -21,7 +21,7 @@ SOURCE_SHA256 = "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c06
 DISCOVERY = Path(__file__).parent / "source/4.0.1/actions-app-discovery.json"
 DISCOVERY_SHA256 = "b7ae529497094cf7f7636802918a090118da7348a7a7c14c16358bf2e2d62c04"
 NATIVE_DESCRIPTORS = Path(__file__).parent / "source/4.0.1/actions-app-native-descriptors.json"
-NATIVE_DESCRIPTORS_SHA256 = "38fe5cac3550e7faea42604cd6b5da58746ac674c69f00ab040720672b0f8aeb"
+NATIVE_DESCRIPTORS_SHA256 = "ed62e119b92b2d01bd38346a352e9ace79f433f070a0d7344000e2f744d81ad0"
 VERSION = "4.0.1"
 BUNDLE = "com.sindresorhus.Actions"
 TEAM = "YG56YK5RN5"
@@ -143,8 +143,8 @@ def load_native_descriptors(path: Path = NATIVE_DESCRIPTORS) -> dict:
     rows = result["observations"]
     if (result.get("schema") != "cherri.actions-app-native-descriptor-observations/v1"
             or result.get("evidenceKind") != "original-shortcut-binary-plist"
-            or result.get("nativeRuntimeVerified") is not False or len(rows) != 14
-            or len({row["shortcutActionIdentifier"] for row in rows}) != 14):
+            or result.get("nativeRuntimeVerified") is not False or len(rows) != 16
+            or len({row["shortcutActionIdentifier"] for row in rows}) != 16):
         raise GateError("E_NATIVE_DESCRIPTOR_INVENTORY", "The native descriptor observation inventory is inconsistent")
     return result
 
@@ -211,8 +211,15 @@ def parameter_profiles() -> dict[str, dict]:
             parameter = dict(original_parameter)
             if parameter["wireType"] not in {"single-output-text-token", "output-attachment",
                                              "positive-decimal-text", "observed-enum",
-                                             "literal-text", "literal-boolean"}:
+                                             "literal-text", "literal-boolean", "observed-integer",
+                                             "system-input-attachment", "current-date-text-token"}:
                 raise GateError("E_PARAMETER_EVIDENCE", "The observed parameter shape is not supported")
+            if parameter["wireType"] == "observed-integer":
+                values = parameter.get("values")
+                if (type(values) is not list or not values
+                        or any(type(v) is not int for v in values)
+                        or len(set(values)) != len(values)):
+                    raise GateError("E_PARAMETER_EVIDENCE", "The observed integer profile lacks exact integer evidence")
             if parameter["wireType"] == "observed-enum":
                 values = parameter.get("values")
                 if (not isinstance(values, list) or not values
@@ -378,8 +385,9 @@ def library(rows: list[dict], state: dict, mode: str = "legacy", include_observe
         parameters = []
         for parameter in (profile or {}).get("parameters", []):
             kind = parameter["wireType"]
-            value_type = ("variable" if kind == "output-attachment" else
-                          "bool" if kind == "literal-boolean" else "text")
+            value_type = ("variable" if kind in {"output-attachment", "system-input-attachment"} else
+                          "bool" if kind == "literal-boolean" else
+                          "number" if kind == "observed-integer" else "text")
             if kind == "observed-enum":
                 value_type = callable_name(row) + parameter["name"][0].upper() + parameter["name"][1:] + "Observed"
                 definitions.append("enum " + value_type + " { " + ", ".join("'" + v + "'" for v in parameter_enum_values(parameter)) + " }")
@@ -414,6 +422,23 @@ def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, a
         elif kind == "literal-boolean":
             # A native Boolean is not an integer or a textual true/false value.
             valid = type(value) is bool
+        elif kind == "observed-integer":
+            # The native integer is distinct from Boolean metadata and defaults.
+            valid = type(value) is int and value in parameter["values"]
+        elif kind in {"system-input-attachment", "current-date-text-token"}:
+            serialization = ("WFTextTokenString" if kind == "current-date-text-token"
+                             else "WFTextTokenAttachment")
+            valid = (type(value) is dict and set(value) == {"Value", "WFSerializationType"}
+                     and value["WFSerializationType"] == serialization and type(value["Value"]) is dict)
+            reference = value["Value"] if valid else {}
+            if valid and kind == "current-date-text-token":
+                valid = (set(reference) == {"string", "attachmentsByRange"} and reference["string"] == "\ufffc"
+                         and type(reference["attachmentsByRange"]) is dict
+                         and set(reference["attachmentsByRange"]) == {"{0, 1}"})
+                reference = reference["attachmentsByRange"]["{0, 1}"] if valid else {}
+            expected = "CurrentDate" if kind == "current-date-text-token" else "ExtensionInput"
+            valid = (valid and type(reference) is dict and set(reference) == {"Type"}
+                     and reference["Type"] == expected)
         else:
             serialization = "WFTextTokenString" if kind == "single-output-text-token" else "WFTextTokenAttachment"
             valid = (type(value) is dict and set(value) == {"Value", "WFSerializationType"}
