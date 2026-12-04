@@ -1,0 +1,174 @@
+{
+  "schema": "native-navigation-reattach-source-delivery/1",
+  "status": "SOURCE_ONLY_NATIVE_QUALIFICATION_NOT_RUN",
+  "scope": {
+    "base": "fc7953a3bb5af4b4c6f1de449522d5202bbbf981",
+    "sourceCommit": "601008c92c87dc39cdf7afccb7a44871ec55a177",
+    "sourceTree": "73a45665e45397dd6c709d22b2b901940f136894",
+    "branch": "supplementary/native-navigation-reattach-67096aab",
+    "changedSourcePaths": [
+      "ios/CherriApp/Editor/CherriSourceNavigation.swift",
+      "ios/CherriTests/CherriSourceNavigationLifecycleTests.swift"
+    ],
+    "productionHunks": 1,
+    "originalProductSHA256": "47f9ef84e8811df83641db59c8ccbaa6252c780afda671e6e52bc5815dde0d15",
+    "product": {
+      "path": "ios/CherriApp/Editor/CherriSourceNavigation.swift",
+      "bytes": 11450,
+      "sha256": "1c017271b05b7b1ed419a4e0cba037807078d8e5a4e66f56a2b9ec6949b8935e",
+      "gitBlob": "f222bd9b98368153485bbbfb761c45b5cf1fa75a"
+    },
+    "newTest": {
+      "path": "ios/CherriTests/CherriSourceNavigationLifecycleTests.swift",
+      "bytes": 10232,
+      "sha256": "6361bc6327af761c4f2511a3249bd016c0957b9ae2f46bc513c9394c0917ceb9",
+      "gitBlob": "d2807c2f56ff5cd68de773e7bfed7cb44888f64c"
+    },
+    "wholeProductInverseExact": true,
+    "findings": [
+      "Source-derived detached pending-ID latch",
+      "Source-derived repeated-A callback completion interleaving"
+    ],
+    "nativeReproductionPerformed": false
+  },
+  "authoredTests": {
+    "count": 5,
+    "executedCount": 0,
+    "methods": [
+      {
+        "id": "CherriTests/CherriSourceNavigationLifecycleTests/testDetachedPendingRevealRetriesWhenTheSameAnchorReattaches",
+        "intent": "Detach before callback delivery, then reattach the same anchor and request; require one successful reveal into the real viewport.",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "CherriTests/CherriSourceNavigationLifecycleTests/testSupersededDetachedCallbackDoesNotInterfereWithTheCurrentRequest",
+        "intent": "Supersede request A with B while detached; an older callback must not clear B or permit duplicate completion.",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "CherriTests/CherriSourceNavigationLifecycleTests/testCompletedRevealDoesNotRepeatAfterReattachment",
+        "intent": "Reattach after successful completion; the completed request must not reveal or complete again.",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "CherriTests/CherriSourceNavigationLifecycleTests/testReattachedRevealRejectsChangedSourceAndSelection",
+        "intent": "After detachment, separately change the source and the selected range; require the existing false completion and preserve source, selection and viewport.",
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "CherriTests/CherriSourceNavigationLifecycleTests/testReturningToTheSamePendingRequestCompletesOnlyOnce",
+        "intent": "Queue A, B and A again before delivery; require one A completion and no B completion.",
+        "status": "NOT_RUN"
+      }
+    ],
+    "fixture": "Real UIWindow and UITextView, original Anchor and locator, main-queue interleavings, exact Unicode source and selection, actual viewport assertions and key-window cleanup; source-reviewed only.",
+    "baselineRuntimeOutcome": null,
+    "candidateRuntimeOutcome": null,
+    "existingMethodsPreserved": 12,
+    "existingMethodsReplayed": 0,
+    "existingFiles": [
+      {
+        "path": "ios/CherriTests/CherriSourceNavigationNativeTests.swift",
+        "bytes": 8772,
+        "sha256": "504e42815881cdca5314ba221feb8ccae020e17c81af691ad83bb8c073e41082",
+        "gitBlob": "69541e1187cd04ed5cd76c6a527b3d4a3f04c0a2",
+        "existingMethodIDs": [
+          "testNativeEditorDiscoveryUsesDocumentIdentityAndRejectsMismatchedSource",
+          "testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget"
+        ]
+      },
+      {
+        "path": "ios/CherriTests/CherriSourceNavigationTests.swift",
+        "bytes": 8973,
+        "sha256": "84f715ceb6e797d53a06de3d03bfd6f4ce2fa9523f1506363e00df8374e0fda6",
+        "gitBlob": "7e151b7378661971d7718e107fd6c98e366c3e8b",
+        "existingMethodIDs": [
+          "testHebrewEmojiCombiningMarksAndCRLFMapToExactOriginalSelection",
+          "testInvalidBoundsReversedEmptyAndLineBreakRangesAreRejected",
+          "testNeitherTargetBoundaryMaySplitASurrogatePair",
+          "testMovedCaretSourceEditAndCanonicalUnicodeChangeInvalidateResponse",
+          "testMissingInvalidAndOverflowingCurrentSelectionsAreRejected",
+          "testExternalMissingAndDecoratedURIsCannotSelectTheCurrentDocument",
+          "testNotFoundAndMalformedSuccessRemainDistinct",
+          "testActualCompilerDefinitionUsesTheSameUTF16SnapshotWithoutEditingIt",
+          "testPackagedEnglishAndHebrewNavigationResourcesPreserveCoordinatesAndMessages"
+        ]
+      },
+      {
+        "path": "ios/CherriUITests/CherriDefinitionNavigationUITests.swift",
+        "bytes": 10516,
+        "sha256": "be3f737181925834302869279fabcdbdec18c8d477a39cb9440f5e9096da81d4",
+        "gitBlob": "2ef04bc7fb7c1542ebd1d59e24f4e8df8b3e2141",
+        "existingMethodIDs": [
+          "testDefinitionButtonSelectsDeclarationAndPreservesExactSource"
+        ]
+      }
+    ]
+  },
+  "independentSourceReview": {
+    "sha256": "66707c5a77bcce477b83106d44a578c854e819d1e729504e850a4beafce55bb0",
+    "status": "PASS_SOURCE_PLAN_REVIEW_RUNTIME_NOT_RUN",
+    "checks": 75,
+    "fullFileReads": 23,
+    "baseLeafIdentities": 9334,
+    "declaredCandidateLeafIdentities": 9335,
+    "findings": [],
+    "runtimeInvocations": 0,
+    "boundary": "Static source/plan review; leaf-identity comparisons do not imply all repository bodies were read.",
+    "retainedReviewConstructionIssue": "First helper assumed an unwrapped provider response and raised KeyError; the original helper/output and corrected envelope reader are retained. Product and test bytes were unchanged."
+  },
+  "ownerVerifiedPublication": {
+    "readbackSHA256": "d5cbf68e494aa79b94054c9c83559bdbad8b810d3531943b6c16b45bbe2f138b",
+    "allLeafIdentities": 9335,
+    "selectedFullBodies": 2,
+    "allLeafIdentitiesExact": true,
+    "selectedFullBodiesExact": true,
+    "parentAndRefExact": true,
+    "attribution": "Publication owner; not re-attributed to independent source peer.",
+    "currentPublicPreimage": {
+      "commit": "16068fa0fb406f565214f87819b51fddab380b86",
+      "sha256": "47f9ef84e8811df83641db59c8ccbaa6252c780afda671e6e52bc5815dde0d15",
+      "readbackSHA256": "d6935b910ea2cecdb0d18f935e21b54a145f86d26f42e726eccf8c57cf96a214",
+      "candidateAdoptionClaimed": false
+    }
+  },
+  "nativeOwnerHandoff": {
+    "planSHA256": "1052a24f355f0d65bd2fb8b74f4e768d17ae6452aa55a8ec205669eccea1f320",
+    "project": {
+      "path": "ios/project.yml",
+      "bytes": 5727,
+      "sha256": "5c70549ab965d508c79293083ab2b380a626ef58bb16ca11c9044b8db610a466",
+      "gitBlob": "5e13f5d07cedc75bc3132bfaf0f590aa79d3ec99"
+    },
+    "existingDirectoryTargetIncludesNewFile": true,
+    "newExecutionDriver": false,
+    "nextStep": "Existing native owner compiles and executes the five exact methods in its admitted source composition; retain actual XCTest results and input bindings."
+  },
+  "ownerVerifiedPrivateCustody": {
+    "archiveSHA256": "c31e33d18cdb79713b7473fc5c5b341e4d72fd2f330bc8a4d7d517e69d566bc5",
+    "archiveBytes": 4014515,
+    "recordCount": 77,
+    "memberCountIncludingInventory": 78,
+    "allMemberBytesAndHashesVerified": true,
+    "laterProviderSaveAcknowledged": true,
+    "laterLocalMetadataApplied": true,
+    "originalPendingSealRetained": true,
+    "boundary": "Owner archive verification and subsequent provider acknowledgement; not an independent archive replay. No private paths or provider identifiers are published."
+  },
+  "executions": {
+    "swiftCompilation": 0,
+    "sdkTypecheck": 0,
+    "xctest": 0,
+    "nativeUI": 0,
+    "simulator": 0,
+    "voiceOver": 0,
+    "browser": 0
+  },
+  "limits": [
+    "No observed native baseline failure or candidate pass.",
+    "No current-app adoption or full application acceptance.",
+    "No original CodeEditor test replay.",
+    "No new native visual, bidi, Dynamic Type or VoiceOver acceptance.",
+    "No editor document edits, transaction, compiler or locator behavior change."
+  ]
+}
