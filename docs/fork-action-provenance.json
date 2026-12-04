@@ -2387,6 +2387,77 @@
         "Artist and product property domains remain distinct, including their invalid-choice rejection cases.",
         "No default property, OS version, App Intent descriptor, Team identifier or UUID was invented."
       ]
+    },
+    {
+      "name": "createJournalAudioEntry",
+      "identifier": "com.apple.journal.CreateEntryAudioIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_followup_test.go",
+        "testdata/apple-app-intents-native/batch02/journal-native.json"
+      ],
+      "firstForkCommit": "724a64e7ac13f9a1d63af3861a44c7be2e7bcc56",
+      "change": "Add Journal's original audio-entry action with its exact native descriptor, no invented parameters or output, and source-declared iOS 18/macOS 26 availability.",
+      "reason": "Original Apple source metadata and an independently observed public ToolKit registration identify this first-party action, absent from the prior canonical callable catalog.",
+      "evidence": "Original registered outer ID: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor/parameter serialization: testdata/apple-app-intents-native/batch02/journal-native.json; version/source hashes and acceptance boundary: testdata/apple-app-intents-native/batch02/README.md.",
+      "notes": [
+        "Original compiler, catalog and schema generator plus 161 named focused tests passed, including the previous 115 cases. Strict XML/binary Legacy/V2 round-trip and native parameter/descriptor comparisons passed.",
+        "Native action execution NOT_RUN; full Apple workflow export NOT_OBSERVED. Metadata serialization and compiler verification do not establish device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "generateShortcut",
+      "identifier": "com.apple.shortcuts.GenerateShortcutAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_followup_test.go",
+        "testdata/apple-app-intents-native/batch02/shortcuts-native.json"
+      ],
+      "firstForkCommit": "724a64e7ac13f9a1d63af3861a44c7be2e7bcc56",
+      "change": "Add Apple's shortcut-generation action with original required prompt, optional answer, omitted-default behavior, native descriptor and workflow-reference output.",
+      "reason": "Original Apple source metadata and an independently observed public ToolKit registration identify this first-party action, absent from the prior canonical callable catalog.",
+      "evidence": "Original registered outer ID: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor/parameter serialization: testdata/apple-app-intents-native/batch02/shortcuts-native.json; version/source hashes and acceptance boundary: testdata/apple-app-intents-native/batch02/README.md.",
+      "notes": [
+        "Original compiler, catalog and schema generator plus 161 named focused tests passed, including the previous 115 cases. Strict XML/binary Legacy/V2 round-trip and native parameter/descriptor comparisons passed.",
+        "Native action execution NOT_RUN; full Apple workflow export NOT_OBSERVED. Metadata serialization and compiler verification do not establish device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "stopRunningShortcut",
+      "identifier": "com.apple.shortcuts.StopWorkflowAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_followup_test.go",
+        "testdata/apple-app-intents-native/batch02/shortcuts-native.json",
+        "testdata/apple-app-intents-native/batch02/ios-shortcuts-metadata-summary.json"
+      ],
+      "firstForkCommit": "724a64e7ac13f9a1d63af3861a44c7be2e7bcc56",
+      "change": "Add the original macOS running-context stop action with optional runningContextIdentifier and no output, preserving existing stop(), Nothing and output behavior.",
+      "reason": "Original Apple source metadata and an independently observed public ToolKit registration identify this first-party action, absent from the prior canonical callable catalog.",
+      "evidence": "Original registered outer ID: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor/parameter serialization: testdata/apple-app-intents-native/batch02/shortcuts-native.json; version/source hashes and acceptance boundary: testdata/apple-app-intents-native/batch02/README.md.",
+      "notes": [
+        "Original compiler, catalog and schema generator plus 161 named focused tests passed, including the previous 115 cases. Strict XML/binary Legacy/V2 round-trip and native parameter/descriptor comparisons passed.",
+        "Native action execution NOT_RUN; full Apple workflow export NOT_OBSERVED. Metadata serialization and compiler verification do not establish device acceptance.",
+        "Conservatively Mac-only: the bounded original iOS 27/24A434 Shortcuts metadata contains GenerateShortcutAction but not StopWorkflowAction. This inventory absence is not proof of universal iOS unsupported status."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [

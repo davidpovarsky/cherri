@@ -75,6 +75,59 @@ func actionInstanceUUID() map[string]any {
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
+	"createJournalAudioEntry": {
+		doc: selfDoc{
+			title:       "Create Audio Journal Entry",
+			description: "Opens Journal to create a new audio entry.",
+			category:    "documents",
+			subcategory: "Journal",
+		},
+		appIdentifier: "com.apple.journal",
+		identifier:    "CreateEntryAudioIntent",
+		appIntent:     appleAppIntent("Journal", "com.apple.journal", "CreateEntryAudioIntent"),
+		minVersion:    18,
+		platformVersions: map[string]schema.PlatformVersionBounds{
+			"ios":   {MinVersion: "18.0"},
+			"macos": {MinVersion: "26.0"},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"generateShortcut": {
+		doc: selfDoc{
+			title:       "Generate Shortcut",
+			description: "Generates a new shortcut from a text description using Apple Intelligence.",
+			category:    "scripting",
+			subcategory: "Shortcuts",
+		},
+		appIdentifier: "com.apple.shortcuts",
+		identifier:    "GenerateShortcutAction",
+		appIntent:     appleAppIntent("Shortcuts", "com.apple.shortcuts", "GenerateShortcutAction"),
+		parameters: []parameterDefinition{
+			{name: "prompt", key: "prompt", validType: String},
+			{name: "answer", key: "answer", validType: String, optional: true},
+		},
+		outputType:       Variable,
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"stopRunningShortcut": {
+		doc: selfDoc{
+			title:       "Stop Running Shortcut",
+			description: "Stops a running shortcut in the macOS Shortcuts app, optionally identifying its running context.",
+			category:    "scripting",
+			subcategory: "Shortcuts",
+		},
+		appIdentifier: "com.apple.shortcuts",
+		identifier:    "StopWorkflowAction",
+		appIntent:     appleAppIntent("Shortcuts", "com.apple.shortcuts", "StopWorkflowAction"),
+		macOnly:       true,
+		parameters: []parameterDefinition{
+			{name: "context", key: "runningContextIdentifier", validType: String, optional: true},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
 	"changeBookAppearance": {
 		doc: selfDoc{
 			title:       "Change Book Appearance",

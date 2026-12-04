@@ -101,6 +101,11 @@ func readAppleNativeSpecs(t *testing.T) []appleNativeSpec {
 	if err != nil || len(files) != 6 {
 		t.Fatalf("native observation files: %v, %v", files, err)
 	}
+	return readAppleNativeFixtureSpecs(t, files, appleNativeNamesByOuter)
+}
+
+func readAppleNativeFixtureSpecs(t *testing.T, files []string, namesByOuter map[string]string) []appleNativeSpec {
+	t.Helper()
 	probe, err := os.ReadFile("tools/shortcut-runtime/probe_app_intent_metadata.py")
 	if err != nil {
 		t.Fatal(err)
@@ -135,7 +140,7 @@ func readAppleNativeSpecs(t *testing.T) []appleNativeSpec {
 			sources[action.OuterIdentifier] = action
 		}
 		for _, native := range fixture.Native {
-			name, known := appleNativeNamesByOuter[native.OuterIdentifier]
+			name, known := namesByOuter[native.OuterIdentifier]
 			source, sourced := sources[native.OuterIdentifier]
 			if !known || !sourced || seen[native.OuterIdentifier] {
 				t.Fatalf("unknown, unsourced or duplicate native observation %s", native.OuterIdentifier)
@@ -152,8 +157,8 @@ func readAppleNativeSpecs(t *testing.T) []appleNativeSpec {
 			specs = append(specs, appleNativeSpec{Name: name, Source: source, Native: native})
 		}
 	}
-	if len(specs) != len(appleNativeNamesByOuter) {
-		t.Fatalf("native observations: got %d, want %d", len(specs), len(appleNativeNamesByOuter))
+	if len(specs) != len(namesByOuter) {
+		t.Fatalf("native observations: got %d, want %d", len(specs), len(namesByOuter))
 	}
 	return specs
 }
@@ -302,9 +307,18 @@ func appleNativeCompiledActions(t *testing.T, cases []appleNativeCompileCase, le
 	if err != nil {
 		t.Fatal(err)
 	}
+	return assertAppleNativeCompiledActions(t, cases, compiled)
+}
+
+func assertAppleNativeCompiledActions(t *testing.T, cases []appleNativeCompileCase, compiled []ShortcutAction) []ShortcutAction {
+	t.Helper()
+	wanted := map[string]bool{}
+	for _, item := range cases {
+		wanted[item.Outer] = true
+	}
 	var selected []ShortcutAction
 	for _, action := range compiled {
-		if _, found := appleNativeNamesByOuter[action.WFWorkflowActionIdentifier]; found {
+		if wanted[action.WFWorkflowActionIdentifier] {
 			selected = append(selected, action)
 		}
 	}
