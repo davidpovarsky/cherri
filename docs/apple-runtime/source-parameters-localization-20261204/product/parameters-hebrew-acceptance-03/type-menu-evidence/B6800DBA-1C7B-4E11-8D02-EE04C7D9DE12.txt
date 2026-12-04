@@ -1,0 +1,335 @@
+Optional(Attributes: Application, 0x110266080, pid: 72067, label: 'Cherri'
+Element subtree:
+ →Application, 0x110266080, pid: 72067, label: 'Cherri'
+    Window (Main), 0x1102661c0, {{0.0, 0.0}, {1024.0, 1366.0}}
+      Other, 0x110264c80, {{0.0, 0.0}, {1024.0, 1366.0}}
+        Other, 0x110264dc0, {{0.0, 0.0}, {1024.0, 1366.0}}
+          Other, 0x110264f00, {{-1024.0, -1366.0}, {3072.0, 4098.0}}, identifier: 'PopoverDismissRegion', label: 'סגירת החלון הקופצני'
+          Other, 0x110265180, {{0.0, 0.0}, {1024.0, 1366.0}}
+            NavigationBar, 0x110265040, {{0.0, 32.0}, {1024.0, 54.0}}, identifier: 'NativeComplexFixture'
+              Button, 0x1102652c0, {{970.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'אחורה'
+              Button, 0x110265400, {{918.0, 36.0}, {36.0, 36.0}}, identifier: 'workspaceDisplayModeMenu', label: 'תצוגת העורך'
+              Button, 0x110265540, {{726.0, 43.5}, {176.0, 21.0}}, label: 'NativeComplexFixture'
+              Button, 0x110265680, {{128.0, 36.0}, {45.5, 36.0}}, identifier: 'buildButton', label: 'Build'
+              Button, 0x1102657c0, {{70.0, 36.0}, {42.0, 36.0}}, identifier: 'signButton', label: 'Sign'
+              Button, 0x110265900, {{14.0, 36.0}, {40.0, 36.0}}, identifier: 'workspaceOptionsButton', label: 'Options'
+            Other, 0x110265a40, {{0.0, 0.0}, {1024.0, 1366.0}}
+              Other, 0x110265b80, {{0.0, 0.0}, {1024.0, 1366.0}}
+                Other, 0x110265cc0, {{0.0, 0.0}, {1024.0, 1366.0}}
+                  Other, 0x110265e00, {{0.0, 0.0}, {1024.0, 1366.0}}
+                    Other, 0x110266d00, {{0.0, 0.0}, {1024.0, 1366.0}}
+                      Other, 0x110266e40, {{0.0, 0.0}, {1024.0, 1316.0}}
+                        Other, 0x110266f80, {{520.0, 86.0}, {504.0, 1230.0}}
+                          TextView, 0x1102670c0, {{520.0, 86.0}, {504.0, 1122.5}}, identifier: 'cherriCodeEditor', value: let settings = {"a...
+                            Other, 0x110267200, {{496.0, 86.0}, {30.0, 1122.5}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0%
+                              Other, 0x110267340, {{523.0, 1150.5}, {3.0, 55.0}}
+                          ScrollView, 0x110267480, {{530.0, 1215.0}, {484.0, 36.0}}
+                            Other, 0x1102675c0, {{629.0, 1215.0}, {385.0, 36.0}}
+                              Button, 0x110267700, {{903.5, 1215.5}, {110.5, 35.0}}, identifier: 'actionsButton', label: 'Actions'
+                                Image, 0x110267840, {{982.5, 1224.0}, {16.5, 16.5}}, identifier: 'wand.and.stars', label: 'שרביט קסמים עם כוכבים'
+                                StaticText, 0x110267980, {{903.5, 1215.5}, {110.5, 35.0}}, label: 'Actions'
+                              Button, 0x110267ac0, {{843.0, 1216.0}, {44.0, 34.0}}, identifier: 'hoverButton', label: 'פרטים'
+                              Button, 0x110267c00, {{784.5, 1218.5}, {50.5, 29.5}}, identifier: 'signatureButton', label: 'פונקציה'
+                              Button, 0x110267d40, {{733.0, 1217.0}, {43.5, 32.5}}, identifier: 'definitionButton', label: 'חץ למעלה וקדימה על מלבן של יישום'
+                              Button, 0x110267e80, {{680.5, 1215.0}, {44.5, 36.0}}, identifier: 'renameButton', label: 'הוספת הערות'
+                              Button, 0x106f5f200, {{629.0, 1215.5}, {43.5, 35.5}}, identifier: 'clearEditorButton', label: 'פח'
+                          ScrollView, 0x106f5f480, {{530.0, 1257.0}, {484.0, 53.0}}, identifier: 'contextualCompletionsList'
+                            Other, 0x106f5e800, {{-836.0, 1257.0}, {1850.0, 53.0}}
+                              Button, 0x106f5e940, {{811.5, 1257.0}, {202.5, 53.0}}, identifier: 'completionItem_DNDOff', label: 'DNDOff‏, action DNDOff(...) -> Unknown'
+                                StaticText, 0x106f5fac0, {{949.0, 1269.0}, {45.0, 14.5}}, label: 'DNDOff'
+                                StaticText, 0x106f5fc00, {{831.5, 1284.5}, {162.5, 13.5}}, label: 'action DNDOff(...) -> Unknown'
+                              Button, 0x106f5fd40, {{604.5, 1257.0}, {201.0, 53.0}}, identifier: 'completionItem_DNDOn', label: 'DNDOn‏, action DNDOn(...) -> Unknown'
+                                StaticText, 0x106f5f980, {{748.0, 1269.0}, {37.5, 14.5}}, label: 'DNDOn'
+                                StaticText, 0x106f5ea80, {{624.5, 1284.5}, {161.0, 13.5}}, label: 'action DNDOn(...) -> Unknown'
+                              Button, 0x106f5fe80, {{370.5, 1257.0}, {228.0, 53.0}}, identifier: 'completionItem_addCalendar', label: 'addCalendar‏, action addCalendar(...) -> Unknown'
+                                StaticText, 0x106f5f840, {{496.5, 1269.0}, {82.0, 14.5}}, label: 'addCalendar'
+                                StaticText, 0x106f5f700, {{390.5, 1284.5}, {188.0, 13.5}}, label: 'action addCalendar(...) -> Unknown'
+                              Button, 0x10f8d6940, {{154.0, 1257.0}, {210.5, 53.0}}, identifier: 'completionItem_addEvent', label: 'addEvent‏, action addEvent(...) -> Unknown'
+                                StaticText, 0x10f8d6a80, {{285.0, 1269.0}, {59.5, 14.5}}, label: 'addEvent'
+                                StaticText, 0x10f8d6bc0, {{174.0, 1284.5}, {170.5, 13.5}}, label: 'action addEvent(...) -> Unknown'
+                              Button, 0x10f8d6d00, {{-100.0, 1257.0}, {248.0, 53.0}}, identifier: 'completionItem_addItemToList', label: 'addItemToList‏, action addItemToList(...) -> AnyContent'
+                                StaticText, 0x10f8d6080, {{31.5, 1269.0}, {96.5, 14.5}}, label: 'addItemToList'
+                                StaticText, 0x10f8d61c0, {{-80.0, 1284.5}, {208.0, 13.5}}, label: 'action addItemToList(...) -> AnyContent'
+                              Button, 0x10f8d7e80, {{-367.0, 1257.0}, {261.0, 53.0}}, identifier: 'completionItem_addQuickReminder', label: 'addQuickReminder‏, action addQuickReminder(...) -> Unknown'
+                                StaticText, 0x10f8d7d40, {{-245.0, 1269.0}, {119.0, 14.5}}, label: 'addQuickReminder'
+                                StaticText, 0x10f8d66c0, {{-347.0, 1284.5}, {221.0, 13.5}}, label: 'action addQuickReminder(...) -> Unknown'
+                              Button, 0x10f8d6580, {{-604.0, 1257.0}, {231.0, 53.0}}, identifier: 'completionItem_addReminder', label: 'addReminder‏, action addReminder(...) -> Unknown'
+                                StaticText, 0x10f8d6440, {{-475.0, 1269.0}, {82.0, 14.5}}, label: 'addReminder'
+                                StaticText, 0x10f8d6300, {{-584.0, 1284.5}, {191.0, 13.5}}, label: 'action addReminder(...) -> Unknown'
+                              Button, 0x10f8d5f40, {{-836.0, 1257.0}, {226.0, 53.0}}, identifier: 'completionItem_addToBooks', label: 'addToBooks‏, action addToBooks(...) -> Unknown'
+                                StaticText, 0x10fa74000, {{-704.5, 1269.0}, {74.5, 14.5}}, label: 'addToBooks'
+                                StaticText, 0x10fa74140, {{-816.0, 1284.5}, {186.0, 13.5}}, label: 'action addToBooks(...) -> Unknown'
+                        Other, 0x10fa76bc0, {{490.0, 86.0}, {44.0, 1230.0}}, identifier: 'workspacePanelDivider', label: 'גודל חלונית הקוד', value: 50%
+                        ScrollView, 0x10fa76d00, {{0.0, 0.0}, {504.0, 1316.0}}, identifier: 'nativeShortcutPreview'
+                          Other, 0x10fa77d40, {{0.0, 0.0}, {504.0, 1316.0}}
+                            Other, 0x10fa77e80, {{0.0, 0.0}, {504.0, 126.0}}
+                          Other, 0x10fa77700, {{0.0, 0.0}, {504.0, 1316.0}}
+                          Other, 0x10fa77980, {{0.0, 86.0}, {504.0, 464.0}}
+                            Other, 0x10fa75540, {{16.0, 102.0}, {472.0, 431.5}}
+                              Button, 0x10fa75680, {{16.0, 102.0}, {472.0, 56.5}}, identifier: 'nativeWorkflowSettings', label: 'Workflow Settings'
+                                Image, 0x110262800, {{31.0, 124.5}, {7.0, 12.0}}, identifier: 'collapsed'
+                                StaticText, 0x110262940, {{30.0, 116.0}, {444.0, 28.5}}, label: 'Workflow Settings'
+                              Button, 0x110262a80, {{16.0, 168.5}, {472.0, 34.5}}, identifier: 'nativeSourceParameters', label: 'Script Parameters'
+                                Image, 0x110262bc0, {{316.0, 178.0}, {17.0, 14.5}}, identifier: 'slider.horizontal.3', label: 'עריכה'
+                                StaticText, 0x110262d00, {{16.0, 168.5}, {472.0, 34.5}}, label: 'Script Parameters'
+                              Other, 0x110262e40, {{16.0, 213.0}, {472.0, 118.5}}, identifier: 'nativeAction_0'
+                                Image, 0x110262f80, {{440.0, 227.5}, {34.0, 34.0}}, label: 'cherri-icon-book_fill'
+                                StaticText, 0x1102630c0, {{348.0, 234.0}, {82.0, 20.5}}, label: 'Dictionary'
+                                Button, 0x110263200, {{30.0, 227.0}, {43.5, 34.5}}, identifier: 'nativeSourceAction_0', label: 'Edit script parameters'
+                                Button, 0x110263340, {{30.0, 271.5}, {444.0, 46.0}}, identifier: 'nativeSourceCollection_0', label: 'Edit settings'
+                                  StaticText, 0x110263480, {{430.0, 271.5}, {44.0, 20.5}}, label: '"age"'
+                                  StaticText, 0x110261f40, {{30.0, 271.5}, {19.0, 18.0}}, label: '25'
+                                  StaticText, 0x110262080, {{410.0, 297.0}, {64.0, 20.5}}, label: '"values"'
+                                  StaticText, 0x1102621c0, {{30.0, 297.0}, {176.5, 18.0}}, label: '["first", "second"]'
+                              Other, 0x110262300, {{16.0, 341.5}, {472.0, 120.0}}, identifier: 'nativeAction_1'
+                                Image, 0x110262440, {{440.0, 355.5}, {34.0, 34.0}}, label: 'cherri-icon-doc_text_search'
+                                StaticText, 0x110262580, {{386.0, 362.2}, {44.0, 20.5}}, label: 'Show'
+                                StaticText, 0x1102626c0, {{439.0, 399.5}, {35.0, 18.0}}, identifier: 'nativeStructuredParameter_1_Text', label: 'input'
+                                Button, 0x10fa30000, {{344.5, 421.5}, {129.5, 26.0}}, identifier: 'nativeStructuredParameter_1_Text', label: 'settings (age)'
+                                  Image, 0x10fa30140, {{450.0, 425.5}, {18.0, 18.0}}, label: 'cherri-icon-book_fill'
+                                  StaticText, 0x10fa30280, {{350.5, 425.5}, {95.5, 18.0}}, label: 'settings (age)'
+                              Other, 0x10fa303c0, {{16.0, 471.5}, {472.0, 62.0}}, identifier: 'nativeAction_2'
+                                Image, 0x10fa30500, {{447.0, 492.5}, {20.0, 20.0}}, label: 'cherri-icon-viewfinder'
+                                StaticText, 0x10fa30640, {{366.5, 492.2}, {63.5, 20.5}}, label: 'Nothing'
+                          Other, 0x10fa30780, {{-24.0, 86.0}, {30.0, 1230.0}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0%
+                            Other, 0x10fa308c0, {{3.0, 855.0}, {3.0, 458.0}}
+                          Other, 0x10fa30a00, {{-24.0, 86.0}, {30.0, 1230.0}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0%
+                            Other, 0x10fa30b40, {{3.0, 855.0}, {3.0, 458.0}}
+                      Other, 0x10fa30c80, {{512.0, 701.0}, {0.0, 0.0}}
+                      Other, 0x10fa30dc0, {{837.0, 1323.0}, {174.0, 16.0}}, identifier: 'statusBar'
+                        Image, 0x10fa30f00, {{998.0, 1324.5}, {13.0, 13.0}}, identifier: 'checkmark.circle.fill', label: 'נבחר', Selected
+                        StaticText, 0x10fa31040, {{837.0, 1323.0}, {152.0, 16.0}}, identifier: 'compiledStatusText', label: 'Compiled · V2 · 3 actions', value: Build succeeded
+                  Other, 0x10fa31180, {{0.0, 0.0}, {1024.0, 1366.0}}
+            Toolbar, 0x10fa312c0, {{0.0, 0.0}, {1024.0, 1366.0}}, identifier: 'Toolbar', label: 'סרגל כלים'
+              Other, 0x10fa31400, {{0.0, 0.0}, {1024.0, 1366.0}}
+      Other, 0x10fa31540, {{0.0, 0.0}, {1024.0, 1366.0}}
+        Other, 0x10fa31680, {{-1024.0, -1366.0}, {3072.0, 4098.0}}, identifier: 'PopoverDismissRegion', label: 'סגירת החלון הקופצני'
+        Other, 0x10fa317c0, {{238.0, 363.0}, {548.0, 623.6}}
+          Image, 0x10fa31900, {{96.3, 221.3}, {831.4, 907.0}}
+          Other, 0x10fa31a40, {{238.0, 363.0}, {548.0, 623.6}}
+            Other, 0x10fa31b80, {{-310.0, -260.6}, {1644.0, 1870.8}}, identifier: 'PopoverDismissRegion', label: 'סגירת החלון הקופצני'
+            Other, 0x10fa31cc0, {{238.0, 363.0}, {548.0, 623.6}}
+              Other, 0x10fa31e00, {{238.0, 363.0}, {548.0, 623.6}}
+                Other, 0x10fa31f40, {{238.0, 363.0}, {548.0, 623.6}}
+                  NavigationBar, 0x10fa32080, {{238.0, 372.4}, {548.0, 51.0}}, identifier: 'settings'
+                    Button, 0x10fa321c0, {{735.0, 372.4}, {41.6, 41.6}}, identifier: 'BackButton', label: 'אחורה'
+                    Other, 0x10fa32300, {{661.3, 376.2}, {58.6, 34.0}}
+                      Other, 0x10fa32440, {{661.3, 376.2}, {58.6, 34.0}}
+                        Button, 0x10fa32580, {{661.3, 376.2}, {58.6, 34.0}}, label: 'ביטול'
+                    StaticText, 0x10fa326c0, {{584.8, 383.3}, {61.4, 19.8}}, label: 'settings'
+                    Other, 0x10fa32800, {{251.2, 376.2}, {52.9, 34.0}}
+                      Other, 0x10fa32940, {{251.2, 376.2}, {52.9, 34.0}}
+                        Button, 0x10fa32a80, {{251.2, 376.2}, {52.9, 34.0}}, identifier: 'nativeSourceSave', label: 'סיום', Disabled
+                  Other, 0x10fa32bc0, {{238.0, 363.0}, {548.0, 623.6}}
+                    Other, 0x10fa32d00, {{238.0, 363.0}, {548.0, 623.6}}
+                      Other, 0x10fa32e40, {{238.0, 363.0}, {548.0, 623.6}}
+                        Other, 0x10fa32f80, {{238.0, 363.0}, {548.0, 623.6}}
+                          CollectionView, 0x10fa330c0, {{238.0, 363.0}, {548.0, 623.6}}
+                            Other, 0x10fa33200, {{222.9, -823.7}, {578.2, 1449.4}}
+                            Other, 0x10fa33340, {{238.0, 363.0}, {548.0, 623.6}}
+                              Other, 0x10fa33480, {{238.0, 363.0}, {548.0, 98.3}}
+                            Other, 0x10fa335c0, {{238.0, 363.0}, {548.0, 623.6}}
+                            Cell, 0x10fa33700, {{253.1, 423.5}, {517.8, 38.3}}
+                              Other, 0x10fa33840, {{253.1, 423.5}, {517.8, 38.3}}
+                              Other, 0x10fa33980, {{253.1, 423.5}, {517.8, 38.3}}
+                                Other, 0x10fa33ac0, {{253.1, 423.5}, {517.8, 38.3}}
+                                  Other, 0x10fa33c00, {{253.1, 423.5}, {517.8, 38.3}}
+                                    StaticText, 0x10fa33d40, {{253.1, 423.5}, {517.8, 38.3}}, label: 'מילון'
+                            Cell, 0x10fa33e80, {{253.1, 461.7}, {517.8, 49.1}}
+                              Other, 0x10fa44000, {{253.1, 461.7}, {517.8, 49.1}}
+                                Other, 0x10fa44140, {{253.1, 461.7}, {517.8, 49.1}}
+                              Other, 0x10fa44280, {{253.1, 461.7}, {517.8, 49.1}}
+                                Other, 0x10fa443c0, {{253.1, 461.7}, {517.8, 49.1}}
+                                  Other, 0x10fa44500, {{253.1, 461.7}, {517.8, 49.1}}
+                                    Button, 0x10fa44640, {{268.2, 476.9}, {18.9, 18.9}}, identifier: 'minus.circle.fill', label: 'הסרת פריט', value: "age"
+                                    Button, 0x10fa44780, {{294.7, 477.8}, {223.0, 17.0}}, label: 'ערך: 25'
+                                    Button, 0x10fa448c0, {{533.3, 477.8}, {222.5, 17.0}}, label: 'מפתח: "age"'
+                            Other, 0x10fa44a00, {{268.2, 509.9}, {487.5, 0.9}}
+                            Cell, 0x10fa44b40, {{253.1, 510.9}, {517.8, 49.1}}
+                              Other, 0x10fa44c80, {{253.1, 510.9}, {517.8, 49.1}}
+                                Other, 0x10fa44dc0, {{253.1, 510.9}, {517.8, 49.1}}
+                              Other, 0x10fa44f00, {{253.1, 510.9}, {517.8, 49.1}}
+                                Other, 0x10fa45040, {{253.1, 510.9}, {517.8, 49.1}}
+                                  Other, 0x10fa45180, {{253.1, 510.9}, {517.8, 49.1}}
+                                    Button, 0x10fa452c0, {{268.2, 526.0}, {18.9, 18.9}}, identifier: 'minus.circle.fill', label: 'הסרת פריט', value: "values"
+                                    Button, 0x10fa45400, {{294.7, 526.9}, {223.0, 17.0}}, label: 'ערך: ["first", "second"]'
+                                    Button, 0x10fa45540, {{533.3, 526.9}, {222.5, 17.0}}, label: 'מפתח: "values"'
+                            Other, 0x10fa45680, {{268.2, 559.1}, {487.5, 0.9}}
+                            Cell, 0x10fa457c0, {{253.1, 560.0}, {517.8, 49.1}}
+                              Other, 0x10fa45900, {{253.1, 560.0}, {517.8, 49.1}}
+                                Other, 0x10fa45a40, {{253.1, 560.0}, {517.8, 49.1}}
+                              Other, 0x10fa45b80, {{253.1, 560.0}, {517.8, 49.1}}
+                                Other, 0x10fa45cc0, {{253.1, 560.0}, {517.8, 49.1}}
+                                  Other, 0x10fa45e00, {{253.1, 560.0}, {517.8, 49.1}}
+                                    Button, 0x10fa45f40, {{253.1, 560.0}, {517.8, 49.1}}, identifier: 'nativeSourceAddItem', label: 'הוספת פריט'
+                                      Image, 0x10fa46080, {{734.0, 574.2}, {20.8, 20.8}}, identifier: 'plus.circle', label: 'הוספה'
+                                      StaticText, 0x10fa461c0, {{635.3, 574.2}, {119.5, 20.8}}, label: 'הוספת פריט'
+                            Other, 0x10fa46300, {{222.9, 625.7}, {578.2, 1331.7}}
+                            Cell, 0x10fa46440, {{253.1, 642.2}, {517.8, 49.1}}
+                              Other, 0x10fa46580, {{253.1, 642.2}, {517.8, 49.1}}
+                                Other, 0x10fa466c0, {{253.1, 642.2}, {517.8, 49.1}}
+                              Other, 0x10fa46800, {{253.1, 642.2}, {517.8, 49.1}}
+                                Other, 0x10fa46940, {{253.1, 642.2}, {517.8, 49.1}}
+                                  Other, 0x10fa46a80, {{253.1, 642.2}, {517.8, 49.1}}
+                                    Button, 0x10fa46bc0, {{253.1, 642.2}, {517.8, 49.1}}, label: 'ביטוי בקוד המקור'
+                                      StaticText, 0x10fa46d00, {{641.9, 657.1}, {113.9, 19.4}}, label: 'ביטוי בקוד המקור'
+                                      Button, 0x10fa46e40, {{268.2, 660.1}, {9.9, 13.2}}
+                                        Image, 0x10fa46f80, {{268.2, 660.1}, {9.9, 13.2}}, identifier: 'collapsed'
+                            Other, 0x10fa470c0, {{240.8, 423.5}, {28.3, 532.9}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0%
+                              Other, 0x10fa47200, {{240.8, 702.7}, {2.8, 250.9}}
+                            Other, 0x10fa47340, {{240.8, 423.5}, {28.3, 532.9}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0%
+                              Other, 0x10fa47480, {{240.8, 702.7}, {2.8, 250.9}}
+                  Toolbar, 0x10fa475c0, {{238.0, 363.0}, {548.0, 623.6}}, identifier: 'Toolbar', label: 'סרגל כלים'
+                    Other, 0x10fa47700, {{238.0, 363.0}, {548.0, 623.6}}
+      Other, 0x10fa47840, {{0.0, 0.0}, {1024.0, 1366.0}}
+        Other, 0x10fa47980, {{-1024.0, -1366.0}, {3072.0, 4098.0}}, identifier: 'PopoverDismissRegion', label: 'סגירת החלון הקופצני'
+        Other, 0x10fa47ac0, {{238.0, 343.0}, {548.0, 604.7}}
+          Other, 0x10fa47c00, {{238.0, 343.0}, {548.0, 604.7}}
+            Other, 0x10fa47d40, {{-310.0, -261.7}, {1644.0, 1814.1}}, identifier: 'PopoverDismissRegion', label: 'סגירת החלון הקופצני'
+            Other, 0x10fa47e80, {{238.0, 343.0}, {548.0, 604.7}}
+              Other, 0x10fa64000, {{238.0, 343.0}, {548.0, 604.7}}
+                Other, 0x10fa64140, {{238.0, 343.0}, {548.0, 604.7}}
+                  NavigationBar, 0x10fa64280, {{238.0, 352.4}, {548.0, 51.0}}, identifier: 'ערך'
+                    Button, 0x10fa643c0, {{735.0, 352.4}, {41.6, 41.6}}, identifier: 'BackButton', label: 'אחורה'
+                    Other, 0x10fa64500, {{661.3, 356.2}, {58.6, 34.0}}
+                      Other, 0x10fa64640, {{661.3, 356.2}, {58.6, 34.0}}
+                        Button, 0x10fa64780, {{661.3, 356.2}, {58.6, 34.0}}, label: 'ביטול'
+                    StaticText, 0x10fa648c0, {{619.2, 363.3}, {26.9, 19.8}}, label: 'ערך'
+                    Other, 0x10fa64a00, {{251.2, 356.2}, {52.9, 34.0}}
+                      Other, 0x10fa64b40, {{251.2, 356.2}, {52.9, 34.0}}
+                        Button, 0x10fa64c80, {{251.2, 356.2}, {52.9, 34.0}}, identifier: 'nativeSourceSave', label: 'סיום', Disabled
+                  Other, 0x10fa64dc0, {{238.0, 343.0}, {548.0, 604.7}}
+                    Other, 0x10fa64f00, {{238.0, 343.0}, {548.0, 604.7}}
+                      Other, 0x10fa65040, {{238.0, 343.0}, {548.0, 604.7}}
+                        Other, 0x10fa65180, {{238.0, 343.0}, {548.0, 604.7}}
+                          CollectionView, 0x10fa652c0, {{238.0, 343.0}, {548.0, 604.7}}
+                            Other, 0x10fa65400, {{222.9, -805.9}, {578.2, 1411.6}}
+                            Other, 0x10fa65540, {{238.0, 343.0}, {548.0, 604.7}}
+                              Other, 0x10fa65680, {{238.0, 343.0}, {548.0, 98.3}}
+                            Other, 0x10fa657c0, {{238.0, 343.0}, {548.0, 604.7}}
+                            Cell, 0x10fa65900, {{253.1, 403.5}, {517.8, 38.3}}
+                              Other, 0x10fa65a40, {{253.1, 403.5}, {517.8, 38.3}}
+                              Other, 0x10fa65b80, {{253.1, 403.5}, {517.8, 38.3}}
+                                Other, 0x10fa65cc0, {{253.1, 403.5}, {517.8, 38.3}}
+                                  Other, 0x10fa65e00, {{253.1, 403.5}, {517.8, 38.3}}
+                                    StaticText, 0x10fa65f40, {{253.1, 403.5}, {517.8, 38.3}}, label: 'רשימה'
+                            Cell, 0x10fa66080, {{253.1, 441.7}, {517.8, 49.1}}
+                              Other, 0x10fa661c0, {{253.1, 441.7}, {517.8, 49.1}}
+                                Other, 0x10fa66300, {{253.1, 441.7}, {517.8, 49.1}}
+                              Other, 0x10fa66440, {{253.1, 441.7}, {517.8, 49.1}}
+                                Other, 0x10fa66580, {{253.1, 441.7}, {517.8, 49.1}}
+                                  Other, 0x10fa666c0, {{253.1, 441.7}, {517.8, 49.1}}
+                                    Button, 0x10fa66800, {{268.2, 456.9}, {18.9, 18.9}}, identifier: 'minus.circle.fill', label: 'הסרת פריט', value: "first"
+                                    Button, 0x10fa66940, {{294.7, 457.8}, {461.1, 17.0}}, label: 'ערך: "first"'
+                            Other, 0x10fa66a80, {{268.2, 489.9}, {487.5, 0.9}}
+                            Cell, 0x10fa66bc0, {{253.1, 490.9}, {517.8, 49.1}}
+                              Other, 0x10fa66d00, {{253.1, 490.9}, {517.8, 49.1}}
+                                Other, 0x10fa66e40, {{253.1, 490.9}, {517.8, 49.1}}
+                              Other, 0x10fa66f80, {{253.1, 490.9}, {517.8, 49.1}}
+                                Other, 0x10fa670c0, {{253.1, 490.9}, {517.8, 49.1}}
+                                  Other, 0x10fa67200, {{253.1, 490.9}, {517.8, 49.1}}
+                                    Button, 0x10fa67340, {{268.2, 506.0}, {18.9, 18.9}}, identifier: 'minus.circle.fill', label: 'הסרת פריט', value: "second"
+                                    Button, 0x10fa67480, {{294.7, 506.9}, {461.1, 17.0}}, label: 'ערך: "second"'
+                            Other, 0x10fa675c0, {{268.2, 539.1}, {487.5, 0.9}}
+                            Cell, 0x10fa67700, {{253.1, 540.0}, {517.8, 49.1}}
+                              Other, 0x10fa67840, {{253.1, 540.0}, {517.8, 49.1}}
+                                Other, 0x10fa67980, {{253.1, 540.0}, {517.8, 49.1}}
+                              Other, 0x10fa67ac0, {{253.1, 540.0}, {517.8, 49.1}}
+                                Other, 0x10fa67c00, {{253.1, 540.0}, {517.8, 49.1}}
+                                  Other, 0x10fa67d40, {{253.1, 540.0}, {517.8, 49.1}}
+                                    Button, 0x10fa67e80, {{253.1, 540.0}, {517.8, 49.1}}, identifier: 'nativeSourceAddItem', label: 'הוספת פריט'
+                                      Image, 0x11031c000, {{734.0, 554.2}, {20.8, 20.8}}, identifier: 'plus.circle', label: 'הוספה'
+                                      StaticText, 0x11031c140, {{635.3, 554.2}, {119.5, 20.8}}, label: 'הוספת פריט'
+                            Other, 0x11031c280, {{222.9, 605.7}, {578.2, 1293.9}}
+                            Cell, 0x11031c3c0, {{253.1, 622.2}, {517.8, 49.1}}
+                              Other, 0x11031c500, {{253.1, 622.2}, {517.8, 49.1}}
+                                Other, 0x11031c640, {{253.1, 622.2}, {517.8, 49.1}}
+                              Other, 0x11031c780, {{253.1, 622.2}, {517.8, 49.1}}
+                                Other, 0x11031c8c0, {{253.1, 622.2}, {517.8, 49.1}}
+                                  Other, 0x11031ca00, {{253.1, 622.2}, {517.8, 49.1}}
+                                    Button, 0x11031cb40, {{253.1, 622.2}, {517.8, 49.1}}, label: 'ביטוי בקוד המקור'
+                                      StaticText, 0x11031cc80, {{641.9, 637.1}, {113.9, 19.4}}, label: 'ביטוי בקוד המקור'
+                                      Button, 0x11031cdc0, {{268.2, 640.1}, {9.9, 13.2}}
+                                        Image, 0x11031cf00, {{268.2, 640.1}, {9.9, 13.2}}, identifier: 'collapsed'
+                            Other, 0x11031d040, {{780.3, 403.5}, {28.3, 514.0}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0%
+                              Other, 0x11031d180, {{780.3, 663.8}, {2.8, 250.9}}
+                            Other, 0x11031d2c0, {{780.3, 403.5}, {28.3, 514.0}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0%
+                              Other, 0x11031d400, {{780.3, 663.8}, {2.8, 250.9}}
+                  Toolbar, 0x11031d540, {{238.0, 343.0}, {548.0, 604.7}}, identifier: 'Toolbar', label: 'סרגל כלים'
+                    Other, 0x11031d680, {{238.0, 343.0}, {548.0, 604.7}}
+      Other, 0x11031d7c0, {{0.0, 0.0}, {1024.0, 1366.0}}
+        Other, 0x11031d900, {{-1024.0, -1366.0}, {3072.0, 4098.0}}, identifier: 'PopoverDismissRegion', label: 'סגירת החלון הקופצני'
+        Other, 0x11031da40, {{222.0, 363.0}, {580.0, 640.0}}
+          Other, 0x11031db80, {{222.0, 363.0}, {580.0, 640.0}}
+            Other, 0x11031dcc0, {{222.0, 363.0}, {580.0, 640.0}}
+              Other, 0x11031de00, {{222.0, 363.0}, {580.0, 640.0}}
+                Other, 0x11031df40, {{222.0, 363.0}, {580.0, 640.0}}
+                  NavigationBar, 0x11031e080, {{222.0, 373.0}, {580.0, 54.0}}, identifier: 'ערך'
+                    Button, 0x11031e1c0, {{748.0, 373.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'אחורה'
+                    Other, 0x11031e300, {{670.0, 377.0}, {62.0, 36.0}}
+                      Other, 0x11031e440, {{670.0, 377.0}, {62.0, 36.0}}
+                        Button, 0x11031e580, {{670.0, 377.0}, {62.0, 36.0}}, label: 'ביטול'
+                    StaticText, 0x11031e6c0, {{625.5, 384.5}, {28.5, 21.0}}, label: 'ערך'
+                    Other, 0x11031e800, {{236.0, 377.0}, {56.0, 36.0}}
+                      Other, 0x11031e940, {{236.0, 377.0}, {56.0, 36.0}}
+                        Button, 0x11031ea80, {{236.0, 377.0}, {56.0, 36.0}}, identifier: 'nativeSourceSave', label: 'סיום', Disabled
+                  Other, 0x11031ebc0, {{222.0, 363.0}, {580.0, 640.0}}
+                    Other, 0x11031ed00, {{222.0, 363.0}, {580.0, 640.0}}
+                      Other, 0x11031ee40, {{222.0, 363.0}, {580.0, 640.0}}
+                        Other, 0x11031ef80, {{222.0, 363.0}, {580.0, 640.0}}
+                          CollectionView, 0x11031f0c0, {{222.0, 363.0}, {580.0, 640.0}}
+                            Other, 0x11031f200, {{206.0, -853.0}, {612.0, 1442.0}}
+                            Other, 0x11031f340, {{222.0, 363.0}, {580.0, 640.0}}
+                              Other, 0x11031f480, {{222.0, 363.0}, {580.0, 104.0}}
+                            Other, 0x11031f5c0, {{222.0, 363.0}, {580.0, 640.0}}
+                            Cell, 0x11031f700, {{238.0, 427.0}, {548.0, 40.5}}
+                              Other, 0x11031f840, {{238.0, 427.0}, {548.0, 40.5}}
+                              Other, 0x11031f980, {{238.0, 427.0}, {548.0, 40.5}}
+                                Other, 0x11031fac0, {{238.0, 427.0}, {548.0, 40.5}}
+                                  Other, 0x11031fc00, {{238.0, 427.0}, {548.0, 40.5}}
+                                    StaticText, 0x11031fd40, {{238.0, 427.0}, {548.0, 40.5}}, label: 'ערך'
+                            Cell, 0x11031fe80, {{238.0, 467.5}, {548.0, 52.0}}
+                              Other, 0x110320000, {{238.0, 467.5}, {548.0, 52.0}}
+                                Other, 0x110320140, {{238.0, 467.5}, {548.0, 52.0}}
+                              Other, 0x110320280, {{238.0, 467.5}, {548.0, 52.0}}
+                                Other, 0x1103203c0, {{238.0, 467.5}, {548.0, 52.0}}
+                                  Other, 0x110320500, {{238.0, 467.5}, {548.0, 52.0}}
+                                    TextField, 0x110320640, {{254.0, 482.5}, {516.0, 22.0}}, identifier: 'nativeSourceScalarInput', value: first
+                                      Other, 0x110320780, {{254.0, 490.5}, {516.0, 11.0}}, label: 'סרגל גלילה אופקי, עמוד אחד', value: ‏100%
+                                        Other, 0x1103208c0, {{257.0, 498.5}, {510.0, 3.0}}
+                            Other, 0x110320a00, {{254.0, 518.5}, {516.0, 1.0}}
+                            Cell, 0x110320b40, {{238.0, 519.5}, {548.0, 52.0}}
+                              Other, 0x110320c80, {{238.0, 519.5}, {548.0, 52.0}}
+                                Other, 0x110320dc0, {{238.0, 519.5}, {548.0, 52.0}}
+                              Other, 0x110320f00, {{238.0, 519.5}, {548.0, 52.0}}
+                                Other, 0x110321040, {{238.0, 519.5}, {548.0, 52.0}}
+                                  Other, 0x110321180, {{238.0, 519.5}, {548.0, 52.0}}
+                                    Button, 0x1103212c0, {{238.0, 519.5}, {548.0, 52.0}}, identifier: 'nativeSourceChangeType', label: 'שינוי סוג'
+                                      Button, 0x110321400, {{673.0, 535.5}, {97.0, 20.5}}
+                                        Image, 0x110321540, {{747.5, 533.0}, {21.0, 25.0}}, identifier: 'arrow.left.arrow.right', label: 'חצים שמאלה וימינה'
+                                        StaticText, 0x110321680, {{673.0, 533.0}, {95.5, 25.0}}, label: 'שינוי סוג'
+                            Other, 0x1103217c0, {{206.0, 589.0}, {612.0, 1369.5}}
+                            Cell, 0x110321900, {{238.0, 606.5}, {548.0, 52.0}}
+                              Other, 0x110321a40, {{238.0, 606.5}, {548.0, 52.0}}
+                                Other, 0x110321b80, {{238.0, 606.5}, {548.0, 52.0}}
+                              Other, 0x110321cc0, {{238.0, 606.5}, {548.0, 52.0}}
+                                Other, 0x110321e00, {{238.0, 606.5}, {548.0, 52.0}}
+                                  Other, 0x110321f40, {{238.0, 606.5}, {548.0, 52.0}}
+                                    Button, 0x110322080, {{238.0, 606.5}, {548.0, 52.0}}, label: 'ביטוי בקוד המקור'
+                                      StaticText, 0x1103221c0, {{649.5, 622.2}, {120.5, 20.5}}, label: 'ביטוי בקוד המקור'
+                                      Button, 0x110322300, {{254.0, 625.5}, {10.5, 14.0}}
+                                        Image, 0x110322440, {{254.0, 625.5}, {10.5, 14.0}}, identifier: 'collapsed'
+                            Other, 0x110322580, {{796.0, 427.0}, {30.0, 544.0}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0%
+                              Other, 0x1103226c0, {{796.0, 754.5}, {3.0, 213.5}}
+                            Other, 0x110322800, {{796.0, 427.0}, {30.0, 544.0}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0%
+                              Other, 0x110322940, {{796.0, 754.5}, {3.0, 213.5}}
+                  Toolbar, 0x110322a80, {{222.0, 363.0}, {580.0, 640.0}}, identifier: 'Toolbar', label: 'סרגל כלים'
+                    Other, 0x110322bc0, {{222.0, 363.0}, {580.0, 640.0}}
+Path to element:
+ →Application, 0x110266080, pid: 72067, label: 'Cherri'
+Query chain:
+ →Find: Target Application 'org.cherrilang.Cherri'
+  Output: {
+    Application, 0x110322d00, pid: 72067, label: 'Cherri'
+  }
+)

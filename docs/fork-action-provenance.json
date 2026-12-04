@@ -4851,6 +4851,45 @@
       "change": "Add a native mode toolbar menu and bounded persistent split geometry with RTL dragging, localized English/Hebrew labels and accessibility adjustments. Isolate prepared-document product acceptance in its own target; bind actual runs to source, framework and installed application implementation hashes.",
       "evidence": "docs/apple-runtime/p10r15/native-workspace-layout-20261204/README.md; publication.json verifies the authenticated branch, implementation tree and all nine blobs. Original-CodeView native 3/3, initial geometry/native 6/6, iPad Hebrew/light 2/2 and iPhone English/dark 1/1 receipts retain exact test identities and no skips. The original 80-byte fixture SHA256 48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d is unchanged.",
       "note": "This non-circular metadata child references the stable implementation commit. UI qualification reuses the approved f1b7454 compiler framework and does not establish current compiler, full VoiceOver, physical-device, native202, signing or TestFlight acceptance. Original failed diagnostic bundles remain failed and retained."
+    },
+    {
+      "name": "Full-label native source collection hit region",
+      "firstForkCommit": "c62c1efab3b6607ae4c3360ee796a2f0a0ac9af9",
+      "locations": [
+        "ios/CherriApp/Preview/NativeShortcutPreview.swift"
+      ],
+      "reason": "A real center tap on a full-width plain source-collection button hit empty label space and left the workspace unchanged.",
+      "change": "Declare contentShape(Rectangle()) on the existing full-width label. Preserve original source mappings, collection summaries, source-selection callbacks, compiler output and all action counts.",
+      "evidence": "docs/apple-runtime/source-parameters-localization-20261204/README.md. Original attempt01 AX and failed receipt retain the missed center tap; identical test source in02 reaches Dictionary, List and scalar after the one-line fix. Final04 passes the complete case with exact source and built/installed implementation hashes.",
+      "note": "Separate stable implementation commit. Earlier partial progress is not promoted to whole-test acceptance; physical devices, full native suite, compiler acceptance and TestFlight remain separate."
+    },
+    {
+      "name": "Explicit manifests for isolated native product acceptance",
+      "firstForkCommit": "f784438e34cf356b3d4167d74217eba6c472d8fa",
+      "locations": [
+        "ios/scripts/run_native_workspace_acceptance.py"
+      ],
+      "reason": "New native product cases need isolated opt-in targets without editing the original workspace cases, primary test collector or complete native suite.",
+      "change": "Add an optional manifest and bounded in-ios test directory, require distinct explicit test identities, and bind the manifest and full project include chain. Preserve the original default, managed build profile, original dependency/framework checks, exact installed executable and debug implementation identity, immutable fixture, source hash and no-skip gates.",
+      "evidence": "docs/apple-runtime/source-parameters-localization-20261204/product contains three original rejected product attempts and actual attempt04 PASS for one exact test identity, zero failures/skips/expected failures. publication.json records runner/source ancestry and complete accepted source hashes.",
+      "note": "The default workspace tests remain unchanged. This adapter does not replace primary integration, physical-device or release gates."
+    },
+    {
+      "name": "Hebrew native source parameter controls and complete menu hit areas",
+      "firstForkCommit": "34b1f289107d8e3df50e5989188ea25c019654d4",
+      "locations": [
+        "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift",
+        "ios/CherriApp/Preview/NativeSourceParameterText.swift",
+        "ios/CherriApp/Resources/en.lproj/SourceParameters.strings",
+        "ios/CherriApp/Resources/he.lproj/SourceParameters.strings",
+        "ios/NativeSourceParameterLocalizationAcceptance/NativeSourceParameterLocalizationUITests.swift",
+        "ios/NativeSourceParameterLocalizationAcceptance/manifest.json",
+        "ios/project-source-parameters-acceptance.yml"
+      ],
+      "reason": "The source-backed collection editor had English-only chrome, insufficient source-field accessibility and native menu labels whose inner hit area did not cover their visible form row.",
+      "change": "Localize interface text and known editor failures, preserve authored values and English field selectors, expose localized source-field hints and actual remove-item values, keep raw source left-to-right, and expand the original native menu labels' rectangular hit area without changing their contents or callbacks. Add one dedicated read-only product acceptance case.",
+      "evidence": "Eight actual Apple Foundation checks; full app build and iPad Hebrew/light product1/1 PASS,0fail0skip, finished2026-12-04T08:05:50Z. Receipt b2eb3fc98dd2cf4412e3fd0d1af7a2249bd5f6860dba20871bd24dc044ebc437. Same test03 fails before the menu hit-area repair and passes as04 afterward. All seven published code/test/project files match the accepted receipt. Original80-byte document and compiled status remain exact.",
+      "note": "No compiler, language, outputMode, Nothing, parser, source mapping, transactional edit or original test file changed. Variable-menu insertion, full original edit/persistence suite, physical VoiceOver and TestFlight remain separate. Original failed attempts and raw synthetic evidence are preserved."
     }
   ]
 }

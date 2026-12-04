@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "PUBLISHED_IMPLEMENTATION_VERIFIED",
+  "repository": "davidpovarsky/cherri",
+  "conversationID": "conv-67096aab4fcf4c208a0587c6f0d9327e",
+  "runID": "chat-dcbacd7819c04fabb9ac62c2a35ce95b",
+  "implementation": {
+    "commit": "34b1f289107d8e3df50e5989188ea25c019654d4",
+    "parent": "f784438e34cf356b3d4167d74217eba6c472d8fa",
+    "tree": "49b35b38b68dab49086baa04f6fe6fc99cc47930",
+    "branch": "supplementary/source-parameters-hebrew-67096aab",
+    "sourceSHA256": {
+      "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift": "7be886fa45fa2bc745c831ee8e111172de9282a38b32cfb3ce7a948f538f9189",
+      "ios/CherriApp/Preview/NativeSourceParameterText.swift": "4251c41569609ef6fe9501885c0c978f6cc3f233a4ae063ae509ae241036a6b2",
+      "ios/CherriApp/Resources/en.lproj/SourceParameters.strings": "8abe4540d32774090fd6d9e27662417adc39f99a5e9d26134bd3fa58cf30d3c2",
+      "ios/CherriApp/Resources/he.lproj/SourceParameters.strings": "85069049ef69a6d0803bffc2f19451af182217228f6b627f9d60dcb7a30fd61d",
+      "ios/NativeSourceParameterLocalizationAcceptance/NativeSourceParameterLocalizationUITests.swift": "802d969510938c945c5fd4b1610d3aa7ea50e7cf701940b8d340e5549895b0a3",
+      "ios/NativeSourceParameterLocalizationAcceptance/manifest.json": "f87c4e0b9b2d0d5e8dca254371316fd948f15e47a50519543345617d9a60d776",
+      "ios/project-source-parameters-acceptance.yml": "ca50cf4a811adc0dd60be8545c5493536b0b5785f63b346aea4461f9ad89729c"
+    }
+  },
+  "prerequisites": [
+    {
+      "commit": "36f129221423e4c16b9f92692b16f35d52022a61",
+      "role": "Accepted native layout implementation"
+    },
+    {
+      "commit": "f2e105ada0d82a9849446720494bb4f397adc8b3",
+      "role": "Layout provenance/evidence only"
+    },
+    {
+      "commit": "c62c1efab3b6607ae4c3360ee796a2f0a0ac9af9",
+      "role": "Native source collection full-label hit region",
+      "tree": "2910df50c5580a42db786e2391b564838c190f92"
+    },
+    {
+      "commit": "f784438e34cf356b3d4167d74217eba6c472d8fa",
+      "role": "Explicit native product acceptance manifests",
+      "tree": "4e79a9cfb877c6af6fdc1c7f91a8d64c5ab6f296"
+    }
+  ],
+  "acceptance": {
+    "receipt": "product/parameters-hebrew-acceptance-04/receipt.original.json",
+    "receiptSHA256": "b2eb3fc98dd2cf4412e3fd0d1af7a2249bd5f6860dba20871bd24dc044ebc437",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "expectedFailures": 0,
+    "finishedUTC": "2026-12-04T08:05:50Z",
+    "sourceBytesPreserved": true,
+    "fixtureSHA256": "48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d",
+    "exactPublishedSourceBinding": true,
+    "builtAndInstalledImplementationEqual": true
+  },
+  "screenshot": {
+    "path": "/Users/m1/builds/cherri-ui-supplementary-67096aab/evidence/parameters-hebrew-acceptance-04/source-expression-evidence/2F7BD850-3309-4855-9741-22E07E7DF19F.png",
+    "sha256": "3e5ac89319d58bbad6736333d183be37f8197e3c1ec9222826f181cbaa259808",
+    "bytes": 368636,
+    "visuallyReviewed": true
+  },
+  "boundaries": [
+    "UI qualification uses the existing original f1b7454 compiler framework; not current compiler qualification.",
+    "Original native202 collector and original UI tests were not edited.",
+    "No physical-device, VoiceOver, signing, release or TestFlight acceptance is claimed.",
+    "Failed attempts01-03 remain failed originals; 02-03 prove earlier flow only, not whole-case PASS."
+  ]
+}

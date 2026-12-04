@@ -519,3 +519,21 @@ Real Git controls cover same-filesystem and cross-filesystem staging, including
 reading and checking the clone after its synthetic source has been removed.
 This fixes the reproduced cross-device hardlink failure; the complete
 RemoteBuilder qualification and live rollout remain separate release gates.
+
+## 2026-12-04 — Native form hit areas and source parameter localization
+
+Real iPad Hebrew acceptance exposed full-width accessibility frames whose inner
+native controls covered only the rendered label. The source collection plain
+button now declares its full label hit shape (c62c1ef), and the source editor's
+original native menu labels now fill their row (34b1f289). The unchanged
+center-tap case now reaches Dictionary → List → scalar, opens all six type
+choices, reveals the exact original expression and cancels without changing
+any document byte or the actual three-action compiled status. The parameter
+interface has English/Hebrew chrome, RTL presentation and LTR source fields.
+
+When qualifying native menus or plain buttons, verify the actual inner hit
+region as well as the outer AX frame. The optional-manifest acceptance adapter
+(f784438e) preserves the original default tests and full source/binary/fixture
+and no-skip gates. [Exact source, original failures and final qualification](docs/apple-runtime/source-parameters-localization-20261204/README.md).
+Primary integration, original edit/persistence tests and TestFlight remain
+owned by their existing lanes; this component does not close those gates.

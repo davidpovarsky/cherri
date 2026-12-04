@@ -1,0 +1,53 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+      "deviceName" : "Cherri complex source acceptance supplementary layout 67096aab iPad",
+      "modelName" : "iPad Air 13-inch (M4)",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "1m 23s",
+                  "durationInSeconds" : 83.54638493061066,
+                  "name" : "testPreparedHebrewNestedParameterInterfacePreservesOriginalSource()",
+                  "nodeIdentifier" : "NativeSourceParameterLocalizationUITests/testPreparedHebrewNestedParameterInterfacePreservesOriginalSource()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriSourceParameterLocalizationAcceptanceTests/NativeSourceParameterLocalizationUITests/testPreparedHebrewNestedParameterInterfacePreservesOriginalSource",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "NativeSourceParameterLocalizationUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriSourceParameterLocalizationAcceptanceTests/NativeSourceParameterLocalizationUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "CherriSourceParameterLocalizationAcceptanceTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriSourceParameterLocalizationAcceptanceTests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "CherriSourceParameterLocalizationAcceptance",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}
