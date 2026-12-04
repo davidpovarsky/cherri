@@ -22,12 +22,12 @@ def load_adapter():
     return module
 
 
-def shared_catalog(adapter, provider_path=None, enabled=False, platform="macos"):
+def shared_catalog(adapter, provider_path=None, enabled=False, platform="macos", include_observed_parameters=False):
     rows = adapter.load_authoring_source()
     state = None
     if enabled or provider_path is not None:
         state = adapter.provider_state(provider_path, enabled, platform)
-    return rows, state, adapter.catalog(rows, state)
+    return rows, state, adapter.catalog(rows, state, include_observed_parameters)
 
 
 def search_catalog(catalog, query="", eligible_only=False):
@@ -51,7 +51,8 @@ def provenance(catalog, state):
     result = {key: catalog[key] for key in
               ("schema", "sourceSha256", "discoverySha256", "nativeDescriptorsSha256",
                "providerVersion", "count", "parameterCount", "descriptorSourceCount",
-               "discoveryOnlyCount", "callableCount")}
+               "discoveryOnlyCount", "callableCount", "observedParameterProfileCount",
+               "parameterizedCallableCount")}
     # An installation's private bundle path is unnecessary for a consumer result.
     result["target"] = None if state is None else {
         key: state[key] for key in ("platform", "osVersion", "observedAt", "evidenceKind")}
@@ -124,6 +125,9 @@ def main(argv=None):
     build.add_argument("--output", type=Path, required=True)
     build.add_argument("--compiler", type=Path, required=True)
     build.add_argument("--mode", choices=("legacy", "v2"), default="v2")
+    build.add_argument("--enable-observed-parameters", action="store_true",
+                       help="Enable the four source-proven parameter profiles, with compiler-output validation")
+    search.add_argument("--enable-observed-parameters", action="store_true")
     for command in (search, snippet, build):
         command.add_argument("--enable-actions-app", action="store_true")
         command.add_argument("--provider-state", type=Path)
@@ -135,7 +139,8 @@ def main(argv=None):
         adapter = load_adapter()
         rows, state, catalog = shared_catalog(adapter, getattr(args, "provider_state", None),
                                              getattr(args, "enable_actions_app", False),
-                                             getattr(args, "platform", "macos"))
+                                             getattr(args, "platform", "macos"),
+                                             getattr(args, "enable_observed_parameters", False))
         if args.command == "reference":
             print(reference(catalog, args.query), end="")
             return 0
@@ -151,7 +156,8 @@ def main(argv=None):
             # output path; the consumer never synthesizes Shortcut plist.
             if state is None:
                 raise adapter.GateError("E_PROVIDER_DISABLED", "Enable Actions and supply a current target-device inventory")
-            result = adapter.compile_source(args.compiler, args.source, args.output, args.mode, rows, state)
+            options = {"include_observed_parameters": True} if args.enable_observed_parameters else {}
+            result = adapter.compile_source(args.compiler, args.source, args.output, args.mode, rows, state, **options)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
