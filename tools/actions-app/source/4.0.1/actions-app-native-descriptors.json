@@ -506,6 +506,53 @@
       "sourceActionIndex": 20,
       "sourceInputSha256": "dea0989ac03859654a7f50319ebbb28dc611b1981d8ba47fa67fcf5f3d591783",
       "variantIdentifier": "repeat-item-dimensions"
+    },
+    {
+      "appIntentDescriptor": {
+        "AppIntentIdentifier": "ApplyCaptureDateIntent",
+        "BundleIdentifier": "com.sindresorhus.Actions",
+        "Name": "Actions",
+        "TeamIdentifier": "YG56YK5RN5"
+      },
+      "observedParameterKeys": [
+        "images",
+        "setModificationDate"
+      ],
+      "parameterSourceProducerIndices": {
+        "images": 2
+      },
+      "parameterWireProfile": {
+        "allObservedParametersRequired": true,
+        "nativeRuntimeVerified": false,
+        "parameters": [
+          {
+            "name": "images",
+            "wireType": "output-attachment"
+          },
+          {
+            "name": "setModificationDate",
+            "values": [
+              1
+            ],
+            "wireType": "observed-integer"
+          }
+        ],
+        "referenceProducerPrecedesConsumer": true
+      },
+      "publicSource": {
+        "issueCreatedAt": "2026-01-14T05:41:27Z",
+        "issueRecordSha256": "8408278e8d711ef43253c7eeedab3aa3c8cb94b3c38f2ca30120b7b5c3faf601",
+        "issueURL": "https://github.com/sindresorhus/Actions/issues/316",
+        "issueUpdatedAt": "2026-01-14T09:39:59Z",
+        "recordRetrievedAt": "2026-12-04T16:48:29.398652+00:00",
+        "recordSha256": "e5bc74bb9a950e0d42c67685b243af728e63dc47b0c02e17f9eee1034094c643",
+        "shortcutURL": "https://www.icloud.com/shortcuts/b83f7dc5d21d49848264de4b6928998e",
+        "workflowClientVersion": "4404"
+      },
+      "shortcutActionIdentifier": "com.sindresorhus.Actions.ApplyCaptureDateIntent",
+      "sourceActionIndex": 4,
+      "sourceInputSha256": "612818d590ff0043a283293521b7ed4d8e76953ea866e1da014b15faaaef8753",
+      "variantIdentifier": "image-output"
     }
   ],
   "parameterWireProfileScope": "Only observed parameter shapes and the independently published natural enum value; no private literals, output names, UUIDs, filenames or Shortcut bodies.",

@@ -91,7 +91,8 @@ class ColorVariantContract(unittest.TestCase):
     def test_complete_prior_sixteen_object_and_original_metadata_are_exact(self):
         native = adapter.load_native_descriptors()
         self.assertEqual(16, len(native["observations"]))
-        self.assertEqual(1, len(native["parameterVariants"]))
+        self.assertEqual([VARIANT], [row["variantIdentifier"] for row in native["parameterVariants"]
+                                    if row["shortcutActionIdentifier"] == IDENTIFIER])
         prior = {key: value for key, value in native.items() if key != "parameterVariants"}
         self.assertEqual(PRIOR_NATIVE_SHA256, digest(encoded_json(prior)))
         self.assertEqual(MAIN_SHA256, digest(adapter.SOURCE.read_bytes()))
@@ -115,7 +116,7 @@ class ColorVariantContract(unittest.TestCase):
 
     def test_variant_uses_one_identity_and_never_changes_default_insertion(self):
         for catalog in (self.default, self.selected):
-            self.assertEqual((227, 570, 108, 119, 10, 1, 17, 10),
+            self.assertEqual((227, 570, 108, 119, 10, 2, 17, 10),
                              tuple(catalog[k] for k in ("count", "parameterCount", "descriptorSourceCount",
                                    "discoveryOnlyCount", "observedParameterProfileCount", "observedParameterVariantCount",
                                    "callableCount", "parameterizedCallableCount")))

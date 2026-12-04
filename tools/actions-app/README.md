@@ -814,3 +814,76 @@ was rerun after its expectation was corrected; passed round trips and products
 were retained. Production compiler, adapter guards and encoders were unchanged.
 The qualification used 31 CLI invocations in total, including both failed
 batches, the two-invocation diagnostic and the final single-case check.
+
+## Observed Apply Capture Date image-output variant
+
+The existing `com.sindresorhus.Actions.ApplyCaptureDateIntent` row also exposes
+the explicit selection
+`--parameter-variant com.sindresorhus.Actions.ApplyCaptureDateIntent=image-output`.
+Keep the normal provider activation and `--include-observed-parameters` gates.
+The default profile still accepts `ShortcutInput`; selecting this alternative
+requires a named earlier action output for `images` and the observed integer
+`1` for `setModificationDate`.
+
+Pass `{"images":{"reference":"renamedImage"},"setModificationDate":1}` to the
+existing consumer. Its fragment is `appActionsApplyCaptureDate(renamedImage, 1)`;
+the caller must supply the earlier `renamedImage` binding. The consumer marks
+that binding unverified and does not present the fragment as standalone.
+For example, use the original `setName` action as the producer:
+
+```cherri
+let renamedImage = setName(ShortcutInput, "Coverage image")
+appActionsApplyCaptureDate(renamedImage, 1)
+```
+
+Legacy loads its basic actions automatically and uses `const` syntax:
+
+```cherri
+const renamedImage = setName(ShortcutInput, "Coverage image")
+appActionsApplyCaptureDate(renamedImage, 1)
+```
+
+The selector applies to every occurrence of this native identity in the same
+compilation. It does not automatically choose a profile from an argument.
+The existing Color Image selector can be selected independently in the same
+catalog. The default declarations and both Color Image variant declaration
+outputs remain unchanged; the original compiler remains the only encoder.
+
+This additional shape comes from the retained issue316 Apple export, action4,
+whose image attachment refers to the earlier native `setitemname` action2.
+The compiler-output comparison maps only that attachment's `OutputUUID` and
+`OutputName` to the actual named producer. The native descriptor is preserved
+exactly, including omission of `ActionRequiresAppInstallation`: this particular
+intent is absent from the original99, so its existing authoring descriptor
+comes from the verified native observation. The metadata Boolean and zero
+default do not replace the observed Plist Integer1.
+
+The guard rejects system-input/literal images under this selected profile,
+missing, duplicate, unnamed or later producers, unexpected reference keys and
+unobserved integer/Boolean/real values. The existing default profile remains
+available by leaving the selector unset. The formatted CurrentDate shape at
+source3 is still evidence-only; this extension does not promote date formatting,
+new defaults, provider-version equivalence or native runtime support.
+
+Focused component qualification accepted 18 static methods and four compiler
+methods against source `10b79140dbd3293faa67461b8178b26bf9e00765`
+(binary SHA256 `8be7f80d6bc9a4f2e7f9977b3f40143968b743d8c5a3954e4f621c55fe040529`).
+Both dialect products preserve the observed typed parameter payload, with only
+the documented producer-reference mapping. Forty-six causal output mutations
+are rejected. Four compiled unsupported sources reach `E_PARAMETER_WIRE` and
+preserve the previous output.
+
+The original six-call batch remains failed: all three Legacy calls stopped
+at a redundant `actions/basic` include, so those attempted refusals are
+excluded from acceptance. The original compiler already includes its basic
+actions. A test/example-only repair removed the duplicate include; only the
+two affected Legacy methods and their three CLI calls were repeated and passed.
+Passed static and V2 results were retained. The nine actual candidate CLI calls,
+including the three excluded initial calls, are preserved in the receipts.
+
+The source and fixture repair received independent reviews, followed by a
+read-only review of the retained evidence. Consolidated qualification:
+`ad610ef72b9ce5bd8e0789eb100ae70cb19b7376e6be03581f84d63c3e998c94`.
+The already accepted original issue316 whole-workflow import/round-trip evidence
+is reused with its original scope; it was not replayed here. No Go rebuild,
+signing, native import, provider execution or new runtime support is claimed.
