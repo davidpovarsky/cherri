@@ -37652,6 +37652,3764 @@
       "bundleBuild": "125",
       "bundleIdentifier": "com.sindresorhus.Actions",
       "count": 99,
+      "enumCount": 36,
+      "enums": [
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Increment"
+                }
+              },
+              "identifier": "increment"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Decrement"
+                }
+              },
+              "identifier": "decrement"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Get"
+                }
+              },
+              "identifier": "get"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Set"
+                }
+              },
+              "identifier": "set"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Counter Action"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.CounterAction_AppEnum",
+          "identifier": "CounterAction_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions21CounterAction_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Document Order"
+                }
+              },
+              "identifier": "documentOrder"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Largest First"
+                }
+              },
+              "identifier": "largestFirst"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Image Sort Order"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.ImageSortOrder_AppEnum",
+          "identifier": "ImageSortOrder_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions22ImageSortOrder_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "monochrome"
+                }
+              },
+              "identifier": "monochrome"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "hierarchical"
+                }
+              },
+              "identifier": "hierarchical"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "palette"
+                }
+              },
+              "identifier": "palette"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "multicolor"
+                }
+              },
+              "identifier": "multicolor"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Symbol Image Rendering"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.SymbolImageRenderingAppEnum",
+          "identifier": "SymbolImageRenderingAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions27SymbolImageRenderingAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "success"
+                }
+              },
+              "identifier": "success"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "warning"
+                }
+              },
+              "identifier": "warning"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "error"
+                }
+              },
+              "identifier": "error"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "selection"
+                }
+              },
+              "identifier": "selection"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "soft"
+                }
+              },
+              "identifier": "soft"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "light"
+                }
+              },
+              "identifier": "light"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "medium"
+                }
+              },
+              "identifier": "medium"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "heavy"
+                }
+              },
+              "identifier": "heavy"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "rigid"
+                }
+              },
+              "identifier": "rigid"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Haptic Feedback Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.HapticFeedbackTypeAppEnum",
+          "identifier": "HapticFeedbackTypeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions25HapticFeedbackTypeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "UTF-8"
+                }
+              },
+              "identifier": "utf8"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "UTF-16"
+                }
+              },
+              "identifier": "utf16"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "UTF-16 Big Endian"
+                }
+              },
+              "identifier": "utf16BigEndian"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "UTF-16 Little Endian"
+                }
+              },
+              "identifier": "utf16LittleEndian"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "UTF-32"
+                }
+              },
+              "identifier": "utf32"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "UTF-32 Big Endian"
+                }
+              },
+              "identifier": "utf32BigEndian"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "UTF-32 Little Endian"
+                }
+              },
+              "identifier": "utf32LittleEndian"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Shift-JIS (Japanese)"
+                }
+              },
+              "identifier": "shiftJIS"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "EUC-JP (Japanese)"
+                }
+              },
+              "identifier": "eucJP"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "ISO-2022-JP (Japanese)"
+                }
+              },
+              "identifier": "iso2022JP"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Windows-1252 (Western European)"
+                }
+              },
+              "identifier": "windowsCP1252"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "ISO-8859-1 (Latin-1)"
+                }
+              },
+              "identifier": "isoLatin1"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "ASCII"
+                }
+              },
+              "identifier": "ascii"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Text Encoding"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.CharacterEncoding",
+          "identifier": "CharacterEncoding",
+          "isSystem": false,
+          "mangledTypeName": "7Actions17CharacterEncodingO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Now"
+                }
+              },
+              "identifier": "now"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "At Time"
+                }
+              },
+              "identifier": "atTime"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "After Duration"
+                }
+              },
+              "identifier": "afterDuration"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Unavailable on macOS"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Arriving at Location"
+                }
+              },
+              "identifier": "locationArriving"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Unavailable on macOS"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Leaving Location"
+                }
+              },
+              "identifier": "locationLeaving"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Unavailable on macOS"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Arriving at and Leaving Location"
+                }
+              },
+              "identifier": "locationArrivingAndLeaving"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Notification Timing"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.NotificationTiming_AppEnum",
+          "identifier": "NotificationTiming_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions26NotificationTiming_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Hex"
+                }
+              },
+              "identifier": "hex"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Base64"
+                }
+              },
+              "identifier": "base64"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Binary"
+                }
+              },
+              "identifier": "binary"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Random Data Output Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.GenerateRandomDataOutputTypeAppEnum",
+          "identifier": "GenerateRandomDataOutputTypeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions35GenerateRandomDataOutputTypeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Ultra Light"
+                }
+              },
+              "identifier": "ultraLight"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Thin"
+                }
+              },
+              "identifier": "thin"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Light"
+                }
+              },
+              "identifier": "light"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Regular"
+                }
+              },
+              "identifier": "regular"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Medium"
+                }
+              },
+              "identifier": "medium"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Semibold"
+                }
+              },
+              "identifier": "semibold"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Bold"
+                }
+              },
+              "identifier": "bold"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Heavy"
+                }
+              },
+              "identifier": "heavy"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Black"
+                }
+              },
+              "identifier": "black"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Symbol Weight"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.SymbolWeightAppEnum",
+          "identifier": "SymbolWeightAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions19SymbolWeightAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "A street map that shows the position of all roads and some road names."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Standard"
+                }
+              },
+              "identifier": "standard"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Satellite imagery of the area."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Satellite"
+                }
+              },
+              "identifier": "satellite"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "A satellite image of the area with road and road name information layered on top."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Hybrid"
+                }
+              },
+              "identifier": "hybrid"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "A satellite image of the area with flyover data where available."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Satellite Flyover"
+                }
+              },
+              "identifier": "satelliteFlyover"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "A hybrid satellite image with flyover data where available."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Hybrid Flyover"
+                }
+              },
+              "identifier": "hybridFlyover"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "A street map where your data is emphasized over the underlying map details."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Muted Standard"
+                }
+              },
+              "identifier": "mutedStandard"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Map Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.MapTypeAppEnum",
+          "identifier": "MapTypeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions14MapTypeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Default"
+                }
+              },
+              "identifier": "default"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Red"
+                }
+              },
+              "identifier": "red"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Orange"
+                }
+              },
+              "identifier": "orange"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Yellow"
+                }
+              },
+              "identifier": "yellow"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Green"
+                }
+              },
+              "identifier": "green"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Mint"
+                }
+              },
+              "identifier": "mint"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Teal"
+                }
+              },
+              "identifier": "teal"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Cyan"
+                }
+              },
+              "identifier": "cyan"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Blue"
+                }
+              },
+              "identifier": "blue"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Purple"
+                }
+              },
+              "identifier": "purple"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Pink"
+                }
+              },
+              "identifier": "pink"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Brown"
+                }
+              },
+              "identifier": "brown"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "White"
+                }
+              },
+              "identifier": "white"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Gray"
+                }
+              },
+              "identifier": "gray"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Black"
+                }
+              },
+              "identifier": "black"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Clear"
+                }
+              },
+              "identifier": "clear"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Menu Item Style"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.MenuItemStyle",
+          "identifier": "MenuItemStyle",
+          "isSystem": false,
+          "mangledTypeName": "7Actions13MenuItemStyleO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Set"
+                }
+              },
+              "identifier": "set"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Increment"
+                }
+              },
+              "identifier": "increment"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Decrement"
+                }
+              },
+              "identifier": "decrement"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Global Variable Set Number Action"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.GlobalVariableSetNumberAction_AppEnum",
+          "identifier": "GlobalVariableSetNumberAction_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions37GlobalVariableSetNumberAction_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameMACOS": {
+              "obsoletedVersion": "*"
+            },
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Magnetic"
+                }
+              },
+              "identifier": "magnetic"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "True North"
+                }
+              },
+              "identifier": "trueNorth"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Compass Heading Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.CompassHeadingType_AppEnum",
+          "identifier": "CompassHeadingType_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions26CompassHeadingType_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "GET"
+                }
+              },
+              "identifier": "GET"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "HEAD"
+                }
+              },
+              "identifier": "HEAD"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "POST"
+                }
+              },
+              "identifier": "POST"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "PUT"
+                }
+              },
+              "identifier": "PUT"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "PATCH"
+                }
+              },
+              "identifier": "PATCH"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "DELETE"
+                }
+              },
+              "identifier": "DELETE"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "HTTP Method"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.HTTPMethod_AppEnum",
+          "identifier": "HTTPMethod_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions18HTTPMethod_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Idle"
+                }
+              },
+              "identifier": "idle"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Processing"
+                }
+              },
+              "identifier": "processing"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Stopped"
+                }
+              },
+              "identifier": "stopped"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Printer State"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.PrinterAppEntity.State",
+          "identifier": "State",
+          "isSystem": false,
+          "mangledTypeName": "7Actions16PrinterAppEntityV5StateO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "None"
+                }
+              },
+              "identifier": "noSound"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Default"
+                }
+              },
+              "identifier": "default"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Custom"
+                }
+              },
+              "identifier": "custom"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Notification Sound"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.NotificationSound_AppEnum",
+          "identifier": "NotificationSound_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions25NotificationSound_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Hours Only"
+                }
+              },
+              "identifier": "hour"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Hours and Minutes"
+                }
+              },
+              "identifier": "hourMinute"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Hours, Minutes, and Seconds"
+                }
+              },
+              "identifier": "hourMinuteSecond"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Minutes Only"
+                }
+              },
+              "identifier": "minute"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Minutes and Seconds"
+                }
+              },
+              "identifier": "minuteSecond"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Seconds Only"
+                }
+              },
+              "identifier": "second"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Duration Picker Mode"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.DurationPickerMode_AppEnum",
+          "identifier": "DurationPickerMode_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions26DurationPickerMode_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Manual"
+                }
+              },
+              "identifier": "manual"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Watch"
+                }
+              },
+              "identifier": "watch"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Phone"
+                }
+              },
+              "identifier": "phone"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Unknown"
+                }
+              },
+              "identifier": "unknown"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Recording Method"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.WorkoutRecordingMethod",
+          "identifier": "WorkoutRecordingMethod",
+          "isSystem": false,
+          "mangledTypeName": "7Actions22WorkoutRecordingMethodO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Top to Bottom"
+                }
+              },
+              "identifier": "topToBottom"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Left to Right"
+                }
+              },
+              "identifier": "leftToRight"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Top-Left to Bottom-Right"
+                }
+              },
+              "identifier": "diagonalTopLeftToBottomRight"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Top-Right to Bottom-Left"
+                }
+              },
+              "identifier": "diagonalTopRightToBottomLeft"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Gradient Direction"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.GradientDirection_AppEnum",
+          "identifier": "GradientDirection_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions25GradientDirection_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Unknown"
+                }
+              },
+              "identifier": "unknown"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "2.4GHz"
+                }
+              },
+              "identifier": "band2GHz"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "5GHz"
+                }
+              },
+              "identifier": "band5GHz"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "6GHz"
+                }
+              },
+              "identifier": "band6GHz"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Wi-Fi Network Channel Band"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.WiFiNetworkAppEntity.ChannelBand",
+          "identifier": "ChannelBand",
+          "isSystem": false,
+          "mangledTypeName": "7Actions20WiFiNetworkAppEntityV11ChannelBandO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Standard compositing."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Normal"
+                }
+              },
+              "identifier": "normal"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Darkens by multiplying colors."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Multiply"
+                }
+              },
+              "identifier": "multiply"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Lightens by inverting, multiplying, and inverting."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Screen"
+                }
+              },
+              "identifier": "screen"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Combines “Multiply” and “Screen”."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Overlay"
+                }
+              },
+              "identifier": "overlay"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Keeps the darker color."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Darken"
+                }
+              },
+              "identifier": "darken"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Keeps the lighter color."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Lighten"
+                }
+              },
+              "identifier": "lighten"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Brightens to reflect the overlay."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Color Dodge"
+                }
+              },
+              "identifier": "colorDodge"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Darkens to reflect the overlay."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Color Burn"
+                }
+              },
+              "identifier": "colorBurn"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Softer version of “Overlay”."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Soft Light"
+                }
+              },
+              "identifier": "softLight"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Overlay based on the overlay color."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Hard Light"
+                }
+              },
+              "identifier": "hardLight"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Subtracts darker from lighter."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Difference"
+                }
+              },
+              "identifier": "difference"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Lower contrast “Difference”."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Exclusion"
+                }
+              },
+              "identifier": "exclusion"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Overlay hue with background luminosity."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Hue"
+                }
+              },
+              "identifier": "hue"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Overlay saturation with background hue."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Saturation"
+                }
+              },
+              "identifier": "saturation"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Overlay hue and saturation."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Color"
+                }
+              },
+              "identifier": "color"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Overlay luminosity with background color."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Luminosity"
+                }
+              },
+              "identifier": "luminosity"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Adds colors to brighten."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Linear Dodge (Add)"
+                }
+              },
+              "identifier": "linearDodge"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Adds then subtracts white to darken."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Linear Burn"
+                }
+              },
+              "identifier": "linearBurn"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Burns or dodges based on overlay."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Vivid Light"
+                }
+              },
+              "identifier": "vividLight"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Linear burn or dodge based on overlay."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Linear Light"
+                }
+              },
+              "identifier": "linearLight"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Replaces colors based on overlay."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Pin Light"
+                }
+              },
+              "identifier": "pinLight"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Subtracts overlay from background."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Subtract"
+                }
+              },
+              "identifier": "subtract"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Divides background by overlay."
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Divide"
+                }
+              },
+              "identifier": "divide"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Blend Mode"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.OverlayBlendMode_AppEnum",
+          "identifier": "OverlayBlendMode_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions24OverlayBlendMode_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Encode"
+                }
+              },
+              "identifier": "encode"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Decode"
+                }
+              },
+              "identifier": "decode"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Hex Encode Action"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.HexEncodeActionAppEnum",
+          "identifier": "HexEncodeActionAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions22HexEncodeActionAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "American Football"
+                }
+              },
+              "identifier": "americanFootball"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Archery"
+                }
+              },
+              "identifier": "archery"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Australian Football"
+                }
+              },
+              "identifier": "australianFootball"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Badminton"
+                }
+              },
+              "identifier": "badminton"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Barre"
+                }
+              },
+              "identifier": "barre"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Baseball"
+                }
+              },
+              "identifier": "baseball"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Basketball"
+                }
+              },
+              "identifier": "basketball"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Bowling"
+                }
+              },
+              "identifier": "bowling"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Boxing"
+                }
+              },
+              "identifier": "boxing"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Cardio Dance"
+                }
+              },
+              "identifier": "cardioDance"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Climbing"
+                }
+              },
+              "identifier": "climbing"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Cooldown"
+                }
+              },
+              "identifier": "cooldown"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Core Training"
+                }
+              },
+              "identifier": "coreTraining"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Cricket"
+                }
+              },
+              "identifier": "cricket"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Cross Country Skiing"
+                }
+              },
+              "identifier": "crossCountrySkiing"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Cross Training"
+                }
+              },
+              "identifier": "crossTraining"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Curling"
+                }
+              },
+              "identifier": "curling"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Cycling"
+                }
+              },
+              "identifier": "cycling"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Disc Sports"
+                }
+              },
+              "identifier": "discSports"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Downhill Skiing"
+                }
+              },
+              "identifier": "downhillSkiing"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Elliptical"
+                }
+              },
+              "identifier": "elliptical"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Equestrian Sports"
+                }
+              },
+              "identifier": "equestrianSports"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Fencing"
+                }
+              },
+              "identifier": "fencing"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Fishing"
+                }
+              },
+              "identifier": "fishing"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Fitness Gaming"
+                }
+              },
+              "identifier": "fitnessGaming"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Flexibility"
+                }
+              },
+              "identifier": "flexibility"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Functional Strength Training"
+                }
+              },
+              "identifier": "functionalStrengthTraining"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Golf"
+                }
+              },
+              "identifier": "golf"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Gymnastics"
+                }
+              },
+              "identifier": "gymnastics"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Handball"
+                }
+              },
+              "identifier": "handball"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Hand Cycling"
+                }
+              },
+              "identifier": "handCycling"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "High Intensity Interval Training"
+                }
+              },
+              "identifier": "highIntensityIntervalTraining"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Hiking"
+                }
+              },
+              "identifier": "hiking"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Hockey"
+                }
+              },
+              "identifier": "hockey"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Hunting"
+                }
+              },
+              "identifier": "hunting"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Jump Rope"
+                }
+              },
+              "identifier": "jumpRope"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Kickboxing"
+                }
+              },
+              "identifier": "kickboxing"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Lacrosse"
+                }
+              },
+              "identifier": "lacrosse"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Martial Arts"
+                }
+              },
+              "identifier": "martialArts"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Mind and Body"
+                }
+              },
+              "identifier": "mindAndBody"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Mixed Cardio"
+                }
+              },
+              "identifier": "mixedCardio"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Other"
+                }
+              },
+              "identifier": "other"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Paddle Sports"
+                }
+              },
+              "identifier": "paddleSports"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Pickleball"
+                }
+              },
+              "identifier": "pickleball"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Pilates"
+                }
+              },
+              "identifier": "pilates"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Play"
+                }
+              },
+              "identifier": "play"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Preparation and Recovery"
+                }
+              },
+              "identifier": "preparationAndRecovery"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Racquetball"
+                }
+              },
+              "identifier": "racquetball"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Rowing"
+                }
+              },
+              "identifier": "rowing"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Rugby"
+                }
+              },
+              "identifier": "rugby"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Running"
+                }
+              },
+              "identifier": "running"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Sailing"
+                }
+              },
+              "identifier": "sailing"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Skating Sports"
+                }
+              },
+              "identifier": "skatingSports"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Snowboarding"
+                }
+              },
+              "identifier": "snowboarding"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Snow Sports"
+                }
+              },
+              "identifier": "snowSports"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Soccer"
+                }
+              },
+              "identifier": "soccer"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Social Dance"
+                }
+              },
+              "identifier": "socialDance"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Softball"
+                }
+              },
+              "identifier": "softball"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Squash"
+                }
+              },
+              "identifier": "squash"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Stair Climbing"
+                }
+              },
+              "identifier": "stairClimbing"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Stairs"
+                }
+              },
+              "identifier": "stairs"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Step Training"
+                }
+              },
+              "identifier": "stepTraining"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Surfing Sports"
+                }
+              },
+              "identifier": "surfingSports"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Swim Bike Run"
+                }
+              },
+              "identifier": "swimBikeRun"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Swimming"
+                }
+              },
+              "identifier": "swimming"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Table Tennis"
+                }
+              },
+              "identifier": "tableTennis"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Tai Chi"
+                }
+              },
+              "identifier": "taiChi"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Tennis"
+                }
+              },
+              "identifier": "tennis"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Track and Field"
+                }
+              },
+              "identifier": "trackAndField"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Traditional Strength Training"
+                }
+              },
+              "identifier": "traditionalStrengthTraining"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Transition"
+                }
+              },
+              "identifier": "transition"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Underwater Diving"
+                }
+              },
+              "identifier": "underwaterDiving"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Volleyball"
+                }
+              },
+              "identifier": "volleyball"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Walking"
+                }
+              },
+              "identifier": "walking"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Water Fitness"
+                }
+              },
+              "identifier": "waterFitness"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Water Polo"
+                }
+              },
+              "identifier": "waterPolo"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Water Sports"
+                }
+              },
+              "identifier": "waterSports"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Wheelchair Run Pace"
+                }
+              },
+              "identifier": "wheelchairRunPace"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Wheelchair Walk Pace"
+                }
+              },
+              "identifier": "wheelchairWalkPace"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Wrestling"
+                }
+              },
+              "identifier": "wrestling"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Yoga"
+                }
+              },
+              "identifier": "yoga"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Workout Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.WorkoutTypeAppEnum",
+          "identifier": "WorkoutTypeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions18WorkoutTypeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "White"
+                }
+              },
+              "identifier": "white"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Black"
+                }
+              },
+              "identifier": "black"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Gray"
+                }
+              },
+              "identifier": "gray"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Blue"
+                }
+              },
+              "identifier": "blue"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Brown"
+                }
+              },
+              "identifier": "brown"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Cyan"
+                }
+              },
+              "identifier": "cyan"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Green"
+                }
+              },
+              "identifier": "green"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Indigo"
+                }
+              },
+              "identifier": "indigo"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Mint"
+                }
+              },
+              "identifier": "mint"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Orange"
+                }
+              },
+              "identifier": "orange"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Pink"
+                }
+              },
+              "identifier": "pink"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Purple"
+                }
+              },
+              "identifier": "purple"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Red"
+                }
+              },
+              "identifier": "red"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Teal"
+                }
+              },
+              "identifier": "teal"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Yellow"
+                }
+              },
+              "identifier": "yellow"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "System Color"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.SystemColor_AppEnum",
+          "identifier": "SystemColor_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions19SystemColor_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Specific"
+                }
+              },
+              "identifier": "specific"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "All"
+                }
+              },
+              "identifier": "all"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "All Pending"
+                }
+              },
+              "identifier": "allPending"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "All Delivered"
+                }
+              },
+              "identifier": "allDelivered"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Remove Notifications Action"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.RemoveNotificationsIntent.RemoveNotificationsAction",
+          "identifier": "RemoveNotificationsAction",
+          "isSystem": false,
+          "mangledTypeName": "7Actions25RemoveNotificationsIntentV0bC6ActionO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "AVB"
+                }
+              },
+              "identifier": "avb"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Aggregate"
+                }
+              },
+              "identifier": "aggregate"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "AirPlay"
+                }
+              },
+              "identifier": "airplay"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Auto-Aggregate"
+                }
+              },
+              "identifier": "autoaggregate"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Bluetooth"
+                }
+              },
+              "identifier": "bluetooth"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Bluetooth LE"
+                }
+              },
+              "identifier": "bluetoothle"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Built-in"
+                }
+              },
+              "identifier": "builtin"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "DisplayPort"
+                }
+              },
+              "identifier": "displayport"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "FireWire"
+                }
+              },
+              "identifier": "firewire"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "HDMI"
+                }
+              },
+              "identifier": "hdmi"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "PCI"
+                }
+              },
+              "identifier": "pci"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Thunderbolt"
+                }
+              },
+              "identifier": "thunderbolt"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "USB"
+                }
+              },
+              "identifier": "usb"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Virtual"
+                }
+              },
+              "identifier": "virtual"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Continuity Capture (Wired)"
+                }
+              },
+              "identifier": "continuityCaptureWired"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Continuity Capture (Wireless)"
+                }
+              },
+              "identifier": "continuityCaptureWireless"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Unknown"
+                }
+              },
+              "identifier": "unknown"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Sound Device - Connection Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.AudioDevice.TransportType",
+          "identifier": "TransportType",
+          "isSystem": false,
+          "mangledTypeName": "7Actions11AudioDeviceV13TransportTypeO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "System"
+                }
+              },
+              "identifier": "system"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Light"
+                }
+              },
+              "identifier": "light"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Dark"
+                }
+              },
+              "identifier": "dark"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Appearance"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.AppearanceAppEnum",
+          "identifier": "AppearanceAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions17AppearanceAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Center"
+                }
+              },
+              "identifier": "center"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Top"
+                }
+              },
+              "identifier": "top"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Bottom"
+                }
+              },
+              "identifier": "bottom"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Left"
+                }
+              },
+              "identifier": "left"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Right"
+                }
+              },
+              "identifier": "right"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Top Left"
+                }
+              },
+              "identifier": "topLeft"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Top Right"
+                }
+              },
+              "identifier": "topRight"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Bottom Left"
+                }
+              },
+              "identifier": "bottomLeft"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Bottom Right"
+                }
+              },
+              "identifier": "bottomRight"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Position"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.OverlayPosition_AppEnum",
+          "identifier": "OverlayPosition_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions23OverlayPosition_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "image": {
+                  "imageName": {
+                    "_0": "circle.fill",
+                    "displayStyle": 0
+                  }
+                },
+                "imageV2": {
+                  "imageName": {
+                    "_0": "circle.fill",
+                    "displayStyle": 0
+                  }
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "SF Symbol"
+                }
+              },
+              "identifier": "sfSymbol"
+            },
+            {
+              "displayRepresentation": {
+                "image": {
+                  "imageName": {
+                    "_0": "face.smiling",
+                    "displayStyle": 0
+                  }
+                },
+                "imageV2": {
+                  "imageName": {
+                    "_0": "face.smiling",
+                    "displayStyle": 0
+                  }
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Emoji"
+                }
+              },
+              "identifier": "emoji"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Menu Item Icon Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.MenuItemIconType",
+          "identifier": "MenuItemIconType",
+          "isSystem": false,
+          "mangledTypeName": "7Actions16MenuItemIconTypeO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "System"
+                }
+              },
+              "identifier": "system"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Light Mode"
+                }
+              },
+              "identifier": "light"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Dark Mode"
+                }
+              },
+              "identifier": "dark"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Color Appearance"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.ColorAppearance_AppEnum",
+          "identifier": "ColorAppearance_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions23ColorAppearance_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Bold Text"
+                }
+              },
+              "identifier": "boldText"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Closed Captioning"
+                }
+              },
+              "identifier": "closedCaptioning"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Increase Contrast"
+                }
+              },
+              "identifier": "increaseContrast"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Grayscale & Color Filters"
+                }
+              },
+              "identifier": "grayscale"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Invert Colors"
+                }
+              },
+              "identifier": "invertColors"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Mono Audio"
+                }
+              },
+              "identifier": "monoAudio"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "On/Off Switch Labels"
+                }
+              },
+              "identifier": "onOffSwitchLabels"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Reduce Motion"
+                }
+              },
+              "identifier": "reduceMotion"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Reduce Transparency"
+                }
+              },
+              "identifier": "reduceTransparency"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Shake to Undo"
+                }
+              },
+              "identifier": "shakeToUndo"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Speak Screen"
+                }
+              },
+              "identifier": "speakScreen"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Speak Selection"
+                }
+              },
+              "identifier": "speakSelection"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Switch Control"
+                }
+              },
+              "identifier": "switchControlRunning"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Video Autoplay"
+                }
+              },
+              "identifier": "videoAutoplay"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "VoiceOver"
+                }
+              },
+              "identifier": "voiceOverRunning"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Differentiate without Color"
+                }
+              },
+              "identifier": "differentiateWithoutColor"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Button Shapes"
+                }
+              },
+              "identifier": "buttonShapes"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Prefer Cross-Fade Transitions"
+                }
+              },
+              "identifier": "prefersCrossFadeTransitions"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Accessibility Feature"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.AccessibilityFeature_AppEnum",
+          "identifier": "AccessibilityFeature_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions28AccessibilityFeature_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Pixels"
+                }
+              },
+              "identifier": "pixels"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Percent"
+                }
+              },
+              "identifier": "percent"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Unit"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.OverlayUnit_AppEnum",
+          "identifier": "OverlayUnit_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions19OverlayUnit_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Circle"
+                }
+              },
+              "identifier": "circle"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Square"
+                }
+              },
+              "identifier": "square"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "No Background"
+                }
+              },
+              "identifier": "noBackground"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Menu Item Background Shape"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.MenuItemBackgroundShape",
+          "identifier": "MenuItemBackgroundShape",
+          "isSystem": false,
+          "mangledTypeName": "7Actions23MenuItemBackgroundShapeO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Text"
+                }
+              },
+              "identifier": "text"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Number"
+                }
+              },
+              "identifier": "number"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "URL"
+                }
+              },
+              "identifier": "url"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Email"
+                }
+              },
+              "identifier": "email"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Phone Number"
+                }
+              },
+              "identifier": "phoneNumber"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Input Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.InputTypeAppEnum",
+          "identifier": "InputTypeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions16InputTypeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Any"
+                }
+              },
+              "identifier": "any"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Screen Size"
+                }
+              },
+              "identifier": "screenSize"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Custom"
+                }
+              },
+              "identifier": "custom"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Unsplash Image Size"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.UnsplashImageSizeAppEnum",
+          "identifier": "UnsplashImageSizeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions24UnsplashImageSizeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Nothing"
+                }
+              },
+              "identifier": "nothing"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "First Item"
+                }
+              },
+              "identifier": "firstItem"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Last Item"
+                }
+              },
+              "identifier": "lastItem"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Random Item"
+                }
+              },
+              "identifier": "randomItem"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Choose from List Timeout Value"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.ChooseFromListTimeoutValueAppEnum",
+          "identifier": "ChooseFromListTimeoutValueAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions33ChooseFromListTimeoutValueAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Comma"
+                }
+              },
+              "identifier": "comma"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Tab"
+                }
+              },
+              "identifier": "tab"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Custom"
+                }
+              },
+              "identifier": "custom"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "CSV Delimiter"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Actions.CSVDelimiterAppEnum",
+          "identifier": "CSVDelimiterAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "7Actions19CSVDelimiterAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        }
+      ],
       "infoPlistPath": "Contents/Info.plist",
       "infoPlistSha256": "e5df7e378a57aaa4f756333170884a0e4fd9d0e45c7dcc6a3672ff9fae4a4e74",
       "metadataBytes": 476671,
@@ -37667,6 +41425,2433 @@
       "bundleBuild": "125",
       "bundleIdentifier": "com.sindresorhus.Actions.Intents-Extension",
       "count": 128,
+      "enumCount": 29,
+      "enums": [
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Add"
+                }
+              },
+              "identifier": "add"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Set"
+                }
+              },
+              "identifier": "set"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Remove"
+                }
+              },
+              "identifier": "remove"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Remove All"
+                }
+              },
+              "identifier": "removeAll"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Tag Operation"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.TagOperation_AppEnum",
+          "identifier": "TagOperation_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension20TagOperation_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Add query item"
+                }
+              },
+              "identifier": "addQueryItem"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Add path component"
+                }
+              },
+              "identifier": "addPathComponent"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Append to query"
+                }
+              },
+              "identifier": "appendToQuery"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Append to fragment"
+                }
+              },
+              "identifier": "appendToFragment"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Remove query items named"
+                }
+              },
+              "identifier": "removeQueryItemsNamed"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Remove last path component"
+                }
+              },
+              "identifier": "removeLastPathComponent"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Remove query"
+                }
+              },
+              "identifier": "removeQuery"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Remove fragment"
+                }
+              },
+              "identifier": "removeFragment"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Remove path"
+                }
+              },
+              "identifier": "removePath"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Remove port"
+                }
+              },
+              "identifier": "removePort"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Remove user and password"
+                }
+              },
+              "identifier": "removeUserAndPassword"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Set query"
+                }
+              },
+              "identifier": "setQuery"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Set fragment"
+                }
+              },
+              "identifier": "setFragment"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Set path"
+                }
+              },
+              "identifier": "setPath"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Set scheme"
+                }
+              },
+              "identifier": "setScheme"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Set host"
+                }
+              },
+              "identifier": "setHost"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Set username and password"
+                }
+              },
+              "identifier": "setUsernameAndPassword"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Edit URL Action"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.EditURLActionAppEnum",
+          "identifier": "EditURLActionAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension20EditURLActionAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Monday"
+                }
+              },
+              "identifier": "monday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Tuesday"
+                }
+              },
+              "identifier": "tuesday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Wednesday"
+                }
+              },
+              "identifier": "wednesday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Thursday"
+                }
+              },
+              "identifier": "thursday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Friday"
+                }
+              },
+              "identifier": "friday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Saturday"
+                }
+              },
+              "identifier": "saturday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Sunday"
+                }
+              },
+              "identifier": "sunday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Today"
+                }
+              },
+              "identifier": "today"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Tomorrow"
+                }
+              },
+              "identifier": "tomorrow"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Yesterday"
+                }
+              },
+              "identifier": "yesterday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Weekend"
+                }
+              },
+              "identifier": "weekend"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Weekday"
+                }
+              },
+              "identifier": "weekday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "In the current week"
+                }
+              },
+              "identifier": "currentWeek"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "In the current month"
+                }
+              },
+              "identifier": "currentMonth"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "In the current year"
+                }
+              },
+              "identifier": "currentYear"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Day Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.DayType_AppEnum",
+          "identifier": "DayType_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension15DayType_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "9:41:30"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Positional"
+                }
+              },
+              "identifier": "positional"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "9h 41m 30s"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Abbreviated"
+                }
+              },
+              "identifier": "abbreviated"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "9hr 41min 30sec"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Brief"
+                }
+              },
+              "identifier": "brief"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "9 hr, 41 min, 30 sec"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Short"
+                }
+              },
+              "identifier": "short"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "9 hours, 41 minutes, 30 seconds"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Full"
+                }
+              },
+              "identifier": "full"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "nine hours, forty-one minutes, thirty seconds"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Spell Out"
+                }
+              },
+              "identifier": "spellOut"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Format Duration Unit Style"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.FormatDurationUnitStyleAppEnum",
+          "identifier": "FormatDurationUnitStyleAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension30FormatDurationUnitStyleAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Natural"
+                }
+              },
+              "identifier": "natural"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Localized"
+                }
+              },
+              "identifier": "localized"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Localized Case Insensitive"
+                }
+              },
+              "identifier": "localizedCaseInsensitive"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Number"
+                }
+              },
+              "identifier": "number"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Sort Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.SortTypeAppEnum",
+          "identifier": "SortTypeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension15SortTypeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Portrait"
+                }
+              },
+              "identifier": "portrait"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Portrait Upside Down"
+                }
+              },
+              "identifier": "portraitUpsideDown"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Landscape Left"
+                }
+              },
+              "identifier": "landscapeLeft"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Landscape Right"
+                }
+              },
+              "identifier": "landscapeRight"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Face Up"
+                }
+              },
+              "identifier": "faceUp"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Face Down"
+                }
+              },
+              "identifier": "faceDown"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Any Portrait"
+                }
+              },
+              "identifier": "anyPortrait"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Any Landscape"
+                }
+              },
+              "identifier": "anyLandscape"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Face Up or Down"
+                }
+              },
+              "identifier": "faceUpOrDown"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Is Device Orientation"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.IsDeviceOrientationAppEnum",
+          "identifier": "IsDeviceOrientationAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension26IsDeviceOrientationAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "AVB"
+                }
+              },
+              "identifier": "avb"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Aggregate"
+                }
+              },
+              "identifier": "aggregate"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "AirPlay"
+                }
+              },
+              "identifier": "airplay"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Auto-Aggregate"
+                }
+              },
+              "identifier": "autoaggregate"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Bluetooth"
+                }
+              },
+              "identifier": "bluetooth"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Bluetooth LE"
+                }
+              },
+              "identifier": "bluetoothle"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Built-in"
+                }
+              },
+              "identifier": "builtin"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "DisplayPort"
+                }
+              },
+              "identifier": "displayport"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "FireWire"
+                }
+              },
+              "identifier": "firewire"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "HDMI"
+                }
+              },
+              "identifier": "hdmi"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "PCI"
+                }
+              },
+              "identifier": "pci"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Thunderbolt"
+                }
+              },
+              "identifier": "thunderbolt"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "USB"
+                }
+              },
+              "identifier": "usb"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Virtual"
+                }
+              },
+              "identifier": "virtual"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Continuity Capture (Wired)"
+                }
+              },
+              "identifier": "continuityCaptureWired"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Continuity Capture (Wireless)"
+                }
+              },
+              "identifier": "continuityCaptureWireless"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Unknown"
+                }
+              },
+              "identifier": "unknown"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Sound Device - Connection Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.AudioDevice.TransportType",
+          "identifier": "TransportType",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension11AudioDeviceV13TransportTypeO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Jenny"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Short"
+                }
+              },
+              "identifier": "short"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Jane Doe"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Medium"
+                }
+              },
+              "identifier": "medium"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Ms. Jane Doe"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Long"
+                }
+              },
+              "identifier": "long"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "JD"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Abbreviated"
+                }
+              },
+              "identifier": "abbreviated"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Person Name Components Format Style"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.FormatPersonNameStyleAppEnum",
+          "identifier": "FormatPersonNameStyleAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension28FormatPersonNameStyleAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Unplugged"
+                }
+              },
+              "identifier": "unplugged"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Charging"
+                }
+              },
+              "identifier": "charging"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Full"
+                }
+              },
+              "identifier": "full"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Battery State Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.BatteryStateTypeAppEnum",
+          "identifier": "BatteryStateTypeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension23BatteryStateTypeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Nominal"
+                }
+              },
+              "identifier": "nominal"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Fair"
+                }
+              },
+              "identifier": "fair"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Serious"
+                }
+              },
+              "identifier": "serious"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Critical"
+                }
+              },
+              "identifier": "critical"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Thermal State"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.ThermalState_AppEnum",
+          "identifier": "ThermalState_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension20ThermalState_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Text"
+                }
+              },
+              "identifier": "text"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Number"
+                }
+              },
+              "identifier": "number"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Boolean"
+                }
+              },
+              "identifier": "boolean"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Dictionary / Array"
+                }
+              },
+              "identifier": "dictionaryOrArray"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Null"
+                }
+              },
+              "identifier": "null"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Dictionary - Value Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.DictionaryValueType_AppEnum",
+          "identifier": "DictionaryValueType_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension27DictionaryValueType_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "unknown"
+                }
+              },
+              "identifier": "unknown"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "portrait"
+                }
+              },
+              "identifier": "portrait"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "portraitUpsideDown"
+                }
+              },
+              "identifier": "portraitUpsideDown"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "landscapeLeft"
+                }
+              },
+              "identifier": "landscapeLeft"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "landscapeRight"
+                }
+              },
+              "identifier": "landscapeRight"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "faceUp"
+                }
+              },
+              "identifier": "faceUp"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "faceDown"
+                }
+              },
+              "identifier": "faceDown"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Device Orientation"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.DeviceOrientationAppEnum",
+          "identifier": "DeviceOrientationAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension24DeviceOrientationAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Good"
+                }
+              },
+              "identifier": "good"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Fair"
+                }
+              },
+              "identifier": "fair"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Poor"
+                }
+              },
+              "identifier": "poor"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Battery Condition"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.BatteryConditionAppEnum",
+          "identifier": "BatteryConditionAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension23BatteryConditionAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Creation Date"
+                }
+              },
+              "identifier": "creationDate"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Modification Date"
+                }
+              },
+              "identifier": "modificationDate"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Creation and Modification Date"
+                }
+              },
+              "identifier": "both"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Set File Date Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.SetFileDateTypeAppEnum",
+          "identifier": "SetFileDateTypeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension22SetFileDateTypeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "camelCase"
+                }
+              },
+              "identifier": "camelCase"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "PascalCase"
+                }
+              },
+              "identifier": "pascalCase"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "snake_case"
+                }
+              },
+              "identifier": "snakeCase"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "CONSTANT_CASE"
+                }
+              },
+              "identifier": "constantCase"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "dash-case"
+                }
+              },
+              "identifier": "dashCase"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "“Sø’r āē 拼!” → “sor-ae-pin”"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Slugify"
+                }
+              },
+              "identifier": "slugify"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "“I’m hungry!” → “Im hungry”"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Strip Punctuation"
+                }
+              },
+              "identifier": "stripPunctation"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "“I’m «very» hungry!” → “Im very hungry!”"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Strip Quotation Marks"
+                }
+              },
+              "identifier": "stripQuotationMarks"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "“<b>Hello</b>” → “Hello”"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Strip HTML"
+                }
+              },
+              "identifier": "stripHTML"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "“nǐ hǎo” → “ni hao”"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Strip Diacritics"
+                }
+              },
+              "identifier": "stripDiacritics"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "“Hello \"world\"” → “Hello \\\"world\\\"”"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "JSON Escape"
+                }
+              },
+              "identifier": "jsonEscapedString"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "“你好” → “nǐ hǎo”"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Transliterate to Latin"
+                }
+              },
+              "identifier": "transliterateToLatin"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Transliterate Latin to Arabic"
+                }
+              },
+              "identifier": "transliterateLatinToArabic"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Transliterate Latin to Cyrillic"
+                }
+              },
+              "identifier": "transliterateLatinToCyrillic"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Transliterate Latin to Greek"
+                }
+              },
+              "identifier": "transliterateLatinToGreek"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Transliterate Latin to Hebrew"
+                }
+              },
+              "identifier": "transliterateLatinToHebrew"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Transliterate Latin to Hangul"
+                }
+              },
+              "identifier": "transliterateLatinToHangul"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Transliterate Latin to Hiragana"
+                }
+              },
+              "identifier": "transliterateLatinToHiragana"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Transliterate Latin to Thai"
+                }
+              },
+              "identifier": "transliterateLatinToThai"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Transliterate Hiragana to Katakana"
+                }
+              },
+              "identifier": "transliterateHiraganaToKatakana"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Transliterate Mandarin to Latin"
+                }
+              },
+              "identifier": "transliterateMandarinToLatin"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Transformation"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.TransformationAppEnum",
+          "identifier": "TransformationAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension21TransformationAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Low"
+                }
+              },
+              "identifier": "low"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Medium"
+                }
+              },
+              "identifier": "medium"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "High"
+                }
+              },
+              "identifier": "high"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Device Motion Activity - Confidence Level"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.DeviceMotionActivityAppEntity.ConfidenceLevel",
+          "identifier": "ConfidenceLevel",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension29DeviceMotionActivityAppEntityV15ConfidenceLevelO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Path"
+                }
+              },
+              "identifier": "path"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "URL"
+                }
+              },
+              "identifier": "url"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "macOS-only"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Tilde Path"
+                }
+              },
+              "identifier": "tildePath"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "File Path Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.FilePathTypeAppEnum",
+          "identifier": "FilePathTypeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension19FilePathTypeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Base 2"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Binary"
+                }
+              },
+              "identifier": "2"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Base 8"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Octal"
+                }
+              },
+              "identifier": "8"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Base 10"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Decimal"
+                }
+              },
+              "identifier": "10"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "Base 16"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Hexadecimal"
+                }
+              },
+              "identifier": "16"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Number Base"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.NumberBase_AppEnum",
+          "identifier": "NumberBase_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension18NumberBase_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "contains"
+                }
+              },
+              "identifier": "contains"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "begins with"
+                }
+              },
+              "identifier": "beginsWith"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "ends with"
+                }
+              },
+              "identifier": "endsWith"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "matches regex"
+                }
+              },
+              "identifier": "regex"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "is"
+                }
+              },
+              "identifier": "is"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Filter Condition"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.FilterConditionAppEnum",
+          "identifier": "FilterConditionAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension22FilterConditionAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "A, B, and C"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "And"
+                }
+              },
+              "identifier": "and"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "A, B, or C"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Or"
+                }
+              },
+              "identifier": "or"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "List Format Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.ListFormatType_AppEnum",
+          "identifier": "ListFormatType_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension22ListFormatType_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "A, B, and C"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Standard"
+                }
+              },
+              "identifier": "standard"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "A, B, & C"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Short"
+                }
+              },
+              "identifier": "short"
+            },
+            {
+              "displayRepresentation": {
+                "subtitle": {
+                  "alternatives": [],
+                  "key": "A, B, C"
+                },
+                "title": {
+                  "alternatives": [],
+                  "key": "Narrow"
+                }
+              },
+              "identifier": "narrow"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "List Format Width"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.ListFormatWidth_AppEnum",
+          "identifier": "ListFormatWidth_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension23ListFormatWidth_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Subtraction"
+                }
+              },
+              "identifier": "subtraction"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Intersection"
+                }
+              },
+              "identifier": "intersection"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Union"
+                }
+              },
+              "identifier": "union"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Symmetric Difference"
+                }
+              },
+              "identifier": "symmetricDifference"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Operation Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.OperationTypeAppEnum",
+          "identifier": "OperationTypeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension20OperationTypeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Normal"
+                }
+              },
+              "identifier": "normal"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Always Round Up"
+                }
+              },
+              "identifier": "alwaysRoundUp"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Always Round Down"
+                }
+              },
+              "identifier": "alwaysRoundDown"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Number Rounding Mode"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.NumberRoundingModeAppEnum",
+          "identifier": "NumberRoundingModeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension25NumberRoundingModeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Username (macOS-only)"
+                }
+              },
+              "identifier": "username"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Name"
+                }
+              },
+              "identifier": "name"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Given Name"
+                }
+              },
+              "identifier": "givenName"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Family Name"
+                }
+              },
+              "identifier": "familyName"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Initials"
+                }
+              },
+              "identifier": "initials"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Shell"
+                }
+              },
+              "identifier": "shell"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Language Code"
+                }
+              },
+              "identifier": "languageCode"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Idle Time in Seconds (macOS-only)"
+                }
+              },
+              "identifier": "idleTime"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Is Administrator (macOS-only)"
+                }
+              },
+              "identifier": "isAdministrator"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "User Details Type"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.UserDetailsTypeAppEnum",
+          "identifier": "UserDetailsTypeAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension22UserDetailsTypeAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Every Day"
+                }
+              },
+              "identifier": "everyDay"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Weekdays"
+                }
+              },
+              "identifier": "weekdays"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Weekends"
+                }
+              },
+              "identifier": "weekends"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Mondays"
+                }
+              },
+              "identifier": "monday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Tuesdays"
+                }
+              },
+              "identifier": "tuesday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Wednesdays"
+                }
+              },
+              "identifier": "wednesday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Thursdays"
+                }
+              },
+              "identifier": "thursday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Fridays"
+                }
+              },
+              "identifier": "friday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Saturdays"
+                }
+              },
+              "identifier": "saturday"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Sundays"
+                }
+              },
+              "identifier": "sunday"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Weekday Filter"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.WeekdayFilter_AppEnum",
+          "identifier": "WeekdayFilter_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension21WeekdayFilter_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "First Item"
+                }
+              },
+              "identifier": "firstItem"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Last Item"
+                }
+              },
+              "identifier": "lastItem"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Item at Index"
+                }
+              },
+              "identifier": "index"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Items in Range"
+                }
+              },
+              "identifier": "range"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Random Items"
+                }
+              },
+              "identifier": "randomItems"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Remove from List Action"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.RemoveFromListActionAppEnum",
+          "identifier": "RemoveFromListActionAppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension27RemoveFromListActionAppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Ranking"
+                }
+              },
+              "identifier": "ranking"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Distance"
+                }
+              },
+              "identifier": "distance"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Sort"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.PointOfInterestSort_AppEnum",
+          "identifier": "PointOfInterestSort_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension27PointOfInterestSort_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Lock"
+                }
+              },
+              "identifier": "lock"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Unlock"
+                }
+              },
+              "identifier": "unlock"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Unlock All"
+                }
+              },
+              "identifier": "unlockAll"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "Lock Operation"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.LockOperation_AppEnum",
+          "identifier": "LockOperation_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension21LockOperation_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        },
+        {
+          "assistantDefinedSchemas": [],
+          "availabilityAnnotations": {
+            "LNPlatformNameWildcard": {
+              "introducedVersion": "*"
+            }
+          },
+          "cases": [
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Internet Shortcut (.url)"
+                }
+              },
+              "identifier": "url"
+            },
+            {
+              "displayRepresentation": {
+                "title": {
+                  "alternatives": [],
+                  "key": "Web Location (.webloc)"
+                }
+              },
+              "identifier": "webloc"
+            }
+          ],
+          "displayTypeName": {
+            "alternatives": [],
+            "key": "URL Shortcut Format"
+          },
+          "effectiveBundleIdentifiers": [],
+          "fullyQualifiedTypeName": "Intents_Extension.URLShortcutFileFormat_AppEnum",
+          "identifier": "URLShortcutFileFormat_AppEnum",
+          "isSystem": false,
+          "mangledTypeName": "17Intents_Extension29URLShortcutFileFormat_AppEnumO",
+          "mangledTypeNameByBundleIdentifier": {},
+          "visibilityMetadata": {
+            "assistantOnly": false,
+            "isDiscoverable": true
+          }
+        }
+      ],
       "infoPlistPath": "Contents/Extensions/Intents Extension.appex/Contents/Info.plist",
       "infoPlistSha256": "27aa03d929fd0d87b8ab75c4575c82caf6c392e70e64e1b4aeb66a942757851b",
       "metadataBytes": 456823,
@@ -37680,6 +43865,7 @@
     }
   ],
   "count": 227,
+  "enumCount": 65,
   "evidenceKind": "appintents-metadata-only",
   "nativeRuntimeVerified": false,
   "parameterCount": 570,

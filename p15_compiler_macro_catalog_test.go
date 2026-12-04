@@ -27,8 +27,18 @@ func TestP15CompilerMacroCatalogBoundary(t *testing.T) {
 	if err := json.Unmarshal(body, &frozen); err != nil {
 		t.Fatal(err)
 	}
-	if frozen.Total != 505 || frozen.Callables != 497 || frozen.Constructs != 8 || len(frozen.Entries) != 505 {
-		t.Fatal("frozen native catalog identity authority changed")
+	// The filename is historical. Original evidence must describe this source's
+	// complete identities before it can establish the compiler macro boundary.
+	var canonical = p15CurrentNativeCatalogIdentities(t)
+	var constructs int
+	for _, entry := range canonical {
+		if entry.construct {
+			constructs++
+		}
+	}
+	if frozen.Total != len(canonical) || frozen.Callables != len(canonical)-constructs ||
+		frozen.Constructs != constructs || len(frozen.Entries) != len(canonical) {
+		t.Fatal("recorded native catalog evidence does not match the current canonical partition")
 	}
 	type identity struct {
 		identifier string
@@ -38,6 +48,10 @@ func TestP15CompilerMacroCatalogBoundary(t *testing.T) {
 	for _, entry := range frozen.Entries {
 		if _, duplicate := expected[entry.Name]; duplicate || entry.Name == "" {
 			t.Fatalf("duplicate or empty frozen catalog identity: %q", entry.Name)
+		}
+		want, found := canonical[entry.Name]
+		if !found || entry.ShortcutIdentifier != want.identifier || entry.CompilerConstruct != want.construct {
+			t.Fatalf("recorded native catalog identity differs from current definitions: %s", entry.Name)
 		}
 		expected[entry.Name] = identity{entry.ShortcutIdentifier, entry.CompilerConstruct}
 	}
@@ -75,7 +89,7 @@ func TestP15CompilerMacroCatalogBoundary(t *testing.T) {
 			var before = maps.Clone(actions)
 			var catalog = buildActionCatalog()
 			if len(catalog) != len(expected) {
-				t.Fatalf("expected all 505 native catalog identities, got %d", len(catalog))
+				t.Fatalf("expected all %d current native catalog identities, got %d", len(expected), len(catalog))
 			}
 			var actual = make(map[string]identity, len(catalog))
 			for _, entry := range catalog {

@@ -83,8 +83,23 @@ func TestP15D01AllGeneratedSignaturesAndCategories(t *testing.T) {
 	for _, macro := range reg.CompilerMacros() {
 		macroNames = append(macroNames, macro.CallableName)
 	}
-	if len(reg.AllActions()) != 505 || strings.Join(macroNames, "\x00") != strings.Join(wantMacros, "\x00") {
+	if len(reg.AllActions()) == 0 || strings.Join(macroNames, "\x00") != strings.Join(wantMacros, "\x00") {
 		t.Fatalf("catalog/control inventory changed: %d native, macros=%v", len(reg.AllActions()), macroNames)
+	}
+	nativeNames := map[string]bool{}
+	for _, action := range reg.AllActions() {
+		if action == nil || action.CallableName == "" || nativeNames[action.CallableName] {
+			t.Fatal("native reference inventory contains a nil, unnamed or repeated action")
+		}
+		nativeNames[action.CallableName] = true
+	}
+	for _, name := range macroNames {
+		if nativeNames[name] {
+			t.Fatalf("compiler macro %s is included in the native total", name)
+		}
+	}
+	if strings.Count(text, fmt.Sprintf("**Total Actions:** %d  \n", len(nativeNames))) != 1 {
+		t.Fatal("generated native total differs from exact native membership")
 	}
 	if strings.Count(text, "\n### `") != len(all) {
 		t.Fatal("generated headings do not account for every native action and separate macro")

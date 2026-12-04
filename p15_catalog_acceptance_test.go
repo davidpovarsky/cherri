@@ -37,6 +37,7 @@ type p15CatalogMigration struct {
 	CompilerConstruct        bool                           `json:"compilerConstruct"`
 	BaselineDefinitionSHA256 string                         `json:"baselineDefinitionSha256,omitempty"`
 	CurrentDefinitionSHA256  string                         `json:"currentDefinitionSha256"`
+	NativeIdentityCorrection *p15CatalogNativeIdentityCorrection `json:"nativeIdentityCorrection,omitempty"`
 	Disposition              string                         `json:"disposition"`
 	Changes                  []p15CatalogDelta              `json:"changes,omitempty"`
 	Parameters               []p15CatalogParameterMigration `json:"parameterDispositions,omitempty"`
@@ -218,13 +219,18 @@ func p15ReconcileCatalogs(baseline, current []catalogActionInfo, reg *schema.Reg
 	if err != nil {
 		return nil, nil, err
 	}
+	corrections := make(map[string]*p15CatalogNativeIdentityCorrection)
 	for _, previous := range baseline {
 		entry, found := now[previous.Name]
 		if !found {
 			return nil, nil, fmt.Errorf("baseline identity %s was dropped", previous.Name)
 		}
-		if entry.ShortcutIdentifier != previous.ShortcutIdentifier {
-			return nil, nil, fmt.Errorf("baseline identity %s was retargeted", entry.Name)
+		correction, err := p15ReviewCatalogNativeIdentity(previous, entry)
+		if err != nil {
+			return nil, nil, err
+		}
+		if correction != nil {
+			corrections[entry.Name] = correction
 		}
 		if entry.CompilerConstruct != previous.CompilerConstruct {
 			return nil, nil, fmt.Errorf("baseline construct classification changed for %s", entry.Name)
@@ -265,6 +271,10 @@ func p15ReconcileCatalogs(baseline, current []catalogActionInfo, reg *schema.Reg
 			row.Disposition = "RETAINED_UNCHANGED"
 			if len(row.Changes) != 0 {
 				row.Disposition = "RETAINED_IDENTITY_WITH_DECLARED_METADATA_CHANGES"
+			}
+			if correction := corrections[entry.Name]; correction != nil {
+				row.NativeIdentityCorrection = correction
+				row.Disposition = "RETAINED_CALLABLE_WITH_REVIEWED_NATIVE_IDENTITY_CORRECTION"
 			}
 		}
 		rows = append(rows, row)

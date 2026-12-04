@@ -136,9 +136,6 @@ action 'properties.podcastshow' getPodcastDetail(variable podcast: 'WFInput', po
 // [Doc]: [Podcasts] Get Podcasts: Get users podcasts.
 action 'getpodcastsfromlibrary' getPodcasts()
 
-// [Doc]: [Podcasts] Follow Podcast: Follows a podcast or podcast feed URL. Accepts literal URLs and dynamic podcast input.
-action 'podcasts.subscribe' followPodcast(text podcast: 'WFInput'): variable
-
 // [Doc]: [Podcasts] Play Podcast
 action playPodcast(variable podcast: 'WFPodcastShow', text ?order: 'WFPodcastPlaybackOrder')
 

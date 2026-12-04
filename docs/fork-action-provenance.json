@@ -343,7 +343,10 @@
       "forkLocations": [
         "actions/calendar.cherri",
         "action.go",
-        "date_field_codec.go"
+        "date_field_codec.go",
+        "builtin_calendar_compose_test.go",
+        "tests/apple-builtin-calendar-metadata-20261204.json",
+        "docs/apple-runtime/builtins-calendar-20261204.md"
       ],
       "firstForkCommit": "ea304e0217d18e28ac63a9de575a751221d238f1",
       "change": "Added getTimeBetweenDates, addEvent, and addReminder action definitions with enum arguments to actions/calendar.cherri.",
@@ -352,7 +355,8 @@
       "notes": [],
       "supersededByUpstream": null,
       "history": [
-        "2026-11-20 e259c829fa0345702e0989a25b5bbac1296d1fa6: getTimeBetweenDates only: encode both Date reference fields through the existing WFTextTokenString encoder after actual native parameter-state A/B run44696174000; preserve explicit native bytes, literals/omission, public argument types and defaults. Clean local37-outcome replay and P12_PAR_09 strict dual roundtrip passed; original27-field runtime replay remains pending."
+        "2026-11-20 e259c829fa0345702e0989a25b5bbac1296d1fa6: getTimeBetweenDates only: encode both Date reference fields through the existing WFTextTokenString encoder after actual native parameter-state A/B run44696174000; preserve explicit native bytes, literals/omission, public argument types and defaults. Clean local37-outcome replay and P12_PAR_09 strict dual roundtrip passed; original27-field runtime replay remains pending.",
+        "2026-12-04 5e438a09b52d435f91110b92d01c9de18d68a5eb: addEvent only: append optional showWhenRun mapped to the original ShowWhenRun Boolean, with no Cherri default so omitted/nil fields stay absent. Preserve all nine previous parameter contracts and output/availability semantics. Original macOS27 provider definition26f3c9df proves WFSwitchParameter/native default true; action serialization/execution not observed. One focused build/schema gate passes101 named cases, including10 authored variants,80 strict Legacy/V2 XML/binary round-trip cells and8 invalid-input refusals; receipt a13f4c85b3e8a63cfac7281c2084bb681a8de64b66483a21813a460998f1e2b2. Independent source peer accepted. No generic compiler, Pure or Duration changes."
       ]
     },
     {
@@ -1699,6 +1703,765 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "changeBookAppearance",
+      "identifier": "com.apple.iBooksX.BookReaderChangeThemeIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/books-native.json",
+        "action.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/books-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "turnBookPage",
+      "identifier": "com.apple.iBooksX.BookReaderNavigatePagesIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/books-native.json",
+        "action.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/books-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openBooksCollection",
+      "identifier": "com.apple.iBooksX.OpenDefaultCollectionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/books-native.json",
+        "actions_apple_app_intents.go",
+        "decompile.go",
+        "action.go",
+        "semantic_import_planner.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add native Books collection selection with the observed dynamic-option dictionary, literal enum validation, narrowly scoped named import, and lossless fallback for other shapes.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/books-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openBooksView",
+      "identifier": "com.apple.iBooksX.OpenTabBarItemIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/books-native.json",
+        "actions_apple_app_intents.go",
+        "decompile.go",
+        "action.go",
+        "semantic_import_planner.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add native Books view selection with the observed dynamic-option dictionary, literal enum validation, narrowly scoped named import, and lossless fallback for other shapes.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/books-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "searchBooks",
+      "identifier": "com.apple.iBooksX.SearchBooksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/books-native.json"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/books-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openCalculator",
+      "identifier": "com.apple.calculator.LaunchCalculatorOpenIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/calculator-native.json",
+        "action.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/calculator-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "undoSendMail",
+      "identifier": "com.apple.mail.UndoSendMessageIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/mail-native.json"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/mail-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "changeNotesFolderView",
+      "identifier": "com.apple.Notes.ChangeFolderSettingLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/notes-native.json",
+        "action.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/notes-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "changeNotesSetting",
+      "identifier": "com.apple.Notes.ChangeSettingLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/notes-native.json",
+        "action.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/notes-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "closeNotesView",
+      "identifier": "com.apple.Notes.CloseAppLocationLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/notes-native.json",
+        "action.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/notes-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "createNotesFolder",
+      "identifier": "com.apple.Notes.CreateFolderLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/notes-native.json"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/notes-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "createNotesTag",
+      "identifier": "com.apple.Notes.CreateTagLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/notes-native.json"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/notes-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "emphasizeNotesSelection",
+      "identifier": "com.apple.Notes.EmphasisLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/notes-native.json",
+        "action.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/notes-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openNotesView",
+      "identifier": "com.apple.Notes.OpenAppLocationLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/notes-native.json",
+        "action.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/notes-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openNotesTopLevelFolder",
+      "identifier": "com.apple.Notes.OpenTopLevelFolderLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/notes-native.json",
+        "action.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/notes-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "setNotesParagraphStyle",
+      "identifier": "com.apple.Notes.SetParagraphStyleLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/notes-native.json",
+        "action.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/notes-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "createShortcutsFolder",
+      "identifier": "com.apple.shortcuts.CreateFolderAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/shortcuts-native.json"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/shortcuts-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "makeShortcut",
+      "identifier": "com.apple.shortcuts.CreateWorkflowAction",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-extended",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/shortcuts.cherri",
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/shortcuts-native.json"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Promote the existing declaration to its original native AppIntentDescriptor and per-instance UUID, make its native optional name optional, and preserve the existing open=true/default and output contract.",
+      "reason": "Existing declaration lacked the original AppIntentDescriptor metadata observed on macOS 27.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/shortcuts-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "changeVoiceMemoPlaybackSetting",
+      "identifier": "com.apple.VoiceMemos.ChangeRecordingPlaybackSetting",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/voicememos-native.json",
+        "action.go"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/voicememos-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "createVoiceMemosFolder",
+      "identifier": "com.apple.VoiceMemos.CreateFolder",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/voicememos-native.json"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Add the canonical callable action with original native descriptor, exact parameter keys and enum IDs, optional/default handling, and compiler-generated per-instance UUID.",
+      "reason": "Independent installed Apple metadata and native ToolKit registration establish this supported visible action, absent from the upstream baseline and prior canonical catalog.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/voicememos-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "searchVoiceMemos",
+      "identifier": "com.apple.VoiceMemos.SearchRecordings",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-extended",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/media.cherri",
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_native_test.go",
+        "testdata/apple-app-intents-native/voicememos-native.json"
+      ],
+      "firstForkCommit": "6f3bac2b78cc79d3b9742d35e0dfdb5709f36ab1",
+      "change": "Promote the existing declaration to its original native AppIntentDescriptor and per-instance UUID while preserving the prior array output contract.",
+      "reason": "Existing declaration lacked the original AppIntentDescriptor metadata observed on macOS 27.",
+      "evidence": "Original ToolKit outer registration: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor and parameter-state serialization: testdata/apple-app-intents-native/voicememos-native.json; source hashes and reproduction boundary: testdata/apple-app-intents-native/README.md.",
+      "notes": [
+        "Native metadata/parameter serialization only; action execution NOT_RUN and full Apple workflow export NOT_OBSERVED.",
+        "Historical coverage inventories remain separate; this entry does not close iOS 27 or signed device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "createJournalAudioEntry",
+      "identifier": "com.apple.journal.CreateEntryAudioIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_followup_test.go",
+        "testdata/apple-app-intents-native/batch02/journal-native.json"
+      ],
+      "firstForkCommit": "724a64e7ac13f9a1d63af3861a44c7be2e7bcc56",
+      "change": "Add Journal's original audio-entry action with its exact native descriptor, no invented parameters or output, and source-declared iOS 18/macOS 26 availability.",
+      "reason": "Original Apple source metadata and an independently observed public ToolKit registration identify this first-party action, absent from the prior canonical callable catalog.",
+      "evidence": "Original registered outer ID: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor/parameter serialization: testdata/apple-app-intents-native/batch02/journal-native.json; version/source hashes and acceptance boundary: testdata/apple-app-intents-native/batch02/README.md.",
+      "notes": [
+        "Original compiler, catalog and schema generator plus 161 named focused tests passed, including the previous 115 cases. Strict XML/binary Legacy/V2 round-trip and native parameter/descriptor comparisons passed.",
+        "Native action execution NOT_RUN; full Apple workflow export NOT_OBSERVED. Metadata serialization and compiler verification do not establish device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "generateShortcut",
+      "identifier": "com.apple.shortcuts.GenerateShortcutAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_followup_test.go",
+        "testdata/apple-app-intents-native/batch02/shortcuts-native.json"
+      ],
+      "firstForkCommit": "724a64e7ac13f9a1d63af3861a44c7be2e7bcc56",
+      "change": "Add Apple's shortcut-generation action with original required prompt, optional answer, omitted-default behavior, native descriptor and workflow-reference output.",
+      "reason": "Original Apple source metadata and an independently observed public ToolKit registration identify this first-party action, absent from the prior canonical callable catalog.",
+      "evidence": "Original registered outer ID: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor/parameter serialization: testdata/apple-app-intents-native/batch02/shortcuts-native.json; version/source hashes and acceptance boundary: testdata/apple-app-intents-native/batch02/README.md.",
+      "notes": [
+        "Original compiler, catalog and schema generator plus 161 named focused tests passed, including the previous 115 cases. Strict XML/binary Legacy/V2 round-trip and native parameter/descriptor comparisons passed.",
+        "Native action execution NOT_RUN; full Apple workflow export NOT_OBSERVED. Metadata serialization and compiler verification do not establish device acceptance."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "stopRunningShortcut",
+      "identifier": "com.apple.shortcuts.StopWorkflowAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "apple_app_intents_followup_test.go",
+        "testdata/apple-app-intents-native/batch02/shortcuts-native.json",
+        "testdata/apple-app-intents-native/batch02/ios-shortcuts-metadata-summary.json"
+      ],
+      "firstForkCommit": "724a64e7ac13f9a1d63af3861a44c7be2e7bcc56",
+      "change": "Add the original macOS running-context stop action with optional runningContextIdentifier and no output, preserving existing stop(), Nothing and output behavior.",
+      "reason": "Original Apple source metadata and an independently observed public ToolKit registration identify this first-party action, absent from the prior canonical callable catalog.",
+      "evidence": "Original registered outer ID: docs/apple-runtime/macos-27/toolkit-apple-actions.json; native descriptor/parameter serialization: testdata/apple-app-intents-native/batch02/shortcuts-native.json; version/source hashes and acceptance boundary: testdata/apple-app-intents-native/batch02/README.md.",
+      "notes": [
+        "Original compiler, catalog and schema generator plus 161 named focused tests passed, including the previous 115 cases. Strict XML/binary Legacy/V2 round-trip and native parameter/descriptor comparisons passed.",
+        "Native action execution NOT_RUN; full Apple workflow export NOT_OBSERVED. Metadata serialization and compiler verification do not establish device acceptance.",
+        "Conservatively Mac-only: the bounded original iOS 27/24A434 Shortcuts metadata contains GenerateShortcutAction but not StopWorkflowAction. This inventory absence is not proof of universal iOS unsupported status."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "4c40b39db1b3fbebc1be9ed6599bbaa1ff854430",
+      "evidence": "docs/apple-runtime/builtins-context-20261204.md; tests/apple-builtin-context-metadata-20261204.json; composed scoped evidence282 distinct named checks and192 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "getOnScreenContext",
+      "identifier": "is.workflow.actions.getonscreencontext",
+      "upstreamLocation": "actions_std.go (action absent at baseline)",
+      "forkLocations": [
+        "actions_std.go",
+        "actions_builtin_coverage.go",
+        "builtin_actions_context_test.go",
+        "tests/apple-builtin-context-metadata-20261204.json"
+      ],
+      "change": "Add native on-screen context authoring with15 verified content kinds,2 scopes, original defaults and action-local literal/stepper bounds.",
+      "reason": "The current Apple bundled provider defines this action, but the canonical catalog had no matching callable.",
+      "notes": [
+        "The V2 all-default shape omits its parameter dictionary and deliberately retains exact native fallback on import; explicit supported shapes recover the named callable.",
+        "Stepper1..100 is a native authoring metadata bound. The native decoder also tolerates0/101; no runtime rejection is claimed."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "4c40b39db1b3fbebc1be9ed6599bbaa1ff854430",
+      "evidence": "docs/apple-runtime/builtins-context-20261204.md; tests/apple-builtin-context-metadata-20261204.json; composed scoped evidence282 distinct named checks and192 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "findPlaces",
+      "identifier": "is.workflow.actions.searchlocalbusinesses",
+      "upstreamLocation": "actions_std.go (action absent at baseline)",
+      "forkLocations": [
+        "actions_std.go",
+        "actions_builtin_coverage.go",
+        "builtin_actions_context_test.go",
+        "tests/apple-builtin-context-metadata-20261204.json"
+      ],
+      "change": "Add native Find Places with optional location/radius, original quantity encoding, dynamic magnitude references and verified sort order.",
+      "reason": "The Apple action was absent from the named catalog; the native22-unit radius domain differs from the generic Length enumeration.",
+      "notes": [
+        "The action-local unit guard reuses its canonical native enumeration and does not change generic quantity or Duration behavior.",
+        "Location and radius defaults remain omitted to preserve current-location and locale-specific native behavior."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "4c40b39db1b3fbebc1be9ed6599bbaa1ff854430",
+      "evidence": "docs/apple-runtime/builtins-context-20261204.md; tests/apple-builtin-context-metadata-20261204.json; composed scoped evidence282 distinct named checks and192 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "switchWallpaper",
+      "identifier": "is.workflow.actions.posters.switch",
+      "upstreamLocation": "actions/settings.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/settings.cherri",
+        "builtin_actions_context_test.go",
+        "tests/apple-builtin-context-metadata-20261204.json"
+      ],
+      "change": "Add the original Switch Between Wallpapers action with native WFPoster input through the existing variable attachment codec.",
+      "reason": "The installed Apple provider and native wallpaper parameter state verify a missing named callable.",
+      "notes": [
+        "Native object serialization preserves the exact public synthetic ExtensionInput attachment.",
+        "Supporting device capability and wallpaper permissions remain native prerequisites; no wallpaper was changed."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "4c40b39db1b3fbebc1be9ed6599bbaa1ff854430",
+      "evidence": "docs/apple-runtime/builtins-context-20261204.md; tests/apple-builtin-context-metadata-20261204.json; composed scoped evidence282 distinct named checks and192 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "postToSharedAlbum",
+      "identifier": "com.apple.mobileslideshow.StreamShareService",
+      "upstreamLocation": "actions/photos.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/photos.cherri",
+        "builtin_actions_context_test.go",
+        "tests/apple-builtin-context-metadata-20261204.json"
+      ],
+      "change": "Add Post to Shared Album through Apple's original share-extension action and ImageInput attachment parameter.",
+      "reason": "The verified WFShareExtensionAction exists in Apple's bundled provider but had no matching canonical callable.",
+      "notes": [
+        "This is an original share-extension action, not an AppIntentDescriptor action.",
+        "No photo was posted or user content queried; tests verify authoring and structural native fidelity."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "3b1ecca09f4de3a72f52624efa8724fda10788c3",
+      "evidence": "docs/apple-runtime/builtins-media-settings-20261204.md; tests/apple-builtin-media-settings-metadata-20261204.json; 152 distinct named focused PASS checks including 96 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "setAlwaysOnDisplay",
+      "identifier": "is.workflow.actions.display.always-on.set",
+      "upstreamLocation": "actions/settings.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/settings.cherri",
+        "builtin_actions_media_settings_test.go",
+        "tests/apple-builtin-media-settings-metadata-20261204.json"
+      ],
+      "change": "Add native Always On Display setting through the original toggleSet macro with OnValue, optional ShowWhenRun and verified Desktop exclusion.",
+      "reason": "The native Apple definition and generated parameter states exist, but the canonical catalog lacked the set callable.",
+      "notes": [
+        "The original macro keeps status required and omits the native default operation key; its behavior is unchanged.",
+        "ShowWhenRun keeps the observed true default. Hardware capability and signed execution remain unverified."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "3b1ecca09f4de3a72f52624efa8724fda10788c3",
+      "evidence": "docs/apple-runtime/builtins-media-settings-20261204.md; tests/apple-builtin-media-settings-metadata-20261204.json; 152 distinct named focused PASS checks including 96 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "toggleAlwaysOnDisplay",
+      "identifier": "is.workflow.actions.display.always-on.set",
+      "upstreamLocation": "actions/settings.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/settings.cherri",
+        "builtin_actions_media_settings_test.go",
+        "tests/apple-builtin-media-settings-metadata-20261204.json"
+      ],
+      "change": "Expose the native toggle variant through the same original macro and action identifier, with operation toggle and no OnValue.",
+      "reason": "Native state serialization verifies a distinct toggle variant of the missing Always On Display action.",
+      "notes": [
+        "Two callables share one native identifier and are selected by their original parameter shapes.",
+        "The definition is excluded from macOS authoring using the existing !mac modifier; no display setting was changed."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "3b1ecca09f4de3a72f52624efa8724fda10788c3",
+      "evidence": "docs/apple-runtime/builtins-media-settings-20261204.md; tests/apple-builtin-media-settings-metadata-20261204.json; 152 distinct named focused PASS checks including 96 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "getiTunesArtistDetail",
+      "identifier": "is.workflow.actions.properties.itunesartist",
+      "upstreamLocation": "actions/media.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/media.cherri",
+        "builtin_actions_media_settings_test.go",
+        "tests/apple-builtin-media-settings-metadata-20261204.json"
+      ],
+      "change": "Add the native artist-property getter with WFInput, seven observed property keys and a consumable dynamic output.",
+      "reason": "Apple exposes a public WFContentItemPropertiesAction for iTunes artists without a matching named callable in the catalog.",
+      "notes": [
+        "The native enumeration is taken from the original generated parameter definition, not inferred from another content type.",
+        "Compilation and strict native import preserve output UUID references; no store service request was executed."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "3b1ecca09f4de3a72f52624efa8724fda10788c3",
+      "evidence": "docs/apple-runtime/builtins-media-settings-20261204.md; tests/apple-builtin-media-settings-metadata-20261204.json; 152 distinct named focused PASS checks including 96 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "getiTunesProductDetail",
+      "identifier": "is.workflow.actions.properties.itunesstore",
+      "upstreamLocation": "actions/media.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/media.cherri",
+        "builtin_actions_media_settings_test.go",
+        "tests/apple-builtin-media-settings-metadata-20261204.json"
+      ],
+      "change": "Add the native iTunes-product property getter with fifteen exact native property keys and the existing variable-input and result contracts.",
+      "reason": "The original Apple provider and state serializer verify a missing public iTunes-product callable.",
+      "notes": [
+        "Artist and product property domains remain distinct, including their invalid-choice rejection cases.",
+        "No default property, OS version, App Intent descriptor, Team identifier or UUID was invented."
+      ]
     }
   ],
   "infrastructure": [
@@ -5282,6 +6045,59 @@
       "change": "Add two opt-in original-DSL aliases for fixed Notes/Set. Reuse the unchanged published Title wire verifier primitives for native text, UUID, earlier named producer and UTF-16 attachment checks; add only exact Notes profile checks. Preserve Pure source/binary, Pack 141b9cc, Title module, original run and installed wrappers.",
       "evidence": "One original ARM64 Pure batch, five invocations, receipt 7276ee93f9b0a912f5a82e4f20a909b1c03b9a0001b1a7abc9badaa955e8edcd, no build/sign/native execution. Exact 15-action graph with 12 Notes setters, all parameter types/header/reference identities compared; original wrong-key and ShortcutInput outputs rejected; extra mode/dictionary Notes rejected by original compiler. The same 12 component methods pass in synthetic and actual-artifact modes, not 24 distinct identities. Actual-artifact receipt e0d4395d5493fb3d26bae25372e6efc1d69bd340ce218e6ed02f1fd6e65b7c65; independent source 19c8058c6bdd07f5844f3dbabaeaed817daa59f9ac752b44ce2379e13b6d5496 and execution 0b3ca422f871269bec1d24f56679f4b82c02264a5531f6fee65e86087dd1b13a.",
       "note": "Partial field coverage only. Metadata/parameter-state probes are not native Calendar/Reminders execution or physical iPadOS acceptance. Named producers are an authoring restriction. Unsupported property/mode/complex/input/AppIntent forms remain fail closed; original 15-action task stays open. Raw logs/unsigned artifacts remain in restricted custody, with only source and bounded summary/hash metadata newly published."
+    },
+    {
+      "name": "Native Actions enumeration retention and SortList literal support",
+      "firstForkCommit": "93ed734c523ce3533dff39549af00ae11b334a88",
+      "locations": [
+        "tools/actions-app/extract_discovery.py",
+        "tools/actions-app/source/4.0.1/actions-app-discovery.json",
+        "tools/actions-app/actions_app.py",
+        "tools/actions-app/consumer.py",
+        "tools/actions-app/tests/test_native_enums.py",
+        "tools/actions-app/tests/test_observed_parameters.py",
+        "tools/actions-app/README.md",
+        "skills/cherri-shortcuts/references/actions-app.md"
+      ],
+      "reason": "The original Actions 4.0.1 metadata contained 65 container-scoped enum definitions and 484 case records, but discovery omitted them and SortList authoring accepted only its single native-plist-observed value.",
+      "change": "Retain the complete original enums in the existing discovery artifact and expose exact parameter-to-enum links through the shared consumer. Extend only the established SortList string wire profile to the four native metadata case identifiers. Keep natural as the sole observed value, preserve all prior discovery fields and raw native observations, and reject unknown values before accepting output.",
+      "evidence": "Original discovery SHA256 b7ae529497094cf7f7636802918a090118da7348a7a7c14c16358bf2e2d62c04; original main/extension metadata SHA256 e5f1290d1bf43c86728d396bab16e76667aabefd788ef936718a9c2dadbd540d and 9b8ed9df8263aa549e7e649aefb28a363cca9f037176abdaea57123aedc705f3. 31 static controls passed; the corrected two compiler methods passed with exact four-value payloads in Legacy/V2 plus negative output-preservation controls. Reused clean compiler 0ad88122d5ad35cd939f5e1a47fcedaae460a819, binary SHA256 23c72e97ff7b5e2ab96964a9a2ebc9f10f9469112a997af8784c1699a91537f8. Corrected compiler receipt SHA256 e1f718085a4cf0ba5a70bc3b9ca3243c1100154b96cb4aab5b75986edfcfae7b. Independent peer source, original-enum and complete prior-discovery comparison accepted in Asana story 1221172645367471.",
+      "note": "The failed first four-invocation compiler batch remains retained; corrected Text-list fixtures and dialect-specific guard expectations required four further compiler invocations. V2 unknown literals are rejected by the existing adapter wire guard, not claimed as compiler rejection. Only natural was observed in an original Shortcut; the other three string cases are metadata-backed compiler qualification. No new action IDs, descriptors, defaults, native execution, signing, import, device acceptance, Pure, Duration, Go or SwiftUI changes. Shared generated consumer pins remain the integration owner's separate work."
+    },
+    {
+      "name": "Canonical consumer identities and mobile platform availability",
+      "firstForkCommit": "59f630b8af3aa8974ef821b3237773171f1c165a",
+      "locations": [
+        "mobile_compiler.go",
+        "p10_ssot_propagation_test.go",
+        "catalog_consumer_identity_test.go",
+        "internal/language/schema/generated_registry.go",
+        "docs/language-v2/actions-reference.md"
+      ],
+      "reason": "The mobile catalog omitted observed per-platform version bounds, and a historical fixed action count could not establish identity and metadata parity when verified native definitions were added.",
+      "change": "Copy platform bounds into each mobile catalog result; compare CLI, mobile and typed-schema identities to the original definition map and compiler constructs; verify source facts, causal drift rejection and map isolation. Regenerate the 530-action schema and reference through the existing generators in 9ef887d3bbb2adf7551d2a2a7cc15ba3f156564b.",
+      "evidence": "Original build, live catalog extraction, schema generate/verify and reference generate/check passed. The original provenance and mobile isolation methods passed in the first retained gate. After correcting test-only JSON object ordering with exact number tokens, the two affected parity methods and eight causal controls passed: receipt SHA256 e393a707f000543c549106fbecbe4ee3108852b1ed53ce1ce3484b06fc8c5d86. The prior two failures remain retained.",
+      "note": "Definitions remain the sole source of truth. This component includes no SwiftUI edit, Nothing/outputMode change, native execution, installed-consumer or release acceptance. Source provenance and the clean final binary require their own final integration receipt."
+    },
+    {
+      "name": "Original public Actions native examples and required rich-text references",
+      "firstForkCommit": "4c657ae85bb24ecfacab20ef4139ea7c5f3e0e66",
+      "locations": [
+        "tools/actions-app/source/4.0.1/actions-app-native-descriptors.json",
+        "tools/actions-app/actions_app.py",
+        "tools/actions-app/consumer.py",
+        "tools/actions-app/tests/test_public_native_examples.py",
+        "tools/actions-app/tests/test_actions_app.py",
+        "tools/actions-app/tests/test_actions_consumers.py",
+        "tools/actions-app/tests/test_observed_parameters.py",
+        "tools/actions-app/tests/test_native_enums.py",
+        "tools/actions-app/README.md",
+        "skills/cherri-shortcuts/references/actions-app.md"
+      ],
+      "reason": "RandomEmojiIntent and UseSystemFontInRichTextIntent existed in the original Actions 4.0.1 extension metadata but lacked reviewed native action identities and parameter wire evidence in the shared adapter.",
+      "change": "Append two sanitized observations from original Apple iCloud examples linked by the Actions author. Preserve the exact outer identifiers and AppIntentDescriptor fields, including the omitted installation flag. Enable the no-argument RandomEmoji call and the required richText direct-output attachment through the unchanged external declaration producer, consumer and compiler-output guards. Keep all prior nine observations, original 99 records and complete 4.0.1 discovery unchanged.",
+      "evidence": "Public original sources https://www.icloud.com/shortcuts/e3b39e37d8d6439db9119ebbff626958 (SHA256 0282743867de08deb393a91066976fde9beb5161ed3fca6c7eb92dc367635566) and https://www.icloud.com/shortcuts/03aecdb46eca496aaf996ebc625a0c54 (SHA256 7f6b71ddbd2e99e5327d984ae4500c1d7b1d9dca06ef37f3cb0e22d72967f380), linked from https://sindresorhus.com/actions. New observation source SHA256 714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166; complete prior-nine projection SHA256 96b6cda935025ee357ea06c2e448007f0135304e30960aa54a99c42e7de8a9dd. 54 static regression methods and two further comparator controls passed. Two authored Legacy/V2 workflows, 24 mutated-product refusals, four original-public typed-Plist round trips and four prior-output-preserving refusals have retained receipts. Exact compiler source ffa37ee1a03047ed5a904e563d04485cecc147f4, binary SHA256 af4957363f22a8633106522fafb53073ed497c1c12dbedff1b05b552b6a991b0. Independent read-only peer receipt SHA256 8ebe3b15dc273565461de245174171f38a9c81755f616fd90681e385f4ac48ff accepted all frozen source hashes, original joins, typed comparisons and failure accounting.",
+      "note": "Original provider version at creation is unknown; the metadata and activation boundary remains 4.0.1. Two initial test batches remain FAILED because of fixture/comparator and rejection-layer expectations; final targeted receipt SHA256 13141060035072a528931147fc40ed9cbb678d88269554e9f091f6e3afde345e passes. There were 31 CLI invocations in total including those attempts and one representative diagnostic. Typed Plist fidelity is verified without claiming binary byte identity. Provider inventories for authored tests were synthetic. No Go rebuild, shared importer/encoder change, signing, native import or execution, device acceptance, Pure, Duration or SwiftUI change. Root-owned generated consumers and release acceptance remain separate."
     }
   ]
 }

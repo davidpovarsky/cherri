@@ -1621,7 +1621,7 @@ func TestIsolatedP10R9DualSSoTPropagation(t *testing.T) {
 	}
 }
 
-// TestP10R9_CoreParityAcrossAllSurfaces verifies that all 505 canonical actions (497 callable + 8 constructs)
+// TestP10R9_CoreParityAcrossAllSurfaces verifies that all current canonical actions and constructs
 // are in 100% parity across EnsureCanonicalStandardActions, buildActionCatalog (--actions-json),
 // schema.DefaultRegistry, currentMobileActionCatalog, and DefaultReverseActionRegistry.
 func TestP10R9_CoreParityAcrossAllSurfaces(t *testing.T) {
@@ -1639,9 +1639,9 @@ func TestP10R9_CoreParityAcrossAllSurfaces(t *testing.T) {
 	mobCat := currentMobileActionCatalog()
 	v2Reg := schema.DefaultRegistry()
 
-	if len(cliCat) != 505 || len(mobCat) != 505 || len(v2Reg.AllActions()) != 505 {
-		t.Fatalf("expected 505 entries across CLI/Mobile/V2 registries, got cli=%d mob=%d v2=%d", len(cliCat), len(mobCat), len(v2Reg.AllActions()))
-	}
+	p15RequireCurrentNativeCatalog(t, cliCat)
+	p15RequireCurrentNativeCatalog(t, mobCat)
+	p15RequireCurrentNativeSchema(t, v2Reg)
 
 	callableCount := 0
 	constructCount := 0
@@ -1671,8 +1671,10 @@ func TestP10R9_CoreParityAcrossAllSurfaces(t *testing.T) {
 		}
 	}
 
-	if callableCount != 497 || constructCount != 8 {
-		t.Fatalf("expected 497 callable actions and 8 compiler constructs, got callable=%d construct=%d", callableCount, constructCount)
+	wantConstructs := len(compilerConstructCatalogEntries())
+	wantCallables := len(p15CurrentNativeCatalogIdentities(t)) - wantConstructs
+	if callableCount != wantCallables || constructCount != wantConstructs {
+		t.Fatalf("canonical partition differs: callable=%d/%d construct=%d/%d", callableCount, wantCallables, constructCount, wantConstructs)
 	}
 
 	if os.Getenv("CHERRI_P10R9_WRITE_MATRICES") == "1" {

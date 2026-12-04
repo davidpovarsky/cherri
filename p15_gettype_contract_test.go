@@ -66,6 +66,8 @@ func p15NativeTypeActions(t *testing.T) (string, string, map[string]p15NativeTyp
 }
 
 func TestP15GetTypeCatalogMatchesAppleFileMetadata(t *testing.T) {
+	// Initialize the independent standard definitions before the public route.
+	p15CurrentNativeCatalogIdentities(t)
 	fileID, inspectID, metadata := p15NativeTypeActions(t)
 	native := metadata[fileID]
 	if native.Name != "Get File of Type" || native.Input.ParameterKey != "WFInput" ||
@@ -93,9 +95,7 @@ func TestP15GetTypeCatalogMatchesAppleFileMetadata(t *testing.T) {
 	defineRawAction()
 	loadStandardActions()
 	catalog := buildActionCatalog()
-	if len(catalog) != 505 {
-		t.Fatalf("native catalog boundary changed: %d", len(catalog))
-	}
+	p15RequireCurrentNativeCatalog(t, catalog)
 	found := false
 	for _, action := range catalog {
 		if action.Name != "getType" {

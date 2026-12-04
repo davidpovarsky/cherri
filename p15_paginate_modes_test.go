@@ -283,7 +283,8 @@ func TestP15PaginateTraversalSchemaPreservesTypedContract(t *testing.T) {
 	if !reflect.DeepEqual(ids, want) {
 		t.Fatalf("parameter order/availability: %v", ids)
 	}
-	if len(reg.AllActions()) != 505 || isRemovableDiagnosticMacro("paginate") {
+	p15RequireCurrentNativeSchema(t, reg)
+	if isRemovableDiagnosticMacro("paginate") {
 		t.Fatal("catalog/profile contract changed")
 	}
 }

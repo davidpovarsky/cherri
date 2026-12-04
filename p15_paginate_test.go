@@ -61,9 +61,7 @@ func TestP15PaginateNativeMetadataAndPublicBoundary(t *testing.T) {
 			t.Fatalf("unbounded dynamic option: %s", parameter.ID)
 		}
 	}
-	if len(reg.AllActions()) != 505 {
-		t.Fatal("compiler macro changed native catalog denominator")
-	}
+	p15RequireCurrentNativeSchema(t, reg)
 	if isRemovableDiagnosticMacro("paginate") {
 		t.Fatal("semantic network traversal cannot be stripped in Release")
 	}

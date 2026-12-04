@@ -8,8 +8,9 @@ import (
 
 func TestCapabilitiesExposeCompilerMacrosWithoutInflatingNativeCatalog(t *testing.T) {
 	reg := schema.DefaultRegistry()
+	nativeActions := reg.AllActions()
 	caps := BuildCapabilities(reg)
-	if caps.ActionCount != 505 || caps.SchemaFingerprint != reg.Fingerprint() {
+	if len(nativeActions) == 0 || caps.ActionCount != len(nativeActions) || caps.SchemaFingerprint != reg.Fingerprint() {
 		t.Fatal("native contract changed")
 	}
 	if caps.MacroFingerprint != reg.CompilerMacroFingerprint() {

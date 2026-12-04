@@ -33,22 +33,6 @@ action mac v15 'makediskimage' makeSizedDiskImage(text name: 'VolumeName', varia
     "SizeToFit": false
 }
 
-enum musicImportEncoder {
-    'Default',
-    'AAC',
-    'AIFF',
-    'Lossless',
-    'MP3',
-    'WAV',
-}
-
-// [Doc]: [Music] Import Audio Files into Music: Imports audio files into Music. The encoder applies when re-encode is enabled.
-action mac 'importaudiofiles' importAudioFiles(
-    variable files: 'WFInput',
-    bool ?reencode: 'WFImportAudioFilesReencode' = false,
-    musicImportEncoder ?encoder: 'WFImportAudioFilesEncoder' = "Default"
-): array
-
 // [Doc]: [Device] Start Screensaver
 action mac startScreensaver()
 

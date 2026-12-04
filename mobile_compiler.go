@@ -562,6 +562,7 @@ func currentMobileActionCatalog() []mobileActionInfo {
 			NonMacOnly:         act.NonMacOnly,
 			MinVersion:         act.MinVersion,
 			MaxVersion:         act.MaxVersion,
+			PlatformVersions:   maps.Clone(act.PlatformVersions),
 			Builtin:            act.Builtin,
 			Custom:             act.Custom,
 			CompilerConstruct:  act.CompilerConstruct,

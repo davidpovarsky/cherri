@@ -22,6 +22,9 @@ import pathlib
 import re
 import sys
 
+import generate_catalog_and_pack_ledgers as catalog
+from verify_consumer_compatibility import load_generated_catalog_identities
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 
 
@@ -69,6 +72,16 @@ def check_consistency(
     if errors:
         return False, errors
 
+    try:
+        expected_catalog = load_generated_catalog_identities(
+            REPO_ROOT / "internal/language/schema/generated_registry.go")
+    except (OSError, UnicodeError, ValueError) as exc:
+        return False, [f"Independent generated catalog authority is invalid: {exc}"]
+    expected_total = len(expected_catalog)
+    expected_constructs = sum(row["compilerConstruct"] for row in expected_catalog.values())
+    expected_unique_idents = len({row["shortcutIdentifier"] for row in expected_catalog.values()
+                                  if row["shortcutIdentifier"]})
+
     # Apply synthetic mutation if requested (Part C5 — 7 required negative mutations)
     if mutate_mode == "c5_1_ledger_vs_crosswalk":
         crosswalk = json.loads(json.dumps(crosswalk))
@@ -82,7 +95,7 @@ def check_consistency(
     elif mutate_mode == "c5_4_unique_identifiers_mismatch":
         crosswalk = json.loads(json.dumps(crosswalk))
         crosswalk["reconciliationFormula"]["cherriToAppleMappingEquation"] = (
-            "505 Cherri catalog entries map to 381 unique ShortcutIdentifiers in the CLI catalog"
+            f"{expected_total} Cherri catalog entries map to {expected_unique_idents - 1} unique ShortcutIdentifiers in the CLI catalog"
         )
     elif mutate_mode == "c5_5_evidence_tier_inflated":
         matrix = json.loads(json.dumps(matrix))
@@ -91,7 +104,18 @@ def check_consistency(
     elif mutate_mode == "c5_6_markdown_stale_number":
         gap_md = gap_md.replace("`97` `NEW_NATIVE_ACTION`", "`100` `MISSING_HIGH_PRIORITY`")
     elif mutate_mode == "c5_7_parameter_matrix_vs_report":
-        cat_md = re.sub(r'\|\s*`optionalParams`\s*\|\s*`505`\s*\|\s*`8`\s*\|\s*`\d+`\s*\|', '| `optionalParams` | `505` | `8` | `505` |', cat_md)
+        dimension = next((row for row in matrix["summary"].get("parameterDimensionSummaries", [])
+                          if row.get("dimension") == "optionalParams"), None)
+        if dimension is None or type(dimension.get("eligible")) is not int:
+            errors.append("C5_7 requires the original optionalParams dimension fixture")
+        else:
+            prefix = f"| `optionalParams` | `{dimension['totalCatalog']}` | `{dimension['constructsExcluded']}` | "
+            before = prefix + f"`{dimension['eligible']}` |"
+            after = prefix + f"`{dimension['eligible'] + 1}` |"
+            if cat_md.count(before) != 1:
+                errors.append("C5_7 requires one exact original parameter summary row")
+            else:
+                cat_md = cat_md.replace(before, after, 1)
     elif mutate_mode == "report_verified":
         cov_report_md = cov_report_md.replace("| `COVERED_VERIFIED` | 0 |", "| `COVERED_VERIFIED` | 389 |")
     elif mutate_mode == "crosswalk_verified":
@@ -177,7 +201,26 @@ def check_consistency(
 
     # Ensure uniqueIdentifiersInCherriCatalog and cherriToAppleMappingEquation are consistent (Part C5 #4)
     m_entries = matrix.get("entries", [])
-    expected_unique_idents = len({e.get("shortcutIdentifier") for e in m_entries if e.get("shortcutIdentifier")})
+    callable_idents = [row["shortcutIdentifier"] for row in expected_catalog.values()
+                       if not row["compilerConstruct"] and row["shortcutIdentifier"]]
+    construct_idents = {row["shortcutIdentifier"] for row in expected_catalog.values()
+                        if row["compilerConstruct"] and row["shortcutIdentifier"]}
+    callable_frequencies = collections.Counter(callable_idents)
+    current_counts = {
+        "cherriCatalogTotalEntries": expected_total,
+        "cherriCallableActions": expected_total - expected_constructs,
+        "cherriCompilerConstructs": expected_constructs,
+        "uniqueIdentifiersInCherriCatalog": expected_unique_idents,
+        "uniqueCallableIdentifiersInCherriCatalog": len(callable_frequencies),
+        "uniqueConstructIdentifiersInCherriCatalog": len(construct_idents),
+        "sharedCallableIdentifiersCount": sum(count > 1 for count in callable_frequencies.values()),
+        "aliasCallableActionsOverSharedIdentifiers": sum(count - 1 for count in callable_frequencies.values()),
+    }
+    for field, count in current_counts.items():
+        try:
+            catalog.require_catalog_count(d, field, count, "crosswalk current catalog")
+        except ValueError as exc:
+            errors.append(str(exc))
     if d.get("uniqueIdentifiersInCherriCatalog") != expected_unique_idents:
         errors.append(
             f"Crosswalk uniqueIdentifiersInCherriCatalog={d.get('uniqueIdentifiersInCherriCatalog')} != {expected_unique_idents}"
@@ -187,15 +230,17 @@ def check_consistency(
         errors.append(
             f"Crosswalk cherriToAppleMappingEquation does not match uniqueIdentifiersInCherriCatalog ({expected_unique_idents}): {eq_map}"
         )
-    if "381 unique ShortcutIdentifiers" in eq_map:
-        errors.append("Crosswalk cherriToAppleMappingEquation contains stale hardcoded '381 unique ShortcutIdentifiers'")
+    if f"{expected_total} Cherri catalog entries" not in eq_map:
+        errors.append("Crosswalk cherriToAppleMappingEquation does not match current catalog cardinality")
 
-    # 3. 505 Catalog Coverage Matrix vs Execution Evidence
+    # 3. Complete Current Catalog Coverage Matrix vs Execution Evidence
     ev_entries = exec_ev.get("entries", [])
-    if len(m_entries) != 505 or len(ev_entries) != 505:
-        errors.append(f"Expected 505 entries in matrix ({len(m_entries)}) and execution evidence ({len(ev_entries)})")
+    try:
+        catalog.validate_matrix_catalog_counts(matrix, expected_catalog)
+        ev_by_name = catalog.validate_execution_catalog(exec_ev, expected_catalog)
+    except ValueError as exc:
+        errors.append(f"Current catalog identity/counter mismatch: {exc}")
     else:
-        ev_by_name = {e["name"]: e for e in ev_entries}
         for e in m_entries:
             nm = e["cherriName"]
             if nm not in ev_by_name:
@@ -281,9 +326,19 @@ def check_consistency(
     ms = matrix["summary"]
     if f"`{ms['structuralRoundTripVerifiedCount']} / {ms['totalEntries']}`" not in cat_md:
         errors.append("catalog-supported-by-compiler.md missing structuralRoundTripVerifiedCount")
-    cat_table_rows = re.findall(r"^\|\s*(\d+)\s*\|\s*`[^`]+`\s*\|\s*`(?:action|compilerConstruct)`\s*\|", cat_md, flags=re.MULTILINE)
-    if len(cat_table_rows) != 505:
-        errors.append(f"catalog-supported-by-compiler.md has {len(cat_table_rows)} action rows, expected 505")
+    cat_table_rows = re.findall(
+        r"^\|\s*(\d+)\s*\|\s*`([^`]+)`\s*\|\s*`(action|compilerConstruct)`\s*\|\s*`([^`]*)`\s*\|",
+        cat_md, flags=re.MULTILINE)
+    if len(cat_table_rows) != expected_total:
+        errors.append(f"catalog-supported-by-compiler.md has {len(cat_table_rows)} action rows, expected {expected_total}")
+    if [row[0] for row in cat_table_rows] != [str(i) for i in range(1, expected_total + 1)]:
+        errors.append("catalog-supported-by-compiler.md has missing or duplicated row indices")
+    try:
+        catalog.require_catalog_identities(
+            [{"name": name, "shortcutIdentifier": identifier, "compilerConstruct": kind == "compilerConstruct"}
+             for _, name, kind, identifier in cat_table_rows], expected_catalog, "catalog Markdown")
+    except ValueError as exc:
+        errors.append(str(exc))
     for pd in ms.get("parameterDimensionSummaries", []):
         row_prefix = f"| `{pd['dimension']}` | `{pd['totalCatalog']}` | `{pd['constructsExcluded']}` | `{pd['eligible']}` | `{pd['tested']}` | `{pd['pass']}` | `{pd['fail']}` | `{pd['notApplicable']}` | `{pd['notTested']}` |"
         if row_prefix not in cat_md:
@@ -298,8 +353,8 @@ def check_consistency(
         errors.append("pure-pack-portability.md contains stale hardcoded 352 or 389 count")
 
     # 9. task-evidence-matrix.md checks
-    if "`441`" not in task_md or "`505`" not in task_md:
-        errors.append("task-evidence-matrix.md missing 441 or 505 catalog counts")
+    if "`441`" not in task_md or f"`{expected_total}`" not in task_md:
+        errors.append(f"task-evidence-matrix.md missing historical Pure 441 or current catalog {expected_total} counts")
 
     # 10. p10r2-validation-results.json checks
     metrics = val_res.get("catalogMetrics", {})

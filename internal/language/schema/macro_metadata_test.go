@@ -1,13 +1,14 @@
 package schema
 
-import "testing"
+import (
+	"reflect"
+	"testing"
+)
 
 func TestCompilerMacroMetadataIsSeparateAndImmutable(t *testing.T) {
 	reg := DefaultRegistry()
 	nativeBefore := reg.Fingerprint()
-	if len(reg.AllActions()) != 505 {
-		t.Fatal("native catalog denominator changed")
-	}
+	nativeIdentitiesBefore := nativeCatalogTestIdentities(t, reg.AllActions())
 	macros := reg.CompilerMacros()
 	seen := map[string]bool{}
 	for i, m := range macros {
@@ -15,6 +16,9 @@ func TestCompilerMacroMetadataIsSeparateAndImmutable(t *testing.T) {
 			t.Fatal("duplicate macro name")
 		}
 		seen[m.CallableName] = true
+		if _, exists := nativeIdentitiesBefore[m.CallableName]; exists {
+			t.Fatalf("compiler macro %s counted as a native definition", m.CallableName)
+		}
 		if i > 0 && macros[i-1].CallableName >= m.CallableName {
 			t.Fatal("macro order is not stable")
 		}
@@ -36,6 +40,9 @@ func TestCompilerMacroMetadataIsSeparateAndImmutable(t *testing.T) {
 	macros[0].CallableName = "MUTATED"
 	if len(macros[0].Parameters) > 0 {
 		macros[0].Parameters[0].Label = "MUTATED"
+	}
+	if !reflect.DeepEqual(nativeIdentitiesBefore, nativeCatalogTestIdentities(t, reg.AllActions())) {
+		t.Fatal("macro descriptor access or mutation changed native identities")
 	}
 	if reg.CompilerMacroFingerprint() != fingerprint || reg.Fingerprint() != nativeBefore {
 		t.Fatal("caller mutated shared registry")

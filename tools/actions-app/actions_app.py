@@ -19,9 +19,9 @@ import tempfile
 SOURCE = Path(__file__).parent / "source/4.0.1/actions-app-intents.json"
 SOURCE_SHA256 = "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c062"
 DISCOVERY = Path(__file__).parent / "source/4.0.1/actions-app-discovery.json"
-DISCOVERY_SHA256 = "c97a98e809d03c26333f4fd48aa0a89ce7882825184a154a76452019a377e3eb"
+DISCOVERY_SHA256 = "b7ae529497094cf7f7636802918a090118da7348a7a7c14c16358bf2e2d62c04"
 NATIVE_DESCRIPTORS = Path(__file__).parent / "source/4.0.1/actions-app-native-descriptors.json"
-NATIVE_DESCRIPTORS_SHA256 = "96b6cda935025ee357ea06c2e448007f0135304e30960aa54a99c42e7de8a9dd"
+NATIVE_DESCRIPTORS_SHA256 = "714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166"
 VERSION = "4.0.1"
 BUNDLE = "com.sindresorhus.Actions"
 TEAM = "YG56YK5RN5"
@@ -58,11 +58,74 @@ def load_discovery(path: Path = DISCOVERY) -> dict:
             or result.get("providerBundleIdentifier") != BUNDLE
             or result.get("providerVersion") != VERSION
             or result.get("count") != 227 or len(rows) != 227
-            or result.get("parameterCount") != 570
+            or result.get("parameterCount") != 570 or result.get("enumCount") != 65
             or sum(len(row["parameters"]) for row in rows) != 570
             or len({(row["metadataContainerBundleIdentifier"], row["intentIdentifier"]) for row in rows}) != 227):
         raise GateError("E_DISCOVERY_INVENTORY", "The pinned container discovery inventory is inconsistent")
+    enumeration_index(result)
     return result
+
+
+def enumeration_index(discovery: dict) -> dict[tuple[str, str], dict]:
+    """Keep native enum identities scoped to the metadata container."""
+    containers = discovery.get("containers")
+    if not isinstance(containers, list):
+        raise GateError("E_ENUM_METADATA", "Enumeration containers are missing")
+    result = {}
+    for container in containers:
+        if not isinstance(container, dict):
+            raise GateError("E_ENUM_METADATA", "Invalid enumeration container")
+        bundle, enums = container.get("bundleIdentifier"), container.get("enums")
+        source_hash = container.get("metadataSha256")
+        if (not isinstance(bundle, str) or not bundle
+                or not isinstance(source_hash, str) or re.fullmatch(r"[0-9a-f]{64}", source_hash) is None
+                or not isinstance(enums, list) or type(container.get("enumCount")) is not int
+                or container["enumCount"] != len(enums)):
+            raise GateError("E_ENUM_METADATA", "The enumeration container differs from its source")
+        for enumeration in enums:
+            if (not isinstance(enumeration, dict)
+                    or not isinstance(enumeration.get("identifier"), str)
+                    or not enumeration["identifier"]):
+                raise GateError("E_ENUM_METADATA", "Invalid native enumeration identity")
+            key, cases = (bundle, enumeration["identifier"]), enumeration.get("cases")
+            if (key in result or not isinstance(cases, list) or not cases
+                    or any(not isinstance(case, dict) or not isinstance(case.get("identifier"), str)
+                           or not case["identifier"] for case in cases)
+                    or len({case["identifier"] for case in cases}) != len(cases)):
+                raise GateError("E_ENUM_METADATA", "Native enumeration identities/cases are ambiguous")
+            result[key] = {"metadataContainerBundleIdentifier": bundle,
+                           "metadataSourceSha256": source_hash,
+                           "discoverySha256": DISCOVERY_SHA256,
+                           "evidenceKind": "appintents-metadata-only",
+                           "nativeRuntimeVerified": False, "definition": enumeration}
+    if type(discovery.get("enumCount")) is not int or discovery["enumCount"] != len(result):
+        raise GateError("E_ENUM_METADATA", "The native enumeration inventory is inconsistent")
+    return result
+
+
+def parameter_enumeration(discovery: dict, native: dict, parameter: dict) -> dict | None:
+    value_type = parameter.get("valueType", {})
+    if not isinstance(value_type, dict) or "linkEnumeration" not in value_type:
+        return None
+    link = value_type["linkEnumeration"]
+    wrapper = link.get("wrapper") if isinstance(link, dict) else None
+    if (set(value_type) != {"linkEnumeration"}
+            or not isinstance(link, dict) or set(link) != {"wrapper"}
+            or not isinstance(wrapper, dict) or set(wrapper) != {"identifier"}
+            or not isinstance(wrapper["identifier"], str)):
+        raise GateError("E_ENUM_METADATA", "The parameter enumeration reference is malformed")
+    result = enumeration_index(discovery).get(
+        (native["metadataContainerBundleIdentifier"], wrapper["identifier"]))
+    if result is None:
+        raise GateError("E_ENUM_METADATA", "The parameter enumeration is missing from its own container")
+    return result
+
+
+def parameter_enum_values(parameter: dict) -> list[str]:
+    """Resolve accepted literals without relabeling metadata as wire observations."""
+    metadata = parameter.get("metadataEnum")
+    return ([case["identifier"] for case in metadata["definition"]["cases"]]
+            if metadata is not None else parameter["values"])
 
 
 def parameter_facts(parameters: list[dict]) -> list[dict]:
@@ -80,8 +143,8 @@ def load_native_descriptors(path: Path = NATIVE_DESCRIPTORS) -> dict:
     rows = result["observations"]
     if (result.get("schema") != "cherri.actions-app-native-descriptor-observations/v1"
             or result.get("evidenceKind") != "original-shortcut-binary-plist"
-            or result.get("nativeRuntimeVerified") is not False or len(rows) != 9
-            or len({row["shortcutActionIdentifier"] for row in rows}) != 9):
+            or result.get("nativeRuntimeVerified") is not False or len(rows) != 11
+            or len({row["shortcutActionIdentifier"] for row in rows}) != 11):
         raise GateError("E_NATIVE_DESCRIPTOR_INVENTORY", "The native descriptor observation inventory is inconsistent")
     return result
 
@@ -119,13 +182,16 @@ def load_authoring_source() -> list[dict]:
                          "sourceSha256": NATIVE_DESCRIPTORS_SHA256,
                          "sourceInputSha256": observation["sourceInputSha256"],
                          "sourceActionIndex": observation["sourceActionIndex"],
-                         "providerVersionAtCreation": native["providerVersionAtCreation"]}})
+                         "providerVersionAtCreation": native["providerVersionAtCreation"],
+                         **({"publicSource": observation["publicSource"]}
+                            if "publicSource" in observation else {})}})
     return rows
 
 
 def parameter_profiles() -> dict[str, dict]:
     """Join bounded native observations to metadata, without inferring defaults."""
-    metadata = {row["intentIdentifier"]: row for row in load_discovery()["actions"]}
+    discovery = load_discovery()
+    metadata = {row["intentIdentifier"]: row for row in discovery["actions"]}
     result = {}
     for observation in load_native_descriptors()["observations"]:
         profile = observation.get("parameterWireProfile")
@@ -140,16 +206,35 @@ def parameter_profiles() -> dict[str, dict]:
                 or profile.get("referenceProducerPrecedesConsumer") is not True
                 or profile.get("nativeRuntimeVerified") is not False):
             raise GateError("E_PARAMETER_EVIDENCE", "The native parameter profile does not match its source")
-        for parameter in profile["parameters"]:
+        parameters = []
+        for original_parameter in profile["parameters"]:
+            parameter = dict(original_parameter)
             if parameter["wireType"] not in {"single-output-text-token", "output-attachment",
                                              "positive-decimal-text", "observed-enum"}:
                 raise GateError("E_PARAMETER_EVIDENCE", "The observed parameter shape is not supported")
-            if parameter["wireType"] == "observed-enum" and (
-                    not parameter.get("values") or any(type(v) is not str or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_ -]*", v)
-                                                        for v in parameter["values"])):
-                raise GateError("E_PARAMETER_EVIDENCE", "The observed enumeration lacks literal evidence")
+            if parameter["wireType"] == "observed-enum":
+                values = parameter.get("values")
+                if (not isinstance(values, list) or not values
+                        or any(type(v) is not str or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_ -]*", v) for v in values)
+                        or len(set(values)) != len(values)):
+                    raise GateError("E_PARAMETER_EVIDENCE", "The observed enumeration lacks literal evidence")
+                parameter["observedValues"] = list(values)
+                # Only this existing profile has both an observed string wire
+                # value and the recovered native enumeration contract. Other
+                # discovery metadata does not grant authoring or defaults.
+                if native["intentIdentifier"] == "SortListIntent" and parameter["name"] == "sortType":
+                    original_metadata = next(p for p in native["parameters"] if p["name"] == parameter["name"])
+                    enumeration = parameter_enumeration(discovery, native, original_metadata)
+                    if enumeration is None:
+                        raise GateError("E_PARAMETER_EVIDENCE", "The observed sort parameter lacks native enum metadata")
+                    parameter["metadataEnum"] = enumeration
+                    accepted = parameter_enum_values(parameter)
+                    if (not set(values) <= set(accepted)
+                            or any(re.fullmatch(r"[A-Za-z][A-Za-z0-9_ -]*", v) is None for v in accepted)):
+                        raise GateError("E_PARAMETER_EVIDENCE", "Native enum metadata contradicts the observed string wire values")
+            parameters.append(parameter)
         result[observation["shortcutActionIdentifier"]] = {
-            **profile, "sourceSha256": NATIVE_DESCRIPTORS_SHA256,
+            **profile, "parameters": parameters, "sourceSha256": NATIVE_DESCRIPTORS_SHA256,
             "sourceInputSha256": observation["sourceInputSha256"],
             "sourceActionIndex": observation["sourceActionIndex"],
             "unobservedParameters": [p["name"] for p in native["parameters"] if p["name"] not in names]}
@@ -272,7 +357,7 @@ def catalog(rows: list[dict], state: dict | None = None, include_observed_parame
             "discoverySha256": DISCOVERY_SHA256, "metadataContainers": discovery["containers"],
             "nativeDescriptorsSha256": NATIVE_DESCRIPTORS_SHA256,
             "providerVersion": VERSION, "count": len(actions),
-            "parameterCount": sum(len(row["parameters"]) for row in actions),
+            "parameterCount": sum(len(row["parameters"]) for row in actions), "enumCount": discovery["enumCount"],
             "descriptorSourceCount": len(rows), "discoveryOnlyCount": len(actions) - len(rows),
             "callableCount": sum(a["canInsert"] for a in actions),
             "observedParameterProfileCount": len(profiles),
@@ -295,7 +380,7 @@ def library(rows: list[dict], state: dict, mode: str = "legacy", include_observe
             value_type = "variable" if kind == "output-attachment" else "text"
             if kind == "observed-enum":
                 value_type = callable_name(row) + parameter["name"][0].upper() + parameter["name"][1:] + "Observed"
-                definitions.append("enum " + value_type + " { " + ", ".join("'" + v + "'" for v in parameter["values"]) + " }")
+                definitions.append("enum " + value_type + " { " + ", ".join("'" + v + "'" for v in parameter_enum_values(parameter)) + " }")
             parameters.append(value_type + " " + parameter["name"] + ": '" + parameter["name"] + "'")
         declaration = "action '" + row["shortcutActionIdentifier"] + "' " + callable_name(row)
         if mode == "legacy":
@@ -321,7 +406,7 @@ def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, a
         if kind == "positive-decimal-text":
             valid = type(value) is str and re.fullmatch(r"0*[1-9][0-9]*", value) is not None
         elif kind == "observed-enum":
-            valid = type(value) is str and value in parameter["values"]
+            valid = type(value) is str and value in parameter_enum_values(parameter)
         else:
             serialization = "WFTextTokenString" if kind == "single-output-text-token" else "WFTextTokenAttachment"
             valid = (type(value) is dict and set(value) == {"Value", "WFSerializationType"}
@@ -343,7 +428,7 @@ def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, a
                 # These bounded profiles require an explicitly named producer.
                 valid = candidates[0][1].get("CustomOutputName") == reference["OutputName"]
         if not valid:
-            raise GateError("E_PARAMETER_WIRE", "The compiled parameter is outside the observed profile: " + parameter["name"])
+            raise GateError("E_PARAMETER_WIRE", "The compiled parameter is outside the supported profile: " + parameter["name"])
 
 
 def verify_descriptors(data: bytes, rows: list[dict], state: dict, include_observed_parameters: bool = False) -> int:
@@ -423,7 +508,8 @@ def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: 
                 raise GateError("E_COMPILER_CHANGED", "The compiler changed during compilation")
             os.replace(staged, output)
         return {"status": "COMPILED_UNSIGNED", "mode": mode, "sourceSha256": digest(original),
-                "metadataSha256": SOURCE_SHA256, "librarySha256": digest(declarations),
+                "metadataSha256": SOURCE_SHA256, "discoverySha256": DISCOVERY_SHA256,
+                "librarySha256": digest(declarations),
                 "compilerSha256": compiler_sha, "outputSha256": product_sha,
                 "providerActionCount": action_count,
                 "observedParameterProfilesEnabled": include_observed_parameters,
@@ -446,7 +532,7 @@ def main() -> int:
         command.add_argument("--provider-state", type=Path)
         command.add_argument("--platform", choices=PLATFORMS, default="macos")
         command.add_argument("--enable-observed-parameters", action="store_true",
-                             help="Enable only the four observed parameter profiles; native runtime remains unverified")
+                             help="Enable only observed parameter profiles; native runtime remains unverified")
     build.add_argument("source", type=Path)
     build.add_argument("--output", type=Path, required=True)
     build.add_argument("--compiler", type=Path, required=True)

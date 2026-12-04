@@ -13,9 +13,13 @@ Records all 41 verified negative mutation tests across:
 - Part E8 (8 mutations): Consumer Synchronization & Promotion Pipeline
 """
 
+import copy
 import json
 import pathlib
 import sys
+
+import generate_catalog_and_pack_ledgers as catalog
+from verify_consumer_compatibility import load_generated_catalog_identities
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 OUT_DIR = REPO_ROOT / "docs" / "apple-runtime" / "p10"
@@ -267,10 +271,10 @@ MUTATIONS = [
         "mutationId": "C5_4",
         "targetArea": "Part C — Ledger & Crosswalk Single Truth",
         "testName": "verify_ledger_consistency.py --mutate-check (c5_4_unique_identifiers_mismatch)",
-        "mutatedProperty": "Reconciliation formula cherriToAppleMappingEquation tampered with stale hardcoded '381 unique ShortcutIdentifiers'",
-        "expectedDetectionMechanism": "verify_ledger_consistency.py verifies dynamically computed unique identifiers count (390)",
-        "actualResult": "FAIL (formula contains stale hardcoded 381)",
-        "failingAssertionOrError": "Crosswalk cherriToAppleMappingEquation contains stale hardcoded '381 unique ShortcutIdentifiers'",
+        "mutatedProperty": "Reconciliation formula cherriToAppleMappingEquation tampered to current unique identifiers minus one",
+        "expectedDetectionMechanism": "verify_ledger_consistency.py verifies exact current generated unique identifiers",
+        "actualResult": "FAIL (formula differs from current generated identity authority)",
+        "failingAssertionOrError": "Crosswalk cherriToAppleMappingEquation does not match current unique identifiers",
         "executionCommand": "python tools/p10r3/verify_ledger_consistency.py --mutate-check",
         "status": "PASS",
     },
@@ -300,7 +304,7 @@ MUTATIONS = [
         "mutationId": "C5_7",
         "targetArea": "Part C — Ledger & Crosswalk Single Truth",
         "testName": "verify_ledger_consistency.py --mutate-check (c5_7_parameter_matrix_vs_report)",
-        "mutatedProperty": "catalog-supported-by-compiler.md parameter dimension summary tampered from 201 to 505 eligible",
+        "mutatedProperty": "catalog-supported-by-compiler.md parameter dimension eligible count increased by one from its actual original value",
         "expectedDetectionMechanism": "verify_ledger_consistency.py compares parameter dimension summaries between matrix and report",
         "actualResult": "FAIL (dimension row mismatch caught)",
         "failingAssertionOrError": "catalog-supported-by-compiler.md parameter dimension row mismatch for optionalParams",
@@ -484,17 +488,42 @@ MUTATIONS = [
         "mutationId": "E8_8",
         "targetArea": "Part E — Consumer Synchronization & Promotion Pipeline",
         "testName": "verify_consumer_compatibility.py --mutate-check (e8_8_compiler_action_count_drift)",
-        "mutatedProperty": "Compiler capabilities actionCount tampered from 505 to 504",
-        "expectedDetectionMechanism": "verify_consumer_compatibility.py verifies compiler actionCount == 505",
+        "mutatedProperty": "Compiler capabilities actionCount tampered to current generated catalog count minus one",
+        "expectedDetectionMechanism": "verify_consumer_compatibility.py verifies compiler actionCount against the complete current generated catalog",
         "actualResult": "FAIL in Compiler consumer",
-        "failingAssertionOrError": "actionCount == 505 failed",
+        "failingAssertionOrError": "actionCount differs from current generated catalog count",
         "executionCommand": "python tools/p10r3/verify_consumer_compatibility.py --mutate-check",
         "status": "PASS",
     },
 ]
 
 
+def current_catalog_mutations(expected_catalog, matrix):
+    """Bind existing mutation descriptions only after full source/matrix equality."""
+    catalog.validate_matrix_catalog_counts(matrix, expected_catalog)
+    total = len(expected_catalog)
+    unique = len({row["shortcutIdentifier"] for row in expected_catalog.values() if row["shortcutIdentifier"]})
+    dimension = next((row for row in matrix["summary"].get("parameterDimensionSummaries", [])
+                      if row.get("dimension") == "optionalParams"), None)
+    if dimension is None or type(dimension.get("eligible")) is not int:
+        raise ValueError("original optionalParams dimension is required for C5_7")
+    eligible = dimension["eligible"]
+    mutations = copy.deepcopy(MUTATIONS)
+    by_id = {row["mutationId"]: row for row in mutations}
+    by_id["C5_4"]["mutatedProperty"] = f"Reconciliation formula current unique identifiers tampered from {unique} to {unique - 1}"
+    by_id["C5_4"]["expectedDetectionMechanism"] = f"verify_ledger_consistency.py verifies exact current generated unique identifiers ({unique})"
+    by_id["C5_7"]["mutatedProperty"] = f"catalog-supported-by-compiler.md optionalParams eligible count tampered from {eligible} to {eligible + 1}"
+    by_id["E8_8"]["mutatedProperty"] = f"Compiler capabilities actionCount tampered from {total} to {total - 1}"
+    by_id["E8_8"]["expectedDetectionMechanism"] = f"verify_consumer_compatibility.py verifies compiler actionCount == current generated catalog {total}"
+    by_id["E8_8"]["failingAssertionOrError"] = f"actionCount == current generated catalog {total} failed"
+    return mutations
+
+
 def main():
+    expected_catalog = load_generated_catalog_identities(
+        REPO_ROOT / "internal/language/schema/generated_registry.go")
+    matrix = json.loads((OUT_DIR / "p10-505-catalog-coverage-matrix.json").read_text(encoding="utf-8"))
+    mutations = current_catalog_mutations(expected_catalog, matrix)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     summary = {
@@ -508,7 +537,7 @@ def main():
             "Part D4 (Canonical Structural Comparator)": 8,
             "Part E8 (Consumer Drift Detection)": 8,
         },
-        "mutations": MUTATIONS,
+        "mutations": mutations,
     }
 
     json_path = OUT_DIR / "p10r5-negative-mutation-matrix.json"
@@ -537,7 +566,7 @@ def main():
         "| :---: | :--- | :--- | :--- | :--- | :--- | :---: |",
     ]
 
-    for idx, m in enumerate(MUTATIONS, start=1):
+    for idx, m in enumerate(mutations, start=1):
         md_lines.append(
             f"| {idx} | `{m['mutationId']}` | {m['targetArea']} | {m['mutatedProperty']} | "
             f"{m['expectedDetectionMechanism']} | `{m['actualResult']}` | `{m['status']}` |"

@@ -2585,7 +2585,8 @@ func isActionRepresentable(action *ShortcutAction, def *actionDefinition) bool {
 				if _, isArr := val.([]any); isArr {
 					return false
 				}
-				if m, isMap := val.(map[string]any); isMap && !isReferenceValue(m) && m["WFSerializationType"] != "WFTextTokenString" {
+				if m, isMap := val.(map[string]any); isMap && !isReferenceValue(m) && m["WFSerializationType"] != "WFTextTokenString" &&
+					!isAppleBooksDynamicTargetState(action.WFWorkflowActionIdentifier, param.key, m) {
 					return false
 				}
 			}

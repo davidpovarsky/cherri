@@ -2,7 +2,7 @@
 """tools/p10r3/test_coverage_and_gates.py
 
 Unit and negative mutation tests verifying P10R4 corrective audit invariants:
-- PART A & B (F-01, F-02): 505 Catalog Coverage Matrix schema, 13 statuses, 7 coverage dimensions,
+- PART A & B (F-01, F-02): Current Catalog Coverage Matrix schema, 13 statuses, 7 coverage dimensions,
   evidenceTier anti-inflation, and 11-way ledger/crosswalk/report consistency.
 - PART C (F-03): 56 Release Gates (R01..R28, A01..A28), R22 granular blocker classes,
   R23 76d7225..HEAD + working tree, inputDependencyFingerprint verification, and 10 negative gate tests.
@@ -29,13 +29,19 @@ import generate_catalog_and_pack_ledgers as gen
 import run_release_gates as gates
 import verify_ledger_consistency as consistency
 import verify_or_generate_pack as pack_ver
+import verify_consumer_compatibility as compatibility
+import generate_negative_mutation_matrix as negative_matrix
+from verify_consumer_compatibility import load_generated_catalog_identities
 from test_protected_ios import TestReviewedProtectedIOS
+from test_catalog_identity import CurrentCatalogIdentityTests
 
 
 class TestP10CoverageAndGates(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.p10_dir = REPO_ROOT / "docs" / "apple-runtime" / "p10"
+        cls.expected_catalog = load_generated_catalog_identities(
+            REPO_ROOT / "internal/language/schema/generated_registry.go")
         cls.matrix = json.loads((cls.p10_dir / "p10-505-catalog-coverage-matrix.json").read_text(encoding="utf-8"))
         cls.schema = json.loads((cls.p10_dir / "coverage-evidence.schema.json").read_text(encoding="utf-8"))
         cls.crosswalk = json.loads((cls.p10_dir / "p10-apple-cherri-crosswalk.json").read_text(encoding="utf-8"))
@@ -45,10 +51,10 @@ class TestP10CoverageAndGates(unittest.TestCase):
 
     # --- PART A & B: Matrix Schema & Anti-Tautology ---
     def test_f01_matrix_passes_schema_and_has_real_execution_refs(self):
-        gen.validate_against_schema(self.matrix, self.schema)
-        self.assertEqual(len(self.matrix["entries"]), 505)
-        self.assertEqual(self.matrix["summary"]["structuralRoundTripVerifiedCount"], 505)
-        self.assertEqual(self.matrix["summary"]["parameterContractVerifiedCount"], 505)
+        gen.validate_against_schema(self.matrix, self.schema, self.expected_catalog)
+        self.assertEqual(len(self.matrix["entries"]), len(self.expected_catalog))
+        self.assertEqual(self.matrix["summary"]["structuralRoundTripVerifiedCount"], len(self.expected_catalog))
+        self.assertEqual(self.matrix["summary"]["parameterContractVerifiedCount"], len(self.expected_catalog))
         for e in self.matrix["entries"]:
             self.assertGreaterEqual(e["sourceLine"], 1)
             self.assertIn("TestP10_VerifyAndRecord505CatalogExecution", e["unitTestRef"])
@@ -69,32 +75,32 @@ class TestP10CoverageAndGates(unittest.TestCase):
         mutated = copy.deepcopy(self.matrix)
         mutated["entries"][0]["unitTestRef"] = "actions_catalog_test.go"
         with self.assertRaises(ValueError):
-            gen.validate_against_schema(mutated, self.schema)
+            gen.validate_against_schema(mutated, self.schema, self.expected_catalog)
 
     def test_f01_negative_mutation_invalid_source_line_fails_closed(self):
         mutated = copy.deepcopy(self.matrix)
         mutated["entries"][10]["sourceLine"] = 0
         with self.assertRaises(ValueError):
-            gen.validate_against_schema(mutated, self.schema)
+            gen.validate_against_schema(mutated, self.schema, self.expected_catalog)
 
     def test_f01_negative_mutation_invalid_decompile_mode_fails_closed(self):
         mutated = copy.deepcopy(self.matrix)
         mutated["entries"][5]["decompileMode"] = "native_or_lossless_rawAction"
         with self.assertRaises(ValueError):
-            gen.validate_against_schema(mutated, self.schema)
+            gen.validate_against_schema(mutated, self.schema, self.expected_catalog)
 
     def test_f01_negative_mutation_inflated_confirmed_runtime_fails_closed(self):
         mutated = copy.deepcopy(self.matrix)
         mutated["entries"][0]["evidenceTier"] = "APPLE_RUNTIME_VERIFIED"
         mutated["entries"][0]["appleRuntimeExecutedStatus"] = "NEEDS_EVIDENCE"
         with self.assertRaises(ValueError):
-            gen.validate_against_schema(mutated, self.schema)
+            gen.validate_against_schema(mutated, self.schema, self.expected_catalog)
 
         mutated_specimen = copy.deepcopy(self.matrix)
         mutated_specimen["entries"][0]["evidenceTier"] = "NATIVE_SPECIMEN_VERIFIED"
         mutated_specimen["entries"][0]["nativeSpecimenParityStatus"] = "NEEDS_EVIDENCE"
         with self.assertRaises(ValueError):
-            gen.validate_against_schema(mutated_specimen, self.schema)
+            gen.validate_against_schema(mutated_specimen, self.schema, self.expected_catalog)
 
     # --- PART B: Ledger, Crosswalk & 11-Surface Consistency ---
     def test_f02_denominator_crosswalk_arithmetic_and_ledger_truth(self):
@@ -118,11 +124,16 @@ class TestP10CoverageAndGates(unittest.TestCase):
             d["appleNewNativeActionIdentifiers"] + d["appleMissingAppIntentDescriptorIdentifiers"],
             d["appleUncoveredEligibleIdentifiers"],
         )
-        self.assertEqual(d["cherriCatalogTotalEntries"], 505)
-        self.assertEqual(d["cherriCallableActions"] + d["cherriCompilerConstructs"], 505)
-        self.assertEqual(d["uniqueIdentifiersInCherriCatalog"], 390)
-        self.assertEqual(d["uniqueCallableIdentifiersInCherriCatalog"], 382)
-        self.assertEqual(d["uniqueConstructIdentifiersInCherriCatalog"], 8)
+        current = self.expected_catalog.values()
+        self.assertEqual(d["cherriCatalogTotalEntries"], len(self.expected_catalog))
+        self.assertEqual(d["cherriCallableActions"] + d["cherriCompilerConstructs"], len(self.expected_catalog))
+        self.assertEqual(d["cherriCompilerConstructs"], sum(row["compilerConstruct"] for row in current))
+        self.assertEqual(d["uniqueIdentifiersInCherriCatalog"],
+                         len({row["shortcutIdentifier"] for row in current if row["shortcutIdentifier"]}))
+        self.assertEqual(d["uniqueCallableIdentifiersInCherriCatalog"],
+                         len({row["shortcutIdentifier"] for row in current if not row["compilerConstruct"] and row["shortcutIdentifier"]}))
+        self.assertEqual(d["uniqueConstructIdentifiersInCherriCatalog"],
+                         len({row["shortcutIdentifier"] for row in current if row["compilerConstruct"] and row["shortcutIdentifier"]}))
         self.assertEqual(
             d["uniqueCallableIdentifiersInCherriCatalog"] + d["aliasCallableActionsOverSharedIdentifiers"],
             d["cherriCallableActions"],
@@ -154,6 +165,121 @@ class TestP10CoverageAndGates(unittest.TestCase):
         ledger_copy[0]["status"] = "COVERED_VERIFIED"
         ok, errs = consistency.check_consistency(p10_dir=self.p10_dir, overrides={"p10-action-ledger.json": ledger_copy})
         self.assertFalse(ok)
+
+    def test_f01_generated_registry_identity_projection_rejects_corruption(self):
+        header = "// Code generated by tools/language-schema; DO NOT EDIT.\n\npackage schema\n\nfunc initDefaultRegistry() *Registry {\n"
+        entries = [
+            ("alpha", "example.shared", False),
+            ("beta", "example.shared", False),
+            ("construct", "example.construct", True),
+        ]
+        blocks = ["\t\t{\n" +
+                  f"\t\t\tID: {json.dumps(name)},\n\t\t\tCallableName: {json.dumps(name)},\n" +
+                  f"\t\t\tAppleIdentifier: {json.dumps(identifier)},\n\t\t\tCompilerConstruct: {str(kind).lower()},\n" +
+                  "\t\t},\n" for name, identifier, kind in entries]
+        fixture = header + "\tactions := []*ActionSchema{\n" + "".join(blocks) + "\t}\n\n\tenums := map[string][]string{\n\t}\n\n\treturn NewRegistry(actions, enums)\n}\n"
+        expected = {name: {"shortcutIdentifier": identifier, "compilerConstruct": kind}
+                    for name, identifier, kind in entries}
+        mutants = {
+            "missing_header": fixture.replace(header.splitlines()[0], "// different source", 1),
+            "empty_inventory": fixture.replace("".join(blocks), ""),
+            "duplicate_identity_same_count": fixture.replace(blocks[1], blocks[0], 1),
+            "inconsistent_id": fixture.replace('ID: "alpha",', 'ID: "different",', 1),
+            "outside_entry": fixture.replace("\tactions := []*ActionSchema{\n", "\tactions := []*ActionSchema{\nforeign\n", 1),
+            "unclosed_entry": fixture.replace("\t\t},\n", "", 1),
+            "malformed_duplicate_field": fixture.replace('\t\t\tID: "alpha",\n', '\t\t\tID: "alpha",\n\t\t\tID : "alpha",\n', 1),
+            "duplicate_inventory": fixture + fixture,
+        }
+        for key, literal in (("ID", '"alpha"'), ("CallableName", '"alpha"'),
+                             ("AppleIdentifier", '"example.shared"'), ("CompilerConstruct", "false")):
+            line = f"\t\t\t{key}: {literal},\n"
+            mutants["missing_" + key] = fixture.replace(line, "", 1)
+            mutants["duplicate_field_" + key] = fixture.replace(line, line + line, 1)
+        for key, literal, bad_values in (
+            ("ID", '"alpha"', ['""', "null", "7", '`alpha`']),
+            ("CallableName", '"alpha"', ['""', "false", '"\\u0000"']),
+            ("AppleIdentifier", '"example.shared"', ["null", "7", '"\\ud800"']),
+            ("CompilerConstruct", "false", ["null", "0", '"false"', "False"]),
+        ):
+            for index, value in enumerate(bad_values):
+                mutants[f"invalid_{key}_{index}"] = fixture.replace(f"{key}: {literal},", f"{key}: {value},", 1)
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "generated_registry.go"
+            path.write_text(fixture, encoding="utf-8")
+            self.assertEqual(load_generated_catalog_identities(path), expected)
+            for name, body in mutants.items():
+                with self.subTest(name=name):
+                    path.write_text(body, encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        load_generated_catalog_identities(path)
+
+    def test_f01_capability_count_and_e8_mutation_use_independent_current_source(self):
+        for total in (1, 3):
+            expected = {f"entry{i}": {"shortcutIdentifier": f"example.{i}", "compilerConstruct": False}
+                        for i in range(total)}
+            inp = {
+                "headSha": "a" * 40, "generatedCatalogIdentities": expected,
+                "capabilities": {"actionCount": total, "schemaFingerprint": "1" * 64,
+                                 "codecFingerprint": "2" * 64, "languageVersion": "2.0", "catalogSchemaVersion": "1.0"},
+                "cherriDocsReference": "**Schema Fingerprint:** `" + "1" * 64 + "`",
+                "skillManifest": {"schemaFingerprint": "1" * 64, "codecFingerprint": "2" * 64,
+                                  "languageVersion": "2.0", "catalogSchemaVersion": "1.0", "compilerCommit": "a" * 40},
+                "docsAvailable": False, "docsDir": "/synthetic/docs",
+                "iosBridgeSource": "//export CherriActionCatalog\nSchemaFingerprint: fp",
+                "mobileCompilerSource": "schema.DefaultRegistry()",
+                "iosCompilerSwift": "CherriActionCatalog() schemaFingerprint",
+                "previewPackageSpec": "git#" + "a" * 40, "previewLockResolved": "git#" + "a" * 40,
+                "previewAvailable": False, "packSha": compatibility.PACK_SHA,
+            }
+            with mock.patch.object(compatibility, "git", return_value=mock.Mock(returncode=0)), \
+                 mock.patch.object(compatibility, "is_ancestor", return_value=True):
+                def compiler_status(data):
+                    return next(row for row in compatibility.evaluate(data, run_pack_generator=False)
+                                if row["component"] == "Compiler")["status"]
+                self.assertEqual(compiler_status(inp), compatibility.PASS)
+                mutated = copy.deepcopy(inp)
+                compatibility.MUTATIONS["e8_8_compiler_action_count_drift"](mutated)
+                self.assertEqual(mutated["capabilities"]["actionCount"], total - 1)
+                self.assertEqual(compiler_status(mutated), compatibility.FAIL)
+                for value in (None, True, float(total), str(total), total + 1):
+                    with self.subTest(total=total, value=value):
+                        damaged = copy.deepcopy(inp)
+                        damaged["capabilities"]["actionCount"] = value
+                        self.assertEqual(compiler_status(damaged), compatibility.FAIL)
+
+    def test_f02_paired_report_drift_cannot_replace_generated_identity_authority(self):
+        ok, errors = consistency.check_consistency(p10_dir=self.p10_dir)
+        self.assertTrue(ok, errors)
+        execution = json.loads((self.p10_dir / "p10-505-execution-evidence.json").read_text(encoding="utf-8"))
+        matrix = copy.deepcopy(self.matrix)
+        original_name = matrix["entries"][0]["cherriName"]
+        matrix["entries"][0]["cherriName"] = "syntheticForeignCatalogEntry"
+        next(row for row in execution["entries"] if row["name"] == original_name)["name"] = "syntheticForeignCatalogEntry"
+        ok, errors = consistency.check_consistency(p10_dir=self.p10_dir, overrides={
+            "p10-505-catalog-coverage-matrix.json": matrix, "p10-505-execution-evidence.json": execution})
+        self.assertFalse(ok)
+        self.assertTrue(any("catalog identities differ" in error for error in errors), errors)
+        markdown = (self.p10_dir / "catalog-supported-by-compiler.md").read_text(encoding="utf-8")
+        self.assertIn(f"`{original_name}`", markdown)
+        markdown = markdown.replace(f"`{original_name}`", "`syntheticForeignCatalogEntry`", 1)
+        ok, errors = consistency.check_consistency(p10_dir=self.p10_dir, overrides={"catalog-supported-by-compiler.md": markdown})
+        self.assertFalse(ok)
+        self.assertTrue(any("catalog Markdown: catalog identities differ" in error for error in errors), errors)
+
+    def test_f02_negative_matrix_descriptions_follow_actual_current_catalog(self):
+        rows = negative_matrix.current_catalog_mutations(self.expected_catalog, self.matrix)
+        original = {row["mutationId"]: row for row in negative_matrix.MUTATIONS}
+        actual = {row["mutationId"]: row for row in rows}
+        self.assertEqual(len(rows), 41)
+        self.assertEqual(set(actual), set(original))
+        for name in set(original) - {"C5_4", "C5_7", "E8_8"}:
+            self.assertEqual(actual[name], original[name])
+        total = len(self.expected_catalog)
+        self.assertIn(f"from {total} to {total - 1}", actual["E8_8"]["mutatedProperty"])
+        damaged = copy.deepcopy(self.matrix)
+        damaged["entries"][0]["shortcutIdentifier"] = "synthetic.wrong.identifier"
+        with self.assertRaises(ValueError):
+            negative_matrix.current_catalog_mutations(self.expected_catalog, damaged)
 
     # --- PART C: 10 Negative Release Gate & Fingerprint Tests ---
     def test_c5_01_missing_gate_in_registry_fails_closed(self):

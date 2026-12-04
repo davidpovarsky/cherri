@@ -8,11 +8,39 @@ import (
 )
 
 func TestP15SchemaCanonicalLabels(t *testing.T) {
+	want := p15CurrentNativeCatalogIdentities(t)
 	catalog := p15SchemaJSON(t, p15SchemaRun(t, ".", "go", "run", ".", "--actions-json"))
 	actions, ok := catalog["actions"].([]any)
-	if !ok || len(actions) != 505 {
-		t.Fatalf("unexpected live action catalog: %T", catalog["actions"])
+	if !ok || len(actions) != len(want) {
+		t.Fatalf("unexpected live action catalog: %T with %d rows; current definitions require %d", catalog["actions"], len(actions), len(want))
 	}
+	var identities []catalogActionInfo
+	for _, raw := range actions {
+		entry, ok := raw.(map[string]any)
+		if !ok {
+			t.Fatal("live action catalog contains a non-object row")
+		}
+		name, ok := entry["name"].(string)
+		if !ok || name == "" {
+			t.Fatal("live action catalog contains an invalid name")
+		}
+		var identifier string
+		if raw, present := entry["shortcutIdentifier"]; present {
+			identifier, ok = raw.(string)
+			if !ok {
+				t.Fatalf("live catalog identifier has an invalid type for %s", name)
+			}
+		}
+		var construct bool
+		if raw, present := entry["compilerConstruct"]; present {
+			construct, ok = raw.(bool)
+			if !ok {
+				t.Fatalf("live catalog construct kind has an invalid type for %s", name)
+			}
+		}
+		identities = append(identities, catalogActionInfo{Name: name, ShortcutIdentifier: identifier, CompilerConstruct: construct})
+	}
+	p15RequireCurrentNativeCatalog(t, identities)
 	for _, raw := range actions {
 		action := raw.(map[string]any)
 		seen := map[string]bool{}

@@ -56,7 +56,8 @@ class ObservedParameterContract(unittest.TestCase):
     def test_exact_original_join_keeps_unobserved_parameters_disabled(self):
         profiles = adapter.parameter_profiles()
         self.assertEqual({adapter.BUNDLE + "." + n for n in (
-            "ColorIntent", "CreateColorImageIntent", "PickColorIntent", "SortListIntent")}, set(profiles))
+            "ColorIntent", "CreateColorImageIntent", "PickColorIntent", "SortListIntent",
+            "UseSystemFontInRichTextIntent")}, set(profiles))
         color = profiles[adapter.BUNDLE + ".ColorIntent"]
         self.assertEqual(1132, color["sourceActionIndex"])
         self.assertEqual("ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81", color["sourceInputSha256"])
@@ -67,11 +68,11 @@ class ObservedParameterContract(unittest.TestCase):
         self.assertTrue(all(p["nativeRuntimeVerified"] is False for p in profiles.values()))
 
     def test_optin_never_fabricates_blank_insertion_snippets(self):
-        for enabled, state, expected in [(False, self.state, 0), (True, None, 0), (True, self.state, 4)]:
+        for enabled, state, expected in [(False, self.state, 0), (True, None, 0), (True, self.state, 5)]:
             result = adapter.catalog(self.rows, state, enabled)
             self.assertEqual(expected, result["parameterizedCallableCount"])
-            self.assertEqual(4, result["observedParameterProfileCount"])
-            self.assertEqual(16 if state else 0, result["callableCount"])
+            self.assertEqual(5, result["observedParameterProfileCount"])
+            self.assertEqual(17 if state else 0, result["callableCount"])
             for row in result["actions"]:
                 if row["observedParameterProfile"]:
                     self.assertFalse(row["canInsert"])
@@ -86,7 +87,7 @@ class ObservedParameterContract(unittest.TestCase):
             for call in ("Color", "CreateColorImage", "PickColor", "SortList"):
                 self.assertNotIn(" appActions" + call + "(", default)
                 self.assertIn(" appActions" + call + "(", enabled)
-            self.assertIn("enum appActionsSortListSortTypeObserved { 'natural' }", enabled)
+            self.assertIn("enum appActionsSortListSortTypeObserved { 'natural', 'localized', 'localizedCaseInsensitive', 'number' }", enabled)
             self.assertNotIn("shouldSetOpacity:", enabled)
             self.assertNotIn("opacity:", enabled)
             self.assertNotIn("ascending:", enabled)
@@ -119,7 +120,7 @@ class ObservedParameterContract(unittest.TestCase):
             "numeric width": lambda w: parameters(w, 2).__setitem__("width", 32),
             "zero width": lambda w: parameters(w, 2).__setitem__("width", "0"),
             "negative height": lambda w: parameters(w, 2).__setitem__("height", "-1"),
-            "unobserved enum": lambda w: parameters(w, 4).__setitem__("sortType", "random"),
+            "unknown enum": lambda w: parameters(w, 4).__setitem__("sortType", "random"),
             "extra ascending default": lambda w: parameters(w, 4).__setitem__("ascending", True),
             "wrong envelope": lambda w: parameters(w, 3).__setitem__("initialColor", text_token(reference(SHADE_UUID, "shade"))),
             "unknown reference": lambda w: parameters(w, 1)["color"]["Value"]["attachmentsByRange"]["{0, 1}"].__setitem__("OutputUUID", "BBBBBBBB-CCCC-4DDD-8EEE-FFFFFFFFFFFF"),

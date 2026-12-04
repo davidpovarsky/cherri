@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "observationKind": "native-descriptor-and-parameter-state-serialization",
+  "actionExecution": "NOT_RUN",
+  "fullWorkflowSerialization": "NOT_OBSERVED",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+  "probeSHA256": "5df21eb5f5681ecc6c2fb21bcd76fb2ae3a0acb2726c24f7cc8c785f08b38b21",
+  "source": {
+    "app": "Mail.app",
+    "bundleIdentifier": "com.apple.mail",
+    "appVersion": "16.0",
+    "metadataPath": "/System/Applications/Mail.app/Contents/Resources/Metadata.appintents/extract.actionsdata",
+    "metadataSHA256": "38a9499eeed2e58679ad0a7704202d4f59cede34044cb46347d2e5f9c3c63357",
+    "infoPlistSHA256": "1ea36a2371a9c28d2aeaf5ed5f4047cfa8f8dbeadf7e07580ad0f6243b3875d0",
+    "actions": [
+      {
+        "outerIdentifier": "com.apple.mail.UndoSendMessageIntent",
+        "appIntentIdentifier": "UndoSendMessageIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": []
+      }
+    ]
+  },
+  "native": [
+    {
+      "outerIdentifier": "com.apple.mail.UndoSendMessageIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "UndoSendMessageIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": []
+    }
+  ]
+}

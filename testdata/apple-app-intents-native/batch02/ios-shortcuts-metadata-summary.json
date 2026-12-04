@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "observationKind": "filesystem-app-intents-metadata-summary",
+  "actionExecution": "NOT_RUN",
+  "simulatorLaunch": "NOT_PERFORMED",
+  "platform": {
+    "name": "iOS",
+    "version": "27.0",
+    "build": "24A434"
+  },
+  "source": {
+    "bundleIdentifier": "com.apple.shortcuts",
+    "appVersion": "10.0",
+    "appBuild": "5037.109",
+    "metadataRelativePath": "Applications/Shortcuts.app/Metadata.appintents/extract.actionsdata",
+    "metadataSHA256": "930413f36e811d0345f4c451ec33085d9f1f849c5773907810a3dde807310889",
+    "infoPlistSHA256": "73611c44e93207f30681d8c0e217379a7104091035355fe1e9f3ae44fe9a192d"
+  },
+  "actionIdentifiers": [
+    "AddShortcutToHomeScreenAction",
+    "ChangeShortcutIconAction",
+    "CreateFolderAction",
+    "CreateShortcutiCloudLinkAction",
+    "CreateWorkflowAction",
+    "DeleteWorkflowAction",
+    "GenerateShortcutAction",
+    "GetShortcutAttributesAction",
+    "MoveShortcutToFolderAction",
+    "OpenNavigationDestinationAction",
+    "OpenWorkflowAction",
+    "RenameShortcutAction",
+    "SearchShortcutsAction",
+    "SetShortcutAttributesAction"
+  ],
+  "scope": "All action mapping keys in this original runtime bundle, not the complete iOS action catalog"
+}

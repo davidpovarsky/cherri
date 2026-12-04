@@ -108,7 +108,7 @@ func parseInclude() {
 	includeOrigin := nativeGeneratedDocument
 	if startsWith("actions", includePath) && strings.Contains(includePath, "/") {
 		var actionCat = end(strings.Split(includePath, "/"))
-		includeFileBytes, includeReadErr = stdActions.ReadFile(fmt.Sprintf("actions/%s.cherri", actionCat))
+		includeFileBytes, includeReadErr = readStandardActionSource(fmt.Sprintf("actions/%s.cherri", actionCat))
 		if includeReadErr != nil {
 			parserError(fmt.Sprintf("Undefined actions include '%s'.", actionCat))
 		}

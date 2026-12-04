@@ -89,7 +89,7 @@ action 'filter.reminders' filterReminders(
 ): array
 
 // [Doc]: [Reminders] Open Reminders List
-action 'reminders.showlist' openRemindersList(variable list: 'WFList')
+action 'showlist' openRemindersList(variable list: 'WFList')
 
 // [Doc]: [Reminders] Add Quick Reminder
 action 'addquickreminder' addQuickReminder()

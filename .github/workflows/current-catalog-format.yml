@@ -1,0 +1,246 @@
+name: Current catalog source formatting
+
+on:
+  push:
+    branches:
+      - agent/cherri-p10r15-current-catalog-source-20261204
+
+permissions:
+  contents: read
+
+concurrency:
+  group: current-catalog-format-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  current-catalog-format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up the source formatter toolchain
+        uses: actions/setup-go@v3
+        with:
+          go-version: '1.27.4'
+          check-latest: false
+          cache: false
+
+      - name: Capture exact current catalog source formatting
+        id: current_gofmt
+        timeout-minutes: 7
+        env:
+          CHERRI_CURRENT_CATALOG_FORMAT_EVIDENCE: ${{ runner.temp }}/cherri-current-catalog-gofmt-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import hashlib, importlib.util, json, os, platform, re, shutil, stat, sys
+          
+          EXPECTED_BRANCH = 'refs/heads/agent/cherri-p10r15-current-catalog-source-20261204'
+          WORKFLOW = '.github/workflows/current-catalog-format.yml'
+          EXPECTED_INPUTS = {'action.go': {'bytes': 57857, 'gitBlob': 'ee35cf51280c2bfd41b0194e084605931280d87a', 'mode': '100644', 'sha256': '48120b9af2c9e1f230030f87e0ce0d7fc23d36bba34bc6ed1fa9837fdade4748'}, 'actions_apple_app_intents.go': {'bytes': 2117, 'gitBlob': '678acc4fa6008e42459e54036eff2d0843513d73', 'mode': '100644', 'sha256': '1888fe64f194ce35fc238a21cf8a540c68ff75cc18a524ae912daf4bbf13bf8f'}, 'actions_builtin_coverage.go': {'bytes': 5208, 'gitBlob': 'dbd414f51d1bf907745b3ba9f03f92dd3a591932', 'mode': '100644', 'sha256': 'e5cf44bc0926adffdc60888433f7aef80307b735b708409f669480fc05382d80'}, 'actions_std.go': {'bytes': 116784, 'gitBlob': '44017543c987bb339791aa6b2ac32e0285d35b16', 'mode': '100644', 'sha256': '94abf3b3735682a77ee8f65232a6dab7a1643fdc29b730423b7c184d6e66f510'}, 'apple_app_intents_followup_test.go': {'bytes': 12062, 'gitBlob': 'c5eb3dae7fdee5b31288d702941c6990210e7ac0', 'mode': '100644', 'sha256': '27b87ed0390fb26ab0ab85c3a7d5f9e1a30ad16c8a35fd96e9ff6205f1cdb86e'}, 'apple_app_intents_native_test.go': {'bytes': 25648, 'gitBlob': '5f17c94302a10c907e1ed9eab1a26ffc9470fd48', 'mode': '100644', 'sha256': 'e03fd7ca28c22adf2b5066f2d285b071c9743191b480d3ab770fec6113474519'}, 'builtin_actions_context_test.go': {'bytes': 14346, 'gitBlob': '7bb4c32925873088eeba0e44a5bfe1f0473fcb3d', 'mode': '100644', 'sha256': '99663738d88b7d5124858e4b9cda024fc7a7c8e885b5f5695a22facaf6792794'}, 'builtin_actions_media_settings_test.go': {'bytes': 14135, 'gitBlob': 'c11df1ef88171db92c1cb40c9c825721c79ff9fe', 'mode': '100644', 'sha256': '85eb22349efd4be79913e58ea4891c48b690c0a6d0c825935c4d35147e07daab'}, 'builtin_actions_native_test.go': {'bytes': 10541, 'gitBlob': '9dd63f24795f8c3c7c4e9ee981c89d4ab7e70bf0', 'mode': '100644', 'sha256': '391efe5867ef8cfa461505b5d212dc682df5182deb16188cc2aeafd58ec7cff0'}, 'builtin_calendar_compose_test.go': {'bytes': 7832, 'gitBlob': '6e8716da02d79f2b3147b5d376b4f96d2593da59', 'mode': '100644', 'sha256': '5307ddf0ffe8fecf4b74f547baac3ed0889a424eead7a83b97b8d7764f85b3c1'}, 'catalog_consumer_identity_test.go': {'bytes': 9240, 'gitBlob': 'ceda670170a4afb6ed9e6bba8b756b018918ae8b', 'mode': '100644', 'sha256': '71f8a044b7a3f9f8b2d2351ff5d5a7e05e376c85381c8e3bd22cd87a19283cae'}, 'decompile.go': {'bytes': 102535, 'gitBlob': 'fdac9b353eabfea983cedc9884d01a34df6f7d19', 'mode': '100644', 'sha256': '998e5113958de33666a8557ef7243c22d7e3449e344f06c5b1fb75f3747ca21b'}, 'includes.go': {'bytes': 6658, 'gitBlob': '4cf6166a966b0903e3beb4ac7da29da2de285c40', 'mode': '100644', 'sha256': '254c7dca591fcca825bea0a1a04cedaa413b77c5923cb3728c4023ae8772ea56'}, 'internal/language/protocol/macro_metadata_test.go': {'bytes': 1362, 'gitBlob': '02c7b3319cba25b37cfa0cb1b577c2600fd616f3', 'mode': '100644', 'sha256': 'b191fdfd31b7d8b11644f28d3e8c6a2a86dacdc64a24bf077ac2a38a263bb129'}, 'internal/language/protocol/protocol_test.go': {'bytes': 1623, 'gitBlob': '5c25aada364b49972e824888c052d2101b22202a', 'mode': '100644', 'sha256': 'bfc5e52f2f6450e13f8179411e1909c518bb221e295a0b829bc3fcee7310b35a'}, 'internal/language/schema/block_signature_test.go': {'bytes': 3119, 'gitBlob': '247dd9a4c70fc84c97c2e536416ad472af266592', 'mode': '100644', 'sha256': '087165afd673a9ecb2d4827e824f66651141680ef470d4f7c9177cf84f09ebee'}, 'internal/language/schema/macro_metadata_test.go': {'bytes': 2896, 'gitBlob': 'b5e2578108ffab4e8925f6c81975f6ed038d5f93', 'mode': '100644', 'sha256': '5d4be1af763e55791a978801ab867dd24348e2ee740141c3bc7b95c5349e3650'}, 'internal/language/schema/schema_test.go': {'bytes': 4654, 'gitBlob': '338012b2e2b13c58ddab4f65213f1615f02c7337', 'mode': '100644', 'sha256': '1ae0dc303582244643b8aadaf6923711aa71323f4ca9a17ff97de1d0dd22b0fe'}, 'mobile_compiler.go': {'bytes': 19788, 'gitBlob': 'f69622a4ed3b9b34fff3937748e8e31c680b6dc8', 'mode': '100644', 'sha256': '28c5d6d7d724757dc77dda62130b8e8f861edccc1c102f4b58bed29ad69b11a1'}, 'p10_catalog_execution_test.go': {'bytes': 27798, 'gitBlob': '838dfa2cb7b126ada05bc35732a9e885df372bd0', 'mode': '100644', 'sha256': 'e53c3ed73a00ee3bd84ba72e93916256b19a08e35592b6b6cfb7e5e74b08fb3f'}, 'p10_ssot_propagation_test.go': {'bytes': 45272, 'gitBlob': 'b6bbe456ec020a1998a5d18e3467046cefeda430', 'mode': '100644', 'sha256': '027c44160d4e86670d75946a5718a308071c85930c2334bc6821692f6abdbb38'}, 'p10_structural_roundtrip_test.go': {'bytes': 90313, 'gitBlob': '2292467edbc2a5a1263153bca28a9487620c90f5', 'mode': '100644', 'sha256': 'a41d991d0e9a7bedc04238d524043f5390c6df21915463a86e099f8c01a84072'}, 'p10r9_hybrid_test.go': {'bytes': 77817, 'gitBlob': '829a12a884754ad5b948be7f6e9ca274fdc0e135', 'mode': '100644', 'sha256': '7334d552268128104b404298dfa589319d596b83d48fb2ede0cf6b05155b6dac'}, 'p15_catalog_acceptance_test.go': {'bytes': 25131, 'gitBlob': '5750d0f0f4f571a516994b4c7c3c46346fe64d16', 'mode': '100644', 'sha256': 'b7c347197bf0bed338431c8a8004cdf2c71ff1b48d3752d54155c0c1df3b8834'}, 'p15_catalog_identity_migration_test.go': {'bytes': 7181, 'gitBlob': 'bc1cba46ef296ddba6ae59f3fc8c57516760de0a', 'mode': '100644', 'sha256': '8f61435c704eca2c2ba5ed8d40587827ce10e0f8e2ef3ac598bd57bfa611a5e9'}, 'p15_compiler_macro_catalog_test.go': {'bytes': 6273, 'gitBlob': '2c016adbfd8538c34f8e1ebf9832cf6738e2641d', 'mode': '100644', 'sha256': '958bb08b5ded7420df5e25b5ad438cc32039551b6842cc030347e5ee625c2867'}, 'p15_current_catalog_identity_test.go': {'bytes': 2489, 'gitBlob': '2758e8b8c200a607df8614dc7e44968e98b72495', 'mode': '100644', 'sha256': 'c71ec0a29521d99a660f94d6725e2d049549c69edad9da02d0cf45b11ce9b982'}, 'p15_debug_export_test.go': {'bytes': 11273, 'gitBlob': '19ab632ed643cff9bb9563552bb26096332feb81', 'mode': '100644', 'sha256': '0798f4246eec195798c14b2705db835b57effbdbe5b766b9ab5d7263ef7010c6'}, 'p15_distance_output_evidence_test.go': {'bytes': 5274, 'gitBlob': '40a8d6d66b42ce48ff8d2efc682517d2917d4963', 'mode': '100644', 'sha256': '99f1598dfe13ea79b0d55068423ac6eb005dcd7c8b36af68f3e33af65bc9d582'}, 'p15_gettype_contract_test.go': {'bytes': 8243, 'gitBlob': '12043047715f1cce1bd67325304e9590268f81c6', 'mode': '100644', 'sha256': '185c3e0adba092191cc1071c6d75b3c122c58448058ce8245f39ab9eefa0d34c'}, 'p15_paginate_modes_test.go': {'bytes': 11216, 'gitBlob': 'fbce9ede2ad00eda0b80b3181ab916f09c05ff05', 'mode': '100644', 'sha256': '20274b430889a232caf2d4c372039a3ac14c77afb33d8233713a8a6950fae87c'}, 'p15_paginate_test.go': {'bytes': 8022, 'gitBlob': '88b3c90f8b0147118221586c5307b63a6ea19199', 'mode': '100644', 'sha256': '4b1f83467b7928734be584276557028125ad7c943b7634025105ea704e0ed456'}, 'p15_platform_version_acceptance_test.go': {'bytes': 17603, 'gitBlob': 'f0595750987bbe24f0d41e21a135038494d4ced2', 'mode': '100644', 'sha256': 'be01e5252014bf653af83e250c7d35e67ebc3db8ebaca5c6583d743c492a5189'}, 'p15_schema_labels_recovery_test.go': {'bytes': 4011, 'gitBlob': '16c7cc1a9b241ad19d7ea494ade57d62cee2aaa5', 'mode': '100644', 'sha256': 'cb22d5da42f4563b01b85f8ffa7a13dd017320d3a51ec8be7c607979045624be'}, 'p15_standard_action_source_adapter_test.go': {'bytes': 11240, 'gitBlob': '68caa033eec007ab6d9730ac02ededd7b5b7260d', 'mode': '100644', 'sha256': '004c56e760843ad8ef164358aeccb92cab409ac11d9af9daa60586b4898abcbc'}, 'semantic_import_planner.go': {'bytes': 129962, 'gitBlob': '6cc8bd063ed6bb499c4454b79ca0038856641705', 'mode': '100644', 'sha256': 'cd9f77244205b1ebe8686a29a1662b0f8717d3ef80cdbbc5639dc3a4c8a0f142'}, 'standard_action_source_adapter.go': {'bytes': 6809, 'gitBlob': '17a66ff572f0b0741da29352eb7ee426f4dbb390', 'mode': '100644', 'sha256': 'edfc6a3f6a34bc0e3e69d2c57ae831939fa52d85079249f8fc293bddf14d41cc'}, 'tools/language-acceptance/ci_identity_execution.go': {'bytes': 46842, 'gitBlob': '14c896f6964bbd22d443c1bcd09b59a2884519e5', 'mode': '100644', 'sha256': '1371146d8b492c5870175c08c9880bd1bfdc66e838c2ba45cabd19b4a813f637'}, 'tools/language-acceptance/documentation_consumers_intake.go': {'bytes': 29363, 'gitBlob': '873c4c2b8d30e220b35c53b4382b24a99f264e8f', 'mode': '100644', 'sha256': '6f02d1ddd250b7cd33a683ef1d928c5af1c837e92cfb345872bd33136ab15233'}, 'tools/language-acceptance/documentation_site_identity_test.go': {'bytes': 14464, 'gitBlob': '5ffcacb72d7af5a499abb529064e0f837066902a', 'mode': '100644', 'sha256': 'fe64721daaff370b3edc923bec295bfd185a8115f3ea7a41216dd467779a06bb'}, 'tools/language-docs/macro_metadata_test.go': {'bytes': 973, 'gitBlob': '6d03cd6b7a8801c2fdba697025812c085f798da9', 'mode': '100644', 'sha256': '9c2593d0325637d8eb29f801938048b84dec036247414e76496370b4854402f1'}, 'tools/language-docs/p15_contract_test.go': {'bytes': 15809, 'gitBlob': 'e9daade0a6812bfb7db592b5aa246cf8d00abfb6', 'mode': '100644', 'sha256': 'aed9eda6791cddd9ce63f857f523edc563c235e4add402e628ac2ef8f64c8109'}}
+          SOURCE_PROPOSAL = {'bytes': 6403, 'sha256': '08c18dca5f2dfc97ccfa70adb4662112c3c866e9886a18d3f13a372253c96f69'}
+          SOURCE_MANIFEST = {'bytes': 78378, 'sha256': '6579ba8522de7ee9bcdc1b3a9f696701d6f7229c6ef598c4b2739524668ca3b5'}
+          HELPER_SHA256 = '4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85'
+          EXPECTED_GO_VERSION = 'go1.27.4'
+          
+          root = Path.cwd().resolve(strict=True)
+          assert os.name == 'posix' and platform.system() == 'Linux'
+          assert os.environ['GITHUB_REF'] == EXPECTED_BRANCH
+          assert re.fullmatch(r'[0-9a-f]{40}', os.environ['GITHUB_SHA'])
+          assert type(EXPECTED_INPUTS) is dict and 1 <= len(EXPECTED_INPUTS) <= 48
+          assert all(type(path) is str and path.endswith('.go') and not Path(path).is_absolute()
+                     and '..' not in Path(path).parts for path in EXPECTED_INPUTS)
+          for row in EXPECTED_INPUTS.values():
+              assert type(row) is dict and set(row) == {'bytes', 'gitBlob', 'mode', 'sha256'}
+              assert type(row['bytes']) is int and row['bytes'] > 0
+              assert row['mode'] in ('100644', '100755')
+              assert re.fullmatch(r'[0-9a-f]{40}', row['gitBlob']) and re.fullmatch(r'[0-9a-f]{64}', row['sha256'])
+          assert sum(row['bytes'] for row in EXPECTED_INPUTS.values()) <= 4194304
+          assert type(SOURCE_PROPOSAL) is dict and type(SOURCE_MANIFEST) is dict
+          for source in (SOURCE_PROPOSAL, SOURCE_MANIFEST):
+              assert type(source['bytes']) is int and source['bytes'] > 0
+              assert re.fullmatch(r'[0-9a-f]{64}', source['sha256'])
+          output = Path(os.environ['CHERRI_CURRENT_CATALOG_FORMAT_EVIDENCE'])
+          temporary = Path(os.environ['RUNNER_TEMP']).resolve(strict=True)
+          assert output.is_absolute() and output.parent.resolve(strict=True) == temporary
+          assert not os.path.lexists(output)
+          output.mkdir(mode=0o700)
+          assert output.resolve(strict=True) == output
+          
+          def identity(info):
+              return [info.st_dev, info.st_ino, info.st_mode, info.st_uid, info.st_gid,
+                      info.st_nlink, info.st_size, info.st_mtime_ns, info.st_ctime_ns]
+          
+          def stable(path):
+              path = Path(path)
+              before = path.lstat()
+              assert path.resolve(strict=True) == path and stat.S_ISREG(before.st_mode)
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+              try:
+                  assert identity(os.fstat(fd)) == identity(before)
+                  with os.fdopen(fd, 'rb', closefd=False) as stream:
+                      raw = stream.read()
+                  assert identity(os.fstat(fd)) == identity(before) == identity(path.lstat())
+              finally:
+                  os.close(fd)
+              return {'path': str(path), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
+                      'gitBlob': hashlib.sha1(('blob %d\0' % len(raw)).encode() + raw).hexdigest(),
+                      'mode': '100755' if before.st_mode & 0o111 else '100644', 'identity': identity(before)}, raw
+          
+          helper_path = root / 'tools/ci/distinct_functions/owned_source_process.py'
+          helper_pin, helper_bytes = stable(helper_path)
+          assert helper_pin['bytes'] == 13465 and helper_pin['sha256'] == HELPER_SHA256
+          assert helper_pin['gitBlob'] == '1b9eb163cbf01bedf7087a896ebaf37a6568249c'
+          spec = importlib.util.spec_from_file_location('legacy_hosted_formatter_owned_process', helper_path)
+          helper = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(helper)
+          
+          paths = sorted(EXPECTED_INPUTS) + ['tools/ci/distinct_functions/owned_source_process.py', WORKFLOW]
+          assert len(set(paths)) == len(paths)
+          go_path = Path(shutil.which('go')).resolve(strict=True)
+          gofmt_path = Path(shutil.which('gofmt')).resolve(strict=True)
+          assert go_path.parent == gofmt_path.parent and go_path.parent.name == 'bin'
+          env = dict(os.environ)
+          env.update(GOTOOLCHAIN='local', GOPROXY='off', GOSUMDB='off', GOWORK='off', PYTHONDONTWRITEBYTECODE='1')
+          result = {'schema': 'cherri-current-catalog-hosted-gofmt-originals/1', 'status': 'FAIL',
+                    'source': os.environ['GITHUB_SHA'], 'ref': os.environ['GITHUB_REF'],
+                    'runId': os.environ['GITHUB_RUN_ID'], 'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                    'host': {'provider': 'GitHub Actions', 'system': platform.system(), 'machine': platform.machine()},
+                    'sourceProposal': SOURCE_PROPOSAL, 'sourceManifest': SOURCE_MANIFEST,
+                    'profile': {'wholeSeconds': 360, 'maximumSourceFiles': 48, 'formatterChildSeconds': 5, 'metadataChildSeconds': 10,
+                                'cleanupSeconds': 5, 'finalReserveSeconds': 30, 'outputBytes': 16777216},
+                    'commands': [], 'formatted': [], 'testsExecuted': 0, 'buildsExecuted': 0,
+                    'checkoutMutations': 0, 'OracleQualification': False, 'wholeProjectAcceptance': False}
+          before = None
+          tools_before = None
+          
+          def snapshot():
+              return {path: stable(root / path)[0] for path in paths}
+          
+          def monitor():
+              assert sum(p.stat().st_size for p in output.rglob('*') if p.is_file()) <= 16777216
+          
+          def run(name, argv, seconds):
+              row = helper.run_owned(argv, cwd=root, env=env, output=output, name=name,
+                                     budget=budget, seconds=seconds, monitor=monitor)
+              result['commands'].append(row)
+              return helper.require_success(row)
+          
+          try:
+              with helper.WholeBudget(360, cleanup_seconds=5, final_reserve=30) as budget:
+                  try:
+                      before = snapshot()
+                      for path, expected in EXPECTED_INPUTS.items():
+                          assert all(before[path][key] == expected[key] for key in ('bytes', 'sha256', 'gitBlob', 'mode')), path
+                      assert before['tools/ci/distinct_functions/owned_source_process.py'] == helper_pin
+                      tools_before = {'go': stable(go_path)[0], 'gofmt': stable(gofmt_path)[0]}
+                      helper.original(output / 'source.before.original.json', before)
+                      helper.original(output / 'tools.before.original.json', tools_before)
+                      for path in paths:
+                          destination = output / 'input-originals' / path
+                          destination.parent.mkdir(parents=True, exist_ok=True)
+                          pin, raw = stable(root / path)
+                          assert pin == before[path]
+                          helper.original(destination, raw)
+                      run('source-before', ['git', 'log', '-1', '--format=%H%n%T'], 10)
+                      head = (output / 'source-before.stdout.original').read_text().splitlines()
+                      assert len(head) == 2 and head[0] == result['source'] and re.fullmatch(r'[0-9a-f]{40}', head[1])
+                      result['tree'] = head[1]
+                      run('index-before', ['git', 'ls-files', '-s', '-z', '--', *paths], 10)
+                      index_rows = (output / 'index-before.stdout.original').read_bytes().split(b'\0')
+                      assert index_rows[-1] == b''
+                      indexed = {}
+                      for raw in index_rows[:-1]:
+                          prefix, name = raw.split(b'\t', 1)
+                          mode, git_blob, stage = prefix.decode().split()
+                          name = name.decode('utf-8')
+                          assert stage == '0' and name not in indexed
+                          indexed[name] = {'mode': mode, 'gitBlob': git_blob}
+                      assert set(indexed) == set(paths)
+                      assert all(indexed[p] == {key: before[p][key] for key in ('mode', 'gitBlob')} for p in paths)
+                      run('source-status-before', ['git', 'status', '--porcelain=v1', '--untracked-files=all'], 10)
+                      assert not (output / 'source-status-before.stdout.original').read_bytes()
+                      run('go-version', [str(go_path), 'version'], 10)
+                      version = (output / 'go-version.stdout.original').read_text().strip()
+                      assert version == 'go version ' + EXPECTED_GO_VERSION + ' linux/amd64'
+                      result['goVersion'] = version
+                      for number, path in enumerate(sorted(EXPECTED_INPUTS), 1):
+                          name = 'gofmt-%02d-%s' % (number, Path(path).name)
+                          row = run(name, [str(gofmt_path), str(root / path)], 5)
+                          assert row['stderr']['bytes'] == 0
+                          formatted = (output / (name + '.stdout.original')).read_bytes()
+                          assert len(formatted) > 0
+                          pin, original = stable(root / path)
+                          assert pin == before[path]
+                          destination = output / 'formatted-originals' / path
+                          destination.parent.mkdir(parents=True, exist_ok=True)
+                          output_pin = helper.original(destination, formatted)
+                          result['formatted'].append({'repositoryPath': path, 'input': before[path],
+                                                      'formatted': dict(output_pin, path=str(destination)),
+                                                      'sourceIdentical': formatted == original, 'process': row})
+                      run('source-diff-after', ['git', 'diff', '--exit-code', 'HEAD', '--'], 10)
+                      run('source-status-after', ['git', 'status', '--porcelain=v1', '--untracked-files=all'], 10)
+                      assert not (output / 'source-status-after.stdout.original').read_bytes()
+                      run('source-after', ['git', 'log', '-1', '--format=%H%n%T'], 10)
+                      assert (output / 'source-after.stdout.original').read_bytes() == (output / 'source-before.stdout.original').read_bytes()
+                      assert len(result['formatted']) == len(EXPECTED_INPUTS) and len(result['commands']) == len(EXPECTED_INPUTS) + 7
+                      result['status'] = ('PASS_HOSTED_GOFMT_ORIGINALS_SOURCE_IDENTICAL'
+                                          if all(row['sourceIdentical'] for row in result['formatted'])
+                                          else 'FORMATTED_SOURCE_DIFFERS')
+                  except BaseException as error:
+                      result['status'] = 'FAIL'
+                      result['error'] = {'type': type(error).__name__, 'message': str(error)}
+                  finally:
+                      with budget.finalizing():
+                          after = snapshot()
+                          tools_after = {'go': stable(go_path)[0], 'gofmt': stable(gofmt_path)[0]}
+                          helper.original(output / 'source.after.original.json', after)
+                          helper.original(output / 'tools.after.original.json', tools_after)
+                          result['sourceUnchanged'] = before is not None and before == after
+                          result['toolsUnchanged'] = tools_before is not None and tools_before == tools_after
+                          if not result['sourceUnchanged'] or not result['toolsUnchanged']:
+                              result['status'] = 'FAIL'
+                          observed_names = set()
+                          for process_path in sorted(output.glob('*.process.original.json')):
+                              row = json.loads(process_path.read_bytes())
+                              assert row['name'] not in observed_names
+                              observed_names.add(row['name'])
+                              assert row['cleanup']['parentReaped'] and row['cleanup']['noLiveGroupMembers']
+                              assert helper.group_observation(row['pgid'])['state'] == 'ABSENT'
+                              assert row['stdout']['complete'] and row['stderr']['complete']
+                              assert not row['cancelled'] and not row['timedOut'] and not row['wholeDeadlineExceeded']
+                              for stream in ('stdout', 'stderr'):
+                                  raw = (output / (row['name'] + '.' + stream + '.original')).read_bytes()
+                                  assert len(raw) == row[stream]['bytes'] and hashlib.sha256(raw).hexdigest() == row[stream]['sha256']
+                          assert observed_names == {row['name'] for row in result['commands']}
+                          result['allOwnedProcessesClosedWithCompleteStreams'] = True
+                          monitor()
+                          budget.check()
+                          helper.original(output / 'result.pending.original.json', result)
+                          budget.check()
+                          with budget.defer():
+                              (output / 'result.pending.original.json').rename(output / 'result.original.json')
+                          budget.check()
+              budget.check()
+          except BaseException:
+              accepted = output / 'result.original.json'
+              if accepted.exists():
+                  accepted.rename(output / 'result.terminal-unaccepted.original.json')
+              raise
+          raise SystemExit(0 if result['status'] == 'PASS_HOSTED_GOFMT_ORIGINALS_SOURCE_IDENTICAL' else 1)
+          PY
+
+      - name: Upload complete original formatting evidence
+        if: always() && steps.current_gofmt.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-current-catalog-gofmt-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-current-catalog-gofmt-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14

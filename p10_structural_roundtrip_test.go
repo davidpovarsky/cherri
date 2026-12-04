@@ -1740,8 +1740,19 @@ func TestP10_ParameterContractMatrix_AllCatalogActions(t *testing.T) {
 	reg := schema.DefaultRegistry()
 	actionCategoryMap := buildActionIncludeCategoryMap()
 
-	if len(catalog) != 505 {
-		t.Fatalf("expected 505 catalog entries, got %d", len(catalog))
+	// The historical method and artifact names remain stable; coverage follows
+	// the complete current definitions, including every compiler construct.
+	if err := p10CatalogConsumerIdentityError(p10CanonicalActionCatalogIDs(t), catalog, currentMobileActionCatalog(), reg.AllActions()); err != nil {
+		t.Fatal(err)
+	}
+	constructNames := make(map[string]bool)
+	for _, entry := range compilerConstructCatalogEntries() {
+		constructNames[entry.Name] = true
+	}
+	for _, entry := range catalog {
+		if entry.CompilerConstruct != constructNames[entry.Name] {
+			t.Fatalf("catalog kind differs from canonical definition for %s", entry.Name)
+		}
 	}
 
 	artifact := ParameterContractMatrixArtifact{

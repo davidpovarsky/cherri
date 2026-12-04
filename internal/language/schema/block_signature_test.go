@@ -1,6 +1,7 @@
 package schema
 
 import (
+	"reflect"
 	"testing"
 
 	"github.com/electrikmilk/cherri/internal/language/syntax"
@@ -11,6 +12,7 @@ func TestBlockSignatureMetadataIsIsolatedAndFingerprintBound(t *testing.T) {
 	var registry = DefaultRegistry()
 	var baseline = registry.CompilerMacroFingerprint()
 	var native = registry.Fingerprint()
+	nativeIdentitiesBefore := nativeCatalogTestIdentities(t, registry.AllActions())
 	for _, mutation := range []string{"invocation", "result", "input", "reference"} {
 		t.Run(mutation, func(t *testing.T) {
 			var macros = registry.CompilerMacros()
@@ -43,8 +45,8 @@ func TestBlockSignatureMetadataIsIsolatedAndFingerprintBound(t *testing.T) {
 			}
 		})
 	}
-	if len(registry.AllActions()) != 505 {
-		t.Fatal("block signature polluted the native catalogue denominator")
+	if !reflect.DeepEqual(nativeIdentitiesBefore, nativeCatalogTestIdentities(t, registry.AllActions())) {
+		t.Fatal("block signature polluted the native catalogue identities")
 	}
 }
 

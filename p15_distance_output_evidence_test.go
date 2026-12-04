@@ -39,9 +39,10 @@ func TestP15DistanceIndependentNativeOutput(t *testing.T) {
 	action, exists := registry.LookupAction("getDistance")
 	if !exists || action.AppleIdentifier != "is.workflow.actions.getdistance" ||
 		!action.OutputType.Equals(types.Number) || action.OutputTypeName != "Number" ||
-		action.RawOutputType != "number" || len(registry.AllActions()) != 505 {
+		action.RawOutputType != "number" {
 		t.Fatalf("canonical distance contract lost Number: %+v", action)
 	}
+	p15RequireCurrentNativeSchema(t, registry)
 }
 
 func p15DistanceWire(actions []ShortcutAction, legacy bool) error {

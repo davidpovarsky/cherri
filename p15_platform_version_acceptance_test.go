@@ -266,7 +266,9 @@ func TestP15T07PlatformVersionService(t *testing.T) {
 func TestP15T07PlatformVersionSchemaIdentity(t *testing.T) {
 	base := p15T07Registry(t, `{}`)
 	empty := p15T07Registry(t, `{"platformVersions":{}}`)
-	if base.Fingerprint() != empty.Fingerprint() || len(base.AllActions()) != 505 {
+	p15RequireCurrentNativeSchema(t, base)
+	p15RequireCurrentNativeSchema(t, empty)
+	if base.Fingerprint() != empty.Fingerprint() {
 		t.Fatal("absent/empty optional facet changed the existing catalog")
 	}
 	a := p15T07Registry(t, `{"platformVersions":{"ios":{"minVersion":"18.10"},"macos":{"minVersion":"14.2"}}}`)

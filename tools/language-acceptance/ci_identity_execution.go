@@ -768,6 +768,9 @@ func ciIdentityValidateSurfaces(ctx context.Context, in *finalProvenanceInputs, 
 	if err = decodeDocumentationJSON(docsBytes, &docs); err != nil || docs.FormatVersion != 2 || !docs.SourceTreeClean || docs.DocsCommit != pins.DocsCommit || docs.CompilerCommit != pins.CompilerCommit {
 		return fmt.Errorf("CI03_DOCS_BUILD_IDENTITY")
 	}
+	if _, err = documentationSiteActionIdentities(docs); err != nil {
+		return fmt.Errorf("CI03_DOCS_ACTION_IDENTITY: %w", err)
+	}
 	got := append([]string{}, docs.SchemaFingerprints...)
 	want := []string{pins.SchemaFingerprint, pins.MacroFingerprint}
 	sort.Strings(got)

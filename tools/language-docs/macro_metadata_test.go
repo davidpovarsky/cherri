@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"github.com/electrikmilk/cherri/internal/language/schema"
 	"strings"
 	"testing"
@@ -9,7 +10,7 @@ import (
 func TestGeneratedReferenceIncludesSeparateMacroContracts(t *testing.T) {
 	reg := schema.DefaultRegistry()
 	reference := renderReference(reg)
-	for _, want := range []string{"**Total Actions:** 505", "**Compiler Macro Fingerprint:** " + quoteCode(reg.CompilerMacroFingerprint()), "## Compiler macros", "### " + quoteCode("require"), "### " + quoteCode("measure"), "V2 scoped block"} {
+	for _, want := range []string{fmt.Sprintf("**Total Actions:** %d  \n", len(reg.AllActions())), "**Compiler Macro Fingerprint:** " + quoteCode(reg.CompilerMacroFingerprint()), "## Compiler macros", "### " + quoteCode("require"), "### " + quoteCode("measure"), "V2 scoped block"} {
 		if !strings.Contains(reference, want) {
 			t.Fatalf("reference missing %s", want)
 		}

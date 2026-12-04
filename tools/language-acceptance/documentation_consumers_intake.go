@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"math"
 	"os"
@@ -107,7 +108,50 @@ type documentationSiteBuild struct {
 	TriggerFingerprint           string   `json:"triggerFingerprint"`
 	TriggerFamilyCount           int      `json:"triggerFamilyCount"`
 	TriggerSearchEntries         int      `json:"triggerSearchEntries"`
+	ActionHeadingCount           json.RawMessage `json:"actionHeadingCount,omitempty"`
+	ActionSearchSectionCount     json.RawMessage `json:"actionSearchSectionCount,omitempty"`
+	ActionPageSearchEntries      json.RawMessage `json:"actionPageSearchEntries,omitempty"`
+	ActionAnchorBindingsVerified json.RawMessage `json:"actionAnchorBindingsVerified,omitempty"`
 }
+
+type documentationActionIdentityCounts struct {
+	Headings int
+	Sections int
+	Pages    int
+}
+
+// The four fields were added together by the action-identity site verifier.
+// Omitted historical metadata stays historical; partial or null current
+// metadata cannot claim the stronger heading, anchor and search validation.
+func documentationSiteActionIdentities(build documentationSiteBuild) (*documentationActionIdentityCounts, error) {
+	var present int
+	for _, raw := range []json.RawMessage{build.ActionHeadingCount, build.ActionSearchSectionCount,
+		build.ActionPageSearchEntries, build.ActionAnchorBindingsVerified} {
+		if len(raw) != 0 {
+			present++
+		}
+	}
+	if present == 0 {
+		return nil, nil
+	}
+	if present != 4 {
+		return nil, fmt.Errorf("D03 action identity metadata is incomplete")
+	}
+	var counts documentationActionIdentityCounts
+	var verified bool
+	if json.Unmarshal(build.ActionHeadingCount, &counts.Headings) != nil ||
+		json.Unmarshal(build.ActionSearchSectionCount, &counts.Sections) != nil ||
+		json.Unmarshal(build.ActionPageSearchEntries, &counts.Pages) != nil ||
+		json.Unmarshal(build.ActionAnchorBindingsVerified, &verified) != nil || !verified ||
+		counts.Headings <= 0 || counts.Sections <= 0 || counts.Pages != 1 ||
+		build.NativeActionCount <= 0 || build.NativeActionCount > counts.Headings ||
+		counts.Headings != build.RenderedReferenceSignatures || build.ActionSearchEntries <= 1 ||
+		counts.Sections != build.ActionSearchEntries-1 || build.ActionSearchEntries > build.SearchEntries {
+		return nil, fmt.Errorf("D03 action identity metadata has invalid counts or unverified anchor bindings")
+	}
+	return &counts, nil
+}
+
 
 func documentationDocsRepository(pins documentationPins) (string, error) {
 	var root = os.Getenv("CHERRI_D03_DOCS_REPO")
@@ -219,6 +263,10 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 	if err := decodeDocumentationJSON(artifacts["documentation-site-build.json"], &build); err != nil {
 		return fmt.Errorf("D03 invalid site build receipt: %w", err)
 	}
+	var actionIdentities, actionIdentityErr = documentationSiteActionIdentities(build)
+	if actionIdentityErr != nil {
+		return actionIdentityErr
+	}
 	var routes = []string{"/cherrilang.org", "/cherrilang.org/fork-language", "/cherrilang.org/fork-language/actions",
 		"/cherrilang.org/fork-language/guide", "/cherrilang.org/fork-language/migration", "/cherrilang.org/fork-language/triggers"}
 	if build.FormatVersion != 2 || build.BaseURL != "/cherrilang.org" || build.PublicationOrigin != "https://davidpovarsky.github.io" ||
@@ -229,6 +277,19 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 		build.RenderedActionPage != "fork-language/actions.html" || build.SitePublished == nil || *build.SitePublished ||
 		build.NativeActionCount <= 0 || build.RenderedReferenceSignatures <= 0 || build.SearchEntries <= 0 || build.ActionSearchEntries <= 0 {
 		return fmt.Errorf("D03 build receipt is stale or does not establish the current canonical site")
+	}
+	if actionIdentities != nil {
+		var names = regexp.MustCompile("(?m)^###\\s+`([^`]+)`\\s*$").FindAllSubmatch(artifacts["docs-actions.md"], -1)
+		if len(names) != actionIdentities.Headings {
+			return fmt.Errorf("D03 canonical action heading count differs from the current build receipt")
+		}
+		var seen = make(map[string]bool)
+		for _, name := range names {
+			if seen[string(name[1])] {
+				return fmt.Errorf("D03 canonical action heading identity is duplicated")
+			}
+			seen[string(name[1])] = true
+		}
 	}
 	var triggerFingerprints = regexp.MustCompile(`(?m)^\*\*Trigger Fingerprint:\*\* ([0-9a-f]{64})$`).FindAllSubmatch(artifacts["docs-triggers.md"], -1)
 	var triggerFamilies = regexp.MustCompile(`(?m)^## ([A-Za-z][A-Za-z0-9]*)$`).FindAllSubmatch(artifacts["docs-triggers.md"], -1)
@@ -250,6 +311,31 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 	if len(build.SchemaFingerprints) != 2 || fingerprints[pins.SchemaFingerprint] == "" || fingerprints[pins.MacroFingerprint] == "" {
 		return fmt.Errorf("D03 site schema/macro fingerprints differ")
 	}
+	var requiredControls = []struct{ name, diagnostic string }{
+		{"historical-route-in-default-search", "Default search includes a historical route:"},
+		{"search-result-without-project-base", "Search result URL does not match"},
+		{"client-search-request-without-project-base", "Search client does not load"},
+		{"missing-home-authoring-entry", "Home page lacks its unique current-guide"},
+		{"missing-home-image", "Built site is missing a unique page:"},
+		{"damaged-canonical-action-fingerprint", "rendered action page lost canonical metadata:"},
+		{"damaged-canonical-trigger-fingerprint", "rendered trigger page lost canonical trigger metadata"},
+		{"missing-rendered-trigger-family", "rendered trigger page lost canonical trigger metadata"},
+		{"missing-search-trigger-family", "trigger search index lost canonical trigger metadata"},
+	}
+	if actionIdentities != nil {
+		requiredControls = append(requiredControls, []struct{ name, diagnostic string }{
+			{"missing-action-heading-with-text-retained", "rendered action page lost canonical heading identities"},
+			{"missing-action-anchor-with-text-retained", "rendered action page lost unique action anchors"},
+			{"broken-action-heading-self-link", "rendered action page has an unbound action heading link"},
+			{"broken-action-heading-accessible-label", "rendered action page has an unbound action heading link"},
+			{"duplicate-action-anchor-with-text-retained", "rendered action page lost unique action anchors"},
+			{"changed-action-heading-with-signature-retained", "rendered action page lost canonical heading identities"},
+			{"broken-action-search-anchor-with-text-retained", "action search index lost canonical section anchors"},
+			{"duplicate-action-search-module-with-text-retained", "action search index lost canonical section anchors"},
+			{"unbound-action-search-page-title", "action search index lost canonical section anchors"},
+			{"action-search-name-prefix-is-not-identity", "action search index lost action identity in its canonical section"},
+		}...)
+	}
 	var controls struct {
 		FormatVersion            int    `json:"formatVersion"`
 		DocsCommit               string `json:"docsCommit"`
@@ -266,20 +352,9 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 	}
 	if err := decodeDocumentationJSON(artifacts["documentation-site-controls.json"], &controls); err != nil ||
 		controls.FormatVersion != 1 || controls.DocsCommit != pins.DocsCommit || controls.CompilerCommit != pins.CompilerCommit ||
-		controls.Passed != 9 || controls.Failed == nil || *controls.Failed != 0 || controls.Skipped == nil || *controls.Skipped != 0 ||
-		!controls.ArtifactsRestoredExactly || len(controls.Controls) != 9 {
+		controls.Passed != len(requiredControls) || controls.Failed == nil || *controls.Failed != 0 || controls.Skipped == nil || *controls.Skipped != 0 ||
+		!controls.ArtifactsRestoredExactly || len(controls.Controls) != len(requiredControls) {
 		return fmt.Errorf("D03 site causal control receipt is incomplete")
-	}
-	var requiredControls = []struct{ name, diagnostic string }{
-		{"historical-route-in-default-search", "Default search includes a historical route:"},
-		{"search-result-without-project-base", "Search result URL does not match"},
-		{"client-search-request-without-project-base", "Search client does not load"},
-		{"missing-home-authoring-entry", "Home page lacks its unique current-guide"},
-		{"missing-home-image", "Built site is missing a unique page:"},
-		{"damaged-canonical-action-fingerprint", "rendered action page lost canonical metadata:"},
-		{"damaged-canonical-trigger-fingerprint", "rendered trigger page lost canonical trigger metadata"},
-		{"missing-rendered-trigger-family", "rendered trigger page lost canonical trigger metadata"},
-		{"missing-search-trigger-family", "trigger search index lost canonical trigger metadata"},
 	}
 	for i, expected := range requiredControls {
 		var actual = controls.Controls[i]
@@ -352,6 +427,7 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 	var allowed = map[string]bool{"": true, "/fork-language": true, "/fork-language/actions": true,
 		"/fork-language/guide": true, "/fork-language/migration": true, "/fork-language/triggers": true}
 	var actionRows, triggerRows int
+	var actionSections, actionPages int
 	for _, value := range search {
 		var row, ok = value.(map[string]any)
 		if !ok {
@@ -369,6 +445,12 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 		}
 		if route == "/fork-language/actions" {
 			actionRows++
+			var parts = strings.SplitN(relative, "#", 2)
+			if len(parts) == 2 && parts[1] != "" {
+				actionSections++
+			} else {
+				actionPages++
+			}
 		}
 		if route == "/fork-language/triggers" {
 			triggerRows++
@@ -376,6 +458,9 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 	}
 	if actionRows != build.ActionSearchEntries || triggerRows != build.TriggerSearchEntries {
 		return fmt.Errorf("D03 published generated-action search count differs")
+	}
+	if actionIdentities != nil && (actionSections != actionIdentities.Sections || actionPages != actionIdentities.Pages) {
+		return fmt.Errorf("D03 published action search section or overview count differs from the current build receipt")
 	}
 	return nil
 }

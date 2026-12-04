@@ -62,9 +62,7 @@ func TestP15DebugExportCanonicalNativeMetadata(t *testing.T) {
 			t.Fatalf("%s must be literal", param.ID)
 		}
 	}
-	if len(schema.DefaultRegistry().AllActions()) != 505 {
-		t.Fatal("native catalog denominator changed")
-	}
+	p15RequireCurrentNativeSchema(t, schema.DefaultRegistry())
 }
 
 func TestP15DebugExportBothFrontendsPrivacyAndIdentity(t *testing.T) {

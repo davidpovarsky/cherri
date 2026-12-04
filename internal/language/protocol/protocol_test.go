@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/electrikmilk/cherri/internal/language/analysis"
+	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/source"
 )
 
@@ -15,8 +16,12 @@ func TestBuildCapabilities(t *testing.T) {
 	if caps.CatalogSchemaVersion != "3.0" {
 		t.Errorf("expected CatalogSchemaVersion 3.0, got %s", caps.CatalogSchemaVersion)
 	}
-	if caps.ActionCount != 505 {
-		t.Errorf("expected ActionCount 505, got %d", caps.ActionCount)
+	reg := schema.DefaultRegistry()
+	if expected := len(reg.AllActions()); expected == 0 || caps.ActionCount != expected {
+		t.Errorf("expected current registry ActionCount %d, got %d", expected, caps.ActionCount)
+	}
+	if caps.SchemaFingerprint != reg.Fingerprint() {
+		t.Error("default capabilities fingerprint differs from the same registry")
 	}
 	if len(caps.SchemaFingerprint) != 64 {
 		t.Errorf("expected 64-char fingerprint, got %s", caps.SchemaFingerprint)

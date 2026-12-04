@@ -4,7 +4,7 @@
 Generates the authoritative, non-tautological P10 audit artifacts from real
 compiler/decompiler execution evidence, git history, and runtime extraction ledgers:
 1. docs/apple-runtime/p10/p10-505-catalog-coverage-matrix.json (validated against coverage-evidence.schema.json)
-2. docs/apple-runtime/p10/p10-apple-cherri-crosswalk.json (reconciles 2396 -> 1527 -> 390 COVERED_PARTIAL -> 505)
+2. docs/apple-runtime/p10/p10-apple-cherri-crosswalk.json (reconciles original Apple discovery with the current compiler catalog)
 3. docs/apple-runtime/p10/p10-pack-15-go-only-audit.json (with explicit classification on all 15 Go-only actions)
 4. docs/apple-runtime/p10/catalog-supported-by-compiler.md
 5. docs/apple-runtime/p10/apple-discovered-not-supported.md
@@ -93,8 +93,94 @@ def get_head_sha():
     return git_output(["rev-parse", "HEAD"]).strip()
 
 
+def locate_standard_action_adapter_sources(adapter_path: pathlib.Path):
+    """Locate effective declarations at their real Go after-literal source lines."""
+    if not adapter_path.exists():
+        return {}
+    text = adapter_path.read_text(encoding="utf-8")
+    maps = list(re.finditer(r"(?m)^var standardActionSourcePatches = map\[string\]\[\]standardActionSourcePatch\{\n", text))
+    if len(maps) != 1:
+        raise ValueError("STANDARD_ACTION_ADAPTER_SOURCE_MAP")
+    body_start = maps[0].end()
+    cursor, depth, body_end = body_start, 1, None
+    # Go raw literals contain Cherri enums and their column-zero braces.
+    # Delimit only code braces; literal and comment contents are source data.
+    while cursor < len(text) and depth:
+        char = text[cursor]
+        if text.startswith("//", cursor):
+            end = text.find("\n", cursor + 2)
+            if end == -1:
+                raise ValueError("STANDARD_ACTION_ADAPTER_SOURCE_MAP")
+            cursor = end + 1
+            continue
+        if text.startswith("/*", cursor):
+            end = text.find("*/", cursor + 2)
+            if end == -1:
+                raise ValueError("STANDARD_ACTION_ADAPTER_SOURCE_MAP")
+            cursor = end + 2
+            continue
+        if char == "`":
+            end = text.find("`", cursor + 1)
+            if end == -1:
+                raise ValueError("STANDARD_ACTION_ADAPTER_SOURCE_MAP")
+            cursor = end + 1
+            continue
+        if char in ('"', "'"):
+            quote = char
+            cursor += 1
+            while cursor < len(text):
+                if text[cursor] == "\\":
+                    cursor += 2
+                elif text[cursor] == quote:
+                    cursor += 1
+                    break
+                elif text[cursor] == "\n":
+                    raise ValueError("STANDARD_ACTION_ADAPTER_SOURCE_MAP")
+                else:
+                    cursor += 1
+            else:
+                raise ValueError("STANDARD_ACTION_ADAPTER_SOURCE_MAP")
+            continue
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                if cursor == 0 or text[cursor - 1] != "\n":
+                    raise ValueError("STANDARD_ACTION_ADAPTER_SOURCE_MAP")
+                body_end = cursor
+        cursor += 1
+    if body_end is None:
+        raise ValueError("STANDARD_ACTION_ADAPTER_SOURCE_MAP")
+    body = text[body_start:body_end]
+    afters = list(re.finditer(r"(?m)^[ \t]*after:[ \t]*`(?P<source>[^`]*)`,", body))
+    if not afters or len(afters) != len(re.findall(r"(?m)^[ \t]*after:", body)):
+        raise ValueError("STANDARD_ACTION_ADAPTER_AFTER_LITERAL")
+    sources = {}
+    for match in afters:
+        start = body_start + match.start("source")
+        first_line = text.count("\n", 0, start) + 1
+        for offset, line in enumerate(match.group("source").splitlines()):
+            declaration = line.strip()
+            if not declaration.startswith("action "):
+                continue
+            if "toggleSet" in declaration:
+                tokens = re.findall(r"'[^']*'|[^\s'(]+", declaration)
+                for index, token in enumerate(tokens):
+                    if token.startswith("'") and index + 1 < len(tokens):
+                        name = tokens[index + 1]
+                        sources["set" + name] = (adapter_path.name, first_line + offset)
+                        sources["toggle" + name] = (adapter_path.name, first_line + offset)
+                        break
+            else:
+                name = re.search(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(", declaration)
+                if name:
+                    sources[name.group(1)] = (adapter_path.name, first_line + offset)
+    return sources
+
+
 def locate_exact_action_sources():
-    """Maps every 505 catalog entry to its exact (sourceFile, sourceLine) with zero fallbacks."""
+    """Maps every current catalog entry to its exact (sourceFile, sourceLine) with zero fallbacks."""
     source_map = {}
 
     # 1. Scan actions/*.cherri with line numbers
@@ -118,10 +204,15 @@ def locate_exact_action_sources():
                 if m:
                     source_map[m.group(1)] = (rel_path, idx)
 
+    # Embedded standard declarations may be adapted without changing the
+    # preserved upstream file. Attribute their effective definition to the
+    # actual after-literal; ordinary authored includes are not scanned here.
+    source_map.update(locate_standard_action_adapter_sources(REPO_ROOT / "standard_action_source_adapter.go"))
+
     # 2. Scan actions_std.go with line numbers
     std_lines = (REPO_ROOT / "actions_std.go").read_text(encoding="utf-8").splitlines()
     for idx, line in enumerate(std_lines, start=1):
-        m = re.match(r'^\t"([A-Za-z_][A-Za-z0-9_]*)":\s*\{', line)
+        m = re.match(r'^\t"([A-Za-z_][A-Za-z0-9_]*)":\s*(?:\{|[A-Za-z_][A-Za-z0-9_]*\s*\()', line)
         if m:
             source_map[m.group(1)] = ("actions_std.go", idx)
 
@@ -503,7 +594,131 @@ def build_pack_15_audit(execution, execution_sha256, source_sha):
     }
 
 
-def validate_against_schema(matrix, schema):
+def catalog_identity_index(entries, label, name_key="name", allow_omitted_identity=False):
+    """Index every actual identity without silently overwriting duplicate names.
+
+    The CLI's original Go struct omits an empty identifier or a false construct
+    flag. Only that explicitly selected input form may omit those two fields.
+    Explicit nulls, truthy strings and numeric booleans are never normalized.
+    """
+    if type(entries) is not list or not entries:
+        raise ValueError(f"{label}: expected a nonempty complete catalog list")
+    identities = {}
+    for row in entries:
+        if type(row) is not dict or type(row.get(name_key)) is not str or not row[name_key]:
+            raise ValueError(f"{label}: invalid or empty catalog name")
+        name = row[name_key]
+        if name in identities:
+            raise ValueError(f"{label}: duplicate catalog name {name!r}")
+        if not allow_omitted_identity and not {"shortcutIdentifier", "compilerConstruct"} <= row.keys():
+            raise ValueError(f"{label}: missing identity fields for {name!r}")
+        identifier = row.get("shortcutIdentifier", "")
+        construct = row.get("compilerConstruct", False)
+        if type(identifier) is not str or type(construct) is not bool:
+            raise ValueError(f"{label}: invalid identifier or construct kind for {name!r}")
+        identities[name] = {"shortcutIdentifier": identifier, "compilerConstruct": construct}
+    return identities
+
+
+def require_catalog_identities(entries, expected, label, name_key="name", allow_omitted_identity=False):
+    """Require the entire independently supplied current catalog identity set."""
+    if type(expected) is not dict or not expected:
+        raise ValueError(f"{label}: independent current catalog authority is required")
+    actual = catalog_identity_index(entries, label, name_key, allow_omitted_identity)
+    if actual != expected:
+        missing = sorted(set(expected) - set(actual))
+        extra = sorted(set(actual) - set(expected))
+        changed = sorted(name for name in set(actual) & set(expected) if actual[name] != expected[name])
+        raise ValueError(f"{label}: catalog identities differ; missing={missing}, extra={extra}, changed={changed}")
+    return actual
+
+
+def require_catalog_count(container, field, expected, label):
+    value = container.get(field)
+    if type(value) is not int or value != expected:
+        raise ValueError(f"{label}: {field}={value!r}, expected current source value {expected}")
+
+
+def catalog_boolean_count(entries, field, label):
+    if any(type(row.get(field)) is not bool for row in entries):
+        raise ValueError(f"{label}: {field} must be an actual Boolean in every row")
+    return sum(row[field] for row in entries)
+
+
+def validate_execution_catalog(report, expected):
+    """Join original execution rows to current source before generating claims."""
+    if type(report) is not dict:
+        raise ValueError("execution evidence must be an object")
+    entries = report.get("entries")
+    require_catalog_identities(entries, expected, "execution evidence")
+    total = len(expected)
+    constructs = sum(row["compilerConstruct"] for row in expected.values())
+    for field, count in (("totalCatalogEntries", total), ("constructCount", constructs),
+                         ("callableCount", total - constructs)):
+        require_catalog_count(report, field, count, "execution evidence")
+    flags = {
+        "legacySupported": "legacyPassCount", "v2Supported": "v2PassCount",
+        "plistIdentifierVerified": "plistIdentifierPassCount",
+        "parameterContractVerified": "parameterContractPassCount",
+        "decompileSupported": "decompilePassCount", "roundTripVerified": "roundTripPassCount",
+        "structuralRoundTripPass": "structuralRoundTripCount",
+    }
+    for flag, counter in flags.items():
+        require_catalog_count(report, counter, catalog_boolean_count(entries, flag, "execution evidence"),
+                              "execution evidence")
+    for field, status, counter in (
+        ("nativeSpecimenParityStatus", "NATIVE_SPECIMEN_PARITY_PASS", "nativeSpecimenParityCount"),
+        ("appleRuntimeExecutedStatus", "APPLE_RUNTIME_EXECUTED", "appleRuntimeExecutedCount"),
+    ):
+        if any(type(row.get(field)) is not str for row in entries):
+            raise ValueError(f"execution evidence: missing or invalid {field}")
+        require_catalog_count(report, counter, sum(row[field] == status for row in entries), "execution evidence")
+    return {row["name"]: row for row in entries}
+
+
+def validate_matrix_catalog_counts(matrix, expected):
+    """Retain exact cardinalities after removing historical numbers from JSON Schema."""
+    entries = matrix.get("entries")
+    require_catalog_identities(entries, expected, "coverage matrix", name_key="cherriName")
+    total = len(expected)
+    constructs = sum(row["compilerConstruct"] for row in expected.values())
+    require_catalog_count(matrix, "totalCatalogEntries", total, "coverage matrix")
+    summary = matrix.get("summary")
+    if type(summary) is not dict:
+        raise ValueError("coverage matrix: missing summary")
+    for field, count in (("totalEntries", total), ("totalCatalogEntries", total),
+                         ("callableActions", total - constructs), ("compilerConstructs", constructs)):
+        require_catalog_count(summary, field, count, "coverage summary")
+    for entry in entries:
+        expected_kind = "compilerConstruct" if entry["compilerConstruct"] else "action"
+        if entry.get("entryKind") != expected_kind:
+            raise ValueError(f"coverage matrix: inconsistent entry kind for {entry['cherriName']}")
+    flags = {
+        "legacySupported": "legacySupportedCount", "v2Supported": "v2SupportedCount",
+        "plistIdentifierVerified": "plistIdentifierVerifiedCount",
+        "parameterContractVerified": "parameterContractVerifiedCount",
+        "decompileSupported": "decompileSupportedCount", "roundTripVerified": "roundTripVerifiedCount",
+        "structuralRoundTripPass": "structuralRoundTripVerifiedCount",
+        "pureOriginalSupported": "pureOriginalSupportedCount",
+        "purePlusPackSupported": "purePlusPackSupportedCount",
+    }
+    for flag, counter in flags.items():
+        require_catalog_count(summary, counter, catalog_boolean_count(entries, flag, "coverage matrix"),
+                              "coverage summary")
+    for field, status, counter in (
+        ("nativeSpecimenParityStatus", "NATIVE_SPECIMEN_PARITY_PASS", "nativeSpecimenParityCount"),
+        ("nativeSpecimenParityStatus", "NEEDS_EVIDENCE", "needsEvidenceCount"),
+        ("appleRuntimeExecutedStatus", "APPLE_RUNTIME_EXECUTED", "appleRuntimeExecutedCount"),
+        ("appleRuntimeExecutedStatus", "BLOCKED_DEVICE", "blockedDeviceCount"),
+        ("packSupportKind", "P10_ONLY_GO_REQUIRED", "p10OnlyGoRequiredCount"),
+        ("packSupportKind", "REQUIRES_APPINTENT_DESCRIPTOR", "requiresAppIntentDescriptorCount"),
+    ):
+        if any(type(row.get(field)) is not str for row in entries):
+            raise ValueError(f"coverage matrix: missing or invalid {field}")
+        require_catalog_count(summary, counter, sum(row[field] == status for row in entries), "coverage summary")
+
+
+def validate_against_schema(matrix, schema, expected):
     """Deterministic validator for coverage-evidence.schema.json."""
     for req_key in schema["required"]:
         if req_key not in matrix:
@@ -514,8 +729,7 @@ def validate_against_schema(matrix, schema):
         raise ValueError(f"Invalid sourceCommit: {matrix['sourceCommit']}")
     if not re.match(r"^[0-9a-f]{64}$", matrix.get("inputDependencyFingerprint", "")):
         raise ValueError(f"Invalid inputDependencyFingerprint: {matrix.get('inputDependencyFingerprint')}")
-    if matrix["totalCatalogEntries"] != 505 or len(matrix["entries"]) != 505:
-        raise ValueError("Expected exactly 505 entries")
+    validate_matrix_catalog_counts(matrix, expected)
 
     summary_req = schema["properties"]["summary"]["required"]
     for sk in summary_req:
@@ -584,8 +798,10 @@ def build_all_artifacts():
     )
     catalog_data = json.loads(res.stdout)
     actions_list = catalog_data.get("actions", [])
-    if len(actions_list) != 505:
-        raise RuntimeError(f"Expected 505 catalog actions from CLI, got {len(actions_list)}")
+    expected_identities = catalog_identity_index(actions_list, "current CLI catalog", allow_omitted_identity=True)
+    if catalog_data.get("ok") is not True:
+        raise ValueError("current CLI catalog did not report success")
+    require_catalog_count(catalog_data, "count", len(expected_identities), "current CLI catalog")
 
     # 2. Load real execution evidence from TestP10_VerifyAndRecord505CatalogExecution
     exec_ev_path = REPO_ROOT / "docs" / "apple-runtime" / "p10" / "p10-505-execution-evidence.json"
@@ -593,10 +809,8 @@ def build_all_artifacts():
         raise RuntimeError(f"Missing real execution evidence file: {exec_ev_path}")
     exec_ev_bytes = exec_ev_path.read_bytes()
     exec_ev_data = json.loads(exec_ev_bytes)
-    exec_by_name = {e["name"]: e for e in exec_ev_data.get("entries", [])}
+    exec_by_name = validate_execution_catalog(exec_ev_data, expected_identities)
     param_dim_summaries = exec_ev_data.get("parameterDimensionSummaries", [])
-    if len(exec_by_name) != 505:
-        raise RuntimeError(f"Expected 505 entries in execution evidence, got {len(exec_by_name)}")
 
     # 3. Load Apple runtime ledger (2,396 rows)
     p10_ledger_path = REPO_ROOT / "docs" / "apple-runtime" / "p10" / "p10-action-ledger.json"
@@ -861,7 +1075,7 @@ def build_all_artifacts():
     # Validate against coverage-evidence.schema.json
     schema_path = REPO_ROOT / "docs" / "apple-runtime" / "p10" / "coverage-evidence.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
-    validate_against_schema(matrix_505, schema)
+    validate_against_schema(matrix_505, schema, expected_identities)
 
     return matrix_505, pack_15, p10_ledger, pack_manifest, head_sha, dep_fp, pure_names, pack_added, pack_aliases
 
@@ -971,8 +1185,10 @@ def build_crosswalk_and_reports(matrix_505, pack_15, p10_ledger, head_sha, dep_f
                 "1) DEFERRED_NO_EVIDENCE (86 records) is already part of the 869 non-eligible records (596 EXCLUDED_NONRUNNABLE + "
                 "131 EXCLUDED_HIDDEN_INTERNAL + 86 DEFERRED_NO_EVIDENCE + 29 EXCLUDED_CONFIG_ONLY + 27 EXCLUDED_THIRD_PARTY_DEPENDENCY = 869; "
                 "1527 + 869 = 2396). Adding 86 again to 2396 (2482) or to 1527 (1613) is a double-counting error. "
-                "2) All 505 Cherri catalog entries map to 390 unique ShortcutIdentifiers (382 unique callable identifiers + 8 compiler construct "
-                "identifiers = 390; plus 115 alias/variant callable actions sharing 36 of those identifiers: 382 + 115 = 497 callables; 497 + 8 = 505)."
+                f"2) The current {len(entries)} Cherri catalog entries map to {len(ident_to_cherri)} unique ShortcutIdentifiers "
+                f"({len(callable_ident_to_cherri)} callable identifiers and {len(construct_ident_to_cherri)} construct identifiers), "
+                f"with {alias_callable_extra_count} additional callable aliases sharing {len(multi_action_idents)} identifiers. "
+                "These current compiler counts are distinct from the preserved historical Apple extraction ledger."
             ),
         },
         "reconciliationFormula": {
@@ -994,17 +1210,18 @@ def build_crosswalk_and_reports(matrix_505, pack_15, p10_ledger, head_sha, dep_f
                 f"{matrix_505['summary']['totalEntries']} Cherri catalog entries ({matrix_505['summary']['callableActions']} callable actions + "
                 f"{matrix_505['summary']['compilerConstructs']} compiler constructs) map to {len(ident_to_cherri)} unique ShortcutIdentifiers "
                 f"in the CLI catalog ({len(callable_ident_to_cherri)} unique callable identifiers + {len(construct_ident_to_cherri)} construct identifiers = "
-                f"{len(ident_to_cherri)} unique identifiers, matching {len(covered_rows)} COVERED_PARTIAL Apple identifiers in the runtime ledger), "
+                f"{len(ident_to_cherri)} unique identifiers; the retained Apple ledger separately records {len(covered_partial_rows)} "
+                f"COVERED_PARTIAL and {len(covered_verified_rows)} COVERED_VERIFIED identifiers), "
                 f"with {alias_callable_extra_count} additional callable variant/alias actions sharing {len(multi_action_idents)} identifiers "
                 f"({len(callable_ident_to_cherri)} + {alias_callable_extra_count} = {matrix_505['summary']['callableActions']} callables; "
                 f"{matrix_505['summary']['callableActions']} + {matrix_505['summary']['compilerConstructs']} = {matrix_505['summary']['totalEntries']})."
             ),
             "pureToPackToP10Equation": (
-                "505 P10 catalog entries = 441 Pure Original names at bcc0095 (433 callables + 8 constructs, of which 54 also have "
-                "*Advanced aliases in 141b9cc and 2 [editEvent, transcribeText] were upgraded to Go in P10) "
-                "+ 48 Pure+Pack new declarative actions at 141b9cc + 4 declarative toggleSet actions in actions/settings.cherri "
-                "(AnnounceNotifications, SilenceUnknownCallers) + 12 net-new Go-only actions in actions_std.go "
-                "(editReminder + 11 AppIntent actions)."
+                f"{len(entries)} current P10 catalog entries = "
+                f"{sum(e['pureOriginalSupported'] for e in entries)} names from Pure Original at {UPSTREAM_SHA} + "
+                f"{sum(not e['pureOriginalSupported'] and e['purePlusPackSupported'] for e in entries)} additional names supported by Pure+Pack at {PACK_SHA} + "
+                f"{sum(not e['pureOriginalSupported'] and not e['purePlusPackSupported'] for e in entries)} further P10 names. "
+                "Pure and Pack support are computed independently from their original definitions; current compiler support does not imply native runtime execution."
             ),
         },
         "ledgerStatusBreakdown": dict(status_counts),
@@ -1017,7 +1234,7 @@ def build_crosswalk_and_reports(matrix_505, pack_15, p10_ledger, head_sha, dep_f
     # Report 1: catalog-supported-by-compiler.md
     s = matrix_505["summary"]
     r1_lines = [
-        "# Cherri P10 — Compiler-Supported Catalog Report (`505` Entries)",
+        f"# Cherri P10 — Compiler-Supported Catalog Report (`{s['totalEntries']}` Entries)",
         "",
         f"- **Source Commit**: `{head_sha}`",
         f"- **Input Dependency Fingerprint**: `{dep_fp}`",
@@ -1066,7 +1283,7 @@ def build_crosswalk_and_reports(matrix_505, pack_15, p10_ledger, head_sha, dep_f
     r1_lines.extend(
         [
             "",
-            "## Complete 505 Catalog Verification Table",
+            f"## Complete {s['totalEntries']} Catalog Verification Table",
             "",
             "| # | Cherri Name | Kind | Apple Identifier | Source Location | Decompile Mode | Structural Round-Trip | Pack Support | Evidence Tier |",
             "| :---: | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |",
@@ -1087,7 +1304,7 @@ def build_crosswalk_and_reports(matrix_505, pack_15, p10_ledger, head_sha, dep_f
         f"- **Total Raw Discovered Apple Runtime Records**: `{len(p10_ledger)}`",
         f"- **Eligible User-Facing Apple Actions**: `{len(eligible_rows)}` (`{elig_counts.get('ELIGIBLE_USER_FACING', 0)}` `ELIGIBLE_USER_FACING` + `{elig_counts.get('ELIGIBLE_APP_INTENT', 0)}` `ELIGIBLE_APP_INTENT`)",
         f"- **Excluded / Deferred Records**: `{len(excluded_rows)}` (`{status_counts.get('EXCLUDED_NONRUNNABLE', 0)}` `EXCLUDED_NONRUNNABLE` + `{status_counts.get('EXCLUDED_HIDDEN_INTERNAL', 0)}` `EXCLUDED_HIDDEN_INTERNAL` + `{status_counts.get('DEFERRED_NO_EVIDENCE', 0)}` `DEFERRED_NO_EVIDENCE` + `{status_counts.get('EXCLUDED_CONFIG_ONLY', 0)}` `EXCLUDED_CONFIG_ONLY` + `{status_counts.get('EXCLUDED_THIRD_PARTY_DEPENDENCY', 0)}` `EXCLUDED_THIRD_PARTY_DEPENDENCY`)",
-        f"- **Covered Unique Apple Identifiers (`COVERED_PARTIAL`)**: `{len(covered_partial_rows)}` (`25.54%` of `1,527` eligible user-facing Apple actions; `COVERED_VERIFIED`: `{len(covered_verified_rows)}`)",
+        f"- **Covered Unique Apple Identifiers (`COVERED_PARTIAL`)**: `{len(covered_partial_rows)}` (`{100 * len(covered_partial_rows) / len(eligible_rows) if eligible_rows else 0:.2f}%` of `{len(eligible_rows)}` eligible user-facing Apple actions; `COVERED_VERIFIED`: `{len(covered_verified_rows)}`)",
         f"- **Uncovered Eligible Apple Identifiers**: `{len(uncovered_eligible_rows)}` (`{len(new_native_rows)}` `NEW_NATIVE_ACTION` + `{len(missing_app_intent_rows)}` `MISSING_APP_INTENT_DESCRIPTOR`)",
         "",
         "## Authoritative Taxonomy Breakdown (`p10-action-ledger.json`)",
@@ -1127,7 +1344,7 @@ def build_crosswalk_and_reports(matrix_505, pack_15, p10_ledger, head_sha, dep_f
 
     # Report 3: pure-pack-portability.md (dynamically computed from sets)
     pure_total = matrix_505["summary"]["pureOriginalSupportedCount"]
-    pure_constructs = matrix_505["summary"]["compilerConstructs"]
+    pure_constructs = sum(e['compilerConstruct'] and e['pureOriginalSupported'] for e in entries)
     pure_callables = pure_total - pure_constructs
     pack_new_count = len(pack_added)
     pack_alias_count = len(pack_aliases)
@@ -1140,8 +1357,8 @@ def build_crosswalk_and_reports(matrix_505, pack_15, p10_ledger, head_sha, dep_f
         f"- **Source Commit**: `{head_sha}`",
         f"- **Input Dependency Fingerprint**: `{dep_fp}`",
         f"- **Upstream Pure Baseline Commit**: `{UPSTREAM_SHA}` (`{pure_total}` catalog entries: `{pure_callables}` callable actions + `{pure_constructs}` compiler constructs)",
-        f"- **Pure+Pack Overlay Commit**: `{PACK_SHA}` (`{pure_total}` Pure Original names + `{pack_new_count + pack_alias_count}` declarative Pack entries [`{pack_new_count}` new actions + `{pack_alias_count}` `*Advanced` aliases]; `{pack_supported_in_505}` of the `505` P10 catalog entries are supported in Pure+Pack)",
-        f"- **P10 Native Branch Commit**: `{head_sha}` (`{p10_total}` catalog entries: `{pure_total}` Pure Original [with `editEvent` and `transcribeText` upgraded to Go] + `{pack_new_count}` Pack new declarative actions + `4` declarative `toggleSet` actions in `actions/settings.cherri` + `12` net-new Go-only actions in `actions_std.go`)",
+        f"- **Pure+Pack Overlay Commit**: `{PACK_SHA}` (`{pure_total}` Pure Original names + `{pack_new_count + pack_alias_count}` declarative Pack entries [`{pack_new_count}` new actions + `{pack_alias_count}` `*Advanced` aliases]; `{pack_supported_in_505}` of the `{p10_total}` P10 catalog entries are supported in Pure+Pack)",
+        f"- **P10 Native Branch Commit**: `{head_sha}` (`{p10_total}` catalog entries). " + crosswalk["reconciliationFormula"]["pureToPackToP10Equation"],
         "",
         "## Exact Classification of the 15 Go-Only Actions Evaluated Between Pack and P10",
         "",

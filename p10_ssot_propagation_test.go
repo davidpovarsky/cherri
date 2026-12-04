@@ -39,14 +39,8 @@ func TestP10_CatalogCLIAndMobileRegistryParity(t *testing.T) {
 	mobileCatalog := currentMobileActionCatalog()
 	reg := schema.DefaultRegistry()
 
-	if len(cliCatalog) != 505 {
-		t.Fatalf("expected 505 actions in buildActionCatalog(), got %d", len(cliCatalog))
-	}
-	if len(mobileCatalog) != len(cliCatalog) {
-		t.Fatalf("count mismatch: currentMobileActionCatalog()=%d vs buildActionCatalog()=%d", len(mobileCatalog), len(cliCatalog))
-	}
-	if len(reg.AllActions()) != len(cliCatalog) {
-		t.Fatalf("count mismatch: schema.DefaultRegistry().AllActions()=%d vs buildActionCatalog()=%d", len(reg.AllActions()), len(cliCatalog))
+	if err := p10CatalogConsumerIdentityError(p10CanonicalActionCatalogIDs(t), cliCatalog, mobileCatalog, reg.AllActions()); err != nil {
+		t.Fatal(err)
 	}
 
 	cliByName := make(map[string]catalogActionInfo, len(cliCatalog))
@@ -88,6 +82,9 @@ func TestP10_CatalogCLIAndMobileRegistryParity(t *testing.T) {
 		}
 		if cliItem.MinVersion != mobItem.MinVersion || cliItem.MaxVersion != mobItem.MaxVersion {
 			t.Errorf("%s: MinVersion/MaxVersion mismatch: cli=%v/%v mobile=%v/%v", name, cliItem.MinVersion, cliItem.MaxVersion, mobItem.MinVersion, mobItem.MaxVersion)
+		}
+		if !reflect.DeepEqual(cliItem.PlatformVersions, mobItem.PlatformVersions) {
+			t.Errorf("%s: PlatformVersions mismatch: cli=%v mobile=%v", name, cliItem.PlatformVersions, mobItem.PlatformVersions)
 		}
 		if cliItem.Builtin != mobItem.Builtin || cliItem.Custom != mobItem.Custom || cliItem.CompilerConstruct != mobItem.CompilerConstruct {
 			t.Errorf("%s: Builtin/Custom/CompilerConstruct mismatch: cli=%t/%t/%t mobile=%t/%t/%t",

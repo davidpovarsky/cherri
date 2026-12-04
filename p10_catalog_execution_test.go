@@ -76,8 +76,19 @@ func TestP10_VerifyAndRecord505CatalogExecution(t *testing.T) {
 	catalog := buildActionCatalog()
 	reg := schema.DefaultRegistry()
 
-	if len(catalog) != 505 {
-		t.Fatalf("expected 505 catalog entries, got %d", len(catalog))
+	// The historical method and artifact names remain stable; coverage follows
+	// the complete current definitions, including every compiler construct.
+	if err := p10CatalogConsumerIdentityError(p10CanonicalActionCatalogIDs(t), catalog, currentMobileActionCatalog(), reg.AllActions()); err != nil {
+		t.Fatal(err)
+	}
+	constructNames := make(map[string]bool)
+	for _, entry := range compilerConstructCatalogEntries() {
+		constructNames[entry.Name] = true
+	}
+	for _, entry := range catalog {
+		if entry.CompilerConstruct != constructNames[entry.Name] {
+			t.Fatalf("catalog kind differs from canonical definition for %s", entry.Name)
+		}
 	}
 
 	// Build identifier -> action names map so shared-identifier aliases (e.g. date/currentDate) are recognized in decompilation
@@ -155,8 +166,8 @@ func TestP10_VerifyAndRecord505CatalogExecution(t *testing.T) {
 	report.ParameterDimensionSummaries = buildParameterDimensionSummaries(contractResults)
 
 	writeP10CatalogEvidence(t, "p10-505-execution-evidence.json", report)
-	t.Logf("505 Catalog Execution Summary: Legacy=%d/505, V2=%d/505, ParamContract=%d/505, Decompile=%d/505, StructuralRoundTrip=%d/505, NativeSpecimenParity=%d/505, RuntimeExecuted=%d/505",
-		report.LegacyPassCount, report.V2PassCount, report.ParameterContractPassCount, report.DecompilePassCount, report.StructuralRoundTripCount, report.NativeSpecimenParityCount, report.AppleRuntimeExecutedCount)
+	t.Logf("Catalog Execution Summary: Total=%d, Legacy=%d, V2=%d, ParamContract=%d, Decompile=%d, StructuralRoundTrip=%d, NativeSpecimenParity=%d, RuntimeExecuted=%d",
+		report.TotalCatalogEntries, report.LegacyPassCount, report.V2PassCount, report.ParameterContractPassCount, report.DecompilePassCount, report.StructuralRoundTripCount, report.NativeSpecimenParityCount, report.AppleRuntimeExecutedCount)
 }
 
 // Optional observers capture actual compiler outputs for additional identity audits.

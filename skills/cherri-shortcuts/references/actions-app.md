@@ -5,6 +5,12 @@ metadata used by the repository. It works from an unpacked source or runtime
 package without a compiler checkout. Search and reference generation need
 Python 3; compilation also uses the Skill's validated Cherri installation.
 
+- [Search before selecting](#search-before-selecting)
+- [Activate the intended target](#activate-the-intended-target)
+- [Select a named call and compile](#select-a-named-call-and-compile)
+- [Inspect and supply observed parameters](#inspect-and-supply-observed-parameters)
+- [Hand off to the native iOS editor](#hand-off-to-the-native-ios-editor)
+
 ## Search before selecting
 
 ```sh
@@ -106,7 +112,7 @@ required producer references.
 | `appActionsColor` | `color` | Text containing one ActionOutput token |
 | `appActionsCreateColorImage` | `color`, `width`, `height` | One ActionOutput text token and two positive decimal strings |
 | `appActionsPickColor` | `initialColor` | Direct ActionOutput attachment |
-| `appActionsSortList` | `list`, `sortType` | Direct ActionOutput attachment and the enum value `natural` |
+| `appActionsSortList` | `list`, `sortType` | Direct ActionOutput attachment and an exact native metadata enum case; `natural` is the observed Shortcut value |
 
 Supply every listed argument. Create the referenced values earlier in the
 source and give their producers explicit names. For V2, use `f"{name}"` for an
@@ -134,6 +140,65 @@ The extra option does not enable these calls in the native iOS palette or
 change its existing descriptor-only declarations. Complete the ordinary
 signing, import and target-device execution checks separately; observed wire
 compatibility does not establish a provider runtime result.
+
+## Inspect and supply observed parameters
+
+Read complete original parameter metadata for an exact intent before authoring:
+
+```sh
+sh "$SKILL_DIR/scripts/actions-app.sh" describe SortListIntent
+```
+
+Use `parameterDetails` to distinguish metadata optionality and defaults from
+the narrower `observedWireProfile`. Preserve tagged metadata defaults; never
+copy them into Shortcut values or invent enum cases. `enumMetadata` provides the
+original container-bound enum definition and source hash. Use `acceptedEnumValues`
+for supported authoring literals, preserving the exact case identifier rather
+than a display title. `observedWireProfile.values` and `observedValues` still name
+only values seen in an original Shortcut; additional `metadataEnum` cases are
+metadata evidence and do not prove runtime execution. Discovery-only identifiers
+remain unavailable for authoring.
+
+Request a parameterized fragment with explicit activation and exact arguments:
+
+```sh
+sh "$SKILL_DIR/scripts/actions-app.sh" snippet appActionsCreateColorImage \
+  --arguments-json '{"color":{"reference":"seed"},"width":"32","height":"24"}' \
+  --mode v2 --enable-actions-app --enable-observed-parameters \
+  --provider-state /private/path/actions-provider.json --platform macos
+```
+
+Use only the supported `observedParameterProfile` returned by the shared catalog.
+Reference objects name existing source bindings; do not generate UUIDs or raw
+plist. Insert `sourceFragment` after its `requiredBindings` have been defined.
+The returned `standaloneSource` is null and `sourceBindingsVerified` is false:
+the producer identities must still be verified by compilation. Keep every
+observed argument explicit even when the metadata calls it optional.
+
+Compile the combined source through `actions-app.sh compile` with
+`--enable-observed-parameters` and the same provider, platform and mode flags.
+Do not paste the returned declarations when using this route. The adapter
+adds its original definitions and validates the actual compiler output,
+including each producer reference. A successful snippet is not compilation
+or native execution. These profiles do not enable blank native palette insertion.
+
+### Public native examples
+
+The shared catalog also exposes `appActionsRandomEmoji()` and the bounded
+`appActionsUseSystemFontInRichText(rich)` profile. Their exact action
+identifiers and descriptors come from the author's original public iCloud
+examples, joined to the same 4.0.1 metadata. Use `describe RandomEmojiIntent`
+or `describe UseSystemFontInRichTextIntent` to inspect their source provenance.
+
+For rich text, define a real earlier producer such as
+`let rich = getRichTextFromMarkdown("**Example**")` and request the fragment
+with `--arguments-json '{"richText":{"reference":"rich"}}'` plus
+`--enable-observed-parameters`. The existing attachment profile verifies
+the compiled producer reference. The snippet API requires a named reference
+object rather than a JSON text literal. It does not insert a font default or
+make this parameterized call eligible for blank palette insertion. Provider activation and version checks still apply.
+The historical public workflows do not establish the Actions version at creation;
+compilation and lossless import are separate from native execution.
 
 ## Hand off to the native iOS editor
 
