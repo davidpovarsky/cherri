@@ -55,10 +55,11 @@ struct NativeShortcutPreview: View {
                         Button {
                             sourceSelection = .init(compiled: compiled, regions: sourceRegions)
                         } label: {
-                            Label("Script Parameters", systemImage: "slider.horizontal.3")
+                            Label(NativePreviewControlText.text("Script Parameters"), systemImage: "slider.horizontal.3")
                                 .frame(maxWidth: .infinity)
                         }
                         .modifier(CherriEditorControlStyle())
+                        .accessibilityHint(NativePreviewControlText.text("Open the parameters found in the original script."))
                         .accessibilityIdentifier("nativeSourceParameters")
                     }
                     ForEach(actions) { action in
@@ -84,12 +85,12 @@ struct NativeShortcutPreview: View {
                 NativeSourceParameterBrowser(compiled: item.compiled, regions: item.regions,
                                              onSave: onSourceParameterEdit, direct: item.direct)
             }
-            .alert("Confirm shortcut edit", isPresented: $showStructureConfirmation) {
-                Button("Cancel", role: .cancel) {
+            .alert(NativePreviewControlText.text("Confirm shortcut edit"), isPresented: $showStructureConfirmation) {
+                Button(NativePreviewControlText.text("Cancel"), role: .cancel) {
                     pendingStructureEdit = nil
                     pendingStructureCompilationID = nil
                 }
-                Button("Apply", role: .destructive) {
+                Button(NativePreviewControlText.text("Apply"), role: .destructive) {
                     if pendingStructureCompilationID == compiled.id, let operation = pendingStructureEdit {
                         onStructureEdit(operation)
                     } else {
@@ -99,20 +100,20 @@ struct NativeShortcutPreview: View {
                     pendingStructureCompilationID = nil
                 }
             } message: {
-                Text(compiled.actualMode == "legacy"
+                Text(NativePreviewControlText.text(compiled.actualMode == "legacy"
                      ? "Legacy source will be regenerated. Formatting and comments may change. The rebuilt action graph must match."
-                     : "Remove the selected authored action from the source?")
+                     : "Remove the selected authored action from the source?"))
             }
-            .alert("Cannot edit shortcut", isPresented: Binding(
+            .alert(NativePreviewControlText.text("Cannot edit shortcut"), isPresented: Binding(
                 get: { structureError != nil },
                 set: { if !$0 { structureError = nil } }
             )) {
-                Button("OK", role: .cancel) { structureError = nil }
+                Button(NativePreviewControlText.text("OK"), role: .cancel) { structureError = nil }
             } message: {
                 Text(structureError ?? "")
             }
         } else {
-            ContentUnavailableView("Preview Unavailable", systemImage: "exclamationmark.triangle")
+            ContentUnavailableView(NativePreviewControlText.text("Preview Unavailable"), systemImage: "exclamationmark.triangle")
         }
     }
 
@@ -166,7 +167,8 @@ struct NativeShortcutPreview: View {
                         Image(systemName: "curlybraces")
                     }
                     .modifier(CherriEditorControlStyle())
-                    .accessibilityLabel("Edit script parameters")
+                    .accessibilityLabel(NativePreviewControlText.text("Edit script parameters"))
+                    .accessibilityHint(NativePreviewControlText.text("Open the original source parameters for this action."))
                     .accessibilityIdentifier("nativeSourceAction_\(action.id)")
                 }
                 if let planner, planner.canEdit(action.id) {
@@ -176,25 +178,26 @@ struct NativeShortcutPreview: View {
                         .padding(8)
                         .contentShape(Rectangle())
                         .draggable(NativeStructureDragPayload(compilationID: compiled.id, index: action.id))
-                        .accessibilityLabel("Drag action")
+                        .accessibilityLabel(NativePreviewControlText.text("Drag action"))
+                        .accessibilityHint(NativePreviewControlText.text("Drag to another action, or use Action options to move it."))
                         .accessibilityIdentifier("nativeActionDrag_\(action.id)")
                     Menu {
                         if let previous = planner.neighbor(of: action.id, after: false) {
-                            Button("Move Up", systemImage: "arrow.up") {
+                            Button(NativePreviewControlText.text("Move Up"), systemImage: "arrow.up") {
                                 requestStructureEdit(.move(action.id, relativeTo: previous, after: false), planner: planner)
                             }
                         }
                         if let next = planner.neighbor(of: action.id, after: true) {
-                            Button("Move Down", systemImage: "arrow.down") {
+                            Button(NativePreviewControlText.text("Move Down"), systemImage: "arrow.down") {
                                 requestStructureEdit(.move(action.id, relativeTo: next, after: true), planner: planner)
                             }
                         }
                         if planner.canDuplicate(action.id) {
-                            Button("Duplicate", systemImage: "plus.square.on.square") {
+                            Button(NativePreviewControlText.text("Duplicate"), systemImage: "plus.square.on.square") {
                                 requestStructureEdit(.duplicate(action.id), planner: planner)
                             }
                         }
-                        Button("Delete", systemImage: "trash", role: .destructive) {
+                        Button(NativePreviewControlText.text("Delete"), systemImage: "trash", role: .destructive) {
                             requestStructureEdit(.remove(action.id), planner: planner)
                         }
                     } label: {
@@ -203,7 +206,8 @@ struct NativeShortcutPreview: View {
                             .padding(6)
                     }
                     .modifier(CherriEditorControlStyle())
-                    .accessibilityLabel("Action options")
+                    .accessibilityLabel(NativePreviewControlText.text("Action options"))
+                    .accessibilityHint(NativePreviewControlText.text("Move, duplicate, or delete this action when its source allows editing."))
                     .accessibilityIdentifier("nativeActionOptions_\(action.id)")
                 }
             }
@@ -227,11 +231,11 @@ struct NativeShortcutPreview: View {
                             }
                         }
                         if collection.rows.count > 5 {
-                            Text("+\(collection.rows.count - 5) items")
+                            Text(NativePreviewControlText.count("+%ld items", collection.rows.count - 5))
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         if collection.rows.isEmpty {
-                            Label("Add Item", systemImage: "plus.circle")
+                            Label(NativePreviewControlText.text("Add Item"), systemImage: "plus.circle")
                                 .foregroundStyle(.tint)
                         }
                     }
@@ -239,7 +243,8 @@ struct NativeShortcutPreview: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Edit \(binding.label)")
+                .accessibilityLabel(NativePreviewControlText.edit(label: binding.label))
+                .accessibilityHint(NativePreviewControlText.text("Open this collection in the source parameter editor."))
                 .accessibilityIdentifier("nativeSourceCollection_\(action.id)")
             }
             ForEach(keys.filter { key in
@@ -259,12 +264,13 @@ struct NativeShortcutPreview: View {
                             NativeRichValueView(value: rich, onJump: onJump,
                                                 onEdit: richEdit(action: action, key: key, mapped: mapped))
                         }
+                        .accessibilityElement(children: .contain)
                         .accessibilityIdentifier("nativeStructuredParameter_\(action.id)_\(key)")
                     } else {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(label).foregroundStyle(.secondary)
                             NativeReadOnlyValue(value: value)
-                            Text("Edit this structured value in Code; its source is preserved.")
+                            Text(NativePreviewControlText.text("Edit this structured value in Code; its source is preserved."))
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
                         }
@@ -347,6 +353,7 @@ private struct NativeScalarField: View {
                 if edited != enabled { onCommit(.bool(edited)) }
             }))
             .accessibilityIdentifier(identifier)
+            .accessibilityHint(NativePreviewControlText.text("Changes are checked against the source; generated values may be rejected."))
         } else {
             VStack(alignment: .leading, spacing: 4) {
                 Text(label).foregroundStyle(.secondary)
@@ -357,7 +364,7 @@ private struct NativeScalarField: View {
                     .focused($focused)
                     .accessibilityLabel(label)
                     .accessibilityIdentifier(identifier)
-                    .accessibilityHint("Changes are checked against the source; generated values may be rejected.")
+                    .accessibilityHint(NativePreviewControlText.text("Changes are checked against the source; generated values may be rejected."))
                     .onSubmit { commit() }
                     .onChange(of: focused) { wasFocused, isFocused in
                         if wasFocused && !isFocused { commit() }
@@ -407,10 +414,10 @@ private struct NativeWorkflowSettings: View {
     ]
 
     var body: some View {
-        DisclosureGroup("Workflow Settings") {
+        DisclosureGroup(NativePreviewControlText.text("Workflow Settings")) {
             ForEach(options) { option in
                 let values = workflow[option.surface ? "WFQuickActionSurfaces" : "WFWorkflowTypes"] as? [String] ?? []
-                Toggle(option.title, isOn: Binding(get: { values.contains(option.value) }, set: { enabled in
+                Toggle(NativePreviewControlText.text(option.title), isOn: Binding(get: { values.contains(option.value) }, set: { enabled in
                     guard enabled != values.contains(option.value) else { return }
                     onEdit(option.surface
                         ? .quickActionSurface(value: option.value, enabled: enabled)
@@ -442,7 +449,7 @@ private struct NativeReadOnlyValue: View {
                     .padding(.vertical, 3)
                     .background(Color.accentColor.opacity(0.12), in: Capsule())
             }
-            DisclosureGroup("Dictionary · \(object.count) entries") {
+            DisclosureGroup(NativePreviewControlText.count("Dictionary · %ld entries", object.count)) {
                 ForEach(object.keys.sorted(), id: \.self) { key in
                     VStack(alignment: .leading, spacing: 3) {
                         Text(key).font(.caption).foregroundStyle(.secondary)
@@ -452,7 +459,7 @@ private struct NativeReadOnlyValue: View {
                 }
             }
         } else if let array = value as? [Any] {
-            DisclosureGroup("List · \(array.count) items") {
+            DisclosureGroup(NativePreviewControlText.count("List · %ld items", array.count)) {
                 ForEach(array.indices, id: \.self) { index in
                     HStack(alignment: .top, spacing: 8) {
                         Text("\(index + 1)").font(.caption).foregroundStyle(.secondary)
@@ -461,7 +468,7 @@ private struct NativeReadOnlyValue: View {
                 }
             }
         } else if let data = value as? Data {
-            Text("Data · \(data.count) bytes").foregroundStyle(.secondary)
+            Text(NativePreviewControlText.count("Data · %ld bytes", data.count)).foregroundStyle(.secondary)
         } else if let date = value as? Date {
             Text(date, format: .dateTime).textSelection(.enabled)
         } else {

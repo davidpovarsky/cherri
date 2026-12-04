@@ -1,0 +1,32 @@
+# Opt-in UI checks reuse the existing app and prepared-document runner.
+include:
+  - project-workspace-acceptance.yml
+
+targets:
+  CherriPreviewControlAcceptanceTests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: NativePreviewControlAcceptance
+        excludes:
+          - manifest.json
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriPreviewControlAcceptanceTests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriPreviewControlAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriPreviewControlAcceptanceTests: [test]
+    test:
+      targets:
+        - CherriPreviewControlAcceptanceTests
+    run:
+      config: Debug
