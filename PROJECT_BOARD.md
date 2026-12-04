@@ -540,3 +540,10 @@ RemoteBuilder qualification and live rollout remain separate release gates.
 - Implemented `6f0bcbdcf8c392044b1518088785705e6d275115`: unique UUID-backed observations can retain one action across changes in the full AX identifier. Every original alias and capture remains; same-page duplicates and content/order conflicts remain unverified.
 - Actual qualification:111 distinct Python methods PASS, zero skips (12new plus all99prior); baseline12 retains6failed and6passed methods. All98 previously tracked QA test files are unchanged. Evidence: `docs/apple-runtime/shortcuts-simulator-qa/inspector-observation-continuity-20261204`.
 - Component-only synthetic AX evidence; full Inspector/native/device acceptance remains open. No extra primary UI S prerequisite or changes to compiler, collector, signing or OCR.
+
+
+## 2026-12-04 - Inspector OCR page identity
+
+- Require positive exact-integer page IDs before OCR manifest indexing and document lookup, preserving original AX decisions and OCR-only evidence. Source `e97c7514`.
+- Actual focused qualification: 22 methods PASS with zero skips (7 new and 15 unchanged OCR methods); the original 7-method baseline retains 2 control passes and 5 distinct nonpass methods. No replay of the closed 181-method suite.
+- Independent source/output reviews and private original custody are complete. See `docs/apple-runtime/shortcuts-simulator-qa/inspector-ocr-page-identity-20261204`. Native/device/full Inspector acceptance remains open.
