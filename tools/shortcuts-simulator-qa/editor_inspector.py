@@ -283,6 +283,7 @@ def extract_cards(nodes, coverage):
                 "observationConflicts": [],
                 "observations": [{
                     "page": page, "nodeId": f"p{page}:n{node['nodeIndex']}",
+                    "stableIdentifierDigest": node.get("identifierDigest"),
                     "frame": node.get("frame"), "texts": list(texts),
                     "fullyVisible": contains(canvas, frame(node)),
                     "axTree": observation_tree(node, nested, page),
@@ -307,11 +308,32 @@ def extract_cards(nodes, coverage):
     observed = []
     for page_cards in by_page:
         page_positions = []
+        page_uuid_counts = Counter(uuid for card in page_cards for uuid in card["nativeUUIDDigests"])
         for card in page_cards:
             stable = card.get("stableIdentifierDigest")
             same_page_count = sum(c.get("stableIdentifierDigest") == stable for c in page_cards)
-            prior = [c for c in observed if stable and c.get("stableIdentifierDigest") == stable]
-            if stable and same_page_count == 1 and len(prior) == 1 and prior[0]["page"] != card["page"]:
+            # Preserve every observed identifier alias. A later capture may
+            # return to an earlier identifier, or reuse it for another action.
+            prior = [c for c in observed if stable and any(
+                capture["stableIdentifierDigest"] == stable for capture in c["observations"])]
+            if not prior and stable and same_page_count == 1 and len(card["nativeUUIDDigests"]) == 1:
+                uuid = card["nativeUUIDDigests"][0]
+                uuid_candidates = [c for c in observed if uuid in c["nativeUUIDDigests"]]
+                if page_uuid_counts[uuid] == 1 and len(uuid_candidates) == 1:
+                    candidate = uuid_candidates[0]
+                    # The existing collector records the UUID separately
+                    # from the whole AX identifier. A changed identifier can
+                    # continue that occurrence only while both remain unique.
+                    # Missing identifiers or ambiguous identities never gain
+                    # continuity from text, expected order or native counts.
+                    if (candidate["nativeUUIDDigests"] == [uuid]
+                            and candidate["nativeIdentifiers"] == card["nativeIdentifiers"]
+                            and not candidate["nativeIdentifierConflicts"]
+                            and not card["nativeIdentifierConflicts"]
+                            and all(capture["stableIdentifierDigest"] for capture in candidate["observations"])):
+                        prior = [candidate]
+            if (stable and same_page_count == 1 and len(prior) == 1
+                    and not any(capture["page"] == card["page"] for capture in prior[0]["observations"])):
                 previous = prior[0]
                 if not card["nativeUUIDDigests"] or previous["nativeUUIDDigests"] != card["nativeUUIDDigests"] or previous["nativeIdentifiers"] != card["nativeIdentifiers"]:
                     issues.append("REUSED_AX_IDENTIFIER_WITH_DIFFERENT_IDENTITY")
