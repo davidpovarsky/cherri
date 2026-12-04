@@ -1,0 +1,81 @@
+{
+  "schema": "cherri-pure-notes-publication/1",
+  "repository": "davidpovarsky/cherri",
+  "branch": "supplementary/pure-setter-notes-67096aab",
+  "sourceBaseCommit": "6c32145a6c8726b9134c9becffa91b34f33946dc",
+  "implementationCommit": "c159fc352814524254411a712e5c61663f5d42fc",
+  "implementationTree": "bc1ce5980bb25f4109b667764861e3d98353418a",
+  "implementationFiles": [
+    {
+      "path": "tools/pure-pack-notes/README.md",
+      "bytes": 6346,
+      "sha256": "1e41f406bea9391ddb370be98d47d6ad310d1fa35cbea92a04a4a26b237db80d"
+    },
+    {
+      "path": "tools/pure-pack-notes/fixtures/acceptance.cherri",
+      "bytes": 1076,
+      "sha256": "4b08dd61658b986ee98a8471dec6783fd472f6218c2f901ad5f21b1c3c5442f1"
+    },
+    {
+      "path": "tools/pure-pack-notes/fixtures/original-event-notes.cherri",
+      "bytes": 131,
+      "sha256": "851edd09c4c60ae025f171404feda849316b495c85df14b1508f998fb4942ec8"
+    },
+    {
+      "path": "tools/pure-pack-notes/fixtures/reject-extra-mode.cherri",
+      "bytes": 130,
+      "sha256": "8440301f58f85ea6efe6062cd83c7306c7c1dbbb078940097fa70d7a91fdfa7f"
+    },
+    {
+      "path": "tools/pure-pack-notes/fixtures/reject-structured-notes.cherri",
+      "bytes": 146,
+      "sha256": "0227d31d9c19f797cdb76f7f85c284421cdfa2273235f3c7340edb4a055cfed0"
+    },
+    {
+      "path": "tools/pure-pack-notes/fixtures/shortcut-input.cherri",
+      "bytes": 80,
+      "sha256": "81abe63c07d7b39213180eee1885c78b21d3cbbb16684275caaa050359c44a36"
+    },
+    {
+      "path": "tools/pure-pack-notes/manifest.json",
+      "bytes": 3825,
+      "sha256": "8e2383b4674537564b859664087ddf9214f9e61bfef31c82eb973b44256e3134"
+    },
+    {
+      "path": "tools/pure-pack-notes/notes_setters.cherri",
+      "bytes": 654,
+      "sha256": "fabf58f262394762a9227d7443a2e62288bffe857a1d3bd2f3831eeb0d36555c"
+    },
+    {
+      "path": "tools/pure-pack-notes/qualification.json",
+      "bytes": 8547,
+      "sha256": "e807f9ee67b7b43488a6a03e215bf07f76479a9ed1981d7e3cf1d1f1e4d1498f"
+    },
+    {
+      "path": "tools/pure-pack-notes/run_original_pure.py",
+      "bytes": 9408,
+      "sha256": "80f0a1b8d00a0ee677c93b57c19b6fc30ad7b607f260cd72ecb9377dbd943920"
+    },
+    {
+      "path": "tools/pure-pack-notes/test_notes_setters.py",
+      "bytes": 17591,
+      "sha256": "25de9f4c9643c6c8d68c56ce4f9d6156bb02b717841b2b606ee88b083075ef43"
+    },
+    {
+      "path": "tools/pure-pack-notes/verify_notes_setters.py",
+      "bytes": 4249,
+      "sha256": "c338246fa922d1ffe62f22e7f2b0bc9828e75378a3c39cfab6651d9dcff2de6a"
+    }
+  ],
+  "serverReadbackSHA256": "8cebbdc5b630e8b1f136faf96741072dbeb365d81e649f7030ad79cfa1a009d9",
+  "publicationClassificationSHA256": "1c3fc7c64c8d39cd835f38a585ed445d2d573904512d5f0c6e8b793f4685c938",
+  "metadataFollowup": "This separate provenance child references the existing canonical implementation commit. It changes no implementation, test, fixture or qualified native-source bytes.",
+  "registryPreservation": {
+    "originalActionEntries": 77,
+    "originalInfrastructureEntries": 204,
+    "appendedInfrastructureEntries": 1
+  },
+  "publicRawArtifactsAdded": 0,
+  "nativeRuntimeCredit": false,
+  "physicalIPadOSCredit": false
+}

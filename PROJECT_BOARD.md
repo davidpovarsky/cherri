@@ -1,3 +1,14 @@
+## 2026-12-04 — Pure Notes setters, bounded external module
+
+Implemented `pureSetEventNotes` and `pureSetReminderNotes` as opt-in original
+DSL declarations in `tools/pure-pack-notes`, source `c159fc352814524254411a712e5c61663f5d42fc`.
+The unchanged Pure binary produced the exact 15-action graph, including repeated
+Hebrew/emoji references and 12 fixed Notes/Set calls; 12 component methods passed
+with that artifact. Original wrong-key and unsupported-input products fail the
+wire gate. Native Calendar/Reminders runtime, physical iPadOS acceptance and the
+rest of the 15-action task remain open. See the component qualification and
+manifest; no Pure/Pack/Title/installed-wrapper changes or new raw publication.
+
 # Project Board
 
 ### 2026-11-23 — Pagination macro result and V2 main completion

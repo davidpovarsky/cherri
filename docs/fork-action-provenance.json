@@ -4880,6 +4880,24 @@
       "change": "Add only pureSetEventTitle and pureSetReminderTitle as opt-in original-DSL aliases with fixed Title/Set parameters and the native text/variable serializers. A read-only unsigned verifier checks the two bounded native wire profiles, exact keys/types, UTF-16 token ranges and earlier uniquely named UUID producers. Preserve original run, Pure source/binary, frozen Pack and external wrapper installations.",
       "evidence": "Original binary f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5 produced the complete 13-action graph, including ten repeated setters, empty and literal Remove titles, Hebrew/emoji interpolation and chained output references. Native metadata/encoding probes are hash-pinned in manifest.json. Archive 43ad7d968bc27e4461acfbfdf698ce9b1152d0a0145d2a93af920fdb9efc651e retains the actual graph and wrong-key baseline. Archive 5509cc5a05d2642cd74bf02f761f47466ab9f137d95cfd6e29391936058d6406 retains three actual DSL rejections plus a compiled Shortcut Input form rejected by the gate. Fourteen focused tests passed, receipt a988a9118b30e7a4a52afcbf9454120c7cadb251bb914d03e283e65f4f14e9f2. Independent root review requested one stronger direct-reference control; only that method was replayed successfully, receipt a7312bb38b996ba75a8388a2b9cc4ce8ca08ff813938cca40cda0f9304637fc0.",
       "note": "The named-producer restriction is conservative compiler authoring policy, not an Apple provider requirement. Direct Shortcut Input, general/Remove setters and twelve AppIntent actions remain unsupported. No Apple runtime or physical iPadOS acceptance, external signing, compiler build, source rewrite or plist reconstruction is claimed. All 15-action task closure gates remain open outside this partial Title/Set scope."
+    },
+    {
+      "name": "Pure opt-in Calendar and Reminder Notes setters",
+      "firstForkCommit": "c159fc352814524254411a712e5c61663f5d42fc",
+      "locations": [
+        "tools/pure-pack-notes/notes_setters.cherri",
+        "tools/pure-pack-notes/verify_notes_setters.py",
+        "tools/pure-pack-notes/run_original_pure.py",
+        "tools/pure-pack-notes/test_notes_setters.py",
+        "tools/pure-pack-notes/fixtures",
+        "tools/pure-pack-notes/manifest.json",
+        "tools/pure-pack-notes/qualification.json",
+        "tools/pure-pack-notes/README.md"
+      ],
+      "reason": "Original Pure editEvent accepts Notes but serializes its value under WFCalendarEventContentItemStartDate. Native retained parameter probes identify distinct Notes keys, and the frozen external Pack does not implement these fixed Notes setters.",
+      "change": "Add two opt-in original-DSL aliases for fixed Notes/Set. Reuse the unchanged published Title wire verifier primitives for native text, UUID, earlier named producer and UTF-16 attachment checks; add only exact Notes profile checks. Preserve Pure source/binary, Pack 141b9cc, Title module, original run and installed wrappers.",
+      "evidence": "One original ARM64 Pure batch, five invocations, receipt 7276ee93f9b0a912f5a82e4f20a909b1c03b9a0001b1a7abc9badaa955e8edcd, no build/sign/native execution. Exact 15-action graph with 12 Notes setters, all parameter types/header/reference identities compared; original wrong-key and ShortcutInput outputs rejected; extra mode/dictionary Notes rejected by original compiler. The same 12 component methods pass in synthetic and actual-artifact modes, not 24 distinct identities. Actual-artifact receipt e0d4395d5493fb3d26bae25372e6efc1d69bd340ce218e6ed02f1fd6e65b7c65; independent source 19c8058c6bdd07f5844f3dbabaeaed817daa59f9ac752b44ce2379e13b6d5496 and execution 0b3ca422f871269bec1d24f56679f4b82c02264a5531f6fee65e86087dd1b13a.",
+      "note": "Partial field coverage only. Metadata/parameter-state probes are not native Calendar/Reminders execution or physical iPadOS acceptance. Named producers are an authoring restriction. Unsupported property/mode/complex/input/AppIntent forms remain fail closed; original 15-action task stays open. Raw logs/unsigned artifacts remain in restricted custody, with only source and bounded summary/hash metadata newly published."
     }
   ]
 }
