@@ -1,0 +1,70 @@
+{
+  "implementationCommit": "36f129221423e4c16b9f92692b16f35d52022a61",
+  "branch": "supplementary/native-ui-67096aab",
+  "baseCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+  "tree": "2f631c88d3f993c57b17d2943dbdedbb9a2586c2",
+  "readbackVerified": true,
+  "files": [
+    {
+      "path": "ios/CherriApp/App/CherriWorkspaceLayout.swift",
+      "sha256": "cb7cc80405ec2b58aa69ec795735a078d9d6617892813471ef9e625a1d17c42c",
+      "blob": "11c4bcf2e5e82edf6af82329f92df880df479f4e"
+    },
+    {
+      "path": "ios/CherriApp/App/WorkspaceView.swift",
+      "sha256": "a9d77bd7fc8ff6eda2fea351e72925215df284bb921bf4053d806c7f7029a5c6",
+      "blob": "701c58810a6a1925164e0a42c9c025a61de06b2b"
+    },
+    {
+      "path": "ios/CherriApp/Resources/en.lproj/WorkspaceLayout.strings",
+      "sha256": "286d7ffa8ba8b1f704331b37212d251e8fe95d725b9c628c4619d160e5ce3d82",
+      "blob": "db38836081068046c395ddbc550797eb5669b98e"
+    },
+    {
+      "path": "ios/CherriApp/Resources/he.lproj/WorkspaceLayout.strings",
+      "sha256": "56157642353d370297ab42a6f728fbeb68ca97773c315fcce745e92ed0a0013a",
+      "blob": "0a8242181fbb2c2fb5037f34468335410c27bde4"
+    },
+    {
+      "path": "ios/CherriTests/CherriWorkspaceLayoutTests.swift",
+      "sha256": "613ed3648c0082862cd590de41b263d8f9af383a827f6b75e79a9ec29de5150a",
+      "blob": "7de370a16d53976a0b4c526fc71d5bf20d1f2980"
+    },
+    {
+      "path": "ios/NativeWorkspaceAcceptance/NativeWorkspaceLayoutUITests.swift",
+      "sha256": "ffd17e4378004eb488a2fece1105f7476a3e1f3580692133399175f4a5c89d74",
+      "blob": "6303bef226648cc1901c253fcfc025cb77bc0a7b"
+    },
+    {
+      "path": "ios/NativeWorkspaceAcceptance/manifest.json",
+      "sha256": "d3c44eb5884defa9bd238a007428b3112ff9f83bda541ff7d7a01572b0a715f1",
+      "blob": "b9b54c282c6874605d54663b76103e110cc511da"
+    },
+    {
+      "path": "ios/project-workspace-acceptance.yml",
+      "sha256": "90b77a3a6735e1c19a58992061f79ed059985291e137d0bfbd6b7217206b386d",
+      "blob": "6b8abac6559b4d9baa01ad980202adefdc65e83c"
+    },
+    {
+      "path": "ios/scripts/run_native_workspace_acceptance.py",
+      "sha256": "986886dbe1c490fcc487028f3fbb827c5a60d124687e74a675ac6eafdbd4850c",
+      "blob": "b7093e60f11d93d61a27b3a1c4e9274eac5f6ddf"
+    }
+  ],
+  "executionMode": "Direct implementation and isolated native XCTest by real child agent /root/native_ui; build scheduling coordinated with parent and sibling agents",
+  "conversationID": "conv-67096aab4fcf4c208a0587c6f0d9327e",
+  "heartbeatAgentID": "agent-43c13e1a466e475fab5732407d7dc8d7",
+  "heartbeatRunID": "chat-33b15ddf7607405c9aba6a1482533c74",
+  "receiptSHA256": {
+    "ipad-he-light": {
+      "receipt.original.json": "9892fe5f98b8a7d71f703ab830f2a00aa71fddcad4cc3745b41e49984da2a0a5",
+      "summary.original.json": "323bb135e6f0e4a4479061b91789fb802a02e661c18fedc0ffc7d97fa7996455",
+      "tests.original.json": "f9c0670764bc93e869350351698e950a2f9e364a2f4361f24247b166ccfedee2"
+    },
+    "iphone-en-dark": {
+      "receipt.original.json": "0dca1f02447ee5a2d72396e9512ddfe0bab23be13cad87b9cd2d2336617470e7",
+      "summary.original.json": "997f6f14cf9a25ca1a703b4720ee6579f2089559e6247462493d3605ecc5a77d",
+      "tests.original.json": "4fbd142dea3b05db857e37998ad850ac4694ebef61238921ad3738de5332caa0"
+    }
+  }
+}

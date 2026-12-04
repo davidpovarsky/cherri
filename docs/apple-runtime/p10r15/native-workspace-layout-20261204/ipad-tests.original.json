@@ -1,0 +1,62 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+      "deviceName" : "Cherri complex source acceptance supplementary layout 67096aab iPad",
+      "modelName" : "iPad Air 13-inch (M4)",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "1m 12s",
+                  "durationInSeconds" : 72.4946368932724,
+                  "name" : "testPreparedDocumentModesResizeAndPreserveSource()",
+                  "nodeIdentifier" : "NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriWorkspaceAcceptanceTests/NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "27s",
+                  "durationInSeconds" : 27.688392996788025,
+                  "name" : "testPreparedHebrewWorkspaceLocalizesModeAndResizeControls()",
+                  "nodeIdentifier" : "NativeWorkspaceLayoutUITests/testPreparedHebrewWorkspaceLocalizesModeAndResizeControls()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriWorkspaceAcceptanceTests/NativeWorkspaceLayoutUITests/testPreparedHebrewWorkspaceLocalizesModeAndResizeControls",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "NativeWorkspaceLayoutUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriWorkspaceAcceptanceTests/NativeWorkspaceLayoutUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "CherriWorkspaceAcceptanceTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriWorkspaceAcceptanceTests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "CherriWorkspaceAcceptance",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}
