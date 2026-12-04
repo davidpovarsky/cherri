@@ -1,0 +1,18 @@
+#include '../title_setters.cherri'
+
+// Public compile-only inputs. These Text placeholders are never executed as events/reminders.
+const event = "public synthetic event placeholder"
+const reminder = "public synthetic reminder placeholder"
+const title = "שלום 🌸"
+
+const eventLiteral = pureSetEventTitle(event, "Remove")
+const eventEmpty = pureSetEventTitle(event, "")
+const eventDynamic = pureSetEventTitle(event, title)
+const eventInterpolated = pureSetEventTitle(event, "🌸 שלום {title}")
+const eventChained = pureSetEventTitle(eventLiteral, "after first event")
+
+const reminderLiteral = pureSetReminderTitle(reminder, "Remove")
+const reminderEmpty = pureSetReminderTitle(reminder, "")
+const reminderDynamic = pureSetReminderTitle(reminder, title)
+const reminderInterpolated = pureSetReminderTitle(reminder, "🌸 שלום {title}")
+const reminderChained = pureSetReminderTitle(reminderLiteral, "after first reminder")

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "test_title_setters.TitleSettersTests.test_actual_shortcut_input_with_unproven_extra_field_fails_closed",
+    "-v"
+  ],
+  "workingDirectory": "tools/pure-pack-setters",
+  "exitCode": 0,
+  "seconds": 0.10918866599968169,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "d8530c1bf47b45ab0aa617469e3447f5caff9c001c0f75ad843ead8b8e6fd24c",
+  "sourceSHA256": {
+    "tools/pure-pack-setters/title_setters.cherri": "b773d1c9de4ef3be852c8e35fe96be9237972e0a42984b541ae7958ffdec8b61",
+    "tools/pure-pack-setters/verify_title_setters.py": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e",
+    "tools/pure-pack-setters/test_title_setters.py": "4c844370c3221b8dea476a02498de4f4ebfd46c8edc781929ee3ff73436326b8"
+  },
+  "reason": "Independent review: assert native ExtensionInput rejection directly so a later unsupported reference cannot mask a regression. No production code changed.",
+  "compilerInvocations": 0,
+  "appleExecutions": 0
+}

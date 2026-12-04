@@ -1,0 +1,21 @@
+// Opt-in title setters for unchanged Original Cherri.
+// Native parameter probes and bounded verification: see manifest.json / README.md.
+// These aliases have no property or mode argument. "Remove" is ordinary title text.
+// No original action is replaced; no AppIntentDescriptor or fixed UUID is emitted.
+
+action 'setters.calendarevents' pureSetEventTitle(
+    variable event: 'WFInput',
+    text title: 'WFCalendarEventContentItemTitle'
+): variable {
+    "WFContentItemPropertyName": "Title",
+    "Mode": "Set",
+    "ValueLabel": true
+}
+
+action 'setters.reminders' pureSetReminderTitle(
+    variable reminder: 'WFInput',
+    text title: 'WFReminderContentItemTitle'
+): variable {
+    "WFContentItemPropertyName": "Title",
+    "Mode": "Set"
+}

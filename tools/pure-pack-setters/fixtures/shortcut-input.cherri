@@ -1,0 +1,6 @@
+#include '../title_setters.cherri'
+
+// Compile-only native Shortcut Input carrier control; do not execute this fixture.
+const title = "שלום 🌸"
+const event = pureSetEventTitle(ShortcutInput, title)
+const reminder = pureSetReminderTitle(ShortcutInput, "Remove")

@@ -1,0 +1,5 @@
+#include 'actions/calendar'
+
+// Public compile-only baseline for Original Cherri's existing generic editEvent declaration.
+const event = "public synthetic event placeholder"
+editEvent(event, "Title", "Remove")

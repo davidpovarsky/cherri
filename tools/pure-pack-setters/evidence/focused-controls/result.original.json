@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/pure-pack-setters",
+    "-p",
+    "test_title_setters.py",
+    "-v"
+  ],
+  "exitCode": 0,
+  "seconds": 0.25563785799749894,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "72bb7c316ae41089030761b4b862568ab5b418de19f1dd2b842e3d82392cd41c",
+  "sourceSHA256": {
+    "tools/pure-pack-setters/verify_title_setters.py": "f9cde01ea98104e98e5bb686049ed7df01c1aea3dc8c86abe32ec4f6f03a27cd",
+    "tools/pure-pack-setters/test_title_setters.py": "bd1d0e32b3eb05fce14470771f7766b49c99222df79a3ff27d2937f7bfb4e93b",
+    "tools/pure-pack-setters/title_setters.cherri": "b773d1c9de4ef3be852c8e35fe96be9237972e0a42984b541ae7958ffdec8b61",
+    "tools/pure-pack-setters/README.md": "381124021dfc7826dcd4befb53703d990a92878f5820e45bcae835bb04d4ae57",
+    "tools/pure-pack-setters/manifest.json": "249825c85b7f9dc29bb5c8a5ff825e489ab7faca59617d8f6d0d3e5cfe6f3301"
+  },
+  "compilerInvocations": 0,
+  "appleExecutions": 0
+}
