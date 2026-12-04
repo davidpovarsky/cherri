@@ -2579,6 +2579,32 @@
       "supersededByUpstream": null,
       "upstreamLocation": null,
       "upstreamStatus": "absent-upstream"
+    },
+    {
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "change": "Extend setFocusMode with an optional fifth Boolean enabled parameter using the original native Enabled key and no authoring default. Preserve old positions and omission; skip the existing first-slot String assertion only for Nil so named optional holes work.",
+      "changeType": "modified-by-fork",
+      "evidence": "docs/apple-runtime/focus-enabled-20261204.md; tests/apple-builtin-focus-enabled-metadata-20261204.json; actual hosted runs 47436977597 and 47442539852 compose 266 unique named PASS checks, 235 leaves and 208 strict full typed-tree cells. The original failed run and eight necessary context replays remain separately accounted. No Apple action execution.",
+      "firstForkCommit": "06b36c6408473fa5dd6303cff51d3afcf62c8962",
+      "forkLocations": [
+        "actions_std.go",
+        "builtin_focus_enabled_native_test.go",
+        "tests/apple-builtin-focus-enabled-metadata-20261204.json",
+        "docs/apple-runtime/focus-enabled-20261204.md"
+      ],
+      "history": [],
+      "identifier": "is.workflow.actions.dnd.set",
+      "name": "setFocusMode",
+      "notes": [
+        "The observed native default is false, but the new authoring parameter has no default; omitted or explicit Nil values keep Enabled absent. Operation, existing Focus entity mapping and toggleFocusMode remain unchanged.",
+        "Native Boolean type/default/reference metadata is original. The private Integer witness is not Boolean evidence; synthetic numeric and shape boundaries remain explicitly labeled and exact native fallback preserves their types.",
+        "The original empty dictionary naturally imports as setFocusMode() without changing its typed tree. Test-only repair 487849cf6680f5f572bb09b6e74b5c1a4ca0cdc9 permits this exact named choice only for that shape; all other fallback requirements remain.",
+        "FirstForkCommit points to the product implementation, not this separate completion metadata. Both original artifacts and all source/stream hashes are retained; no device, signing, simulator or release acceptance is claimed."
+      ],
+      "reason": "The original Apple definition exposes an Enabled Boolean but the existing canonical setFocusMode callable had only four parameters, so explicit on/off and Boolean references were unavailable without raw native authoring.",
+      "supersededByUpstream": null,
+      "upstreamLocation": "actions_std.go (setFocusMode definition)",
+      "upstreamStatus": "present-upstream-extended"
     }
   ],
   "conventions": {
