@@ -1,0 +1,51 @@
+name: Cherri Action Coverage Nano Repair
+
+on:
+  push:
+    branches:
+      - coverage/action-component-ci-ca9ecd5f
+    paths:
+      - .github/workflows/action-coverage-nano-repair.yml
+      - tools/ci/action_coverage_nano/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cherri-nano21-ca9ecd5f
+  cancel-in-progress: false
+
+jobs:
+  nano-affected-only:
+    if: github.ref == 'refs/heads/coverage/action-component-ci-ca9ecd5f'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: e58a05d42e605f62511ca034dc5ef8313567a037
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache: false
+      - name: Run the fixed 21 affected Nano leaves
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 controller/tools/ci/action_coverage_nano/run_nano.py --source source --output "$RUNNER_TEMP/cherri-nano21-original"
+      - name: Retain complete original focused evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-nano21-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-nano21-original
+          if-no-files-found: error
+          retention-days: 30

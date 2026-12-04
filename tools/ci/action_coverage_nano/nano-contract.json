@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "sourceCommit": "e58a05d42e605f62511ca034dc5ef8313567a037",
+  "sourceBase": "1c2ef5def4de7c4139eb01419698395a7afd0d24",
+  "goVersion": "1.24.13",
+  "sourceSHA256": {
+    "actions_std.go": "b24e212afaa9305b701dc75002a547c1ddb56f39deb89cc5b5724c723ed5844a",
+    "actions_apple_watch_sirikit.go": "4ede61e3e8091df82e1092c41028a140c8cf73060651077acda74ce2bafbdeca",
+    "apple_watch_sirikit_test.go": "c2af6781b51a82eb209dae39b9613280db6d31b6bafb414e19a9c5309658d9aa",
+    "testdata/apple-app-intents-native/sirikit/nano-settings-observation.json": "222aa535eb67c7adc7bdc0e712b290c7400cc3a3888321d10293f48711901d1f",
+    "testdata/apple-app-intents-native/sirikit/README.md": "5f6864149400ca658000b42e7097210ebb3d45b073b4f46c624ab89c06f04237"
+  },
+  "selectors": [
+    "^TestAppleWatchSiriKit(CatalogAndNativeSources|RequiredNilAndOptionalHoles)$",
+    "^TestAppleWatchSiriKitRejectionAndPlatformBoundary$/^invalid=12$/^legacy=(true|false)$"
+  ],
+  "expectedLeafNames": [
+    "TestAppleWatchSiriKitCatalogAndNativeSources/pingMyIPhone",
+    "TestAppleWatchSiriKitCatalogAndNativeSources/setWatchTheaterMode",
+    "TestAppleWatchSiriKitCatalogAndNativeSources/setWatchWaterLock",
+    "TestAppleWatchSiriKitRejectionAndPlatformBoundary/invalid=12/legacy=false",
+    "TestAppleWatchSiriKitRejectionAndPlatformBoundary/invalid=12/legacy=true",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/optional-hole=pingMyIPhone(\"off\",_nil)/legacy=false",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/optional-hole=pingMyIPhone(\"off\",_nil)/legacy=true",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/optional-hole=setWatchTheaterMode(\"set\",_nil,_nil)/legacy=false",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/optional-hole=setWatchTheaterMode(\"set\",_nil,_nil)/legacy=true",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/optional-hole=setWatchTheaterMode(\"toggle\",_nil,_false)/legacy=false",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/optional-hole=setWatchTheaterMode(\"toggle\",_nil,_false)/legacy=true",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/optional-hole=setWatchWaterLock(\"set\",_nil,_nil)/legacy=false",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/optional-hole=setWatchWaterLock(\"set\",_nil,_nil)/legacy=true",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/optional-hole=setWatchWaterLock(\"set\",_nil,_true)/legacy=false",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/optional-hole=setWatchWaterLock(\"set\",_nil,_true)/legacy=true",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/required-nil=pingMyIPhone/legacy=false",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/required-nil=pingMyIPhone/legacy=true",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/required-nil=setWatchTheaterMode/legacy=false",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/required-nil=setWatchTheaterMode/legacy=true",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/required-nil=setWatchWaterLock/legacy=false",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles/required-nil=setWatchWaterLock/legacy=true"
+  ],
+  "retainedSchema": {
+    "sha256": "030353dc8b7c2fec74bb0e737aa908ed27ef7772ee235f839cc07c80fb9fc7ea",
+    "bytes": 762465,
+    "file": "nano-generated_registry.go.txt"
+  },
+  "originalProcessHelper": {
+    "path": "tools/ci/distinct_functions/owned_source_process.py",
+    "sha256": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85"
+  },
+  "originalGate": {
+    "receiptSHA256": "f991e577b86db2bd797a777cb28960952a5ef08f12c177f060764fc2ff1a22fe",
+    "logSHA256": "b0221c5d786fd3127b37d638d53ce194610cc3cf3e97de4b65ec49eef7015371",
+    "namedPasses": 71,
+    "namedFailuresIncludingParents": 7,
+    "overlapMustNotBeSummed": true
+  },
+  "buildCatalogSchemaReplay": false,
+  "priorPassingTestsReplay": false,
+  "appleRuntimeExecution": "NOT_RUN",
+  "expectedParentNames": [
+    "TestAppleWatchSiriKitCatalogAndNativeSources",
+    "TestAppleWatchSiriKitRequiredNilAndOptionalHoles",
+    "TestAppleWatchSiriKitRejectionAndPlatformBoundary"
+  ],
+  "package": "github.com/electrikmilk/cherri"
+}
