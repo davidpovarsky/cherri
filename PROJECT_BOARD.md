@@ -1,3 +1,16 @@
+## 2026-12-04 — Pure Calendar My Status dynamic extension
+
+Implemented `pureSetEventStatus` using the original external DSL and encoder,
+canonical source `11f91f64f9ef484aa49da88241adf8c65d4cf040`. The bounded verifier
+requires the status to come from the unchanged original My Status getter and
+does not invent literal enum values. One six-invocation batch had expected
+exits 0/0/1/1/0/0; eleven unique original-artifact methods passed. All eight
+actions, two getters, four setters, UUID/reference types and whole baseline
+header matched. Wrong original StartDate output, ShortcutInput and nil remain
+explicitly rejected by the component gate. No Calendar operation was executed.
+See `tools/pure-pack-event-status/` for source and exact qualification/provenance.
+Native/physical acceptance and the remaining action matrix remain open.
+
 ## 2026-12-04 — Pure Calendar Attachments variable extension
 
 Implemented `pureSetEventAttachments` through the unchanged original DSL,

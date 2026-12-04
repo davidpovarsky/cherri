@@ -1,6 +1,6 @@
 {
   "schema": "pure-calendar-event-status-module/1",
-  "status": "SOURCE_CANDIDATE_EXECUTION_PENDING",
+  "status": "EXECUTED_PASS_BOUNDED_ORIGINAL_PURE_COMPONENT",
   "module": {
     "path": "event_status_setter.cherri",
     "bytes": 458,
@@ -168,9 +168,22 @@
     "__main__.EventStatusWireTests.test_whole_graph_rejects_changed_types_parameters_links_and_header"
   ],
   "verification": {
-    "status": "NOT_RUN",
-    "originalCompilerInvocations": 0,
-    "originalArtifactMethodsExecuted": 0,
+    "status": "EXECUTED_PASS",
+    "canonicalImplementation": "11f91f64f9ef484aa49da88241adf8c65d4cf040",
+    "sourcePeerSHA256": "05b8eccfdee0bf6d0a04022b47ca136d137e73a269d9c222bbaf5ea49238108d",
+    "independentOutputPeerSHA256": "615fe0c3af1ca0a58008311f26616065f8af2e5b12bcaca04a8aec6512dbd17c",
+    "originalResultSHA256": "a3f1db4b724c2bc3e9cbb526ae1a5993b1a063a6a825545c0bef7673b21e2b5e",
+    "compileReceiptSHA256": "a73c4d3b899c17bd63ef2936842b498e52e250fd392136e407258a69e43d2b5b",
+    "originalCompilerInvocations": 6,
+    "originalArtifactMethodsExecuted": 11,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "allEighteenInputsUnchangedDuringQualification": true,
+    "producerSourceFilesUnchanged": 112,
+    "originalOutputsBoundBeforeAndAfterTests": 30,
+    "compileOnlyWireComparisonPassed": false,
+    "finalWholeGraphComparisonPassed": true,
     "nativeRuntimeCredit": false,
     "signingCalls": 0,
     "physicalIPadOSCredit": false,

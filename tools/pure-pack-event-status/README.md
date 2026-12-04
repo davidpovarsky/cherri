@@ -6,8 +6,10 @@ Pure Cherri action DSL. It writes the native Calendar field
 the observed Boolean `ValueLabel: true`. It does not change the compiler, the
 existing Apple Actions Pack, the original `editEvent`, or any earlier module.
 
-**Qualification is pending.** The source and planned acceptance below must not
-be reported as executed tests or Calendar runtime acceptance.
+**The bounded original-Pure qualification passed:** six fixture calls and
+eleven unique original-artifact methods. The original upstream compiler and
+encoder are unchanged. This is wire-output acceptance; no Calendar getter or
+setter was executed in Apple Shortcuts.
 
 ## Usage and value provenance
 
@@ -77,28 +79,54 @@ literal status enum domain remain unverified. Runtime calendars, account
 permissions, event existence, and external application behavior are outside
 this component's acceptance.
 
-## Planned original-source qualification
+## Executed original-source qualification
 
-One six-fixture batch will use the already-built original upstream source
+One six-fixture batch used the already-built original upstream source
 `bcc0095754e2cc0baaeb4d93dae172b8153b4716`, with the distinct Linux amd64 producer
-recorded in the manifest. No compiler rebuild, Oracle access, installation,
-signing or native run is part of that batch.
+recorded in the manifest. It ran on 2026-12-04 from 18:40:44.809755 to
+18:40:45.682718 UTC. There was no compiler rebuild, Oracle access, installation,
+signing or native run.
 
-Expected exits are `0/0/1/1/0/0`: the acceptance fixture, unchanged wrong-key
-baseline, rejected literal and structured values, and compiled-but-gated
-ShortcutInput and nil forms. Eleven unique methods will use the original
-acceptance artifact. The independent oracle compares all eight actions, two
-getters, four setters, every parameter and scalar type, eight distinct UUIDs,
-ten backward links, and the complete original baseline header. Its expected
-reference envelopes come from the retained native probes, not the new module
-or verifier. It also checks causal mutations of types, identities, getter
-provenance, links and the header.
+| Fixture | Original compiler exit | Artifact or boundary |
+| --- | ---: | --- |
+| acceptance | 0 | Eight actions, two original getters and four setters compared in full |
+| original-event-status | 0 | Original wrong StartDate field retained; component gate rejects it |
+| reject-literal-status | 1 | Original compiler rejects the literal; no unsigned artifact |
+| reject-structured-status | 1 | Original compiler rejects the dictionary; no unsigned artifact |
+| shortcut-status | 0 | Native ExtensionInput attachment retained; component gate rejects it |
+| nil-status | 0 | Original omission retained; component gate rejects it |
 
-The driver reuses the pinned process helper, authenticates all 112 original
-producer files, requires ordinary Git objects without alternates, and binds
-the compiler, source copies, full component inputs and original outputs before
-and after execution. Each compiler/test child owns its process group and
-30-second timeout; the transport drains the driver without a competing timeout.
-Actual results and any failed attempt must be retained separately from this
-plan. This property component cannot complete the historical 15-action task,
-the full Pack acceptance, signing, or physical iPadOS requirements.
+Eleven distinct methods passed using the original acceptance artifact, with
+zero failures, errors or skips. They were not rerun against a second synthetic
+copy. The independent oracle compares all eight actions, two getters, four
+setters, every parameter and scalar type, eight distinct UUIDs, ten backward
+links, and the complete original baseline header. Expected reference envelopes
+come from retained native probes, rather than the new module or verifier.
+Causal mutations check types, identities, getter provenance, links and header.
+The separate compile-only receipt still records `wireComparisonPassed: false`;
+the later graph qualification supplies the actual comparison result.
+
+The existing process helper owns each child process group and its 30-second
+timeout. The outer transport drains the driver without a competing timeout.
+All 112 original producer files, the compiler, shared helper, eighteen inputs,
+seven execution source copies and thirty original output files remained bound
+before and after the relevant steps. Independent source and original-output
+reviews read the existing evidence without importing or replaying the tests.
+See `manifest.json` and `qualification.json` for exact source, producer, result,
+review, canonical-publication and private-custody hashes.
+
+A pre-execution draft editing error and a later read-only sparse-path query
+error are retained as authoring/readback records. Neither was an actual failed
+compiler or test run. The first error was caught and repaired before the frozen
+code was reviewed or executed. All original execution results remain unchanged.
+
+Canonical implementation is `11f91f64f9ef484aa49da88241adf8c65d4cf040`.
+The follow-up metadata references that existing commit and preserves the tested
+code and fixture bytes. Raw receipts, unsigned artifacts, full independent
+reviews and failed preparation records are retained separately from public Git.
+Canonical readback and archival save are owner verification, distinct from the
+independent output review.
+
+This property component cannot complete the historical 15-action task, the
+full Pack acceptance, signing, or physical iPadOS requirements. Literal status
+values and other unsupported reference forms remain explicitly gated.

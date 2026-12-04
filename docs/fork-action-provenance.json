@@ -4988,6 +4988,24 @@
       "change": "Add only pureSetEventAttachments through the original external DSL with fixed Attachments/Set and Boolean ValueLabel. Reuse the frozen exact variable-attachment/reference guard and original Pure encoder; no file reading, serialization fork, or compiler change.",
       "evidence": "One original-source amd64 batch executed seven expected exits0/0/1/1/1/0/0; ten unique artifact-mode methods passed. Every parameter/type, all seven actions/four setters/seven UUIDs/eight named backward links and the full baseline header matched. Receipt 118e456671b21bf2422b4fba0813f66e037a8f93101c2223fae64f6f71fb6bd4; independent original-output peer d1c8531da5a1d7cea75c772e38bd2b7d1533c18cdfd32662dcb2791289553daf. Native/state/source/binary/build pins are in the component manifest.",
       "note": "Earlier named producers are an adapter restriction, not the native variable universe. The File pickers and synthetic event are compile-only. Original wrong StartDate, global and nil outcomes are retained and fail the component gate. No signing, native Calendar/File, physical iPadOS, minimum OS, historical ARM64 or whole15-action acceptance credit."
+    },
+    {
+      "name": "Pure opt-in Calendar My Status getter-derived setter",
+      "firstForkCommit": "11f91f64f9ef484aa49da88241adf8c65d4cf040",
+      "locations": [
+        "tools/pure-pack-event-status/event_status_setter.cherri",
+        "tools/pure-pack-event-status/verify_event_status_setter.py",
+        "tools/pure-pack-event-status/run_original_pure.py",
+        "tools/pure-pack-event-status/test_event_status_setter.py",
+        "tools/pure-pack-event-status/manifest.json",
+        "tools/pure-pack-event-status/qualification.json",
+        "tools/pure-pack-event-status/README.md",
+        "tools/pure-pack-event-status/fixtures"
+      ],
+      "reason": "Original bcc009 editEvent accepts My Status but routes its text newValue to WFCalendarEventContentItemStartDate. Native Calendar metadata maps WFCalendarEventContentItemMyStatus to WFEnumerationParameter/WFStringSubstitutableState.",
+      "change": "Add pureSetEventStatus through the original external DSL with fixed My Status/Set and Boolean ValueLabel. Reuse the original attachment encoder and frozen reference guard; require an earlier unchanged My Status getter instead of inventing literal enums.",
+      "evidence": "One original-source amd64 batch executed six expected exits 0/0/1/1/0/0; eleven unique artifact-mode methods passed. All eight actions/two getters/four setters/eight UUIDs/ten named backward links and the whole baseline header matched. Result a3f1db4b724c2bc3e9cbb526ae1a5993b1a063a6a825545c0bef7673b21e2b5e; independent output peer 615fe0c3af1ca0a58008311f26616065f8af2e5b12bcaca04a8aec6512dbd17c. Native and producer pins are in the component manifest.",
+      "note": "Named getter provenance is a bounded authoring restriction, not the complete native enum or variable universe. The synthetic event and Calendar actions are compile-only. Original wrong StartDate, ShortcutInput and nil outcomes remain retained and gated. No native, signing, physical iPadOS, minimum OS, historical ARM64 or whole-task acceptance credit."
     }
   ]
 }
