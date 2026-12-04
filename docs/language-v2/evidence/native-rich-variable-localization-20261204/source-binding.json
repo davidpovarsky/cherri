@@ -1,0 +1,99 @@
+{
+  "schema": "cherri-native-rich-variable-source-binding/1",
+  "canonicalImplementation": "d4fa66fb85c4189c3e1591dbda40e10e190d4263",
+  "completeImplementationTree": "042c02b98059110e0713a15caaa7fde8026e027a",
+  "testedOverlayBase": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+  "policy": "Original receipts retain their sourceCommit, dirty-overlay, status and observed test identities. This separate binding verifies every implementation file against the actual native run hashes.",
+  "finalOwnedFilesSHA256": {
+    "ios/CherriApp/Preview/NativeRichValueView.swift": "63d92c84c8f3d64d6dcb2b340185341b2e4f89ac860ac1aecc4c70cba1955980",
+    "ios/CherriApp/Preview/NativeRichVariableText.swift": "5be8c6cd3d2064d25fbef06fb72f8dad4bb7eeac3dd98acc93ae4dd6cd9a70e7",
+    "ios/CherriApp/Resources/en.lproj/RichVariable.strings": "f9049c0f431cb78ba9e8e2abf35014fb8e48fa7fd523fd169ed4c852a26579b1",
+    "ios/CherriApp/Resources/he.lproj/RichVariable.strings": "474e67c329d68aba44301e61f7e2cdef75674a376b97c01d975ea83b7b17e75c",
+    "ios/CherriTests/NativeRichVariableTextTests.swift": "e692ce8b151c6797af25797141f58097a6dd8aba2f79919a0d4806a8ed4a2c46",
+    "ios/CherriTests/NativeRichVariableLayoutTests.swift": "a807721cd81138a26f8f119392bd3553661dba25bf7f8dfa7a64510c52a52c48",
+    "ios/NativeRichVariableAcceptance/NativeRichVariableLocalizationUITests.swift": "27ac6beb262c91c9100bb455d06f584ff8d7344223988c1c803a149397524752",
+    "ios/NativeRichVariableAcceptance/manifest.json": "3271fe86226e97417aed5391bf6eea2271aeccd2f5961a17f530b36863985fdf",
+    "ios/project-rich-variable-acceptance.yml": "569edfce30da76dee16343c283300341fd8f75939950d988bea97e8853900f05"
+  },
+  "allOwnedFileHashesMatchActualRunReceipts": true,
+  "originalAcceptanceRunner": {
+    "commit": "f784438e34cf356b3d4167d74217eba6c472d8fa",
+    "path": "ios/scripts/run_native_workspace_acceptance.py",
+    "sha256": "20fd9d01ac7bdee1fb3b4a7c468caefc3a1b16cc11d25d3dc3ffa747e16dd252"
+  },
+  "frameworkArchivesSHA256": {
+    "ios/Vendor/CherriCore.xcframework/ios-arm64/libCherriCore.a": "b656d29f649edb830f9085dd6a933d77359400737f9b4e30e20ef131eff7e674",
+    "ios/Vendor/CherriCore.xcframework/ios-arm64_x86_64-simulator/libCherriCore.a": "b9826ea5b504f092af8f0a07f567ab2ce57e96a5000218e5286c92cace329183"
+  },
+  "frameworkScope": "Original approved f1b UI-only framework reuse; not a new compiler build.",
+  "runs": [
+    {
+      "attempt": "unit01",
+      "originalResult": "PASS",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "observedMethods": [
+        {
+          "id": "CherriTests/NativeRichVariableLayoutTests/testActualLongRichReferenceExpandsForAccessibilityDynamicType",
+          "result": "Passed"
+        },
+        {
+          "id": "CherriTests/NativeRichVariableLayoutTests/testProductionFlowMirrorsAndWrapsUsingNativeLayoutDirection",
+          "result": "Passed"
+        },
+        {
+          "id": "CherriTests/NativeRichVariableTextTests/testActualBundleResourcesTranslateChromeAndPreserveEnglishLabels",
+          "result": "Passed"
+        },
+        {
+          "id": "CherriTests/NativeRichVariableTextTests/testReferenceTypeNamesAreNeverTranslatedNormalizedOrFormatted",
+          "result": "Passed"
+        }
+      ]
+    },
+    {
+      "attempt": "product-ui01",
+      "originalResult": "FAIL",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "observedMethods": [
+        {
+          "id": "CherriRichVariableAcceptanceTests/NativeRichVariableLocalizationUITests/testPreparedHebrewVariablePopoverPreservesSourceAndReference",
+          "result": "Failed"
+        }
+      ]
+    },
+    {
+      "attempt": "product-ui02",
+      "originalResult": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "observedMethods": [
+        {
+          "id": "CherriRichVariableAcceptanceTests/NativeRichVariableLocalizationUITests/testPreparedHebrewVariablePopoverPreservesSourceAndReference",
+          "result": "Passed"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "path": "reviews/rich-variable-actions-pack-review.json",
+      "sha256": "d851af96b00f9eb9af011ca26fd835f27049133462740f0b780c979143868843",
+      "scope": "Historical independent production-source review; test revisions and runtime acceptance are recorded separately."
+    },
+    {
+      "path": "reviews/rich-variables-native-review.json",
+      "sha256": "fdff8c7667a8e3313e0510989bf52a533192a56a0d266a8003b1b76cc0d0396c",
+      "scope": "Historical independent production-source review; test revisions and runtime acceptance are recorded separately."
+    }
+  ],
+  "limitations": [
+    "The original Layout algorithm was not changed; native measurements demonstrate correct mirroring/wrapping and growth for the selected long text.",
+    "This fixture/framework does not expose the optional source-edit callback. Its absence is required; no Edit Source UI acceptance is claimed.",
+    "No physical-device, combined-source, full formal acceptance or TestFlight claim."
+  ]
+}

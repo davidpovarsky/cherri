@@ -1,0 +1,28 @@
+{
+  "schema": "cherri-independent-source-review-v1",
+  "reviewer": "/root/native_ui",
+  "conversation": "conv-67096aab4fcf4c208a0587c6f0d9327e",
+  "scope": "Read-only native popover/accessibility and measurement-test review; no build or native runtime rerun.",
+  "sourceSHA256": {
+    "ios/CherriApp/Preview/NativeRichValueView.swift": "63d92c84c8f3d64d6dcb2b340185341b2e4f89ac860ac1aecc4c70cba1955980",
+    "ios/CherriApp/Preview/NativeRichVariableText.swift": "5be8c6cd3d2064d25fbef06fb72f8dad4bb7eeac3dd98acc93ae4dd6cd9a70e7",
+    "ios/CherriTests/NativeRichVariableLayoutTests.swift": "a807721cd81138a26f8f119392bd3553661dba25bf7f8dfa7a64510c52a52c48",
+    "ios/NativeRichVariableAcceptance/NativeRichVariableLocalizationUITests.swift": "9d83870a1b415b09ffb3b5d3a44a430953aaa49cdedcfe1a41493eabad7ec7b3"
+  },
+  "productionFindings": [
+    "Original identifiers, state transitions and producer/edit callbacks retained.",
+    "The original flow algorithm is byte-identical; only its access level changes so actual native layout measurements can exercise it.",
+    "Interface keys are separate from actual reference title/type/modifiers/UUID; direct typeValue concatenation preserves authored UTF-8.",
+    "UUID layout direction is local to its exact native text, not applied to the surrounding Hebrew form.",
+    "The layout test mounts the real production Layout, verifies mirrored physical frames and wrapping, and checks the actual long reference at accessibility Dynamic Type. These are authored tests, pending runtime execution."
+  ],
+  "acceptanceFinding": {
+    "status": "REQUIRES_TEST_LOOKUP_RECONCILIATION",
+    "observation": "The existing nativeVariableReference child identifier is overridden by the nativeStructuredParameter_1_Text parent identifier in the real SwiftUI accessibility tree. A lookup by nativeVariableReference alone cannot locate this fixture's real button.",
+    "actualButtonLabel": "settings (age)",
+    "actualIdentifier": "nativeStructuredParameter_1_Text",
+    "actualFrame": [344.5, 421.5, 129.5, 26.0],
+    "originalEvidence": "/Users/m1/builds/cherri-ui-supplementary-67096aab/evidence/parameters-hebrew-acceptance-01/failure-hierarchy/FC6EBDB4-4FD3-4790-B8C0-F1C855B4190F.txt",
+    "nextAction": "Reconcile the new opt-in test with the observed real button and retain exact-source/reference assertions. Do not add a production workaround solely to satisfy a selector."
+  }
+}

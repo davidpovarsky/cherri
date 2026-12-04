@@ -1,0 +1,159 @@
+{
+  "status": "PASS",
+  "sourceHashes": {
+    "ios/CherriApp/Preview/NativeRichValueView.swift": "63d92c84c8f3d64d6dcb2b340185341b2e4f89ac860ac1aecc4c70cba1955980",
+    "ios/CherriApp/Preview/NativeRichVariableText.swift": "5be8c6cd3d2064d25fbef06fb72f8dad4bb7eeac3dd98acc93ae4dd6cd9a70e7",
+    "ios/CherriApp/Resources/en.lproj/RichVariable.strings": "f9049c0f431cb78ba9e8e2abf35014fb8e48fa7fd523fd169ed4c852a26579b1",
+    "ios/CherriApp/Resources/he.lproj/RichVariable.strings": "474e67c329d68aba44301e61f7e2cdef75674a376b97c01d975ea83b7b17e75c",
+    "ios/CherriTests/NativeRichVariableLayoutTests.swift": "a807721cd81138a26f8f119392bd3553661dba25bf7f8dfa7a64510c52a52c48",
+    "ios/CherriTests/NativeRichVariableTextTests.swift": "e692ce8b151c6797af25797141f58097a6dd8aba2f79919a0d4806a8ed4a2c46"
+  },
+  "expectedTestIDs": [
+    "CherriTests/NativeRichVariableLayoutTests/testProductionFlowMirrorsAndWrapsUsingNativeLayoutDirection",
+    "CherriTests/NativeRichVariableLayoutTests/testActualLongRichReferenceExpandsForAccessibilityDynamicType",
+    "CherriTests/NativeRichVariableTextTests/testActualBundleResourcesTranslateChromeAndPreserveEnglishLabels",
+    "CherriTests/NativeRichVariableTextTests/testReferenceTypeNamesAreNeverTranslatedNormalizedOrFormatted"
+  ],
+  "fixtureBefore": {
+    "sha256": "48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d",
+    "bytes": 80
+  },
+  "xcodebuildExit": 0,
+  "fixtureAfter": {
+    "sha256": "48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d",
+    "bytes": 80
+  },
+  "fixtureUnchanged": true,
+  "summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+          "deviceName": "Cherri complex source acceptance supplementary layout 67096aab iPad",
+          "modelName": "iPad Air 13-inch (M4)",
+          "osBuildNumber": "24A434",
+          "osVersion": "27.0",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 4,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "Cherri \u00b7 Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1796372688.521,
+    "passedTests": 4,
+    "result": "Passed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1796372610.602,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - Cherri",
+    "topInsights": [],
+    "totalTestCount": 4
+  },
+  "tests": {
+    "devices": [
+      {
+        "architecture": "arm64",
+        "deviceId": "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+        "deviceName": "Cherri complex source acceptance supplementary layout 67096aab iPad",
+        "modelName": "iPad Air 13-inch (M4)",
+        "osBuildNumber": "24A434",
+        "osVersion": "27.0",
+        "platform": "iOS Simulator"
+      }
+    ],
+    "testNodes": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "duration": "0,29s",
+                    "durationInSeconds": 0.286175012588501,
+                    "name": "testActualLongRichReferenceExpandsForAccessibilityDynamicType()",
+                    "nodeIdentifier": "NativeRichVariableLayoutTests/testActualLongRichReferenceExpandsForAccessibilityDynamicType()",
+                    "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/NativeRichVariableLayoutTests/testActualLongRichReferenceExpandsForAccessibilityDynamicType",
+                    "nodeType": "Test Case",
+                    "result": "Passed"
+                  },
+                  {
+                    "duration": "1s",
+                    "durationInSeconds": 1.0848350524902344,
+                    "name": "testProductionFlowMirrorsAndWrapsUsingNativeLayoutDirection()",
+                    "nodeIdentifier": "NativeRichVariableLayoutTests/testProductionFlowMirrorsAndWrapsUsingNativeLayoutDirection()",
+                    "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/NativeRichVariableLayoutTests/testProductionFlowMirrorsAndWrapsUsingNativeLayoutDirection",
+                    "nodeType": "Test Case",
+                    "result": "Passed"
+                  }
+                ],
+                "name": "NativeRichVariableLayoutTests",
+                "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/NativeRichVariableLayoutTests",
+                "nodeType": "Test Suite",
+                "result": "Passed"
+              },
+              {
+                "children": [
+                  {
+                    "duration": "0,0018s",
+                    "durationInSeconds": 0.0018180608749389648,
+                    "name": "testActualBundleResourcesTranslateChromeAndPreserveEnglishLabels()",
+                    "nodeIdentifier": "NativeRichVariableTextTests/testActualBundleResourcesTranslateChromeAndPreserveEnglishLabels()",
+                    "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/NativeRichVariableTextTests/testActualBundleResourcesTranslateChromeAndPreserveEnglishLabels",
+                    "nodeType": "Test Case",
+                    "result": "Passed"
+                  },
+                  {
+                    "duration": "0,00049s",
+                    "durationInSeconds": 0.00048601627349853516,
+                    "name": "testReferenceTypeNamesAreNeverTranslatedNormalizedOrFormatted()",
+                    "nodeIdentifier": "NativeRichVariableTextTests/testReferenceTypeNamesAreNeverTranslatedNormalizedOrFormatted()",
+                    "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/NativeRichVariableTextTests/testReferenceTypeNamesAreNeverTranslatedNormalizedOrFormatted",
+                    "nodeType": "Test Case",
+                    "result": "Passed"
+                  }
+                ],
+                "name": "NativeRichVariableTextTests",
+                "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/NativeRichVariableTextTests",
+                "nodeType": "Test Suite",
+                "result": "Passed"
+              }
+            ],
+            "name": "CherriTests",
+            "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests",
+            "nodeType": "Unit test bundle",
+            "result": "Passed"
+          }
+        ],
+        "name": "Cherri",
+        "nodeType": "Test Plan",
+        "result": "Passed"
+      }
+    ],
+    "testPlanConfigurations": [
+      {
+        "configurationId": "1",
+        "configurationName": "Test Scheme Action"
+      }
+    ]
+  },
+  "observedTestIDs": [
+    "CherriTests/NativeRichVariableLayoutTests/testActualLongRichReferenceExpandsForAccessibilityDynamicType",
+    "CherriTests/NativeRichVariableLayoutTests/testProductionFlowMirrorsAndWrapsUsingNativeLayoutDirection",
+    "CherriTests/NativeRichVariableTextTests/testActualBundleResourcesTranslateChromeAndPreserveEnglishLabels",
+    "CherriTests/NativeRichVariableTextTests/testReferenceTypeNamesAreNeverTranslatedNormalizedOrFormatted"
+  ],
+  "finishedUTC": "2026-12-04T08:24:56.283570+00:00"
+}

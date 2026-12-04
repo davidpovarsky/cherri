@@ -4832,6 +4832,25 @@
       "change": "Preserve all 196 prior native method identities and add six unit identities; reject unsupported or wrong-typed wrappers/modifiers to the full typed view; use finite SwiftUI layout measurements and real Preview navigation. Pin the current shared inputs, retain the original 106-output dependency/cache identity, and verify the exact 107-output union. Enroll the full generator/source closure in matching Python/Go preview181 and joined173 evidence inventories.",
       "evidence": "Actual implementation publication ae4be27d9eec69b63a3c5dc9f9c41e86093337d3d63dcad4f11a0839bec5eed5; independent product source review 8c1237af1ecb978aa1609a9272a2a56d6296128b530444fcd13fcaf7eb259a11; independent four-array review d4d2f51f9d50acc7d869255a9ebe1d571e98c212c15b36c0269385ecc6f3fca5; composed source proposal 5ed59e50c94e63366074ebaa0b37266860e9803eb7e2730ed5d0f5787d564582.",
       "note": "This metadata child references the stable implementation commit and changes no implementation, tests, generator or evidence-consumer bytes. Source review and declared inventory do not establish native, generator, CI or final acceptance; actual run originals are separate evidence."
+    },
+    {
+      "name": "Hebrew native variable controls with exact reference accessibility and native layout proof",
+      "firstForkCommit": "d4fa66fb85c4189c3e1591dbda40e10e190d4263",
+      "locations": [
+        "ios/CherriApp/Preview/NativeRichValueView.swift",
+        "ios/CherriApp/Preview/NativeRichVariableText.swift",
+        "ios/CherriApp/Resources/en.lproj/RichVariable.strings",
+        "ios/CherriApp/Resources/he.lproj/RichVariable.strings",
+        "ios/CherriTests/NativeRichVariableLayoutTests.swift",
+        "ios/CherriTests/NativeRichVariableTextTests.swift",
+        "ios/NativeRichVariableAcceptance/NativeRichVariableLocalizationUITests.swift",
+        "ios/NativeRichVariableAcceptance/manifest.json",
+        "ios/project-rich-variable-acceptance.yml"
+      ],
+      "reason": "The native variable popover and accessibility hints were English-only, while authored labels and reference metadata must remain exact.",
+      "change": "Localize native controls and hints through English/Hebrew bundle tables, expose the unchanged reference type as an accessible value, and present UUID text left to right. Preserve the existing layout algorithm, original callbacks, source-range guards, wire model and metadata pins.",
+      "evidence": "docs/language-v2/evidence/native-rich-variable-localization-20261204/ retains exact original JSON, per-run test identities, source bindings and raw artifact inventory. Four hosted native tests passed; one iPad Hebrew product case passed in UI02 with unchanged fixture and identical installed/build binary hashes.",
+      "note": "UI01 remains an original failure caused by a new test incorrectly requiring an optional edit callback for the observed fixture/framework. UI02 requires that unsupported control to remain absent. The original f1b compiler framework was reused for UI-only validation. No physical-device, integrated-source, full formal acceptance, source-edit-path or TestFlight pass is inferred."
     }
   ]
 }

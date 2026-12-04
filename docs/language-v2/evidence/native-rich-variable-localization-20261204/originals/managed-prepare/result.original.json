@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "name": "generate",
+      "argv": [
+        "xcodegen",
+        "generate",
+        "--spec",
+        "project-rich-variable-acceptance.yml"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "plan-before",
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/cherri-rich-variables-67096aab/source",
+        "--project",
+        "Cherri",
+        "--profile",
+        "rich-variables-67096aab"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "resolve",
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/cherri-rich-variables-67096aab/source",
+        "--project",
+        "Cherri",
+        "--profile",
+        "rich-variables-67096aab",
+        "--need-gib",
+        "8",
+        "--margin-gib",
+        "8",
+        "--",
+        "xcodebuild",
+        "-project",
+        "ios/Cherri.xcodeproj",
+        "-scheme",
+        "CherriRichVariableAcceptance",
+        "-resolvePackageDependencies",
+        "-jobs",
+        "1"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "plan-after",
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/cherri-rich-variables-67096aab/source",
+        "--project",
+        "Cherri",
+        "--profile",
+        "rich-variables-67096aab"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "patch-original-editor",
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "ios/scripts/prepare_editor_dependency.py",
+        "--checkouts",
+        "/Users/m1/caches/managed/sources/101f1cfcc42132b953e691bd/checkouts",
+        "--receipt",
+        "ios/.build/editor-dependency-receipt.json"
+      ],
+      "exit": 0
+    }
+  ],
+  "storagePlan": {
+    "workspace": "/Users/m1/builds/cherri-rich-variables-67096aab/source",
+    "workspace_lock_key": "efda821daad495f1aaa2ce9d.workspace.lock",
+    "project": "Cherri",
+    "profile": "rich-variables-67096aab",
+    "job_key": "101f1cfcc42132b953e691bd",
+    "package_key": "8efceeea3f2f95a96be68be9",
+    "derived": "/Users/m1/caches/managed/derived/101f1cfcc42132b953e691bd",
+    "sources": "/Users/m1/caches/managed/sources/101f1cfcc42132b953e691bd",
+    "packages": "/Users/m1/caches/managed/packages/8efceeea3f2f95a96be68be9"
+  },
+  "finishedUTC": "2026-12-04T08:22:26.894843+00:00"
+}

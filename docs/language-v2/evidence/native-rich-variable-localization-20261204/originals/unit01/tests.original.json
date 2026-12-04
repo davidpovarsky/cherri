@@ -1,0 +1,88 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+      "deviceName" : "Cherri complex source acceptance supplementary layout 67096aab iPad",
+      "modelName" : "iPad Air 13-inch (M4)",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "0,29s",
+                  "durationInSeconds" : 0.286175012588501,
+                  "name" : "testActualLongRichReferenceExpandsForAccessibilityDynamicType()",
+                  "nodeIdentifier" : "NativeRichVariableLayoutTests/testActualLongRichReferenceExpandsForAccessibilityDynamicType()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/NativeRichVariableLayoutTests/testActualLongRichReferenceExpandsForAccessibilityDynamicType",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "1s",
+                  "durationInSeconds" : 1.0848350524902344,
+                  "name" : "testProductionFlowMirrorsAndWrapsUsingNativeLayoutDirection()",
+                  "nodeIdentifier" : "NativeRichVariableLayoutTests/testProductionFlowMirrorsAndWrapsUsingNativeLayoutDirection()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/NativeRichVariableLayoutTests/testProductionFlowMirrorsAndWrapsUsingNativeLayoutDirection",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "NativeRichVariableLayoutTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/NativeRichVariableLayoutTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0,0018s",
+                  "durationInSeconds" : 0.0018180608749389648,
+                  "name" : "testActualBundleResourcesTranslateChromeAndPreserveEnglishLabels()",
+                  "nodeIdentifier" : "NativeRichVariableTextTests/testActualBundleResourcesTranslateChromeAndPreserveEnglishLabels()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/NativeRichVariableTextTests/testActualBundleResourcesTranslateChromeAndPreserveEnglishLabels",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00049s",
+                  "durationInSeconds" : 0.00048601627349853516,
+                  "name" : "testReferenceTypeNamesAreNeverTranslatedNormalizedOrFormatted()",
+                  "nodeIdentifier" : "NativeRichVariableTextTests/testReferenceTypeNamesAreNeverTranslatedNormalizedOrFormatted()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/NativeRichVariableTextTests/testReferenceTypeNamesAreNeverTranslatedNormalizedOrFormatted",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "NativeRichVariableTextTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/NativeRichVariableTextTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "CherriTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "Cherri",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

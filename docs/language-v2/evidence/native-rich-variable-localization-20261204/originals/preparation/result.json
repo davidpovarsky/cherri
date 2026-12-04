@@ -1,0 +1,76 @@
+{
+  "status": "prepared-not-built",
+  "commands": [
+    {
+      "name": "worktree",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "-b",
+        "supplementary/rich-variables-67096aab",
+        "/Users/m1/builds/cherri-rich-variables-67096aab/source",
+        "06bc39dd245e7fafb4f641d6eb8035bec01b23cb"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "original-presentation-prepare",
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "-I",
+        "-B",
+        "ios/scripts/build_native_shortcut_presentation.py",
+        "prepare"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "original-documentation-prepare",
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "ios/scripts/build_documentation_index.py",
+        "--manifest",
+        "skills/cherri-shortcuts/compatibility-manifest.json",
+        "--docs",
+        "ios/.build/documentation-source",
+        "--fetch"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "xcodegen",
+      "argv": [
+        "/opt/homebrew/bin/xcodegen",
+        "generate",
+        "--spec",
+        "project-rich-variable-acceptance.yml"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "strings",
+      "argv": [
+        "/usr/bin/plutil",
+        "-lint",
+        "/Users/m1/builds/cherri-rich-variables-67096aab/source/ios/CherriApp/Resources/en.lproj/RichVariable.strings",
+        "/Users/m1/builds/cherri-rich-variables-67096aab/source/ios/CherriApp/Resources/he.lproj/RichVariable.strings"
+      ],
+      "exit": 0
+    }
+  ],
+  "sourceHashes": {
+    "ios/CherriTests/NativeRichVariableTextTests.swift": "e692ce8b151c6797af25797141f58097a6dd8aba2f79919a0d4806a8ed4a2c46",
+    "ios/CherriTests/NativeRichVariableLayoutTests.swift": "a807721cd81138a26f8f119392bd3553661dba25bf7f8dfa7a64510c52a52c48",
+    "ios/project-rich-variable-acceptance.yml": "c1e0f410ff533ed2b6180ffbbbdb8fa8bc4334fa58946423451fe6f801b62acd",
+    "ios/CherriApp/Resources/he.lproj/RichVariable.strings": "474e67c329d68aba44301e61f7e2cdef75674a376b97c01d975ea83b7b17e75c",
+    "ios/CherriApp/Preview/NativeRichVariableText.swift": "5be8c6cd3d2064d25fbef06fb72f8dad4bb7eeac3dd98acc93ae4dd6cd9a70e7",
+    "ios/NativeRichVariableAcceptance/NativeRichVariableLocalizationUITests.swift": "9d83870a1b415b09ffb3b5d3a44a430953aaa49cdedcfe1a41493eabad7ec7b3",
+    "ios/CherriApp/Resources/en.lproj/RichVariable.strings": "f9049c0f431cb78ba9e8e2abf35014fb8e48fa7fd523fd169ed4c852a26579b1",
+    "ios/CherriApp/Preview/NativeRichValueView.swift": "63d92c84c8f3d64d6dcb2b340185341b2e4f89ac860ac1aecc4c70cba1955980"
+  },
+  "frameworkHashes": {
+    "ios-arm64_x86_64-simulator/libCherriCore.a": "b9826ea5b504f092af8f0a07f567ab2ce57e96a5000218e5286c92cace329183",
+    "ios-arm64/libCherriCore.a": "b656d29f649edb830f9085dd6a933d77359400737f9b4e30e20ef131eff7e674"
+  }
+}

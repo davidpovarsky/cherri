@@ -1,0 +1,541 @@
+{
+  "schema": "cherri-native-rich-variable-original-evidence/1",
+  "rawRoot": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence",
+  "archive": {
+    "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/rich-variable-public-json-originals-20261204.zip",
+    "bytes": 19738,
+    "sha256": "87abea92912da833d2ead18ea3d54cc0abdac589f6d4e396fce730e3583e71ac"
+  },
+  "publicOriginalJSON": [
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/preparation/result.json",
+      "relativePath": "preparation/result.json",
+      "bytes": 2835,
+      "sha256": "0db5d5236b7edabad6605cc52dcba70981555132eac09d809f7621e94f5840fe"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/managed-prepare/result.original.json",
+      "relativePath": "managed-prepare/result.original.json",
+      "bytes": 2457,
+      "sha256": "07e8516d7bf80cdb756d48268aa9e88cc19bb9deb85ee508a3c9885ec2b120a2"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/command.original.json",
+      "relativePath": "unit01/command.original.json",
+      "bytes": 776,
+      "sha256": "c0ea5d21dd6da49e07375937249db3221c4a24e12156b2f8e6e46130825b4a4d"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/measurements.extracted.json",
+      "relativePath": "unit01/measurements.extracted.json",
+      "bytes": 1397,
+      "sha256": "a045703ea3cd2edf54fa8e6a1ac5ec195d90807fb8daabcaca900cecf9e3d750"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/result.original.json",
+      "relativePath": "unit01/result.original.json",
+      "bytes": 7324,
+      "sha256": "42d53483545078fb0f1bf5b401138da3870f98e6cb9e53a8d5367d5242876493"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/source-hashes.original.json",
+      "relativePath": "unit01/source-hashes.original.json",
+      "bytes": 750,
+      "sha256": "1eb6852ec38ce01237d1e0212f39c9ba03304bd896b2a51a7996dda77c99b0d1"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/summary.original.json",
+      "relativePath": "unit01/summary.original.json",
+      "bytes": 1055,
+      "sha256": "874f0dfb1e3d364f2f12091b408efaa3b9e2c416da58a133a1e0049576611492"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/tests.original.json",
+      "relativePath": "unit01/tests.original.json",
+      "bytes": 4005,
+      "sha256": "e80047457b7d00c51e8875452413a3f2002a5bc22f1da0eae923cd20b153d5a0"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/receipt.original.json",
+      "relativePath": "product-ui01/receipt.original.json",
+      "bytes": 16091,
+      "sha256": "6d992adccf82402f40f012a7ea4038766dcd566aa1a06d6051121a413260ec63"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/summary.original.json",
+      "relativePath": "product-ui01/summary.original.json",
+      "bytes": 1722,
+      "sha256": "b6be26119fc94bab6059155d79ea5cc53dff6d46978986053bb732776dc82531"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/tests.original.json",
+      "relativePath": "product-ui01/tests.original.json",
+      "bytes": 2507,
+      "sha256": "7695c49dab5238e39bd7214106fc546acd17846401f54f0c938f96957156fc6f"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/receipt.original.json",
+      "relativePath": "product-ui02/receipt.original.json",
+      "bytes": 15995,
+      "sha256": "0e4527ba6d25623dbd127d1f57cfcf4c0f64348dbdcf4fb4bb668a40280ad433"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/summary.original.json",
+      "relativePath": "product-ui02/summary.original.json",
+      "bytes": 1099,
+      "sha256": "ae6c8721782408798c23bb4bcc18a2fb643777424a22a1b68c5774f1b4a4e118"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/tests.original.json",
+      "relativePath": "product-ui02/tests.original.json",
+      "bytes": 1952,
+      "sha256": "7099e401db8d2f878931ebc1e380284166a10567df5623753bc48d0184c6f2f5"
+    }
+  ],
+  "retainedOriginals": [
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/preparation/original-documentation-prepare.log",
+      "relativePath": "preparation/original-documentation-prepare.log",
+      "bytes": 251,
+      "sha256": "0213dfbf29b30d5fb28fba45c8b037a97fea26c7bac57f810c476892143d88fd"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/preparation/original-presentation-prepare.log",
+      "relativePath": "preparation/original-presentation-prepare.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/preparation/result.json",
+      "relativePath": "preparation/result.json",
+      "bytes": 2835,
+      "sha256": "0db5d5236b7edabad6605cc52dcba70981555132eac09d809f7621e94f5840fe"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/preparation/strings.log",
+      "relativePath": "preparation/strings.log",
+      "bytes": 226,
+      "sha256": "ec3520265756fee7ad86bf2c7028dc73e35475aed7c5b9c2f226b1a15dde03e0"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/preparation/worktree.log",
+      "relativePath": "preparation/worktree.log",
+      "bytes": 858,
+      "sha256": "1f62760752feb1c21d734a800c438dfca24a7f5a4701bc7b99de2f8eccac85c0"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/preparation/xcodegen.log",
+      "relativePath": "preparation/xcodegen.log",
+      "bytes": 181,
+      "sha256": "71a6c8fab8eee6c1f851e8bbf738a356a7d65e8e27dca0748fe0942a33f665ec"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/managed-prepare/driver.original.py",
+      "relativePath": "managed-prepare/driver.original.py",
+      "bytes": 2640,
+      "sha256": "9a60e7b304ca7d40f9ae6fd381f55fc9a02701b3e660e5edbef61b3bc2abf868"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/managed-prepare/generate.log",
+      "relativePath": "managed-prepare/generate.log",
+      "bytes": 181,
+      "sha256": "71a6c8fab8eee6c1f851e8bbf738a356a7d65e8e27dca0748fe0942a33f665ec"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/managed-prepare/patch-original-editor.log",
+      "relativePath": "managed-prepare/patch-original-editor.log",
+      "bytes": 1035,
+      "sha256": "c3f42e1e2445850960c664646b5a7ea34b6a0cfb16875a5d7a4ebc9b4476aff7"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/managed-prepare/plan-after.log",
+      "relativePath": "managed-prepare/plan-after.log",
+      "bytes": 516,
+      "sha256": "8a854ca5cd7a76ce7e37d7f0e4600ddf95f34d33d56eb922ff248d4c52597fd4"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/managed-prepare/plan-before.log",
+      "relativePath": "managed-prepare/plan-before.log",
+      "bytes": 516,
+      "sha256": "512b72d3dc831fe60df9f494b8b322df5096ac0488e87f53508d53363262798c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/managed-prepare/resolve.log",
+      "relativePath": "managed-prepare/resolve.log",
+      "bytes": 2119,
+      "sha256": "01c2ecd01a8882744cd0ec6d4292345d4ef5d8415ebf3d3b6792dce0bfe0ccf5"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/managed-prepare/result.original.json",
+      "relativePath": "managed-prepare/result.original.json",
+      "bytes": 2457,
+      "sha256": "07e8516d7bf80cdb756d48268aa9e88cc19bb9deb85ee508a3c9885ec2b120a2"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/command.original.json",
+      "relativePath": "unit01/command.original.json",
+      "bytes": 776,
+      "sha256": "c0ea5d21dd6da49e07375937249db3221c4a24e12156b2f8e6e46130825b4a4d"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/driver.original.py",
+      "relativePath": "unit01/driver.original.py",
+      "bytes": 5011,
+      "sha256": "5518a153fce5767532b681540727f50e425e1b98730bcfac79bf33c57f135bbf"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/measurements.extracted.json",
+      "relativePath": "unit01/measurements.extracted.json",
+      "bytes": 1397,
+      "sha256": "a045703ea3cd2edf54fa8e6a1ac5ec195d90807fb8daabcaca900cecf9e3d750"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/result.original.json",
+      "relativePath": "unit01/result.original.json",
+      "bytes": 7324,
+      "sha256": "42d53483545078fb0f1bf5b401138da3870f98e6cb9e53a8d5367d5242876493"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/source-hashes.original.json",
+      "relativePath": "unit01/source-hashes.original.json",
+      "bytes": 750,
+      "sha256": "1eb6852ec38ce01237d1e0212f39c9ba03304bd896b2a51a7996dda77c99b0d1"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/summary.original.json",
+      "relativePath": "unit01/summary.original.json",
+      "bytes": 1055,
+      "sha256": "874f0dfb1e3d364f2f12091b408efaa3b9e2c416da58a133a1e0049576611492"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/tests.original.json",
+      "relativePath": "unit01/tests.original.json",
+      "bytes": 4005,
+      "sha256": "e80047457b7d00c51e8875452413a3f2002a5bc22f1da0eae923cd20b153d5a0"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/unit01/xcodebuild.log",
+      "relativePath": "unit01/xcodebuild.log",
+      "bytes": 591547,
+      "sha256": "4f198ace061e2e36095c8e16c7428369125818c2b2097edee4be54569ad12798"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/appearance.log",
+      "relativePath": "product-ui01/appearance.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/attachments/1063F0FF-0323-44FF-92CA-C08954745730.mp4",
+      "relativePath": "product-ui01/attachments/1063F0FF-0323-44FF-92CA-C08954745730.mp4",
+      "bytes": 1065550,
+      "sha256": "502c4c7ab4f3e748363c58dd6a461b8fd3d2ce19aa2483183c3f9a302c1f88f3"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/attachments/6E3565BC-D46B-416B-B3B1-403EC15027CC.txt",
+      "relativePath": "product-ui01/attachments/6E3565BC-D46B-416B-B3B1-403EC15027CC.txt",
+      "bytes": 21760,
+      "sha256": "49634905b9ea087a5df0488790df726de29d162619c3898efe350764133e95cc"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/attachments/C004ABCD-18DB-430D-8AA9-543641A82205",
+      "relativePath": "product-ui01/attachments/C004ABCD-18DB-430D-8AA9-543641A82205",
+      "bytes": 1893,
+      "sha256": "c75b0444c90e6a16945eb895f1b951f499a42196e9022f0cb763dc36700b09a1"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/attachments/D754B237-1B14-4184-B667-2161C8081105",
+      "relativePath": "product-ui01/attachments/D754B237-1B14-4184-B667-2161C8081105",
+      "bytes": 1905,
+      "sha256": "85d1d140fe9aaf6989a3e0bddbe18e4e56e7d253c49d86048b054ae3cf6ff181"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/attachments/manifest.json",
+      "relativePath": "product-ui01/attachments/manifest.json",
+      "bytes": 2235,
+      "sha256": "b8ccb447c340941895dea8072657633d3ddbfe3d2db0f9898cd06e96e4c72689"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/build-for-testing.log",
+      "relativePath": "product-ui01/build-for-testing.log",
+      "bytes": 207575,
+      "sha256": "b12557708dd3e35734dc805c48cb2ebec7ed7d95c85618f4b9ba45b7bde5a72e"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/devices.log",
+      "relativePath": "product-ui01/devices.log",
+      "bytes": 6692,
+      "sha256": "0af06931f1becdb1a1d525585d69ac02ba070ac7ef0311c622cfb8f2034c744b"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/editor-dependency.log",
+      "relativePath": "product-ui01/editor-dependency.log",
+      "bytes": 1058,
+      "sha256": "8441bb519685486c4c553a2c587df34129c9565d73ac09a44c4c86aef3b8df38"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/fixture-container.log",
+      "relativePath": "product-ui01/fixture-container.log",
+      "bytes": 157,
+      "sha256": "e33f3534e41a6c6ea640de82cfd3c7b24bcdd98f81777bb92b6e68edac27e5da"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/generate-opt-in-project.log",
+      "relativePath": "product-ui01/generate-opt-in-project.log",
+      "bytes": 181,
+      "sha256": "71a6c8fab8eee6c1f851e8bbf738a356a7d65e8e27dca0748fe0942a33f665ec"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/install-candidate.log",
+      "relativePath": "product-ui01/install-candidate.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/installed-app.log",
+      "relativePath": "product-ui01/installed-app.log",
+      "bytes": 170,
+      "sha256": "5e73352a27265e6428642e5562099ef96cf7ebb1ba9ccbb05077f135edcdb3d0"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/language.log",
+      "relativePath": "product-ui01/language.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/locale.log",
+      "relativePath": "product-ui01/locale.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/prepare-original-fixture.log",
+      "relativePath": "product-ui01/prepare-original-fixture.log",
+      "bytes": 193,
+      "sha256": "119b0ad704d219fdb12238989049db814d5c39930008e414e2dbda723d9560fa"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/receipt.original.json",
+      "relativePath": "product-ui01/receipt.original.json",
+      "bytes": 16091,
+      "sha256": "6d992adccf82402f40f012a7ea4038766dcd566aa1a06d6051121a413260ec63"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/result-summary.log",
+      "relativePath": "product-ui01/result-summary.log",
+      "bytes": 1722,
+      "sha256": "b6be26119fc94bab6059155d79ea5cc53dff6d46978986053bb732776dc82531"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/result-tests.log",
+      "relativePath": "product-ui01/result-tests.log",
+      "bytes": 2507,
+      "sha256": "7695c49dab5238e39bd7214106fc546acd17846401f54f0c938f96957156fc6f"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/selected-product-tests.log",
+      "relativePath": "product-ui01/selected-product-tests.log",
+      "bytes": 13036,
+      "sha256": "9b35f7938e08b10df7a613747aae833595da972dde0af44d2f1fb1bc51ee42c3"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/source-commit.log",
+      "relativePath": "product-ui01/source-commit.log",
+      "bytes": 41,
+      "sha256": "68ec1957d5f14147ed228564b4c3df6296e3ecfdfcea24a56b4a3ba8d1b48e73"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/source-status.log",
+      "relativePath": "product-ui01/source-status.log",
+      "bytes": 499,
+      "sha256": "be32c53d72a18adeaa647446c62d08c107bc849b0cdbf39abfc92accb6c5e603"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/storage-plan.log",
+      "relativePath": "product-ui01/storage-plan.log",
+      "bytes": 516,
+      "sha256": "8a854ca5cd7a76ce7e37d7f0e4600ddf95f34d33d56eb922ff248d4c52597fd4"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/summary.original.json",
+      "relativePath": "product-ui01/summary.original.json",
+      "bytes": 1722,
+      "sha256": "b6be26119fc94bab6059155d79ea5cc53dff6d46978986053bb732776dc82531"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/test-source.original.swift",
+      "relativePath": "product-ui01/test-source.original.swift",
+      "bytes": 5420,
+      "sha256": "8c00caae6999413ef0a5b27ac9405d34e8401dc5720b085aaf75151fe12ef409"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/tests.original.json",
+      "relativePath": "product-ui01/tests.original.json",
+      "bytes": 2507,
+      "sha256": "7695c49dab5238e39bd7214106fc546acd17846401f54f0c938f96957156fc6f"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui01/toolchain.log",
+      "relativePath": "product-ui01/toolchain.log",
+      "bytes": 33,
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/appearance.log",
+      "relativePath": "product-ui02/appearance.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/attachment-export.log",
+      "relativePath": "product-ui02/attachment-export.log",
+      "bytes": 599,
+      "sha256": "e6b140ad0e5b3f45701976ac45b754559a86f3a6a293ba8584a462b2111aec79"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/attachments/A2CA4106-6C4E-4DCB-B67E-0AB22754ED94.png",
+      "relativePath": "product-ui02/attachments/A2CA4106-6C4E-4DCB-B67E-0AB22754ED94.png",
+      "bytes": 407870,
+      "sha256": "85e8a95587a1fffca660939d4f157fc52687d9ec4a6733d8a3a9cdff85feddb0"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/attachments/E50B58AF-4B3D-476E-BEA1-228F9608AB90.png",
+      "relativePath": "product-ui02/attachments/E50B58AF-4B3D-476E-BEA1-228F9608AB90.png",
+      "bytes": 323914,
+      "sha256": "4eca05e9e70af29c8274c2701f58a877daf76199c0d45d66f7d9766dc47d8022"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/attachments/manifest.json",
+      "relativePath": "product-ui02/attachments/manifest.json",
+      "bytes": 1386,
+      "sha256": "72a79cfcfdf5f4f8b70d843420620414ae03320d0031957d718dfa8212353532"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/build-for-testing.log",
+      "relativePath": "product-ui02/build-for-testing.log",
+      "bytes": 168750,
+      "sha256": "c069b0c65c4df5a2d63ab3b77f4a67ef4d30296c1deb31274e2aa9816a4499a8"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/devices.log",
+      "relativePath": "product-ui02/devices.log",
+      "bytes": 6692,
+      "sha256": "9347b97c057ad6acf2a8ee62671631bb4e614912b671e8e23cf93483703283f6"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/editor-dependency.log",
+      "relativePath": "product-ui02/editor-dependency.log",
+      "bytes": 1058,
+      "sha256": "8441bb519685486c4c553a2c587df34129c9565d73ac09a44c4c86aef3b8df38"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/fixture-container.log",
+      "relativePath": "product-ui02/fixture-container.log",
+      "bytes": 157,
+      "sha256": "7447524bf7822bc0cde40fd8c537a91e8c61b85eccc2707c61b1fb158d7aa6bf"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/generate-opt-in-project.log",
+      "relativePath": "product-ui02/generate-opt-in-project.log",
+      "bytes": 181,
+      "sha256": "71a6c8fab8eee6c1f851e8bbf738a356a7d65e8e27dca0748fe0942a33f665ec"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/install-candidate.log",
+      "relativePath": "product-ui02/install-candidate.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/installed-app.log",
+      "relativePath": "product-ui02/installed-app.log",
+      "bytes": 170,
+      "sha256": "b6c3cdafad5188ffbc2b5660e70fc903b180c73e36543935e6a0ab772a39d3a8"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/language.log",
+      "relativePath": "product-ui02/language.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/locale.log",
+      "relativePath": "product-ui02/locale.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/prepare-original-fixture.log",
+      "relativePath": "product-ui02/prepare-original-fixture.log",
+      "bytes": 193,
+      "sha256": "119b0ad704d219fdb12238989049db814d5c39930008e414e2dbda723d9560fa"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/receipt.original.json",
+      "relativePath": "product-ui02/receipt.original.json",
+      "bytes": 15995,
+      "sha256": "0e4527ba6d25623dbd127d1f57cfcf4c0f64348dbdcf4fb4bb668a40280ad433"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/result-summary.log",
+      "relativePath": "product-ui02/result-summary.log",
+      "bytes": 1099,
+      "sha256": "ae6c8721782408798c23bb4bcc18a2fb643777424a22a1b68c5774f1b4a4e118"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/result-tests.log",
+      "relativePath": "product-ui02/result-tests.log",
+      "bytes": 1952,
+      "sha256": "7099e401db8d2f878931ebc1e380284166a10567df5623753bc48d0184c6f2f5"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/selected-product-tests.log",
+      "relativePath": "product-ui02/selected-product-tests.log",
+      "bytes": 22628,
+      "sha256": "f32e66b7090c123bb4792f788c39f59f87011e5438b9c7ed483ad27ee3e3bd40"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/source-commit.log",
+      "relativePath": "product-ui02/source-commit.log",
+      "bytes": 41,
+      "sha256": "68ec1957d5f14147ed228564b4c3df6296e3ecfdfcea24a56b4a3ba8d1b48e73"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/source-status.log",
+      "relativePath": "product-ui02/source-status.log",
+      "bytes": 499,
+      "sha256": "be32c53d72a18adeaa647446c62d08c107bc849b0cdbf39abfc92accb6c5e603"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/storage-plan.log",
+      "relativePath": "product-ui02/storage-plan.log",
+      "bytes": 516,
+      "sha256": "8a854ca5cd7a76ce7e37d7f0e4600ddf95f34d33d56eb922ff248d4c52597fd4"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/summary.original.json",
+      "relativePath": "product-ui02/summary.original.json",
+      "bytes": 1099,
+      "sha256": "ae6c8721782408798c23bb4bcc18a2fb643777424a22a1b68c5774f1b4a4e118"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/test-source.original.swift",
+      "relativePath": "product-ui02/test-source.original.swift",
+      "bytes": 5701,
+      "sha256": "27ac6beb262c91c9100bb455d06f584ff8d7344223988c1c803a149397524752"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/tests.original.json",
+      "relativePath": "product-ui02/tests.original.json",
+      "bytes": 1952,
+      "sha256": "7099e401db8d2f878931ebc1e380284166a10567df5623753bc48d0184c6f2f5"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-rich-variables-67096aab/evidence/product-ui02/toolchain.log",
+      "relativePath": "product-ui02/toolchain.log",
+      "bytes": 33,
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    }
+  ]
+}
