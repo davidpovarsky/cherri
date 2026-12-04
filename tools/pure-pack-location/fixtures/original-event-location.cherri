@@ -1,0 +1,3 @@
+#include 'actions/calendar'
+const event = "public synthetic event placeholder"
+const result = editEvent(event, "Location", "רחוב הדוגמה 5, ירושלים 🌸 é")

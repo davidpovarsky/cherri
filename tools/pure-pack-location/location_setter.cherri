@@ -1,0 +1,12 @@
+// Opt-in textual Calendar Location setter for unchanged Original Cherri.
+// Native text-state evidence and authoring boundaries: manifest.json.
+// Empty text and "Remove" remain ordinary values in fixed Set mode.
+
+action 'setters.calendarevents' pureSetEventLocation(
+    variable event: 'WFInput',
+    text location: 'WFCalendarEventContentItemLocation'
+): variable {
+    "WFContentItemPropertyName": "Location",
+    "Mode": "Set",
+    "ValueLabel": true
+}

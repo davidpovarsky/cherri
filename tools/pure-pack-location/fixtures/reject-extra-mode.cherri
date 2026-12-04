@@ -1,0 +1,3 @@
+#include '../location_setter.cherri'
+const event = "public synthetic event placeholder"
+pureSetEventLocation(event, "Room C", "Remove")

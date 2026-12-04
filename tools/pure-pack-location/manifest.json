@@ -1,0 +1,184 @@
+{
+  "schema": "pure-textual-event-location-extension/1",
+  "scope": "One opt-in textual Calendar Location setter through the unchanged original action DSL",
+  "module": {
+    "path": "location_setter.cherri",
+    "sha256": "d5f2552c15310ad7f75e82fe7f6b906d9d1698c7ca98885d0902d3e309c945e3",
+    "alias": "pureSetEventLocation",
+    "actionIdentifier": "is.workflow.actions.setters.calendarevents",
+    "outputType": "variable",
+    "parameters": [
+      {
+        "name": "event",
+        "type": "variable",
+        "key": "WFInput"
+      },
+      {
+        "name": "location",
+        "type": "text",
+        "key": "WFCalendarEventContentItemLocation"
+      }
+    ],
+    "fixedParameters": {
+      "WFContentItemPropertyName": "Location",
+      "Mode": "Set",
+      "ValueLabel": true
+    }
+  },
+  "nativeEvidence": {
+    "observation": "Retained macOS 27 metadata and state serialization probes; not setter runtime acceptance",
+    "sources": [
+      {
+        "path": "docs/apple-runtime/macos-27/apple-runtime-snapshot.json",
+        "sha256": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/parameter-encodings.json",
+        "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-table.json",
+        "sha256": "b9dd843f63ba90e24739027017178cbf09ef602538b1f9337d92e4407d5138fc"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-roundtrips.json",
+        "sha256": "4dd8d47dffe0fb6dbf3c1dbf2bcf135fc7e0168dc4db1c5222d5a7f8e1490cdd"
+      }
+    ],
+    "parameterClass": "WFTextInputParameter",
+    "singleStateClass": "WFVariableStringParameterState",
+    "verifiedForms": [
+      "string",
+      "tokenString"
+    ],
+    "inputStateClass": "WFVariableParameterState",
+    "inputForm": "attachment(output)",
+    "observedLocationDefault": null,
+    "observedModeDefault": "Set",
+    "observedValueLabelDefault": true,
+    "nativeMinimumOS": null,
+    "propertyNameEvidence": "Original upstream editEventDetail includes Location; actual native parameter key is independently probed",
+    "notAClaim": [
+      "Structured coordinates",
+      "Geocoding",
+      "WFLocationParameterState values",
+      "Native Calendar setter runtime",
+      "Physical iPadOS",
+      "Full 15-action or Apple Actions Pack coverage"
+    ]
+  },
+  "originalSource": {
+    "repository": "https://github.com/electrikmilk/cherri",
+    "commit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "tree": "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+    "files": [
+      {
+        "path": "actions/calendar.cherri",
+        "sha256": "a5630933a0f0a9b1d5357d286750479858db8cd9e444f2be2d458cb56f0f57ce",
+        "boundary": "editEventDetail Location entry and editEvent newValue mapped to WFCalendarEventContentItemStartDate"
+      },
+      {
+        "path": "action.go",
+        "sha256": "340c28df353b285b7522084219ee994fefc4e5ad5e6d8412967fb4f33592d7f8",
+        "boundary": "makeActionParams passes each value through its declared key; original action-definition/static-field parser"
+      },
+      {
+        "path": "shortcutgen.go",
+        "sha256": "4bd305db92ac345ff9eaa24466e445a43faf6de63dad8c4d6d248c133cdc8b54",
+        "boundary": "makeStringValue, variableValue, attachmentValues, makeAttachmentValues and mapInlineVariables preserve original output/reference/UTF-16 encoding"
+      }
+    ],
+    "declaration": "action 'setters.calendarevents' editEvent(variable event: 'WFInput', editEventDetail detail: 'WFContentItemPropertyName', text newValue: 'WFCalendarEventContentItemStartDate')"
+  },
+  "sharedVerifier": {
+    "path": "tools/pure-pack-setters/verify_title_setters.py",
+    "sha256": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e",
+    "functions": [
+      "identity",
+      "input_attachment",
+      "reference",
+      "title_value"
+    ],
+    "changed": false
+  },
+  "producer": {
+    "kind": "Distinct original-source Linux amd64 producer",
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "sourceTree": "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+    "originalSourceFiles": 112,
+    "buildReceiptSHA256": "98573d54cc3d17739062d77e24c8cebf4400fc2c0dc00d2815971644c50460c3",
+    "binarySHA256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09",
+    "goVersion": "go1.24.13",
+    "architecture": "linux/amd64",
+    "historicalARM64ProducerCredit": false,
+    "newBuildRequired": false
+  },
+  "processHelper": {
+    "repository": "https://github.com/davidpovarsky/cherri",
+    "commit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+    "path": "tools/pure_remote/service.py",
+    "sha256": "f14022765a0ee23f98c98da66bad0717c466fe607ad4ae016275fd47cda3256a",
+    "reuse": [
+      "verify_checkout",
+      "execute"
+    ],
+    "suppliedExplicitly": true,
+    "changed": false
+  },
+  "boundedAuthoringContract": {
+    "inputReference": "Earlier named ActionOutput producer with matching CustomOutputName",
+    "textValues": [
+      "Exact literal string",
+      "Single named ActionOutput text token",
+      "Repeated named tokens at exact UTF-16 ranges"
+    ],
+    "fixedMode": "Set",
+    "emptyAndRemoveAreLiteralValues": true,
+    "unsupported": [
+      "Structured locations and coordinates",
+      "ShortcutInput and other unproven globals",
+      "Mutable Variable references",
+      "Aggrandizements",
+      "Additional mode argument",
+      "Mixed other Calendar setter properties in this gate"
+    ],
+    "namedProducerRestrictionIsAppleRequirement": false,
+    "normalization": false
+  },
+  "componentTestIDs": [
+    "__main__.LocationWireTests.test_actual_calendar_location_is_text_state_with_verified_fixed_fields",
+    "__main__.LocationWireTests.test_cli_reads_exact_original_or_synthetic_bytes_without_modification",
+    "__main__.LocationWireTests.test_duplicate_forward_and_invalid_uuid_references_are_rejected",
+    "__main__.LocationWireTests.test_global_mutable_and_aggrandized_references_fail_closed_directly",
+    "__main__.LocationWireTests.test_missing_or_fabricated_output_names_are_rejected",
+    "__main__.LocationWireTests.test_native_sources_module_and_frozen_shared_guard_have_exact_hashes",
+    "__main__.LocationWireTests.test_property_mode_wrong_key_and_boolean_value_label_are_strict",
+    "__main__.LocationWireTests.test_repeated_tokens_require_utf16_offsets_and_all_attachments",
+    "__main__.LocationWireTests.test_seven_calls_preserve_literal_empty_remove_and_duplicate_identity",
+    "__main__.LocationWireTests.test_structured_locations_and_native_rejected_text_shapes_are_rejected",
+    "__main__.LocationWireTests.test_whole_graph_rejects_text_normalization_unknown_values_and_dropped_action"
+  ],
+  "plannedQualification": {
+    "fixtures": {
+      "acceptance": 0,
+      "original-event-location": 0,
+      "reject-extra-mode": 1,
+      "reject-structured-location": 1,
+      "shortcut-input": 0
+    },
+    "originalCompilerInvocations": 5,
+    "acceptanceActions": 9,
+    "locationSetters": 7,
+    "uniqueActionUUIDs": 9,
+    "repeatedTokenUTF16Offsets": [
+      9,
+      18
+    ],
+    "componentMethods": 11,
+    "compareWholeGraphAndHeader": true,
+    "status": "NOT_RUN",
+    "compilerBuilds": 0,
+    "nativeExecutions": 0,
+    "signingCalls": 0
+  }
+}
