@@ -4858,6 +4858,19 @@
       "change": "Bind positive parameter matches to an actual complete, readable TextView/TextField value with one native parameter and one observed value control; retain ambiguity, masked fields, exact Unicode, original capture evidence and additive value-node evidence.",
       "evidence": "Actual91-method candidate-green02 PASS:16 new,58 unchanged Inspector/capture/group/OCR and17 unchanged publication/privacy methods,0 skips. Same final16-method baseline:13 assertion-failing methods,2 missing-metadata errors,1 parameterless compatibility PASS. Source/execution peer5971005f, final receipt6a77351b and all original failures are retained under the evidence directory.",
       "note": "No compiler, source map, native AX collector, OCR, signing or Apple controller change. Synthetic source/CLI proof only; no native/physical, final integration or release credit. Prior Inspector PR9 and primary four-domain UI/S freeze remain separate."
+    },
+    {
+      "name": "Editor Inspector unobserved structure and output fields",
+      "firstForkCommit": "d6ea35fb40d6f207736bec62b329db20a733191c",
+      "locations": [
+        "tools/shortcuts-simulator-qa/editor_inspector.py",
+        "tools/shortcuts-simulator-qa/test_editor_structural_evidence.py",
+        "docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204"
+      ],
+      "reason": "Action UUID or visible text was incorrectly sufficient for whole-card MATCH while native group, branch or output fields were skipped without independent observations.",
+      "change": "Keep the existing UUID identity path; record all five other existing structural/output keys as AX_UNEXPOSED, preserving raw input and prior observation/schema contracts.",
+      "evidence": "Actual99 unique Python methods PASS,0FAIL,0SKIP:8new+91unchanged. The same8 new methods against canonical7d492 produce6failed methods/22assertions plus2positivePASS; originals and source/execution reviews are retained in the evidence directory.",
+      "note": "No observed field mapping is fabricated; structure/output evidence remains incomplete. No compiler, AX collector, OCR, signing, native/physical, final integration or release credit; no new primary UI S prerequisite."
     }
   ]
 }

@@ -526,3 +526,10 @@ RemoteBuilder qualification and live rollout remain separate release gates.
 - Implemented `ced07373fd9b7c1966cf5a33b9982ccf6d44b251`: card titles and labels can no longer verify a different native string parameter value; ambiguous field assignments stay unverified. Existing schema/capture evidence is preserved and exact value-node evidence is additive.
 - Actual focused verification: 91 distinct Python methods PASS, zero skips (16 new, 58 existing Inspector/capture/group/OCR, 17 publication/privacy). Original baseline and the two-assertion intermediate compatibility failure remain preserved. See `docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204`.
 - Open integration boundary: independent successor to frozen Inspector PR9; no Apple/runtime/physical acceptance and no new prerequisite for the primary UI S publication.
+
+
+## 2026-12-04 — Inspector structural/output evidence successor
+
+- Implemented `d6ea35fb40d6f207736bec62b329db20a733191c`: matched card identity no longer silently verifies unseen group, branch, output-reference or output-name fields. Existing UUID identity, schema and raw inputs remain intact.
+- Actual qualification: 99 distinct Python methods PASS, zero skips (8 new plus all preceding91). The original8-method baseline retains6failed methods/22assertions and2positivePASS. Evidence: `docs/apple-runtime/shortcuts-simulator-qa/inspector-structural-evidence-20261204`.
+- Structure/output fields remain explicitly unverified pending independent AX bindings. This is component evidence only, with no new primary UI S gate or Apple/runtime/release claim.

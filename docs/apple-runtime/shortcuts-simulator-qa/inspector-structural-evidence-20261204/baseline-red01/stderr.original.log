@@ -1,0 +1,330 @@
+test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) ... 
+  test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode='0') ... FAIL
+  test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode='1') ... FAIL
+  test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode='2') ... FAIL
+  test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode='False') ... FAIL
+  test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode='True') ... FAIL
+  test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode="'2'") ... FAIL
+  test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode='None') ... FAIL
+test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) ... 
+  test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='GroupingIdentifier', value='') ... FAIL
+  test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='GroupingIdentifier', value=None) ... FAIL
+  test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='OutputUUID', value='') ... FAIL
+  test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='OutputUUID', value=None) ... FAIL
+  test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='CustomOutputName', value='') ... FAIL
+  test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='CustomOutputName', value=None) ... FAIL
+  test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='OutputName', value='') ... FAIL
+  test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='OutputName', value=None) ... FAIL
+test_if_otherwise_end_cards_do_not_prove_their_native_group_relationship (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_if_otherwise_end_cards_do_not_prove_their_native_group_relationship) ... FAIL
+test_native_group_membership_cannot_be_borrowed_from_action_uuid (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_native_group_membership_cannot_be_borrowed_from_action_uuid) ... FAIL
+test_output_names_do_not_inherit_visible_parameter_evidence (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_names_do_not_inherit_visible_parameter_evidence) ... 
+  test_output_names_do_not_inherit_visible_parameter_evidence (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_names_do_not_inherit_visible_parameter_evidence) (key='CustomOutputName', name='visible text') ... FAIL
+  test_output_names_do_not_inherit_visible_parameter_evidence (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_names_do_not_inherit_visible_parameter_evidence) (key='CustomOutputName', name='unseen output name') ... FAIL
+  test_output_names_do_not_inherit_visible_parameter_evidence (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_names_do_not_inherit_visible_parameter_evidence) (key='OutputName', name='visible text') ... FAIL
+  test_output_names_do_not_inherit_visible_parameter_evidence (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_names_do_not_inherit_visible_parameter_evidence) (key='OutputName', name='unseen output name') ... FAIL
+test_output_uuid_is_not_verified_by_the_action_uuid (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_uuid_is_not_verified_by_the_action_uuid) ... FAIL
+test_parameterless_action_with_only_its_uuid_remains_verified (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_parameterless_action_with_only_its_uuid_remains_verified) ... ok
+test_text_value_and_scroll_identity_keep_the_existing_positive_contract (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_text_value_and_scroll_identity_keep_the_existing_positive_contract) ... ok
+
+======================================================================
+FAIL: test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 41, in test_control_flow_mode_requires_independent_observation_for_every_value
+    _, report = self.assert_unobserved(source, {"WFControlFlowMode"})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode='1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 41, in test_control_flow_mode_requires_independent_observation_for_every_value
+    _, report = self.assert_unobserved(source, {"WFControlFlowMode"})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode='2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 41, in test_control_flow_mode_requires_independent_observation_for_every_value
+    _, report = self.assert_unobserved(source, {"WFControlFlowMode"})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode='False')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 41, in test_control_flow_mode_requires_independent_observation_for_every_value
+    _, report = self.assert_unobserved(source, {"WFControlFlowMode"})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode='True')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 41, in test_control_flow_mode_requires_independent_observation_for_every_value
+    _, report = self.assert_unobserved(source, {"WFControlFlowMode"})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode="'2'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 41, in test_control_flow_mode_requires_independent_observation_for_every_value
+    _, report = self.assert_unobserved(source, {"WFControlFlowMode"})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_control_flow_mode_requires_independent_observation_for_every_value (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_control_flow_mode_requires_independent_observation_for_every_value) (mode='None')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 41, in test_control_flow_mode_requires_independent_observation_for_every_value
+    _, report = self.assert_unobserved(source, {"WFControlFlowMode"})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='GroupingIdentifier', value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 68, in test_empty_structural_and_output_values_are_not_silently_skipped
+    self.assert_unobserved(source, {key})
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='GroupingIdentifier', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 68, in test_empty_structural_and_output_values_are_not_silently_skipped
+    self.assert_unobserved(source, {key})
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='OutputUUID', value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 68, in test_empty_structural_and_output_values_are_not_silently_skipped
+    self.assert_unobserved(source, {key})
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='OutputUUID', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 68, in test_empty_structural_and_output_values_are_not_silently_skipped
+    self.assert_unobserved(source, {key})
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='CustomOutputName', value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 68, in test_empty_structural_and_output_values_are_not_silently_skipped
+    self.assert_unobserved(source, {key})
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='CustomOutputName', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 68, in test_empty_structural_and_output_values_are_not_silently_skipped
+    self.assert_unobserved(source, {key})
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='OutputName', value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 68, in test_empty_structural_and_output_values_are_not_silently_skipped
+    self.assert_unobserved(source, {key})
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_empty_structural_and_output_values_are_not_silently_skipped (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_empty_structural_and_output_values_are_not_silently_skipped) (key='OutputName', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 68, in test_empty_structural_and_output_values_are_not_silently_skipped
+    self.assert_unobserved(source, {key})
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_if_otherwise_end_cards_do_not_prove_their_native_group_relationship (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_if_otherwise_end_cards_do_not_prove_their_native_group_relationship)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 80, in test_if_otherwise_end_cards_do_not_prove_their_native_group_relationship
+    observed, report = self.assert_unobserved(source, {"GroupingIdentifier", "WFControlFlowMode"})
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_native_group_membership_cannot_be_borrowed_from_action_uuid (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_native_group_membership_cannot_be_borrowed_from_action_uuid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 34, in test_native_group_membership_cannot_be_borrowed_from_action_uuid
+    self.assert_unobserved(source, {"GroupingIdentifier"})
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_output_names_do_not_inherit_visible_parameter_evidence (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_names_do_not_inherit_visible_parameter_evidence) (key='CustomOutputName', name='visible text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 56, in test_output_names_do_not_inherit_visible_parameter_evidence
+    _, report = self.assert_unobserved(source, {key})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_output_names_do_not_inherit_visible_parameter_evidence (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_names_do_not_inherit_visible_parameter_evidence) (key='CustomOutputName', name='unseen output name')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 56, in test_output_names_do_not_inherit_visible_parameter_evidence
+    _, report = self.assert_unobserved(source, {key})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_output_names_do_not_inherit_visible_parameter_evidence (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_names_do_not_inherit_visible_parameter_evidence) (key='OutputName', name='visible text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 56, in test_output_names_do_not_inherit_visible_parameter_evidence
+    _, report = self.assert_unobserved(source, {key})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_output_names_do_not_inherit_visible_parameter_evidence (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_names_do_not_inherit_visible_parameter_evidence) (key='OutputName', name='unseen output name')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 56, in test_output_names_do_not_inherit_visible_parameter_evidence
+    _, report = self.assert_unobserved(source, {key})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+======================================================================
+FAIL: test_output_uuid_is_not_verified_by_the_action_uuid (test_editor_structural_evidence.EditorStructuralEvidenceTests.test_output_uuid_is_not_verified_by_the_action_uuid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 48, in test_output_uuid_is_not_verified_by_the_action_uuid
+    self.assert_unobserved(source, {"OutputUUID"})
+  File "/workspace/scratch/829c3c5d0c51/inspector-structural-baseline-67096aab/test_editor_structural_evidence.py", line 19, in assert_unobserved
+    self.assertEqual(report["status"], "NEEDS_REVIEW")
+AssertionError: 'PASS' != 'NEEDS_REVIEW'
+- PASS
++ NEEDS_REVIEW
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.013s
+
+FAILED (failures=22)

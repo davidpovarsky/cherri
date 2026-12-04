@@ -1,0 +1,532 @@
+{
+  "schema": "cherri-inspector-structural-evidence-source-peer-review/v1",
+  "status": "PASS_BOUNDED_SOURCE_REVIEW_EXECUTION_PENDING",
+  "reviewedAtUTC": "2026-12-04T09:58:26.478970+00:00",
+  "reviewer": "/root/native_ui",
+  "conversationID": "conv-67096aab4fcf4c208a0587c6f0d9327e",
+  "baseline": "7d492b054e43c35fbb350ed3a1d6792fc2fc18eb",
+  "inputs": [
+    {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-structural-evidence-67096aab/tools/shortcuts-simulator-qa/editor_inspector.py",
+      "sha256": "bc1989d8bfa6f77031be7b534d3805b309ead4e6f8b8115b74330351815c0650",
+      "bytes": 31850
+    },
+    {
+      "path": "/workspace/scratch/829c3c5d0c51/cherri-inspector-structural-evidence-67096aab/tools/shortcuts-simulator-qa/test_editor_structural_evidence.py",
+      "sha256": "53b4d4a6814a72edd122c3737eebc86c9b6ac12747d3c86ef441426cf5eeaca9",
+      "bytes": 6115
+    }
+  ],
+  "priorTrackedTestSources": [
+    {
+      "path": "tools/shortcuts-simulator-qa/test_binding_defaults_probe.py",
+      "sha256": "015c2f8f1a8ba2b1fde34b5785a64268849d1192cf6c72d97c4b86c3269ed054",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_collect_native_contract.py",
+      "sha256": "d6cedec0a99cfe07d731260a2889cc76a0b448a48cb6c59ea75d762f34e51ddf",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_debug_label_acceptance.py",
+      "sha256": "0b8b04eb6e28426ff2a4b6f05b3b5e4b1fae224ae06e5752d959f6534972540a",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_debug_label_preview.py",
+      "sha256": "4b618bc1cb886d507c3d568dd6eb413b403934310ff981a5b66a73aa20d8435a",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_dedicated53_library.py",
+      "sha256": "63670d5b712120c3cb4ef351643b61a4ccd92565a50d05b6fd8ee53ddcc090f6",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_dedicated53_native_contract.py",
+      "sha256": "a85bf96f9d9896305052cfdd3eb2d9fc61de2962bca871a20e597131bb7d08c3",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_differential_batch.py",
+      "sha256": "2a0947adb6c73eef7fb431e5be22b0b3e0d6235948c0f52ae114f41f68524369",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_differential_handshake.py",
+      "sha256": "6462692aed80f4a2ad7f56510db967f5fe1fe2793248c6851f795fc8a17e6d50",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_editor_ax_groups.py",
+      "sha256": "08b7d8e817f98d6731f27b29e7da09e4bacf047d3270a3e53ce88d60310f3e42",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_editor_capture_consistency.py",
+      "sha256": "3d6212619101f19dbd93758242c4342b802ca7196b0023abdf5c956c933ca7a4",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_editor_inspector.py",
+      "sha256": "23e2b507c976bd84d409b09cba0b584063f8995d7c4be4c6fab51e772a9c367d",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_editor_ocr.py",
+      "sha256": "00fa4f1fcc8c357a8fdaf183697bccceeeb600c0dca8dde0afeb654ff8542903",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_editor_parameter_evidence.py",
+      "sha256": "9f00b6bc6781fd182ef57d954004b5a518f81f9115b16ab20f9b7645765eb96b",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_f04_record_empty_contract.py",
+      "sha256": "80d99e0756d7b0ce426beef1d3a3f63e4c09a66f89611c93779d6f55cfbf8577",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_file_archive_zip_contract.py",
+      "sha256": "ebbd4958284368379477a21a0d38c3ec660dff929b35abcfa91b729899569602",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_fresh_trigger_fixture.py",
+      "sha256": "6831a84300d7d197c2e27eabedf1e9c26d173365dc6c5cef0e0a15f6405048e5",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_function_envelope_graph.py",
+      "sha256": "fa3ceb47656678548da63a0b936efdadf56e1db10ff19942030115536a75e557",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_function_envelope_launch.py",
+      "sha256": "541cf6be87decd26be848e20bb6e8e722d6ee7553eafc63640ee79579d6ebcfb",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_function_envelope_observation.py",
+      "sha256": "aafd82ca7e28803bc78980f98e6005af4906bdc63cea152a399d6c752ee8b9e7",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_function_envelope_observer.py",
+      "sha256": "f54324d0c1b81e50c9f492a2b93286b3ae8eb254caa3e6734cb1e0a4d988fc7f",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_function_envelope_r2_graph.py",
+      "sha256": "e3e702dd9ee57af84c029b1cd8cdbea0fb0a902a569c6a4730199319473ef748",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_function_envelope_r2_launch.py",
+      "sha256": "31627b68b43d339d0c5cf0e7c4d1b4e3ec68f6e7619d07ecd0168543fbbab1e6",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_function_envelope_r2_runtime.py",
+      "sha256": "756e801fd394dc02284ef3a852fed1034bbf280ba2130778e883b7fa0d95420a",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_function_envelope_runtime.py",
+      "sha256": "3dc43e7874d0eda921fbe15acf887952dee9cbb028b649dbf6eeb7039157cc33",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_git_source_batch.py",
+      "sha256": "a2f2a481ce66e3b3b7e994eee26892d3b5c6c675c6ea0c91a5597f0a5156ce8b",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_hosted_import_observation.py",
+      "sha256": "d7c14c2773438d02e7f8c66f7566133b6cc02ff6e0255e791ae22ddeb768ba8d",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_json_body_probe.py",
+      "sha256": "ec9beaf357425d76ff89e32fd6249da2ee953cfdcc9eff6924e7d7b617dc7317",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_json_file_body_probe.py",
+      "sha256": "90c04f43d4e225e87d4a6061ce2d196f07f9f0cfa6dfb51b3c01972e15651ecd",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_listapps_git_batch.py",
+      "sha256": "5056a155379ccc6207b2cbb5b2d880b9b788f43d2a53532aff7947b5c31c0505",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_boundary_contract.py",
+      "sha256": "dabc9906fe4e82ce76ab2fedda3301f0b34727b00546fc0b0b0e0cc8d8a8d0de",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_caller_execution_context.py",
+      "sha256": "3889df9a44bc413180d6e023fd8d6271b76e6d35bc6fb8bcebe047238f40bc2e",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_caller_hosted_run.py",
+      "sha256": "f8667e22e43883cc427229c26a289b07af144dc5145911ad4cea6bc3d4cc8f30",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_caller_input_observation.py",
+      "sha256": "cbf161f63aa09f5880c62879dac5479685c7433cae11dcdb08e1ab9e0d219a49",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_caller_input_owner.py",
+      "sha256": "2d51e87445a8539e6d21931f080c47220c7c5933a5618f97b63a15695df63d1e",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_complete_capture_caller.py",
+      "sha256": "9435722ba448b1913ff9ed681059930c26103f86db50a27da3b8958b0dfd03b4",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_complete_cohort_observation.py",
+      "sha256": "52fa06e6ed30250281f963532f19ead72026806d8bbba14581be0f9295411440",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_complete_cohort_replay.py",
+      "sha256": "875e119f954893bbed227cd7bd340c1a67ed0ddae5dbc3f3d0264cf24f352aa1",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_complete_controller.py",
+      "sha256": "1fc9f5358084068a53605a132c9c60388e7a3d7eaef40a55ea7c5edf81c8a327",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_complete_custody.py",
+      "sha256": "5afec58c0b2683291a74c2bba13bfb23c5a297e1d9c00a28a4010fcd073c9a45",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_complete_intake_bridge.py",
+      "sha256": "b9cea92a070b34fc955909430409153cb0626dcb7c728470d38539c0f13c3cbe",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_complete_launcher_clock.py",
+      "sha256": "85e85220ac075bb20dd9ac2b25ee8231b45b8ff32236fed9c57e7f71b02fc00d",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_complete_project_inventory.py",
+      "sha256": "f021b1c8568555c7c0ab39c7ba1d3c29654d7b5fe241d8f4ec710df7b9c64bbd",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_complete_supplement_authority.py",
+      "sha256": "fd7785a6ca989423ab6b5d5c612f7c58da3b13dfd46a54e6fa10b088f23c1a31",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_continuation_audit.py",
+      "sha256": "f4e509fefe85145f308bd9a301d14212a46d83f9e49cd0e626c9d8dbc59dd2b1",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_contract_fixtures.py",
+      "sha256": "a784dad9e205c778f3f8e7d88e2ce2890368df80d75a3fd590c0caeb6135f90a",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_dedicated53_lifecycle.py",
+      "sha256": "d719a0dab94c8baa16b0982cb4b94e35a6b7469c5c4910f5ef0c24940ead8f2b",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_explicit_signing_fixtures.py",
+      "sha256": "be984c75a8c18e5619e6fd8c40370c1164e9bf2a0401dbe171b2453da3b55498",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_file_diagnostic.py",
+      "sha256": "a0aa26f1daaebdcb0dd1b8c26866130b528a8277391ed968a359c4b96cb172a8",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_flow_contract_fixtures.py",
+      "sha256": "7ca615c9b826c684e4e7fcd6fba84868200243bee82aa2d173c50164dc64d752",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_go_fixture_stream.py",
+      "sha256": "3a758649e710013a56547e53ba84870277001754e84b02280d94d7d84a31b768",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_loop_contract_fixtures.py",
+      "sha256": "024e0324d9253ea9086f878b56faac471d2950acf708e54109939d48e31d3a97",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_macro_diagnostic_contract.py",
+      "sha256": "93310be188a54ab2c28697c79a46bb7e7038f8ee658ff0ba169dbfbd064bb17c",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_named_import_routes.py",
+      "sha256": "bc5fe2c7df006c8db3dbb60f5a9c1edd67a26f81bcaf746222ab90280177a0e8",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_numeric_contract_fixtures.py",
+      "sha256": "d2ebb519dee578cfc8d98d89f5e8f6251f7d10e860ef4151c85dd8aabcf56e45",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_rp12_original_fixtures.py",
+      "sha256": "907cc802835bf931e63d95dd926eb4f162906d4d4fef7d1d338a6cd3164f8e47",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_signed_caller_input_owner.py",
+      "sha256": "484bdbc4d1f4b63ae27a3f23ddc96c753da465c6b594814b58bb40d1b7e2b14e",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_native_typed_default_fixtures.py",
+      "sha256": "aeade5758ad6b1dbfd378afd47c8cfd2623c1156d4e27ad1e797d8d3b0a9936f",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_nested_list_probe.py",
+      "sha256": "b602e775e9af59a47290da31f9ad96f0393a83ade0d5da124839d48dfbcace86",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_nested_list_public_originals.py",
+      "sha256": "0918192bbc691249f0f74b1735184bf6cb2889feea471c152a67b76a5b5109ff",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_nested_list_runtime.py",
+      "sha256": "ad1a9b791fe98b63d978e8138c6a748626011c25486d69c0a7de2a1feabf1815",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_optional_forwarding_diagnostic.py",
+      "sha256": "f35f698422d8329d5b62b8167d9fd8e45cf4c40246e011d6accb3861fbad6305",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_owned_shell_command.py",
+      "sha256": "d7033c30e3bbdf4cb2d10b949af46343a10e6b39b9269283355257a7d13f4de4",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_owned_simulator_selection.py",
+      "sha256": "363ae55da64946f2f5619676b55e94b95a0caeb58639ef076130855eaa73ceb8",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_paginate_probe_data.py",
+      "sha256": "1da5dda618040b1bcd6257b1874264fe9414ab49fc067158cfa198d730cb227b",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_process_capture_journal.py",
+      "sha256": "8501678f7a2ca09e1ac967c1d46302aebe1c59d3362cbcc27ada7a4c898f6a15",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_project_prerequisite.py",
+      "sha256": "cbbbe4c3b45a794b23f0285f86c3b0f1e84c0dca931310361a02df690e6ae079",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_project_prerequisite_observation.py",
+      "sha256": "c4389ffdfe34b51bab4d1ea4d2cab31abd1d24a48391e3c4e59cec7280e6766d",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_project_prerequisite_qa.py",
+      "sha256": "1d0483a521db8bea60ea0cc8a89c621ab61f3920c31f3dcfdacbde5d7814cd19",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_public_artifacts.py",
+      "sha256": "623e0a20125adf7050de1be060d8d9eb963ea1287ea18afba60fbe5ab77c04d2",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_retry_http_probe.py",
+      "sha256": "a49ba5838dc3719a1d194714b9a8dd8e11403decb907a0b374f9084bbcd9d431",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_runtime_callback_contract.py",
+      "sha256": "3b6b1fa2930f9485a1a90f63853fb71537579a520bfbdc67f9acfc840edffd86",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_runtime_poc_coverage.py",
+      "sha256": "0ce7f78a2ba90c7550b452d047ccf4015f8fcef5677b64114a5f48916e6d6371",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_runtime_poc_emitter.py",
+      "sha256": "d8afc5a4a77e19ba3bca252395a96f733e9eba1a0a606d7dc727e09dd3036b10",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_runtime_poc_formal_evidence.py",
+      "sha256": "d099d84e3feeccec4a3ffb85a1bdd94bdfec8514a7ea2dfb50aa16cdc666edee",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_runtime_poc_orchestration.py",
+      "sha256": "82495c1b749117ff8120aab2b1be51a9397fdbbd1640c97ab35e88fb96f712a6",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_runtime_poc_preflight.py",
+      "sha256": "78c1c914bcaed05be78e0e5b653e33149fafa3c7baa49768cade8676e4740f3b",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_runtime_poc_privacy.py",
+      "sha256": "7fe99d0e54d201b621f194fccc7519baa7a30d36df41fcff0d0f6dc96d055158",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_shortcut_library_identity.py",
+      "sha256": "8078305fa314f4ac81828261462e3488e91bc586a23122b0c48d58c23c7269a0",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_simulator_listapps_observation.py",
+      "sha256": "69e2408c827f7a4177bc50e37235c47ab99d3df9539d656e26aba3887b0341f3",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_simulator_phase_boundary.py",
+      "sha256": "1d6c123d5d7faefd4118e3db759bdc9e124f313ebfaf63dbdc3e5e0b5fcaf02a",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_simulator_session_recovery.py",
+      "sha256": "53dacfac8f229d134397c9acdc809fc5cc38cf4a4ee12bdf1fba98ba89793fe7",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_source_binding_failure_cleanup.py",
+      "sha256": "03035f3b83df056125e758e12faf527bdb41d7817f4ab261a40b6c6e67351d45",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_source_binding_observation.py",
+      "sha256": "1915651f9d3742742f2f4605ed84e522fb00ddf86f8635882169fa2ee52abed9",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_storage_cross_run.py",
+      "sha256": "5caa2b38cd8b9a63ff69dbd70cc5dbb3a28849d79e186b541866a455632970ac",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_storage_delete_observer.py",
+      "sha256": "5cdf6c4f97942daa18083ef3a35d07c7108693587fd4ed166c194a495f5a3ffe",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_storage_probe_contract.py",
+      "sha256": "3c0d07b1f72b5d6d5f587ceb9de2ea0095acd0482e7b1f7715f1372cecf9a4c2",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_storage_public_originals.py",
+      "sha256": "de4fa0fdfc260bc8c244592f3eaa62ad937dc9548330756ec733b3f280c4f9d1",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_tagged_carrier_graph.py",
+      "sha256": "cb3b5f63935cb8f6e9030ce6321c13796603e58adddb735a5ff87dc52ef956a2",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_tagged_carrier_observation.py",
+      "sha256": "f8aee138cc92f76a7191e94130b2ed31d7d1a8e12e10d8af8e18ca5f4469221f",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_tagged_carrier_public_originals.py",
+      "sha256": "974c46b9ae78b636f09d93420a970b3e734bfa6cf6c66cb3d5b116b58248033c",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_tagged_carrier_runtime.py",
+      "sha256": "435693817737e99e5ec544a5e9241f431937210401f6a0ab1aea4d478d635449",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_tagged_carrier_typed_list_graph.py",
+      "sha256": "947753ebebc4a463130dcecd2d3ccd31af3c9df7cc647b2ed52f6d931f356414",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_tagged_carrier_typed_map_graph.py",
+      "sha256": "a0ebba002a98b1054c2ac3a2cc572a2a6490dc34e68f901c3af6649d372fac35",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_terminal_receipts.py",
+      "sha256": "57916d7888648a54d872e322331ae4fa89b909a61ac01774e87a425ad359b190",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_workflow_input_contract.py",
+      "sha256": "23023210409beae777c030ff757294b0d8ac2d71f21219c3ce73e9f526db2dfc",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/test_xcode_destination_readiness.py",
+      "sha256": "a558d148a699ba2c91f8c01513e9473405f59113462fc5c2b2aa9ee5103d09d0",
+      "unchangedFromBaseline": true
+    },
+    {
+      "path": "tools/shortcuts-simulator-qa/tests/test_xcresult_retention.py",
+      "sha256": "e474ff491d1b2d6db29daa921865c518b7efac4c9f45586e5a393e3088d03196",
+      "unchangedFromBaseline": true
+    }
+  ],
+  "newDeclaredMethods": [
+    "test_native_group_membership_cannot_be_borrowed_from_action_uuid",
+    "test_control_flow_mode_requires_independent_observation_for_every_value",
+    "test_output_uuid_is_not_verified_by_the_action_uuid",
+    "test_output_names_do_not_inherit_visible_parameter_evidence",
+    "test_empty_structural_and_output_values_are_not_silently_skipped",
+    "test_if_otherwise_end_cards_do_not_prove_their_native_group_relationship",
+    "test_parameterless_action_with_only_its_uuid_remains_verified",
+    "test_text_value_and_scroll_identity_keep_the_existing_positive_contract"
+  ],
+  "findings": [
+    "The delta explicitly keeps GroupingIdentifier, WFControlFlowMode, OutputUUID, CustomOutputName and OutputName in the existing hiddenOrUnobserved list as AX_UNEXPOSED. UUID alone retains the unchanged independently evaluated instance-identity path.",
+    "Presence is handled before string/type filtering, so empty, None, Boolean and numeric structural values cannot silently disappear. The new record contains only an existing fixed key, constant status and constant reason; it introduces no raw output-name or reference value disclosure.",
+    "The unchanged matching code requires no hidden fields for both single-parameter binding and complete card MATCH. A proven action identity or visible value can no longer promote an unobserved structural/output relationship to PASS.",
+    "The existing schemaVersion 1.6, observed AX trees, source parameters, UUID evidence, valueEvidence and observation/capture contracts are unchanged.",
+    "Eight new methods exercise all five formerly skipped keys, raw control modes, empty values, a multi-page If/Otherwise/End group, unchanged input structures, and two positive controls for parameterless Nothing and duplicate text actions across scroll pages.",
+    "The original QA test files listed in this artifact remain byte-identical to the canonical baseline. No test, fixture, collector, signing, OCR, compiler or native product execution was performed by this reviewer."
+  ],
+  "reviewerExecution": false,
+  "reviewerProductEdits": false,
+  "limits": [
+    "The planned baseline and combined 99-method run are not claimed as completed in this source review. Their original streams and input binding must be reviewed after owner execution.",
+    "The patch deliberately records an evidence gap; it does not implement an AX field-to-key or structural group mapping, nor prove actual Apple UI behavior.",
+    "This review is limited to the five existing non-UUID structural keys and preserved matching rules; it is not an exhaustive Inspector correctness claim."
+  ]
+}
