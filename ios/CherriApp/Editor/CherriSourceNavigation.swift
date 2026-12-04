@@ -181,8 +181,10 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
                   navigation.id != completedID else { return }
             scheduledID = navigation.id
             DispatchQueue.main.async { [weak self] in
-                guard let self, self.window != nil, self.navigation?.id == navigation.id else { return }
+                guard let self, self.scheduledID == navigation.id else { return }
                 self.scheduledID = nil
+                guard self.window != nil, self.navigation?.id == navigation.id,
+                      self.completedID != navigation.id else { return }
                 self.completedID = navigation.id
                 guard let editor = CherriNativeEditorLocator.enclosing(self),
                       (editor.text ?? "").utf16.elementsEqual(navigation.source.utf16),
