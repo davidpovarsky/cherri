@@ -1,0 +1,32 @@
+# Opt-in localization acceptance built on the existing native workspace adapter.
+include:
+  - project-workspace-acceptance.yml
+
+targets:
+  CherriSourceParameterLocalizationAcceptanceTests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: NativeSourceParameterLocalizationAcceptance
+        excludes:
+          - manifest.json
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriSourceParameterLocalizationAcceptanceTests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriSourceParameterLocalizationAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriSourceParameterLocalizationAcceptanceTests: [test]
+    test:
+      targets:
+        - CherriSourceParameterLocalizationAcceptanceTests
+    run:
+      config: Debug
