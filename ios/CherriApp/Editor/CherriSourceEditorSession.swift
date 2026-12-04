@@ -80,8 +80,8 @@ final class CherriSourceEditorSession: ObservableObject {
             manager = nativeManager
             documentID = snapshot.documentID
             if let nativeManager {
-                for name in [UndoManager.didUndoChangeNotification, UndoManager.didRedoChangeNotification,
-                             UndoManager.didOpenUndoGroupNotification, UndoManager.didCloseUndoGroupNotification] {
+                for name in [Notification.Name.NSUndoManagerDidUndoChange, Notification.Name.NSUndoManagerDidRedoChange,
+                             Notification.Name.NSUndoManagerDidOpenUndoGroup, Notification.Name.NSUndoManagerDidCloseUndoGroup] {
                     observers.append(NotificationCenter.default.addObserver(
                         forName: name, object: nativeManager, queue: .main
                     ) { [weak self, weak nativeManager] _ in
