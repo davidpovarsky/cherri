@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0",
+  "sourceCommit": "e97c7514dee376ddb06f45698ca388bc7aa7d393",
+  "sourceTree": "6995333da0a8f2a877df13cd02f2c59cc80efd07",
+  "baseCommit": "7f739bb7051df85f9f6a9698dc3e1a38e1ac914d",
+  "scope": "Focused synthetic OCR supplement component; no native/device acceptance",
+  "productSHA256": "60ea7a614760e3acb46c3bcd340d6b0a18d73ade86289aa6b50ada9af51e601b",
+  "newTestSHA256": "1dc2c1b179e964ad82f4845608e387aabb8b66169f9337e9cbf3536048d2a70c",
+  "originalOCRTestSHA256": "00fa4f1fcc8c357a8fdaf183697bccceeeb600c0dca8dde0afeb654ff8542903",
+  "onlyTwoGuardInsertions": true,
+  "existingOCRMethodsUnchanged": 15,
+  "newMethods": 7,
+  "baseline": {
+    "receiptSHA256": "38f8a69ebfdecaf8984b4f603b33a6ab13dd6cf0cff95ea710510a8a0f66f544",
+    "exitCode": 1,
+    "methods": 7,
+    "passedMethods": 2,
+    "failedMethodIDs": [
+      "test_editor_ocr_page_identity.EditorOCRPageIdentityTests.test_boolean_and_float_documents_cannot_alias_integer_page",
+      "test_editor_ocr_page_identity.EditorOCRPageIdentityTests.test_boolean_and_float_manifests_cannot_alias_integer_page",
+      "test_editor_ocr_page_identity.EditorOCRPageIdentityTests.test_invalid_paired_pages_are_rejected_before_indexing",
+      "test_editor_ocr_page_identity.EditorOCRPageIdentityTests.test_unused_invalid_manifest_is_still_rejected"
+    ],
+    "errorMethodIDs": [
+      "test_editor_ocr_page_identity.EditorOCRPageIdentityTests.test_invalid_paired_pages_are_rejected_before_indexing",
+      "test_editor_ocr_page_identity.EditorOCRPageIdentityTests.test_unhashable_documents_raise_typed_page_error",
+      "test_editor_ocr_page_identity.EditorOCRPageIdentityTests.test_unused_invalid_manifest_is_still_rejected"
+    ],
+    "distinctNonpassMethods": 5,
+    "failureSubcases": 12,
+    "errorSubcases": 5,
+    "skips": 0,
+    "inputs": 402,
+    "inputsUnchanged": true
+  },
+  "candidate": {
+    "receiptSHA256": "f9e6b49c9a1423e78d4ea3eff8eff4a0fa5bfd9b457675cdd25ca48ee4d07eb7",
+    "exitCode": 0,
+    "methods": 22,
+    "passedMethods": 22,
+    "failedMethods": 0,
+    "errorMethods": 0,
+    "skips": 0,
+    "inputs": 402,
+    "inputsUnchanged": true
+  },
+  "independentReviews": {
+    "originalCausalObservationSHA256": "52cdb33c0e263f4ad2f888abab9bc4b51c0f766fbd4059efa9334e279a65366f",
+    "sourceDriverSHA256": "450be719e5cf309623e8acb5425e123a44909e47f6c8cfb375580325d9a5222a",
+    "originalOutputSHA256": "25a36a1bff8fab89f6ddea2a34090b06b1981a5ef73b7fa0aabc493da4106ae5"
+  },
+  "privateOriginals": {
+    "archiveSHA256": "3098de6f6f3ebb1296fdef70e176f3d73739fad3305d033c55abf17d877fa9a5",
+    "saved": true,
+    "byteReadbackPassed": true,
+    "originalMembers": 28,
+    "totalArchiveMembers": 29
+  },
+  "prior181SuiteReplayed": false,
+  "realOCREngineExecuted": false,
+  "appleRuntimeAcceptance": false,
+  "physicalDeviceAcceptance": false,
+  "fullInspectorAcceptance": false
+}
