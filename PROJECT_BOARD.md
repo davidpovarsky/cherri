@@ -1,3 +1,17 @@
+## 2026-12-04 — Pure Date-field setters, bounded external module
+
+Implemented `pureSetEventEndDate` and `pureSetReminderDueDate` using original
+fixed-property DSL declarations in `tools/pure-pack-dates`, source
+`1c5fe37fe602512825140140e38336e5d1fa667f`. One unchanged Pure five-case batch
+produced the exact 18-action graph, preserving the original Date producer,
+14 setter calls, every parameter/type and all UUID links. Nine distinct
+component methods passed on the actual artifact. Native Date-field string
+and token-string forms are source-bound; raw attachments and original wrong-key
+output fail closed. Date interpretation, native Calendar/Reminders runtime,
+physical iPadOS and the rest of the fifteen-action task remain unqualified.
+No Pure/Pack/existing-module/installed-wrapper or compiler-semantic change;
+only authored source and sanitized summaries are newly published.
+
 ## 2026-12-04 — Pure Boolean setters, bounded external module
 
 Implemented `pureSetEventAllDay`, `pureSetReminderCompleted` and
