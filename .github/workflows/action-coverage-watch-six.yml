@@ -1,0 +1,51 @@
+name: Cherri Action Coverage Watch Six
+
+on:
+  push:
+    branches:
+      - coverage/action-component-ci-ca9ecd5f
+    paths:
+      - .github/workflows/action-coverage-watch-six.yml
+      - tools/ci/action_coverage_watch_six/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cherri-watch-six-ca9ecd5f
+  cancel-in-progress: false
+
+jobs:
+  watch-six-source-qualified:
+    if: github.ref == 'refs/heads/coverage/action-component-ci-ca9ecd5f'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: controller
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 9f4eb7c4ac0203a33afd87dbf7f1eafd8b6cf23b
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.13'
+          cache: false
+      - name: Build and qualify the fixed six Apple Watch actions
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 controller/tools/ci/action_coverage_watch_six/run_watch_six.py --source source --output "$RUNNER_TEMP/cherri-watch-six-original"
+      - name: Retain complete original focused evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-watch-six-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-watch-six-original
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,57 @@
+{
+  "formatVersion": 1,
+  "sourceCommit": "63a5d4791ee1ccad32a22145343b2f5e5c582816",
+  "sourceTree": "3fb35ae5a5ac04e8e1d954f512d1de106965dc67",
+  "scope": "Original shared catalog/schema/docs/provider generation; component qualification remains separate.",
+  "expectedCatalogCount": 543,
+  "requiredCallables": [
+    "deleteShortcuts",
+    "setWatchTheaterMode",
+    "setWatchWaterLock",
+    "pingMyIPhone",
+    "getDropboxFile",
+    "appendToDropboxFile"
+  ],
+  "countAuthority": {
+    "baselineSource": "10b79140dbd3293faa67461b8178b26bf9e00765",
+    "baselineCatalogSHA256": "a4c68184b923ad6e91f1fdb5f451019de9ce73af73df507aa4653b35309322bc",
+    "baselineEntries": 537,
+    "newOneToOneRegistrations": 6,
+    "compilerConstructsIncluded": true,
+    "actualOriginalCLIEqualityRequired": true
+  },
+  "originalProcessHelper": {
+    "path": "tools/ci/distinct_functions/owned_source_process.py",
+    "sha256": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85"
+  },
+  "originalGenerators": [
+    {
+      "path": "tools/language-schema/main.go",
+      "sha256": "78367ace1ab0bf9ff339068d3cf4a5d8197b950cec1caf0dc13c3dfd1521b2ad"
+    },
+    {
+      "path": "tools/language-docs/main.go",
+      "sha256": "2ea2bdf736429a9fc3004b8ff69538610016b7ed45f0cbbdfca148faf98a97a1"
+    },
+    {
+      "path": "ios/scripts/build_actions_provider_catalog.py",
+      "sha256": "2c672e0d6dbcaba366eb2501ff0d8b68906cf984cd59716ee89e1e7b8fec4673"
+    }
+  ],
+  "sourceSHA256": {
+    "actions_std.go": "d659cde36d49db4fba4cfd4fff255b3bba672738ad2eab3958969348420307a7",
+    "actions_builtin_dropbox.go": "8346fdf13102159364991fe466d783cb78dba20d186c2cc2fb68b1db0c9c2911",
+    "tools/actions-app/actions_app.py": "713e27e494d1367bfaa35563aa493e0a05ff4286ca161522bcafa93c3f3cac89",
+    "tools/actions-app/consumer.py": "c2e083f63798413df41b1c804f7f31665de7deb504f1815290220d4411ac8465",
+    "tools/actions-app/source/4.0.1/actions-app-native-descriptors.json": "d1799d190b7e7ba90e8d053ed3af8d2fefe6f921b1aa36ee59ca2fed02ed5994",
+    "actions_apple_watch_sirikit.go": "4ede61e3e8091df82e1092c41028a140c8cf73060651077acda74ce2bafbdeca"
+  },
+  "outputOnly": [
+    "internal/language/schema/generated_registry.go",
+    "docs/language-v2/actions-reference.md",
+    "ios/CherriApp/Resources/Actions/actions-provider-catalog.json"
+  ],
+  "appleRuntimeExecution": "NOT_RUN",
+  "productTests": "NOT_RUN_IN_GENERATION_PHASE",
+  "sharedConsumerAcceptance": "PENDING_FINAL_GENERATED_SOURCE_COMMIT_AND_ORIGINAL_CHECKS"
+}
