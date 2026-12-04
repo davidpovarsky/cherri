@@ -142,7 +142,10 @@ private final class NavigationEditorState: ObservableObject {
     @Published var position = CodeEditor.Position()
     @Published var messages: Set<TextLocated<Message>> = []
     @Published var navigation: CherriSourceNavigation?
+    @Published var documentID: UUID? = UUID()
+    @Published var resolutionSource: String?
     var revealed: ((UUID, Bool) -> Void)?
+    var resolved: ((UITextView) -> Void)?
 
     init(source: String) { self.source = source }
 }
@@ -155,7 +158,8 @@ private struct NavigationEditorFixture: View {
                    language: .cherri(), layout: .init(showMinimap: false, wrapText: true))
             .accessibilityIdentifier("cherriCodeEditor")
             .background {
-                CherriSourceNavigationReveal(navigation: state.navigation) { id, success in
+                CherriSourceNavigationReveal(navigation: state.navigation, source: state.resolutionSource ?? state.source,
+                    nativeEditorDocumentID: state.documentID, onNativeEditorResolved: { state.resolved?($0) }) { id, success in
                     state.revealed?(id, success)
                 }.frame(width: 0, height: 0)
             }
@@ -164,6 +168,62 @@ private struct NavigationEditorFixture: View {
 
 @MainActor
 final class CherriSourceNavigationNativeTests: XCTestCase {
+    func testNativeEditorDiscoveryUsesDocumentIdentityAndRejectsMismatchedSource() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let source = "let title = \"שלום 🌍\"\nshow(title)\n"
+        let state = NavigationEditorState(source: source)
+        let previousKeyWindow = scene.windows.first { $0.isKeyWindow }
+        let window = UIWindow(windowScene: scene)
+        let host = UIHostingController(rootView: NavigationEditorFixture(state: state).frame(width: 320, height: 240))
+        window.rootViewController = host
+        defer {
+            window.isHidden = true
+            window.rootViewController = nil
+            previousKeyWindow?.makeKeyAndVisible()
+        }
+        let first = expectation(description: "Resolve the original native editor")
+        var editors: [UITextView] = []
+        state.resolved = { editor in
+            editors.append(editor)
+            first.fulfill()
+        }
+        window.makeKeyAndVisible()
+        host.view.layoutIfNeeded()
+        await fulfillment(of: [first], timeout: 5)
+        let editor = try XCTUnwrap(editors.first)
+        XCTAssertEqual(Array(editor.text.utf8), Array(source.utf8))
+
+        let nextDocument = expectation(description: "A different document with identical text resolves again")
+        state.resolved = { next in
+            editors.append(next)
+            nextDocument.fulfill()
+        }
+        state.documentID = UUID()
+        await fulfillment(of: [nextDocument], timeout: 5)
+        XCTAssertEqual(editors.count, 2)
+        XCTAssertTrue(editors.allSatisfy { $0 === editor })
+
+        let stale = expectation(description: "A mismatched source must never expose the native editor")
+        stale.isInverted = true
+        state.resolved = { _ in stale.fulfill() }
+        state.resolutionSource = source + "// stale\n"
+        state.documentID = UUID()
+        await fulfillment(of: [stale], timeout: 1)
+
+        let exact = expectation(description: "Exact source restores discovery for the current document")
+        state.resolved = { next in
+            editors.append(next)
+            exact.fulfill()
+        }
+        state.resolutionSource = nil
+        await fulfillment(of: [exact], timeout: 5)
+        XCTAssertEqual(editors.count, 3)
+        XCTAssertTrue(editors.allSatisfy { $0 === editor })
+        XCTAssertEqual(Array(state.source.utf8), Array(source.utf8))
+        XCTAssertEqual(Array(editor.text.utf8), Array(source.utf8))
+        print("[CHERRI_NATIVE_EDITOR_DISCOVERY] callbacks=\(editors.count) originalEditorRetained=\(editors.allSatisfy { $0 === editor }) sourceUnchanged=\(state.source.utf8.elementsEqual(source.utf8))")
+    }
+
     func testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget() async throws {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let source = "// " + String(repeating: "שלום 🌍 wrapped ", count: 80)

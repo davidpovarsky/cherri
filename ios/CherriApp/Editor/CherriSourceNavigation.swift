@@ -104,6 +104,9 @@ struct CherriSourceNavigation {
 @MainActor
 struct CherriSourceNavigationReveal: UIViewRepresentable {
     let navigation: CherriSourceNavigation?
+    let source: String
+    var nativeEditorDocumentID: UUID? = nil
+    var onNativeEditorResolved: ((UITextView) -> Void)? = nil
     let completed: (UUID, Bool) -> Void
 
     func makeUIView(context: Context) -> Anchor {
@@ -115,19 +118,62 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
 
     func updateUIView(_ view: Anchor, context: Context) {
         view.navigation = navigation
+        view.source = source
+        view.documentID = nativeEditorDocumentID
+        view.resolved = onNativeEditorResolved
         view.completed = completed
+        if onNativeEditorResolved == nil { view.resetResolution() }
+        view.scheduleResolution()
         view.scheduleReveal()
     }
 
     final class Anchor: UIView {
         var navigation: CherriSourceNavigation?
+        var source = ""
+        var documentID: UUID?
+        var resolved: ((UITextView) -> Void)?
         var completed: ((UUID, Bool) -> Void)?
         private var scheduledID: UUID?
         private var completedID: UUID?
+        private var resolutionScheduled = false
+        private weak var lastResolvedEditor: UITextView?
+        private weak var lastResolvedManager: UndoManager?
+        private var lastResolvedDocumentID: UUID?
+        private var lastResolvedSource: String?
 
         override func didMoveToWindow() {
             super.didMoveToWindow()
+            if window == nil { resetResolution() }
+            scheduleResolution()
             scheduleReveal()
+        }
+
+        func resetResolution() {
+            lastResolvedEditor = nil
+            lastResolvedManager = nil
+            lastResolvedDocumentID = nil
+            lastResolvedSource = nil
+        }
+
+        func scheduleResolution() {
+            guard window != nil, resolved != nil, !resolutionScheduled else { return }
+            resolutionScheduled = true
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                self.resolutionScheduled = false
+                guard self.window != nil, let resolved = self.resolved,
+                      let editor = CherriNativeEditorLocator.enclosing(self),
+                      (editor.text ?? "").utf16.elementsEqual(self.source.utf16) else { return }
+                let manager = editor.undoManager
+                let sameSource = self.lastResolvedSource?.utf16.elementsEqual(self.source.utf16) == true
+                guard editor !== self.lastResolvedEditor || manager !== self.lastResolvedManager
+                        || self.documentID != self.lastResolvedDocumentID || !sameSource else { return }
+                self.lastResolvedEditor = editor
+                self.lastResolvedManager = manager
+                self.lastResolvedDocumentID = self.documentID
+                self.lastResolvedSource = self.source
+                resolved(editor)
+            }
         }
 
         func scheduleReveal() {

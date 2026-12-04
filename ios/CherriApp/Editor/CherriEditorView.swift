@@ -2,6 +2,7 @@ import CodeEditorView
 import Foundation
 import LanguageSupport
 import SwiftUI
+import UIKit
 
 struct CherriEditorView: View {
     @Binding var text: String
@@ -22,6 +23,8 @@ struct CherriEditorView: View {
     var onProviderActivate: (() -> Void)? = nil
     var onProviderDisable: (() -> Void)? = nil
     var onProviderMessage: ((String) -> Void)? = nil
+    var nativeEditorDocumentID: UUID? = nil
+    var onNativeEditorResolved: ((UITextView) -> Void)? = nil
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var editPosition = CodeEditor.Position()
@@ -112,7 +115,9 @@ struct CherriEditorView: View {
                 colorScheme == .dark ? Theme.defaultDark : Theme.defaultLight
             )
             .background {
-                CherriSourceNavigationReveal(navigation: definitionNavigation) { id, revealed in
+                CherriSourceNavigationReveal(navigation: definitionNavigation, source: text,
+                    nativeEditorDocumentID: nativeEditorDocumentID,
+                    onNativeEditorResolved: onNativeEditorResolved) { id, revealed in
                     guard let navigation = definitionNavigation, navigation.id == id,
                           navigation.matches(completionRequest) else { return }
                     let message = revealed ? navigation.message : CherriEditorNavigationText.revealFailed
