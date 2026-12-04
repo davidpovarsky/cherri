@@ -1,0 +1,29 @@
+{
+  "schema": "cherri.action-palette-final-source/v1",
+  "base": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+  "sourceSHA256": {
+    "ios/CherriApp/Editor/ActionPaletteView.swift": "07a6083dba894d5960ef07f3b3675f81192215739a6d90fe249856784180d45c",
+    "ios/CherriApp/Editor/ActionPaletteSearch.swift": "02c2c11d9e915b591d58fe951e1f3f79d403c84554a40b5f2ad9ba80adcbdbf8",
+    "ios/CherriApp/Editor/ActionPaletteLocalization.swift": "bef17cef14f13dc916add8a64b95d370ca1337a36ee26d62db098ddd3995c22b",
+    "ios/CherriApp/Resources/en.lproj/ActionPalette.strings": "07ef8e658ba170cd40519b94c06d6f45a2ab97bc61f46abd9cfd1a1b4e8b93d8",
+    "ios/CherriApp/Resources/he.lproj/ActionPalette.strings": "4c477ddb496411027dbbed702774ace6627976e11128e9905f193690a84d21e9",
+    "ios/CherriTests/ActionPaletteSearchTests.swift": "ce5513fdf953b9702f1cd6d4bed77139272489f96eb54e65e9e69c531980f99d",
+    "ios/CherriTests/ActionPaletteLocalizationTests.swift": "fd26e522ea9ea8eb80ecb0cac96ae6aa4e1b87fcb540a107481706c4ea8ac758"
+  },
+  "reusedSearchMethodsByteIdenticalToAttempt03": {
+    "testSearchesShortcutIdentifierAndPreservesAliases": true,
+    "testExactNameIdentifierTitleThenPrefixesRankStably": true,
+    "testEveryTokenMustMatchAcrossOriginalMetadataFields": true,
+    "testAppIntentKeywordsAndProviderIdentifierAreSearchable": true,
+    "testUnicodeSearchPreservesMetadataBytes": true,
+    "testEmptyQueryReturnsEveryOriginalRowInOrder": true,
+    "testHebrewPointingSearchKeepsLettersPunctuationAndOriginalCategories": true,
+    "testGroupingUsesOnlyExactCategoryAndDoesNotLoseRows": true,
+    "testReturnRequiresUniqueMatchAcrossCompilerAndProvider": true
+  },
+  "finalAsyncCatalogTestReceiptSHA256": "a22c8f325e7f8610e16a30733541ff5bf2ac659c8949a58aaf7af6f5dc1d6570",
+  "iosSDKTypecheckReceiptSHA256": "acf6b284fed9ce1439790e8d74efaa6cd27164ce078587061f53090881bda8e6",
+  "nativeUIStatus": "PREPARED_NOT_RUN",
+  "sharedFixtureHelperUnmodified": true,
+  "compilerAndProviderFilesUnmodified": true
+}

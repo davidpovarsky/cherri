@@ -17,85 +17,60 @@ struct ActionPaletteView: View {
     let onSelect: (CherriActionInfo) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var query = ""
     @State private var showProviderImporter = false
     @State private var confirmProviderActivation = false
     @State private var importFailure: String?
 
     var body: some View {
+        let compilerEntries = actionEntries
+        let compilerRows = ActionPaletteSearch.matchingIndices(in: compilerEntries, query: query).map { actions[$0] }
+        let providerRows = filteredProviderActions
         NavigationStack {
-            List {
-                ForEach(filteredActions) { action in
-                Button {
-                    onSelect(action)
-                    dismiss()
-                } label: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack(alignment: .center) {
-                            NativeActionIcon(identifier: action.shortcutIdentifier ?? action.name)
-                            Text(action.title?.isEmpty == false ? action.title! : action.name)
-                                .font(.headline)
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            if action.compilerConstruct == true {
-                                Text("Syntax")
-                                    .font(.caption2)
-                                    .foregroundStyle(.purple)
-                            } else if action.macOnly == true {
-                                Text("macOS")
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
-                            } else if action.appIntent != nil {
-                                Text("App Intent")
-                                    .font(.caption2)
-                                    .foregroundStyle(.blue)
+            VStack(spacing: 0) {
+                Text(verbatim: ActionPaletteText.compilerCount(matching: compilerRows.count, total: actions.count))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
+                    .accessibilityIdentifier("actionPaletteCompilerCount")
+                List {
+                    if compilerRows.isEmpty && providerRows.isEmpty {
+                        emptyState
+                            .listRowBackground(Color.clear)
+                    }
+                    if ActionPaletteSearch.isEmpty(query) {
+                        ForEach(ActionPaletteSearch.groups(in: compilerEntries)) { group in
+                            Section {
+                                ForEach(group.indices, id: \.self) { index in
+                                    compilerRow(actions[index])
+                                }
+                            } header: {
+                                Text(verbatim: group.category ?? ActionPaletteText.value("Without a catalog category"))
+                                    .textCase(nil)
                             }
                         }
-
-                        Text(action.signature)
-                            .font(.system(.caption, design: .monospaced))
-                            .foregroundStyle(.secondary)
-                            .lineLimit(2)
-
-                        if action.insertionSnippet != "\(action.name)()" {
-                            Text("Insert: \(action.insertionSnippet)")
-                                .font(.system(.caption2, design: .monospaced))
-                                .foregroundStyle(.blue)
-                                .lineLimit(2)
-                        }
-
-                        if let description = action.description, !description.isEmpty {
-                            Text(description)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(2)
-                        }
-
-                        if let category = action.category, !category.isEmpty {
-                            Text(categoryLabel(action, category: category))
-                                .font(.caption2)
-                                .foregroundStyle(.tertiary)
-                        }
+                    } else {
+                        ForEach(compilerRows) { action in compilerRow(action) }
                     }
-                    .contentShape(Rectangle())
-                    .padding(.vertical, 3)
+                    if providerCatalog != nil {
+                        providerSection(providerRows)
+                    }
                 }
-                .accessibilityIdentifier("paletteAction_\(action.name)")
-                .buttonStyle(.plain)
-                }
-                if providerCatalog != nil {
-                    providerSection
-                }
+                // Reset the row anchor when a query changes. Search focus belongs
+                // to the stable enclosing view, not to this result list.
+                .id(query)
+                .accessibilityIdentifier("actionPaletteList")
             }
-            .accessibilityIdentifier("actionPaletteList")
-            .overlay {
-                if filteredActions.isEmpty && filteredProviderActions.isEmpty {
-                    ContentUnavailableView.search(text: query)
-                }
-            }
-            .navigationTitle("Cherri Actions")
+            .navigationTitle(ActionPaletteText.value("Cherri Actions"))
             .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Action name or description")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always),
+                        prompt: ActionPaletteText.value("Action name or description"))
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+            .onSubmit(of: .search, submitUniqueSearchResult)
             .fileImporter(isPresented: $showProviderImporter, allowedContentTypes: [.json], allowsMultipleSelection: false) { result in
                 do {
                     let urls = try result.get()
@@ -111,24 +86,93 @@ struct ActionPaletteView: View {
                     importFailure = nil
                     onProviderImport?(data)
                 } catch {
-                    importFailure = "The inventory could not be read. Choose a current iOS inventory JSON file."
+                    importFailure = ActionPaletteText.value("The inventory could not be read. Choose a current iOS inventory JSON file.")
                 }
             }
-            .alert("Add Actions Declarations?", isPresented: $confirmProviderActivation) {
-                Button("Enable and Add Declarations") { onProviderActivate?(); dismiss() }
-                Button("Cancel", role: .cancel) {}
+            .alert(ActionPaletteText.value("Add Actions Declarations?"), isPresented: $confirmProviderActivation) {
+                Button(ActionPaletteText.value("Enable and Add Declarations")) { onProviderActivate?(); dismiss() }
+                Button(ActionPaletteText.value("Cancel"), role: .cancel) {}
             } message: {
-                Text("This adds visible declarations for supported Actions calls to the start of this document. The imported inventory is used as supplied; importing it does not check installation on this device.")
+                Text(verbatim: ActionPaletteText.value("This adds visible declarations for supported Actions calls to the start of this document. The imported inventory is used as supplied; importing it does not check installation on this device."))
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
+                    Button(ActionPaletteText.value("Done")) { dismiss() }
+                        .keyboardShortcut(.cancelAction)
+                        .accessibilityIdentifier("actionPaletteDoneButton")
                 }
             }
+            .modifier(ActionPaletteSearchToolbarVisibility())
         }
     }
 
-    private var providerSection: some View {
+    @ViewBuilder
+    private var emptyState: some View {
+        if ActionPaletteSearch.isEmpty(query) {
+            ContentUnavailableView {
+                Label(ActionPaletteText.value("No Actions Available"), systemImage: "square.stack.3d.up")
+            } description: {
+                Text(verbatim: ActionPaletteText.value("No actions are available in the current catalogs."))
+            }
+            .accessibilityIdentifier("actionPaletteEmptyCatalog")
+        } else {
+            ContentUnavailableView.search(text: query)
+                .accessibilityIdentifier("actionPaletteNoResults")
+        }
+    }
+
+    private func compilerRow(_ action: CherriActionInfo) -> some View {
+        let title = action.title?.isEmpty == false ? action.title! : action.name
+        return Button {
+            onSelect(action)
+            dismiss()
+        } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .center) {
+                    NativeActionIcon(identifier: action.shortcutIdentifier ?? action.name)
+                    Text(verbatim: title).font(.headline).foregroundStyle(.primary)
+                    Spacer()
+                    if action.compilerConstruct == true {
+                        Text(verbatim: ActionPaletteText.value("Syntax"))
+                            .font(.caption2).foregroundStyle(.purple)
+                    } else if action.macOnly == true {
+                        Text(verbatim: "macOS").font(.caption2).foregroundStyle(.secondary)
+                    } else if action.appIntent != nil {
+                        Text(verbatim: ActionPaletteText.value("App Intent"))
+                            .font(.caption2).foregroundStyle(.blue)
+                    }
+                }
+                Text(verbatim: action.signature)
+                    .font(.system(.caption, design: .monospaced))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                    .modifier(ActionPaletteCodeDirection())
+                if action.insertionSnippet != "\(action.name)()" {
+                    Text(verbatim: ActionPaletteText.value("Insert:") + " " + action.insertionSnippet)
+                        .font(.system(.caption2, design: .monospaced))
+                        .foregroundStyle(.blue)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                        .modifier(ActionPaletteCodeDirection())
+                }
+                if let description = action.description, !description.isEmpty {
+                    Text(verbatim: description).font(.caption).foregroundStyle(.secondary)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                }
+                if let category = action.category, !category.isEmpty {
+                    Text(verbatim: categoryLabel(action, category: category))
+                        .font(.caption2).foregroundStyle(.tertiary)
+                }
+            }
+            .contentShape(Rectangle())
+            .padding(.vertical, 3)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(Text(verbatim: ActionPaletteText.value("Inserts this action into the document")))
+        .accessibilityIdentifier("paletteAction_\(action.name)")
+        .buttonStyle(.plain)
+    }
+
+    private func providerSection(_ rows: [ActionsProviderCatalog.Action]) -> some View {
         let enabled = !providerIsBusy && providerSession.enabled && providerSourceIsReady
         let eligible: Set<String>
         if let catalog = providerCatalog, let inventory = providerSession.inventory,
@@ -139,33 +183,33 @@ struct ActionPaletteView: View {
         }
         return Section {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Actions 4.0.1")
+                Text(verbatim: "Actions " + ActionsProviderCatalog.providerVersion)
                     .font(.headline)
-                Text("Import a current iOS provider inventory, then enable supported calls for this document. No installation check is performed by importing a file.")
+                Text(verbatim: ActionPaletteText.value("Import a current iOS provider inventory, then enable supported calls for this document. No installation check is performed by importing a file."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Button("Import iOS Inventory") { showProviderImporter = true }
+                Button(ActionPaletteText.value("Import iOS Inventory")) { showProviderImporter = true }
                     .accessibilityIdentifier("actionsProviderImportButton")
                     .disabled(providerIsBusy)
                 if providerSession.enabled {
-                    Button("Disable Actions for This Document") { onProviderDisable?() }
+                    Button(ActionPaletteText.value("Disable Actions for This Document")) { onProviderDisable?() }
                         .accessibilityIdentifier("actionsProviderDisableButton")
                 } else {
-                    Button("Enable Actions for This Document") { confirmProviderActivation = true }
+                    Button(ActionPaletteText.value("Enable Actions for This Document")) { confirmProviderActivation = true }
                         .accessibilityIdentifier("actionsProviderEnableButton")
                         .disabled(!canActivateProvider || providerIsBusy)
                 }
                 if let notice = importFailure ?? providerNotice {
-                    Text(notice).font(.caption).foregroundStyle(.secondary)
+                    Text(verbatim: notice).font(.caption).foregroundStyle(.secondary)
                         .accessibilityIdentifier("actionsProviderStatus")
                 }
                 if providerSession.inventory != nil {
-                    Text("Imported inventory · activation expires one hour after its observation.")
+                    Text(verbatim: ActionPaletteText.value("Imported inventory · activation expires one hour after its observation."))
                         .font(.caption2).foregroundStyle(.secondary)
                 }
             }
             .padding(.vertical, 4)
-            ForEach(filteredProviderActions) { action in
+            ForEach(rows) { action in
                 let allowed = enabled && eligible.contains(action.id)
                 Button {
                     guard providerSelectionAllowed(action) else { return }
@@ -173,15 +217,17 @@ struct ActionPaletteView: View {
                     dismiss()
                 } label: {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(action.title).font(.headline)
+                        Text(verbatim: action.title).font(.headline)
                         if let name = action.cherriName {
-                            Text(name + "()").font(.system(.caption, design: .monospaced))
+                            Text(verbatim: name + "()").font(.system(.caption, design: .monospaced))
+                                .modifier(ActionPaletteCodeDirection())
                         }
                         if !action.description.isEmpty {
-                            Text(action.description).font(.caption).lineLimit(2)
+                            Text(verbatim: action.description).font(.caption)
+                                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                         }
                         if !allowed {
-                            Text(providerExplanation(action)).font(.caption2)
+                            Text(verbatim: providerExplanation(action)).font(.caption2)
                         }
                     }
                     .foregroundStyle(allowed ? .primary : .secondary)
@@ -189,12 +235,21 @@ struct ActionPaletteView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(!allowed)
+                .accessibilityElement(children: .combine)
+                .accessibilityHint(Text(verbatim: allowed
+                    ? ActionPaletteText.value("Inserts this action into the document")
+                    : providerExplanation(action)))
                 .accessibilityIdentifier("actionsProviderRow_" + action.intentIdentifier)
             }
         } header: {
-            Text("Actions provider")
+            VStack(alignment: .leading) {
+                Text(verbatim: ActionPaletteText.value("Actions provider"))
+                Text(verbatim: ActionPaletteText.providerCount(matching: rows.count, total: providerCatalog?.actions.count ?? 0))
+                    .accessibilityIdentifier("actionPaletteProviderCount")
+            }
+            .textCase(nil)
         } footer: {
-            Text("Discovery metadata is visible even when insertion is unavailable. Parameterized and unproved descriptors stay disabled.")
+            Text(verbatim: ActionPaletteText.value("Discovery metadata is visible even when insertion is unavailable. Parameterized and unproved descriptors stay disabled."))
         }
     }
 
@@ -206,15 +261,7 @@ struct ActionPaletteView: View {
 
     private var filteredProviderActions: [ActionsProviderCatalog.Action] {
         let rows = providerCatalog?.actions ?? []
-        let needle = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        guard !needle.isEmpty else { return rows }
-        let matches = rows.filter {
-            $0.title.lowercased().contains(needle) || $0.description.lowercased().contains(needle)
-                || $0.cherriName?.lowercased().contains(needle) == true
-                || $0.intentIdentifier.lowercased().contains(needle)
-        }
-        return matches.filter { $0.cherriName?.lowercased() == needle }
-            + matches.filter { $0.cherriName?.lowercased() != needle }
+        return ActionPaletteSearch.matchingIndices(in: providerEntries, query: query).map { rows[$0] }
     }
 
     private func providerSelectionAllowed(_ action: ActionsProviderCatalog.Action) -> Bool {
@@ -224,30 +271,42 @@ struct ActionPaletteView: View {
     }
 
     private func providerExplanation(_ action: ActionsProviderCatalog.Action) -> String {
-        guard action.hasDeclaration else { return action.unavailableExplanation }
+        guard action.hasDeclaration else { return ActionPaletteText.value(action.unavailableExplanation) }
         if let inventory = providerSession.inventory, !action.available(on: inventory.osVersion) {
-            return "This action is unavailable on the inventoried iOS version."
+            return ActionPaletteText.value("This action is unavailable on the inventoried iOS version.")
         }
-        return "Enable Actions with a current iOS inventory and unchanged visible declarations."
+        return ActionPaletteText.value("Enable Actions with a current iOS inventory and unchanged visible declarations.")
     }
 
-    private var filteredActions: [CherriActionInfo] {
-        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return actions }
-        let needle = trimmed.lowercased()
-
-        let matches = actions.filter { action in
-            action.name.lowercased().contains(needle)
-                || action.title?.lowercased().contains(needle) == true
-                || action.description?.lowercased().contains(needle) == true
-                || action.category?.lowercased().contains(needle) == true
-                || action.subcategory?.lowercased().contains(needle) == true
-                || action.appIntent?.name.lowercased().contains(needle) == true
-                || action.appIntent?.appIntentIdentifier.lowercased().contains(needle) == true
+    private var actionEntries: [ActionPaletteSearch.Entry] {
+        actions.map { action in
+            ActionPaletteSearch.Entry(name: action.name, identifier: action.shortcutIdentifier,
+                                      title: action.title, description: action.description,
+                                      category: action.category, subcategory: action.subcategory,
+                                      keywords: [action.appIntent?.name, action.appIntent?.appIntentIdentifier].compactMap { $0 })
         }
-        // Exact action names stay first even when many descriptions match.
-        return matches.filter { $0.name.lowercased() == needle }
-            + matches.filter { $0.name.lowercased() != needle }
+    }
+
+    private var providerEntries: [ActionPaletteSearch.Entry] {
+        (providerCatalog?.actions ?? []).map { action in
+            ActionPaletteSearch.Entry(name: action.cherriName ?? "", identifier: action.shortcutActionIdentifier,
+                                      title: action.title, description: action.description,
+                                      keywords: [action.intentIdentifier])
+        }
+    }
+
+    private func submitUniqueSearchResult() {
+        guard let index = ActionPaletteSearch.uniqueMatchIndex(in: actionEntries + providerEntries, query: query)
+        else { return }
+        if index < actions.count {
+            onSelect(actions[index])
+            dismiss()
+        } else if let rows = providerCatalog?.actions {
+            let action = rows[index - actions.count]
+            guard providerSelectionAllowed(action) else { return }
+            onProviderSelect?(action)
+            dismiss()
+        }
     }
 
     private func categoryLabel(_ action: CherriActionInfo, category: String) -> String {
@@ -255,5 +314,23 @@ struct ActionPaletteView: View {
             return "\(category) · \(subcategory)"
         }
         return category
+    }
+}
+
+private struct ActionPaletteCodeDirection: ViewModifier {
+    func body(content: Content) -> some View {
+        content.frame(maxWidth: .infinity, alignment: .leading)
+            .environment(\.layoutDirection, .leftToRight)
+    }
+}
+
+private struct ActionPaletteSearchToolbarVisibility: ViewModifier {
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if #available(iOS 17.1, *) {
+            content.searchPresentationToolbarBehavior(.avoidHidingContent)
+        } else {
+            content
+        }
     }
 }
