@@ -355,6 +355,89 @@
       "shortcutActionIdentifier": "com.sindresorhus.Actions.ShowNotificationIntent",
       "sourceActionIndex": 2,
       "sourceInputSha256": "7f1c386ef62c32ad8976e203c93e78b5882cca46336d67374289555a944668f9"
+    },
+    {
+      "appIntentDescriptor": {
+        "AppIntentIdentifier": "ApplyCaptureDateIntent",
+        "BundleIdentifier": "com.sindresorhus.Actions",
+        "Name": "Actions",
+        "TeamIdentifier": "YG56YK5RN5"
+      },
+      "observedParameterKeys": [
+        "images",
+        "setModificationDate"
+      ],
+      "parameterWireProfile": {
+        "allObservedParametersRequired": true,
+        "nativeRuntimeVerified": false,
+        "parameters": [
+          {
+            "name": "images",
+            "wireType": "system-input-attachment"
+          },
+          {
+            "name": "setModificationDate",
+            "values": [
+              1
+            ],
+            "wireType": "observed-integer"
+          }
+        ],
+        "referenceProducerPrecedesConsumer": true
+      },
+      "publicSource": {
+        "issueCreatedAt": "2026-01-14T05:41:27Z",
+        "issueRecordSha256": "8408278e8d711ef43253c7eeedab3aa3c8cb94b3c38f2ca30120b7b5c3faf601",
+        "issueURL": "https://github.com/sindresorhus/Actions/issues/316",
+        "issueUpdatedAt": "2026-01-14T09:39:59Z",
+        "recordRetrievedAt": "2026-12-04T16:48:29.398652+00:00",
+        "recordSha256": "e5bc74bb9a950e0d42c67685b243af728e63dc47b0c02e17f9eee1034094c643",
+        "shortcutURL": "https://www.icloud.com/shortcuts/b83f7dc5d21d49848264de4b6928998e",
+        "workflowClientVersion": "4404"
+      },
+      "shortcutActionIdentifier": "com.sindresorhus.Actions.ApplyCaptureDateIntent",
+      "sourceActionIndex": 0,
+      "sourceInputSha256": "612818d590ff0043a283293521b7ed4d8e76953ea866e1da014b15faaaef8753"
+    },
+    {
+      "appIntentDescriptor": {
+        "AppIntentIdentifier": "SetImageCaptureDate",
+        "BundleIdentifier": "com.sindresorhus.Actions",
+        "Name": "Actions",
+        "TeamIdentifier": "YG56YK5RN5"
+      },
+      "observedParameterKeys": [
+        "captureDate",
+        "images"
+      ],
+      "parameterWireProfile": {
+        "allObservedParametersRequired": true,
+        "nativeRuntimeVerified": false,
+        "parameters": [
+          {
+            "name": "captureDate",
+            "wireType": "current-date-text-token"
+          },
+          {
+            "name": "images",
+            "wireType": "system-input-attachment"
+          }
+        ],
+        "referenceProducerPrecedesConsumer": true
+      },
+      "publicSource": {
+        "issueCreatedAt": "2026-01-14T05:41:27Z",
+        "issueRecordSha256": "8408278e8d711ef43253c7eeedab3aa3c8cb94b3c38f2ca30120b7b5c3faf601",
+        "issueURL": "https://github.com/sindresorhus/Actions/issues/316",
+        "issueUpdatedAt": "2026-01-14T09:39:59Z",
+        "recordRetrievedAt": "2026-12-04T16:48:29.398652+00:00",
+        "recordSha256": "e5bc74bb9a950e0d42c67685b243af728e63dc47b0c02e17f9eee1034094c643",
+        "shortcutURL": "https://www.icloud.com/shortcuts/b83f7dc5d21d49848264de4b6928998e",
+        "workflowClientVersion": "4404"
+      },
+      "shortcutActionIdentifier": "com.sindresorhus.Actions.SetImageCaptureDate",
+      "sourceActionIndex": 1,
+      "sourceInputSha256": "612818d590ff0043a283293521b7ed4d8e76953ea866e1da014b15faaaef8753"
     }
   ],
   "originalsInspectedAt": "2026-12-02T22:18:22.799605+00:00",

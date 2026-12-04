@@ -139,6 +139,18 @@ def parameterized_call(adapter, item, arguments, mode):
                 bindings.append(name)
             expressions.append((('f' if mode == "v2" else '') + '"{' + name + '}"')
                                if kind == "single-output-text-token" else name)
+        elif kind in {"system-input-attachment", "current-date-text-token"}:
+            system = "ShortcutInput" if kind == "system-input-attachment" else "CurrentDate"
+            if (type(value) is not dict or set(value) != {"system"}
+                    or type(value["system"]) is not str or value["system"] != system):
+                raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply the observed system reference for " + parameter["name"])
+            # These are existing compiler globals, not caller-defined producers.
+            expressions.append(system if kind == "system-input-attachment" else
+                               (('f' if mode == "v2" else '') + '"{CurrentDate}"'))
+        elif kind == "observed-integer":
+            if type(value) is not int or value not in parameter["values"]:
+                raise adapter.GateError("E_ACTION_ARGUMENTS", "Supply an observed integer for " + parameter["name"])
+            expressions.append(str(value))
         elif kind == "literal-text":
             expressions.append(literal_text_expression(adapter, value, mode))
         elif kind == "literal-boolean":

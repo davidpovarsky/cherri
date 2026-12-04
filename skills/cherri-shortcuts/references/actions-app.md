@@ -122,7 +122,7 @@ Reference objects name existing source bindings; do not generate UUIDs or raw
 plist. Insert `sourceFragment` after its `requiredBindings` have been defined.
 For a fragment with references, `standaloneSource` is null and
 `sourceBindingsVerified` is false: the producer identities must still be verified
-by compilation. A profile containing only scalar literals can return a complete
+by compilation. A profile containing only scalar literals or supported system globals can return a complete
 `standaloneSource`; that is still uncompiled. Keep every
 observed argument explicit even when the metadata calls it optional.
 
@@ -179,6 +179,31 @@ execution. Their optional installation flag is absent, while the original99
 authoring descriptors retain their existing flag. Keep both sources unchanged;
 lossless import and newly authored output have their respective original
 descriptor authorities. Compiling the notification profile does not send it.
+
+
+### Public date system references
+
+The same producer exposes `appActionsApplyCaptureDate` and
+`appActionsSetImageCaptureDate` through the explicit parameter flag. The supported
+arguments are respectively
+`{"images":{"system":"ShortcutInput"},"setModificationDate":1}` and
+`{"captureDate":{"system":"CurrentDate"},"images":{"system":"ShortcutInput"}}`.
+
+Pass the exact system objects to `snippet` with `--enable-observed-parameters`,
+the provider activation flags and the intended mode. These use the original
+compiler's ShortcutInput and CurrentDate globals, so they require no named
+source producer and can return `standaloneSource`. Supply the intended Shortcut
+input when running it; snippet generation does not supply images or evaluate
+the current date.
+
+The modification flag is observed as integer `1`; JSON Boolean, real, string,
+`0` and other values are rejected. Keep its separate Boolean metadata and
+tagged zero default unchanged. Only bare CurrentDate is supported: formatted
+date tokens, alternate references and implicit defaults remain unavailable.
+These two shapes come from the original Apple export linked in provider issue
+316. The provider version at creation and native execution remain unverified.
+The original99 SetImageCaptureDate descriptor retains its installation flag;
+the source-native descriptor is preserved separately without that flag.
 
 ## Hand off to the native iOS editor
 

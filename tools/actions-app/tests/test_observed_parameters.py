@@ -58,7 +58,7 @@ class ObservedParameterContract(unittest.TestCase):
         self.assertEqual({adapter.BUNDLE + "." + n for n in (
             "ColorIntent", "CreateColorImageIntent", "PickColorIntent", "SortListIntent",
             "UseSystemFontInRichTextIntent", "GetImageLocation", "GetDominantColorsOfImage",
-            "ShowNotificationIntent")}, set(profiles))
+            "ShowNotificationIntent", "ApplyCaptureDateIntent", "SetImageCaptureDate")}, set(profiles))
         color = profiles[adapter.BUNDLE + ".ColorIntent"]
         self.assertEqual(1132, color["sourceActionIndex"])
         self.assertEqual("ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81", color["sourceInputSha256"])
@@ -69,10 +69,10 @@ class ObservedParameterContract(unittest.TestCase):
         self.assertTrue(all(p["nativeRuntimeVerified"] is False for p in profiles.values()))
 
     def test_optin_never_fabricates_blank_insertion_snippets(self):
-        for enabled, state, expected in [(False, self.state, 0), (True, None, 0), (True, self.state, 8)]:
+        for enabled, state, expected in [(False, self.state, 0), (True, None, 0), (True, self.state, 10)]:
             result = adapter.catalog(self.rows, state, enabled)
             self.assertEqual(expected, result["parameterizedCallableCount"])
-            self.assertEqual(8, result["observedParameterProfileCount"])
+            self.assertEqual(10, result["observedParameterProfileCount"])
             self.assertEqual(17 if state else 0, result["callableCount"])
             for row in result["actions"]:
                 if row["observedParameterProfile"]:

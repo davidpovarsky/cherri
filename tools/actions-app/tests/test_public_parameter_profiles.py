@@ -71,7 +71,7 @@ class PublicParameterContract(unittest.TestCase):
 
     def test_complete_prior_source_and_all_original_metadata_are_unchanged(self):
         native = adapter.load_native_descriptors()
-        self.assertEqual(14, len(native["observations"]))
+        self.assertEqual(16, len(native["observations"]))
         projection = {**native, "observations": native["observations"][:11]}
         data = (json.dumps(projection, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
         self.assertEqual(PRIOR_ELEVEN_SHA256, digest(data))
@@ -83,7 +83,7 @@ class PublicParameterContract(unittest.TestCase):
     def test_profiles_preserve_actual_observed_shapes_and_original99_descriptors(self):
         originals = {r["shortcutActionIdentifier"]: r for r in adapter.load_source()}
         profiles = adapter.parameter_profiles()
-        self.assertEqual((227, 570, 107, 120, 8, 17, 8),
+        self.assertEqual((227, 570, 108, 119, 10, 17, 10),
                          tuple(self.catalog[k] for k in ("count", "parameterCount", "descriptorSourceCount",
                                "discoveryOnlyCount", "observedParameterProfileCount", "callableCount",
                                "parameterizedCallableCount")))
