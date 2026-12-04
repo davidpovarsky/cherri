@@ -2,7 +2,7 @@
 
 These controls install nothing and give no generated-byte or native-app credit.
 The interpreter-routing control uses bounded local shell fixtures; the separate
-real generation comparison covers all 106 files.
+future real generation comparison must cover the exact 106 + 1 output union.
 """
 import hashlib
 import importlib.util
@@ -307,6 +307,75 @@ class NativePresentationBuildControls(unittest.TestCase):
         outcome = subprocess.run(["/bin/sh", "-c", script], env=refused, capture_output=True, timeout=5)
         self.assertNotEqual(outcome.returncode, 0)
         self.assertFalse(Path(refused["RECORD"]).exists())
+
+    def variable_fixture(self):
+        repo = self.root / "variable-repo"
+        source = self.root / "variable-shared"
+        (repo / "ios/scripts").mkdir(parents=True)
+        (source / "src").mkdir(parents=True)
+        source_files = {"src/value.ts": b"original variable input\n", "src/render.ts": b"original rendering input\n"}
+        files = {}
+        pins = {}
+        for name, body in source_files.items():
+            (source / name).write_bytes(body)
+            files[name] = {"bytes": len(body), "gitBlob": hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest(), "mode": "100644"}
+            pins[name] = {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+        exporter = repo / "ios/scripts/export_native_variable_presentation.py"
+        exporter.write_bytes(b"# pinned exporter fixture\n")
+        data = b'{"version":1,"fixture":"variable"}\n'
+        extra = "ShortcutPresentation/variable-presentation.json"
+        for root in (self.generated, self.committed):
+            (root / extra).write_bytes(data)
+        lock = {"sharedPresentation": {"commit": "a" * 40, "files": files}, "outputs": dict(self.expected)}
+        manifest = {"schema": "cherri-native-variable-presentation-build-inputs/1", "sharedCommit": "a" * 40,
+                    "sourceFiles": pins, "nativeExporter": {"bytes": exporter.stat().st_size, "sha256": hashlib.sha256(exporter.read_bytes()).hexdigest()},
+                    "outputs": {extra: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}}}
+        path = repo / "ios/scripts/native_variable_presentation_inputs.json"
+        path.write_text(json.dumps(manifest))
+        return repo, source, lock, path, manifest, exporter, extra
+
+    def test_variable_resource_is_required_in_the_same_exact_output_closure(self):
+        repo, source, lock, path, manifest, exporter, extra = self.variable_fixture()
+        actual_exporter, expected, snapshots = BUILD.variable_inputs(repo, source, lock)
+        self.assertEqual(actual_exporter, exporter)
+        self.assertEqual(set(expected), set(self.expected) | {extra})
+        self.assertEqual(lock["outputs"], self.expected)
+        BUILD.require_unchanged(snapshots + BUILD.compare_outputs(self.generated, self.committed, expected))
+        (self.generated / extra).write_bytes(b"wrong variable metadata")
+        with self.assertRaisesRegex(ValueError, "PINNED_FILE_MISMATCH"):
+            BUILD.compare_outputs(self.generated, self.committed, expected)
+        (self.generated / extra).unlink()
+        with self.assertRaisesRegex(ValueError, "GENERATED_OUTPUT_MEMBERSHIP_CHANGED"):
+            BUILD.compare_outputs(self.generated, self.committed, expected)
+
+    def test_variable_manifest_refuses_wrong_source_exporter_and_overlapping_output(self):
+        repo, source, lock, path, manifest, exporter, extra = self.variable_fixture()
+        original_manifest = path.read_bytes()
+        manifest["sharedCommit"] = "b" * 40
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "VARIABLE_PRESENTATION_INPUT_SCHEMA_OR_SOURCE"):
+            BUILD.variable_inputs(repo, source, lock)
+        path.write_bytes(original_manifest)
+        input_path = source / "src/value.ts"
+        input_original = input_path.read_bytes()
+        input_path.write_bytes(b"changed variable source")
+        with self.assertRaisesRegex(ValueError, "PINNED_FILE_MISMATCH"):
+            BUILD.variable_inputs(repo, source, lock)
+        forged = json.loads(original_manifest)
+        forged["sourceFiles"]["src/value.ts"] = {"bytes": input_path.stat().st_size, "sha256": hashlib.sha256(input_path.read_bytes()).hexdigest()}
+        path.write_text(json.dumps(forged))
+        with self.assertRaisesRegex(ValueError, "VARIABLE_INPUT_OUTSIDE_PINNED_SHARED_SOURCE"):
+            BUILD.variable_inputs(repo, source, lock)
+        path.write_bytes(original_manifest)
+        input_path.write_bytes(input_original)
+        original_exporter = exporter.read_bytes()
+        exporter.write_bytes(b"changed exporter")
+        with self.assertRaisesRegex(ValueError, "PINNED_FILE_MISMATCH"):
+            BUILD.variable_inputs(repo, source, lock)
+        exporter.write_bytes(original_exporter)
+        lock["outputs"][extra] = json.loads(original_manifest)["outputs"][extra]
+        with self.assertRaisesRegex(ValueError, "VARIABLE_PRESENTATION_OUTPUT_COLLISION"):
+            BUILD.variable_inputs(repo, source, lock)
 
 if __name__ == "__main__":
     unittest.main()

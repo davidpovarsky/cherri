@@ -21,7 +21,7 @@ SOURCE_SHA256 = "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c06
 DISCOVERY = Path(__file__).parent / "source/4.0.1/actions-app-discovery.json"
 DISCOVERY_SHA256 = "c97a98e809d03c26333f4fd48aa0a89ce7882825184a154a76452019a377e3eb"
 NATIVE_DESCRIPTORS = Path(__file__).parent / "source/4.0.1/actions-app-native-descriptors.json"
-NATIVE_DESCRIPTORS_SHA256 = "03108b4bd29e548948afc7537a800713cd775b367acc4d4e5b61cccd3ce8f166"
+NATIVE_DESCRIPTORS_SHA256 = "96b6cda935025ee357ea06c2e448007f0135304e30960aa54a99c42e7de8a9dd"
 VERSION = "4.0.1"
 BUNDLE = "com.sindresorhus.Actions"
 TEAM = "YG56YK5RN5"
@@ -123,6 +123,39 @@ def load_authoring_source() -> list[dict]:
     return rows
 
 
+def parameter_profiles() -> dict[str, dict]:
+    """Join bounded native observations to metadata, without inferring defaults."""
+    metadata = {row["intentIdentifier"]: row for row in load_discovery()["actions"]}
+    result = {}
+    for observation in load_native_descriptors()["observations"]:
+        profile = observation.get("parameterWireProfile")
+        if profile is None:
+            continue
+        native = metadata[observation["appIntentDescriptor"]["AppIntentIdentifier"]]
+        names = [p["name"] for p in profile["parameters"]]
+        if (set(names) != set(observation["observedParameterKeys"])
+                or len(names) != len(set(names))
+                or not set(names) <= {p["name"] for p in native["parameters"]}
+                or profile.get("allObservedParametersRequired") is not True
+                or profile.get("referenceProducerPrecedesConsumer") is not True
+                or profile.get("nativeRuntimeVerified") is not False):
+            raise GateError("E_PARAMETER_EVIDENCE", "The native parameter profile does not match its source")
+        for parameter in profile["parameters"]:
+            if parameter["wireType"] not in {"single-output-text-token", "output-attachment",
+                                             "positive-decimal-text", "observed-enum"}:
+                raise GateError("E_PARAMETER_EVIDENCE", "The observed parameter shape is not supported")
+            if parameter["wireType"] == "observed-enum" and (
+                    not parameter.get("values") or any(type(v) is not str or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_ -]*", v)
+                                                        for v in parameter["values"])):
+                raise GateError("E_PARAMETER_EVIDENCE", "The observed enumeration lacks literal evidence")
+        result[observation["shortcutActionIdentifier"]] = {
+            **profile, "sourceSha256": NATIVE_DESCRIPTORS_SHA256,
+            "sourceInputSha256": observation["sourceInputSha256"],
+            "sourceActionIndex": observation["sourceActionIndex"],
+            "unobservedParameters": [p["name"] for p in native["parameters"] if p["name"] not in names]}
+    return result
+
+
 def version_parts(value: str) -> tuple[int, ...]:
     if not isinstance(value, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,3}", value):
         raise GateError("E_OS_VERSION", "A numeric target OS version is required")
@@ -191,11 +224,12 @@ def callable_name(row: dict) -> str:
     return "appActions" + suffix
 
 
-def catalog(rows: list[dict], state: dict | None = None) -> dict:
+def catalog(rows: list[dict], state: dict | None = None, include_observed_parameters: bool = False) -> dict:
     discovery = load_discovery()
     metadata_rows = {row["intentIdentifier"]: row for row in discovery["actions"]}
     expected_rows = {row["shortcutActionIdentifier"]: row for row in load_authoring_source()}
     original_ids = [row["appIntentDescriptor"]["AppIntentIdentifier"] for row in rows]
+    profiles = parameter_profiles()
     if (len(original_ids) != len(set(original_ids))
             or {row["shortcutActionIdentifier"] for row in rows} != set(expected_rows)):
         raise GateError("E_DISCOVERY_MAIN_SOURCE", "The authoring source does not match its reviewed evidence")
@@ -214,7 +248,11 @@ def catalog(rows: list[dict], state: dict | None = None) -> dict:
         actions.append({**row, "cherriName": callable_name(row), "canInsert": can_insert,
                         "insertionSnippet": callable_name(row) + "()" if can_insert else None,
                         "authoringStatus": "NEEDS_PARAMETER_WIRE_EVIDENCE" if has_wire_parameters else "DESCRIPTOR_ONLY_CALL",
-                        "nativeRuntimeStatus": "NOT_EXECUTED"})
+                        "nativeRuntimeStatus": "NOT_EXECUTED",
+                        "observedParameterProfile": profiles.get(row["shortcutActionIdentifier"]),
+                        "canCompileWithParameters": bool(include_observed_parameters and state is not None
+                            and row["shortcutActionIdentifier"] in profiles
+                            and available(row, state["platform"], state["osVersion"]))})
     for row in discovery["actions"]:
         if row["intentIdentifier"] in original_ids:
             continue
@@ -228,41 +266,99 @@ def catalog(rows: list[dict], state: dict | None = None) -> dict:
                         "cherriName": None, "canInsert": False, "insertionSnippet": None,
                         "availableOnTarget": None if state is None else available(row, state["platform"], state["osVersion"]),
                         "authoringStatus": "NEEDS_NATIVE_DESCRIPTOR_EVIDENCE",
-                        "nativeRuntimeStatus": "NOT_EXECUTED"})
+                        "nativeRuntimeStatus": "NOT_EXECUTED", "observedParameterProfile": None,
+                        "canCompileWithParameters": False})
     return {"schema": "cherri.actions-app-catalog/v2", "sourceSha256": SOURCE_SHA256,
             "discoverySha256": DISCOVERY_SHA256, "metadataContainers": discovery["containers"],
             "nativeDescriptorsSha256": NATIVE_DESCRIPTORS_SHA256,
             "providerVersion": VERSION, "count": len(actions),
             "parameterCount": sum(len(row["parameters"]) for row in actions),
             "descriptorSourceCount": len(rows), "discoveryOnlyCount": len(actions) - len(rows),
-            "callableCount": sum(a["canInsert"] for a in actions), "actions": actions}
+            "callableCount": sum(a["canInsert"] for a in actions),
+            "observedParameterProfileCount": len(profiles),
+            "parameterizedCallableCount": sum(a["canCompileWithParameters"] for a in actions),
+            "actions": actions}
 
 
-def library(rows: list[dict], state: dict, mode: str = "legacy") -> str:
+def library(rows: list[dict], state: dict, mode: str = "legacy", include_observed_parameters: bool = False) -> str:
     if mode not in {"legacy", "v2"}:
         raise GateError("E_MODE", "The compiler mode must be legacy or v2")
     definitions = []
+    profiles = parameter_profiles() if include_observed_parameters else {}
     for row in rows:
-        if row["parameters"] or not available(row, state["platform"], state["osVersion"]):
+        profile = profiles.get(row["shortcutActionIdentifier"])
+        if (row["parameters"] and profile is None) or not available(row, state["platform"], state["osVersion"]):
             continue
+        parameters = []
+        for parameter in (profile or {}).get("parameters", []):
+            kind = parameter["wireType"]
+            value_type = "variable" if kind == "output-attachment" else "text"
+            if kind == "observed-enum":
+                value_type = callable_name(row) + parameter["name"][0].upper() + parameter["name"][1:] + "Observed"
+                definitions.append("enum " + value_type + " { " + ", ".join("'" + v + "'" for v in parameter["values"]) + " }")
+            parameters.append(value_type + " " + parameter["name"] + ": '" + parameter["name"] + "'")
         declaration = "action '" + row["shortcutActionIdentifier"] + "' " + callable_name(row)
         if mode == "legacy":
             # Use the existing static-parameter path. The compiler owns encoding.
-            declaration += "(): variable " + json.dumps({"AppIntentDescriptor": row["appIntentDescriptor"]})
+            declaration += "(" + ", ".join(parameters) + "): variable " + json.dumps({"AppIntentDescriptor": row["appIntentDescriptor"]})
         else:
             # V2 has no static action-body field. Its existing dictionary-default
             # binding preserves this descriptor without a separate native codec.
-            declaration += "(dictionary ?__actionsAppDescriptor: 'AppIntentDescriptor' = "
-            declaration += json.dumps(row["appIntentDescriptor"]) + "): variable"
+            parameters.append("dictionary ?__actionsAppDescriptor: 'AppIntentDescriptor' = " + json.dumps(row["appIntentDescriptor"]))
+            declaration += "(" + ", ".join(parameters) + "): variable"
         definitions.append(declaration)
     return "// Generated from the pinned Actions 4.0.1 extraction.\n" + "\n\n".join(definitions) + "\n"
 
 
-def verify_descriptors(data: bytes, rows: list[dict], state: dict) -> int:
+def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, action_index: int) -> None:
+    """Validate compiler output only; native parameter emission stays in Cherri."""
+    observed = {p["name"] for p in profile["parameters"]}
+    if set(parameters) - {"AppIntentDescriptor", "UUID", "CustomOutputName"} != observed:
+        raise GateError("E_PARAMETER_WIRE", "The compiled action contains missing or unobserved parameters")
+    for parameter in profile["parameters"]:
+        value = parameters[parameter["name"]]
+        kind = parameter["wireType"]
+        if kind == "positive-decimal-text":
+            valid = type(value) is str and re.fullmatch(r"0*[1-9][0-9]*", value) is not None
+        elif kind == "observed-enum":
+            valid = type(value) is str and value in parameter["values"]
+        else:
+            serialization = "WFTextTokenString" if kind == "single-output-text-token" else "WFTextTokenAttachment"
+            valid = (type(value) is dict and set(value) == {"Value", "WFSerializationType"}
+                     and value["WFSerializationType"] == serialization and type(value["Value"]) is dict)
+            reference = value["Value"] if valid else {}
+            if valid and kind == "single-output-text-token":
+                valid = (set(reference) == {"string", "attachmentsByRange"} and reference["string"] == "\ufffc"
+                         and type(reference["attachmentsByRange"]) is dict
+                         and set(reference["attachmentsByRange"]) == {"{0, 1}"})
+                reference = reference["attachmentsByRange"]["{0, 1}"] if valid else {}
+            valid = (valid and type(reference) is dict and set(reference) == {"Type", "OutputUUID", "OutputName"}
+                     and reference["Type"] == "ActionOutput" and type(reference["OutputName"]) is str
+                     and bool(reference["OutputName"]) and type(reference["OutputUUID"]) is str
+                     and re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", reference["OutputUUID"]) is not None)
+            candidates = producers.get(reference["OutputUUID"].casefold(), []) if valid else []
+            valid = valid and len(candidates) == 1 and candidates[0][0] < action_index
+            if valid:
+                # A display label alone does not prove a producer's output name.
+                # These bounded profiles require an explicitly named producer.
+                valid = candidates[0][1].get("CustomOutputName") == reference["OutputName"]
+        if not valid:
+            raise GateError("E_PARAMETER_WIRE", "The compiled parameter is outside the observed profile: " + parameter["name"])
+
+
+def verify_descriptors(data: bytes, rows: list[dict], state: dict, include_observed_parameters: bool = False) -> int:
+    profiles = parameter_profiles() if include_observed_parameters else {}
     expected = {row["shortcutActionIdentifier"]: row["appIntentDescriptor"] for row in rows
-                if not row["parameters"] and available(row, state["platform"], state["osVersion"])}
+                if (not row["parameters"] or row["shortcutActionIdentifier"] in profiles)
+                and available(row, state["platform"], state["osVersion"])}
+    actions = plistlib.loads(data).get("WFWorkflowActions", [])
+    producers = {}
+    for index, action in enumerate(actions):
+        params = action.get("WFWorkflowActionParameters", {})
+        if type(params.get("UUID")) is str:
+            producers.setdefault(params["UUID"].casefold(), []).append((index, params))
     count = 0
-    for action in plistlib.loads(data).get("WFWorkflowActions", []):
+    for index, action in enumerate(actions):
         identifier = action.get("WFWorkflowActionIdentifier", "")
         if not identifier.startswith(BUNDLE + "."):
             continue
@@ -271,6 +367,8 @@ def verify_descriptors(data: bytes, rows: list[dict], state: dict) -> int:
         # dictionary equality. This is validation of compiler output, not emission.
         if identifier not in expected or json.dumps(descriptor, sort_keys=True) != json.dumps(expected[identifier], sort_keys=True):
             raise GateError("E_DESCRIPTOR", "The compiled Actions descriptor is unsupported or differs from the original: " + identifier)
+        if identifier in profiles:
+            verify_parameter_profile(action["WFWorkflowActionParameters"], profiles[identifier], producers, index)
         count += 1
     return count
 
@@ -290,7 +388,8 @@ def capture_provider(app: Path) -> dict:
             "appBundle": str(app.resolve()), "evidenceKind": "macos-codesign-info-plist"}
 
 
-def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: list[dict], state: dict) -> dict:
+def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: list[dict], state: dict,
+                   include_observed_parameters: bool = False) -> dict:
     compiler = compiler.resolve(strict=True)
     compiler_sha = digest(compiler.read_bytes())
     source = source.resolve(strict=True)
@@ -300,7 +399,7 @@ def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: 
     if mode not in {"legacy", "v2"}:
         raise GateError("E_MODE", "The compiler mode must be legacy or v2")
     original = source.read_bytes()
-    declarations = library(rows, state, mode).encode()
+    declarations = library(rows, state, mode, include_observed_parameters).encode()
     # Keep the source's directory so relative includes retain their original base.
     fd, prepared = tempfile.mkstemp(prefix=".cherri-actions-app-", suffix=".cherri", dir=source.parent)
     try:
@@ -318,7 +417,7 @@ def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: 
             if source.read_bytes() != original:
                 raise GateError("E_SOURCE_CHANGED", "The source changed during compilation")
             compiled = staged.read_bytes()
-            action_count = verify_descriptors(compiled, rows, state)
+            action_count = verify_descriptors(compiled, rows, state, include_observed_parameters)
             product_sha = digest(compiled)
             if digest(compiler.read_bytes()) != compiler_sha:
                 raise GateError("E_COMPILER_CHANGED", "The compiler changed during compilation")
@@ -327,6 +426,8 @@ def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: 
                 "metadataSha256": SOURCE_SHA256, "librarySha256": digest(declarations),
                 "compilerSha256": compiler_sha, "outputSha256": product_sha,
                 "providerActionCount": action_count,
+                "observedParameterProfilesEnabled": include_observed_parameters,
+                "nativeDescriptorsSha256": NATIVE_DESCRIPTORS_SHA256,
                 "signed": False, "imported": False, "executed": False, "nativeRuntimeVerified": False}
     finally:
         Path(prepared).unlink(missing_ok=True)
@@ -344,6 +445,8 @@ def main() -> int:
         command.add_argument("--enable-actions-app", action="store_true")
         command.add_argument("--provider-state", type=Path)
         command.add_argument("--platform", choices=PLATFORMS, default="macos")
+        command.add_argument("--enable-observed-parameters", action="store_true",
+                             help="Enable only the four observed parameter profiles; native runtime remains unverified")
     build.add_argument("source", type=Path)
     build.add_argument("--output", type=Path, required=True)
     build.add_argument("--compiler", type=Path, required=True)
@@ -358,7 +461,8 @@ def main() -> int:
             state = None
             if args.command == "compile" or args.enable_actions_app or args.provider_state:
                 state = provider_state(args.provider_state, args.enable_actions_app, args.platform)
-            result = catalog(rows, state) if args.command == "catalog" else compile_source(args.compiler, args.source, args.output, args.mode, rows, state)
+            result = catalog(rows, state, args.enable_observed_parameters) if args.command == "catalog" else compile_source(
+                args.compiler, args.source, args.output, args.mode, rows, state, args.enable_observed_parameters)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except (GateError, OSError, ValueError, subprocess.SubprocessError) as exc:

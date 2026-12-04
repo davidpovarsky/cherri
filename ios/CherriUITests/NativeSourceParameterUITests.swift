@@ -189,5 +189,24 @@ final class NativeSourceParameterUITests: XCTestCase {
         expectSource(editor, fixture.replacingOccurrences(of: "\"first\"", with: "\"changed\""))
         XCTAssertTrue(app.staticTexts["compiledStatusText"].exists)
         XCTAssertFalse(app.webViews.firstMatch.exists)
+        let previewQuery = app.segmentedControls.buttons.matching(identifier: "Preview")
+        guard let preview = visible(previewQuery) else {
+            XCTFail("The real Preview control must be available before inspecting a variable reference")
+            throw CocoaError(.userCancelled)
+        }
+        preview.tap()
+        XCTAssertTrue(wait { self.visible(collection) != nil })
+        let reference = try button("nativeVariableReference")
+        XCTAssertEqual(reference.label, "settings (age)")
+        reference.tap()
+        try button("nativeVariableJump").tap()
+        XCTAssertTrue(wait { self.visible(collection) != nil && !self.app.buttons["nativeVariableJump"].exists })
+        let codeQuery = app.segmentedControls.buttons.matching(identifier: "Code")
+        guard let code = visible(codeQuery) else {
+            XCTFail("The real Code control must remain available after read-only reference navigation")
+            throw CocoaError(.userCancelled)
+        }
+        code.tap()
+        expectSource(editor, fixture.replacingOccurrences(of: "\"first\"", with: "\"changed\""))
     }
 }
