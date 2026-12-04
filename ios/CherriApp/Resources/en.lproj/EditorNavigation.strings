@@ -1,0 +1,11 @@
+"definition.action" = "Go to Definition";
+"definition.hint" = "Selects and reveals the symbol's definition in this document";
+"definition.dismiss" = "Dismiss";
+"definition.location" = "Definition at %1$ld:%2$ld";
+"definition.lookupFailed" = "Definition lookup failed. Try again.";
+"definition.revealFailed" = "The definition could not be shown in this editor.";
+"definition.stale" = "The document or cursor changed. Try Go to Definition again.";
+"definition.invalidSelection" = "Place the cursor on a symbol to go to its definition.";
+"definition.notFound" = "No definition found";
+"definition.unsupportedTarget" = "This definition is outside the current document.";
+"definition.invalidRange" = "The definition location is not valid for this document.";

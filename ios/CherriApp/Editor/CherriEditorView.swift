@@ -40,6 +40,7 @@ struct CherriEditorView: View {
     @State private var hoverText: String?
     @State private var signatureText: String?
     @State private var definitionText: String?
+    @State private var definitionNavigation: CherriSourceNavigation?
     @State private var showRenameAlert = false
     @State private var showClearConfirmation = false
     @State private var renameNewName = ""
@@ -86,7 +87,10 @@ struct CherriEditorView: View {
                         .font(.caption)
                         .accessibilityIdentifier("definitionContent")
                     Spacer()
-                    Button("Dismiss") { definitionText = nil }
+                    Button(CherriEditorNavigationText.dismiss) {
+                        definitionText = nil
+                        definitionNavigation = nil
+                    }
                         .font(.caption2)
                         .accessibilityIdentifier("dismissDefinitionButton")
                 }
@@ -108,6 +112,15 @@ struct CherriEditorView: View {
                 colorScheme == .dark ? Theme.defaultDark : Theme.defaultLight
             )
             .background {
+                CherriSourceNavigationReveal(navigation: definitionNavigation) { id, revealed in
+                    guard let navigation = definitionNavigation, navigation.id == id,
+                          navigation.matches(completionRequest) else { return }
+                    let message = revealed ? navigation.message : CherriEditorNavigationText.revealFailed
+                    definitionText = message
+                    CherriSourceNavigation.announce(message)
+                }
+                .frame(width: 0, height: 0)
+                .accessibilityHidden(true)
                 if CherriStartupLifecycleObserver.shared != nil {
                     CherriStartupContainerWitness(documentID: startupObservationID)
                         .frame(width: 0, height: 0)
@@ -142,7 +155,10 @@ struct CherriEditorView: View {
             // caret just as an in-flight response does.
             hoverText = nil
             signatureText = nil
-            definitionText = nil
+            if definitionNavigation?.matches(completionRequest) != true {
+                definitionText = nil
+                definitionNavigation = nil
+            }
         }
         .sheet(isPresented: $showActionPalette, onDismiss: commitPaletteSelection) {
             ActionPaletteView(
@@ -266,21 +282,37 @@ struct CherriEditorView: View {
                     Button {
                         let (line, col) = effectivePosition()
                         let request = beginAction()
-                        let caret = editPosition.selections.first
+                        let snapshot = CherriCompletionRequest(source: request.source, selection: editPosition.selections.first)
+                        definitionNavigation = nil
+                        definitionText = nil
                         Task {
-                            let response = try? await CherriCompiler.definition(source: request.source, line: line, column: col)
-                            guard !Task.isCancelled, acceptsAction(request),
-                                  caret == editPosition.selections.first else { return }
-                            if let range = response?.range {
-                                definitionText = "Definition at \(range.start.line + 1):\(range.start.character + 1)"
-                            } else {
-                                definitionText = "No definition found"
+                            do {
+                                let response = try await CherriCompiler.definition(source: request.source, line: line, column: col)
+                                guard !Task.isCancelled, acceptsAction(request), snapshot == completionRequest else { return }
+                                switch CherriSourceNavigation.resolve(response, requested: snapshot, current: completionRequest) {
+                                case .success(let navigation):
+                                    definitionNavigation = navigation
+                                    // Navigation changes only Position, never text. The exact
+                                    // snapshot and both UTF-16 boundaries were checked above.
+                                    editPosition.selections = [navigation.selection]
+                                    definitionText = navigation.message
+                                case .failure(let failure):
+                                    definitionText = failure.message
+                                    CherriSourceNavigation.announce(failure.message)
+                                }
+                            } catch {
+                                guard !Task.isCancelled, acceptsAction(request), snapshot == completionRequest else { return }
+                                definitionText = CherriEditorNavigationText.lookupFailed
+                                CherriSourceNavigation.announce(CherriEditorNavigationText.lookupFailed)
                             }
                         }
                     } label: {
                         Image(systemName: "arrow.up.forward.app")
                     }
                     .accessibilityIdentifier("definitionButton")
+                    .accessibilityLabel(CherriEditorNavigationText.action)
+                    .accessibilityHint(CherriEditorNavigationText.hint)
+                    .keyboardShortcut("j", modifiers: [.control, .command])
                     .modifier(CherriEditorControlStyle())
 
                     Button {

@@ -1,0 +1,190 @@
+import Foundation
+import SwiftUI
+import UIKit
+
+enum CherriEditorNavigationText {
+    static func localized(_ key: String, _ fallback: String, bundle: Bundle = .main) -> String {
+        bundle.localizedString(forKey: key, value: fallback, table: "EditorNavigation")
+    }
+
+    static var action: String { localized("definition.action", "Go to Definition") }
+    static var hint: String { localized("definition.hint", "Selects and reveals the symbol's definition in this document") }
+    static var dismiss: String { localized("definition.dismiss", "Dismiss") }
+    static var lookupFailed: String { localized("definition.lookupFailed", "Definition lookup failed. Try again.") }
+    static var revealFailed: String { localized("definition.revealFailed", "The definition could not be shown in this editor.") }
+
+    static func location(line: Int, column: Int, bundle: Bundle = .main) -> String {
+        String.localizedStringWithFormat(localized("definition.location", "Definition at %1$ld:%2$ld", bundle: bundle),
+                                         line + 1, column + 1)
+    }
+}
+
+/// A selection in the exact source snapshot used by the existing mobile bridge.
+/// This translates source coordinates only; it never edits or reconstructs text.
+struct CherriSourceNavigation {
+    let id = UUID()
+    let source: String
+    let selection: NSRange
+    let line: Int
+    let column: Int
+
+    enum Failure: Error, Equatable {
+        case stale, invalidSelection, notFound, unsupportedTarget, invalidRange
+
+        var message: String {
+            switch self {
+            case .stale: return CherriEditorNavigationText.localized("definition.stale", "The document or cursor changed. Try Go to Definition again.")
+            case .invalidSelection: return CherriEditorNavigationText.localized("definition.invalidSelection", "Place the cursor on a symbol to go to its definition.")
+            case .notFound: return CherriEditorNavigationText.localized("definition.notFound", "No definition found")
+            case .unsupportedTarget: return CherriEditorNavigationText.localized("definition.unsupportedTarget", "This definition is outside the current document.")
+            case .invalidRange: return CherriEditorNavigationText.localized("definition.invalidRange", "The definition location is not valid for this document.")
+            }
+        }
+    }
+
+    var message: String { CherriEditorNavigationText.location(line: line, column: column) }
+
+    func matches(_ current: CherriCompletionRequest) -> Bool {
+        current.selection == selection && source.utf16.elementsEqual(current.source.utf16)
+    }
+
+    static func resolve(_ response: CherriDefinitionResponse,
+                        requested: CherriCompletionRequest,
+                        current: CherriCompletionRequest) -> Result<Self, Failure> {
+        guard requested == current else { return .failure(.stale) }
+        let units = Array(requested.source.utf16)
+        guard let caret = requested.selection, valid(caret, in: units) else {
+            return .failure(.invalidSelection)
+        }
+        guard response.ok else { return .failure(.notFound) }
+        // definitionForMobile opens exactly this source-only URI. Do not apply
+        // a file, include, URL or missing-origin range to the current document.
+        guard response.uri == "file:///mobile.cherri" else { return .failure(.unsupportedTarget) }
+        guard let range = response.range else { return .failure(.invalidRange) }
+        let starts = [0] + units.indices.filter { units[$0] == 10 }.map { $0 + 1 }
+
+        func offset(_ position: CherriWirePosition) -> Int? {
+            guard position.line >= 0, position.line < starts.count, position.character >= 0 else { return nil }
+            let start = starts[position.line]
+            var end = position.line + 1 < starts.count ? starts[position.line + 1] - 1 : units.count
+            if end > start && units[end - 1] == 13 { end -= 1 }
+            guard position.character <= end - start else { return nil }
+            let result = start + position.character
+            return boundary(result, in: units) ? result : nil
+        }
+
+        guard let start = offset(range.start), let end = offset(range.end), start < end else {
+            return .failure(.invalidRange)
+        }
+        return .success(Self(source: requested.source, selection: NSRange(location: start, length: end - start),
+                             line: range.start.line, column: range.start.character))
+    }
+
+    private static func valid(_ range: NSRange, in units: [UInt16]) -> Bool {
+        guard range.location != NSNotFound, range.location >= 0, range.length >= 0,
+              range.location <= units.count, range.length <= units.count - range.location else { return false }
+        return boundary(range.location, in: units) && boundary(range.location + range.length, in: units)
+    }
+
+    private static func boundary(_ offset: Int, in units: [UInt16]) -> Bool {
+        !(offset > 0 && offset < units.count && (0xD800...0xDBFF).contains(units[offset - 1])
+          && (0xDC00...0xDFFF).contains(units[offset]))
+    }
+
+    @MainActor
+    static func announce(_ message: String) {
+        UIAccessibility.post(notification: .announcement, argument: message)
+    }
+}
+
+/// CodeEditor.Position owns selection. Its pinned UIKit implementation does not
+/// reveal that selection, so this anchor asks the same UITextView to reveal its
+/// actual native range after SwiftUI has delivered the position binding.
+/// No estimated line heights, delegate replacement or source mutation is used.
+@MainActor
+struct CherriSourceNavigationReveal: UIViewRepresentable {
+    let navigation: CherriSourceNavigation?
+    let completed: (UUID, Bool) -> Void
+
+    func makeUIView(context: Context) -> Anchor {
+        let view = Anchor()
+        view.isUserInteractionEnabled = false
+        view.isAccessibilityElement = false
+        return view
+    }
+
+    func updateUIView(_ view: Anchor, context: Context) {
+        view.navigation = navigation
+        view.completed = completed
+        view.scheduleReveal()
+    }
+
+    final class Anchor: UIView {
+        var navigation: CherriSourceNavigation?
+        var completed: ((UUID, Bool) -> Void)?
+        private var scheduledID: UUID?
+        private var completedID: UUID?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            scheduleReveal()
+        }
+
+        func scheduleReveal() {
+            guard window != nil, let navigation, navigation.id != scheduledID,
+                  navigation.id != completedID else { return }
+            scheduledID = navigation.id
+            DispatchQueue.main.async { [weak self] in
+                guard let self, self.window != nil, self.navigation?.id == navigation.id else { return }
+                self.scheduledID = nil
+                self.completedID = navigation.id
+                guard let editor = CherriNativeEditorLocator.enclosing(self),
+                      (editor.text ?? "").utf16.elementsEqual(navigation.source.utf16),
+                      editor.selectedRange == navigation.selection else {
+                    self.completed?(navigation.id, false)
+                    return
+                }
+                // Use the original UIKit editor's layout and scroll machinery,
+                // including wrapping, bidirectional text and keyboard insets.
+                editor.layoutIfNeeded()
+                editor.scrollRangeToVisible(navigation.selection)
+                self.completed?(navigation.id, true)
+            }
+        }
+
+    }
+}
+
+/// Resolve only the nearest unambiguous native editor. Callers must additionally
+/// verify their own exact source and selection before using the returned view.
+@MainActor
+enum CherriNativeEditorLocator {
+    static func enclosing(_ anchor: UIView) -> UITextView? {
+        guard anchor.window != nil else { return nil }
+        var ancestor = anchor.superview
+        for _ in 0..<12 {
+            guard let root = ancestor else { return nil }
+            var pending = [root]
+            var matches: [UITextView] = []
+            var visited = 0
+            while let view = pending.popLast() {
+                visited += 1
+                guard visited <= 512 else { return nil }
+                // SwiftUI's accessibilityIdentifier is exposed through AX but
+                // is not necessarily assigned to the underlying UIView.
+                if let editor = view as? UITextView {
+                    if editor.isSelectable, editor.window === anchor.window { matches.append(editor) }
+                    // The original CodeView contains its own non-selectable
+                    // UITextView minimap, even when the minimap is hidden.
+                    // It is an implementation detail of this editor, not a
+                    // second independent source editor.
+                    continue
+                }
+                pending.append(contentsOf: view.subviews)
+            }
+            if !matches.isEmpty { return matches.count == 1 ? matches[0] : nil }
+            ancestor = root.superview
+        }
+        return nil
+    }
+}
