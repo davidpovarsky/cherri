@@ -357,7 +357,15 @@ def extract_cards(nodes, coverage):
 def scalar_parameters(params):
     visible, hidden = [], []
     for key, value in params.items():
+        if key == "UUID":
+            # The card's instance identity is checked independently below.
+            continue
         if key in STRUCTURAL_KEYS:
+            # A matched action UUID does not establish its group, branch mode,
+            # output reference or output name. The AX collector exposes no
+            # independent field binding for these keys; keep that gap explicit.
+            hidden.append({"key": key, "status": "AX_UNEXPOSED",
+                           "reason": "structural/output field is not proven by action identity or visible text"})
             continue
         if isinstance(value, str) and value:
             visible.append({"key": key, "value": value, "nativeType": "string"})
