@@ -17,12 +17,16 @@ enum NativePreviewScalar {
         return nil
     }
 
-    static func text(_ value: ShortcutPreviewValue) -> String {
+    static func text(_ value: ShortcutPreviewValue, bundle: Bundle = .main) -> String {
         switch value {
         case .string(let value): return value
         case .integer(let value): return String(value)
         case .real(let value): return String(value)
-        case .bool(let value): return value ? "On" : "Off"
+        case .bool(let value):
+            // Only the read-only Boolean label is localized. Editable Booleans
+            // use Toggle; string and number drafts retain their original bytes.
+            let key = value ? "On" : "Off"
+            return bundle.localizedString(forKey: key, value: key, table: "PreviewValues")
         }
     }
 
