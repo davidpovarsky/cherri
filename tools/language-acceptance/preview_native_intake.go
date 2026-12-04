@@ -41,6 +41,8 @@ var previewNativeMethods = []string{
 	"CherriPreviewDocumentUITests/testBRG28ActualWebKitFieldEditAndNumericRejectionUI",
 }
 var previewNativeSourcePaths = []string{
+	"ios/CherriUITests/NativeSourceParameterUITests.swift",
+	"ios/scripts/prepare_native_source_ui_fixture.py",
 	"ios/CherriApp/Preview/NativeSourceExpressionIndex.swift",
 	"ios/CherriApp/Preview/NativeSourceParameterBrowser.swift",
 	"ios/CherriApp/Preview/NativeSourceParameterTransaction.swift",
