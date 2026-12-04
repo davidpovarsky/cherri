@@ -162,6 +162,20 @@ type actionDefinition struct {
 }
 
 var enumerations = map[string][]string{
+	// Native App Intent case identifiers; observed sources are in testdata/apple-app-intents-native.
+	"appleBookTheme":                {"lightMode", "darkMode", "theme1", "theme2", "theme3", "theme4", "theme5", "theme6"},
+	"appleAppIntentChangeOperation": {"disable", "enable", "toggle"},
+	"appleBooksCollection":          {"libraryAll", "wantToRead", "finished", "books", "audiobooks", "pdfs", "mySamples", "downloaded"},
+	"appleBookPageDirection":        {"next", "previous"},
+	"appleBooksView":                {"home", "library", "bookStore", "audiobookStore", "search", "manga"},
+	"appleNotesEmphasisColor":       {"body", "purple", "pink", "orange", "mint", "blue"},
+	"appleNotesFolderView":          {"galleryView", "listView"},
+	"appleNotesSetting":             {"autoConvertToTag", "autoSortCheckedItems", "localAccount", "mentionNotifications", "resumeLastQuickNote"},
+	"appleNotesView":                {"attachmentBrowser", "folderList"},
+	"appleNotesParagraphStyle":      {"title", "heading", "subheading", "body", "fixedWidth", "caption", "listBullet", "listDash", "listNumbered", "listTodo"},
+	"appleNotesTopLevelFolder":      {"callNotes", "mathNotes", "quickNotes", "sharedWithYou"},
+	"appleCalculatorView":           {"app"},
+	"appleVoiceMemoPlaybackSetting": {"enhanceRecording", "skipSilence", "studioVoice"},
 	"measurementUnitType":           {"Acceleration", "Angle", "Area", "Concentration Mass", "Dispersion", "Duration", "Electric Charge", "Electric Current", "Electric Potential Difference", "V Electric Resistance", "Energy", "Frequency", "Fuel Efficiency", "Illuminance", "Information Storage", "Length", "Mass", "Power", "Pressure", "Speed", "Temperature", "Volume"},
 	"inputType":                     {"Text", "Number", "URL", "Date", "Time", "Date and Time"},
 	"appSplitRatio":                 {"half", "thirdByTwo"},

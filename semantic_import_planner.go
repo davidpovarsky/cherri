@@ -1506,6 +1506,11 @@ func hasDuplicateParamLabels(params []parameterDefinition) bool {
 }
 
 func (ctx *semanticImportContext) renderParameterValuePair(p parameterDefinition, rawVal any) (semanticExprPair, bool) {
+	if p.key == "target" {
+		if option, ok := appleBooksDynamicTargetSourceValue(ctx.currentSynthActionIdent, rawVal); ok {
+			return ctx.renderStringPair(option)
+		}
+	}
 	// Check attachment / token structures first across all types (Variable, Text, Integer, etc.)
 	if m, ok := rawVal.(map[string]any); ok {
 		ser, _ := m["WFSerializationType"].(string)

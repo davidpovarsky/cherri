@@ -1,0 +1,787 @@
+{
+  "schemaVersion": 1,
+  "observationKind": "native-descriptor-and-parameter-state-serialization",
+  "actionExecution": "NOT_RUN",
+  "fullWorkflowSerialization": "NOT_OBSERVED",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+  "probeSHA256": "5df21eb5f5681ecc6c2fb21bcd76fb2ae3a0acb2726c24f7cc8c785f08b38b21",
+  "source": {
+    "app": "Notes.app",
+    "bundleIdentifier": "com.apple.Notes",
+    "appVersion": "4.13",
+    "metadataPath": "/System/Applications/Notes.app/Contents/Resources/Metadata.appintents/extract.actionsdata",
+    "metadataSHA256": "cc3a2b31da7ef9b878479865d93f475798ea9e1c5c14b9cf37f74b506a21fbfc",
+    "infoPlistSHA256": "c2677afcc4ac3c0df0a56e98152ba658997c17cb0caa8c9753ed38b3227a37f5",
+    "actions": [
+      {
+        "outerIdentifier": "com.apple.Notes.ChangeFolderSettingLinkAction",
+        "appIntentIdentifier": "ChangeFolderSettingLinkAction",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameIOS": {
+            "introducedVersion": "16.0"
+          },
+          "LNPlatformNameMACOS": {
+            "introducedVersion": "13.0"
+          },
+          "LNPlatformNameVISIONOS": {
+            "introducedVersion": "1.0"
+          },
+          "LNPlatformNameWATCHOS": {
+            "obsoletedVersion": "*"
+          },
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "changeOperation",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "ChangeOperation"
+                }
+              }
+            },
+            "enumIdentifier": "ChangeOperation",
+            "enumCases": [
+              "disable",
+              "enable",
+              "toggle"
+            ]
+          },
+          {
+            "key": "setting",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "FolderViewSetting"
+                }
+              }
+            },
+            "enumIdentifier": "FolderViewSetting",
+            "enumCases": [
+              "galleryView",
+              "listView"
+            ]
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.Notes.ChangeSettingLinkAction",
+        "appIntentIdentifier": "ChangeSettingLinkAction",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "changeOperation",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "ChangeOperation"
+                }
+              }
+            },
+            "enumIdentifier": "ChangeOperation",
+            "enumCases": [
+              "disable",
+              "enable",
+              "toggle"
+            ]
+          },
+          {
+            "key": "setting",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "NotesSetting"
+                }
+              }
+            },
+            "enumIdentifier": "NotesSetting",
+            "enumCases": [
+              "autoConvertToTag",
+              "autoSortCheckedItems",
+              "localAccount",
+              "mentionNotifications",
+              "resumeLastQuickNote"
+            ]
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.Notes.CloseAppLocationLinkAction",
+        "appIntentIdentifier": "CloseAppLocationLinkAction",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "NotesView"
+                }
+              }
+            },
+            "enumIdentifier": "NotesView",
+            "enumCases": [
+              "attachmentBrowser",
+              "folderList"
+            ]
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.Notes.CreateFolderLinkAction",
+        "appIntentIdentifier": "CreateFolderLinkAction",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "name",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.Notes.CreateTagLinkAction",
+        "appIntentIdentifier": "CreateTagLinkAction",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "name",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.Notes.EmphasisLinkAction",
+        "appIntentIdentifier": "EmphasisLinkAction",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameIOS": {
+            "introducedVersion": "18.0"
+          },
+          "LNPlatformNameMACOS": {
+            "introducedVersion": "15.0"
+          },
+          "LNPlatformNameVISIONOS": {
+            "introducedVersion": "2.0"
+          },
+          "LNPlatformNameWATCHOS": {
+            "obsoletedVersion": "*"
+          },
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "emphasisColor",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "EmphasisColor"
+                }
+              }
+            },
+            "enumIdentifier": "EmphasisColor",
+            "enumCases": [
+              "body",
+              "purple",
+              "pink",
+              "orange",
+              "mint",
+              "blue"
+            ]
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.Notes.OpenAppLocationLinkAction",
+        "appIntentIdentifier": "OpenAppLocationLinkAction",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameIOS": {
+            "introducedVersion": "16.0"
+          },
+          "LNPlatformNameMACOS": {
+            "introducedVersion": "13.0"
+          },
+          "LNPlatformNameVISIONOS": {
+            "introducedVersion": "1.0"
+          },
+          "LNPlatformNameWATCHOS": {
+            "obsoletedVersion": "*"
+          },
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "NotesView"
+                }
+              }
+            },
+            "enumIdentifier": "NotesView",
+            "enumCases": [
+              "attachmentBrowser",
+              "folderList"
+            ]
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.Notes.OpenTopLevelFolderLinkAction",
+        "appIntentIdentifier": "OpenTopLevelFolderLinkAction",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameIOS": {
+            "introducedVersion": "18.0"
+          },
+          "LNPlatformNameMACOS": {
+            "introducedVersion": "15.0"
+          },
+          "LNPlatformNameVISIONOS": {
+            "introducedVersion": "2.0"
+          },
+          "LNPlatformNameWATCHOS": {
+            "obsoletedVersion": "*"
+          },
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "TopLevelFolder"
+                }
+              }
+            },
+            "enumIdentifier": "TopLevelFolder",
+            "enumCases": [
+              "callNotes",
+              "mathNotes",
+              "quickNotes",
+              "sharedWithYou"
+            ]
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.Notes.SetParagraphStyleLinkAction",
+        "appIntentIdentifier": "SetParagraphStyleLinkAction",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameIOS": {
+            "introducedVersion": "18.0"
+          },
+          "LNPlatformNameMACOS": {
+            "introducedVersion": "15.0"
+          },
+          "LNPlatformNameVISIONOS": {
+            "introducedVersion": "2.0"
+          },
+          "LNPlatformNameWATCHOS": {
+            "obsoletedVersion": "*"
+          },
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "paragraphStyle",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "ParagraphStyle"
+                }
+              }
+            },
+            "enumIdentifier": "ParagraphStyle",
+            "enumCases": [
+              "title",
+              "heading",
+              "subheading",
+              "body",
+              "fixedWidth",
+              "caption",
+              "listBullet",
+              "listDash",
+              "listNumbered",
+              "listTodo"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "native": [
+    {
+      "outerIdentifier": "com.apple.Notes.ChangeFolderSettingLinkAction",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.Notes",
+        "Name": "Notes",
+        "AppIntentIdentifier": "ChangeFolderSettingLinkAction"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "changeOperation",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "disable",
+              "serialized": "disable",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "enable",
+              "serialized": "enable",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "toggle",
+              "serialized": "toggle",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        },
+        {
+          "key": "setting",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "galleryView",
+              "serialized": "galleryView",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "listView",
+              "serialized": "listView",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.Notes.ChangeSettingLinkAction",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.Notes",
+        "Name": "Notes",
+        "AppIntentIdentifier": "ChangeSettingLinkAction"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "changeOperation",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "disable",
+              "serialized": "disable",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "enable",
+              "serialized": "enable",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "toggle",
+              "serialized": "toggle",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        },
+        {
+          "key": "setting",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "autoConvertToTag",
+              "serialized": "autoConvertToTag",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "autoSortCheckedItems",
+              "serialized": "autoSortCheckedItems",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "localAccount",
+              "serialized": "localAccount",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "mentionNotifications",
+              "serialized": "mentionNotifications",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "resumeLastQuickNote",
+              "serialized": "resumeLastQuickNote",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.Notes.CloseAppLocationLinkAction",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.Notes",
+        "Name": "Notes",
+        "AppIntentIdentifier": "CloseAppLocationLinkAction"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "target",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "attachmentBrowser",
+              "serialized": "attachmentBrowser",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "folderList",
+              "serialized": "folderList",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.Notes.CreateFolderLinkAction",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.Notes",
+        "Name": "Notes",
+        "AppIntentIdentifier": "CreateFolderLinkAction"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "name",
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.Notes.CreateTagLinkAction",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.Notes",
+        "Name": "Notes",
+        "AppIntentIdentifier": "CreateTagLinkAction"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "name",
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.Notes.EmphasisLinkAction",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.Notes",
+        "Name": "Notes",
+        "AppIntentIdentifier": "EmphasisLinkAction"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "emphasisColor",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "body",
+              "serialized": "body",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "purple",
+              "serialized": "purple",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "pink",
+              "serialized": "pink",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "orange",
+              "serialized": "orange",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "mint",
+              "serialized": "mint",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "blue",
+              "serialized": "blue",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.Notes.OpenAppLocationLinkAction",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.Notes",
+        "Name": "Notes",
+        "AppIntentIdentifier": "OpenAppLocationLinkAction"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "target",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "attachmentBrowser",
+              "serialized": "attachmentBrowser",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "folderList",
+              "serialized": "folderList",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.Notes.OpenTopLevelFolderLinkAction",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.Notes",
+        "Name": "Notes",
+        "AppIntentIdentifier": "OpenTopLevelFolderLinkAction"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "target",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "callNotes",
+              "serialized": "callNotes",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "mathNotes",
+              "serialized": "mathNotes",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "quickNotes",
+              "serialized": "quickNotes",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "sharedWithYou",
+              "serialized": "sharedWithYou",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.Notes.SetParagraphStyleLinkAction",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.Notes",
+        "Name": "Notes",
+        "AppIntentIdentifier": "SetParagraphStyleLinkAction"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "paragraphStyle",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "title",
+              "serialized": "title",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "heading",
+              "serialized": "heading",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "subheading",
+              "serialized": "subheading",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "body",
+              "serialized": "body",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "fixedWidth",
+              "serialized": "fixedWidth",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "caption",
+              "serialized": "caption",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "listBullet",
+              "serialized": "listBullet",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "listDash",
+              "serialized": "listDash",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "listNumbered",
+              "serialized": "listNumbered",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "listTodo",
+              "serialized": "listTodo",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

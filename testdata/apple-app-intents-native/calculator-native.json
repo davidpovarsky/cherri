@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "observationKind": "native-descriptor-and-parameter-state-serialization",
+  "actionExecution": "NOT_RUN",
+  "fullWorkflowSerialization": "NOT_OBSERVED",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+  "probeSHA256": "5df21eb5f5681ecc6c2fb21bcd76fb2ae3a0acb2726c24f7cc8c785f08b38b21",
+  "source": {
+    "app": "Calculator.app",
+    "bundleIdentifier": "com.apple.calculator",
+    "appVersion": "12.0",
+    "metadataPath": "/System/Applications/Calculator.app/Contents/Resources/Metadata.appintents/extract.actionsdata",
+    "metadataSHA256": "b946d411f5ae4e0b970a54d2ba064c51a2269851e843ae7f2bb3d4a3e3dbbf8c",
+    "infoPlistSHA256": "6a4bb76d83c05579c330b59b2e86334610eeff7e60931ebd1eac0e329fa1f007",
+    "actions": [
+      {
+        "outerIdentifier": "com.apple.calculator.LaunchCalculatorOpenIntent",
+        "appIntentIdentifier": "LaunchCalculatorOpenIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "CalculatorAppView"
+                }
+              }
+            },
+            "declaredDefault": {
+              "string": {
+                "wrapper": "app"
+              }
+            },
+            "enumIdentifier": "CalculatorAppView",
+            "enumCases": [
+              "app"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "native": [
+    {
+      "outerIdentifier": "com.apple.calculator.LaunchCalculatorOpenIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.calculator",
+        "Name": "Calculator",
+        "AppIntentIdentifier": "LaunchCalculatorOpenIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "target",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "app",
+              "serialized": "app",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "observationKind": "native-descriptor-and-parameter-state-serialization",
+  "actionExecution": "NOT_RUN",
+  "fullWorkflowSerialization": "NOT_OBSERVED",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+  "probeSHA256": "5df21eb5f5681ecc6c2fb21bcd76fb2ae3a0acb2726c24f7cc8c785f08b38b21",
+  "source": {
+    "app": "VoiceMemos.app",
+    "bundleIdentifier": "com.apple.VoiceMemos",
+    "appVersion": "4.0",
+    "metadataPath": "/System/Applications/VoiceMemos.app/Contents/Resources/Metadata.appintents/extract.actionsdata",
+    "metadataSHA256": "bb3c175f113df5efeed5feef8d13303b278d9226f2b0a595ef0e1d42a3f108a6",
+    "infoPlistSHA256": "366b925f13c513012386f2fb1c48bff412e64b916854ceef89a1f8b5961bf3b4",
+    "actions": [
+      {
+        "outerIdentifier": "com.apple.VoiceMemos.ChangeRecordingPlaybackSetting",
+        "appIntentIdentifier": "ChangeRecordingPlaybackSetting",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWATCHOS": {
+            "obsoletedVersion": "*"
+          },
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "changeOperation",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "ChangeOperation"
+                }
+              }
+            },
+            "enumIdentifier": "ChangeOperation",
+            "enumCases": [
+              "disable",
+              "enable",
+              "toggle"
+            ]
+          },
+          {
+            "key": "setting",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "RecordingSettingType"
+                }
+              }
+            },
+            "enumIdentifier": "RecordingSettingType",
+            "enumCases": [
+              "enhanceRecording",
+              "skipSilence",
+              "studioVoice"
+            ]
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.VoiceMemos.CreateFolder",
+        "appIntentIdentifier": "CreateFolder",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWATCHOS": {
+            "obsoletedVersion": "*"
+          },
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "name",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.VoiceMemos.SearchRecordings",
+        "appIntentIdentifier": "SearchRecordings",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWATCHOS": {
+            "obsoletedVersion": "*"
+          },
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "searchPhrase",
+            "optional": false,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "native": [
+    {
+      "outerIdentifier": "com.apple.VoiceMemos.ChangeRecordingPlaybackSetting",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.VoiceMemos",
+        "Name": "Voice Memos",
+        "AppIntentIdentifier": "ChangeRecordingPlaybackSetting"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "changeOperation",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "disable",
+              "serialized": "disable",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "enable",
+              "serialized": "enable",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "toggle",
+              "serialized": "toggle",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        },
+        {
+          "key": "setting",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "enhanceRecording",
+              "serialized": "enhanceRecording",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "skipSilence",
+              "serialized": "skipSilence",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "studioVoice",
+              "serialized": "studioVoice",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.VoiceMemos.CreateFolder",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.VoiceMemos",
+        "Name": "Voice Memos",
+        "AppIntentIdentifier": "CreateFolder"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "name",
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.VoiceMemos.SearchRecordings",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.VoiceMemos",
+        "Name": "Voice Memos",
+        "AppIntentIdentifier": "SearchRecordings"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "searchPhrase",
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
