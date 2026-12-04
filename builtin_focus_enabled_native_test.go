@@ -459,11 +459,28 @@ func TestAppleBuiltinFocusEnabledNativeShapesStayLossless(t *testing.T) {
 			}
 			root["WFWorkflowActions"] = []any{action}
 			for _, observed := range p15NativeImportRoundTrip(t, "builtin-focus-native-"+tc.name, root, plist.XMLFormat, plist.BinaryFormat) {
-				appleFocusEnabledDecision(t, observed, true)
+				// The original verifier can name an explicit empty dictionary as
+				// setFocusMode(); typed preservation, including presence, still applies.
+				emptyDictionary := tc.name == "original_empty_dictionary_shape"
+				appleFocusEnabledDecision(t, observed, !emptyDictionary)
 				got := debugParamMap(observed.compiled["WFWorkflowActions"].([]any)[0])
 				_, hasParameters := got["WFWorkflowActionParameters"]
 				if hasParameters == tc.absent {
 					t.Fatal("native parameter dictionary absence changed")
+				}
+				if emptyDictionary {
+					params, ok := got["WFWorkflowActionParameters"].(map[string]any)
+					if !ok || len(params) != 0 {
+						t.Fatal("explicit empty native parameters gained fields or defaults")
+					}
+					if observed.plan != nil {
+						for _, decision := range observed.plan.Decisions {
+							if decision.AppleIdentifier == "is.workflow.actions.dnd.set" &&
+								decision.Classification == "NATURAL_VERIFIED" && decision.ChosenDefinitionID != "setFocusMode" {
+								t.Fatalf("explicit empty native parameters selected an unrelated named action: %+v", decision)
+							}
+						}
+					}
 				}
 			}
 		})
