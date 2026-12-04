@@ -435,9 +435,9 @@ Use the retained original bundle path only when it is available, and an existing
 verified compiler for the bounded tests:
 
 ```sh
-PYTHONPATH=tools/actions-app/tests \\
-CHERRI_ACTIONS_ORIGINAL_BUNDLE=/absolute/path/to/originals/Actions.app \\
-CHERRI_BIN=/absolute/path/cherri \\
+PYTHONPATH=tools/actions-app/tests \
+CHERRI_ACTIONS_ORIGINAL_BUNDLE=/absolute/path/to/originals/Actions.app \
+CHERRI_BIN=/absolute/path/cherri \
   python3 -B -m unittest test_native_enums -v
 ```
 
