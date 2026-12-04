@@ -4832,6 +4832,19 @@
       "change": "Preserve all 196 prior native method identities and add six unit identities; reject unsupported or wrong-typed wrappers/modifiers to the full typed view; use finite SwiftUI layout measurements and real Preview navigation. Pin the current shared inputs, retain the original 106-output dependency/cache identity, and verify the exact 107-output union. Enroll the full generator/source closure in matching Python/Go preview181 and joined173 evidence inventories.",
       "evidence": "Actual implementation publication ae4be27d9eec69b63a3c5dc9f9c41e86093337d3d63dcad4f11a0839bec5eed5; independent product source review 8c1237af1ecb978aa1609a9272a2a56d6296128b530444fcd13fcaf7eb259a11; independent four-array review d4d2f51f9d50acc7d869255a9ebe1d571e98c212c15b36c0269385ecc6f3fca5; composed source proposal 5ed59e50c94e63366074ebaa0b37266860e9803eb7e2730ed5d0f5787d564582.",
       "note": "This metadata child references the stable implementation commit and changes no implementation, tests, generator or evidence-consumer bytes. Source review and declared inventory do not establish native, generator, CI or final acceptance; actual run originals are separate evidence."
+    },
+    {
+      "name": "Guarded source transactions in the original native undo manager",
+      "firstForkCommit": "aba09e64fc143426048e12bc04fcfe0671a9c7de",
+      "locations": [
+        "ios/CherriApp/Editor/CherriSourceUndoHistory.swift",
+        "ios/CherriTests/CherriSourceUndoHistoryTests.swift",
+        "docs/apple-runtime/native-source-undo-20261204"
+      ],
+      "reason": "Make validated visual source transactions reversible without reconstructing scripts or replacing the original native editor history.",
+      "change": "Add exact UTF-8 and document guards, synchronous native undo/redo registration, scoped invalidation and callback lifecycle checks.",
+      "evidence": "Actual 15-test Foundation/XCTest PASS with original logs and iOS SDK typecheck; independent lifecycle review and two invalidation regression tests.",
+      "note": "Component evidence only. Product binding, native editor integration, full app regression gates and release acceptance are separate; balanced native registration is a restore callback contract."
     }
   ]
 }
