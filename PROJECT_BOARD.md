@@ -519,3 +519,10 @@ Real Git controls cover same-filesystem and cross-filesystem staging, including
 reading and checking the clone after its synthetic source has been removed.
 This fixes the reproduced cross-device hardlink failure; the complete
 RemoteBuilder qualification and live rollout remain separate release gates.
+
+
+## 2026-12-04 — Inspector value-control evidence successor
+
+- Implemented `ced07373fd9b7c1966cf5a33b9982ccf6d44b251`: card titles and labels can no longer verify a different native string parameter value; ambiguous field assignments stay unverified. Existing schema/capture evidence is preserved and exact value-node evidence is additive.
+- Actual focused verification: 91 distinct Python methods PASS, zero skips (16 new, 58 existing Inspector/capture/group/OCR, 17 publication/privacy). Original baseline and the two-assertion intermediate compatibility failure remain preserved. See `docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204`.
+- Open integration boundary: independent successor to frozen Inspector PR9; no Apple/runtime/physical acceptance and no new prerequisite for the primary UI S publication.

@@ -1,0 +1,333 @@
+test_additional_hidden_parameter_prevents_invented_binding (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_additional_hidden_parameter_prevents_invented_binding) ... FAIL
+test_canonical_unicode_equivalence_cannot_substitute_value (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_canonical_unicode_equivalence_cannot_substitute_value) ... FAIL
+test_card_title_cannot_verify_a_wrong_parameter_value (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_card_title_cannot_verify_a_wrong_parameter_value) ... FAIL
+test_complete_pages_keep_their_own_value_evidence (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_complete_pages_keep_their_own_value_evidence) ... FAIL
+test_control_label_cannot_replace_its_different_value (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_control_label_cannot_replace_its_different_value) ... FAIL
+test_invalid_or_secure_second_control_keeps_assignment_unverified (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_invalid_or_secure_second_control_keeps_assignment_unverified) ... 
+  test_invalid_or_secure_second_control_keeps_assignment_unverified (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_invalid_or_secure_second_control_keeps_assignment_unverified) (change='outside') ... FAIL
+  test_invalid_or_secure_second_control_keeps_assignment_unverified (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_invalid_or_secure_second_control_keeps_assignment_unverified) (change='invalid') ... FAIL
+  test_invalid_or_secure_second_control_keeps_assignment_unverified (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_invalid_or_secure_second_control_keeps_assignment_unverified) (change='secure') ... FAIL
+test_missing_or_redacted_value_never_falls_back_to_label (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_missing_or_redacted_value_never_falls_back_to_label) ... 
+  test_missing_or_redacted_value_never_falls_back_to_label (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_missing_or_redacted_value_never_falls_back_to_label) (value=None) ... FAIL
+  test_missing_or_redacted_value_never_falls_back_to_label (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_missing_or_redacted_value_never_falls_back_to_label) (value='') ... FAIL
+  test_missing_or_redacted_value_never_falls_back_to_label (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_missing_or_redacted_value_never_falls_back_to_label) (value='[REDACTED_NON_ALLOWLISTED_LEN_15]') ... FAIL
+test_non_text_control_is_not_a_proven_text_parameter (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter) ... 
+  test_non_text_control_is_not_a_proven_text_parameter (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter) (role='StaticText') ... FAIL
+  test_non_text_control_is_not_a_proven_text_parameter (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter) (role='Other') ... FAIL
+  test_non_text_control_is_not_a_proven_text_parameter (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter) (role='Button') ... FAIL
+  test_non_text_control_is_not_a_proven_text_parameter (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter) (role='Switch') ... FAIL
+  test_non_text_control_is_not_a_proven_text_parameter (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter) (role='SecureTextField') ... FAIL
+test_one_value_control_cannot_verify_two_native_parameters (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_one_value_control_cannot_verify_two_native_parameters) ... FAIL
+test_parameterless_identified_action_retains_matching_behavior (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_parameterless_identified_action_retains_matching_behavior) ... ok
+test_partial_capture_cannot_supply_a_later_complete_value (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_partial_capture_cannot_supply_a_later_complete_value) ... FAIL
+test_positive_match_binds_the_actual_value_node (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_positive_match_binds_the_actual_value_node) ... ERROR
+test_repeated_value_controls_remain_ambiguous (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_repeated_value_controls_remain_ambiguous) ... FAIL
+test_two_unmapped_controls_cannot_prove_parameter_assignment (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_two_unmapped_controls_cannot_prove_parameter_assignment) ... 
+  test_two_unmapped_controls_cannot_prove_parameter_assignment (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_two_unmapped_controls_cannot_prove_parameter_assignment) (swapped=False) ... FAIL
+  test_two_unmapped_controls_cannot_prove_parameter_assignment (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_two_unmapped_controls_cannot_prove_parameter_assignment) (swapped=True) ... FAIL
+test_unreadable_second_control_cannot_disappear_from_binding (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_unreadable_second_control_cannot_disappear_from_binding) ... 
+  test_unreadable_second_control_cannot_disappear_from_binding (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_unreadable_second_control_cannot_disappear_from_binding) (value=None) ... FAIL
+  test_unreadable_second_control_cannot_disappear_from_binding (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_unreadable_second_control_cannot_disappear_from_binding) (value='') ... FAIL
+  test_unreadable_second_control_cannot_disappear_from_binding (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_unreadable_second_control_cannot_disappear_from_binding) (value='[REDACTED_NON_ALLOWLISTED_LEN_15]') ... FAIL
+test_value_geometry_must_be_valid_and_inside_card_and_canvas (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_value_geometry_must_be_valid_and_inside_card_and_canvas) ... 
+  test_value_geometry_must_be_valid_and_inside_card_and_canvas (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_value_geometry_must_be_valid_and_inside_card_and_canvas) (mutation=84) ... FAIL
+  test_value_geometry_must_be_valid_and_inside_card_and_canvas (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_value_geometry_must_be_valid_and_inside_card_and_canvas) (mutation=85) ... FAIL
+  test_value_geometry_must_be_valid_and_inside_card_and_canvas (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_value_geometry_must_be_valid_and_inside_card_and_canvas) (mutation=86) ... FAIL
+
+======================================================================
+ERROR: test_positive_match_binds_the_actual_value_node (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_positive_match_binds_the_actual_value_node)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 61, in test_positive_match_binds_the_actual_value_node
+    self.assertTrue(parameter["observedValuePresent"])
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'observedValuePresent'
+
+======================================================================
+FAIL: test_additional_hidden_parameter_prevents_invented_binding (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_additional_hidden_parameter_prevents_invented_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 142, in test_additional_hidden_parameter_prevents_invented_binding
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 17, in assert_unverified
+    self.assertTrue(all(parameter["status"] != "MATCH"
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_canonical_unicode_equivalence_cannot_substitute_value (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_canonical_unicode_equivalence_cannot_substitute_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 147, in test_canonical_unicode_equivalence_cannot_substitute_value
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_card_title_cannot_verify_a_wrong_parameter_value (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_card_title_cannot_verify_a_wrong_parameter_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 31, in test_card_title_cannot_verify_a_wrong_parameter_value
+    observed, report = self.assert_unverified(source)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_complete_pages_keep_their_own_value_evidence (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_complete_pages_keep_their_own_value_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 134, in test_complete_pages_keep_their_own_value_evidence
+    self.assertEqual([entry["nodeId"] for entry in parameter["evidence"]],
+AssertionError: Lists differ: ['p1:n1', 'p2:n1', 'p3:n1'] != ['p1:n2', 'p2:n2', 'p3:n2']
+
+First differing element 0:
+'p1:n1'
+'p1:n2'
+
+- ['p1:n1', 'p2:n1', 'p3:n1']
+?       ^        ^        ^
+
++ ['p1:n2', 'p2:n2', 'p3:n2']
+?       ^        ^        ^
+
+
+======================================================================
+FAIL: test_control_label_cannot_replace_its_different_value (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_control_label_cannot_replace_its_different_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 39, in test_control_label_cannot_replace_its_different_value
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_invalid_or_secure_second_control_keeps_assignment_unverified (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_invalid_or_secure_second_control_keeps_assignment_unverified) (change='outside')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 119, in test_invalid_or_secure_second_control_keeps_assignment_unverified
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_invalid_or_secure_second_control_keeps_assignment_unverified (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_invalid_or_secure_second_control_keeps_assignment_unverified) (change='invalid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 119, in test_invalid_or_secure_second_control_keeps_assignment_unverified
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_invalid_or_secure_second_control_keeps_assignment_unverified (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_invalid_or_secure_second_control_keeps_assignment_unverified) (change='secure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 119, in test_invalid_or_secure_second_control_keeps_assignment_unverified
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_missing_or_redacted_value_never_falls_back_to_label (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_missing_or_redacted_value_never_falls_back_to_label) (value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 73, in test_missing_or_redacted_value_never_falls_back_to_label
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_missing_or_redacted_value_never_falls_back_to_label (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_missing_or_redacted_value_never_falls_back_to_label) (value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 73, in test_missing_or_redacted_value_never_falls_back_to_label
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_missing_or_redacted_value_never_falls_back_to_label (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_missing_or_redacted_value_never_falls_back_to_label) (value='[REDACTED_NON_ALLOWLISTED_LEN_15]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 73, in test_missing_or_redacted_value_never_falls_back_to_label
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_non_text_control_is_not_a_proven_text_parameter (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter) (role='StaticText')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 80, in test_non_text_control_is_not_a_proven_text_parameter
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_non_text_control_is_not_a_proven_text_parameter (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter) (role='Other')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 80, in test_non_text_control_is_not_a_proven_text_parameter
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_non_text_control_is_not_a_proven_text_parameter (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter) (role='Button')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 80, in test_non_text_control_is_not_a_proven_text_parameter
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_non_text_control_is_not_a_proven_text_parameter (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter) (role='Switch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 80, in test_non_text_control_is_not_a_proven_text_parameter
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_non_text_control_is_not_a_proven_text_parameter (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_non_text_control_is_not_a_proven_text_parameter) (role='SecureTextField')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 80, in test_non_text_control_is_not_a_proven_text_parameter
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_one_value_control_cannot_verify_two_native_parameters (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_one_value_control_cannot_verify_two_native_parameters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 44, in test_one_value_control_cannot_verify_two_native_parameters
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_partial_capture_cannot_supply_a_later_complete_value (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_partial_capture_cannot_supply_a_later_complete_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 125, in test_partial_capture_cannot_supply_a_later_complete_value
+    observed, report = self.assert_unverified(source)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_repeated_value_controls_remain_ambiguous (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_repeated_value_controls_remain_ambiguous)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 97, in test_repeated_value_controls_remain_ambiguous
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_two_unmapped_controls_cannot_prove_parameter_assignment (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_two_unmapped_controls_cannot_prove_parameter_assignment) (swapped=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 53, in test_two_unmapped_controls_cannot_prove_parameter_assignment
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_two_unmapped_controls_cannot_prove_parameter_assignment (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_two_unmapped_controls_cannot_prove_parameter_assignment) (swapped=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 53, in test_two_unmapped_controls_cannot_prove_parameter_assignment
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_unreadable_second_control_cannot_disappear_from_binding (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_unreadable_second_control_cannot_disappear_from_binding) (value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 104, in test_unreadable_second_control_cannot_disappear_from_binding
+    observed, _ = self.assert_unverified(source)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_unreadable_second_control_cannot_disappear_from_binding (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_unreadable_second_control_cannot_disappear_from_binding) (value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 104, in test_unreadable_second_control_cannot_disappear_from_binding
+    observed, _ = self.assert_unverified(source)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_unreadable_second_control_cannot_disappear_from_binding (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_unreadable_second_control_cannot_disappear_from_binding) (value='[REDACTED_NON_ALLOWLISTED_LEN_15]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 104, in test_unreadable_second_control_cannot_disappear_from_binding
+    observed, _ = self.assert_unverified(source)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_value_geometry_must_be_valid_and_inside_card_and_canvas (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_value_geometry_must_be_valid_and_inside_card_and_canvas) (mutation=84)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 92, in test_value_geometry_must_be_valid_and_inside_card_and_canvas
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_value_geometry_must_be_valid_and_inside_card_and_canvas (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_value_geometry_must_be_valid_and_inside_card_and_canvas) (mutation=85)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 92, in test_value_geometry_must_be_valid_and_inside_card_and_canvas
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+======================================================================
+FAIL: test_value_geometry_must_be_valid_and_inside_card_and_canvas (test_editor_parameter_evidence.EditorParameterEvidenceTests.test_value_geometry_must_be_valid_and_inside_card_and_canvas) (mutation=86)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 92, in test_value_geometry_must_be_valid_and_inside_card_and_canvas
+    self.assert_unverified(source)
+  File "/workspace/scratch/829c3c5d0c51/cherri-inspector-parameter-evidence-67096aab/docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204/baseline-source-final-tests/test_editor_parameter_evidence.py", line 16, in assert_unverified
+    self.assertNotEqual(report["status"], "PASS")
+AssertionError: 'PASS' == 'PASS'
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.010s
+
+FAILED (failures=27, errors=1)

@@ -4845,6 +4845,19 @@
       "change": "Retain observed per-page control trees, detect contradictory card order and complete content, and require each visible parameter in complete captures while preserving repeated actions and all original evidence.",
       "evidence": "The exact source hashes, original58-test run and four causal baseline comparisons are committed under docs/apple-runtime/shortcuts-simulator-qa/inspector-capture-consistency-20261204. Three corruption cases PASS on06bc and NEEDS_REVIEW on the candidate; unchanged control PASS on both. Independent source review and two page-order controls completed.",
       "note": "No compiler, signer, OCR or native controller change. Synthetic source/CLI verification only; no new Apple runtime, physical-device, full integration or release acceptance."
+    },
+    {
+      "name": "Editor Inspector native parameter value-control evidence",
+      "firstForkCommit": "ced07373fd9b7c1966cf5a33b9982ccf6d44b251",
+      "locations": [
+        "tools/shortcuts-simulator-qa/editor_inspector.py",
+        "tools/shortcuts-simulator-qa/test_editor_parameter_evidence.py",
+        "docs/apple-runtime/shortcuts-simulator-qa/inspector-parameter-evidence-20261204"
+      ],
+      "reason": "Card text pooled titles, labels and values, allowing incorrect values or an unproven assignment to receive positive native parameter credit.",
+      "change": "Bind positive parameter matches to an actual complete, readable TextView/TextField value with one native parameter and one observed value control; retain ambiguity, masked fields, exact Unicode, original capture evidence and additive value-node evidence.",
+      "evidence": "Actual91-method candidate-green02 PASS:16 new,58 unchanged Inspector/capture/group/OCR and17 unchanged publication/privacy methods,0 skips. Same final16-method baseline:13 assertion-failing methods,2 missing-metadata errors,1 parameterless compatibility PASS. Source/execution peer5971005f, final receipt6a77351b and all original failures are retained under the evidence directory.",
+      "note": "No compiler, source map, native AX collector, OCR, signing or Apple controller change. Synthetic source/CLI proof only; no native/physical, final integration or release credit. Prior Inspector PR9 and primary four-domain UI/S freeze remain separate."
     }
   ]
 }
