@@ -4929,6 +4929,20 @@
       "change": "Reject unrepresentable numeric values with recursive source locations through both original decoding paths; retain supported integer and real kinds, subnormals, and real signed zero.",
       "evidence": "Sixteen negative decoding cases reproduced on base0ad88122. Final focused Go1.24.13 gate passed51 named identities with0 failures/skips and unchanged source hashes; original test stream SHA2569597371bdd964ce2547984bccdb42b5cdee1bbb039c0f8806d3a275ae714d963. See the scoped evidence document.",
       "note": "Synthetic JSON boundary and original compiler/plist checks only; no Apple runtime, signing or private corpus replay. Original Pure and Nothing/outputMode semantics are unchanged."
+    },
+    {
+      "name": "Parameterized Actions App snippets and native metadata descriptions",
+      "firstForkCommit": "7f7f1c0a9bdfec56cd6205108b0adb3e7f2e73ed",
+      "locations": [
+        "tools/actions-app/consumer.py",
+        "tools/actions-app/tests/test_parameterized_snippets.py",
+        "tools/actions-app/README.md",
+        "skills/cherri-shortcuts/references/actions-app.md"
+      ],
+      "reason": "The four evidence-bounded native parameter profiles lacked argument-bearing consumer snippets and accessible original parameter/default descriptions.",
+      "change": "Generate source-safe Legacy/V2 snippets through the existing provider with explicit named references and observed-parameter opt-in; describe all original metadata entries while preserving missing versus null defaults and unknown encodings.",
+      "evidence": "Published implementation7f7f1c0a passed35 focused tests with0 skips, including actual original compiler Legacy/V2 parameter/descriptor equality and rejected undefined references without output replacement. Original component receipt SHA2564333f6c256488183fb33b73f39f001f0b6aa9c42cea13c23849405cf7388e9b1; all10 hashed retained files verified independently.",
+      "note": "Original73520f11/37e3acde history is preserved as real ancestry in the integration branch. Descriptions cover227 intents and570 metadata parameters; only the original four native profiles gain parameterized snippets. No guessed descriptors/UUIDs, native execution/signing, Pure or Duration changes, or broad99/301 coverage claim."
     }
   ]
 }
