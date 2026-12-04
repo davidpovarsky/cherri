@@ -148,6 +148,7 @@ private struct DocumentationSectionView: View {
                                     .textSelection(.enabled)
                                     .padding(12)
                             }
+                            .environment(\.layoutDirection, .leftToRight)
                             .background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
                         }
                     } else {
