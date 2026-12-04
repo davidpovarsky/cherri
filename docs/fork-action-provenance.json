@@ -5735,6 +5735,17 @@
       "change": "Copy platform bounds into each mobile catalog result; compare CLI, mobile and typed-schema identities to the original definition map and compiler constructs; verify source facts, causal drift rejection and map isolation. Regenerate the 530-action schema and reference through the existing generators in 9ef887d3bbb2adf7551d2a2a7cc15ba3f156564b.",
       "evidence": "Original build, live catalog extraction, schema generate/verify and reference generate/check passed. The original provenance and mobile isolation methods passed in the first retained gate. After correcting test-only JSON object ordering with exact number tokens, the two affected parity methods and eight causal controls passed: receipt SHA256 e393a707f000543c549106fbecbe4ee3108852b1ed53ce1ce3484b06fc8c5d86. The prior two failures remain retained.",
       "note": "Definitions remain the sole source of truth. This component includes no SwiftUI edit, Nothing/outputMode change, native execution, installed-consumer or release acceptance. Source provenance and the clean final binary require their own final integration receipt."
+    },
+    {
+      "name": "Coverage component Skill compatibility tuple",
+      "firstForkCommit": "0f1ede1dedaaab8f199ae5d76297038540404100",
+      "locations": [
+        "skills/cherri-shortcuts/compatibility-manifest.json"
+      ],
+      "reason": "The coverage catalog and its generated documentation need an explicit immutable consumer tuple before existing Skill wrappers can accept their schema.",
+      "change": "Bind the existing compatibility manifest to compiler ffa37ee1a03047ed5a904e563d04485cecc147f4 and documentation 32b99655d1f90fef323b330fdc81c98a95716694 using the exact output of tools/p10r15/prepare_consumer_manifest.py. Preserve language, catalog, codec, macro and repository contracts; identify this isolated component as 2.2.0-coverage.ca9ecd5f.",
+      "evidence": "Original manifest producer receipt 07da68fa92581d6274a63425a8a4e0a5c5c9c7986f9b0c4e4484ff4fa2f20ecc verified complete unchanged source trees, actual clean compiler VCS provenance, capabilities and exact canonical action/trigger reference bytes. Manifest bytes SHA256 4fff91c91794dc6249452375d7a452851953642fd66b584f0ab5a70387ba29bd.",
+      "note": "Component proposal only. The earlier linked-checkout rejection is retained. Packaging, unpacked execution, installed consumers, primary release tuple and Apple runtime have separate acceptance requirements."
     }
   ]
 }
