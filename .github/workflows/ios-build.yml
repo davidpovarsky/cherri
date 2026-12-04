@@ -225,8 +225,10 @@ jobs:
 
       - name: Prepare pinned native presentation dependencies
         run: |
-          python3 -I -B -m unittest discover -s ios/scripts -p 'test_build_native_shortcut_presentation.py' -v
-          python3 -I -B ios/scripts/build_native_shortcut_presentation.py prepare
+          PRESENTATION_PYTHON="$(python3 -I -B -c 'import sys; print(sys.executable)')"
+          printf 'CHERRI_NATIVE_PRESENTATION_PYTHON=%s\n' "$PRESENTATION_PYTHON" >> "$GITHUB_ENV"
+          "$PRESENTATION_PYTHON" -I -B -m unittest discover -s ios/scripts -p 'test_build_native_shortcut_presentation.py' -v
+          "$PRESENTATION_PYTHON" -I -B ios/scripts/build_native_shortcut_presentation.py prepare
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main

@@ -15,8 +15,10 @@ fi
   npm run build
 )
 
-# One common bounded dependency preparation; Xcode regenerates and verifies offline.
-python3 -I -B "$IOS_DIR/scripts/build_native_shortcut_presentation.py" prepare
+# Use the same interpreter for preparation and Xcode, whose PATH has toolchain prefixes.
+CHERRI_NATIVE_PRESENTATION_PYTHON="${CHERRI_NATIVE_PRESENTATION_PYTHON:-python3.12}"
+export CHERRI_NATIVE_PRESENTATION_PYTHON="$("$CHERRI_NATIVE_PRESENTATION_PYTHON" -I -B -c 'import sys; print(sys.executable)')"
+"$CHERRI_NATIVE_PRESENTATION_PYTHON" -I -B "$IOS_DIR/scripts/build_native_shortcut_presentation.py" prepare
 
 # An explicit empty or missing override must fail instead of using a stale tuple.
 DOCUMENTATION_MANIFEST="${CHERRI_DOCUMENTATION_MANIFEST-$ROOT_DIR/skills/cherri-shortcuts/compatibility-manifest.json}"

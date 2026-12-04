@@ -1,11 +1,14 @@
 """File-only refusal controls for the native presentation build hook.
 
-These controls install nothing, spawn no tools, and give no generated-byte or
-native-app credit. The separate real generation comparison covers all 106 files.
+These controls install nothing and give no generated-byte or native-app credit.
+The interpreter-routing control uses bounded local shell fixtures; the separate
+real generation comparison covers all 106 files.
 """
 import hashlib
 import importlib.util
 import json
+import os
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -269,6 +272,41 @@ class NativePresentationBuildControls(unittest.TestCase):
                 lock["fontTools"]["sha256"] = hashlib.sha256(wheel.read_bytes()).hexdigest()
                 with self.assertRaisesRegex(ValueError, message):
                     BUILD.verify_wheel_install(cache, lock)
+
+
+    def test_xcode_prebuild_uses_the_selected_python_despite_toolchain_path(self):
+        project = (SOURCE.parents[1] / "project.yml").read_text()
+        anchor = "      - name: Regenerate and verify pinned native presentation\n        script: |\n"
+        self.assertEqual(project.count(anchor), 1)
+        script = project.split(anchor, 1)[1].splitlines()[0].strip()
+        xcode = self.root / "xcode-toolchain"
+        selected = self.root / "selected-python"
+        override = self.root / "explicit interpreter"
+        for directory in (xcode, selected, override):
+            directory.mkdir()
+        shadow = xcode / "python3"
+        shadow.write_text("#!/bin/sh\nexit 91\n")
+        shadow.chmod(0o700)
+        expected = ["-I", "-B", str(self.root / "source with spaces/scripts/build_native_shortcut_presentation.py"), "verify"]
+        for executable in (selected / "python3.12", override / "python"):
+            executable.write_text('#!/bin/sh\nprintf "%s\\n" "$0" "$@" > "$RECORD"\n')
+            executable.chmod(0o700)
+        environment = {"PATH": os.pathsep.join(map(str, (xcode, selected, Path("/usr/bin"), Path("/bin")))),
+                       "SRCROOT": str(self.root / "source with spaces"), "RECORD": str(self.root / "argv.original")}
+        for value, executable in ((None, selected / "python3.12"), ("", selected / "python3.12"),
+                                  (str(override / "python"), override / "python")):
+            with self.subTest(interpreter=value):
+                active = dict(environment)
+                if value is not None:
+                    active["CHERRI_NATIVE_PRESENTATION_PYTHON"] = value
+                outcome = subprocess.run(["/bin/sh", "-c", script], env=active, capture_output=True, timeout=5)
+                self.assertEqual(outcome.returncode, 0, outcome.stderr.decode())
+                self.assertEqual(Path(active["RECORD"]).read_text().splitlines(), [str(executable)] + expected)
+                Path(active["RECORD"]).unlink()
+        refused = dict(environment, CHERRI_NATIVE_PRESENTATION_PYTHON=str(self.root / "missing interpreter"))
+        outcome = subprocess.run(["/bin/sh", "-c", script], env=refused, capture_output=True, timeout=5)
+        self.assertNotEqual(outcome.returncode, 0)
+        self.assertFalse(Path(refused["RECORD"]).exists())
 
 if __name__ == "__main__":
     unittest.main()

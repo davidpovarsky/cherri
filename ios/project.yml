@@ -40,7 +40,7 @@ targets:
     preBuildScripts:
       - name: Regenerate and verify pinned native presentation
         script: |
-          python3 -I -B "$SRCROOT/scripts/build_native_shortcut_presentation.py" verify
+          "${CHERRI_NATIVE_PRESENTATION_PYTHON:-python3.12}" -I -B "$SRCROOT/scripts/build_native_shortcut_presentation.py" verify
         basedOnDependencyAnalysis: false
       - name: Verify shared Actions provider metadata
         script: |
