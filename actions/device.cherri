@@ -8,11 +8,13 @@ enum deviceDetail {
 	'Device Model',
 	'Device Is Watch',
 	'System Version',
+	'System Build Number',
 	'Screen Width',
 	'Screen Height',
 	'Current Volume',
 	'Current Brightness',
 	'Current Appearance',
+	'Device Is Locked',
 }
 
 // [Doc]: Get Device Detail: Get a detail about current device.

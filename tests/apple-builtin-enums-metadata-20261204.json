@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "kind": "original-bundled-action-definitions",
+  "source": {
+    "platform": "macOS",
+    "version": "27.0",
+    "build": "26A428",
+    "nativeJSONSHA256": "26f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3",
+    "nativeJSONBytes": 665829,
+    "nativeDefinitionCount": 432,
+    "runtimeExecuted": false,
+    "actionSerializationObserved": false,
+    "iosPerOptionAvailabilityVerified": false
+  },
+  "nativeDefinitions": {
+    "calculate": {
+      "identifier": "is.workflow.actions.math",
+      "definition": {
+        "ActionClass": "WFCalculateAction",
+        "ActionKeywords": "scientific|math|calculator|number|add|addition|subtract|subtraction|multiply|multiplication|times|divide|division|modulus|square|squared|exponent|exponential|power|^|ln|log|logarithm|root|sin|cos|tan|sine|cosine|tangent|trig|abs|absolute|value|factorial",
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.calculator"
+        },
+        "Description": {
+          "DescriptionSummary": "Performs a number operation on the input and returns the result."
+        },
+        "FillingProvider": "WFBundledActionProvider",
+        "IconColor": "Gray",
+        "IconSymbol": "math.operators",
+        "Input": {
+          "Multiple": false,
+          "ParameterKey": "WFInput",
+          "Required": true,
+          "Types": [
+            "NSDecimalNumber"
+          ]
+        },
+        "LocallyProcessesData": true,
+        "Name": "Calculate",
+        "Output": {
+          "DisclosureLevel": "Public",
+          "Multiple": false,
+          "OutputName": "Calculation Result",
+          "Types": [
+            "NSDecimalNumber"
+          ]
+        },
+        "ParameterCollapsingBehavior": "Never",
+        "Parameters": [
+          {
+            "AllowsDecimalNumbers": true,
+            "Class": "WFNumberFieldParameter",
+            "Key": "WFInput",
+            "Label": "Number",
+            "Placeholder": "Number"
+          },
+          {
+            "Class": "WFEnumerationParameter",
+            "DefaultValue": "+",
+            "Items": [
+              "+",
+              "-",
+              "×",
+              "÷",
+              "…"
+            ],
+            "Key": "WFMathOperation",
+            "Label": "Operation"
+          },
+          {
+            "Class": "WFEnumerationParameter",
+            "Items": [
+              "Modulus",
+              "x^2",
+              "x^3",
+              "x^y",
+              "e^x",
+              "10^x",
+              "ln(x)",
+              "log(x)",
+              "√x",
+              "∛x",
+              "x!",
+              "sin(x)",
+              "cos(x)",
+              "tan(x)",
+              "abs(x)"
+            ],
+            "Key": "WFScientificMathOperation",
+            "Label": "Scientific Operation",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFMathOperation",
+                "WFParameterValue": "…",
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          {
+            "AllowsDecimalNumbers": true,
+            "Class": "WFNumberFieldParameter",
+            "Key": "WFMathOperand",
+            "Label": "Operand",
+            "Placeholder": "Number",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFMathOperation",
+                "WFParameterRelation": "!=",
+                "WFParameterValue": "…",
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ],
+            "TextAlignment": "Right"
+          },
+          {
+            "AllowsDecimalNumbers": true,
+            "Class": "WFNumberFieldParameter",
+            "Key": "WFScientificMathOperand",
+            "Label": "Operand",
+            "Placeholder": "Number",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFMathOperation",
+                "WFParameterValue": "…",
+                "WFResourceClass": "WFParameterRelationResource"
+              },
+              {
+                "WFParameterKey": "WFScientificMathOperation",
+                "WFParameterValues": [
+                  "Modulus",
+                  "x^y"
+                ],
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ],
+            "TextAlignment": "Right"
+          }
+        ],
+        "ParameterSummary": {
+          "possibleValues": [
+            {
+              "format": "${WFInput} ${WFMathOperation} ${WFMathOperand}",
+              "key": "WFInput,WFMathOperation,WFMathOperand"
+            },
+            {
+              "format": "${WFInput} ${WFMathOperation} ${WFScientificMathOperand}",
+              "key": "WFInput,WFMathOperation(...),WFScientificMathOperation(Modulus),WFScientificMathOperand",
+              "requiredValues": {
+                "WFMathOperation": "...",
+                "WFScientificMathOperation": "Modulus"
+              }
+            }
+          ]
+        },
+        "ResidentCompatible": true
+      }
+    },
+    "getDeviceDetail": {
+      "identifier": "is.workflow.actions.getdevicedetails",
+      "definition": {
+        "ActionClass": "WFGetDeviceDetailsAction",
+        "ActionKeywords": "name|model|screen|dimensions|version|system|os|ios|software|current|brightness|volume|firmware",
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.Preferences"
+        },
+        "Description": {
+          "DescriptionSummary": "Gets information about the current device."
+        },
+        "FillingProvider": "WFBundledActionProvider",
+        "IconColor": "Blue",
+        "IconSymbol": "iphone",
+        "InputPassthrough": false,
+        "LocallyProcessesData": true,
+        "Name": "Get Device Details",
+        "Output": {
+          "Multiple": false,
+          "OutputName": "Device Details",
+          "Types": [
+            "NSString",
+            "NSNumber"
+          ]
+        },
+        "Parameters": [
+          {
+            "Class": "WFEnumerationParameter",
+            "DefaultValue": "Device Name",
+            "Items": [
+              "Device Name",
+              "Device Hostname",
+              "Device Model",
+              "Device Is Watch",
+              "System Version",
+              "System Build Number",
+              "Screen Width",
+              "Screen Height",
+              "Current Volume",
+              "Current Brightness",
+              "Current Appearance",
+              "Device Is Locked"
+            ],
+            "Key": "WFDeviceDetail",
+            "Label": "Get"
+          }
+        ],
+        "ParameterSummary": {
+          "format": "Get the ${WFDeviceDetail}"
+        },
+        "ResidentCompatible": true,
+        "SuggestedAsInitialAction": false
+      }
+    }
+  },
+  "previousCatalog": {
+    "sourceCommit": "ffa37ee1a03047ed5a904e563d04485cecc147f4",
+    "sha256": "ae688ec325c5e61d24f6917d59d3cc6dd3c1d5d43c781ca1894084d77f2ce7f3",
+    "actions": [
+      {
+        "name": "calculate",
+        "shortcutIdentifier": "is.workflow.actions.math",
+        "title": "Calculate",
+        "description": "Perform various calculation operations using one or two operands.",
+        "parameters": [
+          {
+            "name": "operation",
+            "key": "WFScientificMathOperation",
+            "type": "text",
+            "enum": "calculationOperation",
+            "enumValues": [
+              "x^2",
+              "х^3",
+              "x^у",
+              "e^x",
+              "10^x",
+              "In(x)",
+              "log(x)",
+              "√x",
+              "∛x",
+              "x!",
+              "sin(x)",
+              "cos(X)",
+              "tan(x)",
+              "abs(x)",
+              "Modulus"
+            ]
+          },
+          {
+            "name": "operandOne",
+            "key": "WFInput",
+            "type": "number"
+          },
+          {
+            "name": "operandTwo",
+            "key": "WFScientificMathOperand",
+            "type": "number",
+            "optional": true
+          }
+        ],
+        "emittedKeys": [
+          "WFMathOperand",
+          "WFMathOperation"
+        ],
+        "outputType": "number",
+        "custom": true,
+        "insertionSnippet": "calculate(<#operation#>, <#operandOne#>)",
+        "staticParameters": {
+          "WFMathOperation": "…"
+        }
+      },
+      {
+        "name": "getDeviceDetail",
+        "shortcutIdentifier": "is.workflow.actions.getdevicedetails",
+        "title": "Get Device Detail",
+        "description": "Get a detail about current device.",
+        "parameters": [
+          {
+            "name": "detail",
+            "key": "WFDeviceDetail",
+            "type": "text",
+            "enum": "deviceDetail",
+            "enumValues": [
+              "Device Name",
+              "Device Hostname",
+              "Device Model",
+              "Device Is Watch",
+              "System Version",
+              "Screen Width",
+              "Screen Height",
+              "Current Volume",
+              "Current Brightness",
+              "Current Appearance"
+            ]
+          }
+        ],
+        "custom": true,
+        "insertionSnippet": "getDeviceDetail(<#detail#>)"
+      }
+    ]
+  }
+}
