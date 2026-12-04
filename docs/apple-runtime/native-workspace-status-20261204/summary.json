@@ -1,0 +1,173 @@
+{
+  "schema": "cherri-workspace-status-public-summary/v1",
+  "status": "PASS_FOCUSED_FOUNDATION_AND_IOS_TYPECHECK",
+  "implementation": {
+    "commit": "2a95615c676bf09c81cfbde8705705b9ce48e84c",
+    "tree": "a9421940c168ae6ab71781db4a54666d175abb44",
+    "parent": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+    "branch": "supplementary/native-workspace-status-67096aab",
+    "fullTreeLeavesOwnerVerified": 8774,
+    "sourceFiles": [
+      {
+        "path": "ios/CherriApp/App/CherriWorkspaceStatus.swift",
+        "bytes": 1219,
+        "sha256": "770f0caffb8a1f22bf48706a1d3656881f50ae3a9a5ac33bd71da5009f272611",
+        "gitBlob": "e0a7c1e28eff3461850d6473abcc7c9a760b0b45",
+        "classification": "Existing public repository code or new authored localization/tests; contains synthetic inputs only, no raw evidence or host/private paths."
+      },
+      {
+        "path": "ios/CherriApp/Resources/en.lproj/WorkspaceStatus.strings",
+        "bytes": 151,
+        "sha256": "f1b772a2ac4bd7b9f8c75b132b212d1381ffeeaac1550a33de4f05edff804a9a",
+        "gitBlob": "18e41ba81bde1c83675e57f5718737ffd79a4a14",
+        "classification": "Existing public repository code or new authored localization/tests; contains synthetic inputs only, no raw evidence or host/private paths."
+      },
+      {
+        "path": "ios/CherriApp/Resources/he.lproj/WorkspaceStatus.strings",
+        "bytes": 175,
+        "sha256": "0d2a7f67c48d5ff5abb8fa4e954eb9053e53180fa98bcd9c74c3ab7beed06075",
+        "gitBlob": "ffee88da79a1787d23d190b607929293a32d27e0",
+        "classification": "Existing public repository code or new authored localization/tests; contains synthetic inputs only, no raw evidence or host/private paths."
+      },
+      {
+        "path": "ios/CherriTests/CherriWorkspaceStatusTests.swift",
+        "bytes": 1284,
+        "sha256": "657cc428ea86909e40b24d1451c50615a335eb0cedc243b80f3a388351fb3e5c",
+        "gitBlob": "74d869af3c04d5c05a91aa1f46dc8178ed897af1",
+        "classification": "Existing public repository code or new authored localization/tests; contains synthetic inputs only, no raw evidence or host/private paths."
+      },
+      {
+        "path": "ios/CherriTests/CherriWorkspaceStatusLocalizationTests.swift",
+        "bytes": 4469,
+        "sha256": "ca865b9d0d1fc7fbf55c69fcc672060124b74c200c9ce6356a2f56607193ed66",
+        "gitBlob": "7bf045226fe57447a22e20cf78c5e47c936d446c",
+        "classification": "Existing public repository code or new authored localization/tests; contains synthetic inputs only, no raw evidence or host/private paths."
+      }
+    ]
+  },
+  "behavior": {
+    "localizedChrome": [
+      "Compiled",
+      "action",
+      "actions"
+    ],
+    "languages": [
+      "en",
+      "he"
+    ],
+    "actionCountImplementationByteExact": true,
+    "actualPlistActionsIncludingNothingRetained": true,
+    "englishOutputAndDecimalCountFormattingRetained": true,
+    "modeUppercasingAndUTF8Retained": true,
+    "missingTableFallback": "Original English",
+    "malformedPlist": "Localized prefix and original uppercase mode only; no invented count."
+  },
+  "existingTests": {
+    "methodIdentitiesPreserved": true,
+    "originalInputsAndExpectedValuesPreserved": true,
+    "baselineSHA256": "bd401174dc2879f3eca6aa7329587ea151598958d0fa462bf32e17700cf87c48",
+    "candidateSHA256": "657cc428ea86909e40b24d1451c50615a335eb0cedc243b80f3a388351fb3e5c",
+    "change": "The two original English expectations now explicitly require the actual en resource bundle with XCTUnwrap. The malformed method gains throws. No host-language override, fallback for missing en resources, skipped assertion or weakened expected value."
+  },
+  "qualification": {
+    "startedUTC": "2026-12-04T11:42:16.526904+00:00",
+    "finishedUTC": "2026-12-04T11:42:27.012432+00:00",
+    "attemptsExecuted": 1,
+    "receiptSHA256": "f78f4462208dd82fc32ec54be2e06467de9653090c1ce7e33fc7494ce0c520d1",
+    "manifestSHA256": "2a6efba05512471deb6105f2545ce2969b31869f7a50fcd8f4903bf590fa0c7d",
+    "driverSHA256": "b5c16489a1a3eeea162693f353edd812ffe36b459bc2cf5f6c143f791045dbcf",
+    "wrapperSHA256": "ed0746ee0c3325d548c451fd0164e64f5e824703f2802580d84e0cc8151e5634",
+    "toolchain": {
+      "xcode": "27.0",
+      "xcodeBuild": "27A266a",
+      "swift": "6.4",
+      "macOSSDK": "27.0",
+      "iPhoneSimulatorSDK": "27.0",
+      "iosDeploymentTarget": "17.0",
+      "iosTarget": "arm64-apple-ios17.0-simulator",
+      "mode": "Typecheck of the original complete helper with installed SDK; no simulator execution."
+    },
+    "foundation": {
+      "executed": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "identities": [
+        "CherriWorkspaceStatusTests/testCountsActualNativeActionsIncludingGeneratedNothing",
+        "CherriWorkspaceStatusTests/testMalformedPlistDoesNotInventCount",
+        "CherriWorkspaceStatusLocalizationTests/testActualEnglishResourceKeepsOriginalCountFormatting",
+        "CherriWorkspaceStatusLocalizationTests/testActualHebrewResourceUsesRealCountsIncludingNothing",
+        "CherriWorkspaceStatusLocalizationTests/testMalformedPlistDoesNotInventLocalizedCount",
+        "CherriWorkspaceStatusLocalizationTests/testMissingLocalizedTableRetainsOriginalEnglishFallback",
+        "CherriWorkspaceStatusLocalizationTests/testModeTokenRetainsOriginalUppercaseAndExactUnicodeBytes"
+      ],
+      "hostPreferredBundleLocalizations": [
+        "en",
+        "en"
+      ],
+      "actualEnglishAndHebrewBundlesLoadedExplicitly": true
+    },
+    "inputsBeforeAfterExact": 9,
+    "originalStreamsVerified": 22,
+    "realResourceCopies": {
+      "en": "f1b772a2ac4bd7b9f8c75b132b212d1381ffeeaac1550a33de4f05edff804a9a",
+      "he": "0d2a7f67c48d5ff5abb8fa4e954eb9053e53180fa98bcd9c74c3ab7beed06075"
+    },
+    "testProjections": [
+      {
+        "path": "CherriWorkspaceStatusTests.swift",
+        "kind": "Remove exactly one @testable import Cherri line; no method or assertion substitution.",
+        "originalSHA256": "657cc428ea86909e40b24d1451c50615a335eb0cedc243b80f3a388351fb3e5c",
+        "compiledSHA256": "a522ba6bbc0b3eae91c152c252429281a8a5c9ca5bdfe61a8bf5e7b0ef4ba43e"
+      },
+      {
+        "path": "CherriWorkspaceStatusLocalizationTests.swift",
+        "kind": "Remove exactly one @testable import Cherri line; no method or assertion substitution.",
+        "originalSHA256": "ca865b9d0d1fc7fbf55c69fcc672060124b74c200c9ce6356a2f56607193ed66",
+        "compiledSHA256": "7ff958463a6066bf579d71af861b4488b77eabf4f05709b9c4bd7d5a651107b5"
+      }
+    ],
+    "executable": {
+      "sha256": "c540deac4c999e1450932a5aeeb8bf6db863ad6cc64a591bd2842df8bc340124",
+      "bytes": 129496,
+      "producerAndCurrentOwnerReadbackMatch": true,
+      "independentPeerBinaryBytesRead": false
+    }
+  },
+  "evidence": {
+    "reviewsSHA256": {
+      "source": "05feeae833793f11c545116f63808e09d263adde220637bcb6d71367c9415885",
+      "driver": "0637150a24d11828eff3e91a7f2e5acedd0886b1ae1d87218cc443bb7d330519",
+      "localeDelta": "de81e51c786a424268e1c645d5c050b3611eed7fed701beced8804e5419b946f",
+      "execution": "c62cd28a0971f1c77780c764cf4e70303f98c3f85c106b9430fcb96043d90fe0"
+    },
+    "originalReadbackInventorySHA256": "4dbaa35823c5c74d944b872801a60f481cdca0b80e5c94f9bf14a72b25d33394",
+    "originalTextFilesReadAndVerified": 44,
+    "originalTextBytes": 61601,
+    "privateArchiveSHA256": "670312dfb4b996c798b354822759faf163d787c9b3401c98c43a52f15fe7822e",
+    "privateArchiveBytes": 39270,
+    "privateArchiveMembers": 47,
+    "privateArchiveOriginalFiles": 46,
+    "privateArchiveInventorySHA256": "9f513561f9fb0b1511df437af94d43bc9ee12252391a4867949309083ba9c2f7",
+    "privateArchiveOwnerReadbackExact": true,
+    "privateArchiveDurablySaved": true,
+    "publicFiles": [
+      "README.md",
+      "summary.json"
+    ],
+    "preservedOperationalRecords": [
+      "One read-only Mac1 process-capacity refusal before staging; later fresh admission succeeded.",
+      "One local proof preparation assertion before any host/test execution.",
+      "One local whole-tree readback output truncation; subsequent bounded chunks matched all8774 leaves."
+    ],
+    "originalSourceRecordsUnmodified": true
+  },
+  "boundaries": [
+    "This is a helper/resource localization proof, not a Cherri app build or rendered SwiftUI acceptance.",
+    "No iPhone/iPad, RTL layout, VoiceOver, native app locale selection, compiler acceptance or TestFlight claim.",
+    "No WorkspaceView, Session, CodeEditorView, Palette, compiler semantics, outputMode or Nothing change.",
+    "No simulator execution or Mac2 build/UI work and no rerun of previous native acceptance suites.",
+    "Existing two method identities remain; only their real English resource binding changes. Five new methods are additional focused localization coverage.",
+    "Primary retains adoption, final native suite and release ownership; this successor adds no S waiting condition."
+  ]
+}
