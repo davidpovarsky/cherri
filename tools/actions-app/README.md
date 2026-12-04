@@ -40,9 +40,10 @@ The examples establish native authoring shapes, not a new installed-provider or
 runtime qualification. Their provider version at creation remains unknown.
 
 The **89 parameterized intents** retain `NEEDS_PARAMETER_WIRE_EVIDENCE` for
-general insertion. Five additionally expose a bounded, explicit parameter
+general insertion. Eight additionally expose a bounded, explicit parameter
 profile: `ColorIntent`, `CreateColorImageIntent`, `PickColorIntent`,
-`SortListIntent` and `UseSystemFontInRichTextIntent`. These profiles support only shapes observed in the original
+`SortListIntent`, `UseSystemFontInRichTextIntent`, `GetImageLocation`,
+`GetDominantColorsOfImage` and `ShowNotificationIntent`. These profiles support only shapes observed in the original
 Shortcuts, as described below. The existing SortList string wire shape also
 accepts its exact native metadata enum cases. These profiles do not enable blank palette snippets or
 unobserved parameters. The remaining **120 extension
@@ -115,7 +116,7 @@ The original descriptor source plus the observed native descriptors produce the
 temporary external definitions. Eighteen records have no parameters; platform
 availability leaves 17 eligible on macOS. Discovery-only and parameterized
 records do not enter the default external library. Explicit
-`--enable-observed-parameters` adds only the five bounded profiles.
+`--enable-observed-parameters` adds only the eight bounded profiles.
 Consumers should use `canInsert`, `insertionSnippet`, `authoringStatus` and
 `nativeRuntimeStatus`, and should not treat discovery as execution evidence.
 This adapter's catalog is separate from the compiler's canonical built-in count.
@@ -179,6 +180,9 @@ additional option is selected by an authoring caller.
 | `appActionsPickColor` | `initialColor` | Direct ActionOutput attachment |
 | `appActionsSortList` | `list`, `sortType` | Direct ActionOutput attachment and a string enum; observed `natural`, with four cases verified in native metadata |
 | `appActionsUseSystemFontInRichText` | `richText` | Direct ActionOutput attachment |
+| `appActionsGetImageLocation` | `image` | Direct ActionOutput attachment |
+| `appActionsGetDominantColorsOfImage` | `image`, `count` | Direct ActionOutput attachment and a positive decimal string |
+| `appActionsShowNotification` | `title`, `subtitle`, `body`, `isTimeSensitive` | Three literal strings and an actual Plist Boolean |
 
 Every argument in the table is required. `sortType` accepts the original
 `SortTypeAppEnum` case identifiers: `natural`, `localized`,
@@ -226,7 +230,7 @@ and all other compiler output remain untouched.
 
 `catalog` and consumer `search` expose `observedParameterProfile`, including
 source hash/index and `unobservedParameters`. With the extra flag and a valid
-inventory, `canCompileWithParameters` reports five eligible profiles on macOS;
+inventory, `canCompileWithParameters` reports eight eligible profiles on macOS;
 `parameterizedCallableCount` reports those separately from the 17
 parameterless insertion calls. `canInsert` remains false for parameterized
 calls because a consumer must supply real arguments. The iOS resource producer
@@ -239,6 +243,61 @@ independently published `natural` enum value and hashes were retained. Private
 literal values, output names, UUIDs and full Shortcut bodies are absent.
 Provider version at original creation remains unknown; these profiles establish
 compiler wire compatibility, not installed Actions runtime acceptance.
+
+## Public issue parameter qualification
+
+Three original Apple iCloud exports linked from the provider's public issue
+tracker establish the additional image and notification wire shapes:
+
+| Public source | Observed action index | Original SHA-256 |
+| --- | ---: | --- |
+| [Issue 304](https://github.com/sindresorhus/Actions/issues/304) | 1 | `6439fd7e0d2c405e3b0c0949d135c7462294ea7056a2e8e2b5e55c49444076a6` |
+| [Issue 214](https://github.com/sindresorhus/Actions/issues/214) | 16 | `dea0989ac03859654a7f50319ebbb28dc611b1981d8ba47fa67fcf5f3d591783` |
+| [Issue 330](https://github.com/sindresorhus/Actions/issues/330) | 2 | `7f1c386ef62c32ad8976e203c93e78b5882cca46336d67374289555a944668f9` |
+
+These are issue-reporter reproduction workflows, not new runtime tests or proof
+of the installed provider version. Their workflow client versions differ, and
+the provider version at creation is unknown. The original record hashes, public
+share URLs and source positions are retained in the existing observation source;
+expiring asset URLs and workflow bodies are not distributed.
+
+`image` reuses the existing direct ActionOutput attachment contract.
+`count` remains a positive decimal **string**, even though discovery metadata
+describes a numeric parameter. No `excludeWhite` or `excludeBlack` default
+is inferred. Notification authoring requires all four observed arguments.
+`isTimeSensitive` accepts only JSON/Plist Boolean values; integers, real
+numbers and strings are refused. The other fourteen notification parameters,
+including timing, Duration and attachments, remain outside this profile.
+
+The three original main-app authoring descriptors contain
+`ActionRequiresAppInstallation: true`; the newly inspected native exports
+omit that optional field. Both evidence sources remain exact. Authored output
+is compared with the original 99-entry registry, while lossless import preserves
+the original native descriptor and UUIDs. Those are separate equality claims.
+
+Literal text uses the original dialect syntax. V2 ordinary strings preserve
+braces, apostrophes, quotes, Unicode, line endings and backslashes without
+interpolation. Legacy uses escaped ordinary strings when there are no braces,
+and raw single quotes for braces. A Legacy value combining braces with CR or a
+terminal backslash is refused explicitly; use V2 for that value. Invalid Plist
+characters and isolated UTF-16 surrogates are refused rather than rewritten.
+
+Focused qualification retained 49 static contract passes across the initial
+48-pass/one-stale-identity-expectation batch and its single corrected case.
+Both authored dialect products preserve exact typed values and reject 28
+causal product mutations. Four actual compiler refusals preserve prior output.
+The three original public workflows round-trip in both dialects with complete
+type-sensitive Plist equality, including descriptors, UUIDs and list order.
+Binary object-table byte identity is not claimed.
+
+The first compiler batch correctly exposed Legacy raw-CR normalization.
+Selecting its existing escaped-string path fixed this adapter issue without
+compiler changes. The failed receipt `b51c10c1` and all original/output
+bytes remain retained. Only the affected Legacy product and two literal
+controls were rerun; their receipt is
+`da5f6513df3ab41db5a425107d5d68fb4c386a2d8ab40396a2c8f993ba5156cc`.
+There were 19 actual CLI calls including the failed batch, and no Go build,
+signing, import into Shortcuts, notification delivery or native execution.
 
 ## Generate a call with observed arguments
 
@@ -381,19 +440,22 @@ The loader verifies this separately from the historical descriptor source and
 compares all 99 main-app metadata records with their original authoring facts.
 Full parameter metadata is retained without inventing native parameter encodings.
 
-`source/4.0.1/actions-app-native-descriptors.json` records eleven descriptor
-shapes observed in retained original binary-plist Shortcuts. Three match existing
-main-app records; eight establish additional extension descriptors. The first
-nine observations and all their original metadata remain byte-exact when the two
-public-author observations are removed and the original JSON format is restored. It contains
+`source/4.0.1/actions-app-native-descriptors.json` records fourteen descriptor
+shapes observed in retained original binary-plist Shortcuts. Six match existing
+main-app records; eight establish additional extension descriptors. The complete
+prior eleven-observation object is byte-exact when the three public-issue
+observations are removed and the original JSON format is restored. Its SHA-256
+remains `714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166`. It contains
 no original Shortcut bodies, user values, variable names or private filenames.
 Original input hashes and action positions preserve the evidence join. Its digest
-is `714d933668cd475760cb244e23eb743160533ffaf12eb6536924e12dd06ff166`.
-The descriptor rows are preserved; the five `parameterWireProfile` additions
+is `38fe5cac3550e7faea42604cd6b5da58746ac674c69f00ab040720672b0f8aeb`.
+The descriptor rows are preserved; the eight `parameterWireProfile` additions
 record the bounded observations used by the shared external declaration producer.
 The adapter checks that native descriptor identity agrees with the current
-metadata before adding authoring rows. It never adds an installation flag absent
-from an observed descriptor.
+metadata before adding authoring rows. New rows preserve optional descriptor
+fields exactly. Existing main-app authoring rows remain identical to the original
+99-entry extraction; their installation flag is not copied into native evidence
+that omits it, nor removed from the original authoring descriptor.
 
 To reproduce discovery from an authorized existing installation, write a new file:
 
@@ -473,7 +535,7 @@ the newly captured extension metadata and retained original native descriptors:
 `IsLowPowerModeIntent`, `IsOnlineIntent` and `SortListIntent`.
 Their discovery and descriptor gaps are resolved. The shared CLI/Skill and
 native palette consumers preserve the same default eligibility limits. General
-parameter coverage beyond the five observed profiles and signed runtime
+parameter coverage beyond the eight observed profiles and signed runtime
 qualification remain separate work; importing provider metadata does not perform a new
 installation or execution check.
 

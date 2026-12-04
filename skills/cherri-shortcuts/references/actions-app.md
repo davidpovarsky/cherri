@@ -120,8 +120,10 @@ sh "$SKILL_DIR/scripts/actions-app.sh" snippet appActionsCreateColorImage \
 Use only the supported `observedParameterProfile` returned by the shared catalog.
 Reference objects name existing source bindings; do not generate UUIDs or raw
 plist. Insert `sourceFragment` after its `requiredBindings` have been defined.
-The returned `standaloneSource` is null and `sourceBindingsVerified` is false:
-the producer identities must still be verified by compilation. Keep every
+For a fragment with references, `standaloneSource` is null and
+`sourceBindingsVerified` is false: the producer identities must still be verified
+by compilation. A profile containing only scalar literals can return a complete
+`standaloneSource`; that is still uncompiled. Keep every
 observed argument explicit even when the metadata calls it optional.
 
 Compile the combined source through `actions-app.sh compile` with
@@ -148,6 +150,35 @@ object rather than a JSON text literal. It does not insert a font default or
 make this parameterized call eligible for blank palette insertion. Provider activation and version checks still apply.
 The historical public workflows do not establish the Actions version at creation;
 compilation and lossless import are separate from native execution.
+
+### Public issue image and notification parameters
+
+Three additional profiles reuse the same original provider source and guard:
+`appActionsGetImageLocation(image)`,
+`appActionsGetDominantColorsOfImage(image, count)` and
+`appActionsShowNotification(title, subtitle, body, isTimeSensitive)`.
+
+Request image arguments as existing source references:
+`{"image":{"reference":"image"},"count":"3"}`.
+The color count is a decimal string, not a JSON number. Do not add white/black
+exclusion defaults. Notification arguments are three literal strings and one
+actual JSON Boolean, for example
+`{"title":"Title","subtitle":"Subtitle","body":"Body","isTimeSensitive":false}`.
+All four are required; timing, Duration, attachment and other unobserved fields
+remain unsupported. Request these through the same `snippet` command with
+both opt-in flags and a valid inventory.
+
+Preserve text exactly. V2 is required for a literal combining braces with CR or
+a terminal backslash, which Legacy cannot represent through the existing
+literal syntax; the consumer refuses that combination. Strings with invalid
+Plist characters or isolated UTF-16 surrogates are also refused.
+
+The public originals come from provider issue reports 304, 214 and 330. They
+prove observed shapes, not the provider's version at creation or native
+execution. Their optional installation flag is absent, while the original99
+authoring descriptors retain their existing flag. Keep both sources unchanged;
+lossless import and newly authored output have their respective original
+descriptor authorities. Compiling the notification profile does not send it.
 
 ## Hand off to the native iOS editor
 

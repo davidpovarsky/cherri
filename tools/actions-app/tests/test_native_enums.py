@@ -175,7 +175,7 @@ class NativeEnumContract(unittest.TestCase):
                          parameter["metadataEnum"]["metadataSourceSha256"])
         self.assertFalse(parameter["metadataEnum"]["nativeRuntimeVerified"])
         self.assertEqual(["ascending"], profiles[SORT_IDENTIFIER]["unobservedParameters"])
-        self.assertEqual(5, len(profiles))
+        self.assertEqual(8, len(profiles))
 
     def test_describe_supplies_metadata_choices_without_new_descriptors_or_defaults(self):
         result = CONSUMER.describe_action(ADAPTER, self.catalog, "SortListIntent")
