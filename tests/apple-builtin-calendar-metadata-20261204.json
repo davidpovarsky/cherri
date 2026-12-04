@@ -1,0 +1,244 @@
+{
+  "nativeDefinition": {
+    "ActionClass": "WFAddNewEventAction",
+    "ActionKeywords": "create|add|calendar",
+    "AppDefinition": {
+      "BundleIdentifier": "com.apple.mobilecal"
+    },
+    "Description": {
+      "DescriptionResult": "The new event",
+      "DescriptionSummary": "Creates a new event and adds it to the selected calendar."
+    },
+    "FillingProvider": "WFBundledActionProvider",
+    "InputPassthrough": false,
+    "Name": "New Event",
+    "Output": {
+      "Multiple": false,
+      "OutputName": "New Event",
+      "Types": [
+        "EKEvent"
+      ]
+    },
+    "ParameterSummary": {
+      "format": "Add ${WFCalendarItemTitle} from ${WFCalendarItemStartDate} to ${WFCalendarItemEndDate}"
+    },
+    "Parameters": [
+      {
+        "Class": "WFTextInputParameter",
+        "Description": "The title of this event.",
+        "Key": "WFCalendarItemTitle",
+        "Label": "Title",
+        "Optional": true,
+        "Placeholder": "Title",
+        "Prompt": "What’s the title of the event?",
+        "TextAlignment": "Right"
+      },
+      {
+        "Class": "WFTextInputParameter",
+        "Key": "WFCalendarItemLocation",
+        "Label": "Location",
+        "Optional": true,
+        "Placeholder": "optional",
+        "Prompt": "What’s the location of the event?",
+        "TextAlignment": "Right",
+        "TextContentType": "Location"
+      },
+      {
+        "Class": "WFCalendarPickerParameter",
+        "Description": "The calendar to add this event to.",
+        "HidesReadOnlyCalendars": true,
+        "Key": "WFCalendarDescriptor",
+        "Label": "Calendar",
+        "LegacyKey": "WFCalendarItemCalendar",
+        "Prompt": "On which calendar?"
+      },
+      {
+        "Class": "WFDateFieldParameter",
+        "Description": "Text representing the date this event begins. Examples: “tomorrow at 2”, “January 3”, “8:00pm”",
+        "DetectsAllDayDates": true,
+        "DisplaysAllDayString": true,
+        "HintDisplayMode": "WhileProcessing",
+        "Key": "WFCalendarItemStartDate",
+        "Label": "Start Date",
+        "Optional": true,
+        "Placeholder": "Tomorrow at noon",
+        "Prompt": "When does the event start?",
+        "ReactiveParameterKey": "WFCalendarItemEndDate",
+        "ResultType": "WFDetectedDate",
+        "TextAlignment": "Right"
+      },
+      {
+        "Class": "WFDateFieldParameter",
+        "Description": "Text representing the date this event finishes.",
+        "DetectsAllDayDates": true,
+        "DisplaysAllDayString": true,
+        "HintDisplayMode": "WhileProcessing",
+        "Key": "WFCalendarItemEndDate",
+        "Label": "End Date",
+        "Optional": true,
+        "Placeholder": "Tomorrow at 1pm",
+        "Prompt": "When does the event end?",
+        "ResultType": "WFDetectedDate",
+        "TextAlignment": "Right"
+      },
+      {
+        "Class": "WFSwitchParameter",
+        "DefaultValue": false,
+        "Description": "When enabled, the event takes place over an entire day and time is ignored.",
+        "Key": "WFCalendarItemAllDay",
+        "Label": "All Day",
+        "Prompt": "Is this an All Day event?"
+      },
+      {
+        "Class": "WFEnumerationParameter",
+        "Description": "Optionally, when to show an alert to notify me of this event.",
+        "DisallowedVariableTypes": [
+          "Variable"
+        ],
+        "Items": [
+          "None",
+          "At time of event",
+          "5 minutes before",
+          "15 minutes before",
+          "30 minutes before",
+          "1 hour before",
+          "2 hours before",
+          "1 day before",
+          "2 days before",
+          "1 week before",
+          "Custom"
+        ],
+        "Key": "WFAlertTime",
+        "Label": "Alert",
+        "Optional": true,
+        "Prompt": "When do you want to be alerted about the event?"
+      },
+      {
+        "Class": "WFTextInputParameter",
+        "Description": "Text representing the date when the alert should occur. Examples: “tonight at 7”, “March 7”",
+        "Key": "WFAlertCustomTime",
+        "Label": "Alert Time",
+        "Placeholder": "Tomorrow at 4pm",
+        "Prompt": "When should the alert happen?",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "WFAlertTime",
+            "WFParameterValue": "Custom",
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ],
+        "TextAlignment": "Right"
+      },
+      {
+        "Class": "WFTextInputParameter",
+        "Description": "Optionally, a description for this event.",
+        "Key": "WFCalendarItemNotes",
+        "Label": "Notes",
+        "Multiline": true,
+        "Optional": true,
+        "Placeholder": "Notes",
+        "Prompt": "What notes do you want to add to the event?"
+      },
+      {
+        "Class": "WFSwitchParameter",
+        "DefaultValue": true,
+        "Key": "ShowWhenRun",
+        "Label": "Show Compose Sheet"
+      }
+    ],
+    "RequiredResources": [
+      "WFCalendarAccessResource",
+      "WFContactAccessResource",
+      {
+        "RequiredResources": [
+          {
+            "WFParameterKey": "ShowWhenRun",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ],
+        "WFResourceClass": "WFUserInteractionResource"
+      }
+    ],
+    "UserInterfaceClasses": {
+      "AppKit": "WFCatalystHostingActionUserInterface",
+      "UIKit": "WFAddNewEventActionUIKitUserInterface"
+    }
+  },
+  "previousCatalog": {
+    "action": {
+      "custom": true,
+      "description": "Add a new calendar event.",
+      "insertionSnippet": "addEvent(<#title#>)",
+      "name": "addEvent",
+      "parameters": [
+        {
+          "key": "WFCalendarItemTitle",
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "key": "WFCalendarItemStartDate",
+          "name": "startDate",
+          "optional": true,
+          "type": "variable"
+        },
+        {
+          "key": "WFCalendarItemEndDate",
+          "name": "endDate",
+          "optional": true,
+          "type": "variable"
+        },
+        {
+          "key": "WFCalendarItemAllDay",
+          "name": "allDay",
+          "optional": true,
+          "type": "bool"
+        },
+        {
+          "key": "WFCalendarItemLocation",
+          "name": "location",
+          "optional": true,
+          "type": "text"
+        },
+        {
+          "key": "WFCalendarDescriptor",
+          "name": "calendar",
+          "optional": true,
+          "type": "variable"
+        },
+        {
+          "key": "WFCalendarItemNotes",
+          "name": "notes",
+          "optional": true,
+          "type": "text"
+        },
+        {
+          "key": "WFAlertTime",
+          "name": "alertTime",
+          "optional": true,
+          "type": "text"
+        },
+        {
+          "key": "WFAlertCustomTime",
+          "name": "alertCustomTime",
+          "optional": true,
+          "type": "variable"
+        }
+      ],
+      "shortcutIdentifier": "is.workflow.actions.addnewevent",
+      "subcategory": "Calendars",
+      "title": "Add Event"
+    },
+    "sha256": "ae688ec325c5e61d24f6917d59d3cc6dd3c1d5d43c781ca1894084d77f2ce7f3",
+    "sourceCommit": "ffa37ee1a03047ed5a904e563d04485cecc147f4"
+  },
+  "source": {
+    "actionSerializationObserved": false,
+    "evidenceTier": "original provider metadata; action-specific Apple serialization and execution not observed",
+    "nativeJSONSHA256": "26f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3",
+    "nativeOSBuild": "26A428",
+    "nativePlatform": "macOS 27.0",
+    "runtimeExecuted": false
+  }
+}
