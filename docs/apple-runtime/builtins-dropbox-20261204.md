@@ -54,18 +54,16 @@ native token-string codec and Boolean/enum fields use original scalar handling.
 Both results remain consumable through the compiler's original generated
 output references. No descriptor, bundle ID, team ID or UUID is fabricated.
 
-## Qualification boundary
+## Qualification and remaining acceptance
 
-The focused component gate will check canonical metadata, both authoring
-frontends, exact native field types and absence, positive and causal negative
-inputs, file-output bindings, and strict whole-workflow XML/binary import
-round-trips through the existing hybrid/lossless pipeline. The original
-all-optional V2 absent-parameter shape may require exact native fallback;
-that preservation is distinct from named authoring support.
+The exact implementation commit `0c1a1628009cf2ac7878adafaf0337d4433261b8` passed the original hosted Linux component gate in [run 47416431969](https://github.com/davidpovarsky/cherri/actions/runs/47416431969). The separate fixed controller was `33c2aa983e1eb52086a3b0edeb3d98d69a8302ed`, using Go 1.24.13 on Linux amd64.
 
-At source preparation, these tests are **NOT RUN**. Metadata and existing
-archive observations do not prove Dropbox authentication, account access,
-network behavior, UI presentation, file mutation, or action execution. No
-Dropbox service operation, Apple runtime invocation, signing, simulator or
-device run is part of this component. No per-platform minimum version is
-claimed from the macOS inventory.
+The original build, canonical catalog export and language-schema generator passed. The export contains 539 canonical entries and 423 distinct all-entry identifiers; these totals do not establish complete Apple coverage. All 8,812 physical source files were unchanged before and after. All 18 owned commands exited successfully, with their original stdout/stderr and cleanup receipts retained.
+
+Exactly 214 leaf cases and 27 actual parents passed: 241 unique named tests, with zero failures, skips, unexpected or unterminated cases. The 176 strict whole-tree round-trip cells cover XML/binary import, hybrid/lossless fidelity and Legacy/V2 recompilation. The suite also verifies native scalar and dynamic-text wire types, omitted fields and nil holes, both file output bindings, canonical/derived schema metadata, causal invalid-input refusals and unchanged existing save callables. Counts are unique identities, not sums of repeated events.
+
+The all-optional V2 absent-parameter shape intentionally retains exact native fallback. Explicit supported variants require verified named import; unknown native fields or mode values retain exact fallback and whole-tree equality. The generic importer and its absence behavior are unchanged.
+
+Machine-readable qualification: [builtins-dropbox-qualification-20261204.json](builtins-dropbox-qualification-20261204.json). The complete original artifact has 78 verified members (40,807,953 bytes), ZIP SHA256 `eb593ad616c09c1bcb7d7b02226a85f1953efcff8615cf9f091b7898dd07caeb`. Original receipt: `0698717f475199ab6a56852bf96b2972f27f79e46430d39a0151ebea98ae4a1e`. Independent root intake: `d92d455107d48196868dc54f238b046911d16db6bfc18d6b0c7514991cb1351b`. Component-owner readback `dab010d3e940b53226984b327828ceab765ce564ca921a8bd37a6b16c12bf61e` verified those existing receipts without another test run.
+
+This qualifies compiler authoring and exact native-wire preservation. It does not prove Dropbox authentication, account access, network behavior, picker presentation, file mutation or action execution. Apple runtime, Dropbox service execution, signing, simulator and device acceptance remain **NOT RUN**. No per-platform minimum version is inferred from the macOS inventory. Shared generated consumers remain subject to the integration owner's coherent generation and acceptance.
