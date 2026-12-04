@@ -1,3 +1,9 @@
+## 2026-12-04 — Pure Reminder Images attachment extension
+
+- Source acbd7c73aa11b37f47d6ed3331d086c7a51704bb adds the opt-in original-DSL `pureSetReminderImages(reminder, images)` module and a strict full-document attachment/reference gate. It emits the retained native Images/Set keys without ValueLabel.
+- Actual focused result: seven corrected compiler calls with exits 0/0/1/1/1/0/0 and eleven distinct methods PASS in a separate zero-compiler artifact continuation. The earlier parser failure makes eight actual compiler calls; both earlier failed qualifications remain retained. Full nine-action/four-setter/eight-UUID/eight-link graphs and original headers were checked.
+- See `tools/pure-pack-reminder-images` for include/validator usage and the authored result summary. Synthetic Reminder targets and compiled photo selectors carry no native content/runtime credit. The existing 30-module/16-profile package and checked consumer remain unchanged; additive release integration is separate.
+
 ## 2026-12-04 — Checked consumer for the composed Pure Pack
 
 `tools/pure-pack-consumer` stages an authored project with the real index and
