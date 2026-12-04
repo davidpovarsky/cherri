@@ -479,14 +479,18 @@
         "actions/math.cherri",
         "action.go",
         "internal/language/lower/lower.go",
-        "internal/language/lower/loop_index.go"
+        "internal/language/lower/loop_index.go",
+        "builtin_enum_native_test.go",
+        "tests/apple-builtin-enums-metadata-20261204.json",
+        "docs/apple-runtime/builtins-enums-20261204.md"
       ],
       "firstForkCommit": "ea304e0217d18e28ac63a9de575a751221d238f1",
       "change": "Added 'Modulus' operation to calculationOperation enum, changed operandTwo key to WFScientificMathOperand and mirrored WFMathOperand in makeActionParams.",
       "reason": "Modulus operations and modern scientific operand serialization in real shortcuts.",
       "evidence": "batch-14 corpus evidence in Shortcut Color_Glyph Editor.",
       "notes": [
-        "Further refined in P10R12 under entry 'prompt' (bbb83df02e0707a222f49c745dcd04b136df7818): multiline Bool alignment, nil default guard, typed WFAskActionDefaultAnswer* switching, and urlAnswer removal."
+        "Further refined in P10R12 under entry 'prompt' (bbb83df02e0707a222f49c745dcd04b136df7818): multiline Bool alignment, nil default guard, typed WFAskActionDefaultAnswer* switching, and urlAnswer removal.",
+        "Scientific enum component evidence: tests/apple-builtin-enums-metadata-20261204.json and docs/apple-runtime/builtins-enums-20261204.md; receipt SHA-256 0683a87ad711735bcbe42a77de94686d7b5fa72b7db75ec24559833c7ff99619. Per-option iOS availability and native action execution remain unverified."
       ],
       "supersededByUpstream": null,
       "history": [
@@ -499,6 +503,11 @@
           "milestone": "P10R15 F02",
           "commit": "6d9a6f3b1c7900ecffda75b1882e9276ef45f6d6",
           "summary": "Reuse the existing native subtraction encoding to convert modern named loop indices from Apple's one-based Repeat Index to zero-based, with exact owner and captured output. Legacy spelling and raw native indices bypass this compiler-owned conversion. See the dedicated infrastructure entry and retained local proof; native fixed replay pending."
+        },
+        {
+          "milestone": "CHERRI-ACTION-COVERAGE-PRO native scientific enums",
+          "commit": "19f868321f8ec1a250973eea53f21f42e84ca17d",
+          "summary": "Correct four scientific-operation choice spellings to original Apple metadata x^3, x^y, ln(x) and cos(x), preserving the other eleven choices and original Modulus/operand mirroring. Native-wire component gate passed 160 distinct test names and 128 strict XML/binary hybrid/lossless cells, including causal old-spelling rejection and exact unknown-native fallback. PRIMARY must adopt these data changes through its embedded-source mechanism to preserve the unchanged U01 declaration boundary; no global or native device acceptance is claimed."
         }
       ]
     },
@@ -2459,6 +2468,31 @@
         "Original compiler, catalog and schema generator plus 161 named focused tests passed, including the previous 115 cases. Strict XML/binary Legacy/V2 round-trip and native parameter/descriptor comparisons passed.",
         "Native action execution NOT_RUN; full Apple workflow export NOT_OBSERVED. Metadata serialization and compiler verification do not establish device acceptance.",
         "Conservatively Mac-only: the bounded original iOS 27/24A434 Shortcuts metadata contains GenerateShortcutAction but not StopWorkflowAction. This inventory absence is not proof of universal iOS unsupported status."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "getDeviceDetail",
+      "identifier": "is.workflow.actions.getdevicedetails",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-extended",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/device.cherri",
+      "forkLocations": [
+        "actions/device.cherri",
+        "builtin_enum_native_test.go",
+        "tests/apple-builtin-enums-metadata-20261204.json",
+        "docs/apple-runtime/builtins-enums-20261204.md"
+      ],
+      "firstForkCommit": "19f868321f8ec1a250973eea53f21f42e84ca17d",
+      "change": "Add the exact native System Build Number and Device Is Locked choices while preserving the ten existing choices, identifier, wire key, requiredness and return contract.",
+      "reason": "Original Apple bundled-action metadata declares these two supported device-detail choices, absent from the previous canonical enum domain.",
+      "evidence": "Complete native definition SHA-256 26f3c9dfe4d115728f3a05c8d0fe8eead1a5f9ecc34cd577e38bfefcb7c6c8a3 and previous catalog SHA-256 ae688ec325c5e61d24f6917d59d3cc6dd3c1d5d43c781ca1894084d77f2ce7f3 are projected in tests/apple-builtin-enums-metadata-20261204.json. Exact focused compiler and round-trip receipts are documented in docs/apple-runtime/builtins-enums-20261204.md.",
+      "notes": [
+        "Native-wire component qualification passed 160 distinct named tests, including 128 strict XML/binary hybrid/lossless cells. This count includes scientific-operation coverage and is not added again per action.",
+        "PRIMARY owns required embedded-source adoption so the original U01 protected declarations and allowlist remain intact. This component does not establish global integrated acceptance.",
+        "The source establishes observed macOS metadata, not per-option iOS availability or introduction versions. No native action serialization, device query, signing or Apple runtime was performed."
       ],
       "supersededByUpstream": null,
       "history": []
