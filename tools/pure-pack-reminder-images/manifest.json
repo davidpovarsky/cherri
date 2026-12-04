@@ -1,6 +1,6 @@
 {
   "schema": "pure-reminder-images-module/1",
-  "status": "SOURCE_CANDIDATE_ORIGINAL_ARTIFACT_CONTINUATION_PENDING",
+  "status": "QUALIFIED_ORIGINAL_PURE_ARTIFACTS_STANDALONE",
   "module": {
     "path": "reminder_images_setter.cherri",
     "bytes": 372,
@@ -194,10 +194,16 @@
     "consumerReleaseLockChanged": false
   },
   "verification": {
-    "status": "PENDING_ORIGINAL_ARTIFACT_CONTINUATION",
-    "plannedCompilerInvocations": 7,
-    "plannedOriginalArtifactMethods": 11,
-    "nativeRuntimeCredit": false,
+    "status": "PASS_ORIGINAL_PURE_ARTIFACTS",
+    "actualCompilerInvocations": 8,
+    "correctedBatchCompilerInvocations": 7,
+    "artifactOnlyNewCompilerInvocations": 0,
+    "testsExecuted": 11,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "compileWireComparisonPassed": false,
+    "artifactWireComparisonPassed": true,
     "initialAttempt": {
       "status": "FAIL",
       "compilerInvocations": 1,
@@ -224,10 +230,23 @@
       "testsExecuted": 0,
       "artifactPreflightFailure": "The original ShortcutInput header flag is true; the prior oracle expected baseline false."
     },
-    "plannedContinuation": {
-      "compilerInvocations": 0,
+    "artifactContinuation": {
+      "status": "PASS_EXISTING_ORIGINAL_ARTIFACTS_REMINDER_IMAGES",
+      "resultSHA256": "e9658eb44d588a073448b5d3d8009ba4d038039c7e513d9242a54ac847343d15",
+      "newCompilerInvocations": 0,
       "firstOriginalArtifactMethods": 11,
-      "totalHistoricalCompilerCalls": 8
-    }
+      "allOriginalAndSourceBytesUnchanged": true,
+      "usesSameFourOriginalPlists": true,
+      "currentSourceInputs": 20,
+      "immutablePreviousSourceInputs": 20,
+      "originalProducerSourceFiles": 112,
+      "retainedInputs": 147
+    },
+    "independentOriginalOutputPeerSHA256": "137cac1f5452d78a66797b0519a515cb73771bc3f62bfe5440d35bc26dec1457",
+    "implementationCommit": "acbd7c73aa11b37f47d6ed3331d086c7a51704bb",
+    "nativeRuntimeCredit": false,
+    "runtimeReminderTypeValidated": false,
+    "runtimeImageContentsValidated": false,
+    "packageIntegration": "STANDALONE_NOT_IN_CLOSED_30_MODULE_16_PROFILE_RELEASE"
   }
 }

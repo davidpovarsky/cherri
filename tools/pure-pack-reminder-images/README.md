@@ -5,17 +5,11 @@ original Pure action DSL. Both arguments use the original variable attachment
 encoder. The companion validator checks the resulting Images setter and its
 references; it never repairs or rewrites a Shortcut.
 
-**Current qualification: pending original-artifact checks.** The first
-acceptance invocation exited 1 before producing a Shortcut because the fixture
-explicitly included actions/basic, which original Pure already includes.
-Its failure, zero executed methods and six unstarted cases are retained.
-The corrected seven-case batch then completed with the expected compiler exits,
-but its artifact preflight stopped before the eleven methods: the oracle expected
-a false header flag even for the genuine ShortcutInput case. The retained
-original output and original encoder require that flag to be true. A separately
-reviewed artifact-only continuation will use those same outputs and an immutable
-snapshot of their twenty source inputs; no compiler replay is planned.
-The outcomes and evidence boundary are in qualification.json.
+**Focused result: 11 original-artifact methods passed, with no failures, errors
+or skips.** The corrected seven-fixture batch produced the expected compiler
+exits. An artifact-only continuation checked those same four original unsigned
+files without another compiler invocation. Both earlier failed attempts remain
+retained, as described below and in qualification.json.
 
 ## Native contract and scope
 
@@ -60,9 +54,10 @@ This is a call-site fragment: reminder must already be a named action output
 that provides the intended Reminder at runtime. The two native content types are
 not established by this fragment or by the wire validator.
 
-Compile with the unchanged original Pure compiler and keep the unsigned file
-unpublished until the gate succeeds:
+Compile with the unchanged original Pure compiler, then validate the unsigned
+file before using it:
 
+    cherri path/to/source.cherri --no-ansi --skip-sign
     python3 -I -B tools/pure-pack-reminder-images/verify_reminder_images.py path/to/source_unsigned.shortcut
 
 The module and tools/pure-pack-setters/verify_title_setters.py must retain their
@@ -85,7 +80,7 @@ release may pin this component and update package/consumer release locks.
 No existing component, integration, consumer, service or launcher is changed
 here. Do not label this component alone as a 31-module or 17-profile installation.
 
-## Bounded qualification and pending artifact checks
+## Bounded qualification and retained failures
 
 The corrected batch executed seven fixture invocations: acceptance and the original producer
 baseline; the original missing editReminder action; rejected string and
@@ -94,11 +89,11 @@ must reject. The actual compiler exits are 0/0/1/1/1/0/0.
 
 The corrected batch used a new output directory. The chronology contains eight
 actual compiler calls: the original parser failure plus seven new calls.
-The artifact-only continuation will run the eleven methods for the first time;
-it does not run the compiler. Both earlier failed qualification results remain.
+The artifact-only continuation ran the eleven methods for the first time;
+it did not run the compiler. Both earlier failed qualification results remain.
 
-The eleven focused methods use those same original artifacts. An independent
-oracle compares every action, parameter and scalar type, the entire original
+The eleven focused methods used those same original artifacts. The complete
+oracle compared every action, parameter and scalar type, the entire original
 header, eight unique UUIDs and eight backward references. The acceptance graph
 contains nine actions: two synthetic target producers, two original photo
 selectors, four Images setters and original Nothing. Repeated and chained
@@ -114,3 +109,40 @@ All source, producer, fixture copies, streams and failed outcomes are retained.
 
 Native Reminder/Photos execution, signing, physical iPadOS, dynamic image content,
 the remaining special actions and whole-project acceptance remain open.
+
+### Original chronology
+
+| Attempt | Actual work | Original outcome |
+| --- | --- | --- |
+| Initial qualification | One acceptance compiler invocation | Exit 1: the fixture explicitly included actions/basic, which original Pure prepends automatically. No artifact or named test method was produced; six cases were not started. |
+| Corrected qualification | Seven compiler invocations | Exits 0/0/1/1/1/0/0. Four unsigned artifacts were retained. The artifact preflight then failed before the eleven methods because the old oracle expected the baseline false header flag for ShortcutInput. |
+| Artifact continuation | Zero compiler invocations; eleven first-time methods against the same four files | 11 PASS, zero failures/errors/skips; original source and output bytes stayed unchanged. |
+
+The first correction removed only the duplicate basic include from two fixtures.
+The second corrected only the expected ShortcutInput header to the original
+Boolean true and added an explicit immutable source snapshot for authenticating
+the old compiler receipt. The original encoder sets this flag when ShortcutInput
+is referenced. The module, wire gate, seven corrected fixtures and all eleven
+method bodies stayed unchanged during the artifact continuation.
+
+The compile receipt retains its original wireComparisonPassed: false because
+compilation alone did not establish wire acceptance. The later artifact result
+records its separate successful comparison. Eight actual compiler calls include
+the first failed call; this is not eight successful compilations or a new native
+execution.
+
+## Source and evidence attribution
+
+Implementation commit: acbd7c73aa11b37f47d6ed3331d086c7a51704bb. The canonical tree
+readback matched all 8,948 leaves and all fourteen component bodies. This is owner
+publication verification, separate from the independent original-output review.
+The latter checked 402 conditions across 287 full-file reads without importing
+or replaying the product, compiler or tests. Raw originals are retained outside
+the public repository; the published qualification file is an authored summary.
+
+The private original archive was read back byte-for-byte and durably saved. It
+contains 158 original evidence files plus its inventory. Forty-four exact
+Git-backed source copies are indexed by canonical source identity instead
+of duplicated; all unique preimages, process receipts, streams, unsigned
+outputs and full independent reviews are preserved. Archival custody and
+canonical publication are owner verification, separate from the output peer.
