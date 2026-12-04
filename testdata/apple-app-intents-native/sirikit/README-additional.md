@@ -98,14 +98,42 @@ macOS incompatibility. No per-action minimum version was found, and no minimum
 is inferred from framework, model or tool versions. A 27.0 target in a
 synthetic test is the test's target, not a newly declared action requirement.
 
-**Verification status:** source prepared; independent source peer and focused
-Linux compiler gate pending. The planned gate covers all six identities,
-metadata/default/enum projection, exact omission and literal input encoding,
-Schooltime output UUID binding, complete XML/binary Legacy/V2 round trips,
-causal negative inputs, conservative platform rejection and unknown native
-fallback. Every composition is explicitly labelled metadata-derived or
-synthetic. The previous three actions and their 71/7 and 21/24 test evidence
-are unchanged and are not replayed or added to this component's counts.
+**Verification status:** the isolated Linux compiler gate passed on the exact
+implementation commit
+[9f4eb7c4ac0203a33afd87dbf7f1eafd8b6cf23b](https://github.com/davidpovarsky/cherri/commit/9f4eb7c4ac0203a33afd87dbf7f1eafd8b6cf23b).
+The [original CI run](https://github.com/davidpovarsky/cherri/actions/runs/47422249997)
+used controller fbc6a3cc31ebad3e1704a557d1d995590a36a1da and Go 1.24.13
+on Linux/amd64. Its original receipt records completion at
+2026-12-04T20:49:37.791941Z.
+
+All 180 focused leaves and 26 actual parent tests passed: 206 named tests,
+with no failures, skips, unexpected tests or unterminated tests. The original
+compiler build, 547-entry canonical catalog and original schema generator
+also passed. The count includes all canonical entries and compiler constructs;
+it is not an App Intent eligibility denominator. All 18 owned commands exited
+successfully and their process groups were absent after cleanup. All 8,814
+physical source records remained identical before and after the gate.
+
+The tests cover all six identities, metadata/default/enum projection, exact
+omission and literal input encoding, Schooltime output UUID binding, complete
+XML/binary Legacy/V2 round trips, causal negative inputs, conservative
+platform rejection and unknown native fallback. Every composition is
+explicitly labelled metadata-derived or synthetic. The prior three actions
+and their 71/7 and 21/24 test evidence are unchanged; those groups and previous
+App Intent/Delete suites were not replayed or added to this component's counts.
+
+| Qualification evidence | SHA256 |
+| --- | --- |
+| Independent source peer | a88f425cfb5f3c011e40c8b66d8dbefe51c61e68fc1af912d9900f18f50016c7 |
+| Independent controller peer | 54460e00681db42aaa3b2af940be02ec45c2af39f40b486bf9422cca4240a3cf |
+| Original CI receipt | 2f638d4d8429871f7ee95deddae590577f20a7aa91e42146db235a72556b2f67 |
+| Independent original-artifact intake | 6df72ac493e22d648994b5127a0c8f36b0a1c276ab91119d192f397ce0ee153c |
+| Original artifact ZIP, 78 members | 7c02da51e4aa94b5b6f7fd8555e12d58da7825a8b889bd1e2a7fc11b5d037180 |
+| Original 547-entry catalog | 43e4e94a048cc0da5fa85777faeda9b5b8e5d336cf7919f5dc883bababad7f16 |
+
+The retained artifact has 78 original files totaling 40,556,907 bytes. Its
+17,606,676-byte ZIP and original streams remain in protected evidence custody.
+No compiler or native action was replayed to create this qualification record.
 
 The accepted existing family factory, parser, generic codecs/importers,
 Nothing/outputMode semantics and shared generated consumers are unchanged.
