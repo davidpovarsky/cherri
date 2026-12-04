@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `378d23912e98d11fe5da550de96f1715407f0754a2f29cd3593a2c7f4dd4b8c5`  
-**Total Actions:** 505  
+**Schema Fingerprint:** `27c3a5ad6235650906316c54a006430ef48e53f06c5ea841c97ed60ab0acba67`  
+**Total Actions:** 549  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -14,16 +14,19 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Calendar](#module-calendar) (10 actions)
 - [Contacts](#module-contacts) (4 actions)
 - [Controlflow](#module-controlflow) (7 actions)
-- [Device](#module-device) (9 actions)
-- [Documents](#module-documents) (6 actions)
-- [General](#module-general) (440 actions)
+- [Device](#module-device) (19 actions)
+- [Documents](#module-documents) (23 actions)
+- [General](#module-general) (446 actions)
 - [Intelligence](#module-intelligence) (1 actions)
+- [Location](#module-location) (1 actions)
 - [Mac](#module-mac) (1 actions)
-- [Math](#module-math) (3 actions)
-- [Media](#module-media) (3 actions)
+- [Math](#module-math) (4 actions)
+- [Media](#module-media) (6 actions)
 - [Pdf](#module-pdf) (1 actions)
+- [Scripting](#module-scripting) (3 actions)
 - [Settings](#module-settings) (5 actions)
-- [Shortcuts](#module-shortcuts) (4 actions)
+- [Sharing](#module-sharing) (1 actions)
+- [Shortcuts](#module-shortcuts) (6 actions)
 - [Text](#module-text) (4 actions)
 - [Web](#module-web) (3 actions)
 
@@ -444,6 +447,27 @@ setVariable()
 
 ## Module: Device
 
+### `getOnScreenContext`
+
+**Title:** Get What's On Screen  
+**Apple Identifier:** `is.workflow.actions.getonscreencontext`  
+**Returns:** `List<AnyContent>`  
+
+Finds visible on-screen content of the selected type. Scope is a macOS option. Arguments must be literal values; limit is an integer from 1 through 100. Requires on-screen content access.
+
+```cherri
+getOnScreenContext(contentType?: Text = "Images", scope?: Text = "All Visible", limitEnabled?: Bool = false, limit?: Number = 5) -> List<AnyContent>
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `contentType` | `Text` | No | `Images` | `WFOnScreenContextResultType` | Calendar Events, Contacts, Email Addresses, Files, Images, Mail, Messages, Notes, Phone Numbers, Postal Addresses, Reminders, Text, URLs, Voice Memos, Web Pages |
+| `scope` | `Text` | No | `All Visible` | `WFOnScreenContextScope` | All Visible, Focused App Only |
+| `limitEnabled` | `Bool` | No | `false` | `WFOnScreenContextLimitEnabled` | - |
+| `limit` | `Number` | No | `5` | `WFOnScreenContextLimit` | - |
+
+---
+
 ### `hideAllApps`
 
 **Title:** Hide Apps  
@@ -520,13 +544,32 @@ killApp(appID: Text)
 Open an app.
 
 ```cherri
-openApp(appID: Text, slideOver?: Bool)
+openApp(appID: Text, slideOver?: Bool, windowingFormat?: Text)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `appID` | `Text` | Yes | - | `WFAppIdentifier` | - |
 | `slideOver` | `Bool` | No | - | `WFOpenInSlideOver` | - |
+| `windowingFormat` | `Text` | No | - | `WFWindowingFormat` | Full Screen, Left, Right, Top, Bottom, Top Leading, Top Trailing, Bottom Leading, Bottom Trailing, Left Third, Middle Third, Right Third |
+
+---
+
+### `pingMyIPhone`
+
+**Title:** Ping My iPhone  
+**Apple Identifier:** `com.apple.NanoSettings.NPRFPingMyPhoneIntent`  
+
+Plays a sound on the paired iPhone. Lights controls whether its flashlight pulses.
+
+```cherri
+pingMyIPhone(lights: Text, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `lights` | `Text` | Yes | - | `state` | off, on |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
 
 ---
 
@@ -583,6 +626,159 @@ searchSpotlight(criteria: Text)
 
 ---
 
+### `setWatchAlwaysOn`
+
+**Title:** Set Always On  
+**Apple Identifier:** `com.apple.NanoSettings.NPRFSetAlwaysOnIntent`  
+
+Sets or toggles Always On display on the paired Apple Watch. State applies to the set operation.
+
+```cherri
+setWatchAlwaysOn(operation: Text, state?: Text, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | set, toggle |
+| `state` | `Text` | No | - | `state` | off, on |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setWatchAutoLaunchAudioApps`
+
+**Title:** Set Auto-Launch Audio Apps  
+**Apple Identifier:** `com.apple.NanoSettings.NPRFSetAutoLaunchAudioAppsIntent`  
+
+Sets or toggles Auto-Launch Audio Apps on the paired Apple Watch. State applies to the set operation.
+
+```cherri
+setWatchAutoLaunchAudioApps(operation: Text, state?: Text, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | set, toggle |
+| `state` | `Text` | No | - | `state` | off, on |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setWatchFlashlight`
+
+**Title:** Set Flashlight  
+**Apple Identifier:** `com.apple.NanoSettings.NPRFSetFlashLightIntent`  
+
+Sets or toggles the flashlight on the paired Apple Watch. State applies to the set operation.
+
+```cherri
+setWatchFlashlight(operation: Text, state?: Text, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | set, toggle |
+| `state` | `Text` | No | - | `state` | off, on |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setWatchSchooltime`
+
+**Title:** Set Schooltime  
+**Apple Identifier:** `com.apple.NanoSettings.NPRFSetSchoolTimeIntent`  
+**Returns:** `Text`  
+
+Sets or toggles Schooltime on the paired Apple Watch and returns its state as text. State applies to the set operation.
+
+```cherri
+setWatchSchooltime(operation: Text, state?: Text, showWhenRun?: Bool) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | set, toggle |
+| `state` | `Text` | No | - | `state` | off, on |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setWatchSilentMode`
+
+**Title:** Set Silent Mode  
+**Apple Identifier:** `com.apple.NanoSettings.NPRFSetSilentModeIntent`  
+
+Sets or toggles Silent Mode on the paired Apple Watch. State applies to the set operation.
+
+```cherri
+setWatchSilentMode(operation: Text, state?: Text, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | set, toggle |
+| `state` | `Text` | No | - | `state` | off, on |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setWatchTheaterMode`
+
+**Title:** Set Theater Mode  
+**Apple Identifier:** `com.apple.NanoSettings.NPRFSetTheaterModeIntent`  
+
+Sets or toggles Theater Mode on the paired Apple Watch. State applies to the set operation.
+
+```cherri
+setWatchTheaterMode(operation: Text, state?: Text, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | set, toggle |
+| `state` | `Text` | No | - | `state` | off, on |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setWatchWakeOnWristRaise`
+
+**Title:** Set Wake on Wrist Raise  
+**Apple Identifier:** `com.apple.NanoSettings.NPRFSetWakeOnWristRaiseIntent`  
+
+Sets or toggles Wake on Wrist Raise on the paired Apple Watch. State applies to the set operation.
+
+```cherri
+setWatchWakeOnWristRaise(operation: Text, state?: Text, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | set, toggle |
+| `state` | `Text` | No | - | `state` | off, on |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setWatchWaterLock`
+
+**Title:** Set Water Lock  
+**Apple Identifier:** `com.apple.NanoSettings.NPRFSetWaterLockIntent`  
+
+Sets or toggles Water Lock on the paired Apple Watch. State applies to the set operation.
+
+```cherri
+setWatchWaterLock(operation: Text, state?: Text, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | set, toggle |
+| `state` | `Text` | No | - | `state` | off, on |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
 ### `splitApps`
 
 **Title:** Split Apps  
@@ -604,6 +800,182 @@ splitApps(firstAppID: Text, secondAppID: Text, ratio?: Text = "half")
 
 ## Module: Documents
 
+### `appendToDropboxFile`
+
+**Title:** Append to Dropbox Text File  
+**Apple Identifier:** `is.workflow.actions.dropbox.appendfile`  
+**Returns:** `AnyContent`  
+
+Adds text to a Dropbox file and returns the file. Mode accepts Append or Prepend. Omitting mode or newLine leaves the native defaults Append and true to Apple. If the file does not exist, Apple creates it. Requires a Dropbox account configured in Shortcuts.
+
+```cherri
+appendToDropboxFile(path: Text, text: Text, mode?: Text, newLine?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `path` | `Text` | Yes | - | `WFFilePath` | - |
+| `text` | `Text` | Yes | - | `WFInput` | - |
+| `mode` | `Text` | No | - | `WFAppendFileWriteMode` | Append, Prepend |
+| `newLine` | `Bool` | No | - | `WFAppendOnNewLine` | - |
+
+---
+
+### `changeBookAppearance`
+
+**Title:** Change Book Appearance  
+**Apple Identifier:** `com.apple.iBooksX.BookReaderChangeThemeIntent`  
+
+Changes an appearance setting or theme for the open book. Omit the operation to use the Books default.
+
+```cherri
+changeBookAppearance(changeOperation?: Text, setting?: Text = "lightMode")
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `changeOperation` | `Text` | No | - | `changeOperation` | disable, enable, toggle |
+| `setting` | `Text` | No | `lightMode` | `setting` | lightMode, darkMode, theme1, theme2, theme3, theme4, theme5, theme6 |
+
+**App Intent:** `BookReaderChangeThemeIntent` (Bundle: `com.apple.iBooksX`)
+
+---
+
+### `changeNotesFolderView`
+
+**Title:** Change Notes Folder View  
+**Apple Identifier:** `com.apple.Notes.ChangeFolderSettingLinkAction`  
+
+Enables, disables, or toggles a Notes folder view setting.
+
+```cherri
+changeNotesFolderView(changeOperation: Text, setting: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `changeOperation` | `Text` | Yes | - | `changeOperation` | disable, enable, toggle |
+| `setting` | `Text` | Yes | - | `setting` | galleryView, listView |
+
+**App Intent:** `ChangeFolderSettingLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `changeNotesSetting`
+
+**Title:** Change Notes Setting  
+**Apple Identifier:** `com.apple.Notes.ChangeSettingLinkAction`  
+
+Enables, disables, or toggles a Notes setting.
+
+```cherri
+changeNotesSetting(changeOperation: Text, setting: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `changeOperation` | `Text` | Yes | - | `changeOperation` | disable, enable, toggle |
+| `setting` | `Text` | Yes | - | `setting` | autoConvertToTag, autoSortCheckedItems, localAccount, mentionNotifications, resumeLastQuickNote |
+
+**App Intent:** `ChangeSettingLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `closeNotesView`
+
+**Title:** Close Notes View  
+**Apple Identifier:** `com.apple.Notes.CloseAppLocationLinkAction`  
+
+Closes the selected Notes view.
+
+```cherri
+closeNotesView(target: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `Text` | Yes | - | `target` | attachmentBrowser, folderList |
+
+**App Intent:** `CloseAppLocationLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `createJournalAudioEntry`
+
+**Title:** Create Audio Journal Entry  
+**Apple Identifier:** `com.apple.journal.CreateEntryAudioIntent`  
+
+Opens Journal to create a new audio entry.
+
+```cherri
+createJournalAudioEntry()
+```
+
+**App Intent:** `CreateEntryAudioIntent` (Bundle: `com.apple.journal`)
+
+---
+
+### `createNotesFolder`
+
+**Title:** Create Notes Folder  
+**Apple Identifier:** `com.apple.Notes.CreateFolderLinkAction`  
+**Returns:** `AnyContent`  
+
+Creates a folder in Notes.
+
+```cherri
+createNotesFolder(name?: Text, open?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
+
+**App Intent:** `CreateFolderLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `createNotesTag`
+
+**Title:** Create Notes Tag  
+**Apple Identifier:** `com.apple.Notes.CreateTagLinkAction`  
+**Returns:** `AnyContent`  
+
+Creates a tag in Notes.
+
+```cherri
+createNotesTag(name?: Text, open?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
+
+**App Intent:** `CreateTagLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `emphasizeNotesSelection`
+
+**Title:** Emphasize Notes Selection  
+**Apple Identifier:** `com.apple.Notes.EmphasisLinkAction`  
+
+Applies an emphasis color to selected text in Notes.
+
+```cherri
+emphasizeNotesSelection(color: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `color` | `Text` | Yes | - | `emphasisColor` | body, purple, pink, orange, mint, blue |
+
+**App Intent:** `EmphasisLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
 ### `filterFiles`
 
 **Title:** Filter Files  
@@ -622,6 +994,28 @@ filterFiles(files: AnyContent, filter?: AnyContent, limit?: Number, sortBy?: Tex
 | `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
 | `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | File Size, File Extension, Creation Date, File Path, Last Modified Date, Name, Random |
 | `orderBy` | `Text` | No | - | `WFContentItemSortOrder` | Smallest First, Biggest First, Latest First, Oldest First, A to Z, Z to A |
+
+---
+
+### `getDropboxFile`
+
+**Title:** Get Dropbox File  
+**Apple Identifier:** `is.workflow.actions.dropbox.open`  
+**Returns:** `AnyContent`  
+
+Gets files from Dropbox. Set showDocumentPicker to false and supply path to retrieve a file directly. Select Multiple applies to the picker; Error If Not Found applies to a path. Omitted fields stay absent; Apple's defaults are picker on, multiple selection off, and error if not found on. Requires a Dropbox account configured in Shortcuts.
+
+```cherri
+getDropboxFile(showDocumentPicker?: Bool, selectMultiple?: Bool, path?: Text, initialPath?: Text, errorIfNotFound?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `showDocumentPicker` | `Bool` | No | - | `WFShowFilePicker` | - |
+| `selectMultiple` | `Bool` | No | - | `SelectMultiple` | - |
+| `path` | `Text` | No | - | `WFGetFilePath` | - |
+| `initialPath` | `Text` | No | - | `WFGetFileInitialDirectoryPath` | - |
+| `errorIfNotFound` | `Bool` | No | - | `WFFileErrorIfNotFound` | - |
 
 ---
 
@@ -682,6 +1076,82 @@ openBook(target: AnyContent)
 
 ---
 
+### `openBooksCollection`
+
+**Title:** Open Books Collection  
+**Apple Identifier:** `com.apple.iBooksX.OpenDefaultCollectionIntent`  
+
+Opens a built-in collection in Books.
+
+```cherri
+openBooksCollection(target: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `Text` | Yes | - | `target` | libraryAll, wantToRead, finished, books, audiobooks, pdfs, mySamples, downloaded |
+
+**App Intent:** `OpenDefaultCollectionIntent` (Bundle: `com.apple.iBooksX`)
+
+---
+
+### `openBooksView`
+
+**Title:** Open Books View  
+**Apple Identifier:** `com.apple.iBooksX.OpenTabBarItemIntent`  
+
+Opens a view in Books.
+
+```cherri
+openBooksView(target: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `Text` | Yes | - | `target` | home, library, bookStore, audiobookStore, search, manga |
+
+**App Intent:** `OpenTabBarItemIntent` (Bundle: `com.apple.iBooksX`)
+
+---
+
+### `openNotesTopLevelFolder`
+
+**Title:** Open Notes Top-Level Folder  
+**Apple Identifier:** `com.apple.Notes.OpenTopLevelFolderLinkAction`  
+
+Opens a built-in top-level folder in Notes.
+
+```cherri
+openNotesTopLevelFolder(target: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `Text` | Yes | - | `target` | callNotes, mathNotes, quickNotes, sharedWithYou |
+
+**App Intent:** `OpenTopLevelFolderLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `openNotesView`
+
+**Title:** Open Notes View  
+**Apple Identifier:** `com.apple.Notes.OpenAppLocationLinkAction`  
+
+Opens the selected Notes view.
+
+```cherri
+openNotesView(target: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `Text` | Yes | - | `target` | attachmentBrowser, folderList |
+
+**App Intent:** `OpenAppLocationLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
 ### `playAudiobook`
 
 **Title:** Play Audiobook  
@@ -702,6 +1172,44 @@ playAudiobook(target: AnyContent)
 
 ---
 
+### `searchBooks`
+
+**Title:** Search Books  
+**Apple Identifier:** `com.apple.iBooksX.SearchBooksIntent`  
+
+Searches Books by title or author.
+
+```cherri
+searchBooks(search: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `search` | `Text` | Yes | - | `searchPhrase` | - |
+
+**App Intent:** `SearchBooksIntent` (Bundle: `com.apple.iBooksX`)
+
+---
+
+### `setNotesParagraphStyle`
+
+**Title:** Set Notes Paragraph Style  
+**Apple Identifier:** `com.apple.Notes.SetParagraphStyleLinkAction`  
+
+Changes the paragraph style of selected text in Notes.
+
+```cherri
+setNotesParagraphStyle(style: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `style` | `Text` | Yes | - | `paragraphStyle` | title, heading, subheading, body, fixedWidth, caption, listBullet, listDash, listNumbered, listTodo |
+
+**App Intent:** `SetParagraphStyleLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
 ### `startNotesAudioRecording`
 
 **Title:** Start Audio Recording  
@@ -714,6 +1222,25 @@ startNotesAudioRecording()
 ```
 
 **App Intent:** `StartRecordingLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `turnBookPage`
+
+**Title:** Turn Book Page  
+**Apple Identifier:** `com.apple.iBooksX.BookReaderNavigatePagesIntent`  
+
+Turns a page in the open book. Omit the direction to use the Books default.
+
+```cherri
+turnBookPage(direction?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `direction` | `Text` | No | - | `direction` | next, previous |
+
+**App Intent:** `BookReaderNavigatePagesIntent` (Bundle: `com.apple.iBooksX`)
 
 ---
 
@@ -761,10 +1288,10 @@ addCalendar(name: Text)
 **Title:** Add Event  
 **Apple Identifier:** `is.workflow.actions.addnewevent`  
 
-Add a new calendar event.
+Add a new calendar event. Omit showWhenRun to use the native Show Compose Sheet default (true).
 
 ```cherri
-addEvent(title: Text, startDate?: AnyContent, endDate?: AnyContent, allDay?: Bool, location?: Text, calendar?: AnyContent, notes?: Text, alertTime?: Text, alertCustomTime?: AnyContent)
+addEvent(title: Text, startDate?: AnyContent, endDate?: AnyContent, allDay?: Bool, location?: Text, calendar?: AnyContent, notes?: Text, alertTime?: Text, alertCustomTime?: AnyContent, showWhenRun?: Bool)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
@@ -778,6 +1305,7 @@ addEvent(title: Text, startDate?: AnyContent, endDate?: AnyContent, allDay?: Boo
 | `notes` | `Text` | No | - | `WFCalendarItemNotes` | - |
 | `alertTime` | `Text` | No | - | `WFAlertTime` | - |
 | `alertCustomTime` | `AnyContent` | No | - | `WFAlertCustomTime` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
 
 ---
 
@@ -2390,6 +2918,24 @@ floor(number: Number, roundTo?: Text = "Integer", powerOfTen?: Number) -> Number
 | `number` | `Number` | Yes | - | `WFInput` | - |
 | `roundTo` | `Text` | No | `Integer` | `WFRoundTo` | Millions, Hundred Thousands, Ten Thousands, Thousands, Hundreds, Tens, Integer, Tenths, Hundredths, Thousandths, Ten-Thousandths, Hundred-Thousandths, Millionths, Ten-Millionths, Hundred-Millionths, Billionths, 10^ |
 | `powerOfTen` | `Number` | No | - | `TenToThePowerOf` | - |
+
+---
+
+### `followPodcast`
+
+**Title:** Follow Podcast  
+**Apple Identifier:** `is.workflow.actions.podcasts.subscribe`  
+**Returns:** `AnyContent`  
+
+Follows a podcast or podcast feed URL. Accepts literal URLs and dynamic podcast input.
+
+```cherri
+followPodcast(podcast: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `podcast` | `Text` | Yes | - | `WFInput` | - |
 
 ---
 
@@ -4406,6 +4952,44 @@ getWifiDetail(detail: Text)
 
 ---
 
+### `getiTunesArtistDetail`
+
+**Title:** Get iTunes Artist Detail  
+**Apple Identifier:** `is.workflow.actions.properties.itunesartist`  
+**Returns:** `AnyContent`  
+
+Get a native detail of an iTunes artist.
+
+```cherri
+getiTunesArtistDetail(artist: AnyContent, detail: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `artist` | `AnyContent` | Yes | - | `WFInput` | - |
+| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Genre, Type, Store ID, Store URL, Artwork, Artwork URL, Name |
+
+---
+
+### `getiTunesProductDetail`
+
+**Title:** Get iTunes Product Detail  
+**Apple Identifier:** `is.workflow.actions.properties.itunesstore`  
+**Returns:** `AnyContent`  
+
+Get a native detail of an iTunes Store product.
+
+```cherri
+getiTunesProductDetail(product: AnyContent, detail: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `product` | `AnyContent` | Yes | - | `WFInput` | - |
+| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Artist, Price, Currency Code, Formatted Price, Release Date, Genre, Duration, Streamable, Is Explicit, Description, Store ID, Store URL, Artwork, Artwork URL, Name |
+
+---
+
 ### `hash`
 
 **Title:** Hash  
@@ -4422,6 +5006,26 @@ hash(input: AnyContent, type?: Text = "MD5") -> Text
 |-----------|------|----------|---------|----------|---------|
 | `input` | `AnyContent` | Yes | - | `WFInput` | - |
 | `type` | `Text` | No | `MD5` | `WFHashType` | MD5, SHA1, SHA256, SHA512 |
+
+---
+
+### `importAudioFiles`
+
+**Title:** Import Audio Files into Music  
+**Apple Identifier:** `is.workflow.actions.importaudiofiles`  
+**Returns:** `List<AnyContent>`  
+
+Imports audio files into Music. The encoder applies when re-encode is enabled.
+
+```cherri
+importAudioFiles(files: AnyContent, reencode?: Bool = false, encoder?: Text = "Default") -> List<AnyContent>
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `files` | `AnyContent` | Yes | - | `WFInput` | - |
+| `reencode` | `Bool` | No | `false` | `WFImportAudioFilesReencode` | - |
+| `encoder` | `Text` | No | `Default` | `WFImportAudioFilesEncoder` | Default, AAC, AIFF, Lossless, MP3, WAV |
 
 ---
 
@@ -4800,24 +5404,6 @@ makeQRCode(input: Text, errorCorrection?: Text = "Medium", foregroundColor?: Unk
 
 ---
 
-### `makeShortcut`
-
-**Title:** Make Shortcut  
-**Apple Identifier:** `com.apple.shortcuts.CreateWorkflowAction`  
-
-Create a shortcut.
-
-```cherri
-makeShortcut(name: Text, open?: Bool = true)
-```
-
-| Parameter | Type | Required | Default | Wire Key | Choices |
-|-----------|------|----------|---------|----------|---------|
-| `name` | `Text` | Yes | - | `name` | - |
-| `open` | `Bool` | No | `true` | `OpenWhenRun` | - |
-
----
-
 ### `makeSizedDiskImage`
 
 **Title:** Make Sized Disk Image  
@@ -5098,7 +5684,7 @@ openNote(note: AnyContent)
 ### `openRemindersList`
 
 **Title:** Open Reminders List  
-**Apple Identifier:** `is.workflow.actions.showlist`  
+**Apple Identifier:** `is.workflow.actions.reminders.showlist`  
 ```cherri
 openRemindersList(list: AnyContent)
 ```
@@ -5364,6 +5950,23 @@ playSound(input: AnyContent)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `input` | `AnyContent` | Yes | - | `WFInput` | - |
+
+---
+
+### `postToSharedAlbum`
+
+**Title:** Post to Shared Album  
+**Apple Identifier:** `com.apple.mobileslideshow.StreamShareService`  
+
+Opens the native shared-album posting interface for the supplied photos. Requires Photos and user interaction.
+
+```cherri
+postToSharedAlbum(photos: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `photos` | `AnyContent` | Yes | - | `ImageInput` | - |
 
 ---
 
@@ -6096,21 +6699,6 @@ searchShortcuts(query: Text)
 
 ---
 
-### `searchVoiceMemos`
-
-**Title:** Search Voice Memos  
-**Apple Identifier:** `com.apple.VoiceMemos.SearchRecordings`  
-**Returns:** `List<AnyContent>`  
-```cherri
-searchVoiceMemos(search: Text) -> List<AnyContent>
-```
-
-| Parameter | Type | Required | Default | Wire Key | Choices |
-|-----------|------|----------|---------|----------|---------|
-| `search` | `Text` | Yes | - | `searchPhrase` | - |
-
----
-
 ### `searchWeb`
 
 **Title:** Search Web  
@@ -6373,6 +6961,24 @@ setAirplaneMode(status: Bool)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `status` | `Bool` | Yes | - | `OnValue` | - |
+
+---
+
+### `setAlwaysOnDisplay`
+
+**Title:** Set Always On Display  
+**Apple Identifier:** `is.workflow.actions.display.always-on.set`  
+
+Set or toggle Always On Display on a supported iPhone. Show When Run keeps the native default.
+
+```cherri
+setAlwaysOnDisplay(status: Bool, showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `status` | `Bool` | Yes | - | `OnValue` | - |
+| `showWhenRun` | `Bool` | No | `true` | `ShowWhenRun` | - |
 
 ---
 
@@ -7452,6 +8058,23 @@ stripMediaMetadata(media: AnyContent)
 
 ---
 
+### `switchWallpaper`
+
+**Title:** Switch Between Wallpapers  
+**Apple Identifier:** `is.workflow.actions.posters.switch`  
+
+Switches to a supplied Lock Screen wallpaper on devices that support wallpaper switching. A linked Focus is activated too.
+
+```cherri
+switchWallpaper(wallpaper: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `wallpaper` | `AnyContent` | Yes | - | `WFPoster` | - |
+
+---
+
 ### `takeInteractiveScreenshot`
 
 **Title:** Take Interactive Screenshot  
@@ -7558,6 +8181,23 @@ titleCase(text: Text) -> Text
 ```cherri
 toggleAirplaneMode()
 ```
+
+---
+
+### `toggleAlwaysOnDisplay`
+
+**Title:** Toggle Always On Display  
+**Apple Identifier:** `is.workflow.actions.display.always-on.set`  
+
+Set or toggle Always On Display on a supported iPhone. Show When Run keeps the native default.
+
+```cherri
+toggleAlwaysOnDisplay(showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `showWhenRun` | `Bool` | No | `true` | `ShowWhenRun` | - |
 
 ---
 
@@ -8116,6 +8756,29 @@ generateImage(prompt: Text, image?: AnyContent, style?: Text = "animation", save
 
 ---
 
+## Module: Location
+
+### `findPlaces`
+
+**Title:** Find Places  
+**Apple Identifier:** `is.workflow.actions.searchlocalbusinesses`  
+**Returns:** `List<AnyContent>`  
+
+Finds nearby places using Maps. Omitting location uses the current location; omitting radius preserves the native locale-dependent default. Radius applies when sorting by distance.
+
+```cherri
+findPlaces(query: Text, location?: AnyContent, radius?: Unknown, sortBy?: Text = "Relevance") -> List<AnyContent>
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `query` | `Text` | Yes | - | `WFSearchQuery` | - |
+| `location` | `AnyContent` | No | - | `WFInput` | - |
+| `radius` | `Unknown` | No | - | `WFSearchRadius` | Mm, km, hm, dam, m, dm, cm, mm, µm, nm, pm, in, ft, yd, mi, smi, ly, NM, ftm, fur, ua, pc |
+| `sortBy` | `Text` | No | `Relevance` | `WFSearchSortOrder` | Relevance, Distance |
+
+---
+
 ## Module: Mac
 
 ### `getWindows`
@@ -8180,7 +8843,67 @@ measurement(magnitude: Text, unitType: Text, unit: Text)
 
 ---
 
+### `openCalculator`
+
+**Title:** Open Calculator  
+**Apple Identifier:** `com.apple.calculator.LaunchCalculatorOpenIntent`  
+
+Opens the Calculator app.
+
+```cherri
+openCalculator(target?: Text = "app")
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `Text` | No | `app` | `target` | app |
+
+**App Intent:** `LaunchCalculatorOpenIntent` (Bundle: `com.apple.calculator`)
+
+---
+
 ## Module: Media
+
+### `changeVoiceMemoPlaybackSetting`
+
+**Title:** Change Voice Memo Playback Setting  
+**Apple Identifier:** `com.apple.VoiceMemos.ChangeRecordingPlaybackSetting`  
+
+Enables, disables, or toggles a Voice Memos playback setting.
+
+```cherri
+changeVoiceMemoPlaybackSetting(changeOperation: Text, setting: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `changeOperation` | `Text` | Yes | - | `changeOperation` | disable, enable, toggle |
+| `setting` | `Text` | Yes | - | `setting` | enhanceRecording, skipSilence, studioVoice |
+
+**App Intent:** `ChangeRecordingPlaybackSetting` (Bundle: `com.apple.VoiceMemos`)
+
+---
+
+### `createVoiceMemosFolder`
+
+**Title:** Create Voice Memos Folder  
+**Apple Identifier:** `com.apple.VoiceMemos.CreateFolder`  
+**Returns:** `AnyContent`  
+
+Creates a folder in Voice Memos.
+
+```cherri
+createVoiceMemosFolder(name?: Text, showWhenRun?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+**App Intent:** `CreateFolder` (Bundle: `com.apple.VoiceMemos`)
+
+---
 
 ### `playVoiceMemo`
 
@@ -8221,6 +8944,26 @@ recordVoiceMemo(name?: Text)
 
 ---
 
+### `searchVoiceMemos`
+
+**Title:** Search Voice Memos  
+**Apple Identifier:** `com.apple.VoiceMemos.SearchRecordings`  
+**Returns:** `List<AnyContent>`  
+
+Searches recordings in Voice Memos.
+
+```cherri
+searchVoiceMemos(search: Text) -> List<AnyContent>
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `search` | `Text` | Yes | - | `searchPhrase` | - |
+
+**App Intent:** `SearchRecordings` (Bundle: `com.apple.VoiceMemos`)
+
+---
+
 ### `stopVoiceMemoRecording`
 
 **Title:** Stop Recording  
@@ -8256,6 +8999,67 @@ getPDFText(pdfFile: AnyContent, richText?: Bool = false, combinePages?: Bool = t
 | `combinePages` | `Bool` | No | `true` | `WFCombinePages` | - |
 | `headerText` | `Text` | No | - | `WFGetTextFromPDFPageHeader` | - |
 | `footerText` | `Text` | No | - | `WFGetTextFromPDFPageFooter` | - |
+
+---
+
+## Module: Scripting
+
+### `deleteShortcuts`
+
+**Title:** Delete Shortcuts  
+**Apple Identifier:** `com.apple.shortcuts.DeleteWorkflowAction`  
+
+Deletes shortcuts from a shortcut-producing action output. Literal entities and lists are not supported.
+
+```cherri
+deleteShortcuts(shortcuts: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `shortcuts` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteWorkflowAction` (Bundle: `com.apple.shortcuts`)
+
+---
+
+### `generateShortcut`
+
+**Title:** Generate Shortcut  
+**Apple Identifier:** `com.apple.shortcuts.GenerateShortcutAction`  
+**Returns:** `AnyContent`  
+
+Generates a new shortcut from a text description using Apple Intelligence.
+
+```cherri
+generateShortcut(prompt: Text, answer?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `prompt` | `Text` | Yes | - | `prompt` | - |
+| `answer` | `Text` | No | - | `answer` | - |
+
+**App Intent:** `GenerateShortcutAction` (Bundle: `com.apple.shortcuts`)
+
+---
+
+### `stopRunningShortcut`
+
+**Title:** Stop Running Shortcut  
+**Apple Identifier:** `com.apple.shortcuts.StopWorkflowAction`  
+
+Stops a running shortcut in the macOS Shortcuts app, optionally identifying its running context.
+
+```cherri
+stopRunningShortcut(context?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `context` | `Text` | No | - | `runningContextIdentifier` | - |
+
+**App Intent:** `StopWorkflowAction` (Bundle: `com.apple.shortcuts`)
 
 ---
 
@@ -8357,6 +9161,23 @@ toggleFocusMode(focusMode?: Text = "Do Not Disturb")
 
 ---
 
+## Module: Sharing
+
+### `undoSendMail`
+
+**Title:** Undo Send Mail  
+**Apple Identifier:** `com.apple.mail.UndoSendMessageIntent`  
+
+Requests Mail to undo sending its current eligible message.
+
+```cherri
+undoSendMail()
+```
+
+**App Intent:** `UndoSendMessageIntent` (Bundle: `com.apple.mail`)
+
+---
+
 ## Module: Shortcuts
 
 ### `createShortcutLink`
@@ -8372,6 +9193,47 @@ createShortcutLink(shortcut: AnyContent)
 | `shortcut` | `AnyContent` | Yes | - | `shortcut` | - |
 
 **App Intent:** `CreateShortcutiCloudLinkAction` (Bundle: `com.apple.shortcuts`)
+
+---
+
+### `createShortcutsFolder`
+
+**Title:** Create Shortcuts Folder  
+**Apple Identifier:** `com.apple.shortcuts.CreateFolderAction`  
+**Returns:** `AnyContent`  
+
+Creates a folder in Shortcuts.
+
+```cherri
+createShortcutsFolder(name?: Text, open?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
+
+**App Intent:** `CreateFolderAction` (Bundle: `com.apple.shortcuts`)
+
+---
+
+### `makeShortcut`
+
+**Title:** Make Shortcut  
+**Apple Identifier:** `com.apple.shortcuts.CreateWorkflowAction`  
+
+Creates a shortcut. The name may be omitted to use the native prompt.
+
+```cherri
+makeShortcut(name?: Text, open?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `open` | `Bool` | No | `true` | `OpenWhenRun` | - |
+
+**App Intent:** `CreateWorkflowAction` (Bundle: `com.apple.shortcuts`)
 
 ---
 
