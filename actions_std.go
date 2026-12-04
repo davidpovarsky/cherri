@@ -16,6 +16,7 @@ import (
 	"unicode/utf16"
 
 	"github.com/electrikmilk/args-parser"
+	"github.com/electrikmilk/cherri/internal/language/schema"
 )
 
 const SetVariableIdentifier = "is.workflow.actions.setvariable"
@@ -74,6 +75,537 @@ func actionInstanceUUID() map[string]any {
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
+	"changeBookAppearance": {
+		doc: selfDoc{
+			title:       "Change Book Appearance",
+			description: "Changes an appearance setting or theme for the open book. Omit the operation to use the Books default.",
+			category:    "documents",
+			subcategory: "Books",
+		},
+		appIdentifier: "com.apple.iBooksX",
+		identifier:    "BookReaderChangeThemeIntent",
+		appIntent:     appleAppIntent("Books", "com.apple.iBooksX", "BookReaderChangeThemeIntent"),
+		parameters: []parameterDefinition{
+			{
+				name:      "changeOperation",
+				key:       "changeOperation",
+				validType: String,
+				enum:      "appleAppIntentChangeOperation",
+				optional:  true,
+			},
+			{
+				name:         "setting",
+				key:          "setting",
+				validType:    String,
+				enum:         "appleBookTheme",
+				optional:     true,
+				defaultValue: "lightMode",
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"turnBookPage": {
+		doc: selfDoc{
+			title:       "Turn Book Page",
+			description: "Turns a page in the open book. Omit the direction to use the Books default.",
+			category:    "documents",
+			subcategory: "Books",
+		},
+		appIdentifier: "com.apple.iBooksX",
+		identifier:    "BookReaderNavigatePagesIntent",
+		appIntent:     appleAppIntent("Books", "com.apple.iBooksX", "BookReaderNavigatePagesIntent"),
+		parameters: []parameterDefinition{
+			{
+				name:      "direction",
+				key:       "direction",
+				validType: String,
+				enum:      "appleBookPageDirection",
+				optional:  true,
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"openBooksCollection": {
+		doc: selfDoc{
+			title:       "Open Books Collection",
+			description: "Opens a built-in collection in Books.",
+			category:    "documents",
+			subcategory: "Books",
+		},
+		appIdentifier: "com.apple.iBooksX",
+		identifier:    "OpenDefaultCollectionIntent",
+		appIntent:     appleAppIntent("Books", "com.apple.iBooksX", "OpenDefaultCollectionIntent"),
+		parameters: []parameterDefinition{
+			{
+				name:      "target",
+				key:       "target",
+				validType: String,
+				enum:      "appleBooksCollection",
+				literal:   true,
+			},
+		},
+		makeParams:       appleBooksDynamicTargetParams,
+		decomp:           decompAppleBooksDynamicTarget,
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"openBooksView": {
+		doc: selfDoc{
+			title:       "Open Books View",
+			description: "Opens a view in Books.",
+			category:    "documents",
+			subcategory: "Books",
+		},
+		appIdentifier: "com.apple.iBooksX",
+		identifier:    "OpenTabBarItemIntent",
+		appIntent:     appleAppIntent("Books", "com.apple.iBooksX", "OpenTabBarItemIntent"),
+		parameters: []parameterDefinition{
+			{
+				name:      "target",
+				key:       "target",
+				validType: String,
+				enum:      "appleBooksView",
+				literal:   true,
+			},
+		},
+		makeParams:       appleBooksDynamicTargetParams,
+		decomp:           decompAppleBooksDynamicTarget,
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"searchBooks": {
+		doc: selfDoc{
+			title:       "Search Books",
+			description: "Searches Books by title or author.",
+			category:    "documents",
+			subcategory: "Books",
+		},
+		appIdentifier: "com.apple.iBooksX",
+		identifier:    "SearchBooksIntent",
+		appIntent:     appleAppIntent("Books", "com.apple.iBooksX", "SearchBooksIntent"),
+		parameters: []parameterDefinition{
+			{
+				name:      "search",
+				key:       "searchPhrase",
+				validType: String,
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"openCalculator": {
+		doc: selfDoc{
+			title:       "Open Calculator",
+			description: "Opens the Calculator app.",
+			category:    "math",
+		},
+		appIdentifier: "com.apple.calculator",
+		identifier:    "LaunchCalculatorOpenIntent",
+		appIntent:     appleAppIntent("Calculator", "com.apple.calculator", "LaunchCalculatorOpenIntent"),
+		parameters: []parameterDefinition{
+			{
+				name:         "target",
+				key:          "target",
+				validType:    String,
+				enum:         "appleCalculatorView",
+				optional:     true,
+				defaultValue: "app",
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"undoSendMail": {
+		doc: selfDoc{
+			title:       "Undo Send Mail",
+			description: "Requests Mail to undo sending its current eligible message.",
+			category:    "sharing",
+			subcategory: "Mail",
+		},
+		appIdentifier:    "com.apple.mail",
+		identifier:       "UndoSendMessageIntent",
+		appIntent:        appleAppIntent("Mail", "com.apple.mail", "UndoSendMessageIntent"),
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"changeNotesFolderView": {
+		doc: selfDoc{
+			title:       "Change Notes Folder View",
+			description: "Enables, disables, or toggles a Notes folder view setting.",
+			category:    "documents",
+			subcategory: "Notes",
+		},
+		appIdentifier: "com.apple.Notes",
+		identifier:    "ChangeFolderSettingLinkAction",
+		appIntent:     appleAppIntent("Notes", "com.apple.Notes", "ChangeFolderSettingLinkAction"),
+		minVersion:    16,
+		platformVersions: map[string]schema.PlatformVersionBounds{
+			"ios":      {MinVersion: "16.0"},
+			"macos":    {MinVersion: "13.0"},
+			"visionos": {MinVersion: "1.0"},
+		},
+		parameters: []parameterDefinition{
+			{
+				name:      "changeOperation",
+				key:       "changeOperation",
+				validType: String,
+				enum:      "appleAppIntentChangeOperation",
+			},
+			{
+				name:      "setting",
+				key:       "setting",
+				validType: String,
+				enum:      "appleNotesFolderView",
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"changeNotesSetting": {
+		doc: selfDoc{
+			title:       "Change Notes Setting",
+			description: "Enables, disables, or toggles a Notes setting.",
+			category:    "documents",
+			subcategory: "Notes",
+		},
+		appIdentifier: "com.apple.Notes",
+		identifier:    "ChangeSettingLinkAction",
+		appIntent:     appleAppIntent("Notes", "com.apple.Notes", "ChangeSettingLinkAction"),
+		parameters: []parameterDefinition{
+			{
+				name:      "changeOperation",
+				key:       "changeOperation",
+				validType: String,
+				enum:      "appleAppIntentChangeOperation",
+			},
+			{
+				name:      "setting",
+				key:       "setting",
+				validType: String,
+				enum:      "appleNotesSetting",
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"closeNotesView": {
+		doc: selfDoc{
+			title:       "Close Notes View",
+			description: "Closes the selected Notes view.",
+			category:    "documents",
+			subcategory: "Notes",
+		},
+		appIdentifier: "com.apple.Notes",
+		identifier:    "CloseAppLocationLinkAction",
+		appIntent:     appleAppIntent("Notes", "com.apple.Notes", "CloseAppLocationLinkAction"),
+		parameters: []parameterDefinition{
+			{
+				name:      "target",
+				key:       "target",
+				validType: String,
+				enum:      "appleNotesView",
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"createNotesFolder": {
+		doc: selfDoc{
+			title:       "Create Notes Folder",
+			description: "Creates a folder in Notes.",
+			category:    "documents",
+			subcategory: "Notes",
+		},
+		appIdentifier: "com.apple.Notes",
+		identifier:    "CreateFolderLinkAction",
+		appIntent:     appleAppIntent("Notes", "com.apple.Notes", "CreateFolderLinkAction"),
+		outputType:    Variable,
+		parameters: []parameterDefinition{
+			{
+				name:      "name",
+				key:       "name",
+				validType: String,
+				optional:  true,
+			},
+			{
+				name:      "open",
+				key:       "OpenWhenRun",
+				validType: Bool,
+				optional:  true,
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"createNotesTag": {
+		doc: selfDoc{
+			title:       "Create Notes Tag",
+			description: "Creates a tag in Notes.",
+			category:    "documents",
+			subcategory: "Notes",
+		},
+		appIdentifier: "com.apple.Notes",
+		identifier:    "CreateTagLinkAction",
+		appIntent:     appleAppIntent("Notes", "com.apple.Notes", "CreateTagLinkAction"),
+		outputType:    Variable,
+		parameters: []parameterDefinition{
+			{
+				name:      "name",
+				key:       "name",
+				validType: String,
+				optional:  true,
+			},
+			{
+				name:      "open",
+				key:       "OpenWhenRun",
+				validType: Bool,
+				optional:  true,
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"emphasizeNotesSelection": {
+		doc: selfDoc{
+			title:       "Emphasize Notes Selection",
+			description: "Applies an emphasis color to selected text in Notes.",
+			category:    "documents",
+			subcategory: "Notes",
+		},
+		appIdentifier: "com.apple.Notes",
+		identifier:    "EmphasisLinkAction",
+		appIntent:     appleAppIntent("Notes", "com.apple.Notes", "EmphasisLinkAction"),
+		minVersion:    18,
+		platformVersions: map[string]schema.PlatformVersionBounds{
+			"ios":      {MinVersion: "18.0"},
+			"macos":    {MinVersion: "15.0"},
+			"visionos": {MinVersion: "2.0"},
+		},
+		parameters: []parameterDefinition{
+			{
+				name:      "color",
+				key:       "emphasisColor",
+				validType: String,
+				enum:      "appleNotesEmphasisColor",
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"openNotesView": {
+		doc: selfDoc{
+			title:       "Open Notes View",
+			description: "Opens the selected Notes view.",
+			category:    "documents",
+			subcategory: "Notes",
+		},
+		appIdentifier: "com.apple.Notes",
+		identifier:    "OpenAppLocationLinkAction",
+		appIntent:     appleAppIntent("Notes", "com.apple.Notes", "OpenAppLocationLinkAction"),
+		minVersion:    16,
+		platformVersions: map[string]schema.PlatformVersionBounds{
+			"ios":      {MinVersion: "16.0"},
+			"macos":    {MinVersion: "13.0"},
+			"visionos": {MinVersion: "1.0"},
+		},
+		parameters: []parameterDefinition{
+			{
+				name:      "target",
+				key:       "target",
+				validType: String,
+				enum:      "appleNotesView",
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"openNotesTopLevelFolder": {
+		doc: selfDoc{
+			title:       "Open Notes Top-Level Folder",
+			description: "Opens a built-in top-level folder in Notes.",
+			category:    "documents",
+			subcategory: "Notes",
+		},
+		appIdentifier: "com.apple.Notes",
+		identifier:    "OpenTopLevelFolderLinkAction",
+		appIntent:     appleAppIntent("Notes", "com.apple.Notes", "OpenTopLevelFolderLinkAction"),
+		minVersion:    18,
+		platformVersions: map[string]schema.PlatformVersionBounds{
+			"ios":      {MinVersion: "18.0"},
+			"macos":    {MinVersion: "15.0"},
+			"visionos": {MinVersion: "2.0"},
+		},
+		parameters: []parameterDefinition{
+			{
+				name:      "target",
+				key:       "target",
+				validType: String,
+				enum:      "appleNotesTopLevelFolder",
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"setNotesParagraphStyle": {
+		doc: selfDoc{
+			title:       "Set Notes Paragraph Style",
+			description: "Changes the paragraph style of selected text in Notes.",
+			category:    "documents",
+			subcategory: "Notes",
+		},
+		appIdentifier: "com.apple.Notes",
+		identifier:    "SetParagraphStyleLinkAction",
+		appIntent:     appleAppIntent("Notes", "com.apple.Notes", "SetParagraphStyleLinkAction"),
+		minVersion:    18,
+		platformVersions: map[string]schema.PlatformVersionBounds{
+			"ios":      {MinVersion: "18.0"},
+			"macos":    {MinVersion: "15.0"},
+			"visionos": {MinVersion: "2.0"},
+		},
+		parameters: []parameterDefinition{
+			{
+				name:      "style",
+				key:       "paragraphStyle",
+				validType: String,
+				enum:      "appleNotesParagraphStyle",
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"createShortcutsFolder": {
+		doc: selfDoc{
+			title:       "Create Shortcuts Folder",
+			description: "Creates a folder in Shortcuts.",
+			category:    "shortcuts",
+		},
+		appIdentifier: "com.apple.shortcuts",
+		identifier:    "CreateFolderAction",
+		appIntent:     appleAppIntent("Shortcuts", "com.apple.shortcuts", "CreateFolderAction"),
+		outputType:    Variable,
+		parameters: []parameterDefinition{
+			{
+				name:      "name",
+				key:       "name",
+				validType: String,
+				optional:  true,
+			},
+			{
+				name:      "open",
+				key:       "OpenWhenRun",
+				validType: Bool,
+				optional:  true,
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"makeShortcut": {
+		doc: selfDoc{
+			title:       "Make Shortcut",
+			description: "Creates a shortcut. The name may be omitted to use the native prompt.",
+			category:    "shortcuts",
+		},
+		appIdentifier: "com.apple.shortcuts",
+		identifier:    "CreateWorkflowAction",
+		appIntent:     appleAppIntent("Shortcuts", "com.apple.shortcuts", "CreateWorkflowAction"),
+		minVersion:    16.4,
+		parameters: []parameterDefinition{
+			{
+				name:      "name",
+				key:       "name",
+				validType: String,
+				optional:  true,
+			},
+			{
+				name:         "open",
+				key:          "OpenWhenRun",
+				validType:    Bool,
+				optional:     true,
+				defaultValue: true,
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"changeVoiceMemoPlaybackSetting": {
+		doc: selfDoc{
+			title:       "Change Voice Memo Playback Setting",
+			description: "Enables, disables, or toggles a Voice Memos playback setting.",
+			category:    "media",
+			subcategory: "Voice Memos",
+		},
+		appIdentifier: "com.apple.VoiceMemos",
+		identifier:    "ChangeRecordingPlaybackSetting",
+		appIntent:     appleAppIntent("Voice Memos", "com.apple.VoiceMemos", "ChangeRecordingPlaybackSetting"),
+		parameters: []parameterDefinition{
+			{
+				name:      "changeOperation",
+				key:       "changeOperation",
+				validType: String,
+				enum:      "appleAppIntentChangeOperation",
+			},
+			{
+				name:      "setting",
+				key:       "setting",
+				validType: String,
+				enum:      "appleVoiceMemoPlaybackSetting",
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"createVoiceMemosFolder": {
+		doc: selfDoc{
+			title:       "Create Voice Memos Folder",
+			description: "Creates a folder in Voice Memos.",
+			category:    "media",
+			subcategory: "Voice Memos",
+		},
+		appIdentifier: "com.apple.VoiceMemos",
+		identifier:    "CreateFolder",
+		appIntent:     appleAppIntent("Voice Memos", "com.apple.VoiceMemos", "CreateFolder"),
+		outputType:    Variable,
+		parameters: []parameterDefinition{
+			{
+				name:      "name",
+				key:       "name",
+				validType: String,
+				optional:  true,
+			},
+			{
+				name:      "showWhenRun",
+				key:       "ShowWhenRun",
+				validType: Bool,
+				optional:  true,
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
+	"searchVoiceMemos": {
+		doc: selfDoc{
+			title:       "Search Voice Memos",
+			description: "Searches recordings in Voice Memos.",
+			category:    "media",
+			subcategory: "Voice Memos",
+		},
+		appIdentifier: "com.apple.VoiceMemos",
+		identifier:    "SearchRecordings",
+		appIntent:     appleAppIntent("Voice Memos", "com.apple.VoiceMemos", "SearchRecordings"),
+		outputType:    Arr,
+		parameters: []parameterDefinition{
+			{
+				name:      "search",
+				key:       "searchPhrase",
+				validType: String,
+			},
+		},
+		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
+		emittedKeys:      []string{"UUID"},
+	},
 	"transcribeText": {
 		doc: selfDoc{
 			title:       "Transcribe Audio",

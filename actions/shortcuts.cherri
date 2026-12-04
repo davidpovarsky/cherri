@@ -22,9 +22,6 @@ action 'properties.workflow' getShortcutDetail(variable shortcut: 'WFInput', sho
 // [Doc]: Search Shortcuts: Search the users Shortcuts.
 action v16.4 'com.apple.shortcuts.SearchShortcutsAction' searchShortcuts(text query: 'searchPhrase')
 
-// [Doc]: Make Shortcut: Create a shortcut.
-action v16.4 'com.apple.shortcuts.CreateWorkflowAction' makeShortcut(text name, bool ?open: 'OpenWhenRun' = true)
-
 // [Doc]: Get App Store Detail: Get a detail about an App Store app.
 action 'properties.appstore' getAppStoreDetail(variable app: 'WFInput', text detail: 'WFContentItemPropertyName')
 

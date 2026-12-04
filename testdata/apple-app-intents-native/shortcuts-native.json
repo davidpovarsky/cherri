@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "observationKind": "native-descriptor-and-parameter-state-serialization",
+  "actionExecution": "NOT_RUN",
+  "fullWorkflowSerialization": "NOT_OBSERVED",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+  "probeSHA256": "5df21eb5f5681ecc6c2fb21bcd76fb2ae3a0acb2726c24f7cc8c785f08b38b21",
+  "source": {
+    "app": "Shortcuts.app",
+    "bundleIdentifier": "com.apple.shortcuts",
+    "appVersion": "10.0",
+    "metadataPath": "/System/Applications/Shortcuts.app/Contents/Resources/Metadata.appintents/extract.actionsdata",
+    "metadataSHA256": "1d65edcfc9ce1dc3cc8a2cb6e97d81778a94435186520ecf33d4f01832a0dc97",
+    "infoPlistSHA256": "34aa2b543b0ed886d083da9fc8af11f2caa8b9415023c6fdcc70ec3117a5fab5",
+    "actions": [
+      {
+        "outerIdentifier": "com.apple.shortcuts.CreateFolderAction",
+        "appIntentIdentifier": "CreateFolderAction",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "name",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.shortcuts.CreateWorkflowAction",
+        "appIntentIdentifier": "CreateWorkflowAction",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "name",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "native": [
+    {
+      "outerIdentifier": "com.apple.shortcuts.CreateFolderAction",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.shortcuts",
+        "Name": "Shortcuts",
+        "AppIntentIdentifier": "CreateFolderAction"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "name",
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.shortcuts.CreateWorkflowAction",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.shortcuts",
+        "Name": "Shortcuts",
+        "AppIntentIdentifier": "CreateWorkflowAction"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "name",
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

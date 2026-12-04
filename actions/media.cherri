@@ -202,9 +202,6 @@ action 'listeningmode.set' setNoiseControlMode(
     variable ?route: 'WFRoute'
 )
 
-// [Doc]: [Voice Memos] Search Voice Memos
-action 'com.apple.VoiceMemos.SearchRecordings' searchVoiceMemos(text search: 'searchPhrase'): array
-
 // [Doc]: [Podcasts] Get Episodes of Podcast: Get episodes of a podcast show.
 action 'getepisodesforpodcast' getEpisodesForPodcast(variable podcast: 'WFInput'): array
 
