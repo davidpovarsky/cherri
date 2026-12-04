@@ -4,6 +4,7 @@ import XCTest
 
 final class CherriWorkspaceStatusTests: XCTestCase {
     func testCountsActualNativeActionsIncludingGeneratedNothing() throws {
+        let english = try XCTUnwrap(Bundle(path: try XCTUnwrap(Bundle.main.path(forResource: "en", ofType: "lproj"))))
         let plist = try PropertyListSerialization.data(
             fromPropertyList: ["WFWorkflowActions": [
                 ["WFWorkflowActionIdentifier": "is.workflow.actions.showresult"],
@@ -11,12 +12,13 @@ final class CherriWorkspaceStatusTests: XCTestCase {
             ]], format: .binary, options: 0
         )
         XCTAssertEqual(CherriWorkspaceStatus.actionCount(plist: plist), 2)
-        XCTAssertEqual(CherriWorkspaceStatus.compiledTitle(mode: "v2", plist: plist), "Compiled · V2 · 2 actions")
+        XCTAssertEqual(CherriWorkspaceStatus.compiledTitle(mode: "v2", plist: plist, bundle: english), "Compiled · V2 · 2 actions")
     }
 
-    func testMalformedPlistDoesNotInventCount() {
+    func testMalformedPlistDoesNotInventCount() throws {
+        let english = try XCTUnwrap(Bundle(path: try XCTUnwrap(Bundle.main.path(forResource: "en", ofType: "lproj"))))
         let malformed = Data("not a plist".utf8)
         XCTAssertNil(CherriWorkspaceStatus.actionCount(plist: malformed))
-        XCTAssertEqual(CherriWorkspaceStatus.compiledTitle(mode: "legacy", plist: malformed), "Compiled · LEGACY")
+        XCTAssertEqual(CherriWorkspaceStatus.compiledTitle(mode: "legacy", plist: malformed, bundle: english), "Compiled · LEGACY")
     }
 }
