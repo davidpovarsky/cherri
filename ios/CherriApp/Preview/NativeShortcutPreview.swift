@@ -100,9 +100,7 @@ struct NativeShortcutPreview: View {
                     pendingStructureCompilationID = nil
                 }
             } message: {
-                Text(NativePreviewControlText.text(compiled.actualMode == "legacy"
-                     ? "Legacy source will be regenerated. Formatting and comments may change. The rebuilt action graph must match."
-                     : "Remove the selected authored action from the source?"))
+                Text(NativePreviewControlText.text("Remove the selected authored action from the source?"))
             }
             .alert(NativePreviewControlText.text("Cannot edit shortcut"), isPresented: Binding(
                 get: { structureError != nil },
@@ -122,11 +120,7 @@ struct NativeShortcutPreview: View {
         do {
             guard let planner else { throw NativeStructureError.unsupported }
             _ = try planner.plan(operation)
-            if compiled.actualMode == "legacy" {
-                pendingStructureEdit = operation
-                pendingStructureCompilationID = compiled.id
-                showStructureConfirmation = true
-            } else if case .remove = operation {
+            if case .remove = operation {
                 pendingStructureEdit = operation
                 pendingStructureCompilationID = compiled.id
                 showStructureConfirmation = true
@@ -389,7 +383,7 @@ private struct NativeScalarField: View {
 }
 
 /// These are the existing nine workflow edit events from the Web consumer.
-/// They retain the original Legacy transaction and V2 metadata refusal.
+/// The transaction preserves source when a metadata edit has no safe mapping.
 private struct NativeWorkflowSettings: View {
     let workflow: [String: Any]
     let onEdit: (ShortcutPreviewEdit) -> Void

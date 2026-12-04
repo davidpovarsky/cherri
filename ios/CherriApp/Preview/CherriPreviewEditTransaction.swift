@@ -40,30 +40,21 @@ struct CherriPreviewEditTransaction {
                  isCurrent: () -> Bool,
                  publish: (String, CompiledShortcut) throws -> Void) async throws -> Bool {
         guard !Task.isCancelled, isCurrent() else { return false }
-        let source: String
-        if original.actualMode == "legacy" {
-            let edited = try ShortcutPlistEditor.applying(edit, to: original.plist)
-            let decompiled = try await operations.decompile(edited, original.name)
-            // Semantic Legacy decompilation need not emit a dialect directive.
-            // Preserve its already selected dialect when rebuilding a raw Auto request.
-            source = original.sourceRequest.mode == "auto"
-                ? "// cherri: legacy\n" + decompiled : decompiled
-        } else {
-            guard case .actionParameter(let index, let key, let value) = edit else {
-                throw CompilationDiagnostic(
-                    message: "Visual metadata edit cannot safely update v2 source directly. Source preserved.",
-                    line: 1, column: 1
-                )
-            }
-            let response = try await operations.editSource(original, index, key, Self.expression(for: value))
-            guard !Task.isCancelled, isCurrent() else { return false }
-            guard response.ok, let updated = response.source else {
-                throw CompilationDiagnostic(
-                    message: "Visual edit cannot safely update this source (\(response.error ?? "unsupported parameter")). Source preserved.",
-                    line: 1, column: 1
-                )
-            }
-            source = updated
+        guard case .actionParameter(let index, let key, let value) = edit else {
+            throw CompilationDiagnostic(
+                message: "Visual metadata edit has no safe source mapping. Source preserved.",
+                line: 1, column: 1
+            )
+        }
+        // Both dialects edit the original source through the compiler's
+        // same-build spans. Reconstructing it from a plist loses authored text.
+        let response = try await operations.editSource(original, index, key, Self.expression(for: value))
+        guard !Task.isCancelled, isCurrent() else { return false }
+        guard response.ok, let source = response.source else {
+            throw CompilationDiagnostic(
+                message: "Visual edit cannot safely update this source (\(response.error ?? "unsupported parameter")). Source preserved.",
+                line: 1, column: 1
+            )
         }
         guard !Task.isCancelled, isCurrent() else { return false }
         let request = original.sourceRequest.replacingSource(source)

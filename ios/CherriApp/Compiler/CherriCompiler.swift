@@ -527,7 +527,8 @@ enum CherriCompiler {
     /// Native preview indices are not AST statement indices. Preserve the
     /// existing editSourceNode API for callers that actually own AST indices.
     static func editPreviewSource(compiled: CompiledShortcut, actionIndex: Int, parameterKey: String, newExpression: String) async throws -> CherriSourceEditResponse {
-        guard compiled.actualMode == "v2", let map = compiled.previewSourceMap else {
+        guard compiled.actualMode == "v2" || compiled.actualMode == "legacy",
+              let map = compiled.previewSourceMap else {
             throw CompilationDiagnostic(message: "This compiled preview has no editable source map.", line: 1, column: 1)
         }
         let request = CherriPreviewSourceEditRequest(

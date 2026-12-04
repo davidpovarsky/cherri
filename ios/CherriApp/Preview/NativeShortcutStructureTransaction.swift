@@ -10,15 +10,7 @@ extension NativeShortcutStructureEditor {
         guard !Task.isCancelled, isCurrent() else { return false }
         let original = transaction.original
         let plan = try NativeShortcutStructureEditor(compiled: original).plan(operation)
-        let source: String
-        if let proposed = plan.source {
-            source = proposed
-        } else {
-            guard original.actualMode == "legacy" else { throw NativeStructureError.unsupported }
-            let decompiled = try await operations.decompile(plan.candidatePlist, original.name)
-            source = original.sourceRequest.mode == "auto"
-                ? "// cherri: legacy\n" + decompiled : decompiled
-        }
+        guard let source = plan.source else { throw NativeStructureError.unsafeSource }
         guard !Task.isCancelled, isCurrent() else { return false }
         let request = original.sourceRequest.replacingSource(source)
         let rebuilt = try await operations.compile(request)

@@ -307,8 +307,13 @@ final class CherriPreviewEditTransactionTests: XCTestCase {
         let compiled = try await CherriCompiler.compile(source: source, name: "  LegacyPreview  ", mode: "auto")
         XCTAssertEqual(compiled.actualMode, "legacy")
         XCTAssertEqual(compiled.sourceRequest.mode, "auto")
-        XCTAssertNil(compiled.previewSourceMap)
+        let map = try XCTUnwrap(compiled.previewSourceMap)
+        XCTAssertEqual(map.mode, "legacy")
+        XCTAssertEqual(map.name, compiled.name)
+        XCTAssertEqual(map.buildProfile, compiled.sourceRequest.buildProfile.rawValue)
+        XCTAssertEqual(map.document, compiled.sourceRequest.document)
         let actions = try nativeActions(compiled.plist)
+        XCTAssertEqual(map.actionCount, actions.count)
         let indices = actions.indices.filter {
             actions[$0]["WFWorkflowActionIdentifier"] as? String == "is.workflow.actions.gettext"
                 && ((actions[$0]["WFWorkflowActionParameters"] as? [String: Any])?["WFTextActionText"] as? String) == "RP52_LEGACY_REFERENCE"
@@ -331,6 +336,8 @@ final class CherriPreviewEditTransactionTests: XCTestCase {
         XCTAssertEqual(rebuilt.sourceRequest.name, "  LegacyPreview  ")
         XCTAssertEqual(rebuilt.sourceRequest.buildProfile, compiled.sourceRequest.buildProfile)
         XCTAssertTrue(rebuilt.sourceRequest.source.hasPrefix("// cherri: legacy\n"))
+        XCTAssertEqual(Array(rebuilt.sourceRequest.source.utf8),
+                       Array(source.replacingOccurrences(of: "RP52_LEGACY_REFERENCE", with: "RP52_LEGACY_UPDATED").utf8))
         let after = try nativeActions(rebuilt.plist)
         let values = after.compactMap { action -> String? in
             guard action["WFWorkflowActionIdentifier"] as? String == "is.workflow.actions.gettext" else { return nil }

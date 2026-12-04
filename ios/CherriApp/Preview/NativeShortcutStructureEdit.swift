@@ -51,6 +51,7 @@ struct NativeShortcutStructureEditor {
     private let root: [String: Any]
     private let actions: [[String: Any]]
     private let mode: String
+    private let sourceRequired: Bool
     private let origins: [Int: Origin]
     private let scopes: [[Frame]]
     private let ranges: [Int: Range<Int>]
@@ -60,27 +61,34 @@ struct NativeShortcutStructureEditor {
     private let hadTrailingNewline: Bool
 
     init(compiled: CompiledShortcut) throws {
-        let map = compiled.previewSourceMap
-        if compiled.actualMode == "v2" {
-            guard let map, map.version == 1, map.mode == compiled.actualMode,
-                  map.name == compiled.name,
-                  map.buildProfile == compiled.sourceRequest.buildProfile.rawValue,
-                  map.document == compiled.sourceRequest.document,
-                  map.sourceSHA256 == Self.digest(Data(compiled.sourceRequest.source.utf8)),
-                  map.plistSHA256 == Self.digest(compiled.plist),
-                  try Self.actionArray(Self.read(compiled.plist)).count == map.actionCount else {
-                throw NativeStructureError.stale
-            }
+        guard compiled.actualMode == "v2" || compiled.actualMode == "legacy",
+              let map = compiled.previewSourceMap,
+              map.version == 1, map.mode == compiled.actualMode,
+              map.name == compiled.name,
+              map.buildProfile == compiled.sourceRequest.buildProfile.rawValue,
+              map.document == compiled.sourceRequest.document,
+              map.sourceSHA256 == Self.digest(Data(compiled.sourceRequest.source.utf8)),
+              map.plistSHA256 == Self.digest(compiled.plist),
+              try Self.actionArray(Self.read(compiled.plist)).count == map.actionCount else {
+            throw NativeStructureError.stale
         }
         try self.init(plist: compiled.plist, source: compiled.sourceRequest.source,
-                      mode: compiled.actualMode, origins: map?.entries.map {
+                      mode: compiled.actualMode, origins: map.entries.map {
                           Origin(index: $0.actionIndex, identifier: $0.actionIdentifier,
                                  start: $0.callStart, end: $0.callEnd)
-                      } ?? [])
+                      }, sourceRequired: true)
     }
 
-    /// Accepts compiler-origin spans (UTF-8) or synthetic test fixtures.
+    /// Low-level graph planning with caller-supplied UTF-8 origins. Legacy
+    /// graph-only plans may have no source; they cannot authorize an app edit.
+    /// Document editing must use init(compiled:) and its same-build bindings.
     init(plist: Data, source: String, mode: String, origins: [Origin]) throws {
+        try self.init(plist: plist, source: source, mode: mode,
+                      origins: origins, sourceRequired: false)
+    }
+
+    private init(plist: Data, source: String, mode: String, origins: [Origin],
+                 sourceRequired: Bool) throws {
         let root = try Self.read(plist)
         let actions = try Self.actionArray(root)
         if let questions = root["WFWorkflowImportQuestions"] {
@@ -208,6 +216,7 @@ struct NativeShortcutStructureEditor {
         self.root = root
         self.actions = actions
         self.mode = mode
+        self.sourceRequired = sourceRequired
         self.origins = unique
         self.scopes = scopes
         self.ranges = ranges
@@ -219,11 +228,12 @@ struct NativeShortcutStructureEditor {
     func canEdit(_ index: Int) -> Bool {
         guard let range = ranges[index] else { return false }
         if range.count == 1, !ordinary.contains(index) { return false }
-        if mode == "legacy" {
-            // A group may contain generated/unmapped steps; its whole range is atomic.
+        if mode == "legacy", !sourceRequired {
+            // Graph-only callers can reason about atomic native groups without
+            // claiming that those groups have editable authored source.
             return true
         }
-        guard mode == "v2" else { return false }
+        guard mode == "v2" || mode == "legacy" else { return false }
         if range.count > 1 { return groupRegions[index] != nil }
         guard ordinary.contains(index) else { return false }
         return (try? line(index)) != nil
@@ -263,7 +273,7 @@ struct NativeShortcutStructureEditor {
             reordered.removeSubrange(moved)
             let offset = boundary > moved.lowerBound ? boundary - moved.count : boundary
             reordered.insert(contentsOf: slice, at: offset)
-            if mode == "v2" {
+            if mode == "v2" || sourceRequired {
                 let a = try sourceRegion(index), b = try sourceRegion(target)
                 guard !a.range.overlaps(b.range), a.indent == b.indent,
                       (index < target) == (a.range.lowerBound < b.range.lowerBound) else {
@@ -280,7 +290,7 @@ struct NativeShortcutStructureEditor {
         case .remove(let index):
             guard canEdit(index), let range = ranges[index] else { throw NativeStructureError.unsupported }
             reordered.removeSubrange(range)
-            if mode == "v2" {
+            if mode == "v2" || sourceRequired {
                 var bytes = sourceBytes
                 bytes.removeSubrange(try sourceRegion(index).range)
                 updatedSource = try decodeSource(bytes)
@@ -288,7 +298,7 @@ struct NativeShortcutStructureEditor {
         case .duplicate(let index):
             guard canDuplicate(index) else { throw NativeStructureError.unsupported }
             reordered.insert(actions[index], at: index + 1)
-            if mode == "v2" {
+            if mode == "v2" || sourceRequired {
                 let range = try line(index).range
                 var bytes = sourceBytes
                 bytes.insert(contentsOf: Array(sourceBytes[range]), at: range.upperBound)
