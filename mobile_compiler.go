@@ -296,6 +296,12 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 		}
 	}
 
+	// The preview witness is request-local even without document/resource
+	// authority, and is restored on both success and recovered parse failure.
+	previousPreview := legacyPreviewSource
+	legacyPreviewSource = newLegacyPreviewSource(entry, src)
+	defer func() { legacyPreviewSource = previousPreview }()
+
 	// Legacy compilation mode
 	inputPath = ""
 	outputPath = ""
@@ -328,12 +334,19 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 		panic(encodingErr)
 	}
 
+	previewMap := finalizePreviewSourceMap(entry, src, profile, legacyBytes, "legacy",
+		shortcut, legacyPreviewSource.candidates, importedWorkflowHeader != nil)
+	previewMap.Name = workflowName
+	previewMap.Document = document
+	previewMap.IntegritySHA256 = previewMapIntegrity(previewMap)
+
 	response = mobileCompileResponse{
-		OK:            true,
-		Name:          workflowName,
-		PlistBase64:   base64.StdEncoding.EncodeToString(legacyBytes),
-		Mode:          string(MobileCompileModeLegacy),
-		SourceSymbols: newMobileSourceSymbols(src, selectedMode, callableNames),
+		PreviewSourceMap: &previewMap,
+		OK:               true,
+		Name:             workflowName,
+		PlistBase64:      base64.StdEncoding.EncodeToString(legacyBytes),
+		Mode:             string(MobileCompileModeLegacy),
+		SourceSymbols:    newMobileSourceSymbols(src, selectedMode, callableNames),
 	}
 
 	if sign {

@@ -1,0 +1,11 @@
+import Foundation
+import XCTest
+print("Foundation resource bundle: \(Bundle.main.bundleURL.path)")
+XCTMain([testCase([
+    ("testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions", NativeShortcutLayoutParityTests.testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions),
+    ("testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup", NativeShortcutLayoutParityTests.testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup),
+    ("testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups", NativeShortcutLayoutParityTests.testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups),
+    ("testBooleanControlModesRemainRawValuesWithoutChangingHierarchy", NativeShortcutLayoutParityTests.testBooleanControlModesRemainRawValuesWithoutChangingHierarchy),
+    ("testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference", NativeShortcutLayoutParityTests.testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference),
+    ("testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible", NativeShortcutLayoutParityTests.testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible)
+])])

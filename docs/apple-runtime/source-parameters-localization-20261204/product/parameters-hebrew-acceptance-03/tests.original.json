@@ -1,0 +1,63 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+      "deviceName" : "Cherri complex source acceptance supplementary layout 67096aab iPad",
+      "modelName" : "iPad Air 13-inch (M4)",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "XCTAssertTrue failed - Missing unique visible button: טקסט",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-ui-supplementary-67096aab/source/ios/NativeSourceParameterLocalizationAcceptance/NativeSourceParameterLocalizationUITests.swift",
+                        "lineNumber" : 26
+                      }
+                    }
+                  ],
+                  "duration" : "43s",
+                  "durationInSeconds" : 43.36215794086456,
+                  "name" : "testPreparedHebrewNestedParameterInterfacePreservesOriginalSource()",
+                  "nodeIdentifier" : "NativeSourceParameterLocalizationUITests/testPreparedHebrewNestedParameterInterfacePreservesOriginalSource()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriSourceParameterLocalizationAcceptanceTests/NativeSourceParameterLocalizationUITests/testPreparedHebrewNestedParameterInterfacePreservesOriginalSource",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                }
+              ],
+              "name" : "NativeSourceParameterLocalizationUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriSourceParameterLocalizationAcceptanceTests/NativeSourceParameterLocalizationUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Failed"
+            }
+          ],
+          "name" : "CherriSourceParameterLocalizationAcceptanceTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriSourceParameterLocalizationAcceptanceTests",
+          "nodeType" : "UI test bundle",
+          "result" : "Failed"
+        }
+      ],
+      "name" : "CherriSourceParameterLocalizationAcceptance",
+      "nodeType" : "Test Plan",
+      "result" : "Failed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

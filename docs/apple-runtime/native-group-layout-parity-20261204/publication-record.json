@@ -1,0 +1,54 @@
+{
+  "branch": "supplementary/native-layout-parity-67096aab",
+  "canonicalCommit": "7bf3eff1aa0b227e9c3208db3e2e548b9e398dbe",
+  "canonicalGitMetadata": {
+    "authorDate": "2026-12-04T09:26:24Z",
+    "committerDate": "2026-12-04T09:26:24Z",
+    "parents": [
+      {
+        "html_url": "https://github.com/davidpovarsky/cherri/commit/d637de748bc11fcdd56bff87f4e342e8d5bb3e71",
+        "sha": "d637de748bc11fcdd56bff87f4e342e8d5bb3e71",
+        "url": "https://api.github.com/repos/davidpovarsky/cherri/git/commits/d637de748bc11fcdd56bff87f4e342e8d5bb3e71"
+      }
+    ],
+    "sha": "7bf3eff1aa0b227e9c3208db3e2e548b9e398dbe",
+    "subject": "Require shared group contracts for native action layout",
+    "tree": {
+      "sha": "bc33eda4209fa0f9b304d56427cea6d4838889e9",
+      "url": "https://api.github.com/repos/davidpovarsky/cherri/git/trees/bc33eda4209fa0f9b304d56427cea6d4838889e9"
+    },
+    "url": "https://api.github.com/repos/davidpovarsky/cherri/git/commits/7bf3eff1aa0b227e9c3208db3e2e548b9e398dbe"
+  },
+  "createBranchResponse": {
+    "branch": "supplementary/native-layout-parity-67096aab"
+  },
+  "createCommitResponse": {
+    "sha": "7bf3eff1aa0b227e9c3208db3e2e548b9e398dbe"
+  },
+  "createTreeResponse": {
+    "sha": "bc33eda4209fa0f9b304d56427cea6d4838889e9"
+  },
+  "limitation": "Implementation branch publication only. No main, integration/release tuple, deployment or TestFlight changes.",
+  "localCommit": "47dce4d63000225dd511218b783ee520349decf5",
+  "parent": "d637de748bc11fcdd56bff87f4e342e8d5bb3e71",
+  "publicMetadataSelection": {
+    "initialFailedFieldPaths": [
+      "canonicalGitMetadata.author.email",
+      "canonicalGitMetadata.committer.email",
+      "canonicalGitMetadata.message"
+    ],
+    "initialPublicTextCheck": "FAIL_SECRET_OR_PRIVATE_CANARY_IN_PUBLICATION_METADATA",
+    "reason": "Public receipt retains commit/tree/parents/dates/subject and source readback. Author contact fields and the full message remain in the exact privately retained provider readback because the existing publication helper rejects email addresses. No host execution original was modified.",
+    "retainedOriginalFile": "publication-readback.original.json",
+    "retainedOriginalSHA256": "cc7ed79a77e7c95a5c4ff15655931c0f82bae4c5f57254cf533229836d7c3912"
+  },
+  "readback": {
+    "bothContentsExactlyMatchLocal": true,
+    "productionGitBlob": "8cd4e7c591456fbaeccc668540057c51e917689e",
+    "testGitBlob": "075e1bbba0a9b46e09f95b0345c8ee0e14b7e541",
+    "wholeTreeMatchesLocal": true
+  },
+  "repository": "davidpovarsky/cherri",
+  "schema": "cherri-native-layout-parity-publication/1",
+  "tree": "bc33eda4209fa0f9b304d56427cea6d4838889e9"
+}

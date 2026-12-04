@@ -1,0 +1,385 @@
+{
+  "schema": "cherri-native-boolean-control-mode-execution-peer-review/v1",
+  "status": "PASS_BOUNDED_ORIGINAL_CANDIDATE_FOUNDATION_COMPARISON",
+  "reviewedAtUTC": "2026-12-04T09:55:46.515Z",
+  "reviewer": "/root/native_ui",
+  "conversationID": "conv-67096aab4fcf4c208a0587c6f0d9327e",
+  "sourceReview": {
+    "path": "/workspace/scratch/829c3c5d0c51/native-boolean-control-mode-source-review.json",
+    "sha256": "a9b04a65684e3f7b6840bc6088b5ddc1a9077d1394984692523c25b11125c445"
+  },
+  "originalReceipt": {
+    "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/result.original.json",
+    "bytes": 29148,
+    "sha256": "bcdc58df4c2b14f1aa75cd441398e620454349c14f90137e6edd966c87e068af"
+  },
+  "manifest": {
+    "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/input-manifest.json",
+    "bytes": 2996,
+    "sha256": "af28166e0a68fe314f8012ef6c5c24f48027b8049550909f90b567801e8f31a8"
+  },
+  "checks": {
+    "manifestMatchesReceipt": true,
+    "declaredEqualsCurrent": true,
+    "beforeEqualsAfter": true,
+    "beforeEqualsDeclared": true,
+    "allStreams": true,
+    "allProducts": true,
+    "phases": [
+      {
+        "name": "original",
+        "compileExit": 0,
+        "testExit": 1,
+        "count": 7,
+        "uniqueCount": 7,
+        "expectedIdentities": true,
+        "outcomes": [
+          {
+            "method": "testBooleanControlModesRemainRawValuesWithoutChangingHierarchy",
+            "status": "failed"
+          },
+          {
+            "method": "testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise",
+            "status": "failed"
+          },
+          {
+            "method": "testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup",
+            "status": "passed"
+          },
+          {
+            "method": "testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible",
+            "status": "passed"
+          },
+          {
+            "method": "testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference",
+            "status": "passed"
+          },
+          {
+            "method": "testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions",
+            "status": "passed"
+          },
+          {
+            "method": "testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups",
+            "status": "passed"
+          }
+        ],
+        "summary": [
+          "ACTUAL_TEST_COUNT=7 FAILURES=7",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:51: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanControlModesRemainRawValuesWithoutChangingHierarchy] : XCTAssertNil failed: \"0\"",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:51: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanControlModesRemainRawValuesWithoutChangingHierarchy] : XCTAssertNil failed: \"1\"",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:61: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise] : XCTAssertNil failed: \"1\"",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:61: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise] : XCTAssertNil failed: \"0\"",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:71: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise] : XCTAssertEqual failed: (\"[\"Otherwise\", \"If\", \"If\", \"Otherwise\", \"End If\"]\") is not equal to (\"[\"If\", \"If\", \"If\", \"Otherwise\", \"End If\"]\")",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:72: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise] : XCTAssertNil failed: \"1\"",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:73: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise] : XCTAssertNil failed: \"0\"",
+          "\t Executed 7 tests, with 7 failures (0 unexpected) in 0.009 (0.011) seconds"
+        ]
+      },
+      {
+        "name": "candidate",
+        "compileExit": 0,
+        "testExit": 0,
+        "count": 7,
+        "uniqueCount": 7,
+        "expectedIdentities": true,
+        "outcomes": [
+          {
+            "method": "testBooleanControlModesRemainRawValuesWithoutChangingHierarchy",
+            "status": "passed"
+          },
+          {
+            "method": "testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise",
+            "status": "passed"
+          },
+          {
+            "method": "testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup",
+            "status": "passed"
+          },
+          {
+            "method": "testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible",
+            "status": "passed"
+          },
+          {
+            "method": "testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference",
+            "status": "passed"
+          },
+          {
+            "method": "testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions",
+            "status": "passed"
+          },
+          {
+            "method": "testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups",
+            "status": "passed"
+          }
+        ],
+        "summary": [
+          "ACTUAL_TEST_COUNT=7 FAILURES=0",
+          "\t Executed 7 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds"
+        ]
+      }
+    ]
+  },
+  "readbackInputs": [
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/original/NativeShortcutPresentation.swift",
+      "bytes": 3984,
+      "sha256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/candidate/NativeShortcutPresentation.swift",
+      "bytes": 4166,
+      "sha256": "79def06bcb543e8054cf2d4e264ed131deffe409bc331091b8f3d8f1f7968ea4"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift",
+      "bytes": 9551,
+      "sha256": "8750037c39954047209c9b9256505706cd6d3533c0c303513d2242743087de05"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutPreview.swift",
+      "bytes": 25732,
+      "sha256": "964284d472c1ad49878bee656b16564c17b20d6b567fe900acc6b78fd9ae9984"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/presentation.json",
+      "bytes": 10813,
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/main.swift",
+      "bytes": 387,
+      "sha256": "e2073b92d9f88182a99545b1887912463db1799cd45b032ce42784360501157f"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/proof_driver.py",
+      "bytes": 9718,
+      "sha256": "b1a9a51e592bd4a5b52d463140723df17eaa3dd915d728ee92d53cd307270f90"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/WorkflowAction.swift",
+      "bytes": 6140,
+      "sha256": "f69dbce88665d819f5001c399806fc2505e40189f6dff1188ce5967d1ed31d0d"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/ActionMappings.swift",
+      "bytes": 14601,
+      "sha256": "01aac1108923775a6596a6a2f1ee5b3be8f6eb0db059f36c8eeb1abe32d29c84"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/CommonWords.swift",
+      "bytes": 3313,
+      "sha256": "d9739820306176f567a24e67fbccdf793b1bd9be7be7858235d059e4a986a8ac"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/LICENSE",
+      "bytes": 1063,
+      "sha256": "a29b8bca5c59a3fecbe1071619a23921006fb9c300fd1b842a080b121d10f6a5"
+    }
+  ],
+  "originalStreams": [
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/swift-path.stdout.original.log",
+      "bytes": 94,
+      "sha256": "d7169a86b1252865dcd21df69011451b7e64416aac297516eb7b717d58af7c89",
+      "command": "swift-path",
+      "stream": "stdout",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/swift-path.stderr.original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "swift-path",
+      "stream": "stderr",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/sdk-path.stdout.original.log",
+      "bytes": 99,
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1",
+      "command": "sdk-path",
+      "stream": "stdout",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/sdk-path.stderr.original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "sdk-path",
+      "stream": "stderr",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/platform-path.stdout.original.log",
+      "bytes": 69,
+      "sha256": "f3f7dcc2236fc976972e880973b0a07e3fb328eae80d1f2823373852d29b3f90",
+      "command": "platform-path",
+      "stream": "stdout",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/platform-path.stderr.original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "platform-path",
+      "stream": "stderr",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/swift-version.stdout.original.log",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83",
+      "command": "swift-version",
+      "stream": "stdout",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/swift-version.stderr.original.log",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "command": "swift-version",
+      "stream": "stderr",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original-compile.stdout.original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "original-compile",
+      "stream": "stdout",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original-compile.stderr.original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "original-compile",
+      "stream": "stderr",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original-test.stdout.original.log",
+      "bytes": 31,
+      "sha256": "d48a36b7f93f2e2ac3c771abeb401432555d588e3c1eb17bb1ec334088082a1e",
+      "command": "original-test",
+      "stream": "stdout",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original-test.stderr.original.log",
+      "bytes": 4323,
+      "sha256": "b4e4afdd7a5b1af22d06300b350e6e6fd6764d4c6f3408d3767c8971c8940179",
+      "command": "original-test",
+      "stream": "stderr",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate-compile.stdout.original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "candidate-compile",
+      "stream": "stdout",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate-compile.stderr.original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "candidate-compile",
+      "stream": "stderr",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate-test.stdout.original.log",
+      "bytes": 31,
+      "sha256": "61e0a3937bac8fcf822ad75f34b3d2b4d5d98eaa5138bcdfd4e0f59cbf7b4e64",
+      "command": "candidate-test",
+      "stream": "stdout",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate-test.stderr.original.log",
+      "bytes": 2370,
+      "sha256": "30391f26a23dd14d1f549581ddf238db790fe2e3e25cb6401ae1193868583c45",
+      "command": "candidate-test",
+      "stream": "stderr",
+      "matchesReceipt": true
+    }
+  ],
+  "readbackProducts": [
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original/NativeControlModeProof.app/Contents/MacOS/NativeControlModeProof",
+      "bytes": 332584,
+      "sha256": "41eb3428ba075ca31a2b5b8834a17a97fb7e0b880cb65d6e210804c2c3e4f360",
+      "phase": "original",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original/NativeControlModeProof.app/Contents/Resources/ShortcutPresentation/presentation.json",
+      "bytes": 10813,
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf",
+      "phase": "original",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate/NativeControlModeProof.app/Contents/MacOS/NativeControlModeProof",
+      "bytes": 332584,
+      "sha256": "e933b0a4c52d2034bf3143a650e8a4b4196d00e8a6d1d3d08787c67bcf2d5332",
+      "phase": "candidate",
+      "matchesReceipt": true
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate/NativeControlModeProof.app/Contents/Resources/ShortcutPresentation/presentation.json",
+      "bytes": 10813,
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf",
+      "phase": "candidate",
+      "matchesReceipt": true
+    }
+  ],
+  "titleProjection": {
+    "exactMethodBody": true,
+    "methodSHA256": "161bddcaaf412c7a6c4f1a5dafec18ae812c83af2835dbde5d19df2ddeadf0d8",
+    "source": "inputs/NativeShortcutPreview.swift",
+    "sourceSHA256": "964284d472c1ad49878bee656b16564c17b20d6b567fe900acc6b78fd9ae9984"
+  },
+  "observedResult": {
+    "baseline": {
+      "uniqueMethods": 7,
+      "passedMethods": 5,
+      "failedMethods": 2,
+      "assertionFailures": 7,
+      "skippedMethods": 0,
+      "compileExit": 0,
+      "testExit": 1
+    },
+    "candidate": {
+      "uniqueMethods": 7,
+      "passedMethods": 7,
+      "failedMethods": 0,
+      "assertionFailures": 0,
+      "skippedMethods": 0,
+      "compileExit": 0,
+      "testExit": 0
+    },
+    "causalObservation": "The original true-Boolean title projection actually produced [\"Otherwise\",\"If\",\"If\",\"Otherwise\",\"End If\"]; expected is [\"If\",\"If\",\"If\",\"Otherwise\",\"End If\"]. Candidate passed the unchanged final expected list and nil-derived-mode assertions.",
+    "sourcePreservation": "All 11 declared inputs match original before/after maps and fresh readback. Both executable hashes, bundled resource hashes, and all 16 original command streams match the original receipt."
+  },
+  "executionScope": {
+    "actualFoundationXCTest": true,
+    "actualSwiftCompilation": true,
+    "iOSAppBuild": false,
+    "simulatorUIAcceptance": false,
+    "fullSwiftUICardRendering": false,
+    "webExecutedCases": 0,
+    "cherriCompilerExecution": false,
+    "reviewerExecution": false
+  },
+  "limits": [
+    "The executed title case contains the exact unchanged private groupTitle method plus the original WorkflowAction model. It does not run SwiftUI card layout or the full action metadata/catalog fallback chain.",
+    "The three SwiftShortcuts sources and LICENSE were hashed and read back exactly as declared in the manifest. This review has not independently fetched their upstream d95c Git blobs; the owner's dependency binding must remain attached.",
+    "The earlier outer-wrapper capture_output setup failure was reported by the owner; this review did not independently reopen its separate provider receipt. It must not be relabelled as a test pass.",
+    "Web renderer setup had no runnable browser binary, so actual web rendering remains unexecuted. Static source comparison is a separate claim.",
+    "The original and candidate share a module cache; elapsed times are not an independent performance benchmark."
+  ]
+}
+

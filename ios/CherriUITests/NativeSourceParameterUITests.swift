@@ -22,10 +22,50 @@ final class NativeSourceParameterUITests: XCTestCase {
         return matches.last
     }
 
-    private func button(_ identifier: String) throws -> XCUIElement {
-        let query = app.buttons.matching(identifier: identifier)
-        XCTAssertTrue(wait { self.visible(query) != nil }, "Missing unique visible button: \(identifier)")
-        return try XCTUnwrap(visible(query))
+    private func button(_ identifier: String, deadline: TimeInterval? = nil) throws -> XCUIElement {
+        let end = min(deadline ?? .infinity, ProcessInfo.processInfo.systemUptime + 8)
+        let toolbarTitles = ["buildButton": "Build", "workspaceOptionsButton": "Options",
+                             "workspaceDisplayModeMenu": "Workspace View"]
+        func current() -> XCUIElement? {
+            if let value = visible(app.buttons.matching(identifier: identifier)) { return value }
+            // UIKit's real overflow keeps the action label but can omit the
+            // SwiftUI toolbar identifier. Limit this fallback to these actions.
+            guard let title = toolbarTitles[identifier] else { return nil }
+            return visible(app.collectionViews.buttons.matching(NSPredicate(format: "label == %@", title)))
+        }
+        func overflow() -> XCUIElement? {
+            visible(app.navigationBars.buttons.matching(identifier: "OverflowBarButtonItem"))
+                ?? visible(app.navigationBars.buttons.matching(NSPredicate(format: "label == %@", "More")))
+        }
+        if toolbarTitles[identifier] != nil, current() == nil {
+            let available = wait(max(0, end - ProcessInfo.processInfo.systemUptime)) {
+                ProcessInfo.processInfo.systemUptime < end && (current() != nil || overflow() != nil)
+            }
+            guard available, ProcessInfo.processInfo.systemUptime < end else {
+                XCTFail("Missing unique visible production toolbar action: \(identifier)")
+                throw CocoaError(.userCancelled)
+            }
+            if current() == nil { try XCTUnwrap(overflow()).tap() }
+        }
+        XCTAssertTrue(wait(max(0, end - ProcessInfo.processInfo.systemUptime)) {
+            ProcessInfo.processInfo.systemUptime < end && current() != nil
+        }, "Missing unique visible button: \(identifier)")
+        guard ProcessInfo.processInfo.systemUptime < end else { throw CocoaError(.userCancelled) }
+        return try XCTUnwrap(current())
+    }
+
+    private func paneButton(_ mode: String) throws -> XCUIElement {
+        guard mode == "code" || mode == "preview" else { throw CocoaError(.userCancelled) }
+        let deadline = ProcessInfo.processInfo.systemUptime + 8
+        let title = mode == "code" ? "Code" : "Preview"
+        if let segment = visible(app.segmentedControls.buttons.matching(identifier: title)) {
+            return segment
+        }
+        // Regular-width and Both mode expose the production mode menu instead
+        // of a segmented picker. Both real taps share one original eight-second
+        // control budget; source/edit/compilation assertions below stay intact.
+        try button("workspaceDisplayModeMenu", deadline: deadline).tap()
+        return try button("workspaceMode_\(mode)", deadline: deadline)
     }
 
     private func named(_ labels: [String]) -> XCUIElement? {
@@ -156,9 +196,7 @@ final class NativeSourceParameterUITests: XCTestCase {
         XCTAssertTrue(wait { build.isEnabled })
         build.tap()
         XCTAssertTrue(wait(15) { self.app.staticTexts["compiledStatusText"].exists })
-        if let preview = visible(app.segmentedControls.buttons.matching(identifier: "Preview")) {
-            preview.tap()
-        }
+        try paneButton("preview").tap()
         let collection = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "nativeSourceCollection_"))
         XCTAssertTrue(wait(10) { self.visible(collection) != nil }, "The native Dictionary must link directly to its authored source")
         try XCTUnwrap(visible(collection)).tap()
@@ -183,14 +221,12 @@ final class NativeSourceParameterUITests: XCTestCase {
         try button("nativeSourceSave").tap()
         XCTAssertTrue(wait(15) { self.visible(collection) != nil }, "Save must dismiss only after successful compilation")
         XCTAssertTrue(try XCTUnwrap(visible(collection)).exists)
-        if let code = visible(app.segmentedControls.buttons.matching(identifier: "Code")) {
-            code.tap()
-        }
+        try paneButton("code").tap()
         expectSource(editor, fixture.replacingOccurrences(of: "\"first\"", with: "\"changed\""))
         XCTAssertTrue(app.staticTexts["compiledStatusText"].exists)
         XCTAssertFalse(app.webViews.firstMatch.exists)
-        let previewQuery = app.segmentedControls.buttons.matching(identifier: "Preview")
-        guard let preview = visible(previewQuery) else {
+        let preview = try paneButton("preview")
+        guard preview.exists, preview.isHittable else {
             XCTFail("The real Preview control must be available before inspecting a variable reference")
             throw CocoaError(.userCancelled)
         }
@@ -201,12 +237,78 @@ final class NativeSourceParameterUITests: XCTestCase {
         reference.tap()
         try button("nativeVariableJump").tap()
         XCTAssertTrue(wait { self.visible(collection) != nil && !self.app.buttons["nativeVariableJump"].exists })
-        let codeQuery = app.segmentedControls.buttons.matching(identifier: "Code")
-        guard let code = visible(codeQuery) else {
+        let code = try paneButton("code")
+        guard code.exists, code.isHittable else {
             XCTFail("The real Code control must remain available after read-only reference navigation")
             throw CocoaError(.userCancelled)
         }
         code.tap()
         expectSource(editor, fixture.replacingOccurrences(of: "\"first\"", with: "\"changed\""))
+    }
+
+    func testNativeUndoRedoRestoresVisualEditAndClearSourceUI() throws {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        app.launchArguments = ["--uitesting", "-AppleLanguages", "(en)",
+                               "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')",
+                               "-Cherri.livePreview", "NO"]
+        app.launch()
+        let editor = try openFixture()
+        expectSource(editor, fixture)
+        let build = try button("buildButton")
+        XCTAssertTrue(wait { build.isEnabled })
+        build.tap()
+        XCTAssertTrue(wait(15) { self.app.staticTexts["compiledStatusText"].exists })
+        try paneButton("preview").tap()
+        let collection = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "nativeSourceCollection_"))
+        XCTAssertTrue(wait(10) { self.visible(collection) != nil })
+        try XCTUnwrap(visible(collection)).tap()
+        try button("Value: [\"first\", \"second\"]").tap()
+        try button("Value: \"first\"").tap()
+        let inputs = app.descendants(matching: .any).matching(identifier: "nativeSourceScalarInput")
+        XCTAssertTrue(wait { self.visible(inputs) != nil })
+        let input = try XCTUnwrap(visible(inputs))
+        XCTAssertEqual(input.value as? String, "first")
+        input.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        input.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 5) + "changed")
+        XCTAssertTrue(wait { (input.value as? String)?.utf16.elementsEqual("changed".utf16) == true })
+        try button("nativeSourceSave").tap()
+        XCTAssertTrue(wait { self.named(["Value: \"changed\""]) != nil })
+        try button("nativeSourceSave").tap()
+        XCTAssertTrue(wait { self.named(["Value: [\"changed\", \"second\"]"]) != nil })
+        try button("nativeSourceSave").tap()
+        XCTAssertTrue(wait(15) { self.visible(collection) != nil }, "The original edit must compile before entering history")
+        try paneButton("code").tap()
+        let changed = fixture.replacingOccurrences(of: "\"first\"", with: "\"changed\"")
+        expectSource(editor, changed)
+        XCTAssertTrue(app.staticTexts["compiledStatusText"].exists)
+
+        try button("workspaceOptionsButton").tap()
+        let undo = try button("undoSourceButton")
+        XCTAssertTrue(undo.isEnabled)
+        undo.tap()
+        expectSource(editor, fixture)
+        XCTAssertTrue(wait { !self.app.staticTexts["compiledStatusText"].exists }, "Undo must discard the old compiled preview")
+        try button("workspaceOptionsButton").tap()
+        let redo = try button("redoSourceButton")
+        XCTAssertTrue(redo.isEnabled)
+        redo.tap()
+        expectSource(editor, changed)
+        XCTAssertFalse(app.staticTexts["compiledStatusText"].exists)
+
+        try button("clearEditorButton").tap()
+        let confirmation = app.alerts["Clear Document?"].buttons["Clear Document"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        XCTAssertTrue(confirmation.isHittable)
+        confirmation.tap()
+        XCTAssertTrue(wait(5) { (editor.value as? String) == "" })
+        try button("workspaceOptionsButton").tap()
+        try button("undoSourceButton").tap()
+        expectSource(editor, changed)
+        try button("workspaceOptionsButton").tap()
+        try button("redoSourceButton").tap()
+        XCTAssertTrue(wait(5) { (editor.value as? String) == "" })
+        XCTAssertFalse(app.webViews.firstMatch.exists)
     }
 }

@@ -519,3 +519,39 @@ Real Git controls cover same-filesystem and cross-filesystem staging, including
 reading and checking the clone after its synthetic source has been removed.
 This fixes the reproduced cross-device hardlink failure; the complete
 RemoteBuilder qualification and live rollout remain separate release gates.
+
+
+## 2026-12-04 — Generated-contract native layout parity
+
+The native action decoder now uses the existing generated group contract when
+computing card depth. Opaque or non-group actions cannot change later nesting;
+middle/end markers require the matching action family and exact UTF-8 group
+identity. The original action rows, marker order, parameters, UUID references and
+raw control-mode values remain intact.
+
+The exact published model and six regression methods from implementation
+`7bf3eff1aa0b227e9c3208db3e2e548b9e398dbe` are adopted into the ordinary Cherri
+unit-test source and its existing evidence collector. The retained bounded
+Foundation comparison recorded one original pass and five failed methods, then
+six candidate passes with no skips. Its original setup failure and complete
+command streams remain preserved. [Source, original comparison and limits](docs/apple-runtime/native-group-layout-parity-20261204/README.md).
+
+This source adoption does not claim an integrated iOS run, complete rendered
+parity, final S/D/C acceptance or release. The existing ordinary scheme and
+resource generation remain unchanged; the final source-bound native inventory
+and execution are still required.
+
+### 2026-12-04 — Keep Boolean parameters out of derived card modes
+
+Implementation `5175d7fb890b93b56af49b4cc0dffa833812f582` preserves the raw
+plist Boolean while returning no derived integer control mode. This prevents
+`true` from selecting Otherwise through native title consumers after the
+group stack already rejected it. A real Foundation/XCTest comparison runs the
+same seven methods, original SwiftShortcuts model and generated resource:
+baseline two Boolean methods fail and five pass; candidate seven pass with
+zero skips. The title check uses the exact unchanged private function as a
+projection, with the original library fallback; it is not SwiftUI rendering.
+See [the original outcomes and qualification boundary](docs/apple-runtime/native-boolean-control-mode-20261204/README.md).
+Web probe setup failures remain failures with zero executed cases. This small
+successor leaves the earlier group-parity commits and the primary S freeze intact.
+

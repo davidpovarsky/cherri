@@ -1,0 +1,123 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "D7230AC8-D2DF-4834-83A8-F533BABECD74",
+      "deviceName" : "Cherri complex source acceptance supplementary layout 67096aab iPhone",
+      "modelName" : "iPhone 18 Pro",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "Asynchronous wait failed: Exceeded timeout of 5 seconds, with unfulfilled expectations: \"Expect predicate `BLOCKPREDICATE(0x110d94000)`\".",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriTests/CherriNativeEditorUndoContractTests.swift",
+                        "lineNumber" : 73
+                      }
+                    },
+                    {
+                      "name" : "XCTUnwrap failed: expected non-nil value of type \"UITextView\"",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriTests/CherriNativeEditorUndoContractTests.swift",
+                        "lineNumber" : 74
+                      }
+                    }
+                  ],
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.209089040756226,
+                  "name" : "testBindingSourceReplacementPreservesOriginalNativeUndoAndRedo()",
+                  "nodeIdentifier" : "CherriNativeEditorUndoContractTests/testBindingSourceReplacementPreservesOriginalNativeUndoAndRedo()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriNativeEditorUndoContractTests/testBindingSourceReplacementPreservesOriginalNativeUndoAndRedo",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                }
+              ],
+              "name" : "CherriNativeEditorUndoContractTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriNativeEditorUndoContractTests",
+              "nodeType" : "Test Suite",
+              "result" : "Failed"
+            },
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "Asynchronous wait failed: Exceeded timeout of 5 seconds, with unfulfilled expectations: \"Expect predicate `BLOCKPREDICATE(0x110e3bd20)`\".",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriTests/CherriSourceNavigationTests.swift",
+                        "lineNumber" : 191
+                      }
+                    },
+                    {
+                      "name" : "XCTUnwrap failed: expected non-nil value of type \"UITextView\"",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriTests/CherriSourceNavigationTests.swift",
+                        "lineNumber" : 192
+                      }
+                    }
+                  ],
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.199113965034485,
+                  "name" : "testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget()",
+                  "nodeIdentifier" : "CherriSourceNavigationNativeTests/testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationNativeTests/testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                }
+              ],
+              "name" : "CherriSourceNavigationNativeTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationNativeTests",
+              "nodeType" : "Test Suite",
+              "result" : "Failed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0,0057s",
+                  "durationInSeconds" : 0.005667924880981445,
+                  "name" : "testPackagedEnglishAndHebrewNavigationResourcesPreserveCoordinatesAndMessages()",
+                  "nodeIdentifier" : "CherriSourceNavigationTests/testPackagedEnglishAndHebrewNavigationResourcesPreserveCoordinatesAndMessages()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationTests/testPackagedEnglishAndHebrewNavigationResourcesPreserveCoordinatesAndMessages",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "CherriSourceNavigationTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "CherriTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Failed"
+        }
+      ],
+      "name" : "Cherri",
+      "nodeType" : "Test Plan",
+      "result" : "Failed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

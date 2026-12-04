@@ -2,6 +2,7 @@ import CodeEditorView
 import Foundation
 import LanguageSupport
 import SwiftUI
+import UIKit
 
 struct CherriEditorView: View {
     @Binding var text: String
@@ -22,6 +23,10 @@ struct CherriEditorView: View {
     var onProviderActivate: (() -> Void)? = nil
     var onProviderDisable: (() -> Void)? = nil
     var onProviderMessage: ((String) -> Void)? = nil
+    var nativeEditorDocumentID: UUID? = nil
+    var onNativeEditorResolved: ((UITextView) -> Void)? = nil
+    var onNativeEditor: (@MainActor (UITextView, Bool) -> Void)? = nil
+    var onSourceEdit: ((String, String) -> Void)? = nil
 
     @Environment(\.colorScheme) private var colorScheme
     @State private var editPosition = CodeEditor.Position()
@@ -40,6 +45,7 @@ struct CherriEditorView: View {
     @State private var hoverText: String?
     @State private var signatureText: String?
     @State private var definitionText: String?
+    @State private var definitionNavigation: CherriSourceNavigation?
     @State private var showRenameAlert = false
     @State private var showClearConfirmation = false
     @State private var renameNewName = ""
@@ -86,7 +92,10 @@ struct CherriEditorView: View {
                         .font(.caption)
                         .accessibilityIdentifier("definitionContent")
                     Spacer()
-                    Button("Dismiss") { definitionText = nil }
+                    Button(CherriEditorNavigationText.dismiss) {
+                        definitionText = nil
+                        definitionNavigation = nil
+                    }
                         .font(.caption2)
                         .accessibilityIdentifier("dismissDefinitionButton")
                 }
@@ -103,11 +112,23 @@ struct CherriEditorView: View {
                 layout: CodeEditor.LayoutConfiguration(showMinimap: false, wrapText: true)
             )
             .accessibilityIdentifier("cherriCodeEditor")
+            .environment(\.codeEditorNativeViewObserver, onNativeEditor)
             .environment(
                 \.codeEditorTheme,
                 colorScheme == .dark ? Theme.defaultDark : Theme.defaultLight
             )
             .background {
+                CherriSourceNavigationReveal(navigation: definitionNavigation, source: text,
+                    nativeEditorDocumentID: nativeEditorDocumentID,
+                    onNativeEditorResolved: onNativeEditorResolved) { id, revealed in
+                    guard let navigation = definitionNavigation, navigation.id == id,
+                          navigation.matches(completionRequest) else { return }
+                    let message = revealed ? navigation.message : CherriEditorNavigationText.revealFailed
+                    definitionText = message
+                    CherriSourceNavigation.announce(message)
+                }
+                .frame(width: 0, height: 0)
+                .accessibilityHidden(true)
                 if CherriStartupLifecycleObserver.shared != nil {
                     CherriStartupContainerWitness(documentID: startupObservationID)
                         .frame(width: 0, height: 0)
@@ -137,12 +158,19 @@ struct CherriEditorView: View {
         .task(id: providerCompletionIdentity) {
             await refreshContextualCompletions(for: completionRequest)
         }
+        .onChange(of: nativeEditorDocumentID) { _, _ in
+            definitionText = nil
+            definitionNavigation = nil
+        }
         .onChange(of: completionRequest) { _, _ in
             // Already displayed information belongs to the previous source or
             // caret just as an in-flight response does.
             hoverText = nil
             signatureText = nil
-            definitionText = nil
+            if definitionNavigation?.matches(completionRequest) != true {
+                definitionText = nil
+                definitionNavigation = nil
+            }
         }
         .sheet(isPresented: $showActionPalette, onDismiss: commitPaletteSelection) {
             ActionPaletteView(
@@ -174,7 +202,7 @@ struct CherriEditorView: View {
                         )
                         guard !Task.isCancelled, acceptsAction(request) else { return }
                         if let response, response.ok, let newSource = response.source {
-                            text = newSource
+                            publishSource(newSource, actionName: "Rename Symbol")
                         }
                     }
                 }
@@ -266,21 +294,37 @@ struct CherriEditorView: View {
                     Button {
                         let (line, col) = effectivePosition()
                         let request = beginAction()
-                        let caret = editPosition.selections.first
+                        let snapshot = CherriCompletionRequest(source: request.source, selection: editPosition.selections.first)
+                        definitionNavigation = nil
+                        definitionText = nil
                         Task {
-                            let response = try? await CherriCompiler.definition(source: request.source, line: line, column: col)
-                            guard !Task.isCancelled, acceptsAction(request),
-                                  caret == editPosition.selections.first else { return }
-                            if let range = response?.range {
-                                definitionText = "Definition at \(range.start.line + 1):\(range.start.character + 1)"
-                            } else {
-                                definitionText = "No definition found"
+                            do {
+                                let response = try await CherriCompiler.definition(source: request.source, line: line, column: col)
+                                guard !Task.isCancelled, acceptsAction(request), snapshot == completionRequest else { return }
+                                switch CherriSourceNavigation.resolve(response, requested: snapshot, current: completionRequest) {
+                                case .success(let navigation):
+                                    definitionNavigation = navigation
+                                    // Navigation changes only Position, never text. The exact
+                                    // snapshot and both UTF-16 boundaries were checked above.
+                                    editPosition.selections = [navigation.selection]
+                                    definitionText = navigation.message
+                                case .failure(let failure):
+                                    definitionText = failure.message
+                                    CherriSourceNavigation.announce(failure.message)
+                                }
+                            } catch {
+                                guard !Task.isCancelled, acceptsAction(request), snapshot == completionRequest else { return }
+                                definitionText = CherriEditorNavigationText.lookupFailed
+                                CherriSourceNavigation.announce(CherriEditorNavigationText.lookupFailed)
                             }
                         }
                     } label: {
                         Image(systemName: "arrow.up.forward.app")
                     }
                     .accessibilityIdentifier("definitionButton")
+                    .accessibilityLabel(CherriEditorNavigationText.action)
+                    .accessibilityHint(CherriEditorNavigationText.hint)
+                    .keyboardShortcut("j", modifiers: [.control, .command])
                     .modifier(CherriEditorControlStyle())
 
                     Button {
@@ -305,7 +349,7 @@ struct CherriEditorView: View {
                                 )
                                 guard !Task.isCancelled, acceptsAction(request) else { return }
                                 if let response, response.ok, let newSource = response.source {
-                                    text = newSource
+                                    publishSource(newSource, actionName: "Edit Parameter")
                                 }
                             }
                         } label: {
@@ -324,7 +368,9 @@ struct CherriEditorView: View {
                     .accessibilityIdentifier("clearEditorButton")
                     .modifier(CherriEditorControlStyle())
                     .alert("Clear Document?", isPresented: $showClearConfirmation) {
-                        Button("Clear Document", role: .destructive) { text = "" }
+                        Button("Clear Document", role: .destructive) {
+                            publishSource("", actionName: "Clear Document")
+                        }
                         Button("Cancel", role: .cancel) {}
                     } message: {
                         Text("This removes the source from the current document.")
@@ -466,12 +512,13 @@ struct CherriEditorView: View {
                 generation: generation, mode: mode
             )
             do {
-                text = try request.applying(
+                let source = try request.applying(
                     actionID: action.id, currentSource: text,
                     currentSelection: editPosition.selections.first ?? NSRange(location: text.utf16.count, length: 0),
                     currentMode: providerMode, catalog: catalog, session: providerSession,
                     now: Date(), targetOS: providerTargetOS
                 )
+                publishSource(source, actionName: "Insert Action")
             } catch {
                 onProviderMessage?(error.localizedDescription)
             }
@@ -495,7 +542,8 @@ struct CherriEditorView: View {
         // immediately after a text mutation can hand UITextView a range from the old
         // storage and crash the host process. The existing selection remains valid
         // because insertion only grows the document.
-        text = source.replacingCharacters(in: range, with: action.insertionSnippet)
+        publishSource(source.replacingCharacters(in: range, with: action.insertionSnippet),
+                      actionName: "Insert Action")
     }
 
     private func insertItem(_ item: CherriCompletionItem) {
@@ -505,7 +553,15 @@ struct CherriEditorView: View {
               let edited = request.applying(item, to: completionRequest) else { return }
         // Keep CodeEditorView's existing UIKit selection lifecycle. The source
         // mutation uses only the shared service's validated full replacement.
-        text = edited
+        publishSource(edited, actionName: "Complete Source")
+    }
+
+    private func publishSource(_ source: String, actionName: String) {
+        if let onSourceEdit {
+            onSourceEdit(source, actionName)
+        } else {
+            text = source
+        }
     }
 
     private func effectivePosition() -> (line: Int, column: Int) {

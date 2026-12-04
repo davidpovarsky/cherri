@@ -38,7 +38,7 @@ struct CherriPreviewEditTransaction {
     @MainActor
     func perform(_ edit: ShortcutPreviewEdit, operations: Operations,
                  isCurrent: () -> Bool,
-                 publish: (String, CompiledShortcut) -> Void) async throws -> Bool {
+                 publish: (String, CompiledShortcut) throws -> Void) async throws -> Bool {
         guard !Task.isCancelled, isCurrent() else { return false }
         let source: String
         if original.actualMode == "legacy" {
@@ -72,7 +72,7 @@ struct CherriPreviewEditTransaction {
         guard rebuilt.sourceRequest == request, rebuilt.actualMode == original.actualMode else {
             throw CompilationDiagnostic(message: "Rebuilt preview does not match the edited source request.", line: 1, column: 1)
         }
-        publish(source, rebuilt)
+        try publish(source, rebuilt)
         return true
     }
 

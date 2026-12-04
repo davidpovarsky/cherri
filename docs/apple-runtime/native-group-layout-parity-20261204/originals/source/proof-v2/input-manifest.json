@@ -1,0 +1,46 @@
+{
+  "darwinRunnerReference": "Cherri source-undo macos-verify-05 Driver.swift SHA256 d11919d83639e01c87667d19d3e597830999ff282c07d1ec64e618743d96bcdd; class/count adapted only.",
+  "files": [
+    {
+      "bytes": 7759,
+      "path": "inputs/NativeShortcutLayoutParityTests.swift",
+      "sha256": "b2742ff4eaae11dcf8950e6c08f431e39d06b2a6efbec2fb6a4797aac910c6b3"
+    },
+    {
+      "bytes": 3984,
+      "path": "inputs/candidate/NativeShortcutPresentation.swift",
+      "sha256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b"
+    },
+    {
+      "bytes": 387,
+      "path": "inputs/main.swift",
+      "sha256": "3bcc916d980c1855fee9c725a0488c02fb677f7819f6d92dc4966d5ffd45b3eb"
+    },
+    {
+      "bytes": 2849,
+      "path": "inputs/original/NativeShortcutPresentation.swift",
+      "sha256": "b1c1398e8e5875330116d16096eebf8ba9f3a0ffea8047af3b6263c6f03c9b80"
+    },
+    {
+      "bytes": 10813,
+      "path": "inputs/presentation.json",
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf"
+    },
+    {
+      "bytes": 8260,
+      "path": "proof_driver.py",
+      "sha256": "882c27d6e221e41fb23320403f740f5bd9c420ab780cb765cecb084a9d9600c0"
+    }
+  ],
+  "harnessCorrection": "Use the installed Darwin XCTest Swift overlay/support library and original defaultTestSuite runner flow; original/candidate models, test file, resource and all assertions unchanged.",
+  "schema": "cherri-native-layout-parity-proof-inputs/1",
+  "sourceBase": "d637de748bc11fcdd56bff87f4e342e8d5bb3e71",
+  "testMethods": [
+    "testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions",
+    "testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup",
+    "testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups",
+    "testBooleanControlModesRemainRawValuesWithoutChangingHierarchy",
+    "testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference",
+    "testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+        "deviceName" : "Cherri complex source acceptance supplementary layout 67096aab iPad",
+        "modelName" : "iPad Air 13-inch (M4)",
+        "osBuildNumber" : "24A434",
+        "osVersion" : "27.0",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "CherriSourceParameterLocalizationAcceptance · Built with macOS 27.0",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1796370533.756,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1796370474.839,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "XCTAssertTrue failed - Missing unique visible button: טקסט",
+      "targetName" : "CherriSourceParameterLocalizationAcceptanceTests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "NativeSourceParameterLocalizationUITests/testPreparedHebrewNestedParameterInterfacePreservesOriginalSource()",
+      "testIdentifierURL" : "test://com.apple.xcode/Cherri/CherriSourceParameterLocalizationAcceptanceTests/NativeSourceParameterLocalizationUITests/testPreparedHebrewNestedParameterInterfacePreservesOriginalSource",
+      "testName" : "testPreparedHebrewNestedParameterInterfacePreservesOriginalSource()"
+    }
+  ],
+  "title" : "Test - CherriSourceParameterLocalizationAcceptance",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 1
+}

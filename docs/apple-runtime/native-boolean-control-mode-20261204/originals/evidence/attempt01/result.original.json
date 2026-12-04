@@ -1,0 +1,600 @@
+{
+  "UIAcceptance": false,
+  "cherriCompilerExecution": false,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--find",
+        "swiftc"
+      ],
+      "elapsedSeconds": 0.006184,
+      "exitCode": 0,
+      "name": "swift-path",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/swift-path.stderr.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 94,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/swift-path.stdout.original.log",
+        "sha256": "d7169a86b1252865dcd21df69011451b7e64416aac297516eb7b717d58af7c89"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "elapsedSeconds": 0.005006,
+      "exitCode": 0,
+      "name": "sdk-path",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/sdk-path.stderr.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 99,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/sdk-path.stdout.original.log",
+        "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-platform-path"
+      ],
+      "elapsedSeconds": 0.004908,
+      "exitCode": 0,
+      "name": "platform-path",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/platform-path.stderr.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 69,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/platform-path.stdout.original.log",
+        "sha256": "f3f7dcc2236fc976972e880973b0a07e3fb328eae80d1f2823373852d29b3f90"
+      }
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "--version"
+      ],
+      "elapsedSeconds": 0.156091,
+      "exitCode": 0,
+      "name": "swift-version",
+      "stderr": {
+        "bytes": 30,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/swift-version.stderr.original.log",
+        "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+      },
+      "stdout": {
+        "bytes": 98,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/swift-version.stdout.original.log",
+        "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+      }
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-Onone",
+        "-D",
+        "NATIVE_LAYOUT_PARITY_STANDALONE",
+        "-module-name",
+        "CherriNativeControlModeProof",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/.build/module-cache",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-framework",
+        "XCTest",
+        "-lXCTestSwiftSupport",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/original/NativeShortcutPresentation.swift",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/main.swift",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/WorkflowAction.swift",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/ActionMappings.swift",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/CommonWords.swift",
+        "-o",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original/NativeControlModeProof.app/Contents/MacOS/NativeControlModeProof"
+      ],
+      "elapsedSeconds": 8.627923,
+      "exitCode": 0,
+      "name": "original-compile",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original-compile.stderr.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original-compile.stdout.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original/NativeControlModeProof.app/Contents/MacOS/NativeControlModeProof"
+      ],
+      "elapsedSeconds": 0.560378,
+      "exitCode": 1,
+      "name": "original-test",
+      "stderr": {
+        "bytes": 4323,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original-test.stderr.original.log",
+        "sha256": "b4e4afdd7a5b1af22d06300b350e6e6fd6764d4c6f3408d3767c8971c8940179"
+      },
+      "stdout": {
+        "bytes": 31,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original-test.stdout.original.log",
+        "sha256": "d48a36b7f93f2e2ac3c771abeb401432555d588e3c1eb17bb1ec334088082a1e"
+      }
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-Onone",
+        "-D",
+        "NATIVE_LAYOUT_PARITY_STANDALONE",
+        "-module-name",
+        "CherriNativeControlModeProof",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/.build/module-cache",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-framework",
+        "XCTest",
+        "-lXCTestSwiftSupport",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/candidate/NativeShortcutPresentation.swift",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/main.swift",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/WorkflowAction.swift",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/ActionMappings.swift",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/CommonWords.swift",
+        "-o",
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate/NativeControlModeProof.app/Contents/MacOS/NativeControlModeProof"
+      ],
+      "elapsedSeconds": 1.316755,
+      "exitCode": 0,
+      "name": "candidate-compile",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate-compile.stderr.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate-compile.stdout.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate/NativeControlModeProof.app/Contents/MacOS/NativeControlModeProof"
+      ],
+      "elapsedSeconds": 0.227622,
+      "exitCode": 0,
+      "name": "candidate-test",
+      "stderr": {
+        "bytes": 2370,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate-test.stderr.original.log",
+        "sha256": "30391f26a23dd14d1f549581ddf238db790fe2e3e25cb6401ae1193868583c45"
+      },
+      "stdout": {
+        "bytes": 31,
+        "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate-test.stdout.original.log",
+        "sha256": "61e0a3937bac8fcf822ad75f34b3d2b4d5d98eaa5138bcdfd4e0f59cbf7b4e64"
+      }
+    }
+  ],
+  "evidence": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01",
+  "finishedAt": "2026-12-04T09:51:44.381581+00:00",
+  "iOSAppBuild": false,
+  "inputManifestSHA256": "af28166e0a68fe314f8012ef6c5c24f48027b8049550909f90b567801e8f31a8",
+  "inputsAfter": {
+    "inputs/NativeShortcutLayoutParityTests.swift": {
+      "bytes": 9551,
+      "sha256": "8750037c39954047209c9b9256505706cd6d3533c0c303513d2242743087de05"
+    },
+    "inputs/NativeShortcutPreview.swift": {
+      "bytes": 25732,
+      "sha256": "964284d472c1ad49878bee656b16564c17b20d6b567fe900acc6b78fd9ae9984"
+    },
+    "inputs/SwiftShortcuts/ActionMappings.swift": {
+      "bytes": 14601,
+      "sha256": "01aac1108923775a6596a6a2f1ee5b3be8f6eb0db059f36c8eeb1abe32d29c84"
+    },
+    "inputs/SwiftShortcuts/CommonWords.swift": {
+      "bytes": 3313,
+      "sha256": "d9739820306176f567a24e67fbccdf793b1bd9be7be7858235d059e4a986a8ac"
+    },
+    "inputs/SwiftShortcuts/LICENSE": {
+      "bytes": 1063,
+      "sha256": "a29b8bca5c59a3fecbe1071619a23921006fb9c300fd1b842a080b121d10f6a5"
+    },
+    "inputs/SwiftShortcuts/WorkflowAction.swift": {
+      "bytes": 6140,
+      "sha256": "f69dbce88665d819f5001c399806fc2505e40189f6dff1188ce5967d1ed31d0d"
+    },
+    "inputs/candidate/NativeShortcutPresentation.swift": {
+      "bytes": 4166,
+      "sha256": "79def06bcb543e8054cf2d4e264ed131deffe409bc331091b8f3d8f1f7968ea4"
+    },
+    "inputs/main.swift": {
+      "bytes": 387,
+      "sha256": "e2073b92d9f88182a99545b1887912463db1799cd45b032ce42784360501157f"
+    },
+    "inputs/original/NativeShortcutPresentation.swift": {
+      "bytes": 3984,
+      "sha256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b"
+    },
+    "inputs/presentation.json": {
+      "bytes": 10813,
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf"
+    },
+    "proof_driver.py": {
+      "bytes": 9718,
+      "sha256": "b1a9a51e592bd4a5b52d463140723df17eaa3dd915d728ee92d53cd307270f90"
+    }
+  },
+  "inputsBefore": {
+    "inputs/NativeShortcutLayoutParityTests.swift": {
+      "bytes": 9551,
+      "sha256": "8750037c39954047209c9b9256505706cd6d3533c0c303513d2242743087de05"
+    },
+    "inputs/NativeShortcutPreview.swift": {
+      "bytes": 25732,
+      "sha256": "964284d472c1ad49878bee656b16564c17b20d6b567fe900acc6b78fd9ae9984"
+    },
+    "inputs/SwiftShortcuts/ActionMappings.swift": {
+      "bytes": 14601,
+      "sha256": "01aac1108923775a6596a6a2f1ee5b3be8f6eb0db059f36c8eeb1abe32d29c84"
+    },
+    "inputs/SwiftShortcuts/CommonWords.swift": {
+      "bytes": 3313,
+      "sha256": "d9739820306176f567a24e67fbccdf793b1bd9be7be7858235d059e4a986a8ac"
+    },
+    "inputs/SwiftShortcuts/LICENSE": {
+      "bytes": 1063,
+      "sha256": "a29b8bca5c59a3fecbe1071619a23921006fb9c300fd1b842a080b121d10f6a5"
+    },
+    "inputs/SwiftShortcuts/WorkflowAction.swift": {
+      "bytes": 6140,
+      "sha256": "f69dbce88665d819f5001c399806fc2505e40189f6dff1188ce5967d1ed31d0d"
+    },
+    "inputs/candidate/NativeShortcutPresentation.swift": {
+      "bytes": 4166,
+      "sha256": "79def06bcb543e8054cf2d4e264ed131deffe409bc331091b8f3d8f1f7968ea4"
+    },
+    "inputs/main.swift": {
+      "bytes": 387,
+      "sha256": "e2073b92d9f88182a99545b1887912463db1799cd45b032ce42784360501157f"
+    },
+    "inputs/original/NativeShortcutPresentation.swift": {
+      "bytes": 3984,
+      "sha256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b"
+    },
+    "inputs/presentation.json": {
+      "bytes": 10813,
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf"
+    },
+    "proof_driver.py": {
+      "bytes": 9718,
+      "sha256": "b1a9a51e592bd4a5b52d463140723df17eaa3dd915d728ee92d53cd307270f90"
+    }
+  },
+  "originalDefectObserved": true,
+  "phases": [
+    {
+      "compile": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "-parse-as-library",
+          "-swift-version",
+          "5",
+          "-Onone",
+          "-D",
+          "NATIVE_LAYOUT_PARITY_STANDALONE",
+          "-module-name",
+          "CherriNativeControlModeProof",
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+          "-module-cache-path",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/.build/module-cache",
+          "-F",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+          "-I",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+          "-L",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+          "-framework",
+          "XCTest",
+          "-lXCTestSwiftSupport",
+          "-Xlinker",
+          "-rpath",
+          "-Xlinker",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+          "-Xlinker",
+          "-rpath",
+          "-Xlinker",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/original/NativeShortcutPresentation.swift",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/main.swift",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/WorkflowAction.swift",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/ActionMappings.swift",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/CommonWords.swift",
+          "-o",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original/NativeControlModeProof.app/Contents/MacOS/NativeControlModeProof"
+        ],
+        "elapsedSeconds": 8.627923,
+        "exitCode": 0,
+        "name": "original-compile",
+        "stderr": {
+          "bytes": 0,
+          "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original-compile.stderr.original.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original-compile.stdout.original.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "executableSHA256": "41eb3428ba075ca31a2b5b8834a17a97fb7e0b880cb65d6e210804c2c3e4f360",
+      "name": "original",
+      "outcomes": [
+        {
+          "identity": "NativeShortcutLayoutParityTests/testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions]' passed (0.000 seconds).",
+          "status": "passed"
+        },
+        {
+          "identity": "NativeShortcutLayoutParityTests/testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup]' passed (0.000 seconds).",
+          "status": "passed"
+        },
+        {
+          "identity": "NativeShortcutLayoutParityTests/testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups]' passed (0.000 seconds).",
+          "status": "passed"
+        },
+        {
+          "identity": "NativeShortcutLayoutParityTests/testBooleanControlModesRemainRawValuesWithoutChangingHierarchy",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanControlModesRemainRawValuesWithoutChangingHierarchy]' failed (0.007 seconds).",
+          "status": "failed"
+        },
+        {
+          "identity": "NativeShortcutLayoutParityTests/testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise]' failed (0.001 seconds).",
+          "status": "failed"
+        },
+        {
+          "identity": "NativeShortcutLayoutParityTests/testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference]' passed (0.000 seconds).",
+          "status": "passed"
+        },
+        {
+          "identity": "NativeShortcutLayoutParityTests/testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible]' passed (0.000 seconds).",
+          "status": "passed"
+        }
+      ],
+      "resourceSHA256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf",
+      "sourceSHA256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b",
+      "status": "FAIL",
+      "test": {
+        "argv": [
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original/NativeControlModeProof.app/Contents/MacOS/NativeControlModeProof"
+        ],
+        "elapsedSeconds": 0.560378,
+        "exitCode": 1,
+        "name": "original-test",
+        "stderr": {
+          "bytes": 4323,
+          "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original-test.stderr.original.log",
+          "sha256": "b4e4afdd7a5b1af22d06300b350e6e6fd6764d4c6f3408d3767c8971c8940179"
+        },
+        "stdout": {
+          "bytes": 31,
+          "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/original-test.stdout.original.log",
+          "sha256": "d48a36b7f93f2e2ac3c771abeb401432555d588e3c1eb17bb1ec334088082a1e"
+        }
+      },
+      "testMethods": [
+        "testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions",
+        "testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup",
+        "testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups",
+        "testBooleanControlModesRemainRawValuesWithoutChangingHierarchy",
+        "testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise",
+        "testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference",
+        "testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible"
+      ],
+      "testSourceSHA256": "8750037c39954047209c9b9256505706cd6d3533c0c303513d2242743087de05"
+    },
+    {
+      "compile": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "-parse-as-library",
+          "-swift-version",
+          "5",
+          "-Onone",
+          "-D",
+          "NATIVE_LAYOUT_PARITY_STANDALONE",
+          "-module-name",
+          "CherriNativeControlModeProof",
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+          "-module-cache-path",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/.build/module-cache",
+          "-F",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+          "-I",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+          "-L",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+          "-framework",
+          "XCTest",
+          "-lXCTestSwiftSupport",
+          "-Xlinker",
+          "-rpath",
+          "-Xlinker",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+          "-Xlinker",
+          "-rpath",
+          "-Xlinker",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/candidate/NativeShortcutPresentation.swift",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/main.swift",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/WorkflowAction.swift",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/ActionMappings.swift",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/SwiftShortcuts/CommonWords.swift",
+          "-o",
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate/NativeControlModeProof.app/Contents/MacOS/NativeControlModeProof"
+        ],
+        "elapsedSeconds": 1.316755,
+        "exitCode": 0,
+        "name": "candidate-compile",
+        "stderr": {
+          "bytes": 0,
+          "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate-compile.stderr.original.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate-compile.stdout.original.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "executableSHA256": "e933b0a4c52d2034bf3143a650e8a4b4196d00e8a6d1d3d08787c67bcf2d5332",
+      "name": "candidate",
+      "outcomes": [
+        {
+          "identity": "NativeShortcutLayoutParityTests/testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions]' passed (0.000 seconds).",
+          "status": "passed"
+        },
+        {
+          "identity": "NativeShortcutLayoutParityTests/testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup]' passed (0.000 seconds).",
+          "status": "passed"
+        },
+        {
+          "identity": "NativeShortcutLayoutParityTests/testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups]' passed (0.000 seconds).",
+          "status": "passed"
+        },
+        {
+          "identity": "NativeShortcutLayoutParityTests/testBooleanControlModesRemainRawValuesWithoutChangingHierarchy",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanControlModesRemainRawValuesWithoutChangingHierarchy]' passed (0.002 seconds).",
+          "status": "passed"
+        },
+        {
+          "identity": "NativeShortcutLayoutParityTests/testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise]' passed (0.000 seconds).",
+          "status": "passed"
+        },
+        {
+          "identity": "NativeShortcutLayoutParityTests/testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference]' passed (0.001 seconds).",
+          "status": "passed"
+        },
+        {
+          "identity": "NativeShortcutLayoutParityTests/testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible",
+          "originalLine": "Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible]' passed (0.000 seconds).",
+          "status": "passed"
+        }
+      ],
+      "resourceSHA256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf",
+      "sourceSHA256": "79def06bcb543e8054cf2d4e264ed131deffe409bc331091b8f3d8f1f7968ea4",
+      "status": "PASS",
+      "test": {
+        "argv": [
+          "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate/NativeControlModeProof.app/Contents/MacOS/NativeControlModeProof"
+        ],
+        "elapsedSeconds": 0.227622,
+        "exitCode": 0,
+        "name": "candidate-test",
+        "stderr": {
+          "bytes": 2370,
+          "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate-test.stderr.original.log",
+          "sha256": "30391f26a23dd14d1f549581ddf238db790fe2e3e25cb6401ae1193868583c45"
+        },
+        "stdout": {
+          "bytes": 31,
+          "path": "/Users/m1/builds/cherri-native-control-mode-67096aab/evidence/attempt01/candidate-test.stdout.original.log",
+          "sha256": "61e0a3937bac8fcf822ad75f34b3d2b4d5d98eaa5138bcdfd4e0f59cbf7b4e64"
+        }
+      },
+      "testMethods": [
+        "testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions",
+        "testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup",
+        "testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups",
+        "testBooleanControlModesRemainRawValuesWithoutChangingHierarchy",
+        "testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise",
+        "testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference",
+        "testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible"
+      ],
+      "testSourceSHA256": "8750037c39954047209c9b9256505706cd6d3533c0c303513d2242743087de05"
+    }
+  ],
+  "schema": "cherri-native-control-mode-foundation-proof/1",
+  "sourceBase": "6c1ba33294c95990f588c3e0c8c651bb7cb01f4a",
+  "sourceBytesPreserved": true,
+  "startedAt": "2026-12-04T09:51:33.468629+00:00",
+  "status": "PASS_BOUNDED_CONTROL_MODE_COMPARISON",
+  "swiftCompilation": true,
+  "titleProjection": {
+    "exactMethodBody": true,
+    "methodSHA256": "161bddcaaf412c7a6c4f1a5dafec18ae812c83af2835dbde5d19df2ddeadf0d8",
+    "source": "inputs/NativeShortcutPreview.swift",
+    "sourceSHA256": "964284d472c1ad49878bee656b16564c17b20d6b567fe900acc6b78fd9ae9984"
+  },
+  "titleTestKind": "Exact private groupTitle projection plus original SwiftShortcuts model; not SwiftUI rendering",
+  "workspace": "/Users/m1/builds/cherri-native-control-mode-67096aab/source"
+}

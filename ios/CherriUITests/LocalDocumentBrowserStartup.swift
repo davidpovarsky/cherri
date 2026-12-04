@@ -22,13 +22,17 @@ enum CherriLocalDocumentBrowserStartup {
         }
         func waitFor(_ query: @escaping () -> XCUIElement) -> XCUIElement? {
             var observed: XCUIElement?
-            let predicate = NSPredicate { _, _ in
+            func observe() -> Bool {
                 guard current() else { return false }
                 let element = query()
                 guard element.exists, element.isHittable, current() else { return false }
                 observed = element
                 return true
             }
+            // A control that is already ready needs no waiter registration or
+            // polling turn. Use the same real observation for both paths.
+            if observe() { return observed }
+            let predicate = NSPredicate { _, _ in observe() }
             let expectation = XCTNSPredicateExpectation(predicate: predicate, object: nil)
             let completed = XCTWaiter.wait(for: [expectation],
                                           timeout: max(0, deadline - ProcessInfo.processInfo.systemUptime))
@@ -36,7 +40,10 @@ enum CherriLocalDocumentBrowserStartup {
             return observed
         }
         func tap(_ stage: String, _ query: @escaping () -> XCUIElement) -> Bool {
-            guard let element = waitFor(query), current(), element.isHittable, current() else {
+            // waitFor already observed this exact element as hittable.
+            // Recheck the foreground/deadline before its real tap; do not
+            // repeat the same successful accessibility observation.
+            guard let element = waitFor(query), current() else {
                 record(stage, false)
                 return false
             }
@@ -53,13 +60,24 @@ enum CherriLocalDocumentBrowserStartup {
         }
 
         guard current() else { return false }
-        let editor = app.textViews["cherriCodeEditor"]
-        if editor.exists && editor.isHittable && current() {
+        // Resolve just the two known existing destinations together. Two
+        // independent negative queries needlessly consume the same startup
+        // budget when the browser is initially showing its Locations screen.
+        let existing = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == %@ OR (identifier BEGINSWITH %@ AND identifier CONTAINS %@ AND identifier ENDSWITH %@)",
+            "cherriCodeEditor", "DOC.browsingRoot Source: ", "com.apple.FileProvider.LocalStorage", "Title: Cherri"
+        )).allElementsBoundByAccessibilityElement
+        if let editor = existing.first(where: {
+            $0.elementType == .textView && $0.identifier == "cherriCodeEditor"
+        }), editor.isHittable, current() {
             record("existing-editor", true)
             return true
         }
-        let destination = localFolder()
-        if destination.exists && destination.isHittable && current() {
+        if let destination = existing.first(where: {
+            let identifier = $0.identifier
+            return $0.elementType == .other && identifier.hasPrefix("DOC.browsingRoot Source: ") &&
+                identifier.contains("com.apple.FileProvider.LocalStorage") && identifier.hasSuffix("Title: Cherri")
+        }), destination.isHittable, current() {
             record("existing-local-folder", true)
             return true
         }

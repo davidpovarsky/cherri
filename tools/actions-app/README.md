@@ -30,9 +30,12 @@ of `ActionRequiresAppInstallation`. The first three are eligible on macOS;
 the VPN intent is excluded on macOS and remains gated by a real iOS provider
 inventory for iOS authoring.
 
-`ColorIntent` and `SortListIntent` have observed native descriptors but incomplete
-parameter wire evidence, so they join the **86 main-app parameterized intents**
-in `NEEDS_PARAMETER_WIRE_EVIDENCE` (**88 total**). The remaining **122 extension
+The **88 parameterized intents** retain `NEEDS_PARAMETER_WIRE_EVIDENCE` for
+general insertion. Four now additionally expose a bounded, explicit parameter
+profile: `ColorIntent`, `CreateColorImageIntent`, `PickColorIntent` and
+`SortListIntent`. These profiles support only shapes observed in the original
+Shortcuts, as described below; they do not enable blank palette snippets or
+unobserved parameters. The remaining **122 extension
 records**, including **25 parameterless intents**, stay
 `NEEDS_NATIVE_DESCRIPTOR_EVIDENCE`, with no generated call name, descriptor or
 insertion snippet. Their Swift identifiers and container bundle identity alone
@@ -101,7 +104,8 @@ not construct these values from a Swift type or container bundle identifier.
 The original descriptor source plus the observed native descriptors produce the
 temporary external definitions. Seventeen records have no parameters; platform
 availability leaves 16 eligible on macOS. Discovery-only and parameterized
-records do not enter the external library.
+records do not enter the default external library. Explicit
+`--enable-observed-parameters` adds only the four bounded profiles.
 Consumers should use `canInsert`, `insertionSnippet`, `authoringStatus` and
 `nativeRuntimeStatus`, and should not treat discovery as execution evidence.
 This adapter's catalog is separate from the compiler's canonical built-in count.
@@ -151,6 +155,77 @@ import, execution and native verification. The native owner must sign, import
 and execute applicable fixtures separately. The adapter does not promote raw
 or lossless decompilation fallback to natural import support.
 
+## Observed parameter profiles
+
+The shared adapter and Skill consumer accept `--enable-observed-parameters` on
+`compile`. This requires the existing provider activation and current inventory
+as well. The ordinary library and native palette remain unchanged until this
+additional option is selected by an authoring caller.
+
+| Call | Required arguments | Verified wire boundary |
+| --- | --- | --- |
+| `appActionsColor` | `color` | Text containing exactly one ActionOutput token |
+| `appActionsCreateColorImage` | `color`, `width`, `height` | One ActionOutput text token and two positive decimal strings |
+| `appActionsPickColor` | `initialColor` | Direct ActionOutput attachment |
+| `appActionsSortList` | `list`, `sortType` | Direct ActionOutput attachment and the observed enum value `natural` |
+
+Every argument in the table is required. `sortType` is a compiler enum restricted
+to the observed value; it is not a newly inferred default. `ascending`,
+`shouldSetOpacity`, `opacity`, literal color encodings, token coercions and other
+unobserved forms remain unsupported. The positive dimension strings preserve the
+native representation without guessing a numeric wire type or size limit.
+
+A complete V2 example uses actual producer references:
+
+```cherri
+let seed = text("FF0000")
+let items = list("item10", "item2")
+let shade = appActionsColor(f"{seed}")
+let image = appActionsCreateColorImage(f"{seed}", "32", "24")
+let picked = appActionsPickColor(shade)
+let sorted = appActionsSortList(items, "natural")
+show(sorted)
+```
+
+For Legacy, use `const` bindings and `"{seed}"` interpolation. Compile either
+dialect through the same producer:
+
+```sh
+python3 tools/actions-app/consumer.py compile example.cherri \
+  --compiler /absolute/path/cherri --mode v2 --output example.shortcut \
+  --enable-actions-app --enable-observed-parameters \
+  --provider-state /private/path/actions-provider.json --platform macos
+```
+
+The compiler still owns every emitted action and parameter. Before publishing
+the unsigned file, the adapter checks the native descriptor, exact observed
+parameter keys, envelopes, token ranges, enum values and dimension types. Each
+reference must identify one earlier producer with the matching explicit
+`CustomOutputName`; inferred display labels alone are not accepted.
+This explicit-name rule is a conservative adapter authoring restriction for
+compiler-generated named producers. The native originals reference ordinary
+output labels without `CustomOutputName`; the rule is not an Apple requirement
+or a claim that this field was observed in those originals.
+Missing, future or duplicated producer identities fail. Failed validation
+preserves the previous destination and the author's source. `Nothing` actions
+and all other compiler output remain untouched.
+
+`catalog` and consumer `search` expose `observedParameterProfile`, including
+source hash/index and `unobservedParameters`. With the extra flag and a valid
+inventory, `canCompileWithParameters` reports four eligible profiles on macOS;
+`parameterizedCallableCount` reports those separately from the existing 16
+parameterless insertion calls. `canInsert` remains false for parameterized
+calls because a consumer must supply real arguments. The iOS resource producer
+continues generating only the existing descriptor-only declarations.
+
+Original inputs with hashes `ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81`
+and `4b7e8b9f467a2ddd992e95d5ec4030132058121448845cf9584792146eb5b5bf`
+were rechecked in place. Only public shape metadata, source positions, the
+independently published `natural` enum value and hashes were retained. Private
+literal values, output names, UUIDs and full Shortcut bodies are absent.
+Provider version at original creation remains unknown; these profiles establish
+compiler wire compatibility, not installed Actions runtime acceptance.
+
 ## Source and focused verification
 
 `source/4.0.1/actions-app-intents.json` remains the byte-exact public metadata recovered
@@ -191,7 +266,9 @@ shapes observed in retained original binary-plist Shortcuts. Three match existin
 main-app records; six establish the additional extension descriptors. It contains
 no original Shortcut bodies, user values, variable names or private filenames.
 Original input hashes and action positions preserve the evidence join. Its digest
-is `03108b4bd29e548948afc7537a800713cd775b367acc4d4e5b61cccd3ce8f166`.
+is `96b6cda935025ee357ea06c2e448007f0135304e30960aa54a99c42e7de8a9dd`.
+The descriptor rows are preserved; the four `parameterWireProfile` additions
+record the bounded observations used by the shared external declaration producer.
 The adapter checks that native descriptor identity agrees with the current
 metadata before adding authoring rows. It never adds an installation flag absent
 from an observed descriptor.
@@ -225,12 +302,35 @@ checks verify consumption of a named result and rejection of changed metadata
 while preserving prior output. These checks do not invoke the provider or
 prove installation. Without `CHERRI_BIN`, the compiler test is explicitly skipped.
 
+The focused parameter qualification can reuse the existing descriptor-only
+evidence without rerunning that suite:
+
+```sh
+PYTHONPATH=tools/actions-app/tests CHERRI_BIN=/absolute/path/cherri \
+  python3 -m unittest test_observed_parameters \
+  test_actions_app.ProviderContract test_actions_app.MetadataExtraction \
+  test_actions_consumers -v
+```
+
+On 2026-12-04, these 49 tests passed with no skips using a local Go 1.24.13 build
+of compiler source `06bc39dd245e7fafb4f641d6eb8035bec01b23cb`. They include
+both-dialect output comparisons for the four profiles, an actual shared-consumer
+compile, disabled-profile and invalid-wire refusals, 18 initial corruption controls,
+and existing provider/consumer/package controls. The retained unsigned fixtures
+use explicitly synthetic provider inventories. No signing, import, provider
+execution, physical-device acceptance or new default action coverage is claimed.
+Independent review then tightened the UUID/name checks: case variants of the same
+UUID count as duplicate identities, and a label without an explicitly named
+producer is rejected. All five parameter contract tests passed with 20 total
+corruption controls. The final guard also accepted all three retained real
+compiler products without rerunning compilation.
+
 The six identifiers absent from the original main-app extraction are present in
 the newly captured extension metadata and retained original native descriptors:
 `ColorIntent`, `IsConnectedToVPNIntent`, `GetDeviceDetailsExtended`,
 `IsLowPowerModeIntent`, `IsOnlineIntent` and `SortListIntent`.
 Their discovery and descriptor gaps are resolved. The shared CLI/Skill and
-native palette consumers preserve the same eligibility limits. Parameter wire
-encoding for the two parameterized intents and signed runtime qualification
-remain separate work; importing provider metadata does not perform a new
+native palette consumers preserve the same default eligibility limits. General
+parameter coverage beyond the four observed profiles and signed runtime
+qualification remain separate work; importing provider metadata does not perform a new
 installation or execution check.

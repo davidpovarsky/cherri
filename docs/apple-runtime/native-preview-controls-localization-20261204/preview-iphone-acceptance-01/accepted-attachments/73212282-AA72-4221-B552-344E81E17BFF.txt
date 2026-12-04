@@ -1,0 +1,104 @@
+Optional(Attributes: Application, 0x10f8af5c0, pid: 81218, label: 'Cherri'
+Element subtree:
+ →Application, 0x10f8af5c0, pid: 81218, label: 'Cherri'
+    Window (Main), 0x10f8af700, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10f8af840, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10f8af980, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10f8afac0, {{0.0, 0.0}, {402.0, 874.0}}
+            NavigationBar, 0x10f8afc00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'NativeComplexFixture'
+              Button, 0x10f8afd40, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+              Button, 0x10f8afe80, {{76.0, 66.0}, {36.0, 36.0}}, identifier: 'workspaceDisplayModeMenu', label: 'Workspace View'
+              Button, 0x10f8af480, {{128.0, 73.7}, {174.0, 20.7}}, label: 'NativeComplexFixture'
+              Button, 0x10f8ae580, {{344.0, 66.0}, {38.0, 36.0}}, identifier: 'OverflowBarButtonItem', label: 'More'
+            Other, 0x10f8ae6c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10f8ae800, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10f8ae080, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10f8ae1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10f99be80, {{0.0, 0.0}, {402.0, 874.0}}
+                      SegmentedControl, 0x10f99bac0, {{16.0, 124.0}, {370.0, 31.0}}
+                        Button, 0x10f99bc00, {{16.0, 124.0}, {185.0, 32.0}}, label: 'Code'
+                        Button, 0x10f99bd40, {{201.0, 124.0}, {185.0, 32.0}}, label: 'Preview', Selected
+                      Other, 0x10fb10000, {{0.0, 149.0}, {402.0, 661.3}}
+                        Other, 0x10fb10140, {{0.0, 149.0}, {44.0, 44.0}}, identifier: 'workspacePanelDivider', label: 'Code Panel Size', value: 50%
+                        Other, 0x10fb10280, {{0.0, 163.0}, {402.0, 647.3}}
+                          TextView, 0x10fb103c0, {{0.0, 163.0}, {402.0, 541.0}}, identifier: 'cherriCodeEditor', value: let settings = {"a...
+                            Other, 0x10fb10500, {{369.0, 163.0}, {30.0, 541.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          ScrollView, 0x10fb10640, {{10.0, 710.3}, {382.0, 35.3}}
+                            Other, 0x10fb10780, {{10.0, 710.3}, {383.0, 35.3}}
+                          ScrollView, 0x10fb108c0, {{10.0, 751.7}, {382.0, 52.7}}, identifier: 'contextualCompletionsList'
+                            Other, 0x10fb10a00, {{10.0, 751.7}, {1848.7, 52.7}}
+                        ScrollView, 0x10fb10b40, {{0.0, 163.0}, {402.0, 647.3}}, identifier: 'nativeShortcutPreview'
+                          Other, 0x10fb10c80, {{0.0, 163.0}, {402.0, 779.0}}
+                            Other, 0x10fb10dc0, {{16.0, 179.0}, {370.0, 746.3}}
+                              Button, 0x10fb10f00, {{16.0, 179.0}, {370.0, 372.3}}, identifier: 'nativeWorkflowSettings', label: 'Workflow Settings'
+                                StaticText, 0x10fb11040, {{30.0, 193.0}, {342.0, 28.3}}, label: 'Workflow Settings'
+                                Image, 0x10fb11180, {{361.0, 204.7}, {12.0, 7.0}}, identifier: 'expanded'
+                              Switch, 0x10fb112c0, {{30.0, 221.3}, {342.0, 28.0}}, identifier: 'nativeWorkflowSettings', label: 'Show in Share Sheet', value: 0
+                                StaticText, 0x10fb11400, {{30.0, 225.2}, {156.7, 20.3}}, label: 'Show in Share Sheet'
+                                Switch, 0x10fb11540, {{311.0, 221.3}, {63.0, 28.0}}, value: 0
+                              Switch, 0x10fb11680, {{30.0, 257.3}, {342.0, 28.0}}, identifier: 'nativeWorkflowSettings', label: 'Show in Search', value: 1
+                                StaticText, 0x10fb117c0, {{30.0, 261.2}, {117.3, 20.3}}, label: 'Show in Search'
+                                Switch, 0x10fb11900, {{311.0, 257.3}, {63.0, 28.0}}, value: 1
+                              Switch, 0x10fb11a40, {{30.0, 293.3}, {342.0, 28.0}}, identifier: 'nativeWorkflowSettings', label: 'Pin in Menu Bar', value: 0
+                                StaticText, 0x10fb11b80, {{30.0, 297.2}, {118.7, 20.3}}, label: 'Pin in Menu Bar'
+                                Switch, 0x10fb11cc0, {{311.0, 293.3}, {63.0, 28.0}}, value: 0
+                              Switch, 0x10fb11e00, {{30.0, 329.3}, {342.0, 28.0}}, identifier: 'nativeWorkflowSettings', label: 'Receive On-Screen Content', value: 0
+                                StaticText, 0x10fb11f40, {{30.0, 333.2}, {212.3, 20.3}}, label: 'Receive On-Screen Content'
+                                Switch, 0x10fb12080, {{311.0, 329.3}, {63.0, 28.0}}, value: 0
+                              Switch, 0x10fb121c0, {{30.0, 365.3}, {342.0, 28.0}}, identifier: 'nativeWorkflowSettings', label: 'Use as Quick Action', value: 0
+                                StaticText, 0x10fb12300, {{30.0, 369.2}, {152.7, 20.3}}, label: 'Use as Quick Action'
+                                Switch, 0x10fb12440, {{311.0, 365.3}, {63.0, 28.0}}, value: 0
+                              Switch, 0x10fb12580, {{30.0, 401.3}, {342.0, 28.0}}, identifier: 'nativeWorkflowSettings', label: 'Finder', value: 0
+                                StaticText, 0x10fb126c0, {{30.0, 405.2}, {48.0, 20.3}}, label: 'Finder'
+                                Switch, 0x10fb12800, {{311.0, 401.3}, {63.0, 28.0}}, value: 0
+                              Switch, 0x10fb12940, {{30.0, 437.3}, {342.0, 28.0}}, identifier: 'nativeWorkflowSettings', label: 'Services', value: 0
+                                StaticText, 0x10fb12a80, {{30.0, 441.2}, {65.3, 20.3}}, label: 'Services'
+                                Switch, 0x10fb12bc0, {{311.0, 437.3}, {63.0, 28.0}}, value: 0
+                              Switch, 0x10fb12d00, {{30.0, 473.3}, {342.0, 28.0}}, identifier: 'nativeWorkflowSettings', label: 'Receive Search Input', value: 0
+                                StaticText, 0x10fb12e40, {{30.0, 477.2}, {160.3, 20.3}}, label: 'Receive Search Input'
+                                Switch, 0x10fb12f80, {{311.0, 473.3}, {63.0, 28.0}}, value: 0
+                              Switch, 0x10fb130c0, {{30.0, 509.3}, {342.0, 28.0}}, identifier: 'nativeWorkflowSettings', label: 'Show on Apple Watch', value: 1
+                                StaticText, 0x10fb13200, {{30.0, 513.2}, {166.7, 20.3}}, label: 'Show on Apple Watch'
+                                Switch, 0x10fb13340, {{311.0, 509.3}, {63.0, 28.0}}, value: 1
+                              Button, 0x10fb13480, {{16.0, 561.3}, {370.0, 34.3}}, identifier: 'nativeSourceParameters', label: 'Script Parameters'
+                                StaticText, 0x10fb135c0, {{16.0, 561.3}, {370.0, 34.3}}, label: 'Script Parameters'
+                                Image, 0x10fb13700, {{120.3, 571.3}, {17.0, 14.3}}, identifier: 'slider.horizontal.3', label: 'Edit'
+                              Other, 0x10fb13840, {{16.0, 605.7}, {370.0, 117.7}}, identifier: 'nativeAction_0'
+                                Image, 0x10fb13980, {{30.0, 619.7}, {34.0, 34.0}}, label: 'cherri-icon-book_fill'
+                                StaticText, 0x10fb13ac0, {{74.0, 626.5}, {82.0, 20.3}}, label: 'Dictionary'
+                                Button, 0x10fb13c00, {{328.3, 619.7}, {43.7, 34.0}}, identifier: 'nativeSourceAction_0', label: 'Edit script parameters'
+                                Button, 0x10fb13d40, {{30.0, 663.7}, {342.0, 45.7}}, identifier: 'nativeSourceCollection_0', label: 'Edit settings'
+                                  StaticText, 0x10fb13e80, {{30.0, 663.7}, {43.7, 20.3}}, label: '"age"'
+                                  StaticText, 0x10fb24000, {{353.3, 663.7}, {18.7, 18.0}}, label: '25'
+                                  StaticText, 0x10fb24140, {{30.0, 689.0}, {64.0, 20.3}}, label: '"values"'
+                                  StaticText, 0x10fb24280, {{195.7, 689.0}, {176.3, 18.0}}, label: '["first", "second"]'
+                              Other, 0x10fb243c0, {{16.0, 733.3}, {370.0, 120.0}}, identifier: 'nativeAction_1'
+                                Image, 0x10fb24500, {{30.0, 747.3}, {34.0, 34.0}}, label: 'cherri-icon-doc_text_search'
+                                StaticText, 0x10fb24640, {{74.0, 754.2}, {44.0, 20.3}}, label: 'Show'
+                                Other, 0x10fb24780, {{30.0, 791.3}, {129.3, 48.0}}, identifier: 'nativeStructuredParameter_1_Text'
+                                  StaticText, 0x10fb248c0, {{30.0, 791.3}, {34.7, 18.0}}, label: 'input'
+                                  Button, 0x10fb24a00, {{30.0, 813.3}, {129.3, 26.0}}, identifier: 'nativeVariableReference', label: 'settings (age)'
+                                    Image, 0x10fb24b40, {{36.0, 817.3}, {18.0, 18.0}}, label: 'cherri-icon-book_fill'
+                                    StaticText, 0x10fb24c80, {{58.0, 817.3}, {95.3, 18.0}}, label: 'settings (age)'
+                              Other, 0x10fb24dc0, {{16.0, 863.3}, {370.0, 62.0}}, identifier: 'nativeAction_2'
+                                Image, 0x10fb24f00, {{37.0, 884.3}, {20.0, 20.0}}, label: 'cherri-icon-viewfinder'
+                                StaticText, 0x10fb25040, {{74.0, 884.2}, {63.3, 20.3}}, label: 'Nothing'
+                          Other, 0x10fb25180, {{369.0, 163.0}, {30.0, 647.3}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                            Other, 0x10fb252c0, {{396.0, 350.3}, {3.0, 457.0}}
+                          Other, 0x10fb25400, {{369.0, 163.0}, {30.0, 647.3}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                            Other, 0x10fb25540, {{396.0, 350.3}, {3.0, 457.0}}
+                      Other, 0x10fb25680, {{201.0, 486.7}, {0.0, 0.0}}
+                      Other, 0x10fb257c0, {{13.0, 817.3}, {173.7, 15.7}}, identifier: 'statusBar'
+                        Image, 0x10fb25900, {{13.0, 818.7}, {13.0, 13.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                        StaticText, 0x10fb25a40, {{35.0, 817.3}, {151.7, 15.7}}, identifier: 'compiledStatusText', label: 'Compiled · V2 · 3 actions', value: Build succeeded
+                  Other, 0x10fb25b80, {{0.0, 0.0}, {402.0, 874.0}}
+            Toolbar, 0x10fb25cc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+              Other, 0x10fb25e00, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10f8af5c0, pid: 81218, label: 'Cherri'
+Query chain:
+ →Find: Target Application 'org.cherrilang.Cherri'
+  Output: {
+    Application, 0x10fb25f40, pid: 81218, label: 'Cherri'
+  }
+)

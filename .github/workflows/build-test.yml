@@ -51,6 +51,195 @@ jobs:
         go build -v ./...
         go build -o cherri .
 
+    - name: Supplementary Actions and Inspector focused controls
+      id: supplementary_focused_controls
+      timeout-minutes: 8
+      env:
+        CHERRI_SUPPLEMENTARY_EVIDENCE: ${{ runner.temp }}/cherri-supplementary-focused-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 -B - <<'PY'
+        from pathlib import Path
+        import ast, hashlib, importlib.util, json, os, re, sys
+
+        root=Path.cwd()
+        output=Path(os.environ['CHERRI_SUPPLEMENTARY_EVIDENCE'])
+        assert not output.exists() and not output.is_symlink()
+        output.mkdir(mode=0o700)
+        helper_path=root/'tools/ci/distinct_functions/owned_source_process.py'
+        assert hashlib.sha256(helper_path.read_bytes()).hexdigest()=='4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85'
+        spec=importlib.util.spec_from_file_location('supplementary_owned_process',helper_path)
+        helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
+        compiler=root/'cherri'
+        assert compiler.is_file() and not compiler.is_symlink() and os.access(compiler,os.X_OK)
+        env=dict(os.environ)
+        env['CHERRI_BIN']=str(compiler)
+        env['CHERRI_ACTIONS_EVIDENCE_DIR']=str(output/'compiler-cases')
+        env['PYTHONDONTWRITEBYTECODE']='1'
+        groups=[('actions-parameters','tools/actions-app/tests','test_observed_parameters.py',8),('inspector-capture','tools/shortcuts-simulator-qa','test_editor_capture_consistency.py',12)]
+        input_paths=['.github/workflows/build-test.yml','tools/ci/distinct_functions/owned_source_process.py','tools/actions-app/actions_app.py','tools/actions-app/consumer.py','tools/actions-app/extract_discovery.py','tools/actions-app/source/4.0.1/actions-app-intents.json','tools/actions-app/source/4.0.1/actions-app-discovery.json','tools/actions-app/source/4.0.1/actions-app-native-descriptors.json','tools/actions-app/tests/test_actions_app.py','tools/actions-app/tests/test_observed_parameters.py','tools/shortcuts-simulator-qa/editor_inspector.py','tools/shortcuts-simulator-qa/editor_ocr.py','tools/shortcuts-simulator-qa/prepare_public_artifacts.py','tools/shortcuts-simulator-qa/test_editor_inspector.py','tools/shortcuts-simulator-qa/test_editor_capture_consistency.py','cherri']
+        def snapshot():
+            return {p:{'bytes':(root/p).stat().st_size,'sha256':hashlib.sha256((root/p).read_bytes()).hexdigest()} for p in input_paths}
+        def monitor():
+            assert sum(p.stat().st_size for p in output.rglob('*') if p.is_file())<=16777216
+        result={'schema':'cherri-supplementary-focused-original-controls/1','status':'FAIL','expectedSource':os.environ['GITHUB_SHA'],'expectedMethods':20,'groups':[],'profile':{'wholeSeconds':420,'childSeconds':120,'cleanupSeconds':5,'finalReserveSeconds':30,'outputBytes':16777216},'nativeRuntimeVerified':False}
+        try:
+            with helper.WholeBudget(420,cleanup_seconds=5,final_reserve=30) as budget:
+                before=snapshot();helper.original(output/'source-and-compiler.before.original.json',before)
+                try:
+                    helper.require_success(helper.run_owned(['git','log','-1','--format=%H%n%T'],cwd=root,env=env,output=output,name='source-before',budget=budget,seconds=15,monitor=monitor))
+                    source_before=(output/'source-before.stdout.original').read_text().splitlines()
+                    assert len(source_before)==2 and source_before[0]==os.environ['GITHUB_SHA']
+                    result['source']=source_before[0];result['tree']=source_before[1]
+                    for name,directory,testfile,count in groups:
+                        module=ast.parse((root/directory/testfile).read_bytes())
+                        methods=[(f.name,testfile[:-3]+'.'+c.name+'.'+f.name) for c in module.body if isinstance(c,ast.ClassDef) for f in c.body if isinstance(f,ast.FunctionDef) and f.name.startswith('test_')]
+                        assert len(methods)==count
+                        argv=[sys.executable,'-E','-s','-B','-m','unittest','discover','-s',directory,'-p',testfile,'-v']
+                        row=helper.run_owned(argv,cwd=root,env=env,output=output,name=name,budget=budget,seconds=120,monitor=monitor)
+                        text=(output/(name+'.stderr.original')).read_text()
+                        observed=re.findall(r'(?m)^(test_[A-Za-z0-9_]+) \(([A-Za-z0-9_.]+)\) \.\.\. ok$',text)
+                        complete=(row['status']=='PASS' and len(observed)==count and set(observed)==set(methods) and re.search(r'(?m)^Ran '+str(count)+r' tests in [0-9.]+s$',text) and re.search(r'(?m)^OK$',text))
+                        result['groups'].append({'name':name,'expectedMethods':methods,'process':row,'allNamedMethodsPassedWithoutSkips':bool(complete)})
+                    helper.require_success(helper.run_owned(['git','diff','--exit-code','HEAD','--'],cwd=root,env=env,output=output,name='source-diff-after',budget=budget,seconds=15,monitor=monitor))
+                    helper.require_success(helper.run_owned(['git','log','-1','--format=%H%n%T'],cwd=root,env=env,output=output,name='source-after',budget=budget,seconds=15,monitor=monitor))
+                    assert (output/'source-after.stdout.original').read_bytes()==(output/'source-before.stdout.original').read_bytes()
+                    assert len(result['groups'])==2 and all(g['allNamedMethodsPassedWithoutSkips'] for g in result['groups'])
+                    process_rows=[json.loads(p.read_bytes()) for p in sorted(output.glob('*.process.original.json'))]
+                    assert {r['name'] for r in process_rows}=={'source-before','actions-parameters','inspector-capture','source-diff-after','source-after'}
+                    for row in process_rows:
+                        assert row['cleanup']['parentReaped'] and row['cleanup']['noLiveGroupMembers']
+                        assert helper.group_observation(row['pgid'])['state']=='ABSENT'
+                        assert row['stdout']['complete'] and row['stderr']['complete']
+                        assert not row['cancelled'] and not row['timedOut'] and not row['wholeDeadlineExceeded']
+                    result['allFiveProcessesClosedWithCompleteStreams']=True
+                    result['status']='PASS_20_FOCUSED_METHODS_WITH_REAL_COMPILER'
+                except BaseException as error:
+                    result['error']={'type':type(error).__name__,'message':str(error)}
+                finally:
+                    with budget.finalizing():
+                        after=snapshot();helper.original(output/'source-and-compiler.after.original.json',after)
+                        result['sourceAndCompilerUnchanged']=before==after
+                        if before!=after:result['status']='FAIL'
+                        monitor();budget.check();helper.original(output/'result.pending.original.json',result);budget.check()
+                        with budget.defer():(output/'result.pending.original.json').rename(output/'result.original.json')
+                        budget.check()
+            budget.check()
+        except BaseException:
+            accepted=output/'result.original.json'
+            if accepted.exists():accepted.rename(output/'result.terminal-unaccepted.original.json')
+            raise
+        raise SystemExit(0 if result['status']=='PASS_20_FOCUSED_METHODS_WITH_REAL_COMPILER' else 1)
+        PY
+
+    - name: Upload original supplementary focused controls
+      if: always() && steps.supplementary_focused_controls.outcome != 'skipped'
+      uses: actions/upload-artifact@v4
+      with:
+        name: cherri-supplementary-focused-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/cherri-supplementary-focused-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        if-no-files-found: error
+        retention-days: 14
+
+    - name: Supplementary Pure predicate and title controls
+      id: pure_focused_controls
+      timeout-minutes: 8
+      env:
+        CHERRI_PURE_EVIDENCE: ${{ runner.temp }}/cherri-pure-focused-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 -B - <<'PY'
+        from pathlib import Path
+        import ast, hashlib, importlib.util, json, os, re, sys
+
+        root=Path.cwd()
+        output=Path(os.environ['CHERRI_PURE_EVIDENCE'])
+        assert not output.exists() and not output.is_symlink()
+        output.mkdir(mode=0o700)
+        helper_path=root/'tools/ci/distinct_functions/owned_source_process.py'
+        assert hashlib.sha256(helper_path.read_bytes()).hexdigest()=='4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85'
+        spec=importlib.util.spec_from_file_location('pure_owned_process',helper_path)
+        helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
+        compiler=root/'cherri'
+        assert compiler.is_file() and not compiler.is_symlink() and os.access(compiler,os.X_OK)
+        env=dict(os.environ)
+        env['CHERRI_BIN']=str(compiler)
+        (output/'lifecycle').mkdir(mode=0o700)
+        env['PURE_EXECUTE_CONTROL_OUT']=str(output/'lifecycle')
+        env['PYTHONDONTWRITEBYTECODE']='1'
+        groups=[('pure-gates-and-setters', [('tools/pure_remote/test_filter_gate.py', None, 27), ('tools/pure-pack-setters/test_title_setters.py', None, 14), ('tools/pure_remote/test_service.py', ['PureArtifactTests'], 4)], 45), ('pure-execute-lifecycle', [('tools/pure_remote/test_execute.py', None, 8)], 8)]
+        driver="from pathlib import Path\nimport importlib.util,json,sys,unittest\nroot=Path.cwd()\nselections=json.loads(sys.argv[1])\nfor directory in sorted({str((root/path).parent) for path,classes,count in selections}):\n    sys.path.insert(0,directory)\nloader=unittest.TestLoader()\nsuite=unittest.TestSuite()\nfor relative,classes,count in selections:\n    path=root/relative\n    spec=importlib.util.spec_from_file_location(path.stem,path)\n    module=importlib.util.module_from_spec(spec)\n    sys.modules[path.stem]=module\n    spec.loader.exec_module(module)\n    if classes is None:\n        tests=loader.loadTestsFromModule(module)\n        if tests.countTestCases()!=count:raise RuntimeError('EXACT_ORIGINAL_METHOD_COUNT_REQUIRED')\n        suite.addTests(tests)\n    else:\n        selected=unittest.TestSuite(loader.loadTestsFromTestCase(getattr(module,name)) for name in classes)\n        if selected.countTestCases()!=count:raise RuntimeError('EXACT_ORIGINAL_CLASS_COUNT_REQUIRED')\n        suite.addTests(selected)\nresult=unittest.TextTestRunner(verbosity=2).run(suite)\nraise SystemExit(0 if result.wasSuccessful() and not result.skipped else 1)\n"
+        input_paths=['.github/workflows/build-test.yml', 'cherri', 'docs/apple-runtime/macos-27/apple-runtime-snapshot.json', 'docs/apple-runtime/macos-27/encoding-roundtrips.json', 'docs/apple-runtime/macos-27/encoding-table.json', 'docs/apple-runtime/macos-27/parameter-encodings.json', 'tools/ci/distinct_functions/owned_source_process.py', 'language_cli_adapter.go', 'signing.go', 'tools/pure-pack-setters/README.md', 'tools/pure-pack-setters/evidence/boundary-originals.zip', 'tools/pure-pack-setters/evidence/final-controls/result.original.json', 'tools/pure-pack-setters/evidence/final-controls/stderr.original', 'tools/pure-pack-setters/evidence/final-controls/stdout.original', 'tools/pure-pack-setters/evidence/focused-controls/result.original.json', 'tools/pure-pack-setters/evidence/focused-controls/stderr.original', 'tools/pure-pack-setters/evidence/focused-controls/stdout.original', 'tools/pure-pack-setters/evidence/public-originals.zip', 'tools/pure-pack-setters/evidence/review-control-fix/result.original.json', 'tools/pure-pack-setters/evidence/review-control-fix/stderr.original', 'tools/pure-pack-setters/evidence/review-control-fix/stdout.original', 'tools/pure-pack-setters/fixtures/acceptance.cherri', 'tools/pure-pack-setters/fixtures/original-event-title.cherri', 'tools/pure-pack-setters/fixtures/reject-app-intent.cherri', 'tools/pure-pack-setters/fixtures/reject-extra-mode.cherri', 'tools/pure-pack-setters/fixtures/reject-structured-title.cherri', 'tools/pure-pack-setters/fixtures/shortcut-input.cherri', 'tools/pure-pack-setters/manifest.json', 'tools/pure-pack-setters/test_title_setters.py', 'tools/pure-pack-setters/title_setters.cherri', 'tools/pure-pack-setters/verify_title_setters.py', 'tools/pure_remote/README.md', 'tools/pure_remote/assemble.py', 'tools/pure_remote/fixtures/cherri-with-actions-0.1.1.sh', 'tools/pure_remote/fixtures/pure-filter-simple/manifest.json', 'tools/pure_remote/fixtures/pure-filter-simple/native-shape-observations.json', 'tools/pure_remote/fixtures/pure-filter-simple/two-calls.cherri', 'tools/pure_remote/fixtures/pure-filter-simple/two-calls.original.shortcut', 'tools/pure_remote/fixtures/pure-filter-static/manifest.json', 'tools/pure_remote/fixtures/pure-filter-static/two-calls.cherri', 'tools/pure_remote/fixtures/pure-filter-static/two-calls.original.shortcut', 'tools/pure_remote/pack_adapter.py', 'tools/pure_remote/service.py', 'tools/pure_remote/test_execute.py', 'tools/pure_remote/test_filter_gate.py', 'tools/pure_remote/test_service.py']
+        def snapshot():
+            return {p:{'bytes':(root/p).stat().st_size,'sha256':hashlib.sha256((root/p).read_bytes()).hexdigest()} for p in input_paths}
+        def monitor():
+            assert sum(p.stat().st_size for p in output.rglob('*') if p.is_file())<=16777216
+        result={'schema':'cherri-Pure-focused-original-controls/1','status':'FAIL','expectedSource':os.environ['GITHUB_SHA'],'expectedMethods':53,'groups':[],'profile':{'wholeSeconds':420,'childSeconds':120,'cleanupSeconds':5,'finalReserveSeconds':30,'outputBytes':16777216},'nativeRuntimeVerified':False}
+        try:
+            with helper.WholeBudget(420,cleanup_seconds=5,final_reserve=30) as budget:
+                before=snapshot();helper.original(output/'source-and-compiler.before.original.json',before)
+                try:
+                    helper.require_success(helper.run_owned(['git','log','-1','--format=%H%n%T'],cwd=root,env=env,output=output,name='source-before',budget=budget,seconds=15,monitor=monitor))
+                    source_before=(output/'source-before.stdout.original').read_text().splitlines()
+                    assert len(source_before)==2 and source_before[0]==os.environ['GITHUB_SHA']
+                    result['source']=source_before[0];result['tree']=source_before[1]
+                    for name,selections,count in groups:
+                        methods=[]
+                        for relative,classes,expected in selections:
+                            module=ast.parse((root/relative).read_bytes())
+                            selected=[c for c in module.body if isinstance(c,ast.ClassDef) and (classes is None or c.name in classes)]
+                            actual=[(f.name,Path(relative).stem+'.'+c.name+'.'+f.name) for c in selected for f in c.body if isinstance(f,ast.FunctionDef) and f.name.startswith('test_')]
+                            assert len(actual)==expected and len(set(actual))==expected
+                            methods.extend(actual)
+                        assert len(methods)==count and len(set(methods))==count
+                        argv=[sys.executable,'-E','-s','-B','-c',driver,json.dumps(selections)]
+                        row=helper.run_owned(argv,cwd=root,env=env,output=output,name=name,budget=budget,seconds=120,monitor=monitor)
+                        text=(output/(name+'.stderr.original')).read_text()
+                        observed=re.findall(r'(?m)^(test_[A-Za-z0-9_]+) \(([A-Za-z0-9_.]+)\) \.\.\. ok$',text)
+                        complete=(row['status']=='PASS' and len(observed)==count and set(observed)==set(methods) and re.search(r'(?m)^Ran '+str(count)+r' tests in [0-9.]+s$',text) and re.search(r'(?m)^OK$',text))
+                        result['groups'].append({'name':name,'expectedMethods':methods,'process':row,'allNamedMethodsPassedWithoutSkips':bool(complete)})
+                    helper.require_success(helper.run_owned(['git','diff','--exit-code','HEAD','--'],cwd=root,env=env,output=output,name='source-diff-after',budget=budget,seconds=15,monitor=monitor))
+                    helper.require_success(helper.run_owned(['git','log','-1','--format=%H%n%T'],cwd=root,env=env,output=output,name='source-after',budget=budget,seconds=15,monitor=monitor))
+                    assert (output/'source-after.stdout.original').read_bytes()==(output/'source-before.stdout.original').read_bytes()
+                    assert len(result['groups'])==2 and all(g['allNamedMethodsPassedWithoutSkips'] for g in result['groups'])
+                    process_rows=[json.loads(p.read_bytes()) for p in sorted(output.glob('*.process.original.json'))]
+                    assert {r['name'] for r in process_rows}=={'source-before','pure-gates-and-setters','pure-execute-lifecycle','source-diff-after','source-after'}
+                    for row in process_rows:
+                        assert row['cleanup']['parentReaped'] and row['cleanup']['noLiveGroupMembers']
+                        assert helper.group_observation(row['pgid'])['state']=='ABSENT'
+                        assert row['stdout']['complete'] and row['stderr']['complete']
+                        assert not row['cancelled'] and not row['timedOut'] and not row['wholeDeadlineExceeded']
+                    result['allFiveProcessesClosedWithCompleteStreams']=True
+                    result['status']='PASS_53_PURE_FOCUSED_METHODS'
+                except BaseException as error:
+                    result['error']={'type':type(error).__name__,'message':str(error)}
+                finally:
+                    with budget.finalizing():
+                        after=snapshot();helper.original(output/'source-and-compiler.after.original.json',after)
+                        result['sourceAndCompilerUnchanged']=before==after
+                        if before!=after:result['status']='FAIL'
+                        monitor();budget.check();helper.original(output/'result.pending.original.json',result);budget.check()
+                        with budget.defer():(output/'result.pending.original.json').rename(output/'result.original.json')
+                        budget.check()
+            budget.check()
+        except BaseException:
+            accepted=output/'result.original.json'
+            if accepted.exists():accepted.rename(output/'result.terminal-unaccepted.original.json')
+            raise
+        raise SystemExit(0 if result['status']=='PASS_53_PURE_FOCUSED_METHODS' else 1)
+        PY
+
+    - name: Upload original Pure focused controls
+      if: always() && steps.pure_focused_controls.outcome != 'skipped'
+      uses: actions/upload-artifact@v4
+      with:
+        name: cherri-pure-focused-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/cherri-pure-focused-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        if-no-files-found: error
+        retention-days: 14
+
     - name: Preserved plist dependency tests
       run: go test -count=1 -timeout=5m howett.net/plist
 

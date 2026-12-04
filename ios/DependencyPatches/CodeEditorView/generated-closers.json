@@ -47,6 +47,34 @@
           "new": "  func textViewDidChangeSelection(_ textView: UITextView) {\n    guard let codeView = textView as? CodeView else { return }\n\n    if !codeView.processingDirectInsertion, codeView.directInsertionSelection != codeView.selectedRange {\n      codeView.optCodeStorage?.forgetGeneratedClosingBrackets()\n      codeView.directInsertionSelection = nil\n    }\n    selectionDidChange?(textView)"
         }
       ]
+    },
+    {
+      "path": "Sources/CodeEditorView/CodeEditor.swift",
+      "originalGitBlob": "268e63a76c9950273537ead78930f3c93c78b165",
+      "originalSha256": "51e7f238deb725449a4cc79cb8a4eebe5a97b79a4a5b31045deb403360cce34f",
+      "patchedSha256": "861b9df5528903ab8fbceba1e52438a27f03a84dd9fec6cd993dbbc04e554f4d",
+      "replacements": [
+        {
+          "old": "  @Binding private var messages: Set<TextLocated<Message>>\n",
+          "new": "  @Binding private var messages: Set<TextLocated<Message>>\n\n  #if os(iOS) || os(visionOS)\n  @Environment(\\.codeEditorNativeViewObserver) private var nativeViewObserver\n  #endif\n"
+        },
+        {
+          "old": "// MARK: UIKit version\n\nextension CodeEditor: UIViewRepresentable {",
+          "new": "// MARK: UIKit version\n\n// Cherri: report this representable's actual native view without replacing it,\n// its delegate, its undo manager or its keyboard input implementation.\nprivate struct CodeEditorNativeViewObserverKey: EnvironmentKey {\n  static let defaultValue: (@MainActor (UITextView, Bool) -> Void)? = nil\n}\n\nextension EnvironmentValues {\n  public var codeEditorNativeViewObserver: (@MainActor (UITextView, Bool) -> Void)? {\n    get { self[CodeEditorNativeViewObserverKey.self] }\n    set { self[CodeEditorNativeViewObserverKey.self] = newValue }\n  }\n}\n\nextension CodeEditor: UIViewRepresentable {"
+        },
+        {
+          "old": "      if context.coordinator.text != text { context.coordinator.text = text }    }",
+          "new": "      if !context.coordinator.text.utf8.elementsEqual(text.utf8) { context.coordinator.text = text }    }"
+        },
+        {
+          "old": "    if text != codeView.text {  // Hoping for the string comparison fast path...\n\n      if language.languageService !== codeView.language.languageService {",
+          "new": "    if !text.utf8.elementsEqual((codeView.text ?? \"\").utf8) {\n\n      if language.languageService !== codeView.language.languageService {"
+        },
+        {
+          "old": "      context.coordinator.info.language = language.name\n    }\n  }\n\n  public func makeCoordinator() -> Coordinator {\n    return Coordinator(text: $text,\n                       position: $position,\n                       messages: $messages,\n                       setAction: definitiveSetActions,\n                       setInfo: definitiveSetInfo)\n  }\n\n  public final class Coordinator: _Coordinator {\n\n    // Update of `self.text` happens in `CodeStorageDelegate` — see [Note Propagating text changes into SwiftUI].",
+          "new": "      context.coordinator.info.language = language.name\n    }\n    context.coordinator.nativeViewObserver = nativeViewObserver\n    nativeViewObserver?(codeView, true)\n  }\n\n  public static func dismantleUIView(_ view: UITextView, coordinator: Coordinator) {\n    coordinator.nativeViewObserver?(view, false)\n    coordinator.nativeViewObserver = nil\n  }\n\n  public func makeCoordinator() -> Coordinator {\n    return Coordinator(text: $text,\n                       position: $position,\n                       messages: $messages,\n                       setAction: definitiveSetActions,\n                       setInfo: definitiveSetInfo)\n  }\n\n  public final class Coordinator: _Coordinator {\n\n    var nativeViewObserver: (@MainActor (UITextView, Bool) -> Void)?\n\n    // Update of `self.text` happens in `CodeStorageDelegate` — see [Note Propagating text changes into SwiftUI]."
+        }
+      ]
     }
   ]
 }

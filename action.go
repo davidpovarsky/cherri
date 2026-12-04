@@ -30,11 +30,12 @@ var stdActions embed.FS
 
 // actionReference holds the state for a single action being parsed or generated.
 type actionReference struct {
-	definition     actionDefinition
-	identifier     string
-	arguments      []actionArgument
-	embeddedAsset  *assets.Snapshot
-	sourceDocument string
+	definition          actionDefinition
+	identifier          string
+	arguments           []actionArgument
+	embeddedAsset       *assets.Snapshot
+	sourceDocument      string
+	previewSourceOrigin *legacyPreviewCallOrigin
 }
 
 var currentAction actionReference
@@ -73,7 +74,8 @@ type action struct {
 	selected      *legacySelectedOperation
 	selectedValue *legacySelectedValue
 	// Exact authorized bytes captured while the source origin is still known.
-	embeddedAsset *assets.Snapshot
+	embeddedAsset       *assets.Snapshot
+	previewSourceOrigin *legacyPreviewCallOrigin
 }
 
 // checkFunc is a function that can be passed a collected actions arguments as a slice of actionArgument and the current action's definition.
@@ -235,6 +237,7 @@ var actionIndex int
 
 // setCurrentAction sets the current action identifier and definition for use between functions.
 func setCurrentAction(identifier string, definition *actionDefinition) {
+	currentAction.previewSourceOrigin = nil
 	currentAction.identifier = identifier
 	currentAction.definition = *definition
 	if nativeLegacyDocument != nil {
@@ -354,8 +357,20 @@ func makeAction(arguments []actionArgument, reference *WFActionReference) {
 	actionIndex++
 	// Determine identifier
 	var ident = getFullActionIdentifier()
-	// Determine parameters
-	var params = getActionParameters(arguments)
+	// Observe the ordinary writer only. Callback/translated/raw/macro output
+	// does not gain an inverse edit from a source span.
+	origin := currentAction.previewSourceOrigin
+	capturePreview := legacyPreviewSource != nil && origin != nil && !isRawAction &&
+		currentAction.definition.check == nil && currentAction.definition.appendParamsFunc == nil &&
+		currentAction.definition.makeParams == nil
+	var writes []previewParameterWrite
+	var observe func(int, string)
+	if capturePreview {
+		observe = func(position int, key string) {
+			writes = append(writes, previewParameterWrite{position: position, key: key})
+		}
+	}
+	var params = getActionParametersWithOrigins(arguments, observe)
 	if isRawAction {
 		if exactActionParamsPresence == nil {
 			exactActionParamsPresence = make(map[int]bool)
@@ -373,6 +388,9 @@ func makeAction(arguments []actionArgument, reference *WFActionReference) {
 		}
 	}
 	addAction(ident, params)
+	if capturePreview {
+		legacyPreviewRememberCall(origin, params, ident, writes)
+	}
 	if !isRawAction {
 		last := len(shortcut.WFWorkflowActions) - 1
 		debugMarkLegacyAction(&shortcut.WFWorkflowActions[last], currentAction.identifier, currentAction.definition.outputType, arguments, shortcut.WFWorkflowActions[:last])

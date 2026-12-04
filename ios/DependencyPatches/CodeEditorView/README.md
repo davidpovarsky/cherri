@@ -51,3 +51,18 @@ Local Python/source verification is not UIKit evidence. The new Swift tests and
 full UI suite must pass on an immutable iOS CI commit before this defect is
 accepted as closed. The initial diagnostic run remains failed, with zero
 acceptance records.
+
+
+## Native source undo integration
+
+The same immutable revision also receives the explicit CodeEditor.swift entry
+in generated-closers.json. Its original Git blob and full original/patched SHA256
+remain required by the existing preparer. The three generated-closer entries
+remain unchanged. The additive iOS callback reports the actual UITextView at
+update/dismantle; it neither replaces the editor nor intercepts its delegate.
+Two iOS String comparisons use exact UTF8 so canonically equivalent source bytes
+cannot disappear between the native editor and document binding. The callback
+allows validated app edits and source restoration to use the existing native
+UndoManager and current text storage with a valid selection. Keyboard input and
+the existing token-completion patch remain active. Product tests exercise this
+same callback and editor; standalone history tests do not establish app delivery.

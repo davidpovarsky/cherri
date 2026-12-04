@@ -54,8 +54,10 @@ def encoded(value):
 
 class Fixture:
     def __init__(self, *, compiler_exit=0, module_path="github.com/electrikmilk/cherri", mutate_source=False,
-                 captured_capability_changes=None):
+                 captured_capability_changes=None, compiler_goos="linux", compiler_goarch="arm64",
+                 native_machine="aarch64"):
         self.root = control_directory("synthetic-tuple")
+        self.native_machine = native_machine
         self.commands = self.root / "fixture-git-originals"
         self.commands.mkdir()
         self.sequence = 0
@@ -85,6 +87,7 @@ class Fixture:
         self.d = self.git(self.docs, "rev-parse", "HEAD")
         self.base_manifest = {"compilerRepo": producer.COMPILER_REPO, "docsRepo": producer.DOCS_REPO,
                               "compilerCommit": "a" * 40, "docsCommit": "b" * 40,
+                              "compilerBinarySHA256": "0" * 64,
                               "languageVersion": "2.0", "catalogSchemaVersion": "3.0",
                               "schemaFingerprint": "7" * 64, "codecFingerprint": "8" * 64,
                               "macroFingerprint": "9" * 64, "skillVersion": "synthetic-old",
@@ -110,9 +113,7 @@ class Fixture:
                   mutation + "print(" + repr(json.dumps(captured)) + ")\nraise SystemExit(" + str(compiler_exit) + ")\n")
         self.binary.write_text(script)
         self.binary.chmod(0o755)
-        arch = {"x86_64": "amd64", "aarch64": "arm64"}.get(platform.machine())
-        if arch is None:
-            raise RuntimeError("Synthetic native metadata fixture supports the reviewed Linux architectures")
+        # These are declared synthetic metadata inputs, not host or build evidence.
         script = ("#!" + sys.executable + "\nimport json,sys\nfrom pathlib import Path\n"
                   "assert sys.argv[1:3] == ['version','-m'] and len(sys.argv) == 4\n"
                   "Path(" + repr(str(self.metadata_probe)) + ").write_text(json.dumps({'snapshot':sys.argv[3]}))\n"
@@ -121,8 +122,8 @@ class Fixture:
                   "print('\\tbuild\\tvcs=git')\n"
                   "print('\\tbuild\\tvcs.revision=" + self.s + "')\n"
                   "print('\\tbuild\\tvcs.modified=false')\n"
-                  "print('\\tbuild\\tGOOS=linux')\n"
-                  "print('\\tbuild\\tGOARCH=" + arch + "')\n")
+                  "print(" + repr("\tbuild\tGOOS=" + compiler_goos) + ")\n"
+                  "print(" + repr("\tbuild\tGOARCH=" + compiler_goarch) + ")\n")
         self.go.write_text(script)
         self.go.chmod(0o755)
         self.output = self.root / "proposal-output"
@@ -167,31 +168,33 @@ class Fixture:
         if change:
             for flag, value in change.items():
                 args[args.index(flag) + 1] = str(value)
-        entry = PRODUCER
-        if cancel_at_proposal:
-            entry = self.root / "cancel-at-proposal.py"
-            entry.write_text("""import importlib.util,os,signal,sys
+        # Only this already-synthetic controller fixture substitutes machine metadata.
+        # The production entry point has no platform override or alternate input route.
+        entry = self.root / "synthetic-controller-entry.py"
+        entry.write_text("""import importlib.util,os,signal,sys,types
 from pathlib import Path
 path = Path(%r)
-spec = importlib.util.spec_from_file_location('cancel_subject', path)
+spec = importlib.util.spec_from_file_location('synthetic_manifest_subject', path)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
-original_loader = m.module_from_bytes
-def loader(name, path, raw):
-    module = original_loader(name, path, raw)
-    if name == 'consumer_manifest_owned_process':
-        original = module.original
-        def observed(path, value):
-            result = original(path, value)
-            if Path(path).name == 'compatibility-manifest.proposed.json':
-                os.kill(os.getpid(), signal.SIGTERM)
-            return result
-        module.original = observed
-    return module
-m.module_from_bytes = loader
+m.platform = types.SimpleNamespace(machine=lambda: %r)
+if %r:
+    original_loader = m.module_from_bytes
+    def loader(name, path, raw):
+        module = original_loader(name, path, raw)
+        if name == 'consumer_manifest_owned_process':
+            original = module.original
+            def observed(path, value):
+                result = original(path, value)
+                if Path(path).name == 'compatibility-manifest.proposed.json':
+                    os.kill(os.getpid(), signal.SIGTERM)
+                return result
+            module.original = observed
+        return module
+    m.module_from_bytes = loader
 sys.argv[0] = str(path)
 raise SystemExit(m.main())
-""" % str(PRODUCER))
+""" % (str(PRODUCER), self.native_machine, cancel_at_proposal))
         command_output = self.root / "producer-process-originals"
         command_output.mkdir()
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", TMPDIR=str(self.source))
@@ -234,8 +237,11 @@ class ConsumerManifestControls(unittest.TestCase):
         expected.update(compilerCommit=fixture.s, docsCommit=fixture.d,
                         skillVersion="synthetic-control-only", languageVersion="2.0",
                         catalogSchemaVersion="3.0", schemaFingerprint="1" * 64,
-                        codecFingerprint="2" * 64, macroFingerprint="3" * 64)
+                        codecFingerprint="2" * 64, macroFingerprint="3" * 64,
+                        compilerBinarySHA256=hashlib.sha256(fixture.binary.read_bytes()).hexdigest())
         self.assertEqual(manifest, expected)
+        self.assertEqual(manifest["compilerBinarySHA256"], receipt["compiler"]["sha256"])
+        self.assertEqual((receipt["compiler"]["goos"], receipt["compiler"]["goarch"]), ("linux", "arm64"))
         inspected = Path(json.loads(fixture.metadata_probe.read_text())["snapshot"])
         self.assertTrue(inspected.is_relative_to(fixture.output / "runtime"))
         self.assertFalse(inspected.is_relative_to(fixture.source))
@@ -244,10 +250,14 @@ class ConsumerManifestControls(unittest.TestCase):
             self.assertEqual(fixture.git(source, "status", "--porcelain=v1", "--untracked-files=all"), "")
 
     def test_source_and_binary_identity_reject_before_capability_execution(self):
-        for problem in ("wrong-source", "wrong-artifact", "wrong-binary-role", "hidden-source-change"):
+        for problem in ("wrong-source", "wrong-artifact", "wrong-binary-role", "hidden-source-change",
+                        "wrong-os", "wrong-architecture", "wrong-native-host"):
             with self.subTest(problem=problem):
                 fixture = Fixture(module_path="github.com/electrikmilk/cherri/cmd/cherri-migrate"
-                                  if problem == "wrong-binary-role" else "github.com/electrikmilk/cherri")
+                                  if problem == "wrong-binary-role" else "github.com/electrikmilk/cherri",
+                                  compiler_goos="darwin" if problem == "wrong-os" else "linux",
+                                  compiler_goarch="amd64" if problem == "wrong-architecture" else "arm64",
+                                  native_machine="x86_64" if problem == "wrong-native-host" else "aarch64")
                 changes = {}
                 if problem == "wrong-source":
                     changes["--compiler-commit"] = "0" * 40

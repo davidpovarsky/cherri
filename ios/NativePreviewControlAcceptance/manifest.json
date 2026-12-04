@@ -1,0 +1,30 @@
+{
+  "schema": "cherri-native-preview-controls-acceptance/1",
+  "projectSpec": "project-preview-controls-acceptance.yml",
+  "project": "Cherri.xcodeproj",
+  "scheme": "CherriPreviewControlAcceptance",
+  "testSourceDirectory": "CherriUITests",
+  "fixtureScript": "scripts/prepare_native_source_ui_fixture.py",
+  "fixtureFilename": "NativeComplexFixture.cherri",
+  "deviceNamePrefix": "Cherri complex source acceptance",
+  "lanes": {
+    "ipad-he-light": {
+      "family": "iPad",
+      "language": "he",
+      "region": "IL",
+      "appearance": "light",
+      "tests": [
+        "CherriPreviewControlAcceptanceTests/NativePreviewControlLocalizationUITests/testPreparedHebrewNativePreviewControlsPreserveSource"
+      ]
+    },
+    "iphone-en-dark": {
+      "family": "iPhone",
+      "language": "en",
+      "region": "US",
+      "appearance": "dark",
+      "tests": [
+        "CherriPreviewControlAcceptanceTests/NativePreviewControlLocalizationUITests/testPreparedEnglishNativePreviewControlsPreserveSource"
+      ]
+    }
+  }
+}

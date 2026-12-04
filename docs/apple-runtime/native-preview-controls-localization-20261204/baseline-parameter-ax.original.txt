@@ -1,0 +1,101 @@
+Application, 0x106b42580, pid: 60823, label: 'Cherri' <App element pid: 60823>
+  Window (Main), 0x106b408c0, {{0.0, 0.0}, {1024.0, 1366.0}} <AX element pid: 60823, elementOrHash.elementID: 4351229952.4>
+    Other, 0x106b40000, {{0.0, 0.0}, {1024.0, 1366.0}} <AX element pid: 60823, elementOrHash.elementID: 4454519808.5>
+      Other, 0x106b40140, {{0.0, 0.0}, {1024.0, 1366.0}} <AX element pid: 60823, elementOrHash.elementID: 4351501696.6>
+        Other, 0x106b40280, {{0.0, 0.0}, {1024.0, 1366.0}} <AX element pid: 60823, elementOrHash.elementID: 4454517248.7>
+          NavigationBar, 0x106b40500, {{0.0, 32.0}, {1024.0, 54.0}}, identifier: 'NativeComplexFixture' <AX element pid: 60823, elementOrHash.elementID: 4338115904.8>
+            Button, 0x106b403c0, {{970.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'אחורה' <AX element pid: 60823, elementOrHash.elementID: 4746505152.11>
+            Button, 0x106b40640, {{918.0, 36.0}, {36.0, 36.0}}, identifier: 'workspaceDisplayModeMenu', label: 'תצוגת העורך' <AX element pid: 60823, elementOrHash.elementID: 4724918144.12>
+            Button, 0x106b40780, {{726.0, 43.5}, {176.0, 21.0}}, label: 'NativeComplexFixture, תפריט פעולות' <AX element pid: 60823, elementOrHash.elementID: 4457240256.13>
+            Button, 0x106b41e00, {{128.0, 36.0}, {45.5, 36.0}}, identifier: 'buildButton', label: 'Build' <AX element pid: 60823, elementOrHash.elementID: 4724920704.14>
+            Button, 0x106b41f40, {{70.0, 36.0}, {42.0, 36.0}}, identifier: 'signButton', label: 'Sign' <AX element pid: 60823, elementOrHash.elementID: 4724925184.15>
+            Button, 0x106b42080, {{14.0, 36.0}, {40.0, 36.0}}, identifier: 'workspaceOptionsButton', label: 'Options' <AX element pid: 60823, elementOrHash.elementID: 4724926464.16>
+          Other, 0x106b421c0, {{0.0, 0.0}, {1024.0, 1366.0}} <AX element pid: 60823, elementOrHash.elementID: 4454532864.9>
+            Other, 0x106b42300, {{0.0, 0.0}, {1024.0, 1366.0}} <AX element pid: 60823, elementOrHash.elementID: 4454537344.17>
+              Other, 0x106b42440, {{0.0, 0.0}, {1024.0, 1366.0}} <AX element pid: 60823, elementOrHash.elementID: 4454536896.19>
+                Other, 0x106b42800, {{0.0, 0.0}, {1024.0, 1366.0}} <AX element pid: 60823, elementOrHash.elementID: 4353515520.20>
+                  Other, 0x106b42940, {{0.0, 0.0}, {1024.0, 1366.0}} <AX element pid: 60823, elementOrHash.elementID: 4449832864.22>
+                    Other, 0x106b42a80, {{0.0, 0.0}, {1024.0, 1316.0}} <AX element pid: 60823, elementOrHash.elementID: 4449832224.23>
+                      Other, 0x106b42bc0, {{520.0, 86.0}, {504.0, 1230.0}} <AX element pid: 60823, elementOrHash.elementID: 4350249952.26>
+                        TextView, 0x106b42d00, {{520.0, 86.0}, {504.0, 1122.5}}, identifier: 'cherriCodeEditor', value: let settings = {"a... <AX element pid: 60823, elementOrHash.elementID: 4724621312.31>
+                          Other, 0x106b42e40, {{496.0, 86.0}, {30.0, 1122.5}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0% <AX element pid: 60823, elementOrHash.elementID: 4730413056.38>
+                            Other, 0x106b42f80, {{523.0, 1209.5}, {3.0, 55.0}} <AX element pid: 60823, elementOrHash.elementID: 4726465728.44>
+                        ScrollView, 0x106b430c0, {{530.0, 1215.0}, {484.0, 36.0}} <AX element pid: 60823, elementOrHash.elementID: 4353231872.32>
+                          Other, 0x106b43200, {{629.0, 1215.0}, {385.0, 36.0}} <AX element pid: 60823, elementOrHash.elementID: 4454530048.39>
+                            Button, 0x106b43340, {{903.5, 1215.5}, {110.5, 35.0}}, identifier: 'actionsButton', label: 'Actions' <AX element pid: 60823, elementOrHash.elementID: 4739312896.45>
+                              Image, 0x106b43480, {{982.5, 1224.0}, {16.5, 16.5}}, identifier: 'wand.and.stars', label: 'שרביט קסמים עם כוכבים' <AX element pid: 60823, elementOrHash.elementID: 4739312576.64>
+                              StaticText, 0x106b435c0, {{903.5, 1215.5}, {110.5, 35.0}}, label: 'Actions' <AX element pid: 60823, elementOrHash.elementID: 4739312736.65>
+                            Button, 0x106b43700, {{843.0, 1216.0}, {44.0, 34.0}}, identifier: 'hoverButton', label: 'פרטים' <AX element pid: 60823, elementOrHash.elementID: 4739313056.46>
+                            Button, 0x106b43840, {{784.5, 1218.5}, {50.5, 29.5}}, identifier: 'signatureButton', label: 'פונקציה' <AX element pid: 60823, elementOrHash.elementID: 4739313216.47>
+                            Button, 0x106b43980, {{733.0, 1217.0}, {43.5, 32.5}}, identifier: 'definitionButton', label: 'חץ למעלה וקדימה על מלבן של יישום' <AX element pid: 60823, elementOrHash.elementID: 4739313376.48>
+                            Button, 0x106b43ac0, {{680.5, 1215.0}, {44.5, 36.0}}, identifier: 'renameButton', label: 'הוספת הערות' <AX element pid: 60823, elementOrHash.elementID: 4739313536.49>
+                            Button, 0x106b43c00, {{629.0, 1215.5}, {43.5, 35.5}}, identifier: 'clearEditorButton', label: 'פח' <AX element pid: 60823, elementOrHash.elementID: 4739313696.50>
+                        ScrollView, 0x106b43d40, {{530.0, 1257.0}, {484.0, 53.0}}, identifier: 'contextualCompletionsList' <AX element pid: 60823, elementOrHash.elementID: 4727432192.33>
+                          Other, 0x106b43e80, {{-836.0, 1257.0}, {1850.0, 53.0}} <AX element pid: 60823, elementOrHash.elementID: 4736861184.40>
+                            Button, 0x102a55680, {{811.5, 1257.0}, {202.5, 53.0}}, identifier: 'completionItem_DNDOff', label: 'DNDOff‏, action DNDOff(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739314336.51>
+                              StaticText, 0x102a57840, {{949.0, 1269.0}, {45.0, 14.5}}, label: 'DNDOff' <AX element pid: 60823, elementOrHash.elementID: 4739314016.66>
+                              StaticText, 0x102a57980, {{831.5, 1284.5}, {162.5, 13.5}}, label: 'action DNDOff(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739314176.67>
+                            Button, 0x102a57ac0, {{604.5, 1257.0}, {201.0, 53.0}}, identifier: 'completionItem_DNDOn', label: 'DNDOn‏, action DNDOn(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739314816.52>
+                              StaticText, 0x106a47ac0, {{748.0, 1269.0}, {37.5, 14.5}}, label: 'DNDOn' <AX element pid: 60823, elementOrHash.elementID: 4739314496.68>
+                              StaticText, 0x106a47c00, {{624.5, 1284.5}, {161.0, 13.5}}, label: 'action DNDOn(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739314656.69>
+                            Button, 0x106a47d40, {{370.5, 1257.0}, {228.0, 53.0}}, identifier: 'completionItem_addCalendar', label: 'addCalendar‏, action addCalendar(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739315296.53>
+                              StaticText, 0x106a47e80, {{496.5, 1269.0}, {82.0, 14.5}}, label: 'addCalendar' <AX element pid: 60823, elementOrHash.elementID: 4739314976.70>
+                              StaticText, 0x106a448c0, {{390.5, 1284.5}, {188.0, 13.5}}, label: 'action addCalendar(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739315136.71>
+                            Button, 0x106a44b40, {{154.0, 1257.0}, {210.5, 53.0}}, identifier: 'completionItem_addEvent', label: 'addEvent‏, action addEvent(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739315776.54>
+                              StaticText, 0x106a443c0, {{285.0, 1269.0}, {59.5, 14.5}}, label: 'addEvent' <AX element pid: 60823, elementOrHash.elementID: 4739315456.72>
+                              StaticText, 0x106a44500, {{174.0, 1284.5}, {170.5, 13.5}}, label: 'action addEvent(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739315616.73>
+                            Button, 0x106a44640, {{-100.0, 1257.0}, {248.0, 53.0}}, identifier: 'completionItem_addItemToList', label: 'addItemToList‏, action addItemToList(...) -> AnyContent' <AX element pid: 60823, elementOrHash.elementID: 4739316256.55>
+                              StaticText, 0x106a44780, {{31.5, 1269.0}, {96.5, 14.5}}, label: 'addItemToList' <AX element pid: 60823, elementOrHash.elementID: 4739315936.74>
+                              StaticText, 0x106a45540, {{-80.0, 1284.5}, {208.0, 13.5}}, label: 'action addItemToList(...) -> AnyContent' <AX element pid: 60823, elementOrHash.elementID: 4739316096.75>
+                            Button, 0x106a45400, {{-367.0, 1257.0}, {261.0, 53.0}}, identifier: 'completionItem_addQuickReminder', label: 'addQuickReminder‏, action addQuickReminder(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739316736.56>
+                              StaticText, 0x106a45680, {{-245.0, 1269.0}, {119.0, 14.5}}, label: 'addQuickReminder' <AX element pid: 60823, elementOrHash.elementID: 4739316416.76>
+                              StaticText, 0x106a457c0, {{-347.0, 1284.5}, {221.0, 13.5}}, label: 'action addQuickReminder(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739316576.77>
+                            Button, 0x106a45900, {{-604.0, 1257.0}, {231.0, 53.0}}, identifier: 'completionItem_addReminder', label: 'addReminder‏, action addReminder(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739317216.57>
+                              StaticText, 0x106a45a40, {{-475.0, 1269.0}, {82.0, 14.5}}, label: 'addReminder' <AX element pid: 60823, elementOrHash.elementID: 4739316896.78>
+                              StaticText, 0x106a46a80, {{-584.0, 1284.5}, {191.0, 13.5}}, label: 'action addReminder(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739317056.79>
+                            Button, 0x106a46bc0, {{-836.0, 1257.0}, {226.0, 53.0}}, identifier: 'completionItem_addToBooks', label: 'addToBooks‏, action addToBooks(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4350249792.58>
+                              StaticText, 0x106a46d00, {{-704.5, 1269.0}, {74.5, 14.5}}, label: 'addToBooks' <AX element pid: 60823, elementOrHash.elementID: 4739317376.80>
+                              StaticText, 0x106a46e40, {{-816.0, 1284.5}, {186.0, 13.5}}, label: 'action addToBooks(...) -> Unknown' <AX element pid: 60823, elementOrHash.elementID: 4739317536.81>
+                      Other, 0x10ec10000, {{490.0, 86.0}, {44.0, 1230.0}}, identifier: 'workspacePanelDivider', label: 'גודל חלונית הקוד', value: 50% <AX element pid: 60823, elementOrHash.elementID: 4449832064.27>
+                      ScrollView, 0x10ec10140, {{0.0, 0.0}, {504.0, 1316.0}}, identifier: 'nativeShortcutPreview' <AX element pid: 60823, elementOrHash.elementID: 4447800320.102>
+                        Other, 0x10ec10280, {{0.0, 0.0}, {504.0, 1316.0}} <AX element pid: 60823, elementOrHash.elementID: 4739101824.105>
+                          Other, 0x10ec103c0, {{0.0, 0.0}, {504.0, 126.0}} <AX element pid: 60823, elementOrHash.elementID: 4745741632.109>
+                        Other, 0x10ec10500, {{0.0, 0.0}, {504.0, 1316.0}} <AX element pid: 60823, elementOrHash.elementID: 4739102272.106>
+                        Other, 0x10ec10640, {{0.0, 86.0}, {504.0, 464.0}} <AX element pid: 60823, elementOrHash.elementID: 4745551360.107>
+                          Other, 0x10ec10780, {{16.0, 102.0}, {472.0, 431.5}} <AX element pid: 60823, elementOrHash.elementID: 4449842304.110>
+                            Button, 0x10ec108c0, {{16.0, 102.0}, {472.0, 56.5}}, identifier: 'nativeWorkflowSettings', label: 'Workflow Settings' <AX element pid: 60823, elementOrHash.elementID: 4449838624.112>
+                              Image, 0x10ec10a00, {{31.0, 124.5}, {7.0, 12.0}}, identifier: 'collapsed' <AX element pid: 60823, elementOrHash.elementID: 4449838464.117>
+                              StaticText, 0x10ec10b40, {{30.0, 116.0}, {444.0, 28.5}}, label: 'Workflow Settings' <AX element pid: 60823, elementOrHash.elementID: 4449838304.118>
+                            Button, 0x10ec10c80, {{16.0, 168.5}, {472.0, 34.5}}, identifier: 'nativeSourceParameters', label: 'Script Parameters' <AX element pid: 60823, elementOrHash.elementID: 4449839104.113>
+                              Image, 0x10ec10dc0, {{316.0, 178.0}, {17.0, 14.5}}, identifier: 'slider.horizontal.3', label: 'עריכה' <AX element pid: 60823, elementOrHash.elementID: 4449838784.119>
+                              StaticText, 0x10ec10f00, {{16.0, 168.5}, {472.0, 34.5}}, label: 'Script Parameters' <AX element pid: 60823, elementOrHash.elementID: 4449838944.120>
+                            Other, 0x10ec11040, {{16.0, 213.0}, {472.0, 118.5}}, identifier: 'nativeAction_0' <AX element pid: 60823, elementOrHash.elementID: 4449840544.114>
+                              Image, 0x10ec11180, {{440.0, 227.5}, {34.0, 34.0}}, label: 'cherri-icon-book_fill' <AX element pid: 60823, elementOrHash.elementID: 4449839264.121>
+                              StaticText, 0x10ec112c0, {{348.0, 234.0}, {82.0, 20.5}}, label: 'Dictionary' <AX element pid: 60823, elementOrHash.elementID: 4449839424.122>
+                              Button, 0x10ec11400, {{30.0, 227.0}, {43.5, 34.5}}, identifier: 'nativeSourceAction_0', label: 'Edit script parameters' <AX element pid: 60823, elementOrHash.elementID: 4449839584.123>
+                              Button, 0x10ec11540, {{30.0, 271.5}, {444.0, 46.0}}, identifier: 'nativeSourceCollection_0', label: 'Edit settings' <AX element pid: 60823, elementOrHash.elementID: 4449840384.124>
+                                StaticText, 0x10ec11680, {{430.0, 271.5}, {44.0, 20.5}}, label: '"age"' <AX element pid: 60823, elementOrHash.elementID: 4449839744.131>
+                                StaticText, 0x10ec117c0, {{30.0, 271.5}, {19.0, 18.0}}, label: '25' <AX element pid: 60823, elementOrHash.elementID: 4449839904.132>
+                                StaticText, 0x10ec11900, {{410.0, 297.0}, {64.0, 20.5}}, label: '"values"' <AX element pid: 60823, elementOrHash.elementID: 4449840064.133>
+                                StaticText, 0x10ec11a40, {{30.0, 297.0}, {176.5, 18.0}}, label: '["first", "second"]' <AX element pid: 60823, elementOrHash.elementID: 4449840224.134>
+                            Other, 0x10ec11b80, {{16.0, 341.5}, {472.0, 120.0}}, identifier: 'nativeAction_1' <AX element pid: 60823, elementOrHash.elementID: 4449841664.115>
+                              Image, 0x10ec11cc0, {{440.0, 355.5}, {34.0, 34.0}}, label: 'cherri-icon-doc_text_search' <AX element pid: 60823, elementOrHash.elementID: 4449840704.125>
+                              StaticText, 0x10ec11e00, {{386.0, 362.2}, {44.0, 20.5}}, label: 'Show' <AX element pid: 60823, elementOrHash.elementID: 4449840864.126>
+                              StaticText, 0x10ec11f40, {{439.0, 399.5}, {35.0, 18.0}}, identifier: 'nativeStructuredParameter_1_Text', label: 'input' <AX element pid: 60823, elementOrHash.elementID: 4449841024.127>
+                              Button, 0x10ec12080, {{344.5, 421.5}, {129.5, 26.0}}, identifier: 'nativeStructuredParameter_1_Text', label: 'settings (age)' <AX element pid: 60823, elementOrHash.elementID: 4449841504.128>
+                                Image, 0x10ec121c0, {{450.0, 425.5}, {18.0, 18.0}}, label: 'cherri-icon-book_fill' <AX element pid: 60823, elementOrHash.elementID: 4449841184.135>
+                                StaticText, 0x10ec12300, {{350.5, 425.5}, {95.5, 18.0}}, label: 'settings (age)' <AX element pid: 60823, elementOrHash.elementID: 4449841344.136>
+                            Other, 0x10ec12440, {{16.0, 471.5}, {472.0, 62.0}}, identifier: 'nativeAction_2' <AX element pid: 60823, elementOrHash.elementID: 4449842144.116>
+                              Image, 0x10ec12580, {{447.0, 492.5}, {20.0, 20.0}}, label: 'cherri-icon-viewfinder' <AX element pid: 60823, elementOrHash.elementID: 4449841824.129>
+                              StaticText, 0x10ec126c0, {{366.5, 492.2}, {63.5, 20.5}}, label: 'Nothing' <AX element pid: 60823, elementOrHash.elementID: 4449841984.130>
+                        Other, 0x10ec12800, {{-24.0, 86.0}, {30.0, 1230.0}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0% <AX element pid: 60823, elementOrHash.elementID: 4746263040.108>
+                          Other, 0x10ec12940, {{3.0, 855.0}, {3.0, 458.0}} <AX element pid: 60823, elementOrHash.elementID: 4457234880.111>
+                        Other, 0x10ec12a80, {{-24.0, 86.0}, {30.0, 1230.0}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0% <AX element pid: 60823, elementOrHash.elementID: 4746263040.108>
+                          Other, 0x10ec12bc0, {{3.0, 855.0}, {3.0, 458.0}} <AX element pid: 60823, elementOrHash.elementID: 4457234880.111>
+                    Other, 0x10ec12d00, {{512.0, 701.0}, {0.0, 0.0}} <AX element pid: 60823, elementOrHash.elementID: 4726456320.24>
+                    Other, 0x10ec12e40, {{837.0, 1323.0}, {174.0, 16.0}}, identifier: 'statusBar' <AX element pid: 60823, elementOrHash.elementID: 4449832704.25>
+                      Image, 0x10ec12f80, {{998.0, 1324.5}, {13.0, 13.0}}, identifier: 'checkmark.circle.fill', label: 'נבחר', Selected <AX element pid: 60823, elementOrHash.elementID: 4449837984.103>
+                      StaticText, 0x10ec130c0, {{837.0, 1323.0}, {152.0, 16.0}}, identifier: 'compiledStatusText', label: 'Compiled · V2 · 3 actions', value: Build succeeded <AX element pid: 60823, elementOrHash.elementID: 4449838144.104>
+                Other, 0x10ec13200, {{0.0, 0.0}, {1024.0, 1366.0}} <AX element pid: 60823, elementOrHash.elementID: 4454542720.21>
+          Toolbar, 0x10ec13340, {{0.0, 0.0}, {1024.0, 1366.0}}, identifier: 'Toolbar', label: 'סרגל כלים' <AX element pid: 60823, elementOrHash.elementID: 4454518272.10>
+            Other, 0x10ec13480, {{0.0, 0.0}, {1024.0, 1366.0}} <AX element pid: 60823, elementOrHash.elementID: 4454518784.18>

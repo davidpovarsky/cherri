@@ -1,0 +1,32 @@
+# Optional scheme alias of the same single ordinary rich-variable UI method.
+# Production code and ordinary XCTest discovery remain in project.yml.
+include:
+  - project.yml
+
+targets:
+  CherriRichVariableAcceptanceTests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CherriUITests/NativeRichVariableLocalizationUITests.swift
+      - path: CherriUITests/LocalDocumentBrowserStartup.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriRichVariableAcceptanceTests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriRichVariableAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriRichVariableAcceptanceTests: [test]
+    test:
+      targets:
+        - CherriRichVariableAcceptanceTests
+    run:
+      config: Debug

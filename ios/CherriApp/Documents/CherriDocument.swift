@@ -17,6 +17,11 @@ struct CherriDocument: FileDocument {
         }
     }
     private let editorDocumentID = UUID()
+
+    @MainActor
+    var sourceUndoSnapshot: CherriSourceUndoHistory.Snapshot {
+        .init(documentID: editorDocumentID, source: text)
+    }
     private var sourceRevision: UInt64 = 0
     private var editorActionSequence: UInt64 = 0
     let startupObservationID: String?

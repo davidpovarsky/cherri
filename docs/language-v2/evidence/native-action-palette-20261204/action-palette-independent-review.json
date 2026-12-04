@@ -1,0 +1,37 @@
+{
+  "schema": "cherri-independent-source-review-v1",
+  "reviewer": "/root/shared_presentation",
+  "conversation": "conv-67096aab4fcf4c208a0587c6f0d9327e",
+  "branch": "supplementary/action-palette-67096aab",
+  "recordedUTC": "2026-12-04T07:49:42.006821+00:00",
+  "scope": "Read-only source review and static comparisons. No Swift, XCTest, app build or simulator rerun by reviewer.",
+  "sha256": {
+    "ios/CherriApp/Editor/ActionPaletteView.swift": "07a6083dba894d5960ef07f3b3675f81192215739a6d90fe249856784180d45c",
+    "ios/CherriApp/Editor/ActionPaletteSearch.swift": "02c2c11d9e915b591d58fe951e1f3f79d403c84554a40b5f2ad9ba80adcbdbf8",
+    "ios/CherriApp/Editor/ActionPaletteLocalization.swift": "bef17cef14f13dc916add8a64b95d370ca1337a36ee26d62db098ddd3995c22b",
+    "ios/CherriTests/ActionPaletteSearchTests.swift": "2b509e6335464d3325986de3ba9049512559acfce8919ac2d8c6bd0dcce4adb0",
+    "ios/CherriTests/ActionPaletteLocalizationTests.swift": "fd26e522ea9ea8eb80ecb0cac96ae6aa4e1b87fcb540a107481706c4ea8ac758",
+    "ios/CherriApp/Resources/en.lproj/ActionPalette.strings": "07ef8e658ba170cd40519b94c06d6f45a2ab97bc61f46abd9cfd1a1b4e8b93d8",
+    "ios/CherriApp/Resources/he.lproj/ActionPalette.strings": "4c477ddb496411027dbbed702774ace6627976e11128e9905f193690a84d21e9"
+  },
+  "findings": [
+    {
+      "finding": "Hosted localization tests used source checkout #filePath inaccessible inside an iOS app sandbox.",
+      "resolution": "Owner now uses #filePath only under ACTION_PALETTE_STANDALONE; hosted mode uses Bundle.main.resourceURL. Read back the changed code."
+    },
+    {
+      "finding": "Raw whitespace emptiness and folded token emptiness differed; a combining-only query could select a sole row.",
+      "resolution": "Owner now uses normalized tokens for isEmpty; actual Hebrew nonspacing-mark lookup handling is confined to normalized search strings. Category grouping still uses original raw category strings. Read back U+0301/U+05B0 and Hebrew punctuation/category controls. Runtime evidence belongs to owner."
+    }
+  ],
+  "checked": [
+    "Original canActivateProvider and providerSelectionAllowed function bodies byte-identical to HEAD (5d39ea04cd01c30b90e52965e6ec34eaacd87fa855cfabc2626a0a38eb95e4b2 and 45a0991f0a073bdf43f62db58eef87be27364ed390d4e38c0c295586b94977e6).",
+    "No original accessibilityIdentifier removed.",
+    "Search results preserve original row indices and stable rank; aliases sharing shortcut identifiers remain separate.",
+    "Unique Return selection checks combined compiler/provider rows and rechecks the original live provider guard before provider insertion.",
+    "Grouping uses compiler category metadata and keeps missing-category rows; counts use actual input/matching array counts.",
+    "Compiler/provider titles, descriptions, signatures and snippets rendered verbatim; code direction override applies only to code.",
+    "Provider unavailability messages are existing static model explanations, not untrusted metadata format strings."
+  ],
+  "result": "No blocking source finding after readback of the two corrections. Native rendering, keyboard focus and device acceptance remain unverified by this review."
+}

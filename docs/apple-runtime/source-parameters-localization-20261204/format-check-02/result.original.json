@@ -1,0 +1,64 @@
+{
+  "completedAt": "2026-12-04T07:18:31.398532+00:00",
+  "passed": true,
+  "steps": [
+    {
+      "name": "strings",
+      "command": [
+        "/usr/bin/plutil",
+        "-lint",
+        "/Users/m1/builds/cherri-source-parameters-hebrew-67096aab/format-check-02/ios/CherriApp/Resources/en.lproj/SourceParameters.strings",
+        "/Users/m1/builds/cherri-source-parameters-hebrew-67096aab/format-check-02/ios/CherriApp/Resources/he.lproj/SourceParameters.strings"
+      ],
+      "exitCode": 0,
+      "stdout": "/Users/m1/builds/cherri-source-parameters-hebrew-67096aab/format-check-02/ios/CherriApp/Resources/en.lproj/SourceParameters.strings: OK\n/Users/m1/builds/cherri-source-parameters-hebrew-67096aab/format-check-02/ios/CherriApp/Resources/he.lproj/SourceParameters.strings: OK\n",
+      "stderr": ""
+    },
+    {
+      "name": "parse",
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "/Users/m1/builds/cherri-source-parameters-hebrew-67096aab/format-check-02/ios/CherriApp/Preview/NativeSourceParameterBrowser.swift",
+        "/Users/m1/builds/cherri-source-parameters-hebrew-67096aab/format-check-02/ios/CherriApp/Preview/NativeSourceParameterText.swift"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "compile",
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "/Users/m1/builds/cherri-source-parameters-hebrew-67096aab/format-check-02/ios/CherriApp/Preview/NativeSourceParameterText.swift",
+        "/Users/m1/builds/cherri-source-parameters-hebrew-67096aab/format-check-02/main.swift",
+        "-o",
+        "/Users/m1/builds/cherri-source-parameters-hebrew-67096aab/format-check-02/format-checks"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "actual-format",
+      "command": [
+        "/Users/m1/builds/cherri-source-parameters-hebrew-67096aab/format-check-02/format-checks",
+        "/Users/m1/builds/cherri-source-parameters-hebrew-67096aab/format-check-02"
+      ],
+      "exitCode": 0,
+      "stdout": "PASS: original English button\nPASS: actual Hebrew table\nPASS: Hebrew expression title\nPASS: format preserves literal argument with only optional system bidi isolation\nPASS: existing native UI selector remains exact\nPASS: Unicode control has distinct source bytes\nPASS: formatted Unicode value stays byte exact\nPASS: unavailable interface key has readable fallback\nFORMAT_CHECKS_PASSED=8\n",
+      "stderr": ""
+    }
+  ],
+  "sourceHashes": {
+    "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift": "0cfd19cb53a9b8a29484e647054e5eaa3853dfd01afa27139307b96109018867",
+    "ios/CherriApp/Preview/NativeSourceParameterText.swift": "4251c41569609ef6fe9501885c0c978f6cc3f233a4ae063ae509ae241036a6b2",
+    "ios/CherriApp/Resources/en.lproj/SourceParameters.strings": "8abe4540d32774090fd6d9e27662417adc39f99a5e9d26134bd3fa58cf30d3c2",
+    "ios/CherriApp/Resources/he.lproj/SourceParameters.strings": "85069049ef69a6d0803bffc2f19451af182217228f6b627f9d60dcb7a30fd61d"
+  },
+  "driverSHA256": "f815ab292e68f8042c76a4c33a726101527448465e3616be3cb652bbd37bca6f",
+  "note": "Actual Foundation and strings validation; SwiftUI parse only, no app build or UI acceptance"
+}

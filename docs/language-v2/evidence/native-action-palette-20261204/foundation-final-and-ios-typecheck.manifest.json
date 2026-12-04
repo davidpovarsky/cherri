@@ -1,0 +1,73 @@
+{
+  "schema": "cherri.action-palette-foundation-final/v1",
+  "members": {
+    "foundation-attempt04/compile-focused.stderr.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "foundation-attempt04/compile-focused.stdout.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "foundation-attempt04/ios-sdk.stderr.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "foundation-attempt04/ios-sdk.stdout.original.txt": {
+      "sha256": "3ba87c09483737cf52e0f24936936ae207e4e5f433bc120069330c02d39a0cec",
+      "bytes": 117
+    },
+    "foundation-attempt04/ios-view-typecheck.stderr.original.txt": {
+      "sha256": "63377b17df0f109d4fd5d9cd04d9f50eabf390c754f60add48a0b6bb236afeaf",
+      "bytes": 1299
+    },
+    "foundation-attempt04/ios-view-typecheck.stdout.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "foundation-attempt04/run-catalog-only.stderr.original.txt": {
+      "sha256": "3d5df4873cea7f7d0781ce14ff1e5f2567b25eb5f03bf749ce20866e9f2bb293",
+      "bytes": 937
+    },
+    "foundation-attempt04/run-catalog-only.stdout.original.txt": {
+      "sha256": "19042353cc4861653568e19db72f6ea368241d8347f71cc0f339073f5dea8738",
+      "bytes": 81
+    },
+    "foundation-attempt04/ios-source-context.original.json": {
+      "sha256": "50bf4a54673b158e7c98f52b56b2adb1ee3a5bcc9f65a77f84b192fd540a7a42",
+      "bytes": 1035
+    },
+    "foundation-attempt04/receipt.original.json": {
+      "sha256": "a22c8f325e7f8610e16a30733541ff5bf2ac659c8949a58aaf7af6f5dc1d6570",
+      "bytes": 6169
+    },
+    "ios-typecheck-attempt02/stderr.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "ios-typecheck-attempt02/stdout.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "ios-typecheck-attempt02/receipt.original.json": {
+      "sha256": "acf6b284fed9ce1439790e8d74efaa6cd27164ce078587061f53090881bda8e6",
+      "bytes": 1646
+    },
+    "candidate-final/foundation/input-manifest.json": {
+      "sha256": "bb81ee482883653aa3b42542a963bf614c9fddf2b5a2f17d22f3f30a2808f86e",
+      "bytes": 1174
+    },
+    "candidate-final/foundation/ActionPaletteViewValidation.swift": {
+      "sha256": "3ac5321ed004368ff479452fbe6244452f2fcc5f9c87add37f165d354513ad46",
+      "bytes": 17380
+    },
+    "candidate-final/ios/CherriTests/ActionPaletteSearchTests.swift": {
+      "sha256": "ce5513fdf953b9702f1cd6d4bed77139272489f96eb54e65e9e69c531980f99d",
+      "bytes": 8591
+    }
+  },
+  "archiveSHA256": "fb145aa4af4d9b0d8d17669f573010fbebcf055d262691d66ed087f0f2e5fbb2",
+  "archiveBytes": 13353,
+  "testResult": "Final async catalog test PASS,1case,0failure,0skip; actual iOS SDK typecheck PASS using original Cherri module, original Compiler/Provider source hashes and byte-identical View suffix. First typecheck command dual-header error retained.",
+  "nativeUIAcceptance": false
+}

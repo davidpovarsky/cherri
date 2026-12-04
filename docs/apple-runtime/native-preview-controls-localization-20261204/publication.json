@@ -1,0 +1,202 @@
+{
+  "schema": "cherri-preview-controls-publication/1",
+  "recordedUTC": "2026-12-04T08:25:19.965109+00:00",
+  "implementationCommit": "fa2785edae195a27e568b266e9f1ff8dd1f24fdf",
+  "implementationTree": "3afe561110c67f4cbe5e09fc28043cdac150379b",
+  "parentCommit": "f784438e34cf356b3d4167d74217eba6c472d8fa",
+  "branch": "supplementary/preview-controls-67096aab",
+  "repository": "davidpovarsky/cherri",
+  "authenticatedRefReadback": {
+    "ref": "refs/heads/supplementary/preview-controls-67096aab",
+    "node_id": "REF_kwDOT8isB9oAMnJlZnMvaGVhZHMvc3VwcGxlbWVudGFyeS9wcmV2aWV3LWNvbnRyb2xzLTY3MDk2YWFi",
+    "url": "https://api.github.com/repos/davidpovarsky/cherri/git/refs/heads/supplementary/preview-controls-67096aab",
+    "object": {
+      "sha": "fa2785edae195a27e568b266e9f1ff8dd1f24fdf",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/cherri/git/commits/fa2785edae195a27e568b266e9f1ff8dd1f24fdf"
+    }
+  },
+  "implementationFiles": {
+    "ios/CherriApp/Preview/NativePreviewControlText.swift": {
+      "sha256": "caf8c6cb653faee3139f10480cf40ffa5fbbc7a9208ec702567c54bb17dfeb01",
+      "gitBlob": "d1f961c17acfb467539afe9758c658e925fc7d06",
+      "readbackContentEqual": true
+    },
+    "ios/CherriApp/Preview/NativeShortcutPreview.swift": {
+      "sha256": "99bfaa39374eb58d98d19b3a21b469c151f7bcd7e92ead1029791a705daa70ba",
+      "gitBlob": "be55a524c00ddd3ceb96e332a4e16139671d7846",
+      "readbackContentEqual": true
+    },
+    "ios/CherriApp/Resources/en.lproj/PreviewControls.strings": {
+      "sha256": "d924ef8c7640472351bac8ae2cfdf86f7d28fc51da2afa603e9e49d23617d666",
+      "gitBlob": "045e2f793140a785a4899118f0b103f37b786385",
+      "readbackContentEqual": true
+    },
+    "ios/CherriApp/Resources/he.lproj/PreviewControls.strings": {
+      "sha256": "b6bc1e61c2de899e8843410836a013f2e71aa8777ec7394917f33ede3fc3c8b8",
+      "gitBlob": "7384e738a1f8324b17cc0a9bef407db915f05898",
+      "readbackContentEqual": true
+    },
+    "ios/NativePreviewControlAcceptance/NativePreviewControlLocalizationUITests.swift": {
+      "sha256": "c74f1055c9bf296c06dfd12dd3728e2d8236967f27cb989b37d32c9e10a2c372",
+      "gitBlob": "89331bf6a177e2590348def3ad8f22e509401c13",
+      "readbackContentEqual": true
+    },
+    "ios/NativePreviewControlAcceptance/manifest.json": {
+      "sha256": "19434331c2a5753a0dd446f75986a19e3248dd6bde66c978e2b83e717ac186c3",
+      "gitBlob": "894281338c389d05a6632f7d650a496fefd61185",
+      "readbackContentEqual": true
+    },
+    "ios/project-preview-controls-acceptance.yml": {
+      "sha256": "6756948a79bff9e4a14f8f7a112079cb0c549a58c823105d02f1f1c8fb9eb0a3",
+      "gitBlob": "5bcb12f426dc9749e3331ef6c68cf3d0c89ce987",
+      "readbackContentEqual": true
+    }
+  },
+  "nativeAcceptance": [
+    {
+      "lane": "ipad-he-light",
+      "receipt": "preview-ipad-acceptance-01/receipt.original.json",
+      "receiptSHA256": "af88bc637513d8742afeaf4ab07f9f051f84a328e9c4828e978bed347c6acfe1",
+      "testIDs": [
+        "CherriPreviewControlAcceptanceTests/NativePreviewControlLocalizationUITests/testPreparedHebrewNativePreviewControlsPreserveSource"
+      ],
+      "sourceInputsVerifiedAgainstCanonicalCommit": 50,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "startedUTC": "2026-12-04T08:12:30Z",
+      "finishedUTC": "2026-12-04T08:14:43Z"
+    },
+    {
+      "lane": "iphone-en-dark",
+      "receipt": "preview-iphone-acceptance-01/receipt.original.json",
+      "receiptSHA256": "3f01713c0191c2f1c5d8ee8e771a8aab592ef2a28637e86b16041ec1aef57970",
+      "testIDs": [
+        "CherriPreviewControlAcceptanceTests/NativePreviewControlLocalizationUITests/testPreparedEnglishNativePreviewControlsPreserveSource"
+      ],
+      "sourceInputsVerifiedAgainstCanonicalCommit": 50,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "startedUTC": "2026-12-04T08:16:16Z",
+      "finishedUTC": "2026-12-04T08:17:44Z"
+    }
+  ],
+  "originalEvidence": [
+    {
+      "relative": "preview-ipad-acceptance-01/receipt.original.json",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-ipad-acceptance-01/receipt.original.json",
+      "sha256": "af88bc637513d8742afeaf4ab07f9f051f84a328e9c4828e978bed347c6acfe1"
+    },
+    {
+      "relative": "preview-ipad-acceptance-01/summary.original.json",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-ipad-acceptance-01/summary.original.json",
+      "sha256": "1235a6f6b5b4b8150b42de59c0a5cdf9c00ef58257366e7e1c1896ebc12d2d2d"
+    },
+    {
+      "relative": "preview-ipad-acceptance-01/tests.original.json",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-ipad-acceptance-01/tests.original.json",
+      "sha256": "b101d685c9d7bbf77721662899af285de42054458f60f794ef59d192c523b33b"
+    },
+    {
+      "relative": "preview-ipad-acceptance-01/accepted-attachments/240702D5-4012-4D15-9683-55BBAABA83D2.txt",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-ipad-acceptance-01/accepted-attachments/240702D5-4012-4D15-9683-55BBAABA83D2.txt",
+      "sha256": "fb480b25a7c15a24fdbf5b646c09b014c6924bd065bfa7cd99eec1830a11fb93"
+    },
+    {
+      "relative": "preview-ipad-acceptance-01/accepted-attachments/610CF9F4-A0F7-4767-AAEC-E70D8A732E3D.txt",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-ipad-acceptance-01/accepted-attachments/610CF9F4-A0F7-4767-AAEC-E70D8A732E3D.txt",
+      "sha256": "e10c1096f765c91f1e9bd976d670098d5d66f9e4f6b34eb4a66575b3a126ecb6"
+    },
+    {
+      "relative": "preview-ipad-acceptance-01/accepted-attachments/E4516DFB-2185-4961-AB36-4EF006A35A6E.txt",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-ipad-acceptance-01/accepted-attachments/E4516DFB-2185-4961-AB36-4EF006A35A6E.txt",
+      "sha256": "bfd8e32955ccb2776839a214288212ffa93b1818f70d84f62b774d2ddbf4e9c5"
+    },
+    {
+      "relative": "preview-iphone-acceptance-01/receipt.original.json",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-iphone-acceptance-01/receipt.original.json",
+      "sha256": "3f01713c0191c2f1c5d8ee8e771a8aab592ef2a28637e86b16041ec1aef57970"
+    },
+    {
+      "relative": "preview-iphone-acceptance-01/summary.original.json",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-iphone-acceptance-01/summary.original.json",
+      "sha256": "ccf8a1846c21621dd426efde6da5235a09c1c0525b0557c670a88e1aec9b3504"
+    },
+    {
+      "relative": "preview-iphone-acceptance-01/tests.original.json",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-iphone-acceptance-01/tests.original.json",
+      "sha256": "ca3e4094aa0dfc42b353f8d955f94575690b65a423cca25c993db80f3927c8ec"
+    },
+    {
+      "relative": "baseline-parameter-ax.original.txt",
+      "path": "/Users/m1/builds/cherri-ui-supplementary-67096aab/evidence/parameters-hebrew-acceptance-01/failure-hierarchy/FC6EBDB4-4FD3-4790-B8C0-F1C855B4190F.txt",
+      "sha256": "caa7c8a652c46a26607f8de0ea04a479bce8b0d6ed1c43f0ef48de5ab290c2e4"
+    },
+    {
+      "relative": "preview-ipad-acceptance-01/accepted-attachments/manifest.json",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-ipad-acceptance-01/accepted-attachments/manifest.json",
+      "sha256": "0415c53b54bbbb858414a42c67f09ee912d9a2eadd8c3af015aa86b8fb61446e"
+    },
+    {
+      "name": "6E9360C0-A0CB-44BF-8382-55C45F6474A3.txt",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-iphone-acceptance-01/accepted-attachments/6E9360C0-A0CB-44BF-8382-55C45F6474A3.txt",
+      "bytes": 7217,
+      "sha256": "d3485167d18eef7fc087e74ca6731b1a17e6f1110e79cd8a5e55462ad87086fc",
+      "relative": "preview-iphone-acceptance-01/accepted-attachments/6E9360C0-A0CB-44BF-8382-55C45F6474A3.txt"
+    },
+    {
+      "name": "73212282-AA72-4221-B552-344E81E17BFF.txt",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-iphone-acceptance-01/accepted-attachments/73212282-AA72-4221-B552-344E81E17BFF.txt",
+      "bytes": 10513,
+      "sha256": "53645a476fb8da2e1c657911d7c511fc2c1da7fc0531834ceb3fbf77a8923f74",
+      "relative": "preview-iphone-acceptance-01/accepted-attachments/73212282-AA72-4221-B552-344E81E17BFF.txt"
+    },
+    {
+      "name": "B7E1B1A2-D062-4FAD-AF04-8AB1D73B4C42.txt",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-iphone-acceptance-01/accepted-attachments/B7E1B1A2-D062-4FAD-AF04-8AB1D73B4C42.txt",
+      "bytes": 7217,
+      "sha256": "6bbe90a96aa8b0141690dc3b3a0dd279166da56e0c3bb71afb6f05e6ba7edc89",
+      "relative": "preview-iphone-acceptance-01/accepted-attachments/B7E1B1A2-D062-4FAD-AF04-8AB1D73B4C42.txt"
+    },
+    {
+      "name": "manifest.json",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-iphone-acceptance-01/accepted-attachments/manifest.json",
+      "bytes": 3410,
+      "sha256": "6b45f5ae04338329ac37278fd20e74364814af2e1662612d1d602ed9473b3438",
+      "relative": "preview-iphone-acceptance-01/accepted-attachments/manifest.json"
+    }
+  ],
+  "semantics": "Both runs used the explicit seven-file source overlay on f784438e. All 50 recorded source inputs in each run are byte-identical to canonical implementation fa2785edae195a27e568b266e9f1ff8dd1f24fdf. Original receipts retain their actual parent and dirty status. Metadata does not restamp tests or transfer compiler acceptance.",
+  "buildAndInstalledAppBinariesSHA256": {
+    "Cherri": "4776cf7fd454ee4848809af211e68ab38f468d980aae3bb8d5253124efa4d132",
+    "Cherri.debug.dylib": "e67c59a62098cb52c43086482ee79e3820e0e60f15efc21218713540ccd112b8"
+  },
+  "fixtureSHA256": "48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d",
+  "frameworkArchivesSHA256": {
+    "ios/Vendor/CherriCore.xcframework/ios-arm64/libCherriCore.a": "b656d29f649edb830f9085dd6a933d77359400737f9b4e30e20ef131eff7e674",
+    "ios/Vendor/CherriCore.xcframework/ios-arm64_x86_64-simulator/libCherriCore.a": "b9826ea5b504f092af8f0a07f567ab2ce57e96a5000218e5286c92cace329183"
+  },
+  "frameworkOrigin": "Approved f1b7454 compiler framework, reused for UI qualification only; no compiler rebuild.",
+  "remoteScreenshotFiles": [
+    {
+      "name": "2C837AB9-9DEC-4C05-8F7D-45E23D3DA5C3.png",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-iphone-acceptance-01/accepted-attachments/2C837AB9-9DEC-4C05-8F7D-45E23D3DA5C3.png",
+      "bytes": 222729,
+      "sha256": "79e299b88266a47c727124a3b6563cbfb14545ec4e00bc6221174817cc1a0607"
+    },
+    {
+      "name": "DCB91224-4527-41CB-BB06-6C79CCFAB3D7.png",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-iphone-acceptance-01/accepted-attachments/DCB91224-4527-41CB-BB06-6C79CCFAB3D7.png",
+      "bytes": 296533,
+      "sha256": "c8d7e4d8da20d150439ec3e9f04d2aae9fac90c8f9695bfabf8b9d926c74ad00"
+    },
+    {
+      "name": "F55073C1-9B54-40DC-B658-6C900F4D8EB0.png",
+      "path": "/Users/m1/builds/cherri-preview-controls-67096aab/evidence/preview-iphone-acceptance-01/accepted-attachments/F55073C1-9B54-40DC-B658-6C900F4D8EB0.png",
+      "bytes": 222757,
+      "sha256": "9e31896c265f34ae3a28d03054fe4d2d52c12de1f199ff788ab48395c192c893"
+    }
+  ]
+}

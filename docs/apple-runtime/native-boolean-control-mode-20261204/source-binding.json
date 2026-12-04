@@ -1,0 +1,64 @@
+{
+  "allElevenInputsUnchanged": true,
+  "baselineAssertionFailures": 7,
+  "baselineProductionSHA256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b",
+  "implementationCommit": "5175d7fb890b93b56af49b4cc0dffa833812f582",
+  "implementationTree": "51b17f93c1b27ff8186ab2c9a5cd425b485e2fbd",
+  "independentReviews": [
+    {
+      "path": "native-boolean-control-mode-source-review.json",
+      "sha256": "a9b04a65684e3f7b6840bc6088b5ddc1a9077d1394984692523c25b11125c445"
+    },
+    {
+      "path": "native-boolean-control-mode-execution-review.json",
+      "sha256": "8cba018870ebff99dd1e9c721688aa115d64c1c01a4f4550a5c2dacfb98930d5"
+    }
+  ],
+  "inputManifestSHA256": "af28166e0a68fe314f8012ef6c5c24f48027b8049550909f90b567801e8f31a8",
+  "integrationScope": "Separate successor outside frozen four UI scopes; no iOS app build, Cherri compiler execution, primary S/D/C, main merge, pin/deploy or TestFlight claim.",
+  "localImplementationCommit": "c02b2f7d9d5138f1835dd7ac0d03ff4659f10fc7",
+  "newMethodCountComparedToPriorComponent": 1,
+  "originalReceipt": "originals/evidence/attempt01/result.original.json",
+  "originalReceiptSHA256": "bcdc58df4c2b14f1aa75cd441398e620454349c14f90137e6edd966c87e068af",
+  "phases": {
+    "candidate": {
+      "compileExit": 0,
+      "failedMethods": 0,
+      "passedMethods": 7,
+      "skippedMethods": 0,
+      "testExit": 0
+    },
+    "original": {
+      "compileExit": 0,
+      "failedMethods": 2,
+      "passedMethods": 5,
+      "skippedMethods": 0,
+      "testExit": 1
+    }
+  },
+  "productionPath": "ios/CherriApp/Preview/NativeShortcutPresentation.swift",
+  "productionSHA256": "79def06bcb543e8054cf2d4e264ed131deffe409bc331091b8f3d8f1f7968ea4",
+  "resourceSHA256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf",
+  "schema": "cherri-native-boolean-control-mode-binding/1",
+  "sourceBase": "6c1ba33294c95990f588c3e0c8c651bb7cb01f4a",
+  "testMethods": [
+    "NativeShortcutLayoutParityTests/testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions",
+    "NativeShortcutLayoutParityTests/testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup",
+    "NativeShortcutLayoutParityTests/testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups",
+    "NativeShortcutLayoutParityTests/testBooleanControlModesRemainRawValuesWithoutChangingHierarchy",
+    "NativeShortcutLayoutParityTests/testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise",
+    "NativeShortcutLayoutParityTests/testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference",
+    "NativeShortcutLayoutParityTests/testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible"
+  ],
+  "testPath": "ios/CherriTests/NativeShortcutLayoutParityTests.swift",
+  "testSHA256": "8750037c39954047209c9b9256505706cd6d3533c0c303513d2242743087de05",
+  "titleProjection": {
+    "exactMethodBody": true,
+    "methodSHA256": "161bddcaaf412c7a6c4f1a5dafec18ae812c83af2835dbde5d19df2ddeadf0d8",
+    "source": "inputs/NativeShortcutPreview.swift",
+    "sourceSHA256": "964284d472c1ad49878bee656b16564c17b20d6b567fe900acc6b78fd9ae9984"
+  },
+  "titleScope": "Actual production decoder and original SwiftShortcuts model plus exact private groupTitle projection. Full SwiftUI card rendering and compiler-metadata/catalog title branches are not executed.",
+  "uniqueMethods": 7,
+  "webScope": "Static d6b4 source comparison only; two preserved setup failures, zero browser-render cases executed."
+}

@@ -1,0 +1,79 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "D7230AC8-D2DF-4834-83A8-F533BABECD74",
+      "deviceName" : "Cherri complex source acceptance supplementary layout 67096aab iPhone",
+      "modelName" : "iPhone 18 Pro",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.795566082000732,
+                  "name" : "testCanonicalUnicodeChangesPreserveExactDocumentAndNativeEditorBytesAcrossUndoRedo()",
+                  "nodeIdentifier" : "CherriNativeSourceUndoTests/testCanonicalUnicodeChangesPreserveExactDocumentAndNativeEditorBytesAcrossUndoRedo()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriNativeSourceUndoTests/testCanonicalUnicodeChangesPreserveExactDocumentAndNativeEditorBytesAcrossUndoRedo",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.524479985237122,
+                  "name" : "testOriginalAdapterRestoresTwoEditsAndRedoesAfterNativeBindingUpdates()",
+                  "nodeIdentifier" : "CherriNativeSourceUndoTests/testOriginalAdapterRestoresTwoEditsAndRedoesAfterNativeBindingUpdates()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriNativeSourceUndoTests/testOriginalAdapterRestoresTwoEditsAndRedoesAfterNativeBindingUpdates",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "CherriNativeSourceUndoTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriNativeSourceUndoTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "1s",
+                  "durationInSeconds" : 1.1649810075759888,
+                  "name" : "testNativeEditorDiscoveryUsesDocumentIdentityAndRejectsMismatchedSource()",
+                  "nodeIdentifier" : "CherriSourceNavigationNativeTests/testNativeEditorDiscoveryUsesDocumentIdentityAndRejectsMismatchedSource()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationNativeTests/testNativeEditorDiscoveryUsesDocumentIdentityAndRejectsMismatchedSource",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "CherriSourceNavigationNativeTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationNativeTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "CherriTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "Cherri",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "initialSixCaseRun": {
+    "path": "/Users/m1/builds/cherri-ui-supplementary-67096aab/evidence/layout-unit-1.xcresult",
+    "summary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+            "deviceName": "Cherri complex source acceptance supplementary layout 67096aab iPad",
+            "modelName": "iPad Air 13-inch (M4)",
+            "osBuildNumber": "24A434",
+            "osVersion": "27.0",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 6,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "Cherri · Built with macOS 27.0",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796364443.151,
+      "passedTests": 6,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796364317.918,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - Cherri",
+      "topInsights": [],
+      "totalTestCount": 6
+    },
+    "tests": {
+      "devices": [
+        {
+          "architecture": "arm64",
+          "deviceId": "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+          "deviceName": "Cherri complex source acceptance supplementary layout 67096aab iPad",
+          "modelName": "iPad Air 13-inch (M4)",
+          "osBuildNumber": "24A434",
+          "osVersion": "27.0",
+          "platform": "iOS Simulator"
+        }
+      ],
+      "testNodes": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "duration": "0,0026s",
+                      "durationInSeconds": 0.002563953399658203,
+                      "name": "testCorruptSavedFractionsAndZeroGeometryCannotProduceNaN()",
+                      "nodeIdentifier": "CherriWorkspaceLayoutTests/testCorruptSavedFractionsAndZeroGeometryCannotProduceNaN()",
+                      "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/CherriWorkspaceLayoutTests/testCorruptSavedFractionsAndZeroGeometryCannotProduceNaN",
+                      "nodeType": "Test Case",
+                      "result": "Passed"
+                    },
+                    {
+                      "duration": "0,00049s",
+                      "durationInSeconds": 0.00048792362213134766,
+                      "name": "testDragAndAccessibilityRespectMinimumPaneSize()",
+                      "nodeIdentifier": "CherriWorkspaceLayoutTests/testDragAndAccessibilityRespectMinimumPaneSize()",
+                      "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/CherriWorkspaceLayoutTests/testDragAndAccessibilityRespectMinimumPaneSize",
+                      "nodeType": "Test Case",
+                      "result": "Passed"
+                    },
+                    {
+                      "duration": "0,29s",
+                      "durationInSeconds": 0.28534698486328125,
+                      "name": "testNativeViewsAndSelectionSurviveModesAndAxisChanges()",
+                      "nodeIdentifier": "CherriWorkspaceLayoutTests/testNativeViewsAndSelectionSurviveModesAndAxisChanges()",
+                      "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/CherriWorkspaceLayoutTests/testNativeViewsAndSelectionSurviveModesAndAxisChanges",
+                      "nodeType": "Test Case",
+                      "result": "Passed"
+                    },
+                    {
+                      "duration": "0,065s",
+                      "durationInSeconds": 0.06505692005157471,
+                      "name": "testRTLPlacesCodeOnTheRightAndResizesTheRealNativeViews()",
+                      "nodeIdentifier": "CherriWorkspaceLayoutTests/testRTLPlacesCodeOnTheRightAndResizesTheRealNativeViews()",
+                      "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/CherriWorkspaceLayoutTests/testRTLPlacesCodeOnTheRightAndResizesTheRealNativeViews",
+                      "nodeType": "Test Case",
+                      "result": "Passed"
+                    },
+                    {
+                      "duration": "0,00044s",
+                      "durationInSeconds": 0.00043892860412597656,
+                      "name": "testRTLReversesHorizontalDragButNotVerticalDrag()",
+                      "nodeIdentifier": "CherriWorkspaceLayoutTests/testRTLReversesHorizontalDragButNotVerticalDrag()",
+                      "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/CherriWorkspaceLayoutTests/testRTLReversesHorizontalDragButNotVerticalDrag",
+                      "nodeType": "Test Case",
+                      "result": "Passed"
+                    },
+                    {
+                      "duration": "0,00098s",
+                      "durationInSeconds": 0.0009779930114746094,
+                      "name": "testWindowSizesKeepBothPanesFiniteAndReachable()",
+                      "nodeIdentifier": "CherriWorkspaceLayoutTests/testWindowSizesKeepBothPanesFiniteAndReachable()",
+                      "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/CherriWorkspaceLayoutTests/testWindowSizesKeepBothPanesFiniteAndReachable",
+                      "nodeType": "Test Case",
+                      "result": "Passed"
+                    }
+                  ],
+                  "name": "CherriWorkspaceLayoutTests",
+                  "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/CherriWorkspaceLayoutTests",
+                  "nodeType": "Test Suite",
+                  "result": "Passed"
+                }
+              ],
+              "name": "CherriTests",
+              "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests",
+              "nodeType": "Unit test bundle",
+              "result": "Passed"
+            }
+          ],
+          "name": "Cherri",
+          "nodeType": "Test Plan",
+          "result": "Passed"
+        }
+      ],
+      "testPlanConfigurations": [
+        {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      ]
+    }
+  },
+  "originalCodeViewRun": {
+    "path": "/Users/m1/builds/cherri-ui-supplementary-67096aab/evidence/layout-original-native-5.xcresult",
+    "summary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+            "deviceName": "Cherri complex source acceptance supplementary layout 67096aab iPad",
+            "modelName": "iPad Air 13-inch (M4)",
+            "osBuildNumber": "24A434",
+            "osVersion": "27.0",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 3,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "Cherri · Built with macOS 27.0",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1796366915.305,
+      "passedTests": 3,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1796366898.397,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - Cherri",
+      "topInsights": [],
+      "totalTestCount": 3
+    },
+    "tests": {
+      "devices": [
+        {
+          "architecture": "arm64",
+          "deviceId": "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+          "deviceName": "Cherri complex source acceptance supplementary layout 67096aab iPad",
+          "modelName": "iPad Air 13-inch (M4)",
+          "osBuildNumber": "24A434",
+          "osVersion": "27.0",
+          "platform": "iOS Simulator"
+        }
+      ],
+      "testNodes": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "duration": "0,35s",
+                      "durationInSeconds": 0.3532679080963135,
+                      "name": "testNativeViewsAndSelectionSurviveModesAndAxisChanges()",
+                      "nodeIdentifier": "CherriWorkspaceLayoutTests/testNativeViewsAndSelectionSurviveModesAndAxisChanges()",
+                      "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/CherriWorkspaceLayoutTests/testNativeViewsAndSelectionSurviveModesAndAxisChanges",
+                      "nodeType": "Test Case",
+                      "result": "Passed"
+                    },
+                    {
+                      "duration": "0,073s",
+                      "durationInSeconds": 0.07275998592376709,
+                      "name": "testRTLPlacesCodeOnTheRightAndResizesTheRealNativeViews()",
+                      "nodeIdentifier": "CherriWorkspaceLayoutTests/testRTLPlacesCodeOnTheRightAndResizesTheRealNativeViews()",
+                      "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/CherriWorkspaceLayoutTests/testRTLPlacesCodeOnTheRightAndResizesTheRealNativeViews",
+                      "nodeType": "Test Case",
+                      "result": "Passed"
+                    },
+                    {
+                      "duration": "0,035s",
+                      "durationInSeconds": 0.035374999046325684,
+                      "name": "testSingleModeRoutesNativeTouchesToTheVisiblePane()",
+                      "nodeIdentifier": "CherriWorkspaceLayoutTests/testSingleModeRoutesNativeTouchesToTheVisiblePane()",
+                      "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/CherriWorkspaceLayoutTests/testSingleModeRoutesNativeTouchesToTheVisiblePane",
+                      "nodeType": "Test Case",
+                      "result": "Passed"
+                    }
+                  ],
+                  "name": "CherriWorkspaceLayoutTests",
+                  "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests/CherriWorkspaceLayoutTests",
+                  "nodeType": "Test Suite",
+                  "result": "Passed"
+                }
+              ],
+              "name": "CherriTests",
+              "nodeIdentifierURL": "test://com.apple.xcode/Cherri/CherriTests",
+              "nodeType": "Unit test bundle",
+              "result": "Passed"
+            }
+          ],
+          "name": "Cherri",
+          "nodeType": "Test Plan",
+          "result": "Passed"
+        }
+      ],
+      "testPlanConfigurations": [
+        {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      ]
+    }
+  }
+}

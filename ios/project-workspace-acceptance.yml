@@ -1,0 +1,32 @@
+# Optional alias of the same two ordinary workspace layout test definitions.
+# The original app and scheme remain unchanged.
+include:
+  - project.yml
+
+targets:
+  CherriWorkspaceAcceptanceTests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CherriUITests/NativeWorkspaceLayoutUITests.swift
+      - path: CherriUITests/LocalDocumentBrowserStartup.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriWorkspaceAcceptanceTests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriWorkspaceAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriWorkspaceAcceptanceTests: [test]
+    test:
+      targets:
+        - CherriWorkspaceAcceptanceTests
+    run:
+      config: Debug

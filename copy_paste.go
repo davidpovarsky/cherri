@@ -100,6 +100,7 @@ func pasteCopy() {
 		if nativeLegacyDocument != nil {
 			nativeLegacyReplaceLineOrigins(lineIdx, nativeLegacyDocument.copies[identifier])
 		}
+		legacyPreviewInvalidateLine(lineIdx)
 		lines[lineIdx] = contents
 	} else {
 		parserError(fmt.Sprintf("Unable to paste undefined copy '%s'", identifier))

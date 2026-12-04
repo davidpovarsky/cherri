@@ -339,8 +339,8 @@ def main():
                 package.tempfile = original_tempfile
             require(binary == compiler_before, "compiler changed during metadata inspection")
             host_arch = {"x86_64": "amd64", "aarch64": "arm64"}.get(platform.machine())
-            require(identity["goos"] == "linux" and identity["goarch"] == host_arch,
-                    "capabilities require an already-built native-host compiler")
+            require(identity["goos"] == "linux" and identity["goarch"] == host_arch == "arm64",
+                    "capabilities and the committed compiler pin require the native Linux ARM64 source build")
             snapshot = output / "runtime/cherri"
             owner.original(snapshot, binary)
             snapshot.chmod(0o500)
@@ -369,7 +369,7 @@ def main():
             proposed = dict(manifest)
             proposed.update({field: caps[field] for field in FIELDS})
             proposed.update(compilerCommit=args.compiler_commit, docsCommit=args.docs_commit,
-                            skillVersion=args.skill_version)
+                            skillVersion=args.skill_version, compilerBinarySHA256=identity["sha256"])
             require(read_regular(snapshot) == binary, "executed compiler snapshot changed")
             require(read_regular(compiler) == compiler_before and read_regular(go) == go_before and
                     read_regular(helper) == helper_raw, "input compiler/tool/helper changed")

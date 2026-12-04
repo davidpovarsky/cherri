@@ -1,0 +1,49 @@
+{
+  "existingBuildTestProcesses": [
+    "35147    21:04:25 /Applications/Xcode.app/Contents/Developer/usr/bin/xctest"
+  ],
+  "files": [
+    {
+      "bytes": 1577,
+      "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/input-manifest.json",
+      "sha256": "50690fc2b4b15b4519f2bd364e194e5a626ae0e09b66bcb8e0050279f796fe7a"
+    },
+    {
+      "bytes": 7759,
+      "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift",
+      "sha256": "b2742ff4eaae11dcf8950e6c08f431e39d06b2a6efbec2fb6a4797aac910c6b3"
+    },
+    {
+      "bytes": 3984,
+      "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/candidate/NativeShortcutPresentation.swift",
+      "sha256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b"
+    },
+    {
+      "bytes": 1107,
+      "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/main.swift",
+      "sha256": "32c4578cbea1d608488e5e0fcd66036783752b5796224f16bbca500bc1380268"
+    },
+    {
+      "bytes": 2849,
+      "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/original/NativeShortcutPresentation.swift",
+      "sha256": "b1c1398e8e5875330116d16096eebf8ba9f3a0ffea8047af3b6263c6f03c9b80"
+    },
+    {
+      "bytes": 10813,
+      "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/presentation.json",
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf"
+    },
+    {
+      "bytes": 7999,
+      "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/proof_driver.py",
+      "sha256": "e32728c0e96409c1a42e2e2516d7b6f4ccd82e99f99903809e13124e5c92bcd3"
+    }
+  ],
+  "freeBytes": 56824344576,
+  "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 48%\n",
+  "observedAt": "2026-12-04T09:12:12.248958+00:00",
+  "plan": "{\n  \"workspace\": \"/Users/m1/builds/cherri-native-layout-parity-67096aab/source\",\n  \"workspace_lock_key\": \"f6727d8e4ff55aef22abf3c1.workspace.lock\",\n  \"project\": \"Cherri\",\n  \"profile\": \"supplementary-native-layout-parity-67096aab\",\n  \"job_key\": \"6d7b7cf775346acf8721f593\",\n  \"package_key\": \"7255540bb7b25da1ea4f6808\",\n  \"derived\": \"/Users/m1/caches/managed/derived/6d7b7cf775346acf8721f593\",\n  \"sources\": \"/Users/m1/caches/managed/sources/6d7b7cf775346acf8721f593\",\n  \"packages\": \"/Users/m1/caches/managed/packages/7255540bb7b25da1ea4f6808\"\n}\n",
+  "planExitCode": 0,
+  "root": "/Users/m1/builds/cherri-native-layout-parity-67096aab",
+  "testOrCompilerExecution": false
+}

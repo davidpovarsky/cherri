@@ -1,0 +1,31 @@
+# Optional scheme alias of the same two ordinary preview UI methods.
+include:
+  - project.yml
+
+targets:
+  CherriPreviewControlAcceptanceTests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CherriUITests/NativePreviewControlLocalizationUITests.swift
+      - path: CherriUITests/LocalDocumentBrowserStartup.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriPreviewControlAcceptanceTests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriPreviewControlAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriPreviewControlAcceptanceTests: [test]
+    test:
+      targets:
+        - CherriPreviewControlAcceptanceTests
+    run:
+      config: Debug

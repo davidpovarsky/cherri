@@ -16,6 +16,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/electrikmilk/args-parser"
+	"github.com/electrikmilk/cherri/internal/language/source"
 )
 
 var idx int
@@ -43,6 +44,7 @@ var isFirstCommentAction = true
 // then reset the chars and lines, then reset the parser cursor position.
 // This is usually done when something modifies the contents of the file like functions or includes.
 func resetParse() {
+	legacyPreviewResetLines()
 	nativeLegacyNormalizeLines()
 	contents = strings.ReplaceAll(strings.Join(lines, "\n"), "\r\n", "\n")
 	contents = strings.ReplaceAll(contents, "\r", "\n")
@@ -64,6 +66,7 @@ func newLineReference() lineReference {
 // replaceLines replaces lines starting at startLine to prevent something from being parsed twice.
 func (lineRef *lineReference) replaceLines() {
 	for i := lineRef.start; i <= lineIdx; i++ {
+		legacyPreviewInvalidateLine(i)
 		lines[i] = ""
 	}
 }
@@ -83,6 +86,7 @@ func initParse() {
 	chars = []rune(contents)
 	lines = strings.Split(contents, "\n")
 	nativeLegacyInitializeLines()
+	legacyPreviewInitializeLines()
 	idx = -1
 	advance()
 
@@ -573,6 +577,7 @@ func collectStringValue(valueType *tokenType, value *any) {
 
 func collectActionValue(valueType *tokenType, value *any, until rune) {
 	*valueType = Action
+	callStart := idx
 	var identifier = collectIdentifier()
 
 	if _, found := functions[identifier]; found {
@@ -580,7 +585,7 @@ func collectActionValue(valueType *tokenType, value *any, until rune) {
 		return
 	}
 
-	*value = collectAction(&identifier, until)
+	*value = collectAction(&identifier, until, callStart)
 }
 
 var checkInlineVarRegex = regexp.MustCompile(`\{(@?[a-zA-Z_][a-zA-Z0-9_]*)(?:\['(.*?)'])?(?:\.(.*?))?}`)
@@ -784,7 +789,17 @@ func collectEnumeration() {
 	advance()
 }
 
-func collectArguments() (arguments []actionArgument) {
+func collectArguments() []actionArgument {
+	return collectArgumentsWithPreviewSpans(nil)
+}
+
+// The cursor bounds are captured by the same argument parser that creates the
+// emitted values. Nested calls cannot inherit the enclosing call's authority.
+func collectArgumentsWithPreviewSpans(origins *[]source.Span) (arguments []actionArgument) {
+	if state := legacyPreviewSource; state != nil {
+		state.argumentDepth++
+		defer func() { state.argumentDepth-- }()
+	}
 	var params = currentAction.definition.parameters
 	var paramsSize = len(params)
 	var argIndex = 0
@@ -797,7 +812,11 @@ func collectArguments() (arguments []actionArgument) {
 			param = params[argIndex]
 		}
 		tokenStart := len(tokens)
+		argumentStart := idx
 		argument := collectArgument(&argIndex, &param, &paramsSize)
+		if origins != nil {
+			*origins = append(*origins, legacyPreviewArgumentSpan(argumentStart, idx))
+		}
 		snapshotLegacyArgumentsBefore(arguments, tokenStart)
 		arguments = append(arguments, argument)
 		argIndex++
@@ -2147,6 +2166,7 @@ func collectObject() string {
 
 func collectActionCall() {
 	reachable()
+	callStart := idx
 	var identifier = collectIdentifier()
 	if _, found := functions[identifier]; found {
 		tokens = append(tokens, token{
@@ -2159,7 +2179,7 @@ func collectActionCall() {
 		return
 	}
 
-	var value = collectAction(&identifier, '\n')
+	var value = collectAction(&identifier, '\n', callStart)
 
 	if identifier == "comment" && usingFunctions && isFirstCommentAction {
 		isFirstCommentAction = false
@@ -2181,7 +2201,9 @@ func collectActionCall() {
 	actionIndex++
 }
 
-func collectAction(identifier *string, until rune) (value action) {
+func collectAction(identifier *string, until rune, callStart int) (value action) {
+	capturePreview := legacyPreviewSource != nil && legacyPreviewSource.argumentDepth == 0 &&
+		legacyScopedParsing == nil && groupingIdx == 0
 	// Nested arguments have their own action context. Restore the actual
 	// parent's definition before checking the parent's remaining arguments.
 	previousAction, previousSaved := currentAction, savedAction
@@ -2206,7 +2228,10 @@ func collectAction(identifier *string, until rune) (value action) {
 	advance()
 	setCurrentAction(*identifier, actions[*identifier])
 
-	var arguments = collectArguments()
+	var argumentSpans []source.Span
+	var arguments = collectArgumentsWithPreviewSpans(&argumentSpans)
+	callEnd := idx + 1
+	capturePreview = capturePreview && char == ')'
 	currentAction.arguments = arguments
 
 	if *identifier == "rawAction" {
@@ -2245,6 +2270,9 @@ func collectAction(identifier *string, until rune) (value action) {
 	currentAction.arguments = arguments
 	checkAction()
 	value = makeActionValue(*identifier, arguments)
+	if capturePreview && selected == nil {
+		value.previewSourceOrigin = legacyPreviewParsedCall(callStart, callEnd, argumentSpans)
+	}
 	if selected != nil {
 		definition := *value.def
 		definition.outputType = legacySelectedTokenType(selected.Output.Type)

@@ -1,0 +1,530 @@
+{"managed_build": {"workspace": "/Users/m1/builds/cherri-ui-supplementary-67096aab/source", "workspace_lock_key": "081b220d29ce18bee9af6851.workspace.lock", "project": "Cherri", "profile": "supplementary-layout-ios-debug", "job_key": "c77282fbecb1a409f79ceee6", "package_key": "8efceeea3f2f95a96be68be9", "derived": "/Users/m1/caches/managed/derived/c77282fbecb1a409f79ceee6", "sources": "/Users/m1/caches/managed/sources/c77282fbecb1a409f79ceee6", "packages": "/Users/m1/caches/managed/packages/8efceeea3f2f95a96be68be9"}, "available_bytes": 95059271680}
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/m1/builds/cherri-ui-supplementary-67096aab/source/ios/Cherri.xcodeproj -scheme CherriSourceParameterLocalizationAcceptance -configuration Debug -destination "platform=iOS Simulator,id=CC29AA54-64FB-4838-BCBD-AFDD95237D8D" -parallel-testing-enabled NO -jobs 1 CODE_SIGNING_ALLOWED=NO -testLanguage he -testRegion IL -resultBundlePath /Users/m1/builds/cherri-ui-supplementary-67096aab/evidence/parameters-hebrew-acceptance-04/acceptance.xcresult "-only-testing:CherriSourceParameterLocalizationAcceptanceTests/NativeSourceParameterLocalizationUITests/testPreparedHebrewNestedParameterInterfacePreservesOriginalSource" -derivedDataPath /Users/m1/caches/managed/derived/c77282fbecb1a409f79ceee6 -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/c77282fbecb1a409f79ceee6 -packageCachePath /Users/m1/caches/managed/packages/8efceeea3f2f95a96be68be9
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  CodeEditorView: https://github.com/mchakravarty/CodeEditorView.git @ 5386056
+  Rearrange: https://github.com/ChimeHQ/Rearrange.git @ 1.8.1
+  Conditionals: https://github.com/Aeastr/Conditionals.git @ 1.2.3
+  SwiftShortcuts: https://github.com/Aeastr/SwiftShortcuts.git @ d95c0d5
+
+Writing result bundle at path:
+	/Users/m1/builds/cherri-ui-supplementary-67096aab/evidence/parameters-hebrew-acceptance-04/acceptance.xcresult
+
+2026-12-04 09:04:16.962014+0100 CherriSourceParameterLocalizationAcceptanceTests-Runner[75544:3781745] [Default] Running tests...
+2026-12-04 09:04:17.042364+0100 CherriSourceParameterLocalizationAcceptanceTests-Runner[75544:3781745] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-04 09:04:19.953.
+Test Suite 'CherriSourceParameterLocalizationAcceptanceTests.xctest' started at 2026-12-04 09:04:19.953.
+Test Suite 'NativeSourceParameterLocalizationUITests' started at 2026-12-04 09:04:19.954.
+Test Case '-[CherriSourceParameterLocalizationAcceptanceTests.NativeSourceParameterLocalizationUITests testPreparedHebrewNestedParameterInterfacePreservesOriginalSource]' started.
+    t =     0.00s Start Test at 2026-12-04 09:04:19.955
+    t =     0.09s Set Up
+    t =     0.09s Open org.cherrilang.Cherri
+    t =     0.09s     Activate org.cherrilang.Cherri
+    t =     0.11s         Wait for org.cherrilang.Cherri to idle
+objc[75544]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a984398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.y0GPIY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b2f8310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.17s Get all elements bound by accessibility element for: Elements matching predicate '"cherriCodeEditor" IN identifiers'
+    t =     1.38s Checking existence of `"cherriCodeEditor" TextView`
+    t =     1.44s Find the "cherriCodeEditor" TextView
+    t =     1.55s Find the "cherriCodeEditor" TextView
+    t =     1.61s Find the "cherriCodeEditor" TextView
+    t =     1.67s Find the "cherriCodeEditor" TextView
+    t =     1.72s Find the "cherriCodeEditor" TextView
+    t =     1.78s Get all elements bound by accessibility element for: Elements matching predicate '"cherriCodeEditor" IN identifiers'
+    t =     1.84s Checking existence of `"cherriCodeEditor" TextView`
+    t =     1.90s Find the "cherriCodeEditor" TextView
+    t =     1.97s Find the "cherriCodeEditor" TextView
+    t =     2.03s Find the "cherriCodeEditor" TextView
+    t =     2.10s Find the "cherriCodeEditor" TextView
+    t =     2.16s Find the "cherriCodeEditor" TextView
+    t =     2.23s Find the "cherriCodeEditor" TextView
+    t =     3.33s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "buildButton" OR label == "buildButton"'
+    t =     3.41s Checking existence of `"buildButton" Button`
+    t =     3.46s Find the "buildButton" Button
+    t =     3.55s Find the "buildButton" Button
+    t =     3.60s Find the "buildButton" Button
+    t =     3.66s Find the "buildButton" Button
+    t =     3.72s Find the "buildButton" Button
+    t =     3.77s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "buildButton" OR label == "buildButton"'
+    t =     3.83s Checking existence of `"buildButton" Button`
+    t =     3.88s Find the "buildButton" Button
+    t =     3.97s Find the "buildButton" Button
+    t =     4.03s Find the "buildButton" Button
+    t =     4.08s Find the "buildButton" Button
+    t =     4.14s Find the "buildButton" Button
+    t =     5.27s Find the "buildButton" Button
+    t =     5.35s Tap "buildButton" Button
+    t =     5.35s     Wait for org.cherrilang.Cherri to idle
+    t =     5.35s     Find the "buildButton" Button
+    t =     5.40s     Check for interrupting elements affecting "buildButton" Button
+    t =     5.50s         Wait for com.apple.springboard to idle
+    t =     5.57s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =     5.57s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =     5.58s     Synthesize event
+    t =     5.93s     Wait for org.cherrilang.Cherri to idle
+    t =     6.64s Waiting 15.0s for "compiledStatusText" StaticText to exist
+    t =     7.72s     Checking `Expect predicate `existsNoRetry == 1` for object "compiledStatusText" StaticText`
+    t =     7.72s         Checking existence of `"compiledStatusText" StaticText`
+    t =     7.80s Find the "compiledStatusText" StaticText
+    t =     8.92s Get all elements bound by accessibility element for: Elements matching predicate 'identifier BEGINSWITH "nativeSourceCollection_"'
+    t =     9.01s Checking existence of `"nativeSourceCollection_0" Button`
+    t =     9.05s Find the "nativeSourceCollection_0" Button
+    t =     9.11s Find the "nativeSourceCollection_0" Button
+    t =     9.16s Find the "nativeSourceCollection_0" Button
+    t =     9.21s Find the "nativeSourceCollection_0" Button
+    t =     9.26s Find the "nativeSourceCollection_0" Button
+    t =     9.31s Get all elements bound by accessibility element for: Elements matching predicate 'identifier BEGINSWITH "nativeSourceCollection_"'
+    t =     9.36s Checking existence of `"nativeSourceCollection_0" Button`
+    t =     9.41s Find the "nativeSourceCollection_0" Button
+    t =     9.47s Find the "nativeSourceCollection_0" Button
+    t =     9.52s Find the "nativeSourceCollection_0" Button
+    t =     9.58s Find the "nativeSourceCollection_0" Button
+    t =     9.63s Find the "nativeSourceCollection_0" Button
+    t =     9.68s Tap "nativeSourceCollection_0" Button
+    t =     9.68s     Wait for org.cherrilang.Cherri to idle
+    t =     9.68s     Find the "nativeSourceCollection_0" Button
+    t =     9.74s     Check for interrupting elements affecting "nativeSourceCollection_0" Button
+    t =     9.79s         Wait for com.apple.springboard to idle
+    t =     9.81s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =     9.81s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =     9.81s     Synthesize event
+    t =    10.11s     Wait for org.cherrilang.Cherri to idle
+    t =    10.32s Waiting 5.0s for "מילון" StaticText to exist
+    t =    11.40s     Checking `Expect predicate `existsNoRetry == 1` for object "מילון" StaticText`
+    t =    11.40s         Checking existence of `"מילון" StaticText`
+    t =    12.58s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "nativeSourceAddItem" OR label == "nativeSourceAddItem"'
+    t =    12.67s Checking existence of `"nativeSourceAddItem" Button`
+    t =    12.74s Find the "nativeSourceAddItem" Button
+    t =    12.82s Find the "nativeSourceAddItem" Button
+    t =    12.90s Find the "nativeSourceAddItem" Button
+    t =    12.97s Find the "nativeSourceAddItem" Button
+    t =    13.05s Find the "nativeSourceAddItem" Button
+    t =    13.13s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "nativeSourceAddItem" OR label == "nativeSourceAddItem"'
+    t =    13.20s Checking existence of `"nativeSourceAddItem" Button`
+    t =    13.28s Find the "nativeSourceAddItem" Button
+    t =    13.37s Find the "nativeSourceAddItem" Button
+    t =    13.45s Find the "nativeSourceAddItem" Button
+    t =    13.53s Find the "nativeSourceAddItem" Button
+    t =    13.60s Find the "nativeSourceAddItem" Button
+    t =    13.68s Find the "nativeSourceAddItem" Button
+    t =    14.83s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "nativeSourceSave" OR label == "nativeSourceSave"'
+    t =    14.94s Checking existence of `"nativeSourceSave" Button`
+    t =    15.01s Find the "nativeSourceSave" Button
+    t =    15.10s Find the "nativeSourceSave" Button
+    t =    15.17s Find the "nativeSourceSave" Button
+    t =    15.24s Find the "nativeSourceSave" Button
+    t =    15.31s Find the "nativeSourceSave" Button
+    t =    15.38s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "nativeSourceSave" OR label == "nativeSourceSave"'
+    t =    15.45s Checking existence of `"nativeSourceSave" Button`
+    t =    15.52s Find the "nativeSourceSave" Button
+    t =    15.61s Find the "nativeSourceSave" Button
+    t =    15.68s Find the "nativeSourceSave" Button
+    t =    15.75s Find the "nativeSourceSave" Button
+    t =    15.83s Find the "nativeSourceSave" Button
+    t =    15.90s Find the "nativeSourceSave" Button
+    t =    17.03s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "nativeSourceSave" OR label == "nativeSourceSave"'
+    t =    17.12s Checking existence of `"nativeSourceSave" Button`
+    t =    17.20s Find the "nativeSourceSave" Button
+    t =    17.28s Find the "nativeSourceSave" Button
+    t =    17.36s Find the "nativeSourceSave" Button
+    t =    17.43s Find the "nativeSourceSave" Button
+    t =    17.50s Find the "nativeSourceSave" Button
+    t =    17.57s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "nativeSourceSave" OR label == "nativeSourceSave"'
+    t =    17.64s Checking existence of `"nativeSourceSave" Button`
+    t =    17.71s Find the "nativeSourceSave" Button
+    t =    17.79s Find the "nativeSourceSave" Button
+    t =    17.87s Find the "nativeSourceSave" Button
+    t =    17.94s Find the "nativeSourceSave" Button
+    t =    18.01s Find the "nativeSourceSave" Button
+    t =    18.08s Find the "nativeSourceSave" Button
+    t =    18.15s Find the Target Application 'org.cherrilang.Cherri'
+    t =    18.40s Requesting snapshot of accessibility hierarchy for app with pid 75524
+    t =    18.74s Requesting snapshot of accessibility hierarchy for app with pid 75524
+    t =    18.88s Added attachment named 'Hebrew dictionary parameters'
+    t =    18.88s Added attachment named 'Hebrew dictionary parameters'
+    t =    19.95s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ערך: [\"first\", \"second\"]" OR label == "ערך: [\"first\", \"second\"]"'
+    t =    20.03s Checking existence of `"ערך: ["first", "second"]" Button`
+    t =    20.11s Find the "ערך: ["first", "second"]" Button
+    t =    20.19s Find the "ערך: ["first", "second"]" Button
+    t =    20.26s Find the "ערך: ["first", "second"]" Button
+    t =    20.33s Find the "ערך: ["first", "second"]" Button
+    t =    20.41s Find the "ערך: ["first", "second"]" Button
+    t =    20.47s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ערך: [\"first\", \"second\"]" OR label == "ערך: [\"first\", \"second\"]"'
+    t =    20.55s Checking existence of `"ערך: ["first", "second"]" Button`
+    t =    20.61s Find the "ערך: ["first", "second"]" Button
+    t =    20.69s Find the "ערך: ["first", "second"]" Button
+    t =    20.77s Find the "ערך: ["first", "second"]" Button
+    t =    20.84s Find the "ערך: ["first", "second"]" Button
+    t =    20.91s Find the "ערך: ["first", "second"]" Button
+    t =    20.98s Tap "ערך: ["first", "second"]" Button
+    t =    20.98s     Wait for org.cherrilang.Cherri to idle
+    t =    20.98s     Find the "ערך: ["first", "second"]" Button
+    t =    21.05s     Check for interrupting elements affecting "ערך: ["first", "second"]" Button
+    t =    21.12s         Wait for com.apple.springboard to idle
+    t =    21.14s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    21.14s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    21.15s     Synthesize event
+    t =    21.45s     Wait for org.cherrilang.Cherri to idle
+    t =    21.85s Waiting 5.0s for "רשימה" StaticText to exist
+    t =    22.91s     Checking `Expect predicate `existsNoRetry == 1` for object "רשימה" StaticText`
+    t =    22.91s         Checking existence of `"רשימה" StaticText`
+    t =    24.12s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ערך: \"first\"" OR label == "ערך: \"first\""'
+    t =    24.22s Checking existence of `"ערך: "first"" Button`
+    t =    24.30s Find the "ערך: "first"" Button
+    t =    24.40s Find the "ערך: "first"" Button
+    t =    24.49s Find the "ערך: "first"" Button
+    t =    24.58s Find the "ערך: "first"" Button
+    t =    24.68s Find the "ערך: "first"" Button
+    t =    24.77s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ערך: \"first\"" OR label == "ערך: \"first\""'
+    t =    24.86s Checking existence of `"ערך: "first"" Button`
+    t =    24.94s Find the "ערך: "first"" Button
+    t =    25.04s Find the "ערך: "first"" Button
+    t =    25.13s Find the "ערך: "first"" Button
+    t =    25.22s Find the "ערך: "first"" Button
+    t =    25.31s Find the "ערך: "first"" Button
+    t =    25.40s Tap "ערך: "first"" Button
+    t =    25.40s     Wait for org.cherrilang.Cherri to idle
+    t =    25.40s     Find the "ערך: "first"" Button
+    t =    25.49s     Check for interrupting elements affecting "ערך: "first"" Button
+    t =    25.57s         Wait for com.apple.springboard to idle
+    t =    25.59s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    25.59s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    25.60s     Synthesize event
+    t =    25.90s     Wait for org.cherrilang.Cherri to idle
+    t =    27.43s Get all elements bound by accessibility element for: Elements matching predicate '"nativeSourceScalarInput" IN identifiers'
+    t =    27.59s Checking existence of `"nativeSourceScalarInput" TextField`
+    t =    27.70s Find the "nativeSourceScalarInput" TextField
+    t =    27.83s Find the "nativeSourceScalarInput" TextField
+    t =    27.95s Find the "nativeSourceScalarInput" TextField
+    t =    28.06s Find the "nativeSourceScalarInput" TextField
+    t =    28.18s Find the "nativeSourceScalarInput" TextField
+    t =    28.29s Get all elements bound by accessibility element for: Elements matching predicate '"nativeSourceScalarInput" IN identifiers'
+    t =    28.41s Checking existence of `"nativeSourceScalarInput" TextField`
+    t =    28.52s Find the "nativeSourceScalarInput" TextField
+    t =    28.64s Find the "nativeSourceScalarInput" TextField
+    t =    28.76s Find the "nativeSourceScalarInput" TextField
+    t =    28.87s Find the "nativeSourceScalarInput" TextField
+    t =    28.98s Find the "nativeSourceScalarInput" TextField
+    t =    29.09s Find the "nativeSourceScalarInput" TextField
+    t =    30.28s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "nativeSourceChangeType" OR label == "nativeSourceChangeType"'
+    t =    30.40s Checking existence of `"nativeSourceChangeType" Button`
+    t =    30.51s Find the "nativeSourceChangeType" Button
+    t =    30.63s Find the "nativeSourceChangeType" Button
+    t =    30.75s Find the "nativeSourceChangeType" Button
+    t =    30.87s Find the "nativeSourceChangeType" Button
+    t =    30.97s Find the "nativeSourceChangeType" Button
+    t =    31.08s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "nativeSourceChangeType" OR label == "nativeSourceChangeType"'
+    t =    31.18s Checking existence of `"nativeSourceChangeType" Button`
+    t =    31.29s Find the "nativeSourceChangeType" Button
+    t =    31.40s Find the "nativeSourceChangeType" Button
+    t =    31.51s Find the "nativeSourceChangeType" Button
+    t =    31.61s Find the "nativeSourceChangeType" Button
+    t =    31.72s Find the "nativeSourceChangeType" Button
+    t =    31.83s Find the "nativeSourceChangeType" Button
+    t =    31.94s Tap "nativeSourceChangeType" Button
+    t =    31.94s     Wait for org.cherrilang.Cherri to idle
+    t =    31.95s     Find the "nativeSourceChangeType" Button
+    t =    32.06s     Check for interrupting elements affecting "nativeSourceChangeType" Button
+    t =    32.16s         Wait for com.apple.springboard to idle
+    t =    32.18s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    32.18s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    32.19s     Synthesize event
+    t =    32.49s     Wait for org.cherrilang.Cherri to idle
+    t =    33.69s Find the Target Application 'org.cherrilang.Cherri'
+    t =    33.98s Requesting snapshot of accessibility hierarchy for app with pid 75524
+    t =    34.57s Requesting snapshot of accessibility hierarchy for app with pid 75524
+    t =    34.78s Added attachment named 'Hebrew type menu'
+    t =    34.78s Added attachment named 'Hebrew type menu'
+    t =    35.83s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "טקסט" OR label == "טקסט"'
+    t =    35.96s Checking existence of `"טקסט" Button`
+    t =    36.07s Find the "טקסט" Button
+    t =    36.18s Find the "טקסט" Button
+    t =    36.29s Find the "טקסט" Button
+    t =    36.40s Find the "טקסט" Button
+    t =    36.51s Find the "טקסט" Button
+    t =    36.61s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "טקסט" OR label == "טקסט"'
+    t =    36.72s Checking existence of `"טקסט" Button`
+    t =    36.82s Find the "טקסט" Button
+    t =    36.94s Find the "טקסט" Button
+    t =    37.05s Find the "טקסט" Button
+    t =    37.16s Find the "טקסט" Button
+    t =    37.27s Find the "טקסט" Button
+    t =    38.42s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "מספר" OR label == "מספר"'
+    t =    38.56s Checking existence of `"מספר" Button`
+    t =    38.67s Find the "מספר" Button
+    t =    38.78s Find the "מספר" Button
+    t =    38.89s Find the "מספר" Button
+    t =    39.00s Find the "מספר" Button
+    t =    39.10s Find the "מספר" Button
+    t =    39.21s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "מספר" OR label == "מספר"'
+    t =    39.32s Checking existence of `"מספר" Button`
+    t =    39.43s Find the "מספר" Button
+    t =    39.55s Find the "מספר" Button
+    t =    39.68s Find the "מספר" Button
+    t =    39.80s Find the "מספר" Button
+    t =    39.90s Find the "מספר" Button
+    t =    41.02s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ערך בוליאני" OR label == "ערך בוליאני"'
+    t =    41.64s Checking existence of `"ערך בוליאני" Button`
+    t =    41.75s Find the "ערך בוליאני" Button
+    t =    41.98s Find the "ערך בוליאני" Button
+    t =    42.10s Find the "ערך בוליאני" Button
+    t =    42.22s Find the "ערך בוליאני" Button
+    t =    42.33s Find the "ערך בוליאני" Button
+    t =    42.45s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ערך בוליאני" OR label == "ערך בוליאני"'
+    t =    42.56s Checking existence of `"ערך בוליאני" Button`
+    t =    42.67s Find the "ערך בוליאני" Button
+    t =    42.79s Find the "ערך בוליאני" Button
+    t =    42.90s Find the "ערך בוליאני" Button
+    t =    43.01s Find the "ערך בוליאני" Button
+    t =    43.12s Find the "ערך בוליאני" Button
+    t =    44.24s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "רשימה" OR label == "רשימה"'
+    t =    44.41s Checking existence of `"רשימה" Button`
+    t =    44.52s Find the "רשימה" Button
+    t =    44.64s Find the "רשימה" Button
+    t =    44.75s Find the "רשימה" Button
+    t =    44.86s Find the "רשימה" Button
+    t =    44.97s Find the "רשימה" Button
+    t =    45.08s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "רשימה" OR label == "רשימה"'
+    t =    45.20s Checking existence of `"רשימה" Button`
+    t =    45.31s Find the "רשימה" Button
+    t =    45.42s Find the "רשימה" Button
+    t =    45.53s Find the "רשימה" Button
+    t =    45.64s Find the "רשימה" Button
+    t =    45.75s Find the "רשימה" Button
+    t =    46.90s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "מילון" OR label == "מילון"'
+    t =    47.04s Checking existence of `"מילון" Button`
+    t =    47.14s Find the "מילון" Button
+    t =    47.26s Find the "מילון" Button
+    t =    47.37s Find the "מילון" Button
+    t =    47.48s Find the "מילון" Button
+    t =    47.59s Find the "מילון" Button
+    t =    47.69s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "מילון" OR label == "מילון"'
+    t =    47.80s Checking existence of `"מילון" Button`
+    t =    47.90s Find the "מילון" Button
+    t =    48.02s Find the "מילון" Button
+    t =    48.12s Find the "מילון" Button
+    t =    48.23s Find the "מילון" Button
+    t =    48.34s Find the "מילון" Button
+    t =    49.48s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ביטוי" OR label == "ביטוי"'
+    t =    49.62s Checking existence of `"ביטוי" Button`
+    t =    49.72s Find the "ביטוי" Button
+    t =    49.84s Find the "ביטוי" Button
+    t =    49.94s Find the "ביטוי" Button
+    t =    50.05s Find the "ביטוי" Button
+    t =    50.16s Find the "ביטוי" Button
+    t =    50.27s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ביטוי" OR label == "ביטוי"'
+    t =    50.38s Checking existence of `"ביטוי" Button`
+    t =    50.49s Find the "ביטוי" Button
+    t =    50.61s Find the "ביטוי" Button
+    t =    50.72s Find the "ביטוי" Button
+    t =    50.84s Find the "ביטוי" Button
+    t =    50.96s Find the "ביטוי" Button
+    t =    52.12s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ביטוי" OR label == "ביטוי"'
+    t =    52.25s Checking existence of `"ביטוי" Button`
+    t =    52.36s Find the "ביטוי" Button
+    t =    52.48s Find the "ביטוי" Button
+    t =    52.59s Find the "ביטוי" Button
+    t =    52.71s Find the "ביטוי" Button
+    t =    52.83s Find the "ביטוי" Button
+    t =    52.94s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ביטוי" OR label == "ביטוי"'
+    t =    53.05s Checking existence of `"ביטוי" Button`
+    t =    53.16s Find the "ביטוי" Button
+    t =    53.27s Find the "ביטוי" Button
+    t =    53.39s Find the "ביטוי" Button
+    t =    53.50s Find the "ביטוי" Button
+    t =    53.62s Find the "ביטוי" Button
+    t =    53.72s Tap "ביטוי" Button
+    t =    53.72s     Wait for org.cherrilang.Cherri to idle
+    t =    53.73s     Find the "ביטוי" Button
+    t =    53.84s     Check for interrupting elements affecting "ביטוי" Button
+    t =    54.01s         Wait for com.apple.springboard to idle
+    t =    54.17s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    54.17s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    54.17s     Synthesize event
+    t =    54.50s     Wait for org.cherrilang.Cherri to idle
+    t =    58.02s Get all elements bound by accessibility element for: Elements matching predicate '"nativeSourceExpression" IN identifiers'
+    t =    58.16s Checking existence of `"nativeSourceExpression" TextView`
+    t =    58.27s Find the "nativeSourceExpression" TextView
+    t =    58.39s Find the "nativeSourceExpression" TextView
+    t =    58.51s Find the "nativeSourceExpression" TextView
+    t =    58.62s Find the "nativeSourceExpression" TextView
+    t =    58.74s Find the "nativeSourceExpression" TextView
+    t =    58.86s Get all elements bound by accessibility element for: Elements matching predicate '"nativeSourceExpression" IN identifiers'
+    t =    58.98s Checking existence of `"nativeSourceExpression" TextView`
+    t =    59.09s Find the "nativeSourceExpression" TextView
+    t =    59.21s Find the "nativeSourceExpression" TextView
+    t =    59.33s Find the "nativeSourceExpression" TextView
+    t =    59.44s Find the "nativeSourceExpression" TextView
+    t =    59.56s Find the "nativeSourceExpression" TextView
+    t =    59.68s Find the "nativeSourceExpression" TextView
+    t =    59.80s Find the "nativeSourceExpression" TextView
+    t =    59.92s Get number of matches for: Descendants matching type WebView
+    t =    61.05s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "nativeSourceSave" OR label == "nativeSourceSave"'
+    t =    61.19s Checking existence of `"nativeSourceSave" Button`
+    t =    61.31s Find the "nativeSourceSave" Button
+    t =    61.50s Checking existence of `"nativeSourceSave" Button`
+    t =    61.62s Find the "nativeSourceSave" Button
+    t =    61.77s Checking existence of `"nativeSourceSave" Button`
+    t =    61.89s Find the "nativeSourceSave" Button
+    t =    62.02s Find the "nativeSourceSave" Button
+    t =    62.13s Find the "nativeSourceSave" Button
+    t =    62.25s Find the "nativeSourceSave" Button
+    t =    62.37s Find the "nativeSourceSave" Button
+    t =    62.48s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "nativeSourceSave" OR label == "nativeSourceSave"'
+    t =    62.60s Checking existence of `"nativeSourceSave" Button`
+    t =    62.71s Find the "nativeSourceSave" Button
+    t =    62.91s Checking existence of `"nativeSourceSave" Button`
+    t =    63.02s Find the "nativeSourceSave" Button
+    t =    63.18s Checking existence of `"nativeSourceSave" Button`
+    t =    63.29s Find the "nativeSourceSave" Button
+    t =    63.42s Find the "nativeSourceSave" Button
+    t =    63.54s Find the "nativeSourceSave" Button
+    t =    63.66s Find the "nativeSourceSave" Button
+    t =    63.78s Find the "nativeSourceSave" Button
+    t =    63.90s Find the "nativeSourceSave" Button
+    t =    64.01s Find the Target Application 'org.cherrilang.Cherri'
+    t =    64.31s Requesting snapshot of accessibility hierarchy for app with pid 75524
+    t =    65.05s Requesting snapshot of accessibility hierarchy for app with pid 75524
+    t =    65.26s Added attachment named 'Hebrew source expression and native controls'
+    t =    65.26s Added attachment named 'Hebrew source expression and native controls'
+    t =    66.30s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ביטול" OR label == "ביטול"'
+    t =    66.45s Checking existence of `"ביטול" Button`
+    t =    66.56s Find the "ביטול" Button
+    t =    66.75s Checking existence of `"ביטול" Button`
+    t =    66.85s Find the "ביטול" Button
+    t =    67.01s Checking existence of `"ביטול" Button`
+    t =    67.12s Find the "ביטול" Button
+    t =    67.24s Find the "ביטול" Button
+    t =    67.35s Find the "ביטול" Button
+    t =    67.46s Find the "ביטול" Button
+    t =    67.57s Find the "ביטול" Button
+    t =    67.68s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ביטול" OR label == "ביטול"'
+    t =    67.79s Checking existence of `"ביטול" Button`
+    t =    67.90s Find the "ביטול" Button
+    t =    68.08s Checking existence of `"ביטול" Button`
+    t =    68.21s Find the "ביטול" Button
+    t =    68.37s Checking existence of `"ביטול" Button`
+    t =    68.48s Find the "ביטול" Button
+    t =    68.61s Find the "ביטול" Button
+    t =    68.73s Find the "ביטול" Button
+    t =    68.84s Find the "ביטול" Button
+    t =    68.96s Find the "ביטול" Button
+    t =    69.07s Tap "ביטול" Button
+    t =    69.07s     Wait for org.cherrilang.Cherri to idle
+    t =    69.07s     Find the "ביטול" Button
+    t =    69.18s     Check for interrupting elements affecting "ביטול" Button
+    t =    69.30s         Wait for com.apple.springboard to idle
+    t =    69.31s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    69.32s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    69.32s     Synthesize event
+    t =    69.64s     Wait for org.cherrilang.Cherri to idle
+    t =    71.43s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ערך: \"first\"" OR label == "ערך: \"first\""'
+    t =    71.55s Checking existence of `"ערך: "first"" Button`
+    t =    71.64s Find the "ערך: "first"" Button
+    t =    71.74s Find the "ערך: "first"" Button
+    t =    71.83s Find the "ערך: "first"" Button
+    t =    71.93s Find the "ערך: "first"" Button
+    t =    72.02s Find the "ערך: "first"" Button
+    t =    72.11s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ערך: \"first\"" OR label == "ערך: \"first\""'
+    t =    72.21s Checking existence of `"ערך: "first"" Button`
+    t =    72.30s Find the "ערך: "first"" Button
+    t =    72.40s Find the "ערך: "first"" Button
+    t =    72.49s Find the "ערך: "first"" Button
+    t =    72.59s Find the "ערך: "first"" Button
+    t =    72.68s Find the "ערך: "first"" Button
+    t =    73.80s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ביטול" OR label == "ביטול"'
+    t =    73.90s Checking existence of `"ביטול" Button`
+    t =    73.99s Find the "ביטול" Button
+    t =    74.13s Checking existence of `"ביטול" Button`
+    t =    74.22s Find the "ביטול" Button
+    t =    74.32s Find the "ביטול" Button
+    t =    74.41s Find the "ביטול" Button
+    t =    74.50s Find the "ביטול" Button
+    t =    74.60s Find the "ביטול" Button
+    t =    74.69s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ביטול" OR label == "ביטול"'
+    t =    74.79s Checking existence of `"ביטול" Button`
+    t =    74.88s Find the "ביטול" Button
+    t =    75.03s Checking existence of `"ביטול" Button`
+    t =    75.12s Find the "ביטול" Button
+    t =    75.22s Find the "ביטול" Button
+    t =    75.32s Find the "ביטול" Button
+    t =    75.42s Find the "ביטול" Button
+    t =    75.52s Find the "ביטול" Button
+    t =    75.61s Tap "ביטול" Button
+    t =    75.61s     Wait for org.cherrilang.Cherri to idle
+    t =    75.61s     Find the "ביטול" Button
+    t =    75.71s     Check for interrupting elements affecting "ביטול" Button
+    t =    75.80s         Wait for com.apple.springboard to idle
+    t =    75.82s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    75.82s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    75.82s     Synthesize event
+    t =    76.14s     Wait for org.cherrilang.Cherri to idle
+    t =    77.61s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ערך: [\"first\", \"second\"]" OR label == "ערך: [\"first\", \"second\"]"'
+    t =    77.72s Checking existence of `"ערך: ["first", "second"]" Button`
+    t =    77.79s Find the "ערך: ["first", "second"]" Button
+    t =    77.87s Find the "ערך: ["first", "second"]" Button
+    t =    77.94s Find the "ערך: ["first", "second"]" Button
+    t =    78.02s Find the "ערך: ["first", "second"]" Button
+    t =    78.09s Find the "ערך: ["first", "second"]" Button
+    t =    78.16s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ערך: [\"first\", \"second\"]" OR label == "ערך: [\"first\", \"second\"]"'
+    t =    78.23s Checking existence of `"ערך: ["first", "second"]" Button`
+    t =    78.30s Find the "ערך: ["first", "second"]" Button
+    t =    78.38s Find the "ערך: ["first", "second"]" Button
+    t =    78.46s Find the "ערך: ["first", "second"]" Button
+    t =    78.54s Find the "ערך: ["first", "second"]" Button
+    t =    78.61s Find the "ערך: ["first", "second"]" Button
+    t =    79.75s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ביטול" OR label == "ביטול"'
+    t =    79.85s Checking existence of `"ביטול" Button`
+    t =    79.92s Find the "ביטול" Button
+    t =    80.00s Find the "ביטול" Button
+    t =    80.08s Find the "ביטול" Button
+    t =    80.15s Find the "ביטול" Button
+    t =    80.23s Find the "ביטול" Button
+    t =    80.30s Get all elements bound by accessibility element for: Elements matching predicate 'identifier == "ביטול" OR label == "ביטול"'
+    t =    80.38s Checking existence of `"ביטול" Button`
+    t =    80.45s Find the "ביטול" Button
+    t =    80.54s Find the "ביטול" Button
+    t =    80.61s Find the "ביטול" Button
+    t =    80.68s Find the "ביטול" Button
+    t =    80.76s Find the "ביטול" Button
+    t =    80.83s Tap "ביטול" Button
+    t =    80.83s     Wait for org.cherrilang.Cherri to idle
+    t =    80.83s     Find the "ביטול" Button
+    t =    80.90s     Check for interrupting elements affecting "ביטול" Button
+    t =    80.97s         Wait for com.apple.springboard to idle
+    t =    80.99s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    80.99s Ignoring failure to get hierarchy for remote element in process 53429 (Error getting main window kAXErrorServerNotFound)
+    t =    80.99s     Synthesize event
+    t =    81.31s     Wait for org.cherrilang.Cherri to idle
+    t =    82.81s Find the "cherriCodeEditor" TextView
+    t =    82.88s Find the "compiledStatusText" StaticText
+    t =    82.93s Find the Target Application 'org.cherrilang.Cherri'
+    t =    83.16s Requesting snapshot of accessibility hierarchy for app with pid 75524
+    t =    83.38s Requesting snapshot of accessibility hierarchy for app with pid 75524
+    t =    83.48s Added attachment named 'Original source and compiled status after Hebrew parameter navigation'
+    t =    83.48s Added attachment named 'Original source and compiled status after Hebrew parameter navigation'
+    t =    83.49s Tear Down
+Test Case '-[CherriSourceParameterLocalizationAcceptanceTests.NativeSourceParameterLocalizationUITests testPreparedHebrewNestedParameterInterfacePreservesOriginalSource]' passed (83.546 seconds).
+Test Suite 'NativeSourceParameterLocalizationUITests' passed at 2026-12-04 09:05:43.502.
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.546 (83.548) seconds
+Test Suite 'CherriSourceParameterLocalizationAcceptanceTests.xctest' passed at 2026-12-04 09:05:43.502.
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.546 (83.549) seconds
+Test Suite 'Selected tests' passed at 2026-12-04 09:05:43.502.
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.546 (83.549) seconds
+2026-12-04 09:05:43.977 xcodebuild[75541:3781639] [MT] IDETestOperationsObserverDebug: 88.450 elapsed -- Testing started completed.
+2026-12-04 09:05:43.977 xcodebuild[75541:3781639] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-04 09:05:43.977 xcodebuild[75541:3781639] [MT] IDETestOperationsObserverDebug: 88.450 sec, +88.450 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/cherri-ui-supplementary-67096aab/evidence/parameters-hebrew-acceptance-04/acceptance.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,57 @@
+{
+  "schema": "cherri-native-action-palette-acceptance/v1",
+  "baseCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
+  "projectSpec": "project-action-palette-acceptance.yml",
+  "scheme": "CherriActionPaletteAcceptance",
+  "originalFixtureScript": "scripts/prepare_native_source_ui_fixture.py",
+  "originalFixtureFilename": "NativeComplexFixture.cherri",
+  "originalFixtureReadOnly": true,
+  "compilerCatalogCount": 505,
+  "compilerCatalogSHA256": "db38d60757f43274bafb1ce75ce3801eea2b1bfbd27fb69018e997a519344966",
+  "lanes": {
+    "ipad-en-light": {
+      "family": "iPad",
+      "language": "en",
+      "appearance": "light",
+      "tests": [
+        "CherriActionPaletteAcceptanceTests/NativeActionPaletteSearchUITests/testPreparedIdentifierSearchKeepsFocusAndSource",
+        "CherriActionPaletteAcceptanceTests/NativeActionPaletteSearchUITests/testPreparedPaletteEscapePreservesSource"
+      ]
+    },
+    "iphone-en-dark": {
+      "family": "iPhone",
+      "language": "en",
+      "appearance": "dark",
+      "tests": [
+        "CherriActionPaletteAcceptanceTests/NativeActionPaletteSearchUITests/testPreparedIdentifierSearchKeepsFocusAndSource"
+      ]
+    },
+    "ipad-en-new-document": {
+      "family": "iPad",
+      "language": "en",
+      "appearance": "light",
+      "fixtureScript": null,
+      "precondition": "The real document browser must be open with no editor. The case creates one new empty document through Create Document and never reuses a prepared fixture.",
+      "tests": [
+        "CherriActionPaletteAcceptanceTests/NativeActionPaletteSearchUITests/testNewDocumentPaletteTapAndReturnReplaceOnlyOwnPrefixes"
+      ]
+    }
+  },
+  "insertionAcceptance": "Run the new-document lane separately from the prepared-document lanes. Do not call the original fixture helper before it. Preserve before/after hashes of the shared fixture; only the new document may contain the insertion result.",
+  "status": "PREPARED_NOT_RUN",
+  "canonicalOrdinarySource": "CherriUITests/NativeActionPaletteSearchUITests.swift",
+  "canonicalOrdinaryTarget": "CherriUITests",
+  "testSourceDirectory": "CherriUITests",
+  "genericF784RunnerContractClaimed": false,
+  "adoptionStatus": "SOURCE_ONLY_ORDINARY_ALIAS_PENDING_FINAL_PALETTE_SUCCESSOR",
+  "actualSource": null,
+  "actualNativeResult": null,
+  "catalogExpectationScope": "The preserved505 expectations belong to original catalog db38d607; actual final default catalog equality remains unbound.",
+  "originalExternalManifest": {
+    "bytes": 1948,
+    "gitBlob": "7a8a0a7c749af872976f564b5a843ad74c8e78ba",
+    "mode": "100644",
+    "path": "/tmp/cherri-palette-published6594-root-20261204-01/materialization-01/source/ios/NativeActionPaletteAcceptance/manifest.json",
+    "sha256": "c26dffadc70f2f5e4d71985987f6b8c706531f00c204e262f44a54fd2f4b9cc3"
+  }
+}

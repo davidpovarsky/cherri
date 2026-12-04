@@ -485,10 +485,10 @@ class IntakeTamperControls(unittest.TestCase):
                 intake.verify_provider(directory, request, self.bundle)
 
     def use_v2_intake_control(self):
-        pin = mock.patch.object(eb, "V2_COMPILER_SHA256", "f"*64)
-        pin.start()
-        self.addCleanup(pin.stop)
-        selected = eb.reviewed_profile(eb.V2_PROFILE, require_compiler=True)
+        selected = eb.reviewed_profile(eb.V2_PROFILE)
+        # This fixture bypasses load_bundle only to test original receipt joins;
+        # it does not admit a real compiler or create a real source authority.
+        selected["compiler"] = {"source_sha": "e"*40, "binary_sha256": "f"*64}
         self.bundle["manifest"] = copy.deepcopy(self.bundle["manifest"])
         self.bundle["manifest"].update(profile=eb.V2_PROFILE, provider=selected["provider"],
                                        producer_sha256={name: eb.digest(Path(eb.__file__).with_name(name).read_bytes())

@@ -1,0 +1,390 @@
+{
+  "schema": "cherri-native-source-parameters-acceptance/1",
+  "status": "PASS",
+  "lane": "ipad-he-light",
+  "device": "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+  "tests": [
+    "CherriSourceParameterLocalizationAcceptanceTests/NativeSourceParameterLocalizationUITests/testPreparedHebrewNestedParameterInterfacePreservesOriginalSource"
+  ],
+  "commands": [
+    {
+      "name": "devices",
+      "argv": [
+        "xcrun",
+        "simctl",
+        "list",
+        "devices",
+        "booted",
+        "-j"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.447
+    },
+    {
+      "name": "source-commit",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.029
+    },
+    {
+      "name": "source-status",
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.234
+    },
+    {
+      "name": "toolchain",
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.282
+    },
+    {
+      "name": "storage-plan",
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/cherri-ui-supplementary-67096aab/source",
+        "--project",
+        "Cherri",
+        "--profile",
+        "supplementary-layout-ios-debug"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.257
+    },
+    {
+      "name": "editor-dependency",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/builds/cherri-ui-supplementary-67096aab/source/ios/scripts/prepare_editor_dependency.py",
+        "--check-only",
+        "--checkouts",
+        "/Users/m1/caches/managed/sources/c77282fbecb1a409f79ceee6/checkouts"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.137
+    },
+    {
+      "name": "generate-opt-in-project",
+      "argv": [
+        "xcodegen",
+        "generate",
+        "--spec",
+        "project-source-parameters-acceptance.yml"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.128
+    },
+    {
+      "name": "build-for-testing",
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/cherri-ui-supplementary-67096aab/source",
+        "--project",
+        "Cherri",
+        "--profile",
+        "supplementary-layout-ios-debug",
+        "--need-gib",
+        "2",
+        "--margin-gib",
+        "8",
+        "--",
+        "xcodebuild",
+        "build-for-testing",
+        "-project",
+        "/Users/m1/builds/cherri-ui-supplementary-67096aab/source/ios/Cherri.xcodeproj",
+        "-scheme",
+        "CherriSourceParameterLocalizationAcceptance",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=iOS Simulator,id=CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "1",
+        "CODE_SIGNING_ALLOWED=NO"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 13.832
+    },
+    {
+      "name": "install-candidate",
+      "argv": [
+        "xcrun",
+        "simctl",
+        "install",
+        "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+        "/Users/m1/caches/managed/derived/c77282fbecb1a409f79ceee6/Build/Products/Debug-iphonesimulator/Cherri.app"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.592
+    },
+    {
+      "name": "appearance",
+      "argv": [
+        "xcrun",
+        "simctl",
+        "ui",
+        "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+        "appearance",
+        "light"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.282
+    },
+    {
+      "name": "language",
+      "argv": [
+        "xcrun",
+        "simctl",
+        "spawn",
+        "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+        "defaults",
+        "write",
+        "NSGlobalDomain",
+        "AppleLanguages",
+        "-array",
+        "he",
+        "en"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.595
+    },
+    {
+      "name": "locale",
+      "argv": [
+        "xcrun",
+        "simctl",
+        "spawn",
+        "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+        "defaults",
+        "write",
+        "NSGlobalDomain",
+        "AppleLocale",
+        "he_IL"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.54
+    },
+    {
+      "name": "prepare-original-fixture",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/builds/cherri-ui-supplementary-67096aab/source/ios/scripts/prepare_native_source_ui_fixture.py",
+        "CC29AA54-64FB-4838-BCBD-AFDD95237D8D"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.715
+    },
+    {
+      "name": "fixture-container",
+      "argv": [
+        "xcrun",
+        "simctl",
+        "get_app_container",
+        "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+        "org.cherrilang.Cherri",
+        "data"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.307
+    },
+    {
+      "name": "selected-product-tests",
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/cherri-ui-supplementary-67096aab/source",
+        "--project",
+        "Cherri",
+        "--profile",
+        "supplementary-layout-ios-debug",
+        "--need-gib",
+        "2",
+        "--margin-gib",
+        "8",
+        "--",
+        "xcodebuild",
+        "test-without-building",
+        "-project",
+        "/Users/m1/builds/cherri-ui-supplementary-67096aab/source/ios/Cherri.xcodeproj",
+        "-scheme",
+        "CherriSourceParameterLocalizationAcceptance",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=iOS Simulator,id=CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+        "-parallel-testing-enabled",
+        "NO",
+        "-jobs",
+        "1",
+        "CODE_SIGNING_ALLOWED=NO",
+        "-testLanguage",
+        "he",
+        "-testRegion",
+        "IL",
+        "-resultBundlePath",
+        "/Users/m1/builds/cherri-ui-supplementary-67096aab/evidence/parameters-hebrew-acceptance-04/acceptance.xcresult",
+        "-only-testing:CherriSourceParameterLocalizationAcceptanceTests/NativeSourceParameterLocalizationUITests/testPreparedHebrewNestedParameterInterfacePreservesOriginalSource"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 95.476
+    },
+    {
+      "name": "installed-app",
+      "argv": [
+        "xcrun",
+        "simctl",
+        "get_app_container",
+        "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+        "org.cherrilang.Cherri",
+        "app"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.355
+    },
+    {
+      "name": "result-summary",
+      "argv": [
+        "xcrun",
+        "xcresulttool",
+        "get",
+        "test-results",
+        "summary",
+        "--path",
+        "/Users/m1/builds/cherri-ui-supplementary-67096aab/evidence/parameters-hebrew-acceptance-04/acceptance.xcresult"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.259
+    },
+    {
+      "name": "result-tests",
+      "argv": [
+        "xcrun",
+        "xcresulttool",
+        "get",
+        "test-results",
+        "tests",
+        "--path",
+        "/Users/m1/builds/cherri-ui-supplementary-67096aab/evidence/parameters-hebrew-acceptance-04/acceptance.xcresult"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.066
+    }
+  ],
+  "manifest": "ios/NativeSourceParameterLocalizationAcceptance/manifest.json",
+  "testSourceDirectory": "ios/NativeSourceParameterLocalizationAcceptance",
+  "startedUTC": "2026-12-04T08:03:55Z",
+  "simulator": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/CC29AA54-64FB-4838-BCBD-AFDD95237D8D/data",
+    "dataPathSize": 2932215808,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+    "udid": "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+    "lastUsedAt": "2026-12-04T06:04:01Z",
+    "isAvailable": true,
+    "logPathSize": 380928,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-13-inch-M4",
+    "state": "Booted",
+    "name": "Cherri complex source acceptance supplementary layout 67096aab iPad"
+  },
+  "sourceCommit": "36f129221423e4c16b9f92692b16f35d52022a61",
+  "sourceStatus": " M ios/CherriApp/Preview/NativeShortcutPreview.swift\n M ios/CherriApp/Preview/NativeSourceParameterBrowser.swift\n M ios/scripts/run_native_workspace_acceptance.py\n?? ios/.build/\n?? ios/CherriApp/Preview/NativeSourceParameterText.swift\n?? ios/CherriApp/Resources/en.lproj/SourceParameters.strings\n?? ios/CherriApp/Resources/he.lproj/SourceParameters.strings\n?? ios/NativeSourceParameterLocalizationAcceptance/\n?? ios/project-source-parameters-acceptance.yml\n",
+  "sourceInputsSHA256": {
+    "ios/CherriApp/App/CherriApp.swift": "1566e855e13f0cb17bce76a810bc2d440d35964f3bb6d68b51fb95d47d27dcfe",
+    "ios/CherriApp/App/CherriWorkspaceLayout.swift": "cb7cc80405ec2b58aa69ec795735a078d9d6617892813471ef9e625a1d17c42c",
+    "ios/CherriApp/App/CherriWorkspaceStatus.swift": "cfefa230e50cbb91bb57a7157128d03a793203cd60cc397deca1f91811587618",
+    "ios/CherriApp/App/WorkspaceView.swift": "a9d77bd7fc8ff6eda2fea351e72925215df284bb921bf4053d806c7f7029a5c6",
+    "ios/CherriApp/Compiler/CherriCompiler.swift": "026efc2952d651940f1d9146ec139ebc723ea3ea8201f008efca15019eda3220",
+    "ios/CherriApp/Compiler/CherriDocumentCompileContext.swift": "bf773227e86fc93eb2ca2d09ecb46d79c0e817572ddd8bb143b9629f7c141156",
+    "ios/CherriApp/Diagnostics/EditorDeliveryObservation.swift": "7d312e93bd80c324838341c78ebfb8785f130fa6b19e6d6cde6f68bfd27b0fee",
+    "ios/CherriApp/Diagnostics/StartupContainerWitness.swift": "b7f69b1c59effe822125645628db6dc379ab5d4cde6e9792b59fc59915efb4bd",
+    "ios/CherriApp/Diagnostics/StartupLifecycleObserver.swift": "26f983de122ea0bf067ec9950cd49a3501f51a31ff3b8ce3c03fcc2242944942",
+    "ios/CherriApp/Documentation/DocumentationIndex.swift": "0c18efbdc28dd92af6ad35f4e9b83f183a7245f08cadc48abead7beb324e34e1",
+    "ios/CherriApp/Documentation/DocumentationSearchView.swift": "8099fe6e1fe16c4fe787debd1a1268ce1bd6f608894f722b4e5f39734a1c923d",
+    "ios/CherriApp/Documents/CherriDocument.swift": "fd51ffecd0f56f0cce686dad7aea2a5e196cb42bde6df89ed5f913656a66b336",
+    "ios/CherriApp/Documents/CherriProjectAssetObserver.swift": "7d4cb81e9e2bcbaedbd59134d58752f059331e042a3f48658ffccb0147e6bf16",
+    "ios/CherriApp/Editor/ActionPaletteView.swift": "6940c8deaf5faf397b5035d8e821482495daf3b48d749ca70ed804d78d6ca6b7",
+    "ios/CherriApp/Editor/ActionsProviderCatalog.swift": "8dfaacfc3ad68a263b620365f3a80dc5bc41c7ecedb436163e2372af5a360df3",
+    "ios/CherriApp/Editor/CherriCompletionRequest.swift": "e2141b2ec4fcb96cc2aa7599cb38c06d5b0114f4a9bbc537ace18f8eefe0e00f",
+    "ios/CherriApp/Editor/CherriEditorActionRequest.swift": "caf44d8fb423e175e58368ddb6c51905fe6cad10d77c27797259ff8722c19d12",
+    "ios/CherriApp/Editor/CherriEditorBuildRequest.swift": "f8e6b37a1e9c10d05be3a05b5b9c8d035cb3295e1b10f2422199bc137c9ed5e1",
+    "ios/CherriApp/Editor/CherriEditorControlStyle.swift": "60435bbac31bacbc382a3c609046286caaf8ee0ce68123c1c3fd6ebb973433fe",
+    "ios/CherriApp/Editor/CherriEditorView.swift": "3987394518442e0436231537023fc046bd879879b4b96e35f3ca1c35cb369be0",
+    "ios/CherriApp/Editor/CherriLanguage.swift": "c214bbbc827b205dfa8dccf38f313064505e0c0acd96f90e8a394786a9ef0179",
+    "ios/CherriApp/Preview/CherriPreviewEditTransaction.swift": "d98a8491208b0533a904294b65f99d511d33a042fabbf560abc47e6df770775a",
+    "ios/CherriApp/Preview/CherriPreviewPageState.swift": "57ec92a64d36708f4bb99dd94c7f93488d48b82f3b40c6958ae81d811cbdda29",
+    "ios/CherriApp/Preview/CherriPreviewRenderState.swift": "a468242d6caf3248a8c61e3d093c734567c1caa224eccb559dc4694290b474b7",
+    "ios/CherriApp/Preview/NativePreviewValue.swift": "04c0671ea979615062317295b6d5c2c5d6fe435bc9859519f79dd372738775ea",
+    "ios/CherriApp/Preview/NativeRichValue.swift": "38b46467865e76f73a75e482a9145a3c69acecc73fde698ab66d02716865e0c5",
+    "ios/CherriApp/Preview/NativeRichValueView.swift": "2823c15065bac35a8e37a6e7a35be3edeaad75ce2dfa8b6fb933a4427e1ccc63",
+    "ios/CherriApp/Preview/NativeShortcutPresentation.swift": "b1c1398e8e5875330116d16096eebf8ba9f3a0ffea8047af3b6263c6f03c9b80",
+    "ios/CherriApp/Preview/NativeShortcutPreview.swift": "2dc64e443ed520ca0e7c25ecee9c49309b40462258714053ed654931c5502a40",
+    "ios/CherriApp/Preview/NativeShortcutStructureDrag.swift": "2facb7aa3a3fba4fb1c33c0ce14332c5dd3ce009cef2b34acc4e15c6060038fb",
+    "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift": "c5d2d94192dd913213e6ffdf6b474f6864ada28f098f8782583f260b14df8cda",
+    "ios/CherriApp/Preview/NativeShortcutStructureTransaction.swift": "f854de3dcaed1aa0b1c83f5686b6ff78fb2f639069c1945b33da17720dc745b7",
+    "ios/CherriApp/Preview/NativeSourceExpressionIndex.swift": "a518b4626c65c730532c6a40a5490be8b75aef2622744bca1062e30f19098a02",
+    "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift": "7be886fa45fa2bc745c831ee8e111172de9282a38b32cfb3ce7a948f538f9189",
+    "ios/CherriApp/Preview/NativeSourceParameterText.swift": "4251c41569609ef6fe9501885c0c978f6cc3f233a4ae063ae509ae241036a6b2",
+    "ios/CherriApp/Preview/NativeSourceParameterTransaction.swift": "f509cb1b7c31f4ba654c464d829c1edb7198f29ebe710cb1dcec7926c6d5d3c9",
+    "ios/CherriApp/Preview/NativeStructureSourceRegion.swift": "aa02eddd2684cadc1515516d06feef4ab6faaefc9852e788dea794e47aa0f27a",
+    "ios/CherriApp/Preview/ShortcutPlistEditor.swift": "1699b168fbb7a3775c2b49e8d69bd7721aa121b74ef6391d00d0b737066cb738",
+    "ios/CherriApp/Preview/ShortcutPreviewView.swift": "6e3651f91a5b5da1e495047674788a8ae99467ea4fd80e63d664e6b51a3c78a5",
+    "ios/CherriApp/Resources/en.lproj/SourceParameters.strings": "8abe4540d32774090fd6d9e27662417adc39f99a5e9d26134bd3fa58cf30d3c2",
+    "ios/CherriApp/Resources/en.lproj/WorkspaceLayout.strings": "286d7ffa8ba8b1f704331b37212d251e8fe95d725b9c628c4619d160e5ce3d82",
+    "ios/CherriApp/Resources/he.lproj/SourceParameters.strings": "85069049ef69a6d0803bffc2f19451af182217228f6b627f9d60dcb7a30fd61d",
+    "ios/CherriApp/Resources/he.lproj/WorkspaceLayout.strings": "56157642353d370297ab42a6f728fbeb68ca97773c315fcce745e92ed0a0013a",
+    "ios/CherriTests/CherriWorkspaceLayoutTests.swift": "613ed3648c0082862cd590de41b263d8f9af383a827f6b75e79a9ec29de5150a",
+    "ios/NativeSourceParameterLocalizationAcceptance/NativeSourceParameterLocalizationUITests.swift": "802d969510938c945c5fd4b1610d3aa7ea50e7cf701940b8d340e5549895b0a3",
+    "ios/NativeSourceParameterLocalizationAcceptance/manifest.json": "f87c4e0b9b2d0d5e8dca254371316fd948f15e47a50519543345617d9a60d776",
+    "ios/project-source-parameters-acceptance.yml": "ca50cf4a811adc0dd60be8545c5493536b0b5785f63b346aea4461f9ad89729c",
+    "ios/project-workspace-acceptance.yml": "90b77a3a6735e1c19a58992061f79ed059985291e137d0bfbd6b7217206b386d",
+    "ios/project.yml": "5c70549ab965d508c79293083ab2b380a626ef58bb16ca11c9044b8db610a466",
+    "ios/scripts/run_native_workspace_acceptance.py": "20fd9d01ac7bdee1fb3b4a7c468caefc3a1b16cc11d25d3dc3ffa747e16dd252"
+  },
+  "frameworkArchivesSHA256": {
+    "ios/Vendor/CherriCore.xcframework/ios-arm64/libCherriCore.a": "b656d29f649edb830f9085dd6a933d77359400737f9b4e30e20ef131eff7e674",
+    "ios/Vendor/CherriCore.xcframework/ios-arm64_x86_64-simulator/libCherriCore.a": "b9826ea5b504f092af8f0a07f567ab2ce57e96a5000218e5286c92cace329183"
+  },
+  "storagePlan": {
+    "workspace": "/Users/m1/builds/cherri-ui-supplementary-67096aab/source",
+    "workspace_lock_key": "081b220d29ce18bee9af6851.workspace.lock",
+    "project": "Cherri",
+    "profile": "supplementary-layout-ios-debug",
+    "job_key": "c77282fbecb1a409f79ceee6",
+    "package_key": "8efceeea3f2f95a96be68be9",
+    "derived": "/Users/m1/caches/managed/derived/c77282fbecb1a409f79ceee6",
+    "sources": "/Users/m1/caches/managed/sources/c77282fbecb1a409f79ceee6",
+    "packages": "/Users/m1/caches/managed/packages/8efceeea3f2f95a96be68be9"
+  },
+  "buildAppBinariesSHA256": {
+    "Cherri": "702d2971c814c62e813d3c45cafcf6039f0f855f46c0fb8ce03bc74bdaee29a3",
+    "Cherri.debug.dylib": "f55812239235b992f605c3e415c9190bb34858b7b6a0ce559e8d3b772d585de7"
+  },
+  "fixtureSHA256": "48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d",
+  "installedAppPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/CC29AA54-64FB-4838-BCBD-AFDD95237D8D/data/Containers/Bundle/Application/AAFC2498-287B-44CD-A199-30FE28439B7A/Cherri.app",
+  "installedAppBinariesSHA256": {
+    "Cherri": "702d2971c814c62e813d3c45cafcf6039f0f855f46c0fb8ce03bc74bdaee29a3",
+    "Cherri.debug.dylib": "f55812239235b992f605c3e415c9190bb34858b7b6a0ce559e8d3b772d585de7"
+  },
+  "sourceBytesPreserved": true,
+  "observedTestIDs": [
+    "CherriSourceParameterLocalizationAcceptanceTests/NativeSourceParameterLocalizationUITests/testPreparedHebrewNestedParameterInterfacePreservesOriginalSource"
+  ],
+  "finishedUTC": "2026-12-04T08:05:50Z"
+}

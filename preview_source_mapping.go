@@ -71,13 +71,24 @@ func (s *CanonicalBackendSession) rememberPreviewSourceCall(call backend.Resolve
 	if origin == nil || parameters == nil || len(origin.ArgumentSpans) != len(call.Arguments) || len(canonicalPositions) != len(call.Arguments) {
 		return
 	}
+	if candidate := previewCandidateFromWrites(parameters, identifier, origin.CallSpan, origin.ArgumentSpans, canonicalPositions, writes); candidate != nil {
+		s.previewSourceCandidates = append(s.previewSourceCandidates, *candidate)
+	}
+}
+
+// Both frontends report actual argument positions and ordinary wire writes.
+// The observer never derives a source join from a native value or action order.
+func previewCandidateFromWrites(parameters map[string]any, identifier string, callSpan source.Span, argumentSpans []source.Span, canonicalPositions []int, writes []previewParameterWrite) *previewSourceCandidate {
+	if parameters == nil || len(argumentSpans) != len(canonicalPositions) {
+		return nil
+	}
 	written := make(map[int]string)
 	writeCounts := make(map[string]int)
 	for _, write := range writes {
 		written[write.position] = write.key
 		writeCounts[write.key]++
 	}
-	canonicalWireKeys := make([]string, len(call.Arguments))
+	canonicalWireKeys := make([]string, len(argumentSpans))
 	for index, position := range canonicalPositions {
 		if key, exists := written[position]; position >= 0 && exists && writeCounts[key] == 1 {
 			canonicalWireKeys[index] = key
@@ -91,10 +102,10 @@ func (s *CanonicalBackendSession) rememberPreviewSourceCall(call backend.Resolve
 	}
 	arguments := make(map[string]source.Span)
 	for index, key := range canonicalWireKeys {
-		span := origin.ArgumentSpans[index]
+		span := argumentSpans[index]
 		if key == "" || counts[key] != 1 || !previewEditableWireKey(key) ||
-			span.Document != origin.CallSpan.Document || span.Start.ByteOffset < origin.CallSpan.Start.ByteOffset ||
-			span.End.ByteOffset > origin.CallSpan.End.ByteOffset || span.Start.ByteOffset >= span.End.ByteOffset {
+			span.Document != callSpan.Document || span.Start.ByteOffset < callSpan.Start.ByteOffset ||
+			span.End.ByteOffset > callSpan.End.ByteOffset || span.Start.ByteOffset >= span.End.ByteOffset {
 			continue
 		}
 		value, exists := parameters[key]
@@ -102,24 +113,27 @@ func (s *CanonicalBackendSession) rememberPreviewSourceCall(call backend.Resolve
 			arguments[key] = span
 		}
 	}
-	if len(arguments) != 0 {
-		s.previewSourceCandidates = append(s.previewSourceCandidates, previewSourceCandidate{
-			parameters: parameters, identifier: identifier, callSpan: origin.CallSpan, arguments: arguments,
-		})
+	if len(arguments) == 0 {
+		return nil
 	}
+	return &previewSourceCandidate{parameters: parameters, identifier: identifier, callSpan: callSpan, arguments: arguments}
 }
 
 // finalizePreviewSourceMap follows the same compiler-private parameter-map
 // identity boundary as setup_question_binding.go. Later instrumentation may
 // insert earlier actions; Void calls need no added native UUID for this join.
 func (s *CanonicalBackendSession) finalizePreviewSourceMap(filePath, content string, profile BuildProfile, plistBytes []byte) previewSourceMap {
+	return finalizePreviewSourceMap(filePath, content, profile, plistBytes, "v2", s.shortcut, s.previewSourceCandidates, s.hasRawWorkflow)
+}
+
+func finalizePreviewSourceMap(filePath, content string, profile BuildProfile, plistBytes []byte, mode string, workflow Shortcut, candidates []previewSourceCandidate, rawWorkflow bool) previewSourceMap {
 	result := previewSourceMap{
-		Version: 1, Name: strings.TrimSuffix(filePath, ".cherri"), Mode: "v2", BuildProfile: string(profile),
+		Version: 1, Name: strings.TrimSuffix(filePath, ".cherri"), Mode: mode, BuildProfile: string(profile),
 		SourceSHA256: previewBytesSHA([]byte(content)), PlistSHA256: previewBytesSHA(plistBytes),
-		ActionCount: len(s.shortcut.WFWorkflowActions), Entries: []previewSourceEntry{},
+		ActionCount: len(workflow.WFWorkflowActions), Entries: []previewSourceEntry{},
 	}
 	indices := make(map[uintptr]int)
-	for index, action := range s.shortcut.WFWorkflowActions {
+	for index, action := range workflow.WFWorkflowActions {
 		if action.WFWorkflowActionParameters == nil {
 			continue
 		}
@@ -130,15 +144,15 @@ func (s *CanonicalBackendSession) finalizePreviewSourceMap(filePath, content str
 			indices[identity] = index
 		}
 	}
-	if !s.hasRawWorkflow {
-		for _, candidate := range s.previewSourceCandidates {
+	if !rawWorkflow {
+		for _, candidate := range candidates {
 			index, exists := indices[reflect.ValueOf(candidate.parameters).Pointer()]
 			span := candidate.callSpan
 			if !exists || index < 0 || span.Document != source.DocumentID(filePath) ||
 				span.Start.ByteOffset < 0 || span.End.ByteOffset > len(content) || span.Start.ByteOffset >= span.End.ByteOffset {
 				continue
 			}
-			action := s.shortcut.WFWorkflowActions[index]
+			action := workflow.WFWorkflowActions[index]
 			if action.WFWorkflowActionIdentifier != candidate.identifier {
 				continue
 			}
@@ -247,7 +261,7 @@ func editPreviewSourceForMobile(requestJSON string) protocol.SourceEditResponse 
 
 func applyPreviewSourceEdit(request previewSourceEditRequest) (string, error) {
 	mapping := request.PreviewSourceMap
-	if mapping == nil || mapping.Version != 1 || mapping.Mode != "v2" || request.Mode != mapping.Mode ||
+	if mapping == nil || mapping.Version != 1 || (mapping.Mode != "v2" && mapping.Mode != "legacy") || request.Mode != mapping.Mode ||
 		request.Name != mapping.Name || request.BuildProfile != mapping.BuildProfile ||
 		(mapping.BuildProfile != string(BuildProfileDebug) && mapping.BuildProfile != string(BuildProfileRelease)) {
 		return request.Source, fmt.Errorf("native preview source map is missing or does not match name, mode and profile; source preserved")
@@ -314,6 +328,9 @@ func applyPreviewSourceEdit(request previewSourceEditRequest) (string, error) {
 	}
 	for _, parameter := range selected.Parameters {
 		if parameter.WireKey == request.ParameterKey {
+			if mapping.Mode == "legacy" {
+				return applyLegacyPreviewSourceArgument(request.Source, parameter.ArgumentStart, parameter.ArgumentEnd, request.NewExpression)
+			}
 			svc := service.NewService(schema.DefaultRegistry())
 			return svc.ApplyVisualSourceArgument(request.Source, selected.CallStart, selected.CallEnd, parameter.ArgumentStart, parameter.ArgumentEnd, request.NewExpression)
 		}

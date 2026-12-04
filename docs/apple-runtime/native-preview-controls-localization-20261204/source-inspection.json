@@ -1,0 +1,16 @@
+{
+  "schema": "cherri-preview-controls-source-inspection/1",
+  "status": "PASS_SOURCE_ONLY",
+  "sourceInputsSHA256": {
+    "ios/CherriApp/Preview/NativePreviewControlText.swift": "caf8c6cb653faee3139f10480cf40ffa5fbbc7a9208ec702567c54bb17dfeb01",
+    "ios/CherriApp/Preview/NativeShortcutPreview.swift": "99bfaa39374eb58d98d19b3a21b469c151f7bcd7e92ead1029791a705daa70ba",
+    "ios/CherriApp/Resources/en.lproj/PreviewControls.strings": "d924ef8c7640472351bac8ae2cfdf86f7d28fc51da2afa603e9e49d23617d666",
+    "ios/CherriApp/Resources/he.lproj/PreviewControls.strings": "b6bc1e61c2de899e8843410836a013f2e71aa8777ec7394917f33ede3fc3c8b8",
+    "ios/NativePreviewControlAcceptance/NativePreviewControlLocalizationUITests.swift": "c74f1055c9bf296c06dfd12dd3728e2d8236967f27cb989b37d32c9e10a2c372",
+    "ios/NativePreviewControlAcceptance/manifest.json": "19434331c2a5753a0dd446f75986a19e3248dd6bde66c978e2b83e717ac186c3",
+    "ios/project-preview-controls-acceptance.yml": "6756948a79bff9e4a14f8f7a112079cb0c549a58c823105d02f1f1c8fb9eb0a3"
+  },
+  "originalIdentifiers": 13,
+  "resourceKeys": 39,
+  "meaning": "Final source hash inventory, unchanged identifier expressions and matching interface keys. Actual execution is recorded separately in original Foundation and native acceptance receipts."
+}

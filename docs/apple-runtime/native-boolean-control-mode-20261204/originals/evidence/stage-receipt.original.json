@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-04T09:50:03.067635+00:00",
+  "files": [
+    {
+      "bytes": 3984,
+      "path": "inputs/original/NativeShortcutPresentation.swift",
+      "sha256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b"
+    },
+    {
+      "bytes": 4166,
+      "path": "inputs/candidate/NativeShortcutPresentation.swift",
+      "sha256": "79def06bcb543e8054cf2d4e264ed131deffe409bc331091b8f3d8f1f7968ea4"
+    },
+    {
+      "bytes": 9551,
+      "path": "inputs/NativeShortcutLayoutParityTests.swift",
+      "sha256": "8750037c39954047209c9b9256505706cd6d3533c0c303513d2242743087de05"
+    },
+    {
+      "bytes": 25732,
+      "path": "inputs/NativeShortcutPreview.swift",
+      "sha256": "964284d472c1ad49878bee656b16564c17b20d6b567fe900acc6b78fd9ae9984"
+    },
+    {
+      "bytes": 10813,
+      "path": "inputs/presentation.json",
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf"
+    },
+    {
+      "bytes": 387,
+      "path": "inputs/main.swift",
+      "sha256": "e2073b92d9f88182a99545b1887912463db1799cd45b032ce42784360501157f"
+    },
+    {
+      "bytes": 9718,
+      "path": "proof_driver.py",
+      "sha256": "b1a9a51e592bd4a5b52d463140723df17eaa3dd915d728ee92d53cd307270f90"
+    },
+    {
+      "bytes": 6140,
+      "path": "inputs/SwiftShortcuts/WorkflowAction.swift",
+      "sha256": "f69dbce88665d819f5001c399806fc2505e40189f6dff1188ce5967d1ed31d0d"
+    },
+    {
+      "bytes": 14601,
+      "path": "inputs/SwiftShortcuts/ActionMappings.swift",
+      "sha256": "01aac1108923775a6596a6a2f1ee5b3be8f6eb0db059f36c8eeb1abe32d29c84"
+    },
+    {
+      "bytes": 3313,
+      "path": "inputs/SwiftShortcuts/CommonWords.swift",
+      "sha256": "d9739820306176f567a24e67fbccdf793b1bd9be7be7858235d059e4a986a8ac"
+    },
+    {
+      "bytes": 1063,
+      "path": "inputs/SwiftShortcuts/LICENSE",
+      "sha256": "a29b8bca5c59a3fecbe1071619a23921006fb9c300fd1b842a080b121d10f6a5"
+    },
+    {
+      "bytes": 2996,
+      "path": "input-manifest.json",
+      "sha256": "af28166e0a68fe314f8012ef6c5c24f48027b8049550909f90b567801e8f31a8"
+    }
+  ],
+  "planExit": 0,
+  "planStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "planStdoutSHA256": "5fc0fb3303eb1ae888f29bc54534bf41be58315520f8b50f3ba7aedfb1b29c01",
+  "root": "/Users/m1/builds/cherri-native-control-mode-67096aab"
+}

@@ -4832,6 +4832,263 @@
       "change": "Preserve all 196 prior native method identities and add six unit identities; reject unsupported or wrong-typed wrappers/modifiers to the full typed view; use finite SwiftUI layout measurements and real Preview navigation. Pin the current shared inputs, retain the original 106-output dependency/cache identity, and verify the exact 107-output union. Enroll the full generator/source closure in matching Python/Go preview181 and joined173 evidence inventories.",
       "evidence": "Actual implementation publication ae4be27d9eec69b63a3c5dc9f9c41e86093337d3d63dcad4f11a0839bec5eed5; independent product source review 8c1237af1ecb978aa1609a9272a2a56d6296128b530444fcd13fcaf7eb259a11; independent four-array review d4d2f51f9d50acc7d869255a9ebe1d571e98c212c15b36c0269385ecc6f3fca5; composed source proposal 5ed59e50c94e63366074ebaa0b37266860e9803eb7e2730ed5d0f5787d564582.",
       "note": "This metadata child references the stable implementation commit and changes no implementation, tests, generator or evidence-consumer bytes. Source review and declared inventory do not establish native, generator, CI or final acceptance; actual run originals are separate evidence."
+    },
+    {
+      "name": "Evidence-bounded Actions App parameter authoring through the shared external DSL",
+      "firstForkCommit": "73520f11e2adc767810015fe420fbe838a681640",
+      "locations": [
+        "tools/actions-app/actions_app.py",
+        "tools/actions-app/consumer.py",
+        "tools/actions-app/source/4.0.1/actions-app-native-descriptors.json",
+        "tools/actions-app/tests/test_observed_parameters.py",
+        "tools/actions-app/README.md"
+      ],
+      "reason": "Four existing native descriptor records had observed parameter shapes but remained unusable as authored calls. General metadata does not establish native wire encodings or defaults.",
+      "change": "Add an explicit opt-in for Color, CreateColorImage, PickColor and SortList profiles derived from original parameter observations. Generate declarations through the existing Legacy/V2 DSL; validate exact keys, envelopes, observed enum values, positive decimal strings and unique earlier producer UUIDs before atomically accepting unsigned output. Preserve default descriptor-only insertion, compiler/Pure behavior and all unobserved parameter gates.",
+      "evidence": "Original input hashes ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81 and 4b7e8b9f467a2ddd992e95d5ec4030132058121448845cf9584792146eb5b5bf were inspected in place and independently reviewed. 49 focused compiler/provider/consumer/package tests passed on compiler06bc39dd245e7fafb4f641d6eb8035bec01b23cb built with Go1.24.13. Final guard qualification passed five contract tests with20 corruption controls and revalidated all three retained real compiler products without recompilation. Original result hashes bcf5a8cfb703a11baff26ca508ca03eccd4e0225da45c4049fd57c56d560172e and5fb778a4992a4ecb370a1e9fdb027f92aefa7bd32af02417d423d5026274b146.",
+      "note": "Explicit CustomOutputName matching is a conservative adapter authoring restriction, not an observed Apple requirement. Original producers have ordinary native output labels. Historical provider version remains unknown; synthetic inventories and unsigned products do not establish signing, import, installed-provider runtime or physical-device acceptance. iOS payload semantics remain unchanged; the integration owner must refresh generated source hashes."
+    },
+    {
+      "name": "Editor Inspector capture-consistent AX hierarchy and parameter evidence",
+      "firstForkCommit": "eb3515f1ca3b5eabd3d3f302491bf639bab571e9",
+      "locations": [
+        "tools/shortcuts-simulator-qa/editor_inspector.py",
+        "tools/shortcuts-simulator-qa/test_editor_capture_consistency.py",
+        "docs/apple-runtime/shortcuts-simulator-qa/inspector-capture-consistency-20261204"
+      ],
+      "reason": "Cross-page merging retained first order and unioned values, allowing contradictory full or partial AX captures to pass against a native plist.",
+      "change": "Retain observed per-page control trees, detect contradictory card order and complete content, and require each visible parameter in complete captures while preserving repeated actions and all original evidence.",
+      "evidence": "The exact source hashes, original58-test run and four causal baseline comparisons are committed under docs/apple-runtime/shortcuts-simulator-qa/inspector-capture-consistency-20261204. Three corruption cases PASS on06bc and NEEDS_REVIEW on the candidate; unchanged control PASS on both. Independent source review and two page-order controls completed.",
+      "note": "No compiler, signer, OCR or native controller change. Synthetic source/CLI verification only; no new Apple runtime, physical-device, full integration or release acceptance."
+    },
+    {
+      "name": "Guarded source transactions in the original native undo manager",
+      "firstForkCommit": "aba09e64fc143426048e12bc04fcfe0671a9c7de",
+      "locations": [
+        "ios/CherriApp/Editor/CherriSourceUndoHistory.swift",
+        "ios/CherriTests/CherriSourceUndoHistoryTests.swift",
+        "docs/apple-runtime/native-source-undo-20261204"
+      ],
+      "reason": "Make validated visual source transactions reversible without reconstructing scripts or replacing the original native editor history.",
+      "change": "Add exact UTF-8 and document guards, synchronous native undo/redo registration, scoped invalidation and callback lifecycle checks.",
+      "evidence": "Actual 15-test Foundation/XCTest PASS with original logs and iOS SDK typecheck; independent lifecycle review and two invalidation regression tests.",
+      "note": "Component evidence only. Product binding, native editor integration, full app regression gates and release acceptance are separate; balanced native registration is a restore callback contract."
+    },
+    {
+      "name": "Pure external filter publication gate and exact-file signing snapshots",
+      "firstForkCommit": "be45db6b043c8d70a55b10585b580e6013894bc9",
+      "locations": [
+        "tools/pure_remote/service.py",
+        "tools/pure_remote/test_filter_gate.py",
+        "tools/pure_remote/README.md",
+        "tools/pure_remote/fixtures/pure-filter-static",
+        "tools/pure_remote/fixtures/pure-filter-simple",
+        "docs/language-v2/evidence/pure-filter-wrapper-20261204"
+      ],
+      "reason": "Unchanged Pure accepted a static external filter module while converting its native predicate table into WFDictionaryFieldValue. The external wrapper previously published that output as a successful unsigned artifact; the original --hubsign path recompiles rather than signing a checked artifact.",
+      "change": "Reject unsupported predicate/compound values and unobserved limit/sort shapes before publication. Reuse the existing exact-file signer with explicit executable hash, sealed executable/source/unsigned snapshots, preserved original privacy path semantics and strict returned provenance. Publish only the validated signed/provenance byte snapshots. Preserve original Pure source, binary, frozen Pack, installed 1.0.1, assembler and existing controls.",
+      "evidence": "Two real original Pure synthetic products retain the malformed table and the supported simple typed sort/limit route. Twenty-five focused controls passed; three subsequent privacy controls include two new Unicode-boundary identities. Result hashes f80ff1ac92761c582cbb859090a18e6fa85c7b69604aa8a5b070f2c02f116bcd and 86e4c725ba06241ff8e3ee6cc78c3c19142665a7044d28ef4723927add3729d0. Independent review c65ac1f5520be0532cd1e173610f6e772da70bff92681a7e2e6e2343aeead6b0. Actual isolated Oracle wrapper acceptance c75e9e288860406677d2c50f1310bb47f54733abb50869e55ff5f12db12f5ab8: original assembler,199 verified source/docs files, two Pure invocations, exact full simple graph/types modulo proven fresh UUIDs, and complex exit-zero output rejected before artifact publication.",
+      "note": "Candidate 1.0.2 manifest 1dcfc61ce3dfc2cfe989913d1611dff40d55a3fea9b840beb985f74a1992cc54 reuses original binary f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5 and build receipt 6269d703d441ef22f62dbb7ed3909271d6434b915553109439c5bf381099ff75. No compiler build or external signing was performed. This is bounded unsupported/fail-closed behavior, not completion of complex/dynamic/nested predicate authoring or native/iPadOS acceptance. The live 1.0.1 installation is unchanged."
+    },
+    {
+      "name": "Pure opt-in Calendar and Reminder title setters",
+      "firstForkCommit": "c82267efe08b267f7b1a49a66efb96237d45195e",
+      "locations": [
+        "tools/pure-pack-setters/title_setters.cherri",
+        "tools/pure-pack-setters/verify_title_setters.py",
+        "tools/pure-pack-setters/test_title_setters.py",
+        "tools/pure-pack-setters/manifest.json",
+        "tools/pure-pack-setters/README.md",
+        "tools/pure-pack-setters/fixtures",
+        "tools/pure-pack-setters/evidence"
+      ],
+      "reason": "Original Pure editEvent accepts Title but emits its value under WFCalendarEventContentItemStartDate. A retained real original binary invocation proves that wrong-key output. General multi-key setters and AppIntent descriptor emission remain outside the frozen external pack.",
+      "change": "Add only pureSetEventTitle and pureSetReminderTitle as opt-in original-DSL aliases with fixed Title/Set parameters and the native text/variable serializers. A read-only unsigned verifier checks the two bounded native wire profiles, exact keys/types, UTF-16 token ranges and earlier uniquely named UUID producers. Preserve original run, Pure source/binary, frozen Pack and external wrapper installations.",
+      "evidence": "Original binary f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5 produced the complete 13-action graph, including ten repeated setters, empty and literal Remove titles, Hebrew/emoji interpolation and chained output references. Native metadata/encoding probes are hash-pinned in manifest.json. Archive 43ad7d968bc27e4461acfbfdf698ce9b1152d0a0145d2a93af920fdb9efc651e retains the actual graph and wrong-key baseline. Archive 5509cc5a05d2642cd74bf02f761f47466ab9f137d95cfd6e29391936058d6406 retains three actual DSL rejections plus a compiled Shortcut Input form rejected by the gate. Fourteen focused tests passed, receipt a988a9118b30e7a4a52afcbf9454120c7cadb251bb914d03e283e65f4f14e9f2. Independent root review requested one stronger direct-reference control; only that method was replayed successfully, receipt a7312bb38b996ba75a8388a2b9cc4ce8ca08ff813938cca40cda0f9304637fc0.",
+      "note": "The named-producer restriction is conservative compiler authoring policy, not an Apple provider requirement. Direct Shortcut Input, general/Remove setters and twelve AppIntent actions remain unsupported. No Apple runtime or physical iPadOS acceptance, external signing, compiler build, source rewrite or plist reconstruction is claimed. All 15-action task closure gates remain open outside this partial Title/Set scope."
+    },
+    {
+      "name": "Exact original CodeEditor session and native source-history integration",
+      "firstForkCommit": "a77984caf07190cc99de2ba8a9c15545b1d56fc4",
+      "locations": [
+        "ios/CherriApp/Editor/CherriNativeEditorSession.swift",
+        "ios/CherriTests/CherriNativeSourceUndoTests.swift",
+        "docs/apple-runtime/native-source-undo-20261204/native-codeview"
+      ],
+      "reason": "Preserve exact source bytes and native redo after SwiftUI Binding updates without replacing the original editor or its history.",
+      "change": "Add document-scoped original UITextView discovery consumption, guarded native history and system find interactions, and synchronous UIKit source publication before Binding. Add two original CodeEditor integration tests.",
+      "evidence": "Actual iPhone Simulator27 run native-undo01: two source-history tests and one separate navigation callback test PASS; exact UTF8, two undo and two redo operations, four restore callbacks, zero rejections. Acquired result SHA2567b17cbaf2026ec36a7d803aca387a1ae90af204f13a0052ab4a7dabec59ac5dc.",
+      "note": "Workspace, toolbar, non-first-responder control and final native inventory adoption remain with the primary Apple integration owner. System find is implemented but product UI acceptance is pending. No compiler, dependency pin or prior test changed."
+    },
+    {
+      "name": "Persistent native workspace modes and adjustable RTL split",
+      "firstForkCommit": "36f129221423e4c16b9f92692b16f35d52022a61",
+      "locations": [
+        "ios/CherriApp/App/CherriWorkspaceLayout.swift",
+        "ios/CherriApp/App/WorkspaceView.swift",
+        "ios/CherriApp/Resources/en.lproj/WorkspaceLayout.strings",
+        "ios/CherriApp/Resources/he.lproj/WorkspaceLayout.strings",
+        "ios/CherriTests/CherriWorkspaceLayoutTests.swift",
+        "ios/NativeWorkspaceAcceptance/NativeWorkspaceLayoutUITests.swift",
+        "ios/NativeWorkspaceAcceptance/manifest.json",
+        "ios/project-workspace-acceptance.yml",
+        "ios/scripts/run_native_workspace_acceptance.py"
+      ],
+      "reason": "Expose Code, Visual and Both arrangements while preserving the original native editor, selection and compiled preview through window-size changes.",
+      "change": "Add a native mode toolbar menu and bounded persistent split geometry with RTL dragging, localized English/Hebrew labels and accessibility adjustments. Isolate prepared-document product acceptance in its own target; bind actual runs to source, framework and installed application implementation hashes.",
+      "evidence": "docs/apple-runtime/p10r15/native-workspace-layout-20261204/README.md; publication.json verifies the authenticated branch, implementation tree and all nine blobs. Original-CodeView native 3/3, initial geometry/native 6/6, iPad Hebrew/light 2/2 and iPhone English/dark 1/1 receipts retain exact test identities and no skips. The original 80-byte fixture SHA256 48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d is unchanged.",
+      "note": "This non-circular metadata child references the stable implementation commit. UI qualification reuses the approved f1b7454 compiler framework and does not establish current compiler, full VoiceOver, physical-device, native202, signing or TestFlight acceptance. Original failed diagnostic bundles remain failed and retained."
+    },
+    {
+      "name": "Full-label native source collection hit region",
+      "firstForkCommit": "c62c1efab3b6607ae4c3360ee796a2f0a0ac9af9",
+      "locations": [
+        "ios/CherriApp/Preview/NativeShortcutPreview.swift"
+      ],
+      "reason": "A real center tap on a full-width plain source-collection button hit empty label space and left the workspace unchanged.",
+      "change": "Declare contentShape(Rectangle()) on the existing full-width label. Preserve original source mappings, collection summaries, source-selection callbacks, compiler output and all action counts.",
+      "evidence": "docs/apple-runtime/source-parameters-localization-20261204/README.md. Original attempt01 AX and failed receipt retain the missed center tap; identical test source in02 reaches Dictionary, List and scalar after the one-line fix. Final04 passes the complete case with exact source and built/installed implementation hashes.",
+      "note": "Separate stable implementation commit. Earlier partial progress is not promoted to whole-test acceptance; physical devices, full native suite, compiler acceptance and TestFlight remain separate."
+    },
+    {
+      "name": "Explicit manifests for isolated native product acceptance",
+      "firstForkCommit": "f784438e34cf356b3d4167d74217eba6c472d8fa",
+      "locations": [
+        "ios/scripts/run_native_workspace_acceptance.py"
+      ],
+      "reason": "New native product cases need isolated opt-in targets without editing the original workspace cases, primary test collector or complete native suite.",
+      "change": "Add an optional manifest and bounded in-ios test directory, require distinct explicit test identities, and bind the manifest and full project include chain. Preserve the original default, managed build profile, original dependency/framework checks, exact installed executable and debug implementation identity, immutable fixture, source hash and no-skip gates.",
+      "evidence": "docs/apple-runtime/source-parameters-localization-20261204/product contains three original rejected product attempts and actual attempt04 PASS for one exact test identity, zero failures/skips/expected failures. publication.json records runner/source ancestry and complete accepted source hashes.",
+      "note": "The default workspace tests remain unchanged. This adapter does not replace primary integration, physical-device or release gates."
+    },
+    {
+      "name": "Hebrew native source parameter controls and complete menu hit areas",
+      "firstForkCommit": "34b1f289107d8e3df50e5989188ea25c019654d4",
+      "locations": [
+        "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift",
+        "ios/CherriApp/Preview/NativeSourceParameterText.swift",
+        "ios/CherriApp/Resources/en.lproj/SourceParameters.strings",
+        "ios/CherriApp/Resources/he.lproj/SourceParameters.strings",
+        "ios/NativeSourceParameterLocalizationAcceptance/NativeSourceParameterLocalizationUITests.swift",
+        "ios/NativeSourceParameterLocalizationAcceptance/manifest.json",
+        "ios/project-source-parameters-acceptance.yml"
+      ],
+      "reason": "The source-backed collection editor had English-only chrome, insufficient source-field accessibility and native menu labels whose inner hit area did not cover their visible form row.",
+      "change": "Localize interface text and known editor failures, preserve authored values and English field selectors, expose localized source-field hints and actual remove-item values, keep raw source left-to-right, and expand the original native menu labels' rectangular hit area without changing their contents or callbacks. Add one dedicated read-only product acceptance case.",
+      "evidence": "Eight actual Apple Foundation checks; full app build and iPad Hebrew/light product1/1 PASS,0fail0skip, finished2026-12-04T08:05:50Z. Receipt b2eb3fc98dd2cf4412e3fd0d1af7a2249bd5f6860dba20871bd24dc044ebc437. Same test03 fails before the menu hit-area repair and passes as04 afterward. All seven published code/test/project files match the accepted receipt. Original80-byte document and compiled status remain exact.",
+      "note": "No compiler, language, outputMode, Nothing, parser, source mapping, transactional edit or original test file changed. Variable-menu insertion, full original edit/persistence suite, physical VoiceOver and TestFlight remain separate. Original failed attempts and raw synthetic evidence are preserved."
+    },
+    {
+      "name": "Native preview interface localization and distinct variable accessibility",
+      "firstForkCommit": "fa2785edae195a27e568b266e9f1ff8dd1f24fdf",
+      "locations": [
+        "ios/CherriApp/Preview/NativePreviewControlText.swift",
+        "ios/CherriApp/Preview/NativeShortcutPreview.swift",
+        "ios/CherriApp/Resources/en.lproj/PreviewControls.strings",
+        "ios/CherriApp/Resources/he.lproj/PreviewControls.strings",
+        "ios/NativePreviewControlAcceptance/NativePreviewControlLocalizationUITests.swift",
+        "ios/NativePreviewControlAcceptance/manifest.json",
+        "ios/project-preview-controls-acceptance.yml"
+      ],
+      "reason": "Provide native Hebrew and original English preview controls without changing compiler catalog metadata, authored source or variable identity. Prevent a structured parameter container identifier from replacing its native variable button identifier.",
+      "change": "Localize 39 interface keys through a dedicated English/Hebrew table, preserve ungrouped count formatting and exact authored Unicode, and contain rich parameter accessibility children. Add two opt-in prepared-document acceptance cases using the existing guarded native runner.",
+      "evidence": "docs/apple-runtime/native-preview-controls-localization-20261204/README.md; publication.json verifies all seven canonical blobs and all 50 recorded source inputs from each original native run. Foundation 13/13 and iPad Hebrew/light 1/1 plus iPhone English/dark 1/1 passed with zero skips, actual variable popover interaction, exact 80-byte source and installed executable/debug-dylib equality.",
+      "note": "This non-circular metadata child references immutable implementation fa2785edae195a27e568b266e9f1ff8dd1f24fdf. Original count-format failure and capacity refusal remain retained. UI qualification reuses the approved f1b7454 compiler framework; it does not establish current compiler, full VoiceOver, physical-device, older-runtime, native202/224, signing or TestFlight acceptance."
+    },
+    {
+      "name": "Hebrew native variable controls with exact reference accessibility and native layout proof",
+      "firstForkCommit": "d4fa66fb85c4189c3e1591dbda40e10e190d4263",
+      "locations": [
+        "ios/CherriApp/Preview/NativeRichValueView.swift",
+        "ios/CherriApp/Preview/NativeRichVariableText.swift",
+        "ios/CherriApp/Resources/en.lproj/RichVariable.strings",
+        "ios/CherriApp/Resources/he.lproj/RichVariable.strings",
+        "ios/CherriTests/NativeRichVariableLayoutTests.swift",
+        "ios/CherriTests/NativeRichVariableTextTests.swift",
+        "ios/NativeRichVariableAcceptance/NativeRichVariableLocalizationUITests.swift",
+        "ios/NativeRichVariableAcceptance/manifest.json",
+        "ios/project-rich-variable-acceptance.yml"
+      ],
+      "reason": "The native variable popover and accessibility hints were English-only, while authored labels and reference metadata must remain exact.",
+      "change": "Localize native controls and hints through English/Hebrew bundle tables, expose the unchanged reference type as an accessible value, and present UUID text left to right. Preserve the existing layout algorithm, original callbacks, source-range guards, wire model and metadata pins.",
+      "evidence": "docs/language-v2/evidence/native-rich-variable-localization-20261204/ retains exact original JSON, per-run test identities, source bindings and raw artifact inventory. Four hosted native tests passed; one iPad Hebrew product case passed in UI02 with unchanged fixture and identical installed/build binary hashes.",
+      "note": "UI01 remains an original failure caused by a new test incorrectly requiring an optional edit callback for the observed fixture/framework. UI02 requires that unsupported control to remain absent. The original f1b compiler framework was reused for UI-only validation. No physical-device, integrated-source, full formal acceptance, source-edit-path or TestFlight pass is inferred."
+    },
+    {
+      "name": "Guarded local definition navigation in the original native editor",
+      "firstForkCommit": "23ac676f95ae7452d7937c8362828a6b0c37aca0",
+      "locations": [
+        "ios/CherriApp/Editor/CherriEditorView.swift",
+        "ios/CherriApp/Editor/CherriSourceNavigation.swift",
+        "ios/CherriApp/Resources/en.lproj/EditorNavigation.strings",
+        "ios/CherriApp/Resources/he.lproj/EditorNavigation.strings",
+        "ios/CherriTests/CherriSourceNavigationTests.swift",
+        "ios/CherriUITests/CherriDefinitionNavigationUITests.swift"
+      ],
+      "reason": "The existing Definition control only displayed coordinates and did not select or reveal the declaration.",
+      "change": "Validate the original source/caret snapshot, local bridge target and exact UTF-16 boundaries before changing CodeEditor.Position and revealing the target in the original selectable UITextView. Preserve compiler semantics, dependency pins and source bytes; add native keyboard action and English/Hebrew accessible messages.",
+      "evidence": "docs/language-v2/evidence/native-definition-navigation-20261204/ retains original per-run JSON, exact method IDs and raw artifact path/hash inventory. Range, compiler, localization and original-editor selection/viewport methods passed in preserved attempts. UI04's exact product method passed.",
+      "note": "UI04's overall runner remains FAIL because its app-Documents persistence guard found no new local file. A separately recorded later OS File Provider readback observed the exact 322-byte synthetic result; the missing provider before-inventory is not reconstructed. Earlier failed attempts are preserved. No full formal, combined-source, physical-device or release pass is claimed."
+    },
+    {
+      "name": "Optional identity-scoped discovery of the original native editor",
+      "firstForkCommit": "8294e02869f8dee667ce4124e5be0d0eea14f5e3",
+      "locations": [
+        "ios/CherriApp/Editor/CherriEditorView.swift",
+        "ios/CherriApp/Editor/CherriSourceNavigation.swift",
+        "ios/CherriTests/CherriSourceNavigationTests.swift"
+      ],
+      "reason": "Native source-history integration needs the original UITextView and UndoManager for the current document without constructing or searching for a second editor.",
+      "change": "Expose an optional callback and explicit document identity through the existing navigation anchor. Require exact source, nearest unique selectable editor and same window; retain UIKit objects weakly and redeliver when document identity changes. No delegate replacement, source mutation or action-sequence increment.",
+      "evidence": "The actual original-CodeEditor discovery method passed in native-undo01. Exact test identity, source hashes and original result are preserved under docs/language-v2/evidence/native-definition-navigation-20261204/. Root-owned source Undo test methods in that run remain separately attributed.",
+      "note": "The callback is an integration point only. This feature does not duplicate or install the root-owned CherriNativeEditorSession or CherriSourceUndoHistory. Their source and acceptance are maintained separately."
+    },
+    {
+      "name": "Native action palette search, Hebrew chrome and guarded keyboard selection",
+      "firstForkCommit": "0e4c66b7cfa4d652f47c58a390b85ed3cd531294",
+      "locations": [
+        "ios/CherriApp/Editor/ActionPaletteView.swift",
+        "ios/CherriApp/Editor/ActionPaletteSearch.swift",
+        "ios/CherriApp/Editor/ActionPaletteLocalization.swift",
+        "ios/CherriApp/Resources/en.lproj/ActionPalette.strings",
+        "ios/CherriApp/Resources/he.lproj/ActionPalette.strings",
+        "ios/CherriTests/ActionPaletteSearchTests.swift",
+        "ios/CherriTests/ActionPaletteLocalizationTests.swift",
+        "ios/NativeActionPaletteAcceptance",
+        "ios/project-action-palette-acceptance.yml",
+        "docs/language-v2/native-action-palette-20261204.md",
+        "docs/language-v2/evidence/native-action-palette-20261204"
+      ],
+      "reason": "The original native palette omitted compiler Shortcuts identifiers from search, lacked Hebrew chrome and treated catalog grouping, empty results and keyboard selection incompletely.",
+      "change": "Search only the original compiler/provider rows by name, identifier and supplied metadata; preserve aliases with array indices and stable ranking. Group only existing categories, display true catalog counts, retain unavailable provider rows and the original activation/insertion guards. Add native search keyboard handling, Hebrew chrome, code LTR and accessibility sizing. Preserve the original source-edit callbacks and every existing accessibility identifier.",
+      "evidence": "Actual unchanged06bc compiler --actions-json:505 rows, SHA256 db38d60757f43274bafb1ce75ce3801eea2b1bfbd27fb69018e997a519344966. Final search helper:10 actual search cases PASS at attempt03, with9 unchanged method bodies reused for the final test source; final async real-catalog case reran alone and PASS at attempt04. Three unchanged localization cases PASS at attempt02. Original archive ae15589ca82c0c0cd8a7183de1100f2189f630e3f4dd38a970952f4770a6e8e1 and final catalog/typecheck archive fb145aa4af4d9b0d8d17669f573010fbebcf055d262691d66ed087f0f2e5fbb2 preserve original streams, input hashes and failures. iOS SDK typecheck receipt acf6b284fed9ce1439790e8d74efaa6cd27164ce078587061f53090881bda8e6 uses the actual Cherri module and original compiler/provider model source hashes, without stubs. Independent bounded source review242cf878b708d38a7810602628ed94ebdf44232c306ef0430365dd7d19a63f3b binds production and the preceding synchronous test form; final test-only async delta is separately executed and retained.",
+      "note": "Append this record only after publishing the actual implementation SHA. Preserve all201 prior infrastructure records and all other registry fields. Native UI cases are prepared, not executed at this checkpoint; Foundation and SDK typecheck do not establish iPhone/iPad focus, keyboard, insertion, provider runtime, full acceptance or release. Read-only native cases preserve the original shared fixture. Insertion requires a separately created document and its own exact-file evidence. Compiler semantics, CodeEditorView, primary schemes/collectors, original fixture helper and provider/catalog resources are unchanged. Retain the initial XCTest overlay setup failure, the real Hebrew normalization failure and the first dual-header SDK typecheck failure."
+    },
+    {
+      "name": "Generated-contract native group depth and identity parity",
+      "firstForkCommit": "7bf3eff1aa0b227e9c3208db3e2e548b9e398dbe",
+      "locations": [
+        "ios/CherriApp/Preview/NativeShortcutPresentation.swift",
+        "ios/CherriTests/NativeShortcutLayoutParityTests.swift",
+        "docs/apple-runtime/native-group-layout-parity-20261204/README.md"
+      ],
+      "reason": "Prevent opaque or non-group actions with control-flow-shaped parameters from indenting later native cards, and prevent mismatched families, duplicate identities or Boolean modes from altering valid group nesting.",
+      "change": "Use the existing generated action layout contract and canonical identifier prefix normalization to govern the native stack. Require exact UTF-8 group identity and matching action family for middle/end markers, require a nonempty middle template, and preserve all rows, raw parameters, UUID references and original controlMode values.",
+      "evidence": "Actual Darwin Foundation/XCTest comparison on Mac1, original receipt SHA256 363055afbd5f792db33b54702f96fd716093d3c1a00da5b1bca3a84a06b537eb: both Swift compiles exit0; original five failed methods plus one valid nested pass (six assertion failures), candidate six distinct passes with zero skips. Same tests b2742ff4eaae11dcf8950e6c08f431e39d06b2a6efbec2fb6a4797aac910c6b3 and unchanged generated Bundle.main resource e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf. Independent execution review SHA256 9582e501bf2704a2b6cb4f20511e0f5c9a9ff74ae4cdce252a479a1c5bd670ce.",
+      "note": "Metadata child of the stable implementation; original setup failures and raw result statuses are preserved. Bounded native model depth/stack evidence only, with no iOS UI, Cherri compiler, performance, full-suite, final S/D/C or TestFlight claim. Generated resource/source pins and compiler/source-edit semantics are unchanged. This successor is outside the four frozen supplementary UI scopes and primary S must not await it."
+    },
+    {
+      "name": "Boolean-safe derived native control modes and original title fallback",
+      "firstForkCommit": "5175d7fb890b93b56af49b4cc0dffa833812f582",
+      "locations": [
+        "ios/CherriApp/Preview/NativeShortcutPresentation.swift",
+        "ios/CherriTests/NativeShortcutLayoutParityTests.swift",
+        "docs/apple-runtime/native-boolean-control-mode-20261204/README.md"
+      ],
+      "reason": "The group stack rejected plist Booleans, but derived controlMode still exposed true as integer1 to WorkflowAction and groupTitle, allowing the native conditional title to become Otherwise.",
+      "change": "Return nil for the derived mode of a CFBoolean while preserving its raw parameter and all other decoding behavior. Preserve the six existing methods with only the declared Boolean expectation correction; add one title-contract method using the original SwiftShortcuts model and exact unchanged private title-function projection.",
+      "evidence": "Actual Mac1 Darwin Foundation/XCTest original receipt SHA256 bcdc58df4c2b14f1aa75cd441398e620454349c14f90137e6edd966c87e068af: both Swift compiles0; baseline two Boolean methods fail plus five pass (seven assertions), candidate seven distinct methods pass with zero skips. Model79def06bcb543e8054cf2d4e264ed131deffe409bc331091b8f3d8f1f7968ea4; tests8750037c39954047209c9b9256505706cd6d3533c0c303513d2242743087de05; original d95c SwiftShortcuts Git blobs and unchanged generated resource e5d7c9b0 bound in the proof.",
+      "note": "Separate metadata child of a stable successor; prior7bf3/6c1 history remains intact. The title test is a projection plus library fallback, not full SwiftUI or metadata/catalog branch execution. Two web setup failures retain zero executed cases; a pre-driver Foundation launch failure is also preserved. No compiler/source semantics, catalog pins, main/deploy/TestFlight or primary S gate changes."
     }
   ]
 }

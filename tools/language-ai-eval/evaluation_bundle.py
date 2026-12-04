@@ -14,6 +14,7 @@ import hmac
 import json
 import os
 from pathlib import Path
+import platform
 import re
 import secrets
 import shutil
@@ -55,8 +56,11 @@ PROVIDER = {"model": MODEL, "api_version": API_VERSION,
 # V1 remains the historical reviewed profile. V2 is selected explicitly and
 # cannot seal or load a real bundle until the exact native compiler is reviewed.
 V2_PROFILE = "fresh-six-exact-instances/v2"
-V2_COMPILER_SOURCE = "57b6d919757e1d0262993c6f11c6dc1cd17d6177"
-V2_COMPILER_SHA256 = "5a1c0922925a8f3fb001052c7077f3a1df242c4cb8f04609d06f432d84683f5a"
+# These former v2 identities are historical provenance, never a fallback.
+HISTORICAL_V2_COMPILER_SOURCE = "57b6d919757e1d0262993c6f11c6dc1cd17d6177"
+HISTORICAL_V2_COMPILER_SHA256 = "5a1c0922925a8f3fb001052c7077f3a1df242c4cb8f04609d06f432d84683f5a"
+V2_COMPILER_MANIFEST = "skills/cherri-shortcuts/compatibility-manifest.json"
+V2_COMPILER_REPOSITORY = "https://github.com/davidpovarsky/cherri.git"
 # Reviewed pre-cohort correction: the Legacy raw-string table row in the V2
 # guide. Keep the historical V1 guide policy and its retained fixtures intact.
 V2_GUIDE_HASHES = {
@@ -97,12 +101,61 @@ def unique_json(raw):
                       parse_constant=lambda _: (_ for _ in ()).throw(BundleError("NONFINITE_JSON")))
 
 
-def reviewed_profile(name, *, require_compiler=False):
+def committed_compiler(implementation_sha):
+    """Resolve the reviewed compiler only from the final consumer's Git object.
+
+    This fixed source dependency is separate from the seven producer files.
+    The pre-C manifest producer authenticates a clean native Linux/ARM64 S
+    binary; C's sole parent is S. No working-file, environment or CLI tuple
+    can replace the committed compilerCommit/compilerBinarySHA256 literals.
+    """
+    require(isinstance(implementation_sha, str) and
+            re.fullmatch(r"[0-9a-f]{40}", implementation_sha) is not None,
+            "UNREVIEWED_PROFILE_COMPILER")
+    require(platform.system() == "Linux" and platform.machine().lower() in ("aarch64", "arm64"),
+            "V2_COMPILER_REQUIRES_LINUX_ARM64")
+    repository = Path(__file__).resolve().parents[2]
+    git = lambda *args: subprocess.check_output(
+        ["git", "--no-replace-objects", *args], cwd=repository, timeout=15)
+    entry = git("ls-tree", "-z", implementation_sha, "--", V2_COMPILER_MANIFEST)
+    require(isinstance(entry, bytes) and entry.count(b"\0") == 1 and entry.endswith(b"\0")
+            and entry.count(b"\t") == 1, "COMPILER_MANIFEST_GIT_ENTRY")
+    metadata, relative = entry[:-1].split(b"\t")
+    fields = metadata.split(b" ")
+    require(relative == V2_COMPILER_MANIFEST.encode() and len(fields) == 3
+            and fields[0] == b"100644" and fields[1] == b"blob"
+            and re.fullmatch(rb"[0-9a-f]{40}", fields[2]) is not None,
+            "COMPILER_MANIFEST_GIT_ENTRY")
+    raw = git("show", implementation_sha + ":" + V2_COMPILER_MANIFEST)
+    require(isinstance(raw, bytes) and 0 < len(raw) <= 65536
+            and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest().encode() == fields[2],
+            "COMPILER_MANIFEST_GIT_BYTES")
+    manifest = unique_json(raw.decode("utf-8"))
+    # The committed producer emits finite, UTF-8 encodable JSON. Validate that
+    # representation without requiring its human-readable whitespace to match.
+    canonical(manifest)
+    require(isinstance(manifest, dict), "UNREVIEWED_PROFILE_COMPILER")
+    source = manifest.get("compilerCommit")
+    binary = manifest.get("compilerBinarySHA256")
+    require(manifest.get("compilerRepo") == V2_COMPILER_REPOSITORY
+            and isinstance(source, str) and re.fullmatch(r"[0-9a-f]{40}", source) is not None
+            and source != "0" * 40 and source != implementation_sha
+            and isinstance(binary, str) and re.fullmatch(r"[0-9a-f]{64}", binary) is not None
+            and binary != "0" * 64, "UNREVIEWED_PROFILE_COMPILER")
+    parents = git("show", "-s", "--format=%P", implementation_sha)
+    require(parents == (source + "\n").encode(), "COMPILER_MANIFEST_REQUIRES_SOLE_S_PARENT")
+    return {"source_sha": source, "binary_sha256": binary}
+
+
+def reviewed_profile(name, *, require_compiler=False, implementation_sha=None):
     require(name in (PROFILE, V2_PROFILE), "BUNDLE_PROFILE")
     current = name == V2_PROFILE
-    compiler = {"source_sha": V2_COMPILER_SOURCE if current else COMPILER_SOURCE,
-                "binary_sha256": V2_COMPILER_SHA256 if current else COMPILER_SHA256}
+    # Provider-only readers need no compiler admission. A v2 compiler is
+    # admitted only by the fixed committed authority for an actual C.
+    compiler = None if current else {"source_sha": COMPILER_SOURCE, "binary_sha256": COMPILER_SHA256}
     if require_compiler:
+        if current:
+            compiler = committed_compiler(implementation_sha)
         require(isinstance(compiler["binary_sha256"], str) and
                 re.fullmatch(r"[0-9a-f]{64}", compiler["binary_sha256"]) is not None,
                 "UNREVIEWED_PROFILE_COMPILER")
@@ -414,7 +467,7 @@ def load_bundle(path, require_anchor=True):
     manifest = unique_json(raw)
     require(isinstance(manifest, dict) and raw == canonical(manifest), "MANIFEST_NOT_CANONICAL")
     require(manifest.get("schema") == BUNDLE_SCHEMA, "BUNDLE_PROFILE")
-    profile = reviewed_profile(manifest.get("profile"), require_compiler=True)
+    profile = reviewed_profile(manifest.get("profile"))
     require(manifest.get("provider") == profile["provider"], "PROVIDER_SETTINGS")
     require(manifest.get("budget") == {"max_input_tokens": 12000, "max_output_tokens": 2000}, "EQUAL_BUDGET")
     require(all(type(value) is int for value in manifest["budget"].values()), "TOKEN_CAP_TYPES")
@@ -451,6 +504,8 @@ def load_bundle(path, require_anchor=True):
     require(isinstance(producer_hashes, dict) and set(producer_hashes) == set(profile["producer_files"]), "PRODUCER_INVENTORY")
     for name, expected in producer_hashes.items():
         require(digest(read_regular(Path(__file__).with_name(name))) == expected, "PRODUCER_CHANGED")
+    profile = reviewed_profile(manifest["profile"], require_compiler=True,
+                               implementation_sha=manifest["implementation_sha"])
     guides = {}
     require(manifest.get("guide_sha256") == profile["guide_sha256"], "UNREVIEWED_GUIDE_IDENTITY")
     for arm, expected in profile["guide_sha256"].items():
@@ -573,7 +628,7 @@ def verify_outcome_seal(bundle, record):
 
 
 def create_bundle(output, code_root, compiler, model_receipt, model_response, *, profile=PROFILE):
-    selected = reviewed_profile(profile, require_compiler=True)
+    selected = reviewed_profile(profile)
     output, code_root, compiler = Path(output), Path(code_root).resolve(), Path(compiler)
     require(output.is_absolute() and not output.exists(), "BUNDLE_OUTPUT_MUST_BE_NEW")
     git = lambda *args: subprocess.check_output(["git", "--no-replace-objects", *args], cwd=code_root, timeout=15)
@@ -582,6 +637,7 @@ def create_bundle(output, code_root, compiler, model_receipt, model_response, *,
     require(re.fullmatch(r"[0-9a-f]{40}", head) is not None, "SOURCE_HEAD")
     producer_root = code_root / "tools" / "language-ai-eval"
     require(producer_root.resolve() == Path(__file__).parent.resolve(), "SEALER_NOT_FROM_FROZEN_SOURCE")
+    selected = reviewed_profile(profile, require_compiler=True, implementation_sha=head)
     hashes = {}
     for name in selected["producer_files"]:
         raw = read_regular(producer_root / name)

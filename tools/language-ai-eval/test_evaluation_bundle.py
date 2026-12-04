@@ -420,6 +420,10 @@ class ProvenanceControls(unittest.TestCase):
         compiler = self.root / ("nonexecutable-compiler-control-" + version)
         compiler.write_bytes(b"synthetic compiler control; never execute\n")
         compiler_hash = eb.digest(compiler.read_bytes())
+        # Synthetic committed C->S authority; this compiler is never executed.
+        frozen[repository / eb.V2_COMPILER_MANIFEST] = eb.canonical({
+            "compilerRepo": eb.V2_COMPILER_REPOSITORY, "compilerCommit": "e"*40,
+            "compilerBinarySHA256": compiler_hash})
         model = {"id": eb.MODEL, "created_at": "2026-09-28T00:00:00Z", "lifecycle": "active"}
         model_raw = eb.canonical(model)
         response = self.root / ("synthetic-model-response-" + version)
@@ -437,13 +441,20 @@ class ProvenanceControls(unittest.TestCase):
                 return b""
             if arguments == ["rev-parse", "HEAD"]:
                 return b"cccccccccccccccccccccccccccccccccccccccc\n"
+            if arguments == ["ls-tree", "-z", "c"*40, "--", eb.V2_COMPILER_MANIFEST]:
+                raw = frozen[repository / eb.V2_COMPILER_MANIFEST]
+                blob = eb.hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+                return ("100644 blob " + blob + "\t" + eb.V2_COMPILER_MANIFEST + "\0").encode()
+            if arguments == ["show", "-s", "--format=%P", "c"*40]:
+                return ("e"*40 + "\n").encode()
             if len(arguments) == 2 and arguments[0] == "show":
                 path = repository / arguments[1].split(":", 1)[1]
                 return frozen[path] if path in frozen else path.read_bytes()
             raise AssertionError("unexpected synthetic source operation")
         with mock.patch.object(eb, "read_regular", side_effect=reviewed_input), \
              mock.patch.object(eb, "COMPILER_SHA256", compiler_hash), \
-             mock.patch.object(eb, "V2_COMPILER_SHA256", compiler_hash), \
+             mock.patch.object(eb.platform, "system", return_value="Linux"), \
+             mock.patch.object(eb.platform, "machine", return_value="aarch64"), \
              mock.patch.object(eb.secrets, "token_bytes", return_value=bytes(range(32))) as seed, \
              mock.patch.object(eb.subprocess, "check_output", side_effect=git_control):
             try:
@@ -481,15 +492,21 @@ class ProvenanceControls(unittest.TestCase):
 
     def test_v2_unreviewed_compiler_blocks_before_source_seed_or_output_creation(self):
         output = self.root / "must-not-exist"
-        with mock.patch.object(eb, "V2_COMPILER_SHA256", None), \
+        repository = Path(eb.__file__).resolve().parents[2]
+        with mock.patch.object(eb, "committed_compiler",
+                               side_effect=eb.BundleError("UNREVIEWED_PROFILE_COMPILER")) as authority, \
              mock.patch.object(eb.secrets, "token_bytes") as seed, \
-             mock.patch.object(eb.subprocess, "check_output") as git, \
+             mock.patch.object(eb.subprocess, "check_output",
+                               side_effect=[b"", ("c"*40 + "\n").encode()]) as git, \
              mock.patch.object(eb, "crypto") as crypto:
             with self.assertRaisesRegex(eb.BundleError, "UNREVIEWED_PROFILE_COMPILER"):
-                eb.create_bundle(output, self.root, self.root/"absent", self.root/"absent",
+                eb.create_bundle(output, repository, self.root/"absent", self.root/"absent",
                                  self.root/"absent", profile=eb.V2_PROFILE)
+            authority.assert_called_once_with("c"*40)
+            # Clean HEAD is read before its committed authority. No source,
+            # compiler, output or secret material is produced on refusal.
+            self.assertEqual(git.call_count, 2)
             seed.assert_not_called()
-            git.assert_not_called()
             crypto.assert_not_called()
         self.assertFalse(output.exists())
 
@@ -506,7 +523,8 @@ class ProvenanceControls(unittest.TestCase):
                 self.assertEqual(manifest["retry_limit"], 0)
                 self.assertEqual(manifest["task_ids"], list(eb.TASK_IDS))
                 self.assertEqual(len(eb.request_sequence(bundle)), 12)
-                self.assertEqual(manifest["compiler"], eb.reviewed_profile(profile)["compiler"])
+                self.assertEqual(manifest["compiler"], eb.reviewed_profile(
+                    profile, require_compiler=True, implementation_sha=manifest["implementation_sha"])["compiler"])
                 suites.append(eb.canonical(bundle["suite"]))
                 mode = (bundle["root"] / "compiler.exe").stat().st_mode
                 if eb.os.name == "posix":
@@ -541,6 +559,14 @@ class ProvenanceControls(unittest.TestCase):
                               "-in", bundle["root"]/"manifest.json", "-out", bundle["root"]/"signature.bin")
                     with self.assertRaisesRegex(eb.BundleError, error):
                         eb.load_bundle(bundle["root"], require_anchor=False)
+
+    def test_loaded_v2_bundle_rejoins_authority_instead_of_trusting_its_signed_tuple(self):
+        with self.prepared_profile_control(eb.V2_PROFILE) as bundle:
+            with mock.patch.object(eb, "committed_compiler",
+                                   side_effect=eb.BundleError("UNREVIEWED_PROFILE_COMPILER")) as authority:
+                with self.assertRaisesRegex(eb.BundleError, "UNREVIEWED_PROFILE_COMPILER"):
+                    eb.load_bundle(bundle["root"], require_anchor=False)
+                authority.assert_called_once_with(bundle["manifest"]["implementation_sha"])
 
     def test_v1_manifest_relabel_does_not_reuse_its_original_signature(self):
         with self.prepared_profile_control(eb.PROFILE) as bundle:

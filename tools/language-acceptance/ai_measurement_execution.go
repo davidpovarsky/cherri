@@ -39,6 +39,7 @@ var aiMeasurementSources = func() []string {
 	var names = []string{
 		"docs/agent-technical-reference.md", "docs/language-v2/language-guide.md",
 		"go.mod", "go.sum",
+		"skills/cherri-shortcuts/compatibility-manifest.json",
 		"tests/language-v2/acceptance-contract.json",
 		"tests/language-v2/repair-regression-plan.json",
 		"tests/language-v2/backend-recovery-gates.json",
@@ -77,6 +78,7 @@ var aiMeasurementSources = func() []string {
 		"tools/language-ai-eval/runner.py",
 		"tools/language-ai-eval/tasks.json",
 		"tools/language-ai-eval/test_anthropic_adapter.py",
+		"tools/language-ai-eval/test_committed_compiler.py",
 		"tools/language-ai-eval/test_evaluation_bundle.py",
 		"tools/language-ai-eval/test_evaluation_intake.py",
 		"tools/language-ai-eval/test_graph_validator.py",

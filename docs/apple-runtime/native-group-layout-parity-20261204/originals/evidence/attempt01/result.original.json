@@ -1,0 +1,250 @@
+{
+  "UIAcceptance": false,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--find",
+        "swiftc"
+      ],
+      "elapsedSeconds": 0.007605,
+      "exitCode": 0,
+      "name": "swift-path",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/swift-path.stderr.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 94,
+        "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/swift-path.stdout.original.log",
+        "sha256": "d7169a86b1252865dcd21df69011451b7e64416aac297516eb7b717d58af7c89"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "elapsedSeconds": 0.00554,
+      "exitCode": 0,
+      "name": "sdk-path",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/sdk-path.stderr.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 99,
+        "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/sdk-path.stdout.original.log",
+        "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-platform-path"
+      ],
+      "elapsedSeconds": 0.005546,
+      "exitCode": 0,
+      "name": "platform-path",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/platform-path.stderr.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 69,
+        "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/platform-path.stdout.original.log",
+        "sha256": "f3f7dcc2236fc976972e880973b0a07e3fb328eae80d1f2823373852d29b3f90"
+      }
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "--version"
+      ],
+      "elapsedSeconds": 0.123169,
+      "exitCode": 0,
+      "name": "swift-version",
+      "stderr": {
+        "bytes": 30,
+        "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/swift-version.stderr.original.log",
+        "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+      },
+      "stdout": {
+        "bytes": 98,
+        "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/swift-version.stdout.original.log",
+        "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+      }
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "5",
+        "-Onone",
+        "-D",
+        "NATIVE_LAYOUT_PARITY_STANDALONE",
+        "-module-name",
+        "CherriNativeLayoutParityProof",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/.build/module-cache",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-framework",
+        "XCTest",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/original/NativeShortcutPresentation.swift",
+        "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift",
+        "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/main.swift",
+        "-o",
+        "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/original/NativeLayoutParityProof.app/Contents/MacOS/NativeLayoutParityProof"
+      ],
+      "elapsedSeconds": 7.279137,
+      "exitCode": 1,
+      "name": "original-compile",
+      "stderr": {
+        "bytes": 36766,
+        "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/original-compile.stderr.original.log",
+        "sha256": "60a355ef41db3cb228d07981a186d29ff65963d970a44b65ddf035887d5d0792"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/original-compile.stdout.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "compilerExecution": false,
+  "evidence": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01",
+  "finishedAt": "2026-12-04T09:15:33.646056+00:00",
+  "iOSAppBuild": false,
+  "inputManifestSHA256": "50690fc2b4b15b4519f2bd364e194e5a626ae0e09b66bcb8e0050279f796fe7a",
+  "inputsAfter": {
+    "inputs/NativeShortcutLayoutParityTests.swift": {
+      "bytes": 7759,
+      "sha256": "b2742ff4eaae11dcf8950e6c08f431e39d06b2a6efbec2fb6a4797aac910c6b3"
+    },
+    "inputs/candidate/NativeShortcutPresentation.swift": {
+      "bytes": 3984,
+      "sha256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b"
+    },
+    "inputs/main.swift": {
+      "bytes": 1107,
+      "sha256": "32c4578cbea1d608488e5e0fcd66036783752b5796224f16bbca500bc1380268"
+    },
+    "inputs/original/NativeShortcutPresentation.swift": {
+      "bytes": 2849,
+      "sha256": "b1c1398e8e5875330116d16096eebf8ba9f3a0ffea8047af3b6263c6f03c9b80"
+    },
+    "inputs/presentation.json": {
+      "bytes": 10813,
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf"
+    },
+    "proof_driver.py": {
+      "bytes": 7999,
+      "sha256": "e32728c0e96409c1a42e2e2516d7b6f4ccd82e99f99903809e13124e5c92bcd3"
+    }
+  },
+  "inputsBefore": {
+    "inputs/NativeShortcutLayoutParityTests.swift": {
+      "bytes": 7759,
+      "sha256": "b2742ff4eaae11dcf8950e6c08f431e39d06b2a6efbec2fb6a4797aac910c6b3"
+    },
+    "inputs/candidate/NativeShortcutPresentation.swift": {
+      "bytes": 3984,
+      "sha256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b"
+    },
+    "inputs/main.swift": {
+      "bytes": 1107,
+      "sha256": "32c4578cbea1d608488e5e0fcd66036783752b5796224f16bbca500bc1380268"
+    },
+    "inputs/original/NativeShortcutPresentation.swift": {
+      "bytes": 2849,
+      "sha256": "b1c1398e8e5875330116d16096eebf8ba9f3a0ffea8047af3b6263c6f03c9b80"
+    },
+    "inputs/presentation.json": {
+      "bytes": 10813,
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf"
+    },
+    "proof_driver.py": {
+      "bytes": 7999,
+      "sha256": "e32728c0e96409c1a42e2e2516d7b6f4ccd82e99f99903809e13124e5c92bcd3"
+    }
+  },
+  "phases": [
+    {
+      "compile": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "-swift-version",
+          "5",
+          "-Onone",
+          "-D",
+          "NATIVE_LAYOUT_PARITY_STANDALONE",
+          "-module-name",
+          "CherriNativeLayoutParityProof",
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+          "-module-cache-path",
+          "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/.build/module-cache",
+          "-F",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+          "-framework",
+          "XCTest",
+          "-Xlinker",
+          "-rpath",
+          "-Xlinker",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+          "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/original/NativeShortcutPresentation.swift",
+          "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift",
+          "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/main.swift",
+          "-o",
+          "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/original/NativeLayoutParityProof.app/Contents/MacOS/NativeLayoutParityProof"
+        ],
+        "elapsedSeconds": 7.279137,
+        "exitCode": 1,
+        "name": "original-compile",
+        "stderr": {
+          "bytes": 36766,
+          "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/original-compile.stderr.original.log",
+          "sha256": "60a355ef41db3cb228d07981a186d29ff65963d970a44b65ddf035887d5d0792"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/original-compile.stdout.original.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "name": "original",
+      "resourceSHA256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf",
+      "sourceSHA256": "b1c1398e8e5875330116d16096eebf8ba9f3a0ffea8047af3b6263c6f03c9b80",
+      "status": "COMPILE_FAIL",
+      "testMethods": [
+        "testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions",
+        "testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup",
+        "testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups",
+        "testBooleanControlModesRemainRawValuesWithoutChangingHierarchy",
+        "testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference",
+        "testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible"
+      ],
+      "testSourceSHA256": "b2742ff4eaae11dcf8950e6c08f431e39d06b2a6efbec2fb6a4797aac910c6b3"
+    }
+  ],
+  "schema": "cherri-native-layout-parity-foundation-proof/1",
+  "sourceBase": "d637de748bc11fcdd56bff87f4e342e8d5bb3e71",
+  "sourceBytesPreserved": true,
+  "startedAt": "2026-12-04T09:15:26.222202+00:00",
+  "status": "INCOMPLETE",
+  "workspace": "/Users/m1/builds/cherri-native-layout-parity-67096aab/source"
+}

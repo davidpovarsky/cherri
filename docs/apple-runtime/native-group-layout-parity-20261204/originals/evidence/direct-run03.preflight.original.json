@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-04T09:22:48.083790+00:00",
+  "diskMarginBytes": 2147483648,
+  "expectedIncrementalBytesAtMost": 262144000,
+  "freeBytes": 56275402752,
+  "freeInactiveSpeculativePageBytes": 3834937344,
+  "incrementalDiskBudgetBytes": 1073741824,
+  "lockPath": "/Users/m1/.local/state/mac-storage/locks/f6727d8e4ff55aef22abf3c1.workspace.lock",
+  "manifestSHA256": "db7b42b17aa43d0a430014e5df727e1a6ed501de27cbb74a74bf65953c9724b5",
+  "memoryPressureOutput": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 45%\n",
+  "noSharedSourceCacheOrSimulator": true,
+  "processes": [
+    {
+      "elapsed": "21:15:00",
+      "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xctest",
+      "mentionsOurWorkspace": false,
+      "pid": 35147,
+      "ppid": 34699,
+      "selectedArguments": {}
+    }
+  ],
+  "route": "coordinated compatible isolated Foundation CLI; no global compiler ceiling",
+  "source": "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/proof-v2",
+  "vmStatOutput": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     6536.\nPages active:                                 228362.\nPages inactive:                               226423.\nPages speculative:                              1107.\nPages throttled:                                   0.\nPages wired down:                             381763.\nPages purgeable:                                1044.\n\"Translation faults\":                    42624520602.\nPages copy-on-write:                      1110559818.\nPages zero filled:                       19067577285.\nPages reactivated:                        2749985502.\nPages purged:                              138677137.\nFile-backed pages:                            149237.\nAnonymous pages:                              306655.\nPages stored in compressor:                   558288.\nPages occupied by compressor:                 170857.\nDecompressions:                           2294938818.\nCompressions:                             3369969290.\nPageins:                                  2126857046.\nPageouts:                                    9323162.\nSwapins:                                    34628856.\nSwapouts:                                   42679239.\n",
+  "workspace": "/Users/m1/builds/cherri-native-layout-parity-67096aab/source"
+}

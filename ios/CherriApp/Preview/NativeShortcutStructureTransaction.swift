@@ -6,7 +6,7 @@ extension NativeShortcutStructureEditor {
                       transaction: CherriPreviewEditTransaction,
                       operations: CherriPreviewEditTransaction.Operations,
                       isCurrent: () -> Bool,
-                      publish: (String, CompiledShortcut) -> Void) async throws -> Bool {
+                      publish: (String, CompiledShortcut) throws -> Void) async throws -> Bool {
         guard !Task.isCancelled, isCurrent() else { return false }
         let original = transaction.original
         let plan = try NativeShortcutStructureEditor(compiled: original).plan(operation)
@@ -28,7 +28,7 @@ extension NativeShortcutStructureEditor {
         }
         try plan.verify(rebuilt.plist)
         guard !Task.isCancelled, isCurrent() else { return false }
-        publish(source, rebuilt)
+        try publish(source, rebuilt)
         return true
     }
 }

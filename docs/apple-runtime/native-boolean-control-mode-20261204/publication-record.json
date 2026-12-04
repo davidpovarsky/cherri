@@ -1,0 +1,23 @@
+{
+  "schema": "cherri-native-boolean-control-mode-publication/1",
+  "repository": "davidpovarsky/cherri",
+  "branch": "supplementary/native-control-mode-67096aab",
+  "canonicalCommit": "5175d7fb890b93b56af49b4cc0dffa833812f582",
+  "parent": "6c1ba33294c95990f588c3e0c8c651bb7cb01f4a",
+  "tree": "51b17f93c1b27ff8186ab2c9a5cd425b485e2fbd",
+  "localCommit": "c02b2f7d9d5138f1835dd7ac0d03ff4659f10fc7",
+  "wholeTreeMatched": true,
+  "canonicalSourceReadback": [
+    {
+      "path": "ios/CherriApp/Preview/NativeShortcutPresentation.swift",
+      "gitBlob": "c166cef9b970560f92e89d54949fbdd0a6f3caa3",
+      "contentMatched": true
+    },
+    {
+      "path": "ios/CherriTests/NativeShortcutLayoutParityTests.swift",
+      "gitBlob": "9438983eb6ae0aeed921b58263653c997befe797",
+      "contentMatched": true
+    }
+  ],
+  "scope": "Selected public commit/tree/source identity, without author contact fields. Publication readback does not add runtime qualification."
+}

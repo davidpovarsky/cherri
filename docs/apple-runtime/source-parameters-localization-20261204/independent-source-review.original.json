@@ -1,0 +1,127 @@
+{
+  "checks": {
+    "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift": true,
+    "ios/CherriApp/Preview/NativeSourceParameterText.swift": true,
+    "ios/CherriApp/Resources/en.lproj/SourceParameters.strings": true,
+    "ios/CherriApp/Resources/he.lproj/SourceParameters.strings": true,
+    "ios/NativeSourceParameterLocalizationAcceptance/NativeSourceParameterLocalizationUITests.swift": true,
+    "ios/NativeSourceParameterLocalizationAcceptance/manifest.json": true,
+    "ios/project-source-parameters-acceptance.yml": true,
+    "receiptDigest": true,
+    "binaryPair": true,
+    "truePass": true,
+    "sourcePreserved": true,
+    "selectedTestExit": true,
+    "allCommandsExit0": true,
+    "oldRegistryUnchanged": true,
+    "exactThreeNewRows": true,
+    "priorFailuresRetained": true,
+    "sameCausalTest03And04": true,
+    "fixtureBytes80": true,
+    "onePassedCase": true,
+    "oldBoardPrefixPreserved": true,
+    "expectedFailuresZero": true,
+    "prerequisiteAccepted:ios/CherriApp/Preview/NativeShortcutPreview.swift": true,
+    "prerequisiteAccepted:ios/scripts/run_native_workspace_acceptance.py": true
+  },
+  "bindings": {
+    "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift": {
+      "published": "7be886fa45fa2bc745c831ee8e111172de9282a38b32cfb3ce7a948f538f9189",
+      "working": "7be886fa45fa2bc745c831ee8e111172de9282a38b32cfb3ce7a948f538f9189",
+      "accepted": "7be886fa45fa2bc745c831ee8e111172de9282a38b32cfb3ce7a948f538f9189",
+      "declared": "7be886fa45fa2bc745c831ee8e111172de9282a38b32cfb3ce7a948f538f9189"
+    },
+    "ios/CherriApp/Preview/NativeSourceParameterText.swift": {
+      "published": "4251c41569609ef6fe9501885c0c978f6cc3f233a4ae063ae509ae241036a6b2",
+      "working": "4251c41569609ef6fe9501885c0c978f6cc3f233a4ae063ae509ae241036a6b2",
+      "accepted": "4251c41569609ef6fe9501885c0c978f6cc3f233a4ae063ae509ae241036a6b2",
+      "declared": "4251c41569609ef6fe9501885c0c978f6cc3f233a4ae063ae509ae241036a6b2"
+    },
+    "ios/CherriApp/Resources/en.lproj/SourceParameters.strings": {
+      "published": "8abe4540d32774090fd6d9e27662417adc39f99a5e9d26134bd3fa58cf30d3c2",
+      "working": "8abe4540d32774090fd6d9e27662417adc39f99a5e9d26134bd3fa58cf30d3c2",
+      "accepted": "8abe4540d32774090fd6d9e27662417adc39f99a5e9d26134bd3fa58cf30d3c2",
+      "declared": "8abe4540d32774090fd6d9e27662417adc39f99a5e9d26134bd3fa58cf30d3c2"
+    },
+    "ios/CherriApp/Resources/he.lproj/SourceParameters.strings": {
+      "published": "85069049ef69a6d0803bffc2f19451af182217228f6b627f9d60dcb7a30fd61d",
+      "working": "85069049ef69a6d0803bffc2f19451af182217228f6b627f9d60dcb7a30fd61d",
+      "accepted": "85069049ef69a6d0803bffc2f19451af182217228f6b627f9d60dcb7a30fd61d",
+      "declared": "85069049ef69a6d0803bffc2f19451af182217228f6b627f9d60dcb7a30fd61d"
+    },
+    "ios/NativeSourceParameterLocalizationAcceptance/NativeSourceParameterLocalizationUITests.swift": {
+      "published": "802d969510938c945c5fd4b1610d3aa7ea50e7cf701940b8d340e5549895b0a3",
+      "working": "802d969510938c945c5fd4b1610d3aa7ea50e7cf701940b8d340e5549895b0a3",
+      "accepted": "802d969510938c945c5fd4b1610d3aa7ea50e7cf701940b8d340e5549895b0a3",
+      "declared": "802d969510938c945c5fd4b1610d3aa7ea50e7cf701940b8d340e5549895b0a3"
+    },
+    "ios/NativeSourceParameterLocalizationAcceptance/manifest.json": {
+      "published": "f87c4e0b9b2d0d5e8dca254371316fd948f15e47a50519543345617d9a60d776",
+      "working": "f87c4e0b9b2d0d5e8dca254371316fd948f15e47a50519543345617d9a60d776",
+      "accepted": "f87c4e0b9b2d0d5e8dca254371316fd948f15e47a50519543345617d9a60d776",
+      "declared": "f87c4e0b9b2d0d5e8dca254371316fd948f15e47a50519543345617d9a60d776"
+    },
+    "ios/project-source-parameters-acceptance.yml": {
+      "published": "ca50cf4a811adc0dd60be8545c5493536b0b5785f63b346aea4461f9ad89729c",
+      "working": "ca50cf4a811adc0dd60be8545c5493536b0b5785f63b346aea4461f9ad89729c",
+      "accepted": "ca50cf4a811adc0dd60be8545c5493536b0b5785f63b346aea4461f9ad89729c",
+      "declared": "ca50cf4a811adc0dd60be8545c5493536b0b5785f63b346aea4461f9ad89729c"
+    }
+  },
+  "priorAttempts": [
+    {
+      "attempt": "01",
+      "status": "FAIL",
+      "failedTests": 1,
+      "testSHA": "6c38f34425c483753bf61e77c5278fc03a4553d5bb778edd32e075f93681867f"
+    },
+    {
+      "attempt": "02",
+      "status": "FAIL",
+      "failedTests": 1,
+      "testSHA": "6c38f34425c483753bf61e77c5278fc03a4553d5bb778edd32e075f93681867f"
+    },
+    {
+      "attempt": "03",
+      "status": "FAIL",
+      "failedTests": 1,
+      "testSHA": "802d969510938c945c5fd4b1610d3aa7ea50e7cf701940b8d340e5549895b0a3"
+    }
+  ],
+  "schema": "cherri.supplementary-source-handoff-review/v1",
+  "reviewer": "/root/actions_pack",
+  "recordedUTC": "2026-12-04T08:16:54.333123+00:00",
+  "reviewedImplementation": {
+    "commit": "34b1f289107d8e3df50e5989188ea25c019654d4",
+    "parent": "f784438e34cf356b3d4167d74217eba6c472d8fa",
+    "tree": "49b35b38b68dab49086baa04f6fe6fc99cc47930",
+    "branch": "supplementary/source-parameters-hebrew-67096aab",
+    "sourceSHA256": {
+      "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift": "7be886fa45fa2bc745c831ee8e111172de9282a38b32cfb3ce7a948f538f9189",
+      "ios/CherriApp/Preview/NativeSourceParameterText.swift": "4251c41569609ef6fe9501885c0c978f6cc3f233a4ae063ae509ae241036a6b2",
+      "ios/CherriApp/Resources/en.lproj/SourceParameters.strings": "8abe4540d32774090fd6d9e27662417adc39f99a5e9d26134bd3fa58cf30d3c2",
+      "ios/CherriApp/Resources/he.lproj/SourceParameters.strings": "85069049ef69a6d0803bffc2f19451af182217228f6b627f9d60dcb7a30fd61d",
+      "ios/NativeSourceParameterLocalizationAcceptance/NativeSourceParameterLocalizationUITests.swift": "802d969510938c945c5fd4b1610d3aa7ea50e7cf701940b8d340e5549895b0a3",
+      "ios/NativeSourceParameterLocalizationAcceptance/manifest.json": "f87c4e0b9b2d0d5e8dca254371316fd948f15e47a50519543345617d9a60d776",
+      "ios/project-source-parameters-acceptance.yml": "ca50cf4a811adc0dd60be8545c5493536b0b5785f63b346aea4461f9ad89729c"
+    }
+  },
+  "reviewedEvidenceHashes": {
+    "publication.json": "c5e882c05c9a098f69cbfdbbe6aee26601a41b72daaa9e3797b72c00cfe2c8d1",
+    "product/parameters-hebrew-acceptance-04/receipt.original.json": "b2eb3fc98dd2cf4412e3fd0d1af7a2249bd5f6860dba20871bd24dc044ebc437",
+    "product/parameters-hebrew-acceptance-04/summary.original.json": "cf971e107eb78a7a8798a9795eb1130819c34e4ff38a3c7980b76a0687b0dcda",
+    "product/parameters-hebrew-acceptance-04/tests.original.json": "e1bc4a22c487385bb948fb98662cc0a6a81d7ae856296b15d2162b07ff0a2a40",
+    "README.md": "df87882788cb45a1cfcb0d6448cf901cbd22d88a72115f15dbfbaf2bca34fcba"
+  },
+  "findings": [],
+  "bounds": [
+    "Read-only evidence/source-binding review; no test or build repeated.",
+    "All seven actual code paths equal the canonical commit, local source and accepted receipt. Both prerequisite native code/runner paths also bind to the final receipt.",
+    "One selected native iPad test passed, with no failures, skips or expected failures. The original80-byte fixture and both executable/debug hashes are exact.",
+    "Prior01-03 remain failures; the03 test source is identical to04, supporting the stated causal menu-hit change.",
+    "Seventy-seven actions and202prior infrastructure records and other registry fields are unchanged; exactly3rows append. PROJECT_BOARD retains the entire old byte prefix.",
+    "Current compiler qualification, physical devices/VoiceOver, variable insertion, full edit/persistence and release/TestFlight are explicitly excluded.",
+    "I did not independently view the screenshot or rerun its UI; retained AX/log and source evidence are reviewed."
+  ],
+  "result": "PASS_BOUNDED_HANDOFF_REVIEW"
+}

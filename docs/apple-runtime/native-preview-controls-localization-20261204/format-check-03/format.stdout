@@ -1,0 +1,14 @@
+PASS: both native resource tables have all 39 interface keys
+PASS: all original English labels remain byte exact
+PASS: actual Hebrew workflow title
+PASS: actual Hebrew workflow option
+PASS: existing structure UI selector remains exact
+PASS: actual Hebrew action menu
+PASS: empty dictionary English count is unchanged
+PASS: large English list count preserves original formatting
+PASS: Hebrew byte count
+PASS: Hebrew remaining-items count
+PASS: existing collection accessibility label remains exact
+PASS: authored decomposed Unicode and percent tokens stay byte exact
+PASS: missing interface key has readable fallback
+FORMAT_CHECKS_PASSED=13

@@ -94,19 +94,46 @@ No real seed, provider call or measured outcome is part of this revision.
 
 ## Compiler and environment boundary
 
-Evaluation implementation source and compiler source are distinct identities.
-The current compiler pin is the F01 Boolean-helper repair at source
-`57b6d919757e1d0262993c6f11c6dc1cd17d6177`.
-The exact native binary SHA256 is
-`5a1c0922925a8f3fb001052c7077f3a1df242c4cb8f04609d06f432d84683f5a`.
-It was built from a clean canonical clone with Go1.24.13, CGO disabled,
-Linux/ARM64 and embedded unmodified VCS identity for that exact source. The
-actual pair receipt has SHA256
+Evaluation implementation C and semantic compiler S are distinct identities.
+The current v2 authority is the fixed source path
+`skills/cherri-shortcuts/compatibility-manifest.json` in the exact Git commit C.
+Its `compilerCommit` names S, the sole parent of C, and its
+`compilerBinarySHA256` names the actual clean native Linux/ARM64 S binary.
+The existing manifest producer authenticates that binary's bytes, SHA-256,
+embedded unmodified S identity and native platform before writing this literal.
+Resolver and manifest-producer source changes belong to S before its build;
+C changes only the manifest after the real S pair and Docs D exist. Thus no
+commit must contain its own hash, and no extra evaluation implementation child
+is needed.
+
+Preparation verifies the clean C checkout and its committed regular-file
+manifest object before creating an output directory or seed. Loading resolves
+the same fixed path again from the signed implementation C, checks its Git
+blob identity and sole S parent, and requires the signed compiler tuple and
+copied binary bytes to match. V2 requires a Linux/ARM64 execution host. Missing,
+malformed, wrong-repository or wrong-parent authority fails closed; there is no
+environment/CLI tuple override or historical-pin fallback. The manifest is an
+additional source dependency, separate from the unchanged seven producer
+filenames. The signed compiler object keeps exactly `source_sha` and
+`binary_sha256`; profile, bundle schema and scoring are unchanged.
+
+The former F01 Boolean-helper pin remains historical: source
+`57b6d919757e1d0262993c6f11c6dc1cd17d6177`, binary SHA256
+`5a1c0922925a8f3fb001052c7077f3a1df242c4cb8f04609d06f432d84683f5a`,
+and pair receipt SHA256
 `d26e90977ab77d747e24e41793f5d365fae745efdb7a0e8fd0ec4f0f302353be`.
-Identity pinning and actual twelve-case calibration at the final evaluation
-implementation are separate requirements before a real seed. Preparation and
-loading reject an absent compiler pin with `UNREVIEWED_PROFILE_COMPILER`;
-no environment or CLI override bypasses it.
+That clean Linux/ARM64 pair used Go1.24.13 with CGO disabled. The current S build
+route uses Go1.27.4; its genuine pair receipt must record the actual toolchain,
+platform and VCS identity. Neither the historical pair nor its calibration is
+relabeled as current S. This build-toolchain revision does not change the
+`isolated-defaults-linux/v2` compiler execution environment.
+
+Identity pinning and actual twelve-case calibration at final implementation C
+remain separate mandatory requirements before a real seed. The sealer admits
+the source-pinned binary; the existing operational handoff must also retain
+and check the genuine twelve baseline compilations and independent graph
+replays before it invokes sealing. This change grants no calibration, model
+credit or provider-readiness bypass.
 
 This pre-cohort compiler-pin revision keeps the profile, schema, environment
 and seven-file inventory unchanged. The signed manifest binds the exact

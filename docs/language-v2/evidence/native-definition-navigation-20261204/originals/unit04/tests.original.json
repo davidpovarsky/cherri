@@ -1,0 +1,104 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "D7230AC8-D2DF-4834-83A8-F533BABECD74",
+      "deviceName" : "Cherri complex source acceptance supplementary layout 67096aab iPhone",
+      "modelName" : "iPhone 18 Pro",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "XCTAssertTrue failed",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriTests/CherriNativeEditorUndoContractTests.swift",
+                        "lineNumber" : 99
+                      }
+                    },
+                    {
+                      "name" : "Asynchronous wait failed: Exceeded timeout of 5 seconds, with unfulfilled expectations: \"Expect predicate `BLOCKPREDICATE(0x11df3e160)`\".",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriTests/CherriNativeEditorUndoContractTests.swift",
+                        "lineNumber" : 104
+                      }
+                    },
+                    {
+                      "name" : "XCTAssertEqual failed: (\"[\"let title = \\\"שלום 🌍\\\"\\nshow(title)\\n\"]\") is not equal to (\"[\"let title = \\\"שלום 🌍\\\"\\nshow(title)\\n\", \"let title = \\\"updated 🌍\\\"\\nshow(title)\\n\"]\")",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriTests/CherriNativeEditorUndoContractTests.swift",
+                        "lineNumber" : 105
+                      }
+                    },
+                    {
+                      "name" : "XCTAssertEqual failed: (\"[108, 101, 116, 32, 116, 105, 116, 108, 101, 32, 61, 32, 34, 1513, 1500, 1493, 1501, 32, 55356, 57101, 34, 10, 115, 104, 111, 119, 40, 116, 105, 116, 108, 101, 41, 10]\") is not equal to (\"[108, 101, 116, 32, 116, 105, 116, 108, 101, 32, 61, 32, 34, 117, 112, 100, 97, 116, 101, 100, 32, 55356, 57101, 34, 10, 115, 104, 111, 119, 40, 116, 105, 116, 108, 101, 41, 10]\")",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriTests/CherriNativeEditorUndoContractTests.swift",
+                        "lineNumber" : 106
+                      }
+                    }
+                  ],
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.948665022850037,
+                  "name" : "testBindingSourceReplacementPreservesOriginalNativeUndoAndRedo()",
+                  "nodeIdentifier" : "CherriNativeEditorUndoContractTests/testBindingSourceReplacementPreservesOriginalNativeUndoAndRedo()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriNativeEditorUndoContractTests/testBindingSourceReplacementPreservesOriginalNativeUndoAndRedo",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                }
+              ],
+              "name" : "CherriNativeEditorUndoContractTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriNativeEditorUndoContractTests",
+              "nodeType" : "Test Suite",
+              "result" : "Failed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.370169997215271,
+                  "name" : "testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget()",
+                  "nodeIdentifier" : "CherriSourceNavigationNativeTests/testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationNativeTests/testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "CherriSourceNavigationNativeTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationNativeTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "CherriTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Failed"
+        }
+      ],
+      "name" : "Cherri",
+      "nodeType" : "Test Plan",
+      "result" : "Failed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

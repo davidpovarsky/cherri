@@ -1,0 +1,63 @@
+{
+  "startedUTC": "2026-12-04T07:46:11Z",
+  "commands": [
+    {
+      "name": "strings",
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-01/ios/CherriApp/Resources/en.lproj/PreviewControls.strings",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-01/ios/CherriApp/Resources/he.lproj/PreviewControls.strings"
+      ],
+      "exitCode": 0,
+      "seconds": 0.008
+    },
+    {
+      "name": "parse",
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-01/ios/CherriApp/Preview/NativeShortcutPreview.swift"
+      ],
+      "exitCode": 0,
+      "seconds": 0.06
+    },
+    {
+      "name": "compile",
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-module-cache-path",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-01/module-cache",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-01/ios/CherriApp/Preview/NativePreviewControlText.swift",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-01/main.swift",
+        "-o",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-01/format-check"
+      ],
+      "exitCode": 0,
+      "seconds": 2.178
+    },
+    {
+      "name": "format",
+      "argv": [
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-01/format-check",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-01"
+      ],
+      "exitCode": -5,
+      "seconds": 0.199
+    }
+  ],
+  "freeBytes": 99219570688,
+  "sourceSHA256": {
+    "ios/CherriApp/Preview/NativeShortcutPreview.swift": "a664fe94b7173fcb846c2ce8737eb04b3de3925de82010543c296eb6247a832d",
+    "ios/CherriApp/Preview/NativePreviewControlText.swift": "9ed543213e514bd754f2deb94b5461ba60220fc189296f50a2c6d76ef3128622",
+    "ios/CherriApp/Resources/en.lproj/PreviewControls.strings": "d924ef8c7640472351bac8ae2cfdf86f7d28fc51da2afa603e9e49d23617d666",
+    "ios/CherriApp/Resources/he.lproj/PreviewControls.strings": "b6bc1e61c2de899e8843410836a013f2e71aa8777ec7394917f33ede3fc3c8b8"
+  },
+  "processesBefore": "",
+  "status": "FAIL",
+  "error": "main/main.swift:8: Fatal error: FAIL: large English list count preserves original formatting\n",
+  "finishedUTC": "2026-12-04T07:46:14Z"
+}

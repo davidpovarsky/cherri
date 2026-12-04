@@ -1,0 +1,24 @@
+{
+  "schema": "cherri-independent-source-review-v1",
+  "reviewer": "/root/shared_presentation",
+  "conversation": "conv-67096aab4fcf4c208a0587c6f0d9327e",
+  "branch": "supplementary/preview-controls-67096aab",
+  "recordedUTC": "2026-12-04T07:49:42.008120+00:00",
+  "scope": "Read-only source/strings/AX review and static comparisons. No build or native runtime executed by reviewer.",
+  "sha256": {
+    "ios/CherriApp/Preview/NativeShortcutPreview.swift": "a664fe94b7173fcb846c2ce8737eb04b3de3925de82010543c296eb6247a832d",
+    "ios/CherriApp/Preview/NativePreviewControlText.swift": "caf8c6cb653faee3139f10480cf40ffa5fbbc7a9208ec702567c54bb17dfeb01",
+    "ios/CherriApp/Resources/en.lproj/PreviewControls.strings": "d924ef8c7640472351bac8ae2cfdf86f7d28fc51da2afa603e9e49d23617d666",
+    "ios/CherriApp/Resources/he.lproj/PreviewControls.strings": "b6bc1e61c2de899e8843410836a013f2e71aa8777ec7394917f33ede3fc3c8b8"
+  },
+  "checked": [
+    "39 English and Hebrew resource keys match; English resource values equal their original keys.",
+    "No original accessibilityIdentifier changed or removed.",
+    "Authored collection labels concatenate directly; action titles, parameter labels, wire keys, properties and compiler error text remain verbatim.",
+    "Structural edit confirmation and compilation-ID stale guards unchanged; selection dismissal and source transactions preserved.",
+    "Unknown structured dictionaries/lists/data continue through the same typed fallback; only count chrome localized.",
+    "Workflow option wire values and toggle/edit callbacks unchanged.",
+    "Updated helper uses String(format:) for integer counts rather than localizedStringWithFormat, preserving original ungrouped English integer labels; parent identified the grouping failure and owner has a focused runtime verification queued."
+  ],
+  "result": "No blocking source finding after formatter readback. Formatter runtime verification and native UI acceptance remain separate and pending."
+}

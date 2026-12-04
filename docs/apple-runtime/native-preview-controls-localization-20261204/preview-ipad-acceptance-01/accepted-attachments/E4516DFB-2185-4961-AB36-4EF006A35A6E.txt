@@ -1,0 +1,79 @@
+Optional(Attributes: Application, 0x10f521040, pid: 79911, label: 'Cherri'
+Element subtree:
+ →Application, 0x10f521040, pid: 79911, label: 'Cherri'
+    Window (Main), 0x10f521180, {{0.0, 0.0}, {1024.0, 1366.0}}
+      Other, 0x10f5212c0, {{0.0, 0.0}, {1024.0, 1366.0}}
+        Other, 0x10f521400, {{0.0, 0.0}, {1024.0, 1366.0}}
+          Other, 0x10f521540, {{0.0, 0.0}, {1024.0, 1366.0}}
+            NavigationBar, 0x10f521680, {{0.0, 32.0}, {1024.0, 54.0}}, identifier: 'NativeComplexFixture'
+              Button, 0x10f5217c0, {{970.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'אחורה'
+              Button, 0x10f521900, {{918.0, 36.0}, {36.0, 36.0}}, identifier: 'workspaceDisplayModeMenu', label: 'תצוגת העורך'
+              Button, 0x10f521a40, {{726.0, 43.5}, {176.0, 21.0}}, label: 'NativeComplexFixture, תפריט פעולות'
+              Button, 0x10f521b80, {{128.0, 36.0}, {45.5, 36.0}}, identifier: 'buildButton', label: 'Build'
+              Button, 0x10f521cc0, {{70.0, 36.0}, {42.0, 36.0}}, identifier: 'signButton', label: 'Sign'
+              Button, 0x10f521e00, {{14.0, 36.0}, {40.0, 36.0}}, identifier: 'workspaceOptionsButton', label: 'Options'
+            Other, 0x10f521f40, {{0.0, 0.0}, {1024.0, 1366.0}}
+              Other, 0x10f522080, {{0.0, 0.0}, {1024.0, 1366.0}}
+                Other, 0x10f5221c0, {{0.0, 0.0}, {1024.0, 1366.0}}
+                  Other, 0x10f522300, {{0.0, 0.0}, {1024.0, 1366.0}}
+                    Other, 0x10f522a80, {{0.0, 0.0}, {1024.0, 1366.0}}
+                      Other, 0x10f522bc0, {{0.0, 0.0}, {1038.0, 1316.0}}
+                        Other, 0x10f522d00, {{994.0, 86.0}, {44.0, 44.0}}, identifier: 'workspacePanelDivider', label: 'גודל חלונית הקוד', value: 50%
+                        Other, 0x10f522e40, {{0.0, 86.0}, {1024.0, 1230.0}}
+                          TextView, 0x10f522f80, {{0.0, 86.0}, {1024.0, 1122.5}}, identifier: 'cherriCodeEditor', value: let settings = {"a...
+                            Other, 0x10f5230c0, {{-24.0, 86.0}, {30.0, 1122.5}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0%
+                          ScrollView, 0x10f523200, {{10.0, 1215.0}, {1004.0, 36.0}}
+                            Other, 0x10f523340, {{629.0, 1215.0}, {385.0, 36.0}}
+                          ScrollView, 0x10f523480, {{10.0, 1257.0}, {1004.0, 53.0}}, identifier: 'contextualCompletionsList'
+                            Other, 0x10f5235c0, {{-836.0, 1257.0}, {1850.0, 53.0}}
+                        ScrollView, 0x10f523700, {{0.0, 0.0}, {1024.0, 1316.0}}, identifier: 'nativeShortcutPreview'
+                          Other, 0x10f523840, {{0.0, 0.0}, {1024.0, 1316.0}}
+                            Other, 0x10f523980, {{0.0, 0.0}, {1024.0, 126.0}}
+                          Other, 0x10f523ac0, {{0.0, 0.0}, {1024.0, 1316.0}}
+                          Other, 0x10f523c00, {{0.0, 86.0}, {1024.0, 464.0}}
+                            Other, 0x10f523d40, {{16.0, 102.0}, {992.0, 431.5}}
+                              Button, 0x10f523e80, {{16.0, 102.0}, {992.0, 56.5}}, identifier: 'nativeWorkflowSettings', label: 'הגדרות הקיצור'
+                                Image, 0x10f036f80, {{31.0, 124.5}, {7.0, 12.0}}, identifier: 'collapsed'
+                                StaticText, 0x10f0370c0, {{30.0, 116.0}, {964.0, 28.5}}, label: 'הגדרות הקיצור'
+                              Button, 0x10f036e40, {{16.0, 168.5}, {992.0, 34.5}}, identifier: 'nativeSourceParameters', label: 'פרמטרי הסקריפט'
+                                Image, 0x10f036a80, {{570.5, 178.0}, {17.0, 14.5}}, identifier: 'slider.horizontal.3', label: 'עריכה'
+                                StaticText, 0x10f036d00, {{16.0, 168.5}, {992.0, 34.5}}, label: 'פרמטרי הסקריפט'
+                              Other, 0x10f036bc0, {{16.0, 213.0}, {992.0, 118.5}}, identifier: 'nativeAction_0'
+                                Image, 0x10f036940, {{960.0, 227.5}, {34.0, 34.0}}, label: 'cherri-icon-book_fill'
+                                StaticText, 0x10f0366c0, {{868.0, 234.0}, {82.0, 20.5}}, label: 'Dictionary'
+                                Button, 0x10f036800, {{30.0, 227.0}, {43.5, 34.5}}, identifier: 'nativeSourceAction_0', label: 'עריכת פרמטרי הסקריפט'
+                                Button, 0x10f036440, {{30.0, 271.5}, {964.0, 46.0}}, identifier: 'nativeSourceCollection_0', label: 'עריכת settings'
+                                  StaticText, 0x10f036580, {{950.0, 271.5}, {44.0, 20.5}}, label: '"age"'
+                                  StaticText, 0x10f036080, {{30.0, 271.5}, {19.0, 18.0}}, label: '25'
+                                  StaticText, 0x10f036300, {{930.0, 297.0}, {64.0, 20.5}}, label: '"values"'
+                                  StaticText, 0x10f0361c0, {{30.0, 297.0}, {176.5, 18.0}}, label: '["first", "second"]'
+                              Other, 0x10f035680, {{16.0, 341.5}, {992.0, 120.0}}, identifier: 'nativeAction_1'
+                                Image, 0x10f035a40, {{960.0, 355.5}, {34.0, 34.0}}, label: 'cherri-icon-doc_text_search'
+                                StaticText, 0x10f035cc0, {{906.0, 362.2}, {44.0, 20.5}}, label: 'Show'
+                                Other, 0x10f035f40, {{864.5, 399.5}, {129.5, 48.0}}, identifier: 'nativeStructuredParameter_1_Text'
+                                  StaticText, 0x10f035e00, {{959.0, 399.5}, {35.0, 18.0}}, label: 'input'
+                                  Button, 0x10f035b80, {{864.5, 421.5}, {129.5, 26.0}}, identifier: 'nativeVariableReference', label: 'settings (age)'
+                                    Image, 0x10f035900, {{970.0, 425.5}, {18.0, 18.0}}, label: 'cherri-icon-book_fill'
+                                    StaticText, 0x10f0357c0, {{870.5, 425.5}, {95.5, 18.0}}, label: 'settings (age)'
+                              Other, 0x10f034b40, {{16.0, 471.5}, {992.0, 62.0}}, identifier: 'nativeAction_2'
+                                Image, 0x10f035040, {{967.0, 492.5}, {20.0, 20.0}}, label: 'cherri-icon-viewfinder'
+                                StaticText, 0x10f035540, {{886.5, 492.2}, {63.5, 20.5}}, label: 'Nothing'
+                          Other, 0x10f035400, {{-24.0, 86.0}, {30.0, 1230.0}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0%
+                            Other, 0x10f0352c0, {{3.0, 539.0}, {3.0, 774.0}}
+                          Other, 0x10f035180, {{-24.0, 86.0}, {30.0, 1230.0}}, label: 'סרגל גלילה אנכי, עמוד אחד', value: ‏0%
+                            Other, 0x10f034f00, {{3.0, 539.0}, {3.0, 774.0}}
+                      Other, 0x10f034dc0, {{512.0, 701.0}, {0.0, 0.0}}
+                      Other, 0x10f034c80, {{837.0, 1323.0}, {174.0, 16.0}}, identifier: 'statusBar'
+                        Image, 0x10f034780, {{998.0, 1324.5}, {13.0, 13.0}}, identifier: 'checkmark.circle.fill', label: 'נבחר', Selected
+                        StaticText, 0x10f034a00, {{837.0, 1323.0}, {152.0, 16.0}}, identifier: 'compiledStatusText', label: 'Compiled · V2 · 3 actions', value: Build succeeded
+                  Other, 0x10f0348c0, {{0.0, 0.0}, {1024.0, 1366.0}}
+            Toolbar, 0x10f0343c0, {{0.0, 0.0}, {1024.0, 1366.0}}, identifier: 'Toolbar', label: 'סרגל כלים'
+              Other, 0x10f034640, {{0.0, 0.0}, {1024.0, 1366.0}}
+Path to element:
+ →Application, 0x10f521040, pid: 79911, label: 'Cherri'
+Query chain:
+ →Find: Target Application 'org.cherrilang.Cherri'
+  Output: {
+    Application, 0x10f034500, pid: 79911, label: 'Cherri'
+  }
+)

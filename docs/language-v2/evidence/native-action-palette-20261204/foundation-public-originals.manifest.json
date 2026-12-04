@@ -1,0 +1,101 @@
+{
+  "schema": "cherri.action-palette-foundation-originals/v1",
+  "members": {
+    "candidate-inputs.zip": {
+      "sha256": "a022c26e40f132bc54ca07cb6368984746542f1c7b10f5cdfb7250f529ac8a59",
+      "bytes": 51051
+    },
+    "candidate-search-fix/foundation/input-manifest.json": {
+      "sha256": "fc210e277b0701e976b9f73a90c16c421462989249d64f8b28439a9b1e980bd0",
+      "bytes": 1174
+    },
+    "candidate-search-fix/ios/CherriApp/Editor/ActionPaletteSearch.swift": {
+      "sha256": "02c2c11d9e915b591d58fe951e1f3f79d403c84554a40b5f2ad9ba80adcbdbf8",
+      "bytes": 4587
+    },
+    "candidate-search-fix/ios/CherriTests/ActionPaletteSearchTests.swift": {
+      "sha256": "2b509e6335464d3325986de3ba9049512559acfce8919ac2d8c6bd0dcce4adb0",
+      "bytes": 8066
+    },
+    "foundation-attempt01/compile-focused.stderr.original.txt": {
+      "sha256": "00bb8c5dfbcddaa8f830e8e989edc6d5ba000fb453e080869412d95ed488b890",
+      "bytes": 42359
+    },
+    "foundation-attempt01/compile-focused.stdout.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "foundation-attempt01/macos-platform.stderr.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "foundation-attempt01/macos-platform.stdout.original.txt": {
+      "sha256": "f3f7dcc2236fc976972e880973b0a07e3fb328eae80d1f2823373852d29b3f90",
+      "bytes": 69
+    },
+    "foundation-attempt01/macos-sdk.stderr.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "foundation-attempt01/macos-sdk.stdout.original.txt": {
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1",
+      "bytes": 99
+    },
+    "foundation-attempt01/swift-version.stderr.original.txt": {
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "bytes": 30
+    },
+    "foundation-attempt01/swift-version.stdout.original.txt": {
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83",
+      "bytes": 98
+    },
+    "foundation-attempt01/receipt.original.json": {
+      "sha256": "db3ee4338e6a3b434a19eb1df05edb79acce6b03431ff69be6edc205f2d034a7",
+      "bytes": 4228
+    },
+    "foundation-attempt02/compile-focused.stderr.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "foundation-attempt02/compile-focused.stdout.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "foundation-attempt02/run-focused.stderr.original.txt": {
+      "sha256": "e385ea332734443c17a6f89331131d1b14448ea9d4d3e178768a6084ef916247",
+      "bytes": 4252
+    },
+    "foundation-attempt02/run-focused.stdout.original.txt": {
+      "sha256": "19042353cc4861653568e19db72f6ea368241d8347f71cc0f339073f5dea8738",
+      "bytes": 81
+    },
+    "foundation-attempt02/receipt.original.json": {
+      "sha256": "1d571790b59ba237ddb54d7c5c28b9621e4ba43555613f1077c1aa8d2a8d0734",
+      "bytes": 3876
+    },
+    "foundation-attempt03/compile-focused.stderr.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "foundation-attempt03/compile-focused.stdout.original.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "foundation-attempt03/run-search-only.stderr.original.txt": {
+      "sha256": "45784e2eee83e820daa25c90a981daf5b30d2c238edc4c6c2c31c31ff9c30945",
+      "bytes": 3278
+    },
+    "foundation-attempt03/run-search-only.stdout.original.txt": {
+      "sha256": "19042353cc4861653568e19db72f6ea368241d8347f71cc0f339073f5dea8738",
+      "bytes": 81
+    },
+    "foundation-attempt03/receipt.original.json": {
+      "sha256": "d45a7e8437f82e7cc4c436938b591302fd0316f911708775158890ad0fde3464",
+      "bytes": 4070
+    }
+  },
+  "archiveSHA256": "ae15589ca82c0c0cd8a7183de1100f2189f630e3f4dd38a970952f4770a6e8e1",
+  "archiveBytes": 67863,
+  "testResult": "10 search PASS at attempt03; 3 unchanged localization PASS reused from attempt02; attempt01 harness compile failure and attempt02 Hebrew search failure retained",
+  "nativeUIAcceptance": false
+}

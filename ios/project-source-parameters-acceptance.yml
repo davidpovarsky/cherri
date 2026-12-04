@@ -1,0 +1,31 @@
+# Optional alias of the same ordinary localization test definition.
+include:
+  - project.yml
+
+targets:
+  CherriSourceParameterLocalizationAcceptanceTests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CherriUITests/NativeSourceParameterLocalizationUITests.swift
+      - path: CherriUITests/LocalDocumentBrowserStartup.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriSourceParameterLocalizationAcceptanceTests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriSourceParameterLocalizationAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriSourceParameterLocalizationAcceptanceTests: [test]
+    test:
+      targets:
+        - CherriSourceParameterLocalizationAcceptanceTests
+    run:
+      config: Debug

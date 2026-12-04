@@ -22,7 +22,7 @@ struct NativeSourceParameterBrowser: View {
                 expressionEditor(region)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button("Cancel") { dismiss() }
+                            Button(NativeSourceParameterText.text("Cancel")) { dismiss() }
                         }
                     }
             } else {
@@ -37,11 +37,12 @@ struct NativeSourceParameterBrowser: View {
                         VStack(alignment: .leading, spacing: 5) {
                             Label(region.label, systemImage: icon(expression(region)))
                                 .font(.headline)
-                            Text("\(region.context) · Line \(region.line)")
+                            Text(NativeSourceParameterText.location(context: region.context, line: region.line))
                                 .font(.caption).foregroundStyle(.secondary)
-                            Text(expression(region))
+                            Text(verbatim: expression(region))
                                 .font(.system(.subheadline, design: .monospaced))
                                 .foregroundStyle(.secondary).lineLimit(2)
+                                .environment(\.layoutDirection, .leftToRight)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
@@ -49,11 +50,11 @@ struct NativeSourceParameterBrowser: View {
                     .accessibilityIdentifier("nativeSourceRegion_\(region.id)")
                 }
             }
-            .navigationTitle("Script Parameters")
-            .searchable(text: $query)
+            .navigationTitle(NativeSourceParameterText.text("Script Parameters"))
+            .searchable(text: $query, prompt: Text(NativeSourceParameterText.text("Search Parameters")))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { dismiss() }
+                    Button(NativeSourceParameterText.text("Done")) { dismiss() }
                 }
             }
             .navigationDestination(item: $active) { region in
@@ -128,54 +129,68 @@ struct NativeSourceExpressionView: View {
     var body: some View {
         Form {
             if let collection {
-                Section(collection.kind == .dictionary ? "Dictionary" : "List") {
+                Section(NativeSourceParameterText.text(collection.kind == .dictionary ? "Dictionary" : "List")) {
                     ForEach(collection.rows) { row in
                         HStack(alignment: .center) {
                             if let key = row.key {
-                                field(title: "Key", range: key, value: collection.index.text(key))
+                                field(title: NativeSourceParameterText.text("Key"), range: key, value: collection.index.text(key))
                                 Divider()
                             }
-                            field(title: "Value", range: row.value, value: collection.index.text(row.value))
+                            field(title: NativeSourceParameterText.text("Value"), range: row.value, value: collection.index.text(row.value))
                             Button(role: .destructive) {
                                 attempt { try collection.removing(row) }
                             } label: {
                                 Image(systemName: "minus.circle.fill")
                             }
                             .buttonStyle(.borderless)
-                            .accessibilityLabel("Remove item")
+                            .accessibilityLabel(NativeSourceParameterText.text("Remove item"))
+                            .accessibilityValue(Text(verbatim: collection.index.text(row.key ?? row.value)))
                         }
                     }
-                    Button("Add Item", systemImage: "plus.circle") {
+                    Button(NativeSourceParameterText.text("Add Item"), systemImage: "plus.circle") {
                         attempt { try collection.appending() }
                     }
                     .accessibilityIdentifier("nativeSourceAddItem")
                 }
             } else {
-                Section("Value") {
+                Section(NativeSourceParameterText.text("Value")) {
                     scalarField
                     if !candidates.isEmpty {
-                        Menu("Use Variable", systemImage: "function") {
+                        Menu {
                             ForEach(candidates) { choice in
                                 Button(choice.name) { draft = choice.name }
                             }
+                        } label: {
+                            Label(NativeSourceParameterText.text("Use Variable"), systemImage: "function")
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .contentShape(Rectangle())
                         }
+                        .accessibilityIdentifier("nativeSourceVariables")
                     }
-                    Menu("Change Type", systemImage: "arrow.left.arrow.right") {
-                        Button("Text") { draft = "\"\"" }
-                        Button("Number") { draft = "0" }
-                        Button("Boolean") { draft = "false" }
-                        Button("List") { draft = "[]" }
-                        Button("Dictionary") { draft = "{}" }
-                        Button("Expression") { showSource = true }
+                    Menu {
+                        Button(NativeSourceParameterText.text("Text")) { draft = "\"\"" }
+                        Button(NativeSourceParameterText.text("Number")) { draft = "0" }
+                        Button(NativeSourceParameterText.text("Boolean")) { draft = "false" }
+                        Button(NativeSourceParameterText.text("List")) { draft = "[]" }
+                        Button(NativeSourceParameterText.text("Dictionary")) { draft = "{}" }
+                        Button(NativeSourceParameterText.text("Expression")) { showSource = true }
+                    } label: {
+                        Label(NativeSourceParameterText.text("Change Type"), systemImage: "arrow.left.arrow.right")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
                     }
+                    .accessibilityIdentifier("nativeSourceChangeType")
                 }
             }
-            DisclosureGroup("Source Expression", isExpanded: $showSource) {
+            DisclosureGroup(NativeSourceParameterText.text("Source Expression"), isExpanded: $showSource) {
                 TextEditor(text: $draft)
                     .font(.system(.body, design: .monospaced))
                     .frame(minHeight: 120)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
+                    .environment(\.layoutDirection, .leftToRight)
+                    .accessibilityLabel(NativeSourceParameterText.text("Source Expression"))
+                    .accessibilityHint(NativeSourceParameterText.text("Edit the Cherri expression directly"))
                     .accessibilityIdentifier("nativeSourceExpression")
             }
             if let error {
@@ -196,9 +211,10 @@ struct NativeSourceExpressionView: View {
                     save()
                 } label: {
                     if validating { ProgressView() }
-                    else { Text("Done") }
+                    else { Text(NativeSourceParameterText.text("Done")) }
                 }
                 .disabled(validating || !changed || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .accessibilityLabel(NativeSourceParameterText.text(validating ? "Checking Value" : "Done"))
                 .accessibilityIdentifier("nativeSourceSave")
             }
         }
@@ -221,7 +237,7 @@ struct NativeSourceExpressionView: View {
                 }
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Cancel") { child = nil }
+                        Button(NativeSourceParameterText.text("Cancel")) { child = nil }
                     }
                 }
             }
@@ -252,33 +268,36 @@ struct NativeSourceExpressionView: View {
                 child = Child(title: title, range: range, parent: draft, completion: completion)
                 error = nil
             } catch {
-                self.error = error.localizedDescription
+                self.error = message(for: error)
             }
         } label: {
-            Text(value)
+            Text(verbatim: value)
                 .font(.system(.subheadline, design: .monospaced))
                 .lineLimit(2)
                 .foregroundStyle(.tint)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .environment(\.layoutDirection, .leftToRight)
         }
         .buttonStyle(.borderless)
-        .accessibilityLabel("\(title): \(value)")
+        .accessibilityLabel(NativeSourceParameterText.field(title: title, value: value))
+        .accessibilityHint(NativeSourceParameterText.text("Opens the value editor"))
     }
 
     @ViewBuilder
     private var scalarField: some View {
         if draft == "true" || draft == "false" {
-            Toggle("Enabled", isOn: Binding(get: { draft == "true" }, set: { draft = $0 ? "true" : "false" }))
+            Toggle(NativeSourceParameterText.text("Enabled"), isOn: Binding(get: { draft == "true" }, set: { draft = $0 ? "true" : "false" }))
         } else if let text = plainString(draft) {
-            TextField("Text", text: Binding(get: { plainString(draft) ?? text },
+            TextField(NativeSourceParameterText.text("Text"), text: Binding(get: { plainString(draft) ?? text },
                                             set: { draft = NativeSourceExpressionIndex.quoted($0) }), axis: .vertical)
                 .accessibilityIdentifier("nativeSourceScalarInput")
         } else {
-            TextField("Expression", text: $draft, axis: .vertical)
+            TextField(NativeSourceParameterText.text("Expression"), text: $draft, axis: .vertical)
                 .accessibilityIdentifier("nativeSourceScalarInput")
                 .font(.system(.body, design: .monospaced))
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
+                .environment(\.layoutDirection, .leftToRight)
         }
     }
 
@@ -290,7 +309,14 @@ struct NativeSourceExpressionView: View {
 
     private func attempt(_ update: () throws -> String) {
         do { draft = try update(); error = nil }
-        catch { self.error = error.localizedDescription }
+        catch { self.error = message(for: error) }
+    }
+
+    private func message(for error: Error) -> String {
+        // Only known editor-interface failures are translated. Preserve full
+        // compiler diagnostics and user-authored content without substitution.
+        guard error is NativeSourceExpressionIndex.Failure else { return error.localizedDescription }
+        return NativeSourceParameterText.text(error.localizedDescription)
     }
 
     private func save() {
@@ -303,7 +329,7 @@ struct NativeSourceExpressionView: View {
                 guard !Task.isCancelled, draft.utf8.elementsEqual(candidate.utf8) else { return }
                 try await onSave(candidate)
             } catch {
-                self.error = error.localizedDescription
+                self.error = message(for: error)
             }
         }
     }

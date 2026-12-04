@@ -1,0 +1,4 @@
+action 'filter.files' supplementaryLimitedFiles(variable files: 'WFContentItemInputParameter', number limit: 'WFContentItemLimitNumber'): array {"WFContentItemLimitEnabled":true,"WFContentItemSortProperty":"Name","WFContentItemSortOrder":"A to Z"}
+const input = "public synthetic file control"
+const first = supplementaryLimitedFiles(input, 5)
+const second = supplementaryLimitedFiles(input, 5)

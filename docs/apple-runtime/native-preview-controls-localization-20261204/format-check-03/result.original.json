@@ -1,0 +1,72 @@
+{
+  "startedUTC": "2026-12-04T07:52:34Z",
+  "commands": [
+    {
+      "name": "strings",
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-03/ios/CherriApp/Resources/en.lproj/PreviewControls.strings",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-03/ios/CherriApp/Resources/he.lproj/PreviewControls.strings"
+      ],
+      "exitCode": 0,
+      "seconds": 0.007
+    },
+    {
+      "name": "parse-ui-test",
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-03/ios/NativePreviewControlAcceptance/NativePreviewControlLocalizationUITests.swift"
+      ],
+      "exitCode": 0,
+      "seconds": 0.058
+    },
+    {
+      "name": "compile",
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-module-cache-path",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-01/module-cache",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-03/ios/CherriApp/Preview/NativePreviewControlText.swift",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-03/main.swift",
+        "-o",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-03/format-check"
+      ],
+      "exitCode": 0,
+      "seconds": 0.495
+    },
+    {
+      "name": "format",
+      "argv": [
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-03/format-check",
+        "/Users/m1/builds/cherri-preview-controls-67096aab/format-check-03"
+      ],
+      "exitCode": 0,
+      "seconds": 0.156
+    }
+  ],
+  "sourceSHA256": {
+    "ios/CherriApp/Preview/NativeShortcutPreview.swift": "a664fe94b7173fcb846c2ce8737eb04b3de3925de82010543c296eb6247a832d",
+    "ios/CherriApp/Preview/NativePreviewControlText.swift": "caf8c6cb653faee3139f10480cf40ffa5fbbc7a9208ec702567c54bb17dfeb01",
+    "ios/CherriApp/Resources/en.lproj/PreviewControls.strings": "d924ef8c7640472351bac8ae2cfdf86f7d28fc51da2afa603e9e49d23617d666",
+    "ios/CherriApp/Resources/he.lproj/PreviewControls.strings": "b6bc1e61c2de899e8843410836a013f2e71aa8777ec7394917f33ede3fc3c8b8",
+    "ios/NativePreviewControlAcceptance/NativePreviewControlLocalizationUITests.swift": "522d9e15cd656dd72985fae7016dbad62149f64db587043163b687b7d9d536de",
+    "ios/NativePreviewControlAcceptance/manifest.json": "19434331c2a5753a0dd446f75986a19e3248dd6bde66c978e2b83e717ac186c3",
+    "ios/project-preview-controls-acceptance.yml": "6756948a79bff9e4a14f8f7a112079cb0c549a58c823105d02f1f1c8fb9eb0a3"
+  },
+  "capacity": {
+    "availableBytes": 3330670592,
+    "cpuPercent": 129.39999999999992,
+    "cpuCount": 10,
+    "freeDiskBytes": 98379223040,
+    "scope": "Foundation executable only; owned module cache; no Xcode project or simulator"
+  },
+  "actualOutput": "PASS: both native resource tables have all 39 interface keys\nPASS: all original English labels remain byte exact\nPASS: actual Hebrew workflow title\nPASS: actual Hebrew workflow option\nPASS: existing structure UI selector remains exact\nPASS: actual Hebrew action menu\nPASS: empty dictionary English count is unchanged\nPASS: large English list count preserves original formatting\nPASS: Hebrew byte count\nPASS: Hebrew remaining-items count\nPASS: existing collection accessibility label remains exact\nPASS: authored decomposed Unicode and percent tokens stay byte exact\nPASS: missing interface key has readable fallback\nFORMAT_CHECKS_PASSED=13\n",
+  "status": "PASS",
+  "elapsedSeconds": 0.769,
+  "finishedUTC": "2026-12-04T07:52:35Z"
+}

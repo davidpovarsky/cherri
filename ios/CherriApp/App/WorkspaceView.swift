@@ -17,13 +17,13 @@ private enum WorkspacePane: String, CaseIterable, Identifiable {
     var id: Self { self }
 }
 
-/// Ends input only in the window containing the departing compact pane.
+/// Ends input only in the window containing a pane that is being hidden.
 private struct WorkspacePaneInputBoundary: UIViewRepresentable {
-    let pane: WorkspacePane
+    let pane: CherriWorkspaceDisplayMode
 
     final class Coordinator {
-        var previousPane: WorkspacePane
-        init(pane: WorkspacePane) { previousPane = pane }
+        var previousPane: CherriWorkspaceDisplayMode
+        init(pane: CherriWorkspaceDisplayMode) { previousPane = pane }
     }
 
     func makeCoordinator() -> Coordinator { Coordinator(pane: pane) }
@@ -37,7 +37,9 @@ private struct WorkspacePaneInputBoundary: UIViewRepresentable {
 
     func updateUIView(_ view: UIView, context: Context) {
         defer { context.coordinator.previousPane = pane }
-        guard context.coordinator.previousPane != pane else { return }
+        let previous = context.coordinator.previousPane
+        guard (previous.showsCode && !pane.showsCode)
+                || (previous.showsPreview && !pane.showsPreview) else { return }
         _ = view.window?.endEditing(true)
     }
 }
@@ -49,10 +51,13 @@ struct WorkspaceView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var projectAssets = CherriProjectAssetObserver()
+    @StateObject private var sourceEditor = CherriSourceEditorSession()
     @AppStorage("Cherri.livePreview") private var livePreview = true
 
     @State private var languageMode: CherriLanguageMode = .v2
     @State private var selectedPane: WorkspacePane = .code
+    @State private var preferredDisplayMode: CherriWorkspaceDisplayMode?
+    @AppStorage("Cherri.workspaceCodeFraction") private var codeFraction = 0.5
     @State private var compiled: CompiledShortcut?
     @State private var diagnostic: CompilationDiagnostic?
     @State private var diagnostics: [CompilationDiagnostic] = []
@@ -79,46 +84,28 @@ struct WorkspaceView: View {
     var body: some View {
         let _ = CherriStartupLifecycleObserver.shared?.record(.workspaceBody, documentID: document.startupObservationID)
         VStack(spacing: 0) {
-            if horizontalSizeClass == .regular {
-                HStack(spacing: 0) {
-                    editorPane
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    Divider()
-                    previewPane
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                }
-            } else {
-                Picker("Workspace", selection: $selectedPane) {
+            if horizontalSizeClass != .regular && displayMode != .both {
+                Picker("Workspace", selection: compactPaneSelection) {
                     ForEach(WorkspacePane.allCases) { pane in
-                        Text(pane.rawValue).tag(pane)
+                        Text(LocalizedStringKey(pane.rawValue), tableName: "WorkspaceLayout").tag(pane)
                     }
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal)
                 .padding(.vertical, 8)
 
-                // Keep the native editor and any compiled preview alive across
-                // compact pane changes, including their selection and render state.
-                ZStack {
-                    editorPane
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .opacity(selectedPane == .code ? 1 : 0)
-                        .allowsHitTesting(selectedPane == .code)
-                        .accessibilityHidden(selectedPane != .code)
+            }
 
-                    previewPane
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .opacity(selectedPane == .preview ? 1 : 0)
-                        .allowsHitTesting(selectedPane == .preview)
-                        .accessibilityHidden(selectedPane != .preview)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background {
-                    WorkspacePaneInputBoundary(pane: selectedPane)
-                        .frame(width: 0, height: 0)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-                }
+            CherriWorkspaceLayout(
+                mode: displayMode, horizontal: horizontalSizeClass == .regular, fraction: $codeFraction,
+                code: { editorPane }, preview: { previewPane }
+            )
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background {
+                WorkspacePaneInputBoundary(pane: displayMode)
+                    .frame(width: 0, height: 0)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
             }
 
             statusBar
@@ -129,6 +116,9 @@ struct WorkspaceView: View {
         }
         .onDisappear { projectAssets.stop() }
         .onChange(of: fileURL) { _, url in projectAssets.activate(fileURL: url) }
+        .onChange(of: sourceEditor.notice) { _, notice in
+            if let notice { diagnostic = CompilationDiagnostic(message: notice, line: 1, column: 1) }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { projectAssets.stop() }
             if phase == .active {
@@ -169,6 +159,38 @@ struct WorkspaceView: View {
             invalidateProviderResults()
         }
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Menu {
+                    ForEach(CherriWorkspaceDisplayMode.allCases) { mode in
+                        Button {
+                            selectDisplayMode(mode)
+                        } label: {
+                            Label {
+                                Text(mode.title, tableName: "WorkspaceLayout")
+                            } icon: {
+                                Image(systemName: mode == displayMode ? "checkmark" : mode.symbol)
+                            }
+                        }
+                        .keyboardShortcut(mode.shortcut, modifiers: .command)
+                        .accessibilityIdentifier("workspaceMode_\(mode.rawValue)")
+                    }
+                    if displayMode == .both {
+                        Divider()
+                        Button { codeFraction = 0.5 } label: {
+                            Text("Equal Split", tableName: "WorkspaceLayout")
+                        }
+                        .accessibilityIdentifier("workspaceEqualSplit")
+                    }
+                } label: {
+                    Label {
+                        Text("Workspace View", tableName: "WorkspaceLayout")
+                    } icon: {
+                        Image(systemName: displayMode.symbol)
+                    }
+                }
+                .accessibilityIdentifier("workspaceDisplayModeMenu")
+                .accessibilityValue(Text(displayMode.title, tableName: "WorkspaceLayout"))
+            }
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {
                     Task { await build(signed: false) }
@@ -194,6 +216,35 @@ struct WorkspaceView: View {
                 }
 
                 Menu {
+                    Button { sourceEditor.undo() } label: {
+                        Label("Undo Source Edit", systemImage: "arrow.uturn.backward")
+                    }
+                    .accessibilityIdentifier("undoSourceButton")
+                    .disabled(isBusy || !sourceEditor.canUndo)
+                    Button { sourceEditor.redo() } label: {
+                        Label("Redo Source Edit", systemImage: "arrow.uturn.forward")
+                    }
+                    .accessibilityIdentifier("redoSourceButton")
+                    .disabled(isBusy || !sourceEditor.canRedo)
+                    Divider()
+                    Button { presentEditorFind(replacing: false) } label: {
+                        Label { Text("Find", tableName: "EditorNavigation") } icon: {
+                            Image(systemName: "magnifyingglass")
+                        }
+                    }
+                    .accessibilityIdentifier("findSourceButton")
+                    .keyboardShortcut("f", modifiers: .command)
+                    .disabled(isBusy || !sourceEditor.canFind)
+                    Button { presentEditorFind(replacing: true) } label: {
+                        Label { Text("Find and Replace", tableName: "EditorNavigation") } icon: {
+                            Image(systemName: "text.magnifyingglass")
+                        }
+                    }
+                    .accessibilityIdentifier("replaceSourceButton")
+                    .keyboardShortcut("f", modifiers: [.command, .option])
+                    .disabled(isBusy || !sourceEditor.canFind)
+                    Divider()
+
                     Button {
                         showDocumentation = true
                     } label: {
@@ -305,6 +356,39 @@ struct WorkspaceView: View {
         }
     }
 
+    private var displayMode: CherriWorkspaceDisplayMode {
+        preferredDisplayMode ?? (horizontalSizeClass == .regular ? .both
+            : selectedPane == .code ? .code : .preview)
+    }
+
+    private var compactPaneSelection: Binding<WorkspacePane> {
+        Binding(
+            get: { displayMode == .preview ? .preview : .code },
+            set: { selectDisplayMode($0 == .code ? .code : .preview) }
+        )
+    }
+
+    private func selectDisplayMode(_ mode: CherriWorkspaceDisplayMode) {
+        if !mode.showsCode { sourceEditor.dismissFind() }
+        preferredDisplayMode = mode
+        if mode != .both { selectedPane = mode == .code ? .code : .preview }
+    }
+
+    private func presentEditorFind(replacing: Bool) {
+        let documentID = document.sourceUndoSnapshot.documentID
+        selectDisplayMode(.code)
+        // Let the real pane boundary finish hiding the preview and ending its
+        // input before presenting the original editor's native Find panel.
+        DispatchQueue.main.async {
+            guard document.sourceUndoSnapshot.documentID == documentID, displayMode.showsCode else { return }
+            if !sourceEditor.showFind(replacing: replacing, documentID: documentID) {
+                diagnostic = CompilationDiagnostic(
+                    message: CherriEditorNavigationText.localized("find.notReady",
+                        "The current document editor is not ready for Find. Try again."), line: 1, column: 1)
+            }
+        }
+    }
+
     private var isBusy: Bool {
         isCompiling || isSigning || isImporting || isApplyingPreviewEdit || isActivatingActionsProvider
     }
@@ -331,7 +415,18 @@ struct WorkspaceView: View {
                 actionsProviderSession.disable()
                 actionsProviderNotice = "Actions is disabled. The visible source has been preserved."
             },
-            onProviderMessage: { actionsProviderNotice = $0 }
+            onProviderMessage: { actionsProviderNotice = $0 },
+            nativeEditorDocumentID: document.sourceUndoSnapshot.documentID,
+            onNativeEditor: { view, attached in
+                sourceEditor.bind(view, attached: attached,
+                    current: { document.sourceUndoSnapshot },
+                    write: { document.text = $0 },
+                    restored: invalidateRestoredSource)
+            },
+            onSourceEdit: { source, actionName in
+                do { try sourceEditor.publish(source, actionName: actionName) }
+                catch { diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1) }
+            }
         )
 #if DEBUG
         .environment(\.rp39LivePreview, livePreview)
@@ -345,7 +440,7 @@ struct WorkspaceView: View {
                     compiled: compiled,
                     catalog: actionCatalog,
                     actionMetadataJSON: previewActionMetadataJSON,
-                    isPresented: horizontalSizeClass == .regular || selectedPane == .preview,
+                    isPresented: displayMode.showsPreview,
                     onEdit: { edit in
                         Task { @MainActor in
                             handlePreviewEdit(edit, rendered: compiled)
@@ -515,8 +610,8 @@ struct WorkspaceView: View {
                   mode == languageMode.rawValue, selectedFileURL == fileURL,
                   installed.request == currentBuildRequest else { return }
             try inventory.validate(now: Date(), targetOS: actionsProviderTargetOS)
+            try sourceEditor.publish(installed.source, actionName: "Enable Actions")
             actionsProviderSession.activate(block: installed.block)
-            document.text = installed.source
             actionsProviderNotice = "Actions is enabled. Place the caret after the visible declaration block to insert a supported call."
         } catch is CancellationError {
             return
@@ -583,7 +678,7 @@ struct WorkspaceView: View {
                   mode == languageMode.rawValue,
                   providerBuildIssue(source: request.source) == nil else { return }
             guard !document.text.utf16.elementsEqual(formatted.utf16) else { return }
-            document.text = formatted
+            try sourceEditor.publish(formatted, actionName: "Format Source")
             compiled = nil
             signedURL = nil
             diagnostic = nil
@@ -852,8 +947,8 @@ struct WorkspaceView: View {
             compile: { try await CherriCompiler.compile(request: $0) },
             isCurrent: { previewEditIsCurrent(transaction) },
             publish: { source, rebuilt in
+                try sourceEditor.publish(source, actionName: "Edit Parameter")
                 if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
-                document.text = source
                 compiled = rebuilt
                 diagnostic = nil
                 diagnostics = []
@@ -890,10 +985,10 @@ struct WorkspaceView: View {
                     operation, transaction: transaction, operations: .live,
                     isCurrent: { previewEditIsCurrent(transaction) },
                     publish: { source, rebuilt in
+                        try sourceEditor.publish(source, actionName: "Edit Actions")
                         if sourceBeforePreviewEdits == nil {
                             sourceBeforePreviewEdits = rendered.sourceRequest.source
                         }
-                        document.text = source
                         compiled = rebuilt
                         diagnostic = nil
                         diagnostics = []
@@ -932,10 +1027,10 @@ struct WorkspaceView: View {
                 isCurrent: { previewEditIsCurrent(transaction) },
                 publish: { source, rebuilt in
                     // This synchronous MainActor block is the only publication.
+                    try sourceEditor.publish(source, actionName: "Edit Parameter")
                     if sourceBeforePreviewEdits == nil {
                         sourceBeforePreviewEdits = transaction.original.sourceRequest.source
                     }
-                    document.text = source
                     compiled = rebuilt
                     diagnostic = nil
                     diagnostics = []
@@ -955,17 +1050,33 @@ struct WorkspaceView: View {
     @MainActor
     private func restoreSourceBeforePreviewEdits() {
         guard let source = sourceBeforePreviewEdits else { return }
+        do {
+            try sourceEditor.publish(source, actionName: "Restore Source")
+            invalidateRestoredSource()
+        } catch {
+            diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
+        }
+    }
+
+    @MainActor
+    private func invalidateRestoredSource() {
         previewEditGeneration += 1
+        buildRequestGeneration += 1
         isApplyingPreviewEdit = false
+        isCompiling = false
+        isSigning = false
         sourceBeforePreviewEdits = nil
-        document.text = source
         compiled = nil
         diagnostic = nil
+        diagnostics = []
         signedURL = nil
+        publishedBuildRequest = nil
+        lastBuildOutcome = ""
     }
 
     @MainActor
     private func importShortcutPlist(from url: URL) async {
+        let request = document.beginEditorAction()
         isImporting = true
         defer { isImporting = false }
 
@@ -980,17 +1091,20 @@ struct WorkspaceView: View {
             let data = try Data(contentsOf: url)
             let name = url.deletingPathExtension().lastPathComponent
             let source = try await CherriCompiler.decompile(plist: data, name: name)
+            guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
 
-            document.text = source
+            try sourceEditor.publish(source, actionName: "Import Shortcut")
             compiled = nil
             diagnostic = nil
             signedURL = nil
             sourceBeforePreviewEdits = nil
-            selectedPane = .code
+            selectDisplayMode(.code)
             await refreshActionCatalog()
         } catch let compilerError as CompilationDiagnostic {
+            guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
             diagnostic = compilerError
         } catch {
+            guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
             diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
         }
     }

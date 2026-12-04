@@ -48,6 +48,97 @@ class IOSTestEvidenceTests(unittest.TestCase):
             outputs = {path.name: path.read_text(encoding="utf-8") for path in (root / "output").iterdir()}
             return diagnostic, records, outputs
 
+    def test_native_navigation_layout_and_product_undo_remain_scoped_diagnostics(self):
+        cases = (
+            ("CherriTests", "CherriNativeSourceUndoTests", "CherriNativeSourceUndoTests", "testOriginalAdapterRestoresTwoEditsAndRedoesAfterNativeBindingUpdates"),
+            ("CherriTests", "CherriNativeSourceUndoVisualModeTests", "CherriNativeSourceUndoVisualModeTests", "testVisualModeCanUndoAndRedoSourceBeforeFirstResponderOrTyping"),
+            ("CherriTests", "CherriSourceNavigationTests", "CherriSourceNavigationTests", "testActualCompilerDefinitionUsesTheSameUTF16SnapshotWithoutEditingIt"),
+            ("CherriTests", "CherriSourceNavigationNativeTests", "CherriSourceNavigationNativeTests", "testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget"),
+            ("CherriTests", "CherriWorkspaceLayoutTests", "CherriWorkspaceLayoutTests", "testNativeViewsAndSelectionSurviveModesAndAxisChanges"),
+            ("CherriTests", "CherriSourceEditorSessionTests", "CherriSourceEditorSessionTests", "testActualNativeFindReplacePublishesSourceAndRetainsKeyboardUndo"),
+            ("CherriUITests", "CherriDefinitionNavigationUITests", "CherriDefinitionNavigationUITests", "testDefinitionButtonSelectsDeclarationAndPreservesExactSource"),
+            ("CherriUITests", "NativeWorkspaceLayoutUITests", "NativeWorkspaceLayoutUITests", "testPreparedDocumentModesResizeAndPreserveSource"),
+            ("CherriTests", "ActionPaletteLocalizationTests", "ActionPaletteLocalizationTests", "testHebrewAndEnglishHaveTheSameCompleteKeys"),
+            ("CherriTests", "ActionPaletteSearchTests", "ActionPaletteSearchTests", "testSearchesShortcutIdentifierAndPreservesAliases"),
+            ("CherriTests", "NativePreviewControlTextTests", "NativePreviewControlTextTests", "testPackagedPreviewControlTextPreservesInterfaceAndAuthoredUTF8"),
+            ("CherriTests", "NativeRichVariableLayoutTests", "NativeRichVariableLayoutTests", "testProductionFlowMirrorsAndWrapsUsingNativeLayoutDirection"),
+            ("CherriTests", "NativeRichVariableTextTests", "NativeRichVariableTextTests", "testActualBundleResourcesTranslateChromeAndPreserveEnglishLabels"),
+            ("CherriTests", "NativeSourceParameterTextTests", "NativeSourceParameterTextTests", "testPackagedEnglishAndHebrewTextPreservesAuthoredUTF8"),
+            ("CherriUITests", "NativeActionPaletteSearchUITests", "NativeActionPaletteSearchUITests", "testPreparedIdentifierSearchKeepsFocusAndSource"),
+            ("CherriUITests", "NativePreviewControlLocalizationUITests", "NativePreviewControlLocalizationUITests", "testPreparedHebrewNativePreviewControlsPreserveSource"),
+            ("CherriUITests", "NativeRichVariableLocalizationUITests", "NativeRichVariableLocalizationUITests", "testPreparedHebrewVariablePopoverPreservesSourceAndReference"),
+            ("CherriUITests", "NativeSourceParameterLocalizationUITests", "NativeSourceParameterLocalizationUITests", "testPreparedHebrewNestedParameterInterfacePreservesOriginalSource"),
+        )
+        startup = {"schemaVersion": "1", "stage": "local-device", "completed": True,
+                   "uptimeMs": 1_000, "deadlineMs": 29_000, "diagnosticOnly": True}
+        for bundle, suite, filename, method in cases:
+            target = bundle + "." + suite
+            for status, exit_code in (("passed", 0), ("failed", 65)):
+                with self.subTest(suite=suite, status=status):
+                    failure = f"/Users/private/{filename}.swift:42: error: -[{target} {method}] : XCTAssertTrue failed - PRIVATE_SOURCE"
+                    local = collector.LOCAL_STARTUP_PREFIX + json.dumps(startup)
+                    log = (f"Test Case '-[{target} {method}]' started.\n" + self.checkpoint + "\n"
+                           + local + "\n" + (failure + "\n" if status == "failed" else "")
+                           + f"Test Case '-[{target} {method}]' {status} (0.100 seconds).\n")
+                    diagnostic, records, output = self.collect(log, exit_code)
+                    self.assertEqual(diagnostic["testResults"], [
+                        {"testId": suite + "/" + method, "observedStatus": status}])
+                    self.assertEqual(records, [])
+                    self.assertEqual(diagnostic["uiFailures"], [] if status == "passed" else [
+                        {"testId": suite + "/" + method, "sourceLine": 42,
+                         "failureCategory": "ASSERTION_FAILURE"}])
+                    expected_startup = [{**startup, "testId": suite + "/" + method}] if bundle == "CherriUITests" else []
+                    self.assertEqual(diagnostic["localDocumentStartupObservations"], expected_startup)
+                    self.assertNotIn("PRIVATE_SOURCE", "".join(output.values()))
+                    self.assertNotIn("/Users/private", "".join(output.values()))
+            with self.subTest(suite=suite, status="incomplete"):
+                target = bundle + "." + suite
+                local = collector.LOCAL_STARTUP_PREFIX + json.dumps(startup)
+                diagnostic, records, output = self.collect(
+                    f"Test Case '-[{target} {method}]' started.\n" + local + "\n", 65)
+                self.assertEqual(diagnostic["testResults"], [
+                    {"testId": suite + "/" + method, "observedStatus": "incomplete"}])
+                self.assertEqual(records, [])
+                expected_startup = [{**startup, "testId": suite + "/" + method}] if bundle == "CherriUITests" else []
+                self.assertEqual(diagnostic["localDocumentStartupObservations"], expected_startup)
+            other = "CherriUITests" if bundle == "CherriTests" else "CherriTests"
+            self.assertIsNone(collector.CASE_LINE.fullmatch(
+                f"Test Case '-[{other}.{suite} {method}]' started."))
+        shared = "/Users/private/CherriSourceNavigationTests.swift:42: error: -[CherriTests.CherriSourceNavigationNativeTests testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget] : XCTAssertTrue failed - PRIVATE_SOURCE"
+        diagnostic, records, output = self.collect(self.block(body=shared))
+        self.assertEqual(diagnostic["uiFailures"], [])
+        self.assertNotIn("PRIVATE_SOURCE", "".join(output.values()))
+        self.assertEqual(records, [])
+
+    def test_native_source_undo_outcomes_are_retained_without_borrowed_gate_credit(self):
+        cases = (
+            ("CherriTests", "CherriSourceUndoHistoryTests", "testNativeUndoRedoPreservesExactSourceCommentsAndIdentities"),
+            ("CherriTests", "CherriSourceEditorSessionTests", "testRejectedPublicationRollsBackOnlyTheSameDocument"),
+            ("CherriUITests", "NativeSourceParameterUITests", "testNativeUndoRedoRestoresVisualEditAndClearSourceUI"),
+        )
+        for bundle, suite, method in cases:
+            for status, exit_code in (("passed", 0), ("failed", 65)):
+                with self.subTest(suite=suite, status=status):
+                    target = bundle + "." + suite
+                    failure = (f"/Users/private/{suite}.swift:77: error: -[{target} {method}] : "
+                               "XCTAssertEqual failed - PRIVATE_DOCUMENT_CONTENT")
+                    log = (f"Test Case '-[{target} {method}]' started.\n"
+                           + self.checkpoint + "\nPRIVATE_DOCUMENT_CONTENT\n"
+                           + (failure + "\n" if status == "failed" else "")
+                           + f"Test Case '-[{target} {method}]' {status} (0.123 seconds).\n")
+                    diagnostic, records, outputs = self.collect(log, exit_code)
+                    self.assertEqual(diagnostic["testResults"], [
+                        {"testId": suite + "/" + method, "observedStatus": status}])
+                    self.assertEqual(records, [])
+                    if status == "failed":
+                        self.assertEqual(diagnostic["uiFailures"], [
+                            {"testId": suite + "/" + method, "sourceLine": 77,
+                             "failureCategory": "ASSERTION_FAILURE"}])
+                    for private in ("/Users/private", "PRIVATE_DOCUMENT_CONTENT"):
+                        self.assertNotIn(private, "".join(outputs.values()))
+        self.assertIsNone(collector.CASE_LINE.fullmatch(
+            "Test Case '-[CherriUITests.CherriSourceUndoHistoryTests testNativeUndoRedoPreservesExactSourceCommentsAndIdentities]' started."))
+
     def test_partial_brg25_brg27_probes_preserve_results_without_formal_credit(self):
         cases = (
             ("testBRG25SharedAnalysisBridgeContract", True, ""),
@@ -2209,7 +2300,7 @@ class LocalDocumentStartupObservationTests(unittest.TestCase):
     collect = IOSTestEvidenceTests.collect
 
     def test_local_route_rows_and_all_current_cases_are_bounded_without_acceptance_credit(self):
-        current_cases = [('CherriWorkspaceStatusTests', 'testCountsActualNativeActionsIncludingGeneratedNothing', 'CherriTests'), ('CherriWorkspaceStatusTests', 'testMalformedPlistDoesNotInventCount', 'CherriTests'), ('NativePreviewScalarTests', 'testCanonicalEquivalentStringsRemainDistinctSourceEdits', 'CherriTests'), ('NativeRichValueTests', 'testConditionalWrapperAndGlobalVariable', 'CherriTests'), ('NativeRichValueTests', 'testDuplicateAndDanglingUUIDNeverNavigate', 'CherriTests'), ('NativeRichValueTests', 'testMalformedRangesAndUnknownOpaqueObjectsRemainRaw', 'CherriTests'), ('NativeRichValueTests', 'testMetadataUsesSharedPreviewSource', 'CherriTests'), ('NativeRichValueTests', 'testRealCompilerDictionaryReferenceDecodesWithoutChangingPlist', 'CherriTests'), ('NativeRichValueTests', 'testUTF16RangesPreserveUnicodeAndNativeReferenceOrder', 'CherriTests'), ('NativeShortcutPresentationTests', 'testNativeRowsPreserveEveryWireActionAndNestedMarkers', 'CherriTests'), ('NativeShortcutPresentationTests', 'testSharedPresentationContainsOriginalDescriptorsAndGroups', 'CherriTests'), ('NativeShortcutStructureDragTests', 'testNativeStructuralDragTypeIsDeclaredInBuiltApp', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testActualTypedTokensKeepTargetsAndRejectMalformedOutputUUID', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testActualV2CompilerMoveAndStaleGuard', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testActualV2CompleteIfGroupRebuild', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testAmbiguousSameKindNestedGroupIsReadOnly', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testAssignmentAndInlineMultipleCallsAreNotWholeCalls', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testDuplicateAndRemovePreserveOpaqueReferenceNamedData', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testDuplicateAndRemovePreserveOtherWireValues', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testGraphComparisonDoesNotConflateFalseAndZero', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testMoveTerminalCallPreservesNoFinalNewline', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testNativeReferencesAreRemappedOnlyToTheirCorrespondingAction', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testNestedLegacyGroupMovesAtomicallyAndCrossBranchFails', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testOpaqueOutputUUIDCannotClaimGeneratedPreludeOwnership', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testOpaqueReferenceNamesRemainExactDuringOwnerAndGroupRenaming', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testV2CompleteGroupWithElseAndQuotedBraces', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testV2MovePreservesUnicodeCommentsAndGeneratedNothing', 'CherriTests'), ('NativeSourceParameterTests', 'testActualCompilerNamedDictionaryAndListCardsLinkToSource', 'CherriTests'), ('NativeSourceParameterTests', 'testCancellationBeforeValidationAndAfterRebuildDoesNotPublish', 'CherriTests'), ('NativeSourceParameterTests', 'testCollectionAddDeleteAndComments', 'CherriTests'), ('NativeSourceParameterTests', 'testCompilerParserValidatesComplexExpressions', 'CherriTests'), ('NativeSourceParameterTests', 'testDictionaryAppendAvoidsEscapedAndRawKeyCollisions', 'CherriTests'), ('NativeSourceParameterTests', 'testDictionaryAppendRefusesComputedKeysWithoutMutation', 'CherriTests'), ('NativeSourceParameterTests', 'testDuplicateBindingsAreSeparateSourceRegions', 'CherriTests'), ('NativeSourceParameterTests', 'testNamedCollectionLinkDoesNotGuessAmbiguousOrRawOrigins', 'CherriTests'), ('NativeSourceParameterTests', 'testNestedCompletionContextUsesCurrentDraftAndUTF8Offset', 'CherriTests'), ('NativeSourceParameterTests', 'testNestedDraftEditsPreserveCommentsAndUnicode', 'CherriTests'), ('NativeSourceParameterTests', 'testRealV2SourceDictionaryEditRebuildsNativeValues', 'CherriTests'), ('NativeSourceParameterTests', 'testSourceIndexTreatsStringsAndCommentsAsOpaque', 'CherriTests'), ('NativeSourceParameterTests', 'testStaleAndFailedCompileDoNotPublish', 'CherriTests'), ('NativeSourceParameterTests', 'testUTF8BoundaryAndStringEscaping', 'CherriTests'), ('NativeSourceParameterTests', 'testVariableChoicesPreserveExactUnicodeSpellings', 'CherriTests'), ('NativeShortcutStructureUITests', 'testNativeDragThenMenuMovesActualSourceAndCompiledPreview', 'CherriUITests'), ('NativeSourceParameterUITests', 'testEditNestedListFromDictionaryCardPublishesExactSource', 'CherriUITests')]
+        current_cases = [('CherriWorkspaceStatusTests', 'testCountsActualNativeActionsIncludingGeneratedNothing', 'CherriTests'), ('CherriWorkspaceStatusTests', 'testMalformedPlistDoesNotInventCount', 'CherriTests'), ('NativePreviewScalarTests', 'testCanonicalEquivalentStringsRemainDistinctSourceEdits', 'CherriTests'), ('NativeRichValueTests', 'testConditionalWrapperAndGlobalVariable', 'CherriTests'), ('NativeRichValueTests', 'testDuplicateAndDanglingUUIDNeverNavigate', 'CherriTests'), ('NativeRichValueTests', 'testMalformedRangesAndUnknownOpaqueObjectsRemainRaw', 'CherriTests'), ('NativeRichValueTests', 'testMetadataUsesSharedPreviewSource', 'CherriTests'), ('NativeRichValueTests', 'testRealCompilerDictionaryReferenceDecodesWithoutChangingPlist', 'CherriTests'), ('NativeRichValueTests', 'testUTF16RangesPreserveUnicodeAndNativeReferenceOrder', 'CherriTests'), ('NativeShortcutPresentationTests', 'testNativeRowsPreserveEveryWireActionAndNestedMarkers', 'CherriTests'), ('NativeShortcutPresentationTests', 'testSharedPresentationContainsOriginalDescriptorsAndGroups', 'CherriTests'), ('NativeShortcutStructureDragTests', 'testNativeStructuralDragTypeIsDeclaredInBuiltApp', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testActualTypedTokensKeepTargetsAndRejectMalformedOutputUUID', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testActualV2CompilerMoveAndStaleGuard', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testActualV2CompleteIfGroupRebuild', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testAmbiguousSameKindNestedGroupIsReadOnly', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testAssignmentAndInlineMultipleCallsAreNotWholeCalls', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testDuplicateAndRemovePreserveOpaqueReferenceNamedData', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testDuplicateAndRemovePreserveOtherWireValues', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testGraphComparisonDoesNotConflateFalseAndZero', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testMoveTerminalCallPreservesNoFinalNewline', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testNativeReferencesAreRemappedOnlyToTheirCorrespondingAction', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testNestedLegacyGroupMovesAtomicallyAndCrossBranchFails', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testOpaqueOutputUUIDCannotClaimGeneratedPreludeOwnership', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testOpaqueReferenceNamesRemainExactDuringOwnerAndGroupRenaming', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testV2CompleteGroupWithElseAndQuotedBraces', 'CherriTests'), ('NativeShortcutStructureEditTests', 'testV2MovePreservesUnicodeCommentsAndGeneratedNothing', 'CherriTests'), ('NativeSourceParameterTests', 'testActualCompilerNamedDictionaryAndListCardsLinkToSource', 'CherriTests'), ('NativeSourceParameterTests', 'testCancellationBeforeValidationAndAfterRebuildDoesNotPublish', 'CherriTests'), ('NativeSourceParameterTests', 'testCollectionAddDeleteAndComments', 'CherriTests'), ('NativeSourceParameterTests', 'testCompilerParserValidatesComplexExpressions', 'CherriTests'), ('NativeSourceParameterTests', 'testDictionaryAppendAvoidsEscapedAndRawKeyCollisions', 'CherriTests'), ('NativeSourceParameterTests', 'testDictionaryAppendRefusesComputedKeysWithoutMutation', 'CherriTests'), ('NativeSourceParameterTests', 'testDuplicateBindingsAreSeparateSourceRegions', 'CherriTests'), ('NativeSourceParameterTests', 'testNamedCollectionLinkDoesNotGuessAmbiguousOrRawOrigins', 'CherriTests'), ('NativeSourceParameterTests', 'testNestedCompletionContextUsesCurrentDraftAndUTF8Offset', 'CherriTests'), ('NativeSourceParameterTests', 'testNestedDraftEditsPreserveCommentsAndUnicode', 'CherriTests'), ('NativeSourceParameterTests', 'testRealV2SourceDictionaryEditRebuildsNativeValues', 'CherriTests'), ('NativeSourceParameterTests', 'testSourceIndexTreatsStringsAndCommentsAsOpaque', 'CherriTests'), ('NativeSourceParameterTests', 'testStaleAndFailedCompileDoNotPublish', 'CherriTests'), ('NativeSourceParameterTests', 'testUTF8BoundaryAndStringEscaping', 'CherriTests'), ('NativeSourceParameterTests', 'testVariableChoicesPreserveExactUnicodeSpellings', 'CherriTests'), ('NativeShortcutStructureUITests', 'testNativeDragThenMenuMovesActualSourceAndCompiledPreview', 'CherriUITests'), ('NativeSourceParameterUITests', 'testEditNestedListFromDictionaryCardPublishesExactSource', 'CherriUITests'), ('NativeShortcutLayoutParityTests', 'testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions', 'CherriTests'), ('NativeShortcutLayoutParityTests', 'testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup', 'CherriTests'), ('NativeShortcutLayoutParityTests', 'testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups', 'CherriTests'), ('NativeShortcutLayoutParityTests', 'testBooleanControlModesRemainRawValuesWithoutChangingHierarchy', 'CherriTests'), ('NativeShortcutLayoutParityTests', 'testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference', 'CherriTests'), ('NativeShortcutLayoutParityTests', 'testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible', 'CherriTests'), ('NativeShortcutLayoutParityTests', 'testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise', 'CherriTests')]
         log = ""
         for suite, method, bundle in current_cases:
             log += (f"Test Case '-[{bundle}.{suite} {method}]' started.\n"

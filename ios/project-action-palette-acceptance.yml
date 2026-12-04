@@ -1,0 +1,32 @@
+# Opt-in acceptance of the original app and its native palette.
+# The optional target aliases the same canonical ordinary UI definition; no duplicate Swift body.
+include:
+  - project.yml
+
+targets:
+  CherriActionPaletteAcceptanceTests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CherriUITests/NativeActionPaletteSearchUITests.swift
+      - path: CherriUITests/LocalDocumentBrowserStartup.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriActionPaletteAcceptanceTests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriActionPaletteAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriActionPaletteAcceptanceTests: [test]
+    test:
+      targets:
+        - CherriActionPaletteAcceptanceTests
+    run:
+      config: Debug

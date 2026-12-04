@@ -1,0 +1,280 @@
+import Foundation
+import SwiftUI
+import UIKit
+
+/// Bridges complete source publications to the existing CodeEditor UITextView.
+/// Ordinary keyboard edits continue to use UIKit's own undo registrations.
+@MainActor
+final class CherriSourceEditorSession: ObservableObject {
+    enum Failure: LocalizedError {
+        case editorUnavailable, sourceChanged, composingText, publicationRejected
+
+        var errorDescription: String? {
+            switch self {
+            case .editorUnavailable: return "The document editor is not available. Source was not replaced."
+            case .sourceChanged: return "The source changed before this edit could be applied. Try the edit again."
+            case .composingText: return "Finish the current text composition before applying this edit."
+            case .publicationRejected: return "The editor could not retain the exact source replacement."
+            }
+        }
+    }
+
+    @MainActor
+    private struct Position {
+        let selection: NSRange
+        let offset: CGPoint
+
+        init(_ view: UITextView) {
+            selection = view.selectedRange
+            offset = view.contentOffset
+        }
+
+        func clamped(to source: String) -> NSRange {
+            let count = source.utf16.count
+            let location = min(max(0, selection.location), count)
+            return NSRange(location: location, length: min(max(0, selection.length), count - location))
+        }
+    }
+
+    @MainActor
+    private final class Positions {
+        let before: Position
+        var after: Position
+        init(_ view: UITextView) { before = Position(view); after = before }
+    }
+
+    @Published private(set) var canUndo = false
+    @Published private(set) var canRedo = false
+    @Published private(set) var canFind = false
+    @Published private(set) var notice: String?
+    private weak var editor: UITextView?
+    private weak var manager: UndoManager?
+    private var documentID: UUID?
+    private let history = CherriSourceUndoHistory()
+    private var readSource: (() -> CherriSourceUndoHistory.Snapshot?)?
+    private var writeSource: ((String) -> Void)?
+    private var didRestore: (() -> Void)?
+    private var observers: [NSObjectProtocol] = []
+    private var publishing = false
+
+    deinit {
+        for observer in observers { NotificationCenter.default.removeObserver(observer) }
+    }
+
+    /// Called by the pinned CodeEditor representable with the exact view it owns.
+    /// Detachment identifies that same view, so a departing view cannot detach
+    /// another document that has already attached to this session.
+    func bind(_ view: UITextView, attached: Bool,
+              current: @escaping () -> CherriSourceUndoHistory.Snapshot?,
+              write: @escaping (String) -> Void,
+              restored: @escaping () -> Void) {
+        guard attached else {
+            if editor === view { detach() }
+            return
+        }
+        guard let snapshot = current() else { return }
+        let nativeManager = view.undoManager
+        if editor !== view || manager !== nativeManager || documentID != snapshot.documentID {
+            detach()
+            editor = view
+            manager = nativeManager
+            documentID = snapshot.documentID
+            if let nativeManager {
+                for name in [UndoManager.didUndoChangeNotification, UndoManager.didRedoChangeNotification,
+                             UndoManager.didOpenUndoGroupNotification, UndoManager.didCloseUndoGroupNotification] {
+                    observers.append(NotificationCenter.default.addObserver(
+                        forName: name, object: nativeManager, queue: .main
+                    ) { [weak self, weak nativeManager] _ in
+                        Task { @MainActor in
+                            guard let self, let nativeManager, self.manager === nativeManager else { return }
+                            self.refreshAvailability()
+                        }
+                    })
+                }
+            }
+        }
+        view.isFindInteractionEnabled = true
+        readSource = current
+        writeSource = write
+        didRestore = restored
+        // A representable callback may occur inside a SwiftUI update. Only
+        // availability publication is deferred; editor identity is bound now.
+        Task { @MainActor [weak self, weak view] in
+            guard let self, let view, self.editor === view else { return }
+            self.refreshAvailability()
+        }
+    }
+
+    func detach() {
+        editor?.findInteraction?.dismissFindNavigator()
+        history.invalidate()
+        for observer in observers { NotificationCenter.default.removeObserver(observer) }
+        observers.removeAll()
+        editor = nil
+        manager = nil
+        documentID = nil
+        readSource = nil
+        writeSource = nil
+        didRestore = nil
+        Task { @MainActor [weak self] in self?.refreshAvailability() }
+    }
+
+    /// Register immediately before the one synchronous publication. No second
+    /// history is kept and neither the editor nor its native manager is replaced.
+    @discardableResult
+    func publish(_ source: String, actionName: String) throws -> Bool {
+        guard !publishing, let view = editor, view.window != nil,
+              let manager, view.undoManager === manager,
+              let before = currentSnapshot() else { throw Failure.editorUnavailable }
+        guard view.markedTextRange == nil else { throw Failure.composingText }
+        let after = CherriSourceUndoHistory.Snapshot(documentID: before.documentID, source: source)
+        guard !before.matches(after) else { return false }
+        let positions = Positions(view)
+        publishing = true
+        defer { publishing = false; refreshAvailability() }
+        try history.registerChange(
+            from: before, to: after, using: manager, actionName: actionName,
+            current: { [weak self, weak view, weak manager] in
+                guard let self, let view, let manager, self.editor === view,
+                      self.manager === manager else { return nil }
+                return self.currentSnapshot()
+            },
+            restore: { [weak self, weak view, weak manager] snapshot in
+                guard let self, let view, let manager, self.editor === view,
+                      self.manager === manager, self.documentID == snapshot.documentID else { return }
+                self.publishing = true
+                defer { self.publishing = false; self.refreshAvailability() }
+                do {
+                    let position = snapshot.matches(before) ? positions.before : positions.after
+                    try self.replace(snapshot, in: view, using: manager, position: position)
+                    self.didRestore?()
+                } catch {
+                    self.notice = error.localizedDescription
+                }
+            },
+            rejected: { [weak self] _ in
+                self?.notice = "This undo entry no longer matches the current document editor."
+                self?.refreshAvailability()
+            }
+        )
+        do {
+            try replace(after, in: view, using: manager, position: positions.before)
+            positions.after = Position(view)
+            notice = nil
+            return true
+        } catch {
+            history.invalidate()
+            if readSource?()?.documentID == before.documentID {
+                notice = error.localizedDescription
+            }
+            throw error
+        }
+    }
+
+    /// Present UIKit's own panel only for the exact still-bound document. The
+    /// caller first reveals Code; a delayed request cannot target a replacement
+    /// document that happens to reuse the same native view.
+    @discardableResult
+    func showFind(replacing: Bool, documentID expected: UUID) -> Bool {
+        guard !publishing, documentID == expected, let view = editor,
+              view.window != nil, view.isSelectable, view.markedTextRange == nil,
+              currentSnapshot()?.documentID == expected,
+              !replacing || view.isEditable else { return false }
+        view.isFindInteractionEnabled = true
+        guard let find = view.findInteraction else { return false }
+        view.window?.layoutIfNeeded()
+        if find.isFindNavigatorVisible { find.dismissFindNavigator() }
+        find.presentFindNavigator(showingReplace: replacing)
+        return true
+    }
+
+    func dismissFind() { editor?.findInteraction?.dismissFindNavigator() }
+
+    func undo() { performHistory(redo: false) }
+    func redo() { performHistory(redo: true) }
+
+    private func performHistory(redo: Bool) {
+        guard !publishing, let view = editor, view.window != nil, view.markedTextRange == nil,
+              let manager, view.undoManager === manager,
+              !manager.isUndoing, !manager.isRedoing, manager.groupingLevel <= 1 else { return }
+        if redo {
+            guard manager.canRedo else { return }
+            manager.redo()
+        } else {
+            guard manager.canUndo else { return }
+            manager.undo()
+        }
+        refreshAvailability()
+    }
+
+    private func currentSnapshot() -> CherriSourceUndoHistory.Snapshot? {
+        guard let view = editor, let manager, view.undoManager === manager,
+              let snapshot = readSource?(), snapshot.documentID == documentID,
+              (view.text ?? "").utf8.elementsEqual(snapshot.source.utf8) else { return nil }
+        return snapshot
+    }
+
+    private func replace(_ snapshot: CherriSourceUndoHistory.Snapshot, in view: UITextView,
+                         using manager: UndoManager, position: Position) throws {
+        guard editor === view, self.manager === manager, view.undoManager === manager,
+              let current = readSource?(), current.documentID == snapshot.documentID,
+              documentID == snapshot.documentID, let writeSource else { throw Failure.sourceChanged }
+        guard view.markedTextRange == nil else { throw Failure.composingText }
+        guard manager.isUndoRegistrationEnabled else { throw Failure.publicationRejected }
+        let previousPosition = Position(view)
+        guard (view.text ?? "").utf8.elementsEqual(current.source.utf8) else { throw Failure.sourceChanged }
+        manager.disableUndoRegistration()
+        defer { manager.enableUndoRegistration() }
+        do {
+            // Verify the actual document write before changing native storage.
+            // A failed writer must not leave the editor showing an uncommitted edit.
+            writeSource(snapshot.source)
+            guard let retained = readSource?(), retained.matches(snapshot),
+                  editor === view, self.manager === manager, view.undoManager === manager,
+                  documentID == snapshot.documentID else { throw Failure.publicationRejected }
+            let native = view.text ?? ""
+            guard native.utf8.elementsEqual(current.source.utf8)
+                    || native.utf8.elementsEqual(snapshot.source.utf8) else { throw Failure.sourceChanged }
+            // Replace the actual current storage in one editing transaction.
+            // This preserves UIKit's manager and existing keyboard undo targets.
+            // The pinned storage delegate still updates highlighting and binding.
+            if !native.utf8.elementsEqual(snapshot.source.utf8) {
+                view.textStorage.replaceCharacters(in: NSRange(location: 0, length: view.textStorage.length),
+                                                   with: snapshot.source)
+            }
+            guard let observed = currentSnapshot(), observed.matches(snapshot) else { throw Failure.publicationRejected }
+            // Only now, against the new storage, restore a valid UTF-16 selection.
+            // The real delegate propagates it back to CodeEditor.Position.
+            view.selectedRange = position.clamped(to: snapshot.source)
+            view.setContentOffset(position.offset, animated: false)
+            guard let final = currentSnapshot(), final.matches(snapshot) else { throw Failure.publicationRejected }
+        } catch {
+            // Synchronous callbacks can switch documents. Never restore an old
+            // snapshot into that new document, even when the same view survives.
+            if editor === view, self.manager === manager, view.undoManager === manager,
+               documentID == current.documentID, readSource?()?.documentID == current.documentID {
+                writeSource(current.source)
+                if let restored = readSource?(), restored.matches(current),
+                   editor === view, self.manager === manager, view.undoManager === manager {
+                    view.textStorage.replaceCharacters(in: NSRange(location: 0, length: view.textStorage.length),
+                                                       with: current.source)
+                    if let verified = currentSnapshot(), verified.matches(current) {
+                        view.selectedRange = previousPosition.clamped(to: current.source)
+                        view.setContentOffset(previousPosition.offset, animated: false)
+                    }
+                }
+            }
+            throw error
+        }
+    }
+
+    private func refreshAvailability() {
+        let valid = editor != nil && editor?.undoManager === manager && documentID != nil
+        let undo = valid && manager?.canUndo == true
+        let redo = valid && manager?.canRedo == true
+        if canUndo != undo { canUndo = undo }
+        if canRedo != redo { canRedo = redo }
+        let find = valid && editor?.isSelectable == true
+        if canFind != find { canFind = find }
+    }
+}

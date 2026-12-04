@@ -84,6 +84,57 @@ Compilation does not sign, import or run the Shortcut. Preserve the normal
 explicit signing and target-device validation steps before claiming runtime
 success.
 
+## Compile observed parameter profiles
+
+Use `--enable-observed-parameters` explicitly when a requested call needs one
+of the four observed parameter profiles. Keep `--enable-actions-app`, the real
+current target inventory and the selected platform on the same command:
+
+```sh
+sh "$SKILL_DIR/scripts/actions-app.sh" search --query 'Color' \
+  --enable-actions-app --enable-observed-parameters \
+  --provider-state /private/path/actions-provider.json --platform macos
+```
+
+Read `observedParameterProfile` and `unobservedParameters` in the result. With
+valid activation, `canCompileWithParameters` identifies the supported profiles.
+`canInsert` remains false for these calls: a blank snippet cannot supply the
+required producer references.
+
+| Call | Required values | Supported representation |
+| --- | --- | --- |
+| `appActionsColor` | `color` | Text containing one ActionOutput token |
+| `appActionsCreateColorImage` | `color`, `width`, `height` | One ActionOutput text token and two positive decimal strings |
+| `appActionsPickColor` | `initialColor` | Direct ActionOutput attachment |
+| `appActionsSortList` | `list`, `sortType` | Direct ActionOutput attachment and the enum value `natural` |
+
+Supply every listed argument. Create the referenced values earlier in the
+source and give their producers explicit names. For V2, use `f"{name}"` for an
+interpolated text token and the named value itself for a direct attachment.
+Use the documented Legacy interpolation when selecting `--mode legacy`.
+Literal color encodings, inferred display labels, missing or future producer
+identities, opacity options and other unobserved parameters are unsupported.
+Keep dimensions as positive decimal strings; do not assume an unobserved
+numeric encoding or default sort order.
+
+Compile the authored source through the shared adapter:
+
+```sh
+sh "$SKILL_DIR/scripts/actions-app.sh" compile source.cherri \
+  --output output.shortcut --mode v2 --enable-actions-app \
+  --enable-observed-parameters \
+  --provider-state /private/path/actions-provider.json --platform macos
+```
+
+This route supplies the declarations and checks the emitted descriptor,
+parameter keys, token ranges, references and value types before replacing the
+unsigned destination. Do not paste a second copy of its declarations into the
+input. A failed check preserves the previous output and authored source.
+The extra option does not enable these calls in the native iOS palette or
+change its existing descriptor-only declarations. Complete the ordinary
+signing, import and target-device execution checks separately; observed wire
+compatibility does not establish a provider runtime result.
+
 ## Hand off to the native iOS editor
 
 The native palette consumes a resource generated from this same shared producer.

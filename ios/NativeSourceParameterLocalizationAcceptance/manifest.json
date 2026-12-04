@@ -1,0 +1,21 @@
+{
+  "schema": "cherri-native-source-parameters-acceptance/1",
+  "projectSpec": "project-source-parameters-acceptance.yml",
+  "project": "Cherri.xcodeproj",
+  "scheme": "CherriSourceParameterLocalizationAcceptance",
+  "testSourceDirectory": "CherriUITests",
+  "fixtureScript": "scripts/prepare_native_source_ui_fixture.py",
+  "fixtureFilename": "NativeComplexFixture.cherri",
+  "deviceNamePrefix": "Cherri complex source acceptance",
+  "lanes": {
+    "ipad-he-light": {
+      "family": "iPad",
+      "language": "he",
+      "region": "IL",
+      "appearance": "light",
+      "tests": [
+        "CherriSourceParameterLocalizationAcceptanceTests/NativeSourceParameterLocalizationUITests/testPreparedHebrewNestedParameterInterfacePreservesOriginalSource"
+      ]
+    }
+  }
+}

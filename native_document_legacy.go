@@ -78,6 +78,7 @@ func nativeLegacyNormalizeLines() {
 }
 
 func nativeLegacyPrependLines(chunks []string, origins [][]string) {
+	legacyPreviewPrependLines(chunks)
 	if nativeLegacyDocument == nil {
 		return
 	}
@@ -108,6 +109,7 @@ func nativeLegacyOriginAt(line int) string {
 }
 
 func nativeLegacyReplaceLineOrigins(line int, origins []string) {
+	legacyPreviewInvalidateLine(line)
 	if nativeLegacyDocument == nil {
 		return
 	}

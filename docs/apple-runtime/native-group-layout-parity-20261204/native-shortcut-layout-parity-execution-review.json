@@ -1,0 +1,164 @@
+{
+  "schema": "cherri-peer-review/native-layout-parity-execution-v1",
+  "reviewer": "/root/native_ui",
+  "conversationID": "conv-67096aab4fcf4c208a0587c6f0d9327e",
+  "reviewedAtUTC": "2026-12-04T09:25:38.807Z",
+  "status": "PASS_BOUNDED_FOUNDATION_COMPARISON_REVIEW",
+  "sourceReview": {
+    "path": "native-shortcut-layout-parity-source-review.json",
+    "sha256": "c359ba885738bd79b751d3e583823c0f8991550550e9849842f8728e73ff1a7b"
+  },
+  "sourceBase": "d637de748bc11fcdd56bff87f4e342e8d5bb3e71",
+  "reviewedInputs": [
+    {
+      "bytes": 7759,
+      "path": "inputs/NativeShortcutLayoutParityTests.swift",
+      "sha256": "b2742ff4eaae11dcf8950e6c08f431e39d06b2a6efbec2fb6a4797aac910c6b3"
+    },
+    {
+      "bytes": 3984,
+      "path": "inputs/candidate/NativeShortcutPresentation.swift",
+      "sha256": "b7189e5fc1681f9a0d775c032e1d57cb30b4551cf050f8bb673ecf3d08c73e1b"
+    },
+    {
+      "bytes": 387,
+      "path": "inputs/main.swift",
+      "sha256": "3bcc916d980c1855fee9c725a0488c02fb677f7819f6d92dc4966d5ffd45b3eb"
+    },
+    {
+      "bytes": 2849,
+      "path": "inputs/original/NativeShortcutPresentation.swift",
+      "sha256": "b1c1398e8e5875330116d16096eebf8ba9f3a0ffea8047af3b6263c6f03c9b80"
+    },
+    {
+      "bytes": 10813,
+      "path": "inputs/presentation.json",
+      "sha256": "e5d7c9b0350feff5af8524fdd9f82f7be8e88f59cb566c62b3e885093410c1bf"
+    },
+    {
+      "bytes": 8260,
+      "path": "proof_driver.py",
+      "sha256": "882c27d6e221e41fb23320403f740f5bd9c420ab780cb765cecb084a9d9600c0"
+    }
+  ],
+  "sourceReadbackMatchesOwnedWorktree": true,
+  "originalReceipt": {
+    "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt02/result.original.json",
+    "bytes": 25182,
+    "sha256": "363055afbd5f792db33b54702f96fd716093d3c1a00da5b1bca3a84a06b537eb",
+    "status": "PASS_BOUNDED_FOUNDATION_COMPARISON"
+  },
+  "originalManifest": {
+    "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/source/proof-v2/input-manifest.json",
+    "bytes": 1961,
+    "sha256": "db7b42b17aa43d0a430014e5df727e1a6ed501de27cbb74a74bf65953c9724b5"
+  },
+  "originalTestLogs": [
+    {
+      "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt02/original-test.stdout.original.log",
+      "bytes": 31,
+      "sha256": "833a0b2107c6bcd4741bffe71519070323e211f1eef3b108903704628ca7719a"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt02/original-test.stderr.original.log",
+      "bytes": 4089,
+      "sha256": "346bee922629b69efa746e9e35d90ff6806bb13763eb0067009438607bd56b20"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt02/candidate-test.stdout.original.log",
+      "bytes": 31,
+      "sha256": "ea78946eca7126a263e07a03e490f9af2a81b9e0b820500079148410bb8466bc"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt02/candidate-test.stderr.original.log",
+      "bytes": 2091,
+      "sha256": "a4b09e6e992c17b18ba6b8dee7f2a4e10271f4cf880158c43e4db7f449500456"
+    }
+  ],
+  "bindingChecks": {
+    "receiptMatchesAdvertisedHash": true,
+    "manifestMatchesReceipt": true,
+    "exactInputSet": true,
+    "allInputsBeforeAfterReadbackExact": true,
+    "allInputsRegular": true,
+    "commandLogsMatchRecordedHashes": true,
+    "executableReadbackMatches": true,
+    "bothResourceCopiesExact": true,
+    "bothActualCompilesPassed": true,
+    "sameExactTestSource": true,
+    "correctPhaseSource": true
+  },
+  "testIdentityChecks": [
+    {
+      "phase": "original",
+      "started": 6,
+      "uniqueStarts": 6,
+      "outcomes": 6,
+      "uniqueOutcomes": 6,
+      "allExpectedMethods": true,
+      "passes": 1,
+      "failedMethods": 5,
+      "skipped": 0,
+      "nestedPassed": true,
+      "rawFailureAssertions": 6
+    },
+    {
+      "phase": "candidate",
+      "started": 6,
+      "uniqueStarts": 6,
+      "outcomes": 6,
+      "uniqueOutcomes": 6,
+      "allExpectedMethods": true,
+      "passes": 6,
+      "failedMethods": 0,
+      "skipped": 0,
+      "nestedPassed": true,
+      "rawFailureAssertions": 0
+    }
+  ],
+  "exactMethods": [
+    "testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions",
+    "testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup",
+    "testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups",
+    "testBooleanControlModesRemainRawValuesWithoutChangingHierarchy",
+    "testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference",
+    "testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible"
+  ],
+  "originalExecutableSHA256": "155bad1650347f44dc294b99fbe64efbde25b61bd702f36f18dd31ba0c0b748f",
+  "candidateExecutableSHA256": "4d25619e9010566516aabbd7b5653153a65cc03a08790770af707998e15e16a2",
+  "causalChecks": [
+    "Both phases compile the actual production NativeShortcutPresentation.swift with the exact same 7759-byte XCTest file, main, Foundation APIs, and generated presentation resource.",
+    "All six test methods started and produced one unique final outcome in each phase; zero skipped outcomes are present.",
+    "The five defective baseline methods fail with six assertion failures; the opaque/non-group method deliberately has two failing assertions.",
+    "The 16-row valid nested If/Menu/Repeat fixture passes in the original and candidate models, preserving all marker and reference assertions.",
+    "All six candidate methods pass with zero assertion failures.",
+    "Baseline logged arrays match the prior source review: opaque/non-group pollution, wrong-family closing, duplicate/unsupported/missing group identity, boolean control mode, and exact UTF8 group identity.",
+    "The Darwin harness correction changes only the runner/linking: defaultTestSuite, Swift overlay/support library, parse-as-library and rpaths. The six test methods and their assertions were not rewritten.",
+    "All six manifest inputs match before, after, current remote readback and local owned model/test/resource bytes. All 16 command output streams match receipt hashes.",
+    "Both generated executable hashes and both copied presentation.json resource hashes match the original receipt."
+  ],
+  "retainedEarlierAttempt": {
+    "path": "/Users/m1/builds/cherri-native-layout-parity-67096aab/evidence/attempt01/result.original.json",
+    "bytes": 10399,
+    "sha256": "d84069a5a8f69d88bb36a94c462ddc40ee98f67b2fecd898ff39fa9f9c469b63",
+    "status": "INCOMPLETE",
+    "phaseStatus": "COMPILE_FAIL",
+    "note": "The missing Swift XCTest overlay attempt remains present. The preceding managed-wrapper and admission artifacts also remain in the evidence directory; they are not represented as successful tests."
+  },
+  "limitations": [
+    "This validates bounded native-model depth/stack behavior and preservation of raw actions, parameters, markers, references and count for these exact fixtures. It is not full rendered app/website parity or Apple Shortcuts UI acceptance.",
+    "No iOS application or simulator build was run by this reviewer or credited by this proof.",
+    "The receipt's compilerExecution:false denotes the Cherri compiler. Actual Swift compilations and XCTest executions are recorded and were reviewed.",
+    "The original and candidate share a module cache; compile timing is not a performance comparison.",
+    "The driver main records executionCount and totalFailureCount rather than skipCount. This review independently checked the six starts, six unique final outcomes, and no skips in each original XCTest log.",
+    "Canonical implementation/evidence publication is owned by shared_presentation and is not inferred from the current uncommitted worktree."
+  ],
+  "findings": [],
+  "reviewerActions": {
+    "sourceEdits": 0,
+    "builds": 0,
+    "testRuns": 0,
+    "uiActions": 0,
+    "debuggerAttaches": 0
+  }
+}

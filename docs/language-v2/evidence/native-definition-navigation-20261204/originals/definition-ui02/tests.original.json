@@ -1,0 +1,63 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+      "deviceName" : "Cherri complex source acceptance supplementary layout 67096aab iPad",
+      "modelName" : "iPad Air 13-inch (M4)",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "Failed to resolve query: Failed to resolve remote element AX element pid: 56603, elementOrHash.elementID: 17634673060594175871.9999. (Underlying Error: Interrupted by waiter.)",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriUITests/CherriDefinitionNavigationUITests.swift",
+                        "lineNumber" : 14
+                      }
+                    }
+                  ],
+                  "duration" : "12s",
+                  "durationInSeconds" : 12.325370907783508,
+                  "name" : "testDefinitionButtonSelectsDeclarationAndPreservesExactSource()",
+                  "nodeIdentifier" : "CherriDefinitionNavigationUITests/testDefinitionButtonSelectsDeclarationAndPreservesExactSource()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriUITests/CherriDefinitionNavigationUITests/testDefinitionButtonSelectsDeclarationAndPreservesExactSource",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                }
+              ],
+              "name" : "CherriDefinitionNavigationUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriUITests/CherriDefinitionNavigationUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Failed"
+            }
+          ],
+          "name" : "CherriUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Failed"
+        }
+      ],
+      "name" : "Cherri",
+      "nodeType" : "Test Plan",
+      "result" : "Failed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

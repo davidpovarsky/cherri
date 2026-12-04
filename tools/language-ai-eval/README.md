@@ -42,8 +42,16 @@ The reviewed v2 profile is selected explicitly as
 V2 pins `claude-sonnet-5-5`, API version `2026-10-21`,
 `thinking.type=between_tools` and `output_config.effort=high`. Both arms retain
 the same 12,000-input/2,000-output token caps, twelve declared outcomes and zero
-retries. The bundle's reviewed compiler is a separate identity; it is not
-silently replaced by the currently installed or development compiler.
+retries. The final implementation C and semantic compiler S remain separate
+identities. V2 reads S and its exact native Linux/ARM64 binary hash only from
+the fixed compatibility-manifest path committed in C. The manifest's
+`compilerCommit` must be C's sole parent S, and `compilerBinarySHA256` must
+match the compiler copied into the bundle. The pre-C manifest producer first
+authenticates that binary and clean S build provenance. This manifest is a
+source dependency alongside the unchanged seven producer filenames, not an
+eighth producer. Missing or malformed authority fails before a seed; no
+environment or CLI pin can override it, and the old calibration binary is not
+a fallback. Each load independently rejoins the committed C authority.
 
 Follow the [v2 protocol](fresh-instance-protocol-v2.md) for exact source and
 compiler calibration, bundle sealing, authenticated commitment observations and

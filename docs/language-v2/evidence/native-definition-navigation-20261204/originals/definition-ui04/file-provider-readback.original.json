@@ -1,0 +1,26 @@
+{
+  "scope": "Later read-only observation of the OS-reported group.com.apple.FileProvider.LocalStorage container",
+  "atUTC": "2026-12-04T08:24:48.226925+00:00",
+  "originalUI04OverallResult": "FAIL",
+  "candidates": [
+    {
+      "relativeNameSHA256": "fdfea5eb118beb3b15091b1d353f5764b6ab70fd601b7088c202dc0f759b721f",
+      "suffix": ".cherri",
+      "bytes": 322,
+      "sha256": "a80da2b1762b8e2cac694e62e7a54bb7852fa10a21251957afda9f4c96a2e737",
+      "modificationUTC": "2026-12-04T08:20:13.275316+00:00",
+      "creationUTC": "2026-12-04T08:19:52.719992+00:00"
+    }
+  ],
+  "exactSyntheticMatches": [
+    {
+      "relativePath": "File Provider Storage/Untitled.cherri",
+      "relativeNameSHA256": "fdfea5eb118beb3b15091b1d353f5764b6ab70fd601b7088c202dc0f759b721f",
+      "suffix": ".cherri",
+      "bytes": 322,
+      "sha256": "a80da2b1762b8e2cac694e62e7a54bb7852fa10a21251957afda9f4c96a2e737",
+      "modificationUTC": "2026-12-04T08:20:13.275316+00:00",
+      "creationUTC": "2026-12-04T08:19:52.719992+00:00"
+    }
+  ]
+}

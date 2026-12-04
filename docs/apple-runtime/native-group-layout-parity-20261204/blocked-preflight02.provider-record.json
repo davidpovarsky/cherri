@@ -1,0 +1,31 @@
+{
+  "schema": "cherri-native-layout-parity-provider-record/1",
+  "description": "Normalized provider result retained without changing the original job status or output. This preflight stopped before Swift execution; its global-compiler exclusion was later replaced with coordinated resource and workspace checks.",
+  "response": {
+    "ok": true,
+    "job": {
+      "id": "job_d9173bfd9604",
+      "type": "job_result",
+      "source": "script_run@host_4b47bdb65d00e49d",
+      "severity": "warning",
+      "tool": "script_run",
+      "host": "host_4b47bdb65d00e49d",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1796375995.0306997,
+      "started_at": "2026-12-04T09:19:55.102839+00:00",
+      "finished_at": "2026-12-04T09:19:55.299772+00:00",
+      "duration_s": 0.2,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 360,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_0fed03bc04af41668e3bab6e6e67d8f0/script.py\", line 18, in <module>\n    if any(any(x in l.lower() for x in [\"swiftc\",\"swift-frontend\",\"xcodebuild\"]) for l in processes):raise RuntimeError(\"NEW_BUILD_REQUIRES_COORDINATION\")\nRuntimeError: NEW_BUILD_REQUIRES_COORDINATION"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "filterActions": 186,
+  "limitTypes": {
+    "int": 54
+  },
+  "limitClasses": {
+    "positive": 54
+  },
+  "sortTypes": {
+    "WFContentItemSortProperty:str": 117,
+    "WFContentItemSortOrder:str": 110
+  },
+  "sortSerializationTypes": {},
+  "observations": [
+    {
+      "sourceInputSha256": "ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81",
+      "index": 695,
+      "identifier": "is.workflow.actions.filter.files",
+      "numberType": "int",
+      "numberClass": "positive",
+      "enabledType": "bool",
+      "enabled": true
+    },
+    {
+      "sourceInputSha256": "ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81",
+      "index": 787,
+      "identifier": "is.workflow.actions.filter.files",
+      "numberType": "int",
+      "numberClass": "positive",
+      "enabledType": "bool",
+      "enabled": true
+    },
+    {
+      "sourceInputSha256": "ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81",
+      "index": 801,
+      "identifier": "is.workflow.actions.filter.files",
+      "numberType": "int",
+      "numberClass": "positive",
+      "enabledType": "bool",
+      "enabled": true
+    },
+    {
+      "sourceInputSha256": "ac5d000b82011e18e2e996c9012785aca1b6d4f935949a0b7c0737935e84fd81",
+      "index": 1027,
+      "identifier": "is.workflow.actions.filter.files",
+      "numberType": "int",
+      "numberClass": "positive",
+      "enabledType": "bool",
+      "enabled": true
+    },
+    {
+      "sourceInputSha256": "2233846638f04d799051597e78074676df0b463bbe36155130b5f8d4ca6b9cee",
+      "index": 428,
+      "identifier": "is.workflow.actions.filter.files",
+      "numberType": "int",
+      "numberClass": "positive",
+      "enabledType": "bool",
+      "enabled": false
+    },
+    {
+      "sourceInputSha256": "2233846638f04d799051597e78074676df0b463bbe36155130b5f8d4ca6b9cee",
+      "index": 435,
+      "identifier": "is.workflow.actions.filter.files",
+      "numberType": "int",
+      "numberClass": "positive",
+      "enabledType": "bool",
+      "enabled": false
+    },
+    {
+      "sourceInputSha256": "2233846638f04d799051597e78074676df0b463bbe36155130b5f8d4ca6b9cee",
+      "index": 452,
+      "identifier": "is.workflow.actions.filter.files",
+      "numberType": "int",
+      "numberClass": "positive",
+      "enabledType": "bool",
+      "enabled": true
+    },
+    {
+      "sourceInputSha256": "2233846638f04d799051597e78074676df0b463bbe36155130b5f8d4ca6b9cee",
+      "index": 468,
+      "identifier": "is.workflow.actions.filter.files",
+      "numberType": "int",
+      "numberClass": "positive",
+      "enabledType": "bool",
+      "enabled": true
+    }
+  ],
+  "schema": "cherri-pure-filter-native-shape-observations/1",
+  "nativeRuntimeCredit": false,
+  "scope": "Read-only type observations from original private inputs; no literal values, names, or source scripts exported. This is a conservative wrapper authoring boundary, not complete Apple parameter validation."
+}

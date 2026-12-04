@@ -1,0 +1,471 @@
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:14:9: error: cannot find 'XCTAssertEqual' in scope
+ 12 |             action("nothing"), action("nothing")
+ 13 |         ]
+ 14 |         XCTAssertEqual(try rows(opaque).map(\.depth), [0, 0, 0])
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+ 15 |         let nonGroup = [marker("nothing", 0, "ordinary"), action("nothing")]
+ 16 |         XCTAssertEqual(try rows(nonGroup).map(\.depth), [0, 0])
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:16:9: error: cannot find 'XCTAssertEqual' in scope
+ 14 |         XCTAssertEqual(try rows(opaque).map(\.depth), [0, 0, 0])
+ 15 |         let nonGroup = [marker("nothing", 0, "ordinary"), action("nothing")]
+ 16 |         XCTAssertEqual(try rows(nonGroup).map(\.depth), [0, 0])
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+ 17 |     }
+ 18 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:27:9: error: cannot find 'XCTAssertEqual' in scope
+ 25 |             marker("conditional", 2, "same-id"), action("nothing")
+ 26 |         ]
+ 27 |         XCTAssertEqual(try rows(workflow).map(\.depth), [0, 1, 1, 1, 0, 0])
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+ 28 |     }
+ 29 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:40:9: error: cannot find 'XCTAssertEqual' in scope
+ 38 |             marker("conditional", 9, "bad-mode"), action("nothing")
+ 39 |         ]
+ 40 |         XCTAssertEqual(try rows(workflow).map(\.depth), [0, 1, 1, 0, 0, 0, 0, 0])
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+ 41 |     }
+ 42 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:51:9: error: cannot find 'XCTAssertEqual' in scope
+ 49 |         ]
+ 50 |         let decoded = try rows(workflow)
+ 51 |         XCTAssertEqual(decoded.map(\.depth), [0, 0, 0, 1, 0, 0])
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+ 52 |         for index in [0, 3] {
+ 53 |             let value = try XCTUnwrap(decoded[index].parameters["WFControlFlowMode"] as? NSNumber)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:53:29: error: cannot find 'XCTUnwrap' in scope
+ 51 |         XCTAssertEqual(decoded.map(\.depth), [0, 0, 0, 1, 0, 0])
+ 52 |         for index in [0, 3] {
+ 53 |             let value = try XCTUnwrap(decoded[index].parameters["WFControlFlowMode"] as? NSNumber)
+    |                             `- error: cannot find 'XCTUnwrap' in scope
+ 54 |             XCTAssertEqual(CFGetTypeID(value), CFBooleanGetTypeID())
+ 55 |         }
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:54:13: error: cannot find 'XCTAssertEqual' in scope
+ 52 |         for index in [0, 3] {
+ 53 |             let value = try XCTUnwrap(decoded[index].parameters["WFControlFlowMode"] as? NSNumber)
+ 54 |             XCTAssertEqual(CFGetTypeID(value), CFBooleanGetTypeID())
+    |             `- error: cannot find 'XCTAssertEqual' in scope
+ 55 |         }
+ 56 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:80:9: error: cannot find 'XCTAssertEqual' in scope
+ 78 |         ]
+ 79 |         let decoded = try rows(workflow)
+ 80 |         XCTAssertEqual(decoded.map(\.depth), [0, 1, 1, 2, 3, 4, 4, 3, 2, 1, 2, 1, 0, 1, 0, 0])
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+ 81 |         XCTAssertEqual(decoded.filter { $0.controlMode == 2 }.map(\.id), [7, 8, 11, 14])
+ 82 |         for index in [5, 6] {
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:81:9: error: cannot find 'XCTAssertEqual' in scope
+ 79 |         let decoded = try rows(workflow)
+ 80 |         XCTAssertEqual(decoded.map(\.depth), [0, 1, 1, 2, 3, 4, 4, 3, 2, 1, 2, 1, 0, 1, 0, 0])
+ 81 |         XCTAssertEqual(decoded.filter { $0.controlMode == 2 }.map(\.id), [7, 8, 11, 14])
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+ 82 |         for index in [5, 6] {
+ 83 |             let name = try XCTUnwrap(decoded[index].parameters["CustomOutputName"] as? String)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:83:28: error: cannot find 'XCTUnwrap' in scope
+ 81 |         XCTAssertEqual(decoded.filter { $0.controlMode == 2 }.map(\.id), [7, 8, 11, 14])
+ 82 |         for index in [5, 6] {
+ 83 |             let name = try XCTUnwrap(decoded[index].parameters["CustomOutputName"] as? String)
+    |                            `- error: cannot find 'XCTUnwrap' in scope
+ 84 |             XCTAssertEqual(Array(name.utf8), Array(authoredName.utf8))
+ 85 |             XCTAssertEqual(decoded[index].parameters["UUID"] as? String, uuid)
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:84:13: error: cannot find 'XCTAssertEqual' in scope
+ 82 |         for index in [5, 6] {
+ 83 |             let name = try XCTUnwrap(decoded[index].parameters["CustomOutputName"] as? String)
+ 84 |             XCTAssertEqual(Array(name.utf8), Array(authoredName.utf8))
+    |             `- error: cannot find 'XCTAssertEqual' in scope
+ 85 |             XCTAssertEqual(decoded[index].parameters["UUID"] as? String, uuid)
+ 86 |             let input = try XCTUnwrap(decoded[index].parameters["WFInput"] as? [String: Any])
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:85:13: error: cannot find 'XCTAssertEqual' in scope
+ 83 |             let name = try XCTUnwrap(decoded[index].parameters["CustomOutputName"] as? String)
+ 84 |             XCTAssertEqual(Array(name.utf8), Array(authoredName.utf8))
+ 85 |             XCTAssertEqual(decoded[index].parameters["UUID"] as? String, uuid)
+    |             `- error: cannot find 'XCTAssertEqual' in scope
+ 86 |             let input = try XCTUnwrap(decoded[index].parameters["WFInput"] as? [String: Any])
+ 87 |             let value = try XCTUnwrap(input["Value"] as? [String: Any])
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:86:29: error: cannot find 'XCTUnwrap' in scope
+ 84 |             XCTAssertEqual(Array(name.utf8), Array(authoredName.utf8))
+ 85 |             XCTAssertEqual(decoded[index].parameters["UUID"] as? String, uuid)
+ 86 |             let input = try XCTUnwrap(decoded[index].parameters["WFInput"] as? [String: Any])
+    |                             `- error: cannot find 'XCTUnwrap' in scope
+ 87 |             let value = try XCTUnwrap(input["Value"] as? [String: Any])
+ 88 |             XCTAssertEqual(value["OutputUUID"] as? String, uuid)
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:87:29: error: cannot find 'XCTUnwrap' in scope
+ 85 |             XCTAssertEqual(decoded[index].parameters["UUID"] as? String, uuid)
+ 86 |             let input = try XCTUnwrap(decoded[index].parameters["WFInput"] as? [String: Any])
+ 87 |             let value = try XCTUnwrap(input["Value"] as? [String: Any])
+    |                             `- error: cannot find 'XCTUnwrap' in scope
+ 88 |             XCTAssertEqual(value["OutputUUID"] as? String, uuid)
+ 89 |             let outputName = try XCTUnwrap(value["OutputName"] as? String)
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:88:13: error: cannot find 'XCTAssertEqual' in scope
+ 86 |             let input = try XCTUnwrap(decoded[index].parameters["WFInput"] as? [String: Any])
+ 87 |             let value = try XCTUnwrap(input["Value"] as? [String: Any])
+ 88 |             XCTAssertEqual(value["OutputUUID"] as? String, uuid)
+    |             `- error: cannot find 'XCTAssertEqual' in scope
+ 89 |             let outputName = try XCTUnwrap(value["OutputName"] as? String)
+ 90 |             XCTAssertEqual(Array(outputName.utf8), Array(authoredName.utf8))
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:89:34: error: cannot find 'XCTUnwrap' in scope
+ 87 |             let value = try XCTUnwrap(input["Value"] as? [String: Any])
+ 88 |             XCTAssertEqual(value["OutputUUID"] as? String, uuid)
+ 89 |             let outputName = try XCTUnwrap(value["OutputName"] as? String)
+    |                                  `- error: cannot find 'XCTUnwrap' in scope
+ 90 |             XCTAssertEqual(Array(outputName.utf8), Array(authoredName.utf8))
+ 91 |         }
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:90:13: error: cannot find 'XCTAssertEqual' in scope
+ 88 |             XCTAssertEqual(value["OutputUUID"] as? String, uuid)
+ 89 |             let outputName = try XCTUnwrap(value["OutputName"] as? String)
+ 90 |             XCTAssertEqual(Array(outputName.utf8), Array(authoredName.utf8))
+    |             `- error: cannot find 'XCTAssertEqual' in scope
+ 91 |         }
+ 92 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:97:9: error: cannot find 'XCTAssertNotEqual' in scope
+ 95 |         let composed = "\u{E9}"
+ 96 |         let decomposed = "e\u{301}"
+ 97 |         XCTAssertNotEqual(Array(composed.utf8), Array(decomposed.utf8))
+    |         `- error: cannot find 'XCTAssertNotEqual' in scope
+ 98 |         let workflow = [
+ 99 |             marker("conditional", 2, "orphan"),
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:130:9: note: macro 'XCTAssertNotEqual' unavailable: function like macros not supported
+128 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+129 | */
+130 | #define XCTAssertNotEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertNotEqual' unavailable: function like macros not supported
+131 |     _XCTPrimitiveAssertNotEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+132 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:105:9: error: cannot find 'XCTAssertEqual' in scope
+103 |         ]
+104 |         let decoded = try rows(workflow)
+105 |         XCTAssertEqual(decoded.map(\.depth), [0, 0, 1, 1, 0, 0])
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+106 |         let originalID = try XCTUnwrap(decoded[2].parameters["GroupingIdentifier"] as? String)
+107 |         XCTAssertEqual(Array(originalID.utf8), Array(decomposed.utf8))
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:106:30: error: cannot find 'XCTUnwrap' in scope
+104 |         let decoded = try rows(workflow)
+105 |         XCTAssertEqual(decoded.map(\.depth), [0, 0, 1, 1, 0, 0])
+106 |         let originalID = try XCTUnwrap(decoded[2].parameters["GroupingIdentifier"] as? String)
+    |                              `- error: cannot find 'XCTUnwrap' in scope
+107 |         XCTAssertEqual(Array(originalID.utf8), Array(decomposed.utf8))
+108 |         XCTAssertEqual(try rows([marker("conditional", 0, "unclosed"), action("nothing")]).map(\.depth), [0, 1])
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:107:9: error: cannot find 'XCTAssertEqual' in scope
+105 |         XCTAssertEqual(decoded.map(\.depth), [0, 0, 1, 1, 0, 0])
+106 |         let originalID = try XCTUnwrap(decoded[2].parameters["GroupingIdentifier"] as? String)
+107 |         XCTAssertEqual(Array(originalID.utf8), Array(decomposed.utf8))
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+108 |         XCTAssertEqual(try rows([marker("conditional", 0, "unclosed"), action("nothing")]).map(\.depth), [0, 1])
+109 |         XCTAssertEqual(try rows([action("nothing")]).map(\.depth), [0])
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:108:9: error: cannot find 'XCTAssertEqual' in scope
+106 |         let originalID = try XCTUnwrap(decoded[2].parameters["GroupingIdentifier"] as? String)
+107 |         XCTAssertEqual(Array(originalID.utf8), Array(decomposed.utf8))
+108 |         XCTAssertEqual(try rows([marker("conditional", 0, "unclosed"), action("nothing")]).map(\.depth), [0, 1])
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+109 |         XCTAssertEqual(try rows([action("nothing")]).map(\.depth), [0])
+110 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:109:9: error: cannot find 'XCTAssertEqual' in scope
+107 |         XCTAssertEqual(Array(originalID.utf8), Array(decomposed.utf8))
+108 |         XCTAssertEqual(try rows([marker("conditional", 0, "unclosed"), action("nothing")]).map(\.depth), [0, 1])
+109 |         XCTAssertEqual(try rows([action("nothing")]).map(\.depth), [0])
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+110 |     }
+111 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:123:32: error: cannot find 'XCTUnwrap' in scope
+121 |     private func rows(_ workflow: [[String: Any]], file: StaticString = #filePath,
+122 |                       line: UInt = #line) throws -> [NativeShortcutAction] {
+123 |         let presentation = try XCTUnwrap(NativeShortcutPresentation.bundled, file: file, line: line)
+    |                                `- error: cannot find 'XCTUnwrap' in scope
+124 |         XCTAssertEqual(presentation.version, 1, file: file, line: line)
+125 |         XCTAssertNotNil(presentation.actions["conditional"]?.layout, file: file, line: line)
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:124:9: error: cannot find 'XCTAssertEqual' in scope
+122 |                       line: UInt = #line) throws -> [NativeShortcutAction] {
+123 |         let presentation = try XCTUnwrap(NativeShortcutPresentation.bundled, file: file, line: line)
+124 |         XCTAssertEqual(presentation.version, 1, file: file, line: line)
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+125 |         XCTAssertNotNil(presentation.actions["conditional"]?.layout, file: file, line: line)
+126 |         let plist = try PropertyListSerialization.data(fromPropertyList: ["WFWorkflowActions": workflow],
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:125:9: error: cannot find 'XCTAssertNotNil' in scope
+123 |         let presentation = try XCTUnwrap(NativeShortcutPresentation.bundled, file: file, line: line)
+124 |         XCTAssertEqual(presentation.version, 1, file: file, line: line)
+125 |         XCTAssertNotNil(presentation.actions["conditional"]?.layout, file: file, line: line)
+    |         `- error: cannot find 'XCTAssertNotNil' in scope
+126 |         let plist = try PropertyListSerialization.data(fromPropertyList: ["WFWorkflowActions": workflow],
+127 |                                                        format: .binary, options: 0)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:63:9: note: macro 'XCTAssertNotNil' unavailable: function like macros not supported
+ 61 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+ 62 | */
+ 63 | #define XCTAssertNotNil(expression, ...) \
+    |         `- note: macro 'XCTAssertNotNil' unavailable: function like macros not supported
+ 64 |     _XCTPrimitiveAssertNotNil(nil, expression, @#expression, __VA_ARGS__)
+ 65 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:129:32: error: cannot find 'XCTUnwrap' in scope
+127 |                                                        format: .binary, options: 0)
+128 |         let original = plist
+129 |         let originalRoot = try XCTUnwrap(
+    |                                `- error: cannot find 'XCTUnwrap' in scope
+130 |             PropertyListSerialization.propertyList(from: plist, options: [], format: nil) as? [String: Any],
+131 |             file: file, line: line
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:133:32: error: cannot find 'XCTUnwrap' in scope
+131 |             file: file, line: line
+132 |         )
+133 |         let originalRows = try XCTUnwrap(originalRoot["WFWorkflowActions"] as? [[String: Any]],
+    |                                `- error: cannot find 'XCTUnwrap' in scope
+134 |                                          file: file, line: line)
+135 |         let result = try NativeShortcutAction.decode(plist)
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:136:9: error: cannot find 'XCTAssertEqual' in scope
+134 |                                          file: file, line: line)
+135 |         let result = try NativeShortcutAction.decode(plist)
+136 |         XCTAssertEqual(plist, original, file: file, line: line)
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+137 |         XCTAssertEqual(result.count, workflow.count, file: file, line: line)
+138 |         XCTAssertEqual(result.map(\.id), Array(workflow.indices), file: file, line: line)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:137:9: error: cannot find 'XCTAssertEqual' in scope
+135 |         let result = try NativeShortcutAction.decode(plist)
+136 |         XCTAssertEqual(plist, original, file: file, line: line)
+137 |         XCTAssertEqual(result.count, workflow.count, file: file, line: line)
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+138 |         XCTAssertEqual(result.map(\.id), Array(workflow.indices), file: file, line: line)
+139 |         for (row, source) in zip(result, originalRows) {
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:138:9: error: cannot find 'XCTAssertEqual' in scope
+136 |         XCTAssertEqual(plist, original, file: file, line: line)
+137 |         XCTAssertEqual(result.count, workflow.count, file: file, line: line)
+138 |         XCTAssertEqual(result.map(\.id), Array(workflow.indices), file: file, line: line)
+    |         `- error: cannot find 'XCTAssertEqual' in scope
+139 |         for (row, source) in zip(result, originalRows) {
+140 |             XCTAssertEqual(row.identifier, source["WFWorkflowActionIdentifier"] as? String,
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:140:13: error: cannot find 'XCTAssertEqual' in scope
+138 |         XCTAssertEqual(result.map(\.id), Array(workflow.indices), file: file, line: line)
+139 |         for (row, source) in zip(result, originalRows) {
+140 |             XCTAssertEqual(row.identifier, source["WFWorkflowActionIdentifier"] as? String,
+    |             `- error: cannot find 'XCTAssertEqual' in scope
+141 |                            file: file, line: line)
+142 |             let parameters = source["WFWorkflowActionParameters"] as? [String: Any] ?? [:]
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:143:13: error: cannot find 'XCTAssertEqual' in scope
+141 |                            file: file, line: line)
+142 |             let parameters = source["WFWorkflowActionParameters"] as? [String: Any] ?? [:]
+143 |             XCTAssertEqual(row.parameters as NSDictionary, parameters as NSDictionary, file: file, line: line)
+    |             `- error: cannot find 'XCTAssertEqual' in scope
+144 |             XCTAssertEqual(row.controlMode, parameters["WFControlFlowMode"] as? Int, file: file, line: line)
+145 |         }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 
+
+/Users/m1/builds/cherri-native-layout-parity-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:144:13: error: cannot find 'XCTAssertEqual' in scope
+142 |             let parameters = source["WFWorkflowActionParameters"] as? [String: Any] ?? [:]
+143 |             XCTAssertEqual(row.parameters as NSDictionary, parameters as NSDictionary, file: file, line: line)
+144 |             XCTAssertEqual(row.controlMode, parameters["WFControlFlowMode"] as? Int, file: file, line: line)
+    |             `- error: cannot find 'XCTAssertEqual' in scope
+145 |         }
+146 |         return result
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/XCTest.framework/Headers/XCTestAssertions.h:120:9: note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+118 |  * @param ... An optional supplementary description of the failure. A literal NSString, optionally with string format specifiers. This parameter can be completely omitted.
+119 | */
+120 | #define XCTAssertEqual(expression1, expression2, ...) \
+    |         `- note: macro 'XCTAssertEqual' unavailable: function like macros not supported
+121 |     _XCTPrimitiveAssertEqual(nil, expression1, @#expression1, expression2, @#expression2, __VA_ARGS__)
+122 | 

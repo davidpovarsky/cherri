@@ -95,7 +95,7 @@ enum NativeSourceParameterTransaction {
                       catalog: [CherriActionInfo],
                       compile: (CherriEditorBuildRequest) async throws -> CompiledShortcut,
                       isCurrent: () -> Bool,
-                      publish: (String, CompiledShortcut) -> Void) async throws -> Bool {
+                      publish: (String, CompiledShortcut) throws -> Void) async throws -> Bool {
         guard !Task.isCancelled, isCurrent() else { return false }
         let original = transaction.original
         guard original.actualMode == "v2", edit.compilationID == original.id,
@@ -118,7 +118,7 @@ enum NativeSourceParameterTransaction {
         guard rebuilt.sourceRequest == request, rebuilt.actualMode == original.actualMode else {
             throw NativeSourceExpressionIndex.Failure.stale
         }
-        publish(source, rebuilt)
+        try publish(source, rebuilt)
         return true
     }
 

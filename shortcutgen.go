@@ -161,6 +161,7 @@ func generateActions() {
 				exit(fmt.Sprintf("Undefined action '%s'", tokenAction.ident))
 			}
 			setCurrentAction(tokenAction.ident, actions[tokenAction.ident])
+			currentAction.previewSourceOrigin = tokenAction.previewSourceOrigin
 			if nativeLegacyDocument != nil {
 				currentAction.embeddedAsset = tokenAction.embeddedAsset
 			}
@@ -371,6 +372,7 @@ func makeVariableValue(reference *WFActionReference, valueType tokenType, value 
 			definition = actions[action.ident]
 		}
 		setCurrentAction(action.ident, definition)
+		currentAction.previewSourceOrigin = action.previewSourceOrigin
 		if nativeLegacyDocument != nil {
 			currentAction.embeddedAsset = action.embeddedAsset
 		}

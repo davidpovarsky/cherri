@@ -1,0 +1,474 @@
+{
+  "version": 1,
+  "defaultHeader": {
+    "icon": "gear",
+    "color": "white",
+    "background": "darkgray"
+  },
+  "colors": {
+    "Blue": "#007aff",
+    "Gray": "#8e8e93",
+    "Green": "#27cd41",
+    "LightBlue": "#55bef0",
+    "Orange": "#fc880f",
+    "Purple": "#5e5ce6",
+    "Red": "#ff3b2f",
+    "Yellow": "#ffc200"
+  },
+  "structuralParameterKeys": [
+    "CustomOutputName",
+    "GroupingIdentifier",
+    "UUID",
+    "WFControlFlowMode"
+  ],
+  "actions": {
+    "airplanemode.set": {
+      "icon": "airplane",
+      "color": "white",
+      "background": "#fc880f"
+    },
+    "alert": {
+      "title": "Show alert",
+      "icon": "macwindow",
+      "color": "white",
+      "background": "#ffc200"
+    },
+    "appearance": {
+      "icon": "circle_lefthalf_fill",
+      "color": "white",
+      "background": "#007aff"
+    },
+    "appendvariable": {
+      "title": "Add",
+      "icon": "f_cursive",
+      "color": "white",
+      "background": "#fc880f"
+    },
+    "ask": {
+      "title": "Ask for",
+      "icon": "plus_bubble_fill",
+      "color": "white",
+      "background": "#55bef0"
+    },
+    "askllm": {
+      "title": "Ask",
+      "icon": "",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "base64encode": {
+      "icon": "hexagon_fill",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "bluetooth.set": {
+      "icon": "",
+      "color": "white",
+      "background": "#007aff"
+    },
+    "calculateexpression": {
+      "title": "Calculate expression",
+      "icon": "f_cursive_circle",
+      "color": "white",
+      "background": "#8e8e93"
+    },
+    "cellulardata.set": {
+      "icon": "antenna_radiowaves_left_right",
+      "color": "white",
+      "background": "#27cd41"
+    },
+    "choosefromlist": {
+      "title": "Choose from",
+      "icon": "square_list_fill",
+      "color": "white",
+      "background": "#55bef0"
+    },
+    "choosefrommenu": {
+      "icon": "square_list",
+      "color": "white",
+      "background": "#55bef0",
+      "layout": {
+        "kind": "group",
+        "start": "Choose from Menu",
+        "middle": "Menu Item",
+        "end": "End Menu"
+      }
+    },
+    "comment": {
+      "title": "Comment",
+      "icon": "icon-text_alignleft",
+      "color": "#ffbf00",
+      "background": "#fbf5e8"
+    },
+    "conditional": {
+      "icon": "arrow_branch",
+      "color": "white",
+      "background": "#8e8e93",
+      "layout": {
+        "kind": "group",
+        "start": "If",
+        "middle": "Otherwise",
+        "end": "End If"
+      }
+    },
+    "count": {
+      "title": "Count",
+      "icon": "sum",
+      "color": "white",
+      "background": "#8e8e93"
+    },
+    "date": {
+      "icon": "calendar",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "delay": {
+      "title": "Wait",
+      "icon": "hourglass",
+      "color": "white",
+      "background": "#8e8e93"
+    },
+    "detect.dictionary": {
+      "title": "Get dictionary from",
+      "icon": "book_fill",
+      "color": "white",
+      "background": "#fc880f"
+    },
+    "detect.number": {
+      "title": "Get numbers from",
+      "icon": "number_circle_fill",
+      "color": "white",
+      "background": "#8e8e93"
+    },
+    "detect.text": {
+      "title": "Get text from",
+      "icon": "icon-text_alignleft",
+      "color": "white",
+      "background": "#ffc200"
+    },
+    "detectlanguage": {
+      "title": "Detect language of",
+      "icon": "",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "dictionary": {
+      "title": "Dictionary",
+      "icon": "book_fill",
+      "color": "white",
+      "background": "#fc880f"
+    },
+    "dnd.set": {
+      "icon": "moon_fill",
+      "color": "white",
+      "background": "#5e5ce6"
+    },
+    "documentpicker.open": {
+      "title": "Get file from",
+      "icon": "folder_fill",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "documentpicker.save": {
+      "title": "Save",
+      "icon": "arrow_down_doc_fill",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "downloadurl": {
+      "title": "Get contents of",
+      "icon": "square_arrow_down",
+      "color": "white",
+      "background": "#27cd41"
+    },
+    "email": {
+      "title": "Email Address",
+      "icon": "envelope_fill",
+      "color": "white",
+      "background": "#55bef0"
+    },
+    "exit": {
+      "title": "Stop this shortcut",
+      "icon": "stop_fill",
+      "color": "white",
+      "background": "#8e8e93"
+    },
+    "file": {
+      "icon": "doc_fill",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "file.createfolder": {
+      "title": "Create folder in",
+      "icon": "folder_fill_badge_plus",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "file.delete": {
+      "title": "Delete",
+      "icon": "trash_fill",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "file.select": {
+      "title": "Select",
+      "icon": "doc_fill",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "getbatterylevel": {
+      "title": "Get",
+      "icon": "battery_100",
+      "color": "white",
+      "background": "#27cd41"
+    },
+    "getdevicedetails": {
+      "title": "Get the",
+      "icon": "desktopcomputer",
+      "color": "white",
+      "background": "#007aff"
+    },
+    "getipaddress": {
+      "title": "Get current IP address",
+      "icon": "globe",
+      "color": "white",
+      "background": "#007aff"
+    },
+    "getitemfromlist": {
+      "title": "Get",
+      "icon": "list_bullet",
+      "color": "white",
+      "background": "#fc880f"
+    },
+    "getitemtype": {
+      "title": "Get type of",
+      "icon": "question_diamond_fill",
+      "color": "white",
+      "background": "#8e8e93"
+    },
+    "getmyworkflows": {
+      "title": "Get shortcuts from",
+      "icon": "",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "gettext": {
+      "title": "Text",
+      "icon": "icon-text_alignleft",
+      "color": "white",
+      "background": "#ffc200"
+    },
+    "getvalueforkey": {
+      "title": "Get",
+      "icon": "book_fill",
+      "color": "white",
+      "background": "#fc880f"
+    },
+    "getvariable": {
+      "title": "Get",
+      "icon": "f_cursive",
+      "color": "white",
+      "background": "#fc880f"
+    },
+    "getwebpagecontents": {
+      "title": "Get contents of webpage at",
+      "icon": "",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "list": {
+      "title": "List",
+      "icon": "list_bullet",
+      "color": "white",
+      "background": "#fc880f"
+    },
+    "location": {
+      "icon": "map_pin",
+      "color": "#27cd41",
+      "background": "darkgray"
+    },
+    "lowpowermode.set": {
+      "icon": "battery_25",
+      "color": "white",
+      "background": "#ffc200"
+    },
+    "math": {
+      "icon": "plus_slash_minus",
+      "color": "white",
+      "background": "#8e8e93"
+    },
+    "nothing": {
+      "title": "Nothing",
+      "icon": "viewfinder",
+      "color": "black",
+      "background": "transparent"
+    },
+    "notification": {
+      "title": "Show notification",
+      "icon": "bell_fill",
+      "color": "white",
+      "background": "#ff3b2f"
+    },
+    "number": {
+      "icon": "number",
+      "color": "white",
+      "background": "#8e8e93"
+    },
+    "openapp": {
+      "title": "Open",
+      "icon": "arrow_up_right",
+      "color": "white",
+      "background": "#5e5ce6"
+    },
+    "openurl": {
+      "title": "Open",
+      "icon": "arrow_up_right_square_fill",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "output": {
+      "title": "Stop and output",
+      "icon": "square_arrow_left",
+      "color": "white",
+      "background": "#007aff"
+    },
+    "phonenumber": {
+      "title": "Phone Number",
+      "icon": "phone_fill",
+      "color": "white",
+      "background": "#27cd41"
+    },
+    "previewdocument": {
+      "title": "Show",
+      "icon": "eye_fill",
+      "color": "white",
+      "background": "#ffc200"
+    },
+    "repeat.count": {
+      "icon": "arrow_2_squarepath",
+      "color": "white",
+      "background": "#8e8e93",
+      "layout": {
+        "kind": "group",
+        "start": "Repeat",
+        "end": "End Repeat"
+      }
+    },
+    "repeat.each": {
+      "icon": "arrow_2_circlepath_circle_fill",
+      "color": "white",
+      "background": "#8e8e93",
+      "layout": {
+        "kind": "group",
+        "start": "Repeat with Each Item",
+        "end": "End Repeat"
+      }
+    },
+    "runworkflow": {
+      "title": "Run",
+      "icon": "",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "savetocameraroll": {
+      "title": "Save",
+      "icon": "",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "selectphoto": {
+      "title": "Select photos",
+      "icon": "",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "setbrightness": {
+      "title": "Set Brightness to",
+      "icon": "sun_max_fill",
+      "color": "white",
+      "background": "#ff3b2f"
+    },
+    "setclipboard": {
+      "title": "Copy",
+      "icon": "doc_on_doc_fill",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "setitemname": {
+      "title": "Set name",
+      "icon": "text_cursor",
+      "color": "white",
+      "background": "#8e8e93"
+    },
+    "setvalueforkey": {
+      "title": "Set",
+      "icon": "book_fill",
+      "color": "white",
+      "background": "#fc880f"
+    },
+    "setvariable": {
+      "title": "Set variable",
+      "icon": "f_cursive",
+      "color": "white",
+      "background": "#fc880f"
+    },
+    "setvolume": {
+      "title": "Set Volume to",
+      "icon": "speaker_3_fill",
+      "color": "white",
+      "background": "#ff3b2f"
+    },
+    "showresult": {
+      "title": "Show",
+      "icon": "doc_text_search",
+      "color": "white",
+      "background": "#ffc200"
+    },
+    "showwebpage": {
+      "title": "Show webpage at",
+      "icon": "",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "text.combine": {
+      "title": "Combine",
+      "icon": "icon-text_alignleft",
+      "color": "white",
+      "background": "#ffc200"
+    },
+    "text.replace": {
+      "title": "Replace",
+      "icon": "icon-text_alignleft",
+      "color": "white",
+      "background": "#ffc200"
+    },
+    "text.split": {
+      "title": "Split",
+      "icon": "icon-text_alignleft",
+      "color": "white",
+      "background": "#ffc200"
+    },
+    "text.translate": {
+      "title": "Translate",
+      "icon": "",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "url": {
+      "icon": "link",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "urlencode": {
+      "title": "URL",
+      "icon": "link",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "wifi.set": {
+      "icon": "wifi",
+      "color": "white",
+      "background": "#007aff"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+Test Suite 'NativeShortcutLayoutParityTests' started at 2026-12-04 10:51:42.820.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanControlModesRemainRawValuesWithoutChangingHierarchy]' started.
+/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:51: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanControlModesRemainRawValuesWithoutChangingHierarchy] : XCTAssertNil failed: "0"
+/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:51: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanControlModesRemainRawValuesWithoutChangingHierarchy] : XCTAssertNil failed: "1"
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanControlModesRemainRawValuesWithoutChangingHierarchy]' failed (0.007 seconds).
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise]' started.
+/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:61: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise] : XCTAssertNil failed: "1"
+/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:61: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise] : XCTAssertNil failed: "0"
+/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:71: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise] : XCTAssertEqual failed: ("["Otherwise", "If", "If", "Otherwise", "End If"]") is not equal to ("["If", "If", "If", "Otherwise", "End If"]")
+/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:72: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise] : XCTAssertNil failed: "1"
+/Users/m1/builds/cherri-native-control-mode-67096aab/source/inputs/NativeShortcutLayoutParityTests.swift:73: error: -[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise] : XCTAssertNil failed: "0"
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testBooleanTrueUsesOriginalIfTitleInsteadOfOtherwise]' failed (0.001 seconds).
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup]' started.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testDifferentActionFamilyCannotCloseOrBranchAnOpenGroup]' passed (0.000 seconds).
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible]' started.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testGroupIdentityUsesExactUTF8AndMalformedRowsRemainVisible]' passed (0.000 seconds).
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference]' started.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testNestedIfMenuAndBothRepeatsPreserveEveryMarkerAndReference]' passed (0.000 seconds).
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions]' started.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testOpaqueAndNonGroupFieldsDoNotIndentFollowingActions]' passed (0.000 seconds).
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups]' started.
+Test Case '-[CherriNativeControlModeProof.NativeShortcutLayoutParityTests testUnsupportedBranchesDuplicateAndMissingIdentitiesDoNotInventGroups]' passed (0.000 seconds).
+Test Suite 'NativeShortcutLayoutParityTests' failed at 2026-12-04 10:51:42.831.
+	 Executed 7 tests, with 7 failures (0 unexpected) in 0.009 (0.011) seconds
