@@ -230,7 +230,7 @@ def extract_cards(nodes, coverage):
         for node in page_nodes:
             bounds = frame(node)
             role = node.get("elementTypeName")
-            if not node.get("visible") or node.get("geometryValid") is False or chrome_ancestor(node) or not canvas_ancestor(node):
+            if node.get("visible") is not True or node.get("geometryValid") is False or chrome_ancestor(node) or not canvas_ancestor(node):
                 continue
             if role != "Cell" and not node.get("actionContainerHint", False) and node["nodeIndex"] not in group_ids:
                 continue
@@ -475,7 +475,8 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
         issues.append(node_error)
     if not nodes:
         issues.append("AX_TREE_MISSING_OR_EMPTY")
-    if not coverage.get("editorOpened") or not coverage.get("editorIdentityVerified") or coverage.get("expectedShortcutName") != fixture:
+    if (coverage.get("editorOpened") is not True or coverage.get("editorIdentityVerified") is not True
+            or coverage.get("expectedShortcutName") != fixture):
         issues.append("EDITOR_IDENTITY_NOT_VERIFIED")
     if coverage.get("runId") != run_id:
         issues.append("AX_RUN_ID_UNVERIFIED")

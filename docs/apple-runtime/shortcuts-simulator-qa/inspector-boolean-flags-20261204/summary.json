@@ -1,0 +1,109 @@
+{
+  "schema": "cherri-inspector-boolean-flags-authored-summary/v1",
+  "scope": {
+    "implementation": "tools/shortcuts-simulator-qa/editor_inspector.py",
+    "newTest": "tools/shortcuts-simulator-qa/test_editor_boolean_flags.py",
+    "changedOriginalConditions": 2,
+    "strictBooleanFields": [
+      "card.visible",
+      "coverage.editorOpened",
+      "coverage.editorIdentityVerified"
+    ],
+    "preserved": [
+      "Existing false/missing/null/falsey behavior",
+      "Per-card observations when overall editor coverage is unverified",
+      "Current-schema and original unversioned behavior",
+      "Original input source and observation identities",
+      "Original 11 test files and 157 method bodies"
+    ],
+    "collectorChanged": false,
+    "nativeOrCompilerChanged": false
+  },
+  "source": {
+    "parent": "cc08ff6d44aadb561490396ec5f0365397d6f599",
+    "implementation": "5155f98486be3b71a6bf8437ba69d39e3499c335",
+    "tree": "e798e4e8907b4638ae2b05ec24599f4c73f4f371",
+    "implementationSHA256": "471417e117d2b05ccf4e1322b61567fdf5f58f6944fecff92e38dd6823f69cdf",
+    "newTestSHA256": "fc824010c0bd0dc7eeeeb9a90b7d84f53828d1e882ca2a0676f6c09f047a6c91",
+    "canonicalLeafCount": 8841,
+    "readbackByOwner": true,
+    "sourceWholeInverseExact": true
+  },
+  "qualification": {
+    "baseline": {
+      "receiptSHA256": "9796a4a1cd552132fab82792b2faf6a2f8f309115888f9207315b3e1477f6d42",
+      "startedAt": "2026-12-04T15:39:06.712372+00:00",
+      "finishedAt": "2026-12-04T15:39:06.880329+00:00",
+      "exitCode": 1,
+      "uniqueTestMethods": 10,
+      "passed": 5,
+      "failedMethods": 5,
+      "errorMethods": 0,
+      "skippedMethods": 0,
+      "reportedFailureSubcases": 21,
+      "reportedErrorSubcases": 0,
+      "inputCount": 400,
+      "beforeAfterExact": true
+    },
+    "candidate": {
+      "receiptSHA256": "ff07d81b9e0b7eaa42bffa6a3939046d27b161f4eb782deee54e142f63f8b277",
+      "startedAt": "2026-12-04T15:39:09.038580+00:00",
+      "finishedAt": "2026-12-04T15:39:25.639569+00:00",
+      "exitCode": 0,
+      "uniqueTestMethods": 167,
+      "passed": 167,
+      "failedMethods": 0,
+      "errorMethods": 0,
+      "skippedMethods": 0,
+      "reportedFailureSubcases": 0,
+      "reportedErrorSubcases": 0,
+      "inputCount": 400,
+      "beforeAfterExact": true
+    },
+    "sameTenNewMethodIDs": [
+      "test_editor_boolean_flags.EditorBooleanEvidenceTests.test_container_card_visibility_cannot_verify_an_action",
+      "test_editor_boolean_flags.EditorBooleanEvidenceTests.test_editor_identity_verified_requires_boolean_true",
+      "test_editor_boolean_flags.EditorBooleanEvidenceTests.test_editor_opened_requires_boolean_true",
+      "test_editor_boolean_flags.EditorBooleanEvidenceTests.test_equal_adjacent_actions_keep_their_distinct_observations",
+      "test_editor_boolean_flags.EditorBooleanEvidenceTests.test_false_and_missing_card_visibility_remain_unobserved",
+      "test_editor_boolean_flags.EditorBooleanEvidenceTests.test_false_and_missing_editor_flags_remain_unverified",
+      "test_editor_boolean_flags.EditorBooleanEvidenceTests.test_legacy_unversioned_true_flags_preserve_matching",
+      "test_editor_boolean_flags.EditorBooleanEvidenceTests.test_numeric_card_visibility_cannot_verify_an_action",
+      "test_editor_boolean_flags.EditorBooleanEvidenceTests.test_real_true_flags_preserve_exact_value_evidence",
+      "test_editor_boolean_flags.EditorBooleanEvidenceTests.test_string_card_visibility_cannot_verify_an_action"
+    ],
+    "originalTestFilesUnchanged": 11,
+    "originalMethodBodiesUnchanged": 157,
+    "candidateComposition": "One actual run of 157 existing plus 10 new methods",
+    "baselineExpectedNegativeCheck": true,
+    "baselineRawFailureAndExitPreserved": true,
+    "testRerun": false,
+    "originalOutputStreams": 4,
+    "syntheticInputs": true
+  },
+  "reviews": {
+    "sourceDriverSHA256": "63f6c9bba0743c4333ba04cfbfdf9bf6bcbb236b2aa3bdc4e62c9fa53e1b0671",
+    "originalExecutionSHA256": "f4ef25a3cf644a12527d0ab4194c2ff2320b214baa42aa06091c5b33a4cc87e5",
+    "independentRuntimeReplay": false,
+    "ownerReadbackOrderAssertionFailurePreserved": true
+  },
+  "privateEvidence": {
+    "ownerVerifiedArchiveSHA256": "f37919c8839ddc26ebf03f54acfe52f929e390f9de8a7fec2008e565101e1f17",
+    "ownerVerifiedArchiveBytes": 1663940,
+    "originalMembers": 36,
+    "totalMembersIncludingInventory": 37,
+    "allMemberBytesAndHashesVerifiedByOwner": true,
+    "durableSaveConfirmedByOwner": true,
+    "canonicalRepositorySourceNotDuplicated": true
+  },
+  "notQualified": [
+    "New actual Apple Shortcuts AX capture",
+    "Native app/device or simulator acceptance",
+    "End-to-end collector execution",
+    "OCR or screenshot behavior",
+    "Zero-action workflows",
+    "New group/UUID evidence mappings",
+    "Compiler integration or semantic changes",
+    "Deployment or TestFlight"
+  ]
+}
