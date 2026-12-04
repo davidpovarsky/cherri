@@ -5,8 +5,14 @@ on:
     branches:
       - main
       - agent/cherri-p10r15-native-integrated-20261204
+      - agent/cherri-p10r15-native-build-only-20261204
   workflow_dispatch:
     inputs:
+      build_only:
+        description: "Compile the isolated public source without running tests or granting native acceptance"
+        required: false
+        type: boolean
+        default: false
       documentation_component_only:
         description: "Type-check the isolated documentation component before app integration"
         required: false
@@ -52,7 +58,7 @@ permissions:
 
 jobs:
   documentation-component:
-    if: ${{ inputs.documentation_component_only == true }}
+    if: ${{ inputs.documentation_component_only == true && inputs.build_only != true && github.ref != 'refs/heads/agent/cherri-p10r15-native-build-only-20261204' }}
     runs-on: macos-15
     timeout-minutes: 8
     steps:
@@ -88,15 +94,18 @@ jobs:
           retention-days: 14
 
   ios-build:
-    if: ${{ inputs.documentation_component_only != true }}
-    runs-on: ${{ inputs.runner_label || (github.ref == 'refs/heads/agent/cherri-p10r15-native-integrated-20261204' && 'macos-26') || 'macos-15' }}
+    if: ${{ inputs.documentation_component_only != true || inputs.build_only == true || github.ref == 'refs/heads/agent/cherri-p10r15-native-build-only-20261204' }}
+    runs-on: ${{ (inputs.build_only == true || github.ref == 'refs/heads/agent/cherri-p10r15-native-build-only-20261204') && 'macos-26' || inputs.runner_label || (github.ref == 'refs/heads/agent/cherri-p10r15-native-integrated-20261204' && 'macos-26') || 'macos-15' }}
     # R2 Intel run 44634890917 reached 35m after 8m12s of setup/build
     # and 26m57s in native tests. Preserve all tests and per-test bounds;
     # allow finite time for completion, evidence and the device build.
     timeout-minutes: 75
+    env:
+      CHERRI_IOS_BUILD_ONLY: ${{ inputs.build_only == true || github.ref == 'refs/heads/agent/cherri-p10r15-native-build-only-20261204' }}
 
     steps:
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -106,8 +115,138 @@ jobs:
           github_token: ${{ github.token }}
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          fetch-depth: ${{ env.CHERRI_IOS_BUILD_ONLY == 'true' && 2 || 1 }}
 
+
+      - name: Bind public build-only source and current Actions resource
+        id: public_build_source
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY == 'true' }}
+        timeout-minutes: 3
+        env:
+          DOCUMENTATION_COMPONENT_ONLY: ${{ inputs.documentation_component_only || false }}
+          STARTUP_OBSERVATION_ONLY: ${{ inputs.startup_observation_only || false }}
+          WORKSPACE_PRESENTATION_ONLY: ${{ inputs.workspace_presentation_only || false }}
+          JOINED_EDITOR_COMPONENT_ONLY: ${{ inputs.joined_editor_component_only || false }}
+          RP39_DIAGNOSTIC_ONLY: ${{ inputs.rp39_diagnostic_only || false }}
+        run: |
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          import hashlib, importlib.util, json, os, platform, stat, sys
+          
+          root = Path.cwd().resolve(strict=True)
+          output = Path(os.environ['RUNNER_TEMP']).resolve(strict=True) / ('cherri-public-build-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'] + '-' + os.environ['GITHUB_SHA'])
+          helper_path = root / 'tools/ci/distinct_functions/owned_source_process.py'
+          assert hashlib.sha256(helper_path.read_bytes()).hexdigest() == '4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85'
+          
+          spec = importlib.util.spec_from_file_location('public_build_owned_process', helper_path)
+          helper = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(helper)
+          commands = []
+          
+          def run(name, argv):
+              row = helper.run_owned(argv, cwd=root, env=dict(os.environ), output=output,
+                                     name=name, budget=budget, seconds=10)
+              commands.append(row)
+              helper.require_success(row)
+              assert row['cleanup']['parentReaped'] and row['cleanup']['noLiveGroupMembers']
+              assert row['stdout']['complete'] and row['stderr']['complete']
+              assert helper.group_observation(row['pgid'])['state'] == 'ABSENT'
+              return (output / (name + '.stdout.original')).read_bytes()
+          
+          def stable(path):
+              path = Path(path)
+              first = path.lstat()
+              assert path.resolve(strict=True) == path and stat.S_ISREG(first.st_mode) and not path.is_symlink()
+              raw = path.read_bytes()
+              last = path.lstat()
+              assert (first.st_dev, first.st_ino, first.st_size, first.st_mtime_ns, first.st_ctime_ns) == (last.st_dev, last.st_ino, last.st_size, last.st_mtime_ns, last.st_ctime_ns)
+              return raw, {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
+                           'gitBlob': hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest(),
+                           'mode': '100755' if first.st_mode & 0o111 else '100644'}
+          
+          def snapshot(tree_bytes):
+              assert tree_bytes.endswith(b'\0')
+              rows = {}
+              total = 0
+              for entry in tree_bytes[:-1].split(b'\0'):
+                  budget.check()
+                  header, encoded_path = entry.split(b'\t', 1)
+                  mode, kind, oid, size = header.decode().split()
+                  path = encoded_path.decode('utf-8')
+                  assert kind == 'blob' and mode in ('100644', '100755')
+                  assert path not in rows and not Path(path).is_absolute() and '..' not in Path(path).parts
+                  assert 0 <= int(size) <= 33554432
+                  raw, row = stable(root / path)
+                  assert row['bytes'] == int(size) and row['mode'] == mode and row['gitBlob'] == oid
+                  total += len(raw)
+                  assert total <= 536870912
+                  rows[path] = row
+              assert len(rows) == 9488
+              return rows
+          
+          def close_original(name, result):
+              result['commands'] = commands
+              for row in commands:
+                  assert helper.group_observation(row['pgid'])['state'] == 'ABSENT'
+              assert sum(p.stat().st_size for p in output.rglob('*') if p.is_file()) <= 16777216
+              budget.check()
+              helper.original(output / (name + '.pending.original.json'), result)
+              budget.check()
+              with budget.defer():
+                  (output / (name + '.pending.original.json')).rename(output / (name + '.original.json'))
+              budget.check()
+          
+          assert not output.exists()
+          output.mkdir(mode=0o700)
+          result = {'schema': 'cherri-public-ios-build-source/1', 'status': 'FAIL',
+                    'source': os.environ['GITHUB_SHA'], 'ref': os.environ['GITHUB_REF'],
+                    'runId': os.environ['GITHUB_RUN_ID'], 'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                    'base': '16068fa0fb406f565214f87819b51fddab380b86',
+                    'requestedMode': 'build-only', 'nativeAcceptance': False,
+                    'testAcceptance': False, 'wholeOrdinaryAcceptance': False, 'finalAcceptance': False}
+          try:
+              with helper.WholeBudget(120, cleanup_seconds=5, final_reserve=15) as budget:
+                  try:
+                      assert os.environ['GITHUB_REF'] == 'refs/heads/agent/cherri-p10r15-native-build-only-20261204'
+                      assert os.environ['CHERRI_IOS_BUILD_ONLY'] == 'true'
+                      assert all(os.environ[key] == 'false' for key in ('DOCUMENTATION_COMPONENT_ONLY', 'STARTUP_OBSERVATION_ONLY', 'WORKSPACE_PRESENTATION_ONLY', 'JOINED_EDITOR_COMPONENT_ONLY', 'RP39_DIAGNOSTIC_ONLY'))
+                      assert platform.system() == 'Darwin' and platform.machine() == 'arm64'
+                      head = run('before-head', ['git', 'log', '-1', '--format=%H%n%T%n%P']).decode().splitlines()
+                      assert len(head) == 3 and head[0] == result['source'] and head[2] == result['base']
+                      result['tree'] = head[1]
+                      result['parents'] = [head[2]]
+                      base_tree = run('before-base-tree', ['git', 'rev-parse', result['base'] + '^{tree}']).decode().strip()
+                      assert base_tree == '3168e49be4c787ec745704df629dcdec2fabeb94'
+                      assert run('before-overlay', ['git', 'diff', '--name-status', result['base'], 'HEAD', '--']) == b'M\t.github/workflows/ios-build.yml\n'
+                      assert run('before-status', ['git', 'status', '--porcelain=v1', '--untracked-files=all']) == b''
+                      tree_bytes = run('before-tree', ['git', 'ls-tree', '-r', '-l', '-z', '--full-tree', 'HEAD'])
+                      rows = snapshot(tree_bytes)
+                      assert rows['ios/CherriApp/Resources/Actions/actions-provider-catalog.json']['sha256'] == '6ab9b03029eba74411cced23cf8af1828e721fcd437a075089d1d89b6afc894c'
+                      assert rows['ios/CherriApp/Resources/Actions/actions-provider-catalog.json']['bytes'] == 236673
+                      result['sourceMap'] = helper.original(output / 'source-map.before.original.json', rows)
+                      result['resource'] = rows['ios/CherriApp/Resources/Actions/actions-provider-catalog.json']
+                      result['xcodeVersion'] = run('before-xcode-version', ['xcodebuild', '-version']).decode().strip()
+                      result['simulatorSDK'] = run('before-sdk', ['xcrun', '--sdk', 'iphonesimulator', '--show-sdk-version']).decode().strip()
+                      result['developerDirectory'] = run('before-developer', ['xcode-select', '-p']).decode().strip()
+                      assert result['xcodeVersion'].splitlines()[0].startswith('Xcode 26.')
+                      assert result['simulatorSDK'].split('.')[0] == '26'
+                      result['status'] = 'PASS_PUBLIC_SOURCE_BINDING_ONLY'
+                  except BaseException as error:
+                      result['error'] = {'type': type(error).__name__, 'message': str(error)}
+                  finally:
+                      with budget.finalizing():
+                          close_original('source-binding', result)
+              budget.check()
+          except BaseException:
+              accepted = output / 'source-binding.original.json'
+              if accepted.exists():
+                  accepted.rename(output / 'source-binding.terminal-unaccepted.original.json')
+              raise
+          raise SystemExit(0 if result['status'] == 'PASS_PUBLIC_SOURCE_BINDING_ONLY' else 1)
+          PY
       - name: Validate fixed iOS component mode
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         env:
           DOCUMENTATION_COMPONENT_ONLY: ${{ inputs.documentation_component_only || false }}
           STARTUP_OBSERVATION_ONLY: ${{ inputs.startup_observation_only || false }}
@@ -119,7 +258,7 @@ jobs:
 
       - name: Bind declared presentation component sources
         id: workspace_component_source
-        if: ${{ inputs.workspace_presentation_only == true || inputs.joined_editor_component_only == true || inputs.rp39_diagnostic_only == true }}
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' && (inputs.workspace_presentation_only == true || inputs.joined_editor_component_only == true || inputs.rp39_diagnostic_only == true) }}
         env:
           DOCUMENTATION_COMPONENT_ONLY: ${{ inputs.documentation_component_only || false }}
           STARTUP_OBSERVATION_ONLY: ${{ inputs.startup_observation_only || false }}
@@ -129,6 +268,7 @@ jobs:
         run: python3 -I -B ios/scripts/record_workspace_presentation_source.py before ${{ inputs.rp39_diagnostic_only == true && runner.arch == 'ARM64' && '--verified-homebrew-git' || '' }}
 
       - name: Test bounded iOS evidence collector
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         run: |
           python3 -m unittest discover -s ios/scripts -p 'test_collect_ios_test_evidence.py' -v
           python3 -m unittest discover -s ios/scripts -p 'test_ios_evidence_upload_contract.py' -v
@@ -137,9 +277,11 @@ jobs:
           python3 -I -B -m unittest discover -s ios/scripts -p 'test_rp39_source_git_failure_retention.py' -v
 
       - name: Verify bounded xcresult summary protocol
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         run: python3 -I -B -m unittest discover -s ios/scripts -p 'test_ios_xcresult_summary.py' -v
 
       - name: Verify bounded startup observation controls
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         run: |
           python3 -m unittest discover -s ios/scripts -p 'test_capture_startup_observation.py' -v
           swiftc -swift-version 5 ios/CherriApp/Diagnostics/StartupLifecycleObserver.swift \
@@ -147,12 +289,14 @@ jobs:
           "$RUNNER_TEMP/cherri-startup-observer-controls"
 
       - name: Verify bounded editor startup policy
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         run: |
           cat ios/CherriUITests/EditorStartupDeadline.swift ios/scripts/verify_editor_startup.swift > "$RUNNER_TEMP/cherri-editor-startup-controls.swift"
           swiftc "$RUNNER_TEMP/cherri-editor-startup-controls.swift" -o "$RUNNER_TEMP/cherri-editor-startup-controls"
           "$RUNNER_TEMP/cherri-editor-startup-controls"
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -166,6 +310,7 @@ jobs:
           go-version: "1.24.x"
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -179,6 +324,7 @@ jobs:
           node-version: "22"
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -188,18 +334,22 @@ jobs:
           github_token: ${{ github.token }}
       - name: Bundle manifest-pinned documentation
         run: |
-          python3 -m unittest discover -s ios/scripts -p 'test_build_documentation_index.py' -v
+          if [ "$CHERRI_IOS_BUILD_ONLY" != "true" ]; then
+            python3 -m unittest discover -s ios/scripts -p 'test_build_documentation_index.py' -v
+          fi
           mkdir -p ios/.build
           python3 ios/scripts/build_documentation_index.py \
             --docs "$RUNNER_TEMP/cherri-pinned-docs" --fetch \
             > ios/.build/documentation-receipt.json
 
       - name: Test existing Cherri compiler
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         run: |
           go test -run TestCherriNoSign -v ./...
           go test -run TestDecomp -v ./...
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -211,6 +361,7 @@ jobs:
         run: brew install xcodegen
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -228,10 +379,13 @@ jobs:
         run: |
           PRESENTATION_PYTHON="$(python3 -I -B -c 'import sys; print(sys.executable)')"
           printf 'CHERRI_NATIVE_PRESENTATION_PYTHON=%s\n' "$PRESENTATION_PYTHON" >> "$GITHUB_ENV"
-          "$PRESENTATION_PYTHON" -I -B -m unittest discover -s ios/scripts -p 'test_build_native_shortcut_presentation.py' -v
+          if [ "$CHERRI_IOS_BUILD_ONLY" != "true" ]; then
+            "$PRESENTATION_PYTHON" -I -B -m unittest discover -s ios/scripts -p 'test_build_native_shortcut_presentation.py' -v
+          fi
           "$PRESENTATION_PYTHON" -I -B ios/scripts/build_native_shortcut_presentation.py prepare
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -243,6 +397,7 @@ jobs:
         run: bash ios/scripts/build_cherri_core.sh
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -255,6 +410,7 @@ jobs:
         run: xcodegen generate
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -268,9 +424,12 @@ jobs:
           xcodebuild -project Cherri.xcodeproj -scheme Cherri -resolvePackageDependencies \
             -clonedSourcePackagesDirPath .build/SourcePackages
           python3 scripts/prepare_editor_dependency.py --receipt .build/editor-dependency-receipt.json
-          python3 -m unittest discover -s scripts -p 'test_prepare_editor_dependency.py' -v
+          if [ "$CHERRI_IOS_BUILD_ONLY" != "true" ]; then
+            python3 -m unittest discover -s scripts -p 'test_prepare_editor_dependency.py' -v
+          fi
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -279,6 +438,7 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Build iOS Simulator app
+        id: public_simulator_build
         working-directory: ios
         run: |
           set +e
@@ -310,6 +470,7 @@ jobs:
           tail -n 60 xcodebuild-simulator.log
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -326,6 +487,7 @@ jobs:
           retention-days: 14
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -334,6 +496,7 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Run CherriCore in iOS Simulator
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         id: ios_native_test
         working-directory: ios
         env:
@@ -425,7 +588,7 @@ jobs:
           exit "$status"
 
       - name: Verify declared presentation component sources after native test
-        if: always() && (inputs.workspace_presentation_only == true || inputs.joined_editor_component_only == true || inputs.rp39_diagnostic_only == true) && steps.workspace_component_source.outcome == 'success'
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' && (always() && (inputs.workspace_presentation_only == true || inputs.joined_editor_component_only == true || inputs.rp39_diagnostic_only == true) && steps.workspace_component_source.outcome == 'success') }}
         env:
           DOCUMENTATION_COMPONENT_ONLY: ${{ inputs.documentation_component_only || false }}
           STARTUP_OBSERVATION_ONLY: ${{ inputs.startup_observation_only || false }}
@@ -435,7 +598,7 @@ jobs:
         run: python3 -I -B ios/scripts/record_workspace_presentation_source.py after ${{ inputs.rp39_diagnostic_only == true && runner.arch == 'ARM64' && '--verified-homebrew-git' || '' }}
 
       - name: Upload presentation component source receipts
-        if: always() && (inputs.workspace_presentation_only == true || inputs.joined_editor_component_only == true || inputs.rp39_diagnostic_only == true) && steps.workspace_component_source.outcome == 'success'
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' && (always() && (inputs.workspace_presentation_only == true || inputs.joined_editor_component_only == true || inputs.rp39_diagnostic_only == true) && steps.workspace_component_source.outcome == 'success') }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.rp39_diagnostic_only == true && 'rp39-diagnostic-source' || inputs.joined_editor_component_only == true && 'joined-editor-component-source' || 'workspace-presentation-component-source' }}
@@ -451,7 +614,7 @@ jobs:
 
       - name: Capture bounded iOS xcresult summary
         id: ios_xcresult_summary
-        if: always()
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' && (always()) }}
         working-directory: ios
         env:
           IOS_XCRESULT_RESERVATION_SHA: ${{ steps.ios_native_test.outputs.xcresult_reservation_sha256 }}
@@ -475,7 +638,7 @@ jobs:
             --reservation-sha "$IOS_XCRESULT_RESERVATION_SHA" "${OWNED_GIT_ARGS[@]}"
 
       - name: Upload encrypted iOS xcresult summary
-        if: always()
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' && (always()) }}
         uses: actions/upload-artifact@v4
         with:
           name: ios-xcresult-summary
@@ -486,14 +649,14 @@ jobs:
           retention-days: 14
 
       - name: Seal original RP39 diagnostic bundle
-        if: always() && inputs.rp39_diagnostic_only == true
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' && (always() && inputs.rp39_diagnostic_only == true) }}
         working-directory: ios
         env:
           RP39_DIAGNOSTIC_ONLY: "true"
         run: python3 -I -B scripts/seal_rp39_diagnostic.py --repo .. --retain-source-failure
 
       - name: Upload encrypted RP39 original diagnostics
-        if: always() && inputs.rp39_diagnostic_only == true
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' && (always() && inputs.rp39_diagnostic_only == true) }}
         uses: actions/upload-artifact@v4
         with:
           name: rp39-original-diagnostics
@@ -505,7 +668,7 @@ jobs:
 
       - name: Collect bounded iOS test evidence
         id: ios_evidence
-        if: always()
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' && (always()) }}
         working-directory: ios
         env:
           IOS_EVIDENCE_SHA: ${{ github.sha }}
@@ -530,7 +693,7 @@ jobs:
       - name: Capture owned startup lifecycle observations
         id: startup_observation
         # The same three nonce-owned observations also exist in a full run.
-        if: always()
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' && (always()) }}
         working-directory: ios
         env:
           IOS_EVIDENCE_SHA: ${{ github.sha }}
@@ -543,7 +706,7 @@ jobs:
             --source "$IOS_EVIDENCE_SHA" --run-id "$IOS_EVIDENCE_RUN_ID"
 
       - name: Upload bounded startup lifecycle observations
-        if: always() && steps.startup_observation.outcome == 'success'
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' && (always() && steps.startup_observation.outcome == 'success') }}
         uses: actions/upload-artifact@v4
         with:
           name: startup-lifecycle-observation
@@ -563,7 +726,7 @@ jobs:
           retention-days: 14
 
       - name: Upload iOS test evidence
-        if: always() && steps.ios_evidence.outcome == 'success'
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' && (always() && steps.ios_evidence.outcome == 'success') }}
         uses: actions/upload-artifact@v4
         with:
           name: ios-build-evidence
@@ -582,6 +745,7 @@ jobs:
           retention-days: 14
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -590,6 +754,8 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Build unsigned iPhone app
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
+        id: public_device_build
         working-directory: ios
         run: |
           set +e
@@ -632,6 +798,7 @@ jobs:
           ls -lh .build/ipa/Cherri-unsigned.ipa
 
       - name: Live Activity · refresh
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
         with:
@@ -640,9 +807,170 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Upload unsigned IPA
+        if: ${{ env.CHERRI_IOS_BUILD_ONLY != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: Cherri-unsigned-IPA
           path: ios/.build/ipa/Cherri-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Close public compile-only originals
+        id: public_build_close
+        if: ${{ always() && env.CHERRI_IOS_BUILD_ONLY == 'true' }}
+        timeout-minutes: 3
+        env:
+          SIMULATOR_BUILD_OUTCOME: ${{ steps.public_simulator_build.outcome }}
+          NATIVE_TEST_OUTCOME: ${{ steps.ios_native_test.outcome }}
+          XCRESULT_OUTCOME: ${{ steps.ios_xcresult_summary.outcome }}
+          TEST_EVIDENCE_OUTCOME: ${{ steps.ios_evidence.outcome }}
+          STARTUP_OUTCOME: ${{ steps.startup_observation.outcome }}
+          DEVICE_BUILD_OUTCOME: ${{ steps.public_device_build.outcome }}
+        run: |
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          import hashlib, importlib.util, json, os, platform, stat, sys
+          
+          root = Path.cwd().resolve(strict=True)
+          output = Path(os.environ['RUNNER_TEMP']).resolve(strict=True) / ('cherri-public-build-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'] + '-' + os.environ['GITHUB_SHA'])
+          helper_path = root / 'tools/ci/distinct_functions/owned_source_process.py'
+          assert hashlib.sha256(helper_path.read_bytes()).hexdigest() == '4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85'
+          
+          spec = importlib.util.spec_from_file_location('public_build_owned_process', helper_path)
+          helper = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(helper)
+          commands = []
+          
+          def run(name, argv):
+              row = helper.run_owned(argv, cwd=root, env=dict(os.environ), output=output,
+                                     name=name, budget=budget, seconds=10)
+              commands.append(row)
+              helper.require_success(row)
+              assert row['cleanup']['parentReaped'] and row['cleanup']['noLiveGroupMembers']
+              assert row['stdout']['complete'] and row['stderr']['complete']
+              assert helper.group_observation(row['pgid'])['state'] == 'ABSENT'
+              return (output / (name + '.stdout.original')).read_bytes()
+          
+          def stable(path):
+              path = Path(path)
+              first = path.lstat()
+              assert path.resolve(strict=True) == path and stat.S_ISREG(first.st_mode) and not path.is_symlink()
+              raw = path.read_bytes()
+              last = path.lstat()
+              assert (first.st_dev, first.st_ino, first.st_size, first.st_mtime_ns, first.st_ctime_ns) == (last.st_dev, last.st_ino, last.st_size, last.st_mtime_ns, last.st_ctime_ns)
+              return raw, {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
+                           'gitBlob': hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest(),
+                           'mode': '100755' if first.st_mode & 0o111 else '100644'}
+          
+          def snapshot(tree_bytes):
+              assert tree_bytes.endswith(b'\0')
+              rows = {}
+              total = 0
+              for entry in tree_bytes[:-1].split(b'\0'):
+                  budget.check()
+                  header, encoded_path = entry.split(b'\t', 1)
+                  mode, kind, oid, size = header.decode().split()
+                  path = encoded_path.decode('utf-8')
+                  assert kind == 'blob' and mode in ('100644', '100755')
+                  assert path not in rows and not Path(path).is_absolute() and '..' not in Path(path).parts
+                  assert 0 <= int(size) <= 33554432
+                  raw, row = stable(root / path)
+                  assert row['bytes'] == int(size) and row['mode'] == mode and row['gitBlob'] == oid
+                  total += len(raw)
+                  assert total <= 536870912
+                  rows[path] = row
+              assert len(rows) == 9488
+              return rows
+          
+          def close_original(name, result):
+              result['commands'] = commands
+              for row in commands:
+                  assert helper.group_observation(row['pgid'])['state'] == 'ABSENT'
+              assert sum(p.stat().st_size for p in output.rglob('*') if p.is_file()) <= 16777216
+              budget.check()
+              helper.original(output / (name + '.pending.original.json'), result)
+              budget.check()
+              with budget.defer():
+                  (output / (name + '.pending.original.json')).rename(output / (name + '.original.json'))
+              budget.check()
+          
+          assert output.is_dir() and output.resolve(strict=True) == output
+          result = {'schema': 'cherri-public-ios-build-originals/1', 'status': 'FAIL',
+                    'source': os.environ['GITHUB_SHA'], 'ref': os.environ['GITHUB_REF'],
+                    'runId': os.environ['GITHUB_RUN_ID'], 'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                    'requestedMode': 'build-only', 'simulatorBuildOutcome': os.environ['SIMULATOR_BUILD_OUTCOME'],
+                    'nativeOutcomes': {key: os.environ[key] for key in ('NATIVE_TEST_OUTCOME', 'XCRESULT_OUTCOME', 'TEST_EVIDENCE_OUTCOME', 'STARTUP_OUTCOME', 'DEVICE_BUILD_OUTCOME')},
+                    'nativeAcceptance': False, 'testAcceptance': False, 'wholeOrdinaryAcceptance': False,
+                    'finalAcceptance': False, 'compileCompleted': False}
+          try:
+              with helper.WholeBudget(120, cleanup_seconds=5, final_reserve=15) as budget:
+                  try:
+                      before_raw, before_pin = stable(output / 'source-binding.original.json')
+                      before = json.loads(before_raw)
+                      assert before['status'] == 'PASS_PUBLIC_SOURCE_BINDING_ONLY' and before['source'] == result['source'] and before['ref'] == result['ref']
+                      assert all(value == 'skipped' for value in result['nativeOutcomes'].values())
+                      result['sourceBinding'] = before_pin
+                      before_map_raw, before_map_pin = stable(output / 'source-map.before.original.json')
+                      assert before_map_pin['bytes'] == before['sourceMap']['bytes'] and before_map_pin['sha256'] == before['sourceMap']['sha256']
+                      tree_bytes = run('after-tree', ['git', 'ls-tree', '-r', '-l', '-z', '--full-tree', 'HEAD'])
+                      rows = snapshot(tree_bytes)
+                      assert rows == json.loads(before_map_raw)
+                      result['sourceMap'] = helper.original(output / 'source-map.after.original.json', rows)
+                      assert run('after-head', ['git', 'log', '-1', '--format=%H%n%T%n%P']) == (output / 'before-head.stdout.original').read_bytes()
+                      assert run('after-tracked-diff', ['git', 'diff', '--exit-code', 'HEAD', '--']) == b''
+                      run('after-status', ['git', 'status', '--porcelain=v1', '--untracked-files=normal'])
+                      result['xcodeVersion'] = run('after-xcode-version', ['xcodebuild', '-version']).decode().strip()
+                      assert result['xcodeVersion'] == before['xcodeVersion']
+                      result['goVersion'] = run('after-go-version', ['go', 'version']).decode().strip()
+                      result['nodeVersion'] = run('after-node-version', ['node', '--version']).decode().strip()
+                      result['tree'] = before['tree']
+                      result['parents'] = before['parents']
+                      result['trackedSourceUnchanged'] = True
+                      retained = {}
+                      for path in ('ios/xcodebuild-simulator.log', 'ios/.build/documentation-receipt.json', 'ios/.build/editor-dependency-receipt.json', 'ios/CherriApp/Resources/Actions/actions-provider-catalog.json'):
+                          source = root / path
+                          if source.exists():
+                              raw, source_pin = stable(source)
+                              destination = output / 'build-originals' / path
+                              destination.parent.mkdir(parents=True, exist_ok=True)
+                              retained[path] = helper.original(destination, raw)
+                      result['buildOriginals'] = retained
+                      assert result['simulatorBuildOutcome'] == 'success'
+                      assert 'ios/xcodebuild-simulator.log' in retained
+                      app = root / 'ios/.build/simulator/Build/Products/Debug-iphonesimulator/Cherri.app'
+                      assert app.is_dir() and not app.is_symlink()
+                      app_rows = {}
+                      for path in sorted(app.rglob('*')):
+                          budget.check()
+                          assert not path.is_symlink()
+                          if path.is_file():
+                              _, row = stable(path)
+                              app_rows[str(path.relative_to(app))] = row
+                      assert 'Info.plist' in app_rows and 'Cherri' in app_rows
+                      assert app_rows['Actions/actions-provider-catalog.json']['sha256'] == before['resource']['sha256']
+                      assert app_rows['Actions/actions-provider-catalog.json']['bytes'] == before['resource']['bytes']
+                      result['appProducts'] = helper.original(output / 'app-products.original.json', app_rows)
+                      result['compileCompleted'] = True
+                      result['status'] = 'PASS_PUBLIC_COMPILE_ONLY'
+                  except BaseException as error:
+                      result['error'] = {'type': type(error).__name__, 'message': str(error)}
+                  finally:
+                      with budget.finalizing():
+                          close_original('result', result)
+              budget.check()
+          except BaseException:
+              accepted = output / 'result.original.json'
+              if accepted.exists():
+                  accepted.rename(output / 'result.terminal-unaccepted.original.json')
+              raise
+          raise SystemExit(0 if result['status'] == 'PASS_PUBLIC_COMPILE_ONLY' else 1)
+          PY
+
+      - name: Upload public compile-only originals
+        if: ${{ always() && env.CHERRI_IOS_BUILD_ONLY == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-ios-compile-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-public-build-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
           if-no-files-found: error
           retention-days: 14
