@@ -1,0 +1,5 @@
+#include 'apple-actions-pack-index.cherri'
+
+const reminder = "Synthetic consumer reminder"
+const priority = "Medium"
+const unsupportedDynamic = pureSetReminderPriority(reminder, priority)
