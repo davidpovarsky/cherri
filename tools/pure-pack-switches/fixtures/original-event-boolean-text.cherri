@@ -1,0 +1,3 @@
+#include 'actions/calendar'
+const event = "public synthetic event placeholder"
+const changed = editEvent(event, "Is All Day", "true")

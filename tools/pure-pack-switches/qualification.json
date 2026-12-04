@@ -1,0 +1,177 @@
+{
+  "schema": "cherri-pure-switch-setters-qualification/1",
+  "status": "PASS_ORIGINAL_PURE_WIRE_QUALIFICATION",
+  "runtimeScope": "Original Pure compilation and complete typed wire-graph comparison only; no native action execution.",
+  "originalPure": {
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "binarySHA256": "f1f4396d8e45479b323ad63247f49bd28f0e50a6cd79f1f435f3e392fcf4bec5",
+    "startedUTC": "2026-12-04T11:51:08.272087+00:00",
+    "finishedUTC": "2026-12-04T11:51:08.510293+00:00",
+    "invocations": 6,
+    "protectedInstalledFiles": 43,
+    "protectedFilesUnchanged": true,
+    "ordinarySourceCleanBeforeAfter": true,
+    "sharedRunnerUnchanged": true,
+    "compilerBuilds": 0,
+    "signingCalls": 0,
+    "nativeExecutions": 0,
+    "receiptSHA256": "00b211d85a8d3c2297821d19042f64fb204deec160dc5c8adaf4e80799ee2061",
+    "steps": [
+      {
+        "name": "acceptance",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "timedOut": false,
+        "sourceSHA256": "0fc4ec3fb94a972c238137b75e70e2c06858090fc8534a7d98ce4e99bb6b9fda",
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unsignedSHA256": "6a8cea0e17de42ffef8bfcf9447bb33f71a64e89a18e705ab308cff4956a6582",
+        "unsignedBytes": 15848
+      },
+      {
+        "name": "original-event-boolean-text",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "timedOut": false,
+        "sourceSHA256": "84a732f8d68c6b09fb149322717d5e009934fcc2b491dab093f8c9abaedf606e",
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unsignedSHA256": "49f2f334f6be4e268604dda3069b30d4b134f681b727e115962f77952c956c47",
+        "unsignedBytes": 2925
+      },
+      {
+        "name": "reject-string",
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "timedOut": false,
+        "sourceSHA256": "72ac2d9385aa22e6eaf41b41b7258975c8ea31c906cb73fce34b0833764d5517",
+        "stdoutSHA256": "bbce11797322708cb3485b499f99f0153eec57b0e705f3935c9bc89e318e3694",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "reject-number",
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "timedOut": false,
+        "sourceSHA256": "59eddb094af161eeaad5fbdccacb31ab61366f026bd1af37d07f6718324591d1",
+        "stdoutSHA256": "dcff9f22039ab0bc36a043ebac8fc5569f1142ad8ff39b3284f7887f340ae50a",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "reject-extra-mode",
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "timedOut": false,
+        "sourceSHA256": "6dfe79fb7033dbfc3d6f05380b634fa58197e89fe0fa9af929156ae197bfcd71",
+        "stdoutSHA256": "e87d3a990137d082bc9d529d9fd7d375404ab6fd042118df5912a6030a48e2d6",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "shortcut-input",
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "timedOut": false,
+        "sourceSHA256": "7e59205dff8eda109fedbcef732a0255bdc6451d8a92d1d4857c4210846d31bc",
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unsignedSHA256": "e6a75a1e86c5282c3bd5a1f982383841736a119691421e77dbfdbee6f5afae0b",
+        "unsignedBytes": 2571
+      }
+    ]
+  },
+  "graph": {
+    "allParametersAndTypesCompared": true,
+    "baselineHeaderCompared": true,
+    "nativeRuntimeCredit": false,
+    "originalReceiptSHA256": "00b211d85a8d3c2297821d19042f64fb204deec160dc5c8adaf4e80799ee2061",
+    "physicalIPadOSCredit": false,
+    "status": "PASS_ORIGINAL_PURE_GRAPH_AND_BOUNDARIES",
+    "switchSetters": 15,
+    "totalActions": 19,
+    "unsignedSHA256": "6a8cea0e17de42ffef8bfcf9447bb33f71a64e89a18e705ab308cff4956a6582"
+  },
+  "componentMethods": {
+    "distinctMethods": 10,
+    "syntheticPass": 10,
+    "originalArtifactPass": 10,
+    "failure": 0,
+    "error": 0,
+    "skip": 0,
+    "note": "The same ten methods ran once synthetically and once on actual artifacts; not twenty distinct methods.",
+    "syntheticReceiptSHA256": "2d8c4958f8e9e2e7c768ea7ac2630c7a698d22849df2b8d6f73a771344feed54",
+    "originalArtifactReceiptSHA256": "c79676ddc62507c1a4fa5e3e3da409b1d61b318d6d9bb5f780e6ae9020f400ad",
+    "originalStdoutSHA256": "2c51219db9c6852c096ed0a9ede1a1af026204718ae0730e5b807b4fc08f4c90",
+    "originalStderrSHA256": "e2980610a627d7cff9911872c5e96d489158c9c0b46a43667b63e1892673733f",
+    "sourceInputsBeforeAfterExact": 18,
+    "originalOutputFilesBeforeAfterExact": 24
+  },
+  "sourceInputsAtQualification": {
+    "docs/apple-runtime/macos-27/apple-runtime-snapshot.json": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f",
+    "docs/apple-runtime/macos-27/encoding-roundtrips.json": "4dd8d47dffe0fb6dbf3c1dbf2bcf135fc7e0168dc4db1c5222d5a7f8e1490cdd",
+    "docs/apple-runtime/macos-27/encoding-table.json": "b9dd843f63ba90e24739027017178cbf09ef602538b1f9337d92e4407d5138fc",
+    "docs/apple-runtime/macos-27/parameter-encodings.json": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969",
+    "tools/pure-pack-notes/run_original_pure.py": "80f0a1b8d00a0ee677c93b57c19b6fc30ad7b607f260cd72ecb9377dbd943920",
+    "tools/pure-pack-setters/verify_title_setters.py": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e",
+    "tools/pure-pack-switches/README.md": "88a9a9cb02906a33466e7ab1d9649cd35ef874de99202eb54bbb6baf0552d203",
+    "tools/pure-pack-switches/fixtures/acceptance.cherri": "0fc4ec3fb94a972c238137b75e70e2c06858090fc8534a7d98ce4e99bb6b9fda",
+    "tools/pure-pack-switches/fixtures/original-event-boolean-text.cherri": "84a732f8d68c6b09fb149322717d5e009934fcc2b491dab093f8c9abaedf606e",
+    "tools/pure-pack-switches/fixtures/reject-extra-mode.cherri": "6dfe79fb7033dbfc3d6f05380b634fa58197e89fe0fa9af929156ae197bfcd71",
+    "tools/pure-pack-switches/fixtures/reject-number.cherri": "59eddb094af161eeaad5fbdccacb31ab61366f026bd1af37d07f6718324591d1",
+    "tools/pure-pack-switches/fixtures/reject-string.cherri": "72ac2d9385aa22e6eaf41b41b7258975c8ea31c906cb73fce34b0833764d5517",
+    "tools/pure-pack-switches/fixtures/shortcut-input.cherri": "7e59205dff8eda109fedbcef732a0255bdc6451d8a92d1d4857c4210846d31bc",
+    "tools/pure-pack-switches/manifest.json": "8936b8d5398fefdd020b7f4d9221f37849a84f9af417be9648f7cb1856c3e468",
+    "tools/pure-pack-switches/run_original_pure.py": "614191cb9187d4f76cdb09aeda82661c50c68551b729673387cda74f39b96980",
+    "tools/pure-pack-switches/switch_setters.cherri": "6db680e1227494059c249f1c5b16e771aa6373fd3771f9ac1cf18894aa0fd1b5",
+    "tools/pure-pack-switches/test_switch_setters.py": "d3048033a08c09e588a385df9856b278f5668c4421f34a9c43af11669ed1aaad",
+    "tools/pure-pack-switches/verify_switch_setters.py": "99bdea2670a240fdf0a3e0a343d7f65e7eabeae644b5f2aa1cba36c89c00359f"
+  },
+  "metadataChronology": {
+    "testedREADME": "88a9a9cb02906a33466e7ab1d9649cd35ef874de99202eb54bbb6baf0552d203",
+    "testedManifest": "8936b8d5398fefdd020b7f4d9221f37849a84f9af417be9648f7cb1856c3e468",
+    "syntheticManifestBeforeSourceLocatorAppend": "1bfedc8777cfb415c232a3faee64642a8ab2eead1c7e8a3db70fa361f6fd18b6",
+    "postQualificationChanges": "Only verification result metadata, this qualification summary and README status; implementation, tests, fixtures and dependencies unchanged.",
+    "preimagesRetained": true
+  },
+  "custody": {
+    "transferredOriginalFiles": 37,
+    "transferredOriginalBytes": 70359,
+    "transferInventorySHA256": "6d77a2b9975dab8e00c14bdff8712d4f3690c81ef56e792de36e596389334c67",
+    "admissionSHA256": "78e9d5215d5c9f13ed76f2522c15604899efbf679cfa0e1217e5d7726e2db9f1",
+    "transportSHA256": "157edb0c05f5e15e846a50339323f5973116895b94810b82ebe61eb8b2784b45",
+    "transportSourceSHA256": "4dc12f2734cfc5db6605025563e82a0b1a0c79eadf76e40146983c3bd1b1c53a",
+    "rawFilesPublished": false,
+    "originalRestrictedProjectOutputRetained": true,
+    "initialCommandLengthFailure": "Windows rejected one oversized command before process creation; the identical transport source then used compression. No compiler invocation from that failure.",
+    "localFilesIncludingTransferInventory": 38,
+    "localBytesIncludingTransferInventory": 76663,
+    "privateEvidenceArchive": {
+      "sha256": "2d4235a4b09f654816703afa8a58d2a37ad38644835e2e731e1ae60bcbf513e9",
+      "bytes": 33848,
+      "originalFiles": 32,
+      "membersIncludingInventory": 33,
+      "originalBytes": 89928,
+      "inventorySHA256": "2dc6c1ecace15737dcc510c7c8d7a91ad6e57a3cdaf5f38e4948075ac1b8aa96",
+      "allMemberBytesAndCRCsVerified": true,
+      "durablySaved": true,
+      "repositoryBackedSourceCopiesExcluded": true,
+      "executionReviewNotIncluded": "The independent execution review completed afterward and is separately bound by its SHA256 above."
+    }
+  },
+  "independentReview": {
+    "sourceReviewSHA256": "00885545f760bd079c0f17665a54e46e10f34f489c9e0b9a15a384255cecbd68",
+    "executionReview": "PASS_BOUNDED_ORIGINAL_EVIDENCE_REVIEW",
+    "executionReviewSHA256": "9456008962b3735f3a9f56461b226c46d0fe5a0df07fe238efa946290be65806"
+  },
+  "limits": [
+    "Native metadata and state serialization are evidence of wire forms, not Calendar/Reminders runtime or minimum OS availability.",
+    "True and false authored literals remain Boolean in original Pure output; the native Boolean probe observed true only.",
+    "Dynamic Boolean values keep earlier ActionOutput attachments; no native value evaluation is claimed.",
+    "Synthetic Text placeholders do not represent real Calendar/Reminder objects and must not be run.",
+    "The native numeric state probe also roundtrips, but these aliases and verifier deliberately restrict authoring to bool.",
+    "Original generic editEvent still writes text true to StartDate for Is All Day; this retained baseline is rejected by the new read-only gate.",
+    "ShortcutInput and other or mixed setter properties remain unsupported by this bounded verifier.",
+    "No Pure, frozen Pack, original run, existing Title/Notes modules, installed wrapper, compiler semantics, outputMode or Nothing changes.",
+    "No signing, physical iPadOS, native action runtime, release or TestFlight acceptance.",
+    "The fifteen-action task remains open."
+  ]
+}

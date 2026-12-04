@@ -1,0 +1,25 @@
+#include '../switch_setters.cherri'
+
+// Compile-only placeholders; never run as Calendar or Reminders objects.
+const event = "public synthetic event placeholder"
+const reminder = "public synthetic reminder placeholder"
+const enabled = true
+const disabled = false
+
+const eventLiteralTrue = pureSetEventAllDay(event, true)
+const eventLiteralFalse = pureSetEventAllDay(event, false)
+const eventDynamicTrue = pureSetEventAllDay(event, enabled)
+const eventDynamicFalse = pureSetEventAllDay(event, disabled)
+const eventChained = pureSetEventAllDay(eventLiteralTrue, false)
+
+const completedLiteralTrue = pureSetReminderCompleted(reminder, true)
+const completedLiteralFalse = pureSetReminderCompleted(reminder, false)
+const completedDynamicTrue = pureSetReminderCompleted(reminder, enabled)
+const completedDynamicFalse = pureSetReminderCompleted(reminder, disabled)
+const completedChained = pureSetReminderCompleted(completedLiteralTrue, false)
+
+const flaggedLiteralTrue = pureSetReminderFlagged(reminder, true)
+const flaggedLiteralFalse = pureSetReminderFlagged(reminder, false)
+const flaggedDynamicTrue = pureSetReminderFlagged(reminder, enabled)
+const flaggedDynamicFalse = pureSetReminderFlagged(reminder, disabled)
+const flaggedChained = pureSetReminderFlagged(flaggedLiteralTrue, false)
