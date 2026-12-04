@@ -75,6 +75,15 @@ func actionInstanceUUID() map[string]any {
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
+	"setWatchTheaterMode": newAppleWatchSiriKitAction(
+		"NPRFSetTheaterModeIntent", "Set Theater Mode",
+		"Sets or toggles Theater Mode on the paired Apple Watch. State applies to the set operation.", true),
+	"setWatchWaterLock": newAppleWatchSiriKitAction(
+		"NPRFSetWaterLockIntent", "Set Water Lock",
+		"Sets or toggles Water Lock on the paired Apple Watch. State applies to the set operation.", true),
+	"pingMyIPhone": newAppleWatchSiriKitAction(
+		"NPRFPingMyPhoneIntent", "Ping My iPhone",
+		"Plays a sound on the paired iPhone. Lights controls whether its flashlight pulses.", false),
 	"createJournalAudioEntry": {
 		doc: selfDoc{
 			title:       "Create Audio Journal Entry",
