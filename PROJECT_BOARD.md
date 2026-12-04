@@ -554,3 +554,10 @@ RemoteBuilder qualification and live rollout remain separate release gates.
 - Source `8a8006e6fb83dfd11982c951df46f95fc1cd21ed` rejects malformed AX node/parent identities before relationship lookup; native integer contract and existing diagnostics remain.
 - One affected qualification: baseline 7 preserves two PASS / five distinct nonpass; candidate 38 PASS (21 unchanged Inspector + 10 unchanged AX groups + 7 new), zero skips, all 403 inputs per lane unchanged.
 - Independent source and original-output reviews closed. [Scope, evidence and limits](docs/apple-runtime/shortcuts-simulator-qa/inspector-node-identity-20261204/README.md). Full Inspector/device/integration/release acceptance remains open.
+
+
+### 2026-12-04 — Inspector same-page card overlap
+
+- Source `cb21a3c9126ba0406b7163839ddc7292bbf78ff8` retains distinct Cell/hinted/group cards while marking unresolved same-page geometry ambiguous; later clean captures cannot erase the conflict. Native group diagnostics, one-point tolerance, repeated equal cards and action counts remain intact.
+- Actual focused qualification: baseline 6 methods, 1 PASS and 5 failed methods (8 assertion subcases); candidate 23/23 PASS, no skips. Source/driver and original-output reviews closed; no native, OCR, Go, signing or TestFlight execution.
+- Details: [Inspector card overlap](docs/apple-runtime/shortcuts-simulator-qa/inspector-card-overlap-20261204/README.md). Full Inspector and device acceptance remain open.
