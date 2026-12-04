@@ -121,8 +121,17 @@ def extract_cards(nodes, coverage):
     by_page = []
     for page, page_nodes in sorted(pages.items()):
         indices = [n.get("nodeIndex") for n in page_nodes]
+        # The native collector emits zero-based Int identities. Python's
+        # bool/float aliases must not establish the same node or parent.
+        if any(type(index) is not int or index < 0 for index in indices if index is not None):
+            issues.append(f"AX_NODE_INDEX_INVALID_PAGE_{page}")
+            continue
         if len(set(indices)) != len(indices) or None in indices:
             issues.append(f"DUPLICATE_OR_MISSING_NODE_INDEX_PAGE_{page}")
+            continue
+        parents = [n.get("parentIndex") for n in page_nodes]
+        if any(type(parent) is not int or parent < 0 for parent in parents if parent is not None):
+            issues.append(f"AX_PARENT_INDEX_INVALID_PAGE_{page}")
             continue
         indexed = {n["nodeIndex"]: n for n in page_nodes}
         children = defaultdict(list)
