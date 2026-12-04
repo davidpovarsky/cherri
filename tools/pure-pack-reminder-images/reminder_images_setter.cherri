@@ -1,0 +1,6 @@
+// Opt-in Reminder Images setter using the unchanged original Pure action DSL.
+// Both values use the native variable attachment encoder; the companion gate is required.
+action 'setters.reminders' pureSetReminderImages(variable reminder: 'WFInput', variable images: 'WFReminderContentItemImages'): variable {
+    "WFContentItemPropertyName": "Images",
+    "Mode": "Set"
+}
