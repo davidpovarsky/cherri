@@ -4845,6 +4845,19 @@
       "change": "Add exact UTF-8 and document guards, synchronous native undo/redo registration, scoped invalidation and callback lifecycle checks.",
       "evidence": "Actual 15-test Foundation/XCTest PASS with original logs and iOS SDK typecheck; independent lifecycle review and two invalidation regression tests.",
       "note": "Component evidence only. Product binding, native editor integration, full app regression gates and release acceptance are separate; balanced native registration is a restore callback contract."
+    },
+    {
+      "name": "Exact original CodeEditor session and native source-history integration",
+      "firstForkCommit": "a77984caf07190cc99de2ba8a9c15545b1d56fc4",
+      "locations": [
+        "ios/CherriApp/Editor/CherriNativeEditorSession.swift",
+        "ios/CherriTests/CherriNativeSourceUndoTests.swift",
+        "docs/apple-runtime/native-source-undo-20261204/native-codeview"
+      ],
+      "reason": "Preserve exact source bytes and native redo after SwiftUI Binding updates without replacing the original editor or its history.",
+      "change": "Add document-scoped original UITextView discovery consumption, guarded native history and system find interactions, and synchronous UIKit source publication before Binding. Add two original CodeEditor integration tests.",
+      "evidence": "Actual iPhone Simulator27 run native-undo01: two source-history tests and one separate navigation callback test PASS; exact UTF8, two undo and two redo operations, four restore callbacks, zero rejections. Acquired result SHA2567b17cbaf2026ec36a7d803aca387a1ae90af204f13a0052ab4a7dabec59ac5dc.",
+      "note": "Workspace, toolbar, non-first-responder control and final native inventory adoption remain with the primary Apple integration owner. System find is implemented but product UI acceptance is pending. No compiler, dependency pin or prior test changed."
     }
   ]
 }
