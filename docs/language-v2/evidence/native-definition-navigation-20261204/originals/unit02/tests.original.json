@@ -1,0 +1,186 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "D7230AC8-D2DF-4834-83A8-F533BABECD74",
+      "deviceName" : "Cherri complex source acceptance supplementary layout 67096aab iPhone",
+      "modelName" : "iPhone 18 Pro",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "Asynchronous wait failed: Exceeded timeout of 5 seconds, with unfulfilled expectations: \"Expect predicate `BLOCKPREDICATE(0x11555c000)`\".",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriTests/CherriNativeEditorUndoContractTests.swift",
+                        "lineNumber" : 72
+                      }
+                    },
+                    {
+                      "name" : "XCTUnwrap failed: expected non-nil value of type \"UITextView\"",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriTests/CherriNativeEditorUndoContractTests.swift",
+                        "lineNumber" : 73
+                      }
+                    }
+                  ],
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.637501001358032,
+                  "name" : "testBindingSourceReplacementPreservesOriginalNativeUndoAndRedo()",
+                  "nodeIdentifier" : "CherriNativeEditorUndoContractTests/testBindingSourceReplacementPreservesOriginalNativeUndoAndRedo()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriNativeEditorUndoContractTests/testBindingSourceReplacementPreservesOriginalNativeUndoAndRedo",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                }
+              ],
+              "name" : "CherriNativeEditorUndoContractTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriNativeEditorUndoContractTests",
+              "nodeType" : "Test Suite",
+              "result" : "Failed"
+            },
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "Asynchronous wait failed: Exceeded timeout of 5 seconds, with unfulfilled expectations: \"Expect predicate `BLOCKPREDICATE(0x11e2d3f60)`\".",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriTests/CherriSourceNavigationTests.swift",
+                        "lineNumber" : 174
+                      }
+                    },
+                    {
+                      "name" : "XCTUnwrap failed: expected non-nil value of type \"UITextView\"",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/m1/builds/cherri-editor-navigation-67096aab/source/ios/CherriTests/CherriSourceNavigationTests.swift",
+                        "lineNumber" : 175
+                      }
+                    }
+                  ],
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.25282895565033,
+                  "name" : "testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget()",
+                  "nodeIdentifier" : "CherriSourceNavigationNativeTests/testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationNativeTests/testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                }
+              ],
+              "name" : "CherriSourceNavigationNativeTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationNativeTests",
+              "nodeType" : "Test Suite",
+              "result" : "Failed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0,049s",
+                  "durationInSeconds" : 0.04891502857208252,
+                  "name" : "testActualCompilerDefinitionUsesTheSameUTF16SnapshotWithoutEditingIt()",
+                  "nodeIdentifier" : "CherriSourceNavigationTests/testActualCompilerDefinitionUsesTheSameUTF16SnapshotWithoutEditingIt()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationTests/testActualCompilerDefinitionUsesTheSameUTF16SnapshotWithoutEditingIt",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00064s",
+                  "durationInSeconds" : 0.0006400346755981445,
+                  "name" : "testExternalMissingAndDecoratedURIsCannotSelectTheCurrentDocument()",
+                  "nodeIdentifier" : "CherriSourceNavigationTests/testExternalMissingAndDecoratedURIsCannotSelectTheCurrentDocument()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationTests/testExternalMissingAndDecoratedURIsCannotSelectTheCurrentDocument",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0031s",
+                  "durationInSeconds" : 0.0030840635299682617,
+                  "name" : "testHebrewEmojiCombiningMarksAndCRLFMapToExactOriginalSelection()",
+                  "nodeIdentifier" : "CherriSourceNavigationTests/testHebrewEmojiCombiningMarksAndCRLFMapToExactOriginalSelection()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationTests/testHebrewEmojiCombiningMarksAndCRLFMapToExactOriginalSelection",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00047s",
+                  "durationInSeconds" : 0.00047004222869873047,
+                  "name" : "testInvalidBoundsReversedEmptyAndLineBreakRangesAreRejected()",
+                  "nodeIdentifier" : "CherriSourceNavigationTests/testInvalidBoundsReversedEmptyAndLineBreakRangesAreRejected()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationTests/testInvalidBoundsReversedEmptyAndLineBreakRangesAreRejected",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00041s",
+                  "durationInSeconds" : 0.0004140138626098633,
+                  "name" : "testMissingInvalidAndOverflowingCurrentSelectionsAreRejected()",
+                  "nodeIdentifier" : "CherriSourceNavigationTests/testMissingInvalidAndOverflowingCurrentSelectionsAreRejected()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationTests/testMissingInvalidAndOverflowingCurrentSelectionsAreRejected",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,0055s",
+                  "durationInSeconds" : 0.005499005317687988,
+                  "name" : "testMovedCaretSourceEditAndCanonicalUnicodeChangeInvalidateResponse()",
+                  "nodeIdentifier" : "CherriSourceNavigationTests/testMovedCaretSourceEditAndCanonicalUnicodeChangeInvalidateResponse()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationTests/testMovedCaretSourceEditAndCanonicalUnicodeChangeInvalidateResponse",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00045s",
+                  "durationInSeconds" : 0.0004519224166870117,
+                  "name" : "testNeitherTargetBoundaryMaySplitASurrogatePair()",
+                  "nodeIdentifier" : "CherriSourceNavigationTests/testNeitherTargetBoundaryMaySplitASurrogatePair()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationTests/testNeitherTargetBoundaryMaySplitASurrogatePair",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,00041s",
+                  "durationInSeconds" : 0.00040709972381591797,
+                  "name" : "testNotFoundAndMalformedSuccessRemainDistinct()",
+                  "nodeIdentifier" : "CherriSourceNavigationTests/testNotFoundAndMalformedSuccessRemainDistinct()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationTests/testNotFoundAndMalformedSuccessRemainDistinct",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "CherriSourceNavigationTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests/CherriSourceNavigationTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "CherriTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Cherri/CherriTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Failed"
+        }
+      ],
+      "name" : "Cherri",
+      "nodeType" : "Test Plan",
+      "result" : "Failed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

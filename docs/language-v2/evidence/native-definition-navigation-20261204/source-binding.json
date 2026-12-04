@@ -1,0 +1,230 @@
+{
+  "schema": "cherri-native-definition-source-binding/1",
+  "implementationCommits": [
+    "23ac676f95ae7452d7937c8362828a6b0c37aca0",
+    "8294e02869f8dee667ce4124e5be0d0eea14f5e3"
+  ],
+  "recordingPolicy": "Original receipts are byte-identical; publication/source binding is separate. Historical failed attempts retain their original inputs and results.",
+  "finalOwnedFilesSHA256": {
+    "ios/CherriApp/Editor/CherriEditorView.swift": "e4fa9309d5ed7d171f3007ca1cbcc78759c445ed918c780edfea3a6be84aa524",
+    "ios/CherriApp/Editor/CherriSourceNavigation.swift": "47f9ef84e8811df83641db59c8ccbaa6252c780afda671e6e52bc5815dde0d15",
+    "ios/CherriTests/CherriSourceNavigationTests.swift": "047f5d8f58b43921a808fa7a7fb35128ba9fc103227a3b6772c85a8d0227472a",
+    "ios/CherriUITests/CherriDefinitionNavigationUITests.swift": "0a07741e2698e927173484d1e46d1063fcd9a0b2677ef09dfb8e70dd92ddb2f5",
+    "ios/CherriApp/Resources/en.lproj/EditorNavigation.strings": "7ad33b5250708fda06f93f5ef4947f7f58bc337d71bd8192044ab30edeeb8eb5",
+    "ios/CherriApp/Resources/he.lproj/EditorNavigation.strings": "acb8775d92d51b20929e03625a8cb487d2d41e8adac6f25409dcf96de449b4e4"
+  },
+  "originalCompilerFramework": {
+    "sourceCommit": "f1b7454dfc0e900b8670361852da6cd7ae773561",
+    "scope": "Owner-approved existing UI-only framework reuse; not a rebuilt current Go core.",
+    "simulatorLibrarySHA256": "b9826ea5b504f092af8f0a07f567ab2ce57e96a5000218e5286c92cace329183",
+    "deviceLibrarySHA256": "b656d29f649edb830f9085dd6a933d77359400737f9b4e30e20ef131eff7e674"
+  },
+  "runs": [
+    {
+      "attempt": "definition-ui01",
+      "rawResultPath": "originals/definition-ui01/result.json",
+      "originalOverallState": "failed",
+      "originalXcodebuildExit": 65,
+      "originalXCTestResult": "Failed",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "observedMethods": [
+        {
+          "id": "CherriUITests/CherriDefinitionNavigationUITests/testDefinitionButtonSelectsDeclarationAndPreservesExactSource",
+          "result": "Failed"
+        }
+      ],
+      "claimScope": "Only CherriSourceNavigation* and CherriDefinitionNavigationUITests are navigation methods; root-owned Undo tests are context, not counted as this feature."
+    },
+    {
+      "attempt": "definition-ui02",
+      "rawResultPath": "originals/definition-ui02/result.json",
+      "originalOverallState": "failed",
+      "originalXcodebuildExit": 65,
+      "originalXCTestResult": "Failed",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "observedMethods": [
+        {
+          "id": "CherriUITests/CherriDefinitionNavigationUITests/testDefinitionButtonSelectsDeclarationAndPreservesExactSource",
+          "result": "Failed"
+        }
+      ],
+      "claimScope": "Only CherriSourceNavigation* and CherriDefinitionNavigationUITests are navigation methods; root-owned Undo tests are context, not counted as this feature."
+    },
+    {
+      "attempt": "definition-ui03",
+      "rawResultPath": "originals/definition-ui03/result.json",
+      "originalOverallState": "failed",
+      "originalXcodebuildExit": 65,
+      "originalXCTestResult": "Failed",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "observedMethods": [
+        {
+          "id": "CherriUITests/CherriDefinitionNavigationUITests/testDefinitionButtonSelectsDeclarationAndPreservesExactSource",
+          "result": "Failed"
+        }
+      ],
+      "claimScope": "Only CherriSourceNavigation* and CherriDefinitionNavigationUITests are navigation methods; root-owned Undo tests are context, not counted as this feature."
+    },
+    {
+      "attempt": "definition-ui04",
+      "rawResultPath": "originals/definition-ui04/result.json",
+      "originalOverallState": "failed",
+      "originalXcodebuildExit": 0,
+      "originalXCTestResult": "Passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "observedMethods": [
+        {
+          "id": "CherriUITests/CherriDefinitionNavigationUITests/testDefinitionButtonSelectsDeclarationAndPreservesExactSource",
+          "result": "Passed"
+        }
+      ],
+      "claimScope": "Only CherriSourceNavigation* and CherriDefinitionNavigationUITests are navigation methods; root-owned Undo tests are context, not counted as this feature."
+    },
+    {
+      "attempt": "native-undo01",
+      "rawResultPath": "originals/native-undo01/result.json",
+      "originalOverallState": "complete",
+      "originalXcodebuildExit": 0,
+      "originalXCTestResult": "Passed",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "observedMethods": [
+        {
+          "id": "CherriTests/CherriNativeSourceUndoTests/testCanonicalUnicodeChangesPreserveExactDocumentAndNativeEditorBytesAcrossUndoRedo",
+          "result": "Passed"
+        },
+        {
+          "id": "CherriTests/CherriNativeSourceUndoTests/testOriginalAdapterRestoresTwoEditsAndRedoesAfterNativeBindingUpdates",
+          "result": "Passed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationNativeTests/testNativeEditorDiscoveryUsesDocumentIdentityAndRejectsMismatchedSource",
+          "result": "Passed"
+        }
+      ],
+      "claimScope": "Only CherriSourceNavigation* and CherriDefinitionNavigationUITests are navigation methods; root-owned Undo tests are context, not counted as this feature."
+    },
+    {
+      "attempt": "unit02",
+      "rawResultPath": "originals/unit02/result.json",
+      "originalOverallState": "failed",
+      "originalXcodebuildExit": 65,
+      "originalXCTestResult": "Failed",
+      "passed": 8,
+      "failed": 2,
+      "skipped": 0,
+      "observedMethods": [
+        {
+          "id": "CherriTests/CherriNativeEditorUndoContractTests/testBindingSourceReplacementPreservesOriginalNativeUndoAndRedo",
+          "result": "Failed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationNativeTests/testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget",
+          "result": "Failed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationTests/testActualCompilerDefinitionUsesTheSameUTF16SnapshotWithoutEditingIt",
+          "result": "Passed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationTests/testExternalMissingAndDecoratedURIsCannotSelectTheCurrentDocument",
+          "result": "Passed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationTests/testHebrewEmojiCombiningMarksAndCRLFMapToExactOriginalSelection",
+          "result": "Passed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationTests/testInvalidBoundsReversedEmptyAndLineBreakRangesAreRejected",
+          "result": "Passed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationTests/testMissingInvalidAndOverflowingCurrentSelectionsAreRejected",
+          "result": "Passed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationTests/testMovedCaretSourceEditAndCanonicalUnicodeChangeInvalidateResponse",
+          "result": "Passed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationTests/testNeitherTargetBoundaryMaySplitASurrogatePair",
+          "result": "Passed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationTests/testNotFoundAndMalformedSuccessRemainDistinct",
+          "result": "Passed"
+        }
+      ],
+      "claimScope": "Only CherriSourceNavigation* and CherriDefinitionNavigationUITests are navigation methods; root-owned Undo tests are context, not counted as this feature."
+    },
+    {
+      "attempt": "unit03",
+      "rawResultPath": "originals/unit03/result.json",
+      "originalOverallState": "failed",
+      "originalXcodebuildExit": 65,
+      "originalXCTestResult": "Failed",
+      "passed": 1,
+      "failed": 2,
+      "skipped": 0,
+      "observedMethods": [
+        {
+          "id": "CherriTests/CherriNativeEditorUndoContractTests/testBindingSourceReplacementPreservesOriginalNativeUndoAndRedo",
+          "result": "Failed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationNativeTests/testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget",
+          "result": "Failed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationTests/testPackagedEnglishAndHebrewNavigationResourcesPreserveCoordinatesAndMessages",
+          "result": "Passed"
+        }
+      ],
+      "claimScope": "Only CherriSourceNavigation* and CherriDefinitionNavigationUITests are navigation methods; root-owned Undo tests are context, not counted as this feature."
+    },
+    {
+      "attempt": "unit04",
+      "rawResultPath": "originals/unit04/result.json",
+      "originalOverallState": "failed",
+      "originalXcodebuildExit": 65,
+      "originalXCTestResult": "Failed",
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "observedMethods": [
+        {
+          "id": "CherriTests/CherriNativeEditorUndoContractTests/testBindingSourceReplacementPreservesOriginalNativeUndoAndRedo",
+          "result": "Failed"
+        },
+        {
+          "id": "CherriTests/CherriSourceNavigationNativeTests/testOriginalCodeEditorBindingSelectsAndRevealsWrappedUnicodeTarget",
+          "result": "Passed"
+        }
+      ],
+      "claimScope": "Only CherriSourceNavigation* and CherriDefinitionNavigationUITests are navigation methods; root-owned Undo tests are context, not counted as this feature."
+    }
+  ],
+  "productBoundary": {
+    "ui04XCTest": "PASS: one exact case, no skips",
+    "ui04OriginalRunner": "FAIL: no new document in app Documents; exit 1",
+    "laterFileProviderObservation": "Exact 322-byte synthetic result was observed in OS-reported LocalStorage container; no before inventory exists for that container. The original runner FAIL remains unchanged."
+  },
+  "unchangedInfrastructure": [
+    "ios/scripts/prepare_native_source_ui_fixture.py",
+    "ios/CherriUITests/LocalDocumentBrowserStartup.swift"
+  ],
+  "validation": "Every archived JSON SHA matches the original inventory. The existing structured privacy checker found no private canary in decoded JSON. This is not a substitute for the original formal native collector.",
+  "unchangedInfrastructureSHA256": {
+    "ios/scripts/prepare_native_source_ui_fixture.py": "b2225b0f42476c1e72ed2fdcf844a1182e86a237347e70a8f1338401372b0320",
+    "ios/CherriUITests/LocalDocumentBrowserStartup.swift": "be54220d9f56d20840480196ed761c6d2c6124c6cab99c77104eb634bdbba493"
+  }
+}

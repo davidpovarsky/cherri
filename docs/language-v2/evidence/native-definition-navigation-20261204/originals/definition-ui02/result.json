@@ -1,0 +1,20 @@
+{
+  "state": "failed",
+  "exit": 65,
+  "log": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/xcodebuild.log",
+  "borrowedSimulator": "CC29AA54-64FB-4838-BCBD-AFDD95237D8D",
+  "fixtureBefore": {
+    "Documents/NativeComplexFixture.cherri": {
+      "sha256": "48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d",
+      "bytes": 80
+    }
+  },
+  "fixtureAfter": {
+    "Documents/NativeComplexFixture.cherri": {
+      "sha256": "48047a3aa9b1b2b871127890c6f76db6845eb77f281a0dc7dc1a3a1bc9a5b95d",
+      "bytes": 80
+    }
+  },
+  "fixtureUnchanged": true,
+  "finished": "2026-12-04T07:26:06.764347+00:00"
+}

@@ -1,0 +1,829 @@
+{
+  "schema": "cherri-native-navigation-original-evidence/1",
+  "rawRoot": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence",
+  "archive": {
+    "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/navigation-public-json-originals-20261204.zip",
+    "bytes": 31022,
+    "sha256": "d2c1f0959f6bb38c18a0b6b85deabb4ba71a44732d7135ab7daa75e4cd890cbf"
+  },
+  "publicOriginalJSON": [
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/borrowed-fixture.after.json",
+      "relativePath": "unit02/borrowed-fixture.after.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/borrowed-fixture.before.json",
+      "relativePath": "unit02/borrowed-fixture.before.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/command.json",
+      "relativePath": "unit02/command.json",
+      "bytes": 861,
+      "sha256": "1d46358ab8ba20b1e1b78d32cdc13dbb5b47919d0cf8c65471154afcc8b20a88"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/result.json",
+      "relativePath": "unit02/result.json",
+      "bytes": 633,
+      "sha256": "ad1e8b830a04c1ef4eaab8fe546e326c285a7753754c3897893ed0b90e180531"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/summary.original.json",
+      "relativePath": "unit02/summary.original.json",
+      "bytes": 2521,
+      "sha256": "3d13a89f79546d0ee4357cd9b66074dc283514e24dafa90e0117b668b81a2288"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/tests.original.json",
+      "relativePath": "unit02/tests.original.json",
+      "bytes": 10166,
+      "sha256": "2f468438675812d740b3a6302bba1e2c29fa5146bf2ec2f4b0b311f7a234c5e9"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/borrowed-fixture.after.json",
+      "relativePath": "unit03/borrowed-fixture.after.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/borrowed-fixture.before.json",
+      "relativePath": "unit03/borrowed-fixture.before.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/command.json",
+      "relativePath": "unit03/command.json",
+      "bytes": 939,
+      "sha256": "28c09eb6796bf7fdf26ed64b2a052b5f981c3fdf241addf930f2715ed4fdc084"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/result.json",
+      "relativePath": "unit03/result.json",
+      "bytes": 633,
+      "sha256": "b269feaaf65561a25f7316e3d14b6be4ec557be2a58db8350f5309e00540fa5e"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/source-hashes.json",
+      "relativePath": "unit03/source-hashes.json",
+      "bytes": 758,
+      "sha256": "7fa5f8126cedbe9b3840d0060a3be30788007857278dfc76e2a07798f1fa8dbd"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/summary.original.json",
+      "relativePath": "unit03/summary.original.json",
+      "bytes": 2522,
+      "sha256": "317a658c9c14d7571cc832f71d7ea0a6e346ad31a0a0c2773e53d96256f61cbb"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/tests.original.json",
+      "relativePath": "unit03/tests.original.json",
+      "bytes": 5878,
+      "sha256": "d3decb8c63463341e675ba5cef70a4c69a7a11d56729abddf7af6b48fbd13a3e"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/borrowed-fixture.after.json",
+      "relativePath": "unit04/borrowed-fixture.after.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/borrowed-fixture.before.json",
+      "relativePath": "unit04/borrowed-fixture.before.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/command.json",
+      "relativePath": "unit04/command.json",
+      "bytes": 802,
+      "sha256": "5fdca55d856b27f75953f623a072fb1b0e684fddc1930421bf74efed10355f78"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/result.json",
+      "relativePath": "unit04/result.json",
+      "bytes": 633,
+      "sha256": "b866eb69639c496087dedcda50dfd5d8281fd42cab4ed5dfbe7fff0597427f6c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/source-hashes.json",
+      "relativePath": "unit04/source-hashes.json",
+      "bytes": 379,
+      "sha256": "1cc41702ef4e226ef54ab6f734f9fad0208eb503fc44340b08e172180c50c586"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/summary.original.json",
+      "relativePath": "unit04/summary.original.json",
+      "bytes": 1563,
+      "sha256": "46fe667fe89f94938fa8893da5114c38f8c4e0280427a958cf6831cf2c9b6bdf"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/tests.original.json",
+      "relativePath": "unit04/tests.original.json",
+      "bytes": 5228,
+      "sha256": "a54cb8de683f6745ac94a37a437e8e410dc043a9a1fccea66fe7659186f8eb42"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/borrowed-fixture.after.json",
+      "relativePath": "native-undo01/borrowed-fixture.after.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/borrowed-fixture.before.json",
+      "relativePath": "native-undo01/borrowed-fixture.before.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/command.json",
+      "relativePath": "native-undo01/command.json",
+      "bytes": 874,
+      "sha256": "0a8101bc3358bfdfa3a56d824d264c87e0e941c581514b385c81fcd615c9a19c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/result.json",
+      "relativePath": "native-undo01/result.json",
+      "bytes": 641,
+      "sha256": "b9428cc2c9d2052bd7412734b5d0cdd18854f3899cbec2e2c98106343f15a72a"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/source-hashes.json",
+      "relativePath": "native-undo01/source-hashes.json",
+      "bytes": 738,
+      "sha256": "4b88651fb34fc6f8343a8800b61b065394bb5fb0e69f117307f8428a0fc68d88"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/summary.original.json",
+      "relativePath": "native-undo01/summary.original.json",
+      "bytes": 1047,
+      "sha256": "6b973fd659b8daa141e3b06ebca88633c1c7eec44f6169bcfa4d0936b5ecf03a"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/tests.original.json",
+      "relativePath": "native-undo01/tests.original.json",
+      "bytes": 3486,
+      "sha256": "de7412c2c4262f50f2241aa0e7434ec2b9ec4c0f7ff9b771b717b0864f081146"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/borrowed-fixture.after.json",
+      "relativePath": "definition-ui01/borrowed-fixture.after.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/borrowed-fixture.before.json",
+      "relativePath": "definition-ui01/borrowed-fixture.before.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/command.json",
+      "relativePath": "definition-ui01/command.json",
+      "bytes": 749,
+      "sha256": "f9a555c606cec74d4a06315b09508d2c5eb622c3a3f6469347ca59d0b870e543"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/result.json",
+      "relativePath": "definition-ui01/result.json",
+      "bytes": 642,
+      "sha256": "e00a1452004e89ca6ffd926d5785ef7406d6bbdc76bf4bdd1f92830f2a857ea8"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/source-hashes.json",
+      "relativePath": "definition-ui01/source-hashes.json",
+      "bytes": 373,
+      "sha256": "4eccf51c83372812c70697008cb54d308366eb249ae0b9471e1b196a725c2c30"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/summary.original.json",
+      "relativePath": "definition-ui01/summary.original.json",
+      "bytes": 1618,
+      "sha256": "40f40072286091e88b12d6fa737b3b481876956df3141e98563f9686a47f95cf"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/tests.original.json",
+      "relativePath": "definition-ui01/tests.original.json",
+      "bytes": 2362,
+      "sha256": "c5ba6d08b4a497054fd6ae6930ac6366341a51db6720723b331efce84bbd4a02"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/borrowed-fixture.after.json",
+      "relativePath": "definition-ui02/borrowed-fixture.after.json",
+      "bytes": 151,
+      "sha256": "e63dac020085750254eecbb0c3aa34c26ab37a0516dda1691898becf152d5436"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/borrowed-fixture.before.json",
+      "relativePath": "definition-ui02/borrowed-fixture.before.json",
+      "bytes": 151,
+      "sha256": "e63dac020085750254eecbb0c3aa34c26ab37a0516dda1691898becf152d5436"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/command.json",
+      "relativePath": "definition-ui02/command.json",
+      "bytes": 750,
+      "sha256": "d14c88f2339521eeade44aa4c77e77ca5d8be5bd397305f82d16c1bd068a06e9"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/result.json",
+      "relativePath": "definition-ui02/result.json",
+      "bytes": 643,
+      "sha256": "94de446a168228dcffcfea82c26253346bcdac71bd6c65fe907ef97405abc23b"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/source-hashes.json",
+      "relativePath": "definition-ui02/source-hashes.json",
+      "bytes": 374,
+      "sha256": "8d3008fdf1909a4957f5c2faaa301d7bf4f38e48ab1c1f22896c2f9520562654"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/summary.original.json",
+      "relativePath": "definition-ui02/summary.original.json",
+      "bytes": 1721,
+      "sha256": "ecc430914604fc393ebe6cf331b5fedfb9e2c3902cfe5ac4656c18a3930f1a03"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/tests.original.json",
+      "relativePath": "definition-ui02/tests.original.json",
+      "bytes": 2465,
+      "sha256": "a069fd64127f453ed7dd97d8d99e968c8d5a179cb84c92e5545ea661022e4bb7"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/borrowed-fixture.after.json",
+      "relativePath": "definition-ui03/borrowed-fixture.after.json",
+      "bytes": 151,
+      "sha256": "e63dac020085750254eecbb0c3aa34c26ab37a0516dda1691898becf152d5436"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/borrowed-fixture.before.json",
+      "relativePath": "definition-ui03/borrowed-fixture.before.json",
+      "bytes": 151,
+      "sha256": "e63dac020085750254eecbb0c3aa34c26ab37a0516dda1691898becf152d5436"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/command.json",
+      "relativePath": "definition-ui03/command.json",
+      "bytes": 750,
+      "sha256": "e85e2063982852c024d0109cd236ce34fa78afc1a1010fda2e212bbd83435a91"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/result.json",
+      "relativePath": "definition-ui03/result.json",
+      "bytes": 643,
+      "sha256": "b301069d4ce75a5908fe264b7bf2c3e6e56366359b918b87315cfa51eabcfa04"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/source-hashes.json",
+      "relativePath": "definition-ui03/source-hashes.json",
+      "bytes": 374,
+      "sha256": "fce7c10b63ca490ca46f73985a9b83a1295d983bee22ccd7a729a1500b1d2ad8"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/summary.original.json",
+      "relativePath": "definition-ui03/summary.original.json",
+      "bytes": 1637,
+      "sha256": "a16a32fdef01958b682bfea8ecb805698c090f5628b9702f79854ff72087f606"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/tests.original.json",
+      "relativePath": "definition-ui03/tests.original.json",
+      "bytes": 2380,
+      "sha256": "d7cd923ccabf0cef48fd2332ee78ae94b38bf3bb1494562c1d216a20d1bb1b79"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/command.json",
+      "relativePath": "definition-ui04/command.json",
+      "bytes": 750,
+      "sha256": "74c9c0ab43e56bfabff1a7f78f840ac4f2ce4e1898ecd111b0928a05cfe31e6f"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/documents.after.json",
+      "relativePath": "definition-ui04/documents.after.json",
+      "bytes": 196,
+      "sha256": "66f728cdd56ac83cd71e37d390bac87878adbdabb38073b403a26e1558171f0f"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/documents.before.json",
+      "relativePath": "definition-ui04/documents.before.json",
+      "bytes": 196,
+      "sha256": "66f728cdd56ac83cd71e37d390bac87878adbdabb38073b403a26e1558171f0f"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/file-provider-readback.original.json",
+      "relativePath": "definition-ui04/file-provider-readback.original.json",
+      "bytes": 1034,
+      "sha256": "3f2c919ccb0bb119151e5df88e97859f8049858574736ab80b6e845f6d18a95a"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/local-persistence-readback.original.json",
+      "relativePath": "definition-ui04/local-persistence-readback.original.json",
+      "bytes": 379,
+      "sha256": "fac2b7b8cd8943ee13818aee93c072a5905c0e68375cfb326d9851fcdc69dff2"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/result.json",
+      "relativePath": "definition-ui04/result.json",
+      "bytes": 474,
+      "sha256": "521495472355e389a5d32f051f943f2dbff98400562759316d4b1a23413b5b15"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/source-hashes.json",
+      "relativePath": "definition-ui04/source-hashes.json",
+      "bytes": 374,
+      "sha256": "1531a7c67ab460c25900b9e6d880fba442c0743bede7aa92395f3005686bae21"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/summary.original.json",
+      "relativePath": "definition-ui04/summary.original.json",
+      "bytes": 1055,
+      "sha256": "c79a8e739bb4da5b2d91912de2ff0566b882e03e4fa2d379b84e5823bd90e609"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/tests.original.json",
+      "relativePath": "definition-ui04/tests.original.json",
+      "bytes": 1837,
+      "sha256": "068a2ba4c94bb8067f93b587b5625f028c80ec944d34a3913bb41e51d01d0a3c"
+    }
+  ],
+  "retainedOriginals": [
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/borrowed-fixture.after.json",
+      "relativePath": "unit02/borrowed-fixture.after.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/borrowed-fixture.before.json",
+      "relativePath": "unit02/borrowed-fixture.before.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/command.json",
+      "relativePath": "unit02/command.json",
+      "bytes": 861,
+      "sha256": "1d46358ab8ba20b1e1b78d32cdc13dbb5b47919d0cf8c65471154afcc8b20a88"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/result.json",
+      "relativePath": "unit02/result.json",
+      "bytes": 633,
+      "sha256": "ad1e8b830a04c1ef4eaab8fe546e326c285a7753754c3897893ed0b90e180531"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/summary.original.json",
+      "relativePath": "unit02/summary.original.json",
+      "bytes": 2521,
+      "sha256": "3d13a89f79546d0ee4357cd9b66074dc283514e24dafa90e0117b668b81a2288"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/tests.original.json",
+      "relativePath": "unit02/tests.original.json",
+      "bytes": 10166,
+      "sha256": "2f468438675812d740b3a6302bba1e2c29fa5146bf2ec2f4b0b311f7a234c5e9"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit02/xcodebuild.log",
+      "relativePath": "unit02/xcodebuild.log",
+      "bytes": 217889,
+      "sha256": "3d2b3c1869dc3c37e5ce4af4ffce258c2eabfa3d493f2cc90b9e333f97599ed3"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/borrowed-fixture.after.json",
+      "relativePath": "unit03/borrowed-fixture.after.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/borrowed-fixture.before.json",
+      "relativePath": "unit03/borrowed-fixture.before.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/command.json",
+      "relativePath": "unit03/command.json",
+      "bytes": 939,
+      "sha256": "28c09eb6796bf7fdf26ed64b2a052b5f981c3fdf241addf930f2715ed4fdc084"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/result.json",
+      "relativePath": "unit03/result.json",
+      "bytes": 633,
+      "sha256": "b269feaaf65561a25f7316e3d14b6be4ec557be2a58db8350f5309e00540fa5e"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/source-hashes.json",
+      "relativePath": "unit03/source-hashes.json",
+      "bytes": 758,
+      "sha256": "7fa5f8126cedbe9b3840d0060a3be30788007857278dfc76e2a07798f1fa8dbd"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/summary.original.json",
+      "relativePath": "unit03/summary.original.json",
+      "bytes": 2522,
+      "sha256": "317a658c9c14d7571cc832f71d7ea0a6e346ad31a0a0c2773e53d96256f61cbb"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/tests.original.json",
+      "relativePath": "unit03/tests.original.json",
+      "bytes": 5878,
+      "sha256": "d3decb8c63463341e675ba5cef70a4c69a7a11d56729abddf7af6b48fbd13a3e"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/xcodebuild.log",
+      "relativePath": "unit03/xcodebuild.log",
+      "bytes": 228919,
+      "sha256": "88300a6e0064d6a58f0a9cf5905fea3532d93e23283408839e6668dc8e9db289"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit03/xcodegen.log",
+      "relativePath": "unit03/xcodegen.log",
+      "bytes": 184,
+      "sha256": "a9ddde2f19530f04bac68b160bcac695d59b7b070b8f70c2a311b48f16bd4ea5"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/borrowed-fixture.after.json",
+      "relativePath": "unit04/borrowed-fixture.after.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/borrowed-fixture.before.json",
+      "relativePath": "unit04/borrowed-fixture.before.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/command.json",
+      "relativePath": "unit04/command.json",
+      "bytes": 802,
+      "sha256": "5fdca55d856b27f75953f623a072fb1b0e684fddc1930421bf74efed10355f78"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/result.json",
+      "relativePath": "unit04/result.json",
+      "bytes": 633,
+      "sha256": "b866eb69639c496087dedcda50dfd5d8281fd42cab4ed5dfbe7fff0597427f6c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/source-hashes.json",
+      "relativePath": "unit04/source-hashes.json",
+      "bytes": 379,
+      "sha256": "1cc41702ef4e226ef54ab6f734f9fad0208eb503fc44340b08e172180c50c586"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/summary.original.json",
+      "relativePath": "unit04/summary.original.json",
+      "bytes": 1563,
+      "sha256": "46fe667fe89f94938fa8893da5114c38f8c4e0280427a958cf6831cf2c9b6bdf"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/tests.original.json",
+      "relativePath": "unit04/tests.original.json",
+      "bytes": 5228,
+      "sha256": "a54cb8de683f6745ac94a37a437e8e410dc043a9a1fccea66fe7659186f8eb42"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/unit04/xcodebuild.log",
+      "relativePath": "unit04/xcodebuild.log",
+      "bytes": 231144,
+      "sha256": "7d4175f6c47aa66289ff6151c2720347d2668eb8204d1ccedcf60b6a1ac90c29"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/borrowed-fixture.after.json",
+      "relativePath": "native-undo01/borrowed-fixture.after.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/borrowed-fixture.before.json",
+      "relativePath": "native-undo01/borrowed-fixture.before.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/command.json",
+      "relativePath": "native-undo01/command.json",
+      "bytes": 874,
+      "sha256": "0a8101bc3358bfdfa3a56d824d264c87e0e941c581514b385c81fcd615c9a19c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/result.json",
+      "relativePath": "native-undo01/result.json",
+      "bytes": 641,
+      "sha256": "b9428cc2c9d2052bd7412734b5d0cdd18854f3899cbec2e2c98106343f15a72a"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/source-hashes.json",
+      "relativePath": "native-undo01/source-hashes.json",
+      "bytes": 738,
+      "sha256": "4b88651fb34fc6f8343a8800b61b065394bb5fb0e69f117307f8428a0fc68d88"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/summary.original.json",
+      "relativePath": "native-undo01/summary.original.json",
+      "bytes": 1047,
+      "sha256": "6b973fd659b8daa141e3b06ebca88633c1c7eec44f6169bcfa4d0936b5ecf03a"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/tests.original.json",
+      "relativePath": "native-undo01/tests.original.json",
+      "bytes": 3486,
+      "sha256": "de7412c2c4262f50f2241aa0e7434ec2b9ec4c0f7ff9b771b717b0864f081146"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/xcodebuild.log",
+      "relativePath": "native-undo01/xcodebuild.log",
+      "bytes": 273806,
+      "sha256": "28985285a1ad1ea5a8d92940b9d3d4ce8dc20af06249df69f31fa9d8207ad505"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/native-undo01/xcodegen.log",
+      "relativePath": "native-undo01/xcodegen.log",
+      "bytes": 184,
+      "sha256": "a9ddde2f19530f04bac68b160bcac695d59b7b070b8f70c2a311b48f16bd4ea5"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/activities.original.json",
+      "relativePath": "definition-ui01/activities.original.json",
+      "bytes": 14405,
+      "sha256": "d66b38ac653a3aa4d037b025a95edd15f134fe5b9cde21bc591c90393c6249e8"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/attachments/8E29960E-6460-448C-A104-C8137643F921.mp4",
+      "relativePath": "definition-ui01/attachments/8E29960E-6460-448C-A104-C8137643F921.mp4",
+      "bytes": 10623971,
+      "sha256": "60e978410fe4eecbe957193860b49927302ebaf15d2f1e3ba8c5a5b607d06549"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/attachments/manifest.json",
+      "relativePath": "definition-ui01/attachments/manifest.json",
+      "bytes": 797,
+      "sha256": "54a90fe8db53633972d5258d83849c9bf5e3fbdb0d589f3b21ebeae934452db6"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/borrowed-fixture.after.json",
+      "relativePath": "definition-ui01/borrowed-fixture.after.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/borrowed-fixture.before.json",
+      "relativePath": "definition-ui01/borrowed-fixture.before.json",
+      "bytes": 150,
+      "sha256": "362ef2db2f122c931e180f782ca0689e7795e455a41917d57f120dcbff0a5c9c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/command.json",
+      "relativePath": "definition-ui01/command.json",
+      "bytes": 749,
+      "sha256": "f9a555c606cec74d4a06315b09508d2c5eb622c3a3f6469347ca59d0b870e543"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/current-screen-small.jpg",
+      "relativePath": "definition-ui01/current-screen-small.jpg",
+      "bytes": 30286,
+      "sha256": "2ac9ba68ed7a7858c8341f0686317dc4c7333489d0827f5ff7d7215ac6847311"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/current-screen.png",
+      "relativePath": "definition-ui01/current-screen.png",
+      "bytes": 6233227,
+      "sha256": "4b6e2ddee421e605eb87b5e0195cde4bf2988bb3d95fd3ed0158f6667c9db5f6"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/extract-frame.swift",
+      "relativePath": "definition-ui01/extract-frame.swift",
+      "bytes": 554,
+      "sha256": "b595701b977766cb376b4d1782a2ac8656ad122729f62253edcc138d39a3aab2"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/failure-frame-small.jpg",
+      "relativePath": "definition-ui01/failure-frame-small.jpg",
+      "bytes": 24327,
+      "sha256": "45a1618893c7f7a2bae2e10b4ed996ead4c9040e45aa6dca9c6b835c09e225f5"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/failure-frame.png",
+      "relativePath": "definition-ui01/failure-frame.png",
+      "bytes": 236175,
+      "sha256": "5765e97e8ca1e72389eab3c21068449135cd60fb918a0d59cfbd0330b7965491"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/result.json",
+      "relativePath": "definition-ui01/result.json",
+      "bytes": 642,
+      "sha256": "e00a1452004e89ca6ffd926d5785ef7406d6bbdc76bf4bdd1f92830f2a857ea8"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/source-hashes.json",
+      "relativePath": "definition-ui01/source-hashes.json",
+      "bytes": 373,
+      "sha256": "4eccf51c83372812c70697008cb54d308366eb249ae0b9471e1b196a725c2c30"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/summary.original.json",
+      "relativePath": "definition-ui01/summary.original.json",
+      "bytes": 1618,
+      "sha256": "40f40072286091e88b12d6fa737b3b481876956df3141e98563f9686a47f95cf"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/tests.original.json",
+      "relativePath": "definition-ui01/tests.original.json",
+      "bytes": 2362,
+      "sha256": "c5ba6d08b4a497054fd6ae6930ac6366341a51db6720723b331efce84bbd4a02"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui01/xcodebuild.log",
+      "relativePath": "definition-ui01/xcodebuild.log",
+      "bytes": 185900,
+      "sha256": "00a526eb6d521bf204f5bfe22b1be955402464ad318a4c2dad1cd1365bc140d6"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/borrowed-fixture.after.json",
+      "relativePath": "definition-ui02/borrowed-fixture.after.json",
+      "bytes": 151,
+      "sha256": "e63dac020085750254eecbb0c3aa34c26ab37a0516dda1691898becf152d5436"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/borrowed-fixture.before.json",
+      "relativePath": "definition-ui02/borrowed-fixture.before.json",
+      "bytes": 151,
+      "sha256": "e63dac020085750254eecbb0c3aa34c26ab37a0516dda1691898becf152d5436"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/command.json",
+      "relativePath": "definition-ui02/command.json",
+      "bytes": 750,
+      "sha256": "d14c88f2339521eeade44aa4c77e77ca5d8be5bd397305f82d16c1bd068a06e9"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/result.json",
+      "relativePath": "definition-ui02/result.json",
+      "bytes": 643,
+      "sha256": "94de446a168228dcffcfea82c26253346bcdac71bd6c65fe907ef97405abc23b"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/source-hashes.json",
+      "relativePath": "definition-ui02/source-hashes.json",
+      "bytes": 374,
+      "sha256": "8d3008fdf1909a4957f5c2faaa301d7bf4f38e48ab1c1f22896c2f9520562654"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/summary.original.json",
+      "relativePath": "definition-ui02/summary.original.json",
+      "bytes": 1721,
+      "sha256": "ecc430914604fc393ebe6cf331b5fedfb9e2c3902cfe5ac4656c18a3930f1a03"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/tests.original.json",
+      "relativePath": "definition-ui02/tests.original.json",
+      "bytes": 2465,
+      "sha256": "a069fd64127f453ed7dd97d8d99e968c8d5a179cb84c92e5545ea661022e4bb7"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui02/xcodebuild.log",
+      "relativePath": "definition-ui02/xcodebuild.log",
+      "bytes": 170946,
+      "sha256": "9333923832c395a8b4ffeb93cee83887706ec04354a5a0df3af1b46f3c3ca250"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/admission.json",
+      "relativePath": "definition-ui03/admission.json",
+      "bytes": 667,
+      "sha256": "a6c0fc21259bf97d187e899f41f1c61dc2d840adde77b2531eeb73bfc651b1df"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/borrowed-fixture.after.json",
+      "relativePath": "definition-ui03/borrowed-fixture.after.json",
+      "bytes": 151,
+      "sha256": "e63dac020085750254eecbb0c3aa34c26ab37a0516dda1691898becf152d5436"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/borrowed-fixture.before.json",
+      "relativePath": "definition-ui03/borrowed-fixture.before.json",
+      "bytes": 151,
+      "sha256": "e63dac020085750254eecbb0c3aa34c26ab37a0516dda1691898becf152d5436"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/command.json",
+      "relativePath": "definition-ui03/command.json",
+      "bytes": 750,
+      "sha256": "e85e2063982852c024d0109cd236ce34fa78afc1a1010fda2e212bbd83435a91"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/result.json",
+      "relativePath": "definition-ui03/result.json",
+      "bytes": 643,
+      "sha256": "b301069d4ce75a5908fe264b7bf2c3e6e56366359b918b87315cfa51eabcfa04"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/source-hashes.json",
+      "relativePath": "definition-ui03/source-hashes.json",
+      "bytes": 374,
+      "sha256": "fce7c10b63ca490ca46f73985a9b83a1295d983bee22ccd7a729a1500b1d2ad8"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/summary.original.json",
+      "relativePath": "definition-ui03/summary.original.json",
+      "bytes": 1637,
+      "sha256": "a16a32fdef01958b682bfea8ecb805698c090f5628b9702f79854ff72087f606"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/test-source.original.swift",
+      "relativePath": "definition-ui03/test-source.original.swift",
+      "bytes": 5829,
+      "sha256": "bf8b038973e9e536360e59c3963da1c50b7fdcf76ba82d7c8a2e6d80a649f6b0"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/tests.original.json",
+      "relativePath": "definition-ui03/tests.original.json",
+      "bytes": 2380,
+      "sha256": "d7cd923ccabf0cef48fd2332ee78ae94b38bf3bb1494562c1d216a20d1bb1b79"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui03/xcodebuild.log",
+      "relativePath": "definition-ui03/xcodebuild.log",
+      "bytes": 176297,
+      "sha256": "ed7cf01c39a4c79ea21b60df43a2010a094326bf47dccde6f39fab4041b51ee0"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/command.json",
+      "relativePath": "definition-ui04/command.json",
+      "bytes": 750,
+      "sha256": "74c9c0ab43e56bfabff1a7f78f840ac4f2ce4e1898ecd111b0928a05cfe31e6f"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/documents.after.json",
+      "relativePath": "definition-ui04/documents.after.json",
+      "bytes": 196,
+      "sha256": "66f728cdd56ac83cd71e37d390bac87878adbdabb38073b403a26e1558171f0f"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/documents.before.json",
+      "relativePath": "definition-ui04/documents.before.json",
+      "bytes": 196,
+      "sha256": "66f728cdd56ac83cd71e37d390bac87878adbdabb38073b403a26e1558171f0f"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/driver.original.py",
+      "relativePath": "definition-ui04/driver.original.py",
+      "bytes": 6024,
+      "sha256": "cabc19ac672cf26c3d79c297ac684ff28c72fd99fdad27995d4d9439edeb58bc"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/file-provider-readback.original.json",
+      "relativePath": "definition-ui04/file-provider-readback.original.json",
+      "bytes": 1034,
+      "sha256": "3f2c919ccb0bb119151e5df88e97859f8049858574736ab80b6e845f6d18a95a"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/local-persistence-readback.original.json",
+      "relativePath": "definition-ui04/local-persistence-readback.original.json",
+      "bytes": 379,
+      "sha256": "fac2b7b8cd8943ee13818aee93c072a5905c0e68375cfb326d9851fcdc69dff2"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/result.json",
+      "relativePath": "definition-ui04/result.json",
+      "bytes": 474,
+      "sha256": "521495472355e389a5d32f051f943f2dbff98400562759316d4b1a23413b5b15"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/source-hashes.json",
+      "relativePath": "definition-ui04/source-hashes.json",
+      "bytes": 374,
+      "sha256": "1531a7c67ab460c25900b9e6d880fba442c0743bede7aa92395f3005686bae21"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/summary.original.json",
+      "relativePath": "definition-ui04/summary.original.json",
+      "bytes": 1055,
+      "sha256": "c79a8e739bb4da5b2d91912de2ff0566b882e03e4fa2d379b84e5823bd90e609"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/test-source.original.swift",
+      "relativePath": "definition-ui04/test-source.original.swift",
+      "bytes": 6324,
+      "sha256": "0a07741e2698e927173484d1e46d1063fcd9a0b2677ef09dfb8e70dd92ddb2f5"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/tests.original.json",
+      "relativePath": "definition-ui04/tests.original.json",
+      "bytes": 1837,
+      "sha256": "068a2ba4c94bb8067f93b587b5625f028c80ec944d34a3913bb41e51d01d0a3c"
+    },
+    {
+      "path": "/Users/m1/builds/cherri-editor-navigation-67096aab/evidence/definition-ui04/xcodebuild.log",
+      "relativePath": "definition-ui04/xcodebuild.log",
+      "bytes": 179313,
+      "sha256": "9512c99e40fea4f724c72752e6ae8df1b986340db1180f5a5047650bc76560e0"
+    }
+  ]
+}
