@@ -1699,6 +1699,100 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "4c40b39db1b3fbebc1be9ed6599bbaa1ff854430",
+      "evidence": "docs/apple-runtime/builtins-context-20261204.md; tests/apple-builtin-context-metadata-20261204.json; composed scoped evidence282 distinct named checks and192 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "getOnScreenContext",
+      "identifier": "is.workflow.actions.getonscreencontext",
+      "upstreamLocation": "actions_std.go (action absent at baseline)",
+      "forkLocations": [
+        "actions_std.go",
+        "actions_builtin_coverage.go",
+        "builtin_actions_context_test.go",
+        "tests/apple-builtin-context-metadata-20261204.json"
+      ],
+      "change": "Add native on-screen context authoring with15 verified content kinds,2 scopes, original defaults and action-local literal/stepper bounds.",
+      "reason": "The current Apple bundled provider defines this action, but the canonical catalog had no matching callable.",
+      "notes": [
+        "The V2 all-default shape omits its parameter dictionary and deliberately retains exact native fallback on import; explicit supported shapes recover the named callable.",
+        "Stepper1..100 is a native authoring metadata bound. The native decoder also tolerates0/101; no runtime rejection is claimed."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "4c40b39db1b3fbebc1be9ed6599bbaa1ff854430",
+      "evidence": "docs/apple-runtime/builtins-context-20261204.md; tests/apple-builtin-context-metadata-20261204.json; composed scoped evidence282 distinct named checks and192 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "findPlaces",
+      "identifier": "is.workflow.actions.searchlocalbusinesses",
+      "upstreamLocation": "actions_std.go (action absent at baseline)",
+      "forkLocations": [
+        "actions_std.go",
+        "actions_builtin_coverage.go",
+        "builtin_actions_context_test.go",
+        "tests/apple-builtin-context-metadata-20261204.json"
+      ],
+      "change": "Add native Find Places with optional location/radius, original quantity encoding, dynamic magnitude references and verified sort order.",
+      "reason": "The Apple action was absent from the named catalog; the native22-unit radius domain differs from the generic Length enumeration.",
+      "notes": [
+        "The action-local unit guard reuses its canonical native enumeration and does not change generic quantity or Duration behavior.",
+        "Location and radius defaults remain omitted to preserve current-location and locale-specific native behavior."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "4c40b39db1b3fbebc1be9ed6599bbaa1ff854430",
+      "evidence": "docs/apple-runtime/builtins-context-20261204.md; tests/apple-builtin-context-metadata-20261204.json; composed scoped evidence282 distinct named checks and192 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "switchWallpaper",
+      "identifier": "is.workflow.actions.posters.switch",
+      "upstreamLocation": "actions/settings.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/settings.cherri",
+        "builtin_actions_context_test.go",
+        "tests/apple-builtin-context-metadata-20261204.json"
+      ],
+      "change": "Add the original Switch Between Wallpapers action with native WFPoster input through the existing variable attachment codec.",
+      "reason": "The installed Apple provider and native wallpaper parameter state verify a missing named callable.",
+      "notes": [
+        "Native object serialization preserves the exact public synthetic ExtensionInput attachment.",
+        "Supporting device capability and wallpaper permissions remain native prerequisites; no wallpaper was changed."
+      ]
+    },
+    {
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "firstForkCommit": "4c40b39db1b3fbebc1be9ed6599bbaa1ff854430",
+      "evidence": "docs/apple-runtime/builtins-context-20261204.md; tests/apple-builtin-context-metadata-20261204.json; composed scoped evidence282 distinct named checks and192 exact round-trip cells; no Apple action execution.",
+      "supersededByUpstream": null,
+      "history": [],
+      "name": "postToSharedAlbum",
+      "identifier": "com.apple.mobileslideshow.StreamShareService",
+      "upstreamLocation": "actions/photos.cherri (action absent at baseline)",
+      "forkLocations": [
+        "actions/photos.cherri",
+        "builtin_actions_context_test.go",
+        "tests/apple-builtin-context-metadata-20261204.json"
+      ],
+      "change": "Add Post to Shared Album through Apple's original share-extension action and ImageInput attachment parameter.",
+      "reason": "The verified WFShareExtensionAction exists in Apple's bundled provider but had no matching canonical callable.",
+      "notes": [
+        "This is an original share-extension action, not an AppIntentDescriptor action.",
+        "No photo was posted or user content queried; tests verify authoring and structural native fidelity."
+      ]
     }
   ],
   "infrastructure": [
