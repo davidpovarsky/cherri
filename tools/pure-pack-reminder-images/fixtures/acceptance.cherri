@@ -1,0 +1,14 @@
+#include '../reminder_images_setter.cherri'
+#include 'actions/photos'
+
+// Compile-only synthetic targets, not runtime Reminder objects.
+// Select Photos is compiled only; it does not run or prove image content types.
+const reminderA = "public synthetic reminder A"
+const reminderB = "public synthetic reminder B"
+const photoOne = selectPhotos(false)
+const photoMany = selectPhotos(true)
+const imagesSingle = pureSetReminderImages(reminderA, photoOne)
+const imagesRepeated = pureSetReminderImages(reminderA, photoOne)
+const imagesMultiple = pureSetReminderImages(reminderB, photoMany)
+const imagesChained = pureSetReminderImages(imagesSingle, photoMany)
+nothing()
