@@ -47,6 +47,27 @@ enum NativeSourceParameterTransaction {
                   entry.callStart >= 0, entry.callStart < entry.callEnd, entry.callEnd <= sourceCount else { continue }
             result[action.id] = byCall[entry.callStart..<entry.callEnd]
         }
+        // Literal collection bindings are not necessarily direct action calls
+        // and may therefore be absent from the call sidecar. A narrowly scoped
+        // source binding join uses the compiler's emitted CustomOutputName.
+        // Do not infer correspondence by native action order or plist values.
+        if let index = try? NativeSourceExpressionIndex(compiled.sourceRequest.source) {
+            let bindings = index.uniqueTopLevelCollectionBindings(in: all)
+            let names = Dictionary(grouping: actions.filter {
+                $0.parameters["CustomOutputName"] is String
+            }, by: { Array(($0.parameters["CustomOutputName"] as? String ?? "").utf8) })
+            for (name, binding) in bindings {
+                guard let owners = names[Array(name.utf8)], owners.count == 1,
+                      let action = owners.first,
+                      result[action.id] == nil,
+                      action.parameters["UUID"] is String,
+                      action.parameters["WFItems"] != nil,
+                      let collection = NativeSourceCollection(index.text(binding.range)),
+                      (collection.kind == .dictionary && action.identifier == "is.workflow.actions.dictionary"
+                        || collection.kind == .list && action.identifier == "is.workflow.actions.list") else { continue }
+                result[action.id] = [binding]
+            }
+        }
         return result
     }
 

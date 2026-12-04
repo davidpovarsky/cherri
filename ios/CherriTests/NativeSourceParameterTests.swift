@@ -4,15 +4,15 @@ import XCTest
 
 final class NativeSourceParameterTests: XCTestCase {
     func testNestedDraftEditsPreserveCommentsAndUnicode() throws {
-        let source = "{\n    \"????\": [\"a\", \"b\"], // keep comment\n    \"flag\": false\n}"
+        let source = "{\n    \"\u{05E9}\u{05DC}\u{05D5}\u{05DD}\": [\"a\", \"b\"], // keep comment\n    \"flag\": false\n}"
         let outer = try XCTUnwrap(NativeSourceCollection(source))
         XCTAssertEqual(outer.kind, .dictionary)
         let first = try XCTUnwrap(outer.rows.first)
         let inner = try XCTUnwrap(NativeSourceCollection(outer.index.text(first.value)))
         let value = try XCTUnwrap(inner.rows.last)
-        let nested = try inner.replacing(value.value, with: NativeSourceExpressionIndex.quoted("??? ??"))
+        let nested = try inner.replacing(value.value, with: NativeSourceExpressionIndex.quoted("\u{05D7}\u{05D3}\u{05E9} \u{1F352}"))
         let result = try outer.replacing(first.value, with: nested)
-        XCTAssertEqual(Array(result.utf8), Array(source.replacingOccurrences(of: "\"b\"", with: "\"??? ??\"").utf8))
+        XCTAssertEqual(Array(result.utf8), Array(source.replacingOccurrences(of: "\"b\"", with: "\"\u{05D7}\u{05D3}\u{05E9} \u{1F352}\"").utf8))
         XCTAssertEqual(try XCTUnwrap(NativeSourceCollection(result)).rows.count, 2)
     }
 
@@ -64,15 +64,25 @@ final class NativeSourceParameterTests: XCTestCase {
     }
 
     func testUTF8BoundaryAndStringEscaping() throws {
-        let source = "????"
+        let source = "\u{05E9}\u{05DC}\u{05D5}\u{05DD}"
+        XCTAssertEqual(source.utf8.count, 8)
         XCTAssertThrowsError(try NativeSourceExpressionIndex.replacing(source, range: 1..<2, with: "x"))
-        let quoted = NativeSourceExpressionIndex.quoted("a\"\\\n\t\0??")
-        XCTAssertEqual(quoted, "\"a\\\"\\\\\\n\\t\\0??\"")
+        XCTAssertThrowsError(try NativeSourceExpressionIndex.replacing(source, range: 0..<1, with: "x"))
+        XCTAssertThrowsError(try NativeSourceExpressionIndex.replacing(source, range: 3..<3, with: "x"))
+        XCTAssertEqual(try NativeSourceExpressionIndex.replacing(source, range: 0..<2, with: "x"), "x\u{05DC}\u{05D5}\u{05DD}")
+        let emoji = "a\u{1F352}b"
+        XCTAssertEqual(emoji.utf8.count, 6)
+        for i in 2...4 {
+            XCTAssertThrowsError(try NativeSourceExpressionIndex.replacing(emoji, range: i..<i, with: "x"))
+        }
+        XCTAssertEqual(try NativeSourceExpressionIndex.replacing(emoji, range: 1..<5, with: "x"), "axb")
+        let quoted = NativeSourceExpressionIndex.quoted("a\"\\\n\t\0\u{1F352}")
+        XCTAssertEqual(quoted, "\"a\\\"\\\\\\n\\t\\0\u{1F352}\"")
     }
 
     @MainActor
     func testCompilerParserValidatesComplexExpressions() async throws {
-        try await NativeSourceParameterTransaction.validate("{\"name\": \"????\", \"items\": [\"one\", \"two\"], \"flag\": false}")
+        try await NativeSourceParameterTransaction.validate("{\"name\": \"\u{05E9}\u{05DC}\u{05D5}\u{05DD}\", \"items\": [\"one\", \"two\"], \"flag\": false}")
         try await NativeSourceParameterTransaction.validate("f\"Value: {selected}\"")
         do {
             try await NativeSourceParameterTransaction.validate("1); wait(2); (3")
@@ -82,7 +92,7 @@ final class NativeSourceParameterTests: XCTestCase {
 
     @MainActor
     func testRealV2SourceDictionaryEditRebuildsNativeValues() async throws {
-        let original = "// Header ???? ??\nlet data = {\"alpha\": \"FIRST\", \"beta\": [\"OLD_VALUE\", \"NEXT\"]}\nshow(data[\"alpha\"])\n// footer\n"
+        let original = "// Header \u{05E9}\u{05DC}\u{05D5}\u{05DD} \u{1F352}\nlet data = {\"alpha\": \"FIRST\", \"beta\": [\"OLD_VALUE\", \"NEXT\"]}\nshow(data[\"alpha\"])\n// footer\n"
         let compiled = try await CherriCompiler.compile(source: original, name: "NativeComplexSource", mode: "v2")
         let catalog = try await CherriCompiler.actionCatalog()
         let regions = NativeSourceParameterTransaction.regions(compiled: compiled, catalog: catalog)
@@ -134,6 +144,32 @@ final class NativeSourceParameterTests: XCTestCase {
         } catch {}
         XCTAssertEqual(builds, 1)
         XCTAssertEqual(publications, 0)
+    }
+
+    @MainActor
+    func testActualCompilerNamedDictionaryAndListCardsLinkToSource() async throws {
+        let source = "let settings = {\"age\": 25, \"values\": [\"first\", \"second\"]}\nlet fruits = [\"apple\", \"pear\"]\nshow(settings[\"age\"])\nshow(fruits[0])\n"
+        let compiled = try await CherriCompiler.compile(source: source, name: "NativeSourceCards", mode: "v2")
+        let catalog = try await CherriCompiler.actionCatalog()
+        let actions = try NativeShortcutAction.decode(compiled.plist)
+        let regions = NativeSourceParameterTransaction.regions(compiled: compiled, catalog: catalog)
+        let mapped = NativeSourceParameterTransaction.mappedRegions(compiled: compiled, all: regions, actions: actions)
+        let settings = try XCTUnwrap(actions.first { ($0.parameters["CustomOutputName"] as? String) == "settings" && $0.identifier == "is.workflow.actions.dictionary" })
+        let fruits = try XCTUnwrap(actions.first { ($0.parameters["CustomOutputName"] as? String) == "fruits" && $0.identifier == "is.workflow.actions.list" })
+        XCTAssertEqual(mapped[settings.id]?.first?.label, "settings")
+        XCTAssertEqual(mapped[fruits.id]?.first?.label, "fruits")
+        XCTAssertEqual(mapped[settings.id]?.first?.origin, .binding)
+        XCTAssertEqual(mapped[fruits.id]?.first?.origin, .binding)
+    }
+
+    func testNamedCollectionLinkDoesNotGuessAmbiguousOrRawOrigins() throws {
+        let source = "let data = [1]\nif true {\n let data = [2]\n}\nlet Dictionary = {\"k\": 1}\nvar mutable = [3]\nlet valid = [4]\n"
+        let index = try NativeSourceExpressionIndex(source)
+        let regions = index.regions(actionNames: [])
+        let unique = index.uniqueTopLevelCollectionBindings(in: regions)
+        XCTAssertEqual(Set(unique.keys), ["valid"])
+        let raw = try NativeSourceExpressionIndex("let valid = [1]\nnative.action(\"some\", {})")
+        XCTAssertTrue(raw.uniqueTopLevelCollectionBindings(in: raw.regions(actionNames: [])).isEmpty)
     }
 
     private func contains(_ value: Any, string: String) -> Bool {

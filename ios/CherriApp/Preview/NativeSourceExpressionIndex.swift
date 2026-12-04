@@ -134,6 +134,43 @@ struct NativeSourceExpressionIndex {
         }
     }
 
+    /// Only compiler-named, unique, top-level immutable literal bindings
+    /// are candidates for a generated collection card. Generic output names,
+    /// shadowed names, raw/native escape hatches and authored definitions
+    /// have no reliable name-only provenance and stay in the source browser.
+    func uniqueTopLevelCollectionBindings(in regions: [Region]) -> [String: Region] {
+        let unsafe = Set(["native", "raw", "rawAction", "action", "func", "fn", "function", "macro", "import"])
+        guard !tokens.contains(where: { !$0.quoted && unsafe.contains($0.spelling) }) else { return [:] }
+        let reserved = Set(["Dictionary", "List", "Text", "Number", "Result", "Variable"])
+        var names: [String: Int] = [:]
+        var topLevel: [Int: String] = [:]
+        var depth = 0
+        for i in tokens.indices {
+            let token = tokens[i]
+            guard !token.quoted else { continue }
+            if ["let", "var"].contains(token.spelling), i + 1 < tokens.count,
+               Self.identifier(tokens[i + 1].spelling) {
+                let name = tokens[i + 1].spelling
+                names[name, default: 0] += 1
+                if token.spelling == "let", depth == 0, i + 3 < tokens.count,
+                   tokens[i + 2].spelling == "=",
+                   ["[", "{"].contains(tokens[i + 3].spelling) {
+                    topLevel[tokens[i + 3].range.lowerBound] = name
+                }
+            }
+            if ["(", "[", "{"].contains(token.spelling) { depth += 1 }
+            if [")", "]", "}"].contains(token.spelling) { depth -= 1 }
+        }
+        var result: [String: Region] = [:]
+        for region in regions where region.origin == .binding {
+            guard let name = topLevel[region.range.lowerBound], name == region.label,
+                  names[name] == 1, !reserved.contains(name), !name.hasPrefix("_"),
+                  result[name] == nil else { continue }
+            result[name] = region
+        }
+        return result
+    }
+
     private func isStatementBoundary(after index: Int) -> Bool {
         guard index+1 < tokens.count else { return true }
         let next = tokens[index+1]
@@ -187,9 +224,13 @@ struct NativeSourceExpressionIndex {
 
     static func replacing(_ source: String, range: Range<Int>, with value: String) throws -> String {
         let bytes = Array(source.utf8)
+        // A valid Swift String has well-formed UTF-8; a continuation byte
+        // cannot be the beginning or end of a source splice.
+        func scalarBoundary(_ offset: Int) -> Bool {
+            offset == bytes.count || (bytes.indices.contains(offset) && bytes[offset] & 0xc0 != 0x80)
+        }
         guard range.lowerBound >= 0, range.upperBound <= bytes.count,
-              String(bytes: bytes[..<range.lowerBound], encoding: .utf8) != nil,
-              String(bytes: bytes[range.upperBound...], encoding: .utf8) != nil else {
+              scalarBoundary(range.lowerBound), scalarBoundary(range.upperBound) else {
             throw Failure.invalidRange
         }
         var updated = bytes
