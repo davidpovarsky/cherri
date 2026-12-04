@@ -6016,6 +6016,17 @@
       "name": "Shared catalog generation for the third qualified action coverage cohort",
       "note": "This record describes original generation and exact byte application, not final-source compiler build or integrated consumer acceptance. The generation bootstrap binary is not the final compiler artifact. Final clean-source compilation, consumer contracts, documentation pins and packaged Skill qualification have separate receipts. No Apple signing/import/action execution, provider installation, SwiftUI modification, Pure/Duration/Nothing/outputMode change, broad179 acceptance or release claim.",
       "reason": "New built-in, Apple intent and verified provider parameter support require synchronized generated compiler schema, canonical documentation and native provider metadata."
+    },
+    {
+      "change": "Apply the exact output of the unchanged prepare_consumer_manifest.py producer for compileradd4dc78a3e36ac70187e8e857dcb1ad8837f834 and docs669863cbd75cde067df5b81e1798dde8fe63c6fe. Only compilerCommit,docsCommit,schemaFingerprint and skillVersion differ from the prior manifest. Preserve the existing protocol,codec,macro and repository identities. Version2.2.0-coverage.ca9ecd5f.543 carries543 catalog entries without another catalog or encoder.",
+      "evidence": "Original final-source CI https://github.com/davidpovarsky/cherri/actions/runs/47426668492 completed25 owned commands,13 named Go consumer checks and12 original provider methods; all8823 source files unchanged. CompilerSHA256500ab165990e52f64297f58529783fe872713710c9d71280090ed7da1ec05a78 and migratora8b765374ea2f08f6bddc08f2dbadfa7661bc6dd6fcf061468b196ca79a359a3 both identify clean sourceadd4. Independent final intake9fdfb3a7a444950aec68d5d52754c7b350c427c51fb6d085f4e13e356c378853; D3 original reference validationabe8b928aa94418c9487036c840a3298677cbffaa78d7c4c9fe30917356b7467 confirms543 actions,17 macros and28 unchanged trigger families. Original manifest producer50 commands passed; complete physical compiler,Docs andconsumer-base snapshots before=after. Originalresult36da6b052c332bedab834747aac4197b7dc129f3cb1a5adb146d8d975628e74b; proposalSHA2564686211c7cc37115b2002933284b45ebf917edfc4e40d8c23377abbe7db98ab8.",
+      "firstForkCommit": "9962a4376c87c4f1d4312efe210bf3b0b7576868",
+      "locations": [
+        "skills/cherri-shortcuts/compatibility-manifest.json"
+      ],
+      "name": "Third-cohort Skill manifest bound to the verified compiler and documentation",
+      "note": "This entry records original source/capability/documentation binding. Subsequent source/runtime package creation,verification,unpacking and original wrapper checks have separate receipts. No installed consumer,SwiftUI,Apple signing/import/action execution,broad179 or release acceptance is implied. Watch-six,OpenApp windowing repair and per-occurrence provider variants remain separate later cohorts.",
+      "reason": "The packaged Skill must use the same final action schema and canonical reference as the compiler and shared editor catalog."
     }
   ],
   "recovery": {
