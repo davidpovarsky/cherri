@@ -1,0 +1,68 @@
+{
+  "schema": "cherri-pure-duration-peer-review/1",
+  "reviewer": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "reviewerTask": "/root/compiler_acceptance",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "status": "ACCEPTED_BOUNDED_SOURCE_AND_ARTIFACT_REVIEW",
+  "base": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "branch": "next/pure-duration-units-4343abda",
+  "reviewedSourceHashes": {
+    "duration_units.cherri": "c9eff860e21e887d8e7146a8f936ef81552a4d6ae1e3e4bf8d09d6cb20b4f274",
+    "verify_duration_units.py": "ffcbcf949e59dad2b405b7656b04ec60a9c015d280e038bf0248d58f797f782d",
+    "run_original_pure.py": "0c3ce11c12ef5396cd484dd1f9978b2b0821384985da794c2cdbbea64460aba9",
+    "test_duration_units.py": "4865d4a6085ccca409be0959a95d722d6e3c9ac0ab2ab42f0030a26d6dd19e46"
+  },
+  "reviewedDocumentationHashes": {
+    "README.md": "415151137c8bd24724b6dcd1e32bd2ee1037d90ea40fd65ff9297b090dd1bbf6",
+    "manifest.json": "9114960c3e7df029358ebc9e78771a17f787caa617f4e6452dc099bae79cf88a"
+  },
+  "frozenDependencyHashes": {
+    "tools/pure-pack-duration/verify_duration_setter.py": "c2153609782174bfa1878aec9f03e9a13e11087910cbe5bf399ea00334a9daf4",
+    "tools/pure-pack-setters/verify_title_setters.py": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e",
+    "tools/pure-pack-notes/run_original_pure.py": "80f0a1b8d00a0ee677c93b57c19b6fc30ad7b607f260cd72ecb9377dbd943920"
+  },
+  "reviewedEvidenceHashes": {
+    "originalCompilerReceipt": "f365ba9c5fe084814b1be631945957d1b4bc132f2d04e51bfb9d53e98070823e",
+    "freshOriginalBuildReceipt": "8169416a9e42fc0c6c46c37eacbf8d92db7f4d38f103f75f0c66a357b6307bc0",
+    "verificationResult": "8d842da4de9b340afb682d8351e4f3efca2cb1fab05fdf3b7e8b0276b9fd56a7",
+    "verificationStderr": "39727522efc3d490d9695b3c97b66fb92c3cbf6293a4232bf4ac73f5faddc6b6",
+    "nativeDefinition": "a5e5ea5eafdd90af6f61661755f5dfa071b0cb51f22c01aea3f018d9108224cd",
+    "nativeLiteralObservations": "f63d8f921eeaf6a27133a72cb3f7bee04c13ffed082ff16185f022a4e07eeecd",
+    "nativeDynamicTimeout": "199751cfcb9b273ea9fdef7b373e5ea8eef10fe23c320d172ab801915786bd97"
+  },
+  "checks": [
+    "New standalone declarative module uses the original Pure quantity encoder and observed Calendar Duration identifier/key; it adds no serializer or runtime.",
+    "Four exact native unit spellings and integer/decimal text contract are separated from the frozen minute/integer profile.",
+    "Gate retains exact quantity envelope/fields, fixed dispatch, strict Boolean ValueLabel, prior unique named producer identity/order, and bare ActionOutput magnitude rules.",
+    "Unknown units and negative quantity literals still compile in original Pure; required external gate refusals are explicit in tests and documentation.",
+    "Complete expected graph comparison code includes 19 ordered actions, 13 setters, workflow header, parameters, reference edges and scalar types; it does not reduce comparison to counts.",
+    "Read and hash-verified the actual original batch receipt, four unsigned artifact hashes and ten output streams: exits 0/0/0/0/1, all untimed.",
+    "Read actual comparison JSON and stderr: seven methods plus 30 subcases, 37 PASS events, no failures/errors/skips; no compiler invocation in that comparison.",
+    "Independently rehashed actual current 112 original Pure source files against before/after build manifests, verified clean bcc0095754e2cc0baaeb4d93dae172b8153b4716, and rehashed actual 19183794-byte binary cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046.",
+    "Read retained native definition, five literal observations, native probe sources and inputs; all five observed rows use expected identifier/nonmissing state and exact serialized fixed/quantity parameters.",
+    "Confirmed dynamic four-case native attempt remains TIMEOUT with no result and no acceptance credit.",
+    "Only new component directory was untracked at source-state inspection; original Pure, frozen Pack files, registry/service/locks and older profile remain unchanged.",
+    "Read final README/manifest changes explicitly recording missing initial native producing-process receipts, inspected complete qualification inventory, and independently verified retained archive size/hash. Production/test pins unchanged."
+  ],
+  "findings": [],
+  "limits": [
+    "Read-only source and retained-output review. Reviewer did not rerun tests, compile, build, execute JXA or run a Shortcut.",
+    "Five retained literal parameter observations are not Calendar action execution, quantity evaluation, iPadOS acceptance or release proof.",
+    "No separate original command/exit receipts were available for the first native definition and five-literal probe processes. Reviewer does not independently verify those process exits.",
+    "Dynamic native parameter validation has no result; source/reference-graph success does not satisfy it.",
+    "Versioned assembled-Pack selection and consumer qualification remain future work; old and new Duration profiles cannot be registered together under the same identifier/property."
+  ],
+  "testReplay": false,
+  "compilerInvocationsByReviewer": 0,
+  "nativeExecutionsByReviewer": 0,
+  "assembledPackAccepted": false,
+  "reviewedQualificationBeforePeerAttachmentSHA256": "b476b92c9d32a0946fb0d3538ff4938341086a4deceb39e112f1222e6ab027b9",
+  "evidenceArchive": {
+    "sha256": "71936269d6a3d907f78861a3ec1e72cf13265e083a7e451a43e8143967c3dcbe",
+    "bytes": 24450,
+    "archiveHashIndependentlyChecked": true,
+    "memberRestoreReplayByReviewer": false
+  },
+  "previousReviewSHA256": "254ce9df1c21de83e8bb71577c24179c181b87ae3fabfcdaefcbde730eeacc4b",
+  "reviewed_at": "2026-12-05T21:53:14.028854+00:00"
+}

@@ -136,6 +136,7 @@
     "path": "evidence/original-pure-batch-01.tar.gz",
     "sha256": "71936269d6a3d907f78861a3ec1e72cf13265e083a7e451a43e8143967c3dcbe"
   },
+  "implementationCommit": "6db589582a46265299e9691526010e2a36107527",
   "inputs": {
     "README.md": {
       "bytes": 8423,
@@ -237,7 +238,13 @@
   },
   "originalPureCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
   "originalSourceUnchanged": true,
-  "peerReview": "PENDING",
+  "peerReview": {
+    "path": "peer-review.json",
+    "reviewedQualificationBeforeAttachmentSHA256": "b476b92c9d32a0946fb0d3538ff4938341086a4deceb39e112f1222e6ab027b9",
+    "reviewerAgentID": "agent-6844e00fc75b47da96c72b778bd890cb",
+    "sha256": "46d779b8005cc952cdb2686280d9057a7f80b6ae3d9db7f7176c54c26a5c9b84",
+    "status": "ACCEPTED_BOUNDED_SOURCE_AND_ARTIFACT_REVIEW"
+  },
   "physicalIPadOSCredit": false,
   "quantityEvaluationVerified": false,
   "schema": "pure-duration-units-qualification/1",
