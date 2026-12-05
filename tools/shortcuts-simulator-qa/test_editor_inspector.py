@@ -87,7 +87,8 @@ class EditorInspectorTests(unittest.TestCase):
         self.assertNotEqual(report["status"], "PASS")
         row = report["actions"][0]
         self.assertEqual(row["status"], "AMBIGUOUS")
-        self.assertEqual(report["summary"]["ambiguousObserved"], 1)
+        self.assertEqual(report["summary"]["ambiguousObserved"], 2)
+        self.assertEqual(report["actions"][1]["status"], "AMBIGUOUS")
         self.assertTrue(all(p["status"] != "MATCH" for p in row["visibleParameters"]))
 
     def test_conflicting_native_identifiers_cannot_verify_a_card(self):

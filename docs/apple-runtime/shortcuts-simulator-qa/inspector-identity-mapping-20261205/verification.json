@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0",
+  "classification": "AUTHORED_EXECUTION_SUMMARY_NOT_RAW_LOGS",
+  "sourceCommit": "f3bfdcd44c444db7d4b62a81dc6790a462e97b73",
+  "parentCommit": "ccb1fda8664e45e90c14f8f1da83be9db9d30165",
+  "branch": "next/inspector-identity-mapping-4343abda",
+  "executions": {
+    "baseline": {
+      "source": "ccb1fda8664e45e90c14f8f1da83be9db9d30165",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_editor_identity_mapping.EditorIdentityMappingTests.test_missing_first_card_preserves_later_identity_and_parameter_evidence",
+        "test_editor_identity_mapping.EditorIdentityMappingTests.test_extra_first_card_does_not_shift_other_values_or_disappear",
+        "test_editor_identity_mapping.EditorIdentityMappingTests.test_native_kind_fallback_requires_observed_uniqueness_too"
+      ],
+      "exit": 1,
+      "tests_sha256": "c985c49692d1ddc55d43f03b50f5356b84581a9952208a9fcaba8d8798a71558",
+      "methods": 3,
+      "passed": 0,
+      "failed": 2,
+      "errors": 1,
+      "skipped": 0,
+      "receiptSHA256": "7d62aeffd6b324aa322289ce44e33096d460372a3ee13773cfd3b6dae814f464",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "59b75dea42a30e00dfbed548ab571bb1ce379fb1283e32cdcc6dc40a4e6a9b1c"
+    },
+    "candidate01": {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_editor_identity_mapping",
+        "test_editor_inspector",
+        "test_editor_ax_groups",
+        "test_editor_parameter_evidence"
+      ],
+      "exit": 1,
+      "inputs": {
+        "editor_inspector.py": "398e277ad52cabaf66ef9a6cd4e5397b0cd692227bde678c23af11c998b0f992",
+        "editor_identity_mapping.py": "6902ef5cc1cb8729063d985a845486246a2d9107153d376832369b10916e56d6",
+        "test_editor_identity_mapping.py": "c985c49692d1ddc55d43f03b50f5356b84581a9952208a9fcaba8d8798a71558",
+        "test_editor_inspector.py": "23e2b507c976bd84d409b09cba0b584063f8995d7c4be4c6fab51e772a9c367d",
+        "test_editor_ax_groups.py": "08b7d8e817f98d6731f27b29e7da09e4bacf047d3270a3e53ce88d60310f3e42",
+        "test_editor_parameter_evidence.py": "9f00b6bc6781fd182ef57d954004b5a518f81f9115b16ab20f9b7645765eb96b"
+      },
+      "methods": 65,
+      "passed": 63,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0,
+      "receiptSHA256": "d6b6597b0e96223448bf98ae95cc7dd672adbd8e4a6bcbe34180a8a461de2e66",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "59bbb641762851f1f0314967e25403784dac1b77395082f5986c05ed650f14e7"
+    },
+    "candidate02": {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_editor_identity_mapping",
+        "test_editor_inspector",
+        "test_editor_ax_groups",
+        "test_editor_parameter_evidence"
+      ],
+      "exit": 0,
+      "inputs": {
+        "editor_inspector.py": "be9ff830e644ca46c945b8a203eae463ffc996620f487c65de40264636da2534",
+        "editor_identity_mapping.py": "6902ef5cc1cb8729063d985a845486246a2d9107153d376832369b10916e56d6",
+        "test_editor_identity_mapping.py": "c985c49692d1ddc55d43f03b50f5356b84581a9952208a9fcaba8d8798a71558",
+        "test_editor_inspector.py": "23077e69fcd47132f8982b32fbd6c398e3e789263f95ef73b7c977e6d86a5cda",
+        "test_editor_ax_groups.py": "08b7d8e817f98d6731f27b29e7da09e4bacf047d3270a3e53ce88d60310f3e42",
+        "test_editor_parameter_evidence.py": "9f00b6bc6781fd182ef57d954004b5a518f81f9115b16ab20f9b7645765eb96b"
+      },
+      "methods": 65,
+      "passed": 65,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "receiptSHA256": "253ecae9df89122121a218dee74b21d39cc27f4ecb09d45d9fa0977f444a0483",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "8ae19af4116f75a4bd9922b79aba59ad868d6e6c9d49e5f84675220ee9f99753"
+    },
+    "cli": {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_editor_identity_mapping.EditorIdentityMappingTests.test_cli_writes_identity_alignment_and_keeps_missing_card_exit_two",
+        "test_editor_identity_mapping.EditorIdentityMappingTests.test_cli_accepts_complete_independent_identity_and_value_evidence"
+      ],
+      "exit": 0,
+      "inspector_sha256": "920d86c2dcbf7aad5605d06492ec4ae7828b25b53b78cb133db06fb0fc640b92",
+      "tests_sha256": "f67d2b5667a932e018b5f16cc072772248b9e0d39915f0694143844ff8085c1d",
+      "methods": 2,
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "receiptSHA256": "8df3f347fef51badca667bb94b2bb7b7c6f15f40b2cad8b5cae2647800527854",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "d8c85f51b2b0bd36e2f8811d291ab4c0c2280eb0a49bcdf3015468f5eb0ee2df"
+    }
+  },
+  "independentSourceReview": {
+    "reviewer": "root agent of conv-4343abda95674a4aa2f067e7634dc8af",
+    "status": "CLOSED_SOURCE_REVIEW",
+    "scope": [
+      "identity uniqueness including contradictory claims",
+      "one-to-one inverse assignment",
+      "order conflicts",
+      "fail-closed ambiguity",
+      "explicit diagnostic associations"
+    ],
+    "testsRerun": false
+  },
+  "packagingReview": {
+    "source": "f3bfdcd44c444db7d4b62a81dc6790a462e97b73",
+    "runtimeEntry": "scripts/ios27_shortcuts_simulator_qa.sh",
+    "invocations": [
+      {
+        "line": 2524,
+        "text": "      python3 tools/shortcuts-simulator-qa/editor_inspector.py \\"
+      }
+    ],
+    "cliSubprocessReceipt": "cli.json",
+    "newDependency": "tools/shortcuts-simulator-qa/editor_identity_mapping.py",
+    "conclusion": "Repository-path runtime invocation and actual subprocess CLI import pass; arbitrary single-file copies must include both helper modules. Primary workflow fingerprint changes reserved to original owner."
+  },
+  "archiveStatus": {
+    "status": "BLOCKED_STATUS_TIMEOUT",
+    "exit": 2,
+    "timeoutSeconds": 40,
+    "localOriginalsRetained": true,
+    "verifiedRemoteOrRestore": false
+  },
+  "acceptance": {
+    "liveAX": "NOT_RUN",
+    "AppleRuntime": "NOT_RUN",
+    "device": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "fullInspector": "OPEN",
+    "expectedStructure": "COMPILED_PLIST / NOT_OBSERVED"
+  }
+}
