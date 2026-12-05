@@ -415,7 +415,7 @@ func decompileForMobileWithOptions(plistBytes []byte, requestedName string, mode
 	}
 
 	if f == "hybrid" {
-		plan, err := PlanHybridImport(doc)
+		plan, err := PlanHybridImportForMode(doc, m)
 		if err != nil {
 			return mobileCompileResponse{OK: false, Name: name, Error: err.Error(), Mode: m}
 		}
