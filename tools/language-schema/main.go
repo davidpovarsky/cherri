@@ -75,6 +75,11 @@ type ActionFacet struct {
 }
 
 var facets = map[string]ActionFacet{
+	"addTrelloCard": {
+		ParamAcceptedFormsOverrides: map[string][]string{
+			"dueDate": {"literal", "tokenString"},
+		},
+	},
 	"adjustDate": {
 		PrimaryParameterID: "date",
 		OutputTypeOverride: "Date",

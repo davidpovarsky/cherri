@@ -1,0 +1,171 @@
+{
+  "started_utc": "2026-12-05T22:14:57.394952+00:00",
+  "scope": "Actual compiled V2 workflow fed to native parameter-state objects only. No provider/account execution.",
+  "binary_sha256": "7b711af0c6ebe89a8a845a5fb36827d803610849206b4b1cc6062ecb036dcba8",
+  "commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "/Users/m1/builds/cherri-next-trello-4343abda/bin/cherri",
+        "/Users/m1/builds/cherri-next-trello-4343abda/evidence/native-state-01/workflow.cherri",
+        "--output",
+        "/Users/m1/builds/cherri-next-trello-4343abda/evidence/native-state-01/workflow.shortcut",
+        "--skip-sign"
+      ],
+      "exit": 0,
+      "started_utc": "2026-12-05T22:14:57.463024+00:00",
+      "finished_utc": "2026-12-05T22:14:58.168456+00:00",
+      "timeout": null
+    },
+    {
+      "name": "native-state",
+      "argv": [
+        "/usr/bin/osascript",
+        "-l",
+        "JavaScript",
+        "/Users/m1/builds/cherri-next-trello-4343abda/evidence/native-state-01/probe.js",
+        "/Users/m1/builds/cherri-next-trello-4343abda/evidence/native-state-01/cases.json",
+        "/Users/m1/builds/cherri-next-trello-4343abda/evidence/native-state-01/native-output.json"
+      ],
+      "exit": 0,
+      "started_utc": "2026-12-05T22:14:58.174309+00:00",
+      "finished_utc": "2026-12-05T22:15:06.140848+00:00",
+      "timeout": null
+    }
+  ],
+  "finished_utc": "2026-12-05T22:15:06.143070+00:00",
+  "files": {
+    "native-state.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-state.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "workflow.cherri": {
+      "bytes": 464,
+      "sha256": "3ce5433c85d83edc73ea1c728ead2bf63f6f1263de3906171e1f3d5b5316283e"
+    },
+    "compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "workflow.shortcut": {
+      "bytes": 8265,
+      "sha256": "56de5b46a9fc062521a31b644e719ba72dd6f6bb98ac51b2b8c163e8f17ac6b7"
+    },
+    "cases.json": {
+      "bytes": 4088,
+      "sha256": "fa936ab18602bdd8aab6bd083f2b00c4fe5343338860420b16a3f43de4cc91f1"
+    },
+    "native-output.json": {
+      "bytes": 8806,
+      "sha256": "5aa3fbf88f3233f21d9dab1b5500fa0ccb06ae265de2ada187af46d74698e2cb"
+    },
+    "compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "probe.js": {
+      "bytes": 7699,
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69"
+    },
+    "workflow_unsigned.shortcut": {
+      "bytes": 8265,
+      "sha256": "56de5b46a9fc062521a31b644e719ba72dd6f6bb98ac51b2b8c163e8f17ac6b7"
+    }
+  },
+  "native_summary": [
+    {
+      "name": "compiled_workflow_0",
+      "id": "is.workflow.actions.trello.add.board",
+      "isMissing": false,
+      "error": null,
+      "keys": [
+        "WFTrelloDescription",
+        "WFTrelloName"
+      ],
+      "all_valid": true,
+      "exact": true
+    },
+    {
+      "name": "compiled_workflow_1",
+      "id": "is.workflow.actions.trello.add.list",
+      "isMissing": false,
+      "error": null,
+      "keys": [
+        "WFTrelloBoard",
+        "WFTrelloName",
+        "WFTrelloPosition"
+      ],
+      "all_valid": true,
+      "exact": true
+    },
+    {
+      "name": "compiled_workflow_2",
+      "id": "is.workflow.actions.trello.add.card",
+      "isMissing": false,
+      "error": null,
+      "keys": [
+        "WFTrelloAttachments",
+        "WFTrelloBoard",
+        "WFTrelloCardPosition",
+        "WFTrelloDescription",
+        "WFTrelloDueDate",
+        "WFTrelloList",
+        "WFTrelloName"
+      ],
+      "all_valid": true,
+      "exact": true
+    },
+    {
+      "name": "compiled_workflow_3",
+      "id": "is.workflow.actions.trello.get",
+      "isMissing": false,
+      "error": null,
+      "keys": [
+        "WFTrelloBoard",
+        "WFTrelloItemType",
+        "WFTrelloList"
+      ],
+      "all_valid": true,
+      "exact": true
+    },
+    {
+      "name": "compiled_workflow_4",
+      "id": "is.workflow.actions.properties.trello",
+      "isMissing": false,
+      "error": null,
+      "keys": [
+        "WFContentItemPropertyName",
+        "WFInput"
+      ],
+      "all_valid": true,
+      "exact": true
+    },
+    {
+      "name": "native_board_variable",
+      "id": "is.workflow.actions.trello.add.list",
+      "isMissing": false,
+      "error": null,
+      "keys": [
+        "WFTrelloBoard",
+        "WFTrelloName"
+      ],
+      "all_valid": true,
+      "exact": true
+    },
+    {
+      "name": "native_list_variable",
+      "id": "is.workflow.actions.trello.add.card",
+      "isMissing": false,
+      "error": null,
+      "keys": [
+        "WFTrelloList"
+      ],
+      "all_valid": true,
+      "exact": true
+    }
+  ]
+}

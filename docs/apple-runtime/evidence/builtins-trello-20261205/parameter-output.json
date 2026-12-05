@@ -1,0 +1,451 @@
+{
+  "actions" : [
+    {
+      "identifier" : "is.workflow.actions.trello.add.board",
+      "isMissing" : false,
+      "outputName" : "Trello Board",
+      "parameters" : [
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFTextInputParameter",
+            "Key" : "WFTrelloName",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Placeholder" : "<_NSLocalizedStringResource>",
+            "TextAlignment" : "Right"
+          },
+          "key" : "WFTrelloName",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFTextInputParameter",
+            "Key" : "WFTrelloDescription",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Multiline" : true,
+            "Placeholder" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFTrelloDescription",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier" : "is.workflow.actions.trello.add.list",
+      "isMissing" : false,
+      "outputName" : "Trello List",
+      "parameters" : [
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFTextInputParameter",
+            "Key" : "WFTrelloName",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Placeholder" : "<_NSLocalizedStringResource>",
+            "TextAlignment" : "Right"
+          },
+          "key" : "WFTrelloName",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFTrelloBoardPickerParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFTrelloBoardPickerParameter",
+            "Key" : "WFTrelloBoard",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Placeholder" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFTrelloBoard",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFEnumerationParameter",
+          "default" : "Top",
+          "definition" : {
+            "Class" : "WFEnumerationParameter",
+            "DefaultValue" : "Top",
+            "Items" : [
+              "<_NSLocalizedStringResource>",
+              "<_NSLocalizedStringResource>"
+            ],
+            "Key" : "WFTrelloPosition",
+            "Label" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFTrelloPosition",
+          "possibleStates" : [
+            "Top",
+            "Bottom"
+          ],
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier" : "is.workflow.actions.trello.add.card",
+      "isMissing" : false,
+      "outputName" : "Trello Card",
+      "parameters" : [
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFTextInputParameter",
+            "Key" : "WFTrelloName",
+            "Label" : "<_NSLocalizedStringResource>",
+            "TextAlignment" : "Right"
+          },
+          "key" : "WFTrelloName",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFTrelloBoardPickerParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFTrelloBoardPickerParameter",
+            "Key" : "WFTrelloBoard",
+            "Label" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFTrelloBoard",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFTrelloListPickerParameter",
+          "default" : null,
+          "definition" : {
+            "BoardKey" : "WFTrelloBoard",
+            "Class" : "WFTrelloListPickerParameter",
+            "Key" : "WFTrelloList",
+            "Label" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFTrelloList",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFDateFieldParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFDateFieldParameter",
+            "Key" : "WFTrelloDueDate",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Placeholder" : "<_NSLocalizedStringResource>",
+            "ResultType" : "String",
+            "TextAlignment" : "Right"
+          },
+          "key" : "WFTrelloDueDate",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFEnumerationParameter",
+          "default" : "Top",
+          "definition" : {
+            "Class" : "WFEnumerationParameter",
+            "DefaultValue" : "Top",
+            "Items" : [
+              "<_NSLocalizedStringResource>",
+              "<_NSLocalizedStringResource>"
+            ],
+            "Key" : "WFTrelloCardPosition",
+            "Label" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFTrelloCardPosition",
+          "possibleStates" : [
+            "Top",
+            "Bottom"
+          ],
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFVariablePickerParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFVariablePickerParameter",
+            "Description" : "<_NSLocalizedStringResource>",
+            "Key" : "WFTrelloAttachments",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Placeholder" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFTrelloAttachments",
+          "variableTypes" : [
+            "ActionOutput",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFTextInputParameter",
+            "Key" : "WFTrelloDescription",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Multiline" : true,
+            "Placeholder" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFTrelloDescription",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier" : "is.workflow.actions.trello.get",
+      "isMissing" : false,
+      "outputName" : "Trello Items",
+      "parameters" : [
+        {
+          "class" : "WFEnumerationParameter",
+          "default" : "Boards",
+          "definition" : {
+            "Class" : "WFEnumerationParameter",
+            "DefaultValue" : "Boards",
+            "Items" : [
+              "<_NSLocalizedStringResource>",
+              "<_NSLocalizedStringResource>",
+              "<_NSLocalizedStringResource>"
+            ],
+            "Key" : "WFTrelloItemType",
+            "Label" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFTrelloItemType",
+          "possibleStates" : [
+            "Boards",
+            "Lists",
+            "Cards"
+          ],
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFTrelloBoardPickerParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFTrelloBoardPickerParameter",
+            "Key" : "WFTrelloBoard",
+            "Label" : "<_NSLocalizedStringResource>",
+            "RequiredResources" : [
+              {
+                "WFParameterKey" : "WFTrelloItemType",
+                "WFParameterValues" : [
+                  "Lists",
+                  "Cards"
+                ],
+                "WFResourceClass" : "WFParameterRelationResource"
+              }
+            ]
+          },
+          "key" : "WFTrelloBoard",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFTrelloListPickerParameter",
+          "default" : null,
+          "definition" : {
+            "BoardKey" : "WFTrelloBoard",
+            "Class" : "WFTrelloListPickerParameter",
+            "Key" : "WFTrelloList",
+            "Label" : "<_NSLocalizedStringResource>",
+            "RequiredResources" : [
+              {
+                "WFParameterKey" : "WFTrelloItemType",
+                "WFParameterValue" : "Cards",
+                "WFResourceClass" : "WFParameterRelationResource"
+              }
+            ]
+          },
+          "key" : "WFTrelloList",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier" : "is.workflow.actions.properties.trello",
+      "isMissing" : false,
+      "outputName" : "Details of Trello Items",
+      "parameters" : [
+        {
+          "class" : "WFEnumerationParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFEnumerationParameter",
+            "ItemDisplayNames" : [
+              "<_NSLocalizedStringResource>",
+              "<_NSLocalizedStringResource>",
+              "<_NSLocalizedStringResource>",
+              "<_NSLocalizedStringResource>",
+              "<_NSLocalizedStringResource>"
+            ],
+            "Items" : [
+              "Description",
+              "URL",
+              "Card Due Date",
+              "Card Attachments",
+              "Name"
+            ],
+            "Key" : "WFContentItemPropertyName",
+            "Label" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFContentItemPropertyName",
+          "possibleStates" : [
+            "Description",
+            "URL",
+            "Card Due Date",
+            "Card Attachments",
+            "Name"
+          ],
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFVariablePickerParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFVariablePickerParameter",
+            "Key" : "WFInput",
+            "Label" : "<WFContentItemFilterDescriptionLocalizableValue>",
+            "Placeholder" : "<WFContentItemFilterDescriptionLocalizableValue>"
+          },
+          "key" : "WFInput",
+          "variableTypes" : [
+            "ActionOutput",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameterDefinitionMethods" : [
+    "objectForKey:",
+    ".cxx_destruct",
+    "initWithDictionary:",
+    "definitionByAddingEntriesInDictionary:",
+    "definitionByMergingWithDefinition:",
+    "definitionByRemovingKey:"
+  ]
+}

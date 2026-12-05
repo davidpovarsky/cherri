@@ -881,6 +881,9 @@ func isNumericOrTextImageParamKey(key string) bool {
 // It is not the default authored Text encoder; variableTypes alone cannot
 // determine whether a parameter uses an attachment or token-string envelope.
 func isAttachmentCapableTextParam(actionIdent string, paramKey string) bool {
+	if isTrelloEnumParameter(actionIdent, paramKey) {
+		return true
+	}
 	if isImgurEnumParameter(actionIdent, paramKey) {
 		return true
 	}
@@ -1031,6 +1034,7 @@ func getArgValue(argument actionArgument) any {
 
 // checkArg checks to ensure the collected argument for the current action is valid.
 func checkArg(param *parameterDefinition, argument *actionArgument) {
+	checkTrelloReferenceArgument(*param, *argument)
 	if argument.valueType == Variable && argument.value == Ask {
 		return
 	}

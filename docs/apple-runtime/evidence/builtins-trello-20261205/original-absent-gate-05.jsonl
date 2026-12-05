@@ -1,0 +1,16 @@
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-output","Output":"# github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]\n"}
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-output","Output":"./p15_clipboard_action_identity_test.go:342:13: undefined: compileDerivedUUID\n"}
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-output","Output":"./p15_clipboard_action_identity_test.go:343:14: undefined: compileDerivedUUID\n"}
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-output","Output":"./p15_clipboard_action_identity_test.go:345:14: undefined: compileDerivedUUID\n"}
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-output","Output":"./p15_clipboard_action_identity_test.go:352:14: undefined: derivedUUIDGraph\n"}
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-output","Output":"./p15_clipboard_action_identity_test.go:362:14: undefined: compileDerivedUUID\n"}
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-output","Output":"./p15_clipboard_action_identity_test.go:363:20: undefined: derivedUUIDGraph\n"}
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-output","Output":"./p15_clipboard_action_identity_test.go:373:13: undefined: compileDerivedUUID\n"}
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-output","Output":"./p15_clipboard_action_identity_test.go:374:19: undefined: derivedUUIDGraph\n"}
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-output","Output":"./p15_debug_export_payload_test.go:156:14: undefined: derivedUUIDSource\n"}
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-output","Output":"./p15_debug_export_payload_test.go:157:14: undefined: compileDerivedUUID\n"}
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-output","Output":"./p15_debug_export_payload_test.go:157:14: too many errors\n"}
+{"ImportPath":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]","Action":"build-fail"}
+{"Time":"2026-12-05T23:38:14.6052+01:00","Action":"start","Package":"github.com/electrikmilk/cherri"}
+{"Time":"2026-12-05T23:38:14.605236+01:00","Action":"output","Package":"github.com/electrikmilk/cherri","Output":"FAIL\tgithub.com/electrikmilk/cherri [build failed]\n"}
+{"Time":"2026-12-05T23:38:14.605248+01:00","Action":"fail","Package":"github.com/electrikmilk/cherri","Elapsed":0,"FailedBuild":"github.com/electrikmilk/cherri [github.com/electrikmilk/cherri.test]"}

@@ -1158,7 +1158,7 @@ func (ctx *semanticImportContext) synthesizeCanonicalOrSplitAction(idx int, rec 
 }
 
 func (ctx *semanticImportContext) selectOrderedCandidates(idx int, rec NativeActionRecord, cands []ReverseActionCandidate) []ReverseActionCandidate {
-	if !rec.HadParametersKey {
+	if !rec.HadParametersKey && !trelloAbsentParametersCandidate(ctx.Doc.Actions, idx) {
 		return nil
 	}
 	if len(cands) == 1 {
@@ -1517,9 +1517,9 @@ func (ctx *semanticImportContext) renderParameterValuePair(p parameterDefinition
 		ser, _ := m["WFSerializationType"].(string)
 		switch ser {
 		case "WFTextTokenAttachment":
-			// Imgur enum references already use the native attachment carrier.
+			// Imgur and Trello enum references already use the native attachment carrier.
 			// Render ordinary references so Legacy does not need a rawRef text adapter.
-			if isImgurEnumParameter(ctx.currentSynthActionIdent, p.key) {
+			if isImgurEnumParameter(ctx.currentSynthActionIdent, p.key) || isTrelloEnumParameter(ctx.currentSynthActionIdent, p.key) {
 				return ctx.renderSerializedAttachmentPair(m, false)
 			}
 			if p.validType == String || p.validType == RawString {
