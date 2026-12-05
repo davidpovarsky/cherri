@@ -1,0 +1,5 @@
+const note = createEvernoteNote(ShortcutInput, "Synthetic כותרת")
+const appended = appendToEvernote(ShortcutInput, "Synthetic note", "Prepend")
+const found = getEvernoteNotes("Synthetic", 3)
+getEvernoteNoteLink(note, true)
+deleteEvernoteNotes(found)

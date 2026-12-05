@@ -1,0 +1,5 @@
+let note = createEvernoteNote(ShortcutInput, title: "Synthetic כותרת")
+let appended = appendToEvernote(ShortcutInput, title: "Synthetic note", mode: "Prepend")
+let found = getEvernoteNotes("Synthetic", count: 3)
+getEvernoteNoteLink(note, inAppLink: true)
+deleteEvernoteNotes(found)
