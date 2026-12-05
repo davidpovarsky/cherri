@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-05T23:16:55.704938+00:00",
+  "commit": "7804529d68a70502b474f9d447abe693fc49dfb7",
+  "manifest_count": 72,
+  "missing_from_commit": [
+    "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-01/workflow.cherri",
+    "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/dynamic.cherri",
+    "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/dynamic.shortcut",
+    "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/dynamic_unsigned.shortcut",
+    "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/numbers.cherri",
+    "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/numbers.shortcut",
+    "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/numbers_unsigned.shortcut",
+    "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/workflow.cherri",
+    "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/workflow.shortcut",
+    "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/workflow_unsigned.shortcut"
+  ],
+  "mismatched": [],
+  "reason": "Repository ignore patterns omit synthetic .cherri and .shortcut evidence assets during directory add; preserve exact artifacts by explicitly staging only these owned fixtures.",
+  "ignore_rules": ".gitignore:16:*.cherri\tdocs/apple-runtime/evidence/builtins-evernote-20261205/native-state-01/workflow.cherri\n.gitignore:16:*.cherri\tdocs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/dynamic.cherri\n.gitignore:39:*.shortcut\tdocs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/dynamic.shortcut\n.gitignore:39:*.shortcut\tdocs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/dynamic_unsigned.shortcut\n.gitignore:16:*.cherri\tdocs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/numbers.cherri\n.gitignore:39:*.shortcut\tdocs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/numbers.shortcut\n.gitignore:39:*.shortcut\tdocs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/numbers_unsigned.shortcut\n.gitignore:16:*.cherri\tdocs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/workflow.cherri\n.gitignore:39:*.shortcut\tdocs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/workflow.shortcut\n.gitignore:39:*.shortcut\tdocs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/workflow_unsigned.shortcut\n"
+}

@@ -23,7 +23,7 @@
     "path": "docs/apple-runtime/builtins-evernote-20261205.md",
     "sha256": "94ce4548fea91d98eb8c0a6afb1904ec8caa48cf2d2c466d2e995a13e83450b1"
   },
-  "file_count": 72,
+  "file_count": 73,
   "files": {
     "metadata/definition-output.json": {
       "sha256": "3f555a547cd5faee081a5f2875e20ce9128b7d0b75ead60cb10f6b5966aac55f",
@@ -312,6 +312,10 @@
     "validation/source-clone-receipt.json": {
       "sha256": "d7ef6299512839df32d70193ecaa2e4d8e5cf8f9a7b1f870799a14c576892d3a",
       "bytes": 1869
+    },
+    "validation/git-artifact-closure-before.json": {
+      "sha256": "cd350b0584b04450e20909fb9abdbbd2247c15b7a5b92dac9dd6d4628ad7a141",
+      "bytes": 2531
     }
   },
   "reviews": []
