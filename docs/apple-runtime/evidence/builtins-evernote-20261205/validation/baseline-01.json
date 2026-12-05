@@ -1,0 +1,49 @@
+{
+  "start": "2026-12-05T23:01:51.257405+00:00",
+  "command": [
+    "/Users/m1/toolchains/go1.26.5/bin/go",
+    "test",
+    "-p",
+    "1",
+    ".",
+    "-run",
+    "^TestAppleBuiltinEvernoteNamedFamily$",
+    "-count=1",
+    "-json"
+  ],
+  "source_base": "c5f5432d8cd11cfedc4a2ba500b1345e50eee73d",
+  "test_sha256": "6b87e67f4485ea476bf9efe1b7299961af817873cae2ec74ae1fdeec7569bc57",
+  "toolchain": "go version go1.26.5 darwin/arm64",
+  "scope": "missing five public APIs baseline; no native/provider action execution",
+  "exit": 1,
+  "end": "2026-12-05T23:02:40.667730+00:00",
+  "files": {
+    "baseline-01.stdout": {
+      "sha256": "cca1261319059e2cbf7cf6970bfaa694a2da00851fa4f85298c515ce27f0b4a7",
+      "bytes": 15100
+    },
+    "baseline-01.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "events": {
+    "run": 11,
+    "pass": 0,
+    "fail": 11,
+    "skip": 0
+  },
+  "failures": [
+    "TestAppleBuiltinEvernoteNamedFamily/create/legacy_true",
+    "TestAppleBuiltinEvernoteNamedFamily/create/legacy_false",
+    "TestAppleBuiltinEvernoteNamedFamily/append/legacy_true",
+    "TestAppleBuiltinEvernoteNamedFamily/append/legacy_false",
+    "TestAppleBuiltinEvernoteNamedFamily/query/legacy_true",
+    "TestAppleBuiltinEvernoteNamedFamily/query/legacy_false",
+    "TestAppleBuiltinEvernoteNamedFamily/link/legacy_true",
+    "TestAppleBuiltinEvernoteNamedFamily/link/legacy_false",
+    "TestAppleBuiltinEvernoteNamedFamily/delete/legacy_true",
+    "TestAppleBuiltinEvernoteNamedFamily/delete/legacy_false",
+    "TestAppleBuiltinEvernoteNamedFamily"
+  ]
+}

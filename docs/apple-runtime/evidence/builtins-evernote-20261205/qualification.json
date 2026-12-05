@@ -1,0 +1,188 @@
+{
+  "created_utc": "2026-12-05T23:15:43.386909+00:00",
+  "scope": "accepted producer evidence for bounded Evernote authoring/import component; independent reviews pending",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "agent_id": "agent-a9f57415d0614d078c6ad21ad9602c36",
+  "source_base_commit": "c5f5432d8cd11cfedc4a2ba500b1345e50eee73d",
+  "source_state": "recorded dirty source over base before publication; source pins bind produced outputs",
+  "source_pins": {
+    "action.go": "c22ea9b1c7c749bfd5dcf9cf684ba3f6d29f0d5fd3a39cd62fa5ab3569dbe39d",
+    "actions_builtin_evernote.go": "285ee02f04b509d44125e67eaade690b7d56037745d4e9d659abcd824b670d81",
+    "actions_std.go": "f52f40fc8f95f9043532e8ca7a2a863e7c7635dc1443fe18458f332152f19135",
+    "internal/language/analysis/analyzer.go": "91e663126171c08dafabedf6a50344698b51b2275386c80d8421899c534ba2ce",
+    "internal/language/analysis/evernote_reference_args.go": "b66b073401bbcf7387d68844f6bd814d7aaa76f1e3b0866bbe718b93f871229c",
+    "internal/language/schema/generated_registry.go": "6c9a6b153d1f80e5b6d0a59886fab164ad685fe80a5fa61dba4065680d4aacec",
+    "text_parameter_codec.go": "7b2447d6eca12bce6a121e6f9621b4ae8e5e7f17d944fe3ed788c97024164c1f",
+    "semantic_import_planner.go": "d63b31f2edfcd6ed843a76a381f4462b48beb083eb45dc94a01b961ff888bce6",
+    "builtin_evernote_native_test.go": "2933e2037680800f0ce7b5e84ff65416dd4396c0a94d6b2d9153c148b1d2f667",
+    "tests/apple-builtin-evernote-metadata-20261205.json": "ee13e51318204d9180c32b754c23b2e4d95ced0821b361a5e302043c9feda16a",
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+    "actions_builtin_trello.go": "8e3333edd0c3257caa3c83f8f478c8c074b6e6182e6a49eeef7314dad627908b",
+    "trello_import_presence.go": "47e2bb7d6918382a00c89e0124735594d2410633f1050ada744b16365c2e6257",
+    "tools/language-schema/main.go": "dcf90f5e01f5ad4d1882fb5a57b57a1cfe5f0dc1b05daab25a7c9d57e02ae123",
+    "derived_uuid_test.go": "818bed8e5c4f9b9004a7d74931fc412b59c728843a61b97c6ebe22ac3799aeb7"
+  },
+  "test_producer": {
+    "receipt": "validation/candidate-03.json",
+    "receipt_sha256": "811ebda4334b2a9a55f9cc9d97ebdcf3547910852f3666bb70f5ca29f2a5be8d",
+    "raw_stdout_sha256": "4feb5673728109269f4f05302eaae0896acfb82e10b70ef90566750d908c5f01",
+    "exit": 0,
+    "events": {
+      "run": 613,
+      "pass": 613,
+      "fail": 0,
+      "skip": 0
+    },
+    "unique_named_events": 613,
+    "top_level_methods": 10,
+    "strict_import_cells": 472,
+    "count_receipt": "validation/candidate-03-counts-verified.json",
+    "counter_correction": "Original producer used /format_ but actual original helper names are /1 and /2; only the derived counter is corrected from the immutable raw log. No test replay or source change."
+  },
+  "build": {
+    "start": "2026-12-05T23:13:19.590908+00:00",
+    "source_base": "c5f5432d8cd11cfedc4a2ba500b1345e50eee73d",
+    "source_pins": {
+      "action.go": "c22ea9b1c7c749bfd5dcf9cf684ba3f6d29f0d5fd3a39cd62fa5ab3569dbe39d",
+      "actions_builtin_evernote.go": "285ee02f04b509d44125e67eaade690b7d56037745d4e9d659abcd824b670d81",
+      "actions_std.go": "f52f40fc8f95f9043532e8ca7a2a863e7c7635dc1443fe18458f332152f19135",
+      "internal/language/analysis/analyzer.go": "91e663126171c08dafabedf6a50344698b51b2275386c80d8421899c534ba2ce",
+      "internal/language/analysis/evernote_reference_args.go": "b66b073401bbcf7387d68844f6bd814d7aaa76f1e3b0866bbe718b93f871229c",
+      "internal/language/schema/generated_registry.go": "6c9a6b153d1f80e5b6d0a59886fab164ad685fe80a5fa61dba4065680d4aacec",
+      "text_parameter_codec.go": "7b2447d6eca12bce6a121e6f9621b4ae8e5e7f17d944fe3ed788c97024164c1f",
+      "semantic_import_planner.go": "d63b31f2edfcd6ed843a76a381f4462b48beb083eb45dc94a01b961ff888bce6",
+      "builtin_evernote_native_test.go": "2933e2037680800f0ce7b5e84ff65416dd4396c0a94d6b2d9153c148b1d2f667",
+      "tests/apple-builtin-evernote-metadata-20261205.json": "ee13e51318204d9180c32b754c23b2e4d95ced0821b361a5e302043c9feda16a",
+      "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+      "actions_builtin_trello.go": "8e3333edd0c3257caa3c83f8f478c8c074b6e6182e6a49eeef7314dad627908b",
+      "trello_import_presence.go": "47e2bb7d6918382a00c89e0124735594d2410633f1050ada744b16365c2e6257",
+      "tools/language-schema/main.go": "dcf90f5e01f5ad4d1882fb5a57b57a1cfe5f0dc1b05daab25a7c9d57e02ae123",
+      "derived_uuid_test.go": "818bed8e5c4f9b9004a7d74931fc412b59c728843a61b97c6ebe22ac3799aeb7"
+    },
+    "qualified_test_receipt_sha256": "811ebda4334b2a9a55f9cc9d97ebdcf3547910852f3666bb70f5ca29f2a5be8d",
+    "commands": [
+      {
+        "name": "final-build",
+        "command": [
+          "/Users/m1/toolchains/go1.26.5/bin/go",
+          "build",
+          "-p",
+          "1",
+          "-o",
+          "/Users/m1/builds/cherri-next-evernote-4343abda/bin/cherri-final",
+          "."
+        ],
+        "start": "2026-12-05T23:13:19.660173+00:00",
+        "exit": 0,
+        "end": "2026-12-05T23:13:24.016404+00:00"
+      },
+      {
+        "name": "final-catalog",
+        "command": [
+          "/Users/m1/builds/cherri-next-evernote-4343abda/bin/cherri-final",
+          "--actions-json"
+        ],
+        "start": "2026-12-05T23:13:24.016470+00:00",
+        "exit": 0,
+        "end": "2026-12-05T23:13:24.593624+00:00"
+      },
+      {
+        "name": "final-schema-check",
+        "command": [
+          "/Users/m1/toolchains/go1.26.5/bin/go",
+          "run",
+          "-p",
+          "1",
+          "./tools/language-schema",
+          "--catalog-file=/Users/m1/builds/cherri-next-evernote-4343abda/evidence/final-catalog.stdout",
+          "--verify-generated"
+        ],
+        "start": "2026-12-05T23:13:24.593671+00:00",
+        "exit": 0,
+        "end": "2026-12-05T23:13:25.134425+00:00"
+      },
+      {
+        "name": "final-diff-check",
+        "command": [
+          "/usr/bin/git",
+          "diff",
+          "--check"
+        ],
+        "start": "2026-12-05T23:13:25.134503+00:00",
+        "exit": 0,
+        "end": "2026-12-05T23:13:25.246285+00:00"
+      }
+    ],
+    "toolchain": "go version go1.26.5 darwin/arm64",
+    "files": {
+      "final-build.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final-schema-check.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final-diff-check.stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final-diff-check.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final-schema-check.stdout": {
+        "sha256": "ef03b7be992784093a638f4565b3281a809f76abe47162c1381b981d23e79fda",
+        "bytes": 115
+      },
+      "final-build.stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final-catalog.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final-catalog.stdout": {
+        "sha256": "af843266e3afdbd5284ed96193bd164e16b5d21fad7bf839885e017f0a1f78f4",
+        "bytes": 278079
+      }
+    },
+    "binary": {
+      "path": "/Users/m1/builds/cherri-next-evernote-4343abda/bin/cherri-final",
+      "sha256": "6b64d151f7a6f03456c4297a0883739756c23ef3fd7c9251253ada6b3980479d",
+      "bytes": 26560898
+    },
+    "catalog_unchanged": true,
+    "source_unchanged": true,
+    "deleted_after": "",
+    "end": "2026-12-05T23:13:25.320856+00:00"
+  },
+  "native": {
+    "receipt": "native-state-02/receipt.json",
+    "receipt_sha256": "b6f0f11b2ece335069d4d99af2b1ea57067c7baaa0569b3608be179bb486af2d",
+    "output_sha256": "b402863c557ffae4d64c2babb158b5b5c311d71faefee7361cc86ffefba5caf1",
+    "case_count": 13,
+    "parameter_observations": 20,
+    "all_states_valid_and_identical": true,
+    "producer_binary_sha256": "5302b4171c6c15fa913952eb39501ec4a7f1c58ec9d58ea0f25e2bf1bbb4c349",
+    "producer_scope": "actual earlier binary before import-only planner seam; no final binary native process claim",
+    "provider_executed": false,
+    "account_enumerated": false
+  },
+  "catalog": {
+    "base_count": 556,
+    "candidate_count": 561,
+    "added_third_party_bundled_actions": 5,
+    "changed_existing_entries": 0,
+    "removed_entries": 0,
+    "apple_app_intent_descriptors_added": 0,
+    "uninstantiated_static_fields_unsupported_authoring": 5
+  },
+  "limitations": [
+    "No provider/account operation or installed-app/runtime availability qualification",
+    "No native UI, device, full CI, signing, TestFlight or final integration acceptance",
+    "Five notebook/tag fields remain exact-import-only",
+    "Whole absent Evernote parameter dictionary remains exact fallback"
+  ]
+}

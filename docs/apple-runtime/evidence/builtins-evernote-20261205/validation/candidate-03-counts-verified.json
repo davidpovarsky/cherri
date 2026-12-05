@@ -1,0 +1,25 @@
+{
+  "time": "2026-12-05T23:12:50.525709+00:00",
+  "source_run": "candidate-03.json",
+  "source_run_sha256": "811ebda4334b2a9a55f9cc9d97ebdcf3547910852f3666bb70f5ca29f2a5be8d",
+  "raw_log_sha256": "4feb5673728109269f4f05302eaae0896acfb82e10b70ef90566750d908c5f01",
+  "events": {
+    "run": 613,
+    "pass": 613,
+    "fail": 0,
+    "skip": 0
+  },
+  "unique_tests": 613,
+  "top_level_methods": 10,
+  "strict_import_cells": 472,
+  "strict_count_rule": "/[12]/(hybrid|lossless)/(legacy|v2)$",
+  "original_counter_correction": "Original producer used /format_ but actual original helper names are /1 and /2; only the derived counter is corrected from the immutable raw log. No test replay or source change.",
+  "strict_cells_by_method": {
+    "TestAppleBuiltinEvernoteAbsentAndEmptyParameters": 16,
+    "TestAppleBuiltinEvernoteCompileAndRoundTrip": 320,
+    "TestAppleBuiltinEvernoteContentLiterals": 32,
+    "TestAppleBuiltinEvernoteDynamicEnumImport": 16,
+    "TestAppleBuiltinEvernoteOpaqueNativeFieldsStayExact": 72,
+    "TestAppleBuiltinEvernoteWorkflowReferences": 16
+  }
+}

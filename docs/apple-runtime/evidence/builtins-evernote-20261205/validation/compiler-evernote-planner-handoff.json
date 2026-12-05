@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-05T23:10:42.305750+00:00",
+  "writerAgentID": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "conversationID": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "scope": "Exact frozen Evernote append/WFEvernoteWriteMode attachment-to-ordinary-reference dispatch only; source-owner requested and root approved. No tests by writer.",
+  "beforeSHA256": "14561f6166a34c6b439065ee3ecca3c2103dade7b05190cd6c7e43d4155252e5",
+  "afterSHA256": "d63b31f2edfcd6ed843a76a381f4462b48beb083eb45dc94a01b961ff888bce6",
+  "definitionSHA256": "285ee02f04b509d44125e67eaade690b7d56037745d4e9d659abcd824b670d81",
+  "diff": "--- a/semantic_import_planner.go\n+++ b/semantic_import_planner.go\n@@ -1516,9 +1516,9 @@\n \t\tser, _ := m[\"WFSerializationType\"].(string)\n \t\tswitch ser {\n \t\tcase \"WFTextTokenAttachment\":\n-\t\t\t// Imgur and Trello enum references already use the native attachment carrier.\n+\t\t\t// Imgur, Trello, and Evernote enum references use the native attachment carrier.\n \t\t\t// Render ordinary references so Legacy does not need a rawRef text adapter.\n-\t\t\tif isImgurEnumParameter(ctx.currentSynthActionIdent, p.key) || isTrelloEnumParameter(ctx.currentSynthActionIdent, p.key) {\n+\t\t\tif isImgurEnumParameter(ctx.currentSynthActionIdent, p.key) || isTrelloEnumParameter(ctx.currentSynthActionIdent, p.key) || isEvernoteEnumParameter(ctx.currentSynthActionIdent, p.key) {\n \t\t\t\treturn ctx.renderSerializedAttachmentPair(m, false)\n \t\t\t}\n \t\t\tif p.validType == String || p.validType == RawString {\n",
+  "otherPlannerBytesPreserved": true,
+  "redReceiptSHA256": "1cbb9733c1589038f517cb9d2137266df258c6e4c5435704849b6b38823948a8",
+  "releasedToOwner": true
+}

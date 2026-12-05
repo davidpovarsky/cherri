@@ -1,0 +1,152 @@
+{
+  "start": "2026-12-05T23:09:11.090598+00:00",
+  "operation": "Compile synthetic V2 data then inspect native parameter states only; no account enumeration or action execution",
+  "runtime_executed": false,
+  "binary_sha256": "5302b4171c6c15fa913952eb39501ec4a7f1c58ec9d58ea0f25e2bf1bbb4c349",
+  "prior_attempt": "native-state-01 retained E_LEGACY_SYNTAX before native probe; corrected fixture syntax only",
+  "commands": [
+    {
+      "name": "compile-workflow",
+      "argv": [
+        "/Users/m1/builds/cherri-next-evernote-4343abda/bin/cherri-native-01",
+        "/Users/m1/builds/cherri-next-evernote-4343abda/evidence/native-state-02/workflow.cherri",
+        "--output",
+        "/Users/m1/builds/cherri-next-evernote-4343abda/evidence/native-state-02/workflow.shortcut",
+        "--skip-sign"
+      ],
+      "started_utc": "2026-12-05T23:09:11.091279+00:00",
+      "exit": 0,
+      "finished_utc": "2026-12-05T23:09:11.136608+00:00"
+    },
+    {
+      "name": "compile-dynamic",
+      "argv": [
+        "/Users/m1/builds/cherri-next-evernote-4343abda/bin/cherri-native-01",
+        "/Users/m1/builds/cherri-next-evernote-4343abda/evidence/native-state-02/dynamic.cherri",
+        "--output",
+        "/Users/m1/builds/cherri-next-evernote-4343abda/evidence/native-state-02/dynamic.shortcut",
+        "--skip-sign"
+      ],
+      "started_utc": "2026-12-05T23:09:11.137523+00:00",
+      "exit": 0,
+      "finished_utc": "2026-12-05T23:09:11.172862+00:00"
+    },
+    {
+      "name": "compile-numbers",
+      "argv": [
+        "/Users/m1/builds/cherri-next-evernote-4343abda/bin/cherri-native-01",
+        "/Users/m1/builds/cherri-next-evernote-4343abda/evidence/native-state-02/numbers.cherri",
+        "--output",
+        "/Users/m1/builds/cherri-next-evernote-4343abda/evidence/native-state-02/numbers.shortcut",
+        "--skip-sign"
+      ],
+      "started_utc": "2026-12-05T23:09:11.173356+00:00",
+      "exit": 0,
+      "finished_utc": "2026-12-05T23:09:11.210764+00:00"
+    },
+    {
+      "name": "native-state",
+      "argv": [
+        "/usr/bin/osascript",
+        "-l",
+        "JavaScript",
+        "/Users/m1/builds/cherri-next-evernote-4343abda/evidence/native-state-02/probe.js",
+        "/Users/m1/builds/cherri-next-evernote-4343abda/evidence/native-state-02/cases.json",
+        "/Users/m1/builds/cherri-next-evernote-4343abda/evidence/native-state-02/native-output.json"
+      ],
+      "started_utc": "2026-12-05T23:09:11.211347+00:00",
+      "exit": 0,
+      "finished_utc": "2026-12-05T23:09:11.845284+00:00"
+    }
+  ],
+  "end": "2026-12-05T23:09:11.845303+00:00",
+  "files": {
+    "compile-numbers.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "compile-workflow.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "numbers.shortcut": {
+      "sha256": "5c0970584287ee291e4334e28326eede54051ee66d5683cc7e7eb832baae4d50",
+      "bytes": 2550
+    },
+    "native-state.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "compile-dynamic.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-state.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "compile-dynamic.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "dynamic_unsigned.shortcut": {
+      "sha256": "9869c969996420c811772179fb641a05822d43de3cf09ca5fbfa46cd8c33bdaf",
+      "bytes": 3873
+    },
+    "dynamic.shortcut": {
+      "sha256": "9869c969996420c811772179fb641a05822d43de3cf09ca5fbfa46cd8c33bdaf",
+      "bytes": 3873
+    },
+    "workflow.cherri": {
+      "sha256": "d0d4173d3c0aa00e8d82f47bee5f76ae868202bcf3b7e152f5eae989906890fc",
+      "bytes": 287
+    },
+    "numbers.cherri": {
+      "sha256": "9e6b3f68b4763334842e67466baaed62a6996a7935e1bb0244d966549a61bc3d",
+      "bytes": 56
+    },
+    "dynamic.cherri": {
+      "sha256": "35377abad224738d0c462953d219481e85a1b323d7d66ae5c7f89998cbee42d3",
+      "bytes": 153
+    },
+    "compile-workflow.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "compile-numbers.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "producer.py": {
+      "sha256": "4683d4c1559938932687afc336c676f01d360b47395fcc9dbb42f3f72b2d7e6c",
+      "bytes": 4569
+    },
+    "workflow.shortcut": {
+      "sha256": "58badd4ec6cdfb0641853b5f6c0dcb236dc8f7e83750fd5e847a6d51d142e040",
+      "bytes": 5090
+    },
+    "cases.json": {
+      "sha256": "d88289d55e23e05ac5cf1889630f24b1a4a30d616b7ca078dfbdb31f0f03e624",
+      "bytes": 3978
+    },
+    "native-output.json": {
+      "sha256": "b402863c557ffae4d64c2babb158b5b5c311d71faefee7361cc86ffefba5caf1",
+      "bytes": 8498
+    },
+    "numbers_unsigned.shortcut": {
+      "sha256": "5c0970584287ee291e4334e28326eede54051ee66d5683cc7e7eb832baae4d50",
+      "bytes": 2550
+    },
+    "probe.js": {
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+      "bytes": 7699
+    },
+    "workflow_unsigned.shortcut": {
+      "sha256": "58badd4ec6cdfb0641853b5f6c0dcb236dc8f7e83750fd5e847a6d51d142e040",
+      "bytes": 5090
+    }
+  },
+  "case_count": 13,
+  "parameter_observations": 20,
+  "state_failures": []
+}

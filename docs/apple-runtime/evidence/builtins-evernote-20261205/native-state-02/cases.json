@@ -1,0 +1,167 @@
+[
+  {
+    "name": "compiled_workflow_0",
+    "id": "is.workflow.actions.evernote.new",
+    "params": {
+      "WFEvernoteNoteTitle": "Synthetic כותרת",
+      "WFInput": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "name": "compiled_workflow_1",
+    "id": "is.workflow.actions.evernote.append",
+    "params": {
+      "WFEvernoteNotesTitleSearch": "Synthetic note",
+      "WFEvernoteWriteMode": "Prepend",
+      "WFInput": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "name": "compiled_workflow_2",
+    "id": "is.workflow.actions.evernote.get",
+    "params": {
+      "WFEvernoteNotesCount": 3,
+      "WFEvernoteNotesTitleSearch": "Synthetic"
+    }
+  },
+  {
+    "name": "compiled_workflow_3",
+    "id": "is.workflow.actions.evernote.getlink",
+    "params": {
+      "WFEvernoteShareInAppLink": true,
+      "WFInput": {
+        "Value": {
+          "OutputName": "note",
+          "OutputUUID": "D6C35244-2A0E-41EF-A415-C22BA032E40C",
+          "Type": "ActionOutput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "name": "compiled_workflow_4",
+    "id": "is.workflow.actions.evernote.delete",
+    "params": {
+      "WFInput": {
+        "Value": {
+          "OutputName": "found",
+          "OutputUUID": "CA6B2B7F-D5BA-4024-8B9C-CCCD0C2F2C22",
+          "Type": "ActionOutput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "name": "compiled_dynamic_0",
+    "id": "is.workflow.actions.evernote.append",
+    "params": {
+      "WFEvernoteWriteMode": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "WFInput": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "name": "compiled_dynamic_1",
+    "id": "is.workflow.actions.evernote.get",
+    "params": {
+      "WFEvernoteNotesCount": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "name": "compiled_dynamic_2",
+    "id": "is.workflow.actions.evernote.getlink",
+    "params": {
+      "WFEvernoteShareInAppLink": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "WFInput": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "name": "compiled_numbers_0",
+    "id": "is.workflow.actions.evernote.get",
+    "params": {
+      "WFEvernoteNotesCount": 0
+    }
+  },
+  {
+    "name": "compiled_numbers_1",
+    "id": "is.workflow.actions.evernote.get",
+    "params": {
+      "WFEvernoteNotesCount": 2.5
+    }
+  },
+  {
+    "name": "symbolic_mode",
+    "id": "is.workflow.actions.evernote.append",
+    "params": {
+      "WFEvernoteWriteMode": {
+        "WFSerializationType": "WFTextTokenAttachment",
+        "Value": {
+          "Type": "Variable",
+          "VariableName": "Synthetic external value"
+        }
+      }
+    }
+  },
+  {
+    "name": "symbolic_count",
+    "id": "is.workflow.actions.evernote.get",
+    "params": {
+      "WFEvernoteNotesCount": {
+        "WFSerializationType": "WFTextTokenAttachment",
+        "Value": {
+          "Type": "Variable",
+          "VariableName": "Synthetic external value"
+        }
+      }
+    }
+  },
+  {
+    "name": "symbolic_bool",
+    "id": "is.workflow.actions.evernote.getlink",
+    "params": {
+      "WFEvernoteShareInAppLink": {
+        "WFSerializationType": "WFTextTokenAttachment",
+        "Value": {
+          "Type": "Variable",
+          "VariableName": "Synthetic external value"
+        }
+      }
+    }
+  }
+]

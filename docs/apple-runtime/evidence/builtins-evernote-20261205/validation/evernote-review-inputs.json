@@ -1,0 +1,17 @@
+{
+  "shared_patch_sha256": "de0d8fce9d16329b684ec4c8b787cf57a81cf4e0b08fddfb60d67dca7e4d1330",
+  "shared_patch_bytes": 5470,
+  "files": {
+    "actions_builtin_evernote.go": "285ee02f04b509d44125e67eaade690b7d56037745d4e9d659abcd824b670d81",
+    "internal/language/analysis/evernote_reference_args.go": "b66b073401bbcf7387d68844f6bd814d7aaa76f1e3b0866bbe718b93f871229c",
+    "builtin_evernote_native_test.go": "2933e2037680800f0ce7b5e84ff65416dd4396c0a94d6b2d9153c148b1d2f667",
+    "tests/apple-builtin-evernote-metadata-20261205.json": "ee13e51318204d9180c32b754c23b2e4d95ced0821b361a5e302043c9feda16a",
+    "docs/apple-runtime/builtins-evernote-20261205.md": "94ce4548fea91d98eb8c0a6afb1904ec8caa48cf2d2c466d2e995a13e83450b1"
+  },
+  "protected": {
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+    "actions_builtin_trello.go": "8e3333edd0c3257caa3c83f8f478c8c074b6e6182e6a49eeef7314dad627908b",
+    "trello_import_presence.go": "47e2bb7d6918382a00c89e0124735594d2410633f1050ada744b16365c2e6257",
+    "tools/language-schema/main.go": "dcf90f5e01f5ad4d1882fb5a57b57a1cfe5f0dc1b05daab25a7c9d57e02ae123"
+  }
+}

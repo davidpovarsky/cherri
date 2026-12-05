@@ -1,0 +1,41 @@
+{
+  "start": "2026-12-05T22:56:16.427217+00:00",
+  "operation": "read-only bundled definition and parameter class discovery; no account enumeration or action execution",
+  "ids": [
+    "is.workflow.actions.evernote.new",
+    "is.workflow.actions.evernote.append",
+    "is.workflow.actions.evernote.get",
+    "is.workflow.actions.evernote.getlink",
+    "is.workflow.actions.evernote.delete"
+  ],
+  "command": [
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "/Users/m1/builds/cherri-next-evernote-discovery-4343abda/definition-probe.js",
+    "/Users/m1/builds/cherri-next-evernote-discovery-4343abda/definition-output.json"
+  ],
+  "original_probe_sha256": "27a26d4e9353b5921830ca5e9fa1f687a2ccaa4ad5dcd8551991815ffdca5f0c",
+  "script_sha256": "e0302ad3ff0e18b809108cea4c923390fdb554f1012cfd9eeb41c5d7d3338257",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+  "exit": 0,
+  "end": "2026-12-05T22:56:17.504851+00:00",
+  "files": {
+    "definition-probe.js": {
+      "sha256": "e0302ad3ff0e18b809108cea4c923390fdb554f1012cfd9eeb41c5d7d3338257",
+      "bytes": 7843
+    },
+    "definition.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "definition.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "definition-output.json": {
+      "sha256": "3f555a547cd5faee081a5f2875e20ce9128b7d0b75ead60cb10f6b5966aac55f",
+      "bytes": 8269
+    }
+  }
+}

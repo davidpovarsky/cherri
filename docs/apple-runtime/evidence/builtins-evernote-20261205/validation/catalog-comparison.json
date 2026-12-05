@@ -1,0 +1,143 @@
+{
+  "baseline": "c5f5432d8cd11cfedc4a2ba500b1345e50eee73d",
+  "base_catalog_sha256": "3201f64da1abf4652e91f0ed0621de77716c5bd5ac36e0699523f68cd5edce02",
+  "candidate_catalog_sha256": "af843266e3afdbd5284ed96193bd164e16b5d21fad7bf839885e017f0a1f78f4",
+  "base_count": 556,
+  "candidate_count": 561,
+  "added": [
+    "appendToEvernote",
+    "createEvernoteNote",
+    "deleteEvernoteNotes",
+    "getEvernoteNoteLink",
+    "getEvernoteNotes"
+  ],
+  "removed": [],
+  "changed_existing": [],
+  "new_entries": [
+    {
+      "name": "appendToEvernote",
+      "shortcutIdentifier": "is.workflow.actions.evernote.append",
+      "title": "Append to Evernote",
+      "description": "Finds an Evernote note by title or part of its title and adds content. mode accepts Append or Prepend; omission preserves Apple's Append default. Returns the updated native note. Notebook selection remains available through exact native import.",
+      "category": "documents",
+      "subcategory": "Evernote",
+      "parameters": [
+        {
+          "name": "content",
+          "key": "WFInput",
+          "type": "variable"
+        },
+        {
+          "name": "title",
+          "key": "WFEvernoteNotesTitleSearch",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "name": "mode",
+          "key": "WFEvernoteWriteMode",
+          "type": "text",
+          "optional": true,
+          "enum": "evernoteWriteMode",
+          "enumValues": [
+            "Append",
+            "Prepend"
+          ]
+        }
+      ],
+      "outputType": "variable",
+      "builtin": true,
+      "insertionSnippet": "appendToEvernote(<#content#>)"
+    },
+    {
+      "name": "createEvernoteNote",
+      "shortcutIdentifier": "is.workflow.actions.evernote.new",
+      "title": "Create Evernote Note",
+      "description": "Creates an Evernote note from content, with an optional title. Requires Evernote access in Shortcuts. Notebook and tag picker fields are preserved by exact native import but are not exposed by this API.",
+      "category": "documents",
+      "subcategory": "Evernote",
+      "parameters": [
+        {
+          "name": "content",
+          "key": "WFInput",
+          "type": "variable"
+        },
+        {
+          "name": "title",
+          "key": "WFEvernoteNoteTitle",
+          "type": "text",
+          "optional": true
+        }
+      ],
+      "outputType": "variable",
+      "builtin": true,
+      "insertionSnippet": "createEvernoteNote(<#content#>)"
+    },
+    {
+      "name": "deleteEvernoteNotes",
+      "shortcutIdentifier": "is.workflow.actions.evernote.delete",
+      "title": "Delete Evernote Notes",
+      "description": "Deletes the native Evernote notes supplied as references when the shortcut is run. Accepts a note variable or an earlier note result. This action has no output.",
+      "category": "documents",
+      "subcategory": "Evernote",
+      "parameters": [
+        {
+          "name": "notes",
+          "key": "WFInput",
+          "type": "variable"
+        }
+      ],
+      "builtin": true,
+      "insertionSnippet": "deleteEvernoteNotes(<#notes#>)"
+    },
+    {
+      "name": "getEvernoteNoteLink",
+      "shortcutIdentifier": "is.workflow.actions.evernote.getlink",
+      "title": "Get Evernote Note Link",
+      "description": "Gets links for native Evernote note references. inAppLink true requests an evernote:// link; omission preserves Apple's false default. notes accepts a note variable or an earlier note result, not a fabricated note name or dictionary.",
+      "category": "documents",
+      "subcategory": "Evernote",
+      "parameters": [
+        {
+          "name": "notes",
+          "key": "WFInput",
+          "type": "variable"
+        },
+        {
+          "name": "inAppLink",
+          "key": "WFEvernoteShareInAppLink",
+          "type": "bool",
+          "optional": true
+        }
+      ],
+      "outputType": "variable",
+      "builtin": true,
+      "insertionSnippet": "getEvernoteNoteLink(<#notes#>)"
+    },
+    {
+      "name": "getEvernoteNotes",
+      "shortcutIdentifier": "is.workflow.actions.evernote.get",
+      "title": "Get Evernote Notes",
+      "description": "Gets recent native Evernote notes, optionally filtering their titles and specifying a count. Omitted count preserves Apple's default of one. Notebook and tag criteria remain available through exact native import.",
+      "category": "documents",
+      "subcategory": "Evernote",
+      "parameters": [
+        {
+          "name": "title",
+          "key": "WFEvernoteNotesTitleSearch",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "name": "count",
+          "key": "WFEvernoteNotesCount",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "outputType": "variable",
+      "builtin": true,
+      "insertionSnippet": "getEvernoteNotes()"
+    }
+  ]
+}
