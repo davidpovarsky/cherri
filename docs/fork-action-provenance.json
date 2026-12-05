@@ -2796,6 +2796,57 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "createDropboxFolder",
+      "identifier": "is.workflow.actions.dropbox.createfolder",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "actions_builtin_sharing.go",
+        "builtin_sharing_native_test.go",
+        "tests/apple-builtin-sharing-metadata-20261205.json",
+        "docs/apple-runtime/builtins-sharing-20261205.md"
+      ],
+      "firstForkCommit": "0d16cf3f18236d4366d5324158709adf1edc4ae0",
+      "change": "Add the original Apple-bundled Dropbox folder action with required native path and no invented output type.",
+      "reason": "The original Apple native definition and parameter states identify a missing canonical callable. The source evidence is retained without fabricating identifiers or App Intent descriptors.",
+      "evidence": "docs/apple-runtime/builtins-sharing-qualification-20261205.json binds source file hashes, candidate CLI and live551 catalog hashes, executed commands and the original compressed Go test stream. All267 named checks (236 leaves,31 parents) passed with200 strict XML/binary Legacy/V2 hybrid/lossless import cells, no failures or skips.",
+      "notes": [
+        "Original native definition and parameter encodings establish the path contract. Current native parameter enumeration failed through the retained probe; availability and provider action execution remain unverified.",
+        "Source base16068fa. Shared integration must preserve the separately qualified Books correction; existing Books code bodies are untouched. Native provider execution, signing and device acceptance NOT_RUN."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "uploadToImgur",
+      "identifier": "is.workflow.actions.imgur.upload",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "actions_builtin_sharing.go",
+        "builtin_sharing_native_test.go",
+        "tests/apple-builtin-sharing-metadata-20261205.json",
+        "docs/apple-runtime/builtins-sharing-20261205.md"
+      ],
+      "firstForkCommit": "0d16cf3f18236d4366d5324158709adf1edc4ae0",
+      "change": "Add all eight native Imgur fields with optional omission, typed booleans, original layout/privacy enums, dynamic text and enum references, native URL result identity and verified named hybrid import.",
+      "reason": "The original Apple native definition and parameter states identify a missing canonical callable. The source evidence is retained without fabricating identifiers or App Intent descriptors.",
+      "evidence": "docs/apple-runtime/builtins-sharing-qualification-20261205.json binds source file hashes, candidate CLI and live551 catalog hashes, executed commands and the original compressed Go test stream. All267 named checks (236 leaves,31 parents) passed with200 strict XML/binary Legacy/V2 hybrid/lossless import cells, no failures or skips.",
+      "notes": [
+        "Eight synthetic native parameter-state cases were observed: seven preserve submitted values exactly and one demonstrates token-string enum normalization to an attachment. No Imgur upload/account operation was executed.",
+        "Carrier and import changes match only the original Imgur identifier and its two enum keys. Historical token-string envelopes and unknown fields/enum values retain exact native fallback.",
+        "Source base16068fa. Shared integration must preserve the separately qualified Books correction; existing Books code bodies are untouched. Native provider execution, signing and device acceptance NOT_RUN."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
