@@ -21,9 +21,9 @@
   },
   "document": {
     "path": "docs/apple-runtime/builtins-evernote-20261205.md",
-    "sha256": "94ce4548fea91d98eb8c0a6afb1904ec8caa48cf2d2c466d2e995a13e83450b1"
+    "sha256": "46444d52630bb7b1072286319c22b2c0b70f205a910b5aadc7ec2a8e70ce3416"
   },
-  "file_count": 73,
+  "file_count": 76,
   "files": {
     "metadata/definition-output.json": {
       "sha256": "3f555a547cd5faee081a5f2875e20ce9128b7d0b75ead60cb10f6b5966aac55f",
@@ -177,6 +177,14 @@
       "sha256": "1db298429c765be5964627825efd4fe0153826c06e313a2cbb00fc474a431af4",
       "bytes": 9003
     },
+    "reviews/compiler-planner-carrier-review.json": {
+      "sha256": "fc054c9d6534669e7fa218662da447d2ab54010710bdfde569a11317dc79a1e9",
+      "bytes": 2435
+    },
+    "reviews/root-family-review.json": {
+      "sha256": "bf9a8e4ea2366112f690e365458fdddcb03d63e0a94c5132d899492d0b8f2a5b",
+      "bytes": 3848
+    },
     "validation/baseline-01-test.go.txt": {
       "sha256": "6b87e67f4485ea476bf9efe1b7299961af817873cae2ec74ae1fdeec7569bc57",
       "bytes": 2143
@@ -293,6 +301,14 @@
       "sha256": "608f990bca6e5e5db43a21f78940e0aac7b06dce757ce8efc01020220330daa1",
       "bytes": 109
     },
+    "validation/git-artifact-closure-after.json": {
+      "sha256": "eec3e21f86fdaae5b6824a34cc7c5fc51e889ec81bf48d116e958fd8783b7e6f",
+      "bytes": 3542
+    },
+    "validation/git-artifact-closure-before.json": {
+      "sha256": "cd350b0584b04450e20909fb9abdbbd2247c15b7a5b92dac9dd6d4628ad7a141",
+      "bytes": 2531
+    },
     "validation/native-build-01.stderr.gz": {
       "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
       "bytes": 20
@@ -312,11 +328,18 @@
     "validation/source-clone-receipt.json": {
       "sha256": "d7ef6299512839df32d70193ecaa2e4d8e5cf8f9a7b1f870799a14c576892d3a",
       "bytes": 1869
-    },
-    "validation/git-artifact-closure-before.json": {
-      "sha256": "cd350b0584b04450e20909fb9abdbbd2247c15b7a5b92dac9dd6d4628ad7a141",
-      "bytes": 2531
     }
   },
-  "reviews": []
+  "reviews": [
+    {
+      "path": "reviews/compiler-planner-carrier-review.json",
+      "scope": "ACCEPTED_SCOPED_SEAM",
+      "sha256": "fc054c9d6534669e7fa218662da447d2ab54010710bdfde569a11317dc79a1e9"
+    },
+    {
+      "path": "reviews/root-family-review.json",
+      "scope": "ACCEPTED_SCOPED_COMPONENT",
+      "sha256": "bf9a8e4ea2366112f690e365458fdddcb03d63e0a94c5132d899492d0b8f2a5b"
+    }
+  ]
 }

@@ -69,3 +69,9 @@ Evidence resides under `docs/apple-runtime/evidence/builtins-evernote-20261205/`
 ## Acceptance limits
 
 This is a bounded catalog/authoring/import component. Evernote account access, service availability, provider operations, installed-app behavior, device UI, full CI, signing, TestFlight and final product integration were not exercised by this qualification. The five uninstantiated notebook/tag fields remain open capability gaps. The Asana parent catalog acceptance and original integration owner's gates remain open.
+
+## Independent intake
+
+ROOT accepted the bounded family after reviewing production source, all focused tests, the exact shared patch, all fifteen current source pins, the raw 613-event / 472-cell result, final CLI/schema streams and original native artifacts. The compiler owner independently accepted the single planner/carrier seam and recounted the raw test log. Both reviews ran zero tests or native probes. Their original receipts are retained under `reviews/`; the producer qualification receipt predates review attachment and remains unchanged.
+
+The packaging gate also verified every manifest artifact from Git. The repository ignores `.cherri` and `.shortcut` globally, so ten owned synthetic native fixture files were explicitly included without changing ignore rules. The original failed closure check and corrected Git readback are retained. Production/test source and native fixture bytes did not change.
