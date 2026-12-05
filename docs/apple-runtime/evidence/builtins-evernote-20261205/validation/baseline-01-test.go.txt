@@ -1,0 +1,32 @@
+package main
+
+import (
+	"fmt"
+	"testing"
+)
+
+func TestAppleBuiltinEvernoteNamedFamily(t *testing.T) {
+	for _, tc := range []appleBuiltinCompileCase{
+		{name: "create", callable: "createEvernoteNote", identifier: "is.workflow.actions.evernote.new", legacy: `createEvernoteNote(ShortcutInput, "Synthetic note")`, v2: `createEvernoteNote(ShortcutInput, title: "Synthetic note")`, explicit: map[string]any{"WFEvernoteNoteTitle": "Synthetic note"}, inputKey: "WFInput", inputKind: "attachment"},
+		{name: "append", callable: "appendToEvernote", identifier: "is.workflow.actions.evernote.append", legacy: `appendToEvernote(ShortcutInput, "Synthetic note", "Prepend")`, v2: `appendToEvernote(ShortcutInput, title: "Synthetic note", mode: "Prepend")`, explicit: map[string]any{"WFEvernoteNotesTitleSearch": "Synthetic note", "WFEvernoteWriteMode": "Prepend"}, inputKey: "WFInput", inputKind: "attachment"},
+		{name: "query", callable: "getEvernoteNotes", identifier: "is.workflow.actions.evernote.get", legacy: `getEvernoteNotes("Synthetic", 3)`, v2: `getEvernoteNotes("Synthetic", count: 3)`, explicit: map[string]any{"WFEvernoteNotesTitleSearch": "Synthetic", "WFEvernoteNotesCount": 3}},
+		{name: "link", callable: "getEvernoteNoteLink", identifier: "is.workflow.actions.evernote.getlink", legacy: `getEvernoteNoteLink(ShortcutInput, true)`, v2: `getEvernoteNoteLink(ShortcutInput, inAppLink: true)`, explicit: map[string]any{"WFEvernoteShareInAppLink": true}, inputKey: "WFInput", inputKind: "attachment"},
+		{name: "delete", callable: "deleteEvernoteNotes", identifier: "is.workflow.actions.evernote.delete", legacy: `deleteEvernoteNotes(ShortcutInput)`, v2: `deleteEvernoteNotes(ShortcutInput)`, inputKey: "WFInput", inputKind: "attachment"},
+	} {
+		for _, legacy := range []bool{true, false} {
+			t.Run(fmt.Sprintf("%s/legacy_%t", tc.name, legacy), func(t *testing.T) {
+				source := tc.v2
+				if legacy {
+					source = tc.legacy
+				}
+				root, err := compileHybridSource(source+"\n", legacy)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if err = appleBuiltinGraphError(root, tc, legacy); err != nil {
+					t.Fatal(err)
+				}
+			})
+		}
+	}
+}

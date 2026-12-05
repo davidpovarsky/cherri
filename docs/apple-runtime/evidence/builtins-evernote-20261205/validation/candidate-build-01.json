@@ -1,0 +1,227 @@
+{
+  "start": "2026-12-05T23:04:14.967049+00:00",
+  "base": "c5f5432d8cd11cfedc4a2ba500b1345e50eee73d",
+  "commands": [
+    {
+      "name": "catalog-01",
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "run",
+        "-p",
+        "1",
+        ".",
+        "--actions-json"
+      ],
+      "start": "2026-12-05T23:04:14.968850+00:00",
+      "exit": 0,
+      "end": "2026-12-05T23:05:37.721356+00:00"
+    },
+    {
+      "name": "schema-01",
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "run",
+        "-p",
+        "1",
+        "./tools/language-schema",
+        "--catalog-file=/Users/m1/builds/cherri-next-evernote-4343abda/evidence/catalog-01.stdout"
+      ],
+      "start": "2026-12-05T23:05:37.721429+00:00",
+      "exit": 0,
+      "end": "2026-12-05T23:05:38.756698+00:00"
+    },
+    {
+      "name": "native-build-01",
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "build",
+        "-p",
+        "1",
+        "-o",
+        "/Users/m1/builds/cherri-next-evernote-4343abda/bin/cherri-native-01",
+        "."
+      ],
+      "start": "2026-12-05T23:05:38.756749+00:00",
+      "exit": 0,
+      "end": "2026-12-05T23:05:58.460396+00:00"
+    }
+  ],
+  "files": {
+    "native-build-01.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "baseline-01.stdout": {
+      "sha256": "cca1261319059e2cbf7cf6970bfaa694a2da00851fa4f85298c515ce27f0b4a7",
+      "bytes": 15100
+    },
+    "schema-01.stdout": {
+      "sha256": "f504eff8dfa0199704de6522a94b50b12ae6b68a2954330cc04c69151664870b",
+      "bytes": 107
+    },
+    "catalog-01.stdout": {
+      "sha256": "af843266e3afdbd5284ed96193bd164e16b5d21fad7bf839885e017f0a1f78f4",
+      "bytes": 278079
+    },
+    "catalog-01.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "schema-01.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "baseline-01.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-build-01.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "source_pins": {
+    "actions_builtin_evernote.go": "285ee02f04b509d44125e67eaade690b7d56037745d4e9d659abcd824b670d81",
+    "action.go": "c22ea9b1c7c749bfd5dcf9cf684ba3f6d29f0d5fd3a39cd62fa5ab3569dbe39d",
+    "actions_std.go": "f52f40fc8f95f9043532e8ca7a2a863e7c7635dc1443fe18458f332152f19135",
+    "text_parameter_codec.go": "7b2447d6eca12bce6a121e6f9621b4ae8e5e7f17d944fe3ed788c97024164c1f",
+    "internal/language/analysis/analyzer.go": "91e663126171c08dafabedf6a50344698b51b2275386c80d8421899c534ba2ce",
+    "internal/language/analysis/evernote_reference_args.go": "b66b073401bbcf7387d68844f6bd814d7aaa76f1e3b0866bbe718b93f871229c",
+    "internal/language/schema/generated_registry.go": "6c9a6b153d1f80e5b6d0a59886fab164ad685fe80a5fa61dba4065680d4aacec",
+    "semantic_import_planner.go": "14561f6166a34c6b439065ee3ecca3c2103dade7b05190cd6c7e43d4155252e5",
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c"
+  },
+  "binary": {
+    "sha256": "5302b4171c6c15fa913952eb39501ec4a7f1c58ec9d58ea0f25e2bf1bbb4c349",
+    "bytes": 26544386
+  },
+  "catalog_count": 561,
+  "evernote_entries": [
+    {
+      "name": "appendToEvernote",
+      "shortcutIdentifier": "is.workflow.actions.evernote.append",
+      "title": "Append to Evernote",
+      "description": "Finds an Evernote note by title or part of its title and adds content. mode accepts Append or Prepend; omission preserves Apple's Append default. Returns the updated native note. Notebook selection remains available through exact native import.",
+      "category": "documents",
+      "subcategory": "Evernote",
+      "parameters": [
+        {
+          "name": "content",
+          "key": "WFInput",
+          "type": "variable"
+        },
+        {
+          "name": "title",
+          "key": "WFEvernoteNotesTitleSearch",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "name": "mode",
+          "key": "WFEvernoteWriteMode",
+          "type": "text",
+          "optional": true,
+          "enum": "evernoteWriteMode",
+          "enumValues": [
+            "Append",
+            "Prepend"
+          ]
+        }
+      ],
+      "outputType": "variable",
+      "builtin": true,
+      "insertionSnippet": "appendToEvernote(<#content#>)"
+    },
+    {
+      "name": "createEvernoteNote",
+      "shortcutIdentifier": "is.workflow.actions.evernote.new",
+      "title": "Create Evernote Note",
+      "description": "Creates an Evernote note from content, with an optional title. Requires Evernote access in Shortcuts. Notebook and tag picker fields are preserved by exact native import but are not exposed by this API.",
+      "category": "documents",
+      "subcategory": "Evernote",
+      "parameters": [
+        {
+          "name": "content",
+          "key": "WFInput",
+          "type": "variable"
+        },
+        {
+          "name": "title",
+          "key": "WFEvernoteNoteTitle",
+          "type": "text",
+          "optional": true
+        }
+      ],
+      "outputType": "variable",
+      "builtin": true,
+      "insertionSnippet": "createEvernoteNote(<#content#>)"
+    },
+    {
+      "name": "deleteEvernoteNotes",
+      "shortcutIdentifier": "is.workflow.actions.evernote.delete",
+      "title": "Delete Evernote Notes",
+      "description": "Deletes the native Evernote notes supplied as references when the shortcut is run. Accepts a note variable or an earlier note result. This action has no output.",
+      "category": "documents",
+      "subcategory": "Evernote",
+      "parameters": [
+        {
+          "name": "notes",
+          "key": "WFInput",
+          "type": "variable"
+        }
+      ],
+      "builtin": true,
+      "insertionSnippet": "deleteEvernoteNotes(<#notes#>)"
+    },
+    {
+      "name": "getEvernoteNoteLink",
+      "shortcutIdentifier": "is.workflow.actions.evernote.getlink",
+      "title": "Get Evernote Note Link",
+      "description": "Gets links for native Evernote note references. inAppLink true requests an evernote:// link; omission preserves Apple's false default. notes accepts a note variable or an earlier note result, not a fabricated note name or dictionary.",
+      "category": "documents",
+      "subcategory": "Evernote",
+      "parameters": [
+        {
+          "name": "notes",
+          "key": "WFInput",
+          "type": "variable"
+        },
+        {
+          "name": "inAppLink",
+          "key": "WFEvernoteShareInAppLink",
+          "type": "bool",
+          "optional": true
+        }
+      ],
+      "outputType": "variable",
+      "builtin": true,
+      "insertionSnippet": "getEvernoteNoteLink(<#notes#>)"
+    },
+    {
+      "name": "getEvernoteNotes",
+      "shortcutIdentifier": "is.workflow.actions.evernote.get",
+      "title": "Get Evernote Notes",
+      "description": "Gets recent native Evernote notes, optionally filtering their titles and specifying a count. Omitted count preserves Apple's default of one. Notebook and tag criteria remain available through exact native import.",
+      "category": "documents",
+      "subcategory": "Evernote",
+      "parameters": [
+        {
+          "name": "title",
+          "key": "WFEvernoteNotesTitleSearch",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "name": "count",
+          "key": "WFEvernoteNotesCount",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "outputType": "variable",
+      "builtin": true,
+      "insertionSnippet": "getEvernoteNotes()"
+    }
+  ],
+  "end": "2026-12-05T23:05:58.484563+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "time": "2026-12-05T23:01:01.238163+00:00",
+  "base": "c5f5432d8cd11cfedc4a2ba500b1345e50eee73d",
+  "commands": [
+    {
+      "cmd": [
+        "/usr/bin/git",
+        "clone",
+        "--no-hardlinks",
+        "/Users/m1/builds/cherri-next-trello-4343abda/source",
+        "/Users/m1/builds/cherri-next-evernote-4343abda/source"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Cloning into '/Users/m1/builds/cherri-next-evernote-4343abda/source'...\nUpdating files:  79% (7565/9568)\nUpdating files:  80% (7655/9568)\nUpdating files:  81% (7751/9568)\nUpdating files:  82% (7846/9568)\nUpdating files:  83% (7942/9568)\nUpdating files:  84% (8038/9568)\nUpdating files:  85% (8133/9568)\nUpdating files:  86% (8229/9568)\nUpdating files:  87% (8325/9568)\nUpdating files:  88% (8420/9568)\nUpdating files:  89% (8516/9568)\nUpdating files:  90% (8612/9568)\nUpdating files:  91% (8707/9568)\nUpdating files:  92% (8803/9568)\nUpdating files:  93% (8899/9568)\nUpdating files:  94% (8994/9568)\nUpdating files:  95% (9090/9568)\nUpdating files:  96% (9186/9568)\nUpdating files:  97% (9281/9568)\nUpdating files:  98% (9377/9568)\nUpdating files:  99% (9473/9568)\nUpdating files: 100% (9568/9568)\nUpdating files: 100% (9568/9568), done.\n"
+    },
+    {
+      "cmd": [
+        "/usr/bin/git",
+        "switch",
+        "-c",
+        "next/evernote-catalog-4343abda",
+        "c5f5432d8cd11cfedc4a2ba500b1345e50eee73d"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Switched to a new branch 'next/evernote-catalog-4343abda'\n"
+    },
+    {
+      "cmd": [
+        "/usr/bin/git",
+        "remote",
+        "set-url",
+        "origin",
+        "https://github.com/davidpovarsky/cherri.git"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "head": "c5f5432d8cd11cfedc4a2ba500b1345e50eee73d",
+  "status": ""
+}

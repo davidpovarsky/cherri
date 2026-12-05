@@ -1,0 +1,339 @@
+[
+  {
+    "identifier" : "is.workflow.actions.evernote.new",
+    "isMissing" : false,
+    "name" : "compiled_workflow_0",
+    "serialized" : {
+      "WFEvernoteNoteTitle" : "Synthetic כותרת",
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFEvernoteNoteTitle" : "Synthetic כותרת",
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFEvernoteNoteTitle" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.evernote.append",
+    "isMissing" : false,
+    "name" : "compiled_workflow_1",
+    "serialized" : {
+      "WFEvernoteNotesTitleSearch" : "Synthetic note",
+      "WFEvernoteWriteMode" : "Prepend",
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFEvernoteNotesTitleSearch" : "Synthetic note",
+      "WFEvernoteWriteMode" : "Prepend",
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFEvernoteNotesTitleSearch" : true,
+      "WFEvernoteWriteMode" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.evernote.get",
+    "isMissing" : false,
+    "name" : "compiled_workflow_2",
+    "serialized" : {
+      "WFEvernoteNotesCount" : 3,
+      "WFEvernoteNotesTitleSearch" : "Synthetic"
+    },
+    "submitted" : {
+      "WFEvernoteNotesCount" : 3,
+      "WFEvernoteNotesTitleSearch" : "Synthetic"
+    },
+    "validity" : {
+      "WFEvernoteNotesCount" : true,
+      "WFEvernoteNotesTitleSearch" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.evernote.getlink",
+    "isMissing" : false,
+    "name" : "compiled_workflow_3",
+    "serialized" : {
+      "WFEvernoteShareInAppLink" : true,
+      "WFInput" : {
+        "Value" : {
+          "OutputName" : "note",
+          "OutputUUID" : "D6C35244-2A0E-41EF-A415-C22BA032E40C",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFEvernoteShareInAppLink" : true,
+      "WFInput" : {
+        "Value" : {
+          "OutputName" : "note",
+          "OutputUUID" : "D6C35244-2A0E-41EF-A415-C22BA032E40C",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFEvernoteShareInAppLink" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.evernote.delete",
+    "isMissing" : false,
+    "name" : "compiled_workflow_4",
+    "serialized" : {
+      "WFInput" : {
+        "Value" : {
+          "OutputName" : "found",
+          "OutputUUID" : "CA6B2B7F-D5BA-4024-8B9C-CCCD0C2F2C22",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFInput" : {
+        "Value" : {
+          "OutputName" : "found",
+          "OutputUUID" : "CA6B2B7F-D5BA-4024-8B9C-CCCD0C2F2C22",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.evernote.append",
+    "isMissing" : false,
+    "name" : "compiled_dynamic_0",
+    "serialized" : {
+      "WFEvernoteWriteMode" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFEvernoteWriteMode" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFEvernoteWriteMode" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.evernote.get",
+    "isMissing" : false,
+    "name" : "compiled_dynamic_1",
+    "serialized" : {
+      "WFEvernoteNotesCount" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFEvernoteNotesCount" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFEvernoteNotesCount" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.evernote.getlink",
+    "isMissing" : false,
+    "name" : "compiled_dynamic_2",
+    "serialized" : {
+      "WFEvernoteShareInAppLink" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFEvernoteShareInAppLink" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFEvernoteShareInAppLink" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.evernote.get",
+    "isMissing" : false,
+    "name" : "compiled_numbers_0",
+    "serialized" : {
+      "WFEvernoteNotesCount" : 0
+    },
+    "submitted" : {
+      "WFEvernoteNotesCount" : 0
+    },
+    "validity" : {
+      "WFEvernoteNotesCount" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.evernote.get",
+    "isMissing" : false,
+    "name" : "compiled_numbers_1",
+    "serialized" : {
+      "WFEvernoteNotesCount" : 2.5
+    },
+    "submitted" : {
+      "WFEvernoteNotesCount" : 2.5
+    },
+    "validity" : {
+      "WFEvernoteNotesCount" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.evernote.append",
+    "isMissing" : false,
+    "name" : "symbolic_mode",
+    "serialized" : {
+      "WFEvernoteWriteMode" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "Synthetic external value"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFEvernoteWriteMode" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "Synthetic external value"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFEvernoteWriteMode" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.evernote.get",
+    "isMissing" : false,
+    "name" : "symbolic_count",
+    "serialized" : {
+      "WFEvernoteNotesCount" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "Synthetic external value"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFEvernoteNotesCount" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "Synthetic external value"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFEvernoteNotesCount" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.evernote.getlink",
+    "isMissing" : false,
+    "name" : "symbolic_bool",
+    "serialized" : {
+      "WFEvernoteShareInAppLink" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "Synthetic external value"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFEvernoteShareInAppLink" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "Synthetic external value"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFEvernoteShareInAppLink" : true
+    }
+  }
+]

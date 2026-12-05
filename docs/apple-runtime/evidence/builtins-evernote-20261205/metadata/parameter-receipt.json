@@ -1,0 +1,32 @@
+{
+  "start": "2026-12-05T22:58:57.132592+00:00",
+  "command": [
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "/Users/m1/builds/cherri-next-evernote-discovery-4343abda/parameter-probe.js",
+    "/Users/m1/builds/cherri-next-evernote-discovery-4343abda/parameter-output.json"
+  ],
+  "operation": "Static definition and scalar parameter metadata only; no account enumeration, no provider action execution",
+  "script_sha256": "fea51f62134e6b68e2c662f3f6ff39e12622f3c42aeae880f41dc4cac8d111cf",
+  "exit": 0,
+  "end": "2026-12-05T22:58:57.290519+00:00",
+  "files": {
+    "parameter-probe.js": {
+      "sha256": "fea51f62134e6b68e2c662f3f6ff39e12622f3c42aeae880f41dc4cac8d111cf",
+      "bytes": 8614
+    },
+    "parameter.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "parameter.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "parameter-output.json": {
+      "sha256": "dba0440eb225dad097fea8102743eec09627ffe9349310aacebbcfcc661cc84e",
+      "bytes": 11376
+    }
+  }
+}

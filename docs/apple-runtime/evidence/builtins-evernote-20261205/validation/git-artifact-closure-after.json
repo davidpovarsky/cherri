@@ -1,0 +1,65 @@
+{
+  "time": "2026-12-05T23:17:15.114910+00:00",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/git",
+        "add",
+        "-f",
+        "--",
+        "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-01/workflow.cherri",
+        "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/dynamic.cherri",
+        "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/dynamic.shortcut",
+        "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/dynamic_unsigned.shortcut",
+        "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/numbers.cherri",
+        "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/numbers.shortcut",
+        "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/numbers_unsigned.shortcut",
+        "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/workflow.cherri",
+        "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/workflow.shortcut",
+        "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/workflow_unsigned.shortcut"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/git",
+        "add",
+        "--",
+        "docs/apple-runtime/evidence/builtins-evernote-20261205/manifest.json",
+        "docs/apple-runtime/evidence/builtins-evernote-20261205/validation/git-artifact-closure-before.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/git",
+        "commit",
+        "-m",
+        "docs: retain exact Evernote native qualification fixture inputs"
+      ],
+      "exit": 0,
+      "stdout": "[next/evernote-catalog-4343abda a8ad032] docs: retain exact Evernote native qualification fixture inputs\n 12 files changed, 816 insertions(+), 1 deletion(-)\n create mode 100644 docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-01/workflow.cherri\n create mode 100644 docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/dynamic.cherri\n create mode 100644 docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/dynamic.shortcut\n create mode 100644 docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/dynamic_unsigned.shortcut\n create mode 100644 docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/numbers.cherri\n create mode 100644 docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/numbers.shortcut\n create mode 100644 docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/numbers_unsigned.shortcut\n create mode 100644 docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/workflow.cherri\n create mode 100644 docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/workflow.shortcut\n create mode 100644 docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/workflow_unsigned.shortcut\n create mode 100644 docs/apple-runtime/evidence/builtins-evernote-20261205/validation/git-artifact-closure-before.json\n",
+      "stderr": ""
+    }
+  ],
+  "head": "a8ad0325952a25c12eda8222626a16e169a56ea4",
+  "status": "",
+  "manifest_files_verified_from_git": 73,
+  "bad_paths": [],
+  "source_pins_unchanged": true
+}
