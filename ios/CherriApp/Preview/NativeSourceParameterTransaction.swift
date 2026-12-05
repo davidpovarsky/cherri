@@ -27,7 +27,7 @@ enum NativeSourceParameterTransaction {
     static func mappedRegions(compiled: CompiledShortcut, all: [NativeSourceExpressionIndex.Region],
                               actions: [NativeShortcutAction]) -> [Int: [NativeSourceExpressionIndex.Region]] {
         guard compiled.actualMode == "v2", let map = compiled.previewSourceMap,
-              map.version == 1, map.mode == compiled.actualMode,
+              map.supportsNativeSourceEditing, map.mode == compiled.actualMode,
               map.name == compiled.name,
               map.buildProfile == compiled.sourceRequest.buildProfile.rawValue,
               map.document == compiled.sourceRequest.document,

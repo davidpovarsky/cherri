@@ -63,7 +63,7 @@ struct NativeShortcutStructureEditor {
     init(compiled: CompiledShortcut) throws {
         guard compiled.actualMode == "v2" || compiled.actualMode == "legacy",
               let map = compiled.previewSourceMap,
-              map.version == 1, map.mode == compiled.actualMode,
+              map.supportsNativeSourceEditing, map.mode == compiled.actualMode,
               map.name == compiled.name,
               map.buildProfile == compiled.sourceRequest.buildProfile.rawValue,
               map.document == compiled.sourceRequest.document,
