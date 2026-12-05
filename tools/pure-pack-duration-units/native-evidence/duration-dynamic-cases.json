@@ -1,0 +1,82 @@
+[
+  {
+    "name": "dynamicSeconds",
+    "id": "is.workflow.actions.setters.calendarevents",
+    "params": {
+      "Mode": "Set",
+      "ValueLabel": true,
+      "WFCalendarEventContentItemDuration": {
+        "Value": {
+          "Magnitude": {
+            "OutputName": "seconds",
+            "OutputUUID": "fd2c2348-97ab-4d69-96b7-42cecd50548b",
+            "Type": "ActionOutput"
+          },
+          "Unit": "sec"
+        },
+        "WFSerializationType": "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName": "Duration"
+    }
+  },
+  {
+    "name": "dynamicMinutes",
+    "id": "is.workflow.actions.setters.calendarevents",
+    "params": {
+      "Mode": "Set",
+      "ValueLabel": true,
+      "WFCalendarEventContentItemDuration": {
+        "Value": {
+          "Magnitude": {
+            "OutputName": "minutes",
+            "OutputUUID": "7ba34e8f-d702-49c2-959d-ef83cd8b3412",
+            "Type": "ActionOutput"
+          },
+          "Unit": "min"
+        },
+        "WFSerializationType": "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName": "Duration"
+    }
+  },
+  {
+    "name": "dynamicHours",
+    "id": "is.workflow.actions.setters.calendarevents",
+    "params": {
+      "Mode": "Set",
+      "ValueLabel": true,
+      "WFCalendarEventContentItemDuration": {
+        "Value": {
+          "Magnitude": {
+            "OutputName": "hours",
+            "OutputUUID": "3a840b55-74c2-4659-bce0-34452f84938c",
+            "Type": "ActionOutput"
+          },
+          "Unit": "hr"
+        },
+        "WFSerializationType": "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName": "Duration"
+    }
+  },
+  {
+    "name": "dynamicDays",
+    "id": "is.workflow.actions.setters.calendarevents",
+    "params": {
+      "Mode": "Set",
+      "ValueLabel": true,
+      "WFCalendarEventContentItemDuration": {
+        "Value": {
+          "Magnitude": {
+            "OutputName": "days",
+            "OutputUUID": "0ff22dae-c1dc-4edc-a66f-2c02b9fac9d6",
+            "Type": "ActionOutput"
+          },
+          "Unit": "days"
+        },
+        "WFSerializationType": "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName": "Duration"
+    }
+  }
+]
