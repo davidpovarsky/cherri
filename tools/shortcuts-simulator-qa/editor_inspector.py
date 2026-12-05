@@ -15,6 +15,7 @@ from pathlib import Path
 import plistlib
 
 from editor_native_structure import expected_native_structure
+from editor_identity_mapping import action_identity_mapping, comparison_observation_index
 
 
 VERSION = "1.6"
@@ -513,17 +514,27 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
     if len(native) != len(cards):
         issues.append("ACTION_COUNT_MISMATCH")
 
+    identity_mapping = action_identity_mapping(native, cards)
+    order_conflicts = set(identity_mapping["orderConflictingSourceIndices"])
+    unbound_observations = set(identity_mapping["unboundObservedIndices"])
+    if order_conflicts:
+        issues.append("ACTION_IDENTITY_ORDER_MISMATCH")
     rows = []
     for index, action in enumerate(native):
         params = action.get("WFWorkflowActionParameters", {})
         uuid = params.get("UUID")
         values, hidden = scalar_parameters(params)
-        card = cards[index] if index < len(cards) else None
+        binding = identity_mapping["bindings"][index]
+        observed_index = comparison_observation_index(binding, unbound_observations, len(cards))
+        card = cards[observed_index] if observed_index is not None else None
         row = {"sourceIndex": index, "nativeIdentifier": action.get("WFWorkflowActionIdentifier"),
                "nativeUUIDDigest": digest(uuid.lower()) if isinstance(uuid, str) else None,
                "groupingIdentifierDigest": digest(str(params["GroupingIdentifier"]).lower()) if params.get("GroupingIdentifier") else None,
                "controlFlowMode": params.get("WFControlFlowMode"), "visibleParameters": [],
-               "hiddenOrUnobserved": hidden, "evidence": [], "status": "NOT_FOUND"}
+               "hiddenOrUnobserved": hidden, "evidence": [], "status": "NOT_FOUND",
+               "observedIndex": observed_index, "identityMapping": binding,
+               "observationAssociation": "IDENTITY_BOUND" if binding["status"] == "BOUND" else
+                   "UNBOUND_DIAGNOSTIC" if card is not None else "NONE"}
         if card:
             row["evidence"] = card["evidence"]
             row["observedTexts"] = card["texts"]
@@ -537,7 +548,11 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
             # Repeated actions require their own UUID; a card with several UUIDs
             # cannot establish which occurrence supplied its visible parameters.
             unique_id_seen = id_seen and identifier_counts[row["nativeIdentifier"]] == 1
-            identity_bound = bool((uuid_seen or unique_id_seen) and not identity_conflict and not ambiguous_identity)
+            identity_bound = bool(binding["status"] == "BOUND" and (uuid_seen or unique_id_seen)
+                                  and not identity_conflict and not ambiguous_identity)
+            ambiguous_identity = ambiguous_identity or (binding["status"] == "AMBIGUOUS"
+                and bool(card["nativeUUIDDigests"] or card["nativeIdentifiers"]
+                         or card["nativeIdentifierConflicts"]))
             complete_captures = [capture for capture in card["observations"] if capture["fullyVisible"]]
             for parameter in values:
                 # A partial earlier capture cannot supply a value missing from
@@ -574,7 +589,7 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
                     "binding": "SINGLE_VISIBLE_VALUE_CONTROL" if single_value_binding else "UNPROVEN_PARAMETER_ASSIGNMENT",
                     "evidence": capture_evidence if value_seen else [], "valueEvidence": value_evidence})
             all_values_seen = all(p["status"] == "MATCH" for p in row["visibleParameters"])
-            if identity_conflict:
+            if identity_conflict or binding["status"] == "CONFLICT" or index in order_conflicts:
                 row["status"] = "MISMATCH"
             elif ambiguous_identity or capture_conflict:
                 row["status"] = "AMBIGUOUS"
@@ -594,7 +609,8 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
         rows.append(row)
     counts = Counter(row["status"] for row in rows)
     issues = sorted(set(issues))
-    complete = bool(native) and not issues and counts["MATCH"] == len(native)
+    complete = (bool(native) and not issues and counts["MATCH"] == len(native)
+                and identity_mapping["boundCount"] == len(native) == len(cards))
     common = {"schemaVersion": VERSION, "fixtureId": fixture, "runId": run_id, "compilerSha": source_sha,
               "expectedNativeActionCount": len(native), "observedCardCount": len(cards),
               "observedCardCountScope": "PAGE_OBSERVATIONS_WITH_UNRESOLVED_IDENTITY" if any(
@@ -603,6 +619,7 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
               "status": "PASS" if complete else "NEEDS_REVIEW", "issues": issues,
               "proofTier": "AX_NATIVE_COMPARISON", "ocrUsed": False}
     comparison = {**common, "actions": rows, "expectedNativeStructure": native_structure,
+        "identityMapping": identity_mapping,
         "summary": {"matched": counts["MATCH"],
         "unmatchedExpected": len(native) - counts["MATCH"], "statusCounts": dict(counts),
         "ambiguousObserved": len(cards) if issues else counts["AMBIGUOUS"],
@@ -650,8 +667,11 @@ def main():
              f"Expected native actions: {comparison['expectedNativeActionCount']}; observed AX containers: {comparison['observedCardCount']}.",
              "", "This compares independent compiled plist data with AX observations. Hidden values and missing identity remain unverified.",
              "Historical detectedActionCards counts distinct UI strings, including toolbar controls and parameters; it is not a native action count.", "",
-             "| Native index | Identifier | Status |", "|---|---|---|"]
-    lines.extend(f"| {r['sourceIndex']} | {r['nativeIdentifier']} | {r['status']} |" for r in comparison["actions"])
+             f"Bound occurrence identities: {comparison['identityMapping']['boundCount']}. Identity alone does not verify parameter values or UI nesting.", "",
+             "| Native index | AX index | Association | Identifier | Status |", "|---|---|---|---|---|"]
+    lines.extend(f"| {r['sourceIndex']} | {r['observedIndex'] if r['observedIndex'] is not None else '—'} | {r['observationAssociation']} | {r['nativeIdentifier']} | {r['status']} |" for r in comparison["actions"])
+    lines.extend(["", f"Unbound AX observation indices: {comparison['identityMapping']['unboundObservedIndices']}.",
+                  f"Order-conflicting native indices: {comparison['identityMapping']['orderConflictingSourceIndices']}."])
     if comparison.get("ocrUsed"):
         lines.extend(["", "## Optional local OCR", "",
                       f"Displayed-text observations: {comparison['ocrSupplement']['observationCount']}. No AX status was promoted.",
