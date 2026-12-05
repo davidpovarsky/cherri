@@ -1835,6 +1835,8 @@ var actions = map[string]*actionDefinition{
 	},
 	"getDropboxFile":      newGetDropboxFileAction(),
 	"appendToDropboxFile": newAppendToDropboxFileAction(),
+	"createDropboxFolder": newCreateDropboxFolderAction(),
+	"uploadToImgur":       newUploadToImgurAction(),
 	"getFileFromFolder": {
 		doc: selfDoc{
 			title:       "Get File From Folder",

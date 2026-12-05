@@ -2178,6 +2178,10 @@ func isAttachmentCapableTextParamSchema(appleIdentifier, wireKey string, expr sy
 		if wireKey == "URL" {
 			return isReferenceLikeExpr(expr)
 		}
+	case "is.workflow.actions.imgur.upload":
+		if wireKey == "WFImgurAlbumLayout" || wireKey == "WFImgurAlbumPrivacy" {
+			return isReferenceLikeExpr(expr)
+		}
 	}
 	return false
 }

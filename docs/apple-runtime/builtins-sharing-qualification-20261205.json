@@ -1,0 +1,108 @@
+{
+  "component": "bundled-sharing-actions",
+  "conversationID": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "agentID": "agent-a9f57415d0614d078c6ad21ad9602c36",
+  "asanaTask": "1221195693262874",
+  "sourceBase": "16068fa0fb406f565214f87819b51fddab380b86",
+  "branch": "next/action-catalog-4343abda",
+  "sourceFiles": {
+    "action.go": "f6c0aad4a1c25d131dfd8b2b5e7954c26f0bfa3b727c8b48b1e9d90172035f25",
+    "actions_builtin_sharing.go": "36bfe46f3b788c07d0dfda15ed357b16875bacc3f716131bf2965fbe6d6da81d",
+    "actions_std.go": "f11db6c2b8aa99fe2c4f46ac0e135896488ce1e9014fdb93dd25f306b61ccfb2",
+    "builtin_sharing_native_test.go": "ce990373b00529ec65a6d1155f0b949d42730819490fc6a57b349e80b6f37347",
+    "internal/language/analysis/analyzer.go": "1ed9a183e5a46c991dea23ca1692e7ebae7f43b665a112b2afee754484878d8f",
+    "internal/language/schema/generated_registry.go": "76b0ade2a2a34dfd43caa985f2b52fa4dfb6f09c9f7fc88c17f86b9e24f4511a",
+    "semantic_import_planner.go": "acdc7cb0697ac50703c7f2ed4445225250a49ad4cf98dc8e688b989e4fcadfe8",
+    "text_parameter_codec.go": "3bb442f15d64c9dfb82b4033ca131476916df5b998eeded40ac8f1f981bbfc0e",
+    "tests/apple-builtin-sharing-metadata-20261205.json": "7fe15314973a06e6223d578c67feb49ac764825c37396bedd9eca41325fc317b",
+    "tests/apple-builtin-sharing-native-probe-20261205.js": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+    "docs/apple-runtime/builtins-sharing-20261205.md": "e9cde60b3cde3f64ee32ec169af6c157e44dd283f62265011d14df0d61971522"
+  },
+  "sourceIntegration": "Apply additive diff to qualified Books-corrected lineage. Both existing Books cache invalidation bodies remain unmodified; original primary owns final shared integration.",
+  "host": "scaleway-mac2",
+  "toolchain": "go1.26.5 darwin/arm64",
+  "GOCACHE": "/Users/m1/caches/cherri-next-action-catalog-4343abda",
+  "commands": [
+    {
+      "stage": "build",
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "build",
+        "-p",
+        "2",
+        "-o",
+        "/Users/m1/builds/cherri-next-action-catalog-4343abda-evidence/cherri",
+        "."
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T21:20:20.051138+00:00"
+    },
+    {
+      "stage": "catalog",
+      "command": [
+        "/Users/m1/builds/cherri-next-action-catalog-4343abda-evidence/cherri",
+        "--actions-json"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T21:20:20.468932+00:00"
+    },
+    {
+      "stage": "schema",
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "run",
+        "-p",
+        "2",
+        "./tools/language-schema",
+        "--verify-generated"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T21:20:20.685235+00:00"
+    },
+    {
+      "stage": "focused",
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "test",
+        "-p",
+        "2",
+        "-run",
+        "^TestAppleBuiltinSharing",
+        "-count=1",
+        "-json",
+        "."
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T21:20:42.525071+00:00"
+    }
+  ],
+  "testResults": {
+    "named": 267,
+    "leaves": 236,
+    "parents": 31,
+    "failures": 0,
+    "skips": 0,
+    "unterminated": [],
+    "strictWholeTreeImportCells": 200
+  },
+  "catalogEntries": 551,
+  "catalogSHA256": "b87af9b869fa8732bb59b39fb04285494d36aeeaedacd653c53ae8d06c7cf58a",
+  "binarySHA256": "b06dfb4476597914dbefb25fccb04a5db2cb5b7bd677fd0ea3ab2c2708598002",
+  "rawGoTestEvidence": "docs/apple-runtime/evidence/builtins-sharing-20261205-go-test.jsonl.gz",
+  "rawGoTestSHA256": "f412a43576c3771119fd83318d2089df4c1630a1886febe4bcb198409ab50c9c",
+  "nativeStateEvidence": "tests/apple-builtin-sharing-metadata-20261205.json",
+  "nativeImgurCases": 8,
+  "nativeImgurExactPreservationCases": 7,
+  "nativeImgurObservedNormalizationCases": 1,
+  "dropboxNativeCurrentParameterEnumeration": "unavailable: original probe error retained; metadata-qualified only",
+  "providerActionExecution": "NOT_RUN",
+  "accountMutation": "NOT_PERFORMED",
+  "signing": "NOT_RUN",
+  "deviceAcceptance": "NOT_RUN",
+  "earlierFailures": [
+    "Initial mac-storage command routing exited64 before Go execution; wrapper is Xcode-specific and was not modified.",
+    "First focused run exposed two Ask validation leaves and two dynamic enum import leaves.",
+    "Second focused run fixed Ask and native enum carrier; two dynamic enum import leaves still failed.",
+    "Diagnostic isolated Legacy rawRef enum failure. Final exact Imgur renderer delegation repaired both leaves without weakening assertions."
+  ]
+}
