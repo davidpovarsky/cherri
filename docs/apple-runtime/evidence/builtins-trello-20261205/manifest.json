@@ -351,6 +351,10 @@
     "trello-planner-presence-final-peer-review.json": {
       "sha256": "41152429f0d060de41dcbdc98c1a69cba4e81b362c319577ba8b975ab17a70f0",
       "bytes": 3460
+    },
+    "root-trello-independent-review.json": {
+      "sha256": "ba38359330309ca00509ac800c4e11ba6f93a1884afe0e3cce1fcdfbf4c1fa2d",
+      "bytes": 3607
     }
   },
   "review_patch_packaging": {
@@ -366,6 +370,11 @@
   "independent_peer_review": {
     "path": "trello-planner-presence-final-peer-review.json",
     "decision": "ACCEPTED_WITH_BOUNDED_SCOPE",
+    "tests_replayed": false
+  },
+  "root_review": {
+    "path": "root-trello-independent-review.json",
+    "decision": "ACCEPTED_SCOPED_COMPONENT",
     "tests_replayed": false
   }
 }
