@@ -1,0 +1,22 @@
+package lower
+
+import (
+	"github.com/electrikmilk/cherri/internal/language/source"
+	"github.com/electrikmilk/cherri/internal/language/syntax"
+)
+
+// EnableNestedVisualSourceOrigins is the explicit version-two preview opt-in.
+// The original version-one enrollment remains unchanged. This map contains
+// original authored pointers only; lowering copies cannot acquire an origin
+// by sharing offsets, and module declarations remain outside this document.
+func (l *Lowerer) EnableNestedVisualSourceOrigins(program *syntax.Program) {
+	l.visualSourceCalls = make(map[*syntax.CallExpr]source.Span)
+	if program == nil {
+		return
+	}
+	syntax.VisitNestedVisualSourceCalls(program, func(call *syntax.CallExpr) {
+		if call.Span.Document == program.Span.Document {
+			l.visualSourceCalls[call] = call.Span
+		}
+	})
+}

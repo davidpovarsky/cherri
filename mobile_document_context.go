@@ -25,12 +25,13 @@ type mobileDocumentContext struct {
 }
 
 type mobileDocumentCompileRequest struct {
-	Source       string                 `json:"source"`
-	Name         string                 `json:"name"`
-	Mode         string                 `json:"mode"`
-	BuildProfile BuildProfile           `json:"buildProfile"`
-	Signed       bool                   `json:"signed"`
-	Document     *mobileDocumentContext `json:"document,omitempty"`
+	Source                  string                 `json:"source"`
+	Name                    string                 `json:"name"`
+	Mode                    string                 `json:"mode"`
+	BuildProfile            BuildProfile           `json:"buildProfile"`
+	Signed                  bool                   `json:"signed"`
+	Document                *mobileDocumentContext `json:"document,omitempty"`
+	PreviewSourceMapVersion int                    `json:"previewSourceMapVersion,omitempty"`
 }
 
 func validateMobileDocumentContext(document *mobileDocumentContext) error {
@@ -66,7 +67,7 @@ func compileDocumentForMobile(requestJSON string) mobileCompileResponse {
 		return mobileCompileResponse{OK: false, Error: "NATIVE_DOCUMENT_REQUEST_INVALID: trailing data"}
 	}
 	return compileForMobileDocumentWithOptions(request.Source, request.Name, request.Mode, request.Signed,
-		CompileOptions{BuildProfile: request.BuildProfile}, request.Document)
+		CompileOptions{BuildProfile: request.BuildProfile, PreviewSourceMapVersion: request.PreviewSourceMapVersion}, request.Document)
 }
 
 // The existing bounded cache is shared with language-service analysis.

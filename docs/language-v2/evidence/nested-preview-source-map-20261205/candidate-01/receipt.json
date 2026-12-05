@@ -1,0 +1,44 @@
+{
+  "command": [
+    "/Users/m1/toolchains/cherri-go1.24.13-20261130/go/bin/go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=120s",
+    "-run",
+    "^(TestNextNestedPreview|TestP15RP41|TestP15BRG28NativeDocument|TestP15RP52EntrypointSourceBoundaries)",
+    "."
+  ],
+  "exit": 1,
+  "duration_s": 12.173,
+  "source_parent": "ea1242e099cdc0b52bca5d131579806436a27fc7",
+  "test_sha256": "03ced610e53981129ca708605e676eadb451d3d187ceddbfb028deccac45be34",
+  "stderr": "",
+  "named_counts": {
+    "pass": 160,
+    "fail": 2,
+    "skip": 0
+  },
+  "failures": [
+    {
+      "Time": "2026-12-05T22:28:03.506498+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewExcludedContexts/copy",
+      "Elapsed": 0.01
+    },
+    {
+      "Time": "2026-12-05T22:28:03.56418+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewExcludedContexts",
+      "Elapsed": 0.1
+    },
+    {
+      "Time": "2026-12-05T22:28:03.987394+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Elapsed": 1.3519999999999999
+    }
+  ]
+}
