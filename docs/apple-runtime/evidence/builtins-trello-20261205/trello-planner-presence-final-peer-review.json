@@ -1,0 +1,43 @@
+{
+  "reviewerAgentID": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "conversationID": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "task": "1221195886530294",
+  "decision": "ACCEPTED_WITH_BOUNDED_SCOPE",
+  "scope": "Independent source review and delegated single-writer changes for exactly the Trello enum attachment dispatch, absent-parameters candidate admission, and Trello-only absence provenance guard. No review claim for the full unrelated catalog.",
+  "sources": {
+    "semantic_import_planner.go": "14561f6166a34c6b439065ee3ecca3c2103dade7b05190cd6c7e43d4155252e5",
+    "trello_import_presence.go": "47e2bb7d6918382a00c89e0124735594d2410633f1050ada744b16365c2e6257",
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+    "trello_import_presence_test.go": "3447a7ad1d15f4e1d57e374eb4f6df15051d9dba8b647ef3b946f21f924baeb7"
+  },
+  "findings": [
+    "Exact Trello ID/key helper extends only the already established Imgur attachment dispatch; ordinary named references retain the native attachment carrier.",
+    "Absent-parameter admission requires exact lookup identifier, originally absent and empty parameters, and unique identifier plus empty semantic hash in the complete original document.",
+    "Presence metadata requires a nonempty exact semantic hash, AbsentUUID true, empty Meta, and no duplicate identity. Application happens before generic UUID restoration and leaves any newly added UUID, metadata, semantic parameter, or nonempty dictionary intact.",
+    "Reviewer found present-false marker could fall through to generic AbsentUUID. Final helper rejects that entire entry. Owner also closes mixed marked/unmarked duplicate fallthrough; source index only rejects ambiguity and never establishes restoration authority.",
+    "The final execution receipt was read directly through Sentinel and its source pins match the reviewed/handed-off source. Receipt records exact final cohort710 run710PASS0FAIL0SKIP,528 strict import cells, build/catalog/diff-check exits0, and no tracked deletions afterward."
+  ],
+  "handoffs": [
+    {
+      "path": "evidence/trello-planner-handoff.json",
+      "sha256": "fe96824460331e36b1c50731ebecd76acaafc85c159eb75e401ce110b73ea68c"
+    },
+    {
+      "path": "evidence/trello-presence-planner-handoff.json",
+      "sha256": "f012b08246370721f2eb15d08a385b3cbb05f70dc4850796da03d247488c4527"
+    }
+  ],
+  "ownerQualification": {
+    "receipt": "/Users/m1/builds/cherri-next-trello-4343abda/evidence/trello-qualification-final-07.json",
+    "rawStdoutSHA256": "1e221b60adcece48b729f029fe1a34ee98d09577a3edd7cf52f276ad40e8a2e0",
+    "binarySHA256": "0cbf8798f32d80b9bea9c11fa9c81915970d0d03fcc96e211cb8d93cd76e6c7d",
+    "receiptSHA256": "4523faca3cdddeec8f71608b0776fbfacc88471fc5a91a00f6210c921193fda0"
+  },
+  "limits": [
+    "No compiler, catalog, Apple provider, or native test was run or rerun by this reviewer.",
+    "The710 count includes Go parent methods and named subcases; it is not710 product requirements or runtime executions.",
+    "Final raw1.19MB stdout was not independently rehashed by this reviewer after a Mac2 script transport error. The directly read execution receipt binds its hash, actual command exits and unchanged source pins.",
+    "Trello provider execution remains NOT_RUN. No fullCI,56/179 acceptance-matrix, device UI, signing, TestFlight or release acceptance is asserted."
+  ],
+  "reviewedAt": "2026-12-05T22:44:57.315454+00:00"
+}
