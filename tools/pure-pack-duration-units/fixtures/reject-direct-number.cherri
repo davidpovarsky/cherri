@@ -1,0 +1,3 @@
+#include '../duration_units.cherri'
+const event = "public synthetic event placeholder"
+const changed = pureSetEventDurationQuantity(event, 1.25)
