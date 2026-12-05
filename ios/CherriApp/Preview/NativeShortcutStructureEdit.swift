@@ -240,10 +240,18 @@ struct NativeShortcutStructureEditor {
     }
 
     func canDuplicate(_ index: Int) -> Bool {
-        guard canEdit(index), ordinary.contains(index),
+        guard canEdit(index), let range = ranges[index] else { return false }
+        if range.count > 1 {
+            // A group is duplicated as one exact authored region, including
+            // branches and any exclusively owned generated header values.
+            return groupRegions[index] != nil
+        }
+        guard ordinary.contains(index),
               let params = try? Self.parameters(actions[index]),
-              params["UUID"] == nil, params["CustomOutputName"] == nil else { return false }
-        return true
+              params["CustomOutputName"] == nil else { return false }
+        // UUID-producing statements require authored source and a subsequent
+        // compiler proof. Keep the legacy graph-only contract unchanged.
+        return params["UUID"] == nil || mode == "v2" || sourceRequired
     }
 
     func neighbor(of index: Int, after: Bool) -> Int? {
@@ -296,12 +304,15 @@ struct NativeShortcutStructureEditor {
                 updatedSource = try decodeSource(bytes)
             }
         case .duplicate(let index):
-            guard canDuplicate(index) else { throw NativeStructureError.unsupported }
-            reordered.insert(actions[index], at: index + 1)
+            guard canDuplicate(index), let range = ranges[index] else {
+                throw NativeStructureError.unsupported
+            }
+            reordered.insert(contentsOf: try duplicatedActions(in: range), at: range.upperBound)
+            try rebaseGeneratedNumberNames(&reordered, duplicating: range)
             if mode == "v2" || sourceRequired {
-                let range = try line(index).range
+                let region = try sourceRegion(index).range
                 var bytes = sourceBytes
-                bytes.insert(contentsOf: Array(sourceBytes[range]), at: range.upperBound)
+                bytes.insert(contentsOf: Array(sourceBytes[region]), at: region.upperBound)
                 updatedSource = try decodeSource(bytes)
             }
         }
@@ -310,6 +321,137 @@ struct NativeShortcutStructureEditor {
         let expected = try Self.canonical(expectedRoot)
         let plist = try PropertyListSerialization.data(fromPropertyList: expectedRoot, format: .binary, options: 0)
         return Plan(source: updatedSource, candidatePlist: plist, expected: expected)
+    }
+
+    /// This graph is only the expected result for verification. The app still
+    /// recompiles the original source slice and publishes only that result.
+    /// Remap owned identities and actual ActionOutput tokens; identity-named
+    /// dictionary fields and references to actions outside the copy stay exact.
+    private func duplicatedActions(in range: Range<Int>) throws -> [[String: Any]] {
+        var outputIDs: [String: String] = [:]
+        var groupIDs: [String: String] = [:]
+        var occupiedOutputs = Set<String>()
+        var occupiedGroups = Set<String>()
+        for action in actions {
+            let parameters = try Self.parameters(action)
+            if let id = parameters["UUID"] as? String { occupiedOutputs.insert(id.lowercased()) }
+            if let id = parameters["GroupingIdentifier"] as? String { occupiedGroups.insert(id) }
+        }
+        func freshIdentity(occupied: inout Set<String>, foldCase: Bool) -> String {
+            while true {
+                let value = UUID().uuidString
+                if occupied.insert(foldCase ? value.lowercased() : value).inserted { return value }
+            }
+        }
+        for action in actions[range] {
+            let parameters = try Self.parameters(action)
+            if let id = parameters["UUID"] as? String {
+                outputIDs[id.lowercased()] = freshIdentity(occupied: &occupiedOutputs, foldCase: true)
+            }
+            if let id = parameters["GroupingIdentifier"] as? String, groupIDs[id] == nil {
+                groupIDs[id] = freshIdentity(occupied: &occupiedGroups, foldCase: false)
+            }
+        }
+        func remap(_ value: Any, isActionParameters: Bool = false) throws -> Any {
+            if let dictionary = value as? [String: Any] {
+                var result: [String: Any] = [:]
+                for (key, item) in dictionary { result[key] = try remap(item) }
+                if !isActionParameters, let old = try Self.actionOutputUUID(dictionary),
+                   let replacement = outputIDs[old] {
+                    result["OutputUUID"] = replacement
+                }
+                return result
+            }
+            if let list = value as? [Any] { return try list.map { try remap($0) } }
+            return value
+        }
+        return try actions[range].map { action in
+            var result = action
+            if action["WFWorkflowActionParameters"] != nil {
+                let parameters = try Self.parameters(action)
+                guard var copy = try remap(parameters, isActionParameters: true) as? [String: Any] else {
+                    throw NativeStructureError.invalidGraph
+                }
+                if let old = parameters["UUID"] as? String { copy["UUID"] = outputIDs[old.lowercased()] }
+                if let old = parameters["GroupingIdentifier"] as? String { copy["GroupingIdentifier"] = groupIDs[old] }
+                result["WFWorkflowActionParameters"] = copy
+            }
+            return result
+        }
+    }
+
+    /// V2's nextAutoNumberOutputName assigns Number, Number1, ... globally.
+    /// Renumber only when every such Number owner is a proved group-header
+    /// prelude and the complete original ordinal sequence is known. Authored,
+    /// hidden or incomplete intervals keep the strict unchanged-name proof.
+    private func rebaseGeneratedNumberNames(_ reordered: inout [[String: Any]],
+                                            duplicating range: Range<Int>) throws {
+        func ordinal(_ name: String) -> Int? {
+            if name == "Number" { return 0 }
+            guard name.hasPrefix("Number"), let value = Int(name.dropFirst(6)),
+                  value > 0, name == "Number" + String(value) else { return nil }
+            return value
+        }
+        func label(_ value: Int) -> String { value == 0 ? "Number" : "Number" + String(value) }
+        var proven = Set<Int>()
+        for opener in groupRegions.keys {
+            guard let owned = ranges[opener], owned.lowerBound < opener else { continue }
+            for index in owned.lowerBound..<opener {
+                let params = try Self.parameters(actions[index])
+                if try Self.identifier(actions[index]) == "is.workflow.actions.number",
+                   let name = params["CustomOutputName"] as? String, ordinal(name) != nil {
+                    proven.insert(index)
+                }
+            }
+        }
+        var numbered: [(index: Int, ordinal: Int)] = []
+        for (index, action) in actions.enumerated() {
+            let params = try Self.parameters(action)
+            if try Self.identifier(action) == "is.workflow.actions.number",
+               let name = params["CustomOutputName"] as? String, let number = ordinal(name) {
+                numbered.append((index, number))
+            }
+        }
+        let copied = numbered.filter { range.contains($0.index) }
+        guard !copied.isEmpty, Set(numbered.map(\.index)) == proven,
+              numbered.enumerated().allSatisfy({ $0.offset == $0.element.ordinal }) else { return }
+        var positions = numbered.map { $0.index >= range.upperBound ? $0.index + range.count : $0.index }
+        positions += copied.map { range.upperBound + $0.index - range.lowerBound }
+        positions.sort()
+        var renamed: [String: (old: String, new: String)] = [:]
+        for (number, index) in positions.enumerated() {
+            var params = try Self.parameters(reordered[index])
+            guard let uuid = params["UUID"] as? String,
+                  let old = params["CustomOutputName"] as? String else {
+                throw NativeStructureError.invalidGraph
+            }
+            let new = label(number)
+            if old != new {
+                renamed[uuid.lowercased()] = (old, new)
+                params["CustomOutputName"] = new
+                reordered[index]["WFWorkflowActionParameters"] = params
+            }
+        }
+        func references(_ value: Any, isActionParameters: Bool = false) throws -> Any {
+            if let dictionary = value as? [String: Any] {
+                var result: [String: Any] = [:]
+                for (key, item) in dictionary { result[key] = try references(item) }
+                if !isActionParameters, let id = try Self.actionOutputUUID(dictionary),
+                   let replacement = renamed[id], let name = dictionary["OutputName"] {
+                    guard let name = name as? String, name == replacement.old else {
+                        throw NativeStructureError.invalidGraph
+                    }
+                    result["OutputName"] = replacement.new
+                }
+                return result
+            }
+            if let list = value as? [Any] { return try list.map { try references($0) } }
+            return value
+        }
+        for index in reordered.indices where reordered[index]["WFWorkflowActionParameters"] != nil {
+            reordered[index]["WFWorkflowActionParameters"] = try references(
+                Self.parameters(reordered[index]), isActionParameters: true)
+        }
     }
 
     private func sourceRegion(_ index: Int) throws -> (range: Range<Int>, indent: [UInt8]) {

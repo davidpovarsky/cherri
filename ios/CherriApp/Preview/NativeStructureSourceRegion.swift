@@ -47,7 +47,7 @@ struct NativeStructureSourceRegion: Equatable {
             let head = trimmed(start..<pair.open)
             let kind: Kind
             if hasKeyword(head, "if") { kind = .conditional }
-            else if hasKeyword(head, "repeat") { kind = .repeating }
+            else if hasKeyword(head, "repeat") || hasKeyword(head, "for") { kind = .repeating }
             else if hasKeyword(head, "menu") { kind = .menu }
             else { continue }
             guard let openLineEnd = endOfLine(pair.open), openLineEnd < pair.close,
