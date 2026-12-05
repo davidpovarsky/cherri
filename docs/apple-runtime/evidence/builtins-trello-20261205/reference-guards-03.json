@@ -1,0 +1,41 @@
+{
+  "started_utc": "2026-12-05T22:24:19.680381+00:00",
+  "argv": [
+    "/Users/m1/toolchains/go1.26.5/bin/go",
+    "test",
+    "-json",
+    "-count=1",
+    "-parallel=1",
+    "-timeout=90s",
+    "-run",
+    "^TestAppleBuiltinTrello(RejectsInvalidArguments|WorkflowReferences)$",
+    "."
+  ],
+  "source_hashes": {
+    "actions_builtin_trello.go": "8e3333edd0c3257caa3c83f8f478c8c074b6e6182e6a49eeef7314dad627908b",
+    "action.go": "d4bc4dcc6d78c4f0bf1e80cc84dfa9f6b43d64652d1245552abee2b38ee27022",
+    "internal/language/analysis/analyzer.go": "10c7304651da7c28e078a850bbe4a266e8b0d4e1b83d19088e2133b993019bc4",
+    "internal/language/analysis/trello_reference_args.go": "c8c2d4661d55928abeef4d36e030646a945fae3042829a1b9140b421bee6a794",
+    "builtin_trello_native_test.go": "778f0058f5910288068a5448ff1ceed3def7c4760cdb153e1d460f53e4cca5e3",
+    "semantic_import_planner.go": "4ddfa795f0cdc0d37b18a065ed4ee2e6681ac5280aa9e61ab518d3b369e09bef"
+  },
+  "exit": 0,
+  "finished_utc": "2026-12-05T22:24:45.092789+00:00",
+  "counts": {
+    "run": 60,
+    "pass": 60,
+    "fail": 0,
+    "skip": 0
+  },
+  "failed_tests": [],
+  "files": {
+    "reference-guards-03.jsonl": {
+      "bytes": 70567,
+      "sha256": "ae3baf54bc470ed988b0f67f981f9a18f0a834f07b5086ff1761ec6f4632a684"
+    },
+    "reference-guards-03.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

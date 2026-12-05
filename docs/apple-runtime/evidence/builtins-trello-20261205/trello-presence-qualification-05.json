@@ -1,0 +1,81 @@
+{
+  "start": "2026-12-05T22:38:12.090207+00:00",
+  "source": {
+    "trello_import_presence.go": "47e2bb7d6918382a00c89e0124735594d2410633f1050ada744b16365c2e6257",
+    "trello_import_presence_test.go": "3447a7ad1d15f4e1d57e374eb4f6df15051d9dba8b647ef3b946f21f924baeb7",
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+    "semantic_import_planner.go": "14561f6166a34c6b439065ee3ecca3c2103dade7b05190cd6c7e43d4155252e5",
+    "builtin_trello_native_test.go": "778f0058f5910288068a5448ff1ceed3def7c4760cdb153e1d460f53e4cca5e3"
+  },
+  "commands": [
+    {
+      "name": "presence-focused-05",
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "test",
+        "-json",
+        "-count=1",
+        "-parallel=1",
+        "-timeout=90s",
+        "-run",
+        "^TestAppleBuiltinTrello(AbsentParameters|PresenceLeaves)",
+        "."
+      ],
+      "start": "2026-12-05T22:38:12.091652+00:00",
+      "exit": 1,
+      "end": "2026-12-05T22:38:13.686271+00:00",
+      "tests": {
+        "run": 0,
+        "pass": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "failed": [],
+      "files": {
+        "presence-focused-05.jsonl": {
+          "sha256": "1b06abb20184ef17644e180488829e3a409a95b00753582da43cc09ce8f8cad9",
+          "bytes": 2951
+        },
+        "presence-focused-05.stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "name": "original-absent-gate-05",
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "test",
+        "-json",
+        "-count=1",
+        "-parallel=1",
+        "-timeout=90s",
+        "-run",
+        "^TestAppleBuiltinTrelloCompileAndRoundTrip$/^items_default_absent$",
+        "."
+      ],
+      "start": "2026-12-05T22:38:13.686655+00:00",
+      "exit": 1,
+      "end": "2026-12-05T22:38:14.808176+00:00",
+      "tests": {
+        "run": 0,
+        "pass": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "failed": [],
+      "files": {
+        "original-absent-gate-05.jsonl": {
+          "sha256": "8bd282d15f44f4cd0a178af90053368279ea93d196ff143fc89b754234fec8b0",
+          "bytes": 2949
+        },
+        "original-absent-gate-05.stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  ],
+  "end": "2026-12-05T22:38:14.808651+00:00"
+}

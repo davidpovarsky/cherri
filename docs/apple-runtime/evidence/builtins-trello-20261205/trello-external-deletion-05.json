@@ -1,0 +1,60 @@
+{
+  "at": "2026-12-05T22:39:29.435192+00:00",
+  "incident": "External deletion of seven tracked paths; no deletion by this agent",
+  "base": "c1b2789f2085dc6391bdebdc310499d6f831793b",
+  "status_before": " M action.go\n M actions_std.go\n D derived_uuid_test.go\n D docs/apple-runtime/macos-27/derived-comparison-manifest.json\n D docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/README.md\n D docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/originals-manifest.json\n D docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/originals.zip\n D docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/process.original.json\n D docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/root-admission.original.json\n M import_provenance.go\n M internal/language/analysis/analyzer.go\n M internal/language/schema/generated_registry.go\n M semantic_import_planner.go\n M text_parameter_codec.go\n M tools/language-schema/main.go\n?? actions_builtin_trello.go\n?? builtin_trello_native_test.go\n?? docs/apple-runtime/builtins-trello-20261205.md\n?? docs/apple-runtime/evidence/builtins-trello-20261205/\n?? internal/language/analysis/trello_reference_args.go\n?? tests/apple-builtin-trello-metadata-20261205.json\n?? trello_import_presence.go\n?? trello_import_presence_test.go\n",
+  "missing": [
+    "derived_uuid_test.go",
+    "docs/apple-runtime/macos-27/derived-comparison-manifest.json",
+    "docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/README.md",
+    "docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/originals-manifest.json",
+    "docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/originals.zip",
+    "docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/process.original.json",
+    "docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/root-admission.original.json"
+  ],
+  "restore": [
+    {
+      "file": "derived_uuid_test.go",
+      "bytes": 13966,
+      "sha256": "818bed8e5c4f9b9004a7d74931fc412b59c728843a61b97c6ebe22ac3799aeb7",
+      "source": "c1b2789f2085dc6391bdebdc310499d6f831793b:derived_uuid_test.go"
+    },
+    {
+      "file": "docs/apple-runtime/macos-27/derived-comparison-manifest.json",
+      "bytes": 1243,
+      "sha256": "6d2b7be962386ae3339ba99c4c4f19cb57b7514638493e932085f29f138415b2",
+      "source": "c1b2789f2085dc6391bdebdc310499d6f831793b:docs/apple-runtime/macos-27/derived-comparison-manifest.json"
+    },
+    {
+      "file": "docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/README.md",
+      "bytes": 969,
+      "sha256": "c4215bd3d91d21b87238e550119fc5e99a52716a6218e47ed7ddc27a06b3d4bb",
+      "source": "c1b2789f2085dc6391bdebdc310499d6f831793b:docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/README.md"
+    },
+    {
+      "file": "docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/originals-manifest.json",
+      "bytes": 5403,
+      "sha256": "3d53c68c5c7d30297f153cf911f2e3b74ce7c49334d1570e46ae9be1ef52a25d",
+      "source": "c1b2789f2085dc6391bdebdc310499d6f831793b:docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/originals-manifest.json"
+    },
+    {
+      "file": "docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/originals.zip",
+      "bytes": 263524,
+      "sha256": "92a14b228a3281a1b2f4897b0cc239e32011633bbfdb9d15642f5a5081274d3f",
+      "source": "c1b2789f2085dc6391bdebdc310499d6f831793b:docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/originals.zip"
+    },
+    {
+      "file": "docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/process.original.json",
+      "bytes": 5774,
+      "sha256": "670a8f8916dd10d87cd98c50517cba044d6d39ab506a92e4872462845f2dbd9c",
+      "source": "c1b2789f2085dc6391bdebdc310499d6f831793b:docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/process.original.json"
+    },
+    {
+      "file": "docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/root-admission.original.json",
+      "bytes": 2368,
+      "sha256": "348ce0ab4fc61dc6a36d69c57e566e968d4bab7a6c632902bd75ef339b0444ea",
+      "source": "c1b2789f2085dc6391bdebdc310499d6f831793b:docs/language-v2/evidence/p15-derived-ledgers-s57b6-20261123/root-admission.original.json"
+    }
+  ],
+  "remaining_deleted": ""
+}

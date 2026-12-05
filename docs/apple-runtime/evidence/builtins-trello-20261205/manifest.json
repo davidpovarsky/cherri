@@ -1,0 +1,380 @@
+{
+  "schema": "cherri-native-trello-component/1",
+  "created_at": "2026-12-05T22:44:18.997178+00:00",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "agent_id": "agent-a9f57415d0614d078c6ad21ad9602c36",
+  "branch": "next/trello-catalog-4343abda",
+  "base": "c1b2789f2085dc6391bdebdc310499d6f831793b",
+  "source": {
+    "action.go": {
+      "sha256": "d4bc4dcc6d78c4f0bf1e80cc84dfa9f6b43d64652d1245552abee2b38ee27022",
+      "bytes": 58041
+    },
+    "actions_builtin_trello.go": {
+      "sha256": "8e3333edd0c3257caa3c83f8f478c8c074b6e6182e6a49eeef7314dad627908b",
+      "bytes": 8542
+    },
+    "actions_std.go": {
+      "sha256": "a985155f9e48c00475a9c6f84f28691740e0d5a5fd0ae2c8ee47aac2d7808e33",
+      "bytes": 121520
+    },
+    "internal/language/analysis/analyzer.go": {
+      "sha256": "10c7304651da7c28e078a850bbe4a266e8b0d4e1b83d19088e2133b993019bc4",
+      "bytes": 78240
+    },
+    "internal/language/analysis/trello_reference_args.go": {
+      "sha256": "c8c2d4661d55928abeef4d36e030646a945fae3042829a1b9140b421bee6a794",
+      "bytes": 1105
+    },
+    "internal/language/schema/generated_registry.go": {
+      "sha256": "5725ac9ec5dba408860ff63643a090a6bb3efd07a6476341077a2c98492b76d7",
+      "bytes": 797310
+    },
+    "text_parameter_codec.go": {
+      "sha256": "d3c217dd202b6e7531647cbfce39cfb302f3685d4786dd4eec221eb36ba7a10d",
+      "bytes": 1811
+    },
+    "tools/language-schema/main.go": {
+      "sha256": "dcf90f5e01f5ad4d1882fb5a57b57a1cfe5f0dc1b05daab25a7c9d57e02ae123",
+      "bytes": 28361
+    },
+    "semantic_import_planner.go": {
+      "sha256": "14561f6166a34c6b439065ee3ecca3c2103dade7b05190cd6c7e43d4155252e5",
+      "bytes": 130804
+    },
+    "import_provenance.go": {
+      "sha256": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+      "bytes": 19975
+    },
+    "trello_import_presence.go": {
+      "sha256": "47e2bb7d6918382a00c89e0124735594d2410633f1050ada744b16365c2e6257",
+      "bytes": 4128
+    },
+    "trello_import_presence_test.go": {
+      "sha256": "3447a7ad1d15f4e1d57e374eb4f6df15051d9dba8b647ef3b946f21f924baeb7",
+      "bytes": 13209
+    },
+    "builtin_trello_native_test.go": {
+      "sha256": "778f0058f5910288068a5448ff1ceed3def7c4760cdb153e1d460f53e4cca5e3",
+      "bytes": 25149
+    },
+    "tests/apple-builtin-trello-metadata-20261205.json": {
+      "sha256": "d77537cad4009715f1bb624316d85f50f8a7c6f9400f8a14ff722884318c8ace",
+      "bytes": 19645
+    }
+  },
+  "final_qualification": {
+    "path": "trello-qualification-final-07.json",
+    "sha256": "4523faca3cdddeec8f71608b0776fbfacc88471fc5a91a00f6210c921193fda0"
+  },
+  "final_tests": {
+    "run": 710,
+    "pass": 710,
+    "fail": 0,
+    "skip": 0
+  },
+  "unique_named_events": 710,
+  "strict_native_import_cells": 528,
+  "native_parameter_checks_retained": 20,
+  "catalog_count": 556,
+  "final_binary": {
+    "path": "/Users/m1/builds/cherri-next-trello-4343abda/bin/cherri-final-07",
+    "sha256": "0cbf8798f32d80b9bea9c11fa9c81915970d0d03fcc96e211cb8d93cd76e6c7d",
+    "bytes": 26527234
+  },
+  "provider_execution": "NOT_RUN",
+  "full_project_ci": "NOT_RUN; reserved original owner",
+  "release": "NOT_RUN",
+  "artifacts": {
+    "absence-before-source.zip": {
+      "sha256": "eeb59f3e28ae1f16831154be6d7e8d49b6ca91c2d48626ae40a64f8bc3e7f77f",
+      "bytes": 40768
+    },
+    "build-schema-01.json": {
+      "sha256": "bca183df14cf3faa23090c737d1f5691babf86b3b4b3d044da2621dc6ba7988a",
+      "bytes": 3386
+    },
+    "definition-output.json": {
+      "sha256": "f7f3bbe2aa86aff45b2d7337c0b4c03f7f966b49e209d18b1da20a2012fb38ad",
+      "bytes": 8756
+    },
+    "definition-probe.js": {
+      "sha256": "27a26d4e9353b5921830ca5e9fa1f687a2ccaa4ad5dcd8551991815ffdca5f0c",
+      "bytes": 7846
+    },
+    "definition-receipt.json": {
+      "sha256": "511de33d39acacf3120d39e52cc72b9b1230645a3f746672990ec79793c5b6c9",
+      "bytes": 1436
+    },
+    "definition.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "definition.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "dynamic-enum-before-receipt.json": {
+      "sha256": "f15cb025dcf96439b26005b94436aacfac117d49c46c942b77d52865dbe86fea",
+      "bytes": 1411
+    },
+    "dynamic-enum-before-source.json": {
+      "sha256": "e77aa0654023142d2db2bba162a53d7ac501f41e0047f509f8a20a419955c397",
+      "bytes": 1671
+    },
+    "dynamic-enum-before-source.zip": {
+      "sha256": "0efb93179f858f63ea6f78160212dfae0f3d0bd483182cd30bd59a9d52b2e372",
+      "bytes": 172705
+    },
+    "dynamic-enum-before.jsonl": {
+      "sha256": "c85bf300443636359536b8d68a91cca9b2e68323f9748796420917f4c622659a",
+      "bytes": 50871
+    },
+    "dynamic-enum-before.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-state-01/cases.json": {
+      "sha256": "fa936ab18602bdd8aab6bd083f2b00c4fe5343338860420b16a3f43de4cc91f1",
+      "bytes": 4088
+    },
+    "native-state-01/compile.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-state-01/compile.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-state-01/native-output.json": {
+      "sha256": "5aa3fbf88f3233f21d9dab1b5500fa0ccb06ae265de2ada187af46d74698e2cb",
+      "bytes": 8806
+    },
+    "native-state-01/native-state.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-state-01/native-state.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-state-01/probe.js": {
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+      "bytes": 7699
+    },
+    "native-state-01/receipt.json": {
+      "sha256": "95d3327c0bafd72f9aad1a8f7d3fe0f0b81df27a4889a9efa8d01c41e4c367c1",
+      "bytes": 4877
+    },
+    "native-state-01/workflow.cherri": {
+      "sha256": "3ce5433c85d83edc73ea1c728ead2bf63f6f1263de3906171e1f3d5b5316283e",
+      "bytes": 464
+    },
+    "native-state-01/workflow.shortcut": {
+      "sha256": "56de5b46a9fc062521a31b644e719ba72dd6f6bb98ac51b2b8c163e8f17ac6b7",
+      "bytes": 8265
+    },
+    "native-state-01/workflow_unsigned.shortcut": {
+      "sha256": "56de5b46a9fc062521a31b644e719ba72dd6f6bb98ac51b2b8c163e8f17ac6b7",
+      "bytes": 8265
+    },
+    "original-absent-gate-05.jsonl": {
+      "sha256": "8bd282d15f44f4cd0a178af90053368279ea93d196ff143fc89b754234fec8b0",
+      "bytes": 2949
+    },
+    "original-absent-gate-05.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "original-absent-gate-06.jsonl": {
+      "sha256": "03e1db262f0692b51a6dc233aeefd027585fdbac46c74b25cc18057338498b2c",
+      "bytes": 34552
+    },
+    "original-absent-gate-06.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "parameter-output.json": {
+      "sha256": "e27be6950728ad11f8b2df07f2b9b6309664fc3864c3530aed6ea1657931e147",
+      "bytes": 13104
+    },
+    "parameter-probe.js": {
+      "sha256": "0c93b13c5ef35f53fff0e8cdb4c4aabdddbf023f890b69745fd79139eb8f6991",
+      "bytes": 8223
+    },
+    "parameter-receipt.json": {
+      "sha256": "5edf7adf5a3f9f5a863673b79ff930195bc2fd2433522d87997f6b3751e3d9f9",
+      "bytes": 1157
+    },
+    "parameter.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "parameter.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "presence-focused-05.jsonl": {
+      "sha256": "1b06abb20184ef17644e180488829e3a409a95b00753582da43cc09ce8f8cad9",
+      "bytes": 2951
+    },
+    "presence-focused-05.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "presence-focused-06.jsonl": {
+      "sha256": "53b128faf0ddc37aa4ee69bfbf79ab0516b859a3d450653d2ca1373e9208600c",
+      "bytes": 139673
+    },
+    "presence-focused-06.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "presence-peer-red-04.json": {
+      "sha256": "d1e39d8a45ba49958238cf70562bfc68ea9a0c95a498f0fac4e59ddcdce1131b",
+      "bytes": 1522
+    },
+    "presence-peer-red-04.jsonl": {
+      "sha256": "e2b6976fe5462e0da18daab6c0a7b5c136d06af2ea98fc7bfafd803d3ad82d58",
+      "bytes": 4336
+    },
+    "presence-peer-red-04.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "presence-peer-red-source.zip": {
+      "sha256": "b5a486e7ae1403aafc566aaf310720a309f90a1b8e6e991ec5604d3d775ff989",
+      "bytes": 39651
+    },
+    "qualification-02.json": {
+      "sha256": "f58a08edbdecba9f478cfbf554fa8a715b4e1e353305cf98b8c98320de280c61",
+      "bytes": 4303
+    },
+    "reference-guards-03.json": {
+      "sha256": "4a4114e5fec5974f80015f75aa38eb4f6a223e2f5550d8e620ae8f1518ecc9a0",
+      "bytes": 1428
+    },
+    "reference-guards-03.jsonl": {
+      "sha256": "ae3baf54bc470ed988b0f67f981f9a18f0a834f07b5086ff1761ec6f4632a684",
+      "bytes": 70567
+    },
+    "reference-guards-03.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "trello-before-guards-source.zip": {
+      "sha256": "ce16c1b53ff7b9caabd38dd83a19a227e7b720f129d44c807488a390b454ca3c",
+      "bytes": 171451
+    },
+    "trello-build-final-07.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "trello-build-final-07.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "trello-catalog-final-07.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "trello-catalog-final-07.stdout": {
+      "sha256": "3201f64da1abf4652e91f0ed0621de77716c5bd5ac36e0699523f68cd5edce02",
+      "bytes": 274833
+    },
+    "trello-diff-check-07.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "trello-diff-check-07.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "trello-external-deletion-05.json": {
+      "sha256": "a89be149aa57ab18876b4e3f24abdeaf9907a03b1b1a72c34fb7d1d3b8a8989a",
+      "bytes": 4248
+    },
+    "trello-final-source-hashes.json": {
+      "sha256": "334f48d03abdea6e543b0482beb32c94caf5001b4af2a4c6cfa69986501da067",
+      "bytes": 2012
+    },
+    "trello-planner-handoff.json": {
+      "sha256": "fe96824460331e36b1c50731ebecd76acaafc85c159eb75e401ce110b73ea68c",
+      "bytes": 2038
+    },
+    "trello-presence-planner-handoff.json": {
+      "sha256": "f012b08246370721f2eb15d08a385b3cbb05f70dc4850796da03d247488c4527",
+      "bytes": 1734
+    },
+    "trello-presence-proposal-02.json": {
+      "sha256": "692185f3bb2b52ebe70a7cf9a6a77e648a0312d2425aba0aa6611da6d50adfa2",
+      "bytes": 1223
+    },
+    "trello-presence-proposal.json": {
+      "sha256": "91016d62bab9d35307e7cbe28e67aae9b290bd4b266f180e346798f2bfde42ba",
+      "bytes": 936
+    },
+    "trello-presence-qualification-05.json": {
+      "sha256": "3d7b16b212613f68c8ec6c9dfea4137a21dfddb02d81ae4eeab85f8df24dd66a",
+      "bytes": 2475
+    },
+    "trello-presence-qualification-06.json": {
+      "sha256": "ddff6c7c446fb9654fb04fc7e85ca910af029bd351242e4846ce2223aa253503",
+      "bytes": 2680
+    },
+    "trello-qualification-final-07.json": {
+      "sha256": "4523faca3cdddeec8f71608b0776fbfacc88471fc5a91a00f6210c921193fda0",
+      "bytes": 5587
+    },
+    "trello-tests-02.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "trello-tests-02.stdout": {
+      "sha256": "d4c4e33ae0d2e0eacee4397a84a49acfc246efbf1e387bbf43b8958a51d303ce",
+      "bytes": 1093731
+    },
+    "trello-tests-final-07.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "trello-tests-final-07.stdout": {
+      "sha256": "1e221b60adcece48b729f029fe1a34ee98d09577a3edd7cf52f276ad40e8a2e0",
+      "bytes": 1192762
+    },
+    "trello-presence-review.patch.gz": {
+      "sha256": "6f3d7200f8c517c95057ff3f69360e992cde0ceccfbc7b578a1fbb6ac8e832e4",
+      "bytes": 2729,
+      "uncompressed_sha256": "288b45a9a808629ebbbb3d8107663a03b823e925f2f7627046eb55623477a92c",
+      "uncompressed_bytes": 8464
+    },
+    "trello-planner-presence-final-peer-review.json": {
+      "sha256": "41152429f0d060de41dcbdc98c1a69cba4e81b362c319577ba8b975ab17a70f0",
+      "bytes": 3460
+    },
+    "root-trello-independent-review.json": {
+      "sha256": "ba38359330309ca00509ac800c4e11ba6f93a1884afe0e3cce1fcdfbf4c1fa2d",
+      "bytes": 3607
+    }
+  },
+  "review_patch_packaging": {
+    "reason": "Literal unified diff context triggered git diff --cached --check whitespace diagnostics. Compressed original bytes without rewriting them; normal gate remains enabled.",
+    "failed_command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "failed_exit": 2
+  },
+  "independent_peer_review": {
+    "path": "trello-planner-presence-final-peer-review.json",
+    "decision": "ACCEPTED_WITH_BOUNDED_SCOPE",
+    "tests_replayed": false
+  },
+  "root_review": {
+    "path": "root-trello-independent-review.json",
+    "decision": "ACCEPTED_SCOPED_COMPONENT",
+    "tests_replayed": false
+  }
+}

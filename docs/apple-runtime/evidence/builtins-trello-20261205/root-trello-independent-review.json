@@ -1,0 +1,80 @@
+{
+  "schema": "cherri-next-independent-source-and-original-evidence-review/1",
+  "reviewer": "agent-4d23f274d98447498018dd5e4b04da69",
+  "at": "2026-12-05T22:47:18.034816+00:00",
+  "result": "ACCEPTED_SCOPED_COMPONENT",
+  "sourceHashes": {
+    "action.go": {
+      "sha256": "d4bc4dcc6d78c4f0bf1e80cc84dfa9f6b43d64652d1245552abee2b38ee27022",
+      "bytes": 58041
+    },
+    "actions_builtin_trello.go": {
+      "sha256": "8e3333edd0c3257caa3c83f8f478c8c074b6e6182e6a49eeef7314dad627908b",
+      "bytes": 8542
+    },
+    "actions_std.go": {
+      "sha256": "a985155f9e48c00475a9c6f84f28691740e0d5a5fd0ae2c8ee47aac2d7808e33",
+      "bytes": 121520
+    },
+    "internal/language/analysis/analyzer.go": {
+      "sha256": "10c7304651da7c28e078a850bbe4a266e8b0d4e1b83d19088e2133b993019bc4",
+      "bytes": 78240
+    },
+    "internal/language/analysis/trello_reference_args.go": {
+      "sha256": "c8c2d4661d55928abeef4d36e030646a945fae3042829a1b9140b421bee6a794",
+      "bytes": 1105
+    },
+    "internal/language/schema/generated_registry.go": {
+      "sha256": "5725ac9ec5dba408860ff63643a090a6bb3efd07a6476341077a2c98492b76d7",
+      "bytes": 797310
+    },
+    "text_parameter_codec.go": {
+      "sha256": "d3c217dd202b6e7531647cbfce39cfb302f3685d4786dd4eec221eb36ba7a10d",
+      "bytes": 1811
+    },
+    "tools/language-schema/main.go": {
+      "sha256": "dcf90f5e01f5ad4d1882fb5a57b57a1cfe5f0dc1b05daab25a7c9d57e02ae123",
+      "bytes": 28361
+    },
+    "semantic_import_planner.go": {
+      "sha256": "14561f6166a34c6b439065ee3ecca3c2103dade7b05190cd6c7e43d4155252e5",
+      "bytes": 130804
+    },
+    "import_provenance.go": {
+      "sha256": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+      "bytes": 19975
+    },
+    "trello_import_presence.go": {
+      "sha256": "47e2bb7d6918382a00c89e0124735594d2410633f1050ada744b16365c2e6257",
+      "bytes": 4128
+    },
+    "trello_import_presence_test.go": {
+      "sha256": "3447a7ad1d15f4e1d57e374eb4f6df15051d9dba8b647ef3b946f21f924baeb7",
+      "bytes": 13209
+    },
+    "builtin_trello_native_test.go": {
+      "sha256": "778f0058f5910288068a5448ff1ceed3def7c4760cdb153e1d460f53e4cca5e3",
+      "bytes": 25149
+    },
+    "tests/apple-builtin-trello-metadata-20261205.json": {
+      "sha256": "d77537cad4009715f1bb624316d85f50f8a7c6f9400f8a14ff722884318c8ace",
+      "bytes": 19645
+    }
+  },
+  "finalReceipt": "4523faca3cdddeec8f71608b0776fbfacc88471fc5a91a00f6210c921193fda0",
+  "reviewPatch": "288b45a9a808629ebbbb3d8107663a03b823e925f2f7627046eb55623477a92c",
+  "inspected": [
+    "Native definitions/schema/reference guards from actual metadata",
+    "Complete new presence helper plus exact provenance and planner hooks",
+    "Original negative safety assertions, new UUID/malformed/mixed duplicate controls",
+    "Final710namedPASS/528strictcells and actual finalbuild/catalog556receipt"
+  ],
+  "findings": [],
+  "reasoning": "Presence restoration is Trello-get-only, source-bound via unique mandatory identifier/semantic hash. Invalid requested entries skip generic absent-UUID recovery; current new UUID/metadata/semantic params remain untouched; duplicate original/current identities refuse. Unchanged full decoded-tree comparator proves actual XML/binary Legacy/V2 hybrid/lossless roundtrips.",
+  "limits": [
+    "Native20parameter observations belong to earlier recorded producer, not finalbinary",
+    "No Trello provider/account execution or delivery claimed",
+    "No global556Apple runtime coverage/full179/full56 acceptance",
+    "Reviewer tests0; all original RED and external-deletion setup failures retained"
+  ]
+}

@@ -233,6 +233,9 @@ func buildImportProvenance(recs []NativeActionRecord) map[string]any {
 		if absentShowKey != "" {
 			entry["AbsentShowKey"] = absentShowKey
 		}
+		if trelloAbsentParametersCandidate(recs, i) {
+			entry[trelloAbsentParametersKey] = true
+		}
 		entries = append(entries, entry)
 	}
 	return map[string]any{
@@ -307,14 +310,15 @@ func isUUIDReferencedInCompiledActions(compiled []any, skipIdx int, targetUUID s
 }
 
 type parsedProvEntry struct {
-	index         int
-	identifier    string
-	semanticHash  string
-	meta          map[string]any
-	absentCustom  bool
-	absentUUID    bool
-	absentTopSer  bool
-	absentShowKey string
+	index                  int
+	identifier             string
+	semanticHash           string
+	meta                   map[string]any
+	absentCustom           bool
+	absentUUID             bool
+	absentTopSer           bool
+	absentShowKey          string
+	trelloAbsentParameters bool
 }
 
 // applyImportProvenanceToCompiledActions restores metadata keys onto compiled actions. It is a
@@ -352,18 +356,23 @@ func applyImportProvenanceToCompiledActions(prov map[string]any, compiled []any)
 		absentUUID, _ := entryMap["AbsentUUID"].(bool)
 		absentTopSer, _ := entryMap["AbsentSerializationType"].(bool)
 		absentShowKey, _ := entryMap["AbsentShowKey"].(string)
+		trelloAbsentParameters, validTrelloPresence := parseTrelloAbsentParameters(entryMap, rawEntries)
+		if !validTrelloPresence {
+			continue
+		}
 		if len(meta) == 0 && !absentCustom && !absentUUID && !absentTopSer && absentShowKey == "" {
 			continue
 		}
 		entries = append(entries, &parsedProvEntry{
-			index:         idxv,
-			identifier:    ident,
-			semanticHash:  semHash,
-			meta:          meta,
-			absentCustom:  absentCustom,
-			absentUUID:    absentUUID,
-			absentTopSer:  absentTopSer,
-			absentShowKey: absentShowKey,
+			index:                  idxv,
+			identifier:             ident,
+			semanticHash:           semHash,
+			meta:                   meta,
+			absentCustom:           absentCustom,
+			absentUUID:             absentUUID,
+			absentTopSer:           absentTopSer,
+			absentShowKey:          absentShowKey,
+			trelloAbsentParameters: trelloAbsentParameters,
 		})
 	}
 
@@ -450,6 +459,9 @@ func applyImportProvenanceToCompiledActions(prov map[string]any, compiled []any)
 	for j, e := range matchedCompiled {
 		act, _ := compiled[j].(map[string]any)
 		if act == nil {
+			continue
+		}
+		if applyTrelloAbsentParameters(e, act, compiledIdents, compiledHashes) {
 			continue
 		}
 		params, _ := act["WFWorkflowActionParameters"].(map[string]any)
