@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "preparedAtUTC": "2026-12-05T23:59:34.683520+00:00",
+  "component": "Imported-module editor services",
+  "task": "1221196206809412",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "producerAgent": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "base": "284c145aae12778becb3aa4bcd52f7c0b972ac12",
+  "branch": "next/compiler-module-services-4343abda",
+  "intendedBaseBranch": "next/compiler-nested-import-4343abda",
+  "status": "BOUNDED_COMPONENT_ACCEPTED_FOR_REVIEW",
+  "sourceInputs": {
+    "internal/language/service/service.go": "c91454363f13dd283f1934906e5d65a21488a2707fa6d3ec0c77ca98781db5d5",
+    "internal/language/service/module_analysis.go": "e470453b9f20e3e91eedc7e767ca39cd41bf0b235e50210a23e6db36939479e6",
+    "internal/language/service/module_symbols.go": "0491c7311f38bd469b4315b37bf75e45746d2ee42337e11c333201b6856b142f",
+    "internal/language/modules/graph.go": "ed688429c96c6f63543439e809a11d6e3bf24c1bb5d01d4ef2c7ff2bda7719f7",
+    "internal/language/lsp/server.go": "e8f32ac6158e7a3497e4f689637903532cba7a3a07554ba9b37e012d62b8c8f8",
+    "internal/language/service/p15_module_services_action_completion_test.go": "5d683b295af41e130a824389826f821d09c02f8fff352a6842db4325d4ab9f87",
+    "internal/language/service/p15_module_services_benchmark_test.go": "f62ca2ef4feec6e11ceff3d563132c548817cce46b6912528b437dfd42849fc3",
+    "internal/language/service/p15_module_services_builtin_test.go": "f6d7f434fcf2365bf1135ecaaff1135e1256e982bb9283887853c77c3a307694",
+    "internal/language/service/p15_module_services_cache_test.go": "05c27747ad7ab82e8cf7b8b06fc96b449838f715c4bb5f98b15878c0c57f326b",
+    "internal/language/service/p15_module_services_compatibility_test.go": "e93277f50e84da3ca6193ae968c95d6b9d22635151dabd91a69e6ed5c9368b3a",
+    "internal/language/service/p15_module_services_safety_test.go": "fae1e77fa78fce1d800ec56e594076374566363aeb0f3a99102510844c2c7c03",
+    "internal/language/service/p15_module_services_test.go": "ff18f81e9c4da73af9697e7261124607cc17d19c6d895ebf69b2606dd700a0d3",
+    "internal/language/lsp/p15_module_services_protocol_test.go": "edee3b430ec30c5f2ff782d96c34dd28f6bb79255c35460a8361b4170402c9cc"
+  },
+  "finalTests": {
+    "name": "tests",
+    "start": "2026-12-05T23:47:56.881514+00:00",
+    "end": "2026-12-05T23:48:17.225635+00:00",
+    "elapsedSeconds": 20.344114481005818,
+    "command": [
+      "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+      "test",
+      "-p",
+      "1",
+      "./internal/language/service",
+      "./internal/language/lsp",
+      "-run",
+      "^(TestP15(ModuleServices|ModuleLSP|E01QualifiedModuleOwnership$|E03AuthoredSignatureOwnership$)|TestService(DocumentRegistryIsolation|RegistryRevisionAndClose|VisualEditUsesSourceRegistry)$)",
+      "-count=1",
+      "-json"
+    ],
+    "inputs": {
+      "internal/language/service/service.go": "c91454363f13dd283f1934906e5d65a21488a2707fa6d3ec0c77ca98781db5d5",
+      "internal/language/service/module_analysis.go": "e470453b9f20e3e91eedc7e767ca39cd41bf0b235e50210a23e6db36939479e6",
+      "internal/language/service/module_symbols.go": "0491c7311f38bd469b4315b37bf75e45746d2ee42337e11c333201b6856b142f",
+      "internal/language/modules/graph.go": "ed688429c96c6f63543439e809a11d6e3bf24c1bb5d01d4ef2c7ff2bda7719f7",
+      "internal/language/lsp/server.go": "e8f32ac6158e7a3497e4f689637903532cba7a3a07554ba9b37e012d62b8c8f8",
+      "internal/language/service/p15_module_services_action_completion_test.go": "5d683b295af41e130a824389826f821d09c02f8fff352a6842db4325d4ab9f87",
+      "internal/language/service/p15_module_services_benchmark_test.go": "f62ca2ef4feec6e11ceff3d563132c548817cce46b6912528b437dfd42849fc3",
+      "internal/language/service/p15_module_services_builtin_test.go": "f6d7f434fcf2365bf1135ecaaff1135e1256e982bb9283887853c77c3a307694",
+      "internal/language/service/p15_module_services_cache_test.go": "05c27747ad7ab82e8cf7b8b06fc96b449838f715c4bb5f98b15878c0c57f326b",
+      "internal/language/service/p15_module_services_compatibility_test.go": "e93277f50e84da3ca6193ae968c95d6b9d22635151dabd91a69e6ed5c9368b3a",
+      "internal/language/service/p15_module_services_safety_test.go": "fae1e77fa78fce1d800ec56e594076374566363aeb0f3a99102510844c2c7c03",
+      "internal/language/service/p15_module_services_test.go": "ff18f81e9c4da73af9697e7261124607cc17d19c6d895ebf69b2606dd700a0d3",
+      "internal/language/lsp/p15_module_services_protocol_test.go": "edee3b430ec30c5f2ff782d96c34dd28f6bb79255c35460a8361b4170402c9cc"
+    },
+    "unchanged": true,
+    "exit": 0,
+    "events": {
+      "run": 66,
+      "pass": 66,
+      "fail": 0,
+      "skip": 0
+    },
+    "failedTests": [],
+    "benchmarkOutput": [],
+    "files": {
+      "tests.stdout.original.jsonl": {
+        "bytes": 62537,
+        "sha256": "5b5bb4dc32d4b9e0f1ead86be1f6e339cd582f127dc7bfcc089ee4446933b84b"
+      },
+      "tests.stderr.original.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "finalQueryBenchmark": {
+    "name": "query-cost",
+    "start": "2026-12-05T23:48:17.229185+00:00",
+    "end": "2026-12-05T23:48:20.775792+00:00",
+    "elapsedSeconds": 3.5466199570219032,
+    "command": [
+      "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+      "test",
+      "-p",
+      "1",
+      "./internal/language/service",
+      "-run",
+      "^$",
+      "-bench",
+      "^BenchmarkP15ModuleServicesQueries$",
+      "-benchtime=20x",
+      "-count=1",
+      "-json"
+    ],
+    "inputs": {
+      "internal/language/service/service.go": "c91454363f13dd283f1934906e5d65a21488a2707fa6d3ec0c77ca98781db5d5",
+      "internal/language/service/module_analysis.go": "e470453b9f20e3e91eedc7e767ca39cd41bf0b235e50210a23e6db36939479e6",
+      "internal/language/service/module_symbols.go": "0491c7311f38bd469b4315b37bf75e45746d2ee42337e11c333201b6856b142f",
+      "internal/language/modules/graph.go": "ed688429c96c6f63543439e809a11d6e3bf24c1bb5d01d4ef2c7ff2bda7719f7",
+      "internal/language/lsp/server.go": "e8f32ac6158e7a3497e4f689637903532cba7a3a07554ba9b37e012d62b8c8f8",
+      "internal/language/service/p15_module_services_action_completion_test.go": "5d683b295af41e130a824389826f821d09c02f8fff352a6842db4325d4ab9f87",
+      "internal/language/service/p15_module_services_benchmark_test.go": "f62ca2ef4feec6e11ceff3d563132c548817cce46b6912528b437dfd42849fc3",
+      "internal/language/service/p15_module_services_builtin_test.go": "f6d7f434fcf2365bf1135ecaaff1135e1256e982bb9283887853c77c3a307694",
+      "internal/language/service/p15_module_services_cache_test.go": "05c27747ad7ab82e8cf7b8b06fc96b449838f715c4bb5f98b15878c0c57f326b",
+      "internal/language/service/p15_module_services_compatibility_test.go": "e93277f50e84da3ca6193ae968c95d6b9d22635151dabd91a69e6ed5c9368b3a",
+      "internal/language/service/p15_module_services_safety_test.go": "fae1e77fa78fce1d800ec56e594076374566363aeb0f3a99102510844c2c7c03",
+      "internal/language/service/p15_module_services_test.go": "ff18f81e9c4da73af9697e7261124607cc17d19c6d895ebf69b2606dd700a0d3",
+      "internal/language/lsp/p15_module_services_protocol_test.go": "edee3b430ec30c5f2ff782d96c34dd28f6bb79255c35460a8361b4170402c9cc"
+    },
+    "unchanged": true,
+    "exit": 0,
+    "events": {
+      "run": 5,
+      "pass": 0,
+      "fail": 0,
+      "skip": 0
+    },
+    "failedTests": [],
+    "benchmarkOutput": [
+      "BenchmarkP15ModuleServicesQueries/hover-2         \t      20\t   2787365 ns/op\t  292837 B/op\t    1702 allocs/op\n",
+      "BenchmarkP15ModuleServicesQueries/completion-2    \t      20\t   2722168 ns/op\t  329068 B/op\t    2321 allocs/op\n",
+      "      20\t   2236396 ns/op\t  294319 B/op\t    1731 allocs/op\n",
+      "BenchmarkP15ModuleServicesQueries/definition-2    \t      20\t   4509078 ns/op\t  733270 B/op\t    2378 allocs/op\n"
+    ],
+    "files": {
+      "query-cost.stdout.original.jsonl": {
+        "bytes": 6025,
+        "sha256": "2a898f2a8d0a4497931d4fcd168a520c2ba850f66d94401d2787d37bd4e73aab"
+      },
+      "query-cost.stderr.original.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "finalBuild": {
+    "startedAt": "2026-12-05T23:54:01.343394+00:00",
+    "command": [
+      "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+      "build",
+      "-p",
+      "1",
+      "-o",
+      "/mnt/development/cherri-next-compiler-4343abda/evidence/module-service/build-final/cherri",
+      "."
+    ],
+    "inputs": {
+      "internal/language/service/service.go": "c91454363f13dd283f1934906e5d65a21488a2707fa6d3ec0c77ca98781db5d5",
+      "internal/language/service/module_analysis.go": "e470453b9f20e3e91eedc7e767ca39cd41bf0b235e50210a23e6db36939479e6",
+      "internal/language/service/module_symbols.go": "0491c7311f38bd469b4315b37bf75e45746d2ee42337e11c333201b6856b142f",
+      "internal/language/modules/graph.go": "ed688429c96c6f63543439e809a11d6e3bf24c1bb5d01d4ef2c7ff2bda7719f7",
+      "internal/language/lsp/server.go": "e8f32ac6158e7a3497e4f689637903532cba7a3a07554ba9b37e012d62b8c8f8",
+      "internal/language/service/p15_module_services_action_completion_test.go": "5d683b295af41e130a824389826f821d09c02f8fff352a6842db4325d4ab9f87",
+      "internal/language/service/p15_module_services_benchmark_test.go": "f62ca2ef4feec6e11ceff3d563132c548817cce46b6912528b437dfd42849fc3",
+      "internal/language/service/p15_module_services_builtin_test.go": "f6d7f434fcf2365bf1135ecaaff1135e1256e982bb9283887853c77c3a307694",
+      "internal/language/service/p15_module_services_cache_test.go": "05c27747ad7ab82e8cf7b8b06fc96b449838f715c4bb5f98b15878c0c57f326b",
+      "internal/language/service/p15_module_services_compatibility_test.go": "e93277f50e84da3ca6193ae968c95d6b9d22635151dabd91a69e6ed5c9368b3a",
+      "internal/language/service/p15_module_services_safety_test.go": "fae1e77fa78fce1d800ec56e594076374566363aeb0f3a99102510844c2c7c03",
+      "internal/language/service/p15_module_services_test.go": "ff18f81e9c4da73af9697e7261124607cc17d19c6d895ebf69b2606dd700a0d3",
+      "internal/language/lsp/p15_module_services_protocol_test.go": "edee3b430ec30c5f2ff782d96c34dd28f6bb79255c35460a8361b4170402c9cc"
+    },
+    "toolchain": "go version go1.24.13 linux/amd64",
+    "head": "284c145aae12778becb3aa4bcd52f7c0b972ac12",
+    "exit": 0,
+    "endedAt": "2026-12-05T23:54:24.063792+00:00",
+    "elapsedSeconds": 22.490959407994524,
+    "unchanged": true,
+    "outputs": {
+      "stderr.original.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout.original.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cherri": {
+        "bytes": 28221579,
+        "sha256": "b8d69f4107eabf5ea9b0aa94b3ba8ff9860837bd1048ce330c7dc392c3dfcd1e"
+      }
+    }
+  },
+  "historicalEvidence": {
+    "at": "2026-12-05T23:58:20.919085+00:00",
+    "archives": {
+      "candidate01": {
+        "sha256": "da984054879980e0d5d94fd4ce33ce560a616286b5b9b5c08fba153b3cec9c77",
+        "bytes": 21138,
+        "manifestSha256": "ed057dbfec5d1ae1bc5514a9697af714f978b2893d173a0ae80ee17d4f450a9c",
+        "members": 7,
+        "inputs": 7,
+        "allMatch": true,
+        "missingOrDifferent": [],
+        "memberNames": []
+      },
+      "candidate02": {
+        "sha256": "153847361099b48b5e0cf080c7b3919934e3e91dd99a9164cfc18fd99c68c916",
+        "bytes": 23323,
+        "manifestSha256": "515c4ec65989a5a377a27427ca62c680b658f51ef966baae205fb299e0ac4f22",
+        "members": 8,
+        "inputs": 8,
+        "allMatch": true,
+        "missingOrDifferent": [],
+        "memberNames": []
+      },
+      "candidate03": {
+        "sha256": "b6506c5a72691d1615dc3c20348f1573383b94acd56b716122398fd6068a9c98",
+        "bytes": 24651,
+        "manifestSha256": "0a6726428cc0dfb473d4f1df1ac706452101ce2392c0b6a83b46a89a6f357e3a",
+        "members": 11,
+        "inputs": 11,
+        "allMatch": true,
+        "missingOrDifferent": [],
+        "memberNames": []
+      },
+      "candidate04": {
+        "sha256": "f756bcedd1a7bfbd7611781319de091fc33d65de0687ba1f28d13cf57d9fbd18",
+        "bytes": 27468,
+        "manifestSha256": "07bfb3bd61e2f25fe04fc289253213caef45e47b700a643641db7bd02d014ee0",
+        "members": 13,
+        "inputs": 13,
+        "allMatch": true,
+        "missingOrDifferent": [],
+        "memberNames": []
+      }
+    },
+    "cohorts": {
+      "baseline01/stdout.original.jsonl": {
+        "sha256": "58f4773b807ecd97ca9fcea166fb0f4594f6616cc8a3338a5594f089f5594061",
+        "events": {
+          "run": 10,
+          "pass": 0,
+          "fail": 10,
+          "skip": 0
+        },
+        "unique": {
+          "run": 10,
+          "pass": 0,
+          "fail": 10,
+          "skip": 0
+        },
+        "topLevelRuns": 3,
+        "failed": [
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesAuthoredHover/kit"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesAuthoredHover/Kit"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesAuthoredHover"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesAuthoredSignature/named"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesAuthoredSignature/default"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesAuthoredSignature/incomplete"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesAuthoredSignature"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesAuthoredCompletion/kit.|"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesAuthoredCompletion/kit.ec|"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesAuthoredCompletion"
+          ]
+        ]
+      },
+      "builtin-signature-regression/candidate02.stdout.original.jsonl": {
+        "sha256": "a4f6a987bcb5adfa7263595be8aa7ce19a210d3eba9ac98dace08d7dba2eaa5a",
+        "events": {
+          "run": 1,
+          "pass": 0,
+          "fail": 1,
+          "skip": 0
+        },
+        "unique": {
+          "run": 1,
+          "pass": 0,
+          "fail": 1,
+          "skip": 0
+        },
+        "topLevelRuns": 1,
+        "failed": [
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesBuiltinSignaturePreserved"
+          ]
+        ]
+      },
+      "builtin-signature-regression/original.stdout.original.jsonl": {
+        "sha256": "0ffda1a5f8f33943d788b690cf1c67e733ded13bc9f1e713243ea6dc5faeeebb",
+        "events": {
+          "run": 1,
+          "pass": 1,
+          "fail": 0,
+          "skip": 0
+        },
+        "unique": {
+          "run": 1,
+          "pass": 1,
+          "fail": 0,
+          "skip": 0
+        },
+        "topLevelRuns": 1,
+        "failed": []
+      },
+      "candidate01/stdout.original.jsonl": {
+        "sha256": "9cf2fd6938b69c3e97b565dd95a43ca2ec6f89c1aa1e1f33490785f2d07772bb",
+        "events": {
+          "run": 32,
+          "pass": 27,
+          "fail": 5,
+          "skip": 0
+        },
+        "unique": {
+          "run": 32,
+          "pass": 27,
+          "fail": 5,
+          "skip": 0
+        },
+        "topLevelRuns": 10,
+        "failed": [
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesDefinitionURIAndUnicode"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesNamespaceControls/type_annotation"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesNamespaceControls"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesAuthoredCompletion/kit.|"
+          ],
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesAuthoredCompletion"
+          ]
+        ]
+      },
+      "candidate02/stdout.original.jsonl": {
+        "sha256": "d6ed4c995fd25057624597717596286e394ac66ba7063fc7ee50deef4f96bb53",
+        "events": {
+          "run": 76,
+          "pass": 76,
+          "fail": 0,
+          "skip": 0
+        },
+        "unique": {
+          "run": 76,
+          "pass": 76,
+          "fail": 0,
+          "skip": 0
+        },
+        "topLevelRuns": 18,
+        "failed": []
+      },
+      "candidate03/tests.stdout.original.jsonl": {
+        "sha256": "0e775cdb9a6464f0dd8b96eb6a4017f5884d41ffbbb0757f0f938f125916d0f1",
+        "events": {
+          "run": 57,
+          "pass": 57,
+          "fail": 0,
+          "skip": 0
+        },
+        "unique": {
+          "run": 57,
+          "pass": 57,
+          "fail": 0,
+          "skip": 0
+        },
+        "topLevelRuns": 17,
+        "failed": []
+      },
+      "candidate04/tests.stdout.original.jsonl": {
+        "sha256": "5b5bb4dc32d4b9e0f1ead86be1f6e339cd582f127dc7bfcc089ee4446933b84b",
+        "events": {
+          "run": 66,
+          "pass": 66,
+          "fail": 0,
+          "skip": 0
+        },
+        "unique": {
+          "run": 66,
+          "pass": 66,
+          "fail": 0,
+          "skip": 0
+        },
+        "topLevelRuns": 26,
+        "failed": []
+      },
+      "imported-action-completion-regression/candidate03.stdout.original.jsonl": {
+        "sha256": "d39ed677fe2401d4a423b6cea4931ae825e95bd19742d0a4cf0376352a3a5e2c",
+        "events": {
+          "run": 1,
+          "pass": 0,
+          "fail": 1,
+          "skip": 0
+        },
+        "unique": {
+          "run": 1,
+          "pass": 0,
+          "fail": 1,
+          "skip": 0
+        },
+        "topLevelRuns": 1,
+        "failed": [
+          [
+            "github.com/electrikmilk/cherri/internal/language/service",
+            "TestP15ModuleServicesImportedActionCompletionPreserved"
+          ]
+        ]
+      },
+      "imported-action-completion-regression/original.stdout.original.jsonl": {
+        "sha256": "3b91fe8fafe387459683e11e53a58aebac0bf2bd919b1ba3864c601986c42ff6",
+        "events": {
+          "run": 1,
+          "pass": 1,
+          "fail": 0,
+          "skip": 0
+        },
+        "unique": {
+          "run": 1,
+          "pass": 1,
+          "fail": 0,
+          "skip": 0
+        },
+        "topLevelRuns": 1,
+        "failed": []
+      }
+    },
+    "benchmark": {
+      "candidate03": {
+        "BenchmarkP15ModuleServicesQueries/hover": [
+          "BenchmarkP15ModuleServicesQueries/hover-2         \t      20\t 609572903 ns/op\t 7596175 B/op\t  142145 allocs/op"
+        ],
+        "BenchmarkP15ModuleServicesQueries/completion": [
+          "BenchmarkP15ModuleServicesQueries/completion-2    \t      20\t 473443889 ns/op\t 7638481 B/op\t  142767 allocs/op"
+        ],
+        "BenchmarkP15ModuleServicesQueries/signature": [
+          "BenchmarkP15ModuleServicesQueries/signature-2     \t      20\t 257691900 ns/op\t 7602917 B/op\t  142174 allocs/op"
+        ],
+        "BenchmarkP15ModuleServicesQueries/definition": [
+          "BenchmarkP15ModuleServicesQueries/definition-2    \t      20\t 252097129 ns/op\t 8035752 B/op\t  142820 allocs/op"
+        ]
+      },
+      "candidate04": {
+        "BenchmarkP15ModuleServicesQueries/hover": [
+          "BenchmarkP15ModuleServicesQueries/hover-2         \t      20\t   2787365 ns/op\t  292837 B/op\t    1702 allocs/op"
+        ],
+        "BenchmarkP15ModuleServicesQueries/completion": [
+          "BenchmarkP15ModuleServicesQueries/completion-2    \t      20\t   2722168 ns/op\t  329068 B/op\t    2321 allocs/op"
+        ],
+        "BenchmarkP15ModuleServicesQueries/signature": [
+          "BenchmarkP15ModuleServicesQueries/signature-2     \t      20\t   2236396 ns/op\t  294319 B/op\t    1731 allocs/op"
+        ],
+        "BenchmarkP15ModuleServicesQueries/definition": [
+          "BenchmarkP15ModuleServicesQueries/definition-2    \t      20\t   4509078 ns/op\t  733270 B/op\t    2378 allocs/op"
+        ]
+      }
+    },
+    "scope": "Read-only artifact hash/count comparison; no tests replayed"
+  },
+  "independentPeer": {
+    "sha256": "042ebc91af87e438a7d941e81034f2c0c8901cc30977beaa1f2d798e15642263",
+    "archivePath": "independent-review.original.json",
+    "decision": "accepted-bounded-source-and-retained-evidence",
+    "reviewerExecutedTests": false
+  },
+  "originals": {
+    "archive": "originals.tar.gz",
+    "sha256": "a1c283aa323a6418289bf23b01d4d0bd39b52c04a49478f61f318e7d9f8931a0",
+    "bytes": 511509,
+    "members": 58,
+    "allArchivedBytesMatched": true,
+    "inventory": "originals.inventory.json",
+    "inventorySha256": "4cba7895da19ff5eb43071e63fb13c2922b7f6a6b468f1c7eb31aa33f9c73876"
+  },
+  "workflowScope": {
+    "workflowFilesModified": false,
+    "manualDispatch": false,
+    "sourceDeltaMatchesCorpusPRPaths": false,
+    "hostedCIPassClaimed": false,
+    "parentPR36Run": "47579850476",
+    "parentPR36ActualOutcome": "FAILURE; original public logs and bounded primary handoff separately retained inside parent-pr36-corpus/; not rerun by this component"
+  },
+  "limits": [
+    "66 unique named events include parent methods and subtests, across26 top-level methods; not66 original product acceptance requirements.",
+    "Query measurements are one fixed50-function/20-iteration Linux workload; no primary whole-compiler performance acceptance.",
+    "No Apple native/UI/signed runtime, TestFlight, global56/179 or full corpus acceptance claimed.",
+    "All original baseline, intermediate compatibility failures and slow measurements remain preserved."
+  ],
+  "sourceUnchangedSinceQualification": true
+}
