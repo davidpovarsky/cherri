@@ -1,0 +1,887 @@
+{
+  "source": {
+    "observationKind": "native-definition-and-parameter-state",
+    "runtimeExecuted": false,
+    "newNativeActionSerializationObserved": false,
+    "files": {
+      "builtin-actions.json": {
+        "path": "docs/apple-runtime/macos-27/builtin-actions.json",
+        "sha256": "8fb303591888bcb01fe5935b1571d590add428c9bd044f0ab52dcdf99490571a"
+      },
+      "parameter-encodings.json": {
+        "path": "docs/apple-runtime/macos-27/parameter-encodings.json",
+        "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+      },
+      "toolkit-registry.json": {
+        "path": "docs/apple-runtime/macos-27/toolkit-registry.json",
+        "sha256": "79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f"
+      }
+    }
+  },
+  "actions": {
+    "is.workflow.actions.dropbox.createfolder": {
+      "nativeDefinition": {
+        "ActionClass": "WFCreateDropboxFolderAction",
+        "ActionKeywords": "directory",
+        "Description": {
+          "DescriptionSummary": "Makes a new Dropbox folder."
+        },
+        "FillingProvider": "WFBundledActionProvider",
+        "IconName": "Dropbox",
+        "Name": "Create Dropbox Folder",
+        "Parameters": [
+          {
+            "AutocapitalizationType": "None",
+            "Class": "WFTextInputParameter",
+            "Description": "The path of the new folder. For example, if you want to create “Adventure” in an existing folder titled “Photos”, put “/Photos/Adventure/”",
+            "DisableAutocorrection": true,
+            "Key": "WFFilePath",
+            "KeyboardType": "WebSearch",
+            "Label": "Path",
+            "TextAlignment": "Left"
+          }
+        ],
+        "RequiredResources": [
+          "WFDropboxAccessResource",
+          "WFRemoteServerAccessResource"
+        ],
+        "SuggestedAsInitialAction": false
+      },
+      "parameterEncodings": [
+        {
+          "class": "WFTextInputParameter",
+          "default": null,
+          "key": "WFFilePath",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ],
+      "toolkit": []
+    },
+    "is.workflow.actions.imgur.upload": {
+      "nativeDefinition": {
+        "ActionClass": "WFImgurUploadAction",
+        "ActionKeywords": "image|reddit|album|photo",
+        "AppDefinition": {
+          "BundleIdentifier": "imgurmobile",
+          "Name": "Imgur",
+          "TeamIdentifier": "Q9SM2F33Y6"
+        },
+        "Description": {
+          "DescriptionNote": "Powered by Imgur (imgur.com)",
+          "DescriptionSummary": "Uploads the input to Imgur."
+        },
+        "FillingProvider": "WFBundledActionProvider",
+        "Input": {
+          "Multiple": true,
+          "ParameterKey": "WFInput",
+          "Required": true,
+          "Types": [
+            "WFImageContentItem"
+          ]
+        },
+        "Name": "Upload to Imgur",
+        "Output": {
+          "DisclosureLevel": "Public",
+          "Multiple": true,
+          "OutputName": "Imgur URLs",
+          "Types": [
+            "NSURL"
+          ]
+        },
+        "Parameters": [
+          {
+            "Class": "WFVariablePickerParameter",
+            "Key": "WFInput",
+            "Label": "Images",
+            "Placeholder": "Images"
+          },
+          {
+            "Class": "WFSwitchParameter",
+            "DefaultValue": true,
+            "Key": "WFImgurAnonymous",
+            "Label": "Upload Anonymously"
+          },
+          {
+            "Class": "WFSwitchParameter",
+            "Description": "If enabled, the action will return a link to the image, and not its Imgur page.",
+            "Key": "WFImgurDirectLink",
+            "Label": "Direct Link",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFImgurAlbum",
+                "WFParameterValue": false,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          {
+            "Class": "WFSwitchParameter",
+            "DefaultValue": false,
+            "Description": "If enabled, the input images will be grouped into an album. Otherwise, the individual links will be returned.",
+            "Key": "WFImgurAlbum",
+            "Label": "Create Album"
+          },
+          {
+            "Class": "WFEnumerationParameter",
+            "DefaultValue": "Blog",
+            "Items": [
+              "Blog",
+              "Grid",
+              "Horizontal",
+              "Vertical"
+            ],
+            "Key": "WFImgurAlbumLayout",
+            "Label": "Album Layout",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFImgurAlbum",
+                "WFParameterValue": true,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          {
+            "Class": "WFEnumerationParameter",
+            "DefaultValue": "Hidden",
+            "Items": [
+              "Public",
+              "Hidden",
+              "Secret"
+            ],
+            "Key": "WFImgurAlbumPrivacy",
+            "Label": "Album Privacy",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFImgurAlbum",
+                "WFParameterValue": true,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          {
+            "Class": "WFTextInputParameter",
+            "Key": "WFImgurTitle",
+            "Label": "Title",
+            "Placeholder": "optional",
+            "TextAlignment": "Right"
+          },
+          {
+            "Class": "WFTextInputParameter",
+            "Key": "WFImgurDescription",
+            "Label": "Description",
+            "Multiline": true,
+            "Placeholder": "Description"
+          }
+        ],
+        "ParameterSummary": {
+          "format": "Upload ${WFInput}"
+        },
+        "RequiredResources": [
+          {
+            "WFResourceClass": "WFImgurAccessResource"
+          },
+          "WFRemoteServerAccessResource"
+        ]
+      },
+      "parameterEncodings": [
+        {
+          "class": "WFVariablePickerParameter",
+          "default": null,
+          "key": "WFInput",
+          "singleStateClass": "WFVariableParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFSwitchParameter",
+          "default": true,
+          "key": "WFImgurAnonymous",
+          "singleStateClass": "WFBooleanSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFSwitchParameter",
+          "default": null,
+          "key": "WFImgurDirectLink",
+          "singleStateClass": "WFBooleanSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFSwitchParameter",
+          "default": false,
+          "key": "WFImgurAlbum",
+          "singleStateClass": "WFBooleanSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFEnumerationParameter",
+          "default": "Blog",
+          "key": "WFImgurAlbumLayout",
+          "singleStateClass": "WFStringSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFEnumerationParameter",
+          "default": "Hidden",
+          "key": "WFImgurAlbumPrivacy",
+          "singleStateClass": "WFStringSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFTextInputParameter",
+          "default": null,
+          "key": "WFImgurTitle",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFTextInputParameter",
+          "default": null,
+          "key": "WFImgurDescription",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ],
+      "toolkit": [
+        {
+          "app": {
+            "bundleIdentifier": "com.apple.shortcuts",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Shortcuts",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": null,
+          "attribution": {
+            "bundleIdentifier": "imgurmobile",
+            "containerType": 1,
+            "isApple": false,
+            "name": "Imgur",
+            "origin": -1,
+            "teamId": "Q9SM2F33Y6"
+          },
+          "classification": "builtin_visible",
+          "configuration": false,
+          "description": "Uploads the input to Imgur.",
+          "descriptionNote": "Powered by Imgur (imgur.com)",
+          "descriptionResult": null,
+          "flags": 0,
+          "hidden": false,
+          "identifier": "is.workflow.actions.imgur.upload",
+          "key": "imgurmobile_upload_to_imgur",
+          "keywords": [
+            "image",
+            "reddit",
+            "album",
+            "photo"
+          ],
+          "name": "Upload to Imgur",
+          "outputName": "Imgur URLs",
+          "outputNameSource": "resultLabel",
+          "outputTypeNames": [],
+          "outputTypes": [
+            "url"
+          ],
+          "parameters": [
+            {
+              "description": null,
+              "flags": 0,
+              "key": "WFInput",
+              "kind": "any",
+              "name": "Images",
+              "order": 0,
+              "type": {
+                "bundleIdentifier": "com.apple.shortcuts",
+                "kind": "entity",
+                "name": "WFContentItem"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": null,
+              "flags": 0,
+              "key": "WFImgurAnonymous",
+              "kind": "bool",
+              "name": "Upload Anonymously",
+              "order": 1,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": "If enabled, the action will return a link to the image, and not its Imgur page.",
+              "flags": 0,
+              "key": "WFImgurDirectLink",
+              "kind": "bool",
+              "name": "Direct Link",
+              "order": 2,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": "If enabled, the input images will be grouped into an album. Otherwise, the individual links will be returned.",
+              "flags": 0,
+              "key": "WFImgurAlbum",
+              "kind": "bool",
+              "name": "Create Album",
+              "order": 3,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "WFImgurAlbumLayout",
+              "kind": "string",
+              "name": "Album Layout",
+              "order": 4,
+              "type": {
+                "bundleIdentifier": "com.apple.shortcuts",
+                "cases": [
+                  {
+                    "id": "Blog",
+                    "title": "Blog"
+                  },
+                  {
+                    "id": "Grid",
+                    "title": "Grid"
+                  },
+                  {
+                    "id": "Horizontal",
+                    "title": "Horizontal"
+                  },
+                  {
+                    "id": "Vertical",
+                    "title": "Vertical"
+                  }
+                ],
+                "kind": "enum",
+                "name": "is.workflow.actions.imgur.upload.WFImgurAlbumLayout"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "WFImgurAlbumPrivacy",
+              "kind": "string",
+              "name": "Album Privacy",
+              "order": 5,
+              "type": {
+                "bundleIdentifier": "com.apple.shortcuts",
+                "cases": [
+                  {
+                    "id": "Hidden",
+                    "title": "Hidden"
+                  },
+                  {
+                    "id": "Public",
+                    "title": "Public"
+                  },
+                  {
+                    "id": "Secret",
+                    "title": "Secret"
+                  }
+                ],
+                "kind": "enum",
+                "name": "is.workflow.actions.imgur.upload.WFImgurAlbumPrivacy"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "WFImgurTitle",
+              "kind": "text",
+              "name": "Title",
+              "order": 6,
+              "type": {
+                "kind": "primitive",
+                "primitive": "string"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "WFImgurDescription",
+              "kind": "text",
+              "name": "Description",
+              "order": 7,
+              "type": {
+                "kind": "primitive",
+                "primitive": "string"
+              }
+            }
+          ],
+          "protocols": [],
+          "provider": "WFBundledActionProvider",
+          "synthesized": false,
+          "toolType": "action",
+          "visibilityFlags": 7
+        }
+      ]
+    }
+  },
+  "nativeSerialization": {
+    "probeSHA256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+    "observedAt": "2026-12-05T21:08:52.316594+00:00",
+    "runtimeExecuted": false,
+    "cases": [
+      {
+        "error": "undefined is not an object (evaluating 'v.count')",
+        "identifier": "is.workflow.actions.dropbox.createfolder",
+        "isMissing": false,
+        "name": "folder_literal",
+        "serialized": {},
+        "submitted": {
+          "WFFilePath": "/Synthetic/Cherri/"
+        },
+        "validity": {}
+      },
+      {
+        "error": "undefined is not an object (evaluating 'v.count')",
+        "identifier": "is.workflow.actions.dropbox.createfolder",
+        "isMissing": false,
+        "name": "folder_dynamic",
+        "serialized": {},
+        "submitted": {
+          "WFFilePath": {
+            "Value": {
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "Type": "ExtensionInput"
+                }
+              },
+              "string": "￼"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          }
+        },
+        "validity": {}
+      },
+      {
+        "identifier": "is.workflow.actions.imgur.upload",
+        "isMissing": false,
+        "name": "imgur_omitted_options",
+        "serialized": {
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "submitted": {
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "validity": {
+          "WFInput": true
+        }
+      },
+      {
+        "identifier": "is.workflow.actions.imgur.upload",
+        "isMissing": false,
+        "name": "imgur_links",
+        "serialized": {
+          "WFImgurAlbum": false,
+          "WFImgurAnonymous": false,
+          "WFImgurDescription": "Synthetic description",
+          "WFImgurDirectLink": true,
+          "WFImgurTitle": "Synthetic title",
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "submitted": {
+          "WFImgurAlbum": false,
+          "WFImgurAnonymous": false,
+          "WFImgurDescription": "Synthetic description",
+          "WFImgurDirectLink": true,
+          "WFImgurTitle": "Synthetic title",
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "validity": {
+          "WFImgurAlbum": true,
+          "WFImgurAnonymous": true,
+          "WFImgurDescription": true,
+          "WFImgurDirectLink": true,
+          "WFImgurTitle": true,
+          "WFInput": true
+        }
+      },
+      {
+        "identifier": "is.workflow.actions.imgur.upload",
+        "isMissing": false,
+        "name": "imgur_album",
+        "serialized": {
+          "WFImgurAlbum": true,
+          "WFImgurAlbumLayout": "Grid",
+          "WFImgurAlbumPrivacy": "Secret",
+          "WFImgurAnonymous": true,
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "submitted": {
+          "WFImgurAlbum": true,
+          "WFImgurAlbumLayout": "Grid",
+          "WFImgurAlbumPrivacy": "Secret",
+          "WFImgurAnonymous": true,
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "validity": {
+          "WFImgurAlbum": true,
+          "WFImgurAlbumLayout": true,
+          "WFImgurAlbumPrivacy": true,
+          "WFImgurAnonymous": true,
+          "WFInput": true
+        }
+      },
+      {
+        "identifier": "is.workflow.actions.imgur.upload",
+        "isMissing": false,
+        "name": "imgur_dynamic_title",
+        "serialized": {
+          "WFImgurTitle": {
+            "Value": {
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "Type": "ExtensionInput"
+                }
+              },
+              "string": "￼"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "submitted": {
+          "WFImgurTitle": {
+            "Value": {
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "Type": "ExtensionInput"
+                }
+              },
+              "string": "￼"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "validity": {
+          "WFImgurTitle": true,
+          "WFInput": true
+        }
+      },
+      {
+        "identifier": "is.workflow.actions.imgur.upload",
+        "isMissing": false,
+        "name": "imgur_dynamic_flags",
+        "serialized": {
+          "WFImgurAlbum": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFImgurAnonymous": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFImgurDirectLink": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "submitted": {
+          "WFImgurAlbum": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFImgurAnonymous": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFImgurDirectLink": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "validity": {
+          "WFImgurAlbum": true,
+          "WFImgurAnonymous": true,
+          "WFImgurDirectLink": true,
+          "WFInput": true
+        }
+      },
+      {
+        "identifier": "is.workflow.actions.imgur.upload",
+        "isMissing": false,
+        "name": "imgur_dynamic_enums",
+        "serialized": {
+          "WFImgurAlbumLayout": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFImgurAlbumPrivacy": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "submitted": {
+          "WFImgurAlbumLayout": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFImgurAlbumPrivacy": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "validity": {
+          "WFImgurAlbumLayout": true,
+          "WFImgurAlbumPrivacy": true,
+          "WFInput": true
+        }
+      },
+      {
+        "identifier": "is.workflow.actions.imgur.upload",
+        "isMissing": false,
+        "name": "imgur_dynamic_privacy_text_codec",
+        "serialized": {
+          "WFImgurAlbumPrivacy": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "submitted": {
+          "WFImgurAlbumPrivacy": {
+            "Value": {
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "Type": "ExtensionInput"
+                }
+              },
+              "string": "￼"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "validity": {
+          "WFImgurAlbumPrivacy": true,
+          "WFInput": true
+        }
+      },
+      {
+        "identifier": "is.workflow.actions.imgur.upload",
+        "isMissing": false,
+        "name": "imgur_inactive_album_options",
+        "serialized": {
+          "WFImgurAlbum": false,
+          "WFImgurAlbumLayout": "Horizontal",
+          "WFImgurAlbumPrivacy": "Public",
+          "WFImgurDirectLink": false,
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "submitted": {
+          "WFImgurAlbum": false,
+          "WFImgurAlbumLayout": "Horizontal",
+          "WFImgurAlbumPrivacy": "Public",
+          "WFImgurDirectLink": false,
+          "WFInput": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "validity": {
+          "WFImgurAlbum": true,
+          "WFImgurAlbumLayout": true,
+          "WFImgurAlbumPrivacy": true,
+          "WFImgurDirectLink": true,
+          "WFInput": true
+        }
+      }
+    ],
+    "probeSource": "tests/apple-builtin-sharing-native-probe-20261205.js",
+    "additionalObservedAt": "2026-12-05T21:12:44.389177+00:00"
+  }
+}
