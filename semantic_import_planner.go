@@ -1516,6 +1516,11 @@ func (ctx *semanticImportContext) renderParameterValuePair(p parameterDefinition
 		ser, _ := m["WFSerializationType"].(string)
 		switch ser {
 		case "WFTextTokenAttachment":
+			// Imgur enum references already use the native attachment carrier.
+			// Render ordinary references so Legacy does not need a rawRef text adapter.
+			if isImgurEnumParameter(ctx.currentSynthActionIdent, p.key) {
+				return ctx.renderSerializedAttachmentPair(m, false)
+			}
 			if p.validType == String || p.validType == RawString {
 				if !isAttachmentCapableTextParam(ctx.currentSynthActionIdent, p.key) {
 					return semanticExprPair{}, false

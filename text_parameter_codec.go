@@ -17,6 +17,11 @@ func argumentUsesAttachmentCarrier(arg actionArgument, parameter parameterDefini
 	if getFullActionIdentifier() == "is.workflow.actions.openapp" && parameter.key == "WFWindowingFormat" {
 		return true
 	}
+	// Imgur uses WFStringSubstitutableState for its two enum pickers. Native
+	// state serialization confirms these carry an attachment, not text tokens.
+	if isImgurEnumParameter(getFullActionIdentifier(), parameter.key) {
+		return true
+	}
 	value, ok := arg.value.(varValue)
 	if !ok {
 		return false
