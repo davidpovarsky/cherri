@@ -1,0 +1,347 @@
+{
+  "schema": "cherri-original-evidence-inventory/1",
+  "members": [
+    {
+      "path": "baseline-readability-01/input-manifest.json",
+      "bytes": 677,
+      "sha256": "d49a18149a1484c0a37391f7132f03bb7060d79a67b9121bec1bba30feb09030"
+    },
+    {
+      "path": "baseline-readability-01/sentinel-timeout.json",
+      "bytes": 544,
+      "sha256": "a31b6410d50a5ec6f2c146b77f81aeba50a98b698292511f2f0f2f5d23890833"
+    },
+    {
+      "path": "baseline-readability-01/stderr.log",
+      "bytes": 1590,
+      "sha256": "9795f826d0c2aef18b95b0f6ee2c659e16c0e44712ae0ccddb872a834155b322"
+    },
+    {
+      "path": "baseline-readability-01/stdout.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline-readability-01/test-source.go.txt",
+      "bytes": 2996,
+      "sha256": "64950a6eea80a0d64d30913442d08dba8287e8c2744ba5b86e0b617f2a2b4212"
+    },
+    {
+      "path": "baseline-readability-02/input-manifest.json",
+      "bytes": 677,
+      "sha256": "d49a18149a1484c0a37391f7132f03bb7060d79a67b9121bec1bba30feb09030"
+    },
+    {
+      "path": "baseline-readability-02/receipt.json",
+      "bytes": 1848,
+      "sha256": "f319342c57095d0aeabeba6f0d450bf36a69685ab9e30dea1e2533fd180d1117"
+    },
+    {
+      "path": "baseline-readability-02/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline-readability-02/stdout.jsonl",
+      "bytes": 8866,
+      "sha256": "bac16deaee185646b6ed0e724799619a454a392740b5c13f51d488af9dbdce2a"
+    },
+    {
+      "path": "baseline-readability-02/test-source.go.txt",
+      "bytes": 2996,
+      "sha256": "64950a6eea80a0d64d30913442d08dba8287e8c2744ba5b86e0b617f2a2b4212"
+    },
+    {
+      "path": "candidate01-implementation.json",
+      "bytes": 1397,
+      "sha256": "861c92fae0ab292b1d5c6ce57b74e59b654986822e36a7d2e5f6c8feb607504e"
+    },
+    {
+      "path": "candidate01-tests/candidate-source.tar.gz",
+      "bytes": 60091,
+      "sha256": "2ef0bfcd81faa55a0f47e8698a52bd58e6890808223725239900bec66682821d"
+    },
+    {
+      "path": "candidate01-tests/input-manifest.json",
+      "bytes": 1950,
+      "sha256": "65a49caf581d377e2386d5af57dc0057c38318a20f29fe9dc3f858c5018ac935"
+    },
+    {
+      "path": "candidate01-tests/receipt.json",
+      "bytes": 1372,
+      "sha256": "43f57856e53fcf2ddeca2847c21d9db806b528ef041b3bd0fbcd7f5e86cf1533"
+    },
+    {
+      "path": "candidate01-tests/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01-tests/stdout.jsonl",
+      "bytes": 63962,
+      "sha256": "946cdd98a531e12c9222b91118b0d3f0e43fd947ee325e0fd8fc9079ae270de6"
+    },
+    {
+      "path": "candidate02-naming-implementation.json",
+      "bytes": 1063,
+      "sha256": "d80c1c482f752ac3ff2eb3218b3ae1a6d80f408295972be9046944f1e0bee91b"
+    },
+    {
+      "path": "candidate02-naming-tests/candidate-source.tar.gz",
+      "bytes": 99086,
+      "sha256": "a9d0dec86c9b34233f65dc1fdbd8b73d181746b26414154bb974be009a0852b5"
+    },
+    {
+      "path": "candidate02-naming-tests/input-manifest.json",
+      "bytes": 2164,
+      "sha256": "ec3c278c77ebaa0192e7385c1d17071d9171e52456ab0e89186752c456fcfd37"
+    },
+    {
+      "path": "candidate02-naming-tests/receipt.json",
+      "bytes": 1432,
+      "sha256": "63a836e2bf08334fec61c05d926e5ecb45b762e4fa2311f3850cf946fb7e1fc5"
+    },
+    {
+      "path": "candidate02-naming-tests/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate02-naming-tests/stdout.jsonl",
+      "bytes": 10029,
+      "sha256": "1ec372743b7ee5d528118ea6a5988a56332619ff9addadb53b1b8b28d768cfc4"
+    },
+    {
+      "path": "candidate03-eligibility-implementation.json",
+      "bytes": 670,
+      "sha256": "e5dc4411a3c15a3f49656196853d341829cc3e25ebe903cd5e2634499419b364"
+    },
+    {
+      "path": "candidate03-literal-naming-implementation.json",
+      "bytes": 3107,
+      "sha256": "20da5f5163c25c4bbc03943a9256f83aff05cfd8ad5e65946eef84eaa787cdfc"
+    },
+    {
+      "path": "candidate03-source.patch",
+      "bytes": 7792,
+      "sha256": "599b042dd56a6071b1cc6d14df1870145672c57668b0ccffa8939e81a6e2cc42"
+    },
+    {
+      "path": "candidate03-tests/candidate-source.tar.gz",
+      "bytes": 101410,
+      "sha256": "205fdec95b6961c48001d6a739f90ceac45fbab6fa279664ce9c177d3c3d7497"
+    },
+    {
+      "path": "candidate03-tests/input-manifest.json",
+      "bytes": 2277,
+      "sha256": "fc8b92ad62ce0195c79a31baa361310bc7c8708ffd953727188e70d8d8887b8a"
+    },
+    {
+      "path": "candidate03-tests/receipt.json",
+      "bytes": 1562,
+      "sha256": "8832c7833d6c825fe55bb945df63eafab43e2c2fd8021ce69d299fd294504837"
+    },
+    {
+      "path": "candidate03-tests/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate03-tests/stdout.jsonl",
+      "bytes": 70918,
+      "sha256": "796f2269f9daa5e1d2122e381ec3fbc1e95de5fff058f126ab04f834a1974556"
+    },
+    {
+      "path": "independent-peer-review.json",
+      "bytes": 5717,
+      "sha256": "91f17c2301d71a55cf6bafd50d016b0d3de543d309d0b114f80e369aecd3d457"
+    },
+    {
+      "path": "original-mac-pairs/array_dictionaries/legacy/fixture.cherri",
+      "bytes": 80,
+      "sha256": "7b717ee741e2e10bbaa2b29c610750be72727a7dab5fda7ac415fe1b1fe39b39"
+    },
+    {
+      "path": "original-mac-pairs/array_dictionaries/legacy/fixture.shortcut",
+      "bytes": 4879,
+      "sha256": "f9e98271edb4e3acedad124a687c8250617b82a526f607f941a57d6731512349"
+    },
+    {
+      "path": "original-mac-pairs/array_dictionaries/legacy/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-mac-pairs/array_dictionaries/legacy/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-mac-pairs/array_dictionaries/v2/fixture.cherri",
+      "bytes": 78,
+      "sha256": "764148917a592264f06e96d5e85a5b34588b44d8f337f4d271d96ece42f31bde"
+    },
+    {
+      "path": "original-mac-pairs/array_dictionaries/v2/fixture.shortcut",
+      "bytes": 7250,
+      "sha256": "e04ef75f29d29b0f568a41cc0fb6c3481beec49997291eb27f45a846e87ba7f2"
+    },
+    {
+      "path": "original-mac-pairs/array_dictionaries/v2/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-mac-pairs/array_dictionaries/v2/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-mac-pairs/empty_and_recursive/legacy/fixture.cherri",
+      "bytes": 118,
+      "sha256": "be4ed81e782be7703350bbd4d3278aa3f0dd23e78f1fc6de030855cc828d887f"
+    },
+    {
+      "path": "original-mac-pairs/empty_and_recursive/legacy/fixture.shortcut",
+      "bytes": 6445,
+      "sha256": "9b16c1b906355c406081b24e9174329bb9ece77ee6dd8f9003506c3b0aa1ee32"
+    },
+    {
+      "path": "original-mac-pairs/empty_and_recursive/legacy/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-mac-pairs/empty_and_recursive/legacy/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-mac-pairs/empty_and_recursive/v2/fixture.cherri",
+      "bytes": 116,
+      "sha256": "1e05bafd142f8214cb1df882f2da290ef7e00f78f0b57aa09df5d39f81c32769"
+    },
+    {
+      "path": "original-mac-pairs/empty_and_recursive/v2/fixture.shortcut",
+      "bytes": 10087,
+      "sha256": "41efc89ef569b81ea678aefadfc8722490210c7614b516306765321474c8047a"
+    },
+    {
+      "path": "original-mac-pairs/empty_and_recursive/v2/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-mac-pairs/empty_and_recursive/v2/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-mac-pairs/nested_dictionary/legacy/fixture.cherri",
+      "bytes": 85,
+      "sha256": "3215dfb913e4f819f318b361a35de4b0bb98e198ec5e5b60a3e5328cc13d50d5"
+    },
+    {
+      "path": "original-mac-pairs/nested_dictionary/legacy/fixture.shortcut",
+      "bytes": 4337,
+      "sha256": "1223f8dbca591bed8043cd823f5e39c7d43f3c5863d589a726e3b28730c553e6"
+    },
+    {
+      "path": "original-mac-pairs/nested_dictionary/legacy/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-mac-pairs/nested_dictionary/legacy/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-mac-pairs/nested_dictionary/v2/fixture.cherri",
+      "bytes": 83,
+      "sha256": "82a7c844c1b990e98c32903fc5c0eef184e7aa516b44a84c12c792f3fe81c7fa"
+    },
+    {
+      "path": "original-mac-pairs/nested_dictionary/v2/fixture.shortcut",
+      "bytes": 6171,
+      "sha256": "4edfd6063c5c31ccef43c87d763e1f99e098edf8afa85248ffe46482e0062e59"
+    },
+    {
+      "path": "original-mac-pairs/nested_dictionary/v2/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-mac-pairs/nested_dictionary/v2/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-mac-pairs/receipt.original.json",
+      "bytes": 34884,
+      "sha256": "9336be14d4a789e2b91ae94c2eb50f1396460657445aeacdf10c494445dc4b22"
+    },
+    {
+      "path": "original-mac-pairs/transfer-receipt.json",
+      "bytes": 7330,
+      "sha256": "f7869f1479e42c0a6ffd61fba6b09d4cea4bced6c12c5634f4bc9bd4707d6202"
+    },
+    {
+      "path": "original-rich-containers-01/build.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-rich-containers-01/build.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-rich-containers-01/nested_in_if/fixture.cherri",
+      "bytes": 82,
+      "sha256": "8c2a8a844ff9b25ceb2a69fb5447a0145ef4454e5d70e2e45e00ddfba4e86a05"
+    },
+    {
+      "path": "original-rich-containers-01/nested_in_if/fixture.shortcut",
+      "bytes": 6973,
+      "sha256": "a3578b64922bde08bb4057249d045f03ffb8b3d015417719f7be8ee2c4fd455c"
+    },
+    {
+      "path": "original-rich-containers-01/nested_in_if/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-rich-containers-01/nested_in_if/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-rich-containers-01/nested_references/fixture.cherri",
+      "bytes": 134,
+      "sha256": "beabafe748f88468bdd13a045206acc2b98db393db127db08c96b4377461aa78"
+    },
+    {
+      "path": "original-rich-containers-01/nested_references/fixture.shortcut",
+      "bytes": 8313,
+      "sha256": "1b2d1a5240409961fdd17acd87d95b16746ec22e034b2cd82458ddd7aa7a9b30"
+    },
+    {
+      "path": "original-rich-containers-01/nested_references/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-rich-containers-01/nested_references/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-rich-containers-01/receipt.json",
+      "bytes": 2527,
+      "sha256": "ce780a2586f21e581d2a6318fcc882aa3174e4b5d59244ea2a60046f8e777051"
+    }
+  ],
+  "archiveSha256": "4a88455f861f859edecf3ef900e6c439c6e4ff430f1b216bfb537d7d00bb9cab",
+  "archiveBytes": 304400
+}

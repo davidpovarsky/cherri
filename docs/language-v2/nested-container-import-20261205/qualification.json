@@ -1,0 +1,98 @@
+{
+  "schema": "cherri-recursive-container-qualification/1",
+  "conversationID": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "agentID": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "taskID": "1221196136954760",
+  "baseCommit": "ea1242e099cdc0b52bca5d131579806436a27fc7",
+  "branch": "next/compiler-nested-import-4343abda",
+  "decision": "ACCEPTED_BOUNDED_COMPONENT",
+  "sourceManifest": {
+    "hybrid_import.go": "b89f07124258df1335127a47f5f82460b5249be5f64e1a4da8338c41d57ced9b",
+    "semantic_import_planner.go": "e143ac0c56c123e0d83b7abb50adb675b882958a3c0839109241aed5fa41cd24",
+    "semantic_import_nested_containers.go": "128143035b42a8a8e0c44181d8008c397f2a9efcd74799a913b9ab839ce77cae",
+    "import.go": "e6be01058d3327f7956710fa5cba20a1f41cfc189d7560802f563612571cfa7c",
+    "mobile_compiler.go": "76e1dede7c2d78626fb9e85c94b55c748e56f939f5fb0931fa82825d2f33a179",
+    "p15_nested_container_import_test.go": "64950a6eea80a0d64d30913442d08dba8287e8c2744ba5b86e0b617f2a2b4212",
+    "p15_nested_container_safety_test.go": "f962c828ffd0dfc83bcdbcfb721b9c1c1f8401d97f758b080c18afa281966ce7",
+    "p15_nested_container_names_test.go": "be214d100d7ce0019f0499ae36e61c12ad3b49246554ade9ac2aec1ce11ae504",
+    "internal/language/lower/literal_list.go": "56b1dab49d13f7957d23e09551671fc44edeab9a4005816ff7c876818ca122f8",
+    "internal/language/lower/lower.go": "a8a74462753cfec7b614861d250ffe00ca61217d3c0ba24782f8a361f3d6a5db",
+    "go.mod": "34c29861931deaf11572abd63be752e5edbad045fad721f9d7c7b33dce016f53",
+    "go.sum": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c",
+    "testdata/hybrid-nested-containers/array_dictionaries.shortcut": "e04ef75f29d29b0f568a41cc0fb6c3481beec49997291eb27f45a846e87ba7f2",
+    "testdata/hybrid-nested-containers/array_dictionaries_legacy.shortcut": "f9e98271edb4e3acedad124a687c8250617b82a526f607f941a57d6731512349",
+    "testdata/hybrid-nested-containers/empty_and_recursive.shortcut": "41efc89ef569b81ea678aefadfc8722490210c7614b516306765321474c8047a",
+    "testdata/hybrid-nested-containers/empty_and_recursive_legacy.shortcut": "9b16c1b906355c406081b24e9174329bb9ece77ee6dd8f9003506c3b0aa1ee32",
+    "testdata/hybrid-nested-containers/nested_dictionary.shortcut": "4edfd6063c5c31ccef43c87d763e1f99e098edf8afa85248ffe46482e0062e59",
+    "testdata/hybrid-nested-containers/nested_dictionary_legacy.shortcut": "1223f8dbca591bed8043cd823f5e39c7d43f3c5863d589a726e3b28730c553e6",
+    "testdata/hybrid-nested-containers/nested_in_if.shortcut": "a3578b64922bde08bb4057249d045f03ffb8b3d015417719f7be8ee2c4fd455c",
+    "testdata/hybrid-nested-containers/nested_references.shortcut": "1b2d1a5240409961fdd17acd87d95b16746ec22e034b2cd82458ddd7aa7a9b30"
+  },
+  "finalProducer": {
+    "agentID": "agent-6844e00fc75b47da96c72b778bd890cb",
+    "sourceCommit": "ea1242e099cdc0b52bca5d131579806436a27fc7",
+    "argv": [
+      "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+      "test",
+      "-mod=readonly",
+      "-p=1",
+      "-parallel=1",
+      "-count=1",
+      "-timeout=120s",
+      "-json",
+      "-run",
+      "^(TestNEXTRecursive.*|TestSEM09_NestedDictionaryAndArray|TestP11_WIRE_16_NestedTypedDateDataNumeric)$",
+      "."
+    ],
+    "cwd": "/mnt/development/cherri-next-compiler-4343abda/source",
+    "env": {
+      "GOTOOLCHAIN": "local",
+      "GOCACHE": "/mnt/development/cherri-next-compiler-4343abda/go-cache",
+      "GOMODCACHE": "/mnt/development/cherri-next-compiler-4343abda/go-mod-cache",
+      "GOMAXPROCS": "2",
+      "GOENV": "off"
+    },
+    "inputManifestSHA256": "fc8b92ad62ce0195c79a31baa361310bc7c8708ffd953727188e70d8d8887b8a",
+    "startedAt": "2026-12-05T22:48:16.114672+00:00",
+    "exit": 0,
+    "durationSeconds": 127.10268827603431,
+    "completedAt": "2026-12-05T22:50:23.217417+00:00",
+    "counts": {
+      "pass": 77,
+      "fail": 0,
+      "skip": 0
+    },
+    "inputsUnchanged": true,
+    "trackedChangesAfter": "M\thybrid_import.go\nM\timport.go\nM\tinternal/language/lower/literal_list.go\nM\tmobile_compiler.go\nM\tsemantic_import_planner.go\n",
+    "outputHashes": {
+      "stdout.jsonl": "796f2269f9daa5e1d2122e381ec3fbc1e95de5fff058f126ab04f834a1974556",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-source.tar.gz": "205fdec95b6961c48001d6a739f90ceac45fbab6fa279664ce9c177d3c3d7497"
+    }
+  },
+  "finalReceiptSha256": "8832c7833d6c825fe55bb945df63eafab43e2c2fd8021ce69d299fd294504837",
+  "independentPeerSha256": "91f17c2301d71a55cf6bafd50d016b0d3de543d309d0b114f80e369aecd3d457",
+  "evidenceArchiveSha256": "4a88455f861f859edecf3ef900e6c439c6e4ff430f1b216bfb537d7d00bb9cab",
+  "goToolchain": {
+    "version": "go1.24.13",
+    "platform": "linux/amd64",
+    "officialArchiveSha256": "1fc94b57134d51669c72173ad5d49fd62afb0f1db9bf3f798fd98ee423f8d730"
+  },
+  "originalCalls": {
+    "mac": 6,
+    "linuxAdditional": 2,
+    "replayed": 0
+  },
+  "scope": [
+    "Requested V2 recursive native Dictionary/List natural import",
+    "Complete typed workflow verification before promotion",
+    "Existing dual/default/Legacy/cache decisions preserved",
+    "Native output name preserved for supported imported Dictionary edits"
+  ],
+  "limits": [
+    "77 named parent/subcase events across13 top-level methods; not77 independent requirements",
+    "No Apple runtime, native UI, provider, fullCI,56/179,signing,performance or release acceptance",
+    "Legacy incompatible wrappers and unsupported carriers/names retain original exact fallback",
+    "Independent reviewer read original source/output only and executed no tests"
+  ]
+}

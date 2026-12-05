@@ -131,7 +131,7 @@ func ExecuteImportPipeline(opts ImportOptions) (*ImportResult, error) {
 
 	if fidelity == "hybrid" {
 		outputPath = resolvedOut
-		plan, err := PlanHybridImport(doc)
+		plan, err := PlanHybridImportForMode(doc, mode)
 		if err != nil {
 			return nil, fmt.Errorf("plan hybrid import: %w", err)
 		}
