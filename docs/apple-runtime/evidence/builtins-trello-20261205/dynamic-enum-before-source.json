@@ -1,0 +1,46 @@
+{
+  "base": "c1b2789f2085dc6391bdebdc310499d6f831793b",
+  "files": {
+    "actions_builtin_trello.go": {
+      "bytes": 7526,
+      "sha256": "fbe67084286f9a05f3c5a487b22d6f8ce4d4c4104afa5acb58ab236e7628280c"
+    },
+    "actions_std.go": {
+      "bytes": 121520,
+      "sha256": "a985155f9e48c00475a9c6f84f28691740e0d5a5fd0ae2c8ee47aac2d7808e33"
+    },
+    "action.go": {
+      "bytes": 57992,
+      "sha256": "b0112b2939f27ebaa847c1cd5019f12add848821d27125526b2a9fe3d10ad648"
+    },
+    "text_parameter_codec.go": {
+      "bytes": 1811,
+      "sha256": "d3c217dd202b6e7531647cbfce39cfb302f3685d4786dd4eec221eb36ba7a10d"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 78050,
+      "sha256": "f51e593627ee390c40cfe7add9622463b7ad081362aa4b0e58465aa24ef0ecbb"
+    },
+    "tools/language-schema/main.go": {
+      "bytes": 28361,
+      "sha256": "dcf90f5e01f5ad4d1882fb5a57b57a1cfe5f0dc1b05daab25a7c9d57e02ae123"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 797360,
+      "sha256": "58bf84eb0f902aa0fc263e705349843a7c65d76941eac39ef8da4ab59bca719e"
+    },
+    "tests/apple-builtin-trello-metadata-20261205.json": {
+      "bytes": 19645,
+      "sha256": "d77537cad4009715f1bb624316d85f50f8a7c6f9400f8a14ff722884318c8ace"
+    },
+    "builtin_trello_native_test.go": {
+      "bytes": 23062,
+      "sha256": "b531d08447eb14dcbfa4093576c8035d392fad00cba8c6062299cc44d5b5fd98"
+    },
+    "semantic_import_planner.go": {
+      "bytes": 130674,
+      "sha256": "b519d9b00e7f9f76c75c7aedaead8086d11750cf9bba26a0e0ad062462de090a"
+    }
+  },
+  "archive_sha256": "0efb93179f858f63ea6f78160212dfae0f3d0bd483182cd30bd59a9d52b2e372"
+}

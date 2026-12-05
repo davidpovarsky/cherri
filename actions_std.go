@@ -1833,10 +1833,15 @@ var actions = map[string]*actionDefinition{
 			}
 		},
 	},
-	"getDropboxFile":      newGetDropboxFileAction(),
-	"appendToDropboxFile": newAppendToDropboxFileAction(),
-	"createDropboxFolder": newCreateDropboxFolderAction(),
-	"uploadToImgur":       newUploadToImgurAction(),
+	"getDropboxFile":         newGetDropboxFileAction(),
+	"appendToDropboxFile":    newAppendToDropboxFileAction(),
+	"createDropboxFolder":    newCreateDropboxFolderAction(),
+	"uploadToImgur":          newUploadToImgurAction(),
+	"createTrelloBoard":      newCreateTrelloBoardAction(),
+	"createTrelloList":       newCreateTrelloListAction(),
+	"addTrelloCard":          newAddTrelloCardAction(),
+	"getTrelloItems":         newGetTrelloItemsAction(),
+	"getDetailsOfTrelloItem": newGetDetailsOfTrelloItemAction(),
 	"getFileFromFolder": {
 		doc: selfDoc{
 			title:       "Get File From Folder",

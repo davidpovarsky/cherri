@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "/Users/m1/builds/cherri-next-trello-discovery-4343abda/definition-probe.js",
+    "/Users/m1/builds/cherri-next-trello-discovery-4343abda/definition-output.json"
+  ],
+  "started_utc": "2026-12-05T22:06:21.208947+00:00",
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "probe_sha256": "27a26d4e9353b5921830ca5e9fa1f687a2ccaa4ad5dcd8551991815ffdca5f0c",
+  "original_prelude_source": "/Users/m1/builds/cherri-next-action-catalog-4343abda/tests/apple-builtin-sharing-native-probe-20261205.js",
+  "original_prelude_source_sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+  "purpose": "Read-only native action definitions and parameter classes. No provider execution or account mutation.",
+  "returncode": 0,
+  "finished_utc": "2026-12-05T22:06:22.665002+00:00",
+  "artifacts": {
+    "definition-probe.js": {
+      "bytes": 7846,
+      "sha256": "27a26d4e9353b5921830ca5e9fa1f687a2ccaa4ad5dcd8551991815ffdca5f0c"
+    },
+    "definition-output.json": {
+      "bytes": 8756,
+      "sha256": "f7f3bbe2aa86aff45b2d7337c0b4c03f7f966b49e209d18b1da20a2012fb38ad"
+    },
+    "definition.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "definition.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

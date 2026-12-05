@@ -1,0 +1,120 @@
+{
+  "started_utc": "2026-12-05T22:19:58.323337+00:00",
+  "base": "c1b2789f2085dc6391bdebdc310499d6f831793b",
+  "commands": [
+    {
+      "name": "candidate-build-02",
+      "argv": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "build",
+        "-o",
+        "/Users/m1/builds/cherri-next-trello-4343abda/bin/cherri-candidate-02",
+        "."
+      ],
+      "exit": 0,
+      "artifacts": {
+        "candidate-build-02.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate-build-02.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "catalog-02",
+      "argv": [
+        "/Users/m1/builds/cherri-next-trello-4343abda/bin/cherri-candidate-02",
+        "--actions-json"
+      ],
+      "exit": 0,
+      "artifacts": {
+        "catalog-02.stdout": {
+          "bytes": 274833,
+          "sha256": "3201f64da1abf4652e91f0ed0621de77716c5bd5ac36e0699523f68cd5edce02"
+        },
+        "catalog-02.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "schema-generation-02",
+      "argv": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "run",
+        "./tools/language-schema"
+      ],
+      "exit": 0,
+      "artifacts": {
+        "schema-generation-02.stdout": {
+          "bytes": 107,
+          "sha256": "2f982e2697d932afde9fc6271b5ea8a4f1d9c6f22d3e8f0782ba8213190fd9c8"
+        },
+        "schema-generation-02.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "name": "trello-tests-02",
+      "argv": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "test",
+        "-json",
+        "-count=1",
+        "-parallel=1",
+        "-timeout=90s",
+        "-run",
+        "^TestAppleBuiltinTrello",
+        "."
+      ],
+      "exit": 1,
+      "artifacts": {
+        "trello-tests-02.stdout": {
+          "bytes": 1093731,
+          "sha256": "d4c4e33ae0d2e0eacee4397a84a49acfc246efbf1e387bbf43b8958a51d303ce"
+        },
+        "trello-tests-02.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "test_source_hashes": {
+    "actions_builtin_trello.go": "be8e15911569abead401469a8e4c8ce12afbf44b05aab225424225ba4f8281c1",
+    "actions_std.go": "a985155f9e48c00475a9c6f84f28691740e0d5a5fd0ae2c8ee47aac2d7808e33",
+    "action.go": "b0112b2939f27ebaa847c1cd5019f12add848821d27125526b2a9fe3d10ad648",
+    "text_parameter_codec.go": "d3c217dd202b6e7531647cbfce39cfb302f3685d4786dd4eec221eb36ba7a10d",
+    "internal/language/analysis/analyzer.go": "f51e593627ee390c40cfe7add9622463b7ad081362aa4b0e58465aa24ef0ecbb",
+    "tools/language-schema/main.go": "dcf90f5e01f5ad4d1882fb5a57b57a1cfe5f0dc1b05daab25a7c9d57e02ae123",
+    "internal/language/schema/generated_registry.go": "5725ac9ec5dba408860ff63643a090a6bb3efd07a6476341077a2c98492b76d7",
+    "semantic_import_planner.go": "4ddfa795f0cdc0d37b18a065ed4ee2e6681ac5280aa9e61ab518d3b369e09bef",
+    "builtin_trello_native_test.go": "778f0058f5910288068a5448ff1ceed3def7c4760cdb153e1d460f53e4cca5e3"
+  },
+  "counts": {
+    "run": 607,
+    "pass": 598,
+    "fail": 9,
+    "skip": 0
+  },
+  "failed_tests": [
+    "TestAppleBuiltinTrelloCompileAndRoundTrip/items_default_absent/legacy_false",
+    "TestAppleBuiltinTrelloCompileAndRoundTrip",
+    "TestAppleBuiltinTrelloRejectsInvalidArguments/list_board_literal/legacy_true",
+    "TestAppleBuiltinTrelloRejectsInvalidArguments/card_list_literal/legacy_true",
+    "TestAppleBuiltinTrelloRejectsInvalidArguments/card_attachments_literal/legacy_true",
+    "TestAppleBuiltinTrelloRejectsInvalidArguments/items_list_literal/legacy_true",
+    "TestAppleBuiltinTrelloRejectsInvalidArguments/details_input_literal/legacy_true",
+    "TestAppleBuiltinTrelloRejectsInvalidArguments/details_input_literal/legacy_false",
+    "TestAppleBuiltinTrelloRejectsInvalidArguments"
+  ],
+  "test_exit": 1,
+  "catalog_count": 556,
+  "finished_utc": "2026-12-05T22:20:45.264785+00:00"
+}

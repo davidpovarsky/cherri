@@ -1,0 +1,158 @@
+[
+  {
+    "name": "compiled_workflow_0",
+    "id": "is.workflow.actions.trello.add.board",
+    "params": {
+      "WFTrelloDescription": "תיאור",
+      "WFTrelloName": "Synthetic board"
+    }
+  },
+  {
+    "name": "compiled_workflow_1",
+    "id": "is.workflow.actions.trello.add.list",
+    "params": {
+      "WFTrelloBoard": {
+        "Value": {
+          "OutputName": "board",
+          "OutputUUID": "7F528EBA-7999-4611-A76D-10B3665FA027",
+          "Type": "ActionOutput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "WFTrelloName": "Synthetic list",
+      "WFTrelloPosition": "Bottom"
+    }
+  },
+  {
+    "name": "compiled_workflow_2",
+    "id": "is.workflow.actions.trello.add.card",
+    "params": {
+      "WFTrelloAttachments": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "WFTrelloBoard": {
+        "Value": {
+          "OutputName": "board",
+          "OutputUUID": "7F528EBA-7999-4611-A76D-10B3665FA027",
+          "Type": "ActionOutput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "WFTrelloCardPosition": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "WFTrelloDescription": {
+        "Value": {
+          "attachmentsByRange": {
+            "{0, 1}": {
+              "Type": "ExtensionInput"
+            }
+          },
+          "string": "￼"
+        },
+        "WFSerializationType": "WFTextTokenString"
+      },
+      "WFTrelloDueDate": {
+        "Value": {
+          "attachmentsByRange": {
+            "{0, 1}": {
+              "Type": "CurrentDate"
+            }
+          },
+          "string": "￼"
+        },
+        "WFSerializationType": "WFTextTokenString"
+      },
+      "WFTrelloList": {
+        "Value": {
+          "OutputName": "list",
+          "OutputUUID": "5CE43A4F-0743-41F0-9EF6-198352D11E86",
+          "Type": "ActionOutput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "WFTrelloName": "Synthetic card"
+    }
+  },
+  {
+    "name": "compiled_workflow_3",
+    "id": "is.workflow.actions.trello.get",
+    "params": {
+      "WFTrelloBoard": {
+        "Value": {
+          "OutputName": "board",
+          "OutputUUID": "7F528EBA-7999-4611-A76D-10B3665FA027",
+          "Type": "ActionOutput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "WFTrelloItemType": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "WFTrelloList": {
+        "Value": {
+          "OutputName": "list",
+          "OutputUUID": "5CE43A4F-0743-41F0-9EF6-198352D11E86",
+          "Type": "ActionOutput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "name": "compiled_workflow_4",
+    "id": "is.workflow.actions.properties.trello",
+    "params": {
+      "WFContentItemPropertyName": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "WFInput": {
+        "Value": {
+          "OutputName": "card",
+          "OutputUUID": "E53BE038-F3CF-49B7-A354-02ABEAFB9F65",
+          "Type": "ActionOutput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "name": "native_board_variable",
+    "id": "is.workflow.actions.trello.add.list",
+    "params": {
+      "WFTrelloName": "Synthetic list",
+      "WFTrelloBoard": {
+        "WFSerializationType": "WFTextTokenAttachment",
+        "Value": {
+          "Type": "Variable",
+          "VariableName": "Synthetic Board"
+        }
+      }
+    }
+  },
+  {
+    "name": "native_list_variable",
+    "id": "is.workflow.actions.trello.add.card",
+    "params": {
+      "WFTrelloList": {
+        "WFSerializationType": "WFTextTokenAttachment",
+        "Value": {
+          "Type": "Variable",
+          "VariableName": "Synthetic List"
+        }
+      }
+    }
+  }
+]

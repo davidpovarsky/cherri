@@ -1,0 +1,43 @@
+{
+  "start": "2026-12-05T22:35:26.332358+00:00",
+  "command": [
+    "/Users/m1/toolchains/go1.26.5/bin/go",
+    "test",
+    "-json",
+    "-count=1",
+    "-parallel=1",
+    "-timeout=90s",
+    "-run",
+    "^TestAppleBuiltinTrelloAbsentParametersCannotEraseNewUUIDWithInvalidWitness$/^(disabled_presence_flag|mixed_duplicate_entry)$",
+    "."
+  ],
+  "source": {
+    "trello_import_presence.go": "91c50a19fb2abc5d55f6912bb0a0a91a710f5289b047d6a9437dfaf606c696d6",
+    "trello_import_presence_test.go": "bacf400dcf036131721fe88351ea0f75a57faa9b855a66f9c39ef80d285c1121",
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+    "semantic_import_planner.go": "4ddfa795f0cdc0d37b18a065ed4ee2e6681ac5280aa9e61ab518d3b369e09bef"
+  },
+  "exit": 1,
+  "end": "2026-12-05T22:35:49.932955+00:00",
+  "tests": {
+    "run": 3,
+    "pass": 0,
+    "fail": 3,
+    "skip": 0
+  },
+  "failed": [
+    "TestAppleBuiltinTrelloAbsentParametersCannotEraseNewUUIDWithInvalidWitness/disabled_presence_flag",
+    "TestAppleBuiltinTrelloAbsentParametersCannotEraseNewUUIDWithInvalidWitness/mixed_duplicate_entry",
+    "TestAppleBuiltinTrelloAbsentParametersCannotEraseNewUUIDWithInvalidWitness"
+  ],
+  "files": {
+    "presence-peer-red-04.jsonl": {
+      "sha256": "e2b6976fe5462e0da18daab6c0a7b5c136d06af2ea98fc7bfafd803d3ad82d58",
+      "bytes": 4336
+    },
+    "presence-peer-red-04.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

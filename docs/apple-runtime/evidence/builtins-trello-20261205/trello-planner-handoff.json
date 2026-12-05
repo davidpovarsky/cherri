@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "atUtc": "2026-12-05T22:17:17.799514+00:00",
+  "conversationId": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "writerAgentId": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "sourceOwnerAgentId": "agent-a9f57415d0614d078c6ad21ad9602c36",
+  "task": "1221195886530294",
+  "branch": "next/trello-catalog-4343abda",
+  "baseCommit": "c1b2789f2085dc6391bdebdc310499d6f831793b",
+  "path": "/Users/m1/builds/cherri-next-trello-4343abda/source/semantic_import_planner.go",
+  "beforeSha256": "b519d9b00e7f9f76c75c7aedaead8086d11750cf9bba26a0e0ad062462de090a",
+  "afterSha256": "4ddfa795f0cdc0d37b18a065ed4ee2e6681ac5280aa9e61ab518d3b369e09bef",
+  "helperSha256": "fbe67084286f9a05f3c5a487b22d6f8ce4d4c4104afa5acb58ab236e7628280c",
+  "redLogSha256": "c85bf300443636359536b8d68a91cca9b2e68323f9748796420917f4c622659a",
+  "diff": "--- a/semantic_import_planner.go\n+++ b/semantic_import_planner.go\n@@ -1516,9 +1516,9 @@\n \t\tser, _ := m[\"WFSerializationType\"].(string)\n \t\tswitch ser {\n \t\tcase \"WFTextTokenAttachment\":\n-\t\t\t// Imgur enum references already use the native attachment carrier.\n+\t\t\t// Imgur and Trello enum references already use the native attachment carrier.\n \t\t\t// Render ordinary references so Legacy does not need a rawRef text adapter.\n-\t\t\tif isImgurEnumParameter(ctx.currentSynthActionIdent, p.key) {\n+\t\t\tif isImgurEnumParameter(ctx.currentSynthActionIdent, p.key) || isTrelloEnumParameter(ctx.currentSynthActionIdent, p.key) {\n \t\t\t\treturn ctx.renderSerializedAttachmentPair(m, false)\n \t\t\t}\n \t\t\tif p.validType == String || p.validType == RawString {\n",
+  "scope": "One exact-ID/key native enum dispatch predicate, plus its accurate comment. Existing serializers and Imgur behavior retained. Explicit source-owner handoff; no other source files edited.",
+  "validation": "Read the frozen helper and planner, exact original RED events and current task claim; no test or compiler rerun by this writer. Source owner resumes focused qualification after this handoff."
+}

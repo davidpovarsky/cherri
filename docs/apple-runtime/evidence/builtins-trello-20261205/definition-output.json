@@ -1,0 +1,283 @@
+[
+  {
+    "actionClass" : "WFTrelloCreateBoardAction",
+    "definition" : {
+      "ActionClass" : "WFTrelloCreateBoardAction",
+      "AppDefinition" : {
+        "BundleIdentifier" : "com.fogcreek.trello",
+        "Name" : "Trello",
+        "TeamIdentifier" : "E398N47F4R"
+      },
+      "Description" : "<WFActionDescriptionDefinition>",
+      "FillingProvider" : "WFBundledActionProvider",
+      "Name" : "<_NSLocalizedStringResource>",
+      "Output" : {
+        "Multiple" : false,
+        "OutputName" : "<_NSLocalizedStringResource>",
+        "Types" : [
+          "WFTrelloBoard"
+        ]
+      },
+      "Parameters" : [
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>"
+      ],
+      "ParameterSummary" : "<WFParameterSummary>",
+      "RequiredResources" : [
+        "WFTrelloAccessResource",
+        "WFRemoteServerAccessResource"
+      ]
+    },
+    "identifier" : "is.workflow.actions.trello.add.board",
+    "isMissing" : false,
+    "parameters" : [
+      {
+        "class" : "WFTextInputParameter",
+        "key" : "WFTrelloName",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableStringParameterState"
+      },
+      {
+        "class" : "WFTextInputParameter",
+        "key" : "WFTrelloDescription",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableStringParameterState"
+      }
+    ],
+    "parametersNil" : false
+  },
+  {
+    "actionClass" : "WFTrelloCreateListAction",
+    "definition" : {
+      "ActionClass" : "WFTrelloCreateListAction",
+      "AppDefinition" : {
+        "BundleIdentifier" : "com.fogcreek.trello",
+        "Name" : "Trello",
+        "TeamIdentifier" : "E398N47F4R"
+      },
+      "Description" : "<WFActionDescriptionDefinition>",
+      "FillingProvider" : "WFBundledActionProvider",
+      "Name" : "<_NSLocalizedStringResource>",
+      "Output" : {
+        "Multiple" : false,
+        "OutputName" : "<_NSLocalizedStringResource>",
+        "Types" : [
+          "WFTrelloList"
+        ]
+      },
+      "Parameters" : [
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>"
+      ],
+      "ParameterSummary" : "<WFParameterSummary>",
+      "RequiredResources" : [
+        "WFTrelloAccessResource",
+        "WFRemoteServerAccessResource"
+      ]
+    },
+    "identifier" : "is.workflow.actions.trello.add.list",
+    "isMissing" : false,
+    "parameters" : [
+      {
+        "class" : "WFTextInputParameter",
+        "key" : "WFTrelloName",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableStringParameterState"
+      },
+      {
+        "class" : "WFTrelloBoardPickerParameter",
+        "key" : "WFTrelloBoard",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFTrelloBoardSubstitutableState"
+      },
+      {
+        "class" : "WFEnumerationParameter",
+        "key" : "WFTrelloPosition",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFStringSubstitutableState"
+      }
+    ],
+    "parametersNil" : false
+  },
+  {
+    "actionClass" : "WFTrelloAddCardAction",
+    "definition" : {
+      "ActionClass" : "WFTrelloAddCardAction",
+      "AppDefinition" : {
+        "BundleIdentifier" : "com.fogcreek.trello",
+        "Name" : "Trello",
+        "TeamIdentifier" : "E398N47F4R"
+      },
+      "Description" : "<WFActionDescriptionDefinition>",
+      "FillingProvider" : "WFBundledActionProvider",
+      "Name" : "<_NSLocalizedStringResource>",
+      "Output" : {
+        "Multiple" : false,
+        "OutputName" : "<_NSLocalizedStringResource>",
+        "Types" : [
+          "WFTrelloCard"
+        ]
+      },
+      "Parameters" : [
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>"
+      ],
+      "ParameterSummary" : "<WFParameterSummary>",
+      "RequiredResources" : [
+        "WFTrelloAccessResource",
+        "WFRemoteServerAccessResource"
+      ]
+    },
+    "identifier" : "is.workflow.actions.trello.add.card",
+    "isMissing" : false,
+    "parameters" : [
+      {
+        "class" : "WFTextInputParameter",
+        "key" : "WFTrelloName",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableStringParameterState"
+      },
+      {
+        "class" : "WFTrelloBoardPickerParameter",
+        "key" : "WFTrelloBoard",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFTrelloBoardSubstitutableState"
+      },
+      {
+        "class" : "WFTrelloListPickerParameter",
+        "key" : "WFTrelloList",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFTrelloListSubstitutableState"
+      },
+      {
+        "class" : "WFDateFieldParameter",
+        "key" : "WFTrelloDueDate",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFDateFieldParameterState"
+      },
+      {
+        "class" : "WFEnumerationParameter",
+        "key" : "WFTrelloCardPosition",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFStringSubstitutableState"
+      },
+      {
+        "class" : "WFVariablePickerParameter",
+        "key" : "WFTrelloAttachments",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableParameterState"
+      },
+      {
+        "class" : "WFTextInputParameter",
+        "key" : "WFTrelloDescription",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableStringParameterState"
+      }
+    ],
+    "parametersNil" : false
+  },
+  {
+    "actionClass" : "WFTrelloGetItemsAction",
+    "definition" : {
+      "ActionClass" : "WFTrelloGetItemsAction",
+      "AppDefinition" : {
+        "BundleIdentifier" : "com.fogcreek.trello",
+        "Name" : "Trello",
+        "TeamIdentifier" : "E398N47F4R"
+      },
+      "Description" : "<WFActionDescriptionDefinition>",
+      "FillingProvider" : "WFBundledActionProvider",
+      "Name" : "<_NSLocalizedStringResource>",
+      "Output" : {
+        "Multiple" : true,
+        "OutputName" : "<_NSLocalizedStringResource>",
+        "Types" : [
+          "WFTrelloBoard",
+          "WFTrelloList",
+          "WFTrelloCard"
+        ]
+      },
+      "Parameters" : [
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>"
+      ],
+      "RequiredResources" : [
+        "WFTrelloAccessResource",
+        "WFRemoteServerAccessResource"
+      ]
+    },
+    "identifier" : "is.workflow.actions.trello.get",
+    "isMissing" : false,
+    "parameters" : [
+      {
+        "class" : "WFEnumerationParameter",
+        "key" : "WFTrelloItemType",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFStringSubstitutableState"
+      },
+      {
+        "class" : "WFTrelloBoardPickerParameter",
+        "key" : "WFTrelloBoard",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFTrelloBoardSubstitutableState"
+      },
+      {
+        "class" : "WFTrelloListPickerParameter",
+        "key" : "WFTrelloList",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFTrelloListSubstitutableState"
+      }
+    ],
+    "parametersNil" : false
+  },
+  {
+    "actionClass" : "WFContentItemPropertiesAction",
+    "definition" : {
+      "ActionClass" : "WFContentItemPropertiesAction",
+      "AppDefinition" : {
+        "BundleIdentifier" : "com.fogcreek.trello",
+        "Name" : "Trello",
+        "TeamIdentifier" : "E398N47F4R"
+      },
+      "FillingProvider" : "WFBundledActionProvider",
+      "Input" : {
+        "Multiple" : true,
+        "Required" : true,
+        "Types" : [
+          "WFTrelloBoardContentItem",
+          "WFTrelloListContentItem",
+          "WFTrelloCardContentItem"
+        ]
+      },
+      "Name" : "<_NSLocalizedStringResource>",
+      "RequiredResources" : [
+        "WFTrelloAccessResource"
+      ],
+      "WFContentItemClass" : "WFTrelloItemContentItem"
+    },
+    "identifier" : "is.workflow.actions.properties.trello",
+    "isMissing" : false,
+    "parameters" : [
+      {
+        "class" : "WFEnumerationParameter",
+        "key" : "WFContentItemPropertyName",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFStringSubstitutableState"
+      },
+      {
+        "class" : "WFVariablePickerParameter",
+        "key" : "WFInput",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableParameterState"
+      }
+    ],
+    "parametersNil" : false
+  }
+]
