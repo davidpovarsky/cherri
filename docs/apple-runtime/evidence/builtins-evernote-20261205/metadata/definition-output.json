@@ -1,0 +1,275 @@
+[
+  {
+    "actionClass" : "WFEvernoteCreateAction",
+    "definition" : {
+      "ActionClass" : "WFEvernoteCreateAction",
+      "ActionKeywords" : "<_NSLocalizedStringResource>",
+      "AppDefinition" : {
+        "BundleIdentifier" : "com.evernote.iPhone.Evernote",
+        "Name" : "Evernote",
+        "TeamIdentifier" : "Q79WDW8YH9"
+      },
+      "Description" : "<WFActionDescriptionDefinition>",
+      "FillingProvider" : "WFBundledActionProvider",
+      "Input" : {
+        "Multiple" : true,
+        "ParameterKey" : "WFInput",
+        "Required" : true,
+        "Types" : [
+          "WFContentItem"
+        ]
+      },
+      "Name" : "<_NSLocalizedStringResource>",
+      "Output" : {
+        "Multiple" : false,
+        "OutputName" : "<_NSLocalizedStringResource>",
+        "Types" : [
+          "ENNoteRef"
+        ]
+      },
+      "Parameters" : [
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>"
+      ],
+      "ParameterSummary" : "<WFParameterSummary>",
+      "RequiredResources" : [
+        "WFEvernoteAccessResource",
+        "WFRemoteServerAccessResource"
+      ]
+    },
+    "identifier" : "is.workflow.actions.evernote.new",
+    "isMissing" : false,
+    "parameters" : [
+      {
+        "class" : "WFTextInputParameter",
+        "key" : "WFEvernoteNoteTitle",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableStringParameterState"
+      },
+      {
+        "class" : "WFVariablePickerParameter",
+        "key" : "WFInput",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableParameterState"
+      }
+    ],
+    "parametersNil" : false
+  },
+  {
+    "actionClass" : "WFEvernoteAppendAction",
+    "definition" : {
+      "ActionClass" : "WFEvernoteAppendAction",
+      "ActionKeywords" : "<_NSLocalizedStringResource>",
+      "AppDefinition" : {
+        "BundleIdentifier" : "com.evernote.iPhone.Evernote",
+        "Name" : "Evernote",
+        "TeamIdentifier" : "Q79WDW8YH9"
+      },
+      "Description" : "<WFActionDescriptionDefinition>",
+      "FillingProvider" : "WFBundledActionProvider",
+      "Input" : {
+        "Multiple" : true,
+        "ParameterKey" : "WFInput",
+        "Required" : true,
+        "Types" : [
+          "WFContentItem"
+        ]
+      },
+      "Name" : "<_NSLocalizedStringResource>",
+      "Output" : {
+        "Multiple" : false,
+        "OutputName" : "<_NSLocalizedStringResource>",
+        "Types" : [
+          "ENNoteRef"
+        ]
+      },
+      "Parameters" : [
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>"
+      ],
+      "ParameterSummary" : "<WFParameterSummary>",
+      "RequiredResources" : [
+        "WFEvernoteAccessResource",
+        "WFRemoteServerAccessResource"
+      ]
+    },
+    "identifier" : "is.workflow.actions.evernote.append",
+    "isMissing" : false,
+    "parameters" : [
+      {
+        "class" : "WFVariablePickerParameter",
+        "key" : "WFInput",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableParameterState"
+      },
+      {
+        "class" : "WFTextInputParameter",
+        "key" : "WFEvernoteNotesTitleSearch",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableStringParameterState"
+      },
+      {
+        "class" : "WFEnumerationParameter",
+        "key" : "WFEvernoteWriteMode",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFStringSubstitutableState"
+      }
+    ],
+    "parametersNil" : false
+  },
+  {
+    "actionClass" : "WFEvernoteGetNotesAction",
+    "definition" : {
+      "ActionClass" : "WFEvernoteGetNotesAction",
+      "ActionKeywords" : "<_NSLocalizedStringResource>",
+      "AppDefinition" : {
+        "BundleIdentifier" : "com.evernote.iPhone.Evernote",
+        "Name" : "Evernote",
+        "TeamIdentifier" : "Q79WDW8YH9"
+      },
+      "Description" : "<WFActionDescriptionDefinition>",
+      "FillingProvider" : "WFBundledActionProvider",
+      "Name" : "<_NSLocalizedStringResource>",
+      "Output" : {
+        "Multiple" : true,
+        "OutputName" : "<_NSLocalizedStringResource>",
+        "Types" : [
+          "ENNoteRef"
+        ]
+      },
+      "Parameters" : [
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>"
+      ],
+      "ParameterSummary" : "<WFParameterSummary>",
+      "RequiredResources" : [
+        "WFEvernoteAccessResource",
+        "WFRemoteServerAccessResource"
+      ]
+    },
+    "identifier" : "is.workflow.actions.evernote.get",
+    "isMissing" : false,
+    "parameters" : [
+      {
+        "class" : "WFTextInputParameter",
+        "key" : "WFEvernoteNotesTitleSearch",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableStringParameterState"
+      },
+      {
+        "class" : "WFStepperParameter",
+        "key" : "WFEvernoteNotesCount",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFNumberSubstitutableState"
+      }
+    ],
+    "parametersNil" : false
+  },
+  {
+    "actionClass" : "WFEvernoteGetLinkAction",
+    "definition" : {
+      "ActionClass" : "WFEvernoteGetLinkAction",
+      "ActionKeywords" : "<_NSLocalizedStringResource>",
+      "AppDefinition" : {
+        "BundleIdentifier" : "com.evernote.iPhone.Evernote",
+        "Name" : "Evernote",
+        "TeamIdentifier" : "Q79WDW8YH9"
+      },
+      "Description" : "<WFActionDescriptionDefinition>",
+      "FillingProvider" : "WFBundledActionProvider",
+      "Input" : {
+        "Multiple" : true,
+        "ParameterKey" : "WFInput",
+        "Required" : true,
+        "Types" : [
+          "ENNoteRef"
+        ]
+      },
+      "Name" : "<_NSLocalizedStringResource>",
+      "Output" : {
+        "Multiple" : true,
+        "OutputName" : "<_NSLocalizedStringResource>",
+        "Types" : [
+          "NSURL"
+        ]
+      },
+      "Parameters" : [
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>"
+      ],
+      "ParameterSummary" : "<WFParameterSummary>",
+      "RequiredResources" : [
+        "WFEvernoteAccessResource",
+        "WFRemoteServerAccessResource"
+      ]
+    },
+    "identifier" : "is.workflow.actions.evernote.getlink",
+    "isMissing" : false,
+    "parameters" : [
+      {
+        "class" : "WFSwitchParameter",
+        "key" : "WFEvernoteShareInAppLink",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFBooleanSubstitutableState"
+      },
+      {
+        "class" : "WFVariablePickerParameter",
+        "key" : "WFInput",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableParameterState"
+      }
+    ],
+    "parametersNil" : false
+  },
+  {
+    "actionClass" : "WFEvernoteDeleteAction",
+    "definition" : {
+      "ActionClass" : "WFEvernoteDeleteAction",
+      "ActionKeywords" : "<_NSLocalizedStringResource>",
+      "AppDefinition" : {
+        "BundleIdentifier" : "com.evernote.iPhone.Evernote",
+        "Name" : "Evernote",
+        "TeamIdentifier" : "Q79WDW8YH9"
+      },
+      "BlocksOutput" : true,
+      "DeletesInput" : true,
+      "Description" : "<WFActionDescriptionDefinition>",
+      "FillingProvider" : "WFBundledActionProvider",
+      "Input" : {
+        "Multiple" : true,
+        "ParameterKey" : "WFInput",
+        "Required" : true,
+        "Types" : [
+          "ENNoteRef"
+        ]
+      },
+      "Name" : "<_NSLocalizedStringResource>",
+      "Parameters" : [
+        "<WFParameterDefinition>"
+      ],
+      "ParameterSummary" : "<WFParameterSummary>",
+      "RequiredResources" : [
+        "WFEvernoteAccessResource",
+        "WFRemoteServerAccessResource"
+      ],
+      "WFContentItemClass" : "WFEvernoteContentItem"
+    },
+    "identifier" : "is.workflow.actions.evernote.delete",
+    "isMissing" : false,
+    "parameters" : [
+      {
+        "class" : "WFVariablePickerParameter",
+        "key" : "WFInput",
+        "parameterDefinition" : "<WFParameterDefinition>",
+        "stateClass" : "WFVariableParameterState"
+      }
+    ],
+    "parametersNil" : false
+  }
+]

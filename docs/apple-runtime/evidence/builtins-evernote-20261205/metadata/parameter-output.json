@@ -1,0 +1,367 @@
+{
+  "actions" : [
+    {
+      "allStaticParameterDefinitions" : [
+        {
+          "Class" : "WFTextInputParameter",
+          "Key" : "WFEvernoteNoteTitle",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFEvernoteNotebookPickerParameter",
+          "Description" : "<_NSLocalizedStringResource>",
+          "Key" : "WFEvernoteNotebook",
+          "Label" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFEvernoteTagsTagFieldParameter",
+          "Description" : "<_NSLocalizedStringResource>",
+          "Key" : "WFEvernoteTags",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFVariablePickerParameter",
+          "Key" : "WFInput",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        }
+      ],
+      "identifier" : "is.workflow.actions.evernote.new",
+      "isMissing" : false,
+      "outputName" : "New Note",
+      "parameters" : [
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFTextInputParameter",
+            "Key" : "WFEvernoteNoteTitle",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Placeholder" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFEvernoteNoteTitle",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFVariablePickerParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFVariablePickerParameter",
+            "Key" : "WFInput",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Placeholder" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFInput",
+          "variableTypes" : [
+            "ActionOutput",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ]
+    },
+    {
+      "allStaticParameterDefinitions" : [
+        {
+          "Class" : "WFVariablePickerParameter",
+          "Key" : "WFInput",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFTextInputParameter",
+          "Description" : "<_NSLocalizedStringResource>",
+          "Key" : "WFEvernoteNotesTitleSearch",
+          "Label" : "<_NSLocalizedStringResource>",
+          "TextAlignment" : "Right"
+        },
+        {
+          "Class" : "WFEnumerationParameter",
+          "DefaultValue" : "Append",
+          "Items" : [
+            "<_NSLocalizedStringResource>",
+            "<_NSLocalizedStringResource>"
+          ],
+          "Key" : "WFEvernoteWriteMode",
+          "Label" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFEvernoteNotebookPickerParameter",
+          "Description" : "<_NSLocalizedStringResource>",
+          "Key" : "WFEvernoteNotesNotebookName",
+          "Label" : "<_NSLocalizedStringResource>"
+        }
+      ],
+      "identifier" : "is.workflow.actions.evernote.append",
+      "isMissing" : false,
+      "outputName" : "Note",
+      "parameters" : [
+        {
+          "class" : "WFVariablePickerParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFVariablePickerParameter",
+            "Key" : "WFInput",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Placeholder" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFInput",
+          "variableTypes" : [
+            "ActionOutput",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFTextInputParameter",
+            "Description" : "<_NSLocalizedStringResource>",
+            "Key" : "WFEvernoteNotesTitleSearch",
+            "Label" : "<_NSLocalizedStringResource>",
+            "TextAlignment" : "Right"
+          },
+          "key" : "WFEvernoteNotesTitleSearch",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFEnumerationParameter",
+          "default" : "Append",
+          "definition" : {
+            "Class" : "WFEnumerationParameter",
+            "DefaultValue" : "Append",
+            "Items" : [
+              "<_NSLocalizedStringResource>",
+              "<_NSLocalizedStringResource>"
+            ],
+            "Key" : "WFEvernoteWriteMode",
+            "Label" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFEvernoteWriteMode",
+          "possibleStates" : [
+            "Append",
+            "Prepend"
+          ],
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ]
+    },
+    {
+      "allStaticParameterDefinitions" : [
+        {
+          "Class" : "WFTextInputParameter",
+          "Description" : "<_NSLocalizedStringResource>",
+          "Key" : "WFEvernoteNotesTitleSearch",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFEvernoteTagsTagFieldParameter",
+          "Description" : "<_NSLocalizedStringResource>",
+          "Key" : "WFEvernoteNotesTags",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFEvernoteNotebookPickerParameter",
+          "Description" : "<_NSLocalizedStringResource>",
+          "Key" : "WFEvernoteNotesNotebookName",
+          "Label" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFStepperParameter",
+          "DefaultValue" : 1,
+          "Key" : "WFEvernoteNotesCount",
+          "StepperDescription" : "<_NSLocalizedStringResource>",
+          "StepperNoun" : "<_NSLocalizedStringResource>",
+          "StepperPrefix" : "<_NSLocalizedStringResource>"
+        }
+      ],
+      "identifier" : "is.workflow.actions.evernote.get",
+      "isMissing" : false,
+      "outputName" : "Notes",
+      "parameters" : [
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFTextInputParameter",
+            "Description" : "<_NSLocalizedStringResource>",
+            "Key" : "WFEvernoteNotesTitleSearch",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Placeholder" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFEvernoteNotesTitleSearch",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFStepperParameter",
+          "default" : 1,
+          "definition" : {
+            "Class" : "WFStepperParameter",
+            "DefaultValue" : 1,
+            "Key" : "WFEvernoteNotesCount",
+            "StepperDescription" : "<_NSLocalizedStringResource>",
+            "StepperNoun" : "<_NSLocalizedStringResource>",
+            "StepperPrefix" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFEvernoteNotesCount",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ]
+    },
+    {
+      "allStaticParameterDefinitions" : [
+        {
+          "Class" : "WFSwitchParameter",
+          "DefaultValue" : false,
+          "Description" : "<_NSLocalizedStringResource>",
+          "Key" : "WFEvernoteShareInAppLink",
+          "Label" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFVariablePickerParameter",
+          "Key" : "WFInput",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        }
+      ],
+      "identifier" : "is.workflow.actions.evernote.getlink",
+      "isMissing" : false,
+      "outputName" : "Note Link",
+      "parameters" : [
+        {
+          "class" : "WFSwitchParameter",
+          "default" : false,
+          "definition" : {
+            "Class" : "WFSwitchParameter",
+            "DefaultValue" : false,
+            "Description" : "<_NSLocalizedStringResource>",
+            "Key" : "WFEvernoteShareInAppLink",
+            "Label" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFEvernoteShareInAppLink",
+          "variableTypes" : [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class" : "WFVariablePickerParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFVariablePickerParameter",
+            "Key" : "WFInput",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Placeholder" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFInput",
+          "variableTypes" : [
+            "ActionOutput",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ]
+    },
+    {
+      "allStaticParameterDefinitions" : [
+        {
+          "Class" : "WFVariablePickerParameter",
+          "Key" : "WFInput",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        }
+      ],
+      "identifier" : "is.workflow.actions.evernote.delete",
+      "isMissing" : false,
+      "outputName" : "Delete Notes",
+      "parameters" : [
+        {
+          "class" : "WFVariablePickerParameter",
+          "default" : null,
+          "definition" : {
+            "Class" : "WFVariablePickerParameter",
+            "Key" : "WFInput",
+            "Label" : "<_NSLocalizedStringResource>",
+            "Placeholder" : "<_NSLocalizedStringResource>"
+          },
+          "key" : "WFInput",
+          "variableTypes" : [
+            "ActionOutput",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ]
+    }
+  ]
+}

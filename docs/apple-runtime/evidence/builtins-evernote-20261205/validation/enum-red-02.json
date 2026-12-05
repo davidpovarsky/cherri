@@ -1,0 +1,40 @@
+{
+  "start": "2026-12-05T23:07:20.561453+00:00",
+  "command": [
+    "/Users/m1/toolchains/go1.26.5/bin/go",
+    "test",
+    "-p",
+    "1",
+    ".",
+    "-run",
+    "^TestAppleBuiltinEvernote(NamedFamily|DynamicEnumImport)$",
+    "-count=1",
+    "-json"
+  ],
+  "test_sha256": "c4d4840582b261ee01f903ed77fea7a9442e2a78478dbddb7b4d9ca9b7b3201b",
+  "planner_sha256": "14561f6166a34c6b439065ee3ecca3c2103dade7b05190cd6c7e43d4155252e5",
+  "definition_sha256": "285ee02f04b509d44125e67eaade690b7d56037745d4e9d659abcd824b670d81",
+  "exit": 1,
+  "end": "2026-12-05T23:07:35.584082+00:00",
+  "files": {
+    "enum-red-02.stdout": {
+      "sha256": "bd54f04f00bdb7c671c848fd7fa3682beda75bf0787dfd99412b687d9610ded8",
+      "bytes": 55397
+    },
+    "enum-red-02.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "events": {
+    "run": 30,
+    "pass": 27,
+    "fail": 3,
+    "skip": 0
+  },
+  "failures": [
+    "TestAppleBuiltinEvernoteDynamicEnumImport/legacy_true",
+    "TestAppleBuiltinEvernoteDynamicEnumImport/legacy_false",
+    "TestAppleBuiltinEvernoteDynamicEnumImport"
+  ]
+}

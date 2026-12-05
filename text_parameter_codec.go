@@ -8,7 +8,7 @@ import "fmt"
 // attachment-valued text fields are represented by explicit rawRef/native.ref
 // source; plain references in the same imported workflow still use text state.
 func argumentUsesAttachmentCarrier(arg actionArgument, parameter parameterDefinition, index int) bool {
-	if isTrelloEnumParameter(getFullActionIdentifier(), parameter.key) {
+	if isTrelloEnumParameter(getFullActionIdentifier(), parameter.key) || isEvernoteEnumParameter(getFullActionIdentifier(), parameter.key) {
 		return true
 	}
 	if isNumericOrTextImageParamKey(parameter.key) {
