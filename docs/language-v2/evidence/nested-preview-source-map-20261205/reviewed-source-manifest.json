@@ -1,0 +1,65 @@
+{
+  "created_at": "2026-12-05T21:36:54.771209+00:00",
+  "owner": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "base": "ea1242e099cdc0b52bca5d131579806436a27fc7",
+  "branch": "next/compiler-nested-origins-4343abda",
+  "source_manifest": [
+    {
+      "path": "build_profile.go",
+      "bytes": 6909,
+      "sha256": "a4d1dc041679d9982b60bc05e27ee2f9bb75a6bee2fcfe3dc7b44db666cdda1c"
+    },
+    {
+      "path": "language_emit_adapter.go",
+      "bytes": 18570,
+      "sha256": "a0289d708ab4d0ff7657c22eed2943d005911f32b385eca39a88b8793b594b31"
+    },
+    {
+      "path": "mobile_compiler.go",
+      "bytes": 20260,
+      "sha256": "f6efeed6bf79322b9fab384aaddafca3dce432e75a08b47a6fc48e8fac066711"
+    },
+    {
+      "path": "mobile_document_context.go",
+      "bytes": 3530,
+      "sha256": "3ee786b059a9781f8ae6a38fb4855a660842dea83e238fd542bbc71525769956"
+    },
+    {
+      "path": "preview_source_mapping.go",
+      "bytes": 15852,
+      "sha256": "cf658b010f641c212b63b268eddad7df269fe18d2e0cbd806ced549198167888"
+    },
+    {
+      "path": "preview_source_mapping_version.go",
+      "bytes": 651,
+      "sha256": "7ce4dd19fe70d910adc7182c1560d59ebb9111d041aa8fbc57b44cd86ee9b9c7"
+    },
+    {
+      "path": "internal/language/syntax/visual_source_calls.go",
+      "bytes": 1657,
+      "sha256": "cb9f16b6af27255c476c1b28c9ba736a3824109f8283e166fbbdc7841d978426"
+    },
+    {
+      "path": "internal/language/lower/visual_source_nested.go",
+      "bytes": 1297,
+      "sha256": "9fe30a4fd9303675de3d516f4d8a7faa77b3a24878d6c78e42b434620deb52be"
+    },
+    {
+      "path": "internal/language/service/visual_source_argument_nested.go",
+      "bytes": 1758,
+      "sha256": "1f0b63bee6c01c828fa732370c54b4edb0f609d44cd5adca699a2894f1f7b765"
+    },
+    {
+      "path": "p15_nested_preview_source_map_test.go",
+      "bytes": 14266,
+      "sha256": "03ced610e53981129ca708605e676eadb451d3d187ceddbfb028deccac45be34"
+    },
+    {
+      "path": "internal/language/lower/visual_source_nested_test.go",
+      "bytes": 2380,
+      "sha256": "8688dc199d921f35043fd54572b9eaf99425148fa7052e93f0f1dc10d17fa712"
+    }
+  ],
+  "status": " M build_profile.go\n M language_emit_adapter.go\n M mobile_compiler.go\n M mobile_document_context.go\n M preview_source_mapping.go\n?? internal/language/lower/visual_source_nested.go\n?? internal/language/lower/visual_source_nested_test.go\n?? internal/language/service/visual_source_argument_nested.go\n?? internal/language/syntax/visual_source_calls.go\n?? p15_nested_preview_source_map_test.go\n?? preview_source_mapping_version.go\n",
+  "note": "Exact final tested candidate-02; source equals pre-run snapshots. Existing tests untouched. Includes new files separately from tracked diff."
+}

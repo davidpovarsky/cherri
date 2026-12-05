@@ -1,0 +1,305 @@
+{
+  "command": [
+    "/Users/m1/toolchains/cherri-go1.24.13-20261130/go/bin/go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=120s",
+    "-run",
+    "^TestNextNestedPreview",
+    "."
+  ],
+  "exit": 1,
+  "duration_s": 11.048,
+  "source": "ea1242e099cdc0b52bca5d131579806436a27fc7",
+  "test_sha256": "03ced610e53981129ca708605e676eadb451d3d187ceddbfb028deccac45be34",
+  "stderr": "",
+  "events": [
+    {
+      "Time": "2026-12-05T22:26:12.873595+01:00",
+      "Action": "output",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/if_else_unicode_crlf",
+      "Output": "    p15_nested_preview_source_map_test.go:104: original mobile compile failed: {OK:false Name: PlistBase64: SignedBase64: Source: Error:NATIVE_DOCUMENT_REQUEST_INVALID: json: unknown field \"previewSourceMapVersion\" Line:0 Column:0 Mode: PreviewSourceMap:<nil> Document:<nil> SourceSymbols:<nil>}\n"
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873627+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/if_else_unicode_crlf",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873646+01:00",
+      "Action": "output",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/else_if",
+      "Output": "    p15_nested_preview_source_map_test.go:104: original mobile compile failed: {OK:false Name: PlistBase64: SignedBase64: Source: Error:NATIVE_DOCUMENT_REQUEST_INVALID: json: unknown field \"previewSourceMapVersion\" Line:0 Column:0 Mode: PreviewSourceMap:<nil> Document:<nil> SourceSymbols:<nil>}\n"
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873659+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/else_if",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873678+01:00",
+      "Action": "output",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/menu_cases",
+      "Output": "    p15_nested_preview_source_map_test.go:104: original mobile compile failed: {OK:false Name: PlistBase64: SignedBase64: Source: Error:NATIVE_DOCUMENT_REQUEST_INVALID: json: unknown field \"previewSourceMapVersion\" Line:0 Column:0 Mode: PreviewSourceMap:<nil> Document:<nil> SourceSymbols:<nil>}\n"
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873702+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/menu_cases",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873713+01:00",
+      "Action": "output",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/repeat_count",
+      "Output": "    p15_nested_preview_source_map_test.go:104: original mobile compile failed: {OK:false Name: PlistBase64: SignedBase64: Source: Error:NATIVE_DOCUMENT_REQUEST_INVALID: json: unknown field \"previewSourceMapVersion\" Line:0 Column:0 Mode: PreviewSourceMap:<nil> Document:<nil> SourceSymbols:<nil>}\n"
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873721+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/repeat_count",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873734+01:00",
+      "Action": "output",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/for_each",
+      "Output": "    p15_nested_preview_source_map_test.go:104: original mobile compile failed: {OK:false Name: PlistBase64: SignedBase64: Source: Error:NATIVE_DOCUMENT_REQUEST_INVALID: json: unknown field \"previewSourceMapVersion\" Line:0 Column:0 Mode: PreviewSourceMap:<nil> Document:<nil> SourceSymbols:<nil>}\n"
+    },
+    {
+      "Time": "2026-12-05T22:26:12.87374+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/for_each",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.87375+01:00",
+      "Action": "output",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/if_value",
+      "Output": "    p15_nested_preview_source_map_test.go:104: original mobile compile failed: {OK:false Name: PlistBase64: SignedBase64: Source: Error:NATIVE_DOCUMENT_REQUEST_INVALID: json: unknown field \"previewSourceMapVersion\" Line:0 Column:0 Mode: PreviewSourceMap:<nil> Document:<nil> SourceSymbols:<nil>}\n"
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873763+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/if_value",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873784+01:00",
+      "Action": "output",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/repeat_value",
+      "Output": "    p15_nested_preview_source_map_test.go:104: original mobile compile failed: {OK:false Name: PlistBase64: SignedBase64: Source: Error:NATIVE_DOCUMENT_REQUEST_INVALID: json: unknown field \"previewSourceMapVersion\" Line:0 Column:0 Mode: PreviewSourceMap:<nil> Document:<nil> SourceSymbols:<nil>}\n"
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873791+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/repeat_value",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873802+01:00",
+      "Action": "output",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/menu_value",
+      "Output": "    p15_nested_preview_source_map_test.go:104: original mobile compile failed: {OK:false Name: PlistBase64: SignedBase64: Source: Error:NATIVE_DOCUMENT_REQUEST_INVALID: json: unknown field \"previewSourceMapVersion\" Line:0 Column:0 Mode: PreviewSourceMap:<nil> Document:<nil> SourceSymbols:<nil>}\n"
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873809+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls/menu_value",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.873816+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDirectControlCalls",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.906443+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewVersionIsolation",
+      "Elapsed": 0.03
+    },
+    {
+      "Time": "2026-12-05T22:26:12.91677+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewExcludedContexts/function",
+      "Elapsed": 0.01
+    },
+    {
+      "Time": "2026-12-05T22:26:12.923993+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewExcludedContexts/copy",
+      "Elapsed": 0.01
+    },
+    {
+      "Time": "2026-12-05T22:26:12.933615+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewExcludedContexts/raw",
+      "Elapsed": 0.01
+    },
+    {
+      "Time": "2026-12-05T22:26:12.958455+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewExcludedContexts/import",
+      "Elapsed": 0.02
+    },
+    {
+      "Time": "2026-12-05T22:26:12.966284+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewExcludedContexts/argument_nested",
+      "Elapsed": 0.01
+    },
+    {
+      "Time": "2026-12-05T22:26:12.966303+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewExcludedContexts",
+      "Elapsed": 0.06
+    },
+    {
+      "Time": "2026-12-05T22:26:12.966323+01:00",
+      "Action": "pass",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/-1",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.966336+01:00",
+      "Action": "pass",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/3",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.966353+01:00",
+      "Action": "pass",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/1.5",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.966371+01:00",
+      "Action": "pass",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/2",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.966386+01:00",
+      "Action": "pass",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/true",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.966407+01:00",
+      "Action": "pass",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/version2_requires_explicit_legacy",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.966428+01:00",
+      "Action": "pass",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/version2_requires_explicit_auto",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.966443+01:00",
+      "Action": "pass",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/version2_requires_explicit_",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.976992+01:00",
+      "Action": "pass",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/default_<nil>",
+      "Elapsed": 0.01
+    },
+    {
+      "Time": "2026-12-05T22:26:12.977007+01:00",
+      "Action": "output",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/default_0",
+      "Output": "    p15_nested_preview_source_map_test.go:262: original mobile compile failed: {OK:false Name: PlistBase64: SignedBase64: Source: Error:NATIVE_DOCUMENT_REQUEST_INVALID: json: unknown field \"previewSourceMapVersion\" Line:0 Column:0 Mode: PreviewSourceMap:<nil> Document:<nil> SourceSymbols:<nil>}\n"
+    },
+    {
+      "Time": "2026-12-05T22:26:12.977022+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/default_0",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.977056+01:00",
+      "Action": "output",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/default_1",
+      "Output": "    p15_nested_preview_source_map_test.go:262: original mobile compile failed: {OK:false Name: PlistBase64: SignedBase64: Source: Error:NATIVE_DOCUMENT_REQUEST_INVALID: json: unknown field \"previewSourceMapVersion\" Line:0 Column:0 Mode: PreviewSourceMap:<nil> Document:<nil> SourceSymbols:<nil>}\n"
+    },
+    {
+      "Time": "2026-12-05T22:26:12.977143+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions/default_1",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.977151+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewRejectsInvalidVersions",
+      "Elapsed": 0.01
+    },
+    {
+      "Time": "2026-12-05T22:26:12.977272+01:00",
+      "Action": "output",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDocumentAndForgedOrigins",
+      "Output": "    p15_nested_preview_source_map_test.go:274: original mobile compile failed: {OK:false Name: PlistBase64: SignedBase64: Source: Error:NATIVE_DOCUMENT_REQUEST_INVALID: json: unknown field \"previewSourceMapVersion\" Line:0 Column:0 Mode: PreviewSourceMap:<nil> Document:<nil> SourceSymbols:<nil>}\n"
+    },
+    {
+      "Time": "2026-12-05T22:26:12.977318+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Test": "TestNextNestedPreviewDocumentAndForgedOrigins",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-12-05T22:26:12.978256+01:00",
+      "Action": "fail",
+      "Package": "github.com/electrikmilk/cherri",
+      "Elapsed": 0.521
+    }
+  ]
+}

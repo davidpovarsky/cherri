@@ -166,6 +166,14 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 		return mobileCompileResponse{OK: false, Error: profileErr.Error(), Line: 1, Column: 1, Mode: mode}
 	}
 	options.BuildProfile = profile
+	var previewVersion, previewVersionErr = normalizePreviewSourceMapVersion(options.PreviewSourceMapVersion)
+	if previewVersionErr != nil {
+		return mobileCompileResponse{OK: false, Error: previewVersionErr.Error(), Line: 1, Column: 1, Mode: mode}
+	}
+	if err := validatePreviewSourceMapMode(previewVersion, mode); err != nil {
+		return mobileCompileResponse{OK: false, Error: err.Error(), Line: 1, Column: 1, Mode: mode}
+	}
+	options.PreviewSourceMapVersion = previewVersion
 	mobileCompileMu.Lock()
 	defer mobileCompileMu.Unlock()
 	// This embedded request shares state ownership with canonical emission.

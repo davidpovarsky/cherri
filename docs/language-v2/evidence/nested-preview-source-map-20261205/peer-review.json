@@ -1,0 +1,84 @@
+{
+  "schema": "source-peer-review/1",
+  "reviewer": "agent-b677d952fe974b5cb14c8fc5bee2dfc7",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "status": "ACCEPTED_BOUNDED_SOURCE_REVIEW",
+  "base": "ea1242e099cdc0b52bca5d131579806436a27fc7",
+  "manifestSHA256": "c8747961cb72563f9f6f6d44e59e270a8636cfdd008fefce07da164a897fe69e",
+  "reviewedSourceFiles": [
+    {
+      "path": "build_profile.go",
+      "bytes": 6909,
+      "sha256": "a4d1dc041679d9982b60bc05e27ee2f9bb75a6bee2fcfe3dc7b44db666cdda1c"
+    },
+    {
+      "path": "language_emit_adapter.go",
+      "bytes": 18570,
+      "sha256": "a0289d708ab4d0ff7657c22eed2943d005911f32b385eca39a88b8793b594b31"
+    },
+    {
+      "path": "mobile_compiler.go",
+      "bytes": 20260,
+      "sha256": "f6efeed6bf79322b9fab384aaddafca3dce432e75a08b47a6fc48e8fac066711"
+    },
+    {
+      "path": "mobile_document_context.go",
+      "bytes": 3530,
+      "sha256": "3ee786b059a9781f8ae6a38fb4855a660842dea83e238fd542bbc71525769956"
+    },
+    {
+      "path": "preview_source_mapping.go",
+      "bytes": 15852,
+      "sha256": "cf658b010f641c212b63b268eddad7df269fe18d2e0cbd806ced549198167888"
+    },
+    {
+      "path": "preview_source_mapping_version.go",
+      "bytes": 651,
+      "sha256": "7ce4dd19fe70d910adc7182c1560d59ebb9111d041aa8fbc57b44cd86ee9b9c7"
+    },
+    {
+      "path": "internal/language/syntax/visual_source_calls.go",
+      "bytes": 1657,
+      "sha256": "cb9f16b6af27255c476c1b28c9ba736a3824109f8283e166fbbdc7841d978426"
+    },
+    {
+      "path": "internal/language/lower/visual_source_nested.go",
+      "bytes": 1297,
+      "sha256": "9fe30a4fd9303675de3d516f4d8a7faa77b3a24878d6c78e42b434620deb52be"
+    },
+    {
+      "path": "internal/language/service/visual_source_argument_nested.go",
+      "bytes": 1758,
+      "sha256": "1f0b63bee6c01c828fa732370c54b4edb0f609d44cd5adca699a2894f1f7b765"
+    },
+    {
+      "path": "p15_nested_preview_source_map_test.go",
+      "bytes": 14266,
+      "sha256": "03ced610e53981129ca708605e676eadb451d3d187ceddbfb028deccac45be34"
+    },
+    {
+      "path": "internal/language/lower/visual_source_nested_test.go",
+      "bytes": 2380,
+      "sha256": "8688dc199d921f35043fd54572b9eaf99425148fa7052e93f0f1dc10d17fa712"
+    }
+  ],
+  "originalContextSHA256": {
+    "internal/language/service/visual_source_argument.go": "54ba96f8c06639263d6982352a3417a2365da7433e431cf447b9892cdf6b6cf8",
+    "internal/language/lower/visual_source.go": "3714a043ef330e4c90719874decf3fd87cb41f006bca1bb12f7764f394a477e9"
+  },
+  "checks": [
+    "0/1 default normalize to original version1 path; invalid versions reject before compilation",
+    "Version2 requires explicit v2 mode; edit opt-in must match map version",
+    "Original call pointer/span membership captured before module resolution and analyzer expansion",
+    "Visitor follows direct authored calls/bindings inside If/Else/Menu/Repeat/For only; no argument/callback/function/copy/import traversal",
+    "Lowerer copies frozen membership and existing visualSourceOrigin also checks unchanged span/document",
+    "Edit re-parses whole original source to prove exact eligible direct-call membership, then delegates unchanged exact argument and replacement expression validation to original v1 routine on call slice",
+    "Call-slice validator is syntactic and independent of surrounding binding context; byte splice preserves all source outside selected argument",
+    "Document/revision/source/plist/action/parameter/integrity guards remain intact",
+    "Reviewed existing-context/source tests; no tests run or original output stream audit by reviewer"
+  ],
+  "findings": [],
+  "testReplay": false,
+  "executionReview": "Read supplied original receipt stating34namedPASS; did not independently replay or audit full stdoutstream",
+  "originalReceiptSHA256": "1b345c4c3d5322816636438d60383f801af1db3fa44d35a823712dc56c4c88a9"
+}
