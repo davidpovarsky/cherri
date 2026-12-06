@@ -1,4 +1,5 @@
 import CherriCore
+import Combine
 import Foundation
 
 /// A real open FileDocument, including its exact source and original identity.
@@ -49,10 +50,11 @@ struct CherriLanguageDocumentState: Sendable {
 /// a late response can never navigate a different revision or window. The
 /// original Go service remains the sole parser, resolver and symbol index.
 @MainActor
-final class CherriNativeLanguageDocuments {
+final class CherriNativeLanguageDocuments: ObservableObject {
     static let shared = CherriNativeLanguageDocuments()
     private var owners: [UUID: CherriLanguageDocumentRegistration] = [:]
-    private var generation: UInt64 = 0
+    @Published private var generation: UInt64 = 0
+    var revision: UInt64 { generation }
     private let executor = CherriNativeReferenceExecutor()
 
     func update(owner: UUID, registration: CherriLanguageDocumentRegistration) {
@@ -74,6 +76,71 @@ final class CherriNativeLanguageDocuments {
 
     func isCurrent(_ search: CherriReferenceSearch) -> Bool {
         generation == search.generation && owners[search.owner] == search.registration
+    }
+
+
+    func isCurrent(_ lookup: CherriNativeEditorLookup) -> Bool {
+        generation == lookup.generation && owners[lookup.owner] == lookup.registration
+    }
+
+    func query(owner: UUID, sourcePosition: CherriCompletionRequest,
+               method: CherriEditorMethod,
+               position requestedPosition: (line: Int, column: Int)? = nil,
+               newName: String? = nil) async throws -> CherriNativeEditorLookup {
+        guard let registration = owners[owner],
+              registration.source.utf8.elementsEqual(sourcePosition.source.utf8),
+              let position = requestedPosition ?? sourcePosition.position,
+              generation > 0, generation < UInt64(Int32.max) else {
+            throw CherriReferenceFailure(message: CherriEditorServiceText.unavailable)
+        }
+        let point = CherriWirePosition(line: position.line - 1, character: position.column - 1)
+        guard CherriSourceNavigation.selection(
+            for: .init(start: point, end: point), in: registration.source, allowEmpty: true) != nil,
+              method.isRename == (newName != nil) else {
+            throw CherriReferenceFailure(message: CherriEditorServiceText.invalid)
+        }
+        let state = CherriLanguageDocumentState(generation: generation, owners: owners)
+        let request = CherriNativeEditorRequest(method: method,
+            textDocument: .init(uri: registration.uri, version: Int(state.generation),
+                                sha256: CherriNativeEditorValidation.sha256(registration.source)),
+            position: .init(line: point.line, character: point.character), newName: newName)
+        let response = try await executor.request(state: state, request: request)
+        try Task.checkCancellation()
+        guard generation == state.generation, owners[owner] == registration else {
+            throw CherriReferenceFailure(message: CherriEditorServiceText.stale)
+        }
+        let overlays = state.documents().consistent
+            .filter { CherriLanguageDocumentState.isInScope($0.key, entry: registration.uri) }
+            .mapValues(\.source)
+        try CherriNativeEditorValidation.validate(response, requested: request,
+                                                   sourcePosition: sourcePosition, overlays: overlays)
+        return CherriNativeEditorLookup(owner: owner, generation: state.generation,
+            registration: registration, sourcePosition: sourcePosition, request: request, response: response)
+    }
+
+    func rename(_ capability: CherriNativeEditorLookup, newName: String) async throws -> CherriNativeEditorLookup {
+        guard isCurrent(capability), capability.request.method == .renameCapability,
+              let rawMethod = capability.response.symbol?.renameMethod,
+              let method = CherriEditorMethod(rawValue: rawMethod), method.isRename else {
+            throw CherriReferenceFailure(message: CherriEditorServiceText.renameUnavailable)
+        }
+        return try await query(owner: capability.owner, sourcePosition: capability.sourcePosition,
+            method: method, position: (capability.request.position.line + 1,
+                                      capability.request.position.character + 1), newName: newName)
+    }
+
+    func analyze(owner: UUID, source: String) async throws -> CherriAnalyzeResponse {
+        guard let registration = owners[owner], registration.source.utf8.elementsEqual(source.utf8),
+              generation > 0, generation < UInt64(Int32.max) else {
+            throw CherriReferenceFailure(message: CherriEditorServiceText.unavailable)
+        }
+        let state = CherriLanguageDocumentState(generation: generation, owners: owners)
+        let result = try await executor.analyze(state: state, uri: registration.uri)
+        try Task.checkCancellation()
+        guard generation == state.generation, owners[owner] == registration else {
+            throw CherriReferenceFailure(message: CherriEditorServiceText.stale)
+        }
+        return result
     }
 
     func find(owner: UUID, sourcePosition: CherriCompletionRequest) async throws -> CherriReferenceSearch {
@@ -133,23 +200,66 @@ actor CherriNativeReferenceExecutor {
 
     func find(state: CherriLanguageDocumentState,
               request: CherriReferenceRequest) throws -> CherriReferenceResponse {
+        _ = try install(state: state, uri: request.textDocument.uri, referenceCommand: true)
+        let encoded = try JSONEncoder().encode(request)
+        guard let json = String(data: encoded, encoding: .utf8) else {
+            throw CherriReferenceFailure(message: CherriReferenceText.invalid)
+        }
+        let pointer = json.withCString { CherriFindReferences(UnsafeMutablePointer(mutating: $0)) }
+        return try JSONDecoder().decode(CherriReferenceResponse.self, from: responseData(pointer))
+    }
+
+
+    func request(state: CherriLanguageDocumentState,
+                 request: CherriNativeEditorRequest) throws -> CherriNativeEditorResponse {
+        try Task.checkCancellation()
+        let url = state.documents().consistent[request.textDocument.uri]?.context.fileURL
+        let accessed = url?.startAccessingSecurityScopedResource() ?? false
+        defer { if accessed { url?.stopAccessingSecurityScopedResource() } }
+        _ = try install(state: state, uri: request.textDocument.uri)
+        let encoded = try JSONEncoder().encode(request)
+        guard let json = String(data: encoded, encoding: .utf8) else {
+            throw CherriReferenceFailure(message: CherriEditorServiceText.invalid)
+        }
+        let pointer = json.withCString { CherriEditorRequest(UnsafeMutablePointer(mutating: $0)) }
+        return try JSONDecoder().decode(CherriNativeEditorResponse.self, from: responseData(pointer))
+    }
+
+    func analyze(state: CherriLanguageDocumentState, uri: String) throws -> CherriAnalyzeResponse {
+        try Task.checkCancellation()
+        let url = state.documents().consistent[uri]?.context.fileURL
+        let accessed = url?.startAccessingSecurityScopedResource() ?? false
+        defer { if accessed { url?.stopAccessingSecurityScopedResource() } }
+        guard let result = try install(state: state, uri: uri)[uri] else {
+            throw CherriReferenceFailure(message: CherriEditorServiceText.unavailable)
+        }
+        return result
+    }
+
+    private func install(state: CherriLanguageDocumentState, uri: String,
+                         referenceCommand: Bool = false) throws -> [String: CherriAnalyzeResponse] {
+        guard state.generation > 0, state.generation < UInt64(Int32.max) else {
+            throw CherriReferenceFailure(message: CherriEditorServiceText.invalid)
+        }
         synchronize(state)
         guard state.generation == generation else {
             throw CherriReferenceFailure(message: CherriReferenceText.stale)
         }
         let all = state.documents()
         guard !all.conflicts.contains(where: {
-            CherriLanguageDocumentState.isInScope($0, entry: request.textDocument.uri)
+            CherriLanguageDocumentState.isInScope($0, entry: uri)
         }) else {
-            throw CherriReferenceFailure(message: CherriReferenceText.value(
-                "conflictingWindows", "Two windows contain different versions of this source. Save or close one before finding references."))
+            throw CherriReferenceFailure(message: referenceCommand
+                ? CherriReferenceText.value("conflictingWindows", "Two windows contain different versions of this source. Save or close one before finding references.")
+                : CherriEditorServiceText.value("conflictingWindows", "Two windows contain different versions of this source. Save or close one before using language commands."))
         }
         let documents = all.consistent.filter {
-            CherriLanguageDocumentState.isInScope($0.key, entry: request.textDocument.uri)
+            CherriLanguageDocumentState.isInScope($0.key, entry: uri)
         }
-        guard documents[request.textDocument.uri] != nil else {
+        guard documents[uri] != nil else {
             throw CherriReferenceFailure(message: CherriReferenceText.unavailable)
         }
+        var analyses: [String: CherriAnalyzeResponse] = [:]
         for (uri, registration) in documents.sorted(by: { $0.key < $1.key }) {
             guard !uri.utf8.contains(0), !registration.source.utf8.contains(0),
                   registration.context.uri.isEmpty || registration.context.fileURL != nil else {
@@ -158,23 +268,19 @@ actor CherriNativeReferenceExecutor {
             let pointer = uri.withCString { uriPointer in
                 registration.source.withCString { sourcePointer in
                     CherriAnalyzeVersioned(UnsafeMutablePointer(mutating: uriPointer),
-                        Int32(request.textDocument.version), UnsafeMutablePointer(mutating: sourcePointer))
+                        Int32(Int(state.generation)), UnsafeMutablePointer(mutating: sourcePointer))
                 }
             }
             let data = try responseData(pointer)
             let analyzed = try JSONDecoder().decode(CherriAnalyzeResponse.self, from: data)
             guard analyzed.uri.utf8.elementsEqual(uri.utf8),
-                  analyzed.version == request.textDocument.version else {
+                  analyzed.version == Int(state.generation) else {
                 throw CherriReferenceFailure(message: CherriReferenceText.stale)
             }
             installed.insert(uri)
+            analyses[uri] = analyzed
         }
-        let encoded = try JSONEncoder().encode(request)
-        guard let json = String(data: encoded, encoding: .utf8) else {
-            throw CherriReferenceFailure(message: CherriReferenceText.invalid)
-        }
-        let pointer = json.withCString { CherriFindReferences(UnsafeMutablePointer(mutating: $0)) }
-        return try JSONDecoder().decode(CherriReferenceResponse.self, from: responseData(pointer))
+        return analyses
     }
 
     private func responseData(_ pointer: UnsafeMutablePointer<CChar>?) throws -> Data {

@@ -124,7 +124,7 @@ private struct CherriReferenceRow: View {
 /// Displays the resolver's exact imported source using the same pinned native
 /// CodeEditor as the workspace. Only editing is disabled; selection, VoiceOver,
 /// keyboard navigation and native source-range revealing remain available.
-private struct CherriImportedReferenceSourceView: View {
+struct CherriImportedReferenceSourceView: View {
     let target: CherriReferenceTarget
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme

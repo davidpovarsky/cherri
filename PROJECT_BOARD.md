@@ -32,6 +32,21 @@ outside this component's completed compile/wire/publication scope.
 
 # Project Board
 
+### 2026-12-06 — Versioned native language-service document context
+
+The additive `CherriEditorRequest` uses the actual registered URI, version,
+source digest and UTF-16 position for Completion, Hover, Definition,
+Signature Help and the three original Rename operations. Its source-bound
+capability identifies the valid rename operation; imported targets retain
+their own authenticated source snapshots. Proposals never mutate a document.
+The real fixture also corrected the service declaration span for legal
+contextual binding names such as `copy` and `let`, without changing grammar
+or the exact reference guard. Focused acceptance contains 66 distinct names
+in 11 parent methods: 39 final-source passes plus 27 retained unchanged-boundary
+controls. The first failed source-token observation is retained. See the
+[bridge contract and qualification](docs/language/mobile-editor-context-20261206/README.md).
+Original Apple linking and the real native consumer remain coordinated gates.
+
 ### 2026-11-23 — Pagination macro result and V2 main completion
 
 The K10 pagination observer rejected the compiler's required terminal Nothing.
@@ -822,3 +837,10 @@ unique actual toolbar containing that exact control, within the same eight-secon
 bound, then requires its original label, enabled state and hittability. Existing
 tests and every history assertion are unchanged. Native qualification is pending;
 the first setup failure remains retained.
+
+
+## Native language document consumer candidate — 2026-12-06
+
+The original SwiftUI editor now routes completion, hover, definition, signature help and explicit symbol rename through the versioned document lifecycle used by References. Imported definitions reuse the original read-only native CodeEditor. Proposed source edits require exact document identity, version, original digest, non-overlapping UTF-16 spans and the complete resulting source digest before the existing UndoManager publishes them. Diagnostics use the same actual owner.
+
+This candidate awaits the additive original Go bridge integration, native compilation, new document-context unit controls and focused original editor UI cases. No runtime acceptance is claimed by this source checkpoint. The original reference conflict message and accepted test bodies are preserved.

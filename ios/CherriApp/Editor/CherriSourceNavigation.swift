@@ -81,7 +81,7 @@ struct CherriSourceNavigation {
 
     /// Translate a range only within its authenticated source snapshot.
     /// Both definition and reference navigation use these original UTF-16 rules.
-    static func selection(for range: CherriWireRange, in source: String) -> NSRange? {
+    static func selection(for range: CherriWireRange, in source: String, allowEmpty: Bool = false) -> NSRange? {
         let units = Array(source.utf16)
         let starts = [0] + units.indices.filter { units[$0] == 10 }.map { $0 + 1 }
 
@@ -95,7 +95,8 @@ struct CherriSourceNavigation {
             return boundary(result, in: units) ? result : nil
         }
 
-        guard let start = offset(range.start), let end = offset(range.end), start < end else { return nil }
+        guard let start = offset(range.start), let end = offset(range.end),
+              start <= end, allowEmpty || start < end else { return nil }
         return NSRange(location: start, length: end - start)
     }
 
