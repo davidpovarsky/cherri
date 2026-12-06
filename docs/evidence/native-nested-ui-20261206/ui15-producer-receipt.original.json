@@ -1,0 +1,73 @@
+{
+  "started_at": "2026-12-06T00:51:37.925605+00:00",
+  "argv": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/cherri-next-native-ui-4343abda/source",
+    "--project",
+    "CherriNEXTNativeUI",
+    "--profile",
+    "ios-fullapp-next-ui-debug",
+    "--need-gib",
+    "2",
+    "--",
+    "-project",
+    "ios/Cherri.xcodeproj",
+    "-scheme",
+    "CherriNextSourceEditingAcceptance",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "platform=iOS Simulator,id=EBEA32B8-97AE-4B4B-89B8-9B0AC97B34F7",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "2",
+    "-resultBundlePath",
+    "/Users/m1/builds/cherri-next-native-ui-4343abda/evidence/candidate15/tests.xcresult",
+    "-test-timeouts-enabled",
+    "YES",
+    "-maximum-test-execution-time-allowance",
+    "180",
+    "-collect-test-diagnostics",
+    "never",
+    "CODE_SIGNING_ALLOWED=NO",
+    "-only-testing:CherriNextSourceEditingUITests/NativeNestedSourceEditingUITests/testHebrewNestedCardParameterAndSourceHistoryUseActualApp",
+    "test"
+  ],
+  "source_pins": {
+    "ios/CherriUITests/NativeNestedSourceEditingUITests.swift": "a67612454f5b5a1d814c519a002eafa1a80447e3d4cec9ab474c2036c1a749c6",
+    "ios/CherriApp/Preview/NativeStructureSourceRegion.swift": "3171df1a8a1117a4dab07b1d9153a5b42355d4913afae7d9dcc8f4de4edc2ca9",
+    "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift": "fe8dcc8fabff5e0e81d80754cc12b361230a2f526c8a54a8ebe989d6c6083148",
+    "ios/project-native-nested-ui-acceptance.yml": "e4fd87167458f73b18d4b51a9481bc6a3ca2908d7c343b4585b6f4df8b8a9526",
+    "ios/CherriUITests/LocalDocumentBrowserStartup.swift": "a61cbf7ec71223685b8a37086a50f4e93049399ec7caca6434648bdd34d4a490"
+  },
+  "productionCommit": "2599ccbab568658c967d34046efefab5a1228b71",
+  "productionEquivalentToSourceCommit": "94497dda0da778dc3c0e702ac7242cbc5147db03",
+  "productionDelta": "Exact source-region3171 and nested headerprooffe8; originalC/Swift15PASS; no other tracked production edits",
+  "change": {
+    "utc": "2026-12-06T00:51:05.352790+00:00",
+    "base": "2599ccbab568658c967d34046efefab5a1228b71",
+    "pins": {
+      "ios/CherriUITests/NativeNestedSourceEditingUITests.swift": "a67612454f5b5a1d814c519a002eafa1a80447e3d4cec9ab474c2036c1a749c6",
+      "ios/CherriApp/Preview/NativeStructureSourceRegion.swift": "3171df1a8a1117a4dab07b1d9153a5b42355d4913afae7d9dcc8f4de4edc2ca9",
+      "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift": "fe8dcc8fabff5e0e81d80754cc12b361230a2f526c8a54a8ebe989d6c6083148",
+      "ios/project-native-nested-ui-acceptance.yml": "e4fd87167458f73b18d4b51a9481bc6a3ca2908d7c343b4585b6f4df8b8a9526",
+      "ios/CherriUITests/LocalDocumentBrowserStartup.swift": "a61cbf7ec71223685b8a37086a50f4e93049399ec7caca6434648bdd34d4a490"
+    },
+    "testChange": "UI14 actual folder filename tap left On My iPhone view. New test now opens exact Cherri Container thumbnail from its observed AX geometry before unchanged original startup helper; original28s deadline, all source/history gates unchanged. Generalized same UI14 exact-cell thumbnail target for Hebrew reopen; no product/source/state injection.",
+    "observedUI14AXSHA256": "ad0b51dde8f7090d8cd6ad4a8c5b416d91cbea6b19f71d30e7ae2016f22916ad",
+    "productionChange": "NONE;3171+fe8 equivalent94497"
+  },
+  "evidencePolicy": "Keep all XCTest logs, attachments, screenshots, AX and xcresult; omit only optional verbose system sysdiagnose (documented Xcode switch), since prior600s sysdiagnose delayed closure after2finishedFAIL. Prior full/partial original diagnostics preserved.",
+  "scope": "Only existing failed Hebrew actual full-app method. UI11 English81.636s FULLPASS reused; no source/state injection, same assertions/timeouts, no fullnative330",
+  "exit": 0,
+  "timed_out": false,
+  "finished_at": "2026-12-06T00:54:25.147179+00:00",
+  "sourceUnchanged": true,
+  "logs": {
+    "stdout.log": "ea44ef4ad14d34e6765ed785c0f82444689b26438fe962149433003b76b8c1a4",
+    "stderr.log": "33b30c665d9256b77923f0e1c459b268ab5813cd727aa452a9138aa83edbd0cb"
+  }
+}

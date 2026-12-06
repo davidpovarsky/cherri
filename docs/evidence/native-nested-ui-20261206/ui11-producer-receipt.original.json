@@ -1,0 +1,69 @@
+{
+  "started_at": "2026-12-06T00:19:46.022376+00:00",
+  "argv": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/cherri-next-native-ui-4343abda/source",
+    "--project",
+    "CherriNEXTNativeUI",
+    "--profile",
+    "ios-fullapp-next-ui-debug",
+    "--need-gib",
+    "2",
+    "--",
+    "-project",
+    "ios/Cherri.xcodeproj",
+    "-scheme",
+    "CherriNextSourceEditingAcceptance",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "platform=iOS Simulator,id=EBEA32B8-97AE-4B4B-89B8-9B0AC97B34F7",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "2",
+    "-resultBundlePath",
+    "/Users/m1/builds/cherri-next-native-ui-4343abda/evidence/candidate11/tests.xcresult",
+    "-test-timeouts-enabled",
+    "YES",
+    "-maximum-test-execution-time-allowance",
+    "180",
+    "-collect-test-diagnostics",
+    "never",
+    "CODE_SIGNING_ALLOWED=NO",
+    "test"
+  ],
+  "source_pins": {
+    "ios/CherriUITests/NativeNestedSourceEditingUITests.swift": "c3111a4d094b2e2e8a7327945eaa4860e144bb2b9c745cc76f4c3bae4c88fceb",
+    "ios/CherriApp/Preview/NativeStructureSourceRegion.swift": "3171df1a8a1117a4dab07b1d9153a5b42355d4913afae7d9dcc8f4de4edc2ca9",
+    "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift": "fe8dcc8fabff5e0e81d80754cc12b361230a2f526c8a54a8ebe989d6c6083148",
+    "ios/project-native-nested-ui-acceptance.yml": "e4fd87167458f73b18d4b51a9481bc6a3ca2908d7c343b4585b6f4df8b8a9526"
+  },
+  "productionCommit": "2599ccbab568658c967d34046efefab5a1228b71",
+  "productionEquivalentToSourceCommit": "94497dda0da778dc3c0e702ac7242cbc5147db03",
+  "productionDelta": "Exact source-region3171 and nested headerprooffe8; originalC/Swift15PASS; no other tracked production edits",
+  "change": {
+    "utc": "2026-12-06T00:19:06.011579+00:00",
+    "base": "2599ccbab568658c967d34046efefab5a1228b71",
+    "pins": {
+      "ios/CherriUITests/NativeNestedSourceEditingUITests.swift": "c3111a4d094b2e2e8a7327945eaa4860e144bb2b9c745cc76f4c3bae4c88fceb",
+      "ios/CherriApp/Preview/NativeStructureSourceRegion.swift": "3171df1a8a1117a4dab07b1d9153a5b42355d4913afae7d9dcc8f4de4edc2ca9",
+      "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift": "fe8dcc8fabff5e0e81d80754cc12b361230a2f526c8a54a8ebe989d6c6083148",
+      "ios/project-native-nested-ui-acceptance.yml": "e4fd87167458f73b18d4b51a9481bc6a3ca2908d7c343b4585b6f4df8b8a9526"
+    },
+    "testChange": "Only observed overflow-to-real-toolbar transition now waits for actual workspaceOptionsButton before reopening; same4s allowance,8s readiness, enabled/hittable/localizedlabel and every source/history assertion retained. No coordinates or forced taps.",
+    "productionChange": "Scanner3171 plus generatednestedheaderprooffe8 accepted15 originalC/Swift tests with originalCore12aeb6; fullcanonicalcheck unchanged"
+  },
+  "evidencePolicy": "Keep all XCTest logs, attachments, screenshots, AX and xcresult; omit only optional verbose system sysdiagnose (documented Xcode switch), since prior600s sysdiagnose delayed closure after2finishedFAIL. Prior full/partial original diagnostics preserved.",
+  "scope": "Two existing English/Hebrew actual full-app methods, no source/state injection, no fullnative330",
+  "exit": 65,
+  "timed_out": false,
+  "finished_at": "2026-12-06T00:22:59.144709+00:00",
+  "sourceUnchanged": true,
+  "logs": {
+    "stdout.log": "46776da2382cdf130bf7510e15c969bbe8b83323e5e82aa9149f5c44945fe640",
+    "stderr.log": "1d7299be480e77d7fa05e8e54e5213e117735c92c70c7ee2de0fd6402810a507"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "EBEA32B8-97AE-4B4B-89B8-9B0AC97B34F7",
+        "deviceName" : "CHERRI-NEXT-Nested-4343abda",
+        "modelName" : "iPhone 18 Pro",
+        "osBuildNumber" : "24A434",
+        "osVersion" : "27.0",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 1,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "CherriNextSourceEditingAcceptance · Built with macOS 27.0",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1796516571.672,
+  "passedTests" : 1,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1796516389.813,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "XCTAssertTrue failed",
+      "targetName" : "CherriNextSourceEditingUITests",
+      "testIdentifier" : 2,
+      "testIdentifierString" : "NativeNestedSourceEditingUITests/testHebrewNestedCardParameterAndSourceHistoryUseActualApp()",
+      "testIdentifierURL" : "test://com.apple.xcode/Cherri/CherriNextSourceEditingUITests/NativeNestedSourceEditingUITests/testHebrewNestedCardParameterAndSourceHistoryUseActualApp",
+      "testName" : "testHebrewNestedCardParameterAndSourceHistoryUseActualApp()"
+    }
+  ],
+  "title" : "Test - CherriNextSourceEditingAcceptance",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 2
+}
