@@ -465,6 +465,15 @@ struct NativeSourceCollection {
         self.closeOffset = last.range.lowerBound
     }
 
+    /// A rendered Add/Remove control captures these source ranges. Admit its
+    /// edit only while the live draft still has the exact same authored bytes.
+    func checked(against draft: String) throws -> NativeSourceCollection {
+        guard index.source.utf8.elementsEqual(draft.utf8) else {
+            throw NativeSourceExpressionIndex.Failure.stale
+        }
+        return self
+    }
+
     func replacing(_ range: Range<Int>, with expression: String) throws -> String {
         guard rows.contains(where: { $0.value == range || $0.key == range }) else {
             throw NativeSourceExpressionIndex.Failure.invalidRange
