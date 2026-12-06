@@ -1,0 +1,92 @@
+--- original.swift
++++ candidate.swift
+@@ -1,6 +1,6 @@
+ import Foundation
+ 
+-/// A conservative lexical locator for complete, multiline authored control
++/// A conservative lexical locator for complete authored control
+ /// regions. It is not a compiler parser: mapped interior actions must prove a
+ /// unique join, and the existing compiler must subsequently prove the graph.
+ struct NativeStructureSourceRegion: Equatable {
+@@ -88,6 +88,81 @@
+             guard let finalEnd = endOfLine(close), terminal((close+1)..<finalEnd) else { continue }
+             result.append(Self(kind: kind, range: start..<(finalEnd+1), indent: indent))
+         }
++
++        // Compact and mixed-layout statements still own complete source lines.
++        // Only the first real opening brace on a line can introduce that line's
++        // control statement; an inner same-line group is not independently moved.
++        var firstOpening: [Int: Int] = [:]
++        for pair in pairs {
++            let line = startOfLine(pair.open)
++            firstOpening[line] = min(firstOpening[line] ?? pair.open, pair.open)
++        }
++        let openings = byOpen.keys.sorted()
++        func significant(after offset: Int) -> Int? {
++            var cursor = offset
++            while cursor < bytes.count {
++                if whitespace(bytes[cursor]) || bytes[cursor] == 10 {
++                    cursor += 1
++                } else if cursor + 1 < bytes.count, bytes[cursor] == 47, bytes[cursor + 1] == 47 {
++                    cursor = endOfLine(cursor).map { $0 + 1 } ?? bytes.count
++                } else if cursor + 1 < bytes.count, bytes[cursor] == 47, bytes[cursor + 1] == 42 {
++                    var depth = 1
++                    cursor += 2
++                    while cursor < bytes.count, depth > 0 {
++                        if cursor + 1 < bytes.count, bytes[cursor] == 47, bytes[cursor + 1] == 42 {
++                            depth += 1; cursor += 2
++                        } else if cursor + 1 < bytes.count, bytes[cursor] == 42, bytes[cursor + 1] == 47 {
++                            depth -= 1; cursor += 2
++                        } else { cursor += 1 }
++                    }
++                    guard depth == 0 else { return nil }
++                } else { return cursor }
++            }
++            return cursor
++        }
++        for pair in pairs {
++            let start = startOfLine(pair.open)
++            guard firstOpening[start] == pair.open else { continue }
++            let head = trimmed(start..<pair.open)
++            let kind: Kind
++            if hasKeyword(head, "if") { kind = .conditional }
++            else if hasKeyword(head, "repeat") || hasKeyword(head, "for") { kind = .repeating }
++            else if hasKeyword(head, "menu") { kind = .menu }
++            else { continue }
++            let indent = Array(bytes[start..<pair.open].prefix(while: { $0 == 32 || $0 == 9 }))
++            var close = pair.close
++            var invalidBranch = false
++            var finalElse = false
++            if kind == .conditional {
++                while let next = significant(after: close + 1), next < bytes.count {
++                    guard let nextEnd = endOfLine(next) else { break }
++                    let tail = trimmed(next..<nextEnd)
++                    guard hasKeyword(tail, "else") || tail.hasPrefix("else{") else { break }
++                    guard !finalElse,
++                          startOfLine(next) == startOfLine(close)
++                            || Array(bytes[startOfLine(next)..<next]) == indent,
++                          let opening = openings.first(where: { $0 >= next && $0 < nextEnd }),
++                          let branchClose = byOpen[opening] else {
++                        invalidBranch = true; break
++                    }
++                    let prefix = trimmed(next..<opening)
++                    let remainder = String(prefix.dropFirst(4)).trimmingCharacters(in: .whitespacesAndNewlines)
++                    guard prefix == "else" || hasKeyword(remainder, "if") else {
++                        invalidBranch = true; break
++                    }
++                    finalElse = prefix == "else"
++                    close = branchClose
++                }
++            }
++            guard !invalidBranch, let finalEnd = endOfLine(close),
++                  terminal((close + 1)..<finalEnd) else { continue }
++            let region = Self(kind: kind, range: start..<(finalEnd + 1), indent: indent)
++            // Prefer the complete conditional chain if comments separate its
++            // branches. Mapped source ownership and rebuilt-graph equality are
++            // still required by the unchanged structural editor.
++            result.removeAll { $0.kind == kind && $0.range.lowerBound == start }
++            result.append(region)
++        }
+         return result
+     }
+ 

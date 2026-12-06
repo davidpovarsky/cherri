@@ -1,0 +1,74 @@
+{
+  "reviewer_agent_id": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "reviewed_at_utc": "2026-12-06T00:13:42.878157+00:00",
+  "decision": "ACCEPTED_FOR_SCOPED_ORIGINAL_C_SWIFT_QUALIFICATION",
+  "previous_source_peer": {
+    "file": "native-nested-header-independent-peer-review.json",
+    "sha256": "76af339d838e209c0a9e1c2aa679f8cf04508bb49cde43e26f754170e90c8842"
+  },
+  "original_receipt": {
+    "path": "/Users/m1/builds/cherri-next-inline-bridge-4343abda/evidence/candidate03/receipt.json",
+    "sha256": "2e42c1cb16907f76c0b5f8ff82b57395ba3c225e05ef0a142fce5304d0c765c1",
+    "bytes": 2048,
+    "start": "2026-12-06T00:07:50.572109+00:00",
+    "end": "2026-12-06T00:08:09.842180+00:00",
+    "exit": 0,
+    "timed_out": false,
+    "source_unchanged": true
+  },
+  "original_stdout": {
+    "sha256": "2b558d3817c887178003a26c982244be9a9c96482b5949f1273d2464ace71c57",
+    "bytes": 72207,
+    "independently_counted_started": 15,
+    "independently_counted_passed": 15,
+    "unique_names": [
+      "testActualUIInlineIfFixture",
+      "testCompactFinalLinePreservesMissingNewline",
+      "testIncompleteGlobalHeaderOwnershipKeepsStrictProof",
+      "testInlineElseIfChain",
+      "testInlineFor",
+      "testInlineGroupMoveUsesFullGraphProof",
+      "testInlineGroupRemovalUsesFullGraphProof",
+      "testInlineIfElse",
+      "testInlineMenu",
+      "testInlineRepeatWithNestedIf",
+      "testMixedClosing",
+      "testMixedOpening",
+      "testNestedHeadersPreserveOrdinaryNumberText",
+      "testSameLineIndependentGroupsRemainReadOnly",
+      "testUnicodeCRLFPreservesAuthoredBytes"
+    ],
+    "failed": 0,
+    "skipped": 0
+  },
+  "independently_rehashed_current_sources": [
+    {
+      "path": "ios/CherriTests/CherriCompactStructureBridgeTests.swift",
+      "sha256": "4502fe306064b6feca4d1518ee08a0a11a8d6188dd9b17f7494c0c308ce2494b",
+      "bytes": 7363
+    },
+    {
+      "path": "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift",
+      "sha256": "fe8dcc8fabff5e0e81d80754cc12b361230a2f526c8a54a8ebe989d6c6083148",
+      "bytes": 34036
+    },
+    {
+      "path": "ios/CherriApp/Preview/NativeStructureSourceRegion.swift",
+      "sha256": "3171df1a8a1117a4dab07b1d9153a5b42355d4913afae7d9dcc8f4de4edc2ca9",
+      "bytes": 10817
+    }
+  ],
+  "source_review": [
+    "Read all 15 final bridge tests; every positive uses original CherriCompiler and source map version2, asserts exact authored source insertion/removal/move and strict plan.verify against actual rebuild.",
+    "Added controls preserve Number/Number1 ordinary authored text; incomplete global header ownership deliberately rejects expected-vs-rebuilt graph; missing final newline preserved.",
+    "Final production scanner3171 and plannerfe8 match prior independent source acceptance byte-for-byte."
+  ],
+  "observed_original_core_sha256": "12aeb6f6a7f9b56437c6f9ff94d44c37f335778e51dab706c074dd569ce772c6",
+  "limits": [
+    "No compiler, Swift, Xcode, simulator or UI producer executed by reviewer.",
+    "The full 72,207-byte original stdout and final three source files were fetched through authorized direct Sentinel reads and independently rehashed; first truncated read was not used for acceptance.",
+    "Core hash and full xcresult/attachments remain the producing receipt claim in this addendum; this review did not rehash the binary or inspect every attachment.",
+    "Original earlier 12-case two-failure diagnostics and source-peer limits are retained; no claim of full application UI, physical device, all native330/56/179 or release acceptance."
+  ]
+}

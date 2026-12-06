@@ -1,0 +1,20 @@
+--- 
++++ 
+@@ -22,7 +22,16 @@
+         XCTAssertTrue(updated.utf8.elementsEqual((prefix + region + region + suffix).utf8),
+                       "Every authored byte outside insertion must remain unchanged")
+         let rebuilt = try await CherriCompiler.compile(request: original.sourceRequest.replacingSource(updated))
+-        try plan.verify(rebuilt.plist)
++        do { try plan.verify(rebuilt.plist) } catch {
++            for (name, data) in [("original", original.plist), ("expected", plan.candidatePlist), ("rebuilt", rebuilt.plist)] {
++                let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "com.apple.property-list")
++                attachment.name = "Compact graph " + name
++                attachment.lifetime = .keepAlways
++                add(attachment)
++                print("NEXT_COMPACT_PLIST " + name + " " + data.base64EncodedString())
++            }
++            throw error
++        }
+         XCTAssertEqual(rebuilt.previewSourceMap?.version, 2)
+         print("NEXT_COMPACT_GRAPH_PASS \(region.debugDescription)")
+     }

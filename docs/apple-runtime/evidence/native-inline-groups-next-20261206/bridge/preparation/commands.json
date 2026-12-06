@@ -1,0 +1,58 @@
+[
+  {
+    "argv": [
+      "/usr/bin/git",
+      "worktree",
+      "add",
+      "--detach",
+      "/Users/m1/builds/cherri-next-inline-bridge-4343abda/source",
+      "2599ccbab568658c967d34046efefab5a1228b71"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 2599ccba Enable native nested source editing through the original versioned compiler bridge\n",
+    "stderr": "Preparing worktree (detached HEAD 2599ccba)\nUpdating files:  57% (5483/9539)\nUpdating files:  58% (5533/9539)\nUpdating files:  59% (5629/9539)\nUpdating files:  60% (5724/9539)\nUpdating files:  61% (5819/9539)\nUpdating files:  62% (5915/9539)\nUpdating files:  63% (6010/9539)\nUpdating files:  64% (6105/9539)\nUpdating files:  65% (6201/9539)\nUpdating files:  66% (6296/9539)\nUpdating files:  67% (6392/9539)\nUpdating files:  68% (6487/9539)\nUpdating files:  69% (6582/9539)\nUpdating files:  70% (6678/9539)\nUpdating files:  71% (6773/9539)\nUpdating files:  72% (6869/9539)\nUpdating files:  73% (6964/9539)\nUpdating files:  74% (7059/9539)\nUpdating files:  75% (7155/9539)\nUpdating files:  76% (7250/9539)\nUpdating files:  77% (7346/9539)\nUpdating files:  78% (7441/9539)\nUpdating files:  79% (7536/9539)\nUpdating files:  80% (7632/9539)\nUpdating files:  81% (7727/9539)\nUpdating files:  82% (7822/9539)\nUpdating files:  83% (7918/9539)\nUpdating files:  84% (8013/9539)\nUpdating files:  85% (8109/9539)\nUpdating files:  86% (8204/9539)\nUpdating files:  87% (8299/9539)\nUpdating files:  88% (8395/9539)\nUpdating files:  89% (8490/9539)\nUpdating files:  90% (8586/9539)\nUpdating files:  91% (8681/9539)\nUpdating files:  92% (8776/9539)\nUpdating files:  93% (8872/9539)\nUpdating files:  94% (8967/9539)\nUpdating files:  95% (9063/9539)\nUpdating files:  96% (9158/9539)\nUpdating files:  97% (9253/9539)\nUpdating files:  98% (9349/9539)\nUpdating files:  99% (9444/9539)\nUpdating files: 100% (9539/9539)\nUpdating files: 100% (9539/9539), done.\n"
+  },
+  {
+    "argv": [
+      "/Users/m1/.local/bin/mac-storage",
+      "plan",
+      "--workspace",
+      "/Users/m1/builds/cherri-next-inline-bridge-4343abda/source",
+      "--project",
+      "CherriNEXTCompactStructure",
+      "--profile",
+      "ios-simulator-debug",
+      "--need-gib",
+      "2"
+    ],
+    "exit": 2,
+    "stdout": "",
+    "stderr": "usage: mac-storage [-h]\n                   {status,self-test,pressure-self-test,retire-self-test,retire-queue-status,pressure-report,maintain,plan,build}\n                   ...\nmac-storage: error: unrecognized arguments: --need-gib 2\n"
+  },
+  {
+    "argv": [
+      "/Users/m1/.local/bin/mac-storage",
+      "plan",
+      "--workspace",
+      "/Users/m1/builds/cherri-next-inline-bridge-4343abda/source",
+      "--project",
+      "CherriNEXTCompactStructure",
+      "--profile",
+      "ios-simulator-debug"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"workspace\": \"/Users/m1/builds/cherri-next-inline-bridge-4343abda/source\",\n  \"workspace_lock_key\": \"4418c45a7c8e7fa683540151.workspace.lock\",\n  \"project\": \"CherriNEXTCompactStructure\",\n  \"profile\": \"ios-simulator-debug\",\n  \"job_key\": \"67334dc9d5bd72fa6c882e81\",\n  \"package_key\": \"e505e68038787a2ecfc59296\",\n  \"derived\": \"/Users/m1/caches/managed/derived/67334dc9d5bd72fa6c882e81\",\n  \"sources\": \"/Users/m1/caches/managed/sources/67334dc9d5bd72fa6c882e81\",\n  \"packages\": \"/Users/m1/caches/managed/packages/e505e68038787a2ecfc59296\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/homebrew/bin/xcodegen",
+      "generate",
+      "--spec",
+      "project-compact-structure-acceptance.yml"
+    ],
+    "exit": 0,
+    "stdout": "\u2699\ufe0f  Generating plists...\n\u2699\ufe0f  Generating project...\n\u2699\ufe0f  Writing project...\nCreated project at /Users/m1/builds/cherri-next-inline-bridge-4343abda/source/ios/CherriCompactStructureAcceptance.xcodeproj\n",
+    "stderr": ""
+  }
+]

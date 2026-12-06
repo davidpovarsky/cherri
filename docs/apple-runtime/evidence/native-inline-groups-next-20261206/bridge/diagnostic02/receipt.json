@@ -1,0 +1,48 @@
+{
+  "start": "2026-12-05T23:57:39.098354+00:00",
+  "argv": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/cherri-next-inline-bridge-4343abda/source",
+    "--project",
+    "CherriNEXTCompactStructure",
+    "--profile",
+    "ios-simulator-debug",
+    "--need-gib",
+    "2",
+    "--",
+    "-project",
+    "ios/CherriCompactStructureAcceptance.xcodeproj",
+    "-scheme",
+    "CherriCompactStructureAcceptance",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "platform=iOS Simulator,id=EBEA32B8-97AE-4B4B-89B8-9B0AC97B34F7",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "2",
+    "-resultBundlePath",
+    "/Users/m1/builds/cherri-next-inline-bridge-4343abda/evidence/diagnostic02/tests.xcresult",
+    "-only-testing:CherriCompactStructureTests/CherriCompactStructureBridgeTests/testInlineElseIfChain",
+    "-only-testing:CherriCompactStructureTests/CherriCompactStructureBridgeTests/testInlineRepeatWithNestedIf",
+    "test"
+  ],
+  "pins": {
+    "ios/CherriTests/CherriCompactStructureBridgeTests.swift": "3a8f5d18f2c049c40c697b6581e90763972b7fa18b557d80063864f59d095a13",
+    "ios/project-compact-structure-acceptance.yml": "cb5a89c592bee78b99a965bba3f825062b77ba7df391fa1519a03a251cd8d8e5",
+    "ios/CherriApp/Preview/NativeStructureSourceRegion.swift": "3171df1a8a1117a4dab07b1d9153a5b42355d4913afae7d9dcc8f4de4edc2ca9"
+  },
+  "diagnosticOnly": true,
+  "priorAssertionsUnchanged": true,
+  "exit": 143,
+  "timedOut": true,
+  "end": "2026-12-06T00:00:45.925567+00:00",
+  "unchanged": true,
+  "logs": {
+    "stdout.log": "890fa31ce61e36a0bb4785c506aeaeac774e0ddc911d4ffa134139a55f821ae8",
+    "stderr.log": "23b50d81c65e172a3a39d38234b74de6d8015d338faa77094f07a2f4b38439d1"
+  }
+}

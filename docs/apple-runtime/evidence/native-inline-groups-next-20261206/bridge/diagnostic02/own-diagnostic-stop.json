@@ -1,0 +1,5 @@
+{
+  "utc": "2026-12-06T00:01:23.872373+00:00",
+  "observed": " 4585     1 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl diagnose -l -b --timeout=600 --log-option=--last --log-option=2m --output=/Users/m1/builds/cherri-next-inline-bridge-4343abda/evidence/diagnostic02/tests.xcresult/Staging/1_Test/Diagnostics/simctl_diagnostics --no-archive --udid=EBEA32B8-97AE-4B4B-89B8-9B0AC97B34F7\n",
+  "action": "SIGINT exact own post-test simctl diagnose only; both actual testFAIL retained"
+}
