@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "e7b8956ec86b0809fb87bc11ae41db672da68a5d",
+  "scope": "Original complete current catalog compiler/decompiler producer; not complete product, Apple runtime or release acceptance.",
+  "command": [
+    "python3",
+    "tools/p10r3/generate_action_contract_coverage.py",
+    "--refresh"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 77.55247828899883,
+  "counts": {
+    "totalCatalogEntries": 634,
+    "callableCount": 626,
+    "constructCount": 8,
+    "legacyPassCount": 634,
+    "v2PassCount": 634,
+    "plistIdentifierPassCount": 634,
+    "parameterContractPassCount": 634,
+    "decompilePassCount": 634,
+    "roundTripPassCount": 634,
+    "structuralRoundTripCount": 634,
+    "nativeSpecimenParityCount": 0,
+    "appleRuntimeExecutedCount": 0
+  },
+  "sourceRepairs": [
+    "aa0a26c00320c3ea6ec7fe7501516fa98ead3834",
+    "42b384cc75020c5b071a470dece7b9671365f95f",
+    "4644848fc29d70897ec2c519dff0d24715394f20",
+    "e7b8956ec86b0809fb87bc11ae41db672da68a5d"
+  ],
+  "executionEvidenceSHA256": "9bfe529674457bc031e74724de12bb4b4deaf8e14e6c85d1774a7c535d3c99eb",
+  "originalLogSHA256": "c34927d1277da2a27c1de5adfc5c306f87d395bb825d397e788c0d8ad455df90",
+  "originalLogRetention": "Retained original private execution artifact; contains workspace paths.",
+  "remaining": {
+    "original56Gates": "Current-source complete run not yet qualified; historical R22 external remains distinct.",
+    "original179Requirements": "No aggregate closure claimed.",
+    "canonicalHistoricalLedgers": "Original generator refuses addSafariBookmark because Pure/Pack/15-Go-only classification has no later fork extension category. Historical ledgers remain unchanged until original generator accounts for exact provenance.",
+    "consumers": "Current compiler/docs/Skill tuple pending.",
+    "appleRuntime": "No new device runtime claim."
+  }
+}

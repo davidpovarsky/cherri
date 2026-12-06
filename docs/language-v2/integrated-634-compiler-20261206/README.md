@@ -1,0 +1,9 @@
+# Integrated 634-entry compiler qualification
+
+The original complete catalog producer passed all 634 current entries at source `e7b8956ec86b0809fb87bc11ae41db672da68a5d`: 626 callable actions and eight compiler constructs. Every entry passed Legacy compilation, V2 compilation, emitted identifier validation, parameter contract validation, decompilation and structural round-trip comparison. The unchanged original log is retained privately and is bound by SHA-256 in `qualification.json`.
+
+The source repairs preserve strict whole-workflow comparisons. A factory without a custom inverse now uses the original generic decoder instead of invoking a nil callback. Only the exact already accepted Safari view and Maps transportation envelopes decode to their original options; unknown envelopes retain the original refusal. The catalog producer now selects original native references for parameters whose native profiles require them. The original Pure compiler is unchanged.
+
+This qualification is one compiler gate, not full product acceptance. Apple runtime and native specimen counters remain zero in this producer. The 56 release gates, 179 original requirements, complete consumer tuple and signed native application remain separate acceptance obligations. The historical ledger generator currently refuses later fork actions absent from its original Pure/Pack/15-action classification. Its failed original execution is preserved privately; historical reports have not been relabelled as current.
+
+The Linux consumer proposal tool now accepts an explicitly selected native amd64 profile while retaining arm64 as its default. Host, compiler architecture, operating system, source identity and binary SHA must still agree. Synthetic identity controls passed; this does not qualify a consumer installation.
