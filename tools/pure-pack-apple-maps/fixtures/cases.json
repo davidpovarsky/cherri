@@ -1,0 +1,44 @@
+{
+  "baseline": {
+    "original-missing-api": 1
+  },
+  "expressibility": {
+    "expressible-navigation-chain": 0,
+    "unsupported-static-empty-array": 0
+  },
+  "candidate": {
+    "transport-options": 0,
+    "dynamic-all-fields": 0,
+    "optional-and-repeated": 0,
+    "reject-descriptor-mismatch": 0,
+    "reject-descriptor-literal": 0,
+    "reject-required-nil": 0,
+    "reject-unbound-output": 0,
+    "reject-unbound-void": 0,
+    "reject-void-consumer": 0,
+    "reject-transport-string": 1,
+    "reject-missing-descriptor": 1,
+    "reject-missing-required": 1,
+    "reject-transport-enum": 0,
+    "reject-transport-mismatch": 0
+  },
+  "wireExpected": {
+    "original-missing-api": "COMPILER_REJECT",
+    "expressible-navigation-chain": "PASS",
+    "unsupported-static-empty-array": "E_MAPS_REFERENCE_ONLY:places",
+    "transport-options": "PASS",
+    "dynamic-all-fields": "PASS",
+    "optional-and-repeated": "PASS",
+    "reject-descriptor-mismatch": "E_MAPS_DESCRIPTOR",
+    "reject-descriptor-literal": "E_MAPS_DESCRIPTOR",
+    "reject-required-nil": "E_MAPS_REQUIRED:origin",
+    "reject-unbound-output": "E_MAPS_UUID",
+    "reject-unbound-void": "E_MAPS_UUID",
+    "reject-void-consumer": "E_VOID_REFERENCE",
+    "reject-transport-string": "COMPILER_REJECT",
+    "reject-missing-descriptor": "COMPILER_REJECT",
+    "reject-missing-required": "COMPILER_REJECT",
+    "reject-transport-enum": "E_MAPS_TRANSPORT",
+    "reject-transport-mismatch": "E_MAPS_TRANSPORT"
+  }
+}
