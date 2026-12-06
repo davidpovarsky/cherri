@@ -1,0 +1,198 @@
+{
+  "schema": "cherri-enum-member-rename-qualification/1",
+  "implementationCommit": "6a9cbd4639e028b587aaa61811bc8997efffe28c",
+  "baseCommit": "d33ebc4bf21bc1e01678e0d5a84955ec9730b9c9",
+  "status": "ORIGINAL_SERVICE_MOBILE_LSP_QUALIFIED_NATIVE_ADOPTION_PENDING",
+  "recordedAtUTC": "2026-12-06T22:31:41.058219+00:00",
+  "sourceFiles": {
+    "internal/language/lsp/enum_member_rename.go": {
+      "sha256": "78570d89020f5d209d1f03d8ae0e62cfcefce070ed313540359bf89a372cbcf3",
+      "bytes": 2532
+    },
+    "internal/language/lsp/enum_member_rename_test.go": {
+      "sha256": "266e70ff4cb1aec402cbff061c344e18387fb23d02459bf122854a5ab1d0fc34",
+      "bytes": 4388
+    },
+    "internal/language/lsp/server.go": {
+      "sha256": "bf21d0bb01a56d7c014af9a909b2e3a0383710b44541dda364fc85c9f31673c4",
+      "bytes": 13578
+    },
+    "internal/language/service/editor_request.go": {
+      "sha256": "6e1256f48f13a9e0558f9d971e863eea63ba623f92f2676f2522355a651df3f1",
+      "bytes": 13688
+    },
+    "internal/language/service/enum_member_rename.go": {
+      "sha256": "68e0fd51920a6f4e94536bc76194db9c8cea187daf12aa7f19288a3d9439c8e2",
+      "bytes": 10728
+    },
+    "internal/language/service/enum_member_rename_test.go": {
+      "sha256": "c5658367782132c49a1336b55ac43407c008834780037ea16f9c4062a0e02c63",
+      "bytes": 13549
+    },
+    "mobile_editor_request.go": {
+      "sha256": "434f126d4aa32426430d3f3cb32f1640e6fdf4a425576f66ad9e1577a8c4abdb",
+      "bytes": 7800
+    },
+    "mobile_enum_member_rename_test.go": {
+      "sha256": "339b75ee306532bdb3ef5b66c27e40ce97d1a186e9f8d1bf0d0772e4db291959",
+      "bytes": 5337
+    }
+  },
+  "distinctLatestNamedPasses": 46,
+  "parents": [
+    "TestFinalEnumMemberRenameAuthorizedImportClosure",
+    "TestFinalEnumMemberRenameCurrentCapability",
+    "TestFinalEnumMemberRenamePreservesNativeSemantics",
+    "TestFinalEnumMemberRenameRefusalsAreAtomic",
+    "TestFinalEnumMemberRenameSnapshotAndImportAuthority",
+    "TestFinalEnumMemberRenameVersionedEditorProposal",
+    "TestFinalLSPEnumMemberRenameActualProtocol",
+    "TestFinalLSPEnumMemberRenameRefusals",
+    "TestFinalMobileEnumMemberRenameLifecycleAndRequiredName",
+    "TestFinalMobileEnumMemberRenameOriginalJSON"
+  ],
+  "originalNativeWorkflowPairs": [
+    {
+      "cohort": "service01",
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__explicit_declaration/complete-native-workflows.json",
+      "sha256": "44b98e31e4217acdf2d1a91dbbedb647b23c88589e94eef462e359195b01be58"
+    },
+    {
+      "cohort": "service01",
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__explicit_trivia_and_literal/complete-native-workflows.json",
+      "sha256": "69dde105fda61b91ee72ba55deda65aad1a2ea5605ead868a3f89a9524aab6b7"
+    },
+    {
+      "cohort": "service01",
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__hebrew_crlf/complete-native-workflows.json",
+      "sha256": "278197d5f863d6b056ed4fcd507a8e2b4b824a7d1aee4620c7a16251c9893234"
+    },
+    {
+      "cohort": "service01",
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__implicit_trivia/complete-native-workflows.json",
+      "sha256": "9ac28d544c630fc4d281e672a72a975643afbba84001956cefd12a8a665f0274"
+    },
+    {
+      "cohort": "service01",
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__implicit_value/complete-native-workflows.json",
+      "sha256": "0d4b0a6390458d0dc7bdb7aaa1980d52cf18375574d5222a10d1c9b825bc9291"
+    },
+    {
+      "cohort": "service01",
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__no_op/complete-native-workflows.json",
+      "sha256": "9ac28d544c630fc4d281e672a72a975643afbba84001956cefd12a8a665f0274"
+    },
+    {
+      "cohort": "service01",
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__other_domain_and_value/complete-native-workflows.json",
+      "sha256": "69c8c978baddbf8724939ae6315181c99275b5bb48bc8b40d0a24b0f9c78acc4"
+    },
+    {
+      "cohort": "focused02",
+      "path": "focused02/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__function_default_argument_alias/complete-native-workflows.json",
+      "sha256": "92388035e0ae06c9aa8bdfbc7afefc42398e8dcb64f7cc3a1f989e1902788cc8"
+    },
+    {
+      "cohort": "focused02",
+      "path": "focused02/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__typed_list/complete-native-workflows.json",
+      "sha256": "62e6035def49540ce72bcad44f3732b765b8b72cab953c23d518f9c557078b86"
+    }
+  ],
+  "rawStreams": [
+    {
+      "cohort": "baseline01",
+      "receiptSHA256": "c1d43ef53667a2360894b823c517a48cffe37355a97ec935dbd203a1c3531800",
+      "stdoutSHA256": "ea41e17b29dc1d64322966edcc300901518efcf3efa2249b8b0affb992f740d6",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceManifestSHA256": "c207b3856d6581a4180ac7cebf8b5bbc6b8208a5d34c6a4f1882aa734c56346d",
+      "sourceCount": 1378,
+      "sourceUnchanged": true,
+      "namedPass": 0,
+      "namedFail": 1,
+      "namedSkip": 0,
+      "elapsedSeconds": 16.235340512008406,
+      "returncode": 1
+    },
+    {
+      "cohort": "service01",
+      "receiptSHA256": "6f83d54e10a674fe5271a6d62fea97332f76b4a9c7eda79e6522e5329645b28e",
+      "stdoutSHA256": "dd4cf59d1696ef54fd36c928d0d4bf50a373c96f92b4808cbd184cb638be5af5",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceManifestSHA256": "5aca1d77e557556a3436b23424fab62bb66f88f96478ce5c10f479890d574481",
+      "sourceCount": 1380,
+      "sourceUnchanged": true,
+      "namedPass": 29,
+      "namedFail": 3,
+      "namedSkip": 0,
+      "elapsedSeconds": 12.220388886984438,
+      "returncode": 1
+    },
+    {
+      "cohort": "focused02",
+      "receiptSHA256": "f7a0fb59eccfa4a095d75349ae00d2612cb193516a8a3ac3768da8e8b9dbb6ba",
+      "stdoutSHA256": "be8f2aac3baa433f0d0ddd295fe0555eae7ce21c3054bbaa640fcaa43f94743b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceManifestSHA256": "f3f6889830d59d9a680d22ff87b9e1c9eef8e39d731b9ddf1c0aa1197918bbc8",
+      "sourceCount": 1382,
+      "sourceUnchanged": true,
+      "namedPass": 17,
+      "namedFail": 0,
+      "namedSkip": 0,
+      "elapsedSeconds": 326.2800691060256,
+      "returncode": 0
+    }
+  ],
+  "retainedCurrentSourceIdentities": 29,
+  "newCorrectedAndTransportIdentities": 17,
+  "finalSourceInputs": 1382,
+  "cohortSourceDeltas": {
+    "internal/language/lsp/enum_member_rename_test.go": {
+      "before": null,
+      "after": "266e70ff4cb1aec402cbff061c344e18387fb23d02459bf122854a5ab1d0fc34"
+    },
+    "internal/language/service/enum_member_rename_test.go": {
+      "before": "443d531ea88262f27f9253d3475fa77a5ef4e0abd533cef8dfa2336913c89606",
+      "after": "c5658367782132c49a1336b55ac43407c008834780037ea16f9c4062a0e02c63"
+    },
+    "mobile_enum_member_rename_test.go": {
+      "before": null,
+      "after": "339b75ee306532bdb3ef5b66c27e40ce97d1a186e9f8d1bf0d0772e4db291959"
+    }
+  },
+  "cohortReuseReason": "All five production files are exact between service01 and focused02. Only two rejected original-language fixtures changed within the existing test, one new authorized-import control was appended, and new transport test files were added. No accepted current or historical test was replayed.",
+  "causalRed": {
+    "receiptSHA256": "c1d43ef53667a2360894b823c517a48cffe37355a97ec935dbd203a1c3531800",
+    "authenticatedTarget": true,
+    "observedMissingRenameMethod": true,
+    "test": "TestFinalEnumMemberRenameCurrentCapability",
+    "originalTestSHA256": "5a2ba4605ba9011b64c9fe208d1bc7d5a2f1cd86167462d73500dac97899d78b"
+  },
+  "initialFixtureRefusals": {
+    "retained": true,
+    "occurredBeforeRename": true,
+    "originalTestSHA256": "443d531ea88262f27f9253d3475fa77a5ef4e0abd533cef8dfa2336913c89606",
+    "cases": [
+      "function_default_argument_alias",
+      "typed_list"
+    ],
+    "reason": "Original analyzer rejected alias-typed shorthand default/argument and shorthand List items; Text(List) was also invalid. Only these examples were corrected to accepted enum contexts, keeping the exact whole-source and complete NativeWorkflow comparators."
+  },
+  "boundaries": {
+    "authorizedOriginalSnapshotsOnly": true,
+    "currentDocumentProposalsOnly": true,
+    "implicitNativeWireValuesPreserved": true,
+    "nativeAppleEnumDefinitionsRenamed": false,
+    "originalReferenceIndexRequired": true,
+    "quotedUnauthenticatedMembersAdmitted": false,
+    "unrelatedImportersSearched": false,
+    "documentMutation": false,
+    "newCABIOrJSONFields": false,
+    "parserAnalyzerPureCatalogPerformanceChanges": false,
+    "originalRenameAPIsChanged": false,
+    "historicalSuitesReplayed": false,
+    "appleNativeOrUIAccepted": false,
+    "signingOrReleaseClaimed": false,
+    "full56Or179AcceptanceClaimed": false
+  },
+  "independentReview": "PENDING_ROOT_SOURCE_AND_NATIVE_CONSUMER_INTAKE"
+}
