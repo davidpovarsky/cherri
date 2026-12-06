@@ -1,0 +1,551 @@
+{
+  "started": "2026-12-06T00:31:53.915899+00:00",
+  "finished": "2026-12-06T00:31:54.694793+00:00",
+  "command": [
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/wordpress-wire-20261206/probe.js",
+    "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/wordpress-wire-20261206/cases.json",
+    "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/wordpress-wire-20261206/native-output.json"
+  ],
+  "exit": 0,
+  "timeout": false,
+  "probeSHA256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+  "inputSHA256": "dd02edd0c55b09000252deda636b6504899b2fe7f467fc340a7ecdf2b5c4827a",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runtimeExecuted": false,
+  "providerOperations": 0,
+  "outputSHA256": "71f832a1ae92961f03088e9ad08a3806f9047943625943168ad9d6d960d32052",
+  "observations": [
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "literal_18",
+      "serialized": {
+        "Advanced": true,
+        "AllowComments": false,
+        "Blog": "public-synthetic-blog",
+        "Categories": "alpha,beta",
+        "CustomFields": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "alpha"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "text"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "empty"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": ""
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        },
+        "Date": "2026-12-06 10:30",
+        "Excerpt": "",
+        "Format": "public-synthetic-format",
+        "ShowCustomFields": true,
+        "Slug": "",
+        "Status": "public-synthetic-status",
+        "Tags": "synthetic,public",
+        "Template": "public-synthetic-template",
+        "ThumbnailImage": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Title": "Public synthetic title",
+        "Type": "public-synthetic-type",
+        "WFAccount": "public-synthetic-account",
+        "WFInput": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "submitted": {
+        "Advanced": true,
+        "AllowComments": false,
+        "Blog": "public-synthetic-blog",
+        "Categories": "alpha,beta",
+        "CustomFields": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "alpha"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "text"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "empty"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": ""
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        },
+        "Date": "2026-12-06 10:30",
+        "Excerpt": "",
+        "Format": "public-synthetic-format",
+        "ShowCustomFields": true,
+        "Slug": "",
+        "Status": "public-synthetic-status",
+        "Tags": "synthetic,public",
+        "Template": "public-synthetic-template",
+        "ThumbnailImage": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Title": "Public synthetic title",
+        "Type": "public-synthetic-type",
+        "WFAccount": "public-synthetic-account",
+        "WFInput": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "validity": {
+        "Advanced": true,
+        "AllowComments": true,
+        "Blog": true,
+        "Categories": true,
+        "CustomFields": true,
+        "Date": true,
+        "Excerpt": true,
+        "Format": true,
+        "ShowCustomFields": true,
+        "Slug": true,
+        "Status": true,
+        "Tags": true,
+        "Template": true,
+        "ThumbnailImage": true,
+        "Title": true,
+        "Type": true,
+        "WFAccount": true,
+        "WFInput": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "false_expanders",
+      "serialized": {
+        "Advanced": false,
+        "ShowCustomFields": false
+      },
+      "submitted": {
+        "Advanced": false,
+        "ShowCustomFields": false
+      },
+      "validity": {
+        "Advanced": true,
+        "ShowCustomFields": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "integer_expanders",
+      "serialized": {
+        "Advanced": 1,
+        "ShowCustomFields": 0
+      },
+      "submitted": {
+        "Advanced": 1,
+        "ShowCustomFields": 0
+      },
+      "validity": {
+        "Advanced": true,
+        "ShowCustomFields": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "other_integer_expanders",
+      "serialized": {
+        "Advanced": 2,
+        "ShowCustomFields": -1
+      },
+      "submitted": {
+        "Advanced": 2,
+        "ShowCustomFields": -1
+      },
+      "validity": {
+        "Advanced": true,
+        "ShowCustomFields": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "dynamic_string_states",
+      "serialized": {
+        "AllowComments": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Categories": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Format": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Status": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Tags": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Template": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Type": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "submitted": {
+        "AllowComments": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Categories": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Format": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Status": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Tags": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Template": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Type": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "validity": {
+        "AllowComments": true,
+        "Categories": true,
+        "Format": true,
+        "Status": true,
+        "Tags": true,
+        "Template": true,
+        "Type": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "token_string_states",
+      "serialized": {
+        "Categories": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Format": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Status": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Tags": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Template": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "Type": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "submitted": {
+        "Categories": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Type": "ExtensionInput"
+              }
+            },
+            "string": "\ufffc"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "Format": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Type": "ExtensionInput"
+              }
+            },
+            "string": "\ufffc"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "Status": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Type": "ExtensionInput"
+              }
+            },
+            "string": "\ufffc"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "Tags": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Type": "ExtensionInput"
+              }
+            },
+            "string": "\ufffc"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "Template": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Type": "ExtensionInput"
+              }
+            },
+            "string": "\ufffc"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "Type": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Type": "ExtensionInput"
+              }
+            },
+            "string": "\ufffc"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      },
+      "validity": {
+        "Categories": true,
+        "Format": true,
+        "Status": true,
+        "Tags": true,
+        "Template": true,
+        "Type": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "dictionary_reference",
+      "serialized": {
+        "CustomFields": null
+      },
+      "submitted": {
+        "CustomFields": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "validity": {
+        "CustomFields": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "dictionary_numeric",
+      "serialized": {
+        "CustomFields": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 3,
+                "WFKey": {
+                  "Value": {
+                    "string": "count"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "1"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        }
+      },
+      "submitted": {
+        "CustomFields": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 3,
+                "WFKey": {
+                  "Value": {
+                    "string": "count"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "1"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        }
+      },
+      "validity": {
+        "CustomFields": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "dictionary_empty",
+      "serialized": {
+        "CustomFields": {
+          "Value": {
+            "WFDictionaryFieldValueItems": []
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        }
+      },
+      "submitted": {
+        "CustomFields": {
+          "Value": {
+            "WFDictionaryFieldValueItems": []
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        }
+      },
+      "validity": {
+        "CustomFields": true
+      }
+    }
+  ]
+}

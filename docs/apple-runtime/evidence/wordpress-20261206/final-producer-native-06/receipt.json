@@ -1,0 +1,299 @@
+{
+  "started": "2026-12-06T00:57:46.873551+00:00",
+  "source_pins": {
+    "actions_builtin_wordpress.go": "22ff399a6c4ec019f02e54cb9439947b1e93bdfe5ad7a7e5d04d991c473ba7d8",
+    "actions_std.go": "59138fd6eb2a7974e7f2e472000ac7ba196a86471fa414d475731d25592748de",
+    "action.go": "502c7c706499b3739036319d6f8d669148cae60471d5e1aba77b16c05f645a43",
+    "text_parameter_codec.go": "24b1eefa5f22271f7cb90d87c9a38f067755e2967977b42b76d60272a419435c",
+    "internal/language/analysis/analyzer.go": "4edfce481002af738ca4824563d95ab5276bc8221b4cd2ffa185d7acdd6ad833",
+    "internal/language/analysis/wordpress_reference_args.go": "58985bbab49a0b066c4d515e3af0e9157c519f5d3655fbe7f09be91c840395d6",
+    "semantic_import_planner.go": "cb44f55e238a24941a410a04435b799dddaebb4c2245b09526ccbaf87821bc54",
+    "internal/language/schema/generated_registry.go": "b1b465c6549083c61f61f11143deb636fe709e16b70e3a45f43fb9fc6c268466",
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+    "language_backend_adapter.go": "70ec91455015c8490f2863b9057be38eb7e43ce5711b4f7baa7696e9ddf514cb",
+    "language_typed_literal_adapter.go": "338e98666f9b8a5534345824b4c06625279b66e28c1b00fe21cab7388b425a80",
+    "shortcutgen.go": "90a808dcbbbba1cd2df8f26a1d899af8aefe28a8731425a0397245327d108770",
+    "wordpress_native_test.go": "85c9b1e9e804677d3a308230fd2e53e0a4b3aea5600ef96227db6ab66efd8c01"
+  },
+  "binary_sha256": "9801ca7763c09529fa46ac90932f13772b099710015ea05d0d9f030078dc6c24",
+  "runtime_executed": false,
+  "prefix_receipt_sha256": "2a877bf8a51b5719aa9c8988ae58fd056ddc9d36631cb7afe8e7a022bef762f6",
+  "reuse": "Actual prefix build/catalog/schema/full-v2 compile are reused without replay. This controller reads the observed source-sibling unsigned outputs; first --output lookup failure remains retained.",
+  "commands": [
+    {
+      "name": "compile-full-legacy",
+      "argv": [
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-full-legacy-20261206.cherri",
+        "--skip-sign",
+        "--legacy"
+      ],
+      "started": "2026-12-06T00:57:46.888655+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T00:57:46.983189+00:00"
+    },
+    {
+      "name": "compile-dynamic-v2",
+      "argv": [
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-dynamic-v2-20261206.cherri",
+        "--skip-sign"
+      ],
+      "started": "2026-12-06T00:57:46.984313+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T00:57:47.081073+00:00"
+    },
+    {
+      "name": "compile-workflow-v2",
+      "argv": [
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-workflow-v2-20261206.cherri",
+        "--skip-sign"
+      ],
+      "started": "2026-12-06T00:57:47.083258+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T00:57:47.144625+00:00"
+    },
+    {
+      "name": "compile-boundaries-v2",
+      "argv": [
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-boundaries-v2-20261206.cherri",
+        "--skip-sign"
+      ],
+      "started": "2026-12-06T00:57:47.148173+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T00:57:47.214954+00:00"
+    },
+    {
+      "name": "native",
+      "argv": [
+        "/usr/bin/osascript",
+        "-l",
+        "JavaScript",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-06/probe.js",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-06/cases.json",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-06/native-output.json"
+      ],
+      "started": "2026-12-06T00:57:47.220637+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T00:57:47.824148+00:00"
+    }
+  ],
+  "artifacts": {
+    "full-v2": {
+      "source_path": "tests/apple-builtin-wordpress-full-v2-20261206.cherri",
+      "source_sha256": "45ae9244dfa7f0e6f4bb4eb61421008023fcafa83d5677a9fde8b05e76b2cefe",
+      "original_output_path": "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-full-v2-20261206_unsigned.shortcut",
+      "output": "full-v2_unsigned.shortcut",
+      "output_sha256": "a5d9d2b0acff15380767ba3ab0519ec13293c14aecc540631505d79373e2530a"
+    },
+    "full-legacy": {
+      "source_path": "tests/apple-builtin-wordpress-full-legacy-20261206.cherri",
+      "source_sha256": "4510dabe2bb025e9a56d6098ec3163d96fee81175de688d98459638d67e5cf63",
+      "original_output_path": "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-full-legacy-20261206_unsigned.shortcut",
+      "output": "full-legacy_unsigned.shortcut",
+      "output_sha256": "f80d30b4719e049b4f5520745b09a267d421b74ee3e546cc659004528d955b32"
+    },
+    "dynamic-v2": {
+      "source_path": "tests/apple-builtin-wordpress-dynamic-v2-20261206.cherri",
+      "source_sha256": "f18e598338aafb437046862e7d0d075d5bbf0ed2fe71d7ccb852631edf068e53",
+      "original_output_path": "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-dynamic-v2-20261206_unsigned.shortcut",
+      "output": "dynamic-v2_unsigned.shortcut",
+      "output_sha256": "6370c264c2bfa1e1c843bed0dd97d9e84e77e1913ad0f5cdab2e57632a56126a"
+    },
+    "workflow-v2": {
+      "source_path": "tests/apple-builtin-wordpress-workflow-v2-20261206.cherri",
+      "source_sha256": "55a04340ca5fceb2095fb280bb299b5ee19d86c3b80c657a8542d2038ece693d",
+      "original_output_path": "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-workflow-v2-20261206_unsigned.shortcut",
+      "output": "workflow-v2_unsigned.shortcut",
+      "output_sha256": "8fc5c9c7ab27475b618525c81b3b9e5d9108a82b3fae4cc1cf7d2045a0317e31"
+    },
+    "boundaries-v2": {
+      "source_path": "tests/apple-builtin-wordpress-boundaries-v2-20261206.cherri",
+      "source_sha256": "38c3f14b4e84fd0444f34ee666c798dfa94eb030d6e3ffb218e5a433bdd8ac13",
+      "original_output_path": "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-boundaries-v2-20261206_unsigned.shortcut",
+      "output": "boundaries-v2_unsigned.shortcut",
+      "output_sha256": "df8824cf326a3fe624223576549c061b4f59e050a7a8b04456a3007a65b30697"
+    }
+  },
+  "case_origins": [
+    {
+      "case": "full-v2_0",
+      "fixture": "full-v2",
+      "action_index": 0,
+      "excluded_metadata_keys": []
+    },
+    {
+      "case": "dynamic-v2_0",
+      "fixture": "dynamic-v2",
+      "action_index": 0,
+      "excluded_metadata_keys": []
+    },
+    {
+      "case": "workflow-v2_3",
+      "fixture": "workflow-v2",
+      "action_index": 3,
+      "excluded_metadata_keys": [
+        "CustomOutputName",
+        "UUID"
+      ]
+    },
+    {
+      "case": "boundaries-v2_0",
+      "fixture": "boundaries-v2",
+      "action_index": 0,
+      "excluded_metadata_keys": []
+    },
+    {
+      "case": "boundaries-v2_1",
+      "fixture": "boundaries-v2",
+      "action_index": 1,
+      "excluded_metadata_keys": []
+    },
+    {
+      "case": "boundaries-v2_2",
+      "fixture": "boundaries-v2",
+      "action_index": 2,
+      "excluded_metadata_keys": []
+    }
+  ],
+  "actual_producer_edges": [
+    {
+      "consumer": 3,
+      "producer": 0,
+      "key": "WFInput"
+    },
+    {
+      "consumer": 3,
+      "producer": 1,
+      "key": "Type"
+    },
+    {
+      "consumer": 3,
+      "producer": 1,
+      "key": "Format"
+    },
+    {
+      "consumer": 3,
+      "producer": 1,
+      "key": "Status"
+    },
+    {
+      "consumer": 3,
+      "producer": 1,
+      "key": "Categories"
+    },
+    {
+      "consumer": 3,
+      "producer": 1,
+      "key": "Tags"
+    },
+    {
+      "consumer": 3,
+      "producer": 1,
+      "key": "Template"
+    },
+    {
+      "consumer": 3,
+      "producer": 2,
+      "key": "ThumbnailImage"
+    },
+    {
+      "consumer": 4,
+      "producer": 3,
+      "key": "WFVariable"
+    }
+  ],
+  "native": {
+    "cases": 6,
+    "parameter_states": 49,
+    "failures": [
+      "boundaries-v2_1: serialization differs"
+    ],
+    "legacy_full_projection_identical": true,
+    "action_executed": false
+  },
+  "status": "FAIL",
+  "error": "Native data-only gate failed: ['boundaries-v2_1: serialization differs']",
+  "finished": "2026-12-06T00:57:47.824996+00:00",
+  "changed_source_files": [],
+  "files": {
+    "compile-full-legacy.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "full-v2_unsigned.shortcut": {
+      "sha256": "a5d9d2b0acff15380767ba3ab0519ec13293c14aecc540631505d79373e2530a",
+      "bytes": 5106
+    },
+    "compile-boundaries-v2.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "compile-workflow-v2.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "compile-dynamic-v2.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "compile-boundaries-v2.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "compile-workflow-v2.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "compile-dynamic-v2.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "compile-full-legacy.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "dynamic-v2_unsigned.shortcut": {
+      "sha256": "6370c264c2bfa1e1c843bed0dd97d9e84e77e1913ad0f5cdab2e57632a56126a",
+      "bytes": 6090
+    },
+    "cases.json": {
+      "sha256": "09c3bd41594264c6778e5b8a4ecde95736aafe3ab355bdb484d60bde99294646",
+      "bytes": 8492
+    },
+    "boundaries-v2_unsigned.shortcut": {
+      "sha256": "df8824cf326a3fe624223576549c061b4f59e050a7a8b04456a3007a65b30697",
+      "bytes": 5210
+    },
+    "workflow-v2_unsigned.shortcut": {
+      "sha256": "8fc5c9c7ab27475b618525c81b3b9e5d9108a82b3fae4cc1cf7d2045a0317e31",
+      "bytes": 7506
+    },
+    "commands.partial.json": {
+      "sha256": "87fbade36789ea52914659c992c01adbaa7d085f27c02578d5a327340a665907",
+      "bytes": 2195
+    },
+    "native-output.json": {
+      "sha256": "484dd59412f4d51db5c95a3cbfd1f310bf0047a51fd0150030d9472608f53432",
+      "bytes": 18423
+    },
+    "full-legacy_unsigned.shortcut": {
+      "sha256": "f80d30b4719e049b4f5520745b09a267d421b74ee3e546cc659004528d955b32",
+      "bytes": 3863
+    },
+    "probe.js": {
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+      "bytes": 7699
+    },
+    "native.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

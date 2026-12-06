@@ -1,0 +1,179 @@
+{
+  "schema": "cherri-wordpress-component-qualification/1",
+  "base_commit": "b635979e050bd58f23d14e4c928fe2eed276452e",
+  "branch": "next/wordpress-catalog-4343abda",
+  "catalog_entries": 588,
+  "prior_catalog_entries_unchanged": 587,
+  "source_pins": {
+    "actions_builtin_wordpress.go": {
+      "sha256": "bd2492df22c65c7a29ea272a2156660493cf95c8e7b2735212fb8a5267c2355f",
+      "bytes": 7935
+    },
+    "actions_std.go": {
+      "sha256": "59138fd6eb2a7974e7f2e472000ac7ba196a86471fa414d475731d25592748de",
+      "bytes": 124825
+    },
+    "action.go": {
+      "sha256": "16cf59d16aebc23caecc5d48090c507412b6ad4a1e46c051c5fee7aca61d0bc0",
+      "bytes": 58389
+    },
+    "text_parameter_codec.go": {
+      "sha256": "24b1eefa5f22271f7cb90d87c9a38f067755e2967977b42b76d60272a419435c",
+      "bytes": 1957
+    },
+    "internal/language/analysis/analyzer.go": {
+      "sha256": "4edfce481002af738ca4824563d95ab5276bc8221b4cd2ffa185d7acdd6ad833",
+      "bytes": 78918
+    },
+    "internal/language/analysis/wordpress_reference_args.go": {
+      "sha256": "58985bbab49a0b066c4d515e3af0e9157c519f5d3655fbe7f09be91c840395d6",
+      "bytes": 775
+    },
+    "semantic_import_planner.go": {
+      "sha256": "cb44f55e238a24941a410a04435b799dddaebb4c2245b09526ccbaf87821bc54",
+      "bytes": 130929
+    },
+    "internal/language/schema/generated_registry.go": {
+      "sha256": "b1b465c6549083c61f61f11143deb636fe709e16b70e3a45f43fb9fc6c268466",
+      "bytes": 865411
+    },
+    "wordpress_native_test.go": {
+      "sha256": "f96eb213a544852c1457acef07bb226e3225d9ed5514c9a2042509f34e8b3e75",
+      "bytes": 23361
+    },
+    "tests/apple-builtin-wordpress-boundaries-v2-20261206.cherri": {
+      "sha256": "38c3f14b4e84fd0444f34ee666c798dfa94eb030d6e3ffb218e5a433bdd8ac13",
+      "bytes": 312
+    },
+    "tests/apple-builtin-wordpress-dynamic-v2-20261206.cherri": {
+      "sha256": "f18e598338aafb437046862e7d0d075d5bbf0ed2fe71d7ccb852631edf068e53",
+      "bytes": 395
+    },
+    "tests/apple-builtin-wordpress-full-legacy-20261206.cherri": {
+      "sha256": "4510dabe2bb025e9a56d6098ec3163d96fee81175de688d98459638d67e5cf63",
+      "bytes": 316
+    },
+    "tests/apple-builtin-wordpress-full-v2-20261206.cherri": {
+      "sha256": "45ae9244dfa7f0e6f4bb4eb61421008023fcafa83d5677a9fde8b05e76b2cefe",
+      "bytes": 569
+    },
+    "tests/apple-builtin-wordpress-native-contract-20261206.json": {
+      "sha256": "6e0de0e23780dba66d6d95a9cc5f581016191170486099db69f3a18316264962",
+      "bytes": 12694
+    },
+    "tests/apple-builtin-wordpress-original-dictionaries-20261206.shortcut": {
+      "sha256": "39794135334fab513bb9f861d72c8a93fdbf2c74a9d0290de109f30d8ac86346",
+      "bytes": 6728
+    },
+    "tests/apple-builtin-wordpress-original-empty-dictionary-20261206.shortcut": {
+      "sha256": "9793df62aa2130216e07680a615b575e301af862ea67f196cc6dc64e67af70bb",
+      "bytes": 2639
+    },
+    "tests/apple-builtin-wordpress-original-empty-parameter-20261206.shortcut": {
+      "sha256": "fe7dc9e0bbbc60a522a9214c3c978cf43aa157105a3f8704fdeb46d2f118afc6",
+      "bytes": 2552
+    },
+    "tests/apple-builtin-wordpress-original-metadata-20261206.json": {
+      "sha256": "b60fa140e4ea7e928a49c01dac67089ba90e695c7b374d5880244363115815a2",
+      "bytes": 10763
+    },
+    "tests/apple-builtin-wordpress-workflow-v2-20261206.cherri": {
+      "sha256": "55a04340ca5fceb2095fb280bb299b5ee19d86c3b80c657a8542d2038ece693d",
+      "bytes": 413
+    }
+  },
+  "accepted_union": {
+    "schema": "cherri-wordpress-qualified-union/1",
+    "at": "2026-12-06T01:04:26.766224+00:00",
+    "qualification": "Incremental scope: retained original qualified identities plus only affected deltas; not a single clean full run or single native producer. No provider action, UI, account or fullCI execution.",
+    "source_runs": [
+      {
+        "run": "candidate-full-03",
+        "receipt_sha256": "d38cf5b5b79a3748d9191c35b2db467f87fb5d81c40ba92a40f1219d63e035c3",
+        "exit": 1,
+        "counts": {
+          "run": 487,
+          "pass": 484,
+          "fail": 3
+        }
+      },
+      {
+        "run": "candidate-empty-delta-04",
+        "receipt_sha256": "78e21f4c922911147beb6ca5d6fc3eecbb85fd17095cf9c2ddfc3784a0af1bcf",
+        "exit": 0,
+        "counts": {
+          "run": 19,
+          "pass": 19
+        }
+      },
+      {
+        "run": "candidate-native-empty-delta-07",
+        "receipt_sha256": "38f700380c9ff7bf52f49b5b223a3a62d8df7e1ccfeb55bdd4935a2907ea08b0",
+        "exit": 0,
+        "counts": {
+          "run": 29,
+          "pass": 29
+        }
+      }
+    ],
+    "distinct_accepted": 512,
+    "strict_full_tree_cells": 376,
+    "top_level_methods": 9,
+    "unresolved": {},
+    "native": {
+      "cases": 6,
+      "parameter_states": 49,
+      "retained_earlier_producer_cases": 5,
+      "current_producer_cases": 1,
+      "case_sources": {
+        "full-v2_0": "final-producer-native-06",
+        "dynamic-v2_0": "final-producer-native-06",
+        "workflow-v2_3": "final-producer-native-06",
+        "boundaries-v2_0": "final-producer-native-06",
+        "boundaries-v2_1": "final-native-empty-delta-08",
+        "boundaries-v2_2": "final-producer-native-06"
+      },
+      "runtime_executed": false
+    },
+    "production_pins": {
+      "actions_builtin_wordpress.go": "bd2492df22c65c7a29ea272a2156660493cf95c8e7b2735212fb8a5267c2355f",
+      "action.go": "16cf59d16aebc23caecc5d48090c507412b6ad4a1e46c051c5fee7aca61d0bc0",
+      "wordpress_native_test.go": "f96eb213a544852c1457acef07bb226e3225d9ed5514c9a2042509f34e8b3e75"
+    },
+    "final_native_receipt_sha256": "c7e1c0307744366e122de2b1c0bbb46ed5126214eeb80e62eb90aa67eb8b8cf2"
+  },
+  "accepted_union_original_sha256": "474442d42409ba68a40e0a457cdc7082c1b59615794ae04b29543532b3a14f86",
+  "native_final_receipt_original_sha256": "c7e1c0307744366e122de2b1c0bbb46ed5126214eeb80e62eb90aa67eb8b8cf2",
+  "final_binary_sha256": "cc9a33405773d363f73582bb293d6758821f3791a2c620415c9898c9b9681d3a",
+  "final_producer_commands": [
+    {
+      "name": "build",
+      "exit": 0
+    },
+    {
+      "name": "catalog",
+      "exit": 0
+    },
+    {
+      "name": "schema-verify",
+      "exit": 0
+    },
+    {
+      "name": "compile-boundaries",
+      "exit": 0
+    },
+    {
+      "name": "native",
+      "exit": 0
+    }
+  ],
+  "qualification_scope": "Compiler/import and data-only native parameter state. Incremental evidence; no provider/account/UI/fullCI/integration/release execution. Original RED and harness failures remain retained.",
+  "preserved_originals": {
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+    "language_backend_adapter.go": "70ec91455015c8490f2863b9057be38eb7e43ce5711b4f7baa7696e9ddf514cb",
+    "language_typed_literal_adapter.go": "338e98666f9b8a5534345824b4c06625279b66e28c1b00fe21cab7388b425a80",
+    "shortcutgen.go": "90a808dcbbbba1cd2df8f26a1d899af8aefe28a8731425a0397245327d108770",
+    "shortcut.go": "a62a0d2faeff44261d43ab3102b717cb55755cf30931d8582e1aff4e75a52ab0"
+  },
+  "peer_review_scope": "Peer receipt is attached separately after its read-only review; no self-reference in source or original producer receipts."
+}

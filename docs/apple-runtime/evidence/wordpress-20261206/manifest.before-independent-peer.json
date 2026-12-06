@@ -1,0 +1,696 @@
+{
+  "schema": "cherri-wordpress-delivery-manifest/1",
+  "base_commit": "b635979e050bd58f23d14e4c928fe2eed276452e",
+  "phase": "before-independent-peer-attachment",
+  "member_count": 172,
+  "files": {
+    "action.go": {
+      "sha256": "16cf59d16aebc23caecc5d48090c507412b6ad4a1e46c051c5fee7aca61d0bc0",
+      "bytes": 58389
+    },
+    "actions_builtin_wordpress.go": {
+      "sha256": "bd2492df22c65c7a29ea272a2156660493cf95c8e7b2735212fb8a5267c2355f",
+      "bytes": 7935
+    },
+    "actions_std.go": {
+      "sha256": "59138fd6eb2a7974e7f2e472000ac7ba196a86471fa414d475731d25592748de",
+      "bytes": 124825
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/accepted-identities-final-08.json": {
+      "sha256": "474442d42409ba68a40e0a457cdc7082c1b59615794ae04b29543532b3a14f86",
+      "bytes": 91523
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/baseline-named-01/input-manifest.json": {
+      "sha256": "756a0d8204e5b8836c1495ba34c26fc9a297777c80c54cac55b4682a36dbbec3",
+      "bytes": 147604
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/baseline-named-01/receipt.json": {
+      "sha256": "9157505aa6b3f6927dcbe08ced5c0999bc678d3abf56f3aeb5a74503bd3b9c82",
+      "bytes": 1688
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/baseline-named-01/stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/baseline-named-01/stdout.jsonl.gz": {
+      "sha256": "49f0471c5da00213360f884da40fee1dc2ad743e1bbdb98af6bafa52eb1a8cb2",
+      "bytes": 614
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/baseline-named-01/wordpress_native_test.go.gz": {
+      "sha256": "937ed70f228897097347ad81062f8715120cf019a7d274d4e36ed0e00c582b29",
+      "bytes": 405
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-empty-delta-04/input-manifest.json": {
+      "sha256": "d744f22e9d881c2ad22a4a98c0b24715f851de06b90d768a17d4f0b6afa30bfd",
+      "bytes": 148258
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-empty-delta-04/receipt.json": {
+      "sha256": "78e21f4c922911147beb6ca5d6fc3eecbb85fd17095cf9c2ddfc3784a0af1bcf",
+      "bytes": 8394
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-empty-delta-04/stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-empty-delta-04/stdout.jsonl.gz": {
+      "sha256": "d1cca4c900c159dcc44edcbcaf15dc00967b213438488a16720ffeedef9c8aaf",
+      "bytes": 2227
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-full-02/actions_builtin_wordpress.go.gz": {
+      "sha256": "2cfea2af7be99940fb6156cea6e6d3dec36e3571350b76abdee30e9bab0c7d46",
+      "bytes": 1920
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-full-02/input-manifest.json": {
+      "sha256": "d0c22a2d8ceb8b07ea724149f5e0dc3976e9139621890155f3a780a592e6aeb3",
+      "bytes": 148112
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-full-02/receipt.json": {
+      "sha256": "17975c93b8dd915a9564e12c4d766e222cd5a1cdc1bb03819ffdf21a7c38e6be",
+      "bytes": 42984
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-full-02/stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-full-02/stdout.jsonl.gz": {
+      "sha256": "0333344ebee87ab8b5645e838d6d63531f9ed89bf8e183e316f00ab0c4699b28",
+      "bytes": 13134
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-full-02/wordpress_native_test.go.gz": {
+      "sha256": "1dfa52d56f33e869077f56a982b478d3adfcbfa3b9532849b216732fb6042a23",
+      "bytes": 5580
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-full-03/input-manifest.json": {
+      "sha256": "a9687f94a8af9d86ec0595541f69366857c7879d14bf91a3ac139b10239f4543",
+      "bytes": 148112
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-full-03/receipt.json": {
+      "sha256": "d38cf5b5b79a3748d9191c35b2db467f87fb5d81c40ba92a40f1219d63e035c3",
+      "bytes": 148196
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-full-03/stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-full-03/stdout.jsonl.gz": {
+      "sha256": "c53a264d4c383814ee374264a739f96172b9dd808f7ed855d203879fdd7a639a",
+      "bytes": 40771
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-full-03/wordpress_native_test.go.gz": {
+      "sha256": "1dfa52d56f33e869077f56a982b478d3adfcbfa3b9532849b216732fb6042a23",
+      "bytes": 5580
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-native-empty-delta-07/input-manifest.json": {
+      "sha256": "be20fdbd61aa409750a5cd52d36caf567588f33ab0306905f245f9b15fdc741b",
+      "bytes": 150293
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-native-empty-delta-07/receipt.json": {
+      "sha256": "38f700380c9ff7bf52f49b5b223a3a62d8df7e1ccfeb55bdd4935a2907ea08b0",
+      "bytes": 12133
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-native-empty-delta-07/stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-native-empty-delta-07/stdout.jsonl.gz": {
+      "sha256": "bfd179afb5a39c3bffb9a5dd77742a0434d2bc279dd19c1c0b40e43d085656bd",
+      "bytes": 3131
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-seams-01/input-manifest.json": {
+      "sha256": "b4ac57848f989514768cd9cb54ac635bf5cc37d4de764dd94b9a4a5a883c7f99",
+      "bytes": 147706
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-seams-01/receipt.json": {
+      "sha256": "2d1394ff7f491a5be302809c630d3b3307146b1a903cd07c51f4d4819060b00b",
+      "bytes": 33817
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-seams-01/stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-seams-01/stdout.jsonl.gz": {
+      "sha256": "0a52519d2030aed34e0b6963b556e3117cd7c6f2a7e4f6bb4b1299900a3180b6",
+      "bytes": 17637
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/candidate-seams-01/wordpress_native_test.go.gz": {
+      "sha256": "a25559c86bed5b3aea6f288931d16914f1ad12bdf4614f249dcf35b6c6baefad",
+      "bytes": 1308
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/catalog-producer-01/build.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/catalog-producer-01/build.stdout.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/catalog-producer-01/catalog.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/catalog-producer-01/catalog.stdout.gz": {
+      "sha256": "5c30770bdcce57b5a71d2e6682729e182b9ec90ccfcf61d236bf2213e71c8a35",
+      "bytes": 46056
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/catalog-producer-01/receipt.json": {
+      "sha256": "d9fd35e6536194540e562a4cb02639d694a739118ee8e848a48140c41ad54136",
+      "bytes": 1894
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/catalog-producer-01/registry.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/catalog-producer-01/registry.stdout.gz": {
+      "sha256": "706ed9cf760ddc2d56ab8ae6f09febea7c5c362b68e76d5ce4fabde8f3304ef4",
+      "bytes": 111
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/compiler-shared-wordpress-handoff01/after/internal/language/analysis/analyzer.go.gz": {
+      "sha256": "9a7c43b133486c43ec151c8ca098d394ce1bd40b7dbf011d88c53b8caf90119a",
+      "bytes": 18112
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/compiler-shared-wordpress-handoff01/after/internal/language/analysis/wordpress_reference_args.go.gz": {
+      "sha256": "3f3d817d62a2e0061e4860beb0c65531182b0d27edb59fd2698dfea8849ebea9",
+      "bytes": 449
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/compiler-shared-wordpress-handoff01/after/semantic_import_planner.go.gz": {
+      "sha256": "713e56de3759227a1ac8bf5e80e6b28a9d006db152a63983973d8ee8e3c0052d",
+      "bytes": 29713
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/compiler-shared-wordpress-handoff01/before/internal/language/analysis/analyzer.go.gz": {
+      "sha256": "36ab5628268c08c830015f0e6e7e5a94a69b2a21193b1dcc99dd2f831e4977cc",
+      "bytes": 18042
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/compiler-shared-wordpress-handoff01/before/internal/language/analysis/wordpress_reference_args.go.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/compiler-shared-wordpress-handoff01/before/semantic_import_planner.go.gz": {
+      "sha256": "f920d5c2a68ce3d0c7d4a2d77b5a72cbcc751451971af660144377b7e6f7a29a",
+      "bytes": 29692
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/compiler-shared-wordpress-handoff01/receipt.json": {
+      "sha256": "40272a9790e188513e9f96a5ad0bcc1055af02d69d82f5dfa713a32254f2e8c1",
+      "bytes": 1874
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/compiler-shared-wordpress-handoff01/shared-seam.patch.gz": {
+      "sha256": "74d468508fd2a140b098cac75573151563c9196207d305f741020db164daab0f",
+      "bytes": 1246
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/empty-parameter-oracle-correction-04.json": {
+      "sha256": "9394fd283d1c59baed752a0a21d4fca211718857647750d6d14334d833dcf7ee",
+      "bytes": 827
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/boundaries-v2.cherri": {
+      "sha256": "38c3f14b4e84fd0444f34ee666c798dfa94eb030d6e3ffb218e5a433bdd8ac13",
+      "bytes": 312
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/boundaries-v2_unsigned.shortcut": {
+      "sha256": "d369f2d072977fa638e97c60e62bdbb12b3f1aa56b9a65459a1760c3a7201f8c",
+      "bytes": 5287
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/build.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/build.stdout.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/cases.json": {
+      "sha256": "bd03f04fe54bba89ebaefb501c9b8635080256677c8396b8e55b06c4581829a1",
+      "bytes": 529
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/catalog.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/catalog.stdout.gz": {
+      "sha256": "5c30770bdcce57b5a71d2e6682729e182b9ec90ccfcf61d236bf2213e71c8a35",
+      "bytes": 46056
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/commands.partial.json": {
+      "sha256": "28b70e948a0f837b05eeaeefbd97a6e4493c7baeceff1113a94416e4d166dd28",
+      "bytes": 2066
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/compile-boundaries.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/compile-boundaries.stdout.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/native-output.json": {
+      "sha256": "982162cfbfc0d42b6041e12509665d9329dfeb2220bf19f4c5f9acc2afb34c6a",
+      "bytes": 1246
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/native.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/native.stdout.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/probe.js": {
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+      "bytes": 7699
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/receipt.json": {
+      "sha256": "c7e1c0307744366e122de2b1c0bbb46ed5126214eeb80e62eb90aa67eb8b8cf2",
+      "bytes": 6798
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/schema-verify.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-native-empty-delta-08/schema-verify.stdout.gz": {
+      "sha256": "608f990bca6e5e5db43a21f78940e0aac7b06dce757ce8efc01020220330daa1",
+      "bytes": 109
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-admission-encoding/original-error.txt": {
+      "sha256": "478a6d87c77a97a59e2ba59e0afe906e94413220f26f1930b9b17cc39a723c94",
+      "bytes": 247
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-admission-encoding/original-request.py": {
+      "sha256": "c8bd1a2e8538c54b89977f666c95a10446ac4e9bc45e9a9cbe5ef90833c575c4",
+      "bytes": 10015
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-admission-encoding/receipt.json": {
+      "sha256": "acab358b525c33a9d5248ee896475edc04c503aaf4d4733cd9fff7cce2c37604",
+      "bytes": 483
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-admission-encoding/utf8-producer.py": {
+      "sha256": "f3167082109ae97e988fcfb9855865ae2b6d43a5b01cc7b6d488fe345b9a07a6",
+      "bytes": 10039
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-05/build.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-05/build.stdout.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-05/catalog.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-05/catalog.stdout.gz": {
+      "sha256": "5c30770bdcce57b5a71d2e6682729e182b9ec90ccfcf61d236bf2213e71c8a35",
+      "bytes": 46056
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-05/commands.partial.json": {
+      "sha256": "945b10273519ce198e832a6563a5bcec15e7b922b415156d3b694522e9e86006",
+      "bytes": 1631
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-05/compile-full-v2.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-05/compile-full-v2.stdout.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-05/receipt.json": {
+      "sha256": "2a877bf8a51b5719aa9c8988ae58fd056ddc9d36631cb7afe8e7a022bef762f6",
+      "bytes": 4917
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-05/schema-verify.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-05/schema-verify.stdout.gz": {
+      "sha256": "608f990bca6e5e5db43a21f78940e0aac7b06dce757ce8efc01020220330daa1",
+      "bytes": 109
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/boundaries-v2_unsigned.shortcut": {
+      "sha256": "df8824cf326a3fe624223576549c061b4f59e050a7a8b04456a3007a65b30697",
+      "bytes": 5210
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/cases.json": {
+      "sha256": "09c3bd41594264c6778e5b8a4ecde95736aafe3ab355bdb484d60bde99294646",
+      "bytes": 8492
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/commands.partial.json": {
+      "sha256": "87fbade36789ea52914659c992c01adbaa7d085f27c02578d5a327340a665907",
+      "bytes": 2195
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/compile-boundaries-v2.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/compile-boundaries-v2.stdout.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/compile-dynamic-v2.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/compile-dynamic-v2.stdout.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/compile-full-legacy.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/compile-full-legacy.stdout.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/compile-workflow-v2.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/compile-workflow-v2.stdout.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/dynamic-v2_unsigned.shortcut": {
+      "sha256": "6370c264c2bfa1e1c843bed0dd97d9e84e77e1913ad0f5cdab2e57632a56126a",
+      "bytes": 6090
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/full-legacy_unsigned.shortcut": {
+      "sha256": "f80d30b4719e049b4f5520745b09a267d421b74ee3e546cc659004528d955b32",
+      "bytes": 3863
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/full-v2_unsigned.shortcut": {
+      "sha256": "a5d9d2b0acff15380767ba3ab0519ec13293c14aecc540631505d79373e2530a",
+      "bytes": 5106
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/native-output.json": {
+      "sha256": "484dd59412f4d51db5c95a3cbfd1f310bf0047a51fd0150030d9472608f53432",
+      "bytes": 18423
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/native.stderr.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/native.stdout.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/probe.js": {
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+      "bytes": 7699
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/receipt.json": {
+      "sha256": "b8a6e6711ac705e31136bf5987d26107ad3c736902dcb239b6d214c7da4845db",
+      "bytes": 11414
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/final-producer-native-06/workflow-v2_unsigned.shortcut": {
+      "sha256": "8fc5c9c7ab27475b618525c81b3b9e5d9108a82b3fae4cc1cf7d2045a0317e31",
+      "bytes": 7506
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/family-metadata-20261206/ids.json": {
+      "sha256": "19e353f04b1b91ff7a6479e077d91e7e4417c93d32948a437515779d76014745",
+      "bytes": 199
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/family-metadata-20261206/native.json": {
+      "sha256": "b60fa140e4ea7e928a49c01dac67089ba90e695c7b374d5880244363115815a2",
+      "bytes": 10763
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/family-metadata-20261206/probe.js": {
+      "sha256": "32c564e1e6d280cc783b3847e43977d81be272b00b99854b2e652402a99899a5",
+      "bytes": 7837
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/family-metadata-20261206/receipt.json": {
+      "sha256": "5e115c836747fac3220cd54959575cc9f16fa8fa3d309dfe9ea86410aed14a80",
+      "bytes": 12224
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/family-metadata-20261206/stderr.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/family-metadata-20261206/stdout.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-definition-20261206/definition.json": {
+      "sha256": "5ff29895b115658d7e39f6d1b5f24076a2bbf1c8684f5db4b7e0d39f5ef60388",
+      "bytes": 1686
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-definition-20261206/parameter-definitions.json": {
+      "sha256": "4fdc7485128fb15aab0062e0fe837119f4ee9fc5f17a5caed729e5e17c6bd706",
+      "bytes": 5070
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-definition-20261206/parameter-probe.js": {
+      "sha256": "fcda5fa840c54913f81243784896aea5c8d6cf54cf9a55e3965cb3e0ec366822",
+      "bytes": 7140
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-definition-20261206/parameter-receipt.json": {
+      "sha256": "48b28f3b099515ca0058d66ccd024f62d99cef2626e6c5c88821ce09c68f8204",
+      "bytes": 5783
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-definition-20261206/parameter.stderr.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-definition-20261206/parameter.stdout.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-definition-20261206/probe.js": {
+      "sha256": "82d081692dbdaee0c1970fb7f0703377655a914468e902bee529694c528b7fe6",
+      "bytes": 6903
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-definition-20261206/receipt.json": {
+      "sha256": "64aad5a1dd16fcf13d9e60e9e2d4bda6356e30b23077a856b2cbb5b2ae87daa3",
+      "bytes": 2486
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-definition-20261206/stderr.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-definition-20261206/stdout.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/cases.json": {
+      "sha256": "dd02edd0c55b09000252deda636b6504899b2fe7f467fc340a7ecdf2b5c4827a",
+      "bytes": 6535
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/compile-receipt.json": {
+      "sha256": "c2a5b60ed96315032b88e28c7c2f9ed27b5736ffbc14ad57af8f1406d5258114",
+      "bytes": 4332
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/compile.stderr.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/compile.stdout.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/native-delta-01/cases.json": {
+      "sha256": "ecc81b2f4f082caffe5a39cc5471a47931845c8ead8d709bfdd0f4f27d8e767a",
+      "bytes": 1309
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/native-delta-01/output.json": {
+      "sha256": "4d7a54b0f865135c0121da254be81f8740f0180399aec64a8872bbab46271499",
+      "bytes": 2321
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/native-delta-01/probe.js": {
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+      "bytes": 7699
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/native-delta-01/receipt.json": {
+      "sha256": "14271908e3c33f4a9d5487f24ef83ceee9006d44df57c1e471c86c7c9513954f",
+      "bytes": 3461
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/native-delta-01/stderr.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/native-delta-01/stdout.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/native-output.json": {
+      "sha256": "71f832a1ae92961f03088e9ad08a3806f9047943625943168ad9d6d960d32052",
+      "bytes": 13358
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/native-receipt.json": {
+      "sha256": "f0992409d4fdafd14f92637045e665f6ef77b59b080a5f5670f34b9c969ca8c4",
+      "bytes": 15091
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/native.stderr.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/native.stdout.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/original-dictionaries.cherri": {
+      "sha256": "7a06e83d10d71cbbc08b39e2a5af98afa4068f6cc6e694d46df2fab9a3b6737a",
+      "bytes": 251
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/original-dictionaries_unsigned.shortcut": {
+      "sha256": "39794135334fab513bb9f861d72c8a93fdbf2c74a9d0290de109f30d8ac86346",
+      "bytes": 6728
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-discovery-originals/wordpress-wire-20261206/probe.js": {
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+      "bytes": 7699
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-empty-correction-07/before-action.go.gz": {
+      "sha256": "2400e0640825732c27a5b6acf7282af28737508abf609f31e0dfc9f00421709d",
+      "bytes": 14869
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-empty-correction-07/before-actions_builtin_wordpress.go.gz": {
+      "sha256": "72842d16c7e63f46eb98b5e6ab9c7c07a97ed68678d1e3e3b77a37cc4446766e",
+      "bytes": 2165
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-empty-correction-07/before-wordpress_native_test.go.gz": {
+      "sha256": "2d379a17f54d77324d664e13c2dea87139dddd85e07e3e7253157808569fbdfc",
+      "bytes": 5691
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/native-empty-correction-07/receipt.json": {
+      "sha256": "614b8cbce8189ed04f98c76d1a696647935ada27e1490bdba8f2956476e04f39",
+      "bytes": 1066
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/original-empty-dictionary-01/original-empty.cherri": {
+      "sha256": "6134a7cb9bc54c4ec920ddff96e573aa4018fb5b1ff3d6a447922a8a331e3790",
+      "bytes": 101
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/original-empty-dictionary-01/original-empty_unsigned.shortcut": {
+      "sha256": "9793df62aa2130216e07680a615b575e301af862ea67f196cc6dc64e67af70bb",
+      "bytes": 2639
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/original-empty-dictionary-01/receipt.json": {
+      "sha256": "bd67eeba9a1d210fa47440ea72c10c75b17f20e390ec7e3c09b4fb1b65deb7bb",
+      "bytes": 1316
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/original-empty-dictionary-01/stderr.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/original-empty-dictionary-01/stdout.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/original-empty-parameter-02/original-empty-parameter.cherri": {
+      "sha256": "04e2ea219e35bc20db821ca4a19d1f9af0af2bb6618f2d81f38f7c885d281627",
+      "bytes": 138
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/original-empty-parameter-02/original-empty-parameter_unsigned.shortcut": {
+      "sha256": "fe7dc9e0bbbc60a522a9214c3c978cf43aa157105a3f8704fdeb46d2f118afc6",
+      "bytes": 2552
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/original-empty-parameter-02/receipt.json": {
+      "sha256": "bc8f5d8d68cbef95af2c69539b32a766430005ed7347aebeea33bf5e0d4ac1c4",
+      "bytes": 1348
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/original-empty-parameter-02/stderr.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/original-empty-parameter-02/stdout.original.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 20
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/original-file-map.json": {
+      "sha256": "dedc2ff636a98be2ed0016cde6a087d29d8dba09e3b5710d71e7d80246c691e4",
+      "bytes": 73401
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/qualification-drivers/go-cohort-initial.py": {
+      "sha256": "0a9e052eedc1b4fc06498cb3bbd4950d9f9fd830f3cdd6d703617333fcaf94cc",
+      "bytes": 2446
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/qualification-drivers/native-continuation-06.py": {
+      "sha256": "ce1e85fbc4b4c40335db56fc0ac50b2c99c282ad5e2b3bab071a059e0e9e471c",
+      "bytes": 6791
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/qualification-drivers/native-empty-delta-08.py": {
+      "sha256": "7d4d2a1b38b24c039b0f2c78466808cc4d575370a557c641c024a77f4a4b4243",
+      "bytes": 5855
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/qualification.json": {
+      "sha256": "cd0d1eba6affadd070e0f5765009716c156ce04d012d2fec32c51dd3cb139997",
+      "bytes": 7155
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/representation-correction-03.json": {
+      "sha256": "651320a599d49a10cf537e7ca0c8039de0e521adf3672fd7e6127f8eedd25b0b",
+      "bytes": 1007
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/run-go-cohort-before-exit-propagation.py": {
+      "sha256": "b4bc3113f6a1c9c8e7ad7b736889cdc829674c464528fa8db848909aa342e451",
+      "bytes": 2537
+    },
+    "docs/apple-runtime/evidence/wordpress-20261206/run-go-cohort.py": {
+      "sha256": "155154d5faac72e4f6d510dc02e9c49150c711f5ea94bce6002132c49e350a8e",
+      "bytes": 2561
+    },
+    "docs/apple-runtime/wordpress-20261206.md": {
+      "sha256": "c091c9c2a25b3f09a4c9440ae95ca3d7f1db6ac21073671199f5fed328e51cda",
+      "bytes": 10161
+    },
+    "internal/language/analysis/analyzer.go": {
+      "sha256": "4edfce481002af738ca4824563d95ab5276bc8221b4cd2ffa185d7acdd6ad833",
+      "bytes": 78918
+    },
+    "internal/language/analysis/wordpress_reference_args.go": {
+      "sha256": "58985bbab49a0b066c4d515e3af0e9157c519f5d3655fbe7f09be91c840395d6",
+      "bytes": 775
+    },
+    "internal/language/schema/generated_registry.go": {
+      "sha256": "b1b465c6549083c61f61f11143deb636fe709e16b70e3a45f43fb9fc6c268466",
+      "bytes": 865411
+    },
+    "semantic_import_planner.go": {
+      "sha256": "cb44f55e238a24941a410a04435b799dddaebb4c2245b09526ccbaf87821bc54",
+      "bytes": 130929
+    },
+    "tests/apple-builtin-wordpress-boundaries-v2-20261206.cherri": {
+      "sha256": "38c3f14b4e84fd0444f34ee666c798dfa94eb030d6e3ffb218e5a433bdd8ac13",
+      "bytes": 312
+    },
+    "tests/apple-builtin-wordpress-dynamic-v2-20261206.cherri": {
+      "sha256": "f18e598338aafb437046862e7d0d075d5bbf0ed2fe71d7ccb852631edf068e53",
+      "bytes": 395
+    },
+    "tests/apple-builtin-wordpress-full-legacy-20261206.cherri": {
+      "sha256": "4510dabe2bb025e9a56d6098ec3163d96fee81175de688d98459638d67e5cf63",
+      "bytes": 316
+    },
+    "tests/apple-builtin-wordpress-full-v2-20261206.cherri": {
+      "sha256": "45ae9244dfa7f0e6f4bb4eb61421008023fcafa83d5677a9fde8b05e76b2cefe",
+      "bytes": 569
+    },
+    "tests/apple-builtin-wordpress-native-contract-20261206.json": {
+      "sha256": "6e0de0e23780dba66d6d95a9cc5f581016191170486099db69f3a18316264962",
+      "bytes": 12694
+    },
+    "tests/apple-builtin-wordpress-original-dictionaries-20261206.shortcut": {
+      "sha256": "39794135334fab513bb9f861d72c8a93fdbf2c74a9d0290de109f30d8ac86346",
+      "bytes": 6728
+    },
+    "tests/apple-builtin-wordpress-original-empty-dictionary-20261206.shortcut": {
+      "sha256": "9793df62aa2130216e07680a615b575e301af862ea67f196cc6dc64e67af70bb",
+      "bytes": 2639
+    },
+    "tests/apple-builtin-wordpress-original-empty-parameter-20261206.shortcut": {
+      "sha256": "fe7dc9e0bbbc60a522a9214c3c978cf43aa157105a3f8704fdeb46d2f118afc6",
+      "bytes": 2552
+    },
+    "tests/apple-builtin-wordpress-original-metadata-20261206.json": {
+      "sha256": "b60fa140e4ea7e928a49c01dac67089ba90e695c7b374d5880244363115815a2",
+      "bytes": 10763
+    },
+    "tests/apple-builtin-wordpress-workflow-v2-20261206.cherri": {
+      "sha256": "55a04340ca5fceb2095fb280bb299b5ee19d86c3b80c657a8542d2038ece693d",
+      "bytes": 413
+    },
+    "text_parameter_codec.go": {
+      "sha256": "24b1eefa5f22271f7cb90d87c9a38f067755e2967977b42b76d60272a419435c",
+      "bytes": 1957
+    },
+    "wordpress_native_test.go": {
+      "sha256": "f96eb213a544852c1457acef07bb226e3225d9ed5514c9a2042509f34e8b3e75",
+      "bytes": 23361
+    }
+  }
+}

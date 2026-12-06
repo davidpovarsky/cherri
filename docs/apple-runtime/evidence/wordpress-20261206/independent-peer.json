@@ -1,0 +1,587 @@
+{
+  "at": "2026-12-06T01:19:22.360226+00:00",
+  "audit": {
+    "bytes": 114852,
+    "path": "/Users/m1/builds/cherri-next-wordpress-peer-4343abda/evidence/wordpress-independent-readonly-audit.json",
+    "sha256": "4298e34bbad193fff02bf61bc305cf0b9c2786e8a09646c48898a888af6bf4a2"
+  },
+  "base_commit": "b635979e050bd58f23d14e4c928fe2eed276452e",
+  "blocking_findings": [],
+  "catalog_preservation": {
+    "base": {
+      "bytes": 298801,
+      "path": "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/final-verification/catalog.stdout",
+      "sha256": "61fced8beb083a8f33a64ccf876b92d245bdb7cb13e31eeec51748a647a85032"
+    },
+    "baseline_location_note": "Baseline catalog belongs to released PR39 evidence and is read here in place; it is not claimed as an added member of the WordPress public packet.",
+    "final": {
+      "bytes": 300854,
+      "path": "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-native-empty-delta-08/catalog.stdout",
+      "sha256": "3c45693171c1c3d5402e449cc9bac82183b138e3e877f55b5dc338580c2491cd"
+    },
+    "final_entries": 588,
+    "prior_entries": 587,
+    "prior_entries_exact": true,
+    "sole_new_callable": "postToWordPress"
+  },
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "decision": "ACCEPT_SCOPED_SOURCE_AND_RETAINED_QUALIFICATION",
+  "go_qualification": {
+    "accepted_exact": true,
+    "distinct_accepted": 512,
+    "runs": [
+      {
+        "changed_inputs": [],
+        "counts": {
+          "fail": 3,
+          "pass": 484,
+          "run": 487
+        },
+        "exit": 1,
+        "name": "candidate-full-03",
+        "non_pass": [
+          "TestAppleBuiltinWordPressCompileAndRoundTrip",
+          "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true",
+          "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false"
+        ],
+        "receipt": {
+          "bytes": 148196,
+          "sha256": "d38cf5b5b79a3748d9191c35b2db467f87fb5d81c40ba92a40f1219d63e035c3"
+        },
+        "stdout": {
+          "bytes": 795543,
+          "sha256": "e82ba533257311b1881417b6178afbd659127b20cdd8373db18ff3422ccbfb65"
+        }
+      },
+      {
+        "changed_inputs": [],
+        "counts": {
+          "pass": 19,
+          "run": 19
+        },
+        "exit": 0,
+        "name": "candidate-empty-delta-04",
+        "non_pass": [],
+        "receipt": {
+          "bytes": 8394,
+          "sha256": "78e21f4c922911147beb6ca5d6fc3eecbb85fd17095cf9c2ddfc3784a0af1bcf"
+        },
+        "stdout": {
+          "bytes": 38603,
+          "sha256": "5e405a9a89a732074241866af29388b23d11bcbb48d4df85d566e5bd5e07c3a1"
+        }
+      },
+      {
+        "changed_inputs": [],
+        "counts": {
+          "pass": 29,
+          "run": 29
+        },
+        "exit": 0,
+        "name": "candidate-native-empty-delta-07",
+        "non_pass": [],
+        "receipt": {
+          "bytes": 12133,
+          "sha256": "38f700380c9ff7bf52f49b5b223a3a62d8df7e1ccfeb55bdd4935a2907ea08b0"
+        },
+        "stdout": {
+          "bytes": 57890,
+          "sha256": "6ad2b25ba2f8bf1ca5c9d681b2be61595e7f723e2f2d8a932bdca4348de183b2"
+        }
+      }
+    ],
+    "strict_full_tree_cells": 376,
+    "top_level_methods": 9,
+    "union": {
+      "bytes": 91523,
+      "sha256": "474442d42409ba68a40e0a457cdc7082c1b59615794ae04b29543532b3a14f86"
+    },
+    "unresolved": {}
+  },
+  "historical_runs": [
+    {
+      "counts": {
+        "fail": 3,
+        "run": 3
+      },
+      "inputs_changed": [],
+      "original_exit": 1,
+      "receipt": {
+        "bytes": 1688,
+        "path": "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/baseline-named-01/receipt.json",
+        "sha256": "9157505aa6b3f6927dcbe08ced5c0999bc678d3abf56f3aeb5a74503bd3b9c82"
+      },
+      "run": "baseline-named-01",
+      "terminal_nonpass_count": 3
+    },
+    {
+      "counts": {
+        "fail": 15,
+        "pass": 102,
+        "run": 117
+      },
+      "inputs_changed": [],
+      "original_exit": 1,
+      "receipt": {
+        "bytes": 33817,
+        "path": "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/candidate-seams-01/receipt.json",
+        "sha256": "2d1394ff7f491a5be302809c630d3b3307146b1a903cd07c51f4d4819060b00b"
+      },
+      "run": "candidate-seams-01",
+      "terminal_nonpass_count": 15
+    },
+    {
+      "counts": {
+        "pass": 154,
+        "run": 157
+      },
+      "inputs_changed": [],
+      "original_exit": 1,
+      "receipt": {
+        "bytes": 42984,
+        "path": "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/candidate-full-02/receipt.json",
+        "sha256": "17975c93b8dd915a9564e12c4d766e222cd5a1cdc1bb03819ffdf21a7c38e6be"
+      },
+      "run": "candidate-full-02",
+      "terminal_nonpass_count": 3
+    },
+    {
+      "counts": {
+        "fail": 3,
+        "pass": 484,
+        "run": 487
+      },
+      "inputs_changed": [],
+      "original_exit": 1,
+      "receipt": {
+        "bytes": 148196,
+        "path": "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/candidate-full-03/receipt.json",
+        "sha256": "d38cf5b5b79a3748d9191c35b2db467f87fb5d81c40ba92a40f1219d63e035c3"
+      },
+      "run": "candidate-full-03",
+      "terminal_nonpass_count": 3
+    },
+    {
+      "counts": {
+        "pass": 19,
+        "run": 19
+      },
+      "inputs_changed": [],
+      "original_exit": 0,
+      "receipt": {
+        "bytes": 8394,
+        "path": "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/candidate-empty-delta-04/receipt.json",
+        "sha256": "78e21f4c922911147beb6ca5d6fc3eecbb85fd17095cf9c2ddfc3784a0af1bcf"
+      },
+      "run": "candidate-empty-delta-04",
+      "terminal_nonpass_count": 0
+    },
+    {
+      "counts": {
+        "pass": 29,
+        "run": 29
+      },
+      "inputs_changed": [],
+      "original_exit": 0,
+      "receipt": {
+        "bytes": 12133,
+        "path": "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/candidate-native-empty-delta-07/receipt.json",
+        "sha256": "38f700380c9ff7bf52f49b5b223a3a62d8df7e1ccfeb55bdd4935a2907ea08b0"
+      },
+      "run": "candidate-native-empty-delta-07",
+      "terminal_nonpass_count": 0
+    }
+  ],
+  "native_qualification": {
+    "accepted_cases": 6,
+    "accepted_states": 49,
+    "actual_graph_edges": [
+      {
+        "consumer": 3,
+        "exact_unique_prior": true,
+        "key": "WFInput",
+        "producer": 0
+      },
+      {
+        "consumer": 3,
+        "exact_unique_prior": true,
+        "key": "Type",
+        "producer": 1
+      },
+      {
+        "consumer": 3,
+        "exact_unique_prior": true,
+        "key": "Format",
+        "producer": 1
+      },
+      {
+        "consumer": 3,
+        "exact_unique_prior": true,
+        "key": "Status",
+        "producer": 1
+      },
+      {
+        "consumer": 3,
+        "exact_unique_prior": true,
+        "key": "Categories",
+        "producer": 1
+      },
+      {
+        "consumer": 3,
+        "exact_unique_prior": true,
+        "key": "Tags",
+        "producer": 1
+      },
+      {
+        "consumer": 3,
+        "exact_unique_prior": true,
+        "key": "Template",
+        "producer": 1
+      },
+      {
+        "consumer": 3,
+        "exact_unique_prior": true,
+        "key": "ThumbnailImage",
+        "producer": 2
+      },
+      {
+        "consumer": 4,
+        "exact_unique_prior": true,
+        "key": "WFVariable",
+        "producer": 3
+      }
+    ],
+    "empty_receipt": {
+      "bytes": 6798,
+      "sha256": "c7e1c0307744366e122de2b1c0bbb46ed5126214eeb80e62eb90aa67eb8b8cf2"
+    },
+    "explicit_original_empty_value": {
+      "Value": {
+        "WFDictionaryFieldValueItems": []
+      },
+      "WFSerializationType": "WFDictionaryFieldValue"
+    },
+    "final_binary": {
+      "bytes": 26645346,
+      "sha256": "cc9a33405773d363f73582bb293d6758821f3791a2c620415c9898c9b9681d3a"
+    },
+    "only_empty_dictionary_changed": true,
+    "original_failed_empty_retained": true,
+    "original_receipt": {
+      "bytes": 11414,
+      "sha256": "b8a6e6711ac705e31136bf5987d26107ad3c736902dcb239b6d214c7da4845db"
+    },
+    "probe": {
+      "bytes": 7699,
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69"
+    },
+    "rows": [
+      {
+        "exact": true,
+        "name": "full-v2_0",
+        "origin": "retained-original",
+        "serialization_exact": true,
+        "states": 18,
+        "submitted_exact": true,
+        "validity": {
+          "Advanced": true,
+          "AllowComments": true,
+          "Blog": true,
+          "Categories": true,
+          "CustomFields": true,
+          "Date": true,
+          "Excerpt": true,
+          "Format": true,
+          "ShowCustomFields": true,
+          "Slug": true,
+          "Status": true,
+          "Tags": true,
+          "Template": true,
+          "ThumbnailImage": true,
+          "Title": true,
+          "Type": true,
+          "WFAccount": true,
+          "WFInput": true
+        }
+      },
+      {
+        "exact": true,
+        "name": "dynamic-v2_0",
+        "origin": "retained-original",
+        "serialization_exact": true,
+        "states": 13,
+        "submitted_exact": true,
+        "validity": {
+          "AllowComments": true,
+          "Categories": true,
+          "Date": true,
+          "Excerpt": true,
+          "Format": true,
+          "Slug": true,
+          "Status": true,
+          "Tags": true,
+          "Template": true,
+          "ThumbnailImage": true,
+          "Title": true,
+          "Type": true,
+          "WFInput": true
+        }
+      },
+      {
+        "exact": true,
+        "name": "workflow-v2_3",
+        "origin": "retained-original",
+        "serialization_exact": true,
+        "states": 9,
+        "submitted_exact": true,
+        "validity": {
+          "Categories": true,
+          "Format": true,
+          "Status": true,
+          "Tags": true,
+          "Template": true,
+          "ThumbnailImage": true,
+          "Title": true,
+          "Type": true,
+          "WFInput": true
+        }
+      },
+      {
+        "exact": true,
+        "name": "boundaries-v2_0",
+        "origin": "retained-original",
+        "serialization_exact": true,
+        "states": 1,
+        "submitted_exact": true,
+        "validity": {
+          "WFInput": true
+        }
+      },
+      {
+        "exact": false,
+        "name": "boundaries-v2_1",
+        "origin": "retained-original",
+        "serialization_exact": false,
+        "states": 6,
+        "submitted_exact": true,
+        "validity": {
+          "Advanced": true,
+          "AllowComments": true,
+          "CustomFields": true,
+          "ShowCustomFields": true,
+          "Slug": true,
+          "WFInput": true
+        }
+      },
+      {
+        "exact": true,
+        "name": "boundaries-v2_2",
+        "origin": "retained-original",
+        "serialization_exact": true,
+        "states": 2,
+        "submitted_exact": true,
+        "validity": {
+          "CustomFields": true,
+          "WFInput": true
+        }
+      },
+      {
+        "exact": true,
+        "name": "boundaries-v2_1",
+        "origin": "empty-correction",
+        "serialization_exact": true,
+        "states": 6,
+        "submitted_exact": true,
+        "validity": {
+          "Advanced": true,
+          "AllowComments": true,
+          "CustomFields": true,
+          "ShowCustomFields": true,
+          "Slug": true,
+          "WFInput": true
+        }
+      }
+    ]
+  },
+  "public_delivery": {
+    "manifest": {
+      "declared": 172,
+      "failures": [],
+      "pin": {
+        "bytes": 36856,
+        "sha256": "73219af12e51d84c718becc567b827d4c089f57b1025ecce3dc94f1b016b1abe"
+      },
+      "verified": 172
+    },
+    "original_transfers": {
+      "all_decoded_exact": true,
+      "count": 150,
+      "map": {
+        "bytes": 73401,
+        "sha256": "dedc2ff636a98be2ed0016cde6a087d29d8dba09e3b5710d71e7d80246c691e4"
+      }
+    },
+    "preserved_originals": {
+      "actions_builtin_trello.go": {
+        "base_sha256": "8e3333edd0c3257caa3c83f8f478c8c074b6e6182e6a49eeef7314dad627908b",
+        "current": {
+          "bytes": 8542,
+          "sha256": "8e3333edd0c3257caa3c83f8f478c8c074b6e6182e6a49eeef7314dad627908b"
+        },
+        "exact": true
+      },
+      "import_provenance.go": {
+        "base_sha256": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+        "current": {
+          "bytes": 19975,
+          "sha256": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c"
+        },
+        "exact": true
+      },
+      "language_backend_adapter.go": {
+        "base_sha256": "70ec91455015c8490f2863b9057be38eb7e43ce5711b4f7baa7696e9ddf514cb",
+        "current": {
+          "bytes": 41453,
+          "sha256": "70ec91455015c8490f2863b9057be38eb7e43ce5711b4f7baa7696e9ddf514cb"
+        },
+        "exact": true
+      },
+      "language_typed_literal_adapter.go": {
+        "base_sha256": "338e98666f9b8a5534345824b4c06625279b66e28c1b00fe21cab7388b425a80",
+        "current": {
+          "bytes": 3567,
+          "sha256": "338e98666f9b8a5534345824b4c06625279b66e28c1b00fe21cab7388b425a80"
+        },
+        "exact": true
+      },
+      "p15_catalog_acceptance_test.go": {
+        "base_sha256": "d6480a0e4c8dad8cbc8348dcf3acce154248ce656c7b7440c900c9f83b8bb5bc",
+        "current": {
+          "bytes": 25181,
+          "sha256": "d6480a0e4c8dad8cbc8348dcf3acce154248ce656c7b7440c900c9f83b8bb5bc"
+        },
+        "exact": true
+      },
+      "p15_native_acceptance_test.go": {
+        "base_sha256": "68d50ee22426b1d3c814f822449e705a6ffb51da1d51f4e57eab1f82da59b5db",
+        "current": {
+          "bytes": 22835,
+          "sha256": "68d50ee22426b1d3c814f822449e705a6ffb51da1d51f4e57eab1f82da59b5db"
+        },
+        "exact": true
+      },
+      "shortcut.go": {
+        "base_sha256": "a62a0d2faeff44261d43ab3102b717cb55755cf30931d8582e1aff4e75a52ab0",
+        "current": {
+          "bytes": 10384,
+          "sha256": "a62a0d2faeff44261d43ab3102b717cb55755cf30931d8582e1aff4e75a52ab0"
+        },
+        "exact": true
+      },
+      "shortcutgen.go": {
+        "base_sha256": "90a808dcbbbba1cd2df8f26a1d899af8aefe28a8731425a0397245327d108770",
+        "current": {
+          "bytes": 56381,
+          "sha256": "90a808dcbbbba1cd2df8f26a1d899af8aefe28a8731425a0397245327d108770"
+        },
+        "exact": true
+      }
+    }
+  },
+  "qualification_limits": [
+    "512 distinct accepted identities and 376 strict cells are an incremental latest-result union of three retained runs, not one clean 512-case execution. All original failures remain retained.",
+    "Native acceptance is five cases / 43 parameter states from binary 9801ca7763c09529fa46ac90932f13772b099710015ea05d0d9f030078dc6c24 plus one repaired empty case / six states from cc9a33405773d363f73582bb293d6758821f3791a2c620415c9898c9b9681d3a. Earlier Value:{} serialized to null despite validity true; that failure remains retained.",
+    "This accepts the scoped compiler/import and data-only Apple parameter-state component. It does not claim WordPress account access, posting, provider runtime, actual Shortcuts UI/AX, signing, full CI, product integration or release.",
+    "Initial reviewer broad read timed out and was killed (Sentinel job_8a0a2800e47f4bc9a8d5d3674c5c25fa); bounded source/driver reads and this audit subsequently completed. No producer was started by the reviewer."
+  ],
+  "read_only_scope": "Independent full source/test/driver reading plus bounded hash, decompression, JSON/plist and Git-object readback. Reviewer ran no Go tests, compiler, build, native probe, provider action, account operation, simulator or UI. No source mutation. Only this reviewer evidence directory was written.",
+  "reviewer_agent_id": "agent-b677d952fe974b5cb14c8fc5bee2dfc7",
+  "schema": "cherri-wordpress-independent-peer-review/1",
+  "source_assessment": [
+    "Exact native is.workflow.actions.wordpress.post / WFWordPressPostAction / WFBundledActionProvider contract has 18 observed field pairs and no fabricated AppIntent descriptor, account choices or enums.",
+    "Required content and optional featuredImage use reference-only pre-promotion guards in both frontends; original native reference classification is reused. Exact six picker keys use original typed attachment carrier paths. Account/blog, expansion controls and flat literal text dictionaries fail closed outside authored scope.",
+    "V2 primary/named argument guard and native-picker carrier hooks are narrowly scoped. Import planner and text codec additions preserve original fallback/provenance behavior. Generated registry diff adds one entry without editing previous rows.",
+    "Empty CustomFields repair delegates only exact WordPress identifier + CustomFields + literal Dict + zero length to the original explicit empty WFDictionaryFieldValueItems wrapper. Nonempty dictionaries, other actions and original missing-items wire remain unchanged or exact-import fallback.",
+    "Read all nine WordPress test methods, original p15 full-tree helper, original Trello reference-kind helper, explicit dictionary wrapper and both original native drivers. Tests assert actual prior-producer UUID edges, absence/empty/false/Unicode/reference boundaries, required nil/literal errors without output, natural import for supported shapes and raw fallback for saved unsupported shapes.",
+    "Original native probe initializes ActionKit parameter states and reads serialized representations and validity; it never invokes the provider action. State equality is type-strict in the producer driver; reviewer independently checked those retained observations."
+  ],
+  "source_pins": {
+    "action.go": {
+      "bytes": 58389,
+      "sha256": "16cf59d16aebc23caecc5d48090c507412b6ad4a1e46c051c5fee7aca61d0bc0"
+    },
+    "actions_builtin_wordpress.go": {
+      "bytes": 7935,
+      "sha256": "bd2492df22c65c7a29ea272a2156660493cf95c8e7b2735212fb8a5267c2355f"
+    },
+    "actions_std.go": {
+      "bytes": 124825,
+      "sha256": "59138fd6eb2a7974e7f2e472000ac7ba196a86471fa414d475731d25592748de"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 78918,
+      "sha256": "4edfce481002af738ca4824563d95ab5276bc8221b4cd2ffa185d7acdd6ad833"
+    },
+    "internal/language/analysis/wordpress_reference_args.go": {
+      "bytes": 775,
+      "sha256": "58985bbab49a0b066c4d515e3af0e9157c519f5d3655fbe7f09be91c840395d6"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 865411,
+      "sha256": "b1b465c6549083c61f61f11143deb636fe709e16b70e3a45f43fb9fc6c268466"
+    },
+    "semantic_import_planner.go": {
+      "bytes": 130929,
+      "sha256": "cb44f55e238a24941a410a04435b799dddaebb4c2245b09526ccbaf87821bc54"
+    },
+    "tests/apple-builtin-wordpress-boundaries-v2-20261206.cherri": {
+      "bytes": 312,
+      "sha256": "38c3f14b4e84fd0444f34ee666c798dfa94eb030d6e3ffb218e5a433bdd8ac13"
+    },
+    "tests/apple-builtin-wordpress-dynamic-v2-20261206.cherri": {
+      "bytes": 395,
+      "sha256": "f18e598338aafb437046862e7d0d075d5bbf0ed2fe71d7ccb852631edf068e53"
+    },
+    "tests/apple-builtin-wordpress-full-legacy-20261206.cherri": {
+      "bytes": 316,
+      "sha256": "4510dabe2bb025e9a56d6098ec3163d96fee81175de688d98459638d67e5cf63"
+    },
+    "tests/apple-builtin-wordpress-full-v2-20261206.cherri": {
+      "bytes": 569,
+      "sha256": "45ae9244dfa7f0e6f4bb4eb61421008023fcafa83d5677a9fde8b05e76b2cefe"
+    },
+    "tests/apple-builtin-wordpress-native-contract-20261206.json": {
+      "bytes": 12694,
+      "sha256": "6e0de0e23780dba66d6d95a9cc5f581016191170486099db69f3a18316264962"
+    },
+    "tests/apple-builtin-wordpress-original-dictionaries-20261206.shortcut": {
+      "bytes": 6728,
+      "sha256": "39794135334fab513bb9f861d72c8a93fdbf2c74a9d0290de109f30d8ac86346"
+    },
+    "tests/apple-builtin-wordpress-original-empty-dictionary-20261206.shortcut": {
+      "bytes": 2639,
+      "sha256": "9793df62aa2130216e07680a615b575e301af862ea67f196cc6dc64e67af70bb"
+    },
+    "tests/apple-builtin-wordpress-original-empty-parameter-20261206.shortcut": {
+      "bytes": 2552,
+      "sha256": "fe7dc9e0bbbc60a522a9214c3c978cf43aa157105a3f8704fdeb46d2f118afc6"
+    },
+    "tests/apple-builtin-wordpress-original-metadata-20261206.json": {
+      "bytes": 10763,
+      "sha256": "b60fa140e4ea7e928a49c01dac67089ba90e695c7b374d5880244363115815a2"
+    },
+    "tests/apple-builtin-wordpress-workflow-v2-20261206.cherri": {
+      "bytes": 413,
+      "sha256": "55a04340ca5fceb2095fb280bb299b5ee19d86c3b80c657a8542d2038ece693d"
+    },
+    "text_parameter_codec.go": {
+      "bytes": 1957,
+      "sha256": "24b1eefa5f22271f7cb90d87c9a38f067755e2967977b42b76d60272a419435c"
+    },
+    "wordpress_native_test.go": {
+      "bytes": 23361,
+      "sha256": "f96eb213a544852c1457acef07bb226e3225d9ed5514c9a2042509f34e8b3e75"
+    }
+  },
+  "source_root": "/Users/m1/builds/cherri-next-wordpress-4343abda/source"
+}

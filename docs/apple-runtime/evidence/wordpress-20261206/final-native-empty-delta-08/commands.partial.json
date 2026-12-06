@@ -1,0 +1,67 @@
+[
+  {
+    "name": "build",
+    "argv": [
+      "/Users/m1/toolchains/go1.26.5/bin/go",
+      "build",
+      "-mod=readonly",
+      "-p=1",
+      "-o",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final-08",
+      "."
+    ],
+    "started": "2026-12-06T01:02:21.199987+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T01:02:25.627443+00:00"
+  },
+  {
+    "name": "catalog",
+    "argv": [
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final-08",
+      "--actions-json"
+    ],
+    "started": "2026-12-06T01:02:25.642275+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T01:02:26.173620+00:00"
+  },
+  {
+    "name": "schema-verify",
+    "argv": [
+      "/Users/m1/toolchains/go1.26.5/bin/go",
+      "run",
+      "-mod=readonly",
+      "-p=1",
+      "./tools/language-schema",
+      "--catalog-file=/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-native-empty-delta-08/catalog.stdout",
+      "--verify-generated"
+    ],
+    "started": "2026-12-06T01:02:26.175215+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T01:02:26.669692+00:00"
+  },
+  {
+    "name": "compile-boundaries",
+    "argv": [
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final-08",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-native-empty-delta-08/boundaries-v2.cherri",
+      "--skip-sign"
+    ],
+    "started": "2026-12-06T01:02:26.672436+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T01:02:26.920236+00:00"
+  },
+  {
+    "name": "native",
+    "argv": [
+      "/usr/bin/osascript",
+      "-l",
+      "JavaScript",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-native-empty-delta-08/probe.js",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-native-empty-delta-08/cases.json",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-native-empty-delta-08/native-output.json"
+    ],
+    "started": "2026-12-06T01:02:26.927966+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T01:02:27.355530+00:00"
+  }
+]

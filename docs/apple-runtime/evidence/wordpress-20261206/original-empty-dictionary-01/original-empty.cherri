@@ -1,0 +1,5 @@
+shortcut "Synthetic original empty dictionary" {
+target: "macos"
+minVersion: "27.0"
+}
+let empty = {}

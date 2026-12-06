@@ -1,0 +1,55 @@
+[
+  {
+    "name": "build",
+    "argv": [
+      "/Users/m1/toolchains/go1.26.5/bin/go",
+      "build",
+      "-mod=readonly",
+      "-p=1",
+      "-o",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+      "."
+    ],
+    "started": "2026-12-06T00:55:16.951303+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T00:55:21.094179+00:00"
+  },
+  {
+    "name": "catalog",
+    "argv": [
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+      "--actions-json"
+    ],
+    "started": "2026-12-06T00:55:21.128540+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T00:55:21.764227+00:00"
+  },
+  {
+    "name": "schema-verify",
+    "argv": [
+      "/Users/m1/toolchains/go1.26.5/bin/go",
+      "run",
+      "-mod=readonly",
+      "-p=1",
+      "./tools/language-schema",
+      "--catalog-file=/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-05/catalog.stdout",
+      "--verify-generated"
+    ],
+    "started": "2026-12-06T00:55:21.766049+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T00:55:22.350827+00:00"
+  },
+  {
+    "name": "compile-full-v2",
+    "argv": [
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-full-v2-20261206.cherri",
+      "--output",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-05/full-v2.shortcut",
+      "--skip-sign"
+    ],
+    "started": "2026-12-06T00:55:22.379136+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T00:55:22.551076+00:00"
+  }
+]

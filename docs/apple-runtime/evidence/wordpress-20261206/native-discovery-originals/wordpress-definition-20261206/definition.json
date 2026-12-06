@@ -1,0 +1,60 @@
+{
+  "definition" : {
+    "ActionClass" : "WFWordPressPostAction",
+    "AppDefinition" : {
+      "BundleIdentifier" : "org.wordpress",
+      "Name" : "WordPress",
+      "TeamIdentifier" : "PZYM8XX95Q"
+    },
+    "Description" : "<WFActionDescriptionDefinition>",
+    "FillingProvider" : "WFBundledActionProvider",
+    "Input" : {
+      "Multiple" : true,
+      "ParameterKey" : "WFInput",
+      "Required" : true,
+      "Types" : [
+        "WFRichTextContentItem",
+        "WFStringContentItem",
+        "WFImageContentItem"
+      ]
+    },
+    "Name" : "<_NSLocalizedStringResource>",
+    "Output" : {
+      "DisclosureLevel" : "Public",
+      "Multiple" : false,
+      "OutputName" : "<_NSLocalizedStringResource>",
+      "Types" : [
+        "NSURL"
+      ]
+    },
+    "Parameters" : [
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>",
+      "<WFParameterDefinition>"
+    ],
+    "ParameterSummary" : "<WFParameterSummary>",
+    "RequiredResources" : [
+      {
+        "WFAccountClass" : "WFWordPressAccount",
+        "WFResourceClass" : "WFAccountAccessResource"
+      },
+      "WFRemoteServerAccessResource"
+    ]
+  },
+  "identifier" : "is.workflow.actions.wordpress.post"
+}

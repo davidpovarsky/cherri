@@ -1,0 +1,15 @@
+{
+  "native_failure_receipt_sha256": "b8a6e6711ac705e31136bf5987d26107ad3c736902dcb239b6d214c7da4845db",
+  "original_explicit_empty_fixture_sha256": "9793df62aa2130216e07680a615b575e301af862ea67f196cc6dc64e67af70bb",
+  "before": {
+    "actions_builtin_wordpress.go": "22ff399a6c4ec019f02e54cb9439947b1e93bdfe5ad7a7e5d04d991c473ba7d8",
+    "action.go": "502c7c706499b3739036319d6f8d669148cae60471d5e1aba77b16c05f645a43",
+    "wordpress_native_test.go": "85c9b1e9e804677d3a308230fd2e53e0a4b3aea5600ef96227db6ab66efd8c01"
+  },
+  "after": {
+    "actions_builtin_wordpress.go": "bd2492df22c65c7a29ea272a2156660493cf95c8e7b2735212fb8a5267c2355f",
+    "action.go": "16cf59d16aebc23caecc5d48090c507412b6ad4a1e46c051c5fee7aca61d0bc0",
+    "wordpress_native_test.go": "f96eb213a544852c1457acef07bb226e3225d9ed5514c9a2042509f34e8b3e75"
+  },
+  "scope": "Exact native WordPress ID, CustomFields key and empty literal dictionary only. Original explicit wrapper reused; nonempty/default/other-action encoding unchanged. Old missing-items native wire must remain exact fallback."
+}

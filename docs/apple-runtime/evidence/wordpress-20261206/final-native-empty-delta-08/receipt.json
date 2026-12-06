@@ -1,0 +1,170 @@
+{
+  "started": "2026-12-06T01:02:21.199800+00:00",
+  "source_pins": {
+    "actions_builtin_wordpress.go": "bd2492df22c65c7a29ea272a2156660493cf95c8e7b2735212fb8a5267c2355f",
+    "actions_std.go": "59138fd6eb2a7974e7f2e472000ac7ba196a86471fa414d475731d25592748de",
+    "action.go": "16cf59d16aebc23caecc5d48090c507412b6ad4a1e46c051c5fee7aca61d0bc0",
+    "text_parameter_codec.go": "24b1eefa5f22271f7cb90d87c9a38f067755e2967977b42b76d60272a419435c",
+    "internal/language/analysis/analyzer.go": "4edfce481002af738ca4824563d95ab5276bc8221b4cd2ffa185d7acdd6ad833",
+    "internal/language/analysis/wordpress_reference_args.go": "58985bbab49a0b066c4d515e3af0e9157c519f5d3655fbe7f09be91c840395d6",
+    "semantic_import_planner.go": "cb44f55e238a24941a410a04435b799dddaebb4c2245b09526ccbaf87821bc54",
+    "internal/language/schema/generated_registry.go": "b1b465c6549083c61f61f11143deb636fe709e16b70e3a45f43fb9fc6c268466",
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+    "language_backend_adapter.go": "70ec91455015c8490f2863b9057be38eb7e43ce5711b4f7baa7696e9ddf514cb",
+    "language_typed_literal_adapter.go": "338e98666f9b8a5534345824b4c06625279b66e28c1b00fe21cab7388b425a80",
+    "shortcutgen.go": "90a808dcbbbba1cd2df8f26a1d899af8aefe28a8731425a0397245327d108770",
+    "wordpress_native_test.go": "f96eb213a544852c1457acef07bb226e3225d9ed5514c9a2042509f34e8b3e75"
+  },
+  "runtime_executed": false,
+  "commands": [
+    {
+      "name": "build",
+      "argv": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "build",
+        "-mod=readonly",
+        "-p=1",
+        "-o",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final-08",
+        "."
+      ],
+      "started": "2026-12-06T01:02:21.199987+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T01:02:25.627443+00:00"
+    },
+    {
+      "name": "catalog",
+      "argv": [
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final-08",
+        "--actions-json"
+      ],
+      "started": "2026-12-06T01:02:25.642275+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T01:02:26.173620+00:00"
+    },
+    {
+      "name": "schema-verify",
+      "argv": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "run",
+        "-mod=readonly",
+        "-p=1",
+        "./tools/language-schema",
+        "--catalog-file=/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-native-empty-delta-08/catalog.stdout",
+        "--verify-generated"
+      ],
+      "started": "2026-12-06T01:02:26.175215+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T01:02:26.669692+00:00"
+    },
+    {
+      "name": "compile-boundaries",
+      "argv": [
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final-08",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-native-empty-delta-08/boundaries-v2.cherri",
+        "--skip-sign"
+      ],
+      "started": "2026-12-06T01:02:26.672436+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T01:02:26.920236+00:00"
+    },
+    {
+      "name": "native",
+      "argv": [
+        "/usr/bin/osascript",
+        "-l",
+        "JavaScript",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-native-empty-delta-08/probe.js",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-native-empty-delta-08/cases.json",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-native-empty-delta-08/native-output.json"
+      ],
+      "started": "2026-12-06T01:02:26.927966+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T01:02:27.355530+00:00"
+    }
+  ],
+  "scope": "Only original failed empty CustomFields native case is replayed; previously accepted five cases remain retained with explicit earlier producer scope.",
+  "binary_sha256": "cc9a33405773d363f73582bb293d6758821f3791a2c620415c9898c9b9681d3a",
+  "fixture_source_sha256": "38c3f14b4e84fd0444f34ee666c798dfa94eb030d6e3ffb218e5a433bdd8ac13",
+  "whole_workflow_delta": "Only action index1 CustomFields changed from Value:{} to the original explicit empty WFDictionaryFieldValueItems array; all other actions/headers/scalar types identical.",
+  "native": {
+    "cases": 1,
+    "parameter_states": 6,
+    "preserved_exactly": true,
+    "all_valid": true,
+    "action_executed": false
+  },
+  "status": "PASS",
+  "finished": "2026-12-06T01:02:27.356159+00:00",
+  "changed_source_files": [],
+  "files": {
+    "catalog.stdout": {
+      "sha256": "3c45693171c1c3d5402e449cc9bac82183b138e3e877f55b5dc338580c2491cd",
+      "bytes": 300854
+    },
+    "compile-boundaries.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "schema-verify.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "boundaries-v2.cherri": {
+      "sha256": "38c3f14b4e84fd0444f34ee666c798dfa94eb030d6e3ffb218e5a433bdd8ac13",
+      "bytes": 312
+    },
+    "compile-boundaries.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "schema-verify.stdout": {
+      "sha256": "ef03b7be992784093a638f4565b3281a809f76abe47162c1381b981d23e79fda",
+      "bytes": 115
+    },
+    "catalog.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "cases.json": {
+      "sha256": "bd03f04fe54bba89ebaefb501c9b8635080256677c8396b8e55b06c4581829a1",
+      "bytes": 529
+    },
+    "boundaries-v2_unsigned.shortcut": {
+      "sha256": "d369f2d072977fa638e97c60e62bdbb12b3f1aa56b9a65459a1760c3a7201f8c",
+      "bytes": 5287
+    },
+    "commands.partial.json": {
+      "sha256": "28b70e948a0f837b05eeaeefbd97a6e4493c7baeceff1113a94416e4d166dd28",
+      "bytes": 2066
+    },
+    "native-output.json": {
+      "sha256": "982162cfbfc0d42b6041e12509665d9329dfeb2220bf19f4c5f9acc2afb34c6a",
+      "bytes": 1246
+    },
+    "boundaries-v2.shortcut": {
+      "sha256": "d369f2d072977fa638e97c60e62bdbb12b3f1aa56b9a65459a1760c3a7201f8c",
+      "bytes": 5287
+    },
+    "probe.js": {
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+      "bytes": 7699
+    },
+    "native.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}
