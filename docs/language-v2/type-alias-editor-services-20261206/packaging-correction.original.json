@@ -1,0 +1,52 @@
+{
+  "at_utc": "2026-12-06T02:06:18.878419+00:00",
+  "reason": "Original unified-diff context contains a required leading space before original Go tabs. Whole staged diff-check correctly reports these as file-content indentation. Preserve original bytes in gzip containers instead of rewriting evidence.",
+  "failure_original": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0f453f68edc64882b9f2614d21fca151/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0f453f68edc64882b9f2614d21fca151/script.py\", line 14, in <module>\n    run(['git','diff','--cached','--check']);log=run(['git','commit','-m','Preserve type-alias qualification and independent source review'])\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0f453f68edc64882b9f2614d21fca151/script.py\", line 5, in run\n    if x.returncode:raise RuntimeError(str(args)+': '+x.stdout+x.stderr)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: ['git', 'diff', '--cached', '--check']: docs/language-v2/type-alias-editor-services-20261206/peer-originals/eof-negative-test.patch:4: space before tab in indent.\n+ \t\t})\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/eof-negative-test.patch:5: space before tab in indent.\n+ \t}\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/eof-production.patch:4: space before tab in indent.\n+ \tfor annotation := range annotations {\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/eof-production.patch:5: space before tab in indent.\n+ \t\tnamed, ok := annotation.(*syntax.NamedTypeAnnotation)\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/eof-production.patch:6: space before tab in indent.\n+ \t\tif !ok || named.Span.Document != doc.File.ID ||\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/eof-production.patch:16: space before tab in indent.\n+ \t\t\tcontinue\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/eof-production.patch:17: space before tab in indent.\n+ \t\t}\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/eof-production.patch:18: space before tab in indent.\n+ \t\tif found == nil || named.Span.End.ByteOffset-named.Span.Start.ByteOffset <\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/eof-production.patch:20: space before tab in indent.\n+ \tsort.SliceStable(items, func(i, j int) bool { return items[i].Label < items[j].Label })\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/eof-production.patch:21: space before tab in indent.\n+ \treturn items, true\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/snapshot-test-only.patch:4: space before tab in indent.\n+ \t\tt.Helper()\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/snapshot-test-only.patch:5: space before tab in indent.\n+ \t\tvar originals []json.RawMessage\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/snapshot-test-only.patch:6: space before tab in indent.\n+ \t\tfor _, module := range doc.ModuleGraph.Modules {\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/snapshot-test-only.patch:11: space before tab in indent.\n+ \t\t\traw, err := json.Marshal(struct {\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/snapshot-test-only.patch:12: space before tab in indent.\n+ \t\t\t\tKey, Text string\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/snapshot-test-only.patch:14: space before tab in indent.\n+ \t\t\t\tProgram   any\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/snapshot-test-only.patch:17: space before tab in indent.\n+ \t\t\tif err != nil {\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/snapshot-test-only.patch:18: space before tab in indent.\n+ \t\t\t\tt.Fatal(err)\ndocs/language-v2/type-alias-editor-services-20261206/peer-originals/snapshot-test-only.patch:19: space before tab in indent.\n+ \t\t\t}",
+    "duration": 0.81,
+    "returncode": 1,
+    "hub_request_id": "hreq_949d1594659c4a4f"
+  },
+  "corrections": [
+    {
+      "original_path": "peer-originals/eof-negative-test.patch",
+      "path": "peer-originals/eof-negative-test.patch.gz",
+      "original_sha256": "b1604028564f5f7e2a31846b8c5a487aadd0ff8eec66648523842eda65a41c89",
+      "original_bytes": 851,
+      "sha256": "d7a8db523456dde21ff709d352b79637844317ca4f46c87cc3baf2b80b9e9628",
+      "bytes": 483,
+      "decoded_bytes_verified": true
+    },
+    {
+      "original_path": "peer-originals/eof-production.patch",
+      "path": "peer-originals/eof-production.patch.gz",
+      "original_sha256": "72c452c3ee0adeb3f778e530314db84572b2362e0022eafee1bbb8906dceb698",
+      "original_bytes": 5624,
+      "sha256": "db9cbc9f698e5fb64d2235686eaaa90805fac2e7eaf3775a151b184433f950f0",
+      "bytes": 1355,
+      "decoded_bytes_verified": true
+    },
+    {
+      "original_path": "peer-originals/snapshot-test-only.patch",
+      "path": "peer-originals/snapshot-test-only.patch.gz",
+      "original_sha256": "a8773ebe27da840e28a3e218714ae965bfbbb822ae8d3d85da4f9bee479ffae4",
+      "original_bytes": 621,
+      "sha256": "90fd7822f6690e0d139203bacbe8e14501efdc6e9df05c4e10e4ba1ec7048f68",
+      "bytes": 339,
+      "decoded_bytes_verified": true
+    }
+  ],
+  "original_peer_files_unchanged": true,
+  "product_commit_unchanged": "f4d5714a8d55b4e9c4c2a0e716c9c489a7423a39",
+  "tests_replayed": false
+}
