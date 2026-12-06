@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "missing-board": 1,
+    "missing-list": 1,
+    "missing-card": 1,
+    "missing-get": 1,
+    "missing-details": 1
+  },
+  "candidate": {
+    "full": 0,
+    "minimal": 0,
+    "optional-nil": 0,
+    "original-header": 0,
+    "reject-enum": 1,
+    "reject-dynamic-enum": 0,
+    "reject-required-nil": 0,
+    "reject-literal-board": 1,
+    "reject-input-board": 0,
+    "reject-mutable-board": 0,
+    "reject-dynamic-pickers": 0,
+    "reject-name-type": 1
+  }
+}
