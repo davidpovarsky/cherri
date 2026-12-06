@@ -1,0 +1,58 @@
+{
+  "baseCommit": "088166e13d8f1b6aa505aca83f07d7578bb7fb68",
+  "candidateWitnessInvocations": 0,
+  "darwinObserverSelfReceiptSHA256": "0b493a0203dbb5efd21d6487d16bdf3005b5013f7069766c439972e8dc434155",
+  "discoveryBudgetSeconds": 7,
+  "formalAcceptanceGranted": false,
+  "historicalLogSHA256": "401b367e49263268cc5ef163175fad5283786c8eb04c70054c0b2ae96ef815a7",
+  "methodCount": 12,
+  "methods": [
+    "test_actual_nonzero_child_output_is_preserved_without_acceptance",
+    "test_actual_timeout_reaps_only_the_started_process",
+    "test_ambiguous_new_matches_never_sample_any_process",
+    "test_changed_kernel_start_time_refuses_before_sampling",
+    "test_delayed_launch_after_first_second_is_sampled_within_original_budget",
+    "test_existing_matching_process_refuses_before_any_invocation",
+    "test_full_executable_identity_mismatch_refuses_sampling",
+    "test_identity_started_before_dispatch_refuses_sampling",
+    "test_inventory_cannot_consume_reserved_sampling_cleanup_budget",
+    "test_sample_error_preserves_actual_native_exit_and_complete_output",
+    "test_unique_match_samples_once_and_retains_original_sample_bytes",
+    "test_unreadable_identity_preserves_actual_child_output"
+  ],
+  "nativeTimeoutSeconds": 12,
+  "observedAppleAX": false,
+  "originalNativeFailureSHA256": "5916dc99cdcdcf6d8186b7115ed3f6196434a2b6c963b222fb6bf96358a2e3e1",
+  "originalSixAssertionsUnchanged": true,
+  "portableReceiptSHA256": "ed31c5cb69bd7930f3ae88e60f277de6289c1e9e08ef35426d69550c4c27bb2b",
+  "redReceiptSHA256": "eb98fd6c6427161deaa2d7f8e4a9617235a5cb76585b00a2b533df12e7a54536",
+  "sampleAndCleanupReserveSeconds": 5,
+  "schema": "cherri-inspector-observer-routing-qualification/1",
+  "sourcePins": {
+    "sample_owned_witness.py": "d1614833f08a66af04ee0388136f12f988d5b97820debdb442480f164def7447",
+    "test_sample_owned_witness.py": "59e17e7cf4d6d5779a9daaf2bb2344a65433004d7a09a7bf93ddda218de47844"
+  },
+  "unchangedConstants": [
+    "DEVICE",
+    "NAME",
+    "EXECUTABLE_SHA",
+    "SOURCE_SHA",
+    "PINS",
+    "NATIVE_SECONDS",
+    "WHOLE_SECONDS",
+    "STREAM_BYTES"
+  ],
+  "unchangedFunctions": [
+    "require",
+    "now",
+    "regular",
+    "pin",
+    "write_new",
+    "exact_processes",
+    "stop_owned",
+    "run_process",
+    "main"
+  ],
+  "wholeBudgetSeconds": 16,
+  "workflowExecuted": false
+}
