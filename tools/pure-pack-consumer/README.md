@@ -199,3 +199,27 @@ iPadOS, all 15 Go-only actions and the broad action matrix are not rerun or clos
 by this consumer scope. These are unsigned compile/wire and local publication
 results; synthetic Calendar/Reminder strings do not establish native object
 validity or runtime behavior.
+
+## Current composed action release
+
+The current lock selects the 38-module, 105-file package with 17 setter dispatches, 18 setter authoring callables and 29 extension native action identities. It adds the accepted Images, Duration units, Trello, Evernote, WordPress, Instapaper/Tumblr, Mail and Maps profiles through the existing assembly and consumer. `compile_pack.py` and the original Pure service implementation are unchanged.
+
+The former Linux binary/build receipt could not be recovered through the available bounded custody checks. This release therefore pins a new isolated Linux build of the exact original 112-file Pure source, with no source or dependency-version changes: Go 1.24.13, binary SHA256 `94fdb705085ff9f027b5682ce7a8501ec28066f01eb4861fe81e4ba66b0ff33b`, build receipt `9f42200636912e30f66411ffa93add403fbdc74d3a7485d3da2c3aa51f5fb0cf`. It does not claim the previous binary identity or inherit its producer-specific acceptance. The actual new consumer compilation binds this producer to the current package.
+
+Put an authored project **inside the selected jobs directory**. Include `apple-actions-pack-index.cherri` exactly once in its entry. Keep the package immutable; the consumer captures the authored project and package into its own evidence area. A normal invocation is:
+
+```sh
+python3 -B tools/pure-pack-consumer/compile_pack.py \
+  --package /path/to/verified-package \
+  --producer-root /path/to/original-pure-linux \
+  --build-receipt /path/to/original-build-receipt.json \
+  --jobs-root /safe/jobs \
+  --source /safe/jobs/my-project/main.cherri \
+  --output /safe/published/workflow.shortcut \
+  --evidence /safe/evidence/new-unique-run \
+  --timeout 30
+```
+
+The new acceptance input in `fixtures/composed-actions/mixed` includes a real nested source file and all qualified action families. It is synthetic compile-only evidence; its entity placeholders do not represent valid provider objects. The exact original unsigned output was published successfully and all six selected negative inputs preserved the earlier destination. Twenty-one new portable methods compare the complete 101-action graph/header with strict scalar types and exercise the composition boundaries. Only the changed composition is newly tested; the previous standalone cohorts remain retained.
+
+The [composition qualification record](../pure-pack-integration/composed-actions-qualification.json) preserves all eight actual calls, including one ineffective control, the source-location zero-call refusal, producer recovery/build history and the 21-method result. Native runtime/entity acceptance and installation are not implied by wire publication.

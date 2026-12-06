@@ -1,0 +1,5 @@
+#include 'apple-actions-pack-index.cherri'
+const places = "synthetic places"
+const anchor = pureShowPlacesInMaps(pureMapsDescriptorMapsShowPlacesInAppIntent, places, places, "he")
+const board = pureCreateTrelloBoard("blocked {anchor}")
+nothing()

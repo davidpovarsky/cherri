@@ -72,8 +72,17 @@ def verify(workflow, registry=None):
             quantities[detail] = quantities.get(detail, 0) + 1
         checked.append(index)
         counts[profile["callable"]] = counts.get(profile["callable"], 0) + 1
+    extensions = registry.check_workflow_components(workflow)
+    extension_indices = sorted(index for result in extensions.values()
+                               for index in result["checkedActionIndices"])
     return {
-        "status": "PASS_BOUNDED_COMPOSED_SETTER_WIRE" if checked else "NO_OPT_IN_SETTERS",
+        "status": ("PASS_BOUNDED_COMPOSED_ACTION_WIRE" if extensions else
+                   "PASS_BOUNDED_COMPOSED_SETTER_WIRE" if checked else "NO_OPT_IN_SETTERS"),
+        "checkedExtensionActionCount": len(extension_indices),
+        "checkedExtensionActionIndices": extension_indices,
+        "extensionResults": extensions,
+        "availableExtensionActionProfiles": len(registry.workflow_identifiers),
+        "availableSetterCallables": registry.setter_callable_count,
         "totalActionCount": len(actions), "checkedSetterCount": len(checked),
         "checkedActionIndices": checked, "profileCounts": dict(sorted(counts.items())),
         "availableProfileCount": len(registry.profiles),

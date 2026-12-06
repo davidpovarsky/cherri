@@ -1,0 +1,5 @@
+#include 'apple-actions-pack-index.cherri'
+
+const reminder = "public synthetic reminder"
+const result = pureSetReminderImages(reminder, ShortcutInput)
+nothing()
