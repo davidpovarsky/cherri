@@ -739,3 +739,8 @@ final acceptance is claimed.
 - Recovered the original same-Go1.27 comparison, complete source maps and untouched historical binaries; the initial custody failure produced no compiler sample. Two finite cohorts now retain 192 actual calls each, with30 measured samples per compiler/scenario. Current S minimal Legacy median26.496ms versus upstream13.680ms, audit42.321ms versus28.715ms; startup11.123ms versus9.308ms. Historical K69af remains separately identified.
 - Every current and historical fork audit emitted the same96 actions and56,113bytes with equal typed canonical action graphs. This is structural evidence, not new Apple runtime acceptance.
 - Add opt-in benchmarks around the existing embedded and Legacy file entry points to locate CPU/allocation cost. Keep their real state-reset/locking behavior; keep private fixture material outside Git. No production optimization or performance acceptance is claimed before profiles and matching before/after measurements.
+
+
+### Compiler performance qualification — 2026-12-06
+
+Source 86516254 with test-only correction efbbca1c preserves all measured workflow graphs and 29 focused methods. Original paired same-Go measurements show audit CLI 42.182→36.395ms, embedded Legacy 28.202→16.178ms, and nested V2 22.850→17.045ms. Startup improvement is uncertain and audit peak RSS increased 192 KiB. See docs/compiler-performance.md and its sanitized sample/qualification artifacts. Full product/Apple integration remains separate.

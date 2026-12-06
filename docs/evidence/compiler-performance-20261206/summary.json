@@ -1,0 +1,627 @@
+{
+  "API": {
+    "mobile-legacy-audit": {
+      "after": {
+        "IQR": 0.5438309999999973,
+        "max": 17.82366,
+        "mean": 16.247525333333332,
+        "median": 16.1778625,
+        "min": 15.214221,
+        "n": 30,
+        "p95NearestRank": 17.681077,
+        "q1": 15.888567000000002,
+        "q3": 16.432398
+      },
+      "allocationsPerOp": {
+        "after": {
+          "IQR": 3.0,
+          "max": 29980.0,
+          "mean": 29976.533333333333,
+          "median": 29977.0,
+          "min": 29971.0,
+          "n": 30,
+          "p95NearestRank": 29980.0,
+          "q1": 29975.0,
+          "q3": 29978.0
+        },
+        "before": {
+          "IQR": 3.75,
+          "max": 30207.0,
+          "mean": 30201.333333333332,
+          "median": 30201.5,
+          "min": 30196.0,
+          "n": 30,
+          "p95NearestRank": 30204.0,
+          "q1": 30199.25,
+          "q3": 30203.0
+        }
+      },
+      "before": {
+        "IQR": 1.3595732499999968,
+        "max": 31.86145,
+        "mean": 28.456450566666668,
+        "median": 28.202336,
+        "min": 25.487758,
+        "n": 30,
+        "p95NearestRank": 31.834142,
+        "q1": 27.45052425,
+        "q3": 28.810097499999998
+      },
+      "bootstrapResamples": 10000,
+      "bootstrapSeed": 20261209,
+      "bytesPerOp": {
+        "after": {
+          "IQR": 3092.0,
+          "max": 6149037.0,
+          "mean": 6145202.866666666,
+          "median": 6144724.0,
+          "min": 6140825.0,
+          "n": 30,
+          "p95NearestRank": 6148742.0,
+          "q1": 6143642.75,
+          "q3": 6146734.75
+        },
+        "before": {
+          "IQR": 8169.25,
+          "max": 17753886.0,
+          "mean": 17744722.533333335,
+          "median": 17744682.5,
+          "min": 17731484.0,
+          "n": 30,
+          "p95NearestRank": 17752010.0,
+          "q1": 17741138.5,
+          "q3": 17749307.75
+        }
+      },
+      "equalPairs": 0,
+      "improvedPairs": 30,
+      "medianSpeedupFactor": 1.7432671343324868,
+      "medianTimeChangePercent": -42.63644508029406,
+      "outputGraphs": [
+        {
+          "actionCount": 96,
+          "actions": "6e7ba6b66807f0fa500b0f61d8f54193e157841a2e255cf6f318224238201cde",
+          "bytes": 72984,
+          "whole": "d2919bb80498dd6dd86569d5c35ad3b8a1de99d00d6aa6c0aaf244019a22f464"
+        }
+      ],
+      "pairedAbsoluteChange": {
+        "IQR": 1.1899525000000004,
+        "max": -10.273537,
+        "mean": -12.208925233333334,
+        "median": -12.027924500000001,
+        "min": -15.591178000000003,
+        "n": 30,
+        "p95NearestRank": -10.712545000000002,
+        "q1": -12.452022500000002,
+        "q3": -11.262070000000001
+      },
+      "pairedBootstrapMedianRatioChange95Percent": [
+        -43.58610971475395,
+        -41.663732261064915
+      ],
+      "pairedRatios": {
+        "IQR": 0.03685744318666617,
+        "max": 0.6225761589968289,
+        "mean": 0.5719423030690545,
+        "median": 0.5746910952343218,
+        "min": 0.5106569851654585,
+        "n": 30,
+        "p95NearestRank": 0.6013349963646075,
+        "q1": 0.5583072670167288,
+        "q3": 0.595164710203395
+      },
+      "unit": "milliseconds/op",
+      "worsePairs": 0
+    },
+    "mobile-v2-nested": {
+      "after": {
+        "IQR": 0.8229469999999992,
+        "max": 27.194391,
+        "mean": 17.529516633333333,
+        "median": 17.045468999999997,
+        "min": 15.898541,
+        "n": 30,
+        "p95NearestRank": 20.331252,
+        "q1": 16.53792925,
+        "q3": 17.36087625
+      },
+      "allocationsPerOp": {
+        "after": {
+          "IQR": 3.0,
+          "max": 20597.0,
+          "mean": 20590.233333333334,
+          "median": 20590.0,
+          "min": 20586.0,
+          "n": 30,
+          "p95NearestRank": 20595.0,
+          "q1": 20589.0,
+          "q3": 20592.0
+        },
+        "before": {
+          "IQR": 3.0,
+          "max": 57612.0,
+          "mean": 57606.333333333336,
+          "median": 57606.0,
+          "min": 57601.0,
+          "n": 30,
+          "p95NearestRank": 57612.0,
+          "q1": 57605.0,
+          "q3": 57608.0
+        }
+      },
+      "before": {
+        "IQR": 1.186800250000001,
+        "max": 27.202919,
+        "mean": 23.080712533333333,
+        "median": 22.849873,
+        "min": 21.655386,
+        "n": 30,
+        "p95NearestRank": 26.108764,
+        "q1": 22.293313249999997,
+        "q3": 23.480113499999998
+      },
+      "bootstrapResamples": 10000,
+      "bootstrapSeed": 20261210,
+      "bytesPerOp": {
+        "after": {
+          "IQR": 734.25,
+          "max": 2628434.0,
+          "mean": 2626921.966666667,
+          "median": 2626925.5,
+          "min": 2625911.0,
+          "n": 30,
+          "p95NearestRank": 2628289.0,
+          "q1": 2626519.5,
+          "q3": 2627253.75
+        },
+        "before": {
+          "IQR": 1071.0,
+          "max": 3250507.0,
+          "mean": 3248676.5,
+          "median": 3248739.5,
+          "min": 3247033.0,
+          "n": 30,
+          "p95NearestRank": 3250467.0,
+          "q1": 3248137.0,
+          "q3": 3249208.0
+        }
+      },
+      "equalPairs": 0,
+      "improvedPairs": 29,
+      "medianSpeedupFactor": 1.3405247459016822,
+      "medianTimeChangePercent": -25.402346875188332,
+      "outputGraphs": [
+        {
+          "actionCount": 11,
+          "actions": "5005fb2233b589d721858d7d3ebfd4a56f30b80d28c851b9a98af16ef90fd80e",
+          "bytes": 7433,
+          "whole": "1e7348ed4a0eb6df1654a628438e51b6ba4be365f7058ba53a2fd66e565fa216"
+        }
+      ],
+      "pairedAbsoluteChange": {
+        "IQR": 0.8800214999999989,
+        "max": 4.155018999999999,
+        "mean": -5.5511959,
+        "median": -5.7517265,
+        "min": -7.6411789999999975,
+        "n": 30,
+        "p95NearestRank": -4.751707,
+        "q1": -6.168175,
+        "q3": -5.288153500000001
+      },
+      "pairedBootstrapMedianRatioChange95Percent": [
+        -27.07611146150316,
+        -23.741806324225003
+      ],
+      "pairedRatios": {
+        "IQR": 0.0334128929628843,
+        "max": 1.1803442819535186,
+        "mean": 0.7598112823798706,
+        "median": 0.7489650997881678,
+        "min": 0.6888800035950678,
+        "n": 30,
+        "p95NearestRank": 0.7968898964508628,
+        "q1": 0.7303575297296896,
+        "q3": 0.7637704226925739
+      },
+      "unit": "milliseconds/op",
+      "worsePairs": 1
+    }
+  },
+  "APIActualInternalCalls": 2944,
+  "APIProcesses": 128,
+  "CLI": {
+    "audit-common-legacy": {
+      "after": {
+        "IQR": 2.007863999999998,
+        "max": 41.163464,
+        "mean": 36.35700516666667,
+        "median": 36.3954755,
+        "min": 32.462516,
+        "n": 30,
+        "p95NearestRank": 40.881586,
+        "q1": 35.1779845,
+        "q3": 37.1858485
+      },
+      "before": {
+        "IQR": 2.094543250000001,
+        "max": 45.850486,
+        "mean": 42.200468433333334,
+        "median": 42.1818065,
+        "min": 38.929743,
+        "n": 30,
+        "p95NearestRank": 45.199925,
+        "q1": 41.09028725,
+        "q3": 43.184830500000004
+      },
+      "bootstrapResamples": 10000,
+      "bootstrapSeed": 20261208,
+      "cpuMilliseconds": {
+        "after": {
+          "IQR": 2.6780000000000044,
+          "max": 47.477,
+          "mean": 38.45583333333333,
+          "median": 38.646,
+          "min": 32.165,
+          "n": 30,
+          "p95NearestRank": 42.717999999999996,
+          "q1": 37.224,
+          "q3": 39.902
+        },
+        "before": {
+          "IQR": 2.2947500000000076,
+          "max": 50.516999999999996,
+          "mean": 43.946666666666665,
+          "median": 43.776999999999994,
+          "min": 39.894,
+          "n": 30,
+          "p95NearestRank": 48.335,
+          "q1": 42.884249999999994,
+          "q3": 45.179
+        }
+      },
+      "equalPairs": 0,
+      "improvedPairs": 29,
+      "maxRSSKiB": {
+        "after": {
+          "IQR": 256.0,
+          "max": 20048,
+          "mean": 19525.333333333332,
+          "median": 19600.0,
+          "min": 18576,
+          "n": 30,
+          "p95NearestRank": 19984,
+          "q1": 19472.0,
+          "q3": 19728.0
+        },
+        "before": {
+          "IQR": 259.0,
+          "max": 20048,
+          "mean": 19437.733333333334,
+          "median": 19408.0,
+          "min": 18896,
+          "n": 30,
+          "p95NearestRank": 19920,
+          "q1": 19277.0,
+          "q3": 19536.0
+        }
+      },
+      "medianSpeedupFactor": 1.1589848990982408,
+      "medianTimeChangePercent": -13.717598842050538,
+      "pairedAbsoluteChange": {
+        "IQR": 3.317268500000001,
+        "max": 0.2614680000000007,
+        "mean": -5.843463266666667,
+        "median": -6.3013464999999975,
+        "min": -10.233663,
+        "n": 30,
+        "p95NearestRank": -1.122081999999999,
+        "q1": -7.5612385,
+        "q3": -4.243969999999999
+      },
+      "pairedBootstrapMedianRatioChange95Percent": [
+        -16.379618276233675,
+        -11.542222663556368
+      ],
+      "pairedRatios": {
+        "IQR": 0.07401020201333497,
+        "max": 1.0063925486668182,
+        "mean": 0.8626158783804656,
+        "median": 0.8541931408700199,
+        "min": 0.7633002508674381,
+        "n": 30,
+        "p95NearestRank": 0.973286094919139,
+        "q1": 0.8238940511344982,
+        "q3": 0.8979042531478332
+      },
+      "unit": "milliseconds",
+      "worsePairs": 1
+    },
+    "cli-startup": {
+      "after": {
+        "IQR": 1.617269499999999,
+        "max": 21.127252,
+        "mean": 11.606251033333333,
+        "median": 10.908541,
+        "min": 9.782783,
+        "n": 30,
+        "p95NearestRank": 14.716783,
+        "q1": 10.31983325,
+        "q3": 11.93710275
+      },
+      "before": {
+        "IQR": 1.2029164999999988,
+        "max": 23.121638,
+        "mean": 11.751751933333333,
+        "median": 11.2406475,
+        "min": 9.98098,
+        "n": 30,
+        "p95NearestRank": 18.351639,
+        "q1": 10.5838455,
+        "q3": 11.786762
+      },
+      "bootstrapResamples": 10000,
+      "bootstrapSeed": 20261206,
+      "cpuMilliseconds": {
+        "after": {
+          "IQR": 1.568249999999999,
+          "max": 21.945,
+          "mean": 11.738,
+          "median": 11.0275,
+          "min": 9.864,
+          "n": 30,
+          "p95NearestRank": 14.775,
+          "q1": 10.503,
+          "q3": 12.07125
+        },
+        "before": {
+          "IQR": 1.4124999999999996,
+          "max": 23.33,
+          "mean": 11.905966666666666,
+          "median": 11.2305,
+          "min": 9.823,
+          "n": 30,
+          "p95NearestRank": 18.806,
+          "q1": 10.593,
+          "q3": 12.0055
+        }
+      },
+      "equalPairs": 0,
+      "improvedPairs": 16,
+      "maxRSSKiB": {
+        "after": {
+          "IQR": 128.0,
+          "max": 12944,
+          "mean": 12760.533333333333,
+          "median": 12688.0,
+          "min": 12688,
+          "n": 30,
+          "p95NearestRank": 12944,
+          "q1": 12688.0,
+          "q3": 12816.0
+        },
+        "before": {
+          "IQR": 0.0,
+          "max": 12444,
+          "mean": 12303.2,
+          "median": 12316.0,
+          "min": 12188,
+          "n": 30,
+          "p95NearestRank": 12444,
+          "q1": 12316.0,
+          "q3": 12316.0
+        }
+      },
+      "medianSpeedupFactor": 1.0304446304964157,
+      "medianTimeChangePercent": -2.9545139637196183,
+      "pairedAbsoluteChange": {
+        "IQR": 1.5872025,
+        "max": 9.874628999999999,
+        "mean": -0.14550090000000016,
+        "median": -0.13179600000000047,
+        "min": -8.404855000000001,
+        "n": 30,
+        "p95NearestRank": 3.7575819999999993,
+        "q1": -1.0743524999999998,
+        "q3": 0.5128500000000003
+      },
+      "pairedBootstrapMedianRatioChange95Percent": [
+        -7.961353917921299,
+        4.281141771495678
+      ],
+      "pairedRatios": {
+        "IQR": 0.1354711697048625,
+        "max": 1.8775401966279328,
+        "mean": 1.0122449517035401,
+        "median": 0.9880043390878648,
+        "min": 0.636493962927713,
+        "n": 30,
+        "p95NearestRank": 1.3717422314988943,
+        "q1": 0.9125162018704915,
+        "q3": 1.047987371575354
+      },
+      "unit": "milliseconds",
+      "worsePairs": 14
+    },
+    "minimal-common-legacy": {
+      "after": {
+        "IQR": 1.6714947500000008,
+        "max": 29.603225,
+        "mean": 23.251414266666668,
+        "median": 23.0465625,
+        "min": 20.52194,
+        "n": 30,
+        "p95NearestRank": 26.091822,
+        "q1": 22.134649,
+        "q3": 23.80614375
+      },
+      "before": {
+        "IQR": 2.470094000000003,
+        "max": 30.509354,
+        "mean": 26.9093263,
+        "median": 26.702675499999998,
+        "min": 24.360408,
+        "n": 30,
+        "p95NearestRank": 29.463917,
+        "q1": 25.583878749999997,
+        "q3": 28.05397275
+      },
+      "bootstrapResamples": 10000,
+      "bootstrapSeed": 20261207,
+      "cpuMilliseconds": {
+        "after": {
+          "IQR": 1.4194999999999993,
+          "max": 27.219,
+          "mean": 20.900199999999998,
+          "median": 20.771500000000003,
+          "min": 18.168999999999997,
+          "n": 30,
+          "p95NearestRank": 23.968999999999998,
+          "q1": 19.831249999999997,
+          "q3": 21.250749999999996
+        },
+        "before": {
+          "IQR": 2.4952499999999986,
+          "max": 30.670999999999996,
+          "mean": 24.8962,
+          "median": 24.642999999999997,
+          "min": 22.442999999999998,
+          "n": 30,
+          "p95NearestRank": 28.024,
+          "q1": 23.354,
+          "q3": 25.849249999999998
+        }
+      },
+      "equalPairs": 0,
+      "improvedPairs": 28,
+      "maxRSSKiB": {
+        "after": {
+          "IQR": 128.0,
+          "max": 16272,
+          "mean": 16210,
+          "median": 16272.0,
+          "min": 16016,
+          "n": 30,
+          "p95NearestRank": 16272,
+          "q1": 16144.0,
+          "q3": 16272.0
+        },
+        "before": {
+          "IQR": 167.0,
+          "max": 18000,
+          "mean": 16324.533333333333,
+          "median": 16118.0,
+          "min": 15824,
+          "n": 30,
+          "p95NearestRank": 17872,
+          "q1": 16041.0,
+          "q3": 16208.0
+        }
+      },
+      "medianSpeedupFactor": 1.158640274444399,
+      "medianTimeChangePercent": -13.691935102158581,
+      "pairedAbsoluteChange": {
+        "IQR": 2.7401684999999985,
+        "max": 4.257894999999998,
+        "mean": -3.657912033333333,
+        "median": -3.5893955,
+        "min": -8.435765999999997,
+        "n": 30,
+        "p95NearestRank": 0.554746999999999,
+        "q1": -5.120101499999999,
+        "q3": -2.3799330000000003
+      },
+      "pairedBootstrapMedianRatioChange95Percent": [
+        -18.30198287988677,
+        -10.34336200328575
+      ],
+      "pairedRatios": {
+        "IQR": 0.1024911656555978,
+        "max": 1.1679952480397768,
+        "mean": 0.8675038723693679,
+        "median": 0.8641163638559934,
+        "min": 0.7235023068662811,
+        "n": 30,
+        "p95NearestRank": 1.0217360563570894,
+        "q1": 0.8091578324719633,
+        "q3": 0.9116489981275611
+      },
+      "unit": "milliseconds",
+      "worsePairs": 2
+    }
+  },
+  "CLIProcesses": 192,
+  "CPUCount": 2,
+  "GOMAXPROCS": 2,
+  "OSArch": "linux/amd64",
+  "bootstrapQualification": "Paired resampling within this single host/cohort; intervals do not establish portability or additional independent reproductions.",
+  "createdUTC": "2026-12-06T20:36:22.898067+00:00",
+  "focusedCorrectnessComposition": {
+    "existingMethods": 24,
+    "newRegressionMethods": 5
+  },
+  "focusedCorrectnessMethods": 29,
+  "go": "go1.27.0",
+  "graphChecks": [
+    {
+      "canonicalGraph": [
+        "475d0b40ee0262d6e5d3e712f0d47c95481f520fcb5431026938a1518346a793",
+        "4a890e329a9c01c24bfaea65f162d82cb38daa38d11b546aaf78dbade7f8c496",
+        1,
+        1940
+      ],
+      "outputs": 32,
+      "role": "before",
+      "scenario": "minimal-common-legacy"
+    },
+    {
+      "canonicalGraph": [
+        "475d0b40ee0262d6e5d3e712f0d47c95481f520fcb5431026938a1518346a793",
+        "4a890e329a9c01c24bfaea65f162d82cb38daa38d11b546aaf78dbade7f8c496",
+        1,
+        1940
+      ],
+      "outputs": 32,
+      "role": "after",
+      "scenario": "minimal-common-legacy"
+    },
+    {
+      "canonicalGraph": [
+        "6e7ba6b66807f0fa500b0f61d8f54193e157841a2e255cf6f318224238201cde",
+        "d2919bb80498dd6dd86569d5c35ad3b8a1de99d00d6aa6c0aaf244019a22f464",
+        96,
+        56113
+      ],
+      "outputs": 32,
+      "role": "before",
+      "scenario": "audit-common-legacy"
+    },
+    {
+      "canonicalGraph": [
+        "6e7ba6b66807f0fa500b0f61d8f54193e157841a2e255cf6f318224238201cde",
+        "d2919bb80498dd6dd86569d5c35ad3b8a1de99d00d6aa6c0aaf244019a22f464",
+        96,
+        56113
+      ],
+      "outputs": 32,
+      "role": "after",
+      "scenario": "audit-common-legacy"
+    }
+  ],
+  "limitations": [
+    "CLI wall includes process creation/exit; API ns/op excludes initialization/warm calls and includes full original embedded compile/reset/mapping/response work.",
+    "CPU profiles were separate instrumented baseline cohorts; no profile-instrumented times are mixed into these comparisons.",
+    "One shared Linux host, warm filesystem, two selected CPUs, no signing/network/OS cache eviction; background services retained.",
+    "No new Apple runtime execution or whole-product release acceptance.",
+    "Private audit source/output and raw machine/process identities remain outside public Git."
+  ],
+  "p95Definition": "Nearest-rank ordered value at ceil(0.95*n), n=30",
+  "privateOriginalSummarySHA256": "7f0b3ff31e7c424f64d604292f104725d6fddd643850eaca7a7bb4a19040fb3a",
+  "productionAfter": "8651625428528a27dc2560f899d9d3ab800ffbe6",
+  "productionBefore": "a3b2e5a63a688ad7792deab59c32795f87f25dab",
+  "sampleExclusion": "Only the planned warmup phase; no failed, slow or otherwise selected sample removed.",
+  "schema": "cherri-compiler-optimization-analysis/1",
+  "status": "PASS_COMPLETE_RETAINED_SAMPLE_ANALYSIS",
+  "testCorrection": "efbbca1cf89d6f5486c54588233ce74d61d43003"
+}

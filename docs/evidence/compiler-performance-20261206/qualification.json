@@ -1,0 +1,45 @@
+{
+  "benchmarkHarness": "32a553496b551f3c8c91f1a3e5fd60b8583148e7",
+  "existingMethods": 24,
+  "focusedMethods": 29,
+  "implementation": "8651625428528a27dc2560f899d9d3ab800ffbe6",
+  "inputPrivacy": "Private audit source, workflow bodies, profiles, process identities and machine paths are retained outside public Git. Public CSV contains only sample measurements.",
+  "method": "Two CPUs; same authenticated Go1.27; original monotonic wait4 CLI runner; 30 paired samples per role/scenario, balanced15AB/15BA, fixedseed20261202; plannedwarmups retained; no discarded measuredsamples.",
+  "newMethods": 5,
+  "productionBaseline": "a3b2e5a63a688ad7792deab59c32795f87f25dab",
+  "publicCSV": {
+    "lineEndings": "LF; numerical cells and all320 rows exactly match the original CRLF CSV",
+    "sha256": "2ca0cb7a690773125c649e8ab3a9c6eb3a200a0b7bc9384f14eb7d6e3d0353e3",
+    "sourceSHA256": "03dc2a0081bbb22293964feffb89b1086c2360978f5f57d2a13db8ef429bf824"
+  },
+  "receiptSHA256": {
+    "API": "caaae43c4702e58ad3ed912431eec9f574e1c30e4b6e840bff63bb040238963b",
+    "CLI": "8a95c1a24f22ffef5a2c4e175d3253d4662cebddccd17eaa7dfa7d3e60ebe927",
+    "baselineProfiles": "3f1f5659ddaefcdb99f4780b55d8f5d5ca37c55624e3220742e21063e2a799de",
+    "correctness": "9434ade22ad9c9e50a0537d84cd8b6adf34d9ebf8cc125e2e0b26d89ad5fd02f",
+    "historicalVersusUpstream": "b275ed7a53a5127c2b00334c1ddf70e58ff31c4ee54147ce14b0ee4cbe3c3670",
+    "offlineProfileAnalysis": "1542747434eac3add4fed115e10a8c9df36b3235047239033d7a28a6bfa22ac9",
+    "originalCurrentVersusUpstream": "a5fb80da8cf40e53f05dbf4e99768487221e68f70e984aaf3b33b3c21e128e50",
+    "rootSourceReview": "649695096882453d1fddb2655fff02416dd928374c043e78f1800df217dc5664"
+  },
+  "retainedCorrections": [
+    {
+      "reason": "New synthetic non-null block-signature fixture hit the existing unsupported-metadata guard; corrected only the test and added exact original/optimized refusal parity. Five passed methods were retained.",
+      "receipt": "b33453fe4c5e95fae44f2c11e319f15df1fc40ecc51abde8e0eef703b2159c8b"
+    },
+    {
+      "reason": "Standalone schema test needed its original package workingdirectory to read generated_registry.go. Eight additional passed methods were retained; only unrun/failed scope resumed.",
+      "receipt": "97121a45f0f20dc10af18488bfacec917b15974e333b675b337041eec626bee1"
+    }
+  ],
+  "schema": "cherri-performance-delivery/1",
+  "scopeLimits": [
+    "Correctness and performance apply to the stated production source, not later integrated catalog or Apple builds.",
+    "No claim of a startup speedup: its paired interval crosses zero.",
+    "CLI audit median peakRSS increased192KiB; API allocation reductions are a different metric.",
+    "No native Apple runtime, signing, distribution or full-product acceptance is claimed."
+  ],
+  "status": "QUALIFIED_BOUNDED_COMPILER_OPTIMIZATION",
+  "task": "1221078859369825",
+  "testCorrection": "efbbca1cf89d6f5486c54588233ce74d61d43003"
+}
