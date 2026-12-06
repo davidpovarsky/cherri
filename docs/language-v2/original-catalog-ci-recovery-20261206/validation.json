@@ -1,0 +1,119 @@
+{
+  "schema": "cherri-original-catalog-ci-recovery/1",
+  "sourceParent": "4b54650faa5d36e9e2d525ad0ebe60d1f8255f0e",
+  "sourceFilesSHA256": {
+    "p10_catalog_execution_test.go": "718d76f6b369a522ec2da7ec6b5eb3aa6cc6793f9a1c0084d49c9a7bf41ef332",
+    "p10_structural_roundtrip_test.go": "193e0287f5d3241084853661e77d4a9bb54e894d6cb95cfcf91db2457b68f04d",
+    "p10_current_catalog_fixture_test.go": "965199e0f3e17d87320bba763b0eaaf9ccbfbd6c439e42481c035062ab17d9e7"
+  },
+  "command": [
+    "/mnt/development/tooling/cherri-go1.24.13-linux-amd64/go/bin/go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=20m",
+    "-run",
+    "^TestP10(CurrentCatalogFixture.*|_VerifyAndRecord505CatalogExecution|_ParameterContractMatrix_AllCatalogActions|_ParameterContract_NegativeMutations)$",
+    "."
+  ],
+  "originalRunIDs": [
+    47438230690,
+    47439640354
+  ],
+  "originalFailureSource": "16068fa0fb406f565214f87819b51fddab380b86",
+  "recoveredRepairReviewSHA256": "d584d45b776564a12a83ebfee14d9d5a202453411e87369b712721ab05c89145",
+  "recoveredPatchSHA256": "5179c08365d144e2fa15cb674fb2fc0c790075a0cff12b10b9247060e770e38a",
+  "originalArchives": {
+    "root404": {
+      "bytes": 44143976,
+      "sha256": "cd27818e6674a69caf43edb84202587e7cd4ad95a3855424b774d5254942da9b"
+    },
+    "root405": {
+      "bytes": 10886723,
+      "sha256": "90814787bb90f2088ee852da7ce87ef3269397214b706363ddf5e255d41cc58a"
+    },
+    "ordinary-linux-47438230690.zip": {
+      "bytes": 6575214,
+      "sha256": "e0d11c290a7217968708143c2cf30af3bfa4c474ab60d8d883809afd4e9d025c"
+    },
+    "raw549-47439640354.zip": {
+      "bytes": 4848824,
+      "sha256": "83415cfd7963f6711919a13bdb6e41c9eec0c51c1ef6c91efbe57ceb257d2404"
+    }
+  },
+  "execution": {
+    "exitCode": 0,
+    "timedOut": false,
+    "elapsedSeconds": 109.05827170802513,
+    "passIdentities": [
+      "TestP10_VerifyAndRecord505CatalogExecution",
+      "TestP10CurrentCatalogFixturesUseEffectiveDeclarations/followPodcast",
+      "TestP10CurrentCatalogFixturesUseEffectiveDeclarations/getiTunesArtistDetail",
+      "TestP10CurrentCatalogFixturesUseEffectiveDeclarations/getiTunesProductDetail",
+      "TestP10CurrentCatalogFixturesUseEffectiveDeclarations/importAudioFiles",
+      "TestP10CurrentCatalogFixturesUseEffectiveDeclarations/postToSharedAlbum",
+      "TestP10CurrentCatalogFixturesUseEffectiveDeclarations/setAlwaysOnDisplay",
+      "TestP10CurrentCatalogFixturesUseEffectiveDeclarations/switchWallpaper",
+      "TestP10CurrentCatalogFixturesUseEffectiveDeclarations/toggleAlwaysOnDisplay",
+      "TestP10CurrentCatalogFixturesUseEffectiveDeclarations",
+      "TestP10CurrentCatalogFixtureLiteralScalarWireTypes/boolean_as_text",
+      "TestP10CurrentCatalogFixtureLiteralScalarWireTypes/integer_as_text",
+      "TestP10CurrentCatalogFixtureLiteralScalarWireTypes/boolean_as_dynamic",
+      "TestP10CurrentCatalogFixtureLiteralScalarWireTypes/integer_as_dynamic",
+      "TestP10CurrentCatalogFixtureLiteralScalarWireTypes/integer_below_bound",
+      "TestP10CurrentCatalogFixtureLiteralScalarWireTypes/integer_above_bound",
+      "TestP10CurrentCatalogFixtureLiteralScalarWireTypes",
+      "TestP10_ParameterContractMatrix_AllCatalogActions",
+      "TestP10_ParameterContract_NegativeMutations/B6_1_Wrong_Optional_Parameter_WireKey",
+      "TestP10_ParameterContract_NegativeMutations/B6_2_Missing_Required_Parameter_Accepted",
+      "TestP10_ParameterContract_NegativeMutations/B6_3_Wrong_Required_Native_WireKey",
+      "TestP10_ParameterContract_NegativeMutations/B6_4_Wrong_Default_Or_Static_Parameter",
+      "TestP10_ParameterContract_NegativeMutations/B6_5_Invalid_Enum_Accepted",
+      "TestP10_ParameterContract_NegativeMutations/B6_6_Dynamic_Reference_Lost",
+      "TestP10_ParameterContract_NegativeMutations/B6_7_Literal_Only_Accepts_Dynamic_Variable",
+      "TestP10_ParameterContract_NegativeMutations/B6_8_Platform_Restricted_Action_Compiles_On_Unsupported_Target",
+      "TestP10_ParameterContract_NegativeMutations/B6_9_Not_Tested_Dimension_Fails_Closed",
+      "TestP10_ParameterContract_NegativeMutations"
+    ],
+    "failIdentities": [],
+    "skipIdentities": []
+  },
+  "artifacts": {
+    "stdout.jsonl": {
+      "bytes": 52111,
+      "sha256": "8ecad51a3a35ee1aaa6eb3cef4b660969cda80f4eb8e8398f437ca3ab1c0069b"
+    },
+    "stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/p10-505-parameter-contract-evidence.json": {
+      "bytes": 1991864,
+      "sha256": "87ee41f7e2cc01f54febd6ee883603432622c9db260565bc10ee494f8a483fe2"
+    },
+    "artifacts/p10-505-execution-evidence.json": {
+      "bytes": 780445,
+      "sha256": "bbe7779de94e0ff77ee2e8927c29d3283273ea9964dff5c208e2c80c714ea3a8"
+    }
+  },
+  "catalog": {
+    "entries": 549,
+    "callableActions": 541,
+    "languageConstructs": 8,
+    "legacyPassed": 549,
+    "v2Passed": 549,
+    "parameterContractPassed": 549,
+    "decompilePassed": 549,
+    "structuralRoundTripPassed": 549,
+    "appleRuntimeExecuted": 0
+  },
+  "booksEvidence": {
+    "run": 47449730766,
+    "reused": true,
+    "rerun": false
+  },
+  "priorEditor143AndNativeWorkflow41Rerun": false,
+  "completeCompilerAccepted": false,
+  "combinedNewCatalogAccepted": false,
+  "AppleNativeAccepted": false
+}

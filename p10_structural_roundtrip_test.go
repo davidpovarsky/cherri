@@ -792,6 +792,21 @@ func legacyNonDefaultArgForParam(actionName string, p catalogParameter) string {
 	}
 	if p.Literal {
 		switch p.Type {
+		case "bool", "boolean":
+			if strings.EqualFold(defaultValue, "true") {
+				return "false"
+			}
+			return "true"
+		case "number", "int", "integer":
+			if defaultValue == "1" {
+				return "2"
+			}
+			return "1"
+		case "float":
+			if defaultValue == "0.5" {
+				return "0.75"
+			}
+			return "0.5"
 		case "dictionary", "dict":
 			return "{\"optKey\": \"optVal\"}"
 		case "array", "list":
