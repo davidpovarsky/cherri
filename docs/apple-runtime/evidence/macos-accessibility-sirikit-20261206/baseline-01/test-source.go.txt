@@ -1,0 +1,80 @@
+package main
+
+import (
+	"fmt"
+	"testing"
+)
+
+type macOSAccessibilityCase struct{ name, identifier string }
+
+func macOSAccessibilityPrefix(legacy, mac bool) string {
+	if legacy {
+		return fmt.Sprintf("#define mac %t\n", mac)
+	}
+	target := "ios"
+	if mac {
+		target = "macos"
+	}
+	return fmt.Sprintf("shortcut \"Synthetic macOS accessibility composition\" {\ntarget: %q\nminVersion: \"27.0\"\n}\n", target)
+}
+
+func TestMacOSAccessibilitySiriKitCallable(t *testing.T) {
+	for _, tc := range macOSAccessibilityCases {
+		for _, legacy := range []bool{true, false} {
+			t.Run(fmt.Sprintf("%s/legacy_%t", tc.name, legacy), func(t *testing.T) {
+				call := tc.name + "(\"turn\", false, false)\n"
+				if !legacy {
+					call = tc.name + "(\"turn\", state: false, showWhenRun: false)\n"
+				}
+				root, err := compileHybridSource(macOSAccessibilityPrefix(legacy, true)+call, legacy)
+				if err != nil {
+					t.Fatal(err)
+				}
+				rows := root["WFWorkflowActions"].([]any)
+				if len(rows) != 1 {
+					t.Fatalf("expected one exact native control, got %d", len(rows))
+				}
+				action := debugParamMap(rows[0])
+				params := debugParamMap(action["WFWorkflowActionParameters"])
+				if action["WFWorkflowActionIdentifier"] != tc.identifier || params["operation"] != "turn" || params["state"] != false || params["ShowWhenRun"] != false || len(params) != 4 {
+					t.Fatalf("native identity/Boolean/false shape mismatch: %#v", action)
+				}
+				if uuid, ok := params["UUID"].(string); !ok || uuid == "" {
+					t.Fatal("original action instance UUID missing")
+				}
+				if _, ok := params["AppIntentDescriptor"]; ok {
+					t.Fatal("legacy SiriKit gained a fabricated modern descriptor")
+				}
+			})
+		}
+	}
+}
+
+var macOSAccessibilityCases = []macOSAccessibilityCase{
+	{"setMacAccessibilityKeyboard", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAccessibilityKeyboardIntent"},
+	{"setMacAlternatePointerActions", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAlternatePointerActionsIntent"},
+	{"setMacAudioDescriptions", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAudioDescriptionsIntent"},
+	{"setMacBackgroundSounds", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleBackgroundSoundsIntent"},
+	{"setMacCaptions", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleCaptionsIntent"},
+	{"setMacClassicInvert", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleClassicInvertIntent"},
+	{"setMacColorFilters", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleColorFiltersIntent"},
+	{"setMacContrast", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleContrastIntent"},
+	{"setMacFullKeyboardAccess", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleFullKeyboardAccessIntent"},
+	{"setMacHeadPointer", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent"},
+	{"setMacHoverText", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTextIntent"},
+	{"setMacHoverTyping", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTypingIntent"},
+	{"setMacLiveCaptions", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveCaptionsIntent"},
+	{"setMacLiveSpeech", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveSpeechIntent"},
+	{"setMacMonoAudio", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMonoAudioIntent"},
+	{"setMacMotionCues", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMotionCuesIntent"},
+	{"setMacMouseKeys", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMouseKeysIntent"},
+	{"setMacReduceMotion", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleReduceMotionIntent"},
+	{"setMacSlowKeys", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSlowKeysIntent"},
+	{"setMacSmartInvert", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSmartInvertIntent"},
+	{"setMacStickyKeys", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleStickyKeysIntent"},
+	{"setMacSwitchControl", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSwitchControlIntent"},
+	{"setMacReduceTransparency", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleTransparencyIntent"},
+	{"setMacVoiceControl", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceControlIntent"},
+	{"setMacVoiceOver", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceOverIntent"},
+	{"setMacZoom", "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleZoomIntent"},
+}

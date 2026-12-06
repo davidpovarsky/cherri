@@ -1,0 +1,5 @@
+shortcut "Synthetic macOS accessibility composition" {
+target: "macos"
+minVersion: "27.0"
+}
+setMacHeadPointer("turn", state: false, showWhenRun: false)

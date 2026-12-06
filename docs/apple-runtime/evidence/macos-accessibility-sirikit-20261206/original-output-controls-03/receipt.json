@@ -1,0 +1,76 @@
+{
+  "actual_legacy_file_sha256": "e2ee17764608422600c03abcd9477ef9f2d64a8b1617809e84bbdf98b766c11e",
+  "candidate_legacy_graph": [
+    {
+      "WFWorkflowActionIdentifier": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+      "WFWorkflowActionParameters": {
+        "ShowWhenRun": false,
+        "UUID": "bdb8bec7-2f1e-4982-af69-658f8334a483",
+        "operation": "turn",
+        "state": false
+      }
+    }
+  ],
+  "candidate_nothing_equals_original_control": true,
+  "candidate_v2_graph": [
+    {
+      "WFWorkflowActionIdentifier": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+      "WFWorkflowActionParameters": {
+        "ShowWhenRun": false,
+        "UUID": "7e3566ca-44dd-4d92-a5c4-bdb48d558416",
+        "operation": "turn",
+        "state": false
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.nothing"
+    }
+  ],
+  "command": [
+    "/Users/m1/builds/cherri-next-evernote-4343abda/bin/cherri-final",
+    "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/original-output-controls-03/original-control.cherri",
+    "--output",
+    "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/original-output-controls-03/original-control.shortcut",
+    "--skip-sign"
+  ],
+  "end": "2026-12-05T23:53:36.810696+00:00",
+  "exit": 0,
+  "files": {
+    "original-control.cherri": {
+      "bytes": 107,
+      "sha256": "305bcf76ac42530b5bb5ebb9656f688cfe41ea3509484418c71b8e395c168ab9"
+    },
+    "original-control.shortcut": {
+      "bytes": 2176,
+      "sha256": "73df0c4209457576fb25b3d4b879b00ce3740ff6183bd2c6069db231d6955c1e"
+    },
+    "original-control_unsigned.shortcut": {
+      "bytes": 2176,
+      "sha256": "73df0c4209457576fb25b3d4b879b00ce3740ff6183bd2c6069db231d6955c1e"
+    },
+    "producer.py": {
+      "bytes": 2224,
+      "sha256": "c02beda2d777f65f15b93fbc655818c6ba47202b6b2b3edac84a40094c05b1ca"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "nothing_parameters_key_present": false,
+  "original_binary_sha256": "6b64d151f7a6f03456c4297a0883739756c23ef3fd7c9251253ada6b3980479d",
+  "original_control_graph": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.displaysleep"
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.nothing"
+    }
+  ],
+  "prior_runner_error": "02 expected a V2 unsigned filename for a Legacy compile; original Legacy CLI exit0 and its actual .shortcut file are retained and read here without replay.",
+  "start": "2026-12-05T23:53:36.751608+00:00"
+}

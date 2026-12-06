@@ -1,0 +1,42 @@
+{
+  "command": [
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-state-discovery-02/probe.js",
+    "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-state-discovery-02/cases.json",
+    "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-state-discovery-02/output.json",
+    "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-state-discovery-02/progress.json"
+  ],
+  "duration_seconds": 18.347119875,
+  "exit": 0,
+  "files": {
+    "cases.json": {
+      "bytes": 1540,
+      "sha256": "74458b63f2fa4fb3e2c7528d6963efb6824ef8b72c0bad16cfc9a581269872a5"
+    },
+    "output.json": {
+      "bytes": 4039,
+      "sha256": "78722cf86486f42cf7778efb3e3c05e40ac8c17150d70d7357d605897c9f34b7"
+    },
+    "probe.js": {
+      "bytes": 8297,
+      "sha256": "3e527dab3b576b78ec1f0701c9c1a1a12d4ed9a69a3d5c4898fd8b81b31f7cc4"
+    },
+    "progress.json": {
+      "bytes": 4400,
+      "sha256": "9422b6ea112b0ad6ac5e268a5fd4aad947294bc99d75e2ee3156211bf349d700"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope": "Four bounded native parameter-state observations after unobserved timeout; per-stage checkpoint. No action execution.",
+  "status": "completed",
+  "utc": "2026-12-05T23:40:53.926410+00:00"
+}

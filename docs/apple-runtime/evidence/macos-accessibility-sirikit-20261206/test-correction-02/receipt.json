@@ -1,0 +1,16 @@
+{
+  "after_test_sha256": "3b3cea5c813459318e152e8265765bb4a03c44b3e58eda6370682219a7f7b9fd",
+  "before_test_sha256": "c385534b830799464517ea63e82e7caf0f60f0114412dc149002bdfff9e9a9d3",
+  "evidence": [
+    "../original-output-controls-02/receipt.json",
+    "../original-output-controls-03/receipt.json",
+    "../../source/tests/apple-macos-accessibility-source-20261205.json"
+  ],
+  "production_pins_unchanged": {
+    "actions_macos_accessibility_sirikit.go": "24f5cab59288746f01ada4874af9284345f7123125a3304027bc709146e7e7b9",
+    "actions_std.go": "47ac77034e6e3a327c8fd2ed3c578d07c637471d4031bb00426286eac8b6e331",
+    "internal/language/schema/generated_registry.go": "31a37e27f3175d1ce2236e7bf77f3f35db3accbc3de9dbdd6469add41ac69c52"
+  },
+  "scope": "Test-only causal correction. Keep original full RED source/log/receipt. Exact V2 trailing Nothing is asserted including absent parameters. BackgroundSounds original parent-name absence is asserted per identifier. Added native-operation-omission full-tree boundary; no production change.",
+  "test_patch_sha256": "7f3992f146a34aab774857682a681accff6746bff4d7d4f7481221df6db874b1"
+}

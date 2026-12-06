@@ -1,0 +1,62 @@
+--- candidate01/macos_accessibility_sirikit_test.go
++++ candidate02/macos_accessibility_sirikit_test.go
+@@ -40,8 +40,17 @@
+ 					t.Fatal(err)
+ 				}
+ 				rows := root["WFWorkflowActions"].([]any)
+-				if len(rows) != 1 {
+-					t.Fatalf("expected one exact native control, got %d", len(rows))
++				wantRows := 1
++				if !legacy {
++					wantRows = 2 // The original V2 Void output policy appends Nothing.
++				}
++				if len(rows) != wantRows {
++					t.Fatalf("native control and original output-policy row count %d, want %d", len(rows), wantRows)
++				}
++				if !legacy && !plistValuesStrictlyEqual(debugParamMap(rows[1]), map[string]any{
++					"WFWorkflowActionIdentifier": "is.workflow.actions.nothing",
++				}) {
++					t.Fatal("original trailing Nothing shape changed, including parameters-key absence")
+ 				}
+ 				action := debugParamMap(rows[0])
+ 				params := debugParamMap(action["WFWorkflowActionParameters"])
+@@ -206,11 +215,20 @@
+ 					t.Fatal("original intent source parameter count changed")
+ 				}
+ 				op, state := intent.Parameters[0], intent.Parameters[1]
++				wantRelationship := map[string]any{
++					"INIntentParameterRelationshipParentName":     "operation",
++					"INIntentParameterRelationshipPredicateName":  "EnumHasExactValue",
++					"INIntentParameterRelationshipPredicateValue": "turn",
++				}
++				if tc.name == "setMacBackgroundSounds" {
++					// This exact original source omits the parent name. Retain the
++					// omission; do not fill it from the other25 definitions.
++					delete(wantRelationship, "INIntentParameterRelationshipParentName")
++				}
+ 				if op["INIntentParameterName"] != "operation" || op["INIntentParameterEnumType"] != "Operation" || op["INIntentParameterType"] != "Integer" ||
+ 					debugParamMap(op["INIntentParameterMetadata"])["INIntentParameterMetadataDefaultValue"] != "turn" ||
+ 					state["INIntentParameterName"] != "state" || state["INIntentParameterEnumType"] != "State" || state["INIntentParameterType"] != "Integer" ||
+-					!reflect.DeepEqual(debugParamMap(state["INIntentParameterRelationship"]), map[string]any{
+-						"INIntentParameterRelationshipParentName": "operation", "INIntentParameterRelationshipPredicateName": "EnumHasExactValue", "INIntentParameterRelationshipPredicateValue": "turn"}) {
++					!reflect.DeepEqual(debugParamMap(state["INIntentParameterRelationship"]), wantRelationship) {
+ 					t.Fatal("original source enum/default/conditional relationship changed")
+ 				}
+ 			}
+@@ -540,3 +558,16 @@
+ 		macOSAccessibilityRoundTrip(t, "mac-accessibility-absent-uuid", copy, true)
+ 	})
+ }
++
++func TestMacOSAccessibilitySiriKitNativeOmittedOperation(t *testing.T) {
++	root, err := compileHybridSource(macOSAccessibilityPrefix(false, true)+"setMacHeadPointer(\"turn\", false, false)\n", false)
++	if err != nil {
++		t.Fatal(err)
++	}
++	action := debugParamMap(root["WFWorkflowActions"].([]any)[0])
++	params := debugParamMap(action["WFWorkflowActionParameters"])
++	delete(params, "operation")
++	// Native operation has a default. Named authoring deliberately requires the
++	// explicit operation; imported omission must remain exact, without injection.
++	macOSAccessibilityRoundTrip(t, "mac-accessibility-native-omitted-operation", root, false)
++}
