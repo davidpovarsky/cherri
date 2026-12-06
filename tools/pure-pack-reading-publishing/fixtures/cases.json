@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "missing-get": 1,
+    "missing-add": 1,
+    "missing-post": 1
+  },
+  "candidate": {
+    "literals": 0,
+    "references": 0,
+    "optional": 0,
+    "original-header": 0,
+    "reject-state": 1,
+    "reject-count-text": 1,
+    "reject-compose-text": 1,
+    "reject-literal-content": 1,
+    "reject-reference-literal": 1,
+    "reject-required-nil": 0,
+    "reject-global-content": 0,
+    "reject-mutable-content": 0,
+    "reject-folder-token": 0,
+    "reject-blog-token": 0,
+    "reject-type-token": 0,
+    "reject-state-token": 0,
+    "reject-compose-true": 0
+  }
+}

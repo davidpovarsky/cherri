@@ -1,0 +1,4 @@
+#include '../reading_publishing.cherri'
+
+@content = "synthetic"
+purePostToTumblr(@content)

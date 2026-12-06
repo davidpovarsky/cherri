@@ -1,0 +1,212 @@
+{
+  "artifactQualification": {
+    "acceptedDistinctMethods": 25,
+    "delta": {
+      "affectedOnly": true,
+      "executed": 1,
+      "pass": 1
+    },
+    "failure": "Assumed diagnostic substring not defined differs from actual original message; exact API-specific diagnostic asserted in correction; no product changes.",
+    "initial": {
+      "executed": 25,
+      "fail": 1,
+      "pass": 24
+    },
+    "latestOutcomes": {
+      "__main__.RetainedOriginalTests.test_actual_original_unsupported_outputs_are_rejected_without_rewriting": "PASS",
+      "__main__.RetainedOriginalTests.test_all_eight_picker_combinations_are_exact_full_original_graph": "PASS",
+      "__main__.RetainedOriginalTests.test_all_original_reference_edges_target_earlier_unique_named_producers": "PASS",
+      "__main__.RetainedOriginalTests.test_attachment_envelope_extra_keys_and_wrong_types_are_rejected": "PASS",
+      "__main__.RetainedOriginalTests.test_baseline_missing_actions_are_actual_original_errors": "PASS",
+      "__main__.RetainedOriginalTests.test_compose_literal_true_and_integer_boolean_are_not_coerced": "PASS",
+      "__main__.RetainedOriginalTests.test_count_rejects_boolean_string_null_nonfinite_and_out_of_range": "PASS",
+      "__main__.RetainedOriginalTests.test_duplicate_uuid_including_case_alias_is_rejected": "PASS",
+      "__main__.RetainedOriginalTests.test_enum_is_exact_but_reference_remains_dynamic": "PASS",
+      "__main__.RetainedOriginalTests.test_input_byte_bounds_and_invalid_plist_fail_closed": "PASS",
+      "__main__.RetainedOriginalTests.test_literal_workflow_is_exact_full_original_graph": "PASS",
+      "__main__.RetainedOriginalTests.test_malformed_uuid_and_empty_output_names_are_rejected": "PASS",
+      "__main__.RetainedOriginalTests.test_malformed_workflow_action_and_parameter_containers_are_rejected": "PASS",
+      "__main__.RetainedOriginalTests.test_optional_values_preserve_absence_empty_false_zero_negative_fraction": "PASS",
+      "__main__.RetainedOriginalTests.test_original_headers_and_unnamed_action_are_preserved": "PASS",
+      "__main__.RetainedOriginalTests.test_original_producer_and_all_selected_outcomes_are_bound": "PASS",
+      "__main__.RetainedOriginalTests.test_other_actions_and_runtime_outcomes_remain_explicitly_unverified": "PASS",
+      "__main__.RetainedOriginalTests.test_picker_and_ordinary_text_carriers_cannot_be_interchanged": "PASS",
+      "__main__.RetainedOriginalTests.test_reference_forward_self_and_missing_targets_are_rejected": "PASS",
+      "__main__.RetainedOriginalTests.test_reference_name_global_variable_and_aggrandizements_are_rejected": "PASS",
+      "__main__.RetainedOriginalTests.test_required_url_and_content_are_never_synthesized": "PASS",
+      "__main__.RetainedOriginalTests.test_three_native_identifiers_and_fourteen_fields_match_retained_contract": "PASS",
+      "__main__.RetainedOriginalTests.test_unknown_native_keys_and_uninstantiated_definitions_are_rejected": "PASS",
+      "__main__.RetainedOriginalTests.test_utf16_ranges_validate_surrogates_unclaimed_placeholders_and_links": "PASS",
+      "__main__.RetainedOriginalTests.test_verification_preserves_all_original_bytes_and_in_memory_values": "PASS"
+    },
+    "notOneAllGreen25MethodRun": true
+  },
+  "base": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "cli": {
+    "cases": 4,
+    "exits": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "inputsUnchanged": true
+  },
+  "independentReview": {
+    "bytes": 8032,
+    "file": "independent-review.json",
+    "reviewer": "agent-a9f57415d0614d078c6ad21ad9602c36",
+    "reviewerExecutions": 0,
+    "sha256": "48d0792f3d601938e547029cb03d5cc63ec6ea4ceb7de63cae5775c2d3a792c0"
+  },
+  "limits": [
+    "Standalone original-DSL component; assembled Pack/consumer untouched",
+    "Prior PR48 native observations reused only as contract evidence, never relabelled as new Pure observations",
+    "Earlier unique named ActionOutput references only; runtime values/content types unproven",
+    "Literal composeInApp=true not lossless under observed macOS constructor; guard rejects it",
+    "Original full project/physical/device/runtime acceptance remains open"
+  ],
+  "newNativeExecutions": 0,
+  "originalCompiler": {
+    "baselineExpectedRefusals": 3,
+    "baselineInvocations": 3,
+    "binaryBuilt": false,
+    "binarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+    "candidateCompilerRefusals": 5,
+    "candidateEmittedOutputs": 12,
+    "candidateInvocations": 17,
+    "originalCandidateGuardRefusals": 8,
+    "originalCandidateSupportedOutputs": 4,
+    "source": {
+      "head": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+      "status": ""
+    },
+    "trackedFiles": 112,
+    "unchangedInBothBatches": true
+  },
+  "originalEvidence": {
+    "allMembersMatchedOriginals": true,
+    "bytes": 98494,
+    "containsImmutablePrePeerQualification": true,
+    "file": "evidence/originals.tar.gz",
+    "members": 126,
+    "sha256": "1dd4a92e215b5cec438aefc952ab1e5144173551bedffc0a353206b7a7a452e6"
+  },
+  "originalPrePeerQualificationSHA256": "9816d816116b05285a24fd9f42e0398ea46b7995522cbd9b85f255e7671bf98a",
+  "originalReceipts": [
+    {
+      "bytes": 26911,
+      "path": "evidence/baseline-01/originals/result.original.json",
+      "sha256": "716173fd0cedfe0e262f91f45d6c2b1df4475c0c9e4aa4bbcefee153ea826419"
+    },
+    {
+      "bytes": 45405,
+      "path": "evidence/candidate-01/originals/result.original.json",
+      "sha256": "511d3b9e8dbefd251d2fe630678fe5c722ead8c053f2a5215485ca9538c2bbd2"
+    },
+    {
+      "bytes": 31345,
+      "path": "evidence/wire-tests-01/receipt.json",
+      "sha256": "bfc0e54a60627867a35b6bf3a8f754043a99e6a40da3c6e06a1e520359410683"
+    },
+    {
+      "bytes": 4497,
+      "path": "evidence/wire-tests-01/tests.original.json",
+      "sha256": "8c89a6525f646e47cae83fff1db8d24c5eab287bbcffe69faa0eded838dc4d3c"
+    },
+    {
+      "bytes": 3424,
+      "path": "evidence/wire-tests-01/stderr.original",
+      "sha256": "f66ed075c3c0fdea398855e9586bd6d234098a100f713be7640ab2424525403b"
+    },
+    {
+      "bytes": 31443,
+      "path": "evidence/wire-tests-02-diagnostic-delta/receipt.json",
+      "sha256": "8f3744ca66494c0c79cd5d3b1a8a7d378efd60bcb0ddb6f1e7bcbf8c63183d6d"
+    },
+    {
+      "bytes": 436,
+      "path": "evidence/wire-tests-02-diagnostic-delta/tests.original.json",
+      "sha256": "0ca65f1dbf3fb38fa46b40b48d65aed681356aca1bad9574765d49e75b368692"
+    },
+    {
+      "bytes": 194,
+      "path": "evidence/wire-tests-02-diagnostic-delta/stderr.original",
+      "sha256": "520dfc710cd7e13090be87636cd676811739088a69952ebdb3535b95ca36284e"
+    },
+    {
+      "bytes": 3346,
+      "path": "evidence/wire-cli-01/receipt.json",
+      "sha256": "f1c04afee5f6d8e0e8948e17bfeb45f69e61c3b02e7afbd8dd5111b6d843d9e7"
+    },
+    {
+      "bytes": 573,
+      "path": "evidence/baseline-diagnostic-oracle-correction/receipt.json",
+      "sha256": "d20b079ca02bfe3a35dbcfba5e86d56ababdbed53f5a1c372ab312a70e877444"
+    },
+    {
+      "bytes": 849,
+      "path": "evidence/baseline-diagnostic-oracle-correction/correction.original.patch",
+      "sha256": "7c306d8675cc1de3d6581a8ff0a4a9b579047c29ae4f28c14aa10f650d800da9"
+    },
+    {
+      "bytes": 5764,
+      "path": "evidence/source-manifest-01.json",
+      "sha256": "9c3eedce8dca6c36d27170f358697694962fc3393f4e5f99a788f1c854f7c126"
+    },
+    {
+      "bytes": 11067,
+      "path": "evidence/source-commit-readback.original.json",
+      "sha256": "ecc72e6bf94c78375f03293b701130662815ea2674e2964f551a664deb3b92e2"
+    }
+  ],
+  "providerExecutions": 0,
+  "recordedUTC": "2026-12-06T02:26:02.430727+00:00",
+  "reusedNativeContractSHA256": "419adc39d48975d26c2100d7a2f514f8834ff9e4d5992a8738e333f54e9a1129",
+  "schema": "pure-reading-publishing-retained-qualification/1",
+  "signingCalls": 0,
+  "sourceCommit": "2bcfb264d92a097883c8e7fe177c4573924e2941",
+  "sourceManifest": {
+    "bytes": 5764,
+    "path": "evidence/source-manifest-01.json",
+    "sha256": "9c3eedce8dca6c36d27170f358697694962fc3393f4e5f99a788f1c854f7c126"
+  },
+  "sourceMembers": 28,
+  "status": "ACCEPTED_SCOPED_COMPONENT",
+  "supportedOriginalGraphs": [
+    {
+      "actionCount": 7,
+      "bytes": 5817,
+      "case": "literals",
+      "checkedPriorProducerEdges": 4,
+      "path": "evidence/candidate-01/fixtures/literals_unsigned.shortcut",
+      "sha256": "9bc87ec10860f4ceae89a3ded8e29331ece7a0cff4dadfff480d3ca92ff0c512"
+    },
+    {
+      "actionCount": 19,
+      "bytes": 37060,
+      "case": "references",
+      "checkedPriorProducerEdges": 89,
+      "path": "evidence/candidate-01/fixtures/references_unsigned.shortcut",
+      "sha256": "c1e1b782782b7d5a3e53a33e499b11600a11995d3e1f62cbc75cafd7987f9be2"
+    },
+    {
+      "actionCount": 12,
+      "bytes": 6435,
+      "case": "optional",
+      "checkedPriorProducerEdges": 3,
+      "path": "evidence/candidate-01/fixtures/optional_unsigned.shortcut",
+      "sha256": "a9a7f0276e46001319b506d7fadffa15893fb985a3537817e1c09a34d0ff758a"
+    },
+    {
+      "actionCount": 3,
+      "bytes": 2289,
+      "case": "original-header",
+      "checkedPriorProducerEdges": 1,
+      "path": "evidence/candidate-01/fixtures/original-header_unsigned.shortcut",
+      "sha256": "aeea018db191f5b755770fdb09c4f203fb827a66370a8ed8c5d13cfbdb797998"
+    }
+  ],
+  "totalComponentActions": 29,
+  "totalPriorProducerEdges": 97
+}

@@ -1,0 +1,5 @@
+#include '../reading_publishing.cherri'
+
+const content = "synthetic"
+const state = "Save as Draft"
+purePostToTumblr(content, nil, nil, nil, state)
