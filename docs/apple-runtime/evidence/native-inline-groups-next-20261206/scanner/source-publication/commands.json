@@ -1,0 +1,141 @@
+[
+  {
+    "argv": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "2599ccbab568658c967d34046efefab5a1228b71\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "branch",
+      "--show-current"
+    ],
+    "exit": 0,
+    "stdout": "next/native-inline-groups-4343abda\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": " M ios/CherriApp/Preview/NativeShortcutStructureEdit.swift\n M ios/CherriApp/Preview/NativeStructureSourceRegion.swift\n?? ios/CherriTests/NativeCompactStructureRegionTests.swift\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "diff",
+      "--check",
+      "--",
+      "ios/CherriTests/CherriCompactStructureBridgeTests.swift",
+      "ios/project-compact-structure-acceptance.yml",
+      "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift",
+      "ios/CherriApp/Preview/NativeStructureSourceRegion.swift",
+      "ios/CherriTests/NativeCompactStructureRegionTests.swift"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/next/native-inline-groups-4343abda"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "add",
+      "--",
+      "ios/CherriTests/CherriCompactStructureBridgeTests.swift",
+      "ios/project-compact-structure-acceptance.yml",
+      "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift",
+      "ios/CherriApp/Preview/NativeStructureSourceRegion.swift",
+      "ios/CherriTests/NativeCompactStructureRegionTests.swift"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "commit",
+      "-F",
+      "/Users/m1/builds/cherri-next-inline-groups-4343abda/evidence/source-publication/commit-message.txt"
+    ],
+    "exit": 0,
+    "stdout": "[next/native-inline-groups-4343abda 94497dda] Support compact native control groups with exact source graph proof\n 5 files changed, 323 insertions(+), 4 deletions(-)\n create mode 100644 ios/CherriTests/CherriCompactStructureBridgeTests.swift\n create mode 100644 ios/CherriTests/NativeCompactStructureRegionTests.swift\n create mode 100644 ios/project-compact-structure-acceptance.yml\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "94497dda0da778dc3c0e702ac7242cbc5147db03\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "push",
+      "--porcelain",
+      "origin",
+      "HEAD:refs/heads/next/native-inline-groups-4343abda"
+    ],
+    "exit": 0,
+    "stdout": "To https://github.com/davidpovarsky/cherri.git\n*\tHEAD:refs/heads/next/native-inline-groups-4343abda\t[new branch]\nDone\n",
+    "stderr": "remote: \nremote: Create a pull request for 'next/native-inline-groups-4343abda' on GitHub by visiting:        \nremote:      https://github.com/davidpovarsky/cherri/pull/new/next/native-inline-groups-4343abda        \nremote: \n"
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/next/native-inline-groups-4343abda"
+    ],
+    "exit": 0,
+    "stdout": "94497dda0da778dc3c0e702ac7242cbc5147db03\trefs/heads/next/native-inline-groups-4343abda\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

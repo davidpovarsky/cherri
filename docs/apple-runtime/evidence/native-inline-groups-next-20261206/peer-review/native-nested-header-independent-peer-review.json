@@ -1,0 +1,39 @@
+{
+  "schema": "cherri-independent-source-review/1",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "reviewer": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "task": "1221196704459208",
+  "component": "Compact authored native groups: nested generated Number header proof",
+  "decision": "ACCEPTED_SOURCE_FOR_OWNER_QUALIFICATION",
+  "blockingFindings": [],
+  "source": {
+    "path": "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift",
+    "before": "17764ab3a89a4a43fcaa2405ed11da90a2953cbe018dff33358809640e22152f",
+    "reviewed": "fe8dcc8fabff5e0e81d80754cc12b361230a2f526c8a54a8ebe989d6c6083148",
+    "scanner": "3171df1a8a1117a4dab07b1d9153a5b42355d4913afae7d9dcc8f4de4edc2ca9"
+  },
+  "scope": "Read-only exact source/diff review of the generated-name proof extension; no producer or tests executed by reviewer.",
+  "observations": [
+    "Read the exact24-line bounded diff and the complete surrounding rebase function, group range construction, scope ownership and source-region joins.",
+    "Only complete known native control groups can enter the new proof. Each must be enclosed by an already proved authored group region; the smallest containing native envelope bounds backward traversal.",
+    "A candidate prelude must remain unmapped, ordinary, same-scope, UUID-owning, and used exclusively within the current group. Walking the chain does not promote arbitrary outside owners or ordinary mapped actions.",
+    "Only actual is.workflow.actions.number owners with exact Number/NumberN spelling enter the proven set. The existing global complete ordinal sequence and all-owner set equality remain mandatory.",
+    "Expected owner names and matching typed ActionOutput OutputName references are rebased; unrelated data and scalar types are not normalized. The source still duplicates exact authored bytes, and the unchanged compiler plus complete typed canonical graph verification remains the publication gate.",
+    "Compared pre/post source strings: every byte outside rebaseGeneratedNumberNames is unchanged. The previous compact-scanner peer remains a distinct acceptance record."
+  ],
+  "evidence": {
+    "ownerChangeReceipt": "728454b7fb7e9d358b2eb05f229a83cd184adf006cd8a88245c64d64244784d6",
+    "precompileCorrectionReceipt": "54f42e377ed95479d706c70bc3368c68b83684642bcf2b74811f6db60c5a2907",
+    "intermediateNotExecuted": "1947244632c7b11d630cfaa1051c1b3ef15de776d4fc043eaf3b7410844ed96b",
+    "originalScannerPeer": "ac9d640541562edbf7da9a1ec46b665b7450613725a0a78e8f834560a5398083"
+  },
+  "outsideRebaseFunctionUnchanged": true,
+  "reviewerExecutedTests": false,
+  "reviewerChangedProduction": false,
+  "limitations": [
+    "Owner reported12 original C/Swift tests with10PASS2FAIL and retained graph diagnostics; their raw runtime artifacts were not independently read in this source-only follow-up.",
+    "The fe8dcc8f revision still requires the owner's actual compiler/Swift graph qualification, including unknown outside header/ordinary text/EOF controls. No new compiler, UI or release pass is inferred.",
+    "A lexical/native ownership candidate is not permission to publish a mismatched graph; full exact rebuilt proof must remain mandatory."
+  ],
+  "reviewedAtUTC": "2026-12-06T00:07:25.073613+00:00"
+}

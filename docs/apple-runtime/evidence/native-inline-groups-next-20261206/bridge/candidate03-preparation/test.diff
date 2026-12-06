@@ -1,0 +1,38 @@
+--- 
++++ 
+@@ -97,4 +97,35 @@
+             XCTAssertThrowsError(try editor.plan(.duplicate(group.id)))
+         }
+     }
++
++    func testNestedHeadersPreserveOrdinaryNumberText() async throws {
++        try await duplicate("repeat 2 { if true { text(\"Number1\")\nwait(11) }\ntext(\"Number\") }\n")
++    }
++    func testIncompleteGlobalHeaderOwnershipKeepsStrictProof() async throws {
++        let prefix = "if true { wait(1) } if false { wait(2) }\n"
++        let region = "repeat 2 { if true { wait(11) } }\n"
++        let suffix = "wait(7)\n"
++        let original = try await compile(prefix + region + suffix)
++        let actions = try NativeShortcutAction.decode(original.plist)
++        let group = try XCTUnwrap(actions.first { $0.identifier == "is.workflow.actions.repeat.count" && $0.controlMode == 0 })
++        let editor = try NativeShortcutStructureEditor(compiled: original)
++        let plan = try editor.plan(.duplicate(group.id))
++        XCTAssertEqual(plan.source, prefix + region + region + suffix)
++        let rebuilt = try await compile(try XCTUnwrap(plan.source))
++        // Independently uneditable headers outside the source-owned envelope
++        // cannot authorize guessed global name rebasing.
++        XCTAssertThrowsError(try plan.verify(rebuilt.plist))
++        XCTAssertEqual(original.sourceRequest.source, prefix + region + suffix)
++    }
++    func testCompactFinalLinePreservesMissingNewline() async throws {
++        let source = "wait(9)\nif true { wait(11) }"
++        let original = try await compile(source)
++        let actions = try NativeShortcutAction.decode(original.plist)
++        let group = try XCTUnwrap(actions.first { $0.controlMode == 0 })
++        let editor = try NativeShortcutStructureEditor(compiled: original)
++        let plan = try editor.plan(.duplicate(group.id))
++        XCTAssertEqual(plan.source, "wait(9)\nif true { wait(11) }\nif true { wait(11) }")
++        let rebuilt = try await compile(try XCTUnwrap(plan.source))
++        try plan.verify(rebuilt.plist)
++    }
+ }

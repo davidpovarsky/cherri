@@ -1,0 +1,75 @@
+Test Suite 'All tests' started at 2026-12-06 00:42:58.735.
+Test Suite 'CherriInlineRegionTests.xctest' started at 2026-12-06 00:42:58.745.
+Test Suite 'NativeCompactStructureRegionTests' started at 2026-12-06 00:42:58.746.
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testBindingStaysReadOnly]' started.
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testBindingStaysReadOnly]' passed (0.011 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testCopyInlineStaysReadOnly]' started.
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testCopyInlineStaysReadOnly]' passed (0.000 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testElseIfChain]' started.
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:19: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testElseIfChain] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:19: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testElseIfChain] : XCTAssertEqual failed: ("[]") is not equal to ("["if true { wait(11) } else if false { wait(12) } else { wait(13) }\n"]")
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testElseIfChain]' failed (1.042 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineFor]' started.
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:24: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineFor] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:24: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineFor] : XCTAssertEqual failed: ("[]") is not equal to ("["for item in [\"a\", \"b\"] { text(item) }\n"]")
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineFor]' failed (0.001 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineIf]' started.
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:17: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineIf] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:17: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineIf] : XCTAssertEqual failed: ("[]") is not equal to ("["if true { wait(11) }\n"]")
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineIf]' failed (0.001 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineIfElse]' started.
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:18: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineIfElse] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:18: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineIfElse] : XCTAssertEqual failed: ("[]") is not equal to ("["if true { wait(11) } else { wait(12) }\n"]")
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineIfElse]' failed (0.000 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineMenu]' started.
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:25: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineMenu] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:25: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineMenu] : XCTAssertEqual failed: ("[]") is not equal to ("["menu(\"Pick\") { case \"A\" { wait(11) } case \"B\" { wait(12) } }\n"]")
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineMenu]' failed (0.000 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineRepeat]' started.
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:23: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineRepeat] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:23: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineRepeat] : XCTAssertEqual failed: ("[]") is not equal to ("["repeat 2 { if true { wait(11) } else { wait(12) } }\n"]")
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testInlineRepeat]' failed (0.002 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testMixedClosing]' started.
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:22: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testMixedClosing] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:22: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testMixedClosing] : XCTAssertEqual failed: ("[]") is not equal to ("["if true {\n\twait(11) }\n"]")
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testMixedClosing]' failed (0.002 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testMixedOpening]' started.
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:21: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testMixedOpening] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:21: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testMixedOpening] : XCTAssertEqual failed: ("[]") is not equal to ("["if true { wait(11)\n}\n"]")
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testMixedOpening]' failed (0.001 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testNestedOwnLine]' started.
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:26: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testNestedOwnLine] : XCTAssertEqual failed: ("1") is not equal to ("2")
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:26: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testNestedOwnLine] : XCTAssertEqual failed: ("["repeat 2 {\n\tif true { wait(11) }\n}\n"]") is not equal to ("["repeat 2 {\n\tif true { wait(11) }\n}\n", "\tif true { wait(11) }\n"]")
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testNestedOwnLine]' failed (0.000 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testNextLineBranches]' started.
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:20: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testNextLineBranches] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:20: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testNextLineBranches] : XCTAssertEqual failed: ("[]") is not equal to ("["\tif true { wait(11) }\n\t// branch comment\n\telse if false { wait(12) }\n\telse { wait(13) }\n"]")
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testNextLineBranches]' failed (0.003 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testOriginalDictionaryHeader]' started.
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testOriginalDictionaryHeader]' passed (0.001 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testOriginalMultiline]' started.
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testOriginalMultiline]' passed (0.003 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testQuotedAndCommentedStayReadOnly]' started.
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testQuotedAndCommentedStayReadOnly]' passed (0.000 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testTrailingStatementStaysReadOnly]' started.
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testTrailingStatementStaysReadOnly]' passed (0.001 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testTwoGroupsOneLineStayReadOnly]' started.
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testTwoGroupsOneLineStayReadOnly]' passed (0.000 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testUnbalancedStaysReadOnly]' started.
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testUnbalancedStaysReadOnly]' passed (0.000 seconds).
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testUnicodeCRLF]' started.
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:27: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testUnicodeCRLF] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region/Tests/CherriInlineRegionTests/NativeCompactStructureRegionTests.swift:27: error: -[CherriInlineRegionTests.NativeCompactStructureRegionTests testUnicodeCRLF] : XCTAssertEqual failed: ("[]") is not equal to ("["\tif true { text(\"שלום { } 🍒\") } // preserve\r\n"]")
+Test Case '-[CherriInlineRegionTests.NativeCompactStructureRegionTests testUnicodeCRLF]' failed (0.001 seconds).
+Test Suite 'NativeCompactStructureRegionTests' failed at 2026-12-06 00:42:59.820.
+	 Executed 19 tests, with 22 failures (0 unexpected) in 1.070 (1.075) seconds
+Test Suite 'CherriInlineRegionTests.xctest' failed at 2026-12-06 00:42:59.820.
+	 Executed 19 tests, with 22 failures (0 unexpected) in 1.070 (1.075) seconds
+Test Suite 'All tests' failed at 2026-12-06 00:42:59.820.
+	 Executed 19 tests, with 22 failures (0 unexpected) in 1.070 (1.086) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+Note: Some test targets reported failures:
+  - CherriInlineRegionTests (XCTest)

@@ -1,0 +1,38 @@
+--- 
++++ 
+@@ -394,14 +394,32 @@
+         }
+         func label(_ value: Int) -> String { value == 0 ? "Number" : "Number" + String(value) }
+         var proven = Set<Int>()
+-        for opener in groupRegions.keys {
+-            guard let owned = ranges[opener], owned.lowerBound < opener else { continue }
+-            for index in owned.lowerBound..<opener {
++        let references = try actions.map {
++            try Self.outputReferences(Self.parameters($0), isActionParameters: true)
++        }
++        for (opener, owned) in ranges {
++            guard owned.count > 1,
++                  NativeStructureSourceRegion.Kind(identifier: try Self.identifier(actions[opener])) != nil,
++                  let envelope = groupRegions.keys.compactMap({ ranges[$0] }).filter({
++                      $0.lowerBound <= owned.lowerBound && owned.upperBound <= $0.upperBound
++                  }).min(by: { $0.count < $1.count }) else { continue }
++            // An inner compact header need not have a separately editable line.
++            // Its entire native group must belong to a proved authored region,
++            // and the same unmapped/local/exclusive prelude proof still applies.
++            var start = opener
++            while start > envelope.lowerBound {
++                let index = start - 1
++                guard origins[index] == nil, ordinary.contains(index),
++                      scopes[index] == scopes[opener],
++                      let uuid = try Self.parameters(actions[index])["UUID"] as? String else { break }
++                let users = references.indices.filter { references[$0].contains(uuid.lowercased()) }
++                guard !users.isEmpty, users.allSatisfy({ (start..<owned.upperBound).contains($0) }) else { break }
+                 let params = try Self.parameters(actions[index])
+                 if try Self.identifier(actions[index]) == "is.workflow.actions.number",
+                    let name = params["CustomOutputName"] as? String, ordinal(name) != nil {
+                     proven.insert(index)
+                 }
++                start = index
+             }
+         }
+         var numbered: [(index: Int, ordinal: Int)] = []

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "reviewer": {
+    "agentId": "agent-6844e00fc75b47da96c72b778bd890cb",
+    "task": "/root/compiler_acceptance",
+    "conversationId": "conv-4343abda95674a4aa2f067e7634dc8af"
+  },
+  "component": {
+    "task": "1221196704459208",
+    "workspace": "/Users/m1/builds/cherri-next-inline-groups-4343abda/source",
+    "branch": "next/native-inline-groups-4343abda",
+    "base": "2599ccbab568658c967d34046efefab5a1228b71"
+  },
+  "scope": "Independent read-only source and retained owner execution evidence review. No compiler, Swift, UI, or test execution by reviewer.",
+  "inputs": {
+    "ios/CherriApp/Preview/NativeStructureSourceRegion.swift": "3171df1a8a1117a4dab07b1d9153a5b42355d4913afae7d9dcc8f4de4edc2ca9",
+    "ios/CherriTests/NativeCompactStructureRegionTests.swift": "4ae33b48f457c4f5d73483a895361a01cb399b23db13114141f5a350ffb10d6f",
+    "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift": "17764ab3a89a4a43fcaa2405ed11da90a2953cbe018dff33358809640e22152f"
+  },
+  "observations": [
+    "Read the full 216-line scanner, all 19 unchanged test methods, and exact scanner diff against base. Independently verified each supplied file hash.",
+    "The original multiline pass is preserved. The additive pass selects complete source lines, restricts compact groups to the first real opening brace of the line, and uses original quote/comment-aware brace pairs; unmatched delimiters, strings/comments and ambiguous triple literals remain conservative.",
+    "Conditional chains include their else/else-if branches and intervening comment/whitespace slices. The branch scan rejects malformed/duplicate terminal branches and keeps next-line branch indentation consistent. New source slices preserve UTF-8 bytes and CRLF; no source generation from plist is added.",
+    "Tests include inline If/IfElse/ElseIf, repeat/for/menu, mixed opening/closing layout, nested own-line groups, Hebrew/emoji/CRLF, existing multiline and dictionary header behavior, and conservative binding/trailing-statement/same-line-multiple/copy/unbalanced exclusions.",
+    "Verified the unchanged native planner file matches HEAD byte-for-byte. It still requires same-build map/source/plist/name/document/profile/count binding, unique native-group membership and no external mapped overlap, then recompiles exact authored slices and checks complete typed canonical graph equality before publication.",
+    "Read the retained original raw Darwin Foundation/XCTest logs and independently counted distinct method results. Baseline: 19 methods, 8 PASS/11 FAIL, 22 failed assertions. Candidate01: same 19 methods, 19 PASS, 0 failed assertions. Raw log hashes match both owner receipts."
+  ],
+  "evidence": {
+    "baseline": {
+      "receiptSha256": "ffbb5451dec4c921b194f02231b4d47851a0262339326f17df9c66e26cf01cef",
+      "stdoutSha256": "ee0e5f85fcc88118bfbe6bf0fa5263daa983e8f52ce07f111368e453f17a44df",
+      "exit": 1,
+      "methods": 19,
+      "pass": 8,
+      "fail": 11,
+      "failedAssertions": 22
+    },
+    "candidate": {
+      "receiptSha256": "a730ccb01c7874bfcae06833c9f05c5823913f64f622774cf11e1528e6ecab31",
+      "stdoutSha256": "ec69631a7477000319b74ba6e636baede2bc049fe8635fb768d6cb80b63534a4",
+      "exit": 0,
+      "methods": 19,
+      "pass": 19,
+      "fail": 0,
+      "failedAssertions": 0
+    }
+  },
+  "findings": [],
+  "decision": "ACCEPTED_WITH_BOUNDED_SCOPE",
+  "limitations": [
+    "This is a conservative lexical region locator, not the compiler parser or a claim that every legal compact source form is editable. Complex header braces, unsupported layouts, and ambiguous joins may remain read-only.",
+    "Source-region test acceptance does not constitute native UI, compiler roundtrip, execution, signing, release, or complete product acceptance. Root's separate real C/Swift graph qualification is outside this review and was not rerun.",
+    "The unchanged planner's source ownership and full rebuilt graph proof remain mandatory; the lexical scanner alone cannot authorize publication."
+  ],
+  "reviewedAtUTC": "2026-12-05T23:55:43.554190+00:00"
+}

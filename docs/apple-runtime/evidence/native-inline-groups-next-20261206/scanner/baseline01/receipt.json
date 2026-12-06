@@ -1,0 +1,26 @@
+{
+  "start": "2026-12-05T23:42:33.974289+00:00",
+  "argv": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/cherri-next-inline-groups-4343abda/harness/region",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/b73ac8e01dd71f29aaad901f/swiftpm",
+    "--jobs",
+    "1"
+  ],
+  "source_pins": {
+    "ios/CherriApp/Preview/NativeStructureSourceRegion.swift": "0513d2f4066362864f196793bd72ac8180cff26a4aa04e893e9422ffcd2c02fa",
+    "ios/CherriTests/NativeCompactStructureRegionTests.swift": "4ae33b48f457c4f5d73483a895361a01cb399b23db13114141f5a350ffb10d6f"
+  },
+  "scope": "Actual Darwin Foundation/XCTest source-region component; original source copied byte-exact. No compiler, UI or full acceptance credit.",
+  "exit": 1,
+  "end": "2026-12-05T23:43:01.119232+00:00",
+  "sourceUnchanged": true,
+  "files": {
+    "stdout.log": "ee0e5f85fcc88118bfbe6bf0fa5263daa983e8f52ce07f111368e453f17a44df",
+    "stderr.log": "ad6b24991915f33a1e94699743a722b71c11be49f39b9c626801d9ab5d97e776"
+  }
+}

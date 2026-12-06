@@ -1,0 +1,9 @@
+2026-12-06 00:56:25.203 xcodebuild[3540:65332526] [MT] IDETestOperationsObserverDebug: 17.991 elapsed -- Testing started completed.
+2026-12-06 00:56:25.203 xcodebuild[3540:65332526] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 00:56:25.203 xcodebuild[3540:65332526] [MT] IDETestOperationsObserverDebug: 17.991 sec, +17.991 sec -- end
+Failing tests:
+	CherriCompactStructureBridgeTests.testInlineElseIfChain()
+	CherriCompactStructureBridgeTests.testInlineRepeatWithNestedIf()
+
+** TEST FAILED **
+

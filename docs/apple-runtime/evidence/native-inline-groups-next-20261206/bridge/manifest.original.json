@@ -1,0 +1,130 @@
+{
+  "candidate01/stderr.log": {
+    "sha256": "4590440ad8065be1fd62003a9da1bac81ff1d82616385e6c7cf6c519807c396c",
+    "bytes": 528
+  },
+  "candidate01/stdout.log": {
+    "sha256": "51ccd2350dbc519cd6da59ad2bc0ab7fb46733264ba11156f93f1640e54ea479",
+    "bytes": 136598
+  },
+  "candidate01/inputs.json": {
+    "sha256": "c700aab439f0371125ed278735722319d9934472b465eeded0163e8979af6ab8",
+    "bytes": 1597
+  },
+  "candidate01/pid.json": {
+    "sha256": "36874a9d26b55fcf2941a340711dfc1d93dff22f1c254f17f830b18eedb75c38",
+    "bytes": 56
+  },
+  "candidate01/receipt.json": {
+    "sha256": "bfc50ff4d550b3af7867c19de397db469e6a481ffbfde750b5cbc2eb622cf995",
+    "bytes": 1892
+  },
+  "candidate03/stderr.log": {
+    "sha256": "17972f13971222715bdffdf78d418fc679f0b2923820c3ad5dd3cb497cd821c0",
+    "bytes": 365
+  },
+  "candidate03/stdout.log": {
+    "sha256": "2b558d3817c887178003a26c982244be9a9c96482b5949f1273d2464ace71c57",
+    "bytes": 72207
+  },
+  "candidate03/inputs.json": {
+    "sha256": "8fa78577bdc0c40bb26b5a9795169f225375f9591b71330e47456390b7435039",
+    "bytes": 1754
+  },
+  "candidate03/receipt.json": {
+    "sha256": "2e42c1cb16907f76c0b5f8ff82b57395ba3c225e05ef0a142fce5304d0c765c1",
+    "bytes": 2048
+  },
+  "diagnostic02/test.after.swift": {
+    "sha256": "3a8f5d18f2c049c40c697b6581e90763972b7fa18b557d80063864f59d095a13",
+    "bytes": 5476
+  },
+  "diagnostic02/raw-1-original.plist": {
+    "sha256": "69f7766393d91bfc0bb118705e8e25eada89015f745c12f941564132e02af04c",
+    "bytes": 6000
+  },
+  "diagnostic02/diagnostic-only.diff": {
+    "sha256": "449b311b90d2fdfaf00d3b2c668537b7d8eec7553fd4aa4157b9a587ae00cb82",
+    "bytes": 1076
+  },
+  "diagnostic02/stderr.log": {
+    "sha256": "23b50d81c65e172a3a39d38234b74de6d8015d338faa77094f07a2f4b38439d1",
+    "bytes": 24
+  },
+  "diagnostic02/raw-0-original.plist": {
+    "sha256": "720c382a2b51d96c622358e7d6f2bab76ec13b9a63190962c77093e8d8a59782",
+    "bytes": 7334
+  },
+  "diagnostic02/raw-0-rebuilt.plist": {
+    "sha256": "2ce3e4cd1f293d674266720c779ae5214cfcf809bde7a50afc9f2c1004fd27ae",
+    "bytes": 12148
+  },
+  "diagnostic02/stdout.log": {
+    "sha256": "890fa31ce61e36a0bb4785c506aeaeac774e0ddc911d4ffa134139a55f821ae8",
+    "bytes": 94439
+  },
+  "diagnostic02/raw-1-rebuilt.plist": {
+    "sha256": "f9e3dc4cadeebede2b9497bc5549bd30a0cb7ed104f6429d036095130f9c7e14",
+    "bytes": 9480
+  },
+  "diagnostic02/own-diagnostic-stop.json": {
+    "sha256": "e3114cc26f4ce5110192d02e7b887fff6701280eb68e3451fa7b9efa87cdb6af",
+    "bytes": 531
+  },
+  "diagnostic02/test.before.swift": {
+    "sha256": "746d9625741cc3509f1d4e613eb1e646b57fe22509aa9d5efea889860e49d95f",
+    "bytes": 4949
+  },
+  "diagnostic02/raw-0-expected.plist": {
+    "sha256": "8767d3f8a3b6ee9208cab95dcca2790bed0135d690e61ff3f8c53fe112cdacd4",
+    "bytes": 2537
+  },
+  "diagnostic02/raw-1-expected.plist": {
+    "sha256": "2a8e7d996846035ce0c9f4dd3dc9797d2af23a22767ac694307ed6b7635dcc3d",
+    "bytes": 2359
+  },
+  "diagnostic02/receipt.json": {
+    "sha256": "c756e1a3b90cda77998ccb3e6eb7fab0ee6ae01c34f2f2138166feb6cd497c83",
+    "bytes": 1749
+  },
+  "preparation/commands.json": {
+    "sha256": "3281d4fd217069b07e1e2506d2bab67d2820fa6b35eea75231c63fc8456193f1",
+    "bytes": 3898
+  },
+  "preparation/core-original-copy.json": {
+    "sha256": "b65cfcf50830bfa2ae8492ea162cf018f058ed097ea0888ec66a9b530eb8aa91",
+    "bytes": 566
+  },
+  "preparation/receipt.json": {
+    "sha256": "46c66fb9c16f2620183a9b14d031883424f83fa1f07e2955005428c862644dc4",
+    "bytes": 4785
+  },
+  "candidate03-preparation/test.after.swift": {
+    "sha256": "4502fe306064b6feca4d1518ee08a0a11a8d6188dd9b17f7494c0c308ce2494b",
+    "bytes": 7363
+  },
+  "candidate03-preparation/planner.diff": {
+    "sha256": "f70f212fcc9fce7c75beb1bcbe7e5da8e14984332023115a9274ab39a387ab31",
+    "bytes": 2192
+  },
+  "candidate03-preparation/planner.before.swift": {
+    "sha256": "17764ab3a89a4a43fcaa2405ed11da90a2953cbe018dff33358809640e22152f",
+    "bytes": 32803
+  },
+  "candidate03-preparation/test.diff": {
+    "sha256": "3adff805dd4c4ff87ad35fd6c799c2a4278ca5ee1c1963fa02c560d3bcc53bbf",
+    "bytes": 2041
+  },
+  "candidate03-preparation/test.before.swift": {
+    "sha256": "3a8f5d18f2c049c40c697b6581e90763972b7fa18b557d80063864f59d095a13",
+    "bytes": 5476
+  },
+  "candidate03-preparation/planner.after.swift": {
+    "sha256": "fe8dcc8fabff5e0e81d80754cc12b361230a2f526c8a54a8ebe989d6c6083148",
+    "bytes": 34036
+  },
+  "candidate03-preparation/receipt.json": {
+    "sha256": "27cb7f4f5ca06a978b411572d9c35d92c1e8860737704ac5380b30f5a797144e",
+    "bytes": 738
+  }
+}

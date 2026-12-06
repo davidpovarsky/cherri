@@ -1,0 +1,50 @@
+{
+  "schema": "cherri-next-native-inline-qualification/1",
+  "utc": "2026-12-06T00:42:16.968812+00:00",
+  "sourceCommit": "94497dda0da778dc3c0e702ac7242cbc5147db03",
+  "baseCommit": "2599ccbab568658c967d34046efefab5a1228b71",
+  "sourceSHA256": {
+    "ios/CherriApp/Preview/NativeStructureSourceRegion.swift": "3171df1a8a1117a4dab07b1d9153a5b42355d4913afae7d9dcc8f4de4edc2ca9",
+    "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift": "fe8dcc8fabff5e0e81d80754cc12b361230a2f526c8a54a8ebe989d6c6083148",
+    "ios/CherriTests/NativeCompactStructureRegionTests.swift": "4ae33b48f457c4f5d73483a895361a01cb399b23db13114141f5a350ffb10d6f",
+    "ios/CherriTests/CherriCompactStructureBridgeTests.swift": "4502fe306064b6feca4d1518ee08a0a11a8d6188dd9b17f7494c0c308ce2494b",
+    "ios/project-compact-structure-acceptance.yml": "cb5a89c592bee78b99a965bba3f825062b77ba7df391fa1519a03a251cd8d8e5"
+  },
+  "accepted": {
+    "darwinScannerMethods": 19,
+    "originalSwiftCBridgeMethods": 15,
+    "failures": 0,
+    "skipped": 0
+  },
+  "retainedFailures": {
+    "scannerBaseline": {
+      "passed": 8,
+      "failed": 11,
+      "failedAssertions": 22
+    },
+    "bridgeCandidate01": {
+      "passed": 10,
+      "failed": 2
+    },
+    "bridgeDiagnostic02": {
+      "passed": 0,
+      "failed": 2
+    }
+  },
+  "fullAppUI": {
+    "English": "PASS UI11 81.636 seconds, same production bytes",
+    "Hebrew": "OPEN; subsequent failed-only UI attempts retained separately",
+    "native330": "NOT_RUN"
+  },
+  "encryptedOriginalArchive": {
+    "sha256": "193efea3c11b85d17ae66aa5bfcbf1a48f326641ded468a8ab6623b87cef7767",
+    "bytes": 99081437,
+    "members": 1979,
+    "uploadAndFullRestoreVerified": true,
+    "originalsDeleted": false
+  },
+  "productAcceptance": false,
+  "deviceRuntime": false,
+  "signing": false,
+  "release": false
+}

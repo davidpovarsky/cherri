@@ -1,0 +1,50 @@
+{
+  "start": "2026-12-06T00:07:50.572109+00:00",
+  "argv": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/cherri-next-inline-bridge-4343abda/source",
+    "--project",
+    "CherriNEXTCompactStructure",
+    "--profile",
+    "ios-simulator-debug",
+    "--need-gib",
+    "2",
+    "--",
+    "-project",
+    "ios/CherriCompactStructureAcceptance.xcodeproj",
+    "-scheme",
+    "CherriCompactStructureAcceptance",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "platform=iOS Simulator,id=EBEA32B8-97AE-4B4B-89B8-9B0AC97B34F7",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "2",
+    "-resultBundlePath",
+    "/Users/m1/builds/cherri-next-inline-bridge-4343abda/evidence/candidate03/tests.xcresult",
+    "-collect-test-diagnostics",
+    "never",
+    "test"
+  ],
+  "pins": {
+    "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift": "fe8dcc8fabff5e0e81d80754cc12b361230a2f526c8a54a8ebe989d6c6083148",
+    "ios/CherriApp/Preview/NativeStructureSourceRegion.swift": "3171df1a8a1117a4dab07b1d9153a5b42355d4913afae7d9dcc8f4de4edc2ca9",
+    "ios/CherriTests/CherriCompactStructureBridgeTests.swift": "4502fe306064b6feca4d1518ee08a0a11a8d6188dd9b17f7494c0c308ce2494b",
+    "ios/project-compact-structure-acceptance.yml": "cb5a89c592bee78b99a965bba3f825062b77ba7df391fa1519a03a251cd8d8e5"
+  },
+  "originalCoreSHA256": "12aeb6f6a7f9b56437c6f9ff94d44c37f335778e51dab706c074dd569ce772c6",
+  "scope": "15 actual originalC/Swift methods, unchanged12 assertions plus3 safety/EOF controls",
+  "evidencePolicy": "All original test logs, raw compiler plists, attachments, xcresult retained; only optional verbose postfailure system diagnostics disabled after documented180s orphan in diagnostic02.",
+  "exit": 0,
+  "timedOut": false,
+  "end": "2026-12-06T00:08:09.842180+00:00",
+  "sourceUnchanged": true,
+  "logs": {
+    "stdout.log": "2b558d3817c887178003a26c982244be9a9c96482b5949f1273d2464ace71c57",
+    "stderr.log": "17972f13971222715bdffdf78d418fc679f0b2923820c3ad5dd3cb497cd821c0"
+  }
+}
