@@ -23,6 +23,11 @@ func p10NativeReferenceFixture(actionName string, p catalogParameter) (string, b
 	case "entity", "arrayEntity", "arrayFile":
 		return "ShortcutInput", true
 	}
+	// Shortcuts original shortcut/folder/file helpers accept the retained input carrier.
+	switch appleShortcutsWorkflowParameterProfile(identifier, p.Key) {
+	case "entity", "file", "arrayEntity":
+		return "ShortcutInput", true
+	}
 	profiles := []string{
 		appleMailWorkflowParameterProfile(identifier, p.Key),
 		appleMapsNavigationParameterProfile(identifier, p.Key),

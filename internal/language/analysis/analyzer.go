@@ -1766,6 +1766,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 	a.resolvedActions[call] = actionSchema
 	a.setEditorAction(call, actionSchema)
 	a.checkTargetVersion(actionSchema, callName, call.Span)
+	a.checkAppleShortcutsWorkflowTarget(actionSchema.AppleIdentifier, call)
 	if a.hasExplicitTarget {
 		for _, target := range a.targets {
 			tl := strings.ToLower(target)
@@ -1835,6 +1836,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 			a.checkAppleSafariWorkflowReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			a.checkApplePreviewWorkflowReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			a.checkAppleFreeformWorkflowReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
+			a.checkAppleShortcutsWorkflowReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			argType := unwrapDynamicOptional(a.analyzeSetupArgument(actionSchema, primParam, call.PrimaryArg, scope, callName))
 			a.loopResultCountBody = previousLoopResultBody
 			if isVoidValue(argType) {
@@ -1921,6 +1923,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 		a.checkAppleSafariWorkflowReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		a.checkApplePreviewWorkflowReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		a.checkAppleFreeformWorkflowReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
+		a.checkAppleShortcutsWorkflowReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		argType := unwrapDynamicOptional(a.analyzeSetupArgument(actionSchema, param, nArg.Value, scope, callName))
 		if isVoidValue(argType) {
 			a.error(CodeArgumentType, nArg.Value.NodeSpan(), "Void cannot be passed as an argument value")

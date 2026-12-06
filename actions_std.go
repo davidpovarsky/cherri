@@ -75,6 +75,14 @@ func actionInstanceUUID() map[string]any {
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
+	"addShortcutToHomeScreen": newAppleShortcutsWorkflowAction("AddShortcutToHomeScreenAction"),
+	"changeShortcutIcon":      newAppleShortcutsWorkflowAction("ChangeShortcutIconAction"),
+	"getShortcutAttribute":    newAppleShortcutsWorkflowAction("GetShortcutAttributesAction"),
+	"moveShortcutsToFolder":   newAppleShortcutsWorkflowAction("MoveShortcutToFolderAction"),
+	"openShortcutsFolder":     newAppleShortcutsWorkflowAction("OpenNavigationDestinationAction"),
+	"renameShortcut":          newAppleShortcutsWorkflowAction("RenameShortcutAction"),
+	"setShortcutAttribute":    newAppleShortcutsWorkflowAction("SetShortcutAttributesAction"),
+
 	"addFreeformItem":             newAppleFreeformWorkflowAction("CRLAddItemToBoardIntent"),
 	"addFreeformStickyNote":       newAppleFreeformWorkflowAction("CRLAddStickyNoteToBoardIntent"),
 	"addFreeformText":             newAppleFreeformWorkflowAction("CRLAddTextToBoardIntent"),
