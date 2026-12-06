@@ -172,7 +172,7 @@ struct WorkspaceView: View {
             invalidateProviderResults()
         }
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
+            ToolbarItem(id: "workspace.layout", placement: .topBarLeading) {
                 Menu {
                     ForEach(CherriWorkspaceDisplayMode.allCases) { mode in
                         Button {
@@ -204,7 +204,7 @@ struct WorkspaceView: View {
                 .accessibilityIdentifier("workspaceDisplayModeMenu")
                 .accessibilityValue(Text(displayMode.title, tableName: "WorkspaceLayout"))
             }
-            ToolbarItemGroup(placement: .topBarTrailing) {
+            ToolbarItem(id: "workspace.build", placement: .topBarTrailing) {
                 Button {
                     Task { await build(signed: false) }
                 } label: {
@@ -212,7 +212,9 @@ struct WorkspaceView: View {
                 }
                 .accessibilityIdentifier("buildButton")
                 .disabled(isBusy || currentProviderBuildIssue != nil)
+            }
 
+            ToolbarItem(id: "workspace.sign", placement: .topBarTrailing) {
                 Button {
                     showSigningConfirmation = true
                 } label: {
@@ -220,14 +222,20 @@ struct WorkspaceView: View {
                 }
                 .accessibilityIdentifier("signButton")
                 .disabled(isBusy || currentProviderBuildIssue != nil)
+            }
 
-                if let signedURL {
+            if let signedURL {
+                ToolbarItem(id: "workspace.share", placement: .topBarTrailing) {
                     ShareLink(item: signedURL) {
                         Label("Share", systemImage: "square.and.arrow.up")
                     }
                     .accessibilityIdentifier("shareSignedShortcutButton")
                 }
+            }
 
+            // Preserve the native menu's identity while editor history changes
+            // and UIKit moves individual controls into or out of its overflow.
+            ToolbarItem(id: "workspace.options", placement: .topBarTrailing) {
                 Menu {
                     Button { sourceEditor.undo() } label: {
                         Label("Undo Source Edit", systemImage: "arrow.uturn.backward")
