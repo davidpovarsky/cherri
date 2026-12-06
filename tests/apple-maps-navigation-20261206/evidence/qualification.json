@@ -1,0 +1,461 @@
+{
+  "acceptedLatestIdentityUnion": {
+    "identitiesIncludingParents": 617,
+    "methods": 13,
+    "notOneFullFinalRun": true,
+    "originalSHA256": "9eaffad913850ba8ee6e2c84a60e6619556f41c55ea8a520a723d2b8b2845bae",
+    "strictFullTreeCells": 480,
+    "unresolved": 0
+  },
+  "actualCohorts": [
+    {
+      "fail": 9,
+      "name": "Mac missingAPIbaseline",
+      "originalReceiptSHA256": "2657b6ed3439d38ce9e0c5a830b5e43a4aac6f5f9526ed1c6f46070ba4f39b75",
+      "producerExit": "UNKNOWN_OUTER_CONTROLLER_TIMEOUT",
+      "run": 9
+    },
+    {
+      "fail": 17,
+      "name": "Mac causal",
+      "originalReceiptSHA256": "b5384f5ef3696fd572c6ff2f51df28f0b877d08ecf057751421ca267f169b005",
+      "pass": 101,
+      "run": 118
+    },
+    {
+      "commands": 0,
+      "name": "Mac resourceadmission",
+      "originalReceiptSHA256": "13a961293e8e29a01c8102af3daec3699db9f2d8700b06651612f217cdb7a421",
+      "testEvents": 0
+    },
+    {
+      "commandExits": [
+        1,
+        1,
+        1
+      ],
+      "name": "Linux snapshotsetup",
+      "originalReceiptSHA256": "7b6884405d0792a3f3f49d4d68c7d7e31f3d1dfe1c29d7bc3c2c5adc36d448e0",
+      "testEvents": 0
+    },
+    {
+      "name": "Linux originalRSSstop",
+      "originalReceiptSHA256": "08158a5d9a278bfd8ba1f3620c992d1db5035816b344583d9dd0baa6dd0eefa3",
+      "testEvents": 0
+    },
+    {
+      "actualSourceInputsUnchanged": 1347,
+      "commandExits": [
+        0,
+        0,
+        0
+      ],
+      "fail": 0,
+      "name": "Linux focused05",
+      "originalReceiptSHA256": "ef07895f88ba7acf56b8ac4eabac48ffc1c9a7d526b3b3b3a2ec44f73af981c2",
+      "pass": 596,
+      "run": 596,
+      "skip": 0,
+      "strict": 480
+    }
+  ],
+  "archive": {
+    "allMembersByteVerified": true,
+    "bytes": 1266293,
+    "members": 144,
+    "originalMembers": 129,
+    "projectionMembers": 15,
+    "sha256": "7e58d0928f40bdc612baff858ddddf6fff05d189a8a3c0dcf29160c19673f76a"
+  },
+  "beforePeerQualificationSHA256": "3c8bccb3a4b8e4044f439c336e0d302afee552e8e2d99e000fd91e6b2397658a",
+  "bounds": [
+    "Named arrays accept references or explicitempty[] only; no nonemptyliteralentity/enum arrays.",
+    "OpenWhenRun excluded fromnamedauthoring; originalexactimport preservesunqualifiedwire.",
+    "Nativeconstructor acceptance doesnotproveprovider/runtimeinputcompatibility.",
+    "NoMapslaunch/navigation/location/entity/optionsquery/provideraction/signing/deviceexecution.",
+    "GeneralCI56/179/integration/release remainoriginalowner gates."
+  ],
+  "catalog": {
+    "current": 610,
+    "existingMapsLocationAPIsPreserved": 11,
+    "newActions": 3,
+    "priorUnchanged": 607,
+    "qualifiedFields": 9
+  },
+  "independentReview": {
+    "decision": "ACCEPT_COMPONENT_SCOPE",
+    "path": "independent-review.json",
+    "reviewerProductExecutions": 0,
+    "sha256": "d1208acabf4a10189a8c4955399bc518d26add0bbb18413fea65e0344e7a0561"
+  },
+  "nativeQualification": {
+    "phase01": {
+      "descriptors": 3,
+      "helpers": 9,
+      "originalOutputSHA256": "d10bea6b40ca797fe12bee8414b73c4ff0273bccdff06e4d054422d8130543bc",
+      "scalarStates": 6
+    },
+    "phase02": {
+      "additionalText": 2,
+      "attempts": 55,
+      "emptyArrays": 5,
+      "inverseNil": 1,
+      "linkValueExceptions": 20,
+      "originalOutputSHA256": "8519fda19c3f160811287886095d3a6250208ec0c72bd00ba9f11b14d00cf1cf",
+      "references": 27,
+      "validTypedExact": 34
+    },
+    "phase03": {
+      "classMetadataOnly": 5,
+      "constructors": 0,
+      "originalOutputSHA256": "e713d2916a7292c0d93f68ced9397960b59b9fdeecd7d88d41c0fc3cd580184b"
+    },
+    "phase04": {
+      "diagnosisSHA256": "e24cb74b0f9d62c56210917d76eb3ccc263b7682eea58ddf886dcf74c716c553",
+      "inverseValid": 0,
+      "inverses": 20,
+      "members": 48,
+      "originalOutputSHA256": "c86e7219481de412afb4f0ede955d729072db38c5fad189983c71222c90b8b84",
+      "singletonArraysSerializedAsStrings": 16,
+      "status": "NOT_QUALIFIED",
+      "typedExactWholeArrays": 4,
+      "valid": 0,
+      "wholeArrays": 20
+    }
+  },
+  "noReplayAtPackaging": true,
+  "ordinaryCLI": {
+    "binary": {
+      "bytes": 28579234,
+      "path": "/mnt/development/cherri-next-apple-maps-4343abda/bin/cherri-apple-maps-final-07",
+      "sha256": "1411b9e81adc1bac29097bab04df3424bc744da62da840a25d41cc37d32d2273"
+    },
+    "commandExits": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "commands": 5,
+    "completeTypedActionArrayEquality": true,
+    "nativeProviderExecution": false,
+    "originalReceiptSHA256": "5c60651d21a8fa0c8b373cffd1f1d32b1cd8ecf4dc47a1f580fa7c6a85a12541",
+    "products": [
+      {
+        "actionCount": 4,
+        "bytes": 5449,
+        "completeTypedActionTreeEqual": true,
+        "descriptorsExact": true,
+        "fixture": "/mnt/development/cherri-next-apple-maps-4343abda/evidence/cli-proposal-07/inputs/reference-workflow-legacy.cherri",
+        "fixtureSHA256": "d9a1361e1a78c158dab3578fb3db2418591a472d8a703af340eb693afd77f61c",
+        "mapsActionCount": 3,
+        "mapsFieldCount": 9,
+        "mode": "legacy",
+        "nativeExecution": false,
+        "output": "/mnt/development/cherri-next-apple-maps-4343abda/evidence/final-cli-07/outputs/reference-workflow-legacy.shortcut",
+        "parameterPresenceExact": true,
+        "realProducerEdges": [
+          {
+            "consumerIndex": 1,
+            "parameter": "origin",
+            "producerIndex": 0,
+            "producerUUID": "3613162c-ecc4-4b71-b1fb-8b7016274ddc"
+          },
+          {
+            "consumerIndex": 1,
+            "parameter": "destinations",
+            "producerIndex": 0,
+            "producerUUID": "3613162c-ecc4-4b71-b1fb-8b7016274ddc"
+          },
+          {
+            "consumerIndex": 2,
+            "parameter": "navigation",
+            "producerIndex": 1,
+            "producerUUID": "a44f8a3c-f258-4776-b536-f32200f315e5"
+          },
+          {
+            "consumerIndex": 2,
+            "parameter": "waypoints",
+            "producerIndex": 0,
+            "producerUUID": "3613162c-ecc4-4b71-b1fb-8b7016274ddc"
+          },
+          {
+            "consumerIndex": 3,
+            "parameter": "places",
+            "producerIndex": 0,
+            "producerUUID": "3613162c-ecc4-4b71-b1fb-8b7016274ddc"
+          }
+        ],
+        "sha256": "8e088552d30e002f31781e1330c708add49b669be21f3dad40dd8c85c88dc438"
+      },
+      {
+        "actionCount": 5,
+        "bytes": 6863,
+        "completeTypedActionTreeEqual": true,
+        "descriptorsExact": true,
+        "fixture": "/mnt/development/cherri-next-apple-maps-4343abda/evidence/cli-proposal-07/inputs/reference-workflow-v2.cherri",
+        "fixtureSHA256": "87a1c7691b2e5b45ab1610171693bb311ed88d65d691f84ff9fd442b0ded1bf6",
+        "mapsActionCount": 3,
+        "mapsFieldCount": 9,
+        "mode": "v2",
+        "nativeExecution": false,
+        "output": "/mnt/development/cherri-next-apple-maps-4343abda/evidence/final-cli-07/outputs/reference-workflow-v2.shortcut",
+        "parameterPresenceExact": true,
+        "realProducerEdges": [
+          {
+            "consumerIndex": 1,
+            "parameter": "origin",
+            "producerIndex": 0,
+            "producerUUID": "08878919-4952-4F11-981A-2C952F4859FA"
+          },
+          {
+            "consumerIndex": 1,
+            "parameter": "destinations",
+            "producerIndex": 0,
+            "producerUUID": "08878919-4952-4F11-981A-2C952F4859FA"
+          },
+          {
+            "consumerIndex": 2,
+            "parameter": "navigation",
+            "producerIndex": 1,
+            "producerUUID": "E5D1B64D-64F5-46CE-924A-2AD224CBEF03"
+          },
+          {
+            "consumerIndex": 2,
+            "parameter": "waypoints",
+            "producerIndex": 0,
+            "producerUUID": "08878919-4952-4F11-981A-2C952F4859FA"
+          },
+          {
+            "consumerIndex": 3,
+            "parameter": "places",
+            "producerIndex": 0,
+            "producerUUID": "08878919-4952-4F11-981A-2C952F4859FA"
+          }
+        ],
+        "sha256": "80d9cc3b96912d0b3e22f1d862a99a8dca7fced2a0411d42de405726cddac8be"
+      }
+    ]
+  },
+  "originalFourTestBodiesUnchanged": {
+    "TestAppleMapsNavigationNamedAuthoring": true,
+    "TestAppleMapsNavigationPrePromotionBoundary": true,
+    "TestAppleMapsNavigationTransportationCarrier": true,
+    "TestAppleMapsNavigationTransportationNaturalImport": true
+  },
+  "platforms": {
+    "causal": "Go1.26.5 darwin/arm64",
+    "focusedAndCLI": "Go1.24.13 linux/amd64",
+    "native": "Recorded originalmacOS27 host; no cross-platformclaim"
+  },
+  "publicProjections": [
+    {
+      "member": "projections/baseline-recovery.public-projection.json",
+      "omittedJSONPointers": [],
+      "originalSHA256": "2657b6ed3439d38ce9e0c5a830b5e43a4aac6f5f9526ed1c6f46070ba4f39b75",
+      "projectionSHA256": "abb1e202cf2ee898185004a0d1df6838afb93ccf4053fc688d9a02fed62bf8bb"
+    },
+    {
+      "member": "projections/causal.public-projection.json",
+      "omittedJSONPointers": [],
+      "originalSHA256": "b5384f5ef3696fd572c6ff2f51df28f0b877d08ecf057751421ca267f169b005",
+      "projectionSHA256": "47759f1792d7eed40937d373186b7e44b484a5758d8a32be8dc9ad1a0aa6eebe"
+    },
+    {
+      "member": "projections/mac-admission-stop.public-projection.json",
+      "omittedJSONPointers": [],
+      "originalSHA256": "13a961293e8e29a01c8102af3daec3699db9f2d8700b06651612f217cdb7a421",
+      "projectionSHA256": "dd1b8b401a5fce56992d3c1b3686bfc08fae125ad890dbdd08d393a526664cfb"
+    },
+    {
+      "member": "projections/catalog-seam.public-projection.json",
+      "omittedJSONPointers": [
+        "/changes/action.go/after",
+        "/changes/text_parameter_codec.go/after"
+      ],
+      "originalSHA256": "16ab4fbe772809c1105f9110ca446b52cfc19783212b53ef80955f17097253d6",
+      "projectionSHA256": "0dff8799154f48f53afdbac11d304f80da2d51c5dd04dd5dd302548aa37cbfac"
+    },
+    {
+      "member": "projections/compiler-seam.public-projection.json",
+      "omittedJSONPointers": [
+        "/changed/0/after",
+        "/changed/1/after",
+        "/changed/2/after"
+      ],
+      "originalSHA256": "422079ef5fa6a5b3d0dce8d63b7f6ccc60a637f83477f5dffabcf869e3d169d5",
+      "projectionSHA256": "f1e1d9a2c186cf7e71536665f29b404b0c4a04b0d07e8e5ffaec3bafcfecee51"
+    },
+    {
+      "member": "projections/native01.public-projection.json",
+      "omittedJSONPointers": [
+        "/files/heartbeat-admission.private.json",
+        "/privateAdmissionSHA256",
+        "/sampledNativePeakRSSBytes"
+      ],
+      "originalSHA256": "aaeb7816249aa4a73f21fed2844eca83164b558b9e80e05535eb3ee5a6854724",
+      "projectionSHA256": "ad9ccdf3961a8cd91fe511b31200270eb0c1954b33153865c87701526b13274b"
+    },
+    {
+      "member": "projections/native02.public-projection.json",
+      "omittedJSONPointers": [
+        "/privateAdmissionSHA256",
+        "/sampledNativePeakRSSBytes"
+      ],
+      "originalSHA256": "b9ffe2168c1ab127359ea25cba28c418c778d9f581d3a3992859f2273ecff9d3",
+      "projectionSHA256": "f82097ca255f044336d44ae63f7f79a7b152e4b36901b0b3b086429696f5ee35"
+    },
+    {
+      "member": "projections/native03-admission-stop.public-projection.json",
+      "omittedJSONPointers": [],
+      "originalSHA256": "0de60a75770406c86145e2a9ad125c038a475ec200d5d76b15f96f0383ee7620",
+      "projectionSHA256": "e26f1eed25fa440137102a6559040a950c902da389fce00bfad2697e206c012c"
+    },
+    {
+      "member": "projections/native03.public-projection.json",
+      "omittedJSONPointers": [
+        "/files/lease.started.json",
+        "/sampledNativePeakRSSBytes"
+      ],
+      "originalSHA256": "f84e1b32233a61fa4834fbb4bd43da7aa5a892f150ce4a6464c5b5a936fce43a",
+      "projectionSHA256": "2ffb5f0e54f0871f4a4b7d4cd1ea39040eac1bf12f423df28c12f7582a74d3a4"
+    },
+    {
+      "member": "projections/native04-admission-stop.public-projection.json",
+      "omittedJSONPointers": [],
+      "originalSHA256": "15328e5998399cf1b06b3e8f7788efc5587236192f63bf8eda56cce6e515fea0",
+      "projectionSHA256": "68e3e1a19e3995a6f973b3d19d2d185af1d18e4faf70a68067cbd7b34738ff14"
+    },
+    {
+      "member": "projections/native04.public-projection.json",
+      "omittedJSONPointers": [
+        "/files/lease.started.json",
+        "/sampledNativePeakRSSBytes"
+      ],
+      "originalSHA256": "23ba3a99f7a27a7ef584bf9d307f255efd35ba890447ac2691abad0ef47b8534",
+      "projectionSHA256": "6dfcb989bd355d33c6eb91db0a779acada4a565b9f6a4bb80d0199cf7e78489b"
+    },
+    {
+      "member": "projections/linux-setup03.public-projection.json",
+      "omittedJSONPointers": [
+        "/commands/0/cwd",
+        "/commands/0/memoryCapBytes",
+        "/commands/0/ownDiskBudgetBytes",
+        "/commands/0/ownDiskPeakBytes",
+        "/commands/0/peakProcessGroupRSSBytes",
+        "/commands/0/pid",
+        "/commands/1/cwd",
+        "/commands/1/memoryCapBytes",
+        "/commands/1/ownDiskBudgetBytes",
+        "/commands/1/ownDiskPeakBytes",
+        "/commands/1/peakProcessGroupRSSBytes",
+        "/commands/1/pid",
+        "/commands/2/cwd",
+        "/commands/2/memoryCapBytes",
+        "/commands/2/ownDiskBudgetBytes",
+        "/commands/2/ownDiskPeakBytes",
+        "/commands/2/peakProcessGroupRSSBytes",
+        "/commands/2/pid",
+        "/files/lease.current.json",
+        "/macAdmissionCommands",
+        "/macAdmissionReceipt"
+      ],
+      "originalSHA256": "7b6884405d0792a3f3f49d4d68c7d7e31f3d1dfe1c29d7bc3c2c5adc36d448e0",
+      "projectionSHA256": "c6914c2b533dbaa83fe20e2469c016a745126b3f95e3028e473ec9dcf828c76d"
+    },
+    {
+      "member": "projections/linux-memory04.public-projection.json",
+      "omittedJSONPointers": [
+        "/commands/0/cwd",
+        "/commands/0/memoryCapBytes",
+        "/commands/0/ownDiskBudgetBytes",
+        "/commands/0/ownDiskPeakBytes",
+        "/commands/0/peakProcessGroupRSSBytes",
+        "/commands/0/pid",
+        "/files/lease.current.json",
+        "/macAdmissionCommands",
+        "/macAdmissionReceipt"
+      ],
+      "originalSHA256": "08158a5d9a278bfd8ba1f3620c992d1db5035816b344583d9dd0baa6dd0eefa3",
+      "projectionSHA256": "e741ea08c7320af810e58d43995485eb273b02faa048c0c831858f7c18efa886"
+    },
+    {
+      "member": "projections/linux-focused05.public-projection.json",
+      "omittedJSONPointers": [
+        "/commands/0/cwd",
+        "/commands/0/memoryCapBytes",
+        "/commands/0/ownDiskBudgetBytes",
+        "/commands/0/ownDiskPeakBytes",
+        "/commands/0/peakProcessGroupRSSBytes",
+        "/commands/0/pid",
+        "/commands/1/cwd",
+        "/commands/1/memoryCapBytes",
+        "/commands/1/ownDiskBudgetBytes",
+        "/commands/1/ownDiskPeakBytes",
+        "/commands/1/peakProcessGroupRSSBytes",
+        "/commands/1/pid",
+        "/commands/2/cwd",
+        "/commands/2/memoryCapBytes",
+        "/commands/2/ownDiskBudgetBytes",
+        "/commands/2/ownDiskPeakBytes",
+        "/commands/2/peakProcessGroupRSSBytes",
+        "/commands/2/pid",
+        "/files/lease.current.json",
+        "/macAdmissionCommands",
+        "/macAdmissionReceipt"
+      ],
+      "originalSHA256": "ef07895f88ba7acf56b8ac4eabac48ffc1c9a7d526b3b3b3a2ec44f73af981c2",
+      "projectionSHA256": "993835e6e850ae49c4387068bf4a8138e19d2cdd8cb3c6f2959e00a80392831e"
+    },
+    {
+      "member": "projections/linux-cli07.public-projection.json",
+      "omittedJSONPointers": [
+        "/commands/0/cwd",
+        "/commands/0/memoryCapBytes",
+        "/commands/0/ownDiskBudgetBytes",
+        "/commands/0/ownDiskPeakBytes",
+        "/commands/0/peakProcessGroupRSSBytes",
+        "/commands/0/pid",
+        "/commands/1/cwd",
+        "/commands/1/memoryCapBytes",
+        "/commands/1/ownDiskBudgetBytes",
+        "/commands/1/ownDiskPeakBytes",
+        "/commands/1/peakProcessGroupRSSBytes",
+        "/commands/1/pid",
+        "/commands/2/cwd",
+        "/commands/2/memoryCapBytes",
+        "/commands/2/ownDiskBudgetBytes",
+        "/commands/2/ownDiskPeakBytes",
+        "/commands/2/peakProcessGroupRSSBytes",
+        "/commands/2/pid",
+        "/commands/3/cwd",
+        "/commands/3/memoryCapBytes",
+        "/commands/3/ownDiskBudgetBytes",
+        "/commands/3/ownDiskPeakBytes",
+        "/commands/3/peakProcessGroupRSSBytes",
+        "/commands/3/pid",
+        "/commands/4/cwd",
+        "/commands/4/memoryCapBytes",
+        "/commands/4/ownDiskBudgetBytes",
+        "/commands/4/ownDiskPeakBytes",
+        "/commands/4/peakProcessGroupRSSBytes",
+        "/commands/4/pid",
+        "/files/lease.current.json"
+      ],
+      "originalSHA256": "5c60651d21a8fa0c8b373cffd1f1d32b1cd8ecf4dc47a1f580fa7c6a85a12541",
+      "projectionSHA256": "2f3159be58b05616056d065983eec488d37813e1adcc0da652519bcc756ed763"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceCommit": "095fa39e7e14d14f7a4fa53f544f4f6bc4b1b428",
+  "sourceManifestSHA256": "80c144315bb9d7d724695278b66d816a21a520c5127494e2b607f44984f507a4",
+  "sourceSnapshotMapping": {
+    "actualLinuxComponentFiles": 11,
+    "actualLinuxExecutionInputs": 1347,
+    "externalCLIInputs": 2,
+    "macContextPins": 14,
+    "mappingSHA256": "8383545092d70a08102ff6f6e5852642ab2ff13924ad618872a3f875d2bd11dd"
+  },
+  "status": "ACCEPTED_SCOPED_COMPONENT"
+}
