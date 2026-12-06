@@ -79,6 +79,41 @@ static BOOL nothingParametersAdded(Class actual, NSDictionary *original, NSDicti
 static NSDictionary *difference(NSString *surface, NSUInteger index) {
     return @{@"surface":surface, @"index":@(index), @"rule":NothingParameterRule};
 }
+// Diagnostic-only output for the first rejected native serialization.
+// This records observed values before the original strict rejection; it does
+// not normalize them, admit the graph, open the database, or report Apple AX.
+static void reportRejectedSerialization(NSUInteger index, Class actual,
+                                        NSString *identifier, id stored, id native) {
+    @try {
+        NSDictionary *diagnostic = @{
+            @"schema":@"cherri-rejected-native-action-serialization/1",
+            @"evidenceScope":@"IN_MEMORY_NATIVE_MODEL_REJECTION",
+            @"originalWitnessSourceSHA256":@"ce49032981ae426a81082c5b0271613e08d9a998ab5ce139944a04348f35e360",
+            @"index":@(index), @"nativeClass":NSStringFromClass(actual),
+            @"identifier":identifier,
+            @"storedActionPlistBase64":binaryPlist(stored),
+            @"nativeActionPlistBase64":binaryPlist(native),
+            @"storedEqualNative":@NO, @"originalNothingRuleAllowed":@NO,
+            @"nativeModelAccepted":@NO, @"originalImportAccepted":@NO,
+            @"observedAppleAX":@NO, @"workflowExecuted":@NO,
+            @"databaseOpened":@NO
+        };
+        NSError *error = nil;
+        NSData *encoded = [NSJSONSerialization dataWithJSONObject:diagnostic
+            options:NSJSONWritingSortedKeys error:&error];
+        if (encoded != nil && error == nil && encoded.length <= 256 * 1024) {
+            fputs("NATIVE_ACTION_MODEL_DIAGNOSTIC: ", stderr);
+            fwrite(encoded.bytes, 1, encoded.length, stderr);
+            fputc('\n', stderr);
+            fflush(stderr);
+        } else {
+            fputs("NATIVE_ACTION_DIAGNOSTIC_UNAVAILABLE: bounded JSON required\n", stderr);
+        }
+    } @catch (NSException *error) {
+        // A failed diagnostic must not mask or relax the original rejection.
+        fputs("NATIVE_ACTION_DIAGNOSTIC_UNAVAILABLE: property list encoding failed\n", stderr);
+    }
+}
 int main(int argc, const char **argv) {
     @autoreleasepool {
         @try {
@@ -161,6 +196,8 @@ int main(int argc, const char **argv) {
                      @"native action identifier mismatch");
                 NSDictionary *value = get(action, "serializedRepresentation");
                 BOOL equal = [value isKindOfClass:NSDictionary.class] && [value isEqual:stored[index]];
+                if (!equal && !nothingParametersAdded(actual, stored[index], value))
+                    reportRejectedSerialization(index, actual, identifier, stored[index], value);
                 need(equal || nothingParametersAdded(actual, stored[index], value),
                      @"native action serialization mismatch");
                 if (!equal) [differences addObject:difference(@"nativeSerializedActions", index)];
