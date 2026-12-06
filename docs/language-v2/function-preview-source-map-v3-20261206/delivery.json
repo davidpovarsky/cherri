@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-06T02:45:31.311135+00:00",
+  "product_commit": "4e60318efc0f7bd29973cf8e82aa57e43950e232",
+  "product_tree": "dfc6fe748de45ec6fbfbe6882bb0a58d1f2f8687",
+  "base": "3a67e1c622f27923df09487dbd97cf7e38f9f9f2",
+  "branch": "next/compiler-function-origins-4343abda",
+  "agent_id": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "source_manifest_sha256": "e23dda0277ac90cca1f150740baa47b5b68c0384055a4c8828b5bc572b3db196",
+  "qualification_sha256": "e4e98e163bcb3bfdbb2e42b4919d46f92ba5bdd56e8ca06b246aed4e481f3022",
+  "accepted_counts": {
+    "new_distinct": 100,
+    "original_compatibility_distinct": 37,
+    "total_distinct": 137,
+    "top_level_methods": 21
+  },
+  "incremental": true,
+  "peer": {
+    "independent-review.json": "bcffe65aab645f79f1a1283c35b704ea5b734fe1c18e2b78902e17ea5e6245d1",
+    "retained-audit.json": "5c139ae2b30043c9a4b1d7c510120b4807d1189ff3e516a80923adb276fc4570"
+  },
+  "archive": {
+    "path": "originals.tar.gz",
+    "sha256": "6a47741021ca10aaf283d3a4b35bd7d12f4f14c315491f0ff7b9ef1624b3f9d2",
+    "bytes": 1080958,
+    "members": 134,
+    "manifest_originals": 133,
+    "original_bytes": 4044708,
+    "all_members_restored_and_rehashed": true,
+    "restored_path": "/mnt/development/cherri-next-compiler-4343abda/evidence/function-source-publication/originals-restored"
+  },
+  "limits": [
+    "No actual iOS/C archive build, Swift consumer adoption, UI interaction, Apple runtime/provider execution, signing, TestFlight, full56/179/performance/CI acceptance.",
+    "Function metadata is parameter provenance only. Native structural clients must reject function-body entries until separately proven.",
+    "Integrity digest detects accidental mutation; it does not authenticate a hostile direct C caller. Use only the original compiler-owned map with matching source/plist/document/profile."
+  ],
+  "workflow_preflight": "Original workflow files unchanged. Child PR base next/compiler-nested-origins-4343abda; none of the candidate files match original corpus paths. Actual post-publication workflow status must be reported separately."
+}
