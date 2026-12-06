@@ -1,0 +1,56 @@
+{
+  "baseCommit": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "dependencies": [
+    {
+      "path": "../pure-pack-setters/verify_title_setters.py",
+      "sha256": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e"
+    },
+    {
+      "path": "../pure-pack-notes/run_original_pure.py",
+      "sha256": "80f0a1b8d00a0ee677c93b57c19b6fc30ad7b607f260cd72ecb9377dbd943920"
+    }
+  ],
+  "filesSHA256": {
+    "README.md": "f5044ea49b77dceb484c9fa7cbf3bdbd349b79889d953485c744cff1ccb74c6f",
+    "evernote.cherri": "32ec26cfe3eb5819fd795bc00c96974e913c45a98febbd59aa3eaff771287163",
+    "fixtures/cases.json": "9d42f32a7e69676b90a40f6e82b1bc6bccd030cc63c6c4863affddb788484ff3",
+    "fixtures/full.cherri": "64d618403b1277fbafe8112a46a624d18ae3a572ee651c5fc1b486a23f7dfdc9",
+    "fixtures/missing-append.cherri": "61b5e7f57a5a1acebac2e153af8c6b502e83950fda237552f790b1425f6ba5db",
+    "fixtures/missing-create.cherri": "8d021287ba0917d8b050741200d42fda33887e2abe73c100fb502d0e74ab954f",
+    "fixtures/missing-delete.cherri": "9f4dde678ae2665b59744325ce3d8db7ce95ca277c028ae257554f3a520bd60c",
+    "fixtures/missing-get.cherri": "a1325533d20ef193b749362ec5813a357c7aeee891bbbfc26809ef7621e347a4",
+    "fixtures/missing-link.cherri": "e7ef95e32bc6a20b4722e01642b363efb72b81d4578fcba44ae72022c63f04f2",
+    "fixtures/optional.cherri": "0c69add52bb6425cd2cfe288f0e60d251e5b5d392b05a4cd4bd4a1e830bb556f",
+    "fixtures/original-header.cherri": "7e379add454cd347575f799c65dd2884ca94be971497cb44215d2245480b16f3",
+    "fixtures/reject-count-type.cherri": "910f323f44572296baf919ae5e02c36439a740904e15256097386a33ce9ce6e0",
+    "fixtures/reject-dynamic-mode.cherri": "69d4d1f4516e984c9655a06ee383333560d229f9dd9bffc95e07ecbd51a73e16",
+    "fixtures/reject-input-note.cherri": "0d1b15cb2ed3344b59eb70c4394abcbc235b36b553ca226921335960a0d1d8c3",
+    "fixtures/reject-link-type.cherri": "c12eb58be13d8f26947ca32ff89a73b0f47845cc464d44ed91bf91e8b7c40ac4",
+    "fixtures/reject-literal-note.cherri": "10624257862a57d4c7a50685ebef8545b2995a5d77d4c0ba255bdb6f97c642a0",
+    "fixtures/reject-mode.cherri": "6310743483f608e859dcc0d3b913c1b799436c5250101dbbee5959fba9c659bd",
+    "fixtures/reject-mutable-note.cherri": "9be49d507e6512f3d181e5b1db3ebafd302b946609d57f03d77ef183b0bcccad",
+    "fixtures/reject-required-nil.cherri": "aef83acb9fff7445fdf61d747b9fa8b5234cee0c120477e43ccbd4670927f1d0",
+    "native-contract.json": "ee13e51318204d9180c32b754c23b2e4d95ced0821b361a5e302043c9feda16a",
+    "run_original_pure.py": "114419cbb936bae23280871eb775e74f21d0cf78ed8432652cdcf3202ccafe0e",
+    "test_evernote.py": "6fc3aa3b9f7c436bbb314ff7290b9433f9369ffc216cf87491ef5de95e79940a",
+    "verify_evernote.py": "bb6d97fcb830a077f63401ccd982045719cd368d99f3084ca41c54c29b22849c"
+  },
+  "module": "evernote.cherri",
+  "nativeSourceCommit": "4c9d82dae7ba0586df7efd7ebdecfada1877edfb",
+  "nativeSourcePath": "tests/apple-builtin-evernote-metadata-20261205.json",
+  "nativeSourceSHA256": "ee13e51318204d9180c32b754c23b2e4d95ced0821b361a5e302043c9feda16a",
+  "producerBinarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+  "requiredReadOnlyVerifier": "verify_evernote.py",
+  "schema": "pure-evernote-component/1",
+  "scope": {
+    "actions": 5,
+    "assemblyAdopted": false,
+    "coreChanged": false,
+    "dynamicWriteModeSupported": false,
+    "instantiatedNativeParameterKeys": 10,
+    "nativeRuntimeCredit": false,
+    "notebookAndTagSupport": false,
+    "providerOperations": 0
+  },
+  "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716"
+}

@@ -1,0 +1,14 @@
+#include '../evernote.cherri'
+
+const content = "public synthetic content"
+const note = pureCreateEvernoteNote(content)
+const updated = pureAppendToEvernote(content)
+const notes = pureGetEvernoteNotes()
+const link = pureGetEvernoteNoteLink(note)
+pureDeleteEvernoteNotes(updated)
+const emptyTitle = pureCreateEvernoteNote(content, "")
+const explicitAppend = pureAppendToEvernote(content, nil, "Append")
+const zero = pureGetEvernoteNotes("", 0)
+const one = pureGetEvernoteNotes(nil, 1)
+const nilLink = pureGetEvernoteNoteLink(notes, nil)
+pureGetEvernoteNotes()
