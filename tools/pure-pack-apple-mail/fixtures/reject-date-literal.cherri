@@ -1,0 +1,3 @@
+#include '../Mail.cherri'
+const message = "synthetic prior producer"
+const anchor = pureSendMailDraft(pureMailDescriptorSendDraftIntent, message, "2026-12-06")
