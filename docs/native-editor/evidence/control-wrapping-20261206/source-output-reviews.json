@@ -1,0 +1,18 @@
+{
+  "schema": "cherri-native-wrapping-review-index/1",
+  "sourceCommit": "ced14fa9a4916ef99ade4bdd32c6034cd243a313",
+  "sourceReviewSHA256": "20f8cc201b05e3925b6995e5a9e3a5f26a92790b7f4da81876dff503df066237",
+  "outputReviewSHA256": "b81818be17e4309d91ccdb158f69d46b90238482423b7da23eafd29850272080",
+  "outputReviewDecision": "ACCEPTED_RETAINED_COMPONENT_28_OUTPUTS",
+  "observed": {
+    "methods": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "expectedFailures": 0
+  },
+  "reviewerReplays": 0,
+  "originalQualificationSHA256": "c3b8a659454eb6ecd44461be001fc2caf2dc6d25362440ad586ef700b0f82f33",
+  "scope": "Original Swift/C component only; original UI integration and broad acceptance remain open",
+  "provenance": "New public review index referencing immutable original private peers; no altered original peer is presented"
+}
