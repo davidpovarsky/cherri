@@ -859,3 +859,10 @@ The actual E03 definition reveal failure exposed a one-shot anchor that could co
 ## 2026-12-06 — Final original gates and CI publication recovery
 
 Source 4939 passed 53 original Linux release gates and six local language clauses through 1,936 exact inner Go identities. Fixture enrollment 9eef1299 preserves all 57 prior entries and adds all nine retained missing fixtures. Adapter 772bdafc preserves all 44 original controlled assertion methods and adds eight current document lifecycle controls; actual portable Swift 52/52 and original strict intake verified. No production Go/Swift changed and the original 1,113-input gate fingerprint is unchanged. Full 56/179, native UI and distribution acceptance remains separate. Public evidence: docs/language-v2/evidence/final-gate-recovery-20261206/README.md.
+
+
+## Native collection stale-draft recovery — 2026-12-06
+
+- Added exact UTF-8 snapshot admission to the original Collection helper and both existing Browser Add/Remove controls, from current native source9ae5578d.
+- Eight new focused Foundation XCTest controls and a narrow original-app acceptance overlay are authored; runtime NOT_RUN at source publication. All pre-existing tests remain unchanged.
+- The unpublished supplementary draft's seven controls remain unrecovered/NOT_RUN; its historical source hashes are preserved in the recovery note. No recovered-test or UIKit acceptance claim is made.
