@@ -1,0 +1,70 @@
+{
+  "contract": {
+    "complexFiltersSupported": false,
+    "embedFileSupported": false,
+    "externalPackagesSupported": false,
+    "hostToolKitSupported": false,
+    "installed": false,
+    "nativeRuntimeCredit": false,
+    "sourceRewritten": false,
+    "unsignedOnly": true
+  },
+  "package": {
+    "componentSourceCommit": "22dd6456b6d2a1ea426b7aa8c33c840030b3403e",
+    "counts": {
+      "baseModules": 20,
+      "modules": 38,
+      "setterCallables": 18,
+      "setterProfiles": 17,
+      "supplementaryModules": 18,
+      "workflowActionProfiles": 29,
+      "workflowComponents": 6
+    },
+    "fileCount": 105,
+    "installed": false,
+    "manifest": {
+      "bytes": 26953,
+      "sha256": "68aa618b6d10f46e1f4f2bd0837287d7386edb4373140ef22a49e1c378aa037b"
+    }
+  },
+  "producer": {
+    "binary": {
+      "bytes": 20008060,
+      "sha256": "94fdb705085ff9f027b5682ce7a8501ec28066f01eb4861fe81e4ba66b0ff33b"
+    },
+    "buildReceipt": {
+      "bytes": 15805,
+      "sha256": "9f42200636912e30f66411ffa93add403fbdc74d3a7485d3da2c3aa51f5fb0cf"
+    },
+    "buildToolchain": "go version go1.24.13 linux/amd64",
+    "historicalARM64ProducerCredit": false,
+    "historicalLinuxProducerCredit": false,
+    "machine": "x86_64",
+    "sourceFiles": 112,
+    "sourceIdentity": [
+      "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+      "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+      "https://github.com/electrikmilk/cherri.git"
+    ]
+  },
+  "releaseBase": "636ad9bec0d4e4d4fddd20b574fb723660fbfef8",
+  "runtimeFiles": {
+    "tools/pure-pack-integration/assemble_pack.py": {
+      "bytes": 12088,
+      "sha256": "6dcf4770eee141da37ecdd548197e48ed0a662194f25087762d7e43a5d9edf52"
+    },
+    "tools/pure-pack-integration/registry.py": {
+      "bytes": 14168,
+      "sha256": "41a948d6d769a8bc306aba9304323a1f912a72f0cd2bfeae07022732f38195c8"
+    },
+    "tools/pure-pack-integration/verify_workflow.py": {
+      "bytes": 6119,
+      "sha256": "b108720e6ae9ca870f2e73d9037a3f3ab5a042cd8e9e5e368832723d50bc2be0"
+    },
+    "tools/pure_remote/service.py": {
+      "bytes": 28650,
+      "sha256": "148d169aa6b197f0688e7a392f9d66c6cd104b81bb2157a9da5eb977518509d6"
+    }
+  },
+  "schemaVersion": 1
+}

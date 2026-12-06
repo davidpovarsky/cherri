@@ -1,0 +1,4 @@
+#include '../reminder_images_setter.cherri'
+
+const reminder = "public synthetic reminder"
+const result = pureSetReminderImages(reminder, nil)

@@ -1,0 +1,22 @@
+#include '../reading_publishing.cherri'
+
+// All eight picker combinations preserve their native carrier classes.
+const content = "public synthetic content"
+const folder = "synthetic-folder"
+const blog = "synthetic-blog"
+const postType = "Text"
+const state = "Save as Draft"
+const title = "שלום 🧪"
+const url = "https://example.invalid/story"
+const count = 2.5
+const compose = false
+const bookmarks = pureGetInstapaperBookmarksReference(folder, count)
+const added = pureAddToInstapaperReference("🧪 {url} + {url}", folder)
+const post0 = purePostToTumblr(content, compose, "synthetic-blog", "Text", "Save as Draft", "🧪 {title} + {title}", "{title}", "כיתוב {title}", "{title},{title}", "תיאור {title}")
+const post1 = purePostToTumblrBlogReference(content, compose, blog, "Text", "Save as Draft", "🧪 {title} + {title}", "{title}", "כיתוב {title}", "{title},{title}", "תיאור {title}")
+const post2 = purePostToTumblrTypeReference(content, compose, "synthetic-blog", postType, "Save as Draft", "🧪 {title} + {title}", "{title}", "כיתוב {title}", "{title},{title}", "תיאור {title}")
+const post3 = purePostToTumblrBlogTypeReference(content, compose, blog, postType, "Save as Draft", "🧪 {title} + {title}", "{title}", "כיתוב {title}", "{title},{title}", "תיאור {title}")
+const post4 = purePostToTumblrStateReference(content, compose, "synthetic-blog", "Text", state, "🧪 {title} + {title}", "{title}", "כיתוב {title}", "{title},{title}", "תיאור {title}")
+const post5 = purePostToTumblrBlogStateReference(content, compose, blog, "Text", state, "🧪 {title} + {title}", "{title}", "כיתוב {title}", "{title},{title}", "תיאור {title}")
+const post6 = purePostToTumblrTypeStateReference(content, compose, "synthetic-blog", postType, state, "🧪 {title} + {title}", "{title}", "כיתוב {title}", "{title},{title}", "תיאור {title}")
+const post7 = purePostToTumblrReferences(content, compose, blog, postType, state, "🧪 {title} + {title}", "{title}", "כיתוב {title}", "{title},{title}", "תיאור {title}")

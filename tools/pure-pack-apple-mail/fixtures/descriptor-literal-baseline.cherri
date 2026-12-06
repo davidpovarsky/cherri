@@ -1,0 +1,3 @@
+#include '../Mail.cherri'
+const message = "synthetic prior producer"
+const x = pureComposeMailDraft({"TeamIdentifier": "0000000000", "BundleIdentifier": "com.apple.mail", "Name": "Mail", "AppIntentIdentifier": "ComposeMessageIntent"})

@@ -1,0 +1,9 @@
+#include 'apple-actions-pack-index.cherri'
+#include 'parts/values.cherri'
+
+// Public compile-only fixture; no Calendar or Reminder operation is executed.
+const changedTitle = pureSetEventTitle(event, "Consumer {label}")
+const changedLocation = pureSetEventLocation(changedTitle, "Room é")
+const changedPriority = pureSetReminderPriority(event, "Medium")
+const changedURL = pureSetReminderURL(changedPriority, "https://example.invalid/a%2Fb?x=1&x=2#raw")
+nothing()

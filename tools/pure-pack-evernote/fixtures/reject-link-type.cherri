@@ -1,0 +1,4 @@
+#include '../evernote.cherri'
+const content = "content"
+const note = pureCreateEvernoteNote(content)
+pureGetEvernoteNoteLink(note, 1)

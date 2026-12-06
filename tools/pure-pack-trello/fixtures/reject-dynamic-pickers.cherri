@@ -1,0 +1,7 @@
+#include '../trello.cherri'
+const position = "Bottom"
+const property = "Name"
+const board = pureCreateTrelloBoard("Board")
+const list = pureCreateTrelloList("List", board, position)
+const card = pureAddTrelloCard("Card", board, list, nil, position)
+pureGetDetailsOfTrelloItem(card, property)

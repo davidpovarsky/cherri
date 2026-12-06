@@ -1,0 +1,667 @@
+{
+  "actions": [
+    {
+      "class": "WFInstapaperGetAction",
+      "declared_output": "Variable",
+      "definition": {
+        "ActionClass": "WFInstapaperGetAction",
+        "AppDefinition": {
+          "BundleIdentifier": "com.marcoarment.instapaperpro",
+          "Name": "Instapaper",
+          "TeamIdentifier": "CAM49M58WK"
+        },
+        "Description": "<WFActionDescriptionDefinition>",
+        "FillingProvider": "WFBundledActionProvider",
+        "Name": "<_NSLocalizedStringResource>",
+        "Output": {
+          "Multiple": true,
+          "OutputName": "<_NSLocalizedStringResource>",
+          "Types": [
+            "WFURLContentItem"
+          ]
+        },
+        "ParameterSummary": "<WFParameterSummary>",
+        "Parameters": [
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>"
+        ],
+        "RequiredResources": [
+          "WFInstapaperAccessResource",
+          "WFRemoteServerAccessResource"
+        ]
+      },
+      "identifier": "is.workflow.actions.instapaper.get",
+      "isMissing": false,
+      "name": "getInstapaperBookmarks",
+      "parameters": [
+        {
+          "argument": "folder",
+          "cherri_default": null,
+          "declared_type": "String",
+          "definition": {
+            "AlwaysShowsButton": true,
+            "Class": "WFDynamicEnumerationParameter",
+            "Description": "<_NSLocalizedStringResource>",
+            "Key": "WFInstapaperFolder",
+            "Label": "<_NSLocalizedStringResource>",
+            "NoneLabel": "None"
+          },
+          "native_key": "WFInstapaperFolder",
+          "observed_parameter": {
+            "class": "WFDynamicEnumerationParameter",
+            "default": null,
+            "key": "WFInstapaperFolder",
+            "stateClass": "WFStringSubstitutableState",
+            "variableTypes": [
+              "Ask",
+              "ActionOutput",
+              "Variable",
+              "TriggerOutput",
+              "ExtensionInput"
+            ]
+          },
+          "optional": true
+        },
+        {
+          "argument": "count",
+          "cherri_default": null,
+          "declared_type": "Float",
+          "definition": {
+            "Class": "WFStepperParameter",
+            "DefaultValue": 5,
+            "Key": "WFBookmarkCount",
+            "StepperDescription": "<_NSLocalizedStringResource>",
+            "StepperNoun": "<_NSLocalizedStringResource>",
+            "StepperPrefix": "<_NSLocalizedStringResource>"
+          },
+          "native_key": "WFBookmarkCount",
+          "observed_parameter": {
+            "class": "WFStepperParameter",
+            "default": 5,
+            "key": "WFBookmarkCount",
+            "stateClass": "WFNumberSubstitutableState",
+            "variableTypes": [
+              "Ask",
+              "ActionOutput",
+              "Variable",
+              "TriggerOutput",
+              "ExtensionInput"
+            ]
+          },
+          "optional": true
+        }
+      ]
+    },
+    {
+      "class": "WFInstapaperAddAction",
+      "declared_output": "Variable",
+      "definition": {
+        "ActionClass": "WFInstapaperAddAction",
+        "AppDefinition": {
+          "BundleIdentifier": "com.marcoarment.instapaperpro",
+          "Name": "Instapaper",
+          "TeamIdentifier": "CAM49M58WK"
+        },
+        "Description": "<WFActionDescriptionDefinition>",
+        "FillingProvider": "WFBundledActionProvider",
+        "Input": {
+          "Multiple": true,
+          "ParameterKey": "WFInputURL",
+          "Required": true,
+          "Types": [
+            "WFURLContentItem"
+          ]
+        },
+        "InputPassthrough": true,
+        "Name": "<_NSLocalizedStringResource>",
+        "ParameterSummary": "<WFParameterSummary>",
+        "Parameters": [
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>"
+        ],
+        "RequiredResources": [
+          "WFInstapaperAccessResource",
+          "WFMainThreadResource",
+          "WFRemoteServerAccessResource"
+        ]
+      },
+      "identifier": "is.workflow.actions.instapaper.add",
+      "isMissing": false,
+      "name": "addToInstapaper",
+      "parameters": [
+        {
+          "argument": "url",
+          "cherri_default": null,
+          "declared_type": "String",
+          "definition": {
+            "AutocapitalizationType": "None",
+            "Class": "WFTextInputParameter",
+            "DisableAutocorrection": true,
+            "Key": "WFInputURL",
+            "KeyboardType": "URL",
+            "Label": "<_NSLocalizedStringResource>",
+            "Placeholder": "<_NSLocalizedStringResource>",
+            "TextContentType": "URL"
+          },
+          "native_key": "WFInputURL",
+          "observed_parameter": {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "key": "WFInputURL",
+            "stateClass": "WFVariableStringParameterState",
+            "variableTypes": [
+              "CurrentApp",
+              "Clipboard",
+              "Ask",
+              "Variable",
+              "DeviceDetails",
+              "TriggerOutput",
+              "ExtensionInput",
+              "ActionOutput",
+              "CurrentDate"
+            ]
+          },
+          "optional": false
+        },
+        {
+          "argument": "folder",
+          "cherri_default": null,
+          "declared_type": "String",
+          "definition": {
+            "AlwaysShowsButton": true,
+            "Class": "WFDynamicEnumerationParameter",
+            "Description": "<_NSLocalizedStringResource>",
+            "Key": "WFInstapaperFolder",
+            "Label": "<_NSLocalizedStringResource>",
+            "NoneLabel": "None"
+          },
+          "native_key": "WFInstapaperFolder",
+          "observed_parameter": {
+            "class": "WFDynamicEnumerationParameter",
+            "default": null,
+            "key": "WFInstapaperFolder",
+            "stateClass": "WFStringSubstitutableState",
+            "variableTypes": [
+              "Ask",
+              "ActionOutput",
+              "Variable",
+              "TriggerOutput",
+              "ExtensionInput"
+            ]
+          },
+          "optional": true
+        }
+      ]
+    },
+    {
+      "class": "WFTumblrPostAction",
+      "declared_output": "Variable",
+      "definition": {
+        "ActionClass": "WFTumblrPostAction",
+        "ActionKeywords": "<_NSLocalizedStringResource>",
+        "AppDefinition": {
+          "BundleIdentifier": "com.tumblr.tumblr",
+          "Name": "Tumblr",
+          "TeamIdentifier": "645UY6D9AD"
+        },
+        "Description": "<WFActionDescriptionDefinition>",
+        "FillingProvider": "WFBundledActionProvider",
+        "Input": {
+          "Multiple": true,
+          "ParameterKey": "WFInput",
+          "Required": true,
+          "Types": [
+            "NSString",
+            "WFImage",
+            "NSURL",
+            "AVAsset"
+          ]
+        },
+        "Name": "<_NSLocalizedStringResource>",
+        "Output": {
+          "DisclosureLevel": "Public",
+          "Multiple": false,
+          "OutputName": "<_NSLocalizedStringResource>",
+          "Types": [
+            "WFURLContentItem"
+          ]
+        },
+        "ParameterSummary": "<WFParameterSummary>",
+        "Parameters": [
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>"
+        ],
+        "RequiredResources": [
+          {
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFComposeInApp",
+                "WFParameterValue": false,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ],
+            "WFResourceClass": "WFTumblrAccessResource"
+          },
+          {
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFPostType",
+                "WFParameterValues": [
+                  "Audio",
+                  "Video",
+                  "Photos"
+                ],
+                "WFResourceClass": "WFParameterRelationResource"
+              },
+              {
+                "WFParameterKey": "WFComposeInApp",
+                "WFParameterValue": true,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ],
+            "WFResourceClass": "WFUserInteractionResource"
+          },
+          "WFRemoteServerAccessResource"
+        ],
+        "ShareExtension": {
+          "BundleIdentifier": "com.tumblr.tumblr.share",
+          "InputType": "ContentItems"
+        },
+        "UserInterfaceClasses": {
+          "UIKit": "WFShareExtensionActionUIKitUserInterface"
+        }
+      },
+      "identifier": "is.workflow.actions.tumblr.post",
+      "isMissing": false,
+      "name": "postToTumblr",
+      "parameters": [
+        {
+          "argument": "content",
+          "cherri_default": null,
+          "declared_type": "Variable",
+          "definition": {
+            "Class": "WFVariablePickerParameter",
+            "Key": "WFInput",
+            "Label": "<_NSLocalizedStringResource>",
+            "Placeholder": "<_NSLocalizedStringResource>"
+          },
+          "native_key": "WFInput",
+          "observed_parameter": {
+            "class": "WFVariablePickerParameter",
+            "default": null,
+            "key": "WFInput",
+            "stateClass": "WFVariableParameterState",
+            "variableTypes": [
+              "CurrentApp",
+              "Clipboard",
+              "Variable",
+              "DeviceDetails",
+              "TriggerOutput",
+              "ExtensionInput",
+              "ActionOutput",
+              "CurrentDate"
+            ]
+          },
+          "optional": false
+        },
+        {
+          "argument": "composeInApp",
+          "cherri_default": null,
+          "declared_type": "Bool",
+          "definition": {
+            "Class": "WFTumblrComposeInAppParameter",
+            "Key": "WFComposeInApp",
+            "Label": "<_NSLocalizedStringResource>"
+          },
+          "native_key": "WFComposeInApp",
+          "observed_parameter": {
+            "class": "WFTumblrComposeInAppParameter",
+            "default": false,
+            "key": "WFComposeInApp",
+            "stateClass": "WFBooleanSubstitutableState",
+            "variableTypes": [
+              "Ask",
+              "ActionOutput",
+              "Variable",
+              "TriggerOutput",
+              "ExtensionInput"
+            ]
+          },
+          "optional": true
+        },
+        {
+          "argument": "blog",
+          "cherri_default": null,
+          "declared_type": "String",
+          "definition": {
+            "Class": "WFTumblrBlogPickerParameter",
+            "Description": "<_NSLocalizedStringResource>",
+            "Key": "WFBlogName",
+            "Label": "<_NSLocalizedStringResource>",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFComposeInApp",
+                "WFParameterValue": false,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          "native_key": "WFBlogName",
+          "observed_parameter": {
+            "class": "WFTumblrBlogPickerParameter",
+            "default": null,
+            "key": "WFBlogName",
+            "stateClass": "WFTumblrBlogSubstitutableState",
+            "variableTypes": [
+              "Ask",
+              "ActionOutput",
+              "Variable",
+              "TriggerOutput",
+              "ExtensionInput"
+            ]
+          },
+          "optional": true
+        },
+        {
+          "argument": "postType",
+          "cherri_default": null,
+          "declared_type": "String",
+          "definition": {
+            "Class": "WFDynamicEnumerationParameter",
+            "Key": "WFPostType",
+            "Label": "<_NSLocalizedStringResource>"
+          },
+          "native_key": "WFPostType",
+          "observed_parameter": {
+            "class": "WFDynamicEnumerationParameter",
+            "default": "Text",
+            "key": "WFPostType",
+            "stateClass": "WFStringSubstitutableState",
+            "variableTypes": [
+              "Ask",
+              "ActionOutput",
+              "Variable",
+              "TriggerOutput",
+              "ExtensionInput"
+            ]
+          },
+          "optional": true
+        },
+        {
+          "argument": "state",
+          "cherri_default": null,
+          "declared_type": "String",
+          "definition": {
+            "Class": "WFEnumerationParameter",
+            "DefaultValue": "Post Now",
+            "Items": [
+              "<_NSLocalizedStringResource>",
+              "<_NSLocalizedStringResource>",
+              "<_NSLocalizedStringResource>",
+              "<_NSLocalizedStringResource>"
+            ],
+            "Key": "WFPostState",
+            "Label": "<_NSLocalizedStringResource>",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFComposeInApp",
+                "WFParameterValue": false,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          "native_key": "WFPostState",
+          "observed_parameter": {
+            "choices": [
+              "Post Now",
+              "Add to Queue",
+              "Save as Draft",
+              "Post Privately"
+            ],
+            "class": "WFEnumerationParameter",
+            "default": "Post Now",
+            "key": "WFPostState",
+            "stateClass": "WFStringSubstitutableState",
+            "variableTypes": [
+              "Ask",
+              "ActionOutput",
+              "Variable",
+              "TriggerOutput",
+              "ExtensionInput"
+            ]
+          },
+          "optional": true
+        },
+        {
+          "argument": "title",
+          "cherri_default": null,
+          "declared_type": "String",
+          "definition": {
+            "Class": "WFTextInputParameter",
+            "Key": "WFPostTitle",
+            "Label": "<_NSLocalizedStringResource>",
+            "Placeholder": "<_NSLocalizedStringResource>",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFPostType",
+                "WFParameterValues": [
+                  "Text",
+                  "Link",
+                  "Chat"
+                ],
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          "native_key": "WFPostTitle",
+          "observed_parameter": {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "key": "WFPostTitle",
+            "stateClass": "WFVariableStringParameterState",
+            "variableTypes": [
+              "CurrentApp",
+              "Clipboard",
+              "Ask",
+              "Variable",
+              "DeviceDetails",
+              "TriggerOutput",
+              "ExtensionInput",
+              "ActionOutput",
+              "CurrentDate"
+            ]
+          },
+          "optional": true
+        },
+        {
+          "argument": "source",
+          "cherri_default": null,
+          "declared_type": "String",
+          "definition": {
+            "Class": "WFTextInputParameter",
+            "Key": "WFPostSource",
+            "Label": "<_NSLocalizedStringResource>",
+            "Placeholder": "<_NSLocalizedStringResource>",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFPostType",
+                "WFParameterValue": "Quote",
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          "native_key": "WFPostSource",
+          "observed_parameter": {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "key": "WFPostSource",
+            "stateClass": "WFVariableStringParameterState",
+            "variableTypes": [
+              "CurrentApp",
+              "Clipboard",
+              "Ask",
+              "Variable",
+              "DeviceDetails",
+              "TriggerOutput",
+              "ExtensionInput",
+              "ActionOutput",
+              "CurrentDate"
+            ]
+          },
+          "optional": true
+        },
+        {
+          "argument": "caption",
+          "cherri_default": null,
+          "declared_type": "String",
+          "definition": {
+            "Class": "WFTextInputParameter",
+            "Key": "WFPostCaption",
+            "Label": "<_NSLocalizedStringResource>",
+            "Placeholder": "<_NSLocalizedStringResource>",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFPostType",
+                "WFParameterValues": [
+                  "Audio",
+                  "Video",
+                  "Photos"
+                ],
+                "WFResourceClass": "WFParameterRelationResource"
+              },
+              {
+                "WFParameterKey": "WFComposeInApp",
+                "WFParameterValue": false,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          "native_key": "WFPostCaption",
+          "observed_parameter": {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "key": "WFPostCaption",
+            "stateClass": "WFVariableStringParameterState",
+            "variableTypes": [
+              "CurrentApp",
+              "Clipboard",
+              "Ask",
+              "Variable",
+              "DeviceDetails",
+              "TriggerOutput",
+              "ExtensionInput",
+              "ActionOutput",
+              "CurrentDate"
+            ]
+          },
+          "optional": true
+        },
+        {
+          "argument": "tags",
+          "cherri_default": null,
+          "declared_type": "String",
+          "definition": {
+            "Class": "WFTextInputParameter",
+            "Key": "WFPostTags",
+            "Label": "<_NSLocalizedStringResource>",
+            "Placeholder": "<_NSLocalizedStringResource>"
+          },
+          "native_key": "WFPostTags",
+          "observed_parameter": {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "key": "WFPostTags",
+            "stateClass": "WFVariableStringParameterState",
+            "variableTypes": [
+              "CurrentApp",
+              "Clipboard",
+              "Ask",
+              "Variable",
+              "DeviceDetails",
+              "TriggerOutput",
+              "ExtensionInput",
+              "ActionOutput",
+              "CurrentDate"
+            ]
+          },
+          "optional": true
+        },
+        {
+          "argument": "description",
+          "cherri_default": null,
+          "declared_type": "String",
+          "definition": {
+            "Class": "WFTextInputParameter",
+            "Key": "WFPostDescription",
+            "Label": "<_NSLocalizedStringResource>",
+            "Multiline": true,
+            "Placeholder": "<_NSLocalizedStringResource>",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFPostType",
+                "WFParameterValue": "Link",
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          "native_key": "WFPostDescription",
+          "observed_parameter": {
+            "class": "WFTextInputParameter",
+            "default": null,
+            "key": "WFPostDescription",
+            "stateClass": "WFVariableStringParameterState",
+            "variableTypes": [
+              "CurrentApp",
+              "Clipboard",
+              "Ask",
+              "Variable",
+              "DeviceDetails",
+              "TriggerOutput",
+              "ExtensionInput",
+              "ActionOutput",
+              "CurrentDate"
+            ]
+          },
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    "Only the exact three native identifiers and fourteen observed parameter occurrences are implemented.",
+    "Folder, blog and post type values are supplied opaque literals or qualified native references; no service account lookup or invented dynamic selection values.",
+    "Native count default 5 is not emitted. No undocumented integer, minimum or maximum restriction.",
+    "composeInApp literal true is rejected only by this Mac-qualified named authoring path; historical or other-platform raw wire remains exact. No iOS invalidity inference.",
+    "Visibility relations are retained as metadata; supplied inactive fields are not removed.",
+    "Native state checks use the retained typed JSON representation, not Foundation subtype completeness.",
+    "Pinboard and Todoist observed Discontinued:true and excluded.",
+    "InstapaperAbsentParameters witnesses apply only to is.workflow.actions.instapaper.get; absent and explicit-empty dictionaries remain distinct."
+  ],
+  "native_parameter_occurrences": 14,
+  "platform_observed": "macOS 27.0 (26A428)",
+  "provider": "WFBundledActionProvider",
+  "runtime_executed": false,
+  "schema": "reading-publishing-native-contract/1",
+  "source_files": {
+    "tests/apple-builtin-reading-publishing-bookmark-definitions-20261206.json": {
+      "bytes": 7619,
+      "sha256": "e8b8c9c44b75753dc6feaa9d37ab752310d6c987d04731315d3ae5b3bd3be4c8"
+    },
+    "tests/apple-builtin-reading-publishing-native-metadata-20261206.json": {
+      "bytes": 16610,
+      "sha256": "8fc4e108158d09fb6674d18e2405af85038fd38d53f79b74e222c3d90cbacc9f"
+    },
+    "tests/apple-builtin-reading-publishing-publishing-definitions-20261206.json": {
+      "bytes": 10981,
+      "sha256": "3af1d2069149cf103684f3faa967d9f62651875d0e46bb1582fec72af4392afa"
+    }
+  }
+}

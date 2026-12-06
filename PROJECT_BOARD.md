@@ -1,3 +1,35 @@
+## 2026-12-06 — Accepted Pure Maps and complete Pack source integration
+
+- Integrated all twelve original consumer, Images, Maps and composed-Pack commits into the current source. All 514 accepted scoped files match their closed delivery; twelve current-only Pure files and the original 112-file Pure engine remain unchanged.
+- One original assembler invocation recovered the exact 105-file package and archive b927b02ed13f6be515d0b8f1c2516f039aae8eaed4a972211da9cebba127c789. The original consumer bootstrap verified package, runtime, producer and build-receipt pins. Zero compiler calls and zero accepted component-suite replays.
+- Preserved later Priority qualification metadata while extracting its original locked assembly manifest from the recorded commit. Existing locks, guards, Go and Swift files are unchanged.
+- Source/origin mapping and qualification: docs/pure-pack/integration-20261206. Native provider/runtime, installation, signing and distribution remain separate gates.
+
+## 2026-12-04 — Pure Reminder Images attachment extension
+
+- Source acbd7c73aa11b37f47d6ed3331d086c7a51704bb adds the opt-in original-DSL `pureSetReminderImages(reminder, images)` module and a strict full-document attachment/reference gate. It emits the retained native Images/Set keys without ValueLabel.
+- Actual focused result: seven corrected compiler calls with exits 0/0/1/1/1/0/0 and eleven distinct methods PASS in a separate zero-compiler artifact continuation. The earlier parser failure makes eight actual compiler calls; both earlier failed qualifications remain retained. Full nine-action/four-setter/eight-UUID/eight-link graphs and original headers were checked.
+- See `tools/pure-pack-reminder-images` for include/validator usage and the authored result summary. Synthetic Reminder targets and compiled photo selectors carry no native content/runtime credit. The existing 30-module/16-profile package and checked consumer remain unchanged; additive release integration is separate.
+
+## 2026-12-04 — Checked consumer for the composed Pure Pack
+
+`tools/pure-pack-consumer` stages an authored project with the real index and
+modules, invokes the unchanged pinned Pure producer, validates the whole unsigned
+document, and atomically publishes the retained validated bytes. Existing output
+is preserved on precommit failure; committed/unknown postcommit outcomes are
+reported explicitly. The old installed wrapper remains a separate deployment path.
+
+An initial Python capability refusal made zero compiler calls. A new system-Python
+continuation made three original calls with exits 0/0/1, and the 24 focused methods
+passed once. One 6,018-byte file was published; expected guard/compiler refusals
+kept their previous outputs. Full source/package/producer and earlier evidence
+bindings stayed exact. See the result summary and implementation
+`374c24ddd9ee4960215777349449e52708b703f2`.
+
+Independent complete-output review passed, and the original evidence was preserved.
+Signing, installation, complex filters and native Apple/iPadOS acceptance remain
+outside this component's completed compile/wire/publication scope.
+
 # Project Board
 
 ### 2026-11-23 — Pagination macro result and V2 main completion

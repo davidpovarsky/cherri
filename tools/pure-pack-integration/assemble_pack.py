@@ -140,6 +140,10 @@ def assemble(base_pack, destination, roots=None, archive=None):
             relative = "components/" + entry[kind]["path"]
             ensure(relative not in files, "E_COMPONENT_FILENAME_COLLISION")
             files[relative] = component["records"][kind][1]
+        for relative, (_, data) in component["records"].get("supporting", {}).items():
+            relative = "components/" + relative
+            ensure(relative not in files, "E_COMPONENT_FILENAME_COLLISION")
+            files[relative] = data
     wrapper = original["bin/cherri-with-actions.sh"].decode("utf-8")
     categories = re.findall(r"^  for category in ([a-z0-9 ]+); do$", wrapper, re.M)
     ensure(len(categories) == 1, "E_ORIGINAL_CATEGORY_LIST")
@@ -152,7 +156,7 @@ def assemble(base_pack, destination, roots=None, archive=None):
     files.update({"modules/" + name: data for name, data in modules.items()})
     files.update({name: (HERE / name).read_bytes() for name in RUNTIME})
     files["README.md"] = ("# Generated opt-in Apple Actions Pack\n\n"
-        "This package contains the original Pack modules and separately qualified setter components.\n"
+        "This package contains the original Pack modules and separately qualified action components.\n"
         "It does not install or replace the existing compiler or service.\n\n"
         "Place an entry source beside `apple-actions-pack-index.cherri` in a separate working copy of this package,\n"
         "include that index, then compile using the original Pure compiler. Pure resolves nested includes relative\n"
@@ -162,8 +166,8 @@ def assemble(base_pack, destination, roots=None, archive=None):
         "Before signing or running the output, run `python3 -B verify_workflow.py path/to/output_unsigned.shortcut`.\n"
         "A failing guard must block promotion of the unsigned output. It never repairs or rewrites the artifact.\n"
         "Use `python3 -B assemble_pack.py verify .` to check the complete package inventory.\n\n"
-        "The composed guard covers only the declared setter wire profiles and their references.\n"
-        "Zero checked setters is reported explicitly; other action semantics, dynamic runtime values,\n"
+        "The composed guard covers the declared setter and extension wire profiles with their references.\n"
+        "Checked setter and extension indices are reported explicitly; other action semantics, dynamic runtime values,\n"
         "physical devices, signing and native execution remain unverified by this gate.\n"
         "The historical service wrapper assumes 20 modules and is deliberately not an entry point in this package.\n").encode()
     package = {"schemaVersion": 1, "name": manifest["name"],
@@ -172,8 +176,12 @@ def assemble(base_pack, destination, roots=None, archive=None):
                         "version": manifest["version"], "pureSourceCommit": manifest["pure_source_sha"]},
                "componentLockSHA256": identity(registry.lock_bytes)["sha256"],
                "counts": {"baseModules": base_count, "supplementaryModules": len(registry.components),
-                          "modules": len(modules), "setterProfiles": len(registry.profiles)},
-               "profiles": registry.catalogue(), "nativeRuntimeCredit": False, "installed": False,
+                          "modules": len(modules), "setterProfiles": len(registry.profiles),
+                          "setterCallables": registry.setter_callable_count,
+                          "workflowComponents": len(registry.workflow_components),
+                          "workflowActionProfiles": len(registry.workflow_identifiers)},
+               "profiles": registry.catalogue(), "workflowProfiles": registry.workflow_catalogue(),
+               "nativeRuntimeCredit": False, "installed": False,
                "files": {name: identity(data) for name, data in sorted(files.items())}}
     files["package.json"] = encoded(package)
     files["checksums.sha256"] = "".join(identity(data)["sha256"] + "  " + name + "\n"

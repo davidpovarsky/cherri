@@ -1,0 +1,186 @@
+{
+  "schema": "pure-wordpress-independent-peer-review/1",
+  "status": "ACCEPT_SCOPED_SOURCE_AND_RETAINED_QUALIFICATION",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "reviewer_agent_id": "agent-a9f57415d0614d078c6ad21ad9602c36",
+  "reviewer_task": "/root/action_catalog",
+  "author_agent_id": "agent-b677d952fe974b5cb14c8fc5bee2dfc7",
+  "asana_task": "1221197009626446",
+  "independence": "Reviewer authored the earlier P10 WordPress native contract, but authored none of the reviewed Pure module, source encoder, verifier, runner, tests or native probe. This review ran no original compiler, test suite, native probe, provider call or UI.",
+  "scope": {
+    "repository": "davidpovarsky/cherri",
+    "branch": "next/pure-wordpress-4343abda",
+    "base": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+    "source_commit": "c84548eb0e852e9bf938bcc582a27d3e97e87011",
+    "paths": "tools/pure-pack-wordpress/**",
+    "profiles": 2,
+    "native_actions": 1,
+    "native_fields": 18
+  },
+  "fresh_ownership": {
+    "asana_task_read": true,
+    "heartbeat_utc": "2026-12-06T01:50:42.690514+00:00",
+    "heartbeat_sha256": "c0ae1845ca6920024944cbfc3e6da0603e15b10cbd3cf8e40d18e7778ad87b43",
+    "current_author_claim_matches": true,
+    "github_exact_branch_search_at_review_start": "No published pure-wordpress branch at review start; current local branch/base and later source commit independently read.",
+    "source_scope": "At review start HEAD42c97 with only new tools/pure-pack-wordpress untracked; later33 source Git objects at c84548eb independently compared byte-for-byte with disk.",
+    "native_ownership": "Author's finite new probe ended01:45:17UTC and released slot; earlier catalog WordPress producer was already terminal. Review was read-only throughout."
+  },
+  "source_pins": {
+    "wordpress.cherri": "db7e37e2b2c1dc9faf3d029cee57505bc0f72b3124f59d274975acbe19d8f9e1",
+    "encode_wordpress_fields.py": "af8d6c67db03452234c2097c8c4588fa4483c3c2cd79605da3cdf956a535d8e2",
+    "verify_wordpress.py": "086f8d9f260c62e7510361aac51a9efada8ed6ed40229ddd8330ec2605013cd2",
+    "test_wordpress.py": "a748e3af7a9bca19aec93547e80de84c889fcdce34681056620ff05af732e35b",
+    "run_original_pure.py": "3b7a7dd44bf600e77a30f9dbbd267e53e65bad7e2d83011f71a044470bfcaf60",
+    "README.md": "c887396b5931968b4435ed3f9f786707a1664ea3288a1b57ec8c1acb7232fff2",
+    "provenance.json": "c0dcf03af942eaa96d48e6af1ca720512ef83926aa7093c422b40b8ac5d234f4",
+    "native-contract.json": "6e0de0e23780dba66d6d95a9cc5f581016191170486099db69f3a18316264962",
+    "native probe": "2a8e304a60e50267702431ded9a815f587bc9611583acc10fa345e9f5e164e43",
+    "native controller": "6249bebf20f8cfbe4294478d20b740489ac2b226f0ed5c3cc63258c8b6cad042"
+  },
+  "reviewed_contracts": [
+    "Both original DSL declarations use one observed native ID and exact18keys. Literal and native attachment picker profiles are explicit; no invented provider enumeration/account values.",
+    "Required content and optional image use earlier uniquely identified named ActionOutput references. The reused pinned original helper validates UUID identity/order/output name and UTF-16 replacement ranges; unknown, forward, global, mutable and transformed references fail closed.",
+    "Optional omission/nil, explicit empty strings, literal false, inactive child fields and explicit empty CustomFields remain distinct. The new source encoder emits only original #ref syntax, never a compiled plist patch.",
+    "Flat dictionary encoder has bounded UTF-8 input and payload,1024field limit, duplicate-key rejection and literal text-only key/value constraints. Source naming is bounded and avoids collision with the module's reserved empty reference.",
+    "Verifier accepts only declared WordPress keys/carriers, bounded full-input bytes and exact nested dictionary shapes. It is read-only and explicitly reports other action parameters and runtime subtypes as unverified.",
+    "The original #ref decoder yields positive plist real-zero text-item tags. Native direct Foundation observations accepted and serialized exactly three such tags as integer zero. Guard reports those paths without coercion, rejecting Boolean/negative-zero/nonzero/NaN/infinite tags. No general numeric equality relaxation.",
+    "Runner captures original byte outputs under unique per-case names, enforces mandatory artifact custody for exit0, pins original112files/binary/build receipt before and after, and performs no compiler build/signing/provider execution."
+  ],
+  "retained_evidence": {
+    "read_only_bound_members": 330,
+    "source_inputs_frozen": 33,
+    "source_git_objects_verified": 33,
+    "original_pure": {
+      "source": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+      "actual_source_files_rehashed": 112,
+      "actual_source_clean": true,
+      "binary_sha256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+      "build_receipt_sha256": "8169416a9e42fc0c6c46c37eacbf8d92db7f4d38f103f75f0c66a357b6307bc0"
+    },
+    "compiler_batches": [
+      {
+        "name": "baseline-01",
+        "outcomes": 4,
+        "exits": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "retained_artifacts": 0,
+        "scope": "two delivered profiles and two discarded prototypes"
+      },
+      {
+        "name": "candidate-01",
+        "outcomes": 17,
+        "retained_artifacts": 0,
+        "acceptance_credit": "none for distinct artifacts; filename/capture failure explicitly retained"
+      },
+      {
+        "name": "candidate-02",
+        "outcomes": 13,
+        "retained_artifacts": 13,
+        "scope": "earlier original values and actual rejected-wire fixtures; failed prototypes not accepted"
+      },
+      {
+        "name": "candidate-03",
+        "outcomes": 5,
+        "retained_artifacts": 5,
+        "receipt_sha256": "eb893c28191a71e12fe29115194e1ffac7304b8dfce630615f008cbe076c7557"
+      }
+    ],
+    "accepted_methods": {
+      "distinct": 28,
+      "cohorts": [
+        {
+          "pass": 27,
+          "raw_sha256": "5d938e190c33a6999feae77a0f9107e742f3a9b91f2aba9d31b93f5db9f6b679"
+        },
+        {
+          "pass": 1,
+          "raw_sha256": "45367bf7fceca59b3c42b3171ad99d93863e43033ba9542317153388279b53c9"
+        }
+      ],
+      "single_full_green_run": false,
+      "unresolved_method_failures": 0,
+      "correction": "One-line inverse of the final negative oracle matches original test3398d18b exactly; original error and intermediate failure retained. Production was not changed to satisfy that oracle."
+    },
+    "original_graphs": [
+      {
+        "name": "full",
+        "actions": 5,
+        "reference_edges": 6
+      },
+      {
+        "name": "references",
+        "actions": 8,
+        "reference_edges": 17
+      },
+      {
+        "name": "optional",
+        "actions": 6,
+        "reference_edges": 5
+      },
+      {
+        "name": "explicit-empty",
+        "actions": 4,
+        "reference_edges": 8
+      },
+      {
+        "name": "encoded-fields",
+        "actions": 2,
+        "reference_edges": 1
+      }
+    ],
+    "native": {
+      "receipt_sha256": "f0c40a3af97201b6cb73e5f16ee744cc6ad38f7814225fdb6a05a145d7bd914b",
+      "cases": 2,
+      "states": 7,
+      "all_valid_and_nonmissing": true,
+      "submitted_original_typed_exact": true,
+      "explicit_empty_typed_exact": true,
+      "nonempty_typed_differences": "Exactly three CustomFields.Value.WFDictionaryFieldValueItems[i].WFItemType paths: positive float0/double(d), CFtype6 to integer0/int64(q), CFtype4. Every other typed field exact.",
+      "reviewer_executed": false,
+      "previous_catalog_cases_replayed": 0
+    },
+    "cli_exits": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "qualification_receipt_sha256": "74c0a79d469f3886c65188edd2f353fb733f7b6bfcb56b60c3b3c6ec0c58a068"
+  },
+  "public_packet": {
+    "qualification_sha256": "4555d4ef99650c7292036ec445e7f0051a4bcbc572a1c2b188f26445b984ed44",
+    "source_manifest_sha256": "02e44fb051dc26e2b2c8768a331a30e367453361ba208b59b5efffd17a413e79",
+    "original_file_map_sha256": "8485f5779df3b121e692a0b8795896d03685173b01c06d0c0ce20028e24bf37e",
+    "archive_sha256": "192069b8991ab1dad2a32f761eb60370b0809e9e9b8ca5acee6bcc276d1c4992",
+    "archive_bytes": 536959,
+    "archive_members_independently_compared_to_originals": 262,
+    "manifest_before_peer_attachment_sha256": "bfb81e923a6ded9af6e871b0bc8e9f4e77d4d668296251a3840a73ec18fccbdc"
+  },
+  "supporting_audits": [
+    {
+      "file": "read-only-audit.json",
+      "sha256": "421f96148e4a609e894a35b6fbd7f69ad2c34c619b782624456b13569115b632"
+    },
+    {
+      "file": "source-git-readback.json",
+      "sha256": "2656affbc62b3e882f733504c4ad1ad0755e253070b99fea909b4120c9761018"
+    },
+    {
+      "file": "public-packet-audit.json",
+      "sha256": "e9c58bc75f576b86d8f5b7b68716a6d61aa006c8aecfd9f26db885403d0a24e0"
+    }
+  ],
+  "findings": [],
+  "limitations": [
+    "Acceptance applies to the opt-in component and required read-only verifier, not an integrated or shipped Pack.",
+    "Remote service/account availability, actual posting, runtime image/content subtype, UI/device/Simulator, signing, fullCI and original56/179 acceptance were not established.",
+    "Three native numeric type normalizations are explicit, not represented as an exact whole native typed roundtrip.",
+    "Final delivery commit/remote Draft/readback after peer attachment belongs to the author; source33 Git objects and the pre-peer public packet were independently verified here."
+  ],
+  "reviewed_at": "2026-12-06T01:56:56.723776+00:00"
+}

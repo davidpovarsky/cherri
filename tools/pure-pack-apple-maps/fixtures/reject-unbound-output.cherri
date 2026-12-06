@@ -1,0 +1,3 @@
+#include '../Maps.cherri'
+const places = "synthetic input"
+pureStartMapsNavigation(pureMapsDescriptorStartNavigationIntent, places, places, pureMapsTransportationWalking)

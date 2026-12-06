@@ -1,0 +1,72 @@
+{
+  "blockingFindings": [],
+  "component": "Pure Trello standalone extension",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "decision": "ACCEPTED_BOUNDED_SOURCE_AND_RETAINED_EVIDENCE",
+  "evidencePins": {
+    "cliReceipt": "a29f2efdffe0d69c579ea1e209840fb6379b4c6b2036a09bc4965e63a744f45e",
+    "independentReadOnlyAudit": "00ebf46ed55452f4629edd604f1a55eac56b723adcd92a3837ce490a9011d48a",
+    "publicQualificationBeforePeer": "87cf42d3ca609287ff474750ed46b0d422fa0f14934e785649de1207f57f6e00",
+    "wireLog": "be14632dd4c9f587b034410ea69cb36cfee5b4ae15a0eb1386ecff78c6e9ff27",
+    "wireReceipt": "1392010156fdcccd03456e2bf1388d3e579f3b53079e5879f9ccfaa0a2304e42"
+  },
+  "limits": [
+    "Standalone extension; original Apple Actions Pack assembly and consumer-lock adoption remain separate owner gates.",
+    "Runtime provider content subtypes, account operations, mutable/global references, broader native reference kinds and dynamic enum values are outside this acceptance.",
+    "No native action/settings execution, signing, Apple card/AX/device observations, TestFlight, full primary CI or overall product acceptance is inferred.",
+    "An initial review precondition expected a clean tree but correctly stopped on the owner's new untracked evidence files; the subsequent review allowed only those two packaging paths. A separate attempt to reread Sentinel's temporary script found it already removed; neither attempt executed product code or altered source."
+  ],
+  "observations": [
+    "Five native IDs and all seventeen parameter keys are byte-bound to PR35 native metadata. The module uses original Pure action declarations and delegates UUID generation, interpolation, attachment encoding and plist serialization to the unchanged original compiler. It creates no provider records, defaults, AppIntentDescriptor or alternate serializer.",
+    "Required native fields and exact allowed parameters are enforced by the mandatory read-only guard. All four enum fields accept the observed static strings only. Unsupported actual dynamic TokenString values are rejected rather than translated into invented native state.",
+    "References must be exact ActionOutput envelopes to earlier unique named producers. Shared helpers enforce exact UTF-16 placeholder ranges and output-name agreement. UUID case normalization affects lookup only; stored values are never rewritten. Arbitrary runtime Board/List/Card subtype validation is explicitly not claimed.",
+    "Read the independent complete-tree test oracle and actual 12/8/7-action output trees. Independently checked all three typed headers against the original header control, all seventeen native field coverage and every reference edge: 16/7/8 real backward edges respectively. Optional nil remains absent, explicit empty description remains empty, inactive Board/List fields remain authored, and no-argument unbound lookup has no parameter dictionary.",
+    "Independent evidence readback rehashed 24 source manifest members, both unchanged shared dependencies, all 112 original Pure source files and its original cb13 binary. Exact original PR35 metadata matched. Five batch receipts, 36 input pins, 36 command streams and nine retained compiled artifacts matched; no compiler or gate was re-executed.",
+    "The actual raw wire log has eighteen distinct successful method names, exactly matching the original receipt, with zero failures/errors/skips. The CLI receipt records accepted full-workflow exit 0 and rejected actual dynamic-enum exit 1; all four original streams and both unchanged inputs matched.",
+    "Candidate-01's enum/literal parser failure remains FAIL. Its module differs from the final source only by removing the unavailable literal modifier from four enum parameters. Original enum type checking remains. The literal-Board expectation failure remains FAIL with actual exit 1/no artifact; subsequent cases ran separately and are not a replay or relabeling of that failure.",
+    "Only tools/pure-pack-trello source changed from the reserved original assembly base. The reviewed source commit is clean except the explicitly observed untracked evidence/ and qualification.json being prepared by its owner. No unrelated source ownership was assumed."
+  ],
+  "publicEvidenceFilesMatched": 50,
+  "read": [
+    "All five action declarations, complete native wire guard and original shared title/reference helpers, original producer runner, all 398 test-file lines, all authored fixture sources, README and manifest.",
+    "Actual decoded full/minimal/optional-nil workflows, original header control, original batch/CLI receipts, complete 18-method raw log, final public qualification before peer attachment."
+  ],
+  "retainedAcceptance": {
+    "actualBackwardReferenceCounts": [
+      16,
+      7,
+      8
+    ],
+    "actualWorkflowActionCounts": [
+      12,
+      8,
+      7
+    ],
+    "errors": 0,
+    "failures": 0,
+    "methods": 18,
+    "nativeIDs": 5,
+    "nativeParameterKeys": 17,
+    "originalPureFilesIndependentlyRehashed": 112,
+    "retainedOriginalFilesCheckedByOwner": 41,
+    "skips": 0
+  },
+  "reviewedAtUTC": "2026-12-06T00:13:30.924410+00:00",
+  "reviewer": "agent-a9f57415d0614d078c6ad21ad9602c36",
+  "reviewerExecutedCompiler": false,
+  "reviewerExecutedNativeProbe": false,
+  "reviewerExecutedTests": false,
+  "reviewerModifiedProduction": false,
+  "reviewerTask": "/root/action_catalog",
+  "schema": "cherri-independent-source-evidence-review/1",
+  "sourceCommit": "401dac8d43d3fd31682c73e119b7ea3f8f065051",
+  "sourcePins": {
+    "guard": "13bd646d7c300c81ad948754a76d8f30136116b6b4997e66e04f9c515635c347",
+    "module": "d0af85195f8f49cb661a9f35382e56ceeec8388f9f526b275d7227a00adb6267",
+    "nativeContract": "d77537cad4009715f1bb624316d85f50f8a7c6f9400f8a14ff722884318c8ace",
+    "readme": "5021946223f03455eebee202aac5fb35e82a663ca0a8ae46d9f217c2389d4ace",
+    "runner": "b06ede51c229590cd0053575243161710a197238a656f226c6a27ca84797c106",
+    "sourceManifest": "bfd391f534165811bf9aa5ca4fbba64dc741731e467576cbe4da86f882638368",
+    "tests": "8128fe4b53b6b866a03329e944005233a5f77ca9a405df2c4575b61014b5092e"
+  }
+}

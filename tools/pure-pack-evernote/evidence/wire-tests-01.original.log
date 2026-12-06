@@ -1,0 +1,23 @@
+test_absent_empty_lookup_xml_binary_read_only (__main__.EvernoteTests.test_absent_empty_lookup_xml_binary_read_only) ... ok
+test_actual_dynamic_mode_fails_closed (__main__.EvernoteTests.test_actual_dynamic_mode_fails_closed) ... ok
+test_actual_dynamic_number_and_boolean_use_native_attachment (__main__.EvernoteTests.test_actual_dynamic_number_and_boolean_use_native_attachment) ... ok
+test_actual_static_type_and_enum_rejections (__main__.EvernoteTests.test_actual_static_type_and_enum_rejections) ... ok
+test_actual_unsupported_reference_and_required_nil_fail_closed (__main__.EvernoteTests.test_actual_unsupported_reference_and_required_nil_fail_closed) ... ok
+test_bounded_scope_and_corrupt_input (__main__.EvernoteTests.test_bounded_scope_and_corrupt_input) ... ok
+test_exact_native_contract_ten_instantiated_fields (__main__.EvernoteTests.test_exact_native_contract_ten_instantiated_fields) ... ok
+test_exact_utf16_title_references_and_scalar_rejection (__main__.EvernoteTests.test_exact_utf16_title_references_and_scalar_rejection) ... ok
+test_five_missing_apis_in_actual_original_baseline (__main__.EvernoteTests.test_five_missing_apis_in_actual_original_baseline) ... ok
+test_full_exact_tree_and_connected_note_workflow (__main__.EvernoteTests.test_full_exact_tree_and_connected_note_workflow) ... ok
+test_numeric_and_boolean_wire_types_are_not_coerced (__main__.EvernoteTests.test_numeric_and_boolean_wire_types_are_not_coerced) ... ok
+test_optional_nil_empty_zero_false_default_presence (__main__.EvernoteTests.test_optional_nil_empty_zero_false_default_presence) ... ok
+test_original_header_control (__main__.EvernoteTests.test_original_header_control) ... ok
+test_original_producer_identity_and_no_runtime_credit (__main__.EvernoteTests.test_original_producer_identity_and_no_runtime_credit) ... ok
+test_reference_identity_order_name_and_case_duplicates (__main__.EvernoteTests.test_reference_identity_order_name_and_case_duplicates) ... ok
+test_required_fields_and_uninstantiated_notebook_tags_rejected (__main__.EvernoteTests.test_required_fields_and_uninstantiated_notebook_tags_rejected) ... ok
+test_scalar_reference_carriers_cannot_be_text_tokens (__main__.EvernoteTests.test_scalar_reference_carriers_cannot_be_text_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.019s
+
+OK
+{"status": "PASS", "testMethodsRun": 17, "receiptSHA256": "acf58949cf218f4ae5615bb1f7828a1c8f18591251db6739aa829e9ad103bc78", "inputsUnchanged": true}

@@ -1,0 +1,33 @@
+{
+  "caseIndexSHA256": "db21afc1130e8c9bea0e1eb2cd7dcd5f83e1f5c79a733269d9df4a5133a346c5",
+  "compilerCallsByReviewer": 0,
+  "extensionActions": 47,
+  "extensionIDs": 29,
+  "implementationCommit": "6e557a0ce72af8a0a0cb4b85225539f6f14638cd",
+  "independentlyCheckedBackwardReferenceEdges": 140,
+  "ineffectiveOriginalControlRetainedAndExcluded": 1,
+  "limits": [
+    "No claim of runtime entity validity, provider effects, signing, physical-device acceptance or installed-service replacement.",
+    "Original complete filter and compiler semantics preserved; this is the selected composed Pack consumer scope only."
+  ],
+  "nativeDescriptorsComparedToPinnedOriginalContracts": true,
+  "originalComponentRecordsUnchanged": 11,
+  "originalConsumerCasesVerified": 7,
+  "originalPureFilesExactAgainstOriginalGitCommit": 112,
+  "originalReviewReceiptSHA256": "00379bf9c213840d833e9193fd11ba7785e5d695207a946fe9f7060443aca0f9",
+  "packageFilesVerified": 105,
+  "portableOriginalMethods": 21,
+  "portableRawLogSHA256": "e9c073d8ec5ce9d58ceabcba684867b8f1cd6b2c551a0e6006021f4ab919a538",
+  "providerOrNativeRuntimeCallsByReviewer": 0,
+  "publication": "Sanitized independent-review metadata; original receipt remains retained.",
+  "qualificationSHA256": "e1252f42386fe2f9fce1c70f6c6f09376d7012a446a373ef95783adf6679bfa5",
+  "reviewScope": "Inspected additive registry dispatch, original complete guards and bounded parameterless-unrelated option; reviewed exact source against independent expected-action functions, then audited preserved bytes/graphs/receipt chain without rerunning compiler or test cohorts.",
+  "schema": "cherri-independent-pure-pack-review/1",
+  "setterProfiles": 17,
+  "sourcePinsVerified": 7,
+  "status": "ACCEPTED_BOUNDED_ACTUAL_CONSUMER_COMPOSITION",
+  "testSuitesReplayed": 0,
+  "totalOriginalCompilerCalls": 8,
+  "uniqueNamedUUIDs": 99,
+  "wholeTypedWorkflowActions": 101
+}
