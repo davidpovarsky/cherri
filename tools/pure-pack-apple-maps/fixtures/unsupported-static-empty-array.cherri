@@ -1,0 +1,12 @@
+#include '../Maps.cherri'
+// Negative original serializer boundary: [] is not rewritten into bare native []
+// by this Pack. Preserve the actual original output and reject its carrier.
+action 'com.apple.Maps.MapsShowPlacesInAppIntent' unsupportedMapsEmpty(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    text languageId: 'languageId'
+)
+{
+    "places": [],
+    "attributes": []
+}
+const rejectedMapsEmpty = unsupportedMapsEmpty(pureMapsDescriptorMapsShowPlacesInAppIntent, "he")
