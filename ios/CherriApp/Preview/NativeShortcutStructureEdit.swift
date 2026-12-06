@@ -339,6 +339,65 @@ struct NativeShortcutStructureEditor {
         return Plan(source: updatedSource, candidatePlist: plist, expected: expected)
     }
 
+    /// The new wrapper is compiled independently by the original bridge.
+    /// Keep the complete selected source region and the original graph;
+    /// insert only that closed template's prefix/end actions.
+    func planWrapping(_ index: Int, header: String, prefix: [[String: Any]],
+                      suffix: [[String: Any]], generatedNumberPositions: [Int]) throws -> Plan {
+        guard mode == "v2", sourceRequired, canEdit(index),
+              let selected = ranges[index] else { throw NativeStructureError.unsupported }
+        try NativeStructureTransferSafety.requireClosedRegion(actions, range: selected)
+        let region = try sourceRegion(index)
+        let originalGroups = Set(try actions.compactMap {
+            try Self.parameters($0)["GroupingIdentifier"] as? String
+        })
+        let templateGroups = Set(try (prefix + suffix).compactMap {
+            try Self.parameters($0)["GroupingIdentifier"] as? String
+        })
+        guard originalGroups.isDisjoint(with: templateGroups) else {
+            throw NativeStructureError.invalidGraph
+        }
+        var reordered = Array(actions[..<selected.lowerBound]) + prefix
+            + Array(actions[selected]) + suffix + Array(actions[selected.upperBound...])
+        if !generatedNumberPositions.isEmpty {
+            let originalNumbers = try provenGeneratedNumberIndices()
+            // No existing generated Number is also a complete (empty) proof.
+            // Otherwise use only the existing authenticated header-owner proof.
+            let anyNumberName = try actions.contains {
+                let p = try Self.parameters($0)
+                guard try Self.identifier($0) == "is.workflow.actions.number",
+                      let name = p["CustomOutputName"] as? String else { return false }
+                return name == "Number" || (name.hasPrefix("Number")
+                    && !name.dropFirst(6).isEmpty && name.dropFirst(6).allSatisfy(\.isNumber))
+            }
+            guard originalNumbers != nil || !anyNumberName else {
+                throw NativeStructureError.unsafeSource
+            }
+            let shift = prefix.count + suffix.count
+            var positions = (originalNumbers ?? []).map {
+                $0 < selected.lowerBound ? $0 :
+                    ($0 < selected.upperBound ? $0 + prefix.count : $0 + shift)
+            }
+            positions += generatedNumberPositions.map { selected.lowerBound + $0 }
+            try rebaseGeneratedNumberNames(&reordered, at: positions.sorted())
+        }
+        let firstNewline = sourceBytes[region.range].firstIndex(of: 10)
+        let crlf = firstNewline.map { $0 > 0 && sourceBytes[$0 - 1] == 13 } ?? false
+        let newline: [UInt8] = crlf ? [13, 10] : [10]
+        let opening = region.indent + Array(header.utf8) + newline
+        let closing = region.indent + [125] + newline
+        var bytes = sourceBytes
+        bytes.insert(contentsOf: closing, at: region.range.upperBound)
+        bytes.insert(contentsOf: opening, at: region.range.lowerBound)
+        let source = try decodeSource(bytes)
+        var expectedRoot = root
+        expectedRoot["WFWorkflowActions"] = reordered
+        let expected = try Self.canonical(expectedRoot)
+        let plist = try PropertyListSerialization.data(fromPropertyList: expectedRoot,
+                                                       format: .binary, options: 0)
+        return Plan(source: source, candidatePlist: plist, expected: expected)
+    }
+
     /// This graph is only the expected result for verification. The app still
     /// recompiles the original source slice and publishes only that result.
     /// Remap owned identities and actual ActionOutput tokens; identity-named
