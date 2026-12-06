@@ -1,3 +1,10 @@
+## 2026-12-06 — Accepted Pure Maps and complete Pack source integration
+
+- Integrated all twelve original consumer, Images, Maps and composed-Pack commits into the current source. All 514 accepted scoped files match their closed delivery; twelve current-only Pure files and the original 112-file Pure engine remain unchanged.
+- One original assembler invocation recovered the exact 105-file package and archive b927b02ed13f6be515d0b8f1c2516f039aae8eaed4a972211da9cebba127c789. The original consumer bootstrap verified package, runtime, producer and build-receipt pins. Zero compiler calls and zero accepted component-suite replays.
+- Preserved later Priority qualification metadata while extracting its original locked assembly manifest from the recorded commit. Existing locks, guards, Go and Swift files are unchanged.
+- Source/origin mapping and qualification: docs/pure-pack/integration-20261206. Native provider/runtime, installation, signing and distribution remain separate gates.
+
 ## 2026-12-04 — Pure Reminder Images attachment extension
 
 - Source acbd7c73aa11b37f47d6ed3331d086c7a51704bb adds the opt-in original-DSL `pureSetReminderImages(reminder, images)` module and a strict full-document attachment/reference gate. It emits the retained native Images/Set keys without ValueLabel.
