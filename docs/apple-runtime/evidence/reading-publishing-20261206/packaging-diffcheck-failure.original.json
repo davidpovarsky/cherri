@@ -1,0 +1,20 @@
+{
+  "execution": {
+    "_notice": "You have 21 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_432e66d12c2e4da094bd349e49b00396/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.2,
+    "hub_request_id": "hreq_623a5a8ac29342fb",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_432e66d12c2e4da094bd349e49b00396/script.py\", line 35, in <module>\n    cmd(['/usr/bin/git','diff','--cached','--check'])\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_432e66d12c2e4da094bd349e49b00396/script.py\", line 27, in cmd\n    assert q.returncode==0,(a,q.stdout,q.stderr)\nAssertionError: (['/usr/bin/git', 'diff', '--cached', '--check'], 'docs/apple-runtime/evidence/reading-publishing-20261206/original-full-to-final-test.patch:4: space before tab in indent.\\n+ \\t\\t\\t\\t\\tif exists != present || (exists && !plistValuesStrictlyEqual(p, map[string]any{})) {\\ndocs/apple-runtime/evidence/reading-publishing-20261206/original-full-to-final-test.patch:5: space before tab in indent.\\n+ \\t\\t\\t\\t\\t\\tt.Fatal(\"whole parameter dictionary presence changed\")\\ndocs/apple-runtime/evidence/reading-publishing-20261206/original-full-to-final-test.patch:6: space before tab in indent.\\n+ \\t\\t\\t\\t\\t}\\ndocs/apple-runtime/evidence/reading-publishing-20261206/original-full-to-final-test.patch:9: space before tab in indent.\\n+ \\t\\t\\t\\t\\t\\tt.Fatal(\"missing required value or absent dictionary fabricated\")\\ndocs/apple-runtime/evidence/reading-publishing-20261206/original-full-to-final-test.patch:13: space before tab in indent.\\n+ \\t\\t\\t\\t\\t}\\ndocs/apple-runtime/evidence/reading-publishing-20261206/original-full-to-final-test.patch:14: space before tab in indent.\\n+ \\t\\t\\t\\t}\\ndocs/apple-runtime/evidence/reading-publishing-20261206/original-full-to-final-test.patch:15: space before tab in indent.\\n+ \\t\\t\\t})\\n', '')",
+    "returncode": 1,
+    "sudo": false
+  },
+  "repair": "Store exact original patch bytes in gzip; do not modify patch or weaken git check.",
+  "scope": "packaging only; no compiler, tests or native execution; original patch context whitespace triggered git diff check"
+}

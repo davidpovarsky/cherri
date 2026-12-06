@@ -1,0 +1,253 @@
+{
+  "schema": "cherri.independent-source-evidence-review.v1",
+  "decision": "ACCEPT_SCOPED_SOURCE_AND_RETAINED_QUALIFICATION",
+  "reviewer_agent_id": "agent-b677d952fe974b5cb14c8fc5bee2dfc7",
+  "author_agent_id": "agent-a9f57415d0614d078c6ad21ad9602c36",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "task": "1221196808067626",
+  "branch": "next/reading-publishing-catalog-4343abda",
+  "base": "3a09efb397e865cd72643db7c1762a9b61b35057",
+  "independence": "Reviewer authored none of this family's production, schema, tests, compiler hooks, absence witness or native probes. Compiler peer authored the delegated analyzer/planner hooks, so this review independently covers those hooks.",
+  "method": "Read full new helper/reference guard/absence witness/two test files, exact shared source diff, original provenance and strict-import helpers, native contract and original producer scripts; independently rehash/read original artifacts. No product tests, compiler invocation, native/provider execution or author source changes by reviewer.",
+  "ownership": {
+    "task": "Explicit author-only product scope; separate ROOT allocation for independent read-only review",
+    "github": "PR45 read OPEN/DRAFT at exact3a09efb",
+    "live_host_at": "2026-12-06T02:05:20.092827+00:00",
+    "branch": "next/reading-publishing-catalog-4343abda",
+    "head": "3a09efb397e865cd72643db7c1762a9b61b35057",
+    "observed_pids": 1839,
+    "known_matching_producers": 0,
+    "unreadable_pids": [
+      2437,
+      67252
+    ],
+    "unreadable_pid_limit": "Unreadable PIDs remain unknown, not asserted idle or released.",
+    "heartbeat_at": "2026-12-06T02:05:23.529566+00:00",
+    "heartbeat_sha256": "736cd19a305fc4cfbc5c9a132712849ba137623b02ae9630fb5cd0bfb88a8b46",
+    "mailbox": "Only previously read fleet announcement; no conflicting assignment"
+  },
+  "source_review": [
+    "Three named APIs use the observed bundled InstapaperGet, InstapaperAdd and TumblrPost classes and exact three native identifiers. Four Instapaper and ten Tumblr parameter occurrences match retained original definitions and runtime metadata. No new Apple/provider IDs or dynamic provider choices are invented.",
+    "Only five exact action/key pairs select native attachment state: two Instapaper folders and Tumblr blog, postType, state. Ordinary URL/post text retains the original token-string codec; numeric/Boolean/reference serializers and all original fields remain intact.",
+    "Tumblr WFInput is checked before V2 literal-to-producer promotion. Legacy and V2 both reject unsupported literal content while actual native reference kinds are checked by the exact action guard; Ask is excluded for content.",
+    "No Cherri defaults are added. Omitted/nil optional values remain absent, empty strings and false remain explicit, count0/negative/fractional values retain the original observed numeric contract, and inactive text fields remain present.",
+    "Mac composeInApp:true normalizes to false in retained constructor evidence. Named authoring truthfully rejects that observed-Mac case while the exact native fallback preserves historical/platform-specific true. No iOS-wide invalidity or provider-success inference.",
+    "The Instapaper absence witness is limited to is.workflow.actions.instapaper.get. It requires originally absent empty parameters, exact semantic identity, explicit true marker and AbsentUUID, plus uniqueness of the source and current compiled empty identity.",
+    "Malformed/false/foreign markers and marked/unmarked ambiguous duplicate records are rejected before generic metadata restoration. An index never establishes the new witness. The apply path precedes AbsentUUID erasure and refuses any new UUID, output name, metadata, semantic value, or invalid current container.",
+    "Whole parameter dictionary absence remains distinct from explicit empty. Only a validated unchanged empty target loses its container; exact import of duplicates/unsupported shapes remains raw fallback.",
+    "Original Trello presence helper/tests and original strict import helper/schema generator were independently compared to the exact base Git objects. The new planner OR and provenance delegations do not replace general equality or existing Trello logic.",
+    "The only final change to the original full family test adds the new supported unique-empty Instapaper natural classification while preserving whole-tree equality and other-action fallback. The original two failing no-argument readability assertions remain unchanged and passed in the affected-only cohort.",
+    "Full new test bodies exercise real compilation/import, XML/binary and Legacy/V2/hybrid/lossless, invalid values, opaque shapes, presence/UUID safety, named output relationships, native reference carriers and all native metadata fields. Original strict helper rejects leaked provenance and performs full-tree strict equality."
+  ],
+  "source_manifest": {
+    "sha256": "9cb8f73da9576b045038598fef6fd098e58ce6b11cad266e48dc4b5ac60cfe01",
+    "bytes": 4290,
+    "files": {
+      "action.go": {
+        "bytes": 58515,
+        "sha256": "173253a2b96189c2f6d96c54729d1e002e59b8082fe0a603579353aecd058527"
+      },
+      "actions_builtin_reading_publishing.go": {
+        "bytes": 6765,
+        "sha256": "bdcfa7760b701022632ff50ed2d07ad0bc2fdd638188b0bcb435cf548f609609"
+      },
+      "actions_std.go": {
+        "bytes": 124994,
+        "sha256": "6ec76c911a512f47240cc9b2dd571d4eed6cbaecc138e31a3b350afa251ba47a"
+      },
+      "docs/apple-runtime/reading-publishing-20261206.md": {
+        "bytes": 9783,
+        "sha256": "757f9ff2925b8286380c83d7942e16d96a09635db22abef8b3ef63d83264fa72"
+      },
+      "import_provenance.go": {
+        "bytes": 20496,
+        "sha256": "a6417aeacfafbcf0e6a60b1feea2a2fedea119012f443a527c2eb7621c27d35b"
+      },
+      "instapaper_import_presence.go": {
+        "bytes": 4392,
+        "sha256": "e6f2e39ed00be94944195ea0abaebf948009ab074190b0562ac077db1673fba7"
+      },
+      "instapaper_import_presence_test.go": {
+        "bytes": 14301,
+        "sha256": "ecb1aa5b00c2fa3cfbf919f922536591f078d2eddb13c2bfed428787a12d86cd"
+      },
+      "internal/language/analysis/analyzer.go": {
+        "bytes": 79442,
+        "sha256": "76ea1519893db4242546abae372041a71c21e2dd01122f3116e7a372a318e190"
+      },
+      "internal/language/analysis/reading_publishing_reference_args.go": {
+        "bytes": 799,
+        "sha256": "dd75e8ea79eb0b6277e1b51b139693805492075951dcffd5838be0812ffe1b1d"
+      },
+      "internal/language/schema/generated_registry.go": {
+        "bytes": 873271,
+        "sha256": "f45da32030800f65c49c219330ee6f4925e4ee762eaff8478b86b846219c7dbd"
+      },
+      "reading_publishing_native_test.go": {
+        "bytes": 25328,
+        "sha256": "840b4ddc69e34a10f3f9d5675bf6dd2a02bc3f3e26df266c060e91a7f46649e3"
+      },
+      "semantic_import_planner.go": {
+        "bytes": 131071,
+        "sha256": "a2e86bab0d1ee487e164a28e4d10a8b62c55c009d78af60ed231046ff760defe"
+      },
+      "tests/apple-builtin-reading-publishing-bookmark-definitions-20261206.json": {
+        "bytes": 7619,
+        "sha256": "e8b8c9c44b75753dc6feaa9d37ab752310d6c987d04731315d3ae5b3bd3be4c8"
+      },
+      "tests/apple-builtin-reading-publishing-dynamic-v2-20261206.cherri": {
+        "bytes": 351,
+        "sha256": "8e62440020972dd5dc08431b4002864eba2ea8b0187d09de20b841505c07ea64"
+      },
+      "tests/apple-builtin-reading-publishing-full-legacy-20261206.cherri": {
+        "bytes": 293,
+        "sha256": "2ed06402e0f58437f7e09a7b2de3b2e475d57edee01c8dfe695960759b4f5ef7"
+      },
+      "tests/apple-builtin-reading-publishing-full-v2-20261206.cherri": {
+        "bytes": 388,
+        "sha256": "e23ced5e6f7e8e84eb560fae92c0c38882cc728474bdc854a234cb6242e0416c"
+      },
+      "tests/apple-builtin-reading-publishing-native-contract-20261206.json": {
+        "bytes": 21878,
+        "sha256": "419adc39d48975d26c2100d7a2f514f8834ff9e4d5992a8738e333f54e9a1129"
+      },
+      "tests/apple-builtin-reading-publishing-native-metadata-20261206.json": {
+        "bytes": 16610,
+        "sha256": "8fc4e108158d09fb6674d18e2405af85038fd38d53f79b74e222c3d90cbacc9f"
+      },
+      "tests/apple-builtin-reading-publishing-native-probe-20261206.js": {
+        "bytes": 7699,
+        "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69"
+      },
+      "tests/apple-builtin-reading-publishing-publishing-definitions-20261206.json": {
+        "bytes": 10981,
+        "sha256": "3af1d2069149cf103684f3faa967d9f62651875d0e46bb1582fec72af4392afa"
+      },
+      "tests/apple-builtin-reading-publishing-references-v2-20261206.cherri": {
+        "bytes": 273,
+        "sha256": "84d9d6e225a8799a9d2d0f2b671b887305948608e51165dadc018926e2e4a27e"
+      },
+      "text_parameter_codec.go": {
+        "bytes": 2042,
+        "sha256": "ed962a1b2780391af11fd724ada8bad361b68d4852009e422a2e0b47b82dbe12"
+      }
+    }
+  },
+  "retained_evidence": {
+    "qualification": {
+      "sha256": "9a133b2e5d55fa4e59b213772c31688ce38b6aa8662d604307b4df8ef7b93ced"
+    },
+    "source_and_packet": "All22 source/docs/fixture members and all149 public-original archive members independently rehashed against manifests; every archive member byte-equal to retained original.",
+    "public_archive": {
+      "sha256": "bae57abac85e44316846799a4d57984ed7603eeb4fb292db577e8ce8d297b9a8",
+      "bytes": 1104925,
+      "members": 149
+    },
+    "raw_identity_union": {
+      "sha256": "66f431f524da35011972f3951a1637624134afa6837e30c9b993fedde405f580",
+      "bytes": 676032
+    },
+    "named_identity_counting": "Latest exact identity across three retained cohorts; includes parent/subtest identities. No single full-green family run claimed.",
+    "family": {
+      "named": 895,
+      "methods": 17,
+      "strict_full_tree_cells": 672,
+      "unresolved_latest": 0
+    },
+    "separately_counted_trello": {
+      "named": 103,
+      "methods": 6,
+      "strict_full_tree_cells": 40
+    },
+    "original_cohorts": [
+      {
+        "name": "baseline-named-01",
+        "exit": 1,
+        "run": 7,
+        "pass": 0,
+        "fail": 7
+      },
+      {
+        "name": "candidate-seams-01",
+        "exit": 1,
+        "run": 101,
+        "pass": 88,
+        "fail": 13
+      },
+      {
+        "name": "candidate-full-02",
+        "exit": 1,
+        "run": 788,
+        "pass": 785,
+        "fail": 3,
+        "strict": 632
+      },
+      {
+        "name": "presence-safety-05",
+        "exit": 0,
+        "run": 265,
+        "pass": 265,
+        "family_named": 162,
+        "trello_named": 103,
+        "strict_combined": 128
+      },
+      {
+        "name": "absence-readability-06",
+        "exit": 0,
+        "run": 19,
+        "pass": 19,
+        "strict": 16
+      }
+    ],
+    "raw_events_independently_recounted": true,
+    "strict_records_independently_reconciled": true,
+    "native": {
+      "cases": 9,
+      "parameter_states": 37,
+      "actual_prior_uuid_edges": 7,
+      "all_valid_nonmissing": true,
+      "all_exact_typed_json": true,
+      "foundation_numeric_subtype_completeness": false,
+      "producer_binary_sha256": "76bd42377f62e11fb485155cece7a9376755bdcfae89e27d5cd255153e4abc5d",
+      "receipt_sha256": "5102299f1800f6466fcd86da09c13ff894e3f7e74d8b7450c28fdf32b3335e30",
+      "scope": "Native probe preceded import-only presence changes; no native replay on final CLI claimed. Inputs independently reconstructed from retained exact original compiled plists."
+    },
+    "final_cli": {
+      "binary_sha256": "f004beb7d4ce47a361928e60c17d5f1fc0d9a0c6f936e442139c32749a8ef157",
+      "receipt_sha256": "faca7b3a2d825c306850e1a74edc4e77068db0cb5ad203e570d9736c5a669824",
+      "commands": "build/catalog/schema verify all original exit0",
+      "source_input_files_independently_rehashed": 1297
+    },
+    "catalog": {
+      "current": 591,
+      "prior_entries_identical": 588,
+      "final_sha256": "018b974fd3936d60513b2b52921528ce130ddce49bb9121337cc5d4319b12941",
+      "prior_sha256": "3c45693171c1c3d5402e449cc9bac82183b138e3e877f55b5dc338580c2491cd",
+      "comparison": "Independently compared actual retained catalog rows and exact new-name set; no CLI replay."
+    },
+    "original_failures_retained": [
+      "Missing API baseline7FAIL; seam101RUN88PASS13FAIL; full788RUN785PASS3FAIL remain immutable.",
+      "Initial forward controller expected one V2 artifact, but compiler emitted two identical aliases. Original five commands exited0; continuation consumed successful bytes and compiled only two remaining fixtures before first native probe.",
+      "Two handwritten discovery token ranges omitted the actual attachment character and lost attachments. Separate correction reused an unchanged original compiler text carrier; earlier losses were not relabeled.",
+      "Native compose true changed false; invalid static Tumblr state normalized Post Now; literal content became null/invalid. Named guards and exact native fallback preserve those boundaries rather than treating native validity alone as exactness."
+    ]
+  },
+  "audit": {
+    "path": "/Users/m1/builds/cherri-next-reading-publishing-review-4343abda/evidence/retained-evidence-audit.json",
+    "sha256": "f78ed6573dc8b12e21fd8cd00c4d780c5351fc813c6fd25b64794f157b5ccf6e",
+    "bytes": 44289
+  },
+  "test_delta": {
+    "path": "/Users/m1/builds/cherri-next-reading-publishing-review-4343abda/evidence/original-full-to-final-test.patch",
+    "sha256": "7aa068b1335ac0d38089ad66c2021859236c874148843e88c88783c9da01cbb3",
+    "bytes": 926
+  },
+  "blocking_findings": [],
+  "limitations": [
+    "Scoped authoring/import/catalog component only; no account/provider/network execution, UI/AX, iOS/Watch, signing, distribution/TestFlight, full CI, original56/179 acceptance or overall product completion.",
+    "Generic generated Text accepted-form facets remain original; exact family codec/guard/native contract define the more specific native picker carrier boundary. No new renderer or native editor integration is qualified by this review.",
+    "Native observations are data-only constructor/serializer states using typed JSON, not runtime actions or complete Foundation numeric subtype proof.",
+    "Original qualification remains peer-pending at creation; this separate receipt provides the later review observation. Author will perform ordinary Draft/Git-object publication readback."
+  ],
+  "at": "2026-12-06T02:09:47.144003+00:00"
+}

@@ -1885,6 +1885,9 @@ var actions = map[string]*actionDefinition{
 			}
 		},
 	},
+	"getInstapaperBookmarks": newGetInstapaperBookmarksAction(),
+	"addToInstapaper":        newAddToInstapaperAction(),
+	"postToTumblr":           newPostToTumblrAction(),
 	"postToWordPress":        newPostToWordPressAction(),
 	"getDropboxFile":         newGetDropboxFileAction(),
 	"appendToDropboxFile":    newAppendToDropboxFileAction(),

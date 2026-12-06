@@ -1,0 +1,339 @@
+{
+  "actions" : {
+    "is.workflow.actions.todoist.add" : {
+      "definition" : {
+        "ActionClass" : "WFTodoistAddAction",
+        "ActionKeywords" : "<_NSLocalizedStringResource>",
+        "AppDefinition" : {
+          "BundleIdentifier" : "com.todoist.ios",
+          "Name" : "Todoist",
+          "TeamIdentifier" : "S3DD273774"
+        },
+        "Description" : "<WFActionDescriptionDefinition>",
+        "Discontinued" : true,
+        "FillingProvider" : "WFBundledActionProvider",
+        "Input" : {
+          "Multiple" : true,
+          "ParameterKey" : "WFTodoistFile",
+          "Required" : false,
+          "Types" : [
+            "WFGenericFileContentItem"
+          ]
+        },
+        "Name" : "<_NSLocalizedStringResource>",
+        "Output" : {
+          "Multiple" : false,
+          "OutputName" : "<_NSLocalizedStringResource>",
+          "Types" : [
+            "NSURL"
+          ]
+        },
+        "Parameters" : [
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>"
+        ],
+        "ParameterSummary" : "<WFParameterSummary>",
+        "RequiredResources" : [
+          {
+            "WFAccountClass" : "WFTodoistAccount",
+            "WFResourceClass" : "WFAccountAccessResource"
+          },
+          "WFRemoteServerAccessResource"
+        ]
+      },
+      "identifier" : "is.workflow.actions.todoist.add",
+      "parameters" : [
+        {
+          "Class" : "WFTextInputParameter",
+          "Key" : "WFTodoistContent",
+          "Label" : "<_NSLocalizedStringResource>",
+          "TextAlignment" : "Right"
+        },
+        {
+          "AlwaysShowsButton" : true,
+          "Class" : "WFTodoistProjectPickerParameter",
+          "DefaultValue" : "Inbox",
+          "Key" : "WFTodoistProject",
+          "Label" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFDateFieldParameter",
+          "HintDateMode" : "Date",
+          "Key" : "WFTodoistDueDate",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>",
+          "ResultType" : "String",
+          "TextAlignment" : "Right"
+        },
+        {
+          "Class" : "WFDateFieldParameter",
+          "Key" : "WFTodoistReminder",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>",
+          "ResultType" : "String",
+          "TextAlignment" : "Right"
+        },
+        {
+          "Class" : "WFEnumerationParameter",
+          "DefaultValue" : "Email",
+          "Items" : [
+            "<_NSLocalizedStringResource>",
+            "<_NSLocalizedStringResource>",
+            "<_NSLocalizedStringResource>"
+          ],
+          "Key" : "WFTodoistReminderType",
+          "Label" : "<_NSLocalizedStringResource>",
+          "RequiredResources" : [
+            {
+              "WFParameterKey" : "WFTodoistReminder",
+              "WFParameterRelation" : "!=",
+              "WFParameterValue" : "",
+              "WFResourceClass" : "WFParameterRelationResource"
+            }
+          ]
+        },
+        {
+          "Class" : "WFEnumerationParameter",
+          "DefaultValue" : "4",
+          "Items" : [
+            "<_NSLocalizedStringResource>",
+            "<_NSLocalizedStringResource>",
+            "<_NSLocalizedStringResource>",
+            "<_NSLocalizedStringResource>"
+          ],
+          "Key" : "WFTodoistPriority",
+          "Label" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFTextInputParameter",
+          "Key" : "WFTodoistNotes",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Multiline" : true,
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFVariablePickerParameter",
+          "Key" : "WFTodoistFile",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        }
+      ]
+    },
+    "is.workflow.actions.tumblr.post" : {
+      "definition" : {
+        "ActionClass" : "WFTumblrPostAction",
+        "ActionKeywords" : "<_NSLocalizedStringResource>",
+        "AppDefinition" : {
+          "BundleIdentifier" : "com.tumblr.tumblr",
+          "Name" : "Tumblr",
+          "TeamIdentifier" : "645UY6D9AD"
+        },
+        "Description" : "<WFActionDescriptionDefinition>",
+        "FillingProvider" : "WFBundledActionProvider",
+        "Input" : {
+          "Multiple" : true,
+          "ParameterKey" : "WFInput",
+          "Required" : true,
+          "Types" : [
+            "NSString",
+            "WFImage",
+            "NSURL",
+            "AVAsset"
+          ]
+        },
+        "Name" : "<_NSLocalizedStringResource>",
+        "Output" : {
+          "DisclosureLevel" : "Public",
+          "Multiple" : false,
+          "OutputName" : "<_NSLocalizedStringResource>",
+          "Types" : [
+            "WFURLContentItem"
+          ]
+        },
+        "Parameters" : [
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>"
+        ],
+        "ParameterSummary" : "<WFParameterSummary>",
+        "RequiredResources" : [
+          {
+            "RequiredResources" : [
+              {
+                "WFParameterKey" : "WFComposeInApp",
+                "WFParameterValue" : false,
+                "WFResourceClass" : "WFParameterRelationResource"
+              }
+            ],
+            "WFResourceClass" : "WFTumblrAccessResource"
+          },
+          {
+            "RequiredResources" : [
+              {
+                "WFParameterKey" : "WFPostType",
+                "WFParameterValues" : [
+                  "Audio",
+                  "Video",
+                  "Photos"
+                ],
+                "WFResourceClass" : "WFParameterRelationResource"
+              },
+              {
+                "WFParameterKey" : "WFComposeInApp",
+                "WFParameterValue" : true,
+                "WFResourceClass" : "WFParameterRelationResource"
+              }
+            ],
+            "WFResourceClass" : "WFUserInteractionResource"
+          },
+          "WFRemoteServerAccessResource"
+        ],
+        "ShareExtension" : {
+          "BundleIdentifier" : "com.tumblr.tumblr.share",
+          "InputType" : "ContentItems"
+        },
+        "UserInterfaceClasses" : {
+          "UIKit" : "WFShareExtensionActionUIKitUserInterface"
+        }
+      },
+      "identifier" : "is.workflow.actions.tumblr.post",
+      "parameters" : [
+        {
+          "Class" : "WFVariablePickerParameter",
+          "Key" : "WFInput",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFTumblrComposeInAppParameter",
+          "Key" : "WFComposeInApp",
+          "Label" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFTumblrBlogPickerParameter",
+          "Description" : "<_NSLocalizedStringResource>",
+          "Key" : "WFBlogName",
+          "Label" : "<_NSLocalizedStringResource>",
+          "RequiredResources" : [
+            {
+              "WFParameterKey" : "WFComposeInApp",
+              "WFParameterValue" : false,
+              "WFResourceClass" : "WFParameterRelationResource"
+            }
+          ]
+        },
+        {
+          "Class" : "WFDynamicEnumerationParameter",
+          "Key" : "WFPostType",
+          "Label" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFEnumerationParameter",
+          "DefaultValue" : "Post Now",
+          "Items" : [
+            "<_NSLocalizedStringResource>",
+            "<_NSLocalizedStringResource>",
+            "<_NSLocalizedStringResource>",
+            "<_NSLocalizedStringResource>"
+          ],
+          "Key" : "WFPostState",
+          "Label" : "<_NSLocalizedStringResource>",
+          "RequiredResources" : [
+            {
+              "WFParameterKey" : "WFComposeInApp",
+              "WFParameterValue" : false,
+              "WFResourceClass" : "WFParameterRelationResource"
+            }
+          ]
+        },
+        {
+          "Class" : "WFTextInputParameter",
+          "Key" : "WFPostTitle",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>",
+          "RequiredResources" : [
+            {
+              "WFParameterKey" : "WFPostType",
+              "WFParameterValues" : [
+                "Text",
+                "Link",
+                "Chat"
+              ],
+              "WFResourceClass" : "WFParameterRelationResource"
+            }
+          ]
+        },
+        {
+          "Class" : "WFTextInputParameter",
+          "Key" : "WFPostSource",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>",
+          "RequiredResources" : [
+            {
+              "WFParameterKey" : "WFPostType",
+              "WFParameterValue" : "Quote",
+              "WFResourceClass" : "WFParameterRelationResource"
+            }
+          ]
+        },
+        {
+          "Class" : "WFTextInputParameter",
+          "Key" : "WFPostCaption",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>",
+          "RequiredResources" : [
+            {
+              "WFParameterKey" : "WFPostType",
+              "WFParameterValues" : [
+                "Audio",
+                "Video",
+                "Photos"
+              ],
+              "WFResourceClass" : "WFParameterRelationResource"
+            },
+            {
+              "WFParameterKey" : "WFComposeInApp",
+              "WFParameterValue" : false,
+              "WFResourceClass" : "WFParameterRelationResource"
+            }
+          ]
+        },
+        {
+          "Class" : "WFTextInputParameter",
+          "Key" : "WFPostTags",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFTextInputParameter",
+          "Key" : "WFPostDescription",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Multiline" : true,
+          "Placeholder" : "<_NSLocalizedStringResource>",
+          "RequiredResources" : [
+            {
+              "WFParameterKey" : "WFPostType",
+              "WFParameterValue" : "Link",
+              "WFResourceClass" : "WFParameterRelationResource"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provider" : "WFBundledActionProvider",
+  "runtimeExecuted" : false
+}

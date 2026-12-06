@@ -236,6 +236,9 @@ func buildImportProvenance(recs []NativeActionRecord) map[string]any {
 		if trelloAbsentParametersCandidate(recs, i) {
 			entry[trelloAbsentParametersKey] = true
 		}
+		if instapaperAbsentParametersCandidate(recs, i) {
+			entry[instapaperAbsentParametersKey] = true
+		}
 		entries = append(entries, entry)
 	}
 	return map[string]any{
@@ -310,15 +313,16 @@ func isUUIDReferencedInCompiledActions(compiled []any, skipIdx int, targetUUID s
 }
 
 type parsedProvEntry struct {
-	index                  int
-	identifier             string
-	semanticHash           string
-	meta                   map[string]any
-	absentCustom           bool
-	absentUUID             bool
-	absentTopSer           bool
-	absentShowKey          string
-	trelloAbsentParameters bool
+	index                      int
+	identifier                 string
+	semanticHash               string
+	meta                       map[string]any
+	absentCustom               bool
+	absentUUID                 bool
+	absentTopSer               bool
+	absentShowKey              string
+	trelloAbsentParameters     bool
+	instapaperAbsentParameters bool
 }
 
 // applyImportProvenanceToCompiledActions restores metadata keys onto compiled actions. It is a
@@ -360,19 +364,24 @@ func applyImportProvenanceToCompiledActions(prov map[string]any, compiled []any)
 		if !validTrelloPresence {
 			continue
 		}
+		instapaperAbsentParameters, validInstapaperPresence := parseInstapaperAbsentParameters(entryMap, rawEntries)
+		if !validInstapaperPresence {
+			continue
+		}
 		if len(meta) == 0 && !absentCustom && !absentUUID && !absentTopSer && absentShowKey == "" {
 			continue
 		}
 		entries = append(entries, &parsedProvEntry{
-			index:                  idxv,
-			identifier:             ident,
-			semanticHash:           semHash,
-			meta:                   meta,
-			absentCustom:           absentCustom,
-			absentUUID:             absentUUID,
-			absentTopSer:           absentTopSer,
-			absentShowKey:          absentShowKey,
-			trelloAbsentParameters: trelloAbsentParameters,
+			index:                      idxv,
+			identifier:                 ident,
+			semanticHash:               semHash,
+			meta:                       meta,
+			absentCustom:               absentCustom,
+			absentUUID:                 absentUUID,
+			absentTopSer:               absentTopSer,
+			absentShowKey:              absentShowKey,
+			trelloAbsentParameters:     trelloAbsentParameters,
+			instapaperAbsentParameters: instapaperAbsentParameters,
 		})
 	}
 
@@ -462,6 +471,9 @@ func applyImportProvenanceToCompiledActions(prov map[string]any, compiled []any)
 			continue
 		}
 		if applyTrelloAbsentParameters(e, act, compiledIdents, compiledHashes) {
+			continue
+		}
+		if applyInstapaperAbsentParameters(e, act, compiledIdents, compiledHashes) {
 			continue
 		}
 		params, _ := act["WFWorkflowActionParameters"].(map[string]any)

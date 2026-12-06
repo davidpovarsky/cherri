@@ -1,0 +1,3 @@
+getInstapaperBookmarks("תיקייה 🧪", count: 5)
+addToInstapaper("https://example.invalid/שלום?q=1", folder: "synthetic-folder")
+postToTumblr(ShortcutInput, composeInApp: false, blog: "synthetic-blog", postType: "Link", state: "Save as Draft", title: "כותרת 🧪", source: "quote source", caption: "media caption", tags: "synthetic,public", description: "line1\nשורה2")
