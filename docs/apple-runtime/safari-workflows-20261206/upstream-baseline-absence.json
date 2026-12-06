@@ -1,0 +1,136 @@
+{
+  "baselineSHA": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+  "checkedAt": "2026-12-06T17:37:12.980910+00:00",
+  "checkedNamesAndIdentifiers": [
+    {
+      "identifier": "com.apple.Safari.BookmarkTabIntent",
+      "intent": "BookmarkTabIntent",
+      "name": "bookmarkSafariTab"
+    },
+    {
+      "identifier": "com.apple.Safari.BookmarkURLIntent",
+      "intent": "BookmarkURLIntent",
+      "name": "bookmarkSafariURL"
+    },
+    {
+      "identifier": "com.apple.Safari.CloseTab",
+      "intent": "CloseTab",
+      "name": "closeSafariTab"
+    },
+    {
+      "identifier": "com.apple.Safari.CloseView",
+      "intent": "CloseView",
+      "name": "closeSafariView"
+    },
+    {
+      "identifier": "com.apple.Safari.CloseWindowsIntent",
+      "intent": "CloseWindowsIntent",
+      "name": "closeSafariWindows"
+    },
+    {
+      "identifier": "com.apple.Safari.CreateNewBookmark",
+      "intent": "CreateNewBookmark",
+      "name": "addSafariBookmark"
+    },
+    {
+      "identifier": "com.apple.Safari.CreateNewTab",
+      "intent": "CreateNewTab",
+      "name": "createSafariTab"
+    },
+    {
+      "identifier": "com.apple.Safari.CreateNewTabGroup",
+      "intent": "CreateNewTabGroup",
+      "name": "createSafariTabGroup"
+    },
+    {
+      "identifier": "com.apple.Safari.CreateNewWindow",
+      "intent": "CreateNewWindow",
+      "name": "createSafariWindow"
+    },
+    {
+      "identifier": "com.apple.Safari.CreateReadingListItem",
+      "intent": "CreateReadingListItem",
+      "name": "createSafariReadingListItem"
+    },
+    {
+      "identifier": "com.apple.Safari.DeleteBookmarks",
+      "intent": "DeleteBookmarks",
+      "name": "deleteSafariBookmarks"
+    },
+    {
+      "identifier": "com.apple.Safari.DeleteTabGroups",
+      "intent": "DeleteTabGroups",
+      "name": "deleteSafariTabGroups"
+    },
+    {
+      "identifier": "com.apple.Safari.FindOnPage",
+      "intent": "FindOnPage",
+      "name": "findInSafariPage"
+    },
+    {
+      "identifier": "com.apple.Safari.LoadURLInTab",
+      "intent": "LoadURLInTab",
+      "name": "loadURLInSafariTab"
+    },
+    {
+      "identifier": "com.apple.Safari.MoveTabsToTabGroup",
+      "intent": "MoveTabsToTabGroup",
+      "name": "moveSafariTabsToGroup"
+    },
+    {
+      "identifier": "com.apple.Safari.MoveTabsToWindowIntent",
+      "intent": "MoveTabsToWindowIntent",
+      "name": "moveSafariTabsToWindow"
+    },
+    {
+      "identifier": "com.apple.Safari.OpenBookmark",
+      "intent": "OpenBookmark",
+      "name": "openSafariBookmark"
+    },
+    {
+      "identifier": "com.apple.Safari.OpenReadingListItem",
+      "intent": "OpenReadingListItem",
+      "name": "openSafariReadingListItem"
+    },
+    {
+      "identifier": "com.apple.Safari.OpenTab",
+      "intent": "OpenTab",
+      "name": "openSafariTab"
+    },
+    {
+      "identifier": "com.apple.Safari.OpenTabGroup",
+      "intent": "OpenTabGroup",
+      "name": "openSafariTabGroup"
+    },
+    {
+      "identifier": "com.apple.Safari.OpenView",
+      "intent": "OpenView",
+      "name": "openSafariView"
+    },
+    {
+      "identifier": "com.apple.Safari.QuickWebsiteSearchIntent",
+      "intent": "QuickWebsiteSearchIntent",
+      "name": "searchSafariWebsite"
+    },
+    {
+      "identifier": "com.apple.Safari.SearchTabs",
+      "intent": "SearchTabs",
+      "name": "searchSafariTabs"
+    },
+    {
+      "identifier": "com.apple.Safari.ShowWindowIntent",
+      "intent": "ShowWindowIntent",
+      "name": "showSafariWindow"
+    }
+  ],
+  "checkedPathspecs": [
+    "*.go",
+    "actions/*.cherri"
+  ],
+  "claim": "All24 canonical callable names and exact native identifiers are absent in the recorded upstream baseline source.",
+  "gitGrepExitCode": 1,
+  "matchCount": 0,
+  "repository": "https://github.com/electrikmilk/cherri",
+  "schemaVersion": 1,
+  "sourceCommitAvailable": true
+}
