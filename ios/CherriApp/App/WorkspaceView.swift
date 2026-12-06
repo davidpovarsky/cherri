@@ -449,6 +449,9 @@ struct WorkspaceView: View {
                     onStructureEdit: { operation in
                         handleStructureEdit(operation, rendered: compiled)
                     },
+                    onStructureWrap: { index, request in
+                        try await handleStructureWrap(request, actionIndex: index, rendered: compiled)
+                    },
                     onSourceParameterEdit: { edit in
                         try await handleSourceParameterEdit(edit, rendered: compiled)
                     }
@@ -1003,6 +1006,42 @@ struct WorkspaceView: View {
                 diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
             }
         }
+    }
+
+    @MainActor
+    private func handleStructureWrap(_ request: NativeStructureWrapRequest, actionIndex: Int,
+                                     rendered: CompiledShortcut) async throws -> Bool {
+        guard !isBusy, currentProviderBuildIssue == nil, let current = compiled,
+              current.id == rendered.id, rendered.sourceRequest == currentBuildRequest else {
+            throw NativeStructureError.stale
+        }
+        previewEditGeneration += 1
+        buildRequestGeneration += 1
+        let transaction = CherriPreviewEditTransaction(
+            original: rendered, buildGeneration: buildRequestGeneration, editGeneration: previewEditGeneration
+        )
+        isApplyingPreviewEdit = true
+        defer {
+            if transaction.editGeneration == previewEditGeneration {
+                isApplyingPreviewEdit = false
+            }
+        }
+        let published = try await request.apply(
+            actionIndex: actionIndex, transaction: transaction,
+            isCurrent: { previewEditIsCurrent(transaction) },
+            publish: { source, rebuilt in
+                try sourceEditor.publish(source, actionName: NativeStructureWrapText.text("Wrap"))
+                if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
+                compiled = rebuilt
+                diagnostic = nil
+                diagnostics = []
+                signedURL = nil
+                publishedBuildRequest = rebuilt.sourceRequest
+                lastBuildOutcome = "Build succeeded"
+            }
+        )
+        if published { await refreshActionCatalog() }
+        return published
     }
 
     @MainActor
