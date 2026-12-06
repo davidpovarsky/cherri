@@ -1,0 +1,70 @@
+{
+  "base": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "contextMapping": "11 actual GCP component files;14 Mac context files. Documentation and two new CLI fixtures were contextual until fixtures were separately transferred.",
+  "documentationOnlyPostExecutionChange": {
+    "after": "60bed403eef47687bcc2fdabca98299551eee3bdf5ec0b6e1c319aa8c14ad386",
+    "before": "683d72ab315b559aca867d0ec31549fb0a43fd2115db0182b30362b48f627d3c"
+  },
+  "executionInputCount": 1347,
+  "files": {
+    "action.go": {
+      "bytes": 58950,
+      "sha256": "75050bc02ac34ca0d34b1b2b18e2c5b75f5fea071a3a83764d4ef482587aa383"
+    },
+    "actions_apple_maps_navigation.go": {
+      "bytes": 8683,
+      "sha256": "b5c66af4fbed2ff5a0e1abb5609ed28b01fae39db661b5d8c52e703ea98415d6"
+    },
+    "actions_std.go": {
+      "bytes": 126413,
+      "sha256": "bbf9dcd662e35cc2e1ab6885b04dce538ea8ccb39cea87e172e4a52090f6e13f"
+    },
+    "apple_maps_navigation_native_test.go": {
+      "bytes": 30808,
+      "sha256": "d925ea4ff381a93ca247d507ffb3f0782947490715b6f7bbdb036ec28e25b3db"
+    },
+    "docs/apple-runtime/apple-maps-navigation-20261206.md": {
+      "bytes": 11066,
+      "sha256": "60bed403eef47687bcc2fdabca98299551eee3bdf5ec0b6e1c319aa8c14ad386"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 80442,
+      "sha256": "8828097257e42c7f23b0f08eb444a303b07fe05e993220f28175f7d3ab169082"
+    },
+    "internal/language/analysis/apple_maps_reference_args.go": {
+      "bytes": 1452,
+      "sha256": "93405c90dfdd85c589ed29d5988486f918d6de0ba1df68e4651c7a8f1186de44"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 922552,
+      "sha256": "918497ed70c29943cb343c3cb8ee0b5405b9def575114b1b9d17ace5594918d7"
+    },
+    "semantic_import_planner.go": {
+      "bytes": 131742,
+      "sha256": "d96aa597ff371f35f61b8cb30877fbdc8a05643a1718be3240e0ba8990e357f5"
+    },
+    "testdata/apple-maps-navigation-native/carriers.json": {
+      "bytes": 31751,
+      "sha256": "8519fda19c3f160811287886095d3a6250208ec0c72bd00ba9f11b14d00cf1cf"
+    },
+    "testdata/apple-maps-navigation-native/metadata.json": {
+      "bytes": 12526,
+      "sha256": "d10bea6b40ca797fe12bee8414b73c4ff0273bccdff06e4d054422d8130543bc"
+    },
+    "tests/apple-maps-navigation-20261206/reference-workflow-legacy.cherri": {
+      "bytes": 198,
+      "sha256": "d9a1361e1a78c158dab3578fb3db2418591a472d8a703af340eb693afd77f61c"
+    },
+    "tests/apple-maps-navigation-20261206/reference-workflow-v2.cherri": {
+      "bytes": 274,
+      "sha256": "87a1c7691b2e5b45ab1610171693bb311ed88d65d691f84ff9fd442b0ded1bf6"
+    },
+    "text_parameter_codec.go": {
+      "bytes": 2283,
+      "sha256": "0e314d25b7f83fa122d1ce8e5c168e10621f255ef3874c8cb9c415f0fc0a0391"
+    }
+  },
+  "schemaVersion": 1,
+  "sourceCommit": "095fa39e7e14d14f7a4fa53f544f4f6bc4b1b428",
+  "sourceFileCount": 14
+}
