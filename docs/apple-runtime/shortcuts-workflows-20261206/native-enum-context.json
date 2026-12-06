@@ -1,0 +1,65 @@
+{
+  "status": "ORIGINAL_FILE_CONTEXT_ENUMS_UNAVAILABLE",
+  "originalReceiptSHA256": "809e8c86a04a50002aafaf00a1e2a73aa841748854502b46c76c4c8a93145560",
+  "originalOutputSHA256": "2cb930a3138625f668801887bd0986fc157fec2b52d60d73a402de9d0059b5db",
+  "observations": {
+    "bundleMetadataAvailable": true,
+    "bundleMetadataClass": "LNBundleMetadata",
+    "decodedActions": 15,
+    "decodedEnums": 2,
+    "fileMetadataInitializations": 1,
+    "parameterStates": 0,
+    "rows": [
+      {
+        "action": "GetShortcutAttributesAction",
+        "actionSource": null,
+        "enumIdentifier": "ShortcutAttribute",
+        "enumMetadataAvailable": false,
+        "expectedOriginalCases": [
+          "receivesInputFromSearch",
+          "showInShareSheet",
+          "showOnWatch",
+          "pinInMenuBar",
+          "onScreenContent",
+          "quickActions",
+          "allowWhenLocked"
+        ],
+        "helperClass": "WFLinkActionEnumParameterDefinition",
+        "key": "attribute",
+        "states": []
+      },
+      {
+        "action": "SetShortcutAttributesAction",
+        "actionSource": null,
+        "enumIdentifier": "SetShortcutAttributesOperation",
+        "enumMetadataAvailable": false,
+        "expectedOriginalCases": [
+          "turn",
+          "toggle"
+        ],
+        "helperClass": "WFLinkActionEnumParameterDefinition",
+        "key": "operation",
+        "states": []
+      },
+      {
+        "action": "SetShortcutAttributesAction",
+        "actionSource": null,
+        "enumIdentifier": "ShortcutAttribute",
+        "enumMetadataAvailable": false,
+        "expectedOriginalCases": [
+          "receivesInputFromSearch",
+          "showInShareSheet",
+          "showOnWatch",
+          "pinInMenuBar",
+          "onScreenContent",
+          "quickActions",
+          "allowWhenLocked"
+        ],
+        "helperClass": "WFLinkActionEnumParameterDefinition",
+        "key": "attribute",
+        "states": []
+      }
+    ]
+  },
+  "scope": "One original installed-file metadata initializer, zero additional parameter states. No explicit indexed provider instantiation, enum injection, option query, app launch or action execution; framework internal initialization is not audited here."
+}

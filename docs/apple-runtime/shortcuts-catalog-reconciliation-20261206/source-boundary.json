@@ -1,0 +1,126 @@
+{
+  "at": "2026-12-06T22:05:44.607826+00:00",
+  "sourceCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+  "status": "FROZEN_SOURCE_COMPARISON_ONLY",
+  "candidateCatalog": 674,
+  "canonicalProductCatalog": 634,
+  "originalCompilerInvocationCount": 0,
+  "nativeInvocationCount": 0,
+  "runtimeSourceBoundary": "Original committed15Oct2026 macOS27.0.1/26A434 frozen inventory; populations overlap and are not current device/runtime coverage.",
+  "pins": {
+    "tool": "3254daec046c087d67bafc88364c9affa4b4cefd8170562fc2fb0bf63c6aa894",
+    "catalog": "40bae346ab7046010dd13c1974e5950304a2ac6d5245e1d5bb3c2f1d5b28bc14",
+    "runtimeInputs": {
+      "docs/apple-runtime/macos-27/app-provided-actions.json": "26b3124606eda104fe071321d21ac5f59c19ded7a545323c8f9e6fbeeaa08204",
+      "docs/apple-runtime/macos-27/app-provided-summary.json": "5b9537f9aafb219ef9b72ef4e48a8f5b385300b7cdcc222df59c0a4a9cf2f509",
+      "docs/apple-runtime/macos-27/apple-runtime-manifest.json": "ed2261141ce2ab75106130c092d239605729bca947064124a8559d92dc8288e1",
+      "docs/apple-runtime/macos-27/apple-runtime-snapshot.json": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f",
+      "docs/apple-runtime/macos-27/builtin-actions.json": "8fb303591888bcb01fe5935b1571d590add428c9bd044f0ab52dcdf99490571a",
+      "docs/apple-runtime/macos-27/builtin-summary.json": "7b1cfbe45359116041666ba6823f94b621870e5f6c68068cb5432d727bf48302",
+      "docs/apple-runtime/macos-27/comparison-summary.json": "d335e1d795dc9400e5420331bc651e3f99295b2f8d013da32712d39f74f6638d",
+      "docs/apple-runtime/macos-27/derived-comparison-manifest.json": "6d2b7be962386ae3339ba99c4c4f19cb57b7514638493e932085f29f138415b2",
+      "docs/apple-runtime/macos-27/encoding-roundtrips.json": "4dd8d47dffe0fb6dbf3c1dbf2bcf135fc7e0168dc4db1c5222d5a7f8e1490cdd",
+      "docs/apple-runtime/macos-27/encoding-table.json": "b9dd843f63ba90e24739027017178cbf09ef602538b1f9337d92e4407d5138fc",
+      "docs/apple-runtime/macos-27/environment.json": "09a5bb724d5006689791c15aef4dc4ce2305cf166dfa384f7efb38e9606a9821",
+      "docs/apple-runtime/macos-27/gallery-summary.json": "254b0c8842072bff7c6933897e6d07b0e0404c7c00f84e9e5c352e2e75746fe1",
+      "docs/apple-runtime/macos-27/gallery-workflows.json": "8b2215656a512d87da2f10b9f8303c9ea9e862f2234d036bf5034b07815c1098",
+      "docs/apple-runtime/macos-27/missing-apple-app-intents.json": "aff9819af8754e43ac15c317f5ecc8e4529484ca44a0787151c13c821fbd8724",
+      "docs/apple-runtime/macos-27/missing-builtins.json": "e12c3820000e6ce8f642be1412f528653bd0e312fda7012896b0aef834d878e7",
+      "docs/apple-runtime/macos-27/missing-toolkit-apple-actions.json": "175b576510620aed6933ab2ac57d0a9e30ecb9c7dcd1a459d160bdd736d56016",
+      "docs/apple-runtime/macos-27/parameter-dispositions.json": "f1050e5d34d7e98faad958a4ab11bb59ee57fe5b93444c9d822380ba6a41408f",
+      "docs/apple-runtime/macos-27/parameter-encodings-shard-0.json": "cb44c312cce87419c7f52b194a5ccfa0f2b968771c403146c3177b5e1a317c44",
+      "docs/apple-runtime/macos-27/parameter-encodings-shard-1.json": "4c89e02ee10f17ce610873e59fe0b8eb148c998571c4e8549636bfb46038a608",
+      "docs/apple-runtime/macos-27/parameter-encodings-shard-2.json": "11db552be89ecdae01d327e04e3e5c2dbed879cf2e6bb4eb4eb15623a2adc956",
+      "docs/apple-runtime/macos-27/parameter-encodings-shard-3.json": "7683b8c6443f4060a8c61c3edfc65976a40b053c5625893c9e05851c693812c9",
+      "docs/apple-runtime/macos-27/parameter-encodings-summary.json": "dd57f2f08329197e555978fb5e92cde1df7c33a885bae35999a613a18650b665",
+      "docs/apple-runtime/macos-27/parameter-encodings.json": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969",
+      "docs/apple-runtime/macos-27/parameter-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "docs/apple-runtime/macos-27/parameter-surface-gaps.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "docs/apple-runtime/macos-27/parameter-timeouts.json": "7a52ddf8da9d800bdd7e24fe7f76bb0c08978171a57506168460764db3b90b76",
+      "docs/apple-runtime/macos-27/private-framework-load.json": "798749f95fa647b36251015f931196b239aa127b5127ab3e5cd7533ea31a53c0",
+      "docs/apple-runtime/macos-27/probe-summary.json": "08f1b6413eee1b608824ffc1abef0eb573fcc0dfc9a33d410230843a2cd3e6de",
+      "docs/apple-runtime/macos-27/toolkit-apple-actions.json": "f2f5765641e6700c29f481fa6d589ccd8a378adb8b231ddfab2fcbbef95a34b0",
+      "docs/apple-runtime/macos-27/toolkit-names.json": "b0d17c49a33449217952d20399c3084423dd281177dfd30bc8d0e7845a2c17d1",
+      "docs/apple-runtime/macos-27/toolkit-registry.json": "79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f",
+      "docs/apple-runtime/macos-27/toolkit-summary.json": "17b8baa4283589529520618135ccd61705b010522d18c65fbd859c854b92d342"
+    }
+  },
+  "outputs": {
+    "comparison-summary.json": {
+      "bytes": 1715,
+      "sha256": "3e89bcbc27f44c770530b0804111091cecfa0844fd15573136023dcbb979dd81"
+    },
+    "missing-builtins.json": {
+      "bytes": 2326,
+      "sha256": "e6b23f002d35956d70a9078e10b0b69227e79d6b995eaf58a905ab5fd683d757"
+    },
+    "missing-apple-app-intents.json": {
+      "bytes": 9233,
+      "sha256": "7205590894191f9d8fa07f46b8559ada839436e0364a31d2b58933711132fe72"
+    },
+    "missing-toolkit-apple-actions.json": {
+      "bytes": 46053,
+      "sha256": "982bc77aa5fcaa41b710395a624d41bb52ce38066e4076356c14483d48908ab1"
+    },
+    "parameter-surface-gaps.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "parameter-dispositions.json": {
+      "bytes": 361996,
+      "sha256": "dbba271ed393b0cdb790f5859df5f1ad228fe8f33dab4d2e88a99d8865b60ea3"
+    },
+    "derived-comparison-manifest.json": {
+      "bytes": 1241,
+      "sha256": "937984d0004b5d4a3a1055ab67d4da8bd9443677345cf040007a13a8445362dc"
+    }
+  },
+  "scope": "Separate overlapping frozen source populations; these counts are not current device/runtime acceptance.",
+  "originalGeneratedOutputs": {
+    "comparison-summary.json": {
+      "bytes": 1715,
+      "sha256": "3e89bcbc27f44c770530b0804111091cecfa0844fd15573136023dcbb979dd81"
+    },
+    "missing-builtins.json": {
+      "bytes": 2326,
+      "sha256": "e6b23f002d35956d70a9078e10b0b69227e79d6b995eaf58a905ab5fd683d757"
+    },
+    "missing-apple-app-intents.json": {
+      "bytes": 9233,
+      "sha256": "7205590894191f9d8fa07f46b8559ada839436e0364a31d2b58933711132fe72"
+    },
+    "missing-toolkit-apple-actions.json": {
+      "bytes": 46053,
+      "sha256": "982bc77aa5fcaa41b710395a624d41bb52ce38066e4076356c14483d48908ab1"
+    },
+    "parameter-surface-gaps.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "parameter-dispositions.json": {
+      "bytes": 361996,
+      "sha256": "dbba271ed393b0cdb790f5859df5f1ad228fe8f33dab4d2e88a99d8865b60ea3"
+    },
+    "derived-comparison-manifest.json": {
+      "bytes": 1303,
+      "sha256": "bc26f773c3bac31c1e78100b36ca22e24111529ab13c7df53c39a2c9d7e0c207"
+    }
+  },
+  "publicProjection": {
+    "file": "derived-comparison-manifest.json",
+    "changedJSONPointers": [
+      "/runtimeEvidenceDir"
+    ],
+    "relativeValue": "docs/apple-runtime/macos-27",
+    "reason": "The original generator recorded an absolute private infrastructure path. Public proof projects only that locator to the existing repository-relative source path; all other values and original output bytes remain preserved in custody.",
+    "allOtherJSONValuesUnchanged": true,
+    "originalGeneratedOutput": {
+      "bytes": 1303,
+      "sha256": "bc26f773c3bac31c1e78100b36ca22e24111529ab13c7df53c39a2c9d7e0c207"
+    },
+    "publicOutput": {
+      "bytes": 1241,
+      "sha256": "937984d0004b5d4a3a1055ab67d4da8bd9443677345cf040007a13a8445362dc"
+    }
+  }
+}

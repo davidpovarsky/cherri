@@ -1,0 +1,150 @@
+{
+  "sourceCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+  "bundleIdentifier": "com.apple.shortcuts",
+  "installedAppVersion": "10.0",
+  "installedAppBuild": "5037.0.17",
+  "installedAppMinimumSystem": "27.0",
+  "originalMetadata": {
+    "bytes": 46157,
+    "sha256": "1d65edcfc9ce1dc3cc8a2cb6e97d81778a94435186520ecf33d4f01832a0dc97"
+  },
+  "originalInfoPlist": {
+    "bytes": 11950,
+    "sha256": "34aa2b543b0ed886d083da9fc8af11f2caa8b9415023c6fdcc70ec3117a5fab5"
+  },
+  "originalNativeFixture": {
+    "bytes": 71499,
+    "sha256": "1173c38c704295ef25f40986d265f5bfbef23cdba32055e2634ea8247970be17"
+  },
+  "metadataActionsTotal": 15,
+  "selectedNewDiscoverableActions": 7,
+  "existingEightContractsPreserved": [
+    {
+      "name": "createShortcutLink",
+      "identifier": "com.apple.shortcuts.CreateShortcutiCloudLinkAction"
+    },
+    {
+      "name": "createShortcutsFolder",
+      "identifier": "com.apple.shortcuts.CreateFolderAction"
+    },
+    {
+      "name": "deleteShortcuts",
+      "identifier": "com.apple.shortcuts.DeleteWorkflowAction"
+    },
+    {
+      "name": "generateShortcut",
+      "identifier": "com.apple.shortcuts.GenerateShortcutAction"
+    },
+    {
+      "name": "makeShortcut",
+      "identifier": "com.apple.shortcuts.CreateWorkflowAction"
+    },
+    {
+      "name": "openShortcut",
+      "identifier": "com.apple.shortcuts.OpenWorkflowAction"
+    },
+    {
+      "name": "searchShortcuts",
+      "identifier": "com.apple.shortcuts.SearchShortcutsAction"
+    },
+    {
+      "name": "stopRunningShortcut",
+      "identifier": "com.apple.shortcuts.StopWorkflowAction"
+    }
+  ],
+  "sourceFiles": {
+    "action.go": {
+      "bytes": 59257,
+      "sha256": "fb6d4434d81a590524e777f1f5dd24484a565888ca172947c00ba8eec6a4eb2d"
+    },
+    "actions_std.go": {
+      "bytes": 131927,
+      "sha256": "82080f8feca8911b45d05fc88bc00d796a08ede1c56546dce0c7dc44e8d46859"
+    },
+    "actions_apple_shortcuts_workflows.go": {
+      "bytes": 8908,
+      "sha256": "b6171f07d1a3a99b792f39e09bed3afc339c77fd6fbea0a0c6013b7fbb959435"
+    },
+    "apple_shortcuts_catalog_execution_test.go": {
+      "bytes": 3430,
+      "sha256": "9b3128144bec841136ca3123292bb525cf4904544cbd616f2953737a2ff66390"
+    },
+    "apple_shortcuts_factory_identity_test.go": {
+      "bytes": 1129,
+      "sha256": "99b19a66d4549a4a5a158d2c3c6f8d7d5ae4c09560dd61ad26146e85969d0ff6"
+    },
+    "apple_shortcuts_workflows_native_test.go": {
+      "bytes": 29711,
+      "sha256": "1d65aa24639baf0d849f24c6547bf594628f99d861562b6894070e286e1ba938"
+    },
+    "decompile.go": {
+      "bytes": 104022,
+      "sha256": "634e79d6858b73252a3b5580296c7e332b3fdc0741404a9b3b1b8b0feae15207"
+    },
+    "import.go": {
+      "bytes": 10322,
+      "sha256": "360523538140f95900988d90ec0d5f95f1c00083b2ccc9e70a9d556364322c40"
+    },
+    "variables.go": {
+      "bytes": 6336,
+      "sha256": "d94814340e8f5e8c910e81e4640f0757ac96162e2197264e7f28a64da8ee6e52"
+    },
+    "semantic_import_identifier_names.go": {
+      "bytes": 557,
+      "sha256": "668fc17e3b2e60dab8aa317b8c44cf94ad4540509df6561aa7037e8c97b41286"
+    },
+    "semantic_import_identifier_names_test.go": {
+      "bytes": 5214,
+      "sha256": "1ff43cf8f71d182a7d942502e344f504e1960b067617d88f75be888d6c638466"
+    },
+    "docs/apple-shortcuts-workflows-20261206.md": {
+      "bytes": 5874,
+      "sha256": "77342b53a64c7bacf53b651e37e6f72995de8ad3e6f7b76e613e8897bbca443b"
+    },
+    "docs/language-v2/actions-reference.md": {
+      "bytes": 398145,
+      "sha256": "9c13a293cde245c9397e83aeedcad044b51450d2e5a2d3923d7b6b96257429d2"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 81374,
+      "sha256": "be149333d34f83084817b9af7d3c76c964b3ab2aa7541ff736cf8c3b0c35b4cb"
+    },
+    "internal/language/analysis/apple_shortcuts_reference_args.go": {
+      "bytes": 2052,
+      "sha256": "f49ae183c8d2e30e089a3788ae66b763b801730d5abd94c60a44b00d600d3a1e"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 1052096,
+      "sha256": "e3108cdc00bf739ad2a971011680f7152cee397c817340a4bbc865b262d5f830"
+    },
+    "p10_native_reference_fixture_test.go": {
+      "bytes": 2401,
+      "sha256": "e279860f3420df1e7fd1c4e85823b33c7d53e381816301bf9a53cf5aacb5d9df"
+    },
+    "semantic_import_planner.go": {
+      "bytes": 132666,
+      "sha256": "b7e7ebfbe1eb6e0a46345d1351e9473c4ec95a5f04d3cca79d37bb93e5f98042"
+    },
+    "text_parameter_codec.go": {
+      "bytes": 2577,
+      "sha256": "16e7529c02901eee607f11e8c474a9cc9b666e767bab1bb1a000ecc2bf3a8dda"
+    },
+    "testdata/apple-shortcuts-workflows-native/extract.actionsdata.json": {
+      "bytes": 46157,
+      "sha256": "1d65edcfc9ce1dc3cc8a2cb6e97d81778a94435186520ecf33d4f01832a0dc97"
+    },
+    "testdata/apple-shortcuts-workflows-native/native01.json": {
+      "bytes": 71499,
+      "sha256": "1173c38c704295ef25f40986d265f5bfbef23cdba32055e2634ea8247970be17"
+    },
+    "tests/apple-shortcuts-workflows-20261206/workflow-legacy.cherri": {
+      "bytes": 528,
+      "sha256": "f0cbd185be07da9917d3f4392cce216c90eeb67f388d5c4e3ecc91f02cfe0097"
+    },
+    "tests/apple-shortcuts-workflows-20261206/workflow-v2.cherri": {
+      "bytes": 614,
+      "sha256": "a1c91f3e41e7e61bcf871948eac573959926a435be79c234e5f4b3c921a714ca"
+    }
+  },
+  "scope": "Installed app minimum27.0 is not an invented per-action introduction. Only Add-to-Home-Screen has original iOS18 introduction and explicit macOS/watchOS/tvOS/visionOS exclusion. All selected records are discoverable, not assistant-only, and require no capability list."
+}
