@@ -1,0 +1,101 @@
+{
+  "schema": "cherri-exported-module-enums/1",
+  "utc": "2026-12-06T01:06:24.243651+00:00",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "agent_id": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "asana": "1221196707906130",
+  "base": "7ca54f29c0cf3ad698cb19de22850d5daa3431cf",
+  "source_manifest_sha256": "aad802ea8b7238d2bfc1b85cf654f366675c52c5b21115f8c203ac79cf17b55b",
+  "source_archive_sha256": "9b88ac3a93e6db4656f39582a8e6f3baea8bb1bfac0f5ee10d69195ab8a20aa1",
+  "tracked_patch_sha256": "ffadf1e247d846fad64c012fbf27e565932c8c1e0e39ad91732e7bbb2d215f1c",
+  "cohorts": [
+    {
+      "directory": "candidate01",
+      "receipt_sha256": "b625abf6bfef781245b83e61b66bb51b8145649f40497f0ea0a17bce8dd52727",
+      "stdout_sha256": "1a18f09c6f223e6137682db923cb43f82fa3604599da19b82e99971b218cfb7e",
+      "named_events": {
+        "run": 81,
+        "pass": 81,
+        "fail": 0,
+        "skip": 0
+      },
+      "accepted_unique": 81,
+      "exit": 0,
+      "source_unchanged": true,
+      "failed": []
+    },
+    {
+      "directory": "service-candidate02",
+      "receipt_sha256": "a09cc5ed71e3e341d0d3cfc2bf7339e8cb5cee9214f84549278b7dcac5cb0b3e",
+      "stdout_sha256": "c00490e85487cda3c5f3c24358e6962eb500645030e76dc0adf76fe9b76fe89a",
+      "named_events": {
+        "run": 105,
+        "pass": 105,
+        "fail": 0,
+        "skip": 0
+      },
+      "accepted_unique": 105,
+      "exit": 0,
+      "source_unchanged": true,
+      "failed": []
+    },
+    {
+      "directory": "native-owner-and-c04-service03",
+      "receipt_sha256": "974bf379ffbd53eec93cac96aaea5ce1cc66b952b698bd2fab09510e640b357a",
+      "stdout_sha256": "bf7687d26ca28e3486323a69c98adcd8a4485d4ea27e56dc68a2acdac06b7d12",
+      "named_events": {
+        "run": 18,
+        "pass": 17,
+        "fail": 1,
+        "skip": 0
+      },
+      "accepted_unique": 17,
+      "exit": 1,
+      "source_unchanged": true,
+      "failed": [
+        "github.com/electrikmilk/cherri/TestNEXTImportedEnumNativeOwnerGraph"
+      ]
+    },
+    {
+      "directory": "native-owner04",
+      "receipt_sha256": "1927fbc365d071fd67706a2f2d20ace6a38508708b11b751e8410cdee700ceac",
+      "stdout_sha256": "231f60ed708190483690b93189e4c89fd6ad07c3d421651ea31bd87e27d7dfa7",
+      "named_events": {
+        "run": 1,
+        "pass": 1,
+        "fail": 0,
+        "skip": 0
+      },
+      "accepted_unique": 1,
+      "exit": 0,
+      "source_unchanged": true,
+      "failed": []
+    }
+  ],
+  "accepted_distinct_named_test_events": 204,
+  "count_note": "Includes named parent and child Go test events; union of separate source-bound cohorts, not one all-green run or original179/full56 gate. The failed native-owner fixture attempt is retained and excluded; its corrected case alone reran.",
+  "core_body_preservation": {
+    "original_candidate01_module_enums_sha256": "b9bb50e96f620fb6f050b6fba4d5e1118518e9700b1710afd4ded735b06dc52a",
+    "final_module_enums_sha256": "463bfcb76616ab049363d73513a2ae3ab85b1f336995e2d3d5c9d9ae91c50559",
+    "original_body_byte_prefix_identical": true,
+    "difference": "Only pure readonly domain snapshot APIs appended; the four core shared hooks match original81PASS source."
+  },
+  "unchanged_original_boundaries": {
+    "internal/language/lower/lower.go": "a8a74462753cfec7b614861d250ffe00ca61217d3c0ba24782f8a361f3d6a5db",
+    "internal/language/syntax/parser.go": "b07a369b6076f1191046a0be75f9314930f815560b2c062500a533657966e6a2",
+    "internal/language/analysis/type_aliases.go": "2a380ae14ebb2ed791d5a52fa41261e85e19e54f3799baedbc2a980d0aeae985",
+    "internal/language/modules/graph.go": "ed688429c96c6f63543439e809a11d6e3bf24c1bb5d01d4ef2c7ff2bda7719f7",
+    "internal/language/service/module_analysis.go": "e470453b9f20e3e91eedc7e767ca39cd41bf0b235e50210a23e6db36939479e6",
+    "internal/language/service/enum_completion.go": "a5e114f4eb92a7f8bf505915e4e42cb197d4968cfa879b6fd9b84503cb5c32d5",
+    "internal/language/lsp/server.go": "e8f32ac6158e7a3497e4f689637903532cba7a3a07554ba9b37e012d62b8c8f8"
+  },
+  "independent_peer": "PENDING action_catalog source/evidence review; reviewer will not replay tests",
+  "status": " M internal/language/analysis/analyzer.go\n M internal/language/analysis/enums.go\n M internal/language/analysis/function_arguments.go\n M internal/language/analysis/module_imports.go\n M internal/language/service/module_symbols.go\n M internal/language/service/service.go\n?? internal/language/analysis/module_enums.go\n?? internal/language/service/module_enums.go\n?? internal/language/service/p15_module_enums_edges_test.go\n?? internal/language/service/p15_module_enums_test.go\n?? p15_imported_module_enums_native_test.go\n?? p15_imported_module_enums_test.go\n",
+  "limitations": [
+    "No native/runtime/signing/TestFlight execution in this component",
+    "Original179 requirements/full56 gate and primary raw/B02/performance ownership unchanged",
+    "Legacy parser/lowerer/native serializers and canonical registry unchanged",
+    "Span-only Definition and Rename remain document-local; URI-aware navigation uses retained original module source"
+  ],
+  "accepted_test_identities_sha256": "494b68dc3e3d12ebbb18c5ae9889505f199240a9f293e03b801f5057b14f231e"
+}
