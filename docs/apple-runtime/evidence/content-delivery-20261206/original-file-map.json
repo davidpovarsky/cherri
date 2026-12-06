@@ -1,0 +1,847 @@
+{
+  "baseline-named-01/baseline-test.original.go": {
+    "bytes": 1138,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/baseline-named-01/baseline-test.original.go",
+    "sha256": "d4bcb71c4ad486b9f32dfcc036008a7f0d82127de45613cced6c41229b6b7b9f"
+  },
+  "baseline-named-01/images.cherri.original": {
+    "bytes": 7696,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/baseline-named-01/images.cherri.original",
+    "sha256": "74ff5f2fedb7c66d291070b3f29ec4e2c10498c494dd82915582317ea62518ec"
+  },
+  "baseline-named-01/input-manifest.json": {
+    "bytes": 150891,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/baseline-named-01/input-manifest.json",
+    "sha256": "07d02ccec477e7cca6bb6071aeceeb6f8f8e90dcf0c0865b0b8f34436010c6c5"
+  },
+  "baseline-named-01/producer.submitted.py": {
+    "bytes": 2991,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/baseline-named-01/producer.submitted.py",
+    "sha256": "245e48ecc08a78faf919a190a46767e887ba0a485c12858e8913f5c50d6a8e74"
+  },
+  "baseline-named-01/receipt.json": {
+    "bytes": 3712,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/baseline-named-01/receipt.json",
+    "sha256": "9872ce8f3f0126c34780e0162d61174d25c98b7556df30f22e78fa1b4ace7ea2"
+  },
+  "baseline-named-01/stderr.log": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/baseline-named-01/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline-named-01/stdout.jsonl": {
+    "bytes": 13728,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/baseline-named-01/stdout.jsonl",
+    "sha256": "41f97a1fb1e4ebb11b05ef3a81e1d47be85770dd20d22d90a760344799874697"
+  },
+  "candidate-full-02/candidate-test.original.go": {
+    "bytes": 26297,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-full-02/candidate-test.original.go",
+    "sha256": "be109ee1b0dfcc4b128d17271df5c01f5956b95298a899da398e8a5c787b4616"
+  },
+  "candidate-full-02/images.cherri.original": {
+    "bytes": 7696,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-full-02/images.cherri.original",
+    "sha256": "74ff5f2fedb7c66d291070b3f29ec4e2c10498c494dd82915582317ea62518ec"
+  },
+  "candidate-full-02/input-manifest.json": {
+    "bytes": 151833,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-full-02/input-manifest.json",
+    "sha256": "74def2893e23f2c9e4eea3bc26c2653fc9cc90d806fd35d2ef4ad54d9dcce4b5"
+  },
+  "candidate-full-02/producer.submitted.py": {
+    "bytes": 3165,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-full-02/producer.submitted.py",
+    "sha256": "042ffedeb36103e683b8729a548ce833657ba63ce8264559c2212ffa12f10f21"
+  },
+  "candidate-full-02/receipt.json": {
+    "bytes": 188265,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-full-02/receipt.json",
+    "sha256": "28e2b6fc13e86d748cbdbac154b3f59281a49df061279336051a893a4658a9a8"
+  },
+  "candidate-full-02/stderr.log": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-full-02/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate-full-02/stdout.jsonl": {
+    "bytes": 998341,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-full-02/stdout.jsonl",
+    "sha256": "59e3257e503322f650ef4f97b6c9fb1da4b6ccbae5bf2fe42d26084806868b35"
+  },
+  "candidate-literal-04/candidate-test.original.go": {
+    "bytes": 27038,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-literal-04/candidate-test.original.go",
+    "sha256": "bc8086d6fff60148b02847d56f966a9b4a1c859a655a939d65f3a70873124792"
+  },
+  "candidate-literal-04/input-manifest.json": {
+    "bytes": 152339,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-literal-04/input-manifest.json",
+    "sha256": "5291755d4d6421941d71fafc1bf6cd5ab04c48b69a075cb40dddc952c36026de"
+  },
+  "candidate-literal-04/producer.submitted.py": {
+    "bytes": 7430,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-literal-04/producer.submitted.py",
+    "sha256": "de7a0c288d5f9ca99a0fc31374eeb4d187a2bc4b661cc08fe42f01b694d35017"
+  },
+  "candidate-literal-04/receipt.json": {
+    "bytes": 8642,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-literal-04/receipt.json",
+    "sha256": "76aae372a8bd90e730781571c52d080cc608de191af76f04654e4a4c355d2939"
+  },
+  "candidate-literal-04/stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-literal-04/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate-literal-04/stdout.jsonl": {
+    "bytes": 38841,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-literal-04/stdout.jsonl",
+    "sha256": "bd9b70b52920044cce4d67c98be8799ed07a4d92e4aee89634100804db4ca00b"
+  },
+  "candidate-repair-03/ask-delta.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-repair-03/ask-delta.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate-repair-03/ask-delta.stdout.jsonl": {
+    "bytes": 73979,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-repair-03/ask-delta.stdout.jsonl",
+    "sha256": "315f1684cd67e86cd22632b07a98edb78945615d297e067616ca6b7abe88c1bb"
+  },
+  "candidate-repair-03/candidate-test.original.go": {
+    "bytes": 26816,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-repair-03/candidate-test.original.go",
+    "sha256": "1b1a37302d04d3443e034217a1cf65fb8ede4e7ca10c519028e2271dbc31b9a7"
+  },
+  "candidate-repair-03/generate.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-repair-03/generate.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate-repair-03/generate.stdout": {
+    "bytes": 107,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-repair-03/generate.stdout",
+    "sha256": "acad65a89ba8d1d87317975ce947efd60df53d4b8f26fe2a46ccba606e1795eb"
+  },
+  "candidate-repair-03/input-manifest.json": {
+    "bytes": 151833,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-repair-03/input-manifest.json",
+    "sha256": "388cc5f32597335d711ec0895c7dd28768ba66c2b4d67c5cbf876e3abf517696"
+  },
+  "candidate-repair-03/producer.submitted.py": {
+    "bytes": 7963,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-repair-03/producer.submitted.py",
+    "sha256": "ca95134213386145854bae8aff98af77b2b8b3d157c757cbc2f214cb159d89c5"
+  },
+  "candidate-repair-03/receipt.json": {
+    "bytes": 158937,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-repair-03/receipt.json",
+    "sha256": "e80037fc38e179fd936022bfb0b72031b7e30b697b28a940b3c8ee37fcfbae14"
+  },
+  "candidate-repair-03/registry.correction.original.patch": {
+    "bytes": 353,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-repair-03/registry.correction.original.patch",
+    "sha256": "09dcd969410b91cdfa119a6b014befdcdfd44aa4f0786bca53a1e7ced2c9e6c3"
+  },
+  "candidate-repair-03/uncompleted-cases.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-repair-03/uncompleted-cases.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate-repair-03/uncompleted-cases.stdout.jsonl": {
+    "bytes": 687937,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-repair-03/uncompleted-cases.stdout.jsonl",
+    "sha256": "9f0853392db3e90682add7e2d030aa5b563decd760c21408ef99246fa40608e3"
+  },
+  "candidate-seams-01/candidate-test.original.go": {
+    "bytes": 26205,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-seams-01/candidate-test.original.go",
+    "sha256": "89f3d9708e87f4e1679a1f3beed92bebba822c33e714de55f47a847fd6322952"
+  },
+  "candidate-seams-01/images.cherri.original": {
+    "bytes": 7696,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-seams-01/images.cherri.original",
+    "sha256": "74ff5f2fedb7c66d291070b3f29ec4e2c10498c494dd82915582317ea62518ec"
+  },
+  "candidate-seams-01/input-manifest.json": {
+    "bytes": 151000,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-seams-01/input-manifest.json",
+    "sha256": "d7230253fd86516b6284b1081b58cacbe24f9efd320aaf648633113e2919521c"
+  },
+  "candidate-seams-01/producer.submitted.py": {
+    "bytes": 3079,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-seams-01/producer.submitted.py",
+    "sha256": "fc76b4683fd391cbd172056788ffa00fc3008efcb3a09266a7e166cf9dd8c9be"
+  },
+  "candidate-seams-01/receipt.json": {
+    "bytes": 43193,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-seams-01/receipt.json",
+    "sha256": "a751e5817bb1bd414c017e50f69fc78c30cbadc25452133c20f4cd7c6beb2389"
+  },
+  "candidate-seams-01/stderr.log": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-seams-01/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate-seams-01/stdout.jsonl": {
+    "bytes": 313784,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/candidate-seams-01/stdout.jsonl",
+    "sha256": "db2c34ef2a7f3b71de429871558c177ebb82fb81ffc2cc543210cd0f85e7fc8f"
+  },
+  "compiler-content-delivery-handoff-01/after/internal/language/analysis/analyzer.go": {
+    "bytes": 79898,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/compiler-content-delivery-handoff-01/after/internal/language/analysis/analyzer.go",
+    "sha256": "34a6e938889c342b3f8740e4a9964b6ac2319978735e94b869c42ea0827f1190"
+  },
+  "compiler-content-delivery-handoff-01/after/internal/language/analysis/content_delivery_reference_args.go": {
+    "bytes": 1122,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/compiler-content-delivery-handoff-01/after/internal/language/analysis/content_delivery_reference_args.go",
+    "sha256": "43c187b450ecd7ceb5bf48367490da57cc8ce8f74a8b10eb4acc46a240bfc4a2"
+  },
+  "compiler-content-delivery-handoff-01/after/semantic_import_planner.go": {
+    "bytes": 131291,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/compiler-content-delivery-handoff-01/after/semantic_import_planner.go",
+    "sha256": "702be1df02b65c131f87258a7a35f6df29e139f90edc66937c2bf7799035716d"
+  },
+  "compiler-content-delivery-handoff-01/before/internal/language/analysis/analyzer.go": {
+    "bytes": 79442,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/compiler-content-delivery-handoff-01/before/internal/language/analysis/analyzer.go",
+    "sha256": "76ea1519893db4242546abae372041a71c21e2dd01122f3116e7a372a318e190"
+  },
+  "compiler-content-delivery-handoff-01/before/semantic_import_planner.go": {
+    "bytes": 131071,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/compiler-content-delivery-handoff-01/before/semantic_import_planner.go",
+    "sha256": "a2e86bab0d1ee487e164a28e4d10a8b62c55c009d78af60ed231046ff760defe"
+  },
+  "compiler-content-delivery-handoff-01/receipt.json": {
+    "bytes": 1922,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/compiler-content-delivery-handoff-01/receipt.json",
+    "sha256": "d0a963cf14d28fb3d4d4dfc3cdcdf50b1372da074be211826291d391810f3303"
+  },
+  "compiler-content-delivery-handoff-01/shared-seam.patch": {
+    "bytes": 4794,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/compiler-content-delivery-handoff-01/shared-seam.patch",
+    "sha256": "1001d215ba31df7f795ec9d65a21014f380e5507b67b0ce475e47676550eceb0"
+  },
+  "facet-repair-03/generator.after.original": {
+    "bytes": 28665,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/facet-repair-03/generator.after.original",
+    "sha256": "38c187db4971d97f99cb379008c8164db4af72849ec095db0263039f8b434c54"
+  },
+  "facet-repair-03/generator.before.original": {
+    "bytes": 28361,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/facet-repair-03/generator.before.original",
+    "sha256": "dcf90f5e01f5ad4d1882fb5a57b57a1cfe5f0dc1b05daab25a7c9d57e02ae123"
+  },
+  "facet-repair-03/generator.correction.original.patch": {
+    "bytes": 531,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/facet-repair-03/generator.correction.original.patch",
+    "sha256": "32de8acc678246e374f108a80df241824511b950df37c3da15371565f57d4c49"
+  },
+  "facet-repair-03/registry.before.original": {
+    "bytes": 881620,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/facet-repair-03/registry.before.original",
+    "sha256": "92e48c3ff08d5ca28edd4a2ac2cd3d78847a3fb89395641a52e4f8b6c9900d0d"
+  },
+  "facet-repair-03/source-correction.original.json": {
+    "bytes": 1094,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/facet-repair-03/source-correction.original.json",
+    "sha256": "8e524d484a7227b38058d6be77c0331bb019de59486acbcfccd79f1ab1f71401"
+  },
+  "facet-repair-03/test.after.original": {
+    "bytes": 26816,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/facet-repair-03/test.after.original",
+    "sha256": "1b1a37302d04d3443e034217a1cf65fb8ede4e7ca10c519028e2271dbc31b9a7"
+  },
+  "facet-repair-03/test.before.original": {
+    "bytes": 26297,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/facet-repair-03/test.before.original",
+    "sha256": "be109ee1b0dfcc4b128d17271df5c01f5956b95298a899da398e8a5c787b4616"
+  },
+  "facet-repair-03/test.correction.original.patch": {
+    "bytes": 1100,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/facet-repair-03/test.correction.original.patch",
+    "sha256": "1d26b6afd05b4b12d9a6a9f978200a98836d4b22492af6ffd05029ef7919c0ec"
+  },
+  "final-cli-05/build.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/build.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final-cli-05/build.stdout": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/build.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final-cli-05/catalog.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/catalog.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final-cli-05/catalog.stdout": {
+    "bytes": 307237,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/catalog.stdout",
+    "sha256": "c5de081378389a5836ff679601f0bdb81d5052674f14beb8bc54f35e928a36af"
+  },
+  "final-cli-05/configured-legacy.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/configured-legacy.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final-cli-05/configured-legacy.stdout": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/configured-legacy.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final-cli-05/dynamic-v2.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/dynamic-v2.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final-cli-05/dynamic-v2.stdout": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/dynamic-v2.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final-cli-05/input-manifest.json": {
+    "bytes": 152339,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/input-manifest.json",
+    "sha256": "5291755d4d6421941d71fafc1bf6cd5ab04c48b69a075cb40dddc952c36026de"
+  },
+  "final-cli-05/minimal-legacy.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/minimal-legacy.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final-cli-05/minimal-legacy.stdout": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/minimal-legacy.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final-cli-05/outputs/configured-legacy.shortcut": {
+    "bytes": 3510,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/outputs/configured-legacy.shortcut",
+    "sha256": "409b64039c2962f04d6e07a12003c49775b32371dd8b2fab74723b0ee27d3db2"
+  },
+  "final-cli-05/outputs/dynamic-v2.shortcut": {
+    "bytes": 8601,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/outputs/dynamic-v2.shortcut",
+    "sha256": "5b6499447066fb4393167cb05386a7964cd7366a0698808a8554d47a8d34a153"
+  },
+  "final-cli-05/outputs/minimal-legacy.shortcut": {
+    "bytes": 3062,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/outputs/minimal-legacy.shortcut",
+    "sha256": "915b7213598b4f470fb92f61b64b851c8975a9be48d3f8f6a2be42b4c6b3454a"
+  },
+  "final-cli-05/outputs/references-v2.shortcut": {
+    "bytes": 6290,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/outputs/references-v2.shortcut",
+    "sha256": "7c3e4784702d00c8d02ce0ff6d5fd7725d3547f9aaef0997d5e70a62f61fda4a"
+  },
+  "final-cli-05/producer.submitted.py": {
+    "bytes": 7430,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/producer.submitted.py",
+    "sha256": "de7a0c288d5f9ca99a0fc31374eeb4d187a2bc4b661cc08fe42f01b694d35017"
+  },
+  "final-cli-05/receipt.json": {
+    "bytes": 13176,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/receipt.json",
+    "sha256": "c79e12efcfe1b9e925fa8028f6760813b1b99fec2fff7e5f0ac5e48abb471148"
+  },
+  "final-cli-05/references-v2.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/references-v2.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final-cli-05/references-v2.stdout": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/references-v2.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final-cli-05/schema-verify.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/schema-verify.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "final-cli-05/schema-verify.stdout": {
+    "bytes": 115,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/schema-verify.stdout",
+    "sha256": "ef03b7be992784093a638f4565b3281a809f76abe47162c1381b981d23e79fda"
+  },
+  "final-cli-05/sources/configured-legacy.cherri": {
+    "bytes": 191,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/sources/configured-legacy.cherri",
+    "sha256": "f95dbe922f3e140d857d213843411c910d350ae2f9376b743cd8af00e9e5b6f6"
+  },
+  "final-cli-05/sources/dynamic-v2.cherri": {
+    "bytes": 369,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/sources/dynamic-v2.cherri",
+    "sha256": "b4e9147b5ee0ee527abcd2abdb0307d26044f19c60259c706c287ea5ef91c114"
+  },
+  "final-cli-05/sources/minimal-legacy.cherri": {
+    "bytes": 130,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/sources/minimal-legacy.cherri",
+    "sha256": "11a8f77d06fd75853349ece4148488f2a8af2a77dd4220d988abcfdd9073c37a"
+  },
+  "final-cli-05/sources/references-v2.cherri": {
+    "bytes": 282,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/sources/references-v2.cherri",
+    "sha256": "bd060ebe7dd7ca01cf30db3cd87d4f6ede0c00adf5b7cf2db99a542d0d69bdb4"
+  },
+  "native-carriers-01/cases.json": {
+    "bytes": 6638,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-carriers-01/cases.json",
+    "sha256": "ad10fd581d40c0b7f503f7e843d3ae72a8758bf4207b17c3c4540b6d970f35c1"
+  },
+  "native-carriers-01/native.json": {
+    "bytes": 14319,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-carriers-01/native.json",
+    "sha256": "bd5762bf2a57c26b25181e847ca673cf03fa7c4dce6daf50d2c396fb20483e98"
+  },
+  "native-carriers-01/probe.js": {
+    "bytes": 7699,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-carriers-01/probe.js",
+    "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69"
+  },
+  "native-carriers-01/producer.submitted.py": {
+    "bytes": 8356,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-carriers-01/producer.submitted.py",
+    "sha256": "c222bf92e769a119ae5f609acc3b2caa64e9031f06d7b25aba7aa3a61ee48b6b"
+  },
+  "native-carriers-01/receipt.json": {
+    "bytes": 2082,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-carriers-01/receipt.json",
+    "sha256": "3e3c5cfa9dbb8d48b34885c8f68b26ee5d1b76522e9cc4277006c80b91dd1aa7"
+  },
+  "native-carriers-01/stderr.log": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-carriers-01/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native-carriers-01/stdout.log": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-carriers-01/stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native-compiled-dynamic-01/cases.json": {
+    "bytes": 2516,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-compiled-dynamic-01/cases.json",
+    "sha256": "c9e8e4c093da5505b28d0bfc0fd8214b6544b1333abbd56abfacece91ac4fc11"
+  },
+  "native-compiled-dynamic-01/input-provenance.json": {
+    "bytes": 5902,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-compiled-dynamic-01/input-provenance.json",
+    "sha256": "8b2b2df45c4d8c25ecf4d083da14fddceabdb17705994a061ab05383819b8540"
+  },
+  "native-compiled-dynamic-01/native.json": {
+    "bytes": 5303,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-compiled-dynamic-01/native.json",
+    "sha256": "3804611001353133c83be2ddb836193f2fd680524d6440ba20c297dd7fab01c4"
+  },
+  "native-compiled-dynamic-01/probe.js": {
+    "bytes": 7699,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-compiled-dynamic-01/probe.js",
+    "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69"
+  },
+  "native-compiled-dynamic-01/producer.submitted.py": {
+    "bytes": 4015,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-compiled-dynamic-01/producer.submitted.py",
+    "sha256": "9fe2a08ab7dd578a1e14780446f28b499f8f224d90914165e2eabc506d029f54"
+  },
+  "native-compiled-dynamic-01/receipt.json": {
+    "bytes": 2111,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-compiled-dynamic-01/receipt.json",
+    "sha256": "4a7b5602b090395ded48fbe0b89164273af894092ce20bffecd3df0285809368"
+  },
+  "native-compiled-dynamic-01/stderr.log": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-compiled-dynamic-01/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native-compiled-dynamic-01/stdout.log": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/native-compiled-dynamic-01/stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native-metadata-original/cached-definitions.json": {
+    "bytes": 6394,
+    "originalPath": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/content-delivery-metadata-20261206/cached-definitions.json",
+    "sha256": "2c103e8dc69ebf6bce5a4fdbc57ef2ba17ba8518d7bd09ddd28d119edcff4eb8"
+  },
+  "native-metadata-original/ids.json": {
+    "bytes": 170,
+    "originalPath": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/content-delivery-metadata-20261206/ids.json",
+    "sha256": "f4955a735b4d43be42d72698915a5584e97288359563c4bb5197892e1c8eb8fb"
+  },
+  "native-metadata-original/native.json": {
+    "bytes": 5738,
+    "originalPath": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/content-delivery-metadata-20261206/native.json",
+    "sha256": "a5b9030a67df4a141d4af4664326819590c8e1b3dbb02927f884548142fd1fab"
+  },
+  "native-metadata-original/probe.js": {
+    "bytes": 7837,
+    "originalPath": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/content-delivery-metadata-20261206/probe.js",
+    "sha256": "32c564e1e6d280cc783b3847e43977d81be272b00b99854b2e652402a99899a5"
+  },
+  "native-metadata-original/receipt.json": {
+    "bytes": 2184,
+    "originalPath": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/content-delivery-metadata-20261206/receipt.json",
+    "sha256": "8ee1306e3eb0f8f58539f5e835c61891e1fe57573b47d8f3d6ba12e213ef6447"
+  },
+  "native-metadata-original/stderr.log": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/content-delivery-metadata-20261206/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native-metadata-original/stdout.log": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/content-delivery-metadata-20261206/stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "packet01/packet-manifest.json": {
+    "bytes": 5175,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/root-peer-packet-01/packet-manifest.json",
+    "sha256": "5110b06efc0a6b4afbb979cb4144846d8e5d9e7c4de1c0f45f6338518fedbc33"
+  },
+  "packet01/qualification.json": {
+    "bytes": 14686,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/root-peer-packet-01/qualification.json",
+    "sha256": "1ab9f4b876e44d8813db2ddb8a0da9b21ff7cad39039356287b52026867b8173"
+  },
+  "packet01/source-manifest.json": {
+    "bytes": 3624,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/root-peer-packet-01/source-manifest.json",
+    "sha256": "b68d8e74df200d88398bd12cdff866d6acb47fcf79cd4b85a6562a72d066c227"
+  },
+  "peer-share-facet-06/after/content_delivery_native_test.go": {
+    "bytes": 27746,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/after/content_delivery_native_test.go",
+    "sha256": "382b3b4b89c377262c9992821ef87f9b8940560f90baf863da799bed24f7c764"
+  },
+  "peer-share-facet-06/after/docs/apple-runtime/content-delivery-20261206.md": {
+    "bytes": 12513,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/after/docs/apple-runtime/content-delivery-20261206.md",
+    "sha256": "274fbdcef248f05b4720299e84444ef58c686810b348814b90100e3632336342"
+  },
+  "peer-share-facet-06/after/internal/language/schema/generated_registry.go": {
+    "bytes": 881651,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/after/internal/language/schema/generated_registry.go",
+    "sha256": "2daa44c42776a28d7d38d60a0aea0b1f8c4b17ac5c111940cab956c609975d51"
+  },
+  "peer-share-facet-06/after/tools/language-schema/main.go": {
+    "bytes": 28913,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/after/tools/language-schema/main.go",
+    "sha256": "195f15063e5c322c15e6c8ff770ff93d244803b0d779bf1e31b8ab612f4309de"
+  },
+  "peer-share-facet-06/baseline/input-manifest.json": {
+    "bytes": 152339,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/baseline/input-manifest.json",
+    "sha256": "57902c017f20f127a817fa8d0ca22214934519a8de50135355dc15088d315854"
+  },
+  "peer-share-facet-06/baseline/producer.submitted.py": {
+    "bytes": 2594,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/baseline/producer.submitted.py",
+    "sha256": "c0021cf9bb7f945c86e47cb93c15aa854bd0588ac63cdb7ff357881661f911e3"
+  },
+  "peer-share-facet-06/baseline/receipt.json": {
+    "bytes": 1321,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/baseline/receipt.json",
+    "sha256": "72c20a496f255979c0a6c4c077ac60b89a76a8dccb91fe08eff4bf686ce3cbe9"
+  },
+  "peer-share-facet-06/baseline/stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/baseline/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "peer-share-facet-06/baseline/stdout.jsonl": {
+    "bytes": 1886,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/baseline/stdout.jsonl",
+    "sha256": "f39a204fda4464ff211c4d1a65796864b2e1a64b46aba6a8493509e476a1e3ce"
+  },
+  "peer-share-facet-06/before/content_delivery_native_test.go": {
+    "bytes": 27038,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/before/content_delivery_native_test.go",
+    "sha256": "bc8086d6fff60148b02847d56f966a9b4a1c859a655a939d65f3a70873124792"
+  },
+  "peer-share-facet-06/before/internal/language/schema/generated_registry.go": {
+    "bytes": 881666,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/before/internal/language/schema/generated_registry.go",
+    "sha256": "0c58622e3e56065301d56c563005b4edd1f699cba93dbd4c08630176e448cf9e"
+  },
+  "peer-share-facet-06/before/tools/language-schema/main.go": {
+    "bytes": 28665,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/before/tools/language-schema/main.go",
+    "sha256": "38c187db4971d97f99cb379008c8164db4af72849ec095db0263039f8b434c54"
+  },
+  "peer-share-facet-06/candidate/build.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/build.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "peer-share-facet-06/candidate/build.stdout": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/build.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "peer-share-facet-06/candidate/candidate-test.original.go": {
+    "bytes": 27746,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/candidate-test.original.go",
+    "sha256": "382b3b4b89c377262c9992821ef87f9b8940560f90baf863da799bed24f7c764"
+  },
+  "peer-share-facet-06/candidate/catalog.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/catalog.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "peer-share-facet-06/candidate/catalog.stdout": {
+    "bytes": 307237,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/catalog.stdout",
+    "sha256": "c5de081378389a5836ff679601f0bdb81d5052674f14beb8bc54f35e928a36af"
+  },
+  "peer-share-facet-06/candidate/generate.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/generate.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "peer-share-facet-06/candidate/generate.stdout": {
+    "bytes": 107,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/generate.stdout",
+    "sha256": "acad65a89ba8d1d87317975ce947efd60df53d4b8f26fe2a46ccba606e1795eb"
+  },
+  "peer-share-facet-06/candidate/input-manifest.json": {
+    "bytes": 152339,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/input-manifest.json",
+    "sha256": "6f0c58278fb3c7da67137086706f4160c459d8f15bc7e12036522568782c6fdd"
+  },
+  "peer-share-facet-06/candidate/pre-generation-input-manifest.json": {
+    "bytes": 152339,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/pre-generation-input-manifest.json",
+    "sha256": "2554ccb9ee831d4102cd719a84389534ec9897cff3bddcda9090a59cfb0a1671"
+  },
+  "peer-share-facet-06/candidate/producer.submitted.py": {
+    "bytes": 5854,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/producer.submitted.py",
+    "sha256": "805a46738a31209ff3f471708632c619f7b8840f5fe5d68246b20271f7bf1315"
+  },
+  "peer-share-facet-06/candidate/receipt.json": {
+    "bytes": 12627,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/receipt.json",
+    "sha256": "817f0aadf0ece7d44f3cb6a8e31a82c3102f1bb15a82b465ba6a716b2f8d3a47"
+  },
+  "peer-share-facet-06/candidate/schema-verify.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/schema-verify.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "peer-share-facet-06/candidate/schema-verify.stdout": {
+    "bytes": 115,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/schema-verify.stdout",
+    "sha256": "ef03b7be992784093a638f4565b3281a809f76abe47162c1381b981d23e79fda"
+  },
+  "peer-share-facet-06/candidate/tests.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/tests.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "peer-share-facet-06/candidate/tests.stdout": {
+    "bytes": 39655,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/tests.stdout",
+    "sha256": "55b9e2b34b1e9393e00da6f7202edc798edbeac6d2001ff619fae7ca24c91226"
+  },
+  "peer-share-facet-06/content_delivery_native_test.go.complete.patch": {
+    "bytes": 853,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/content_delivery_native_test.go.complete.patch",
+    "sha256": "e5ee217f003f0eec105cabfbbb6730a1c40f64ed5a588a07b10d8d85eaf94b1b"
+  },
+  "peer-share-facet-06/content_delivery_native_test.go.patch": {
+    "bytes": 848,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/content_delivery_native_test.go.patch",
+    "sha256": "4592c8aca70262c6b5a57006645e02dfed42aceafa7b69d12476437e84522b22"
+  },
+  "peer-share-facet-06/docs__apple-runtime__content-delivery-20261206.md.complete.patch": {
+    "bytes": 3556,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/docs__apple-runtime__content-delivery-20261206.md.complete.patch",
+    "sha256": "f45eb02969f03d1acd04dec904a8f553d70c5b566324928db6f599f4e19c3ff4"
+  },
+  "peer-share-facet-06/internal__language__schema__generated_registry.go.complete.patch": {
+    "bytes": 377,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/internal__language__schema__generated_registry.go.complete.patch",
+    "sha256": "6862c331a3acd32b23b950c06567f5bf5bd18a01843027af205cd30ff2443865"
+  },
+  "peer-share-facet-06/main.go.patch": {
+    "bytes": 567,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/main.go.patch",
+    "sha256": "ec24a646099fb77f5517fa9f3adfead0f7313ef55d4244fcf58593ed8102f691"
+  },
+  "peer-share-facet-06/new-test.baseline.original.go": {
+    "bytes": 27746,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/new-test.baseline.original.go",
+    "sha256": "382b3b4b89c377262c9992821ef87f9b8940560f90baf863da799bed24f7c764"
+  },
+  "peer-share-facet-06/registry.correction.original.patch": {
+    "bytes": 322,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/registry.correction.original.patch",
+    "sha256": "6b8f30c658c5f1c8bde3b62522d7c09512c43c01539bc702b004eb028a02f994"
+  },
+  "peer-share-facet-06/source-correction.original.json": {
+    "bytes": 2274,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/source-correction.original.json",
+    "sha256": "a9634a0e476320e3ed44f985a6bde3469bf991ce9cceeef1f494a5d174b1cf39"
+  },
+  "peer-share-facet-06/tools__language-schema__main.go.complete.patch": {
+    "bytes": 572,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/tools__language-schema__main.go.complete.patch",
+    "sha256": "557adb17a0b21eebade0033074df8520ede92f50d9ffbb4b75ec702401c7e57d"
+  },
+  "preimages/action.go": {
+    "bytes": 58515,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/root-peer-packet-01/preimages/action.go",
+    "sha256": "173253a2b96189c2f6d96c54729d1e002e59b8082fe0a603579353aecd058527"
+  },
+  "preimages/actions/images.cherri": {
+    "bytes": 7696,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/root-peer-packet-01/preimages/actions/images.cherri",
+    "sha256": "74ff5f2fedb7c66d291070b3f29ec4e2c10498c494dd82915582317ea62518ec"
+  },
+  "preimages/actions_std.go": {
+    "bytes": 124994,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/root-peer-packet-01/preimages/actions_std.go",
+    "sha256": "6ec76c911a512f47240cc9b2dd571d4eed6cbaecc138e31a3b350afa251ba47a"
+  },
+  "preimages/internal/language/analysis/analyzer.go": {
+    "bytes": 79442,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/root-peer-packet-01/preimages/internal/language/analysis/analyzer.go",
+    "sha256": "76ea1519893db4242546abae372041a71c21e2dd01122f3116e7a372a318e190"
+  },
+  "preimages/internal/language/schema/generated_registry.go": {
+    "bytes": 873271,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/root-peer-packet-01/preimages/internal/language/schema/generated_registry.go",
+    "sha256": "f45da32030800f65c49c219330ee6f4925e4ee762eaff8478b86b846219c7dbd"
+  },
+  "preimages/semantic_import_planner.go": {
+    "bytes": 131071,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/root-peer-packet-01/preimages/semantic_import_planner.go",
+    "sha256": "a2e86bab0d1ee487e164a28e4d10a8b62c55c009d78af60ed231046ff760defe"
+  },
+  "preimages/text_parameter_codec.go": {
+    "bytes": 2042,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/root-peer-packet-01/preimages/text_parameter_codec.go",
+    "sha256": "ed962a1b2780391af11fd724ada8bad361b68d4852009e422a2e0b47b82dbe12"
+  },
+  "preimages/tools/language-schema/main.go": {
+    "bytes": 28361,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/root-peer-packet-01/preimages/tools/language-schema/main.go",
+    "sha256": "dcf90f5e01f5ad4d1882fb5a57b57a1cfe5f0dc1b05daab25a7c9d57e02ae123"
+  },
+  "raw-literal-repair-04/action.go.after.original": {
+    "bytes": 58708,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/raw-literal-repair-04/action.go.after.original",
+    "sha256": "35ce9f31052ef4d990adb7202b6f268347802a3580cfa25cc846a7174c84849c"
+  },
+  "raw-literal-repair-04/action.go.before.original": {
+    "bytes": 58637,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/raw-literal-repair-04/action.go.before.original",
+    "sha256": "ea15af0bcee56fc08c723b41363131d77016d16fa1d03174b6040c954d3ec786"
+  },
+  "raw-literal-repair-04/action.go.correction.original.patch": {
+    "bytes": 333,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/raw-literal-repair-04/action.go.correction.original.patch",
+    "sha256": "96241077dad6770e153d1e410486d905f901a211f373013c03953f00fd0240fc"
+  },
+  "raw-literal-repair-04/actions_builtin_content_delivery.go.after.original": {
+    "bytes": 9940,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/raw-literal-repair-04/actions_builtin_content_delivery.go.after.original",
+    "sha256": "5d6557426cdab5eb4ed5eb0cfe4428713614d669acf36b7e83b32569144fcb7e"
+  },
+  "raw-literal-repair-04/actions_builtin_content_delivery.go.before.original": {
+    "bytes": 9382,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/raw-literal-repair-04/actions_builtin_content_delivery.go.before.original",
+    "sha256": "26cf2d57144608011ce0f4e1573bddd3b280c43bd6cf40e8b0d7fff432e5ae87"
+  },
+  "raw-literal-repair-04/actions_builtin_content_delivery.go.correction.original.patch": {
+    "bytes": 752,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/raw-literal-repair-04/actions_builtin_content_delivery.go.correction.original.patch",
+    "sha256": "2aaa93b30b65135fe860763bda6da12445433c0946f846d1928e59ef4ef002a3"
+  },
+  "raw-literal-repair-04/content_delivery_native_test.go.after.original": {
+    "bytes": 27038,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/raw-literal-repair-04/content_delivery_native_test.go.after.original",
+    "sha256": "bc8086d6fff60148b02847d56f966a9b4a1c859a655a939d65f3a70873124792"
+  },
+  "raw-literal-repair-04/content_delivery_native_test.go.before.original": {
+    "bytes": 26816,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/raw-literal-repair-04/content_delivery_native_test.go.before.original",
+    "sha256": "1b1a37302d04d3443e034217a1cf65fb8ede4e7ca10c519028e2271dbc31b9a7"
+  },
+  "raw-literal-repair-04/content_delivery_native_test.go.correction.original.patch": {
+    "bytes": 858,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/raw-literal-repair-04/content_delivery_native_test.go.correction.original.patch",
+    "sha256": "a6c487064845eea90cf1bf1ce71dac7be57d9c9e4da29b7b181763adf17b00ec"
+  },
+  "raw-literal-repair-04/source-correction.original.json": {
+    "bytes": 1015,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/raw-literal-repair-04/source-correction.original.json",
+    "sha256": "c3b3aed08401fb3217162bda71d1d356465600595cc40745e62c377c43afd6d1"
+  },
+  "registry-01/build.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/registry-01/build.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "registry-01/build.stdout": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/registry-01/build.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "registry-01/catalog.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/registry-01/catalog.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "registry-01/catalog.stdout": {
+    "bytes": 307237,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/registry-01/catalog.stdout",
+    "sha256": "c5de081378389a5836ff679601f0bdb81d5052674f14beb8bc54f35e928a36af"
+  },
+  "registry-01/generate.stderr": {
+    "bytes": 0,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/registry-01/generate.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "registry-01/generate.stdout": {
+    "bytes": 107,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/registry-01/generate.stdout",
+    "sha256": "acad65a89ba8d1d87317975ce947efd60df53d4b8f26fe2a46ccba606e1795eb"
+  },
+  "registry-01/producer.submitted.py": {
+    "bytes": 2594,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/registry-01/producer.submitted.py",
+    "sha256": "5c222d63633e7e4f292a5c8643f4e2cb208548af206c0fb9b0a41efb0e9fefb7"
+  },
+  "registry-01/receipt.json": {
+    "bytes": 66823,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/registry-01/receipt.json",
+    "sha256": "ef5061306a8f986975fdb1d95c095d6adcfcc5fac6e545fa6c43736e1134ae2d"
+  },
+  "test-before-legacy-app-key.original.go": {
+    "bytes": 26205,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/test-before-legacy-app-key.original.go",
+    "sha256": "89f3d9708e87f4e1679a1f3beed92bebba822c33e714de55f47a847fd6322952"
+  },
+  "test-identity-union-final02.original.json": {
+    "bytes": 227025,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/test-identity-union-final02.original.json",
+    "sha256": "33fbf04c201ae0747fe3ea613825498dd7be44983429f853e7f4b73919b44b32"
+  },
+  "test-identity-union.original.json": {
+    "bytes": 226299,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/test-identity-union.original.json",
+    "sha256": "0f3bd89fde0423e1e2d1e5e3330946a51e3602a01a67500094eb22157b43a373"
+  },
+  "tracked-shared.patch": {
+    "bytes": 19405,
+    "originalPath": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/root-peer-packet-01/tracked-shared.patch",
+    "sha256": "bcd806b99c5349d1ea0688c496df82b1bb00c3ced3df2dea0056a34ffc862f9b"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "files": {
+    "delta-from-packet01.json": {
+      "bytes": 1668,
+      "sha256": "70ea3b29b1dd82888befca03838befdba53236c94c3b25f2cbf3a7a74afc2cee"
+    },
+    "independent-review.json": {
+      "bytes": 7384,
+      "sha256": "b5de86c6e20f98857f4d656ae9e47995a9e3c3a8c6201dd1ac5a9bccdea95bbb"
+    },
+    "original-file-map.json": {
+      "bytes": 48629,
+      "sha256": "77d9b867aa81e591382f56478e837c35b45eb44275cf23f6e6814e88810747cb"
+    },
+    "originals.tar.gz": {
+      "bytes": 1579360,
+      "sha256": "ae6d39d6751a0af2b3998f3354c42955152c64bb594045215bbaa329e3687e30"
+    },
+    "qualification.json": {
+      "bytes": 19920,
+      "sha256": "a4a52d18731603d3b0dadf5485004cd308e5e37e9314cc7bfd75d4416a871979"
+    },
+    "source-commit-readback.original.json": {
+      "bytes": 8853,
+      "sha256": "c7908eb29dca00059962b6a80c4a50b6984ccac1cd6718b385236326994bd492"
+    },
+    "source-manifest.json": {
+      "bytes": 3624,
+      "sha256": "9c0218fadaf2ede580fabef88793ce245ea8c4649e3153279c8ff716bb66fb32"
+    }
+  },
+  "phase": "independent-peer-attached",
+  "sourceCommit": "193376625f9373bfec6bcc37d68bf5ab828f8438"
+}

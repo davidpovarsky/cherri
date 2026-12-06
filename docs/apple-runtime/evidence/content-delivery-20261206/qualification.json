@@ -1,0 +1,574 @@
+{
+  "agent_id": "agent-a9f57415d0614d078c6ad21ad9602c36",
+  "archive": {
+    "allMembersByteComparedToOriginals": true,
+    "bytes": 1579360,
+    "members": 169,
+    "sha256": "ae6d39d6751a0af2b3998f3354c42955152c64bb594045215bbaa329e3687e30"
+  },
+  "base": "a466b1cdfce679a9e87d050623ea0a05dd0b293f",
+  "branch": "next/content-delivery-catalog-4343abda",
+  "catalog": {
+    "count": 595,
+    "priorCount": 591,
+    "priorEntriesUnchanged": true,
+    "priorRegistryBytesPreserved": true
+  },
+  "cli": {
+    "actualPriorProducerEdges": 12,
+    "binarySHA256": "11181f5a4023e8648e86f06d7c700078ff2c87ed243c05b004e582b8353ad9fa",
+    "commands": [
+      {
+        "argv": [
+          "/Users/m1/toolchains/go1.26.5/bin/go",
+          "build",
+          "-mod=readonly",
+          "-p=1",
+          "-o",
+          "/Users/m1/builds/cherri-next-content-delivery-4343abda/bin/cherri-content-delivery-final-05",
+          "."
+        ],
+        "exit": 0,
+        "finishedUTC": "2026-12-06T02:56:51.364662+00:00",
+        "name": "build",
+        "startedUTC": "2026-12-06T02:56:45.053955+00:00"
+      },
+      {
+        "argv": [
+          "/Users/m1/builds/cherri-next-content-delivery-4343abda/bin/cherri-content-delivery-final-05",
+          "--actions-json"
+        ],
+        "exit": 0,
+        "finishedUTC": "2026-12-06T02:56:51.843528+00:00",
+        "name": "catalog",
+        "startedUTC": "2026-12-06T02:56:51.380047+00:00"
+      },
+      {
+        "argv": [
+          "/Users/m1/toolchains/go1.26.5/bin/go",
+          "run",
+          "-mod=readonly",
+          "-p=1",
+          "./tools/language-schema",
+          "--catalog-file=/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/catalog.stdout",
+          "--verify-generated"
+        ],
+        "exit": 0,
+        "finishedUTC": "2026-12-06T02:56:52.449548+00:00",
+        "name": "schema-verify",
+        "startedUTC": "2026-12-06T02:56:51.850747+00:00"
+      },
+      {
+        "argv": [
+          "/Users/m1/builds/cherri-next-content-delivery-4343abda/bin/cherri-content-delivery-final-05",
+          "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/sources/minimal-legacy.cherri",
+          "--mode=legacy",
+          "--output=/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/outputs/minimal-legacy.shortcut",
+          "--skip-sign"
+        ],
+        "exit": 0,
+        "finishedUTC": "2026-12-06T02:56:55.283240+00:00",
+        "name": "minimal-legacy",
+        "startedUTC": "2026-12-06T02:56:55.234988+00:00"
+      },
+      {
+        "argv": [
+          "/Users/m1/builds/cherri-next-content-delivery-4343abda/bin/cherri-content-delivery-final-05",
+          "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/sources/configured-legacy.cherri",
+          "--mode=legacy",
+          "--output=/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/outputs/configured-legacy.shortcut",
+          "--skip-sign"
+        ],
+        "exit": 0,
+        "finishedUTC": "2026-12-06T02:56:55.371957+00:00",
+        "name": "configured-legacy",
+        "startedUTC": "2026-12-06T02:56:55.285687+00:00"
+      },
+      {
+        "argv": [
+          "/Users/m1/builds/cherri-next-content-delivery-4343abda/bin/cherri-content-delivery-final-05",
+          "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/sources/references-v2.cherri",
+          "--mode=v2",
+          "--output=/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/outputs/references-v2.shortcut",
+          "--skip-sign"
+        ],
+        "exit": 0,
+        "finishedUTC": "2026-12-06T02:56:55.433718+00:00",
+        "name": "references-v2",
+        "startedUTC": "2026-12-06T02:56:55.372899+00:00"
+      },
+      {
+        "argv": [
+          "/Users/m1/builds/cherri-next-content-delivery-4343abda/bin/cherri-content-delivery-final-05",
+          "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/sources/dynamic-v2.cherri",
+          "--mode=v2",
+          "--output=/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/outputs/dynamic-v2.shortcut",
+          "--skip-sign"
+        ],
+        "exit": 0,
+        "finishedUTC": "2026-12-06T02:56:55.495163+00:00",
+        "name": "dynamic-v2",
+        "startedUTC": "2026-12-06T02:56:55.434796+00:00"
+      }
+    ],
+    "inputCount": 1334,
+    "inputsUnchanged": true,
+    "receipt": {
+      "bytes": 13176,
+      "sha256": "c79e12efcfe1b9e925fa8028f6760813b1b99fec2fff7e5f0ac5e48abb471148"
+    },
+    "scope": "Pre-peer original four workflow producer; retained unchanged and not replayed after schema-only correction.",
+    "workflows": [
+      {
+        "actionCount": 4,
+        "actionIdentifiers": [
+          "is.workflow.actions.runextension",
+          "is.workflow.actions.lightroom.import",
+          "is.workflow.actions.goodreader.open",
+          "is.workflow.actions.image.convert.finder"
+        ],
+        "edges": [],
+        "mode": "legacy",
+        "name": "minimal-legacy",
+        "output": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/outputs/minimal-legacy.shortcut",
+        "sha256": "915b7213598b4f470fb92f61b64b851c8975a9be48d3f8f6a2be42b4c6b3454a",
+        "sourceSHA256": "11a8f77d06fd75853349ece4148488f2a8af2a77dd4220d988abcfdd9073c37a"
+      },
+      {
+        "actionCount": 4,
+        "actionIdentifiers": [
+          "is.workflow.actions.runextension",
+          "is.workflow.actions.lightroom.import",
+          "is.workflow.actions.goodreader.open",
+          "is.workflow.actions.image.convert.finder"
+        ],
+        "edges": [],
+        "mode": "legacy",
+        "name": "configured-legacy",
+        "output": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/outputs/configured-legacy.shortcut",
+        "sha256": "409b64039c2962f04d6e07a12003c49775b32371dd8b2fab74723b0ee27d3db2",
+        "sourceSHA256": "f95dbe922f3e140d857d213843411c910d350ae2f9376b743cd8af00e9e5b6f6"
+      },
+      {
+        "actionCount": 7,
+        "actionIdentifiers": [
+          "is.workflow.actions.getvariable",
+          "is.workflow.actions.image.convert.finder",
+          "is.workflow.actions.lightroom.import",
+          "is.workflow.actions.goodreader.open",
+          "is.workflow.actions.runextension",
+          "is.workflow.actions.getvariable",
+          "is.workflow.actions.nothing"
+        ],
+        "edges": [
+          {
+            "actionIndex": 1,
+            "outputUUID": "557558AB-8D0D-4CFF-A1CD-5683CE816D9D",
+            "path": [
+              "WFImage",
+              "Value"
+            ],
+            "producerIndex": 0
+          },
+          {
+            "actionIndex": 2,
+            "outputUUID": "EA056217-C059-417F-AC42-2C8BC997E326",
+            "path": [
+              "WFInput",
+              "Value"
+            ],
+            "producerIndex": 1
+          },
+          {
+            "actionIndex": 3,
+            "outputUUID": "1098FCCA-9BBA-40F1-B7F8-A8840F38A04D",
+            "path": [
+              "WFInput",
+              "Value"
+            ],
+            "producerIndex": 2
+          },
+          {
+            "actionIndex": 4,
+            "outputUUID": "88A74C66-32ED-4C38-A8C0-61E752EEE3DA",
+            "path": [
+              "WFInput",
+              "Value"
+            ],
+            "producerIndex": 3
+          },
+          {
+            "actionIndex": 5,
+            "outputUUID": "A7C5F9A3-50CC-4538-B1AA-3922D7EEA211",
+            "path": [
+              "WFVariable",
+              "Value"
+            ],
+            "producerIndex": 4
+          }
+        ],
+        "mode": "v2",
+        "name": "references-v2",
+        "output": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/outputs/references-v2.shortcut",
+        "sha256": "7c3e4784702d00c8d02ce0ff6d5fd7725d3547f9aaef0997d5e70a62f61fda4a",
+        "sourceSHA256": "bd060ebe7dd7ca01cf30db3cd87d4f6ede0c00adf5b7cf2db99a542d0d69bdb4"
+      },
+      {
+        "actionCount": 9,
+        "actionIdentifiers": [
+          "is.workflow.actions.getvariable",
+          "is.workflow.actions.gettext",
+          "is.workflow.actions.gettext",
+          "is.workflow.actions.image.convert.finder",
+          "is.workflow.actions.lightroom.import",
+          "is.workflow.actions.goodreader.open",
+          "is.workflow.actions.runextension",
+          "is.workflow.actions.getvariable",
+          "is.workflow.actions.nothing"
+        ],
+        "edges": [
+          {
+            "actionIndex": 3,
+            "outputUUID": "E793A5E9-9EFE-427A-8B7B-202AE08B3BB8",
+            "path": [
+              "WFFileFormat",
+              "Value"
+            ],
+            "producerIndex": 1
+          },
+          {
+            "actionIndex": 3,
+            "outputUUID": "6C400E5C-4B72-4971-BDD9-16E314D4CCC6",
+            "path": [
+              "WFImage",
+              "Value"
+            ],
+            "producerIndex": 0
+          },
+          {
+            "actionIndex": 3,
+            "outputUUID": "1C3FF588-C0B3-4FA2-8802-5E23B2267BFD",
+            "path": [
+              "WFSize",
+              "Value"
+            ],
+            "producerIndex": 2
+          },
+          {
+            "actionIndex": 4,
+            "outputUUID": "BD8D2907-09D7-49E8-8553-CC783FB03D5A",
+            "path": [
+              "WFInput",
+              "Value"
+            ],
+            "producerIndex": 3
+          },
+          {
+            "actionIndex": 5,
+            "outputUUID": "06466966-27A9-4D89-B93D-493A6DC1B31B",
+            "path": [
+              "WFInput",
+              "Value"
+            ],
+            "producerIndex": 4
+          },
+          {
+            "actionIndex": 6,
+            "outputUUID": "8E1F394C-D7BD-4DFF-98AF-D1E6B3276C83",
+            "path": [
+              "WFInput",
+              "Value"
+            ],
+            "producerIndex": 5
+          },
+          {
+            "actionIndex": 7,
+            "outputUUID": "C1217766-24ED-456B-8836-56B03DA13422",
+            "path": [
+              "WFVariable",
+              "Value"
+            ],
+            "producerIndex": 6
+          }
+        ],
+        "mode": "v2",
+        "name": "dynamic-v2",
+        "output": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/outputs/dynamic-v2.shortcut",
+        "sha256": "5b6499447066fb4393167cb05386a7964cd7366a0698808a8554d47a8d34a153",
+        "sourceSHA256": "b4e9147b5ee0ee527abcd2abdb0307d26044f19c60259c706c287ea5ef91c114"
+      }
+    ]
+  },
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "fileMap": {
+    "bytes": 48629,
+    "sha256": "77d9b867aa81e591382f56478e837c35b45eb44275cf23f6e6814e88810747cb"
+  },
+  "finalBuildCatalogSchema": {
+    "binary": {
+      "bytes": 26697090,
+      "path": "/Users/m1/builds/cherri-next-content-delivery-4343abda/bin/cherri-content-delivery-final-06",
+      "sha256": "ea92898b8df0a6bc014530e3db6388da8ea1f3d2105003d109e3709127a36241"
+    },
+    "catalog595ObjectsUnchanged": true,
+    "commands": [
+      {
+        "argv": [
+          "/Users/m1/toolchains/go1.26.5/bin/go",
+          "run",
+          "-mod=readonly",
+          "-p=1",
+          "./tools/language-schema",
+          "--catalog-file=/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/catalog.stdout"
+        ],
+        "exitCode": 0,
+        "finishedUTC": "2026-12-06T03:24:48.453575+00:00",
+        "name": "generate",
+        "startedUTC": "2026-12-06T03:24:47.137434+00:00"
+      },
+      {
+        "argv": [
+          "/Users/m1/toolchains/go1.26.5/bin/go",
+          "test",
+          "-json",
+          "-count=1",
+          "-mod=readonly",
+          "-p=1",
+          "-run",
+          "^TestAppleBuiltinContentDelivery(ShareLiteralSchema|InvalidArguments|OpaqueLiteralAppID)$/^(share_app_interpolation|\"literal_\\{braces\\}\")$",
+          "."
+        ],
+        "exitCode": 0,
+        "finishedUTC": "2026-12-06T03:25:08.631370+00:00",
+        "name": "tests",
+        "startedUTC": "2026-12-06T03:24:51.031854+00:00"
+      },
+      {
+        "argv": [
+          "/Users/m1/toolchains/go1.26.5/bin/go",
+          "build",
+          "-mod=readonly",
+          "-p=1",
+          "-o",
+          "/Users/m1/builds/cherri-next-content-delivery-4343abda/bin/cherri-content-delivery-final-06",
+          "."
+        ],
+        "exitCode": 0,
+        "finishedUTC": "2026-12-06T03:25:11.893287+00:00",
+        "name": "build",
+        "startedUTC": "2026-12-06T03:25:08.632256+00:00"
+      },
+      {
+        "argv": [
+          "/Users/m1/builds/cherri-next-content-delivery-4343abda/bin/cherri-content-delivery-final-06",
+          "--actions-json"
+        ],
+        "exitCode": 0,
+        "finishedUTC": "2026-12-06T03:25:12.408449+00:00",
+        "name": "catalog",
+        "startedUTC": "2026-12-06T03:25:11.907527+00:00"
+      },
+      {
+        "argv": [
+          "/Users/m1/toolchains/go1.26.5/bin/go",
+          "run",
+          "-mod=readonly",
+          "-p=1",
+          "./tools/language-schema",
+          "--catalog-file=/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/peer-share-facet-06/candidate/catalog.stdout",
+          "--verify-generated"
+        ],
+        "exitCode": 0,
+        "finishedUTC": "2026-12-06T03:25:12.996172+00:00",
+        "name": "schema-verify",
+        "startedUTC": "2026-12-06T03:25:12.418459+00:00"
+      }
+    ],
+    "inputCount": 1334,
+    "inputsUnchanged": true,
+    "prior591RegistryBytesPreserved": true,
+    "receipt": {
+      "bytes": 12627,
+      "sha256": "817f0aadf0ece7d44f3cb6a8e31a82c3102f1bb15a82b465ba6a716b2f8d3a47"
+    },
+    "scope": "Final source build and generated authoring schema after exact one-field Share correction; prior workflows/native not replayed"
+  },
+  "limits": [
+    "Isolated component; original integration owner retains final adoption",
+    "No provider/account/action execution or native UI/AX",
+    "No iOS/Watch eligibility or signing/TestFlight acceptance",
+    "No original full CI/56/179/performance gate claim",
+    "Finder Discoverable:false preserved",
+    "Opaque static Lightroom presets and rich/reference Share descriptors retain exact raw import",
+    "Final binary ea92898b binds the corrected authoring schema; retained four compiled workflows and native dynamic states bind original producer11181f5a. No accepted workflow/native replay."
+  ],
+  "native": {
+    "compiledDynamicCases": 4,
+    "compiledDynamicDifferences": [],
+    "compiledDynamicReceipt": {
+      "bytes": 2111,
+      "sha256": "4a7b5602b090395ded48fbe0b89164273af894092ce20bffecd3df0285809368"
+    },
+    "compiledDynamicStates": 10,
+    "compiledDynamicValidAndExactStates": 10,
+    "metadataReceipt": {
+      "bytes": 2184,
+      "sha256": "8ee1306e3eb0f8f58539f5e835c61891e1fe57573b47d8f3d6ba12e213ef6447"
+    },
+    "originalBoundaryCases": 17,
+    "originalBoundaryDifferences": [
+      "Share one-key descriptor enriched",
+      "Share bare string normalized to enriched descriptor",
+      "Lightroom group ExtensionInput replaced with Color",
+      "Lightroom empty preset became invalid null"
+    ],
+    "originalBoundaryReceipt": {
+      "bytes": 2082,
+      "sha256": "3e3c5cfa9dbb8d48b34885c8f68b26ee5d1b76522e9cc4277006c80b91dd1aa7"
+    },
+    "originalBoundaryReplay": false,
+    "originalBoundaryStates": 47,
+    "originalBoundaryTypedJSONExactStates": 43,
+    "originalBoundaryValidStates": 46,
+    "parameterProjectionOnly": true,
+    "providerExecuted": false,
+    "runtimeExecuted": false,
+    "uiExecuted": false
+  },
+  "peerCorrection": {
+    "baseline": "1FAIL",
+    "baselineReceipt": {
+      "bytes": 1321,
+      "sha256": "72c20a496f255979c0a6c4c077ac60b89a76a8dccb91fe08eff4bf686ce3cbe9"
+    },
+    "candidate": "23PASS;22retainedidentities+1new",
+    "delta": {
+      "bytes": 1668,
+      "sha256": "70ea3b29b1dd82888befca03838befdba53236c94c3b25f2cbf3a7a74afc2cee"
+    },
+    "newIdentity": "TestAppleBuiltinContentDeliveryShareLiteralSchema",
+    "packet01": {
+      "bytes": 5175,
+      "sha256": "5110b06efc0a6b4afbb979cb4144846d8e5d9e7c4de1c0f45f6338518fedbc33"
+    },
+    "sourceCorrectionReceipt": {
+      "bytes": 2274,
+      "sha256": "a9634a0e476320e3ed44f985a6bde3469bf991ce9cceeef1f494a5d174b1cf39"
+    }
+  },
+  "preservation": {
+    "bytes": 7696,
+    "path": "actions/images.cherri",
+    "sha256": "74ff5f2fedb7c66d291070b3f29ec4e2c10498c494dd82915582317ea62518ec"
+  },
+  "recordedUTC": "2026-12-06T03:27:28.875781+00:00",
+  "review": {
+    "receipt": {
+      "bytes": 7384,
+      "sha256": "b5de86c6e20f98857f4d656ae9e47995a9e3c3a8c6201dd1ac5a9bccdea95bbb"
+    },
+    "reviewer": "ROOT independent of product and delegated shared-hook authors",
+    "reviewerExecution": "No compiler, test, native, provider or UI execution; original raw evidence and Git objects independently read",
+    "status": "ACCEPTED_SCOPED_COMPONENT"
+  },
+  "sourceCommit": "193376625f9373bfec6bcc37d68bf5ab828f8438",
+  "sourceCommitReadback": {
+    "bytes": 8853,
+    "sha256": "c7908eb29dca00059962b6a80c4a50b6984ccac1cd6718b385236326994bd492"
+  },
+  "sourceFileCount": 20,
+  "sourceManifest": {
+    "bytes": 3624,
+    "sha256": "9c0218fadaf2ede580fabef88793ce245ea8c4649e3153279c8ff716bb66fb32"
+  },
+  "status": "INDEPENDENTLY_ACCEPTED_COMPONENT_PENDING_INTEGRATION",
+  "task": "1221197295943551",
+  "tests": {
+    "acceptedNamedIdentities": 915,
+    "cohorts": [
+      {
+        "bytes": 998341,
+        "counts": {
+          "fail": 6,
+          "pass": 522,
+          "run": 530,
+          "skip": 0
+        },
+        "path": "candidate-full-02/stdout.jsonl",
+        "sha256": "59e3257e503322f650ef4f97b6c9fb1da4b6ccbae5bf2fe42d26084806868b35",
+        "unterminated": [
+          "TestAppleBuiltinContentDeliveryInvalidArguments",
+          "TestAppleBuiltinContentDeliveryInvalidArguments/share_required_nil/legacy_false"
+        ]
+      },
+      {
+        "bytes": 73979,
+        "counts": {
+          "fail": 0,
+          "pass": 38,
+          "run": 38,
+          "skip": 0
+        },
+        "path": "candidate-repair-03/ask-delta.stdout.jsonl",
+        "sha256": "315f1684cd67e86cd22632b07a98edb78945615d297e067616ca6b7abe88c1bb",
+        "unterminated": []
+      },
+      {
+        "bytes": 687937,
+        "counts": {
+          "fail": 5,
+          "pass": 358,
+          "run": 363,
+          "skip": 0
+        },
+        "path": "candidate-repair-03/uncompleted-cases.stdout.jsonl",
+        "sha256": "9f0853392db3e90682add7e2d030aa5b563decd760c21408ef99246fa40608e3",
+        "unterminated": []
+      },
+      {
+        "bytes": 38841,
+        "counts": {
+          "fail": 0,
+          "pass": 22,
+          "run": 22,
+          "skip": 0
+        },
+        "path": "candidate-literal-04/stdout.jsonl",
+        "sha256": "bd9b70b52920044cce4d67c98be8799ed07a4d92e4aee89634100804db4ca00b",
+        "unterminated": []
+      },
+      {
+        "bytes": 1886,
+        "counts": {
+          "fail": 1,
+          "pass": 0,
+          "run": 1,
+          "skip": 0
+        },
+        "path": "peer-share-facet-06/baseline/stdout.jsonl",
+        "sha256": "f39a204fda4464ff211c4d1a65796864b2e1a64b46aba6a8493509e476a1e3ce",
+        "unterminated": []
+      },
+      {
+        "bytes": 39655,
+        "counts": {
+          "fail": 0,
+          "pass": 23,
+          "run": 23,
+          "skip": 0
+        },
+        "path": "peer-share-facet-06/candidate/tests.stdout",
+        "sha256": "55b9e2b34b1e9393e00da6f7202edc798edbeac6d2001ff619fae7ca24c91226",
+        "unterminated": []
+      }
+    ],
+    "incremental": true,
+    "methods": 13,
+    "notSingleFullCleanRun": true,
+    "strictWholeTreeCells": 720,
+    "unionReceipt": {
+      "bytes": 227025,
+      "sha256": "33fbf04c201ae0747fe3ea613825498dd7be44983429f853e7f4b73919b44b32"
+    }
+  }
+}
