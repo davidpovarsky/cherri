@@ -611,15 +611,20 @@ enum CherriCompiler {
         let signed: Bool
         let document: CherriDocumentCompileContext?
         let previewSourceMapVersion: Int?
+        let deriveUUIDs: Bool?
     }
 
     private static func callDocumentCompileBridge(request: CherriEditorBuildRequest, signed: Bool) throws -> CompiledShortcut {
         // The original JSON bridge accepts nil context for source-only drafts.
         // This enables its versioned map option without inventing file authority.
+        let previewVersion = CherriPreviewSourceMap.requestedVersion(for: request.mode)
+        // The original compiler's opt-in keeps mapped V2 preview identities
+        // stable across the initial build and each source-preserving rebuild.
         let payload = DocumentCompileRequest(source: request.source, name: request.name,
                                              mode: request.mode, buildProfile: request.buildProfile.rawValue,
                                              signed: signed, document: request.document,
-                                             previewSourceMapVersion: CherriPreviewSourceMap.requestedVersion(for: request.mode))
+                                             previewSourceMapVersion: previewVersion,
+                                             deriveUUIDs: previewVersion == 3 ? true : nil)
         let json = String(decoding: try JSONEncoder().encode(payload), as: UTF8.self)
         let pointer = json.withCString { CherriCompileDocument(UnsafeMutablePointer(mutating: $0)) }
         return try compiledShortcut(decodeBridgeResponse(pointer), request: request)

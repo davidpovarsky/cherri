@@ -44,7 +44,7 @@ enum FunctionSourceTestSupport {
     static func explicit(_ source: String, name: String, version: Int) throws -> (CompiledShortcut, [String: Any]) {
         let request: [String: Any] = [
             "source": source, "name": name, "mode": "v2", "buildProfile": "debug",
-            "signed": false, "previewSourceMapVersion": version
+            "signed": false, "previewSourceMapVersion": version, "deriveUUIDs": true
         ]
         let json = String(decoding: try JSONSerialization.data(withJSONObject: request), as: UTF8.self)
         let pointer = json.withCString { CherriCompileDocument(UnsafeMutablePointer(mutating: $0)) }
