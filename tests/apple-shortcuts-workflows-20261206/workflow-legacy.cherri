@@ -1,0 +1,9 @@
+// Synthetic source-authoring/import fixture; no shortcut or folder is executed.
+// Add to Home Screen requires iOS18 and excludes macOS/watchOS/tvOS/visionOS.
+const shortcut=renameShortcut(ShortcutInput,"Cherri — קיצור <&> 🙂")
+addShortcutToHomeScreen(shortcut,"",ShortcutInput)
+changeShortcutIcon(shortcut)
+const enabled=getShortcutAttribute("showInShareSheet",shortcut)
+setShortcutAttribute("turn","showInShareSheet",shortcut,enabled)
+moveShortcutsToFolder(shortcut,ShortcutInput)
+openShortcutsFolder(ShortcutInput)

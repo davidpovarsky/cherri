@@ -708,6 +708,7 @@ func mapUUID(uuid string, varName string) {
 	if _, found := uuids[uuid]; !found {
 		outputName = varName
 		sanitizeIdentifier(&outputName)
+		outputName = semanticDecompileOutputIdentifier(outputName)
 		uuids[uuid] = checkDuplicateOutputName(outputName)
 	}
 }
