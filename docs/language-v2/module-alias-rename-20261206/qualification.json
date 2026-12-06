@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-06T08:10:58.275881+00:00",
+  "productCommit": "1263e8a478aab8ed083b6927ea7bccff0ecbf972",
+  "base": "c7291c38b8ac6e45c2fc9778c714688783231e30",
+  "agent": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "task": "1221198397426992",
+  "sourceProduction": "50f99600b1ecde0f62a6f2410f722a40e98fbb172206ea9efae66ef7a2f07608",
+  "sourceTest": "3bac1c870636870c474f0d5ab52ecd7aeb76b899f3726e6d0833ae1e8ac99f03",
+  "acceptedDistinctNamedIdentities": 143,
+  "topLevelMethods": 14,
+  "positiveCompleteWorkflowPairs": 41,
+  "conservativeSerializedRefusalPairs": 2,
+  "counting": "Incremental chronological named identity union; all original failed results retained. No full143 invocation.",
+  "originalsArchiveSHA256": "23f692caac6542a380a88d78f1156fbaa2ead43b80d1ed444ff538b7ae8b1c43",
+  "originalsArchiveBytes": 2916636,
+  "originalsManifestSHA256": "ec0fef6d413074439e3b127077d79378d65ec40f9016afa7189386264280c2b7",
+  "originalFiles": 669,
+  "originalFileBytes": 9113032,
+  "allArchiveMemberBytesVerified": true,
+  "independentFinalPeer": "85ab20c24a52531335363297cfaa6a5a03ee3366cfdd9e920311ead413201d57",
+  "independentAudit": "0f680496d4eba7b62707b2faae172bf1abdc047d8dfdddbc7ab6347c0ba1a84d",
+  "independentAuditorSHA256": "c99243a1f7ce618c1cf91d970614a01902ebb5cbd720377a504b65a166322435",
+  "qualificationReceipt": "56910767480f6961c0576467025f91b749d6f8da038edcb096c77144081d4c22",
+  "protectedOriginals": {
+    "files": 9570,
+    "bytes": 348066494,
+    "allBytesAndModesExact": true
+  },
+  "artifactClassification": "Original public source and synthetic qualification evidence only. Live coordination/heartbeat/account inventories remain outside Git. No private corpus/cache/products/secrets.",
+  "sourceOnlyConsumerBoundary": "Separate service API; no LSP/mobile/native adoption or old Rename behavior change.",
+  "broaderGates": "No serialized plist, Apple execution/UI, fullCI/56/179 or release acceptance."
+}

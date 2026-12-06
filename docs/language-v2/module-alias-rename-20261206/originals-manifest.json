@@ -1,0 +1,3347 @@
+[
+  {
+    "path": "baseline01/admission.original.json",
+    "bytes": 543,
+    "sha256": "71ee3f37607d431593aa12ec83e7b513accee63890103a080776549d06f6de61"
+  },
+  {
+    "path": "baseline01/execution-source.tar.gz",
+    "bytes": 110488,
+    "sha256": "1f27bfa63c9cec8f5a17fd746477499ebdda9cb475a3e96698527ff2386ed30b"
+  },
+  {
+    "path": "baseline01/input-manifest.original.json",
+    "bytes": 8952,
+    "sha256": "dc0ce4bb62c65ea54d6763be7b410a488e934a3b1a78d40d52e51298f1f1dff2"
+  },
+  {
+    "path": "baseline01/named-events.original.json",
+    "bytes": 905,
+    "sha256": "52fdacd70da3d6246a1eadff555601c4d759e811848ecce83c1bfb49d9c2bf09"
+  },
+  {
+    "path": "baseline01/producer.original.py",
+    "bytes": 7025,
+    "sha256": "33b4634b3c693575a86903884bf5b48e6d0db5a7b69cb1d606c678046fe5dd3b"
+  },
+  {
+    "path": "baseline01/receipt.json",
+    "bytes": 1699,
+    "sha256": "e0391950e9cfe2fde72ad228da2d62748b091bbe6617eac6c502de5e3cfebd78"
+  },
+  {
+    "path": "baseline01/source-status.original.txt",
+    "bytes": 57,
+    "sha256": "048c81c26e5dea3500cac01f7233f5f2c9734b8163e95616738abcb7cfed69e4"
+  },
+  {
+    "path": "baseline01/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "baseline01/stdout.jsonl",
+    "bytes": 5126,
+    "sha256": "48ac52d19e509a3f96edf16bb780412d8af62a55ce9057a95bdea021d10b8c02"
+  },
+  {
+    "path": "baseline01/workflow-originals/TestNEXTModuleAliasRenameExplicit__declaration/input.json",
+    "bytes": 616,
+    "sha256": "47c8cfa64bb213727dad2564f8259a478e85c0a24382419ffce7243a51f637ef"
+  },
+  {
+    "path": "baseline01/workflow-originals/TestNEXTModuleAliasRenameExplicit__types_enums_action/input.json",
+    "bytes": 699,
+    "sha256": "d67086c333d7ac7c96687bd4e0bf11c1a77198bb518aaac0712dc649ea6f0532"
+  },
+  {
+    "path": "baseline01/workflow-originals/TestNEXTModuleAliasRenameExplicit__unicode_crlf_comments/input.json",
+    "bytes": 729,
+    "sha256": "013a07eb3d2cd839b3d6b014fd7ced4a7bf1837e28e633be4030f336f39b0ae7"
+  },
+  {
+    "path": "candidate01/admission.original.json",
+    "bytes": 479,
+    "sha256": "3ba77a0cd00b0a12cca82f8de51a1dd086e313f079212754b328169201071d90"
+  },
+  {
+    "path": "candidate01/execution-source.tar.gz",
+    "bytes": 114667,
+    "sha256": "b272e8e7ddbb870a37b1e5ea753a816c39e6e41def8a0c6a75a21e005a6b6c9e"
+  },
+  {
+    "path": "candidate01/input-manifest.original.json",
+    "bytes": 9126,
+    "sha256": "caeabefab65a4db8d9f5dc53e56baadb5d072bde1fa79957c6902d99a0b20083"
+  },
+  {
+    "path": "candidate01/named-events.original.json",
+    "bytes": 17229,
+    "sha256": "010319633d185d99314b55ebf543f5e3dce63d2e053293c554650e5ddd171425"
+  },
+  {
+    "path": "candidate01/producer.original.py",
+    "bytes": 7025,
+    "sha256": "33b4634b3c693575a86903884bf5b48e6d0db5a7b69cb1d606c678046fe5dd3b"
+  },
+  {
+    "path": "candidate01/receipt.json",
+    "bytes": 1641,
+    "sha256": "a106c240c303d4b52e01d6e8179cd1630449d09570d094f92d0aff5225e0fc15"
+  },
+  {
+    "path": "candidate01/source-status.original.txt",
+    "bytes": 109,
+    "sha256": "041921d5c3e9eac463fa5f20b7cd28018ffe0fd19a718cb3432f8eab3f20d619"
+  },
+  {
+    "path": "candidate01/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "candidate01/stdout.jsonl",
+    "bytes": 80742,
+    "sha256": "0fb20bf3db1bd5360e055dc733eafdb544eedec001dd6f0a0e92bf2482391bc3"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__builtin_functions/input.json",
+    "bytes": 610,
+    "sha256": "32d059b256e8b3d92321ffc355bd63e1f05985d8bf6696bef3a08c3a4ab012b7"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__builtin_functions/refused.json",
+    "bytes": 108,
+    "sha256": "9b82aa9a2b82ef2e4df44b5fe7d6897fcd397a424e1458a8ca93574af4013ce2"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__builtin_namespace/input.json",
+    "bytes": 606,
+    "sha256": "13d1c4ad1cfd5f97e9594a55cf91012b0f06989d0cf41c39a53c97b737d1916e"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__builtin_namespace/refused.json",
+    "bytes": 108,
+    "sha256": "9b82aa9a2b82ef2e4df44b5fe7d6897fcd397a424e1458a8ca93574af4013ce2"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_action/input.json",
+    "bytes": 617,
+    "sha256": "af10a461841d28264be1e7a18d66a8d1a795ec7d8bb111d0b3528e79ee139331"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_action/refused.json",
+    "bytes": 94,
+    "sha256": "7f76ab78c41e2531944d581e6c6c30fde16401e931a820b451892d684f41e803"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_enum/input.json",
+    "bytes": 638,
+    "sha256": "5c8f580db650b7a8b3da2e831c75e5010b6169d3bae7c5a2f8005ee49fba3e84"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_enum/refused.json",
+    "bytes": 102,
+    "sha256": "0beba25ccb41c8ac58d4598dd475693f61135d1f412ca6db8c1cc24ce565d7aa"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_import/input.json",
+    "bytes": 651,
+    "sha256": "66f721d41ff933be077f22408b1a2f3c6d7c4e9e6c3ba769d79d73011d0b98d5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_import/refused.json",
+    "bytes": 105,
+    "sha256": "de416316975089a56b2754f5a724936c67814045283a1f5a2b2ea660afef6608"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_local/input.json",
+    "bytes": 641,
+    "sha256": "f3bb87bfe13eb962a95bb5abdddaa8dd1879a6a4f3b15bda99d0d9d3f13ffd0e"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_local/refused.json",
+    "bytes": 105,
+    "sha256": "3e7394e92b9b7690a1d409191a17b0db3764d259843fb0d2a9ce7d63b8c3f8d0"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_parameter/input.json",
+    "bytes": 683,
+    "sha256": "a8ac4c264dedd19bae6dc5d11251222e220756c67875828f04897f76d25cce92"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_parameter/refused.json",
+    "bytes": 105,
+    "sha256": "3e7394e92b9b7690a1d409191a17b0db3764d259843fb0d2a9ce7d63b8c3f8d0"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_type/input.json",
+    "bytes": 630,
+    "sha256": "d373a68358105597f9feeea04f8cc9c02173293efe6be296ac767480d502eea0"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_type/refused.json",
+    "bytes": 86,
+    "sha256": "66623e4f5d71d2f52dc51cc7ee3a512e928654a1fabd1951855b5296adb6c0f5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__comment/input.json",
+    "bytes": 609,
+    "sha256": "20f574df8f0d663d2eb0a024ddb18bc8a3a7b82f1bef75c2444d31c91b0734f5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__comment/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__duplicate_alias/input.json",
+    "bytes": 647,
+    "sha256": "5690ef32d6989498df51d874d34e398e9daa13c4251a2078e5c03ad219ef5146"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__duplicate_alias/refused.json",
+    "bytes": 123,
+    "sha256": "1be6e26c9ea9b19490f0cf7de0cbf11ef7378e1d1c4d8bbd1482a431c1e96ab5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__empty_name/input.json",
+    "bytes": 603,
+    "sha256": "960c84711d8a75cee68c379bd35ec88071e3a06ae949c635bdec6956c7bed449"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__empty_name/refused.json",
+    "bytes": 77,
+    "sha256": "54b3f6269facb6208f5549920413d334739b7693d08fe0ac5be889f7fba4e497"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__enum_member_readonly/input.json",
+    "bytes": 639,
+    "sha256": "957989fd26e1fb548428ea00cae524a513ac5c51c14eb9e53bfe69d8ffdf2be7"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__enum_member_readonly/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__fstring_literal/input.json",
+    "bytes": 635,
+    "sha256": "53566bf8b8220a9a96e7c088aa400478d0a944b425ba9c96d4bb28ce74227b15"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__fstring_literal/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__implicit_alias/input.json",
+    "bytes": 605,
+    "sha256": "db757bc09797c7e3fdfc210ef4447a279703d6b71ddbb539509ca48718dcc61e"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__implicit_alias/refused.json",
+    "bytes": 108,
+    "sha256": "9b82aa9a2b82ef2e4df44b5fe7d6897fcd397a424e1458a8ca93574af4013ce2"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__incomplete/input.json",
+    "bytes": 599,
+    "sha256": "6626de6a742dceba5b7457ed3c23fb609cab46c171ea7b3ca03ec0f2d38ee83a"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__incomplete/refused.json",
+    "bytes": 99,
+    "sha256": "63f8b007dfc721c5729a6bab2e1a485d24bd6f90f7beb4cde299565ca9fdc926"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__invalid_identifier/input.json",
+    "bytes": 619,
+    "sha256": "7c4f1aa477a195e79a161fc59a9a88f7c94308f27c73c715bd1d87f2355cb2ee"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__invalid_identifier/refused.json",
+    "bytes": 88,
+    "sha256": "1f6234564de365d5659ba89c06a4100d9aa8aa374616304b997243d0e3d2bba2"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__keyword/input.json",
+    "bytes": 597,
+    "sha256": "bfe9f654e28f1267083438629a48e4a46fcd62dfd9c4e37a20e9981e74bfa5ee"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__keyword/refused.json",
+    "bytes": 81,
+    "sha256": "df77e151b5754a62072ea267926ac7f474d3078217753da5bbb2199f9bf458f4"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__local_value/input.json",
+    "bytes": 615,
+    "sha256": "f9b88cd39c6e0a209c10b94c720c4da908e51f89c7697f1f054008f25a343214"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__local_value/refused.json",
+    "bytes": 141,
+    "sha256": "83da541011df3a45b81a0102d579f04140373bc9339e5f0b9b6db8de14e54a66"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__member_readonly/input.json",
+    "bytes": 614,
+    "sha256": "0d82ba1e35fa39e815cea784d23ee783c063fc971fb797758125d039827ffacd"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__member_readonly/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__path_literal/input.json",
+    "bytes": 609,
+    "sha256": "cc10644ccc5943aa4c7d45067314fba4109007c44c3dad5c17a2433624328f29"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__path_literal/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__record_key/input.json",
+    "bytes": 629,
+    "sha256": "975844b1e9376ae868b17d7f74150ca0edcea94c223129e7696c1f4a3e95762a"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__record_key/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__shadow_member/input.json",
+    "bytes": 650,
+    "sha256": "313d6aa8f3f14c4e11e9fd4299a1d9f3a45815533f92c8f48a54dbc1dda27741"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__shadow_member/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__string/input.json",
+    "bytes": 602,
+    "sha256": "97ddebec336a2c21f78875f0333d0e6637fd65b10158483c936ed4ce8bd41147"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__string/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__transitive_not_exported/input.json",
+    "bytes": 637,
+    "sha256": "8c00288cc16115bab94ee3af5bfd8ce1d9bb76cfa164f60614dd75bd6dee0d59"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__transitive_not_exported/refused.json",
+    "bytes": 134,
+    "sha256": "9fc3c7f1d12afe090cb0dcaa551d4a58a7463be5cb9ac5d7dd353a248c0018b4"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__type_member_readonly/input.json",
+    "bytes": 629,
+    "sha256": "f3e29299a6f21580b6ab499b9ca425538a5b8e0d6c989daa5ae8a21c92016190"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__type_member_readonly/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__unresolved/input.json",
+    "bytes": 609,
+    "sha256": "6bd0def449ea8c5ea96ebe8c923bcd7e2b6fee0cba49414b42793dbfcceba530"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__unresolved/refused.json",
+    "bytes": 151,
+    "sha256": "80fc2f74919df1d2b201b9ff68e922ff81cd51ebcaa056c77316d3b71c6db953"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__unused_copy_call/input.json",
+    "bytes": 645,
+    "sha256": "406f3eff7811e1f7add94508f7de48d2eebdfe843ebe805f3b7bdb8a3469dcbf"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__unused_copy_call/refused.json",
+    "bytes": 119,
+    "sha256": "665581c6f0818a0a03681fa3460836f6cec053b7dd018c078b76219218c97f18"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__unused_copy_type/input.json",
+    "bytes": 655,
+    "sha256": "2547b8811b93c67875e27cb86c8010c3d42780aac18bfb2425d9dbeec54dadd2"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameBoundaries__unused_copy_type/refused.json",
+    "bytes": 115,
+    "sha256": "72cabd1311f3587b0d16ee77fdc807f01d1c8b8d4c582111a931591f9efe143a"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__declaration/input.json",
+    "bytes": 612,
+    "sha256": "10491ac4092baad8503d5877e7ef9dc73a860f2d2bc516ab511caac7d3e42828"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__declaration/proposed.json",
+    "bytes": 213,
+    "sha256": "cf4535ca40ed8f059c003e3990ee4e184b3b03851f5958f3b92e0ae8b0ba5181"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__enum_selection/input.json",
+    "bytes": 630,
+    "sha256": "416ae8506901d9be00f12f660a816a533d1bde09a594482fc96532dc81663581"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__enum_selection/proposed.json",
+    "bytes": 225,
+    "sha256": "4e2f9cea93afa5d32fb09c2c132251db527d6a2423e79257da3b468a0fbb9482"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/input.json",
+    "bytes": 787,
+    "sha256": "1899f352bd2c66ea353e49891fcc5038d8b22c4c14fe2b1e589f4d8590dd2304"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/proposed.json",
+    "bytes": 342,
+    "sha256": "c54c38f916a0dbfa918a82896d74264d43452499e688e0007a642e60cfe07789"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__lowercase_to_uppercase/input.json",
+    "bytes": 638,
+    "sha256": "8f8d74cd10b3994326fb1c5122e688be68bacb8ee0759b19eee0b19d0366d4a4"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__lowercase_to_uppercase/proposed.json",
+    "bytes": 213,
+    "sha256": "bf75e747a250b2666857d47db0102561f36e9cd0536b4120a53c9312293b0229"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__qualified_call/input.json",
+    "bytes": 634,
+    "sha256": "7876313dfbe3699cdbf8d15107564d742d1047e011104045a0f17995fc74fb1c"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__qualified_call/proposed.json",
+    "bytes": 227,
+    "sha256": "081b4e34548f3bb4eb859479572880c6b42e5a1884a86d11dac9a49e1cd9705d"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__two_aliases_same_file/input.json",
+    "bytes": 699,
+    "sha256": "8832ca2271b7300a24c406d74299c79d5274a99e0557073aa5232e11de68eaed"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__two_aliases_same_file/proposed.json",
+    "bytes": 276,
+    "sha256": "5ada0a16adf487d7f728c24d96f68a4c093b0a7a4d46023c360c8723c60d927e"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__type_selection/input.json",
+    "bytes": 642,
+    "sha256": "e961fccce2e5155a78247524d16fb7de5d188210d595d9676d9441704814394f"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__type_selection/proposed.json",
+    "bytes": 235,
+    "sha256": "d00c9d1cc8b83b0005db527c997bcc1a97e2995c8f77d2bc79502e917271360e"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__types_enums_action/input.json",
+    "bytes": 699,
+    "sha256": "33310c0dde20c03c3adc74cadefd8f508d41a8cc31a20ebc40e8e45b1ddf5d86"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__types_enums_action/proposed.json",
+    "bytes": 288,
+    "sha256": "75a8f6a9a0c9f5e96459dda3db185aebeaceab3d33aaa940e7033fa14a4c7c5c"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__unicode_crlf_comments/input.json",
+    "bytes": 729,
+    "sha256": "57053e62a77e2a95dddf8638e94b58d55e0ef8d0fa5554b10a7afac27a50d239"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__unicode_crlf_comments/proposed.json",
+    "bytes": 311,
+    "sha256": "457a4f4c9992972b7f3fd41900b9345470d3a615e320d58290e4b86999efce3d"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__unused_explicit/input.json",
+    "bytes": 609,
+    "sha256": "213243dfe320b4f08aee5898942b2cb1a31f1ed5bb37c712bf61ff3faeaf5fd5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__unused_explicit/proposed.json",
+    "bytes": 196,
+    "sha256": "cf07f82ebd8228617453c7e80a7bdeb07d2569b044ef0f271663b0e087d63118"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__uppercase_parser_form/input.json",
+    "bytes": 636,
+    "sha256": "b311a81792b45588c91972e4d7e6d8efa67e294e9bbba2325e682815b90ca960"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameExplicit__uppercase_parser_form/proposed.json",
+    "bytes": 213,
+    "sha256": "cf4535ca40ed8f059c003e3990ee4e184b3b03851f5958f3b92e0ae8b0ba5181"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameManyUses/input.json",
+    "bytes": 2466,
+    "sha256": "26c4a83cb5ef51cdad3f7084a57f521b2dd41b483615cc17a1d2eb3e1c5cd4c9"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameManyUses/proposed.json",
+    "bytes": 2275,
+    "sha256": "4a74758c18a87da2c0ab7590e84d7827de9029ec963a7c70790e76334dfa0858"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameOverlayAndAccess/input.json",
+    "bytes": 617,
+    "sha256": "23a3d6576b18faf7c985e8f2e45ff191dd6210470817cde58b55622f76944046"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameOverlayAndAccess__changed_overlay/refused.json",
+    "bytes": 132,
+    "sha256": "9e00a8e95ff7a17272ba25ef78e2c2d97ced871026f19451ec3bb19525ac669c"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameOverlayAndAccess__overlay_does_not_grant_access/refused.json",
+    "bytes": 109,
+    "sha256": "c3b69f763de9db7cf58dddde2dfb231ccf574fe86d4e442ca19088d96ff44f0f"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameOverlayAndAccess__same_size_mtime_disk/refused.json",
+    "bytes": 130,
+    "sha256": "7c731f66e1369bb3ca7999a75f7311636a8dee36421b7e178652f19e22b2bd20"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameOverlayAndAccess__symlink_access_denied/refused.json",
+    "bytes": 147,
+    "sha256": "c46875d2248b075b29d031d878906e4b3a311472f5f62ed0cb1bc1885791858f"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameShadows__closed_block_and_loop/input.json",
+    "bytes": 701,
+    "sha256": "c0f14e3d4883922bfa3812225bde846de60688a462fca7c3678b3e47b28846a5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameShadows__closed_block_and_loop/proposed.json",
+    "bytes": 280,
+    "sha256": "1e1be730129d2646c4fa037e2d9f4e22a9868b0d3aebf656f5364b10423e01f6"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameShadows__later_binding/input.json",
+    "bytes": 644,
+    "sha256": "bcd3c8756225a31ecceacef21b9ee0ddc60b88e1cdfe7a55db0e0b3041befdb6"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameShadows__static_type_namespace/input.json",
+    "bytes": 725,
+    "sha256": "4569ecc67d803daf0d583b1816568bef76f1080c33f56d91e41f47e184356101"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameShadows__static_type_namespace/proposed.json",
+    "bytes": 308,
+    "sha256": "2c4a73c7d4e90920f433708c05e484db9d53077f8071382a107f9d8705b60484"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameShadows__value_parameter/input.json",
+    "bytes": 683,
+    "sha256": "406877ff44719d08def017f457918fedf53c41bbbf4b0ebaaea3c47d5db29f18"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameShadows__value_parameter/proposed.json",
+    "bytes": 274,
+    "sha256": "799086c925fa0d441517ca7f5b32f76c6e6a1fcd14a52a69df68fa7d8f3e1074"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__cycle_refused/input.json",
+    "bytes": 575,
+    "sha256": "ad7c4e9db0c22c46dcb40c8758d87142a21c27f57871d3c7ebd8bfe48fda6640"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__cycle_refused/refused.json",
+    "bytes": 186,
+    "sha256": "0c90e3c07f8915293449a545d1e5092223dca53d187c028b1c11391a89d356c7"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__migrated_module_refused/input.json",
+    "bytes": 421,
+    "sha256": "b222533bc4cf27d679298a28825fef5b7b643efa50a113c4b960bf7816abbd2e"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__migrated_module_refused/refused.json",
+    "bytes": 108,
+    "sha256": "9b82aa9a2b82ef2e4df44b5fe7d6897fcd397a424e1458a8ca93574af4013ce2"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/input.json",
+    "bytes": 642,
+    "sha256": "79deb02133ea90fe4bf9e6d5b696778d908a8dae5a18d3bd60352765732fc5d5"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/proposed.json",
+    "bytes": 200,
+    "sha256": "e1d0fa02d3658e4bd3ac2bb34be6a6c07f8a454b298d83159e3cc957a78731a2"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition/input.json",
+    "bytes": 612,
+    "sha256": "80570640d68a41b7e72cd1a718e08e25654eb226d3ce7a30b7460eb9e5578b12"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__closed/refused.json",
+    "bytes": 153,
+    "sha256": "ae932c4e03794db0a2b351ccd66d54c58cf73814276e40b5a9c19192eacb3ac1"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__future/refused.json",
+    "bytes": 97,
+    "sha256": "8ecc7b7dcfd2e432c9e4fac546f71bb82e3480c442f1f690802b80214f445f64"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__negative_line/refused.json",
+    "bytes": 104,
+    "sha256": "f170d9643c1be08a98c0cafd3713b221c618090dcdca2083bfc340f0c1cb75fe"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__old/refused.json",
+    "bytes": 97,
+    "sha256": "8ecc7b7dcfd2e432c9e4fac546f71bb82e3480c442f1f690802b80214f445f64"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__outside_column/refused.json",
+    "bytes": 104,
+    "sha256": "f170d9643c1be08a98c0cafd3713b221c618090dcdca2083bfc340f0c1cb75fe"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__outside_line/refused.json",
+    "bytes": 104,
+    "sha256": "f170d9643c1be08a98c0cafd3713b221c618090dcdca2083bfc340f0c1cb75fe"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__reopened_stale/refused.json",
+    "bytes": 97,
+    "sha256": "8ecc7b7dcfd2e432c9e4fac546f71bb82e3480c442f1f690802b80214f445f64"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__stale_after_change/refused.json",
+    "bytes": 97,
+    "sha256": "8ecc7b7dcfd2e432c9e4fac546f71bb82e3480c442f1f690802b80214f445f64"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__zero_column/refused.json",
+    "bytes": 104,
+    "sha256": "f170d9643c1be08a98c0cafd3713b221c618090dcdca2083bfc340f0c1cb75fe"
+  },
+  {
+    "path": "candidate01/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__zero_line/refused.json",
+    "bytes": 104,
+    "sha256": "f170d9643c1be08a98c0cafd3713b221c618090dcdca2083bfc340f0c1cb75fe"
+  },
+  {
+    "path": "candidate02/admission.original.json",
+    "bytes": 479,
+    "sha256": "c57ca78b63f7ecec1c9e33d67d16fa2a8d66b8194f9c7dbb4dde95eedafc27e9"
+  },
+  {
+    "path": "candidate02/execution-source.tar.gz",
+    "bytes": 116525,
+    "sha256": "00e179cfe1e6ffeedabf753e67545ce7b372ac8bbc0778c6ec15f6bb6a39bf19"
+  },
+  {
+    "path": "candidate02/input-manifest.original.json",
+    "bytes": 9126,
+    "sha256": "608d8e05bf7adb470f7cf6fd7c0e0ce3ce16e6ba0bb1ad95f0449d056206d784"
+  },
+  {
+    "path": "candidate02/named-events.original.json",
+    "bytes": 23895,
+    "sha256": "00a264f1ccf8e1be84ee4ae4b635b4fe1e78fccd4ff5f9a5ce4bfa59f3498594"
+  },
+  {
+    "path": "candidate02/producer.original.py",
+    "bytes": 7025,
+    "sha256": "33b4634b3c693575a86903884bf5b48e6d0db5a7b69cb1d606c678046fe5dd3b"
+  },
+  {
+    "path": "candidate02/receipt.json",
+    "bytes": 1640,
+    "sha256": "cc2493ef0ab00c5f41917382659b4cbd9309a675b6add430e0ed63a3a5a17007"
+  },
+  {
+    "path": "candidate02/source-status.original.txt",
+    "bytes": 109,
+    "sha256": "041921d5c3e9eac463fa5f20b7cd28018ffe0fd19a718cb3432f8eab3f20d619"
+  },
+  {
+    "path": "candidate02/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "candidate02/stdout.jsonl",
+    "bytes": 96653,
+    "sha256": "9ea0d745fc2437ac378c70986f723efa232eaf3c16d8a9e0edfbf48b28a37b16"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__builtin_functions/input.json",
+    "bytes": 608,
+    "sha256": "6df9a723617fce07995d3fda6c04e97806e2d5cd4123b221077d07fa7b83aa26"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__builtin_functions/refused.json",
+    "bytes": 106,
+    "sha256": "b46ad261e407d49438962dec798b577669fe82d46071056a251cff0e272d70a4"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__builtin_namespace/input.json",
+    "bytes": 606,
+    "sha256": "c5ea5607514f26fbddf92333ec3bb928786c0b6c85786b0b770823f35841542e"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__builtin_namespace/refused.json",
+    "bytes": 106,
+    "sha256": "b46ad261e407d49438962dec798b577669fe82d46071056a251cff0e272d70a4"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_action/input.json",
+    "bytes": 617,
+    "sha256": "cd009d1cfeaf67e33720e6ba8412106c9c121b28a58e0ea4503b35ec619e3964"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_action/refused.json",
+    "bytes": 94,
+    "sha256": "7f76ab78c41e2531944d581e6c6c30fde16401e931a820b451892d684f41e803"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_enum/input.json",
+    "bytes": 638,
+    "sha256": "e35a32ba828ac1b8ff7edbe1ae0f08c186ded728c1965492cbfddd6e7e241aca"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_enum/refused.json",
+    "bytes": 102,
+    "sha256": "0beba25ccb41c8ac58d4598dd475693f61135d1f412ca6db8c1cc24ce565d7aa"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_import/input.json",
+    "bytes": 651,
+    "sha256": "7fcad034c1d664502bdd5d8012b9515b98b35f3c1954dd40870809fbeb7d5cf5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_import/refused.json",
+    "bytes": 105,
+    "sha256": "de416316975089a56b2754f5a724936c67814045283a1f5a2b2ea660afef6608"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_local/input.json",
+    "bytes": 641,
+    "sha256": "a648ac1e89f46be4e37419a52c78df0cb503da386fe3ef67c82f519d7e426c64"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_local/refused.json",
+    "bytes": 105,
+    "sha256": "3e7394e92b9b7690a1d409191a17b0db3764d259843fb0d2a9ce7d63b8c3f8d0"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_parameter/input.json",
+    "bytes": 683,
+    "sha256": "60d47b3d3d5896e3330aca437c9347fde3c7b84f3fe7f69d926b27fa1208091d"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_parameter/refused.json",
+    "bytes": 105,
+    "sha256": "3e7394e92b9b7690a1d409191a17b0db3764d259843fb0d2a9ce7d63b8c3f8d0"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_type/input.json",
+    "bytes": 630,
+    "sha256": "0a797dbe91b0e444366a7b8c39af1f572de46bc4ce48bcd94a9e7113a54694f3"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__collision_type/refused.json",
+    "bytes": 86,
+    "sha256": "66623e4f5d71d2f52dc51cc7ee3a512e928654a1fabd1951855b5296adb6c0f5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__comment/input.json",
+    "bytes": 611,
+    "sha256": "614dafb9d56d80408145b321d7947ca4302f159eecf2670a8cfe25ba6f18c9b4"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__comment/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__duplicate_alias/input.json",
+    "bytes": 647,
+    "sha256": "c1c569060a7d6afc61453549c849994e70536ce4bf517cbc9de1bb54104ae342"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__duplicate_alias/refused.json",
+    "bytes": 123,
+    "sha256": "1be6e26c9ea9b19490f0cf7de0cbf11ef7378e1d1c4d8bbd1482a431c1e96ab5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__duplicate_root_value/input.json",
+    "bytes": 664,
+    "sha256": "215b4cffd9066851f7130dba98c82bd679e74bd3e90c22bce98aa6e1675e3e16"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__duplicate_root_value/refused.json",
+    "bytes": 141,
+    "sha256": "83da541011df3a45b81a0102d579f04140373bc9339e5f0b9b6db8de14e54a66"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__empty_name/input.json",
+    "bytes": 605,
+    "sha256": "b2a94d8c0ec82733042395d7648b4f75c5b372aa25a7a1bf9f0d51d1e0636448"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__empty_name/refused.json",
+    "bytes": 77,
+    "sha256": "54b3f6269facb6208f5549920413d334739b7693d08fe0ac5be889f7fba4e497"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__enum_member_readonly/input.json",
+    "bytes": 639,
+    "sha256": "8f3e1d335e68b1a087ff602c4a61a0b53fa27f141fcbfebc0f8c6640ca45ca91"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__enum_member_readonly/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__fstring_literal/input.json",
+    "bytes": 637,
+    "sha256": "c529ed6751624d9482d625b35f1881b6d5f394825581c87d4c43502174995ded"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__fstring_literal/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__implicit_builtin/input.json",
+    "bytes": 613,
+    "sha256": "2f38368fa54f082667266ef9a8b712e71e07eecb5c98692f2f9f53febd71df7b"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__implicit_builtin/refused.json",
+    "bytes": 106,
+    "sha256": "b46ad261e407d49438962dec798b577669fe82d46071056a251cff0e272d70a4"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__implicit_collision/input.json",
+    "bytes": 674,
+    "sha256": "4181ae5a97b33b047952c0dd79058ac489400d29c266be4ee2770f0370bfd06a"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__implicit_collision/refused.json",
+    "bytes": 105,
+    "sha256": "3e7394e92b9b7690a1d409191a17b0db3764d259843fb0d2a9ce7d63b8c3f8d0"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__implicit_path_readonly/input.json",
+    "bytes": 620,
+    "sha256": "fac30894e8740d753b34aa18153775b059723bb4386a755e9ea1108598e5f9d3"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__implicit_path_readonly/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__implicit_shadow_member/input.json",
+    "bytes": 661,
+    "sha256": "e8016df7eebda0dbab140e69a0ea4ed0dabd968589a86341b9bcb207f6fd950c"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__implicit_shadow_member/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__implicit_unused_no_target/input.json",
+    "bytes": 622,
+    "sha256": "3a77abe47cb10fd3b25c98abec63be17c1cd45c4a1dbcf6f06b001d136bfe814"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__implicit_unused_no_target/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__incomplete/input.json",
+    "bytes": 597,
+    "sha256": "d6e3f6d20c7219756a074e6528e4bcb1834d64b73635f4213ba83a1067a63ebe"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__incomplete/refused.json",
+    "bytes": 99,
+    "sha256": "63f8b007dfc721c5729a6bab2e1a485d24bd6f90f7beb4cde299565ca9fdc926"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__invalid_identifier/input.json",
+    "bytes": 621,
+    "sha256": "545122e5bbc84f6c582246316e7b1fd415e48d5dc7a57eb3ac83528bb267447f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__invalid_identifier/refused.json",
+    "bytes": 88,
+    "sha256": "1f6234564de365d5659ba89c06a4100d9aa8aa374616304b997243d0e3d2bba2"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__keyword/input.json",
+    "bytes": 599,
+    "sha256": "9bd798a5b0f8600814b93d966da8e43c075941bca1cc200eeed7f8fa7aaec225"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__keyword/refused.json",
+    "bytes": 81,
+    "sha256": "df77e151b5754a62072ea267926ac7f474d3078217753da5bbb2199f9bf458f4"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__local_value/input.json",
+    "bytes": 615,
+    "sha256": "c17a824cc68602207ad01489bf15adf0f04c1de25e62cb375e10a705f84dcfa0"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__local_value/refused.json",
+    "bytes": 141,
+    "sha256": "83da541011df3a45b81a0102d579f04140373bc9339e5f0b9b6db8de14e54a66"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__member_readonly/input.json",
+    "bytes": 614,
+    "sha256": "eb99314260bec270ef0a25b18f3ac173ad795c837a0c2db8e6d0392772be04b3"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__member_readonly/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__path_literal/input.json",
+    "bytes": 609,
+    "sha256": "d03cb04bd2a2af31567c601871ee4fcd0d7cb0676afe2d727a7106aa5416f13a"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__path_literal/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__record_key/input.json",
+    "bytes": 629,
+    "sha256": "b3e08cf0438e04103428bd6e33dd1543ba118772b3d9de8c9bd8fb4f9c8efd12"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__record_key/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__shadow_member/input.json",
+    "bytes": 650,
+    "sha256": "6b70d40c71929c57f67619c3bf9bee440c9835e9073e15e95fa7efd73a00ca2d"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__shadow_member/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__string/input.json",
+    "bytes": 604,
+    "sha256": "1070a959c9e5ad953ba014d7fdd39285527d4605bfe708e03b5e10720632841b"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__string/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__transitive_not_exported/input.json",
+    "bytes": 637,
+    "sha256": "74bf17e1589a36da5ec21a7ab5e964bbc62228871c0da12be3efc756df00d606"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__transitive_not_exported/refused.json",
+    "bytes": 134,
+    "sha256": "9fc3c7f1d12afe090cb0dcaa551d4a58a7463be5cb9ac5d7dd353a248c0018b4"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__type_member_readonly/input.json",
+    "bytes": 631,
+    "sha256": "473ee0658776249ae98257ae38193520b84ce2122435abb664c010610e3b290b"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__type_member_readonly/refused.json",
+    "bytes": 107,
+    "sha256": "092b318294355d53e43b96b59cde244675d23f53101c63aec64c43eac59eaed5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__unresolved/input.json",
+    "bytes": 609,
+    "sha256": "2c8de51fdee73e104816713ff151db77b937355b5821ee43f892feaf6d9f08ab"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__unresolved/refused.json",
+    "bytes": 151,
+    "sha256": "80fc2f74919df1d2b201b9ff68e922ff81cd51ebcaa056c77316d3b71c6db953"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__unused_copy_call/input.json",
+    "bytes": 643,
+    "sha256": "619f6406c720a64f36047839ae39b9bc62445ad3ec7a8a7916870cbf67ce0ef7"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__unused_copy_call/refused.json",
+    "bytes": 119,
+    "sha256": "665581c6f0818a0a03681fa3460836f6cec053b7dd018c078b76219218c97f18"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__unused_copy_type/input.json",
+    "bytes": 653,
+    "sha256": "8b16836d91544b4321e7ae0510f6ebbf01a35e1dbb31948b04eb1f61ef78e8c1"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameBoundaries__unused_copy_type/refused.json",
+    "bytes": 115,
+    "sha256": "72cabd1311f3587b0d16ee77fdc807f01d1c8b8d4c582111a931591f9efe143a"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameDependencyIdentity__asymmetric_file/input.json",
+    "bytes": 642,
+    "sha256": "74fcacd7f4a0c32bb86e9fe905c3491a55f1d442d2efac8702050cca65fbefe5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameDependencyIdentity__authenticated_optional_file/input.json",
+    "bytes": 666,
+    "sha256": "ba0f48d7ed3122f81aa947da5eb82f4f479ee4e8574e5a5e85107b977318d3cc"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameDependencyIdentity__changed_dependency_bytes/input.json",
+    "bytes": 660,
+    "sha256": "835aa0dfe08d5a41a0c4ffe46fbfe660ff594c703b5e7564fc91a2079d7e8817"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameDependencyIdentity__changed_dependency_path/input.json",
+    "bytes": 658,
+    "sha256": "aefe0dca33a43333d6f90767edb71e4a40308655ac3845c6c624b390ce049893"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameDependencyIdentity__changed_import_edge/input.json",
+    "bytes": 650,
+    "sha256": "6b55529cf96313f85b67f6ade114153550edc1ca6d55bd9d2ff6368c59028008"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameDependencyIdentity__foreign_program/input.json",
+    "bytes": 642,
+    "sha256": "8c0205d16353eb31f5f24640d108037527fce77ca6a3cc65f5632b8ae2df91d3"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameDependencyIdentity__original_nil_file/input.json",
+    "bytes": 644,
+    "sha256": "c59461f9d606ab41ae98cef3860bb642ef573e18ca27321751ba9a27d4671d03"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameDependencyIdentity__wrong_root_content/input.json",
+    "bytes": 648,
+    "sha256": "16265f763a65d138c6b11675d500bf6309fd553f85093e3a16f189c0ff230ea8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameDependencyIdentity__wrong_root_version/input.json",
+    "bytes": 646,
+    "sha256": "33a6fccac0ad12e3a51a02d1eaad47200d12ff82d9e2c765fe6b1db95cb06db5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__declaration/after-workflow.json",
+    "bytes": 15031,
+    "sha256": "48b435038057020e2d15ca6573dfe63962740a70648b8401ad9899a3629a984f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__declaration/before-workflow.json",
+    "bytes": 15031,
+    "sha256": "48b435038057020e2d15ca6573dfe63962740a70648b8401ad9899a3629a984f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__declaration/input.json",
+    "bytes": 616,
+    "sha256": "fd5737ea0556bf3d5c33f74514837ee3d056ed684ec2c88ecea760bdb9b5a1b2"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__declaration/proposed.json",
+    "bytes": 1207,
+    "sha256": "713d08f99c713e536748f58e706acbabbc5b0d1a4054b8836525da1763c80473"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__enum_selection/after-workflow.json",
+    "bytes": 1348,
+    "sha256": "77607da83d146d919acebb4906d009b7dc63df0893b47caf7eb5f41cf4f1a729"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__enum_selection/before-workflow.json",
+    "bytes": 1348,
+    "sha256": "77607da83d146d919acebb4906d009b7dc63df0893b47caf7eb5f41cf4f1a729"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__enum_selection/input.json",
+    "bytes": 632,
+    "sha256": "f4684f2c79280a461d46b5579123a3cb7b9b71378273d32300fa6cf210e326b6"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__enum_selection/proposed.json",
+    "bytes": 1726,
+    "sha256": "8ec0778768a3b608f2079b83d7c7b76d9e7ec44e6ed61d1e386657017da03838"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/after-workflow.json",
+    "bytes": 24837,
+    "sha256": "a91ba5f51acd67e208766d741644659c1a0b9e791a7674397623a8b59e7b0507"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/before-workflow.json",
+    "bytes": 24827,
+    "sha256": "1ae51ca9b517c73327c5f4e8c0ef1b5b7e774e4ef4aa29f6a46d1ae21dcfeb3e"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/input.json",
+    "bytes": 789,
+    "sha256": "d511d9460eeba9aa6854b9f326d83ce516d856fdf42f021cbbf4de9f22945025"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/proposed.json",
+    "bytes": 3573,
+    "sha256": "99fcf9889b0889f18b15619c61ab3c170397f795771a9ce52600e70a5568d79f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__lowercase_to_uppercase/after-workflow.json",
+    "bytes": 15031,
+    "sha256": "48b435038057020e2d15ca6573dfe63962740a70648b8401ad9899a3629a984f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__lowercase_to_uppercase/before-workflow.json",
+    "bytes": 15031,
+    "sha256": "48b435038057020e2d15ca6573dfe63962740a70648b8401ad9899a3629a984f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__lowercase_to_uppercase/input.json",
+    "bytes": 636,
+    "sha256": "dd0a85dda4b106d01553c18fb1384cbc5ee4fbd4034f3d306f8cd81bf7fa42c8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__lowercase_to_uppercase/proposed.json",
+    "bytes": 1227,
+    "sha256": "25fdf59c43c808dc020a43ccfba20579cc56d018b67f8f7b949872d45973768f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__qualified_call/after-workflow.json",
+    "bytes": 15050,
+    "sha256": "2593adc6fc5fe7a3a4d4b642a84fd176028285426c413cd2543a56c571228ed8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__qualified_call/before-workflow.json",
+    "bytes": 15050,
+    "sha256": "2593adc6fc5fe7a3a4d4b642a84fd176028285426c413cd2543a56c571228ed8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__qualified_call/input.json",
+    "bytes": 630,
+    "sha256": "dd4241ee0ab10b985d1e26fb6bf28c331a6673098035466b5144c357c33f63b1"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__qualified_call/proposed.json",
+    "bytes": 1235,
+    "sha256": "d13d096cda4893efe173e1027bdc9ca7afc3aca19e5c447bfebaaadb5fd216d8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__two_aliases_same_file/after-workflow.json",
+    "bytes": 16219,
+    "sha256": "947ad04769fbb362b9ff03aa95db5daabd5c3ea35f79a137a418225eaa2b06ff"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__two_aliases_same_file/before-workflow.json",
+    "bytes": 16219,
+    "sha256": "947ad04769fbb362b9ff03aa95db5daabd5c3ea35f79a137a418225eaa2b06ff"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__two_aliases_same_file/input.json",
+    "bytes": 699,
+    "sha256": "fde03a42d30f1236893fba6c3d3bd88008c78809d6aade09eb56d98f071d0dea"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__two_aliases_same_file/proposed.json",
+    "bytes": 1353,
+    "sha256": "f4a40fa9d42fdba4078a1df9c7389fecc1f42c77a6ec77d826fdb956fcf1253a"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__type_selection/after-workflow.json",
+    "bytes": 1899,
+    "sha256": "6ef903a02c812388c69a5bd3c72942feeb3959186296ae85b3b49fd8860d07e0"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__type_selection/before-workflow.json",
+    "bytes": 1899,
+    "sha256": "6ef903a02c812388c69a5bd3c72942feeb3959186296ae85b3b49fd8860d07e0"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__type_selection/input.json",
+    "bytes": 642,
+    "sha256": "816f7a26a2fd7d68e9f07ba7c354d1b76cbab6ce3b52bf0f770e792a8279e216"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__type_selection/proposed.json",
+    "bytes": 1255,
+    "sha256": "995a8e6d118c2a5ec0b40cd383bc4b12ae921086632a91157a770f114e23f780"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__types_enums_action/after-workflow.json",
+    "bytes": 1766,
+    "sha256": "22bf92b20063f369a0bbbd63a63b587464fc55537df410f6f5be614bc2d0b9a8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__types_enums_action/before-workflow.json",
+    "bytes": 1766,
+    "sha256": "22bf92b20063f369a0bbbd63a63b587464fc55537df410f6f5be614bc2d0b9a8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__types_enums_action/input.json",
+    "bytes": 699,
+    "sha256": "c768b97fe1ca882094c34cc80855bc30e8e39266749cd0f810975e5688920b39"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__types_enums_action/proposed.json",
+    "bytes": 2854,
+    "sha256": "27d122a60b56f7d3c48a23bbf335df4fbeb32e741f9697e7bc9472e0f665b10b"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__unicode_crlf_comments/after-workflow.json",
+    "bytes": 15053,
+    "sha256": "7eb2901c277943f3af6184270a5d7ef73b9d98df43aceac514191ff2af3f7804"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__unicode_crlf_comments/before-workflow.json",
+    "bytes": 15053,
+    "sha256": "7eb2901c277943f3af6184270a5d7ef73b9d98df43aceac514191ff2af3f7804"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__unicode_crlf_comments/input.json",
+    "bytes": 729,
+    "sha256": "f106ba2062e4d14281d462a87ff0680fde39bf4d2fbeb8d929163e3c693ab427"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__unicode_crlf_comments/proposed.json",
+    "bytes": 1428,
+    "sha256": "7be3b258d97448bfd281612d2c36608bbda03d061fc06729698d794f2c385974"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__unused_explicit/after-workflow.json",
+    "bytes": 1251,
+    "sha256": "efa983121998731cd2de5c9df131b4ce03f2e08039151389ed761a9ff4f4f49a"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__unused_explicit/before-workflow.json",
+    "bytes": 1251,
+    "sha256": "efa983121998731cd2de5c9df131b4ce03f2e08039151389ed761a9ff4f4f49a"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__unused_explicit/input.json",
+    "bytes": 609,
+    "sha256": "cfbb4b330a096cf97fb7f4b912af9fad1f49cf7ecbcaa791ed963b8e2d739339"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__unused_explicit/proposed.json",
+    "bytes": 691,
+    "sha256": "7e2938b668ac7386817cbb8ce12d7f6d4325294cbd30b9631d38695656c51e51"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__uppercase_parser_form/after-workflow.json",
+    "bytes": 15031,
+    "sha256": "48b435038057020e2d15ca6573dfe63962740a70648b8401ad9899a3629a984f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__uppercase_parser_form/before-workflow.json",
+    "bytes": 15031,
+    "sha256": "48b435038057020e2d15ca6573dfe63962740a70648b8401ad9899a3629a984f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__uppercase_parser_form/input.json",
+    "bytes": 636,
+    "sha256": "903d455578dcd52f8e61ade8b7c87e20beb3261d760e12ff7ac3472afcfbe3a6"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameExplicit__uppercase_parser_form/proposed.json",
+    "bytes": 1227,
+    "sha256": "5e46209d7ea48ce1549cd4fe7938a3b23808459e035ebf13f40bcb674db01ef2"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__closed_block_loop_shadow/after-workflow.json",
+    "bytes": 19052,
+    "sha256": "f7a1a895288dc711b52b7425672d4c85476fe790002ef62bdd2f9fca9ab1bb9c"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__closed_block_loop_shadow/before-workflow.json",
+    "bytes": 19052,
+    "sha256": "f7a1a895288dc711b52b7425672d4c85476fe790002ef62bdd2f9fca9ab1bb9c"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__closed_block_loop_shadow/input.json",
+    "bytes": 702,
+    "sha256": "a40d98cbf26020b051578c4d167a44d0ea5f3eb607e926e9e39f883b91f68435"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__closed_block_loop_shadow/proposed.json",
+    "bytes": 1371,
+    "sha256": "85f233caef872cbe06bccb1daf8d4a78a45a5a4771892ed6722007dbe5e418b0"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/after-workflow.json",
+    "bytes": 24837,
+    "sha256": "a91ba5f51acd67e208766d741644659c1a0b9e791a7674397623a8b59e7b0507"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/before-workflow.json",
+    "bytes": 24827,
+    "sha256": "cd8ddb82589910abe8e1e32de37bf40a56c8db522935ba5c533456f04fa0a9d3"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/input.json",
+    "bytes": 764,
+    "sha256": "52eb08e444abf54ce4c7cc7a30ef53497d0aa940631003fa12a28421f8cc3817"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/proposed.json",
+    "bytes": 3519,
+    "sha256": "00f714971ca41a5382fe1c29c317f8440148d54c4d10e75973527e52f6857cd0"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__enum_selection/after-workflow.json",
+    "bytes": 1348,
+    "sha256": "77607da83d146d919acebb4906d009b7dc63df0893b47caf7eb5f41cf4f1a729"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__enum_selection/before-workflow.json",
+    "bytes": 1348,
+    "sha256": "77607da83d146d919acebb4906d009b7dc63df0893b47caf7eb5f41cf4f1a729"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__enum_selection/input.json",
+    "bytes": 625,
+    "sha256": "d7a7e1020b2b86f25b4019007bfda99a54a55c0e95bab818770f189fefd1ff75"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__enum_selection/proposed.json",
+    "bytes": 1730,
+    "sha256": "0c04a93aede726c3406129df1715f9399f0c1431b6601ff4abfb90a26150ca51"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__named_arguments/after-workflow.json",
+    "bytes": 15050,
+    "sha256": "2593adc6fc5fe7a3a4d4b642a84fd176028285426c413cd2543a56c571228ed8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__named_arguments/before-workflow.json",
+    "bytes": 15050,
+    "sha256": "2593adc6fc5fe7a3a4d4b642a84fd176028285426c413cd2543a56c571228ed8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__named_arguments/input.json",
+    "bytes": 631,
+    "sha256": "42c79cc30d1fe0e09fad233d67f71aef4bd4c12b62b74c87b353411f51c8dd3d"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__named_arguments/proposed.json",
+    "bytes": 1219,
+    "sha256": "b24f1c3dd8713e5fb08a36f91d95859ad50f1714d10e03147f93b07436347887"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__qualified_call/after-workflow.json",
+    "bytes": 15041,
+    "sha256": "2c06f9da4c7e1e890cbd7c8f978755fe2092b1b9cb290aaab5eef2cbd848c989"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__qualified_call/before-workflow.json",
+    "bytes": 15039,
+    "sha256": "264ce940f0ef66abab498d69cae3acbc2a9551ffbb661455fdbbcc50a65be9e5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__qualified_call/input.json",
+    "bytes": 599,
+    "sha256": "b3c21352a1822ac5d20f99b4a65d6c0fcc2b9c3daa3c3adc3d14b303980784e8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__qualified_call/proposed.json",
+    "bytes": 1185,
+    "sha256": "8c821e9ed6154c346e3f1c4f614ed75c9e03d8fb5a7b7323153e115579e74b52"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__same_name_no_insertion/after-workflow.json",
+    "bytes": 15031,
+    "sha256": "48b435038057020e2d15ca6573dfe63962740a70648b8401ad9899a3629a984f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__same_name_no_insertion/before-workflow.json",
+    "bytes": 15031,
+    "sha256": "48b435038057020e2d15ca6573dfe63962740a70648b8401ad9899a3629a984f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__same_name_no_insertion/input.json",
+    "bytes": 638,
+    "sha256": "99c66d6037d7a2e7f01d1951aed9e5fffe909264a657be40172ca66350162fba"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__same_name_no_insertion/proposed.json",
+    "bytes": 225,
+    "sha256": "00ad500fe3664c26c51a66b90ae0b8bd21f2ce60bc9c8b7e17270d902b0fb30d"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__static_type_namespace/after-workflow.json",
+    "bytes": 18701,
+    "sha256": "aba1783ed2c6587414365cb5cc74c5e4cc96ee956f4a91ef0dddd480f3c0f203"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__static_type_namespace/before-workflow.json",
+    "bytes": 18701,
+    "sha256": "aba1783ed2c6587414365cb5cc74c5e4cc96ee956f4a91ef0dddd480f3c0f203"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__static_type_namespace/input.json",
+    "bytes": 720,
+    "sha256": "1be18520bb689c77c974dcd3c42edf3ef8483e0ae153989e78de4db2d2311d60"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__static_type_namespace/proposed.json",
+    "bytes": 2415,
+    "sha256": "535fca1b762ed10dbdc7bd67ae2f61ed29058707a5d06e308dc372b8990ce972"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__two_aliases_same_file/after-workflow.json",
+    "bytes": 16219,
+    "sha256": "947ad04769fbb362b9ff03aa95db5daabd5c3ea35f79a137a418225eaa2b06ff"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__two_aliases_same_file/before-workflow.json",
+    "bytes": 16219,
+    "sha256": "947ad04769fbb362b9ff03aa95db5daabd5c3ea35f79a137a418225eaa2b06ff"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__two_aliases_same_file/input.json",
+    "bytes": 690,
+    "sha256": "e313ac64188e2959baa3cd1478378bce6f1abd616bb27d0d6cc4447eb82fdbce"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__two_aliases_same_file/proposed.json",
+    "bytes": 1355,
+    "sha256": "82eae50107d77256c1d8f13bc5ec2f32b36c94ab074ddaa4ffcebf6ee5e3725e"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__types_enums_action/after-workflow.json",
+    "bytes": 1766,
+    "sha256": "22bf92b20063f369a0bbbd63a63b587464fc55537df410f6f5be614bc2d0b9a8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__types_enums_action/before-workflow.json",
+    "bytes": 1766,
+    "sha256": "22bf92b20063f369a0bbbd63a63b587464fc55537df410f6f5be614bc2d0b9a8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__types_enums_action/input.json",
+    "bytes": 692,
+    "sha256": "3c1119eb285c0b8cdf5e03a65599fdceff7b0c5ae780f0ac05df4a318d8aa7a5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__types_enums_action/proposed.json",
+    "bytes": 2856,
+    "sha256": "dc5ea74194430d6bcb10bc42edddd537d14f41771930637cbce4c15425953c4e"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__unicode_basename/after-workflow.json",
+    "bytes": 15050,
+    "sha256": "9dbf9f7d3e30fe8216a09e1da58196882a6d246127323c8a60d3169dbd05c2af"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__unicode_basename/before-workflow.json",
+    "bytes": 15050,
+    "sha256": "9dbf9f7d3e30fe8216a09e1da58196882a6d246127323c8a60d3169dbd05c2af"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__unicode_basename/input.json",
+    "bytes": 638,
+    "sha256": "8f8ed6072b9e8ef51cd94170b54a58a4f6d79443eebf97b8d7c1c3ccd3f3e38a"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__unicode_basename/proposed.json",
+    "bytes": 1254,
+    "sha256": "c37ec1d31a1fb69ebc6ac2d99ab30ceb2a33005e7bb9cb62702d7fe2c543ec73"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__unicode_crlf_semicolon/after-workflow.json",
+    "bytes": 15051,
+    "sha256": "b13f77190d28857aef93f430d957e4639bc384d34351491b67198bb0aa918e59"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__unicode_crlf_semicolon/before-workflow.json",
+    "bytes": 15051,
+    "sha256": "b13f77190d28857aef93f430d957e4639bc384d34351491b67198bb0aa918e59"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__unicode_crlf_semicolon/input.json",
+    "bytes": 703,
+    "sha256": "cd2430c6dd701f9587e641d69142a29357d53b251ce74e8b9722ff6222a59f50"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__unicode_crlf_semicolon/proposed.json",
+    "bytes": 1412,
+    "sha256": "bde6002b0a29f8363f2bd74919665a41044e535ba97db260cb8e4e3ae5e1d66c"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__value_parameter_shadow/after-workflow.json",
+    "bytes": 18357,
+    "sha256": "3a5bd89c49ae38da285a48c230eb88de9805df8e18e4d7d764a66318d2bae425"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__value_parameter_shadow/before-workflow.json",
+    "bytes": 18357,
+    "sha256": "3a5bd89c49ae38da285a48c230eb88de9805df8e18e4d7d764a66318d2bae425"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__value_parameter_shadow/input.json",
+    "bytes": 692,
+    "sha256": "ef2f776c58378ed2cfc8197cccc93815cc924d86cd78901898aff02c70947c3d"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameImplicit__value_parameter_shadow/proposed.json",
+    "bytes": 1355,
+    "sha256": "b5458b13ee98fdbadca381e7571bdd7c16c349365f135a0a48636b6a4b3dbdd5"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameManyUses/after-workflow.json",
+    "bytes": 71220,
+    "sha256": "437a11ee78aa5e3d5bc32224158424a49b14a6f8474f5fd73ecc4b6063a2e958"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameManyUses/before-workflow.json",
+    "bytes": 71220,
+    "sha256": "437a11ee78aa5e3d5bc32224158424a49b14a6f8474f5fd73ecc4b6063a2e958"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameManyUses/input.json",
+    "bytes": 2466,
+    "sha256": "8f20403cc2f94be3e78956a461bd152c8180acffca6156f006d60b727e556323"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameManyUses/proposed.json",
+    "bytes": 51034,
+    "sha256": "4856853fc85f268d95094705e492139377c633c0b95a86ad24c27548eeb61fb8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameManyUses/timing.json",
+    "bytes": 111,
+    "sha256": "dba4211f44af31e04f9fb2db6fe32de34dabd999889c6a361f2b64fa7e1e1a4f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameOverlayAndAccess/input.json",
+    "bytes": 615,
+    "sha256": "6dba06ecd2ae14f98e2113b000b95782b2bf69ebb2254b4c1bc07025987254a8"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameOverlayAndAccess__changed_overlay/refused.json",
+    "bytes": 132,
+    "sha256": "9e00a8e95ff7a17272ba25ef78e2c2d97ced871026f19451ec3bb19525ac669c"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameOverlayAndAccess__overlay_does_not_grant_access/refused.json",
+    "bytes": 1586,
+    "sha256": "e440033b9eb767520f126bee5a3a66579cdcabc17deb69b740c26b42b851188b"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameOverlayAndAccess__same_size_mtime_disk/refused.json",
+    "bytes": 130,
+    "sha256": "7c731f66e1369bb3ca7999a75f7311636a8dee36421b7e178652f19e22b2bd20"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameOverlayAndAccess__symlink_access_denied/refused.json",
+    "bytes": 147,
+    "sha256": "c46875d2248b075b29d031d878906e4b3a311472f5f62ed0cb1bc1885791858f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameShadows__closed_block_and_loop/after-workflow.json",
+    "bytes": 19052,
+    "sha256": "c250e0e5f4c7352f419cab355257161d1c58425a3accbaaf5fa4033cf91a5946"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameShadows__closed_block_and_loop/before-workflow.json",
+    "bytes": 19052,
+    "sha256": "c250e0e5f4c7352f419cab355257161d1c58425a3accbaaf5fa4033cf91a5946"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameShadows__closed_block_and_loop/input.json",
+    "bytes": 701,
+    "sha256": "485dfa238848886fa8a2bb75bea0c190bedc61d2362cdbfafe6110b5fbcab9b2"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameShadows__closed_block_and_loop/proposed.json",
+    "bytes": 1363,
+    "sha256": "1d235bc6d789239aec36aae5d7fa917a524bbd68c9656b9046120c144f9ea2ef"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameShadows__static_type_namespace/after-workflow.json",
+    "bytes": 18701,
+    "sha256": "a468e690199cd4bfc62ef21d5359b8340e7a116150b251def70c28d875996392"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameShadows__static_type_namespace/before-workflow.json",
+    "bytes": 18701,
+    "sha256": "a468e690199cd4bfc62ef21d5359b8340e7a116150b251def70c28d875996392"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameShadows__static_type_namespace/input.json",
+    "bytes": 725,
+    "sha256": "a69a5bb6d77e73fdad380595b01ce47ce7bb58e92750dbc1b532bd947e6f4038"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameShadows__static_type_namespace/proposed.json",
+    "bytes": 2409,
+    "sha256": "232428c4f9e62c691f0c0131c1685b25f543479b35790e34dbf23a466ecdc580"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameShadows__value_parameter/after-workflow.json",
+    "bytes": 18357,
+    "sha256": "b573c34d8adbcb9483c70e08ca12ca51a72b899eaa0df42510d0d4c12d76011d"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameShadows__value_parameter/before-workflow.json",
+    "bytes": 18357,
+    "sha256": "b573c34d8adbcb9483c70e08ca12ca51a72b899eaa0df42510d0d4c12d76011d"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameShadows__value_parameter/input.json",
+    "bytes": 683,
+    "sha256": "543a9d9425fc078b753a1e48b55615cf46ecafcc8b113a405255cd7b4c8f4bfd"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameShadows__value_parameter/proposed.json",
+    "bytes": 1335,
+    "sha256": "e9f048f100bbd17fabd80492076640b74bc868b33f85b8517a8d02a4a22e8278"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__cycle_refused/input.json",
+    "bytes": 578,
+    "sha256": "96b63424fb5a2c13eec842c22e0678528507d76bb0a3c8c6c3fada456e7bae4d"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__cycle_refused/refused.json",
+    "bytes": 186,
+    "sha256": "0c90e3c07f8915293449a545d1e5092223dca53d187c028b1c11391a89d356c7"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__migrated_module_refused/input.json",
+    "bytes": 419,
+    "sha256": "2764aa70c9f0886ad8a2e976ed33b3f4591230f84a8f9c8df8fa4c3a1c4f1d3f"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__migrated_module_refused/refused.json",
+    "bytes": 106,
+    "sha256": "b46ad261e407d49438962dec798b577669fe82d46071056a251cff0e272d70a4"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/after-workflow.json",
+    "bytes": 15236,
+    "sha256": "c2ee9be4fed8cc76883bde38e132d6bcda6d849d251ff544ab62aa49625abbbe"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/before-workflow.json",
+    "bytes": 15234,
+    "sha256": "702e2c130455a790c1bc45e541511a6d1ffa90dce9c88c258d35f0749ea6ba39"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/input.json",
+    "bytes": 642,
+    "sha256": "fd635727821ded1ae58e920a43f23962c935a7d9b1b11e345d2ad36476dc25c2"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/proposed.json",
+    "bytes": 1233,
+    "sha256": "5ff67ea511396fa1d1d029da8b2b97541339729a30e4f581f8ca42c9865da801"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition/input.json",
+    "bytes": 612,
+    "sha256": "815afd821306ac50d2e33bff6ae1e00b9efdd42d0ce8b08152c04d7a54068c31"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__closed/refused.json",
+    "bytes": 153,
+    "sha256": "20ab2ce9efdf78e437795167bcc8da8f5946f00d0b760b63c60278a1b96d51ec"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__future/refused.json",
+    "bytes": 97,
+    "sha256": "8ecc7b7dcfd2e432c9e4fac546f71bb82e3480c442f1f690802b80214f445f64"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__negative_line/refused.json",
+    "bytes": 104,
+    "sha256": "f170d9643c1be08a98c0cafd3713b221c618090dcdca2083bfc340f0c1cb75fe"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__old/refused.json",
+    "bytes": 97,
+    "sha256": "8ecc7b7dcfd2e432c9e4fac546f71bb82e3480c442f1f690802b80214f445f64"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__outside_column/refused.json",
+    "bytes": 104,
+    "sha256": "f170d9643c1be08a98c0cafd3713b221c618090dcdca2083bfc340f0c1cb75fe"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__outside_line/refused.json",
+    "bytes": 104,
+    "sha256": "f170d9643c1be08a98c0cafd3713b221c618090dcdca2083bfc340f0c1cb75fe"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__reopened_stale/refused.json",
+    "bytes": 97,
+    "sha256": "8ecc7b7dcfd2e432c9e4fac546f71bb82e3480c442f1f690802b80214f445f64"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__stale_after_change/refused.json",
+    "bytes": 97,
+    "sha256": "8ecc7b7dcfd2e432c9e4fac546f71bb82e3480c442f1f690802b80214f445f64"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__zero_column/refused.json",
+    "bytes": 104,
+    "sha256": "f170d9643c1be08a98c0cafd3713b221c618090dcdca2083bfc340f0c1cb75fe"
+  },
+  {
+    "path": "candidate02/workflow-originals/TestNEXTModuleAliasRenameVersionAndPosition__zero_line/refused.json",
+    "bytes": 104,
+    "sha256": "f170d9643c1be08a98c0cafd3713b221c618090dcdca2083bfc340f0c1cb75fe"
+  },
+  {
+    "path": "explicit-name-delta06/admission.original.json",
+    "bytes": 528,
+    "sha256": "ba0a864fc173be5871ec5ca837535c0074317eba06fe2a3a2aa1529d9644cc32"
+  },
+  {
+    "path": "explicit-name-delta06/execution-source.tar.gz",
+    "bytes": 126807,
+    "sha256": "2ea278d0fbe61db8ae17008cdab66b3d6e86b962efd06b136d88209cb977e043"
+  },
+  {
+    "path": "explicit-name-delta06/input-manifest.original.json",
+    "bytes": 9126,
+    "sha256": "60145658af77b45d032c0df5b9521b1376f3c93724343cd9cc60ca10b4309d25"
+  },
+  {
+    "path": "explicit-name-delta06/named-events.original.json",
+    "bytes": 477,
+    "sha256": "8783f0e64738217a526c6e7730d402dda04c91492f9fb843bc94fecc8c259815"
+  },
+  {
+    "path": "explicit-name-delta06/producer.original.py",
+    "bytes": 7025,
+    "sha256": "33b4634b3c693575a86903884bf5b48e6d0db5a7b69cb1d606c678046fe5dd3b"
+  },
+  {
+    "path": "explicit-name-delta06/receipt.json",
+    "bytes": 1696,
+    "sha256": "7a511bbfe5ef29e731616e4bf0e1524dfa8148a94c5c9a37c2e526d52a6ee1ad"
+  },
+  {
+    "path": "explicit-name-delta06/source-status.original.txt",
+    "bytes": 159,
+    "sha256": "857fe3d54e26f9795262fa0dc0b4b00ddf8f3a5de6338a5d2df8d56838fa1bb2"
+  },
+  {
+    "path": "explicit-name-delta06/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "explicit-name-delta06/stdout.jsonl",
+    "bytes": 2499,
+    "sha256": "565b4837ef6df6ed7bdce81613a75c50ac86529182bba0b04691905289def7e2"
+  },
+  {
+    "path": "explicit-name-delta06/workflow-originals/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/after-workflow.json",
+    "bytes": 24837,
+    "sha256": "a91ba5f51acd67e208766d741644659c1a0b9e791a7674397623a8b59e7b0507"
+  },
+  {
+    "path": "explicit-name-delta06/workflow-originals/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/before-workflow.json",
+    "bytes": 24827,
+    "sha256": "1ae51ca9b517c73327c5f4e8c0ef1b5b7e774e4ef4aa29f6a46d1ae21dcfeb3e"
+  },
+  {
+    "path": "explicit-name-delta06/workflow-originals/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/expected-complete-workflow.json",
+    "bytes": 24837,
+    "sha256": "a91ba5f51acd67e208766d741644659c1a0b9e791a7674397623a8b59e7b0507"
+  },
+  {
+    "path": "explicit-name-delta06/workflow-originals/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/generated-name-proof.json",
+    "bytes": 3946,
+    "sha256": "7ba0e3aae8a8ba1a0898b11f35ad0106baf353abb0e8d0985bedeb22dd05f3fe"
+  },
+  {
+    "path": "explicit-name-delta06/workflow-originals/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/input.json",
+    "bytes": 789,
+    "sha256": "8c669b016e55831ff51a984f261182daad5a6fb8920256681d0ce8660b22747d"
+  },
+  {
+    "path": "explicit-name-delta06/workflow-originals/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/proposed.json",
+    "bytes": 3573,
+    "sha256": "84bae79957842ed747c6853920ac80083b9c8e247ccef8506ab9c04646fb7d32"
+  },
+  {
+    "path": "frozen-source01/manifest.json",
+    "bytes": 3082,
+    "sha256": "276340b3a9fdda9ce6e7d82463a6844cbe0f3a3b89cd0005042d4b13b210860e"
+  },
+  {
+    "path": "frozen-source01/receipt.json",
+    "bytes": 593,
+    "sha256": "307610507100be33ceb92c02036afd11dffadf5e77de11d6084d62b2ad788151"
+  },
+  {
+    "path": "frozen-source01/source.tar.gz",
+    "bytes": 62652,
+    "sha256": "0d4cc8932c128882f255cb2011063a0a6a622de13efff0e8639a14a2d8d5a0db"
+  },
+  {
+    "path": "frozen-source03/manifest.json",
+    "bytes": 3082,
+    "sha256": "e9d97d2261fabad24f4dbe5fa323898cea70a3163d348adb3a78a946984d6144"
+  },
+  {
+    "path": "frozen-source03/receipt.json",
+    "bytes": 1056,
+    "sha256": "20c15d3d9d035864f73ab98705964d4f941f5f60a6559774fd3b6d5f322cf888"
+  },
+  {
+    "path": "frozen-source03/source.original.tar.gz",
+    "bytes": 64283,
+    "sha256": "d24867b10cd53917623971af4c341c566f3fd8d106e1832bc4c0887c2fa0a952"
+  },
+  {
+    "path": "frozen-source06/failed-pairs-manifest.json",
+    "bytes": 6991,
+    "sha256": "8f85efedda3b76579c17fc9637da0395a40c6a1620499dfd18dd77f1540db619"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/after-workflow.json",
+    "bytes": 24837,
+    "sha256": "a91ba5f51acd67e208766d741644659c1a0b9e791a7674397623a8b59e7b0507"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/before-workflow.json",
+    "bytes": 24827,
+    "sha256": "1ae51ca9b517c73327c5f4e8c0ef1b5b7e774e4ef4aa29f6a46d1ae21dcfeb3e"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/input.json",
+    "bytes": 789,
+    "sha256": "d511d9460eeba9aa6854b9f326d83ce516d856fdf42f021cbbf4de9f22945025"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameExplicit__function_default_nested_interpolation/proposed.json",
+    "bytes": 3573,
+    "sha256": "99fcf9889b0889f18b15619c61ab3c170397f795771a9ce52600e70a5568d79f"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/after-workflow.json",
+    "bytes": 24837,
+    "sha256": "a91ba5f51acd67e208766d741644659c1a0b9e791a7674397623a8b59e7b0507"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/before-workflow.json",
+    "bytes": 24827,
+    "sha256": "cd8ddb82589910abe8e1e32de37bf40a56c8db522935ba5c533456f04fa0a9d3"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/input.json",
+    "bytes": 764,
+    "sha256": "52eb08e444abf54ce4c7cc7a30ef53497d0aa940631003fa12a28421f8cc3817"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/proposed.json",
+    "bytes": 3519,
+    "sha256": "00f714971ca41a5382fe1c29c317f8440148d54c4d10e75973527e52f6857cd0"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameImplicit__qualified_call/after-workflow.json",
+    "bytes": 15041,
+    "sha256": "2c06f9da4c7e1e890cbd7c8f978755fe2092b1b9cb290aaab5eef2cbd848c989"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameImplicit__qualified_call/before-workflow.json",
+    "bytes": 15039,
+    "sha256": "264ce940f0ef66abab498d69cae3acbc2a9551ffbb661455fdbbcc50a65be9e5"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameImplicit__qualified_call/input.json",
+    "bytes": 599,
+    "sha256": "b3c21352a1822ac5d20f99b4a65d6c0fcc2b9c3daa3c3adc3d14b303980784e8"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameImplicit__qualified_call/proposed.json",
+    "bytes": 1185,
+    "sha256": "8c821e9ed6154c346e3f1c4f614ed75c9e03d8fb5a7b7323153e115579e74b52"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/after-workflow.json",
+    "bytes": 15236,
+    "sha256": "c2ee9be4fed8cc76883bde38e132d6bcda6d849d251ff544ab62aa49625abbbe"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/before-workflow.json",
+    "bytes": 15234,
+    "sha256": "702e2c130455a790c1bc45e541511a6d1ffa90dce9c88c258d35f0749ea6ba39"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/input.json",
+    "bytes": 642,
+    "sha256": "fd635727821ded1ae58e920a43f23962c935a7d9b1b11e345d2ad36476dc25c2"
+  },
+  {
+    "path": "frozen-source06/failed-pairs.original/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/proposed.json",
+    "bytes": 1233,
+    "sha256": "5ff67ea511396fa1d1d029da8b2b97541339729a30e4f581f8ca42c9865da801"
+  },
+  {
+    "path": "frozen-source06/manifest.json",
+    "bytes": 3898,
+    "sha256": "be54aea2477c4b6dae6d75205d60c9b8807c8ebf00e1623e73119f34caa18a3b"
+  },
+  {
+    "path": "frozen-source06/pair-reuse-only.patch",
+    "bytes": 3292,
+    "sha256": "9dc99dda0159d2847fc6e3478a33657f9687ae79b968243326efe029477912e2"
+  },
+  {
+    "path": "frozen-source06/proposal.json",
+    "bytes": 8346,
+    "sha256": "fb58861b400ac955202784692f57f5d4e71de08313bed40b75ca895c0e0d8966"
+  },
+  {
+    "path": "frozen-source06/receipt.json",
+    "bytes": 862,
+    "sha256": "9f9c895c094baa69cfa92cc43435877fbaca14d7a7645f543526cddb459b6751"
+  },
+  {
+    "path": "frozen-source06/source.original.tar.gz",
+    "bytes": 119469,
+    "sha256": "f6ff21b0934d5d84cd3c461977c110913889f4e6db82bf1d1209e99e6f51faf0"
+  },
+  {
+    "path": "frozen-source06/test.after.go",
+    "bytes": 64430,
+    "sha256": "939c73ff0f0413cb0a51fde7ba99e3191cff0dc88a02231065cd7c50692eecea"
+  },
+  {
+    "path": "frozen-source06/test.before.original.go",
+    "bytes": 64623,
+    "sha256": "e31892c4c1ee312a43efe6d0eff0a66cfe21d78f9b9825aeae162ffc0b6e2523"
+  },
+  {
+    "path": "frozen-source08/independent-review01.original.json",
+    "bytes": 3615,
+    "sha256": "e5055d07790fd84ae69ab0a0cbf8f2dea7a68d1ec216f9521c963e365cbcad09"
+  },
+  {
+    "path": "frozen-source08/manifest.json",
+    "bytes": 4397,
+    "sha256": "0765b699d8c40515543dca608110c778c9d1fa887491108b8dff839fee7c310e"
+  },
+  {
+    "path": "frozen-source08/peer-repair-only.patch",
+    "bytes": 13405,
+    "sha256": "7683f918bc7128a89290d7d034fbd2788c513f278f0ab05134de49777d222b3e"
+  },
+  {
+    "path": "frozen-source08/proposal.json",
+    "bytes": 2098,
+    "sha256": "11a2c327710d9bb989a20942802877ba9c13d738079755d5c67ee0913d0a56c4"
+  },
+  {
+    "path": "frozen-source08/source.original.tar.gz",
+    "bytes": 123901,
+    "sha256": "59565f2204d73177f324445b5057f670208699aee7ffbc60bfd74bb1e48e354a"
+  },
+  {
+    "path": "frozen-source08/test.after.go",
+    "bytes": 73773,
+    "sha256": "a48dca79339f3447a230bdba36e9ab35a29294a45fa57859dc601aae836ce0f6"
+  },
+  {
+    "path": "frozen-source08/test.before.original.go",
+    "bytes": 64430,
+    "sha256": "939c73ff0f0413cb0a51fde7ba99e3191cff0dc88a02231065cd7c50692eecea"
+  },
+  {
+    "path": "frozen-source09/manifest.json",
+    "bytes": 4397,
+    "sha256": "cd0f886af1d0001a29ddb9a773a633a365fb275ed26bbbbc98b733b8b495eb0d"
+  },
+  {
+    "path": "frozen-source09/receipt.json",
+    "bytes": 857,
+    "sha256": "f5b4f1ddeaf06f8f6d4db9b53d06f9eda2cd7a42c75b968b59c94c501ee17d83"
+  },
+  {
+    "path": "frozen-source09/source.original.tar.gz",
+    "bytes": 123954,
+    "sha256": "9e23a5e225c61960622b617ef550d85904fa0fae79d0fbac679d07601506591b"
+  },
+  {
+    "path": "frozen-source09/test.after.go",
+    "bytes": 73999,
+    "sha256": "db5153739df75e89d26d3a6a792bf58171087dc384d4f25bff1eaeb146ebc9f3"
+  },
+  {
+    "path": "frozen-source09/test.before.original.go",
+    "bytes": 73773,
+    "sha256": "a48dca79339f3447a230bdba36e9ab35a29294a45fa57859dc601aae836ce0f6"
+  },
+  {
+    "path": "frozen-source09/type-and-custody-only.patch",
+    "bytes": 3305,
+    "sha256": "4bb271810c8034a13eb62e9c4847decb4e8d0d12604982379725529a64b560f6"
+  },
+  {
+    "path": "frozen-source10/document-id-casts-only.patch",
+    "bytes": 1157,
+    "sha256": "c3ac6fd84f59f5eed1b948afac8199d53270985b123516c64cace8402457649a"
+  },
+  {
+    "path": "frozen-source10/independent-rereview02.original.json",
+    "bytes": 3731,
+    "sha256": "14148f01a90ddaad5248476926ab8a96049c151a09ea7156c043869eeab80cae"
+  },
+  {
+    "path": "frozen-source10/manifest.json",
+    "bytes": 4397,
+    "sha256": "a073490790a7a31dbe9fbfa398c4d0760bcb9d9ec74fecf3de5ec6c1b975ed7d"
+  },
+  {
+    "path": "frozen-source10/receipt.json",
+    "bytes": 900,
+    "sha256": "7df232ff9f44534e3b533949c95f94792acc283f59c69f00ee4cc3e6ccebd698"
+  },
+  {
+    "path": "frozen-source10/source.original.tar.gz",
+    "bytes": 123966,
+    "sha256": "7291fe33d1499a8194003983b63486143c0a42d672ff5fa6947b003dd9bfc638"
+  },
+  {
+    "path": "frozen-source10/test.after.go",
+    "bytes": 74015,
+    "sha256": "b7b2fa95ed7d62e058028605e116195a1f9259caf4d2b118d196fa53df47be9c"
+  },
+  {
+    "path": "frozen-source10/test.before.original.go",
+    "bytes": 73999,
+    "sha256": "db5153739df75e89d26d3a6a792bf58171087dc384d4f25bff1eaeb146ebc9f3"
+  },
+  {
+    "path": "frozen-source11/fixture-syntax-only.patch",
+    "bytes": 4371,
+    "sha256": "d78951dc76d547c4460f5c7f8a26191cd61b53f4e2efb4e16d45c68fe28590e6"
+  },
+  {
+    "path": "frozen-source11/manifest.json",
+    "bytes": 4397,
+    "sha256": "09b6e19956dccf5ab03c9d7f8571d6b135ce9705f227eca0353046e3092d9ed7"
+  },
+  {
+    "path": "frozen-source11/receipt.json",
+    "bytes": 3968,
+    "sha256": "745a90320a6515d040f140153c75cebc7586470d501a4e55b91621cd0dd81f67"
+  },
+  {
+    "path": "frozen-source11/source.original.tar.gz",
+    "bytes": 123986,
+    "sha256": "9bc329fcd1560b3cdbb1a128546b31dbae52e6c88413dfd640252e5b6140428e"
+  },
+  {
+    "path": "frozen-source11/test.after.go",
+    "bytes": 74023,
+    "sha256": "3bac1c870636870c474f0d5ab52ecd7aeb76b899f3726e6d0833ae1e8ac99f03"
+  },
+  {
+    "path": "frozen-source11/test.before.original.go",
+    "bytes": 74015,
+    "sha256": "b7b2fa95ed7d62e058028605e116195a1f9259caf4d2b118d196fa53df47be9c"
+  },
+  {
+    "path": "generated-label-proof05/gofmt.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "generated-label-proof05/gofmt.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "generated-label-proof05/receipt.json",
+    "bytes": 752,
+    "sha256": "54271316ecbb2353cf5e786f11e78828ba10313a3d9fd15eb3969f5a87759854"
+  },
+  {
+    "path": "generated-label-proof05/test-only.patch",
+    "bytes": 38958,
+    "sha256": "03cd331f9e909784be47bbb81f5ec397693356a7752e85c5e2c7a95f8980bf7e"
+  },
+  {
+    "path": "generated-label-proof05/test.after.go",
+    "bytes": 64623,
+    "sha256": "e31892c4c1ee312a43efe6d0eff0a66cfe21d78f9b9825aeae162ffc0b6e2523"
+  },
+  {
+    "path": "generated-label-proof05/test.before.original.go",
+    "bytes": 27990,
+    "sha256": "f93d3784772f3721a94c747417ebcbc5071f80bcc86036fb179137d9ffce2bc7"
+  },
+  {
+    "path": "implicit-alias-extension03/production.after.original.go",
+    "bytes": 19683,
+    "sha256": "50f99600b1ecde0f62a6f2410f722a40e98fbb172206ea9efae66ef7a2f07608"
+  },
+  {
+    "path": "implicit-alias-extension03/production.before.original.go",
+    "bytes": 18673,
+    "sha256": "aa8e2d1f5670531617d87bc68f3a11442fda8e2be012146fe24d0a9158a614ef"
+  },
+  {
+    "path": "implicit-alias-extension03/production.patch",
+    "bytes": 3992,
+    "sha256": "612c75f69dad59596013ac8cb640ccc45c4f15484775d1336849be9b2a1f6b53"
+  },
+  {
+    "path": "implicit-alias-extension03/receipt.json",
+    "bytes": 854,
+    "sha256": "009ce3708ada0e7229e34c72aa78ebba0db218500f4008e53c67fa52f526a5cc"
+  },
+  {
+    "path": "implicit-alias-extension03/test.after.original.go",
+    "bytes": 27469,
+    "sha256": "01eb6e7e51cc7163097edffbd1931fbcebf618e2193ad8f2e1332ec8c17648e9"
+  },
+  {
+    "path": "implicit-alias-extension03/test.before.original.go",
+    "bytes": 19674,
+    "sha256": "5eae1dcbbfb5043659df52170289c5926514e86c1ac466d0e4bb5ccb182f8db2"
+  },
+  {
+    "path": "implicit-alias-extension03/test.patch",
+    "bytes": 9924,
+    "sha256": "4fcfe5737e4de304b9d63a87314bd4ec526197757895ecc9b857851b1e38f247"
+  },
+  {
+    "path": "implicit-alias-proposal01.json",
+    "bytes": 3844,
+    "sha256": "ff557fcc4f0d46314247b41bc84d33c49a440d6ff9cd8ecc373e36d578076273"
+  },
+  {
+    "path": "implicit-name-delta08/admission.original.json",
+    "bytes": 536,
+    "sha256": "145c3a4d7d49b21cddf571b7221d712951578254ef23ddecdb388bf85a75aa6f"
+  },
+  {
+    "path": "implicit-name-delta08/execution-source.tar.gz",
+    "bytes": 126807,
+    "sha256": "01f2b643cb0d58be02b575fd986918afb45e36a4204a20ad486f9ed69fed7bc2"
+  },
+  {
+    "path": "implicit-name-delta08/input-manifest.original.json",
+    "bytes": 9126,
+    "sha256": "60145658af77b45d032c0df5b9521b1376f3c93724343cd9cc60ca10b4309d25"
+  },
+  {
+    "path": "implicit-name-delta08/named-events.original.json",
+    "bytes": 687,
+    "sha256": "60175f4d63aad0cc2ca083d91d4f20bdd4260f4d4a320683b1e86e9e631f808e"
+  },
+  {
+    "path": "implicit-name-delta08/producer.original.py",
+    "bytes": 7025,
+    "sha256": "33b4634b3c693575a86903884bf5b48e6d0db5a7b69cb1d606c678046fe5dd3b"
+  },
+  {
+    "path": "implicit-name-delta08/receipt.json",
+    "bytes": 1704,
+    "sha256": "52dddf6bf57b5946ac21f012dc48cb6fd75ecdb2cf326902dcdb428605e39dca"
+  },
+  {
+    "path": "implicit-name-delta08/source-status.original.txt",
+    "bytes": 159,
+    "sha256": "857fe3d54e26f9795262fa0dc0b4b00ddf8f3a5de6338a5d2df8d56838fa1bb2"
+  },
+  {
+    "path": "implicit-name-delta08/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "implicit-name-delta08/stdout.jsonl",
+    "bytes": 3353,
+    "sha256": "7b4bd7345fe9a3f9f5e1aff29fadd346896da2c38b69a1287f9047b673116efd"
+  },
+  {
+    "path": "implicit-name-delta08/workflow-originals/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/after-workflow.json",
+    "bytes": 24837,
+    "sha256": "a91ba5f51acd67e208766d741644659c1a0b9e791a7674397623a8b59e7b0507"
+  },
+  {
+    "path": "implicit-name-delta08/workflow-originals/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/before-workflow.json",
+    "bytes": 24827,
+    "sha256": "cd8ddb82589910abe8e1e32de37bf40a56c8db522935ba5c533456f04fa0a9d3"
+  },
+  {
+    "path": "implicit-name-delta08/workflow-originals/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/expected-complete-workflow.json",
+    "bytes": 24837,
+    "sha256": "a91ba5f51acd67e208766d741644659c1a0b9e791a7674397623a8b59e7b0507"
+  },
+  {
+    "path": "implicit-name-delta08/workflow-originals/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/generated-name-proof.json",
+    "bytes": 3911,
+    "sha256": "0d834e86ed8296a473f00a54a4ef88a0482eba530a431cf995d6d5e805475e2c"
+  },
+  {
+    "path": "implicit-name-delta08/workflow-originals/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/input.json",
+    "bytes": 760,
+    "sha256": "7b91ff104f7082146b181e895942a56472dd9922de570cad481325c61140799b"
+  },
+  {
+    "path": "implicit-name-delta08/workflow-originals/TestNEXTModuleAliasRenameImplicit__default_nested_interpolation/proposed.json",
+    "bytes": 3507,
+    "sha256": "92692625bbe38e76b17d8d64b6d003c6c6426ac08739e6ff3f91a3aba7443d3a"
+  },
+  {
+    "path": "implicit-name-delta08/workflow-originals/TestNEXTModuleAliasRenameImplicit__qualified_call/after-workflow.json",
+    "bytes": 15041,
+    "sha256": "2c06f9da4c7e1e890cbd7c8f978755fe2092b1b9cb290aaab5eef2cbd848c989"
+  },
+  {
+    "path": "implicit-name-delta08/workflow-originals/TestNEXTModuleAliasRenameImplicit__qualified_call/before-workflow.json",
+    "bytes": 15039,
+    "sha256": "264ce940f0ef66abab498d69cae3acbc2a9551ffbb661455fdbbcc50a65be9e5"
+  },
+  {
+    "path": "implicit-name-delta08/workflow-originals/TestNEXTModuleAliasRenameImplicit__qualified_call/expected-complete-workflow.json",
+    "bytes": 15041,
+    "sha256": "2c06f9da4c7e1e890cbd7c8f978755fe2092b1b9cb290aaab5eef2cbd848c989"
+  },
+  {
+    "path": "implicit-name-delta08/workflow-originals/TestNEXTModuleAliasRenameImplicit__qualified_call/generated-name-proof.json",
+    "bytes": 1281,
+    "sha256": "a9c7420f1d1a78cc588b1c3b4b9dd97ed42645e75cc9e37bbeb38502076cf149"
+  },
+  {
+    "path": "implicit-name-delta08/workflow-originals/TestNEXTModuleAliasRenameImplicit__qualified_call/input.json",
+    "bytes": 601,
+    "sha256": "229504268c81724ddaa655eae0308e76ff89a0de2f539fbfede22ac08166deef"
+  },
+  {
+    "path": "implicit-name-delta08/workflow-originals/TestNEXTModuleAliasRenameImplicit__qualified_call/proposed.json",
+    "bytes": 1187,
+    "sha256": "e7fd3075d12adf9d4f4fc8f20db5a1044cc71df7438e010c657e3e5c62db6120"
+  },
+  {
+    "path": "independent-peers/copy-receipt.json",
+    "bytes": 2114,
+    "sha256": "061d1a457f8e57d890e5bd162fcbdb275c49bc2a983450e578a1cc543c02949a"
+  },
+  {
+    "path": "independent-peers/document-id-casts-addendum03.json",
+    "bytes": 1024,
+    "sha256": "a5f0cb8e19c58f78e147425b727573e4a054951845cf931581574046648fc8f9"
+  },
+  {
+    "path": "independent-peers/final-copy-receipt.json",
+    "bytes": 1030,
+    "sha256": "e5cdc5f6cdde032cf6e93550b4b8d06c9dc6085228642b1ca3178218ef3e39c8"
+  },
+  {
+    "path": "independent-peers/final-output-audit04.original.json",
+    "bytes": 15830,
+    "sha256": "0f680496d4eba7b62707b2faae172bf1abdc047d8dfdddbc7ab6347c0ba1a84d"
+  },
+  {
+    "path": "independent-peers/final-output-auditor04.original.py",
+    "bytes": 10667,
+    "sha256": "c99243a1f7ce618c1cf91d970614a01902ebb5cbd720377a504b65a166322435"
+  },
+  {
+    "path": "independent-peers/independent-final-output-addendum04.json",
+    "bytes": 4062,
+    "sha256": "85ab20c24a52531335363297cfaa6a5a03ee3366cfdd9e920311ead413201d57"
+  },
+  {
+    "path": "independent-peers/independent-rereview02.json",
+    "bytes": 3731,
+    "sha256": "14148f01a90ddaad5248476926ab8a96049c151a09ea7156c043869eeab80cae"
+  },
+  {
+    "path": "independent-peers/independent-review01.json",
+    "bytes": 3615,
+    "sha256": "e5055d07790fd84ae69ab0a0cbf8f2dea7a68d1ec216f9521c963e365cbcad09"
+  },
+  {
+    "path": "independent-peers/intake-source-audit.original.json",
+    "bytes": 5234,
+    "sha256": "ffac155e05e85934f171a5877b90d3e3ea0532342e72cd1fae89180de32959fd"
+  },
+  {
+    "path": "independent-peers/repair-source-audit02.original.json",
+    "bytes": 11701,
+    "sha256": "24a25e02147f10644bd1154b9f41178a37508fb6bb0dcec7f163b3b2601bf739"
+  },
+  {
+    "path": "independent-peers/retained-pairs-and-original-context-audit.original.json",
+    "bytes": 14797,
+    "sha256": "262a2aa79379f2fb8dcc9ff5d111b2c9bfebf468f978863d9a242425769dff2c"
+  },
+  {
+    "path": "original-name-differences07.json",
+    "bytes": 3882,
+    "sha256": "9535c742d2498f363bd61689f997cf43058003757a5c0e02784855d804834a7a"
+  },
+  {
+    "path": "overlay-access-delta09/admission.original.json",
+    "bytes": 539,
+    "sha256": "d5eace11201f04c6b946446933c322fe7e485373015ec34eda253d2ad9739044"
+  },
+  {
+    "path": "overlay-access-delta09/execution-source.tar.gz",
+    "bytes": 126807,
+    "sha256": "14905105d8051a31cec3713cf471e49a6627474f45357e16f2d9f8a5c15136a2"
+  },
+  {
+    "path": "overlay-access-delta09/input-manifest.original.json",
+    "bytes": 9126,
+    "sha256": "60145658af77b45d032c0df5b9521b1376f3c93724343cd9cc60ca10b4309d25"
+  },
+  {
+    "path": "overlay-access-delta09/named-events.original.json",
+    "bytes": 515,
+    "sha256": "24f7b1fdd370d453decce44abb27fe3fca26facf97ab9993f4da47c3d4a5abba"
+  },
+  {
+    "path": "overlay-access-delta09/producer.original.py",
+    "bytes": 7025,
+    "sha256": "33b4634b3c693575a86903884bf5b48e6d0db5a7b69cb1d606c678046fe5dd3b"
+  },
+  {
+    "path": "overlay-access-delta09/receipt.json",
+    "bytes": 1708,
+    "sha256": "a55a9f374e4e3786074d04f9c667cf4b022ca92f825b6ece1d282b2ede552e71"
+  },
+  {
+    "path": "overlay-access-delta09/source-status.original.txt",
+    "bytes": 159,
+    "sha256": "857fe3d54e26f9795262fa0dc0b4b00ddf8f3a5de6338a5d2df8d56838fa1bb2"
+  },
+  {
+    "path": "overlay-access-delta09/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "overlay-access-delta09/stdout.jsonl",
+    "bytes": 2610,
+    "sha256": "20258a3a22f22ba469fc8dbb261a9dc83a9065ab70d740e460c66ec9d0d3506b"
+  },
+  {
+    "path": "overlay-access-delta09/workflow-originals/TestNEXTModuleAliasRenameOverlayAndAccess/input.json",
+    "bytes": 615,
+    "sha256": "302f61d5fe9a087d4ee38a83c6cfdd29d107ba4b600e5c6a20756ef3229d6737"
+  },
+  {
+    "path": "overlay-oracle-correction04/after.original.go",
+    "bytes": 27990,
+    "sha256": "f93d3784772f3721a94c747417ebcbc5071f80bcc86036fb179137d9ffce2bc7"
+  },
+  {
+    "path": "overlay-oracle-correction04/before.original.go",
+    "bytes": 27469,
+    "sha256": "01eb6e7e51cc7163097edffbd1931fbcebf618e2193ad8f2e1332ec8c17648e9"
+  },
+  {
+    "path": "overlay-oracle-correction04/receipt.json",
+    "bytes": 696,
+    "sha256": "7d9581199a99016ab824680e1265616ee4c155f2898da47a57f7584e71c6666a"
+  },
+  {
+    "path": "overlay-oracle-correction04/test-only.patch",
+    "bytes": 1130,
+    "sha256": "6ab1ae57401287734c8ac3cd60ff0b42a55ebda53d1ebecc78d4f61a0771aaca"
+  },
+  {
+    "path": "producer.original.py",
+    "bytes": 7025,
+    "sha256": "33b4634b3c693575a86903884bf5b48e6d0db5a7b69cb1d606c678046fe5dd3b"
+  },
+  {
+    "path": "proof-candidate03/admission.original.json",
+    "bytes": 619,
+    "sha256": "8880412e83abc93c23753311c8a00704e65a5b9fb13f133ba08bbcfbed178b24"
+  },
+  {
+    "path": "proof-candidate03/execution-source.tar.gz",
+    "bytes": 126778,
+    "sha256": "47cc99f1637af90fd599113f0d2a60567f0291883dc159b270fd7f4294423039"
+  },
+  {
+    "path": "proof-candidate03/input-manifest.original.json",
+    "bytes": 9126,
+    "sha256": "7c593eb5f19f4d385f420fdffc008735e65cbe18f0880f15759ae3b428065502"
+  },
+  {
+    "path": "proof-candidate03/named-events.original.json",
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  {
+    "path": "proof-candidate03/producer.original.py",
+    "bytes": 7025,
+    "sha256": "33b4634b3c693575a86903884bf5b48e6d0db5a7b69cb1d606c678046fe5dd3b"
+  },
+  {
+    "path": "proof-candidate03/receipt.json",
+    "bytes": 1782,
+    "sha256": "970ce9cd48bfbe7edd9b31c2010d46cfe95ded805bb1ad0f2849770eb2291535"
+  },
+  {
+    "path": "proof-candidate03/source-status.original.txt",
+    "bytes": 159,
+    "sha256": "857fe3d54e26f9795262fa0dc0b4b00ddf8f3a5de6338a5d2df8d56838fa1bb2"
+  },
+  {
+    "path": "proof-candidate03/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "proof-candidate03/stdout.jsonl",
+    "bytes": 1778,
+    "sha256": "09bb0f2a92bbb50d46bfd37637363065685b2d6f3a29c10b24cda9685dec6140"
+  },
+  {
+    "path": "proof-candidate04/admission.original.json",
+    "bytes": 619,
+    "sha256": "e26490417e56f823c29213f8e78a5963678051ff2242cb73a9765dbb93a0ac1b"
+  },
+  {
+    "path": "proof-candidate04/execution-source.tar.gz",
+    "bytes": 126789,
+    "sha256": "c533cd3aad0f02038bf74c4e727d8a2126d5f5c232d43faa080a327f8f916926"
+  },
+  {
+    "path": "proof-candidate04/input-manifest.original.json",
+    "bytes": 9126,
+    "sha256": "13da6d80f4e6299beb1029b107daaf41ffdc16c34468b47f76513e1166e24d8b"
+  },
+  {
+    "path": "proof-candidate04/named-events.original.json",
+    "bytes": 11043,
+    "sha256": "653a415e32514965388870f77b35dcb815db30cebb2f93fec47966565eb33b32"
+  },
+  {
+    "path": "proof-candidate04/producer.original.py",
+    "bytes": 7025,
+    "sha256": "33b4634b3c693575a86903884bf5b48e6d0db5a7b69cb1d606c678046fe5dd3b"
+  },
+  {
+    "path": "proof-candidate04/receipt.json",
+    "bytes": 1786,
+    "sha256": "fddafc596b42b820075722fcea407ffc86ba4c1cd7e8eab674a40dc942a8d02c"
+  },
+  {
+    "path": "proof-candidate04/source-status.original.txt",
+    "bytes": 159,
+    "sha256": "857fe3d54e26f9795262fa0dc0b4b00ddf8f3a5de6338a5d2df8d56838fa1bb2"
+  },
+  {
+    "path": "proof-candidate04/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "proof-candidate04/stdout.jsonl",
+    "bytes": 46773,
+    "sha256": "7271daa3980ce2aab173c02fbe1b748a13ac5064f230bf0dee56315fdd2dfedc"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin/after-workflow.json",
+    "bytes": 12587,
+    "sha256": "340555e6bc62bcee6d8b6cbd96783341639eeb183cc8f1b22c3b89470c4b81af"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin/allocator-prefix-input.json",
+    "bytes": 345,
+    "sha256": "41af6073e4bff36a6ac5dd3b13c6b1ed677dd5a7d2b66b31ad611a2b43e1b813"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin/allocator-prefix-original.json",
+    "bytes": 12034,
+    "sha256": "daf78885a7c9f8d2cedf9963e3b9eb9fbf4fefa9722474fc831fb24c6c64ea93"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin/before-workflow.json",
+    "bytes": 12585,
+    "sha256": "04a0d41f305002a3abeafcecfb535fa2c5295462c885e4388b580ecc343e4aab"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin/expected-complete-workflow.json",
+    "bytes": 12587,
+    "sha256": "340555e6bc62bcee6d8b6cbd96783341639eeb183cc8f1b22c3b89470c4b81af"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin/explicit-serialized-reference.json",
+    "bytes": 454,
+    "sha256": "0fd99369d67260415c688cae550a4b71671ae9d92c7c3e5f31609f38e4eeecc2"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin/generated-name-proof.json",
+    "bytes": 1765,
+    "sha256": "47601e27b5d4de5a4bf31788c29cc87854f2eedf7f7763dcd34b44f812eaad0c"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin/input.json",
+    "bytes": 505,
+    "sha256": "5f918453f28f06afc9eee11f56f8126a4c0848af50942f6941c229af9ee72242"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin/proposed.json",
+    "bytes": 1433,
+    "sha256": "99cfaf7115acc5fd7d2b2c37b51c7ffa559f395dc2c3fa7ac65fa4cf9b86abcc"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin__forged_serialized_name/mutated-proof.json",
+    "bytes": 1783,
+    "sha256": "a54a3cbeb6cc27c100e852d929d2ea5d7a7d1847d83e8446c50b1833e527e1ba"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin__forged_serialized_type/mutated-proof.json",
+    "bytes": 1783,
+    "sha256": "a54a3cbeb6cc27c100e852d929d2ea5d7a7d1847d83e8446c50b1833e527e1ba"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin__forged_serialized_uuid/mutated-proof.json",
+    "bytes": 1783,
+    "sha256": "a54a3cbeb6cc27c100e852d929d2ea5d7a7d1847d83e8446c50b1833e527e1ba"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameExplicitSerializedOrigin__forged_workflow_header/mutated-proof.json",
+    "bytes": 1783,
+    "sha256": "a54a3cbeb6cc27c100e852d929d2ea5d7a7d1847d83e8446c50b1833e527e1ba"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations/after-workflow.json",
+    "bytes": 34407,
+    "sha256": "38d4293d3b18eff5b1ccf99a20941d69b9b9dd163a3e6446f53751ba43a4548a"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations/before-workflow.json",
+    "bytes": 34403,
+    "sha256": "bc446391245c6f55d056e79a2a3b4f01e75e3d55ab3bb131ef067e9487858631"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations/expected-complete-workflow.json",
+    "bytes": 34407,
+    "sha256": "38d4293d3b18eff5b1ccf99a20941d69b9b9dd163a3e6446f53751ba43a4548a"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations/generated-name-proof.json",
+    "bytes": 1377,
+    "sha256": "7207ef07b7bac17bd4840d6a63c9d7353f8a92b8d24f1dc98c9f5e3992d10d94"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations/input.json",
+    "bytes": 698,
+    "sha256": "809409a13e0412b3e82c19367feca448c55c2555577b52e08ad56601553113dc"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations/proposed.json",
+    "bytes": 1291,
+    "sha256": "b2090bb3c7d7380163f9a734774472dc38bbf70d425943af9c41f6879b887a32"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__duplicate_owner_uuid_both/mutated-proof.json",
+    "bytes": 89,
+    "sha256": "ad8e3f06e46204911fc0f44c0229e0741aa0a6452800d48fcf88388194d40acb"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__explicit_native_reference/mutated-proof.json",
+    "bytes": 1395,
+    "sha256": "035c4fab9532b022ee9329c2bc6b24d78ebc49e7df905cc8addf8a3b168b2baf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__forged_dispatch_both/mutated-proof.json",
+    "bytes": 100,
+    "sha256": "64d1d1c315cea601a67981fb27256772849421fa6a87f53cf15b56cd6e0ead00"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__forged_payload_marker_both/mutated-proof.json",
+    "bytes": 88,
+    "sha256": "5f2ebb88695c1c29306017780480f831dcc63c7b6a9f4966cee98f3ee623c6db"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__incorrect_reference_old_name/mutated-proof.json",
+    "bytes": 1395,
+    "sha256": "035c4fab9532b022ee9329c2bc6b24d78ebc49e7df905cc8addf8a3b168b2baf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__opaque_equal_spelled_payload/mutated-proof.json",
+    "bytes": 1395,
+    "sha256": "035c4fab9532b022ee9329c2bc6b24d78ebc49e7df905cc8addf8a3b168b2baf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__unknown_reference_uuid/mutated-proof.json",
+    "bytes": 1395,
+    "sha256": "035c4fab9532b022ee9329c2bc6b24d78ebc49e7df905cc8addf8a3b168b2baf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__unrelated_authored_output_name/mutated-proof.json",
+    "bytes": 1395,
+    "sha256": "035c4fab9532b022ee9329c2bc6b24d78ebc49e7df905cc8addf8a3b168b2baf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__unrelated_equal_spelled_literal/mutated-proof.json",
+    "bytes": 1395,
+    "sha256": "035c4fab9532b022ee9329c2bc6b24d78ebc49e7df905cc8addf8a3b168b2baf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__unrelated_workflow_header/mutated-proof.json",
+    "bytes": 1395,
+    "sha256": "035c4fab9532b022ee9329c2bc6b24d78ebc49e7df905cc8addf8a3b168b2baf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__wrong_generated_name/mutated-proof.json",
+    "bytes": 1395,
+    "sha256": "035c4fab9532b022ee9329c2bc6b24d78ebc49e7df905cc8addf8a3b168b2baf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__wrong_node_identity/mutated-proof.json",
+    "bytes": 1395,
+    "sha256": "035c4fab9532b022ee9329c2bc6b24d78ebc49e7df905cc8addf8a3b168b2baf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedNameProofRejectsMutations__wrong_owner_uuid/mutated-proof.json",
+    "bytes": 1395,
+    "sha256": "035c4fab9532b022ee9329c2bc6b24d78ebc49e7df905cc8addf8a3b168b2baf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_number_binding/after-workflow.json",
+    "bytes": 34334,
+    "sha256": "299f74b5aaafeca1824ef4ae42cbfaf3a5811c1ea34e7a9af03e951c64c67f2b"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_number_binding/before-workflow.json",
+    "bytes": 34334,
+    "sha256": "299f74b5aaafeca1824ef4ae42cbfaf3a5811c1ea34e7a9af03e951c64c67f2b"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_number_binding/expected-complete-workflow.json",
+    "bytes": 34334,
+    "sha256": "299f74b5aaafeca1824ef4ae42cbfaf3a5811c1ea34e7a9af03e951c64c67f2b"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_number_binding/generated-name-proof.json",
+    "bytes": 51,
+    "sha256": "9714e74293e0af870665855be20de806a268fe2f24804b7b48d19233581bb3ea"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_number_binding/input.json",
+    "bytes": 703,
+    "sha256": "f36f5d2fc2ce073e4e0443803782e0076806ca5d2d44120249558fd359525db7"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_number_binding/proposed.json",
+    "bytes": 1279,
+    "sha256": "8d06233a20e01d27e7bdaca4feffd8e34d8b7a336b88a007524ee17a588dcfb4"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_optional_binding/input.json",
+    "bytes": 726,
+    "sha256": "94a521c0144541de17ccfdc4c12e05731dd3fcee0c756c579df0082a58ba7273"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__mixed_bound_and_generated/after-workflow.json",
+    "bytes": 36191,
+    "sha256": "7f7f00f9722071a36b3a37fdde53f44fe01024d5eaaff836b42f5877a99d7134"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__mixed_bound_and_generated/before-workflow.json",
+    "bytes": 36185,
+    "sha256": "9315aa70038d8170a721169852f12b35459453b887509f1b0bd42bbb181ddff9"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__mixed_bound_and_generated/expected-complete-workflow.json",
+    "bytes": 36191,
+    "sha256": "7f7f00f9722071a36b3a37fdde53f44fe01024d5eaaff836b42f5877a99d7134"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__mixed_bound_and_generated/generated-name-proof.json",
+    "bytes": 2623,
+    "sha256": "d1990d194bf9dae1d434e412c3251d66320ab8a58cd95b2961aba15c4fe0e22d"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__mixed_bound_and_generated/input.json",
+    "bytes": 718,
+    "sha256": "917d8fd30cac3560385d375e4c618dc67651c7d622ad321d41e04d55ce0a1b00"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__mixed_bound_and_generated/proposed.json",
+    "bytes": 1820,
+    "sha256": "f2d887099736d4e490079d9cf3b5a60406ea2476de166af3f6f537ce576523f4"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__nested_same_dispatch/after-workflow.json",
+    "bytes": 35682,
+    "sha256": "2cfd82d3b02b841cc86ae41d524d7f02a5e6df1fff08e1949c7725de8d085d1a"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__nested_same_dispatch/before-workflow.json",
+    "bytes": 35672,
+    "sha256": "7d6b7ae5fb97b400896f6434541828eccf062ab8061c83931e0b621616333037"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__nested_same_dispatch/expected-complete-workflow.json",
+    "bytes": 35682,
+    "sha256": "2cfd82d3b02b841cc86ae41d524d7f02a5e6df1fff08e1949c7725de8d085d1a"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__nested_same_dispatch/generated-name-proof.json",
+    "bytes": 2765,
+    "sha256": "9e2a1753b922ce6ed86943f2e11f0bf061ee8845dc20cce43ffe2683255e34ea"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__nested_same_dispatch/input.json",
+    "bytes": 700,
+    "sha256": "e9f8cece8501d38b8f06a219480587d6467f2ab44413be2b5c14c2f0c372bf1a"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__nested_same_dispatch/proposed.json",
+    "bytes": 1791,
+    "sha256": "64f442703d31662248867e17710fe99032bbc15623e057139e449e0c226b4a69"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_explicit/after-workflow.json",
+    "bytes": 34598,
+    "sha256": "2afc9f95d9ca7627b61396e2b650e534676e8ac8dc566f506718abda1f75c5cf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_explicit/before-workflow.json",
+    "bytes": 34592,
+    "sha256": "b749b0b0eeb24be8331d7f7ba03fabc8c0fca19490c9f4e2f09bcfa3c49ab58b"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_explicit/expected-complete-workflow.json",
+    "bytes": 34598,
+    "sha256": "2afc9f95d9ca7627b61396e2b650e534676e8ac8dc566f506718abda1f75c5cf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_explicit/generated-name-proof.json",
+    "bytes": 2639,
+    "sha256": "3096d96c1877f6ce022ba82a32f2a16acbabc7b9ac48c5611b87bfa710d18f79"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_explicit/input.json",
+    "bytes": 679,
+    "sha256": "90447d35c1df65b896b26ed59a0f3c51536faddec115c69691d162db6830565f"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_explicit/proposed.json",
+    "bytes": 1247,
+    "sha256": "4fb08f094484cd8f6751e20f809271036fdcc965268230e704d0d845eb21e603"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_explicit__extra_adapter_parameter/mutated-proof.json",
+    "bytes": 86,
+    "sha256": "c2f37126cacfe9b9d9650f0ff546da52843bb1c30a5cd38d3996a587ac78ced6"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_explicit__wrong_adapter_uuid/mutated-proof.json",
+    "bytes": 86,
+    "sha256": "c2f37126cacfe9b9d9650f0ff546da52843bb1c30a5cd38d3996a587ac78ced6"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_explicit__wrong_carrier_input/mutated-proof.json",
+    "bytes": 86,
+    "sha256": "c2f37126cacfe9b9d9650f0ff546da52843bb1c30a5cd38d3996a587ac78ced6"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_explicit__wrong_original_result_name/mutated-proof.json",
+    "bytes": 86,
+    "sha256": "c2f37126cacfe9b9d9650f0ff546da52843bb1c30a5cd38d3996a587ac78ced6"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_implicit/after-workflow.json",
+    "bytes": 34598,
+    "sha256": "2afc9f95d9ca7627b61396e2b650e534676e8ac8dc566f506718abda1f75c5cf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_implicit/before-workflow.json",
+    "bytes": 34592,
+    "sha256": "17d31742d1f0846d91b344a52f92d9d939e4421cf58e1e87c39138816810878a"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_implicit/expected-complete-workflow.json",
+    "bytes": 34598,
+    "sha256": "2afc9f95d9ca7627b61396e2b650e534676e8ac8dc566f506718abda1f75c5cf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_implicit/generated-name-proof.json",
+    "bytes": 2637,
+    "sha256": "14f62bd38419b96c4d0f13601d7c665437f36c73b9d4ee95a970d080c384a590"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_implicit/input.json",
+    "bytes": 670,
+    "sha256": "f969dd1280168172cc91acae273427d67f669436ec21bb853072c552c7abebdf"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__number_implicit/proposed.json",
+    "bytes": 1249,
+    "sha256": "1dba0fe795a1f220773769e6e608565adb86eae7b361c81396404315a7f4693e"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_alias_explicit/input.json",
+    "bytes": 710,
+    "sha256": "9ab6703696ebc602cd6f3664615d3607c88caf631f3f3bce08f69d5a359f9440"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_number_implicit/input.json",
+    "bytes": 691,
+    "sha256": "e0e4cf46343a975a3513ce980e39c9fbdd7e50d9d10e7bb08f19de6d84ef9a28"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_text_explicit/input.json",
+    "bytes": 703,
+    "sha256": "ffeacd161ce43359f131ddacb23b6f15ff97128724b09d3e29849c56d9b67348"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameSerializedAmbiguityRefusal__indirect_binding/after-workflow.json",
+    "bytes": 13134,
+    "sha256": "d4baed15d03506b7d82d83bb0c19598d34a6ecef0c23332e1e5ed689e012d1db"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameSerializedAmbiguityRefusal__indirect_binding/before-workflow.json",
+    "bytes": 13130,
+    "sha256": "19b49949f2ce8005cc7c4d2f470be27bddb61526430eae22530b842db143780c"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameSerializedAmbiguityRefusal__indirect_binding/conservative-serialized-refusal.json",
+    "bytes": 2405,
+    "sha256": "8bf87e1f5d5313f4158900e21f8f4e3166c52995d56fe78cf2c747d65d98e96b"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameSerializedAmbiguityRefusal__indirect_binding/input.json",
+    "bytes": 571,
+    "sha256": "1cb91192d48badc1c0511de1d75aa95ebe154fb89b4482245657f30d77fd17f6"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameSerializedAmbiguityRefusal__indirect_binding/proposed.json",
+    "bytes": 1505,
+    "sha256": "e31901902ebb692610954f0aa4730d8559385d805e4971164bd5338f9fa588a9"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameSerializedAmbiguityRefusal__resolved_dependency/after-workflow.json",
+    "bytes": 14509,
+    "sha256": "db7f6f5df16d662eee8cdb0d8ed05bc351de2110008eb6901ae9e4813d633f85"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameSerializedAmbiguityRefusal__resolved_dependency/before-workflow.json",
+    "bytes": 14505,
+    "sha256": "ad6c21c2d2adf8883946b6f9018eadf965d8138d8c053fbbe7211e4df4acf874"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameSerializedAmbiguityRefusal__resolved_dependency/conservative-serialized-refusal.json",
+    "bytes": 2214,
+    "sha256": "b02aaa5c83df47a2241336e098f397700faa2b55a815d93add5baf19ba11dc5f"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameSerializedAmbiguityRefusal__resolved_dependency/input.json",
+    "bytes": 588,
+    "sha256": "e16d8f570fe6a158adc0264edf3a2d92a3e0a874668f027785a7ba9ed6baab9d"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameSerializedAmbiguityRefusal__resolved_dependency/proposed.json",
+    "bytes": 1231,
+    "sha256": "afbb5de423ed121ad728de4b4cb1efeae499b19df8e15039f02537b40705167b"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__dependency_call_same_alias_and_dispatch/after-workflow.json",
+    "bytes": 38885,
+    "sha256": "59f4da6281f30b9034e981acc08956ede4dee707f78d373cca502a453a9b26c6"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__dependency_call_same_alias_and_dispatch/before-workflow.json",
+    "bytes": 38881,
+    "sha256": "efa0d5eef184c2fe8bba46fd9e8f2f9b5293059d7e57e3593e05fc3936a597b0"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__dependency_call_same_alias_and_dispatch/expected-complete-workflow.json",
+    "bytes": 38885,
+    "sha256": "59f4da6281f30b9034e981acc08956ede4dee707f78d373cca502a453a9b26c6"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__dependency_call_same_alias_and_dispatch/generated-name-proof.json",
+    "bytes": 1408,
+    "sha256": "4eca66026365a6f07130aff0f77f3481d7e25644852f9ef4f444a887d4268f5a"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__dependency_call_same_alias_and_dispatch/input.json",
+    "bytes": 1012,
+    "sha256": "69056a1e67640c3c3636a8df02fc81541e8d26dec470d3f873d6f554ca05b514"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__dependency_call_same_alias_and_dispatch/proposed.json",
+    "bytes": 1399,
+    "sha256": "171659c75983ee2d5d988441bb78f17ef6ed05554ef602b924c3157ee1500ac7"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__raw_text_and_authored_name/after-workflow.json",
+    "bytes": 35107,
+    "sha256": "94b699b312afd33a390ac720c5d56899cfc3b8b8c61f6b1c27a1f5061f62d925"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__raw_text_and_authored_name/before-workflow.json",
+    "bytes": 35103,
+    "sha256": "4d6678a74ae73e0a18c763b8ba58056a957620d1f48d2ba8abeb9c4baf649fa7"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__raw_text_and_authored_name/expected-complete-workflow.json",
+    "bytes": 35107,
+    "sha256": "94b699b312afd33a390ac720c5d56899cfc3b8b8c61f6b1c27a1f5061f62d925"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__raw_text_and_authored_name/generated-name-proof.json",
+    "bytes": 1398,
+    "sha256": "75332c92a4ffc5f25060b6950ae12a51ffaf63900795e13de49c6ebe6207b886"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__raw_text_and_authored_name/input.json",
+    "bytes": 923,
+    "sha256": "ec30a48a1b8d1819e5d55126e8680d56ead27b1b6b441b88caa358475231b375"
+  },
+  {
+    "path": "proof-candidate04/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__raw_text_and_authored_name/proposed.json",
+    "bytes": 1711,
+    "sha256": "12391a35e432207550e5aab97a4bbd22137fe61bc5a897dcb73f9b6cd9954a47"
+  },
+  {
+    "path": "proof-fixture-delta05/admission.original.json",
+    "bytes": 686,
+    "sha256": "3e72823699e560590e22b64ddfb303ba6c6585b9666779d3cc7ff391ea3d7498"
+  },
+  {
+    "path": "proof-fixture-delta05/execution-source.tar.gz",
+    "bytes": 126807,
+    "sha256": "c44c859e35e42d80ec05af44ae52912f94c26716cbb1b3f35ff57108685246ae"
+  },
+  {
+    "path": "proof-fixture-delta05/input-manifest.original.json",
+    "bytes": 9126,
+    "sha256": "60145658af77b45d032c0df5b9521b1376f3c93724343cd9cc60ca10b4309d25"
+  },
+  {
+    "path": "proof-fixture-delta05/named-events.original.json",
+    "bytes": 3147,
+    "sha256": "31035637149bb6d6db6f63ef41756973be2b85d1e673ec7ecc58eb269a434761"
+  },
+  {
+    "path": "proof-fixture-delta05/producer.original.py",
+    "bytes": 7025,
+    "sha256": "33b4634b3c693575a86903884bf5b48e6d0db5a7b69cb1d606c678046fe5dd3b"
+  },
+  {
+    "path": "proof-fixture-delta05/receipt.json",
+    "bytes": 1857,
+    "sha256": "1f4be26991770c07298b2c939730e4bb2e762b49f9c5928669dd478e87360d00"
+  },
+  {
+    "path": "proof-fixture-delta05/source-status.original.txt",
+    "bytes": 159,
+    "sha256": "857fe3d54e26f9795262fa0dc0b4b00ddf8f3a5de6338a5d2df8d56838fa1bb2"
+  },
+  {
+    "path": "proof-fixture-delta05/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "proof-fixture-delta05/stdout.jsonl",
+    "bytes": 12514,
+    "sha256": "0ebe391cf451e853bf744a750358d0244d1cb311cba5e621555b1beb0ca414e2"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_optional_binding/after-workflow.json",
+    "bytes": 37120,
+    "sha256": "9f25567e37ddf5c1fb23f46409044ea88aa2327f19abeff4f7a373672831381a"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_optional_binding/before-workflow.json",
+    "bytes": 37120,
+    "sha256": "9f25567e37ddf5c1fb23f46409044ea88aa2327f19abeff4f7a373672831381a"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_optional_binding/expected-complete-workflow.json",
+    "bytes": 37120,
+    "sha256": "9f25567e37ddf5c1fb23f46409044ea88aa2327f19abeff4f7a373672831381a"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_optional_binding/generated-name-proof.json",
+    "bytes": 51,
+    "sha256": "9714e74293e0af870665855be20de806a268fe2f24804b7b48d19233581bb3ea"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_optional_binding/input.json",
+    "bytes": 716,
+    "sha256": "996edc9759f72f8fc936e50642963cab752d1fd3564a1d688841ddc2e4073e16"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__explicit_optional_binding/proposed.json",
+    "bytes": 1303,
+    "sha256": "0a776c5ddf3af31b2cd5f1746410bd0da73146c766de4f143a36adf00f7fb030"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_alias_explicit/after-workflow.json",
+    "bytes": 37176,
+    "sha256": "9820ecf4fb9a6c67740ad024ff488f575b55de7538f1d9375b67e358c0078ab9"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_alias_explicit/before-workflow.json",
+    "bytes": 37170,
+    "sha256": "9122aa488aa66126ee415b368eef80f2ead0b7746306d480b5a7a999d6a8a31f"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_alias_explicit/expected-complete-workflow.json",
+    "bytes": 37176,
+    "sha256": "9820ecf4fb9a6c67740ad024ff488f575b55de7538f1d9375b67e358c0078ab9"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_alias_explicit/generated-name-proof.json",
+    "bytes": 2665,
+    "sha256": "c5de401ffcd15402fb42c67f84b942cf055279ae497c5e52a097ce8004f8f21e"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_alias_explicit/input.json",
+    "bytes": 700,
+    "sha256": "82995d11d577610aeb3ec4c4d56a1ae7367f9b0e6ff54a24dfbe7c29c330307c"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_alias_explicit/proposed.json",
+    "bytes": 1275,
+    "sha256": "14186f4b8da6e142c0c6805ad1dedbf9d43bd736ddd12040685e4243330efac4"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_number_implicit/after-workflow.json",
+    "bytes": 37178,
+    "sha256": "a56d66b0bfafa694f9754e507d31d1d7daffa71838143db6f3b6011bf18ef00b"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_number_implicit/before-workflow.json",
+    "bytes": 37172,
+    "sha256": "c543e18030adb849c70f809ca10eb2e3d137a2e7636beb511063328b0bc95374"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_number_implicit/expected-complete-workflow.json",
+    "bytes": 37178,
+    "sha256": "a56d66b0bfafa694f9754e507d31d1d7daffa71838143db6f3b6011bf18ef00b"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_number_implicit/generated-name-proof.json",
+    "bytes": 2675,
+    "sha256": "8c4dfe67985747799f0af6d3e92ab48396a9ef08b38cf1c37cee2f6961890f85"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_number_implicit/input.json",
+    "bytes": 694,
+    "sha256": "b631e469a64be35aec13eec4ea0bcd708c0c7b5c628b3d90c1a3b2343f43779f"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_number_implicit/proposed.json",
+    "bytes": 1277,
+    "sha256": "d37b02b396f84c3b9985e1f62de277803aa2cdd2b5e61ba3cfcd1a6dd8c6a1a8"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_text_explicit/after-workflow.json",
+    "bytes": 37156,
+    "sha256": "255043906032c468a5db58d0f3bc219c61cb73db8a7b5b06bb169894169ebd6b"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_text_explicit/before-workflow.json",
+    "bytes": 37150,
+    "sha256": "b4f90e2c9f1ccae92ad3ae2aa38cb5c45b07eb2be3cfb0f3ab1c2ac1e1eb927f"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_text_explicit/expected-complete-workflow.json",
+    "bytes": 37156,
+    "sha256": "255043906032c468a5db58d0f3bc219c61cb73db8a7b5b06bb169894169ebd6b"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_text_explicit/generated-name-proof.json",
+    "bytes": 2635,
+    "sha256": "56efc9895103ccf42cbc32fb6771055815493ad64f89e67a268abb2360bc7c96"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_text_explicit/input.json",
+    "bytes": 695,
+    "sha256": "cb9fd91267beeb5bc554af2fa06a91444b040ddaa76f730d755666088c17646d"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_text_explicit/proposed.json",
+    "bytes": 1265,
+    "sha256": "9f261e3094275e7105f208f33bcf76eb64b4105e8ef640524dc4a584109562c0"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_text_explicit__extra_adapter_parameter/mutated-proof.json",
+    "bytes": 100,
+    "sha256": "04d1a91fdc27671ff3bc6a1e05ca6592faabc1d9d36f7cd848718cfde1f166ed"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_text_explicit__wrong_adapter_uuid/mutated-proof.json",
+    "bytes": 100,
+    "sha256": "04d1a91fdc27671ff3bc6a1e05ca6592faabc1d9d36f7cd848718cfde1f166ed"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_text_explicit__wrong_carrier_input/mutated-proof.json",
+    "bytes": 100,
+    "sha256": "34053c66e32c54736d0d1b01f49d38bb98bc2c7af0d2de1fa7980fc9d3fc7667"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameGeneratedResultAdapters__optional_text_explicit__wrong_original_result_name/mutated-proof.json",
+    "bytes": 100,
+    "sha256": "04d1a91fdc27671ff3bc6a1e05ca6592faabc1d9d36f7cd848718cfde1f166ed"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__raw_text_and_authored_name/after-workflow.json",
+    "bytes": 35178,
+    "sha256": "9d493b1a7484028d07f47db2f99c335a1279f958f4647145934298e849d640ef"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__raw_text_and_authored_name/before-workflow.json",
+    "bytes": 35174,
+    "sha256": "53a57c3f15bc0a787ca06367bb8754c9d073d4bf09185d8244e97bf19897d4dd"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__raw_text_and_authored_name/expected-complete-workflow.json",
+    "bytes": 35178,
+    "sha256": "9d493b1a7484028d07f47db2f99c335a1279f958f4647145934298e849d640ef"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__raw_text_and_authored_name/generated-name-proof.json",
+    "bytes": 1399,
+    "sha256": "21c1b098b6e8f6ec1e304843feeffe34eb18f1c03da174d10be9ad45e51d4e7f"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__raw_text_and_authored_name/input.json",
+    "bytes": 951,
+    "sha256": "14dc432abc0008d93c57e362e48899cbe8e00064b32edcd8f2f51f5ebc0e5bf0"
+  },
+  {
+    "path": "proof-fixture-delta05/workflow-originals/TestNEXTModuleAliasRenameUnrelatedGeneratedSpelling__raw_text_and_authored_name/proposed.json",
+    "bytes": 1765,
+    "sha256": "a6ca0b9f0665c61c3823bd5cb0cac6599ac5252bbc6c7f46a928483070e030db"
+  },
+  {
+    "path": "publication-preparation13/README.before.original.md",
+    "bytes": 6887,
+    "sha256": "02841283cd9479e48403c51e5e28747e894e8a6401c8ef9ec1389838b2f50a90"
+  },
+  {
+    "path": "publication-preparation13/documentation-receipt.json",
+    "bytes": 510,
+    "sha256": "7d0484fd6ca14f31ebb1448460ca112f819f70bd67e84e6bd31ef5cd8bdf1be5"
+  },
+  {
+    "path": "publication-preparation13/source-commit-message.txt",
+    "bytes": 382,
+    "sha256": "41f0d2127f6f6d4685de48fe5ee06b0935e989de714f93c97f10f83abcd4e6cd"
+  },
+  {
+    "path": "publication-preparation13/source-commit-receipt.json",
+    "bytes": 1358,
+    "sha256": "2d370b2488e62acc55310c9d095bb70e9659952c732727a96eb16190fe75467f"
+  },
+  {
+    "path": "publication-preparation13/workflow-preflight.original.json",
+    "bytes": 7771,
+    "sha256": "07bc5b2f7b9127680d76f21ce02274a7afd1647ac97769ecd487c460be2807c9"
+  },
+  {
+    "path": "qualification-final12/accepted-identities.original.json",
+    "bytes": 74285,
+    "sha256": "3d4dd6c3092f125c0ca0240d334c536208030522b0c47ed9c124a07cf500304b"
+  },
+  {
+    "path": "qualification-final12/audit-attempt01-failure.original.json",
+    "bytes": 1914,
+    "sha256": "dfe71da44aca75bfa5a2b2d7bbb4ccb1ae309ef815378f608cf09bcb0e037e2a"
+  },
+  {
+    "path": "qualification-final12/audit-attempt02-failure.original.json",
+    "bytes": 1700,
+    "sha256": "cda9ba89d2d3cee03991ff19b8383bec7a5049e79ceecc465fa5e021992bc1ec"
+  },
+  {
+    "path": "qualification-final12/byte-auditor02.original.py",
+    "bytes": 8821,
+    "sha256": "1f5e6dc945173c22ba654fa975116897817b36bdc1ac201856ae02f3e9086cca"
+  },
+  {
+    "path": "qualification-final12/byte-auditor03.original.py",
+    "bytes": 9540,
+    "sha256": "9008b919f598f5df83965089626f840ce515a154346708d2b152c5ccc184994f"
+  },
+  {
+    "path": "qualification-final12/complete-pairs-custody.original.json",
+    "bytes": 74141,
+    "sha256": "5a90cbbeba7c5d1382d2f96390877c1c3a0684eb81ecca286d04b09de48475d5"
+  },
+  {
+    "path": "qualification-final12/protected-originals-audit.original.json",
+    "bytes": 2070176,
+    "sha256": "307135d8a2c39e672f5def43418335f54d54381b0990db95920c50847fd88fe2"
+  },
+  {
+    "path": "qualification-final12/receipt.json",
+    "bytes": 1461,
+    "sha256": "56910767480f6961c0576467025f91b749d6f8da038edcb096c77144081d4c22"
+  },
+  {
+    "path": "qualification-history-preparation07.json",
+    "bytes": 14600,
+    "sha256": "479cd31051967343e9d164ecfeb4d109b77bb0132cddf4329b9d5a2f9080342b"
+  },
+  {
+    "path": "root-identity-repair02/module_alias_rename.go.after.original.go",
+    "bytes": 18673,
+    "sha256": "aa8e2d1f5670531617d87bc68f3a11442fda8e2be012146fe24d0a9158a614ef"
+  },
+  {
+    "path": "root-identity-repair02/module_alias_rename_test.go.after.original.go",
+    "bytes": 19674,
+    "sha256": "5eae1dcbbfb5043659df52170289c5926514e86c1ac466d0e4bb5ccb182f8db2"
+  },
+  {
+    "path": "root-identity-repair02/production.before.original.go",
+    "bytes": 18062,
+    "sha256": "d004054d6b4de77004f7ef763ce8b8baccb43ba761934b600048819860dfbbfc"
+  },
+  {
+    "path": "root-identity-repair02/production.patch",
+    "bytes": 2203,
+    "sha256": "874fccd1b97d17ea29b9dfa4c88e0922dca5d6f5327b5a4b9f2518282fb1fd16"
+  },
+  {
+    "path": "root-identity-repair02/receipt.json",
+    "bytes": 914,
+    "sha256": "fdca0fa22e07fd52c1dc76ca71cf418d9438e78d56528f64a28a9fbbc11e7b97"
+  },
+  {
+    "path": "root-identity-repair02/test.before.original.go",
+    "bytes": 19758,
+    "sha256": "b5576aa690722c3db59bad9f0951fbf614dbd795d9b0583ab4e216ebc70124d1"
+  },
+  {
+    "path": "root-identity-repair02/test.patch",
+    "bytes": 1800,
+    "sha256": "123b3b2453479a670edfb60af1d4034d6c14d6c744382dfd865b7e73d1c70325"
+  },
+  {
+    "path": "transitive-name-delta07/admission.original.json",
+    "bytes": 531,
+    "sha256": "c2be8c89de5b284d821df1b1c09fbc5f09fb7a2e069b49f615bcfe8815e97ed6"
+  },
+  {
+    "path": "transitive-name-delta07/execution-source.tar.gz",
+    "bytes": 126807,
+    "sha256": "5b72a4d755eefc2333985feb0d388d105f7b43fdcc01c93dbea51cbf35acae87"
+  },
+  {
+    "path": "transitive-name-delta07/input-manifest.original.json",
+    "bytes": 9126,
+    "sha256": "60145658af77b45d032c0df5b9521b1376f3c93724343cd9cc60ca10b4309d25"
+  },
+  {
+    "path": "transitive-name-delta07/named-events.original.json",
+    "bytes": 511,
+    "sha256": "e8f1d562fd41e270986c0a2043cca2f52b52299ccc81c0ca7177aa603e226e32"
+  },
+  {
+    "path": "transitive-name-delta07/producer.original.py",
+    "bytes": 7025,
+    "sha256": "33b4634b3c693575a86903884bf5b48e6d0db5a7b69cb1d606c678046fe5dd3b"
+  },
+  {
+    "path": "transitive-name-delta07/receipt.json",
+    "bytes": 1702,
+    "sha256": "b85ddd6a78a12f6a1f9ca703428ea6eae72b5eeaa5088c77b5e6a2e00b67a85e"
+  },
+  {
+    "path": "transitive-name-delta07/source-status.original.txt",
+    "bytes": 159,
+    "sha256": "857fe3d54e26f9795262fa0dc0b4b00ddf8f3a5de6338a5d2df8d56838fa1bb2"
+  },
+  {
+    "path": "transitive-name-delta07/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "transitive-name-delta07/stdout.jsonl",
+    "bytes": 2600,
+    "sha256": "91a92528b19bcc49cf02a95dc0d3f2855a314ba2321f0bd9ba167e5aae2e3a65"
+  },
+  {
+    "path": "transitive-name-delta07/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/after-workflow.json",
+    "bytes": 15236,
+    "sha256": "c2ee9be4fed8cc76883bde38e132d6bcda6d849d251ff544ab62aa49625abbbe"
+  },
+  {
+    "path": "transitive-name-delta07/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/before-workflow.json",
+    "bytes": 15234,
+    "sha256": "702e2c130455a790c1bc45e541511a6d1ffa90dce9c88c258d35f0749ea6ba39"
+  },
+  {
+    "path": "transitive-name-delta07/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/expected-complete-workflow.json",
+    "bytes": 15236,
+    "sha256": "c2ee9be4fed8cc76883bde38e132d6bcda6d849d251ff544ab62aa49625abbbe"
+  },
+  {
+    "path": "transitive-name-delta07/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/generated-name-proof.json",
+    "bytes": 1304,
+    "sha256": "2712ad5c7038d46ebb3cdb4a937f9085a19d70c0d83ca112d4d5e80099cd3f2c"
+  },
+  {
+    "path": "transitive-name-delta07/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/input.json",
+    "bytes": 642,
+    "sha256": "eb5049797d6fce8e40d5644024b020ff050ae6e37640033ad8724ca7e42c2777"
+  },
+  {
+    "path": "transitive-name-delta07/workflow-originals/TestNEXTModuleAliasRenameTransitiveAndMigration__transitive_bytes_unchanged/proposed.json",
+    "bytes": 1233,
+    "sha256": "f96a8fd36ef4106a3b671c92b5be5d4a8c606b4d3d276e353e65594f5493d2a7"
+  }
+]
