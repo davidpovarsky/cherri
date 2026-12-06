@@ -1,0 +1,99 @@
+{
+  "sourceCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+  "bundleIdentifier": "com.apple.freeform",
+  "installedAppVersion": "5.0",
+  "installedAppBuild": "656.1.2",
+  "installedAppMinimumSystem": "27.0",
+  "originalMetadata": {
+    "bytes": 86800,
+    "sha256": "c9e7c5ee7eb6b5a8b312a2e7233683ca0c2f0011b8727980865b0ef9b8dfe359"
+  },
+  "originalNativeFixture": {
+    "bytes": 150437,
+    "sha256": "7ba112dcc4858ba62473495d6f88d18015b0af302742fc5b87155eceb378ca0d"
+  },
+  "discoverableSelected": 16,
+  "metadataActionsTotal": 24,
+  "excludedAssistantInternal": 8,
+  "modernFeatureCapabilityActions": 14,
+  "deprecatedIOS17MacOSObsoleteActions": 2,
+  "sourceFiles": {
+    "action.go": {
+      "bytes": 59192,
+      "sha256": "f1bcc97652cff51457be28f039a92407aa0ec87c0277f422123cd648ba00807f"
+    },
+    "actions_std.go": {
+      "bytes": 131287,
+      "sha256": "d31f2dacbd0532f0aa1e1ea5c1a072d31025b6afeb27f98c5ee28358ea8d3f94"
+    },
+    "actions_apple_freeform_workflows.go": {
+      "bytes": 13747,
+      "sha256": "2b291810916514f051b0dbf19032d1c7b1456ba0487f513bf867c5c5580997a9"
+    },
+    "apple_freeform_catalog_execution_test.go": {
+      "bytes": 3424,
+      "sha256": "e2f09bb4accc57e8066541382bc790a19bfbadff27c0b45a10ebb1cbc92aa50c"
+    },
+    "apple_freeform_factory_identity_test.go": {
+      "bytes": 1124,
+      "sha256": "b2aba3a144c8737f351b170e7a0b3eb0772a683b2bba48723c0166524927d179"
+    },
+    "apple_freeform_workflows_native_test.go": {
+      "bytes": 31279,
+      "sha256": "2716ce0a49e00bf352ce3e73bc0ed91d0333a0df0783369804cf94bc0509291e"
+    },
+    "decompile.go": {
+      "bytes": 103961,
+      "sha256": "72192a37642ba4d302094f43639076a0021cf95a972f4df5b7c5176b8f7439a2"
+    },
+    "docs/apple-freeform-workflows-20261206.md": {
+      "bytes": 9120,
+      "sha256": "fb511beaeb5cb5c84b3053e700e6a7b91bc4b9db97928818ce2527ff7fef6fbb"
+    },
+    "docs/language-v2/actions-reference.md": {
+      "bytes": 393006,
+      "sha256": "a2cd7c1cb7eb0c94eb969645a229e7841e332c3c9c44549fe47bdf8a9550f02b"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 81079,
+      "sha256": "7c5e06ce09b8f46ef4cc881a4742f9e6274aff135ce3c78af051c868d099fb9b"
+    },
+    "internal/language/analysis/apple_freeform_reference_args.go": {
+      "bytes": 2311,
+      "sha256": "674548dd267f11e20b1e937691de70812f38654480a5c6d8be485e167493f049"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 1038706,
+      "sha256": "119aea780564d27d1954093e82cb3bed73d2515aaad1b777e2a2ae77fb67f671"
+    },
+    "p10_native_reference_fixture_test.go": {
+      "bytes": 2173,
+      "sha256": "22bb70bb89470ff5a38163cdcd67c8d977bcfa688911e052972933df56c7f3c6"
+    },
+    "semantic_import_planner.go": {
+      "bytes": 132597,
+      "sha256": "f491f2706ce63309d1ad5fc33126c915cb4e693cac9f570e153620ec976844da"
+    },
+    "text_parameter_codec.go": {
+      "bytes": 2502,
+      "sha256": "180d525c79ea92073e6bb0f1fd94a944c045c8761494afdafcdc7e64e9116b67"
+    },
+    "testdata/apple-freeform-workflows-native/extract.actionsdata.json": {
+      "bytes": 86800,
+      "sha256": "c9e7c5ee7eb6b5a8b312a2e7233683ca0c2f0011b8727980865b0ef9b8dfe359"
+    },
+    "testdata/apple-freeform-workflows-native/native01.json": {
+      "bytes": 150437,
+      "sha256": "7ba112dcc4858ba62473495d6f88d18015b0af302742fc5b87155eceb378ca0d"
+    },
+    "tests/apple-freeform-workflows-20261206/workflow-legacy.cherri": {
+      "bytes": 1086,
+      "sha256": "95bc7482dad2206757f63948d5382458420a7fb1d97d62bcba6201673c8591be"
+    },
+    "tests/apple-freeform-workflows-20261206/workflow-v2.cherri": {
+      "bytes": 1123,
+      "sha256": "542360c3e954e9903829951d151b1aeb4dfcc215a45f93e3c14948f6b7d73231"
+    }
+  },
+  "scope": "Installed bundle minimum is not an inferred per-action platform introduction. No board/options/provider/action execution or feature flag mutation."
+}

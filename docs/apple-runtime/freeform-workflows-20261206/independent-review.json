@@ -1,0 +1,137 @@
+{
+  "schema": "cherri-public-independent-review-projection/1",
+  "isOriginalReceipt": false,
+  "originalReceipt": {
+    "sha256": "3699ecda5c527f17dda7add9b68aa71d592d21f5787248d8caaac1479ebf12ea",
+    "bytes": 5581,
+    "retainedPrivately": true
+  },
+  "reviewAuthority": "Independent root source/output reviewer",
+  "omittedPrivateJSONPointers": [
+    "/reviewer"
+  ],
+  "retainedOriginalFields": {
+    "at": "2026-12-06T20:49:07.759051+00:00",
+    "source": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+    "base": "aba56c558b2f3287073383775c999a5f9cc95302",
+    "reviewPacketSHA256": "9c7afc9d11a9950fd0fe71826b16656c8ba28755ef5f2536dcb978c30713c467",
+    "sourcePinsVerified": 19,
+    "evidencePinsVerified": 315,
+    "rawDistinctLatestPassingTests": 1442,
+    "rawTerminalEvents": 1828,
+    "parents": 14,
+    "nativeStates": {
+      "attempted": 135,
+      "valid": 116,
+      "refusedStillOpen": 19
+    },
+    "metadataDescriptorCount": 16,
+    "metadataFieldCount": 30,
+    "priorCatalogObjectsByteSemanticExact": 651,
+    "candidateCatalogCount": 667,
+    "wholeTypedCLIComparisons": [
+      {
+        "label": "legacy-xml-hybrid-legacy",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "7a64b205bb3d69260a4f880477331be420d64a33dd9e7e374b000983afd5a51c",
+        "rebuiltSHA256": "7a64b205bb3d69260a4f880477331be420d64a33dd9e7e374b000983afd5a51c"
+      },
+      {
+        "label": "legacy-xml-hybrid-v2",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "7a64b205bb3d69260a4f880477331be420d64a33dd9e7e374b000983afd5a51c",
+        "rebuiltSHA256": "d132dac991034d8ce89485ae5878333e9550d8ce283159d2035b324f7223a117"
+      },
+      {
+        "label": "legacy-xml-lossless-legacy",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "7a64b205bb3d69260a4f880477331be420d64a33dd9e7e374b000983afd5a51c",
+        "rebuiltSHA256": "7a64b205bb3d69260a4f880477331be420d64a33dd9e7e374b000983afd5a51c"
+      },
+      {
+        "label": "legacy-xml-lossless-v2",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "7a64b205bb3d69260a4f880477331be420d64a33dd9e7e374b000983afd5a51c",
+        "rebuiltSHA256": "d132dac991034d8ce89485ae5878333e9550d8ce283159d2035b324f7223a117"
+      },
+      {
+        "label": "legacy-binary-hybrid-legacy",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "7a64b205bb3d69260a4f880477331be420d64a33dd9e7e374b000983afd5a51c",
+        "rebuiltSHA256": "7a64b205bb3d69260a4f880477331be420d64a33dd9e7e374b000983afd5a51c"
+      },
+      {
+        "label": "legacy-binary-hybrid-v2",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "7a64b205bb3d69260a4f880477331be420d64a33dd9e7e374b000983afd5a51c",
+        "rebuiltSHA256": "d132dac991034d8ce89485ae5878333e9550d8ce283159d2035b324f7223a117"
+      },
+      {
+        "label": "legacy-binary-lossless-legacy",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "7a64b205bb3d69260a4f880477331be420d64a33dd9e7e374b000983afd5a51c",
+        "rebuiltSHA256": "7a64b205bb3d69260a4f880477331be420d64a33dd9e7e374b000983afd5a51c"
+      },
+      {
+        "label": "legacy-binary-lossless-v2",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "7a64b205bb3d69260a4f880477331be420d64a33dd9e7e374b000983afd5a51c",
+        "rebuiltSHA256": "d132dac991034d8ce89485ae5878333e9550d8ce283159d2035b324f7223a117"
+      },
+      {
+        "label": "v2-xml-hybrid-legacy",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "2875be18bddd4640a4ed141aa407cf7877dab98ca50e9e73c0f67604174446ae",
+        "rebuiltSHA256": "1d3542681bde3587d8a3a9961e6868982051c784dd0065f8d30064512ef45b40"
+      },
+      {
+        "label": "v2-xml-hybrid-v2",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "2875be18bddd4640a4ed141aa407cf7877dab98ca50e9e73c0f67604174446ae",
+        "rebuiltSHA256": "2875be18bddd4640a4ed141aa407cf7877dab98ca50e9e73c0f67604174446ae"
+      },
+      {
+        "label": "v2-xml-lossless-legacy",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "2875be18bddd4640a4ed141aa407cf7877dab98ca50e9e73c0f67604174446ae",
+        "rebuiltSHA256": "1d3542681bde3587d8a3a9961e6868982051c784dd0065f8d30064512ef45b40"
+      },
+      {
+        "label": "v2-xml-lossless-v2",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "2875be18bddd4640a4ed141aa407cf7877dab98ca50e9e73c0f67604174446ae",
+        "rebuiltSHA256": "2875be18bddd4640a4ed141aa407cf7877dab98ca50e9e73c0f67604174446ae"
+      },
+      {
+        "label": "v2-binary-hybrid-legacy",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "2875be18bddd4640a4ed141aa407cf7877dab98ca50e9e73c0f67604174446ae",
+        "rebuiltSHA256": "1d3542681bde3587d8a3a9961e6868982051c784dd0065f8d30064512ef45b40"
+      },
+      {
+        "label": "v2-binary-hybrid-v2",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "2875be18bddd4640a4ed141aa407cf7877dab98ca50e9e73c0f67604174446ae",
+        "rebuiltSHA256": "2875be18bddd4640a4ed141aa407cf7877dab98ca50e9e73c0f67604174446ae"
+      },
+      {
+        "label": "v2-binary-lossless-legacy",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "2875be18bddd4640a4ed141aa407cf7877dab98ca50e9e73c0f67604174446ae",
+        "rebuiltSHA256": "1d3542681bde3587d8a3a9961e6868982051c784dd0065f8d30064512ef45b40"
+      },
+      {
+        "label": "v2-binary-lossless-v2",
+        "wholeTypedRootEqual": true,
+        "originalSHA256": "2875be18bddd4640a4ed141aa407cf7877dab98ca50e9e73c0f67604174446ae",
+        "rebuiltSHA256": "2875be18bddd4640a4ed141aa407cf7877dab98ca50e9e73c0f67604174446ae"
+      }
+    ],
+    "semanticReceiptChecks": 4,
+    "sourceReview": "Original exact family/key hooks, optional absence, strict two-key shape envelope, pre-promotion reference guards and cold builtin identity reviewed; no broader compiler changes.",
+    "qualification": "No source blocker for the declared authoring scope. Feature capability and19 native enum refusals remain open; no Apple action, provider execution, runtime import, canonical667 or full product acceptance.",
+    "targetInvocations": 0,
+    "acceptedForDeclaredScope": true
+  },
+  "scope": "Read-only review of immutable implementation and retained original source/output evidence; zero producer executions. No native provider/runtime or full-product acceptance."
+}
