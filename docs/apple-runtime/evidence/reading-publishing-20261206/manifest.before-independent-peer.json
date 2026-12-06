@@ -1,0 +1,30 @@
+{
+  "files": {
+    "docs/apple-runtime/evidence/reading-publishing-20261206/original-file-map.json": {
+      "bytes": 49667,
+      "sha256": "8f65da81d6df71f2c0840eac24ed278094aff8a09bd69861ea531dab0be569c2"
+    },
+    "docs/apple-runtime/evidence/reading-publishing-20261206/originals.tar.gz": {
+      "bytes": 1104925,
+      "sha256": "bae57abac85e44316846799a4d57984ed7603eeb4fb292db577e8ce8d297b9a8"
+    },
+    "docs/apple-runtime/evidence/reading-publishing-20261206/qualification.json": {
+      "bytes": 7496,
+      "sha256": "9a133b2e5d55fa4e59b213772c31688ce38b6aa8662d604307b4df8ef7b93ced"
+    },
+    "docs/apple-runtime/evidence/reading-publishing-20261206/source-manifest.json": {
+      "bytes": 4290,
+      "sha256": "9cb8f73da9576b045038598fef6fd098e58ce6b11cad266e48dc4b5ac60cfe01"
+    },
+    "docs/apple-runtime/reading-publishing-20261206.md": {
+      "bytes": 9783,
+      "sha256": "757f9ff2925b8286380c83d7942e16d96a09635db22abef8b3ef63d83264fa72"
+    },
+    "tests/apple-builtin-reading-publishing-native-contract-20261206.json": {
+      "bytes": 21878,
+      "sha256": "419adc39d48975d26c2100d7a2f514f8834ff9e4d5992a8738e333f54e9a1129"
+    }
+  },
+  "schema": "reading-publishing-delivery-manifest/1",
+  "stage": "before-independent-peer-attachment"
+}

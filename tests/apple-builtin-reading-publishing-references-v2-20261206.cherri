@@ -1,0 +1,5 @@
+let folder = text("synthetic-folder")
+let bookmarks = getInstapaperBookmarks(folder, count: 2)
+let saved = addToInstapaper(bookmarks, folder: folder)
+let post = postToTumblr(saved, blog: folder, postType: "Link", state: "Save as Draft", title: bookmarks)
+getVariable(post)

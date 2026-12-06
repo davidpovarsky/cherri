@@ -1,0 +1,3 @@
+getInstapaperBookmarks(ShortcutInput, count: ShortcutInput)
+addToInstapaper(ShortcutInput, folder: ShortcutInput)
+postToTumblr(ShortcutInput, composeInApp: ShortcutInput, blog: ShortcutInput, postType: ShortcutInput, state: ShortcutInput, title: ShortcutInput, source: Clipboard, caption: CurrentDate, tags: ShortcutInput, description: ShortcutInput)

@@ -1,0 +1,900 @@
+{
+  "excludes": "Private ownership, Asana, Heartbeat, process census and resource observations are not public packet members.",
+  "members": [
+    {
+      "bytes": 58515,
+      "member": "final-source/action.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/action.go",
+      "sha256": "173253a2b96189c2f6d96c54729d1e002e59b8082fe0a603579353aecd058527"
+    },
+    {
+      "bytes": 6765,
+      "member": "final-source/actions_builtin_reading_publishing.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/actions_builtin_reading_publishing.go",
+      "sha256": "bdcfa7760b701022632ff50ed2d07ad0bc2fdd638188b0bcb435cf548f609609"
+    },
+    {
+      "bytes": 124994,
+      "member": "final-source/actions_std.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/actions_std.go",
+      "sha256": "6ec76c911a512f47240cc9b2dd571d4eed6cbaecc138e31a3b350afa251ba47a"
+    },
+    {
+      "bytes": 9783,
+      "member": "final-source/docs/apple-runtime/reading-publishing-20261206.md",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/docs/apple-runtime/reading-publishing-20261206.md",
+      "sha256": "757f9ff2925b8286380c83d7942e16d96a09635db22abef8b3ef63d83264fa72"
+    },
+    {
+      "bytes": 20496,
+      "member": "final-source/import_provenance.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/import_provenance.go",
+      "sha256": "a6417aeacfafbcf0e6a60b1feea2a2fedea119012f443a527c2eb7621c27d35b"
+    },
+    {
+      "bytes": 4392,
+      "member": "final-source/instapaper_import_presence.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/instapaper_import_presence.go",
+      "sha256": "e6f2e39ed00be94944195ea0abaebf948009ab074190b0562ac077db1673fba7"
+    },
+    {
+      "bytes": 14301,
+      "member": "final-source/instapaper_import_presence_test.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/instapaper_import_presence_test.go",
+      "sha256": "ecb1aa5b00c2fa3cfbf919f922536591f078d2eddb13c2bfed428787a12d86cd"
+    },
+    {
+      "bytes": 79442,
+      "member": "final-source/internal/language/analysis/analyzer.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/internal/language/analysis/analyzer.go",
+      "sha256": "76ea1519893db4242546abae372041a71c21e2dd01122f3116e7a372a318e190"
+    },
+    {
+      "bytes": 799,
+      "member": "final-source/internal/language/analysis/reading_publishing_reference_args.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/internal/language/analysis/reading_publishing_reference_args.go",
+      "sha256": "dd75e8ea79eb0b6277e1b51b139693805492075951dcffd5838be0812ffe1b1d"
+    },
+    {
+      "bytes": 873271,
+      "member": "final-source/internal/language/schema/generated_registry.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/internal/language/schema/generated_registry.go",
+      "sha256": "f45da32030800f65c49c219330ee6f4925e4ee762eaff8478b86b846219c7dbd"
+    },
+    {
+      "bytes": 25328,
+      "member": "final-source/reading_publishing_native_test.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/reading_publishing_native_test.go",
+      "sha256": "840b4ddc69e34a10f3f9d5675bf6dd2a02bc3f3e26df266c060e91a7f46649e3"
+    },
+    {
+      "bytes": 131071,
+      "member": "final-source/semantic_import_planner.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/semantic_import_planner.go",
+      "sha256": "a2e86bab0d1ee487e164a28e4d10a8b62c55c009d78af60ed231046ff760defe"
+    },
+    {
+      "bytes": 7619,
+      "member": "final-source/tests/apple-builtin-reading-publishing-bookmark-definitions-20261206.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/tests/apple-builtin-reading-publishing-bookmark-definitions-20261206.json",
+      "sha256": "e8b8c9c44b75753dc6feaa9d37ab752310d6c987d04731315d3ae5b3bd3be4c8"
+    },
+    {
+      "bytes": 351,
+      "member": "final-source/tests/apple-builtin-reading-publishing-dynamic-v2-20261206.cherri",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/tests/apple-builtin-reading-publishing-dynamic-v2-20261206.cherri",
+      "sha256": "8e62440020972dd5dc08431b4002864eba2ea8b0187d09de20b841505c07ea64"
+    },
+    {
+      "bytes": 293,
+      "member": "final-source/tests/apple-builtin-reading-publishing-full-legacy-20261206.cherri",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/tests/apple-builtin-reading-publishing-full-legacy-20261206.cherri",
+      "sha256": "2ed06402e0f58437f7e09a7b2de3b2e475d57edee01c8dfe695960759b4f5ef7"
+    },
+    {
+      "bytes": 388,
+      "member": "final-source/tests/apple-builtin-reading-publishing-full-v2-20261206.cherri",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/tests/apple-builtin-reading-publishing-full-v2-20261206.cherri",
+      "sha256": "e23ced5e6f7e8e84eb560fae92c0c38882cc728474bdc854a234cb6242e0416c"
+    },
+    {
+      "bytes": 21878,
+      "member": "final-source/tests/apple-builtin-reading-publishing-native-contract-20261206.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/tests/apple-builtin-reading-publishing-native-contract-20261206.json",
+      "sha256": "419adc39d48975d26c2100d7a2f514f8834ff9e4d5992a8738e333f54e9a1129"
+    },
+    {
+      "bytes": 16610,
+      "member": "final-source/tests/apple-builtin-reading-publishing-native-metadata-20261206.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/tests/apple-builtin-reading-publishing-native-metadata-20261206.json",
+      "sha256": "8fc4e108158d09fb6674d18e2405af85038fd38d53f79b74e222c3d90cbacc9f"
+    },
+    {
+      "bytes": 7699,
+      "member": "final-source/tests/apple-builtin-reading-publishing-native-probe-20261206.js",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/tests/apple-builtin-reading-publishing-native-probe-20261206.js",
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69"
+    },
+    {
+      "bytes": 10981,
+      "member": "final-source/tests/apple-builtin-reading-publishing-publishing-definitions-20261206.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/tests/apple-builtin-reading-publishing-publishing-definitions-20261206.json",
+      "sha256": "3af1d2069149cf103684f3faa967d9f62651875d0e46bb1582fec72af4392afa"
+    },
+    {
+      "bytes": 273,
+      "member": "final-source/tests/apple-builtin-reading-publishing-references-v2-20261206.cherri",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/tests/apple-builtin-reading-publishing-references-v2-20261206.cherri",
+      "sha256": "84d9d6e225a8799a9d2d0f2b671b887305948608e51165dadc018926e2e4a27e"
+    },
+    {
+      "bytes": 2042,
+      "member": "final-source/text_parameter_codec.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/text_parameter_codec.go",
+      "sha256": "ed962a1b2780391af11fd724ada8bad361b68d4852009e422a2e0b47b82dbe12"
+    },
+    {
+      "bytes": 4128,
+      "member": "final-source/trello_import_presence.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/trello_import_presence.go",
+      "sha256": "47e2bb7d6918382a00c89e0124735594d2410633f1050ada744b16365c2e6257"
+    },
+    {
+      "bytes": 13209,
+      "member": "final-source/trello_import_presence_test.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/source/trello_import_presence_test.go",
+      "sha256": "3447a7ad1d15f4e1d57e374eb4f6df15051d9dba8b647ef3b946f21f924baeb7"
+    },
+    {
+      "bytes": 775,
+      "member": "native-discovery/active-reading-publishing-native-text-delta-20261206/cases.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/active-reading-publishing-native-text-delta-20261206/cases.json",
+      "sha256": "c20a31184c85e2c2d00a4c53220909957e9bf9dc5afad55a3db65167d9790a1c"
+    },
+    {
+      "bytes": 1558,
+      "member": "native-discovery/active-reading-publishing-native-text-delta-20261206/native.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/active-reading-publishing-native-text-delta-20261206/native.json",
+      "sha256": "264640d733bcb31d2828308928aa6dcfd93d0fa49f9ac1ae85871d19a3f3f05f"
+    },
+    {
+      "bytes": 7699,
+      "member": "native-discovery/active-reading-publishing-native-text-delta-20261206/probe.js",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/active-reading-publishing-native-text-delta-20261206/probe.js",
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69"
+    },
+    {
+      "bytes": 1365,
+      "member": "native-discovery/active-reading-publishing-native-text-delta-20261206/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/active-reading-publishing-native-text-delta-20261206/receipt.json",
+      "sha256": "e02ef4052f62f96251ad582d2a810a7617baed9c1759d3504ef69198745b93b3"
+    },
+    {
+      "bytes": 0,
+      "member": "native-discovery/active-reading-publishing-native-text-delta-20261206/stderr.log",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/active-reading-publishing-native-text-delta-20261206/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "native-discovery/active-reading-publishing-native-text-delta-20261206/stdout.log",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/active-reading-publishing-native-text-delta-20261206/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4530,
+      "member": "native-discovery/active-reading-publishing-native-wire-20261206/cases.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/active-reading-publishing-native-wire-20261206/cases.json",
+      "sha256": "8de8718d851b57b7c67b34351ee1381df8e42690e0d89a02944d82ac14e2c427"
+    },
+    {
+      "bytes": 9434,
+      "member": "native-discovery/active-reading-publishing-native-wire-20261206/native.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/active-reading-publishing-native-wire-20261206/native.json",
+      "sha256": "b1febb13b8166da47d4cb8a44c745755cd063cec51bb4cfca7e6980aa8375c48"
+    },
+    {
+      "bytes": 7699,
+      "member": "native-discovery/active-reading-publishing-native-wire-20261206/probe.js",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/active-reading-publishing-native-wire-20261206/probe.js",
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69"
+    },
+    {
+      "bytes": 1057,
+      "member": "native-discovery/active-reading-publishing-native-wire-20261206/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/active-reading-publishing-native-wire-20261206/receipt.json",
+      "sha256": "18ffc3f96989f52de3f5c843ed2a3f663b130bcc4c6536a16534ec4862b986b4"
+    },
+    {
+      "bytes": 0,
+      "member": "native-discovery/active-reading-publishing-native-wire-20261206/stderr.log",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/active-reading-publishing-native-wire-20261206/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "native-discovery/active-reading-publishing-native-wire-20261206/stdout.log",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/active-reading-publishing-native-wire-20261206/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7619,
+      "member": "native-discovery/bookmarks-native-definition-20261206/definitions.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/bookmarks-native-definition-20261206/definitions.json",
+      "sha256": "e8b8c9c44b75753dc6feaa9d37ab752310d6c987d04731315d3ae5b3bd3be4c8"
+    },
+    {
+      "bytes": 149,
+      "member": "native-discovery/bookmarks-native-definition-20261206/ids.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/bookmarks-native-definition-20261206/ids.json",
+      "sha256": "1018229c38a6044e00b570aa8c680835cad170f43ed20a0fd1c0cd738d5c0d27"
+    },
+    {
+      "bytes": 7339,
+      "member": "native-discovery/bookmarks-native-definition-20261206/probe.js",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/bookmarks-native-definition-20261206/probe.js",
+      "sha256": "4ce80d075cfbc921482c0b418b466e12114f31deb0d1da1604fe02120ff0cda0"
+    },
+    {
+      "bytes": 944,
+      "member": "native-discovery/bookmarks-native-definition-20261206/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/bookmarks-native-definition-20261206/receipt.json",
+      "sha256": "2a4f3753f34142196a0875dd24221e8486b831fe7ca015d4a3d96826dd8107ef"
+    },
+    {
+      "bytes": 0,
+      "member": "native-discovery/bookmarks-native-definition-20261206/stderr.log",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/bookmarks-native-definition-20261206/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "native-discovery/bookmarks-native-definition-20261206/stdout.log",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/bookmarks-native-definition-20261206/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 301,
+      "member": "native-discovery/next-family-metadata-20261206-0117/ids.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/next-family-metadata-20261206-0117/ids.json",
+      "sha256": "54208a152e842231f00315b550bd691fb37328c3577842fb01bb71424d0d5c73"
+    },
+    {
+      "bytes": 16610,
+      "member": "native-discovery/next-family-metadata-20261206-0117/native.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/next-family-metadata-20261206-0117/native.json",
+      "sha256": "8fc4e108158d09fb6674d18e2405af85038fd38d53f79b74e222c3d90cbacc9f"
+    },
+    {
+      "bytes": 7837,
+      "member": "native-discovery/next-family-metadata-20261206-0117/probe.js",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/next-family-metadata-20261206-0117/probe.js",
+      "sha256": "32c564e1e6d280cc783b3847e43977d81be272b00b99854b2e652402a99899a5"
+    },
+    {
+      "bytes": 933,
+      "member": "native-discovery/next-family-metadata-20261206-0117/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/next-family-metadata-20261206-0117/receipt.json",
+      "sha256": "8358972bf0d929f517880e06c6541eaf06d43b25106283bd1cc5340499e0a443"
+    },
+    {
+      "bytes": 0,
+      "member": "native-discovery/next-family-metadata-20261206-0117/stderr.log",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/next-family-metadata-20261206-0117/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "native-discovery/next-family-metadata-20261206-0117/stdout.log",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/next-family-metadata-20261206-0117/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 10981,
+      "member": "native-discovery/task-publishing-native-definition-20261206/definitions.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/task-publishing-native-definition-20261206/definitions.json",
+      "sha256": "3af1d2069149cf103684f3faa967d9f62651875d0e46bb1582fec72af4392afa"
+    },
+    {
+      "bytes": 71,
+      "member": "native-discovery/task-publishing-native-definition-20261206/ids.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/task-publishing-native-definition-20261206/ids.json",
+      "sha256": "195b8d9f64001cdd1c3770254ab42fa6dd8e0a3ae6a99d7a04e2d28f24b6f35e"
+    },
+    {
+      "bytes": 7339,
+      "member": "native-discovery/task-publishing-native-definition-20261206/probe.js",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/task-publishing-native-definition-20261206/probe.js",
+      "sha256": "4ce80d075cfbc921482c0b418b466e12114f31deb0d1da1604fe02120ff0cda0"
+    },
+    {
+      "bytes": 940,
+      "member": "native-discovery/task-publishing-native-definition-20261206/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/task-publishing-native-definition-20261206/receipt.json",
+      "sha256": "9123c96db36df8e23c6c43053860ba2b4f599bf029579678c22f54e304ae5506"
+    },
+    {
+      "bytes": 0,
+      "member": "native-discovery/task-publishing-native-definition-20261206/stderr.log",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/task-publishing-native-definition-20261206/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "native-discovery/task-publishing-native-definition-20261206/stdout.log",
+      "original_path": "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/task-publishing-native-definition-20261206/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 300854,
+      "member": "prior-qualified/wordpress-catalog-588.json",
+      "original_path": "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-native-empty-delta-08/catalog.stdout",
+      "sha256": "3c45693171c1c3d5402e449cc9bac82183b138e3e877f55b5dc338580c2491cd"
+    },
+    {
+      "bytes": 6090,
+      "member": "prior-qualified/wordpress-dynamic-v2_unsigned.shortcut",
+      "original_path": "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-06/dynamic-v2_unsigned.shortcut",
+      "sha256": "6370c264c2bfa1e1c843bed0dd97d9e84e77e1913ad0f5cdab2e57632a56126a"
+    },
+    {
+      "bytes": 148400,
+      "member": "qualification/absence-readability-06/input-manifest.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/absence-readability-06/input-manifest.json",
+      "sha256": "090cb113ff9c2585d81b50a5588731b90daac2704f8d04031b3fd8f300ef9bd7"
+    },
+    {
+      "bytes": 7829,
+      "member": "qualification/absence-readability-06/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/absence-readability-06/receipt.json",
+      "sha256": "64f5232fc042ace2e4e79f20f291e269386df7d858c5bac7aeeef478c6541d80"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/absence-readability-06/stderr.txt",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/absence-readability-06/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 36477,
+      "member": "qualification/absence-readability-06/stdout.jsonl",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/absence-readability-06/stdout.jsonl",
+      "sha256": "faa3066f98da122c6b2822c53fae4a5a2ff128582069dd57b1b2dd889998ab46"
+    },
+    {
+      "bytes": 676032,
+      "member": "qualification/accepted-family-union.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/accepted-family-union.json",
+      "sha256": "66f431f524da35011972f3951a1637624134afa6837e30c9b993fedde405f580"
+    },
+    {
+      "bytes": 147941,
+      "member": "qualification/baseline-named-01/input-manifest.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/baseline-named-01/input-manifest.json",
+      "sha256": "20978dd415be9c8470214dcf0b085261ab84cf8e6cf9c8a8bb39c80ef00501d1"
+    },
+    {
+      "bytes": 1330,
+      "member": "qualification/baseline-named-01/reading_publishing_native_test.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/baseline-named-01/reading_publishing_native_test.go",
+      "sha256": "520999717deedac5825522b27700e4f5d11240d9110e97d289354789385eabc8"
+    },
+    {
+      "bytes": 2887,
+      "member": "qualification/baseline-named-01/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/baseline-named-01/receipt.json",
+      "sha256": "5d2a29aa3829d5a1954f3bde0645dbfe9bcac441ef5f573a98d22adfc2ac033e"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/baseline-named-01/stderr.txt",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/baseline-named-01/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 10731,
+      "member": "qualification/baseline-named-01/stdout.jsonl",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/baseline-named-01/stdout.jsonl",
+      "sha256": "ca0169c6d15e7584672491fa9ef0b9ddc1033b923e785c4e9cf55d019c1c4a94"
+    },
+    {
+      "bytes": 148189,
+      "member": "qualification/candidate-full-02/input-manifest.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/candidate-full-02/input-manifest.json",
+      "sha256": "2c5f6814c7f3ff031faa4d6e5c0675c157dd3132ca2ef1958682064eed54ae75"
+    },
+    {
+      "bytes": 25122,
+      "member": "qualification/candidate-full-02/reading_publishing_native_test.original.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/candidate-full-02/reading_publishing_native_test.original.go",
+      "sha256": "5c2fb67bb47444730bc5740681d3904728739c76b07f21b9a7ed0d4ca87a8050"
+    },
+    {
+      "bytes": 278912,
+      "member": "qualification/candidate-full-02/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/candidate-full-02/receipt.json",
+      "sha256": "5e2caaae446ca6a80ba3658dfe9fb530c1fb6225d790ee94c866e3b9d635ed28"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/candidate-full-02/stderr.txt",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/candidate-full-02/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1484645,
+      "member": "qualification/candidate-full-02/stdout.jsonl",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/candidate-full-02/stdout.jsonl",
+      "sha256": "cc3d53c29a71bc150301c90a93b99e88b78457f8d82157581e9274d5df464a45"
+    },
+    {
+      "bytes": 148052,
+      "member": "qualification/candidate-seams-01/input-manifest.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/candidate-seams-01/input-manifest.json",
+      "sha256": "19f3c9dde215224489894d2e38ea9cf47998014a6d1526b428c429cb8c9fd449"
+    },
+    {
+      "bytes": 6503,
+      "member": "qualification/candidate-seams-01/reading_publishing_native_test.original.go",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/candidate-seams-01/reading_publishing_native_test.original.go",
+      "sha256": "3df047bbb867ef3927887caf590fe26905067e16bbe29b64474f1e0f3ff1ce77"
+    },
+    {
+      "bytes": 36122,
+      "member": "qualification/candidate-seams-01/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/candidate-seams-01/receipt.json",
+      "sha256": "548ead6b166e4f04b7483db86c5a3fd8587638f9e3d97147a35db5b2fd5cd04c"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/candidate-seams-01/stderr.txt",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/candidate-seams-01/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 264008,
+      "member": "qualification/candidate-seams-01/stdout.jsonl",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/candidate-seams-01/stdout.jsonl",
+      "sha256": "6f66d3b8fcd0d68284af1d2461c170aea06e3d4e3e3e512439b7a001d02c06dc"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/catalog-producer-01/build.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/catalog-producer-01/build.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/catalog-producer-01/build.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/catalog-producer-01/build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/catalog-producer-01/catalog.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/catalog-producer-01/catalog.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 303734,
+      "member": "qualification/catalog-producer-01/catalog.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/catalog-producer-01/catalog.stdout",
+      "sha256": "018b974fd3936d60513b2b52921528ce130ddce49bb9121337cc5d4319b12941"
+    },
+    {
+      "bytes": 966,
+      "member": "qualification/catalog-producer-01/commands.partial.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/catalog-producer-01/commands.partial.json",
+      "sha256": "d5b5798f0e600a24cbc1e5575ac448206adf4e0d2a23f1d1bd11109d197f2e90"
+    },
+    {
+      "bytes": 2162,
+      "member": "qualification/catalog-producer-01/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/catalog-producer-01/receipt.json",
+      "sha256": "b1fda9d450cc062f3c51ad39023a42ec377462ef60b76733af82ed822cd63558"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/catalog-producer-01/registry.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/catalog-producer-01/registry.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 107,
+      "member": "qualification/catalog-producer-01/registry.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/catalog-producer-01/registry.stdout",
+      "sha256": "f97cde4e352c73baeab9762a9650390657dd7db68ec311d20a69607f3b6e525d"
+    },
+    {
+      "bytes": 531,
+      "member": "qualification/compiler-instapaper-presence-admission.patch",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/compiler-instapaper-presence-admission.patch",
+      "sha256": "17aa3cb9716a42c06b5934b07b325394672ac28a2bbc8a05556c4af1af77da0c"
+    },
+    {
+      "bytes": 1867,
+      "member": "qualification/compiler-instapaper-presence-handoff.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/compiler-instapaper-presence-handoff.json",
+      "sha256": "bf01627232bf3c43f4ce7ff65203d9ca8d57728459234cf8af8a0e55890305ee"
+    },
+    {
+      "bytes": 1729,
+      "member": "qualification/compiler-reading-publishing-seam-handoff.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/compiler-reading-publishing-seam-handoff.json",
+      "sha256": "1036213d87e963463ba07cf6ceb5d1f5f87ecb56f8e0479104f9f7e11c2f9983"
+    },
+    {
+      "bytes": 3968,
+      "member": "qualification/compiler-reading-publishing-seam.patch",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/compiler-reading-publishing-seam.patch",
+      "sha256": "62fbadb97a3af893e2cac3e4159efd557c6e47682afaac0bc4355d1426928f40"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-cli-07/build.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-cli-07/build.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-cli-07/build.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-cli-07/build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-cli-07/catalog.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-cli-07/catalog.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 303734,
+      "member": "qualification/final-cli-07/catalog.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-cli-07/catalog.stdout",
+      "sha256": "018b974fd3936d60513b2b52921528ce130ddce49bb9121337cc5d4319b12941"
+    },
+    {
+      "bytes": 153527,
+      "member": "qualification/final-cli-07/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-cli-07/receipt.json",
+      "sha256": "faca7b3a2d825c306850e1a74edc4e77068db0cb5ad203e570d9736c5a669824"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-cli-07/schema-verify.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-cli-07/schema-verify.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 115,
+      "member": "qualification/final-cli-07/schema-verify.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-cli-07/schema-verify.stdout",
+      "sha256": "ef03b7be992784093a638f4565b3281a809f76abe47162c1381b981d23e79fda"
+    },
+    {
+      "bytes": 6262,
+      "member": "qualification/final-forward-continuation-04/cases.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/cases.json",
+      "sha256": "52fcf0afb5b1eb14606c362921f2c29b92eb90442fe2aa969407a9aa91258815"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-continuation-04/compile-dynamic-v2.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/compile-dynamic-v2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-continuation-04/compile-dynamic-v2.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/compile-dynamic-v2.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-continuation-04/compile-references-v2.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/compile-references-v2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-continuation-04/compile-references-v2.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/compile-references-v2.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 351,
+      "member": "qualification/final-forward-continuation-04/dynamic-v2.cherri",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/dynamic-v2.cherri",
+      "sha256": "8e62440020972dd5dc08431b4002864eba2ea8b0187d09de20b841505c07ea64"
+    },
+    {
+      "bytes": 7140,
+      "member": "qualification/final-forward-continuation-04/dynamic-v2.shortcut",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/dynamic-v2.shortcut",
+      "sha256": "91321215076ca8551549094a0e6ff862f2377deb2c10f9da8ad993131e98f33a"
+    },
+    {
+      "bytes": 7140,
+      "member": "qualification/final-forward-continuation-04/dynamic-v2_unsigned.shortcut",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/dynamic-v2_unsigned.shortcut",
+      "sha256": "91321215076ca8551549094a0e6ff862f2377deb2c10f9da8ad993131e98f33a"
+    },
+    {
+      "bytes": 293,
+      "member": "qualification/final-forward-continuation-04/full-legacy.cherri",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/full-legacy.cherri",
+      "sha256": "2ed06402e0f58437f7e09a7b2de3b2e475d57edee01c8dfe695960759b4f5ef7"
+    },
+    {
+      "bytes": 3081,
+      "member": "qualification/final-forward-continuation-04/full-legacy_unsigned.shortcut",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/full-legacy_unsigned.shortcut",
+      "sha256": "fb141cf954f1aebfc984dfae542ff9522980375f65c5f5dc6599f766d164de08"
+    },
+    {
+      "bytes": 388,
+      "member": "qualification/final-forward-continuation-04/full-v2.cherri",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/full-v2.cherri",
+      "sha256": "e23ced5e6f7e8e84eb560fae92c0c38882cc728474bdc854a234cb6242e0416c"
+    },
+    {
+      "bytes": 3713,
+      "member": "qualification/final-forward-continuation-04/full-v2.shortcut",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/full-v2.shortcut",
+      "sha256": "7f8a59e3e47db7921f2e430d99b539bdcebaddfac0dd8bd5e85c5af17ca41afd"
+    },
+    {
+      "bytes": 3713,
+      "member": "qualification/final-forward-continuation-04/full-v2_unsigned.shortcut",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/full-v2_unsigned.shortcut",
+      "sha256": "7f8a59e3e47db7921f2e430d99b539bdcebaddfac0dd8bd5e85c5af17ca41afd"
+    },
+    {
+      "bytes": 13763,
+      "member": "qualification/final-forward-continuation-04/native-output.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/native-output.json",
+      "sha256": "e53f3bef1838bf6936c2c124f5bb255eefc7c19db18e034ff82a096bc3ae740e"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-continuation-04/native.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-continuation-04/native.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/native.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7699,
+      "member": "qualification/final-forward-continuation-04/probe.js",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/probe.js",
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69"
+    },
+    {
+      "bytes": 167722,
+      "member": "qualification/final-forward-continuation-04/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/receipt.json",
+      "sha256": "5102299f1800f6466fcd86da09c13ff894e3f7e74d8b7450c28fdf32b3335e30"
+    },
+    {
+      "bytes": 273,
+      "member": "qualification/final-forward-continuation-04/references-v2.cherri",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/references-v2.cherri",
+      "sha256": "84d9d6e225a8799a9d2d0f2b671b887305948608e51165dadc018926e2e4a27e"
+    },
+    {
+      "bytes": 6930,
+      "member": "qualification/final-forward-continuation-04/references-v2.shortcut",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/references-v2.shortcut",
+      "sha256": "58a72b2acfae89f8db6024f48dff081aee2f3aa0fcc1259b0a0c7eabc8efbe1f"
+    },
+    {
+      "bytes": 6930,
+      "member": "qualification/final-forward-continuation-04/references-v2_unsigned.shortcut",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-continuation-04/references-v2_unsigned.shortcut",
+      "sha256": "58a72b2acfae89f8db6024f48dff081aee2f3aa0fcc1259b0a0c7eabc8efbe1f"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-producer-03/build.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/build.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-producer-03/build.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-producer-03/catalog.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/catalog.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 303734,
+      "member": "qualification/final-forward-producer-03/catalog.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/catalog.stdout",
+      "sha256": "018b974fd3936d60513b2b52921528ce130ddce49bb9121337cc5d4319b12941"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-producer-03/compile-full-legacy.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/compile-full-legacy.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-producer-03/compile-full-legacy.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/compile-full-legacy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-producer-03/compile-full-v2.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/compile-full-v2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-producer-03/compile-full-v2.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/compile-full-v2.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 293,
+      "member": "qualification/final-forward-producer-03/full-legacy.cherri",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/full-legacy.cherri",
+      "sha256": "2ed06402e0f58437f7e09a7b2de3b2e475d57edee01c8dfe695960759b4f5ef7"
+    },
+    {
+      "bytes": 3081,
+      "member": "qualification/final-forward-producer-03/full-legacy_unsigned.shortcut",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/full-legacy_unsigned.shortcut",
+      "sha256": "fb141cf954f1aebfc984dfae542ff9522980375f65c5f5dc6599f766d164de08"
+    },
+    {
+      "bytes": 388,
+      "member": "qualification/final-forward-producer-03/full-v2.cherri",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/full-v2.cherri",
+      "sha256": "e23ced5e6f7e8e84eb560fae92c0c38882cc728474bdc854a234cb6242e0416c"
+    },
+    {
+      "bytes": 3713,
+      "member": "qualification/final-forward-producer-03/full-v2.shortcut",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/full-v2.shortcut",
+      "sha256": "7f8a59e3e47db7921f2e430d99b539bdcebaddfac0dd8bd5e85c5af17ca41afd"
+    },
+    {
+      "bytes": 3713,
+      "member": "qualification/final-forward-producer-03/full-v2_unsigned.shortcut",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/full-v2_unsigned.shortcut",
+      "sha256": "7f8a59e3e47db7921f2e430d99b539bdcebaddfac0dd8bd5e85c5af17ca41afd"
+    },
+    {
+      "bytes": 157605,
+      "member": "qualification/final-forward-producer-03/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/receipt.json",
+      "sha256": "62c04559faf4481942ccd44855416cfcf439d6a85c2cdcfa42a45dcd57481fea"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/final-forward-producer-03/schema-verify.stderr",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/schema-verify.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 115,
+      "member": "qualification/final-forward-producer-03/schema-verify.stdout",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-forward-producer-03/schema-verify.stdout",
+      "sha256": "ef03b7be992784093a638f4565b3281a809f76abe47162c1381b981d23e79fda"
+    },
+    {
+      "bytes": 19526,
+      "member": "qualification/final-shared-source.patch",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-shared-source.patch",
+      "sha256": "f182e79ed7f7094c3cd9848933e402a43580c1e990d268bbb664df6be0d24003"
+    },
+    {
+      "bytes": 864,
+      "member": "qualification/full-test-prepared.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/full-test-prepared.json",
+      "sha256": "3849c6dbbf21538f695a382abdccc7fce6c00f483e9df0b1c406c538fa467520"
+    },
+    {
+      "bytes": 19975,
+      "member": "qualification/instapaper-presence-source-05/import_provenance.go.before",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/instapaper-presence-source-05/import_provenance.go.before",
+      "sha256": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c"
+    },
+    {
+      "bytes": 20496,
+      "member": "qualification/instapaper-presence-source-05/import_provenance.go.frozen",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/instapaper-presence-source-05/import_provenance.go.frozen",
+      "sha256": "a6417aeacfafbcf0e6a60b1feea2a2fedea119012f443a527c2eb7621c27d35b"
+    },
+    {
+      "bytes": 4392,
+      "member": "qualification/instapaper-presence-source-05/instapaper_import_presence.go.frozen",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/instapaper-presence-source-05/instapaper_import_presence.go.frozen",
+      "sha256": "e6f2e39ed00be94944195ea0abaebf948009ab074190b0562ac077db1673fba7"
+    },
+    {
+      "bytes": 14301,
+      "member": "qualification/instapaper-presence-source-05/instapaper_import_presence_test.go.frozen",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/instapaper-presence-source-05/instapaper_import_presence_test.go.frozen",
+      "sha256": "ecb1aa5b00c2fa3cfbf919f922536591f078d2eddb13c2bfed428787a12d86cd"
+    },
+    {
+      "bytes": 1147,
+      "member": "qualification/instapaper-presence-source-05/manifest.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/instapaper-presence-source-05/manifest.json",
+      "sha256": "51d6673d77b9bbb0c5d2d7279fc5e9db624b901e71b380d60336e9d3f8e963ae"
+    },
+    {
+      "bytes": 25122,
+      "member": "qualification/instapaper-presence-source-05/reading_publishing_native_test.go.before",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/instapaper-presence-source-05/reading_publishing_native_test.go.before",
+      "sha256": "5c2fb67bb47444730bc5740681d3904728739c76b07f21b9a7ed0d4ca87a8050"
+    },
+    {
+      "bytes": 25328,
+      "member": "qualification/instapaper-presence-source-05/reading_publishing_native_test.go.frozen",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/instapaper-presence-source-05/reading_publishing_native_test.go.frozen",
+      "sha256": "840b4ddc69e34a10f3f9d5675bf6dd2a02bc3f3e26df266c060e91a7f46649e3"
+    },
+    {
+      "bytes": 148400,
+      "member": "qualification/presence-safety-05/input-manifest.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/presence-safety-05/input-manifest.json",
+      "sha256": "090cb113ff9c2585d81b50a5588731b90daac2704f8d04031b3fd8f300ef9bd7"
+    },
+    {
+      "bytes": 84638,
+      "member": "qualification/presence-safety-05/receipt.json",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/presence-safety-05/receipt.json",
+      "sha256": "25770c62d23be6a4d9d386fd46c9627c85f1d65a44879e120917b0e1d5ab5dd5"
+    },
+    {
+      "bytes": 0,
+      "member": "qualification/presence-safety-05/stderr.txt",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/presence-safety-05/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 401523,
+      "member": "qualification/presence-safety-05/stdout.jsonl",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/presence-safety-05/stdout.jsonl",
+      "sha256": "64b40986323d63397cc10dfa7d6e49d131eb16f99c4ded790f5e71ed50e341d8"
+    },
+    {
+      "bytes": 2692,
+      "member": "qualification/run-final-cli-07.py",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/run-final-cli-07.py",
+      "sha256": "cfd98084b75584fe1e41b064b8299751c3e9a887528c636aaec447668d4e3d98"
+    },
+    {
+      "bytes": 9040,
+      "member": "qualification/run-final-forward-continuation-04.py",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/run-final-forward-continuation-04.py",
+      "sha256": "6d0385691a4137be95fb0c2ac7997f4dcf7ed3af15346016df65a96df68da463"
+    },
+    {
+      "bytes": 8788,
+      "member": "qualification/run-final-forward-producer-03.py",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/run-final-forward-producer-03.py",
+      "sha256": "8fdd64b0926bd08c659f50ec7d445569f142094ab30845d231b83ec6d2ac13f2"
+    },
+    {
+      "bytes": 2495,
+      "member": "qualification/run-go-cohort.py",
+      "original_path": "/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/run-go-cohort.py",
+      "sha256": "0ae76519a0aaae515d04e456428c2b393b9760a7c88d9af0c6f54b546a4423ae"
+    }
+  ],
+  "schema": "reading-publishing-original-file-map/1"
+}
