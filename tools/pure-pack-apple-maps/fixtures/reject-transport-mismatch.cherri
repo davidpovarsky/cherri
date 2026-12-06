@@ -1,0 +1,4 @@
+#include '../Maps.cherri'
+#ref invalidTransportation eyJpZGVudGlmaWVyIjoiZHJpdmluZyIsInZhbHVlIjoid2Fsa2luZyJ9
+const places = "synthetic input"
+const rejected = pureStartMapsNavigation(pureMapsDescriptorStartNavigationIntent, places, places, invalidTransportation)
