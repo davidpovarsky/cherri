@@ -1,0 +1,177 @@
+{
+  "base": "420208e32272028d94b07d41dde49301710f20e5",
+  "catalog": {
+    "addedAppleMailActions": 12,
+    "finalCatalogSHA256": "2f149447b1d6d9aa6babc1d55d5c380e19c9eedb15ddb3cce7b585e3c0ca3773",
+    "prior595CanonicalTypedRowsUnchanged": true,
+    "priorCatalogSHA256": "c5de081378389a5836ff679601f0bdb81d5052674f14beb8bc54f35e928a36af",
+    "priorOriginalProducerReceiptSHA256": "c79e12efcfe1b9e925fa8028f6760813b1b99fec2fff7e5f0ac5e48abb471148",
+    "total": 607
+  },
+  "cli": {
+    "actualActionCounts": [
+      12,
+      13,
+      5,
+      6
+    ],
+    "actualPriorProducerEdgesAcrossTwoChains": 8,
+    "allExitZero": true,
+    "binarySHA256": "5dd2067596048becf58d4278c573bf02508852f3755bc0c050446052a4ac40b7",
+    "commands": 7,
+    "fullWorkflowNamedFields": 47,
+    "receiptArchivePath": "final-cli-05/receipt.json",
+    "receiptSHA256": "11b6555f77809afd95130a4d375a959337f32afd54d0a397e3d62d08d13620c7",
+    "signed": false,
+    "sourceInputsUnchanged": 1335
+  },
+  "compilerConsumerCommits": [
+    "f2873a6ff31f3b0c287b2dc97489e1c2ee3b5438",
+    "2450c8ec605525077f18fc05a09d895b065716e0"
+  ],
+  "createdUTC": "2026-12-06T05:30:54.563973+00:00",
+  "evidence": {
+    "archiveSHA256": "64e5e0034764364dabe3a58314ca6311bdd8ef2d3c3f5611c9b79bdf446b7c4f",
+    "everyMemberExact": true,
+    "members": 241,
+    "originalFileMapSHA256": "379ec0d497c9690287831002a2d5310f33ecb9939565c6e66a907eb151ed912b",
+    "originalsArchive": "originals.tar.gz",
+    "privateOriginalArchiveSHA256": "cfe62694dca70f9032ea01a4f2c97b67989434068714eb08b0a18ced3e927b0e",
+    "projectionPolicy": "Two explicitly derived receipt projections identify original hashes, exact omitted private JSON pointers and untouched retained fields. Private operational admission/ownership/process originals remain private; no original receipt was edited.",
+    "publicProjectionPath": "native-provenance-projections.json",
+    "publicProjectionSHA256": "cb262cc6daf09a1f4be07ae409630eb7830993719324c6f3ac23ee699435a820"
+  },
+  "go": {
+    "acceptedNamedIdentities": 2060,
+    "identityUnionArchivePath": "qualification-identity-union-05.json",
+    "identityUnionSHA256": "524679b2f5a83222450970291dffed31bd640e25ad069c98381b106092766bc8",
+    "methods": 22,
+    "qualificationKind": "Incremental latest identity union including parent events; not a single clean full-suite run",
+    "retainedOriginalCohorts": [
+      {
+        "fail": 27,
+        "name": "baseline-authoring01",
+        "pass": 0,
+        "run": 27
+      },
+      {
+        "fail": 2,
+        "name": "initial01",
+        "pass": 28,
+        "run": 33,
+        "unterminated": 3
+      },
+      {
+        "fail": 14,
+        "name": "focused02",
+        "pass": 1844,
+        "run": 1858
+      },
+      {
+        "fail": 3,
+        "name": "focused03",
+        "pass": 249,
+        "run": 252
+      },
+      {
+        "fail": 0,
+        "name": "date-fixture04",
+        "pass": 19,
+        "run": 19,
+        "strictCells": 16
+      }
+    ],
+    "strictImportCells": 1352,
+    "strictVerifier": "Original unchanged full typed tree comparison for XML and binary, Legacy and V2, hybrid and lossless",
+    "unresolvedLatestIdentities": 0
+  },
+  "limits": [
+    "No all51 parameter completion or CurrentDate qualification.",
+    "Imported ShowWhenRun metadata is preserved through unchanged source-bound provenance; it is not an accepted named argument.",
+    "All original failed native and compiler attempts, test-oracle corrections and locator errors remain retained.",
+    "No full56/179/native330/product/primary integration/signing/release/TestFlight acceptance.",
+    "The prior595 catalog was produced before the later Share schema-only facet repair; its binary is not represented as rebuilt.",
+    "This qualification binds the source commit and exact original outputs; later evidence-only publication introduces no new execution."
+  ],
+  "native": {
+    "phase01": {
+      "descriptors": 12,
+      "helpers": 47,
+      "literalStates": 12
+    },
+    "phase02": {
+      "attempts": 183,
+      "otherOrRefused": 38,
+      "typedExact": 145
+    },
+    "phase03": {
+      "bodyLiteralStates": 8,
+      "typedExact": 8
+    },
+    "phase04": {
+      "localMetadataRequests": 4,
+      "newShowOrCurrentDateStates": 0,
+      "overallStatus": "IN_PROGRESS",
+      "recipientAttempts": 45,
+      "rejectedEmptyArrays": 9,
+      "typedExact": 36
+    },
+    "phase06": {
+      "exit": 1,
+      "localMetadataRequests": 4,
+      "newShowOrCurrentDateStates": 0
+    },
+    "phase07": {
+      "exit": 1,
+      "localMetadataRequests": 1,
+      "newShowOrCurrentDateStates": 0
+    },
+    "phase09": {
+      "exit": 1,
+      "localMetadataRequests": 1,
+      "newShowOrCurrentDateStates": 0
+    },
+    "scope": "Local metadata and parameter-state construction only; no Mail launch, entity/account/mailbox query, or action execution"
+  },
+  "parameters": {
+    "allowedReferenceKinds": [
+      "ActionOutput",
+      "ExtensionInput",
+      "Variable"
+    ],
+    "arrayOrReferenceFields": 12,
+    "currentDateGlobal": "NOT_QUALIFIED",
+    "existingEmailAddressProducer": "Preserved original literal-recipient route, without inline entity fabrication",
+    "observedMetadataFields": 51,
+    "qualifiedNamedFields": 47,
+    "referenceOnlyFields": 21,
+    "unsupportedNamedFields": [
+      "archiveMailMessages.showWhenRun",
+      "saveMailDraft.showWhenRun",
+      "sendMailDraft.showWhenRun",
+      "unsubscribeMailMessages.showWhenRun"
+    ]
+  },
+  "reviews": {
+    "compilerAuthorScope": {
+      "independentAcceptanceOfOwnHooks": false,
+      "path": "compiler-author-scope-output.json",
+      "sha256": "56b66c4dd846d26c93157d51cce680f1153798ed0f74dfda6c5aebbea0a84774"
+    },
+    "independent": {
+      "blockingFindings": 0,
+      "decision": "ACCEPT_SCOPED_MAIL_AUTHORING_IMPORT_AND_CATALOG",
+      "path": "independent-review.json",
+      "reviewerTestCompilerNativeExecutions": 0,
+      "sha256": "5c35592f4f4a6ddb5678604e7e02745685b37467e732ea2e54cec8d4c0ae2ba2"
+    }
+  },
+  "schema": "cherri-apple-mail-workflows-qualification/1",
+  "sourceCommit": "029a93c0ce1c3518e295963008b426323a9eaca9",
+  "sourceManifest": {
+    "exactGitObjects": 22,
+    "path": "source-manifest.json",
+    "sha256": "95c00d8dd56b61b469f987d37864b2847868d9a2ed410a4f09da1eda155b35e5"
+  },
+  "status": "ACCEPTED_SCOPED_COMPONENT"
+}
