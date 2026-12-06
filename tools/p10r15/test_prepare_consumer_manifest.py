@@ -163,8 +163,10 @@ class Fixture:
                 "--skill-version", "synthetic-control-only", "--process-owner-library", str(HELPER),
                 "--output-dir", str(self.output)]
 
-    def run(self, *, change=None, cancel_at_proposal=False):
+    def run(self, *, change=None, cancel_at_proposal=False, native_architecture=None):
         args = self.arguments()
+        if native_architecture is not None:
+            args += ["--native-architecture", native_architecture]
         if change:
             for flag, value in change.items():
                 args[args.index(flag) + 1] = str(value)
@@ -269,6 +271,36 @@ class ConsumerManifestControls(unittest.TestCase):
                 row, receipt = fixture.run(change=changes)
                 self.assert_failed_without_proposal(fixture, row, receipt)
                 self.assertFalse(fixture.cap_marker.exists())
+
+    def test_explicit_amd64_profile_requires_matching_host_and_binary(self):
+        cases = (
+            ("native_amd64", "amd64", "x86_64", "linux", "amd64", True),
+            ("default_still_arm64", "amd64", "x86_64", "linux", None, False),
+            ("wrong_native_host", "amd64", "aarch64", "linux", "amd64", False),
+            ("wrong_compiler_architecture", "arm64", "x86_64", "linux", "amd64", False),
+            ("wrong_os", "amd64", "x86_64", "darwin", "amd64", False),
+            ("unknown_host", "amd64", "unrecognized", "linux", "amd64", False),
+        )
+        for name, architecture, machine, system, selection, accepted in cases:
+            with self.subTest(case=name):
+                fixture = Fixture(compiler_goarch=architecture, native_machine=machine,
+                                  compiler_goos=system)
+                row, receipt = fixture.run(native_architecture=selection)
+                self.assertEqual(receipt["nativeArchitecture"], selection or "arm64")
+                if accepted:
+                    self.assertEqual(row["exitCode"], 0)
+                    self.assertEqual(receipt["status"], "PROPOSAL_CAPTURED_NO_RELEASE_ACCEPTANCE")
+                    self.assertFalse(receipt["releaseAcceptance"])
+                    self.assertEqual(receipt["compiler"]["goarch"], "amd64")
+                    manifest = json.loads((fixture.output / "compatibility-manifest.proposed.json").read_bytes())
+                    self.assertEqual(manifest["compilerBinarySHA256"],
+                                     hashlib.sha256(fixture.binary.read_bytes()).hexdigest())
+                    self.assertEqual(manifest["compilerCommit"], fixture.s)
+                    self.assertEqual(manifest["docsCommit"], fixture.d)
+                    self.assertTrue(fixture.cap_marker.is_file())
+                else:
+                    self.assert_failed_without_proposal(fixture, row, receipt)
+                    self.assertFalse(fixture.cap_marker.exists())
 
     def test_semantic_capability_drift_rejects_after_actual_synthetic_capture(self):
         for changes, expected_error in (({"protocolVersion": "2.0"}, "protocol change"),

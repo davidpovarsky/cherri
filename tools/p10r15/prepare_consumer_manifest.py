@@ -274,6 +274,8 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     for name in ("consumer-commit", "compiler-commit", "docs-commit", "compiler-sha256", "skill-version"):
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--native-architecture", choices=("arm64", "amd64"), default="arm64",
+                        help="Required native host and compiler architecture (default: arm64); never a cross-build override")
     args = parser.parse_args()
     require(sys.platform == "linux" and Path("/proc").is_dir(),
             "reviewed process observer requires Linux; no Apple/signing execution")
@@ -305,7 +307,8 @@ def main():
     manifest_raw = proposed = identity = documentation = None
     result = {"schema": "cherri-consumer-manifest-proposal/1", "status": "FAILED",
               "scope": "Source/capability/documentation binding and proposal only; no acceptance or installation.",
-              "wholeSeconds": WHOLE_SECONDS, "releaseAcceptance": False, "finalSkillCommit": None}
+              "wholeSeconds": WHOLE_SECONDS, "releaseAcceptance": False, "finalSkillCommit": None,
+              "nativeArchitecture": args.native_architecture}
     with owner.WholeBudget(WHOLE_SECONDS, cleanup_seconds=CLEANUP_SECONDS,
                            final_reserve=FINAL_RESERVE) as budget:
         audit = Audit(owner, budget, output)
@@ -339,8 +342,9 @@ def main():
                 package.tempfile = original_tempfile
             require(binary == compiler_before, "compiler changed during metadata inspection")
             host_arch = {"x86_64": "amd64", "aarch64": "arm64"}.get(platform.machine())
-            require(identity["goos"] == "linux" and identity["goarch"] == host_arch == "arm64",
-                    "capabilities and the committed compiler pin require the native Linux ARM64 source build")
+            require(identity["goos"] == "linux" and identity["goarch"] == host_arch == args.native_architecture,
+                    "capabilities and the committed compiler pin require the selected native Linux " +
+                    args.native_architecture + " source build")
             snapshot = output / "runtime/cherri"
             owner.original(snapshot, binary)
             snapshot.chmod(0o500)
