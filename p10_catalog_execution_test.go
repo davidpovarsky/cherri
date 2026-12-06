@@ -418,7 +418,7 @@ func inspectEmittedPlistForIdentifier(plistBytes []byte, expectedIdent string) (
 func buildActionIncludeCategoryMap() map[string]string {
 	m := make(map[string]string)
 	for _, cat := range actionIncludes {
-		raw, err := stdActions.ReadFile(fmt.Sprintf("actions/%s.cherri", cat))
+		raw, err := readStandardActionSource(fmt.Sprintf("actions/%s.cherri", cat))
 		if err != nil {
 			continue
 		}
