@@ -1128,3 +1128,66 @@ final class CherriEditorUITests: XCTestCase {
         print("[CHECKPOINT:EDITOR_TYPED_SOURCE_EXACT] Reset and keyboard input preserved exact UTF-16")
     }
 }
+
+
+extension CherriEditorUITests {
+    func testE03EnumMemberRenamePreservesWireValueAndNativeHistoryUI() throws {
+        let editor = ensureEditorReady()
+        let original = "// Ready remains text\nenum Mode { Ready, Done=\"done\" }\ntext(Mode.Ready)\nlet state:Mode=.Ready"
+        let expected = "// Ready remains text\nenum Mode { Available=\"Ready\", Done=\"done\" }\ntext(Mode.Available)\nlet state:Mode=.Available"
+        setEditorContent(editor, original)
+        let build = app.buttons["buildButton"]
+        XCTAssertTrue(build.waitForExistence(timeout: 5) && build.isEnabled && build.isHittable)
+        build.tap()
+        XCTAssertTrue(app.staticTexts["compiledStatusText"].waitForExistence(timeout: 8))
+
+        let rename = app.buttons["renameButton"]
+        XCTAssertTrue(rename.waitForExistence(timeout: 5) && rename.isEnabled && rename.isHittable)
+        rename.tap()
+        let dialog = app.alerts["Rename Symbol"]
+        XCTAssertTrue(dialog.waitForExistence(timeout: 5))
+        let name = dialog.textFields["renameTextField"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5) && name.isHittable)
+        name.tap()
+        name.typeText("Available")
+        let confirm = dialog.buttons["Rename"]
+        XCTAssertTrue(confirm.isEnabled && confirm.isHittable)
+        confirm.tap()
+        XCTAssertTrue(dialog.waitForNonExistence(timeout: 5))
+        expectedSyntheticSource = expected
+        XCTAssertTrue(waitForEditorValue(editor) {
+            Array($0.utf8) == Array(expected.utf8)
+        }, "The native rename must retain the original wire literal and unrelated comment")
+        recordEditorReceipt(stage: "enum-member-rename")
+        build.tap()
+        XCTAssertTrue(app.staticTexts["compiledStatusText"].waitForExistence(timeout: 8))
+
+        func activateHistory(_ identifier: String, label: String) throws {
+            let options = app.buttons["workspaceOptionsButton"]
+            XCTAssertTrue(options.waitForExistence(timeout: 5) && options.isEnabled && options.isHittable)
+            options.tap()
+            let candidates = app.descendants(matching: .any).matching(identifier: identifier)
+            let visible = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                candidates.allElementsBoundByIndex.contains {
+                    $0.exists && $0.isEnabled && $0.isHittable && $0.label == label
+                }
+            }, object: app)
+            XCTAssertEqual(XCTWaiter.wait(for: [visible], timeout: 5), .completed)
+            let action = try XCTUnwrap(candidates.allElementsBoundByIndex.first {
+                $0.exists && $0.isEnabled && $0.isHittable && $0.label == label
+            })
+            action.tap()
+        }
+        try activateHistory("undoSourceButton", label: "Undo Source Edit")
+        expectedSyntheticSource = original
+        XCTAssertTrue(waitForEditorValue(editor) {
+            Array($0.utf8) == Array(original.utf8)
+        }, "One native Undo must restore the complete original enum source")
+        try activateHistory("redoSourceButton", label: "Redo Source Edit")
+        expectedSyntheticSource = expected
+        XCTAssertTrue(waitForEditorValue(editor) {
+            Array($0.utf8) == Array(expected.utf8)
+        }, "One native Redo must restore every original-service rename edit")
+        recordEditorReceipt(stage: "enum-member-native-history")
+    }
+}

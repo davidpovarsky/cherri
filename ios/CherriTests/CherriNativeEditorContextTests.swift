@@ -306,3 +306,65 @@ final class CherriNativeEditorContextTests: XCTestCase {
         XCTAssertEqual(try String(contentsOf: mainURL, encoding: .utf8), source)
     }
 }
+
+
+extension CherriNativeEditorContextTests {
+    func testOriginalEnumMemberRenamePreservesImplicitAndExplicitWireValues() async throws {
+        for explicit in [false, true] {
+            let declaration = explicit ? "Ready=\"wire-ready\"" : "Ready"
+            let source = "// 😀 שלום\r\nenum Mode{\(declaration),Done=\"done\"}\r\nlet a:Mode=.Ready\r\n"
+            let wire = explicit ? "wire-ready" : "Ready"
+            let expected = "// 😀 שלום\r\nenum Mode{Available=\"\(wire)\",Done=\"done\"}\r\nlet a:Mode=.Available\r\n"
+            let service = CherriNativeLanguageDocuments(), owner = UUID()
+            let entry = registration(source)
+            service.update(owner: owner, registration: entry)
+            defer { service.close(owner: owner) }
+            let capability = try await service.query(owner: owner,
+                sourcePosition: cursor(source, "Ready", last: true, advance: 1),
+                method: .renameCapability)
+            XCTAssertEqual(capability.response.symbol?.kind, "enumMember")
+            XCTAssertEqual(capability.response.symbol?.name, "Ready")
+            XCTAssertEqual(capability.response.symbol?.renameMethod, "renameEnumMember")
+            let renamed = try await service.rename(capability, newName: "Available")
+            XCTAssertEqual(renamed.request.method, .renameEnumMember)
+            XCTAssertEqual(renamed.request.textDocument.uri, entry.uri)
+            let proposal = try CherriNativeEditorValidation.renamedSource(
+                renamed.response, requested: renamed.request, original: source)
+            XCTAssertEqual(Array(proposal.utf8), Array(expected.utf8))
+            let changes = try XCTUnwrap(renamed.response.documentEdits?.first)
+            XCTAssertEqual(changes.edits.count, 2)
+            XCTAssertEqual(changes.edits.first?.newText,
+                           explicit ? "Available" : "Available=\"Ready\"")
+            XCTAssertTrue(service.isCurrent(capability))
+            let unchanged = try await service.analyze(owner: owner, source: source)
+            XCTAssertTrue(unchanged.valid)
+            XCTAssertEqual(unchanged.uri, entry.uri)
+        }
+    }
+
+    func testOriginalEnumMemberRenameRefusesCollisionAndStaleOwner() async throws {
+        let source = "enum Mode{Ready,Done=\"done\"}\nlet state:Mode=.Ready\n"
+        let service = CherriNativeLanguageDocuments(), owner = UUID(), documentID = UUID()
+        let entry = registration(source, id: documentID)
+        service.update(owner: owner, registration: entry)
+        defer { service.close(owner: owner) }
+        let capability = try await service.query(owner: owner,
+            sourcePosition: cursor(source, "Ready", last: true, advance: 1),
+            method: .renameCapability)
+        XCTAssertEqual(capability.response.symbol?.renameMethod, "renameEnumMember")
+        do {
+            _ = try await service.rename(capability, newName: "Done")
+            XCTFail("A rename cannot rebind another member of the original enum")
+        } catch is CherriReferenceFailure { }
+        XCTAssertTrue(service.isCurrent(capability))
+        let current = try await service.analyze(owner: owner, source: source)
+        XCTAssertTrue(current.valid)
+        service.update(owner: owner, registration: registration(
+            "// changed\n" + source, id: documentID, revision: 1))
+        XCTAssertFalse(service.isCurrent(capability))
+        do {
+            _ = try await service.rename(capability, newName: "Available")
+            XCTFail("A stale enum capability cannot publish into a changed document")
+        } catch is CherriReferenceFailure { }
+    }
+}

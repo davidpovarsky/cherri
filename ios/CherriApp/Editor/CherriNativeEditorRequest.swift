@@ -13,10 +13,10 @@ enum CherriEditorServiceText {
 
 enum CherriEditorMethod: String, Encodable, Sendable {
     case completion, hover, definition, signatureHelp, renameCapability
-    case rename, renameTypeSymbol, renameModuleAlias
+    case rename, renameTypeSymbol, renameModuleAlias, renameEnumMember
 
     var isRename: Bool {
-        self == .rename || self == .renameTypeSymbol || self == .renameModuleAlias
+        self == .rename || self == .renameTypeSymbol || self == .renameModuleAlias || self == .renameEnumMember
     }
 }
 
@@ -166,7 +166,7 @@ enum CherriNativeEditorValidation {
                     throw CherriReferenceFailure(message: CherriEditorServiceText.invalid)
                 }
             }
-        case .rename, .renameTypeSymbol, .renameModuleAlias:
+        case .rename, .renameTypeSymbol, .renameModuleAlias, .renameEnumMember:
             _ = try renamedSource(response, requested: requested, original: entry.text)
         }
     }
