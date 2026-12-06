@@ -204,7 +204,7 @@ struct WorkspaceView: View {
                 .accessibilityIdentifier("workspaceDisplayModeMenu")
                 .accessibilityValue(Text(displayMode.title, tableName: "WorkspaceLayout"))
             }
-            ToolbarItem(id: "workspace.build", placement: .topBarTrailing) {
+            ToolbarItem(id: "workspace.build", placement: pinnedTrailingPlacement) {
                 Button {
                     Task { await build(signed: false) }
                 } label: {
@@ -235,7 +235,7 @@ struct WorkspaceView: View {
 
             // Preserve the native menu's identity while editor history changes
             // and UIKit moves individual controls into or out of its overflow.
-            ToolbarItem(id: "workspace.options", placement: sourceOptionsPlacement) {
+            ToolbarItem(id: "workspace.options", placement: pinnedTrailingPlacement) {
                 Menu {
                     Button { sourceEditor.undo() } label: {
                         Label("Undo Source Edit", systemImage: "arrow.uturn.backward")
@@ -377,9 +377,9 @@ struct WorkspaceView: View {
         }
     }
 
-    private var sourceOptionsPlacement: ToolbarItemPlacement {
-        // The source-history menu must keep its native anchor when iOS moves
-        // neighboring actions into or out of the toolbar overflow menu.
+    private var pinnedTrailingPlacement: ToolbarItemPlacement {
+        // Keep Build directly reachable and preserve the source-history anchor
+        // when iOS moves secondary actions into or out of toolbar overflow.
         if #available(iOS 27.0, *) {
             return .topBarPinnedTrailing
         }
