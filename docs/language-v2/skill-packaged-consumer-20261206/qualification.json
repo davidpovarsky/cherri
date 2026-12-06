@@ -1,0 +1,104 @@
+{
+  "status": "PASS_LINUX_AMD64_PACKAGED_CONSUMER",
+  "date": "2026-12-06",
+  "source": "df8ce2fb7fccc81e28ac5aadb3e16dc8a7dd1339",
+  "compilerSource": "a3b2e5a63a688ad7792deab59c32795f87f25dab",
+  "documentationSource": "3ef66495c702e30ea76518ee2ff60e595d91f0db",
+  "skillVersion": "2.1.1-af233cf2",
+  "manifestSHA256": "24d83e10878d2b149218368b5f9c2fb5527fd36b5cd1991e93bb825c86e9fc04",
+  "compilerSHA256": "93bc675cb80bddc59a8142b0f287a9333e05789386b4ee51b502f15d68af5a75",
+  "companionSHA256": "0792c8a931bd30de8494626bebc94f4d96b835d45f7f495ef82bc8e793ff0e6f",
+  "sourcePackageSHA256": "4e3a567eff90a065ce4ef0dde7125e787f5321cb34805e9684ae27938e78ab56",
+  "runtimePackageSHA256": "ff2713f8643c15e7522613d7e7bd8fcc24ccab14794adb581f9c6c51eebef2b3",
+  "packageProducerReceiptSHA256": "4690096b8c5857c5fefb80a99f4e25d24a5a6dd572719c69a5a71ba86093dc1f",
+  "actualCommands": [
+    {
+      "command": "sh scripts/setup.sh",
+      "exitCode": 0,
+      "seconds": 10.9117
+    },
+    {
+      "command": "sh scripts/doctor.sh",
+      "exitCode": 0,
+      "seconds": 3.0447
+    },
+    {
+      "command": "sh scripts/self-test.sh --skip-setup --evidence-out <owned-path>",
+      "exitCode": 0,
+      "seconds": 23.6446
+    }
+  ],
+  "actualSetup": {
+    "bundledRuntimeUsed": true,
+    "sourceBuildUsed": false,
+    "documentationGitHead": "3ef66495c702e30ea76518ee2ff60e595d91f0db",
+    "documentationWorkingTreeClean": true,
+    "all37PackageMembersUnchanged": true
+  },
+  "wrapperEvidence": {
+    "records": [],
+    "observations": {
+      "status": "PASS_WRAPPER_SELF_TEST",
+      "actual_cli_operations": [
+        "version",
+        "actions",
+        "catalog",
+        "unsigned-build",
+        "decompile",
+        "recompile",
+        "prepare-edit",
+        "reject-AEA1-input"
+      ],
+      "mock_installation_scenarios": 10,
+      "controlled_installation_scope": "real supplied compiler and companion; synthetic download transport and owned minimal docs fixture; no source-build claim",
+      "observed_control_compiler_source": "a3b2e5a63a688ad7792deab59c32795f87f25dab",
+      "observed_control_docs_pin": "cd16bafd1aff707c05fe50eded81320fbf0729d3",
+      "declared_compiler_pin": "a3b2e5a63a688ad7792deab59c32795f87f25dab",
+      "declared_docs_pin": "3ef66495c702e30ea76518ee2ff60e595d91f0db",
+      "schema_fingerprint": "dd56e663d7dfeabf523b9dcf1752a2e69bdcdb856419e985ea2942db0236a384",
+      "codec_fingerprint": "88f1e53d23c4518b73b139d5c7b69729fa1078b246c96a92f7b366390fd1f77f",
+      "macro_fingerprint": "3fad0d0043c6a91e57d440e1dae4f9a2419701a99ff0aad6b6a632c6b766509b",
+      "scope": "Wrapper execution and controlled-transport installation checks with actual tools only. Published docs, complete real source-build transactions and full edit/sign contracts are independently verified."
+    }
+  },
+  "rawOriginalHashes": {
+    "doctor.stdout.original": {
+      "bytes": 1121,
+      "sha256": "95bcb3a03b6b411524cc7ae9ef0609b6a08a8405267c4191ae0b1766b7567011"
+    },
+    "receipt.json": {
+      "bytes": 2090,
+      "sha256": "dd0711d19405a9182d9d54a96769ab4f3147651c6c731241a9635f4f50df9acb"
+    },
+    "setup.stderr.original": {
+      "bytes": 146,
+      "sha256": "7b2a0e30132b0341c66824d05042d31b80638534cd7ebe3e6f404c848543328f"
+    },
+    "wrapper-self-test.stderr.original": {
+      "bytes": 182,
+      "sha256": "2efa6b8918d9c20e51fffeac7d0fae73e24a625375b5d66c64aac1bad4eeda44"
+    },
+    "wrapper-self-test.stdout.original": {
+      "bytes": 1217,
+      "sha256": "ea5c09540d44909c20b630a7840d85e4ffe22a747faa11c6b0775e98621e8694"
+    },
+    "wrapper-evidence.json": {
+      "bytes": 1228,
+      "sha256": "a147968a67f3317c2d1126f7b92c10f3abd7120cd73bbd54dce00db6954ca571"
+    },
+    "doctor.stderr.original": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "setup.stdout.original": {
+      "bytes": 625,
+      "sha256": "7837322766d5aa02de804af18c5ac27406f9f20b3b4bd2e52a21ddd9cf5d940a"
+    }
+  },
+  "limits": [
+    "This is the original Linux amd64 packaged consumer only; the original ARM64 default is unchanged.",
+    "The actual setup and doctor use the published D2 documentation. Ten controlled-transport scenarios use their separate owned minimal docs fixture cd16bafd1aff707c05fe50eded81320fbf0729d3; they do not establish published-docs acceptance.",
+    "No source build, Apple signing, provider execution, complete179 acceptance or final product distribution is claimed.",
+    "This receipt remains bound to S/K2/D2; later compiler successors require their own coherent source/consumer contract."
+  ]
+}
