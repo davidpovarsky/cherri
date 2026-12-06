@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "method": "renameEnumMember",
+  "textDocument": {
+    "uri": "file:///enum-member-mobile-implicit.cherri",
+    "version": 31,
+    "sha256": "f4f858dfdb6abadf60e3b4531540406818beda8134fc60c38ca73963507ebc16"
+  },
+  "documents": [
+    {
+      "uri": "file:///enum-member-mobile-implicit.cherri",
+      "version": 31,
+      "text": "// 😀 שלום\r\nenum Mode{Ready,Done=\"done\"}\r\nlet a:Mode=.Ready\r\n",
+      "sha256": "f4f858dfdb6abadf60e3b4531540406818beda8134fc60c38ca73963507ebc16"
+    }
+  ],
+  "documentEdits": [
+    {
+      "textDocument": {
+        "uri": "file:///enum-member-mobile-implicit.cherri",
+        "version": 31,
+        "sha256": "f4f858dfdb6abadf60e3b4531540406818beda8134fc60c38ca73963507ebc16"
+      },
+      "source": "// 😀 שלום\r\nenum Mode{Available=\"Ready\",Done=\"done\"}\r\nlet a:Mode=.Available\r\n",
+      "sha256": "ed0272206a994a3f944209e11318859feed2dd3fffbcb34a800f4573fa618fd0",
+      "edits": [
+        {
+          "range": {
+            "start": {
+              "line": 1,
+              "character": 10
+            },
+            "end": {
+              "line": 1,
+              "character": 15
+            }
+          },
+          "newText": "Available=\"Ready\""
+        },
+        {
+          "range": {
+            "start": {
+              "line": 2,
+              "character": 12
+            },
+            "end": {
+              "line": 2,
+              "character": 17
+            }
+          },
+          "newText": "Available"
+        }
+      ]
+    }
+  ]
+}
