@@ -358,6 +358,11 @@ func moduleAliasCallBindingsEqual(before, after *moduleAliasRenameState, edits [
 func (s *Service) RenameModuleAlias(uri string, version, line, column int, newName string) (string, []TextEdit, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	return s.renameModuleAliasLocked(uri, version, line, column, newName, nil)
+}
+
+// The optional capture returns the exact original analysis used by a locked editor request.
+func (s *Service) renameModuleAliasLocked(uri string, version, line, column int, newName string, capture **DocumentState) (string, []TextEdit, error) {
 	current := s.documents[uri]
 	if current == nil || current.File == nil || current.Program == nil {
 		return "", nil, fmt.Errorf("document not found: %s", uri)
@@ -372,6 +377,9 @@ func (s *Service) RenameModuleAlias(uri string, version, line, column int, newNa
 	before, err := s.typeRenameSnapshotLocked(uri, version, current.File.Content)
 	if err != nil {
 		return "", nil, err
+	}
+	if capture != nil {
+		*capture = before.DocumentState
 	}
 	state, err := moduleAliasRenameCollect(before)
 	if err != nil {

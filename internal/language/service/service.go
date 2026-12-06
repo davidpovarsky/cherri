@@ -234,7 +234,10 @@ func sliceLineRunesUpToCol(lineText string, col int) string {
 
 // Complete returns contextual completions at the given 1-based line and column.
 func (s *Service) Complete(uri string, line, col int) []CompletionItem {
-	doc := s.editorDocument(uri)
+	return s.completeDocument(s.editorDocument(uri), line, col)
+}
+
+func (s *Service) completeDocument(doc *DocumentState, line, col int) []CompletionItem {
 
 	var items []CompletionItem
 	if doc == nil {
@@ -391,7 +394,10 @@ func extractWordAtRuneCol(lineText string, col int) (word string, startRune int,
 
 // Hover returns hover information at 1-based line and column.
 func (s *Service) Hover(uri string, line, col int) *HoverResult {
-	doc := s.editorDocument(uri)
+	return s.hoverDocument(s.editorDocument(uri), line, col)
+}
+
+func (s *Service) hoverDocument(doc *DocumentState, line, col int) *HoverResult {
 	if doc == nil {
 		return nil
 	}
@@ -456,7 +462,10 @@ func (s *Service) Hover(uri string, line, col int) *HoverResult {
 
 // SignatureHelp returns active signature and parameter information at 1-based line and column.
 func (s *Service) SignatureHelp(uri string, line, col int) *SignatureHelpResult {
-	doc := s.editorDocument(uri)
+	return s.signatureHelpDocument(s.editorDocument(uri), line, col)
+}
+
+func (s *Service) signatureHelpDocument(doc *DocumentState, line, col int) *SignatureHelpResult {
 	if doc == nil || !validDocumentPosition(doc, line, col) {
 		return nil
 	}
@@ -543,11 +552,19 @@ func collectScopesAndRefs(file *source.File, prog *syntax.Program) ([]scopedDecl
 	lexer := syntax.NewLexer(file)
 	var identTokens []syntax.Token
 	var blockInputTokens []syntax.Token
+	// Binding names may be contextual keywords under the original parser.
+	// Keep their actual next token instead of inventing a span at let/var.
+	bindingNameTokens := map[int]syntax.Token{}
+	var previous syntax.Token
 	for {
 		tok := lexer.NextToken()
 		if tok.Type == syntax.TokenEOF {
 			break
 		}
+		if previous.Type == syntax.TokenLet || previous.Type == syntax.TokenVar {
+			bindingNameTokens[previous.Span.Start.ByteOffset] = tok
+		}
+		previous = tok
 		if tok.Type == syntax.TokenIdent {
 			identTokens = append(identTokens, tok)
 		}
@@ -648,6 +665,9 @@ func collectScopesAndRefs(file *source.File, prog *syntax.Program) ([]scopedDecl
 		case *syntax.BindingStmt:
 			walkExpr(s.Value)
 			declSpan := findIdentSpanAfter(s.Span.Start.ByteOffset, s.Name)
+			if token, found := bindingNameTokens[s.Span.Start.ByteOffset]; found && token.Text == s.Name {
+				declSpan = token.Span
+			}
 			decls = append(decls, scopedDeclaration{
 				name:              s.Name,
 				ownerSpan:         currentScope,
@@ -889,15 +909,17 @@ func isValidNewIdent(name string) bool {
 // Rename performs a token- and scope-aware rename of the symbol at 1-based (line, col).
 // It ignores string literals, comments, and shadowed inner bindings.
 func (s *Service) Rename(uri string, line, col int, newName string) (string, []TextEdit, error) {
+	s.mu.RLock()
+	doc := s.documents[uri]
+	s.mu.RUnlock()
+	return renameDocument(doc, uri, line, col, newName)
+}
+
+func renameDocument(doc *DocumentState, uri string, line, col int, newName string) (string, []TextEdit, error) {
 	if !isValidNewIdent(newName) {
 		return "", nil, fmt.Errorf("invalid identifier %q for rename", newName)
 	}
-
-	s.mu.RLock()
-	doc, ok := s.documents[uri]
-	s.mu.RUnlock()
-
-	if !ok || doc.File == nil || doc.Program == nil {
+	if doc == nil || doc.File == nil || doc.Program == nil {
 		return "", nil, fmt.Errorf("document not found: %s", uri)
 	}
 
