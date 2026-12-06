@@ -1,0 +1,40 @@
+# Original application and References targets plus document-context consumer controls.
+include:
+  - project-symbol-references-acceptance.yml
+
+targets:
+  CherriNativeEditorContextTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CherriTests/CherriNativeEditorContextTests.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriNativeEditorContextTests
+        SWIFT_VERSION: "5.0"
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriNativeEditorContextAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriNativeEditorContextTests: [test]
+        CherriSymbolReferencesTests: [test]
+        CherriSymbolReferencesUITests: [test]
+        CherriUITests: [test]
+    test:
+      gatherCoverageData: false
+      targets:
+        - name: CherriNativeEditorContextTests
+          parallelizable: false
+        - name: CherriSymbolReferencesTests
+          parallelizable: false
+        - name: CherriSymbolReferencesUITests
+          parallelizable: false
+        - name: CherriUITests
+          parallelizable: false
+    run:
+      config: Debug

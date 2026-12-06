@@ -822,3 +822,10 @@ unique actual toolbar containing that exact control, within the same eight-secon
 bound, then requires its original label, enabled state and hittability. Existing
 tests and every history assertion are unchanged. Native qualification is pending;
 the first setup failure remains retained.
+
+
+## Native language document consumer candidate — 2026-12-06
+
+The original SwiftUI editor now routes completion, hover, definition, signature help and explicit symbol rename through the versioned document lifecycle used by References. Imported definitions reuse the original read-only native CodeEditor. Proposed source edits require exact document identity, version, original digest, non-overlapping UTF-16 spans and the complete resulting source digest before the existing UndoManager publishes them. Diagnostics use the same actual owner.
+
+This candidate awaits the additive original Go bridge integration, native compilation, new document-context unit controls and focused original editor UI cases. No runtime acceptance is claimed by this source checkpoint. The original reference conflict message and accepted test bodies are preserved.

@@ -817,7 +817,8 @@ struct WorkspaceView: View {
                   providerGeneration == actionsProviderSession.generation,
                   providerBuildIssue(source: request.source) == nil
             else { return }
-            let analysis = try? await CherriCompiler.analyze(source: request.source)
+            let analysis = try? await CherriNativeLanguageDocuments.shared.analyze(
+                owner: languageDocumentOwner, source: request.source)
 #if DEBUG
             await CherriEditorDeliveryObservation.shared?.afterRealAnalysis(
                 analysis, request: request, generation: generation, liveBuild: liveBuild
