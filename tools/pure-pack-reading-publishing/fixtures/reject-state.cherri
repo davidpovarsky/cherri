@@ -1,0 +1,4 @@
+#include '../reading_publishing.cherri'
+
+const content = "synthetic"
+purePostToTumblr(content, nil, nil, nil, "unknown")

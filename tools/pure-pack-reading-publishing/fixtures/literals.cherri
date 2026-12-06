@@ -1,0 +1,10 @@
+#include '../reading_publishing.cherri'
+
+// Compile only: synthetic provider selections; never execute this workflow.
+const content = "תוכן 🧪"
+const bookmarks = pureGetInstapaperBookmarks("ארכיון", 1.5)
+const added = pureAddToInstapaper("https://example.invalid/מאמר", "ארכיון")
+const queued = purePostToTumblr(content, false, "synthetic-blog", "Text", "Add to Queue", "כותרת", "מקור", "כיתוב", "one,two", "תיאור")
+const now = purePostToTumblr(content, false, nil, nil, "Post Now")
+const draft = purePostToTumblr(content, nil, nil, nil, "Save as Draft")
+const privatePost = purePostToTumblr(content, nil, nil, nil, "Post Privately")

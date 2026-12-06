@@ -1,0 +1,4 @@
+#include '../reading_publishing.cherri'
+
+const folder = "synthetic"
+pureGetInstapaperBookmarks(folder)
