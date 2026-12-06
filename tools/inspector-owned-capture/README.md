@@ -106,3 +106,44 @@ replayed by this adapter.
 This one-fixture simulator component does not close the full Inspector,
 physical-device, Legacy/V2 matrix, primary native, runtime, CI, or release
 requirements. Native parameters unavailable to AX remain unverified.
+
+
+## Corrected dispatch and explicit preparation continuation
+
+The first actual import attempt exposed a caller defect: its URL dispatch receipt
+declared 120 seconds. The unchanged original
+`XcodeProject/Shared/DifferentialImportTiming.swift` consumer requires exactly
+`DeliveryBudget.differential == 60`. The caller now returns that exact budget
+and refuses to launch when fewer than 60 seconds remain in its phase. It does
+not expand the original native deadline or change the original test.
+
+A corrected controller can use a new run and a separate repository while
+retaining the already accepted preparation. Supply all three optional freeze
+arguments together: `--parent-run`, `--parent-checkpoint`, and
+`--parent-checkpoint-sha`. The checkpoint must be the previously retained,
+hash-bound `cherri-inspector-preparation-checkpoint/1` document. This supports
+one direct continuation; recursive continuation chains are refused.
+
+The child references the exact parent compile, signing, build and device
+receipts. It verifies the original freeze and checkpoint, every parent input,
+source ancestry, the unchanged QA and fixture bytes, the compiler bytes, the
+full signing provenance, staged harness files, the complete retained app
+product set, the test specification, and the original device owner. These are
+references to earlier work; no child PASS receipts are manufactured. Adopted
+phases cannot be replayed. Boot, import, capture, inspection and native
+acceptance are never adopted.
+
+The original built harness commit and device owner source/run stay unchanged.
+The new controller commit, run and nonce are explicit. Native capture receives
+the actual built harness commit; the library binding separately records the
+compiler, built harness and controller identities. Parent sources, artifacts,
+receipts and device data must remain available and byte-identical throughout
+the continuation. Existing library absence, import identity and capture gates
+still run before any native observation is accepted.
+
+The additional Python controls use explicitly synthetic files and do not claim
+Apple observations. The Foundation witness compiles the unchanged original
+Swift timing consumer and reads the actual failed dispatch receipt plus a
+candidate receipt whose timeout is produced by the corrected caller. It does
+not invoke Shortcuts or XCTest. Native success still requires a separate
+actual import and capture.

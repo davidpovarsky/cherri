@@ -81,6 +81,14 @@ def safe_environment(environ, extra=None):
     return result
 
 
+def import_dispatch_timeout(remaining_seconds):
+    # The unchanged native DifferentialImportTiming consumer requires exactly
+    # DeliveryBudget.differential == 60, including while URL delivery is pending.
+    require(type(remaining_seconds) in (int, float) and math.isfinite(remaining_seconds)
+            and remaining_seconds >= 60, "IMPORT_DISPATCH_BUDGET_INSUFFICIENT")
+    return 60
+
+
 def import_command(command_id, name=FIXTURE):
     require(isinstance(command_id, str) and RUN.fullmatch(command_id), "COMMAND_ID")
     require(name == FIXTURE, "FIXTURE_NAME")

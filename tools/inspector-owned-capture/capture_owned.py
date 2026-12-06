@@ -23,9 +23,11 @@ import uuid
 from capture_contract import (
     BASE, PREFIX, FIXTURE, IMPORT_TEST, CAPTURE_TEST, GIB, RUN, COMMIT,
     admit_capacity, capture_environment, digest, finish_command, import_ack,
-    import_command, inspect_capture, now, original_json, pin, read_json, require,
+    import_command, import_dispatch_timeout, inspect_capture, now, original_json, pin, read_json, require,
     safe_environment, signing_provenance, verify_pin,
 )
+
+from capture_continuation import prepare_continuation, validate_continuation
 
 COMPILER_SHA = "a466b1cdfce679a9e87d050623ea0a05dd0b293f"
 COMPILER_BINARY_SHA = "f004beb7d4ce47a361928e60c17d5f1fc0d9a0c6f936e442139c32749a8ef157"
@@ -64,7 +66,8 @@ def module(root, name):
     return value
 
 
-def freeze(repository, run_root, claim_path):
+def freeze(repository, run_root, claim_path, *, parent_run=None,
+           parent_checkpoint=None, parent_checkpoint_sha=None):
     repository, run_root = no_symlink(repository), no_symlink(run_root)
     claim = read_json(claim_path)
     require(claim.get("schema") == "cherri-owned-inspector-allocation/1",
@@ -92,7 +95,6 @@ def freeze(repository, run_root, claim_path):
     compiler = pin(claim["compilerBinary"])
     require(compiler["sha256"] == COMPILER_BINARY_SHA, "COMPILER_BINARY_HASH")
     require(not run_root.exists(), "RUN_CREATE_ONLY")
-    run_root.mkdir(mode=0o700)
     frozen = {"schema": "cherri-owned-capture-frozen/1", "createdUTC": now(),
               "sourceCommit": source, "originalHarnessSourceCommit": BASE,
               "builtHarnessCommitSha": source, "controllerCommitSha": source,
@@ -102,6 +104,18 @@ def freeze(repository, run_root, claim_path):
               "runNonce": "inspect-" + uuid.uuid4().hex,
               "allocation": claim, "allocationOriginal": pin(claim_path),
               "inputs": files, "runtimeExecutionAllowed": False}
+    continuation_args = (parent_run, parent_checkpoint, parent_checkpoint_sha)
+    require(all(value is None for value in continuation_args)
+            or all(value is not None for value in continuation_args), "CONTINUATION_ARGUMENTS")
+    if parent_run is not None:
+        checkpoint = pin(no_symlink(parent_checkpoint))
+        require(re.fullmatch(r"[0-9a-f]{64}", parent_checkpoint_sha)
+                and checkpoint["sha256"] == parent_checkpoint_sha, "CONTINUATION_CHECKPOINT_HASH")
+        reference = prepare_continuation(frozen, no_symlink(parent_run), checkpoint,
+            load_parent=load_frozen, previous=previous, git=git)
+        frozen["continuation"] = reference
+        frozen["builtHarnessCommitSha"] = reference["builtHarnessCommitSha"]
+    run_root.mkdir(mode=0o700)
     original_json(run_root / "freeze.json", frozen)
     return frozen
 
@@ -119,6 +133,8 @@ def load_frozen(run_root):
         verify_pin(item)
     verify_pin(f["compiler"])
     verify_pin(f["allocationOriginal"])
+    if "continuation" in f:
+        validate_continuation(f, load_parent=load_frozen, previous=previous, git=git)
     return f, root
 
 
@@ -128,6 +144,13 @@ def previous(run_root, phase, *, allow_failed=False):
         item = read_json(path)
         if item.get("status") == "COMPLETED" or allow_failed:
             rows.append((path, item))
+    manifest = run_root / "freeze.json"
+    reference = read_json(manifest).get("continuation") if manifest.exists() else None
+    if reference is not None and phase in reference["phases"]:
+        load_frozen(run_root)
+        require(not rows and not allow_failed, "PREREQUISITE_AMBIGUOUS")
+        path = verify_pin(reference["phases"][phase])
+        return path, read_json(path)
     require(rows, "PREREQUISITE_MISSING_" + phase.upper())
     if not allow_failed:
         require(len(rows) == 1, "PREREQUISITE_AMBIGUOUS")
@@ -214,9 +237,15 @@ def selected_device(frozen, root, run_root, directory, label):
     _, device = previous(run_root, "device")
     lease = read_json(verify_pin(device["result"]["ownerRecord"]))
     inventories = inventory(directory, label)
+    source, owner_run = frozen["sourceCommit"], frozen["runId"]
+    if "continuation" in frozen:
+        source = frozen["continuation"]["deviceOwnerSourceCommit"]
+        owner_run = frozen["continuation"]["deviceOwnerRunId"]
+    require(device["sourceCommit"] == source and device["runId"] == owner_run,
+            "DEVICE_OWNER_RECEIPT_IDENTITY")
     selected = module(root, "owned_simulator_selection").select_owned(
         lease, inventories["runtimes"], inventories["deviceTypes"],
-        inventories["devices"], frozen["sourceCommit"], frozen["runId"], "ipad-default")
+        inventories["devices"], source, owner_run, "ipad-default")
     require(selected["udid"] == device["result"]["udid"], "DEVICE_CREATION_IDENTITY")
     return selected["udid"]
 
@@ -285,7 +314,7 @@ def import_fixture(frozen, root, run_root, directory):
             command = import_command("import-" + uuid.uuid4().hex)
             dispatch_path = ui / ("dispatch-" + command["id"] + ".json")
             helper.command(["xcrun", "simctl", "openurl", udid, signed.as_uri()],
-                timeout=min(120, remaining()), receipt_path=dispatch_path,
+                timeout=import_dispatch_timeout(remaining()), receipt_path=dispatch_path,
                 on_started=lambda: helper.atomic_json(ui / "command.json", command))
             ack = helper.wait_file(ui / ("ack-" + command["id"] + ".json"), remaining(), process)
             import_ack(ack, command)
@@ -318,6 +347,8 @@ def import_fixture(frozen, root, run_root, directory):
 
 def phase(frozen, root, run_root, name, attempt, admission_path):
     require(name in PHASES and re.fullmatch(r"[0-9]{2}", attempt), "PHASE_ARGUMENT")
+    require(name not in frozen.get("continuation", {}).get("phases", {}),
+            "ACCEPTED_PHASE_REPLAY")
     for path in run_root.glob("phase-" + name + "-*/receipt.json"):
         require(read_json(path).get("status") != "COMPLETED", "ACCEPTED_PHASE_REPLAY")
     directory = run_root / ("phase-" + name + "-" + attempt)
@@ -441,7 +472,7 @@ def phase(frozen, root, run_root, name, attempt, admission_path):
             args = xctest_arguments(run_root, udid, CAPTURE_TEST, directory / "Capture.xcresult")
             receipt["result"] = {"udid": udid, "editorDirectory": str(output)}
             process, _ = run_process(args, directory, "capture", BUDGETS[name],
-                extra=capture_environment(output, frozen["runNonce"], frozen["sourceCommit"]), allowed=(0, 65))
+                extra=capture_environment(output, frozen["runNonce"], frozen["builtHarnessCommitSha"]), allowed=(0, 65))
             receipt["xctestExitCode"] = process["exitCode"]
             receipt["result"] = {"udid": udid, "editorDirectory": str(output)}
             observed = inspect_capture(output, nonce=frozen["runNonce"])
@@ -484,6 +515,9 @@ def main():
     p.add_argument("--repository", required=True)
     p.add_argument("--run-root", required=True)
     p.add_argument("--allocation", required=True)
+    p.add_argument("--parent-run")
+    p.add_argument("--parent-checkpoint")
+    p.add_argument("--parent-checkpoint-sha")
     p = sub.add_parser("phase")
     p.add_argument("phase", choices=PHASES)
     p.add_argument("--run-root", required=True)
@@ -491,7 +525,9 @@ def main():
     p.add_argument("--admission", required=True)
     args = parser.parse_args()
     if args.command == "freeze":
-        value = freeze(Path(args.repository), Path(args.run_root), Path(args.allocation))
+        value = freeze(Path(args.repository), Path(args.run_root), Path(args.allocation),
+            parent_run=args.parent_run, parent_checkpoint=args.parent_checkpoint,
+            parent_checkpoint_sha=args.parent_checkpoint_sha)
         print(json.dumps({"sourceCommit": value["sourceCommit"], "runId": value["runId"],
                           "inputs": len(value["inputs"])}))
     else:
