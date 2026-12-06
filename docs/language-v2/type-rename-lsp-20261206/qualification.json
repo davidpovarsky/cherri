@@ -1,0 +1,937 @@
+{
+  "schemaVersion": 1,
+  "status": "ACCEPTED_SCOPED_COMPONENT",
+  "base": "59f551beba35082d64e68c567fbdfcced6e0468a",
+  "sourceManifestSHA256": "58889add891665e9c97fe898e8cee7730e29cfef56c720fe1841f998b24d3239",
+  "testQualification": {
+    "schemaVersion": 1,
+    "at": "2026-12-06T06:21:42.921294+00:00",
+    "counting": "Latest observed named parent/subtest outcomes across original separate bounded cohorts; not one combined run.",
+    "acceptedIdentityCount": 113,
+    "newIdentityCount": 84,
+    "originalCompatibilityIdentityCount": 29,
+    "newTopLevelMethods": [
+      "TestNEXTLSPTypeRenameAuthorizedModules",
+      "TestNEXTLSPTypeRenameClampedPositionCannotSelectSymbol",
+      "TestNEXTLSPTypeRenameDocumentIsolation",
+      "TestNEXTLSPTypeRenameExplicitProtocol",
+      "TestNEXTLSPTypeRenameMalformedRequests",
+      "TestNEXTLSPTypeRenameNotificationsAndShutdown",
+      "TestNEXTLSPTypeRenameSemanticRefusals",
+      "TestNEXTLSPTypeRenameStandardRouteUnchanged",
+      "TestNEXTLSPTypeRenameVersionLifecycle"
+    ],
+    "originalCompatibilityTopLevelMethods": [
+      "TestLSPServerInitializeAndDidOpen",
+      "TestP15E06EditedSourceRecovery",
+      "TestP15E06UTF16FramedProtocol",
+      "TestP15RP38MalformedFramingFailsWithoutPanic",
+      "TestP15RP38ProtocolIDsAndNotifications",
+      "TestP15RP38ProtocolMethodsAndNull",
+      "TestP15RP38WriteFailuresAreObserved"
+    ],
+    "cohorts": [
+      {
+        "name": "baseline01",
+        "receiptSHA256": "d2f965aa6bf9f3cbfd2b368bba064e860b735cbc0182ba4e8f2b9864ce71b2e6",
+        "stdoutSHA256": "55336ecc1b62b66bc949c2c21e48313e1cb4521da4afde44a6dc085ce2a93d49",
+        "sourceArchiveSHA256": "f6318c49c38a32bd25bdbe1a2c898d1bfc07cf27ca6bac24c7ef74dd5e2b0fec",
+        "sourceManifestSHA256": "addf02e90bfa57ab016c6502a4c8f2d3f2ddba0ef058bbc1e706e7fbac8516ef",
+        "exitCode": 1,
+        "namedEventCounts": {
+          "run": 3,
+          "pass": 0,
+          "fail": 3,
+          "skip": 0
+        },
+        "inputsUnchanged": true,
+        "unterminated": []
+      },
+      {
+        "name": "candidate01",
+        "receiptSHA256": "35e31f7cf60b870cb3002af6fed95d1839a56c167f52426517deae8ccc13d1f9",
+        "stdoutSHA256": "2f2268b51c5eedf766c01c1c72d2a4ed714b6c7295497ccd41709b0489bbb231",
+        "sourceArchiveSHA256": "317fd8a24ee7ebce823d4e45678ef57d11e7b98d5edde5604f3a2459cfb75bea",
+        "sourceManifestSHA256": "1dab8d88d143dc91c39df890477d0f914fb44cc24e04dbab82a0efe2fda0335d",
+        "exitCode": 1,
+        "namedEventCounts": {
+          "run": 83,
+          "pass": 79,
+          "fail": 4,
+          "skip": 0
+        },
+        "inputsUnchanged": true,
+        "unterminated": []
+      },
+      {
+        "name": "causal-position02",
+        "receiptSHA256": "b5264b04d3319a63e41ad02cd23f4c5759cfe16d68b541a3feeca9aa349cab9f",
+        "stdoutSHA256": "e8fb1180d78544b0c2039a7ddd680dfaac9a23115bb2b4a13fffb60b78732484",
+        "sourceArchiveSHA256": "bb3c801f4534c205399304b8433651518efcac5b0ef36ac8484c3466e161eb57",
+        "sourceManifestSHA256": "765a9286d6cfe51039cd6fd7d04490d6a87948c9bd20f87045302711bd8d2c21",
+        "exitCode": 1,
+        "namedEventCounts": {
+          "run": 1,
+          "pass": 0,
+          "fail": 1,
+          "skip": 0
+        },
+        "inputsUnchanged": true,
+        "unterminated": []
+      },
+      {
+        "name": "position-fix03",
+        "receiptSHA256": "efe4b984af7e611cb1d1e1e8f4dcd9c4f0092611b6143644c32b01511424c39a",
+        "stdoutSHA256": "e51e09d2c8a20ff9d9328adc2e3e99aab09cd3b74eb7f13b5da33266ffb85a80",
+        "sourceArchiveSHA256": "a55bf061f9a8f3cb020817ec5abd07b164ec33200b457b903d028942bbe365f7",
+        "sourceManifestSHA256": "c63db6c54f851c23a68bd25e16aa609c65e4e06540f525cafddc9443f5fa4c26",
+        "exitCode": 0,
+        "namedEventCounts": {
+          "run": 14,
+          "pass": 14,
+          "fail": 0,
+          "skip": 0
+        },
+        "inputsUnchanged": true,
+        "unterminated": []
+      },
+      {
+        "name": "compatibility04",
+        "receiptSHA256": "939a9590078359239609ea31d566946cbed6a946e52353a5fe7257b8b87351fc",
+        "stdoutSHA256": "8e2ba0bdd6d9f0339b6a84b9f32aee473630aa4b6263210b9e668e90256a9fa8",
+        "sourceArchiveSHA256": "d2738254268eb64ad667de8cb302d5c73e3214119a5c364766edc1cb891f6c10",
+        "sourceManifestSHA256": "c63db6c54f851c23a68bd25e16aa609c65e4e06540f525cafddc9443f5fa4c26",
+        "exitCode": 0,
+        "namedEventCounts": {
+          "run": 29,
+          "pass": 29,
+          "fail": 0,
+          "skip": 0
+        },
+        "inputsUnchanged": true,
+        "unterminated": []
+      }
+    ],
+    "identities": [
+      {
+        "name": "TestLSPServerInitializeAndDidOpen",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameAuthorizedModules",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameAuthorizedModules/current_overlay_and_access",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameAuthorizedModules/let_value:kit.La§bel=\"x\"",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameAuthorizedModules/let_value:kit.Mode=kit.Mode.Re§ady",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameAuthorizedModules/let_value:kit.Mode=kit.Mo§de.Ready",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameAuthorizedModules/let_value:kit.Mo§de=.Ready",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameClampedPositionCannotSelectSymbol",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameDocumentIsolation",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameExplicitProtocol",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameExplicitProtocol/alias_declaration",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameExplicitProtocol/alias_use_forward_chain",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameExplicitProtocol/emoji_combining_same_line",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameExplicitProtocol/enum_contextual_member",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameExplicitProtocol/enum_qualifier",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameExplicitProtocol/enum_spacing_no_eof_newline",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameExplicitProtocol/enum_value_shadow",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameExplicitProtocol/hebrew_crlf_value_shadow",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/above_lsp_integer",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/array_params",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/below_lsp_integer",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/boolean_version",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/decimal_version",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/empty_uri",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/fractional_character",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/fractional_line",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/fractional_version",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/missing_character",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/missing_document",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/missing_line",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/missing_name",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/missing_position",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/missing_uri",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/missing_version",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/negative_character",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/negative_line",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/null_character",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/null_document",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/null_line",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/null_name",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/null_params",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/null_position",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/null_uri",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/null_version",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/numeric_name",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/numeric_uri",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/outside_character",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/outside_line",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/overflow_version",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/split_surrogate",
+        "action": "pass",
+        "cohort": "position-fix03"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/string_version",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameMalformedRequests/unknown_uri",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameNotificationsAndShutdown",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/action",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/alias_collision",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/ambiguous",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/comment",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/empty_name",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/enum_capture",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/incomplete",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/invalid_name",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/literal",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/member",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/member_use",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/primitive",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/raw_value",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/reserved",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/unresolved",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameSemanticRefusals/value_namespace",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameStandardRouteUnchanged",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle/closed",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle/current",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle/explicit_signed_version_-1",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle/explicit_signed_version_0",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle/future",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle/ignored_old_change",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle/new_current",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle/old",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle/reopened",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle/same_name_empty_array",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle/stale_after_change",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestNEXTLSPTypeRenameVersionLifecycle/stale_reopen",
+        "action": "pass",
+        "cohort": "candidate01"
+      },
+      {
+        "name": "TestP15E06EditedSourceRecovery",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol/emoji_crlf",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol/emoji_crlf/default",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol/emoji_crlf/explicit_utf16",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol/emoji_crlf/utf8_then_utf16",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol/hebrew_lf",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol/hebrew_lf/default",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol/hebrew_lf/explicit_utf16",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol/hebrew_lf/utf8_then_utf16",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol/zwj_combining_crlf",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol/zwj_combining_crlf/default",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol/zwj_combining_crlf/explicit_utf16",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15E06UTF16FramedProtocol/zwj_combining_crlf/utf8_then_utf16",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38MalformedFramingFailsWithoutPanic",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38MalformedFramingFailsWithoutPanic/Content-Length:_-1__",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38MalformedFramingFailsWithoutPanic/Content-Length:_0__",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38MalformedFramingFailsWithoutPanic/Content-Length:_2_Content-Length:_2__{}",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38MalformedFramingFailsWithoutPanic/Content-Length:_3",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38MalformedFramingFailsWithoutPanic/Content-Length:_3__",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38MalformedFramingFailsWithoutPanic/Content-Length:_3__{}",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38MalformedFramingFailsWithoutPanic/Content-Length:_999999999999999999999__",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38MalformedFramingFailsWithoutPanic/Content-Length:_abc__",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38ProtocolIDsAndNotifications",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38ProtocolMethodsAndNull",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38WriteFailuresAreObserved",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38WriteFailuresAreObserved/error",
+        "action": "pass",
+        "cohort": "compatibility04"
+      },
+      {
+        "name": "TestP15RP38WriteFailuresAreObserved/short",
+        "action": "pass",
+        "cohort": "compatibility04"
+      }
+    ],
+    "failuresRetained": "baseline missing route 3FAIL; candidate01 79PASS4FAIL on exact-position contract; separate actual wrong-line edit 1FAIL; all original source/output artifacts retained without assertion changes.",
+    "scopeLimits": [
+      "No original PR54 155-event replay",
+      "No full179/56/native330/compiler/native/runtime gates",
+      "CLI build/stdio qualification pending separate receipt"
+    ]
+  },
+  "originalCLIBuildAndProtocol": {
+    "schemaVersion": 1,
+    "startUTC": "2026-12-06T06:21:17.418048+00:00",
+    "source": "/mnt/development/cherri-next-compiler-4343abda/type-rename-lsp-source",
+    "base": "59f551beba35082d64e68c567fbdfcced6e0468a",
+    "producerSHA256": "b6ad7c5209827f05de9e158676538ca0c3a29b0c71f7af490b53c02b2392f314",
+    "sourceManifestSHA256": "fbcf84863508094aa347ba3601f2306c9e172f7e0fc2ffb36e2ff1321ca632a9",
+    "environment": {
+      "GOTOOLCHAIN": "local",
+      "GOMAXPROCS": "2",
+      "GOCACHE": "/mnt/development/cherri-next-compiler-4343abda/type-rename-lsp-go-cache",
+      "GOMODCACHE": "/mnt/development/cherri-next-compiler-4343abda/go-mod-cache",
+      "GOFLAGS": "-mod=readonly",
+      "GOPROXY": "off"
+    },
+    "commands": [
+      {
+        "exitCode": 0,
+        "argv": [
+          "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+          "version"
+        ],
+        "startUTC": "2026-12-06T06:21:17.427312+00:00",
+        "endUTC": "2026-12-06T06:21:17.444835+00:00",
+        "elapsedSeconds": 0.017542090034112334,
+        "stdout": {
+          "path": "go-version.stdout",
+          "sha256": "07b0d66d21bcdfdc8456adcb17203f3af8656dc11549da62e6940f99b8d45444"
+        },
+        "stderr": {
+          "path": "go-version.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "exitCode": 0,
+        "argv": [
+          "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+          "build",
+          "-p",
+          "2",
+          "-o",
+          "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/cherri",
+          "."
+        ],
+        "startUTC": "2026-12-06T06:21:17.445936+00:00",
+        "endUTC": "2026-12-06T06:22:21.076965+00:00",
+        "elapsedSeconds": 63.631034898979124,
+        "stdout": {
+          "path": "build.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "build.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "exitCode": 0,
+        "argv": [
+          "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/cherri",
+          "lsp"
+        ],
+        "startUTC": "2026-12-06T06:22:21.219350+00:00",
+        "endUTC": "2026-12-06T06:22:22.088551+00:00",
+        "elapsedSeconds": 0.8692008689977229,
+        "stdout": {
+          "path": "stdio.stdout",
+          "sha256": "34d5660ab9d806c759750280cac1f0801a5bf52a364cce18b28dc193b80f96dc"
+        },
+        "stderr": {
+          "path": "stdio.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "status": "PASS",
+    "binary": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/cherri",
+      "bytes": 28383443,
+      "sha256": "c7ac5e7aa2c1bfe817b768fbd2842b2069150bab2e55a28baad942041fd115a7"
+    },
+    "verificationSHA256": "fe90d6cdef2bf5dcfbc67e7ac6117cd8a6a238d9263cf7cff3efb6d700d7285a",
+    "actualResponseCount": 21,
+    "actualEditProofs": 9,
+    "endUTC": "2026-12-06T06:22:22.094452+00:00",
+    "allSourceInputsUnchanged": true,
+    "trackedSourceStatus": " M internal/language/lsp/server.go\n?? internal/language/lsp/type_rename.go\n?? internal/language/lsp/type_rename_test.go\n"
+  },
+  "cliReceiptSHA256": "b45a05f0709f0c134800990472cca8bd5d215aac50779d2398e40bfe7ae2850a",
+  "cliVerification": {
+    "success": true,
+    "requestCount": 29,
+    "responseCount": 21,
+    "diagnosticNotifications": 5,
+    "errorCases": {
+      "split": -32602,
+      "outside": -32602,
+      "missing_version": -32602,
+      "stale": -32803,
+      "imported": -32803,
+      "stale_after_change": -32803,
+      "closed": -32602,
+      "stale_reopen": -32803,
+      "after_shutdown": -32600
+    },
+    "editProofs": [
+      {
+        "id": "alias",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/a.cherri",
+        "version": 7,
+        "editCount": 2,
+        "sourceSHA256": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+        "updatedSHA256": "d90c321730659ea59079543112ae8ef0cec720a91d9c92724b6defc46adbe1ac",
+        "updated": "/* 👩‍💻é שלום */ type שם=Text\r\nlet value:שם=\"כותרת\"\r\n",
+        "expected": "/* 👩‍💻é שלום */ type שם=Text\r\nlet value:שם=\"כותרת\"\r\n"
+      },
+      {
+        "id": "alias_repeat",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/a.cherri",
+        "version": 7,
+        "editCount": 2,
+        "sourceSHA256": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+        "updatedSHA256": "d90c321730659ea59079543112ae8ef0cec720a91d9c92724b6defc46adbe1ac",
+        "updated": "/* 👩‍💻é שלום */ type שם=Text\r\nlet value:שם=\"כותרת\"\r\n",
+        "expected": "/* 👩‍💻é שלום */ type שם=Text\r\nlet value:שם=\"כותרת\"\r\n"
+      },
+      {
+        "id": "enum",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/b.cherri",
+        "version": 9,
+        "editCount": 3,
+        "sourceSHA256": "a6d32da59a905b118b90368c8b4013cb8dd1bb17e2ff4ddeceabaddd31a7f6c9",
+        "updatedSHA256": "1733be83a73448f26e48582045b19dcc1099f898214646ceb35965a2c5cf0b6e",
+        "updated": "enum Choice{Ready=\"Mode\",Done=\"done\"}\nlet selected:Choice=Choice.Ready\n",
+        "expected": "enum Choice{Ready=\"Mode\",Done=\"done\"}\nlet selected:Choice=Choice.Ready\n"
+      },
+      {
+        "id": "enum_noop",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/b.cherri",
+        "version": 9,
+        "editCount": 0,
+        "sourceSHA256": "a6d32da59a905b118b90368c8b4013cb8dd1bb17e2ff4ddeceabaddd31a7f6c9",
+        "updatedSHA256": "a6d32da59a905b118b90368c8b4013cb8dd1bb17e2ff4ddeceabaddd31a7f6c9",
+        "updated": "enum Mode{Ready=\"Mode\",Done=\"done\"}\nlet selected:Mode=Mode.Ready\n",
+        "expected": "enum Mode{Ready=\"Mode\",Done=\"done\"}\nlet selected:Mode=Mode.Ready\n"
+      },
+      {
+        "id": "local_alias",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/main.cherri",
+        "version": 11,
+        "editCount": 2,
+        "sourceSHA256": "97887060b1e9c734fba74011c04b45fb0790fa712688129a164b2dd861630463",
+        "updatedSHA256": "8aa27abacf35c1ef9c7ce016b0a609e5b4a1b18eb3a8059a037fa09657f6baa8",
+        "updated": "import \"./kit.cherri\" as kit\ntype Title=kit.Label\nlet value:Title=\"text\"\n",
+        "expected": "import \"./kit.cherri\" as kit\ntype Title=kit.Label\nlet value:Title=\"text\"\n"
+      },
+      {
+        "id": "current",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/a.cherri",
+        "version": 8,
+        "editCount": 2,
+        "sourceSHA256": "b4292c111de8001b53f6c52e59a82f56d147380db3c802ffb4c1207923cef946",
+        "updatedSHA256": "359dfa85959be669e059ab315005c65b0d0ef6f6cbf0974fd9acdabfc152fae7",
+        "updated": "// next\r\n/* 👩‍💻é שלום */ type שם=Text\r\nlet value:שם=\"כותרת\"\r\n",
+        "expected": "// next\r\n/* 👩‍💻é שלום */ type שם=Text\r\nlet value:שם=\"כותרת\"\r\n"
+      },
+      {
+        "id": "reopened",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/a.cherri",
+        "version": 9,
+        "editCount": 2,
+        "sourceSHA256": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+        "updatedSHA256": "d90c321730659ea59079543112ae8ef0cec720a91d9c92724b6defc46adbe1ac",
+        "updated": "/* 👩‍💻é שלום */ type שם=Text\r\nlet value:שם=\"כותרת\"\r\n",
+        "expected": "/* 👩‍💻é שלום */ type שם=Text\r\nlet value:שם=\"כותרת\"\r\n"
+      },
+      {
+        "id": "noop",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/a.cherri",
+        "version": 9,
+        "editCount": 0,
+        "sourceSHA256": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+        "updatedSHA256": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+        "updated": "/* 👩‍💻é שלום */ type כותרת=Text\r\nlet value:כותרת=\"כותרת\"\r\n",
+        "expected": "/* 👩‍💻é שלום */ type כותרת=Text\r\nlet value:כותרת=\"כותרת\"\r\n"
+      },
+      {
+        "id": 9007199254740993,
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/a.cherri",
+        "version": 9,
+        "editCount": 2,
+        "sourceSHA256": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+        "updatedSHA256": "d90c321730659ea59079543112ae8ef0cec720a91d9c92724b6defc46adbe1ac",
+        "updated": "/* 👩‍💻é שלום */ type שם=Text\r\nlet value:שם=\"כותרת\"\r\n",
+        "expected": "/* 👩‍💻é שלום */ type שם=Text\r\nlet value:שם=\"כותרת\"\r\n"
+      }
+    ],
+    "fixtureFilesUnchanged": {
+      "a.cherri": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+      "b.cherri": "a6d32da59a905b118b90368c8b4013cb8dd1bb17e2ff4ddeceabaddd31a7f6c9",
+      "kit.cherri": "a8bffa32b05769f72fcda30d6b240b958440029ff1ccbe637ff24b3d678c2674",
+      "main.cherri": "97887060b1e9c734fba74011c04b45fb0790fa712688129a164b2dd861630463"
+    },
+    "standardRenameAliasStillNull": true,
+    "largeNumericIDPreserved": true,
+    "initializeUnchanged": {
+      "completionProvider": {
+        "triggerCharacters": [
+          ".",
+          ":",
+          "\""
+        ]
+      },
+      "definitionProvider": true,
+      "documentFormattingProvider": true,
+      "hoverProvider": true,
+      "positionEncoding": "utf-16",
+      "renameProvider": true,
+      "signatureHelpProvider": {
+        "triggerCharacters": [
+          "(",
+          ","
+        ]
+      },
+      "textDocumentSync": 1
+    }
+  },
+  "limits": [
+    "Explicit opt-in CLI/LSP component only",
+    "No UI/client adoption or cross-file rename",
+    "No Apple/native/full56/full179/native330/main/release gates",
+    "No prior PR54 155-event replay"
+  ],
+  "finalizedUTC": "2026-12-06T06:32:10.565377+00:00",
+  "independentReview": {
+    "path": "independent-review.json",
+    "sha256": "b8f0415a4e7f0808e7b12cdccd181b291b730a45667eaf41c1ba514cf40d4ca3",
+    "decision": "ACCEPT_SCOPED_LSP_TYPE_RENAME_SOURCE_AND_RETAINED_PROTOCOL_QUALIFICATION",
+    "reviewerExecutedProduct": false
+  },
+  "originalEvidenceArchive": {
+    "path": "original-evidence.tar.gz",
+    "bytes": 2377663,
+    "sha256": "84c079f246857ce2d9fac34aa3533dd1bb03e74589d52d91c83201705392f001"
+  },
+  "evidenceMembers": 348,
+  "rawEvidenceBytes": 9311753
+}

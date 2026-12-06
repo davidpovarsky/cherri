@@ -1,0 +1,67 @@
+[
+  {
+    "path": "internal/language/lsp/server.go",
+    "bytes": 13450,
+    "sha256": "ba92fb688c6605f1542b0f6ae7f6336cd331ac7a8a97603382ea44ab64132a90"
+  },
+  {
+    "path": "internal/language/lsp/type_rename.go",
+    "bytes": 2532,
+    "sha256": "ce0cf8902d01e7ade9657f5a8a1fc1745b02b8c3aaaea3f9af94d0519a5dcd48"
+  },
+  {
+    "path": "internal/language/lsp/type_rename_test.go",
+    "bytes": 25170,
+    "sha256": "3785bb5cc04a0d447d54caac06fcb94c1420002a1f73d2382e24b640e8f72136"
+  },
+  {
+    "path": "internal/language/lsp/position_wire.go",
+    "bytes": 1664,
+    "sha256": "e3a919a04c60a5880b74323f8c12218f1848c7f1d50fdb138e48b3a16637481f"
+  },
+  {
+    "path": "internal/language/service/type_rename.go",
+    "bytes": 19183,
+    "sha256": "1ce07a77aecb0aada22401b97686aa1d8a886b3412b3cc4f2c6daba1f70255c8"
+  },
+  {
+    "path": "internal/language/service/service.go",
+    "bytes": 33872,
+    "sha256": "16342d6f4b3ddaef5044289b67f8114a47a8c7fb5cb785cc64c2fe7c0d201886"
+  },
+  {
+    "path": "internal/language/service/semantic_symbols.go",
+    "bytes": 5904,
+    "sha256": "06bbb7b6b82fc2d7ef3a1b88fd60704500ce36f326614f0855a17af1113e60c4"
+  },
+  {
+    "path": "internal/language/service/type_alias_symbols.go",
+    "bytes": 15216,
+    "sha256": "20567cc387e0d9227b27a07a8cac65cd40845b85191c871a4ae248f928dfed55"
+  },
+  {
+    "path": "internal/language/service/module_enums.go",
+    "bytes": 17443,
+    "sha256": "d5fa23bff076e8af0e2b5feb4b98d9b747bc3ddd599c90e8c85b354b7561ba96"
+  },
+  {
+    "path": "mobile_language_service.go",
+    "bytes": 6354,
+    "sha256": "4169c8d5cafb7dc8976bb3d0a1ee3a9cf769a6fd20309e6f8ada13d57f519f55"
+  },
+  {
+    "path": "language_cli_adapter.go",
+    "bytes": 15964,
+    "sha256": "94b4fd6ab51b679de2dc0a24dce867a6f4fc23a7fa158be5f96d0da7718d2058"
+  },
+  {
+    "path": "internal/language/service/context_position.go",
+    "bytes": 1315,
+    "sha256": "28db417692f05518a177400ca700d3ae655651ad35cfcdd390a6cae398d8e1d7"
+  },
+  {
+    "path": "internal/language/source/span.go",
+    "bytes": 7597,
+    "sha256": "3abfacae149d79bec6a094c39e34fa5ee3f97c680a3e5b587e0a45eaf540fab6"
+  }
+]
