@@ -601,3 +601,15 @@ controls 2 PASS. Original failures and exact source hashes are retained. No
 new live AX, Apple/device or project acceptance. Independent source review
 closed; primary fingerprint-manifest integration remains with its owner.
 [Behavior, exact qualification and limits](docs/apple-runtime/shortcuts-simulator-qa/inspector-identity-mapping-20261205/README.md).
+
+
+## 2026-12-06 — Inspector delayed-launch observation
+
+The original native witness reached its image launch about 4.908 seconds after
+dispatch, after the diagnostic's one-second PID search had already ended.
+The observer now searches within the existing 12/16-second envelope, reserves
+the original sampling/cleanup budget, and verifies complete executable identity
+with kernel creation time before sampling. Twelve portable controls and a
+read-only Darwin identity check passed; the original witness and acceptance
+guards are unchanged. Native stack evidence and Apple AX acceptance remain open.
+See tools/inspector-native-diagnostics/routing-qualification.json.

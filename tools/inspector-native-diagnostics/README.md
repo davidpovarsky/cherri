@@ -48,3 +48,43 @@ retention of a failed sample without shortening the native process, and a single
 unique sample with exact retained bytes. These are not Apple observations.
 Receipt and source hashes are in `qualification.json`. The original witness,
 verifier, collector, generated Swift harness and all old tests remain unchanged.
+
+## Delayed simulator launch correction
+
+The original phase timed out with exit 143 and no sample. Its preserved kernel
+and simulator log records show that the dispatch began at 19:15:35.776 UTC on
+2026-12-06, while the exact witness image reached the launch path at
+19:15:40.685 UTC, about 4.908 seconds later. The original observer stopped
+searching after one second. The log establishes that observation defect; it
+does not establish the native call responsible for the timeout.
+
+The corrected observer searches for seven seconds within the same twelve-second
+native cap. Five seconds remain reserved for the original three-second sampler
+cap and its two one-second cleanup waits. The sixteen-second whole envelope,
+original executable and input pins, device admission, lease checks, one-shot
+sampling, and every acceptance flag are unchanged.
+
+Each scan now records its actual timestamp. Before sampling, the uniquely
+matched executable must have the caller's UID and a kernel creation time no
+earlier than this dispatch. Two immediate identity reads must agree. Each read
+binds the complete path to matching kernel PID, UID and creation-time records.
+A reused PID, a different image, unreadable identity, pre-existing process,
+ambiguous match or exhausted sampling reserve refuses sampling. There is no
+fallback to a process name or a guessed PID.
+
+The public Darwin proc_bsdinfo interface and PROC_PIDTBSDINFO selector were
+checked against the installed macOS SDK and Apple's published source:
+https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/proc_info.h
+
+The twelve portable controls in routing-qualification.json include the original
+six unchanged test methods and six new routing/identity controls. The delayed
+launch case failed against the original implementation, then passed against the
+correction. These use synthetic inventories and real isolated Python children;
+they are not Apple workflow evidence. A separate read-only check on macOS
+verified the 136-byte ABI and stable kernel identity against the observer's own
+PID, UID and ps executable path. Python's launcher path differed from its loaded
+image, so an initial comparison with sys.executable was rejected and retained.
+
+No witness was invoked for this correction at the source qualification point.
+The native timeout, copied-model gate and genuine Apple AX acceptance remain
+open until the original guarded native phase records new evidence.

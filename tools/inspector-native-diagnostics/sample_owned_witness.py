@@ -97,6 +97,59 @@ def exact_processes(executable):
     return {"matchingPIDs": sorted(matches), "unreadablePIDs": sorted(unreadable)}
 
 
+class ProcBSDInfo(ctypes.Structure):
+    """Public Darwin proc_bsdinfo layout from the installed macOS SDK."""
+    _fields_ = (
+        [(name, ctypes.c_uint32) for name in
+         ("flags", "status", "exit_status", "pid", "ppid", "uid", "gid",
+          "ruid", "rgid", "saved_uid", "saved_gid", "reserved")]
+        + [("command", ctypes.c_char * 16), ("name", ctypes.c_char * 32)]
+        + [(name, ctypes.c_uint32) for name in
+           ("files", "pgid", "job_count", "terminal", "terminal_pgid")]
+        + [("nice", ctypes.c_int32), ("start_seconds", ctypes.c_uint64),
+           ("start_microseconds", ctypes.c_uint64)]
+    )
+
+
+def process_identity(pid):
+    """Read path and kernel start time twice; never identify by display name."""
+    require(ctypes.sizeof(ProcBSDInfo) == 136, "PROCESS_ABI_SIZE")
+    lib = ctypes.CDLL("/usr/lib/libproc.dylib", use_errno=True)
+    lib.proc_pidinfo.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_uint64,
+                                ctypes.c_void_p, ctypes.c_int]
+    lib.proc_pidinfo.restype = ctypes.c_int
+    lib.proc_pidpath.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_uint32]
+    lib.proc_pidpath.restype = ctypes.c_int
+
+    def read():
+        info = ProcBSDInfo()
+        count = lib.proc_pidinfo(pid, 3, 0, ctypes.byref(info), ctypes.sizeof(info))
+        require(count == ctypes.sizeof(info) and info.pid == pid
+                and info.start_seconds > 0 and info.start_microseconds < 1_000_000,
+                "PROCESS_IDENTITY_UNREADABLE")
+        return info
+
+    first = read()
+    buffer = ctypes.create_string_buffer(4096)
+    require(lib.proc_pidpath(pid, buffer, len(buffer)) > 0,
+            "PROCESS_EXECUTABLE_UNREADABLE")
+    second = read()
+    key = lambda i: (i.pid, i.uid, i.start_seconds, i.start_microseconds)
+    require(key(first) == key(second), "PROCESS_IDENTITY_CHANGED_DURING_READ")
+    return {"pid": second.pid, "executable": os.fsdecode(buffer.value),
+            "uid": second.uid, "parentPID": second.ppid,
+            "processGroupID": second.pgid,
+            "startSeconds": second.start_seconds,
+            "startMicroseconds": second.start_microseconds}
+
+
+def valid_identity(identity, pid, executable, dispatch_microseconds):
+    return (identity["pid"] == pid and identity["executable"] == str(executable)
+            and identity["uid"] == os.geteuid()
+            and identity["startSeconds"] * 1_000_000
+            + identity["startMicroseconds"] >= dispatch_microseconds)
+
+
 def stop_owned(process):
     if process.poll() is None:
         os.killpg(process.pid, signal.SIGTERM)
@@ -137,6 +190,12 @@ def diagnose(argv, executable, out, *, inventory=exact_processes,
     native.mkdir()
     started, clock = now(), time.monotonic()
     deadline = clock + native_seconds
+    dispatch_microseconds = time.time_ns() // 1000
+    # At the production 12 s cap, reserve 3 s for sample and its original
+    # two 1 s cleanup waits. Discovery therefore spans 7 s, not just 1 s.
+    # The smaller injected budget is solely for portable lifetime controls.
+    sampling_reserve = min(5.0, native_seconds / 2)
+    discovery_deadline = deadline - sampling_reserve
     observations, sample, own_pid = [], None, None
     timed_out = False
     with (native / "stdout.original.log").open("xb") as stdout, \
@@ -144,17 +203,41 @@ def diagnose(argv, executable, out, *, inventory=exact_processes,
         process = subprocess.Popen(argv, stdout=stdout, stderr=stderr,
                                    start_new_session=True)
         try:
-            # Discover only during the first second. Sampling is never retried.
-            discovery_deadline = min(clock + 1, deadline)
+            # simctl can reach the witness after the old one-second search.
+            # Observe within the existing envelope, keeping sampling one-shot.
             while process.poll() is None and time.monotonic() < discovery_deadline:
                 current = inventory(executable)
-                observations.append(current)
+                observations.append({**current, "observedUTC": now(),
+                                     "elapsedSeconds": time.monotonic() - clock})
                 matches = current["matchingPIDs"]
                 if len(matches) > 1:
                     sample = {"status": "REFUSED_AMBIGUOUS_EXECUTABLE", "pids": matches}
                     break
                 if len(matches) == 1:
-                    own_pid = matches[0]
+                    if time.monotonic() >= discovery_deadline:
+                        sample = {"status": "INSUFFICIENT_SAMPLE_BUDGET"}
+                        break
+                    pid = matches[0]
+                    try:
+                        identity = process_identity(pid)
+                        if not valid_identity(identity, pid, executable, dispatch_microseconds):
+                            sample = {"status": "REFUSED_WITNESS_IDENTITY",
+                                      "identity": identity}
+                            break
+                        confirmed = process_identity(pid)
+                        if confirmed != identity:
+                            sample = {"status": "REFUSED_CHANGED_IDENTITY",
+                                      "identity": identity, "confirmedIdentity": confirmed}
+                            break
+                    except Exception as error:
+                        sample = {"status": "REFUSED_UNREADABLE_IDENTITY",
+                                  "errorType": type(error).__name__, "error": str(error)}
+                        break
+                    if time.monotonic() >= discovery_deadline:
+                        sample = {"status": "INSUFFICIENT_SAMPLE_BUDGET",
+                                  "identity": identity}
+                        break
+                    own_pid = pid
                     sample_dir = out / "sample"
                     sample_dir.mkdir()
                     sample_argv = ["/usr/bin/sample", str(own_pid), "1", "5",
@@ -162,7 +245,8 @@ def diagnose(argv, executable, out, *, inventory=exact_processes,
                     try:
                         result = sample_runner(sample_argv, sample_dir,
                                                min(3, max(0.01, deadline - time.monotonic())))
-                        sample = {"status": "PROCESS_RECORDED", "process": result}
+                        sample = {"status": "PROCESS_RECORDED", "process": result,
+                                  "identity": identity, "confirmedIdentity": confirmed}
                         sample_path = sample_dir / "sample.original.txt"
                         if sample_path.exists():
                             sample["artifact"] = pin(sample_path)
@@ -183,11 +267,14 @@ def diagnose(argv, executable, out, *, inventory=exact_processes,
             stop_owned(process)
     after = inventory(executable)
     result = {
-        "schema": "cherri-original-witness-stack-diagnostic/1",
+        "schema": "cherri-original-witness-stack-diagnostic/2",
         "startedUTC": started, "completedUTC": now(),
         "argv": argv, "nativePID": process.pid, "sampledPID": own_pid,
         "nativeTimeoutSeconds": native_seconds,
         "wholeBudgetSeconds": WHOLE_SECONDS,
+        "discoveryBudgetSeconds": native_seconds - sampling_reserve,
+        "samplingAndCleanupReserveSeconds": sampling_reserve,
+        "dispatchEpochMicroseconds": dispatch_microseconds,
         "elapsedSeconds": time.monotonic() - clock,
         "exitCode": process.returncode, "timedOut": timed_out,
         "parentReaped": process.poll() is not None,
