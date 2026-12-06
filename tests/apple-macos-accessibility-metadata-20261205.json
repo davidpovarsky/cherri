@@ -1,0 +1,1307 @@
+{
+  "actions" : [
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAccessibilityKeyboardIntent",
+      "isMissing" : false,
+      "outputName" : "Set Accessibility Keyboard",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAlternatePointerActionsIntent",
+      "isMissing" : false,
+      "outputName" : "Set Alternative Pointer Actions",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAudioDescriptionsIntent",
+      "isMissing" : false,
+      "outputName" : "Set Audio Descriptions",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 1,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleBackgroundSoundsIntent",
+      "isMissing" : false,
+      "outputName" : "Toggle Background Sounds",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleCaptionsIntent",
+      "isMissing" : false,
+      "outputName" : "Set Closed Captions+SDH",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 1,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleClassicInvertIntent",
+      "isMissing" : false,
+      "outputName" : "Set Classic Invert",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleColorFiltersIntent",
+      "isMissing" : false,
+      "outputName" : "Set Colour Filters",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleContrastIntent",
+      "isMissing" : false,
+      "outputName" : "Set Increase Contrast",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 1,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleFullKeyboardAccessIntent",
+      "isMissing" : false,
+      "outputName" : "Set Full Keyboard Access",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+      "isMissing" : false,
+      "outputName" : "Set Head Pointer",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTextIntent",
+      "isMissing" : false,
+      "outputName" : "Set Hover Text",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTypingIntent",
+      "isMissing" : false,
+      "outputName" : "Set Hover Typing",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveCaptionsIntent",
+      "isMissing" : false,
+      "outputName" : "Set Live Captions",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveSpeechIntent",
+      "isMissing" : false,
+      "outputName" : "Set Live Speech",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMonoAudioIntent",
+      "isMissing" : false,
+      "outputName" : "Set Mono Audio",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 1,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMotionCuesIntent",
+      "isMissing" : false,
+      "outputName" : "Set Motion Cues",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMouseKeysIntent",
+      "isMissing" : false,
+      "outputName" : "Set Mouse Keys",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleReduceMotionIntent",
+      "isMissing" : false,
+      "outputName" : "Set Reduce Motion",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSlowKeysIntent",
+      "isMissing" : false,
+      "outputName" : "Set Slow Keys",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSmartInvertIntent",
+      "isMissing" : false,
+      "outputName" : "Set Smart Invert",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 1,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleStickyKeysIntent",
+      "isMissing" : false,
+      "outputName" : "Set Sticky Keys",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 0,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSwitchControlIntent",
+      "isMissing" : false,
+      "outputName" : "Set Switch Control",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 1,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleTransparencyIntent",
+      "isMissing" : false,
+      "outputName" : "Set Reduce Transparency",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 1,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceControlIntent",
+      "isMissing" : false,
+      "outputName" : "Set Voice Control",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 1,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceOverIntent",
+      "isMissing" : false,
+      "outputName" : "Set VoiceOver",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 1,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleZoomIntent",
+      "isMissing" : false,
+      "outputName" : "Set Zoom",
+      "outputTypes" : [
+
+      ],
+      "parameters" : [
+        {
+          "class" : "WFCustomIntentEnumerationParameter",
+          "default" : "turn",
+          "enumStates" : null,
+          "key" : "operation",
+          "singleStateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : 1,
+          "enumStates" : null,
+          "key" : "state",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "enumStates" : null,
+          "key" : "ShowWhenRun",
+          "singleStateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    }
+  ],
+  "provider" : "WFIntentActionProvider",
+  "requested" : [
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAccessibilityKeyboardIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAlternatePointerActionsIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAudioDescriptionsIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleBackgroundSoundsIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleCaptionsIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleClassicInvertIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleColorFiltersIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleContrastIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleFullKeyboardAccessIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTextIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTypingIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveCaptionsIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveSpeechIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMonoAudioIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMotionCuesIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMouseKeysIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleReduceMotionIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSlowKeysIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSmartInvertIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleStickyKeysIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSwitchControlIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleTransparencyIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceControlIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceOverIntent",
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleZoomIntent"
+  ]
+}

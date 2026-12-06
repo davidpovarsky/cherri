@@ -1,0 +1,135 @@
+{
+  "catalog_count": 587,
+  "commands": [
+    {
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "build",
+        "-p",
+        "1",
+        "-o",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/bin/cherri-catalog-01",
+        "."
+      ],
+      "end": "2026-12-05T23:47:36.158642+00:00",
+      "exit": 0,
+      "name": "build",
+      "start": "2026-12-05T23:46:13.911541+00:00"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/bin/cherri-catalog-01",
+        "--actions-json"
+      ],
+      "end": "2026-12-05T23:47:36.911430+00:00",
+      "exit": 0,
+      "name": "catalog",
+      "start": "2026-12-05T23:47:36.158835+00:00"
+    },
+    {
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "run",
+        "-p",
+        "1",
+        "./tools/language-schema",
+        "--catalog-file=/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/candidate-build-01/catalog.stdout"
+      ],
+      "end": "2026-12-05T23:47:39.064534+00:00",
+      "exit": 0,
+      "name": "schema",
+      "start": "2026-12-05T23:47:36.911494+00:00"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "end": "2026-12-05T23:47:39.222817+00:00",
+      "exit": 0,
+      "name": "diff-check",
+      "start": "2026-12-05T23:47:39.064570+00:00"
+    }
+  ],
+  "files": {
+    "build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalog.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalog.stdout": {
+      "bytes": 298801,
+      "sha256": "61fced8beb083a8f33a64ccf876b92d245bdb7cb13e31eeec51748a647a85032"
+    },
+    "diff-check.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "diff-check.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "schema.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "schema.stdout": {
+      "bytes": 107,
+      "sha256": "444820a9957b7ee09553bee833bae9e66e396b2f93a6c8563d343ae2c80d6141"
+    }
+  },
+  "generated_sha256": "31a37e27f3175d1ce2236e7bf77f3f35db3accbc3de9dbdd6469add41ac69c52",
+  "new_names": [
+    "setMacAccessibilityKeyboard",
+    "setMacAlternatePointerActions",
+    "setMacAudioDescriptions",
+    "setMacBackgroundSounds",
+    "setMacCaptions",
+    "setMacClassicInvert",
+    "setMacColorFilters",
+    "setMacContrast",
+    "setMacFullKeyboardAccess",
+    "setMacHeadPointer",
+    "setMacHoverText",
+    "setMacHoverTyping",
+    "setMacLiveCaptions",
+    "setMacLiveSpeech",
+    "setMacMonoAudio",
+    "setMacMotionCues",
+    "setMacMouseKeys",
+    "setMacReduceMotion",
+    "setMacReduceTransparency",
+    "setMacSlowKeys",
+    "setMacSmartInvert",
+    "setMacStickyKeys",
+    "setMacSwitchControl",
+    "setMacVoiceControl",
+    "setMacVoiceOver",
+    "setMacZoom"
+  ],
+  "prior_catalog_unchanged": true,
+  "removed_names": [],
+  "source_pins": {
+    "action.go": "c22ea9b1c7c749bfd5dcf9cf684ba3f6d29f0d5fd3a39cd62fa5ab3569dbe39d",
+    "actions_macos_accessibility_sirikit.go": "24f5cab59288746f01ada4874af9284345f7123125a3304027bc709146e7e7b9",
+    "actions_std.go": "47ac77034e6e3a327c8fd2ed3c578d07c637471d4031bb00426286eac8b6e331",
+    "derived_uuid_test.go": "818bed8e5c4f9b9004a7d74931fc412b59c728843a61b97c6ebe22ac3799aeb7",
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+    "internal/language/analysis/analyzer.go": "91e663126171c08dafabedf6a50344698b51b2275386c80d8421899c534ba2ce",
+    "macos_accessibility_sirikit_test.go": "c385534b830799464517ea63e82e7caf0f60f0114412dc149002bdfff9e9a9d3",
+    "semantic_import_planner.go": "d63b31f2edfcd6ed843a76a381f4462b48beb083eb45dc94a01b961ff888bce6",
+    "tests/apple-macos-accessibility-metadata-20261205.json": "dead5a5a8d971354f8a76f9cad3abb6ec8a0c35da8f129fc59cbc9eb797be976",
+    "tests/apple-macos-accessibility-source-20261205.json": "a6cf8be126500531a93caa7a6a8e975a8a97569cf52ff7c3854d076356886357",
+    "text_parameter_codec.go": "7b2447d6eca12bce6a121e6f9621b4ae8e5e7f17d944fe3ed788c97024164c1f",
+    "tools/language-schema/main.go": "dcf90f5e01f5ad4d1882fb5a57b57a1cfe5f0dc1b05daab25a7c9d57e02ae123"
+  },
+  "source_unchanged": true
+}

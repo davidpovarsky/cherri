@@ -75,6 +75,58 @@ func actionInstanceUUID() map[string]any {
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
+	"setMacAccessibilityKeyboard": newMacOSAccessibilitySiriKitAction(
+		"UAToggleAccessibilityKeyboardIntent", "Set Accessibility Keyboard"),
+	"setMacAlternatePointerActions": newMacOSAccessibilitySiriKitAction(
+		"UAToggleAlternatePointerActionsIntent", "Set Alternative Pointer Actions"),
+	"setMacAudioDescriptions": newMacOSAccessibilitySiriKitAction(
+		"UAToggleAudioDescriptionsIntent", "Set Audio Descriptions"),
+	"setMacBackgroundSounds": newMacOSAccessibilitySiriKitAction(
+		"UAToggleBackgroundSoundsIntent", "Toggle Background Sounds"),
+	"setMacCaptions": newMacOSAccessibilitySiriKitAction(
+		"UAToggleCaptionsIntent", "Set Closed Captions+SDH"),
+	"setMacClassicInvert": newMacOSAccessibilitySiriKitAction(
+		"UAToggleClassicInvertIntent", "Set Classic Invert"),
+	"setMacColorFilters": newMacOSAccessibilitySiriKitAction(
+		"UAToggleColorFiltersIntent", "Set Colour Filters"),
+	"setMacContrast": newMacOSAccessibilitySiriKitAction(
+		"UAToggleContrastIntent", "Set Increase Contrast"),
+	"setMacFullKeyboardAccess": newMacOSAccessibilitySiriKitAction(
+		"UAToggleFullKeyboardAccessIntent", "Set Full Keyboard Access"),
+	"setMacHeadPointer": newMacOSAccessibilitySiriKitAction(
+		"UAToggleHeadPointerIntent", "Set Head Pointer"),
+	"setMacHoverText": newMacOSAccessibilitySiriKitAction(
+		"UAToggleHoverTextIntent", "Set Hover Text"),
+	"setMacHoverTyping": newMacOSAccessibilitySiriKitAction(
+		"UAToggleHoverTypingIntent", "Set Hover Typing"),
+	"setMacLiveCaptions": newMacOSAccessibilitySiriKitAction(
+		"UAToggleLiveCaptionsIntent", "Set Live Captions"),
+	"setMacLiveSpeech": newMacOSAccessibilitySiriKitAction(
+		"UAToggleLiveSpeechIntent", "Set Live Speech"),
+	"setMacMonoAudio": newMacOSAccessibilitySiriKitAction(
+		"UAToggleMonoAudioIntent", "Set Mono Audio"),
+	"setMacMotionCues": newMacOSAccessibilitySiriKitAction(
+		"UAToggleMotionCuesIntent", "Set Motion Cues"),
+	"setMacMouseKeys": newMacOSAccessibilitySiriKitAction(
+		"UAToggleMouseKeysIntent", "Set Mouse Keys"),
+	"setMacReduceMotion": newMacOSAccessibilitySiriKitAction(
+		"UAToggleReduceMotionIntent", "Set Reduce Motion"),
+	"setMacSlowKeys": newMacOSAccessibilitySiriKitAction(
+		"UAToggleSlowKeysIntent", "Set Slow Keys"),
+	"setMacSmartInvert": newMacOSAccessibilitySiriKitAction(
+		"UAToggleSmartInvertIntent", "Set Smart Invert"),
+	"setMacStickyKeys": newMacOSAccessibilitySiriKitAction(
+		"UAToggleStickyKeysIntent", "Set Sticky Keys"),
+	"setMacSwitchControl": newMacOSAccessibilitySiriKitAction(
+		"UAToggleSwitchControlIntent", "Set Switch Control"),
+	"setMacReduceTransparency": newMacOSAccessibilitySiriKitAction(
+		"UAToggleTransparencyIntent", "Set Reduce Transparency"),
+	"setMacVoiceControl": newMacOSAccessibilitySiriKitAction(
+		"UAToggleVoiceControlIntent", "Set Voice Control"),
+	"setMacVoiceOver": newMacOSAccessibilitySiriKitAction(
+		"UAToggleVoiceOverIntent", "Set VoiceOver"),
+	"setMacZoom": newMacOSAccessibilitySiriKitAction(
+		"UAToggleZoomIntent", "Set Zoom"),
 	"setWatchAlwaysOn": newAppleWatchSiriKitAction(
 		"NPRFSetAlwaysOnIntent", "Set Always On",
 		"Sets or toggles Always On display on the paired Apple Watch. State applies to the set operation.", true),

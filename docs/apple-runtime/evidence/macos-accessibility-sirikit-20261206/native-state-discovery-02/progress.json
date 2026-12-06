@@ -1,0 +1,154 @@
+{
+  "completed" : [
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+      "isMissing" : false,
+      "name" : "UAToggleHeadPointerIntent\/turn_on",
+      "serialized" : {
+        "operation" : "turn",
+        "ShowWhenRun" : false,
+        "state" : true
+      },
+      "stateClasses" : {
+        "operation" : "WFStringSubstitutableState",
+        "ShowWhenRun" : "WFBooleanSubstitutableState",
+        "state" : "WFBooleanSubstitutableState"
+      },
+      "submitted" : {
+        "operation" : "turn",
+        "ShowWhenRun" : false,
+        "state" : true
+      },
+      "validity" : {
+        "operation" : true,
+        "ShowWhenRun" : true,
+        "state" : true
+      }
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+      "isMissing" : false,
+      "name" : "UAToggleHeadPointerIntent\/turn_off",
+      "serialized" : {
+        "operation" : "turn",
+        "ShowWhenRun" : true,
+        "state" : false
+      },
+      "stateClasses" : {
+        "operation" : "WFStringSubstitutableState",
+        "ShowWhenRun" : "WFBooleanSubstitutableState",
+        "state" : "WFBooleanSubstitutableState"
+      },
+      "submitted" : {
+        "operation" : "turn",
+        "ShowWhenRun" : true,
+        "state" : false
+      },
+      "validity" : {
+        "operation" : true,
+        "ShowWhenRun" : true,
+        "state" : true
+      }
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+      "isMissing" : false,
+      "name" : "HeadPointer\/dynamic_ExtensionInput",
+      "serialized" : {
+        "operation" : "turn",
+        "ShowWhenRun" : {
+          "Value" : {
+            "Type" : "ExtensionInput"
+          },
+          "WFSerializationType" : "WFTextTokenAttachment"
+        },
+        "state" : {
+          "Value" : {
+            "Type" : "ExtensionInput"
+          },
+          "WFSerializationType" : "WFTextTokenAttachment"
+        }
+      },
+      "stateClasses" : {
+        "operation" : "WFStringSubstitutableState",
+        "ShowWhenRun" : "WFBooleanSubstitutableState",
+        "state" : "WFBooleanSubstitutableState"
+      },
+      "submitted" : {
+        "operation" : "turn",
+        "ShowWhenRun" : {
+          "Value" : {
+            "Type" : "ExtensionInput"
+          },
+          "WFSerializationType" : "WFTextTokenAttachment"
+        },
+        "state" : {
+          "Value" : {
+            "Type" : "ExtensionInput"
+          },
+          "WFSerializationType" : "WFTextTokenAttachment"
+        }
+      },
+      "validity" : {
+        "operation" : true,
+        "ShowWhenRun" : true,
+        "state" : true
+      }
+    },
+    {
+      "class" : "WFHandleCustomIntentAction",
+      "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+      "isMissing" : false,
+      "name" : "HeadPointer\/dynamic_Variable",
+      "serialized" : {
+        "operation" : "turn",
+        "ShowWhenRun" : {
+          "Value" : {
+            "Type" : "Variable",
+            "VariableName" : "Synthetic Enabled"
+          },
+          "WFSerializationType" : "WFTextTokenAttachment"
+        },
+        "state" : {
+          "Value" : {
+            "Type" : "Variable",
+            "VariableName" : "Synthetic Enabled"
+          },
+          "WFSerializationType" : "WFTextTokenAttachment"
+        }
+      },
+      "stateClasses" : {
+        "operation" : "WFStringSubstitutableState",
+        "ShowWhenRun" : "WFBooleanSubstitutableState",
+        "state" : "WFBooleanSubstitutableState"
+      },
+      "submitted" : {
+        "operation" : "turn",
+        "ShowWhenRun" : {
+          "Value" : {
+            "Type" : "Variable",
+            "VariableName" : "Synthetic Enabled"
+          },
+          "WFSerializationType" : "WFTextTokenAttachment"
+        },
+        "state" : {
+          "Value" : {
+            "Type" : "Variable",
+            "VariableName" : "Synthetic Enabled"
+          },
+          "WFSerializationType" : "WFTextTokenAttachment"
+        }
+      },
+      "validity" : {
+        "operation" : true,
+        "ShowWhenRun" : true,
+        "state" : true
+      }
+    }
+  ],
+  "extra" : null,
+  "stage" : "completed"
+}

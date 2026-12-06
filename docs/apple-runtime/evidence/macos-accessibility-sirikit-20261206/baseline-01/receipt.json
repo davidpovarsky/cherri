@@ -1,0 +1,38 @@
+{
+  "base": "4c9d82dae7ba0586df7efd7ebdecfada1877edfb",
+  "command": [
+    "/Users/m1/toolchains/go1.26.5/bin/go",
+    "test",
+    "-p",
+    "1",
+    "-count=1",
+    "-json",
+    "-run",
+    "^TestMacOSAccessibilitySiriKitCallable$",
+    "."
+  ],
+  "counts": {
+    "fail": 53,
+    "pass": 0,
+    "run": 53,
+    "skip": 0
+  },
+  "duration_seconds": 207.07912762499998,
+  "exit": 1,
+  "files": {
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.jsonl": {
+      "bytes": 79648,
+      "sha256": "8eb8abd818134504706a4c08d5f3708d516e0d9321cf37d9ff45afef81157d35"
+    },
+    "test-source.go.txt": {
+      "bytes": 4369,
+      "sha256": "ea30d1c9ef6bcc89af1d2c928421a14224c6c6a37fc42f2e5b627afbc4f22885"
+    }
+  },
+  "started_utc": "2026-12-05T23:39:55.456640+00:00",
+  "test_sha256": "ea30d1c9ef6bcc89af1d2c928421a14224c6c6a37fc42f2e5b627afbc4f22885"
+}

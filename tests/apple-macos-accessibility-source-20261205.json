@@ -1,0 +1,1495 @@
+{
+  "enums": [
+    {
+      "INEnumName": "Operation",
+      "INEnumType": "Regular",
+      "INEnumValues": [
+        {
+          "INEnumValueDisplayName": "unknown",
+          "INEnumValueDisplayNameID": "QzqUg5",
+          "INEnumValueName": "unknown"
+        },
+        {
+          "INEnumValueDisplayName": "Turn",
+          "INEnumValueDisplayNameID": "u5afjR",
+          "INEnumValueIndex": 1,
+          "INEnumValueName": "turn"
+        },
+        {
+          "INEnumValueDisplayName": "Toggle",
+          "INEnumValueDisplayNameID": "TamFnH",
+          "INEnumValueIndex": 2,
+          "INEnumValueName": "toggle"
+        }
+      ]
+    },
+    {
+      "INEnumName": "State",
+      "INEnumType": "State",
+      "INEnumValues": [
+        {
+          "INEnumValueDisplayName": "unknown",
+          "INEnumValueDisplayNameID": "2irWOr",
+          "INEnumValueName": "unknown"
+        },
+        {
+          "INEnumValueDisplayName": "On",
+          "INEnumValueDisplayNameID": "RtgXTY",
+          "INEnumValueIndex": 1,
+          "INEnumValueName": "on"
+        },
+        {
+          "INEnumValueDisplayName": "Off",
+          "INEnumValueDisplayNameID": "42JfW1",
+          "INEnumValueIndex": 2,
+          "INEnumValueName": "off"
+        }
+      ]
+    }
+  ],
+  "intents": [
+    {
+      "name": "ToggleZoom",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 11,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "on"
+          },
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 14,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "BJgV20",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleVoiceOver",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 17,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "on"
+          },
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 18,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "HmCUu3",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 4,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleVoiceControl",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 3,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "on"
+          },
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 6,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "U97GX5",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleSwitchControl",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 3,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "on"
+          },
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "qhHIUn",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleSmartInvert",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 5,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "on"
+          },
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 3,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "5AxEm8",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleClassicInvert",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "9MbkhO",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleTransparency",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "on"
+          },
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "rc8BGo",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleContrast",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "on"
+          },
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "MSYPZG",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleMonoAudio",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "on"
+          },
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "dkF8SY",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleAudioDescriptions",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "on"
+          },
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "d9Z5sP",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleCaptions",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "on"
+          },
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "ADM0P6",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleReduceMotion",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "9E0Seg",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleHeadPointer",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "TfgQMY",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleAlternatePointerActions",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "Aq67Z5",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleColorFilters",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "nEqxdo",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleMouseKeys",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "mUwWc5",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleSlowKeys",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "vcWIeJ",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleStickyKeys",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "63kB6r",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleAccessibilityKeyboard",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "nPEzcc",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleFullKeyboardAccess",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "1HE7W5",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleLiveCaptions",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 2,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "U0plL7",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleLiveSpeech",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 3,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 1,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "wkTUvX",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleHoverText",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 3,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 1,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "sNtnlI",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleHoverTyping",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 3,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 1,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "wmuQaN",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleMotionCues",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 3,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipParentName": "operation",
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 1,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "n59hoW",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterTag": 2,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToggleBackgroundSounds",
+      "parameters": [
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "Operation",
+          "INIntentParameterMetadata": {
+            "INIntentParameterMetadataDefaultValue": "turn"
+          },
+          "INIntentParameterName": "operation",
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 4,
+          "INIntentParameterType": "Integer"
+        },
+        {
+          "INIntentParameterConfigurable": true,
+          "INIntentParameterEnumType": "State",
+          "INIntentParameterName": "state",
+          "INIntentParameterRelationship": {
+            "INIntentParameterRelationshipPredicateName": "EnumHasExactValue",
+            "INIntentParameterRelationshipPredicateValue": "turn"
+          },
+          "INIntentParameterSupportsResolution": true,
+          "INIntentParameterTag": 1,
+          "INIntentParameterType": "Integer"
+        }
+      ],
+      "prefix": "UA",
+      "response": {
+        "INIntentResponseParameters": [
+          {
+            "INIntentResponseParameterConfigurable": true,
+            "INIntentResponseParameterCustomDisambiguation": true,
+            "INIntentResponseParameterDisplayName": "State",
+            "INIntentResponseParameterDisplayNameID": "0D9F5H",
+            "INIntentResponseParameterDisplayPriority": 1,
+            "INIntentResponseParameterEnumType": "State",
+            "INIntentResponseParameterEnumTypeNamespace": "ccYnSl",
+            "INIntentResponseParameterName": "state",
+            "INIntentResponseParameterSupportsResolution": true,
+            "INIntentResponseParameterTag": 1,
+            "INIntentResponseParameterType": "Integer"
+          }
+        ]
+      }
+    }
+  ],
+  "model": {
+    "INIntentDefinitionModelVersion": "1.2",
+    "INIntentDefinitionNamespace": "ccYnSl",
+    "INIntentDefinitionSystemVersion": "23A344017",
+    "INIntentDefinitionToolsBuildVersion": "27A200c",
+    "INIntentDefinitionToolsVersion": "27.0"
+  },
+  "registered_ids": {
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAccessibilityKeyboardIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAccessibilityKeyboardIntent",
+      "IntentName": "UAToggleAccessibilityKeyboardIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAlternatePointerActionsIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAlternatePointerActionsIntent",
+      "IntentName": "UAToggleAlternatePointerActionsIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAudioDescriptionsIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAudioDescriptionsIntent",
+      "IntentName": "UAToggleAudioDescriptionsIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleBackgroundSoundsIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleBackgroundSoundsIntent",
+      "IntentName": "UAToggleBackgroundSoundsIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleCaptionsIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleCaptionsIntent",
+      "IntentName": "UAToggleCaptionsIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleClassicInvertIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleClassicInvertIntent",
+      "IntentName": "UAToggleClassicInvertIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleColorFiltersIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleColorFiltersIntent",
+      "IntentName": "UAToggleColorFiltersIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleContrastIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleContrastIntent",
+      "IntentName": "UAToggleContrastIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleFullKeyboardAccessIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleFullKeyboardAccessIntent",
+      "IntentName": "UAToggleFullKeyboardAccessIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+      "IntentName": "UAToggleHeadPointerIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTextIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTextIntent",
+      "IntentName": "UAToggleHoverTextIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTypingIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTypingIntent",
+      "IntentName": "UAToggleHoverTypingIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveCaptionsIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveCaptionsIntent",
+      "IntentName": "UAToggleLiveCaptionsIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveSpeechIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveSpeechIntent",
+      "IntentName": "UAToggleLiveSpeechIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMonoAudioIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMonoAudioIntent",
+      "IntentName": "UAToggleMonoAudioIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMotionCuesIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMotionCuesIntent",
+      "IntentName": "UAToggleMotionCuesIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMouseKeysIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMouseKeysIntent",
+      "IntentName": "UAToggleMouseKeysIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleReduceMotionIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleReduceMotionIntent",
+      "IntentName": "UAToggleReduceMotionIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSlowKeysIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSlowKeysIntent",
+      "IntentName": "UAToggleSlowKeysIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSmartInvertIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSmartInvertIntent",
+      "IntentName": "UAToggleSmartInvertIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleStickyKeysIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleStickyKeysIntent",
+      "IntentName": "UAToggleStickyKeysIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSwitchControlIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSwitchControlIntent",
+      "IntentName": "UAToggleSwitchControlIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleTransparencyIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleTransparencyIntent",
+      "IntentName": "UAToggleTransparencyIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceControlIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceControlIntent",
+      "IntentName": "UAToggleVoiceControlIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceOverIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceOverIntent",
+      "IntentName": "UAToggleVoiceOverIntent"
+    },
+    "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleZoomIntent": {
+      "AppDefinition": {
+        "BundleIdentifier": "com.apple.systempreferences"
+      },
+      "Discoverable": 1,
+      "FillingProvider": "WFIntentActionProvider",
+      "IntentIdentifier": "sirikit.intents.custom.com.apple.UniversalAccess.UASettingsShortcuts.UAToggleZoomIntent",
+      "IntentName": "UAToggleZoomIntent"
+    }
+  },
+  "source_bytes": 257559,
+  "source_path": "/System/Library/PrivateFrameworks/UniversalAccess.framework/PlugIns/UASettingsShortcuts.appex/Contents/Resources/Base.lproj/Intents.intentdefinition",
+  "source_sha256": "f298e24ece6eb3070a0d38cc80e1fc986a65363ccddf660e582604b5d2ea6289"
+}

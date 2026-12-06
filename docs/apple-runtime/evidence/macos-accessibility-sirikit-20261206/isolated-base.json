@@ -1,0 +1,47 @@
+{
+  "base": "4c9d82dae7ba0586df7efd7ebdecfada1877edfb",
+  "branch": "next/macos-accessibility-sirikit-4343abda",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/Users/m1/builds/cherri-next-evernote-4343abda/source",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/source"
+      ],
+      "exit": 0,
+      "stderr": "Cloning into '/Users/m1/builds/cherri-next-macos-accessibility-4343abda/source'...\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "git",
+        "switch",
+        "-c",
+        "next/macos-accessibility-sirikit-4343abda",
+        "4c9d82dae7ba0586df7efd7ebdecfada1877edfb"
+      ],
+      "exit": 0,
+      "stderr": "Switched to a new branch 'next/macos-accessibility-sirikit-4343abda'\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "git",
+        "remote",
+        "set-url",
+        "origin",
+        "https://github.com/davidpovarsky/cherri.git"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "head": "4c9d82dae7ba0586df7efd7ebdecfada1877edfb",
+  "status": "",
+  "tracked_files": 9650,
+  "utc": "2026-12-05T23:36:25.879756+00:00"
+}
