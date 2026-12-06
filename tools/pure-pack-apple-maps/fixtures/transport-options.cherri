@@ -1,0 +1,7 @@
+#include '../Maps.cherri'
+const places = "synthetic Maps entity collection"
+const drivingSession = pureStartMapsNavigation(pureMapsDescriptorStartNavigationIntent, places, places, pureMapsTransportationDriving)
+const walkingSession = pureStartMapsNavigation(pureMapsDescriptorStartNavigationIntent, places, places, pureMapsTransportationWalking)
+const transitSession = pureStartMapsNavigation(pureMapsDescriptorStartNavigationIntent, places, places, pureMapsTransportationTransit)
+const cyclingSession = pureStartMapsNavigation(pureMapsDescriptorStartNavigationIntent, places, places, pureMapsTransportationCycling)
+const anySession = pureStartMapsNavigation(pureMapsDescriptorStartNavigationIntent, places, places, pureMapsTransportationAny)

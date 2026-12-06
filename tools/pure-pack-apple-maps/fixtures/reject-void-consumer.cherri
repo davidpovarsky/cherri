@@ -1,0 +1,4 @@
+#include '../Maps.cherri'
+const places = "synthetic input"
+const voidAnchor = pureShowPlacesInMaps(pureMapsDescriptorMapsShowPlacesInAppIntent, places, places, "he")
+const rejected = pureUpdateMapsNavigation(pureMapsDescriptorUpdateNavigationIntent, voidAnchor, places)
