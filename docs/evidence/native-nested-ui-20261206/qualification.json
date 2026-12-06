@@ -1,0 +1,323 @@
+{
+  "schema": "cherri-next-native-ui-qualification/1",
+  "utc": "2026-12-06T01:13:35.431917+00:00",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "owner": "agent-4d23f274d98447498018dd5e4b04da69",
+  "actualBuildBase": "2599ccbab568658c967d34046efefab5a1228b71",
+  "productionEquivalentTo": "94497dda0da778dc3c0e702ac7242cbc5147db03",
+  "sourceDeliveryCommit": "e26b81f3548b1d9f493f0b101d98f245f118c323",
+  "publicationParent": "e867b56ed76cc3f625f4120c9b3eb2d7bb3ac98c",
+  "sourcePins": {
+    "ios/CherriUITests/NativeNestedSourceEditingUITests.swift": "a67612454f5b5a1d814c519a002eafa1a80447e3d4cec9ab474c2036c1a749c6",
+    "ios/project-native-nested-ui-acceptance.yml": "e4fd87167458f73b18d4b51a9481bc6a3ca2908d7c343b4585b6f4df8b8a9526",
+    "ios/CherriUITests/LocalDocumentBrowserStartup.swift": "a61cbf7ec71223685b8a37086a50f4e93049399ec7caca6434648bdd34d4a490",
+    "ios/CherriApp/Preview/NativeStructureSourceRegion.swift": "3171df1a8a1117a4dab07b1d9153a5b42355d4913afae7d9dcc8f4de4edc2ca9",
+    "ios/CherriApp/Preview/NativeShortcutStructureEdit.swift": "fe8dcc8fabff5e0e81d80754cc12b361230a2f526c8a54a8ebe989d6c6083148"
+  },
+  "acceptedMethods": [
+    {
+      "attempt": 11,
+      "testSourceSHA256": "c3111a4d094b2e2e8a7327945eaa4860e144bb2b9c745cc76f4c3bae4c88fceb",
+      "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testEnglishGroupDuplicationAndSourceHistoryUseActualApp]",
+      "result": "passed",
+      "seconds": 81.636
+    },
+    {
+      "attempt": 15,
+      "testSourceSHA256": "a67612454f5b5a1d814c519a002eafa1a80447e3d4cec9ab474c2036c1a749c6",
+      "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+      "result": "passed",
+      "seconds": 140.074
+    }
+  ],
+  "allOriginalAttempts": [
+    {
+      "attempt": 1,
+      "receiptPresent": true,
+      "receiptSHA256": "cb4c2aec00397323d87215089b90db47f9ea53c5048865ef1095b7af04f58f16",
+      "producerExit": 65,
+      "timedOut": null,
+      "stdoutPresent": true,
+      "stdoutSHA256": "130b894a7f1f0681421e5626124df41f279e9bb2e5288d995dea76123d82d8d7",
+      "observedMethodResults": [],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 2,
+      "receiptPresent": true,
+      "receiptSHA256": "80205b7589b805cc7da73174549ae4b24c9b22c498164f7bb7d0e8b26b60ede5",
+      "producerExit": 134,
+      "timedOut": null,
+      "stdoutPresent": true,
+      "stdoutSHA256": "d3c448a60bdc0db23e68f2ec38d2dba6204da7fba0caac256358a9d6ead9ac57",
+      "observedMethodResults": [],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 3,
+      "receiptPresent": true,
+      "receiptSHA256": "fb1af7fb03abc2fcdc05a50f07e28512a1b004a3a7062c0a309d147f24ea999e",
+      "producerExit": 65,
+      "timedOut": false,
+      "stdoutPresent": true,
+      "stdoutSHA256": "a725b11d3c12f4101712986f5acf5bd3c54193f91ad552a33e4687e7e9deafc9",
+      "observedMethodResults": [
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testEnglishGroupDuplicationAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 39.689
+        },
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 64.696
+        }
+      ],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 4,
+      "receiptPresent": true,
+      "receiptSHA256": "4c22e9f44cf50f7dacb1ce667ab36a15ec174164b8d78be5a773133ee859531a",
+      "producerExit": 65,
+      "timedOut": false,
+      "stdoutPresent": true,
+      "stdoutSHA256": "be63f45ca9c1f429cb63b07850f5ead7d5a6685ee9c1a90db79d4f5eb36c2289",
+      "observedMethodResults": [
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testEnglishGroupDuplicationAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 42.681
+        },
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 85.302
+        }
+      ],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 5,
+      "receiptPresent": true,
+      "receiptSHA256": "1cd3d419d19357c7b3459730b4e8d08a43f9af140b983b478a8d10a68fa11a77",
+      "producerExit": 65,
+      "timedOut": false,
+      "stdoutPresent": true,
+      "stdoutSHA256": "e849327efddf0d846b3332eaf0bf1a87c69deeb0e0f7de682e1baad8345f3d18",
+      "observedMethodResults": [
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testEnglishGroupDuplicationAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 59.305
+        },
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 124.859
+        }
+      ],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 6,
+      "receiptPresent": false,
+      "receiptSHA256": null,
+      "producerExit": null,
+      "timedOut": null,
+      "stdoutPresent": false,
+      "stdoutSHA256": null,
+      "observedMethodResults": [],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 7,
+      "receiptPresent": true,
+      "receiptSHA256": "e7939063cd2a8972a2c757c8cf5f44e487285354ed09b4018b0d1fa0cd1fac45",
+      "producerExit": 65,
+      "timedOut": false,
+      "stdoutPresent": true,
+      "stdoutSHA256": "3b316f82eff5dbcc3f1e5682ad44445913d0ce5021ddc41fdb221f9067544f67",
+      "observedMethodResults": [
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testEnglishGroupDuplicationAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 44.87
+        },
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 120.81
+        }
+      ],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 8,
+      "receiptPresent": true,
+      "receiptSHA256": "82c4cc8d198a5840554ea91cbd5de298defa0cba16aa23b9e37e119a1116d8cf",
+      "producerExit": 65,
+      "timedOut": false,
+      "stdoutPresent": true,
+      "stdoutSHA256": "c219e8279bbd2c31ca3b0b6c54a491cbe9f6f8ded9407518ef8aa25099d88336",
+      "observedMethodResults": [
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 115.122
+        }
+      ],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 9,
+      "receiptPresent": true,
+      "receiptSHA256": "d3adbc1a2a045619a68a287c8e71caa59763731fa4f08437144e617b3d710220",
+      "producerExit": 65,
+      "timedOut": false,
+      "stdoutPresent": true,
+      "stdoutSHA256": "3cfec61414206ae276ff364d8f6ff5b1a6e6e2086d7e7427befc9b44594b7a4b",
+      "observedMethodResults": [
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testEnglishGroupDuplicationAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 58.459
+        },
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 105.944
+        }
+      ],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 10,
+      "receiptPresent": true,
+      "receiptSHA256": "f5aa754595016ed9fbab57beab7ea97ae9730c92b30425b76f410641d37a86e0",
+      "producerExit": 65,
+      "timedOut": false,
+      "stdoutPresent": true,
+      "stdoutSHA256": "19a9dd6d8b649aa3fe2675f01fe8353f19684385e36aae5612ef73587998317e",
+      "observedMethodResults": [
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testEnglishGroupDuplicationAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 64.861
+        },
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 109.665
+        }
+      ],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 11,
+      "receiptPresent": true,
+      "receiptSHA256": "8f7f02c314a495b11630bf83c024dc021b0ff1bb9a26c83b57d3763b66bab876",
+      "producerExit": 65,
+      "timedOut": false,
+      "stdoutPresent": true,
+      "stdoutSHA256": "46776da2382cdf130bf7510e15c969bbe8b83323e5e82aa9149f5c44945fe640",
+      "observedMethodResults": [
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testEnglishGroupDuplicationAndSourceHistoryUseActualApp]",
+          "result": "passed",
+          "seconds": 81.636
+        },
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 80.48
+        }
+      ],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 12,
+      "receiptPresent": true,
+      "receiptSHA256": "6207c80601f638eee6f86ac53b91966b01ed730fcf5773776b7f6cdda196da35",
+      "producerExit": 65,
+      "timedOut": false,
+      "stdoutPresent": true,
+      "stdoutSHA256": "1e07af52a8ed8e852e7a315b1090c510bad14e49abe2a2db742e7243df96d6f6",
+      "observedMethodResults": [
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 87.611
+        }
+      ],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 13,
+      "receiptPresent": true,
+      "receiptSHA256": "ecdb6587b97218cef5e91bf563d3840ca53c07b58b9d6dc6eab0746be0afa780",
+      "producerExit": 65,
+      "timedOut": false,
+      "stdoutPresent": true,
+      "stdoutSHA256": "b01c8fc15b760c567ebc385da5440c5785df5d5ca43052ee19c9375e5180e2d4",
+      "observedMethodResults": [
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 91.74
+        }
+      ],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 14,
+      "receiptPresent": true,
+      "receiptSHA256": "39c44bfe9669a6f4e82a1a9c4da9db20426266d7c833e33640b1a286c8031422",
+      "producerExit": 65,
+      "timedOut": false,
+      "stdoutPresent": true,
+      "stdoutSHA256": "dbd2f7d0a7e734a396ee42adb1fc0cac69d07cc55c8e7fd5d195457cb1d123c8",
+      "observedMethodResults": [
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+          "result": "failed",
+          "seconds": 36.106
+        }
+      ],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    },
+    {
+      "attempt": 15,
+      "receiptPresent": true,
+      "receiptSHA256": "7c8d40c36c397ad8fd6d4f24d0bd83e9eadd866e0cb419293537b9f161b6f3fc",
+      "producerExit": 0,
+      "timedOut": false,
+      "stdoutPresent": true,
+      "stdoutSHA256": "ea44ef4ad14d34e6765ed785c0f82444689b26438fe962149433003b76b8c1a4",
+      "observedMethodResults": [
+        {
+          "test": "-[CherriNextSourceEditingUITests.NativeNestedSourceEditingUITests testHebrewNestedCardParameterAndSourceHistoryUseActualApp]",
+          "result": "passed",
+          "seconds": 140.074
+        }
+      ],
+      "interpretation": "Original observed result; empty method list is no completed XCTest method observed in this retained log, not a pass."
+    }
+  ],
+  "originalCore": {
+    "sha256": "12aeb6f6a7f9b56437c6f9ff94d44c37f335778e51dab706c074dd569ce772c6",
+    "bytes": 48606936
+  },
+  "scope": [
+    "Actual complete native app, original pinned CodeEditorView/SwiftShortcuts, originalCarchive/source maps/resources; all source is typed through the actual editor.",
+    "English complete method: native groupDuplicate/exactUTF16source/UndoRedo/invalidation/rebuild/noWebView.",
+    "Hebrew complete method: ordinarydocumentlifecycle/exactsavedreopen/native nested11to23/exactUTF16source/UndoRedo/rebuild/originallocalizedlabel/noWebView.",
+    "Acceptance is two separate original runs/revisions on identical production pins, not one final-harness combined run or primary330."
+  ],
+  "limits": [
+    "Earlierfailed/aborted/preflight attempts remain original failures; no skipped/success substitution.",
+    "28sstartup/reopen/180smethod deadlines and fullsource/history assertions preserved; only actual observed systemnavigation query/thumbnail hitregion changed.",
+    "Original --uitesting mode exposesQAcontrols, but newtests never useQAedit buttons or injectsource/files/appstate.",
+    "SimulatoriPhone18Pro/iOS27 only; iPad/physicaldevices/wholeCI/56/179/release remain separate."
+  ]
+}

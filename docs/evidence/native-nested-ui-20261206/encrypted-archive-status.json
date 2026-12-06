@@ -1,0 +1,19 @@
+{
+  "state": "ENCRYPTED_PUT_FAILED_QUOTA_403_ORIGINALS_RETAINED",
+  "attempt": {
+    "argv": [
+      "/Users/m1/.local/bin/archive-object.py",
+      "put",
+      "--category",
+      "evidence",
+      "--subpath",
+      "cherri/conv-4343abda/native-ui-a676-full02",
+      "--source",
+      "/Users/m1/builds/cherri-next-native-ui-delivery-4343abda/full-ui-a676-02/native-ui-originals-a6761245.tar.gz"
+    ],
+    "exit": 2,
+    "utc": "2026-12-06T01:11:19.295638+00:00"
+  },
+  "stderrSHA256": "735951b1aad670419299e05c0755571bd3533c732c30e9987855b7775ef4fcc6",
+  "reason": "Existing authenticated Google Drive archive remote returned quota403 before completed copy. No credential, policy, endpoint or quota bypass attempted. Local full original archive independently verified; remote custody is pending."
+}

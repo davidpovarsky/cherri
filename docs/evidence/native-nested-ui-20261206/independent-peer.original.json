@@ -1,0 +1,85 @@
+{
+  "schema": "cherri-native-ui-independent-peer/1",
+  "reviewer_agent_id": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "reviewer_task": "/root/compiler_acceptance",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "component_owner": "/root",
+  "decision": "ACCEPTED_WITH_BOUNDED_SCOPE",
+  "blockers": [],
+  "scope": "Read-only source/evidence review of the original English UI11 pass and final Hebrew UI15 pass on source-region3171/generated-header-proof fe8, equivalent production94497. No test replay or source edit by reviewer.",
+  "source_findings": [
+    "Read the full final377-line NativeNestedSourceEditingUITests, original99-line LocalDocumentBrowserStartup, actual YAML and complete c311→a676 source diff. Both English and Hebrew test method bodies are byte-identical between the accepted source revisions.",
+    "The only final harness changes identify and open the actual local folder/saved document through a unique enabled+hittable File View cell and a single observed image contained in its frame/visible viewport. The tap coordinate is derived from actual accessibility geometry; it does not use guessed fixed screen coordinates.",
+    "Both original28-second absolute startup/reopen deadlines remain unchanged, along with source UTF16 equality, exact initial11/changed23 input checks, compiled-preview publication, localized labels, enabled/hittable Undo/Redo and source-history invalidation assertions. The original180-second test execution ceiling remains in both producing commands.",
+    "The fixture source is typed into the real editor after actual document creation/clear confirmation. Hebrew relaunch reopens the exact document name captured from the live navigation bar; failure cannot be repaired by injecting source or selecting a substitute file.",
+    "YAML includes the original project.yml and app target; only a separate nonparallel UI test target/scheme is added. Tests operate native production cards and system menus and assert no WebView at actual preview/rebuild steps.",
+    "Inspected original --uitesting source uses: it starts new documents empty and exposes DEBUG QA buttons/optional observation hooks. These tests never activate the QA edit button identifiers or supply observation configuration. Language/keyboard and manual-build preferences are explicit launch settings; text still enters through UI typing and ordinary file read/write."
+  ],
+  "evidence_findings": [
+    "Independently read/hash full raw UI11 stdout233677B (46776da2) and UI15 stdout225328B (ea44ef4a), both producing receipts and exported summaries. UI11 contains one English PASS81.636s and one Hebrew FAIL80.480s, suiteexit65; UI15 contains exactly one Hebrew PASS140.074s, suiteexit0, zero skips/expected failures.",
+    "Independently read/hash original final AX14469B bbd97fd5. It contains real nativeAction_0..6, Hebrew nativeSourceAction_3, nativeParameter_3_WFDelayTime value23 and compiledStatusText indicating V2/7actions. This is retained XCTest accessibility output, not a tree reconstructed from a Plist.",
+    "The earlier English pass remains a pass on c311 source; final Hebrew pass is on a676. No combined all-green final-harness run, original330 native suite completion, physical-device or release acceptance is inferred.",
+    "Previous source scanner/header independent reviews and15 original C/Swift graph passes are separate evidence; this receipt adds UI harness/source-lineage and raw-event validation."
+  ],
+  "limitations": [
+    "No reviewer XCTest/Xcode/native execution, screenshots or original xcresult binary decoding; checked the retained raw logs, source, exported summaries and AX text.",
+    "Original linked C archive12aeb provenance is producer/prior-component evidence; this review did not independently rehash a new UI-linked binary.",
+    "Full product acceptance, original56/179 gates, remaining native suites, physical Apple device behavior, signing/TestFlight and release remain outside this bounded receipt."
+  ],
+  "transport_notes": [
+    "Direct Sentinel Mac1 script returned EAGAIN hreq7aa8c2e; direct file reads then recovered final source in two complete line ranges and other small artifacts.",
+    "Used the root-specified existing GCP ubuntu→scaleway-mac SSH alias with BatchMode and StrictHostKeyChecking=yes; expected Mac1 hostname and m1 were checked before any remote file read. No host-key, credential or permission change.",
+    "Initial supplied after.swift leaf was incorrect; exact retained test.after.swift was supplied by owner and matched c311. One local metadata regex extraction failed after byte transfer; corrected read-only extraction reused the same retained bytes. No product/test execution followed these reader errors."
+  ],
+  "reviewed_utc": "2026-12-06T01:07:42.622948+00:00",
+  "inputs": {
+    "source/ios/CherriUITests/NativeNestedSourceEditingUITests.swift": {
+      "sha256": "a67612454f5b5a1d814c519a002eafa1a80447e3d4cec9ab474c2036c1a749c6",
+      "bytes": 21064
+    },
+    "source/ios/project-native-nested-ui-acceptance.yml": {
+      "sha256": "e4fd87167458f73b18d4b51a9481bc6a3ca2908d7c343b4585b6f4df8b8a9526",
+      "bytes": 936
+    },
+    "source/ios/CherriUITests/LocalDocumentBrowserStartup.swift": {
+      "sha256": "a61cbf7ec71223685b8a37086a50f4e93049399ec7caca6434648bdd34d4a490",
+      "bytes": 5216
+    },
+    "evidence/ui11-source-preparation/test.after.swift": {
+      "sha256": "c3111a4d094b2e2e8a7327945eaa4860e144bb2b9c745cc76f4c3bae4c88fceb",
+      "bytes": 17296
+    },
+    "evidence/candidate11/receipt.json": {
+      "sha256": "8f7f02c314a495b11630bf83c024dc021b0ff1bb9a26c83b57d3763b66bab876",
+      "bytes": 3531
+    },
+    "evidence/candidate15/receipt.json": {
+      "sha256": "7c8d40c36c397ad8fd6d4f24d0bd83e9eadd866e0cb419293537b9f161b6f3fc",
+      "bytes": 4074
+    },
+    "evidence/candidate11/summary.json": {
+      "sha256": "51b7f515bd2d81c584a6da6bb014aa3a926d61792f0c4e483ceafb38d036b588",
+      "bytes": 1592
+    },
+    "evidence/candidate15/summary.json": {
+      "sha256": "a8fdfe87ded72cac6c7c20f5f67c1a9f972b5b8687b8c6cd2b96886262538c6c",
+      "bytes": 1061
+    },
+    "evidence/candidate11/stdout.log": {
+      "sha256": "46776da2382cdf130bf7510e15c969bbe8b83323e5e82aa9149f5c44945fe640",
+      "bytes": 233677
+    },
+    "evidence/candidate15/stdout.log": {
+      "sha256": "ea44ef4ad14d34e6765ed785c0f82444689b26438fe962149433003b76b8c1a4",
+      "bytes": 225328
+    },
+    "evidence/candidate15/attachments/A9023D36-9536-4DCD-8F6F-C1AA31CC3BE5.txt": {
+      "sha256": "bbd97fd59822542df4812e2c90a7896e791da389e56e47fc5201e32f7d069da1",
+      "bytes": 14469
+    }
+  },
+  "uitesting_source_observations": {
+    "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/native-ui-flag-source-observations.json",
+    "sha256": "c6b5ef00c2a3d7d7d6f2580beceaaf6aefef97c2652e4439daec30ca55bbe42a"
+  }
+}
