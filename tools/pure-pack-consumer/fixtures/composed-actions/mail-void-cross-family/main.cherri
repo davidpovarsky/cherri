@@ -1,0 +1,5 @@
+#include 'apple-actions-pack-index.cherri'
+const messages = "synthetic messages"
+const anchor = pureSetMailMessageRead(pureMailDescriptorSetMailMessageIsRead, messages, false)
+const board = pureCreateTrelloBoard("blocked {anchor}")
+nothing()

@@ -1,0 +1,10 @@
+
+// Compile-only synthetic inputs. No Calendar, Reminder or File operation runs.
+const event = "public synthetic event"
+const reminder = "public synthetic reminder"
+const label = "שלום 🌸"
+const minutes = 15
+const enabled = true
+const fileOne = selectFile(false)
+const status = getEventDetail(event, "My Status")
+

@@ -1,0 +1,114 @@
+// New composition qualification only. No Apple or third-party workflow execution.
+#include 'apple-actions-pack-index.cherri'
+#include 'parts/inputs.cherri'
+
+const eventTitle = pureSetEventTitle(event, "🌸 {label}")
+const reminderTitle = pureSetReminderTitle(reminder, "Reminder title")
+const eventNotes = pureSetEventNotes(eventTitle, "first\nsecond")
+const reminderNotes = pureSetReminderNotes(reminderTitle, label)
+const eventAllDay = pureSetEventAllDay(eventNotes, enabled)
+const reminderCompleted = pureSetReminderCompleted(reminderNotes, true)
+const reminderFlagged = pureSetReminderFlagged(reminderCompleted, false)
+const eventEndDate = pureSetEventEndDate(eventAllDay, "2026-12-04T18:45:00+02:00")
+const reminderDueDate = pureSetReminderDueDate(reminderFlagged, "2026-12-05T10:00:00Z")
+const eventDuration = pureSetEventDuration(eventEndDate, qty(minutes, "min"))
+const eventLocation = pureSetEventLocation(eventDuration, "🌸 מקום: {label} | {label}")
+const eventAttachments = pureSetEventAttachments(eventLocation, fileOne)
+const eventStatus = pureSetEventStatus(eventAttachments, status)
+const reminderPriorityResult = pureSetReminderPriority(reminderDueDate, "High")
+const eventURL = pureSetEventURL(eventStatus, "https://example.invalid/{label}")
+const reminderURL = pureSetReminderURL(reminderPriorityResult, "https://example.invalid/reminder")
+const eventRepeated = pureSetEventTitle(eventURL, "Repeated title")
+const literalDuration = pureSetEventDuration(eventRepeated, qty(15, "min"))
+nothing()
+
+const packImage = "synthetic image reference"
+const packImages1 = pureSetReminderImages(reminderURL, packImage)
+const packImages2 = pureSetReminderImages(packImages1, fileOne)
+const packHours = pureSetEventDurationQuantity(eventRepeated, qty(2.5, "hr"))
+const packSeconds = pureSetEventDurationQuantity(packHours, qty(minutes, "sec"))
+
+// Synthetic wire inputs are not claimed to be native Mail entities.
+const mailMessages = "synthetic message collection"
+const mailRecipients = "synthetic recipient collection"
+const mailAccount = "synthetic account reference"
+const mailAttachments = "synthetic attachments"
+const mailMailbox = "synthetic mailbox reference"
+const mailScheduled = date("2026-12-06T09:30:00Z")
+const mailLabel = "שלום 🧪"
+const mailOutputArchiveMessageIntent = pureArchiveMailMessages(pureMailDescriptorArchiveMessageIntent, mailMessages)
+const mailOutputComposeMessageIntent = pureComposeMailDraft(pureMailDescriptorComposeMessageIntent, mailRecipients, mailRecipients, mailRecipients, "שלום 🧪", "", mailAccount, mailAttachments)
+const mailAnchorDeleteDraftIntent = pureDeleteMailDrafts(pureMailDescriptorDeleteDraftIntent, mailMessages)
+const mailOutputDeleteMessageIntent = pureDeleteMailMessages(pureMailDescriptorDeleteMessageIntent, mailMessages)
+const mailOutputForwardMessageIntent = pureForwardMailMessage(pureMailDescriptorForwardMessageIntent, mailMessages, mailRecipients, mailRecipients, mailRecipients, "שלום 🧪", "", mailAccount, mailAttachments)
+const mailOutputReplyMessageIntent = pureReplyToMailMessage(pureMailDescriptorReplyMessageIntent, mailMessages, mailRecipients, mailRecipients, mailRecipients, "שלום 🧪", "", mailAccount, mailAttachments, false)
+const mailOutputSaveDraftIntent = pureSaveMailDraft(pureMailDescriptorSaveDraftIntent, mailMessages)
+const mailAnchorSendDraftIntent = pureSendMailDraft(pureMailDescriptorSendDraftIntent, mailMessages, mailScheduled)
+const mailAnchorSendMail = pureSendMailMessage(pureMailDescriptorSendMail, mailRecipients, mailRecipients, mailRecipients, mailAttachments, "שלום 🧪", "", mailAccount, mailMessages)
+const mailAnchorSetMailMessageIsRead = pureSetMailMessageRead(pureMailDescriptorSetMailMessageIsRead, mailMessages, false)
+const mailAnchorUnsubscribeMessageIntent = pureUnsubscribeMailMessages(pureMailDescriptorUnsubscribeMessageIntent, mailMessages)
+const mailOutputUpdateMessageIntent = pureUpdateMailMessages(pureMailDescriptorUpdateMessageIntent, mailMessages, false, true, false, "red", mailMailbox)
+
+
+// Synthetic compiled graph only; do not execute against a Trello account.
+const trelloSuffix = "QA 🧪"
+const trelloDue = "2026-12-06 10:30"
+const trelloAttachment = "public synthetic attachment placeholder"
+const trelloBoard = pureCreateTrelloBoard("פרויקט", "")
+const trelloList = pureCreateTrelloList("שחרור {trelloSuffix}", trelloBoard, "Bottom")
+const trelloCard = pureAddTrelloCard("כרטיס {trelloSuffix}", trelloBoard, trelloList, trelloDue, "Top", trelloAttachment, "🧪 {trelloSuffix} + {trelloSuffix}")
+const trelloCards = pureGetTrelloItems("Cards", trelloBoard, trelloList)
+const trelloDescription = pureGetDetailsOfTrelloItem(trelloCard, "Description")
+const trelloUrl = pureGetDetailsOfTrelloItem(trelloCard, "URL")
+const trelloCardDate = pureGetDetailsOfTrelloItem(trelloCard, "Card Due Date")
+const trelloCardAttachments = pureGetDetailsOfTrelloItem(trelloCard, "Card Attachments")
+const trelloName = pureGetDetailsOfTrelloItem(trelloCard, "Name")
+
+
+// Synthetic source qualification only. Do not execute provider operations.
+const everContent = "תוכן 🧪"
+const everTitle = "פרויקט"
+const everAmount = 2.5
+const everEnabled = true
+const everNote = pureCreateEvernoteNote(everContent, "🧪 {everTitle} + {everTitle}")
+const everUpdated = pureAppendToEvernote(everContent, "{everTitle}", "Prepend")
+const everNotes = pureGetEvernoteNotes("חיפוש {everTitle}", 2.5)
+const everLink = pureGetEvernoteNoteLink(everNote, true)
+const everWebLink = pureGetEvernoteNoteLink(everUpdated, false)
+const everDynamicNotes = pureGetEvernoteNotes(everTitle, everAmount)
+const everDynamicLink = pureGetEvernoteNoteLink(everNote, everEnabled)
+pureDeleteEvernoteNotes(everNotes)
+
+#ref wpFullFields eyJXRlNlcmlhbGl6YXRpb25UeXBlIjoiV0ZEaWN0aW9uYXJ5RmllbGRWYWx1ZSIsIlZhbHVlIjp7IldGRGljdGlvbmFyeUZpZWxkVmFsdWVJdGVtcyI6W3siV0ZJdGVtVHlwZSI6MCwiV0ZLZXkiOnsiV0ZTZXJpYWxpemF0aW9uVHlwZSI6IldGVGV4dFRva2VuU3RyaW5nIiwiVmFsdWUiOnsic3RyaW5nIjoi16nXnNeV150ifX0sIldGVmFsdWUiOnsiV0ZTZXJpYWxpemF0aW9uVHlwZSI6IldGVGV4dFRva2VuU3RyaW5nIiwiVmFsdWUiOnsic3RyaW5nIjoidmFsdWXwn6eqIn19fV19fQ==
+const wpContent = "תוכן 🧪"
+const wpImage = "synthetic image placeholder"
+const wpLabel = "פרויקט"
+const wpPost = purePostToWordPress(wpContent, "🧪 {wpLabel} + {wpLabel}", "synthetic-account", "synthetic-blog", "page", "quote", "draft", "alpha,beta", "tag", true, false, "url-slug", "excerpt {wpLabel}", "2026-12-06 12:34", "default", wpImage, true, wpFullFields)
+const wpResult = "Post {wpPost}"
+
+
+// Compile only: synthetic provider selections; never execute this workflow.
+const readingContent = "תוכן 🧪"
+const readingBookmarks = pureGetInstapaperBookmarks("ארכיון", 1.5)
+const readingAdded = pureAddToInstapaper("https://example.invalid/מאמר", "ארכיון")
+const readingQueued = purePostToTumblr(readingContent, false, "synthetic-blog", "Text", "Add to Queue", "כותרת", "מקור", "כיתוב", "one,two", "תיאור")
+const readingNow = purePostToTumblr(readingContent, false, nil, nil, "Post Now")
+const readingDraft = purePostToTumblr(readingContent, nil, nil, nil, "Save as Draft")
+const readingPrivatePost = purePostToTumblr(readingContent, nil, nil, nil, "Post Privately")
+
+const mapsPlaces = "synthetic Maps entity collection"
+const mapsLanguage = "עברית"
+const mapsTransportation = "walking"
+const mapsDynamicSession = pureStartMapsNavigationReferences(pureMapsDescriptorStartNavigationIntent, mapsPlaces, mapsPlaces, mapsTransportation, mapsPlaces)
+const mapsDynamicUpdated = pureUpdateMapsNavigation(pureMapsDescriptorUpdateNavigationIntent, mapsDynamicSession, mapsPlaces)
+const mapsShownDynamicAnchor = pureShowPlacesInMaps(pureMapsDescriptorMapsShowPlacesInAppIntent, mapsPlaces, mapsPlaces, "🧭 שלום {mapsLanguage}")
+
+const mailFlag = "red"
+const mailDynamicFlag = pureUpdateMailMessagesReferences(pureMailDescriptorUpdateMessageIntent, mailMessages, false, true, false, mailFlag, mailMailbox)
+const wpReferences = purePostToWordPressReferences(wpContent, nil, "synthetic-account", "synthetic-blog", wpLabel, wpLabel, wpLabel, wpLabel, wpLabel, false, false, nil, nil, nil, wpLabel, wpImage, false, pureWordPressEmptyCustomFields)
+const readingReferenceFolder = pureGetInstapaperBookmarksReference(readingContent, 2)
+const readingReferenceAdd = pureAddToInstapaperReference("https://example.invalid/compose", readingContent)
+const readingReferencePost = purePostToTumblrReferences(readingContent, false, readingContent, readingContent, readingContent)
+const mapsLiteralSession = pureStartMapsNavigation(pureMapsDescriptorStartNavigationIntent, mapsPlaces, mapsPlaces, pureMapsTransportationDriving, mapsPlaces)
+const packCrossNote = pureCreateEvernoteNote(trelloCard, "Cross-component source")
+const packCrossMail = pureComposeMailDraft(pureMailDescriptorComposeMessageIntent, mailRecipients, nil, nil, "Board {trelloCard}", "Post {wpPost}")

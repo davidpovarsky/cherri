@@ -1,0 +1,244 @@
+{
+  "schema": "pure-pack-composed-actions-qualification/1",
+  "status": "PASS_BOUNDED_ACTUAL_CONSUMER_COMPOSITION",
+  "date": "2026-12-06",
+  "originalPureSource": {
+    "commit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "tree": "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+    "files": 112,
+    "changed": false
+  },
+  "newLinuxProducer": {
+    "binary": {
+      "bytes": 20008060,
+      "sha256": "94fdb705085ff9f027b5682ce7a8501ec28066f01eb4861fe81e4ba66b0ff33b"
+    },
+    "buildReceipt": {
+      "bytes": 15805,
+      "sha256": "9f42200636912e30f66411ffa93add403fbdc74d3a7485d3da2c3aa51f5fb0cf"
+    },
+    "buildToolchain": "go version go1.24.13 linux/amd64",
+    "historicalARM64ProducerCredit": false,
+    "historicalLinuxProducerCredit": false,
+    "machine": "x86_64",
+    "sourceFiles": 112,
+    "sourceIdentity": [
+      "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+      "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+      "https://github.com/electrikmilk/cherri.git"
+    ]
+  },
+  "package": {
+    "manifestSHA256": "68aa618b6d10f46e1f4f2bd0837287d7386edb4373140ef22a49e1c378aa037b",
+    "archiveSHA256": "b927b02ed13f6be515d0b8f1c2516f039aae8eaed4a972211da9cebba127c789",
+    "fileCount": 105,
+    "modules": 38,
+    "setterProfiles": 17,
+    "setterCallables": 18,
+    "extensionNativeIDs": 29,
+    "extensionGuards": 6
+  },
+  "unchanged": {
+    "originalComponentRecords": 11,
+    "sharedReferenceHelper": true,
+    "originalPureService": true,
+    "consumerImplementation": true,
+    "priorComponentCohortsReplayed": false
+  },
+  "actualExecution": {
+    "compilerCalls": 8,
+    "selectedQualificationCalls": 7,
+    "ineffectiveControlCalls": 1,
+    "initialSourceLocationRefusalCalls": 0,
+    "mixedWorkflowReplayed": false,
+    "positivePublished": 1,
+    "negativePublicationRefusals": 6,
+    "retainedPreviousDestinations": 6,
+    "signingCalls": 0,
+    "providerCalls": 0,
+    "nativeRuntimeCredit": false
+  },
+  "mixedGraph": {
+    "actions": 101,
+    "uniqueUUIDs": 99,
+    "setters": 22,
+    "extensionActions": 47,
+    "fullTypedActionsAndHeaderCompared": true
+  },
+  "portable": {
+    "methods": 21,
+    "passed": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "compilerCalls": 0,
+    "receiptSHA256": "ff307545c8dbd870deee62e5135cea263a97bfbcfe77e73b7fca312a909a50e8",
+    "testSourceSHA256": "4356d40eb40c2360d672bf67630f0cb6020db4f00b706356192697e34be8ca9b",
+    "methodIDs": [
+      "test_actual_consumer_calls_and_publication_custody",
+      "test_actual_negative_cases_preserve_previous_destination_bytes",
+      "test_actual_owned_native_actions_without_parameter_maps_stay_refused",
+      "test_actual_void_references_into_foreign_family_stay_refused",
+      "test_all_17_setter_profiles_and_29_extension_identities_are_consumed",
+      "test_all_38_modules_and_maps_observation_dependencies_are_in_package",
+      "test_both_duration_apis_preserve_original_min_and_add_qualified_units",
+      "test_complete_101_action_graph_scalar_types_and_original_header",
+      "test_cross_family_future_reference_and_name_mismatch_fail",
+      "test_duplicate_uuid_across_unrelated_and_extension_actions_fails",
+      "test_duration_union_does_not_accept_unsupported_unit_or_bad_magnitude",
+      "test_images_actual_shortcut_input_and_nil_remain_unpublished",
+      "test_maps_and_mail_exact_descriptors_remain_mandatory",
+      "test_maps_transitive_observation_tampering_fails_before_guard_execution",
+      "test_original_guard_results_keep_original_action_indices_and_graph",
+      "test_original_nothing_omission_requires_explicit_composition_option",
+      "test_original_process_groups_exited_without_timeout_or_cancel",
+      "test_positive_publication_is_original_byte_exact_with_all_inputs_unchanged",
+      "test_present_malformed_unrelated_parameter_maps_are_not_omissions",
+      "test_required_native_fields_remain_mandatory_inside_composition",
+      "test_unknown_maps_and_mail_identifiers_cannot_escape_family_dispatch"
+    ]
+  },
+  "caseIndexSHA256": "db21afc1130e8c9bea0e1eb2cd7dcd5f83e1f5c79a733269d9df4a5133a346c5",
+  "originalDispatchReceipts": {
+    "sourcePlacementRefusal": "b699996521abdaacf00fcd991949681cee78d58cb688b9d5d75710c5b74d3b3c",
+    "mixedAndIneffectiveControl": "62edae22288e5859965c2d75b82f65c52822944580f7a8a8b32a5a5883b8d9c1",
+    "remainingSix": "739ee733f56712acdefa13d4cab7a5efd9dd0da63cb73e47d1a13d7c3915a69d"
+  },
+  "cases": [
+    {
+      "name": "mixed",
+      "consumerExitCode": 0,
+      "receiptSHA256": "b46378c23ff282f77412617a27a1703e04264c918c72aecce093d7caa5cb4ad2",
+      "beforeOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "afterOutputSHA256": "190288b91f70a75e247cfb0558332c7f6a80927c90b4b17dbf07e90b5f56e061",
+      "compilerCalls": 1,
+      "publicationCommitted": true,
+      "status": "PUBLISHED_UNSIGNED_VALIDATED_SNAPSHOT",
+      "error": null,
+      "artifactSHA256": "190288b91f70a75e247cfb0558332c7f6a80927c90b4b17dbf07e90b5f56e061",
+      "artifactBytes": 87071
+    },
+    {
+      "name": "maps-missing-parameters",
+      "consumerExitCode": 1,
+      "receiptSHA256": "254b5a0a8d957247a4b32c969ffeef6a4a8fab5c63480a2a7ea250953cb188fb",
+      "beforeOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "afterOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "compilerCalls": 1,
+      "publicationCommitted": false,
+      "status": "FAILED",
+      "error": {
+        "message": "E_ACTION at action index 0",
+        "type": "WireError"
+      },
+      "artifactSHA256": "1a54d16ac7b4d90859ec6e7915f66e420e7c164d864c6ff025bea22f570331d9",
+      "artifactBytes": 2086
+    },
+    {
+      "name": "mail-missing-parameters",
+      "consumerExitCode": 1,
+      "receiptSHA256": "3b16abb702f241f20c99a3d3d75b57c757bf42664e9ac87c9c98e3186c07602f",
+      "beforeOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "afterOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "compilerCalls": 1,
+      "publicationCommitted": false,
+      "status": "FAILED",
+      "error": {
+        "message": "E_ACTION at action index 0",
+        "type": "WireError"
+      },
+      "artifactSHA256": "f4b437b011ee48589ecb49083e781c121cb4b0e62897b23255df43eb474272c4",
+      "artifactBytes": 2085
+    },
+    {
+      "name": "maps-void-cross-family",
+      "consumerExitCode": 1,
+      "receiptSHA256": "2dd784db9d714fd8c8d9485df89d62ef674046142b859e17fbf376b7a32ebdd5",
+      "beforeOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "afterOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "compilerCalls": 1,
+      "publicationCommitted": false,
+      "status": "FAILED",
+      "error": {
+        "message": "E_VOID_REFERENCE at action index 2",
+        "type": "WireError"
+      },
+      "artifactSHA256": "44b2047a6e826bf5c5580173e5a53e4d37846f8d7c38d454ff005cf0eef6ca8f",
+      "artifactBytes": 4141
+    },
+    {
+      "name": "mail-void-cross-family",
+      "consumerExitCode": 1,
+      "receiptSHA256": "0cf33c856d53ceb170c40a362c3f37b13cff8db93c7708073d79a680740238a8",
+      "beforeOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "afterOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "compilerCalls": 1,
+      "publicationCommitted": false,
+      "status": "FAILED",
+      "error": {
+        "message": "E_VOID_REFERENCE at action index 2",
+        "type": "WireError"
+      },
+      "artifactSHA256": "9d8bff0ae87115dcc5ed27e21f1a099832bac9f8ea760a3613aaa55a44348560",
+      "artifactBytes": 3828
+    },
+    {
+      "name": "images-shortcut-input",
+      "consumerExitCode": 1,
+      "receiptSHA256": "87071b843f77f777441d4524951134c9293f6a64995833289855597ecca18f6b",
+      "beforeOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "afterOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "compilerCalls": 1,
+      "publicationCommitted": false,
+      "status": "FAILED",
+      "error": {
+        "message": "E_REFERENCE at action index 1",
+        "type": "WireError"
+      },
+      "artifactSHA256": "96109471bcac18dd2fcd52b8ed7e88023f7ad0ced41cf15e760e763224fe32fd",
+      "artifactBytes": 3220
+    },
+    {
+      "name": "images-nil",
+      "consumerExitCode": 1,
+      "receiptSHA256": "efb6c6481c4ebe7699c23c0cbcb4cc048d09c1bfdb27e03bb6556587ba72dbe8",
+      "beforeOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "afterOutputSHA256": "1f078f9af448af6debb2240ff03caf1c2878c7089d7489c0d4590dea826d872f",
+      "compilerCalls": 1,
+      "publicationCommitted": false,
+      "status": "FAILED",
+      "error": {
+        "message": "E_SETTER_KEYS at action index 1",
+        "type": "WireError"
+      },
+      "artifactSHA256": "63008d5ab7442c6021cea9acecac1578c6f2508209fb6366e41f0e0547784f21",
+      "artifactBytes": 2974
+    }
+  ],
+  "excludedControls": [
+    {
+      "originalBatch": "consumer02",
+      "name": "maps-missing-parameters",
+      "receiptSHA256": "131554c8a89ad354f39b59896afb607a99d990959db67df9a187a76127d2eae1",
+      "artifactSHA256": "bf2313e8455655f0dabb69c39f5cc0792be1f24dd2b59e99be61962ba5ea6ef0",
+      "reason": "Zero-argument custom alias emitted no Maps action; artifact contains only original Nothing. Original failed expectation retained; not counted as a native missing-parameter test."
+    }
+  ],
+  "sourcePins": {
+    "tools/pure-pack-integration/registry.py": "41a948d6d769a8bc306aba9304323a1f912a72f0cd2bfeae07022732f38195c8",
+    "tools/pure-pack-integration/verify_workflow.py": "b108720e6ae9ca870f2e73d9037a3f3ab5a042cd8e9e5e368832723d50bc2be0",
+    "tools/pure-pack-integration/assemble_pack.py": "6dcf4770eee141da37ecdd548197e48ed0a662194f25087762d7e43a5d9edf52",
+    "tools/pure-pack-integration/components.lock.json": "6853810cdd23032ca72ecf7e77aafe5997cd5b09dcaf0174240ca78f57afc980",
+    "tools/pure-pack-consumer/compile_pack.py": "85693e302768b6e597f3ff81b861867ade7928ad0339d2b2ee89b754fee5d7b0",
+    "tools/pure-pack-consumer/consumer.lock.json": "5324c4bff73dea31da578883360afddac7c2c2fdf4ac7cebbbce53d86a54250a",
+    "tools/pure-pack-consumer/test_composed_actions.py": "4356d40eb40c2360d672bf67630f0cb6020db4f00b706356192697e34be8ca9b"
+  },
+  "sourceComponentCommit": "22dd6456b6d2a1ea426b7aa8c33c840030b3403e",
+  "independentReview": "PENDING_SOURCE_AND_ORIGINAL_OUTPUT_REVIEW",
+  "limits": [
+    "No installed service or historical wrapper replacement.",
+    "No native entity/provider/Apple runtime or signing acceptance.",
+    "Original complex-filter policy and consumer safeguards remain unchanged.",
+    "No full original15Go-only/Actions-app coverage claim."
+  ]
+}

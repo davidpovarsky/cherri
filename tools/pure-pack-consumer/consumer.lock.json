@@ -10,30 +10,35 @@
     "unsignedOnly": true
   },
   "package": {
-    "componentSourceCommit": "8f9be67d7803768e66f5a805bca52e89ee0a9e95",
+    "componentSourceCommit": "22dd6456b6d2a1ea426b7aa8c33c840030b3403e",
     "counts": {
       "baseModules": 20,
-      "modules": 30,
-      "setterProfiles": 16,
-      "supplementaryModules": 10
+      "modules": 38,
+      "setterCallables": 18,
+      "setterProfiles": 17,
+      "supplementaryModules": 18,
+      "workflowActionProfiles": 29,
+      "workflowComponents": 6
     },
-    "fileCount": 70,
+    "fileCount": 105,
     "installed": false,
     "manifest": {
-      "bytes": 17311,
-      "sha256": "983057c2f80ed9522829f5a0a1716e63dacd0b6c265291d4511f272ba0f935d9"
+      "bytes": 26953,
+      "sha256": "68aa618b6d10f46e1f4f2bd0837287d7386edb4373140ef22a49e1c378aa037b"
     }
   },
   "producer": {
     "binary": {
-      "bytes": 20085218,
-      "sha256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09"
+      "bytes": 20008060,
+      "sha256": "94fdb705085ff9f027b5682ce7a8501ec28066f01eb4861fe81e4ba66b0ff33b"
     },
     "buildReceipt": {
-      "bytes": 12841,
-      "sha256": "98573d54cc3d17739062d77e24c8cebf4400fc2c0dc00d2815971644c50460c3"
+      "bytes": 15805,
+      "sha256": "9f42200636912e30f66411ffa93add403fbdc74d3a7485d3da2c3aa51f5fb0cf"
     },
+    "buildToolchain": "go version go1.24.13 linux/amd64",
     "historicalARM64ProducerCredit": false,
+    "historicalLinuxProducerCredit": false,
     "machine": "x86_64",
     "sourceFiles": 112,
     "sourceIdentity": [
@@ -42,19 +47,19 @@
       "https://github.com/electrikmilk/cherri.git"
     ]
   },
-  "releaseBase": "e58e8e46df64b485c9c25f97e5498f023747e261",
+  "releaseBase": "636ad9bec0d4e4d4fddd20b574fb723660fbfef8",
   "runtimeFiles": {
     "tools/pure-pack-integration/assemble_pack.py": {
-      "bytes": 11501,
-      "sha256": "c95bad4e385aa91cfad0097b987d9f88f91b57fe6578f308ceb851fd87936c6c"
+      "bytes": 12088,
+      "sha256": "6dcf4770eee141da37ecdd548197e48ed0a662194f25087762d7e43a5d9edf52"
     },
     "tools/pure-pack-integration/registry.py": {
-      "bytes": 8433,
-      "sha256": "6e7073185817c7e0151e9a9591518686fa1c81efd7880b4f94916a1109d0d4ad"
+      "bytes": 14168,
+      "sha256": "41a948d6d769a8bc306aba9304323a1f912a72f0cd2bfeae07022732f38195c8"
     },
     "tools/pure-pack-integration/verify_workflow.py": {
-      "bytes": 5523,
-      "sha256": "147a85278df5e8699d790cce5d8bd6ff6897db7d7061a44c01e6d2b6e2b209fd"
+      "bytes": 6119,
+      "sha256": "b108720e6ae9ca870f2e73d9037a3f3ab5a042cd8e9e5e368832723d50bc2be0"
     },
     "tools/pure_remote/service.py": {
       "bytes": 28650,
