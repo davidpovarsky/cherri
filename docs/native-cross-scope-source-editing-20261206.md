@@ -88,6 +88,16 @@ The latest test source is `014f614c5ea49d4e71209c66170124c006551acc0b73d60b634c2
 | UI09 original UIKit drag log | `0b8f7345fb0ef394e86a3da03155884a190f6fb460c770c866ed1b92c2363416` |
 | Fresh owned-device boot receipt | `4d04bcf2afcf8e1cc230ae098d7958a5db612c68614ff69e59bc6b908039f1b0` |
 
-The original failed cohorts, xcresults, screenshots, recordings and source bytes are retained privately. No raw capture, user corpus or build product is committed. The bounded gesture gate is satisfied by the retained Repeat result in UI05 and root-action result in UI09. No accepted scenario was replayed to build a larger passing count. The draft remains subject to independent evidence review and original-owner integration.
+The original failed cohorts, xcresults, screenshots, recordings and source bytes are retained privately. No raw capture, user corpus or build product is committed. The bounded gesture gate is satisfied by the retained Repeat result in UI05 and root-action result in UI09. No accepted scenario was replayed to build a larger passing count. Independent evidence review accepted this scoped qualification. The draft remains available for original-owner integration.
 
 This component does not close the original native330, 56-gate or 179-requirement matrices, Apple Shortcuts runtime acceptance, signing, release or TestFlight distribution.
+
+## Final independent UI evidence review
+
+The independent reviewer accepted `ACCEPT_SCOPED_SOURCE_AND_RETAINED_UI_QUALIFICATION` with no blocking findings. The original review is SHA-256 `3a29f43839d61e45be581360fd27f61c87f959a69795dfd9cc6afe5408a103c7`. It checked 818 retained original entries (198,581,671 bytes), including the actual source versions, receipts, raw logs, xcresults and capture attachments. The private custody manifest is `4c9ef9878c5104b2342c821ccd07de3b97c9bf50b38d8a61b09bd758782c19d5`.
+
+The reviewer verified all 189 UI08/UI09 input pins, original compiler archive/header/module map and the unchanged production code. The entire Repeat test method remained byte-identical from UI05 through UI09 (SHA-256 `e0ccd70a40c21132e237c5e890eb40625001c811ce191d3bda2f33af876b6c9a`). Original source comparison, Undo/Redo, rebuild assertions and test deadlines were preserved. No reviewer test or compiler rerun was used to replace the retained evidence.
+
+A custody limitation remains explicit: the standalone UI05 and UI06 controller script files were not found in the bounded original workspace inventories. Their complete recorded command arguments, producer receipts, source pins, actual test source, logs, xcresults and capture attachments remain available. Controllers for UI07–UI09 are retained. The missing standalone scripts were neither reconstructed nor represented as recovered originals.
+
+This qualification covers the two allocated scenarios on the recorded English iPhone 18 Pro / iOS 27 simulator. It does not establish Hebrew/RTL, hardware, all-provider or whole-product acceptance. UI-test-only setup controls visible in captures were not used to perform the tested source edit. All failed cohorts retain their original outcomes.
