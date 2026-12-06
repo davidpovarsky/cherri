@@ -811,3 +811,14 @@ Actual iOS 27 References acceptance03 reached exact source navigation, edit and 
 The Options ToolbarItem now uses the system topBarPinnedTrailing placement on iOS 27, with the original topBarTrailing fallback for earlier versions. Apple documents this placement as retaining the item's trailing anchor while other items move into overflow. The existing native Menu, identifiers, labels, bindings, undo manager and all original test assertions stay intact. A new small UI test uses the original Clear Source/Undo/Redo path and requires the visible Redo row to persist for six seconds before activation. This targets the observed relocation without replaying symbol search. Source prepared for the root owner's combined native build and actual UI qualification; no new runtime acceptance is claimed here.
 
 References: https://developer.apple.com/documentation/updates/swiftui and the exact installed iPhoneSimulator27.0 SwiftUI interface.
+
+
+### Native history focused-test navigation correction
+
+The first real focused history case stopped before Undo/Redo: its Clear Source
+button was outside the horizontal completion-toolbar viewport. Retained AX and
+the screenshot agree on this geometry. Only the new focused test now scrolls the
+unique actual toolbar containing that exact control, within the same eight-second
+bound, then requires its original label, enabled state and hittability. Existing
+tests and every history assertion are unchanged. Native qualification is pending;
+the first setup failure remains retained.

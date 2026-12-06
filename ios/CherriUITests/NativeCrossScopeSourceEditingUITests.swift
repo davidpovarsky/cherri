@@ -622,7 +622,30 @@ extension NativeCrossScopeSourceEditingUITests {
 
         // Use the shipped source edit and its existing native undo manager.
         // No symbol search, compiler call or application-state injection is needed.
-        try button("clearEditorButton").tap()
+        let clearDeadline = ProcessInfo.processInfo.systemUptime + 8
+        let clearQuery = app.buttons.matching(identifier: "clearEditorButton")
+        if visible(clearQuery) == nil {
+            // UI01 observed Clear Source beyond the right edge of the actual
+            // horizontal completion toolbar. Scroll that real container before
+            // requiring the same enabled, hittable control.
+            let toolbars = app.scrollViews.containing(.button, identifier: "clearEditorButton")
+            XCTAssertEqual(toolbars.count, 1)
+            let toolbar = toolbars.element(boundBy: 0)
+            XCTAssertTrue(toolbar.exists && toolbar.isHittable)
+            XCTAssertEqual(clearQuery.count, 1)
+            let offscreen = clearQuery.element(boundBy: 0)
+            XCTAssertEqual(offscreen.label, "Clear Source")
+            XCTAssertTrue(offscreen.exists && offscreen.isEnabled)
+            let viewport = app.frame.intersection(toolbar.frame)
+            XCTAssertFalse(viewport.isNull || viewport.isEmpty)
+            XCTAssertGreaterThan(offscreen.frame.minX, viewport.maxX)
+            attach("Actual horizontal toolbar before revealing Clear Source")
+            toolbar.swipeLeft()
+        }
+        let clear = try button("clearEditorButton", deadline: clearDeadline)
+        XCTAssertEqual(clear.label, "Clear Source")
+        XCTAssertTrue(clear.isEnabled && clear.isHittable)
+        clear.tap()
         let confirmation = app.alerts["Clear Document?"].buttons["Clear Document"]
         XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
         XCTAssertTrue(confirmation.isEnabled && confirmation.isHittable)
