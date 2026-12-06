@@ -59,6 +59,27 @@ Two new methods in `NativeCrossScopeSourceEditingUITests.swift` type the authore
 
 The optional `CherriCrossScopeUIAcceptance` scheme includes the unchanged production application, pinned CodeEditorView and SwiftShortcuts, original resource guards and local document-browser startup helper. The test setup derives from the already qualified PR44 UI helpers (original SHA `a67612454f5b5a1d814c519a002eafa1a80447e3d4cec9ab474c2036c1a749c6`), without modifying that original file. No application-state injection, script injection, runtime WebView or provider operation is used.
 
-At this source checkpoint the two new gesture methods are **not yet accepted**. Their actual run and any failures will be recorded separately; component qualification is not rendered-UI evidence.
+The component source is committed as `9093b88da48d28e6a21b08bc60b636cc57cadaa0`. Application qualification remains **partial**:
+
+| Original UI cohort | Actual result | Scope |
+| --- | --- | --- |
+| UI05 | Whole Repeat transfer PASS, 88.261 seconds | Actual native drag into If, exact source, Undo, Redo and original rebuild. The separate root-action case failed its viewport/hit-point precondition. |
+| UI06 | Root-action case FAIL | XCTest accessibility identity failed before the gesture. |
+| UI07 | Root-action case FAIL, 67.809 seconds | The gesture was attempted, the viewport scrolled during the edge hold, and the authored source remained unchanged. |
+| UI08 | Root-action case FAIL, 81.598 seconds; xcodebuild exit 65 | Faster release kept the viewport stationary, but the authored source remained unchanged. All 189 pinned inputs stayed identical; no timeout occurred. |
+
+UI08's original UIKit log records the actual drag session entering `Connecting`, then `_UIDruidSourceConnection` timing out and cancelling the drag, followed by `NoDragAllowed`. This observation explains the absence of a completed drag in that run. It does not establish successful root-action UI behavior or diagnose every earlier failure. The source planner and original production drag implementation were unchanged throughout these UI cohorts.
+
+The latest test source is `014f614c5ea49d4e71209c66170124c006551acc0b73d60b634c26d96ba331e2`. It retains the same authored fixture, action identities and full source/history/rebuild assertions. Its viewport logic uses observed native control geometry and actual gestures; no drag payload or app state is injected. The root case's release timing differs from the retained Repeat case's slow drag and one-second hold.
+
+| Retained original evidence | SHA-256 |
+| --- | --- |
+| UI05 raw result log | `486507e63063230065f4ba98c988e500556aa99dfd5e11b070780da79389fd55` |
+| UI07 raw log | `41430f719b2588886d5878799ef2ade0e4cc3f591cf3b91ac51546f69d0d61af` |
+| UI08 raw log | `4d5051efd930e42a6cbec6d2b84964296a9dd88bc9a85b4a17ce4043c5954bbf` |
+| UI08 test summary | `15bb2208ead1b320f655c546989e270ba027fadb377aced174b43717ceadba68` |
+| UI08 original UIKit drag log | `61475cfb597702220d641b69c231c8ba96958e35c8ecb04638a6e810fdd53687` |
+
+The original failed cohorts, xcresults, screenshots, recordings and source bytes are retained privately. No raw capture, user corpus or build product is committed. The draft component remains open until the remaining actual root-action gesture succeeds with the complete source/history assertions.
 
 This component does not close the original native330, 56-gate or 179-requirement matrices, Apple Shortcuts runtime acceptance, signing, release or TestFlight distribution.

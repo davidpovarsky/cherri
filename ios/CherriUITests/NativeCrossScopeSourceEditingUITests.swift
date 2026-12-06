@@ -90,6 +90,10 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
             guard let value = editor.value as? String else { return false }
             return value.utf16.elementsEqual(expected.utf16)
         }) else {
+            let actual = XCTAttachment(string: editor.value as? String ?? "<no source value>")
+            actual.name = "Actual complete authored source at mismatch"
+            actual.lifetime = .keepAlways
+            add(actual)
             attach("Unexpected authored source")
             XCTFail("The visible source must match every original UTF-16 unit")
             throw CocoaError(.fileReadCorruptFile)
@@ -114,6 +118,20 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
                               dy: (imageFrame.midY - frame.minY) / frame.height))
     }
 
+    private func observedLocalFolderReady() -> Bool {
+        // The retained UI03 AX and screenshot show the real Cherri folder
+        // while iOS still labels its local browsing root "On My iPhone".
+        // Require that original provider, the exact current folder menu and
+        // a visible native creation cell together; a cloud/root view is not enough.
+        let local = app.otherElements.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@",
+            "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: "
+        )).firstMatch
+        let menu = app.buttons.matching(NSPredicate(format: "label == %@", "Cherri, Actions Menu"))
+        return local.exists && local.isHittable && visible(menu) != nil
+            && visible(app.collectionViews["File View"].cells.matching(identifier: "Create Document")) != nil
+    }
+
     private func openActualLocalFolder(deadline: TimeInterval) throws {
         let editor = app.textViews["cherriCodeEditor"]
         let folder = app.otherElements.matching(NSPredicate(
@@ -122,6 +140,7 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         )).firstMatch
         func ready() -> Bool {
             (editor.exists && editor.isHittable) || (folder.exists && folder.isHittable)
+                || observedLocalFolderReady()
         }
         if ready() { return }
         let fileView = app.collectionViews["File View"]
@@ -168,7 +187,10 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
             }, "The actual system Browse tab must become selected")
         }
         try openActualLocalFolder(deadline: deadline)
-        XCTAssertTrue(CherriLocalDocumentBrowserStartup.prepare(app, deadline: deadline))
+        XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, deadline)
+        if !observedLocalFolderReady() {
+            XCTAssertTrue(CherriLocalDocumentBrowserStartup.prepare(app, deadline: deadline))
+        }
         // Use the observed system File View cell; the separate landing-page
         // Create button can remain busy while the file browser is presenting.
         let creation = app.cells.matching(identifier: "Create Document")
@@ -324,17 +346,91 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
     }
 
 
-    private func drag(from index: Int, to target: Int) throws {
+    private func drag(from index: Int, to target: Int, releaseImmediately: Bool = false) throws {
         let handleQuery = app.descendants(matching: .any).matching(identifier: "nativeActionDrag_\(index)")
-        let targetQuery = app.descendants(matching: .any).matching(identifier: "nativeAction_\(target)")
-        XCTAssertTrue(wait(8) { self.visible(handleQuery) != nil && self.visible(targetQuery) != nil },
-                      "Both original drag handle and exact source-backed destination must be visible")
-        let handle = try XCTUnwrap(visible(handleQuery))
-        let destination = try XCTUnwrap(visible(targetQuery))
-        XCTAssertTrue(handle.isEnabled)
-        XCTAssertTrue(destination.isEnabled)
-        attach("Observed native drag source and destination")
-        handle.press(forDuration: 1.0, thenDragTo: destination)
+        let targetQuery = app.buttons.matching(identifier: "nativeSourceAction_\(target)")
+        let targetCardQuery = app.descendants(matching: .any).matching(identifier: "nativeAction_\(target)")
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        XCTAssertTrue(preview.exists && preview.isHittable)
+        func unique(_ query: XCUIElementQuery) throws -> XCUIElement {
+            XCTAssertEqual(query.count, 1, "Require the exact actual compiled action control")
+            let element = query.element(boundBy: 0)
+            guard element.exists else { throw CocoaError(.userCancelled) }
+            return element
+        }
+        // UI03 proves that the native cards can extend below the phone's
+        // viewport. Scroll the real container by the measured header positions;
+        // never inject a drag payload or change the app's layout/state.
+        var observedScrollStartLoss: CGFloat = 0
+        for _ in 0..<6 {
+            let handle = try unique(handleQuery)
+            let parameterControl = try unique(targetQuery)
+            let targetCard = try unique(targetCardQuery)
+            let destination = try unique(targetCard.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Wait")))
+            let viewport = preview.frame.intersection(app.frame).insetBy(dx: 4, dy: 6)
+            let start = CGPoint(x: handle.frame.midX, y: handle.frame.midY)
+            let finish = CGPoint(x: destination.frame.midX, y: destination.frame.midY)
+            let geometry = XCTAttachment(string: "Source: \(handle.frame); target title: \(destination.frame); parameter control: \(parameterControl.frame); viewport: \(viewport)")
+            geometry.name = "Actual native drag viewport geometry"
+            geometry.lifetime = .keepAlways
+            add(geometry)
+            // A noninteractive SwiftUI title can throw from isHittable
+            // while clipped. Require its complete observed frame inside the
+            // actual viewport; only the interactive drag handle needs a hit point.
+            if viewport.contains(handle.frame) && viewport.contains(destination.frame)
+                && handle.isHittable {
+                XCTAssertTrue(handle.isEnabled && destination.isEnabled)
+                attach("Observed native drag source and destination")
+                // UI04 lifted a real drag, but the drop on the parameter
+                // button was cancelled. Use the observed noninteractive title
+                // within the same exact card and allow the real drop to settle.
+                // Resolve fresh query geometry before the gesture. A retained
+                // AX snapshot identity may be recycled while the lazy stack scrolls.
+                let from = app.coordinate(withNormalizedOffset: .zero)
+                    .withOffset(CGVector(dx: handle.frame.midX, dy: handle.frame.midY))
+                let to = app.coordinate(withNormalizedOffset: .zero)
+                    .withOffset(CGVector(dx: destination.frame.midX, dy: destination.frame.midY))
+                // UI07 reached the bottom-edge target, then the long hover
+                // scrolled the target away. The root case releases immediately
+                // after an ordinary faster drag; its exact fixture and source,
+                // graph and history assertions remain unchanged.
+                from.press(forDuration: 1.0, thenDragTo: to,
+                           withVelocity: releaseImmediately ? .fast : .slow,
+                           thenHoldForDuration: releaseImmediately ? 0.0 : 1.0)
+                attach("Actual native state immediately after drag")
+                return
+            }
+            let lower = max(handle.frame.maxY, destination.frame.maxY) - viewport.maxY
+            let upper = min(handle.frame.minY, destination.frame.minY) - viewport.minY
+            guard lower <= upper else {
+                attach("Native action headers exceed one viewport")
+                XCTFail("The exact source and destination headers must fit in the observed viewport")
+                throw CocoaError(.userCancelled)
+            }
+            let requested = (lower + upper) / 2
+            let calibrated = requested + (requested > 0 ? observedScrollStartLoss : -observedScrollStartLoss)
+            let distance = min(max(calibrated, -viewport.height * 0.6), viewport.height * 0.6)
+            guard abs(requested) > 1 else {
+                attach("Native action header is covered")
+                XCTFail("An observed header remains covered without a scroll displacement")
+                throw CocoaError(.userCancelled)
+            }
+            let y = distance > 0 ? viewport.maxY - 12 : viewport.minY + 12
+            let from = app.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: preview.frame.midX, dy: y))
+            let to = app.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: preview.frame.midX, dy: y - distance))
+            from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0)
+            // Measure UIKit pan recognition loss from this actual gesture;
+            // compensate only a same-direction observed displacement.
+            let actualScroll = start.y - (try unique(handleQuery)).frame.midY
+            if actualScroll * distance > 0 && abs(actualScroll) <= abs(distance) * 2 {
+                observedScrollStartLoss = max(0, min(abs(distance) - abs(actualScroll), viewport.height / 4))
+            }
+        }
+        attach("Missing expected source-bound native drag controls after scrolling")
+        XCTFail("Both original action headers must be visible before the actual drag")
+        throw CocoaError(.userCancelled)
     }
 
     func testActualRootActionDragIntoIfPreservesSourceAndHistory() throws {
@@ -343,7 +439,7 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         // The retained original C fixture proves Wait0, Number1, If2,
         // Wait3, Wait4, EndIf5, Wait6, Nothing7. These are then required
         // to exist as actual visible AX controls, not injected UI state.
-        try drag(from: 0, to: 3)
+        try drag(from: 0, to: 3, releaseImmediately: true)
         try selectPane("code")
         let moved = "// Preserve this comment\nif true {\n  wait(11)\nwait(9)\n  wait(12)\n}\nwait(7)\n"
         try expectSource(moved)
@@ -358,14 +454,15 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
     }
 
     func testActualWholeRepeatDragIntoIfPreservesSourceAndHistory() throws {
-        original = "repeat 2 {\n  wait(31)\n}\nif true {\n  wait(11)\n  wait(12)\n}\nwait(7)\n"
+        original = "if true {\n  wait(11)\n  wait(12)\n}\nrepeat 2 {\n  wait(31)\n}\nwait(7)\n"
         try prepareDocument(hebrew: false)
         try buildAndShowPreview()
-        // Original compiled fixture: Repeat0, Wait1, EndRepeat2,
-        // generated Number3, If4, Wait5, Wait6, EndIf7, Wait8, Nothing9.
-        try drag(from: 0, to: 5)
+        // Place the entire Repeat after the If so both real headers fit in
+        // one phone viewport after ordinary scrolling. The actual controls
+        // and the full exact authored-source result remain mandatory.
+        try drag(from: 5, to: 2)
         try selectPane("code")
-        let moved = "if true {\n  wait(11)\nrepeat 2 {\n  wait(31)\n}\n  wait(12)\n}\nwait(7)\n"
+        let moved = "if true {\nrepeat 2 {\n  wait(31)\n}\n  wait(11)\n  wait(12)\n}\nwait(7)\n"
         try expectSource(moved)
         XCTAssertTrue(app.staticTexts["compiledStatusText"].exists)
         attach("Actual complete Repeat group after cross-scope drag")
