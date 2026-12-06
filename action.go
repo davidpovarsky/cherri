@@ -886,7 +886,7 @@ func isNumericOrTextImageParamKey(key string) bool {
 // It is not the default authored Text encoder; variableTypes alone cannot
 // determine whether a parameter uses an attachment or token-string envelope.
 func isAttachmentCapableTextParam(actionIdent string, paramKey string) bool {
-	if isTrelloEnumParameter(actionIdent, paramKey) || isEvernoteEnumParameter(actionIdent, paramKey) || isWordPressStringStateParameter(actionIdent, paramKey) || isReadingPublishingStringStateParameter(actionIdent, paramKey) {
+	if isTrelloEnumParameter(actionIdent, paramKey) || isEvernoteEnumParameter(actionIdent, paramKey) || isWordPressStringStateParameter(actionIdent, paramKey) || isReadingPublishingStringStateParameter(actionIdent, paramKey) || isContentDeliveryStringStateParameter(actionIdent, paramKey) {
 		return true
 	}
 	if isImgurEnumParameter(actionIdent, paramKey) {
@@ -1043,6 +1043,7 @@ func checkArg(param *parameterDefinition, argument *actionArgument) {
 	checkEvernoteReferenceArgument(*param, *argument)
 	checkWordPressReferenceArgument(*param, *argument)
 	checkReadingPublishingReferenceArgument(*param, *argument)
+	checkContentDeliveryReferenceArgument(*param, *argument)
 	if argument.valueType == Variable && argument.value == Ask {
 		return
 	}
@@ -1096,6 +1097,9 @@ func resolveQuestionArgs(arguments []actionArgument) {
 }
 
 func checkLiteralValue(param *parameterDefinition, argument *actionArgument) {
+	if contentDeliveryAcceptsRawAppLiteral(param, argument) {
+		return
+	}
 	if argument.valueType != param.validType {
 		var inlineVarSolution string
 		if param.validType == String {

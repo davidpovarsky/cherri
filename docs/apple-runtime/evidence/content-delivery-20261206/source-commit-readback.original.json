@@ -1,0 +1,170 @@
+{
+  "base": "a466b1cdfce679a9e87d050623ea0a05dd0b293f",
+  "branch": "next/content-delivery-catalog-4343abda",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "add",
+        "--force",
+        "--",
+        "action.go",
+        "actions_builtin_content_delivery.go",
+        "actions_std.go",
+        "content_delivery_native_test.go",
+        "docs/apple-runtime/content-delivery-20261206.md",
+        "internal/language/analysis/analyzer.go",
+        "internal/language/analysis/content_delivery_reference_args.go",
+        "internal/language/schema/generated_registry.go",
+        "semantic_import_planner.go",
+        "tests/apple-builtin-content-delivery-native-cases-20261206.json",
+        "tests/apple-builtin-content-delivery-native-contract-20261206.json",
+        "tests/apple-builtin-content-delivery-native-definitions-20261206.json",
+        "tests/apple-builtin-content-delivery-native-metadata-20261206.json",
+        "tests/apple-builtin-content-delivery-native-states-20261206.json",
+        "tests/content-delivery-20261206/configured-legacy.cherri",
+        "tests/content-delivery-20261206/dynamic-v2.cherri",
+        "tests/content-delivery-20261206/minimal-legacy.cherri",
+        "tests/content-delivery-20261206/references-v2.cherri",
+        "text_parameter_codec.go",
+        "tools/language-schema/main.go"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": "action.go\nactions_builtin_content_delivery.go\nactions_std.go\ncontent_delivery_native_test.go\ndocs/apple-runtime/content-delivery-20261206.md\ninternal/language/analysis/analyzer.go\ninternal/language/analysis/content_delivery_reference_args.go\ninternal/language/schema/generated_registry.go\nsemantic_import_planner.go\ntests/apple-builtin-content-delivery-native-cases-20261206.json\ntests/apple-builtin-content-delivery-native-contract-20261206.json\ntests/apple-builtin-content-delivery-native-definitions-20261206.json\ntests/apple-builtin-content-delivery-native-metadata-20261206.json\ntests/apple-builtin-content-delivery-native-states-20261206.json\ntests/content-delivery-20261206/configured-legacy.cherri\ntests/content-delivery-20261206/dynamic-v2.cherri\ntests/content-delivery-20261206/minimal-legacy.cherri\ntests/content-delivery-20261206/references-v2.cherri\ntext_parameter_codec.go\ntools/language-schema/main.go\n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-m",
+        "Add native content delivery workflows with strict parameter preservation"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": "[next/content-delivery-catalog-4343abda 1933766] Add native content delivery workflows with strict parameter preservation\n 20 files changed, 3038 insertions(+), 3 deletions(-)\n create mode 100644 actions_builtin_content_delivery.go\n create mode 100644 content_delivery_native_test.go\n create mode 100644 docs/apple-runtime/content-delivery-20261206.md\n create mode 100644 internal/language/analysis/content_delivery_reference_args.go\n create mode 100644 tests/apple-builtin-content-delivery-native-cases-20261206.json\n create mode 100644 tests/apple-builtin-content-delivery-native-contract-20261206.json\n create mode 100644 tests/apple-builtin-content-delivery-native-definitions-20261206.json\n create mode 100644 tests/apple-builtin-content-delivery-native-metadata-20261206.json\n create mode 100644 tests/apple-builtin-content-delivery-native-states-20261206.json\n create mode 100644 tests/content-delivery-20261206/configured-legacy.cherri\n create mode 100644 tests/content-delivery-20261206/dynamic-v2.cherri\n create mode 100644 tests/content-delivery-20261206/minimal-legacy.cherri\n create mode 100644 tests/content-delivery-20261206/references-v2.cherri\n"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": "193376625f9373bfec6bcc37d68bf5ab828f8438\n"
+    }
+  ],
+  "files": {
+    "action.go": {
+      "bytes": 58708,
+      "sha256": "35ce9f31052ef4d990adb7202b6f268347802a3580cfa25cc846a7174c84849c"
+    },
+    "actions_builtin_content_delivery.go": {
+      "bytes": 9940,
+      "sha256": "5d6557426cdab5eb4ed5eb0cfe4428713614d669acf36b7e83b32569144fcb7e"
+    },
+    "actions_std.go": {
+      "bytes": 125212,
+      "sha256": "8971d6ac5a10e9d4a827cf011e419c6014d4222f094d973f3667fcdd08ac5d39"
+    },
+    "content_delivery_native_test.go": {
+      "bytes": 27746,
+      "sha256": "382b3b4b89c377262c9992821ef87f9b8940560f90baf863da799bed24f7c764"
+    },
+    "docs/apple-runtime/content-delivery-20261206.md": {
+      "bytes": 12513,
+      "sha256": "274fbdcef248f05b4720299e84444ef58c686810b348814b90100e3632336342"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 79898,
+      "sha256": "34a6e938889c342b3f8740e4a9964b6ac2319978735e94b869c42ea0827f1190"
+    },
+    "internal/language/analysis/content_delivery_reference_args.go": {
+      "bytes": 1122,
+      "sha256": "43c187b450ecd7ceb5bf48367490da57cc8ce8f74a8b10eb4acc46a240bfc4a2"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 881651,
+      "sha256": "2daa44c42776a28d7d38d60a0aea0b1f8c4b17ac5c111940cab956c609975d51"
+    },
+    "semantic_import_planner.go": {
+      "bytes": 131291,
+      "sha256": "702be1df02b65c131f87258a7a35f6df29e139f90edc66937c2bf7799035716d"
+    },
+    "tests/apple-builtin-content-delivery-native-cases-20261206.json": {
+      "bytes": 6638,
+      "sha256": "ad10fd581d40c0b7f503f7e843d3ae72a8758bf4207b17c3c4540b6d970f35c1"
+    },
+    "tests/apple-builtin-content-delivery-native-contract-20261206.json": {
+      "bytes": 11114,
+      "sha256": "d3db50711ca297816dd518eef19cdbde9c1a9ba56379898df0d487c151a6ee78"
+    },
+    "tests/apple-builtin-content-delivery-native-definitions-20261206.json": {
+      "bytes": 6394,
+      "sha256": "2c103e8dc69ebf6bce5a4fdbc57ef2ba17ba8518d7bd09ddd28d119edcff4eb8"
+    },
+    "tests/apple-builtin-content-delivery-native-metadata-20261206.json": {
+      "bytes": 5738,
+      "sha256": "a5b9030a67df4a141d4af4664326819590c8e1b3dbb02927f884548142fd1fab"
+    },
+    "tests/apple-builtin-content-delivery-native-states-20261206.json": {
+      "bytes": 14319,
+      "sha256": "bd5762bf2a57c26b25181e847ca673cf03fa7c4dce6daf50d2c396fb20483e98"
+    },
+    "tests/content-delivery-20261206/configured-legacy.cherri": {
+      "bytes": 191,
+      "sha256": "f95dbe922f3e140d857d213843411c910d350ae2f9376b743cd8af00e9e5b6f6"
+    },
+    "tests/content-delivery-20261206/dynamic-v2.cherri": {
+      "bytes": 369,
+      "sha256": "b4e9147b5ee0ee527abcd2abdb0307d26044f19c60259c706c287ea5ef91c114"
+    },
+    "tests/content-delivery-20261206/minimal-legacy.cherri": {
+      "bytes": 130,
+      "sha256": "11a8f77d06fd75853349ece4148488f2a8af2a77dd4220d988abcfdd9073c37a"
+    },
+    "tests/content-delivery-20261206/references-v2.cherri": {
+      "bytes": 282,
+      "sha256": "bd060ebe7dd7ca01cf30db3cd87d4f6ede0c00adf5b7cf2db99a542d0d69bdb4"
+    },
+    "text_parameter_codec.go": {
+      "bytes": 2125,
+      "sha256": "2abe0e33434aa571f75535dccc711b0b193b559b460d7255ddf746b3831802d4"
+    },
+    "tools/language-schema/main.go": {
+      "bytes": 28913,
+      "sha256": "195f15063e5c322c15e6c8ff770ff93d244803b0d779bf1e31b8ab612f4309de"
+    }
+  },
+  "finishedUTC": "2026-12-06T03:29:22.708353+00:00",
+  "freeBytes": 8640782336,
+  "readBackObjects": 20,
+  "sourceCommit": "193376625f9373bfec6bcc37d68bf5ab828f8438",
+  "sourceManifestSHA256": "9c0218fadaf2ede580fabef88793ce245ea8c4649e3153279c8ff716bb66fb32",
+  "startedUTC": "2026-12-06T03:29:22.404596+00:00",
+  "status": "PASS_EXACT20_SOURCE_COMMIT_READBACK",
+  "statusBefore": " M action.go\n M actions_std.go\n M internal/language/analysis/analyzer.go\n M internal/language/schema/generated_registry.go\n M semantic_import_planner.go\n M text_parameter_codec.go\n M tools/language-schema/main.go\n?? actions_builtin_content_delivery.go\n?? content_delivery_native_test.go\n?? docs/apple-runtime/content-delivery-20261206.md\n?? docs/apple-runtime/evidence/content-delivery-20261206/\n?? internal/language/analysis/content_delivery_reference_args.go\n?? tests/apple-builtin-content-delivery-native-cases-20261206.json\n?? tests/apple-builtin-content-delivery-native-contract-20261206.json\n?? tests/apple-builtin-content-delivery-native-definitions-20261206.json\n?? tests/apple-builtin-content-delivery-native-metadata-20261206.json\n?? tests/apple-builtin-content-delivery-native-states-20261206.json\n"
+}

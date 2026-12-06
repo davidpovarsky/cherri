@@ -1,0 +1,8 @@
+let image=getVariable(ShortcutInput)
+let format=text("PNG")
+let size=text("Original")
+let converted=convertImageInFinder(image,format:format,size:size,preserveMetadata:ShortcutInput)
+let imported=importToLightroom(converted,applyPreset:Ask,presetGroup:Ask,preset:ShortcutInput)
+let opened=openInGoodReader(imported)
+let shared=shareWithApps(opened)
+getVariable(shared)

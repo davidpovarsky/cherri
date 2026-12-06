@@ -1,0 +1,222 @@
+{
+  "schema": "cherri-independent-source-evidence-review/1",
+  "utc": "2026-12-06T03:30:24.199574+00:00",
+  "reviewerAgent": "agent-4d23f274d98447498018dd5e4b04da69",
+  "authorAgent": "agent-a9f57415d0614d078c6ad21ad9602c36",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "task": "1221197295943551",
+  "status": "ACCEPTED_BOUNDED_COMPONENT_SOURCE_AND_RETAINED_EVIDENCE",
+  "base": "a466b1cdfce679a9e87d050623ea0a05dd0b293f",
+  "sourceCommit": "193376625f9373bfec6bcc37d68bf5ab828f8438",
+  "packetManifestSHA256": "1c8503a8b56318cef69738475719ba59fab75958a33bcedc16e1649ddd8660d7",
+  "sourceManifestSHA256": "9c0218fadaf2ede580fabef88793ce245ea8c4649e3153279c8ff716bb66fb32",
+  "sourceFilesVerifiedFromGit": 20,
+  "custody": {
+    "packet01": {
+      "files": 33,
+      "originals": 129,
+      "allOriginalsByteMatched": true,
+      "immutablePreimagesMatchedToBase": 8,
+      "receiptSHA256": "3ec7f6ca2f185db8c3b5a57d6dce621f8a7e8f2778ef2937787f48c6f7999a30"
+    },
+    "packet02": {
+      "files": 34,
+      "originals": 169,
+      "allRegularUniqueSafeMembers": true,
+      "allRestoredAndLiveOriginalBytesMatched": true,
+      "prior129OriginalsPreserved": true,
+      "receiptSHA256": "37bc1424c99b5024a34a259ef14fff0b9c4e6bce561b00fbe2b101451f95d858"
+    }
+  },
+  "sourceReview": [
+    "Read complete four-action helper, exact analyzer reference guard, complete shared-path patch, complete focused tests, native contract/metadata, original constructor probe, documentation and final four-file delta.",
+    "All exact identifier/key checks precede specialized attachment handling; generic raw import/full-tree equality unchanged.",
+    "Required content/reference literals rejected before V2 producer promotion; optional absence/nil/false remain distinct; native variable allowlists retained.",
+    "Lightroom group authoring limited to observed enum literals or Ask; unsupported opaque preset and descriptor forms retain exact fallback.",
+    "Share uses only authored BundleIdentifier; native enrichment documented; no names/team/entity identifiers fabricated.",
+    "Finder Discoverable:false explicit; original actions/images.cherri byte-exact.",
+    "Original p15NativeImportRoundTrip helper unchanged from base68d50ee2; executes original pipeline, recompiles and whole-tree compares; no assertion weakening."
+  ],
+  "findings": [
+    {
+      "id": "APPID_ACCEPTED_FORMS",
+      "severity": "resolved",
+      "found": "New Share appID authoring rejected interpolation but generated AcceptedForms advertised tokenString.",
+      "resolution": "Exact new shareWithApps.appID facet literal-only; dedicated unchanged-baseline1FAIL then focused23PASS, one new identity; only four packet02 source deltas verified; all prior591 registry bytes and all595 catalog objects retained."
+    }
+  ],
+  "blockingFindings": [],
+  "independentRawAccounting": {
+    "cohorts": [
+      {
+        "path": "candidate-full-02/stdout.jsonl",
+        "counts": {
+          "run": 530,
+          "pass": 522,
+          "fail": 6
+        },
+        "unterminated": [
+          "TestAppleBuiltinContentDeliveryInvalidArguments",
+          "TestAppleBuiltinContentDeliveryInvalidArguments/share_required_nil/legacy_false"
+        ]
+      },
+      {
+        "path": "candidate-repair-03/ask-delta.stdout.jsonl",
+        "counts": {
+          "run": 38,
+          "pass": 38
+        },
+        "unterminated": []
+      },
+      {
+        "path": "candidate-repair-03/uncompleted-cases.stdout.jsonl",
+        "counts": {
+          "run": 363,
+          "pass": 358,
+          "fail": 5
+        },
+        "unterminated": []
+      },
+      {
+        "path": "candidate-literal-04/stdout.jsonl",
+        "counts": {
+          "run": 22,
+          "pass": 22
+        },
+        "unterminated": []
+      },
+      {
+        "path": "peer-share-facet-06/baseline/stdout.jsonl",
+        "counts": {
+          "run": 1,
+          "fail": 1
+        },
+        "unterminated": []
+      },
+      {
+        "path": "peer-share-facet-06/candidate/tests.stdout",
+        "counts": {
+          "run": 23,
+          "pass": 23
+        },
+        "unterminated": []
+      }
+    ],
+    "acceptedNamedIdentities": 915,
+    "methods": 13,
+    "strictWholeTreeCells": 720,
+    "includesNamedParents": true,
+    "singleCleanFullRun": false,
+    "earlierFailuresAndUnterminatedRetained": true
+  },
+  "cli": {
+    "originalFourWorkflowActionCounts": [
+      4,
+      4,
+      7,
+      9
+    ],
+    "originalPriorProducerEdges": 12,
+    "graphsIndependentlyDecoded": true,
+    "originalBinarySHA256": "11181f5a4023e8648e86f06d7c700078ff2c87ed243c05b004e582b8353ad9fa",
+    "finalBinarySHA256": "ea92898b8df0a6bc014530e3db6388da8ea1f3d2105003d109e3709127a36241",
+    "finalOriginalCommands": [
+      {
+        "name": "generate",
+        "exit": 0
+      },
+      {
+        "name": "tests",
+        "exit": 0
+      },
+      {
+        "name": "build",
+        "exit": 0
+      },
+      {
+        "name": "catalog",
+        "exit": 0
+      },
+      {
+        "name": "schema-verify",
+        "exit": 0
+      }
+    ],
+    "catalog": 595,
+    "all595CatalogObjectsUnchangedByFacet": true,
+    "prior591RegistryBytesPreserved": true,
+    "inputPins": 1334
+  },
+  "native": {
+    "originalBoundaries": {
+      "cases": 17,
+      "states": 47,
+      "valid": 46,
+      "exact": 43,
+      "differences": [
+        {
+          "name": "share-installed-app-descriptor",
+          "key": "WFApp",
+          "submitted": {
+            "BundleIdentifier": "com.apple.TextEdit"
+          },
+          "serialized": {
+            "BundleIdentifier": "com.apple.TextEdit",
+            "Name": "TextEdit",
+            "TeamIdentifier": "0000000000"
+          },
+          "valid": true
+        },
+        {
+          "name": "share-app-string-boundary",
+          "key": "WFApp",
+          "submitted": "com.apple.TextEdit",
+          "serialized": {
+            "BundleIdentifier": "com.apple.TextEdit",
+            "Name": "TextEdit",
+            "TeamIdentifier": "0000000000"
+          },
+          "valid": true
+        },
+        {
+          "name": "lightroom-group-reference-boundary",
+          "key": "presetGroup",
+          "submitted": {
+            "Value": {
+              "Type": "ExtensionInput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "serialized": "Color",
+          "valid": true
+        },
+        {
+          "name": "lightroom-empty-preset-boundary",
+          "key": "preset",
+          "submitted": "",
+          "serialized": null,
+          "valid": false
+        }
+      ]
+    },
+    "compiledDynamic": {
+      "cases": 4,
+      "states": 10,
+      "valid": 10,
+      "exact": 10,
+      "differences": []
+    },
+    "dataOnlyConstructorAndParameterProjection": true,
+    "commonActionMetadataPreservedSeparately": true,
+    "noProviderOrActionExecution": true
+  },
+  "preservedOriginalImageSHA256": "74ff5f2fedb7c66d291070b3f29ec4e2c10498c494dd82915582317ea62518ec",
+  "reviewerCompilerTestOrNativeExecutions": 0,
+  "limits": [
+    "Isolated authoring/import component; final integration remains original owner.",
+    "No original fullCI/56/179/performance/nativeUI/AX gate closure.",
+    "No installed third-party provider/runtime delivery/iOS eligibility claim.",
+    "No signing/TestFlight acceptance.",
+    "No old ownership lease released."
+  ]
+}
