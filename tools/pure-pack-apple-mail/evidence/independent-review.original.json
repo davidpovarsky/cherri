@@ -1,0 +1,357 @@
+{
+  "at": "2026-12-06T07:40:31.753265+00:00",
+  "base": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "blockingFindings": [],
+  "componentOwner": "agent-b677d952",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "correctionReview": {
+    "loaderChange": "Explicit original selected-case receipt/hash validation replaces a presumed single all-successful batch; no fabricated successful original receipt.",
+    "original35MethodBodies": {
+      "byteIdentical": 34,
+      "oneChanged": "Exact expected producer OutputName color to flagChoice; reverse restores authenticated original method and full prior test hash."
+    },
+    "originalCalendarIncludeOnlyHeaders": true,
+    "originalThreeFixtureFailuresRetained": true,
+    "twoActualReservedColorFixtureCorrections": "Only synthetic const binding/reference renamed to flagChoice; native carrier/negative goal retained."
+  },
+  "decision": "ACCEPT_SCOPED_ORIGINAL_PURE_MAIL_COMPONENT",
+  "executionEvidence": {
+    "acceptedCompilerCasesReplayed": false,
+    "actualCandidateCompilerCalls": 21,
+    "actualDistinctMethods": 35,
+    "allPassed": true,
+    "cliAssertionsIncludedIn35": 2,
+    "distinctSelectedOutcomes": 18,
+    "earlierExpressibilityCalls": 2,
+    "finalREADMEIsPostExecutionDocumentation": true,
+    "historicalUnexpectedFixtureFailures": 3,
+    "initialREADMEOriginalSHA256": "31c489b43c3a37d23f385675029656610c6c1f83b6d8593e6583868c6f068d92",
+    "intendedCompilerRefusals": 2,
+    "pythonReceiptSHA256": "c61166b0f494bb80de847e44e90df3851d037e7ca93f3c88d19dd9bcdaeff753",
+    "pythonStderrSHA256": "98b2852aba69a577d29ba160a20cf5259ce1bb4317a1ef744c1df7cd1f3c55f3",
+    "selectedOriginalArtifacts": 16,
+    "selectedOriginalMembers": 77,
+    "selectedOriginalsByteExact": true,
+    "syntheticCombinedRunClaimed": false,
+    "testedInputCount": 30,
+    "testedInputsUnchangedDuringExecution": true
+  },
+  "fullSourceRead": [
+    "Mail.cherri: all13 original custom declarations,12 native IDs,47 qualified fields, exact descriptor arguments and native-void output declarations.",
+    "encode_mail_descriptors.py: pinned original contract, deterministic exact descriptor declaration encoding through original #ref.",
+    "verify_mail.py: exact keys/profiles/optionality, canonical identity lookup, original typed carriers, prior producer/name binding, explicit bounded recursive traversal and rejection of any native-void anchor consumer.",
+    "run_original_pure.py and original shared capture/reference helpers: exact producer and112-source guards, finite isolated calls, retained original streams, no postcompile rewriting.",
+    "test_verify_mail.py: all35 methods and full original incremental input loader; source assertions, negative/opaque/void/UUID/UTF16/date/enum/bool/size/cycle boundaries.",
+    "README, provenance, original contract, complete public qualification and correction records."
+  ],
+  "independence": "Reviewer authored the earlier native catalog component but authored none of this standalone Pure implementation. Native contract provenance is inherited and explicitly bounded; no independent new native execution is claimed.",
+  "independentRetainedGraphInspection": {
+    "all8LiteralFlagsAndDynamicAttachmentDistinct": true,
+    "firstExpressibility": [
+      {
+        "actions": 1,
+        "case": "expressible-output",
+        "exactDescriptor": true,
+        "fields": [
+          "AppIntentDescriptor",
+          "CustomOutputName",
+          "UUID",
+          "body",
+          "subject"
+        ],
+        "sha256": "a8211dc52a325995b53f62dcb0aa2394e1504d97c9912683d196bc886fd56a86"
+      },
+      {
+        "actions": 2,
+        "case": "expressible-void",
+        "exactDescriptor": true,
+        "fields": [
+          "AppIntentDescriptor",
+          "CustomOutputName",
+          "UUID",
+          "message",
+          "read"
+        ],
+        "sha256": "3134d920840f6c5fe5226223fe1419f762131e4158d0569795297b202df75428"
+      }
+    ],
+    "fiveNativeVoidDeclarationsRemainEmpty": true,
+    "graphs": [
+      {
+        "actions": 19,
+        "case": "all-fields",
+        "checkedFields": 47,
+        "mailOccurrences": 12,
+        "priorMailFieldEdges": 33,
+        "sha256": "598c92d6be2fb3fd31c86b7d8e82dd51ccbb85b2b4739cbb058ab560b5f1aa1e",
+        "typedKnownMailParameterEquality": true
+      },
+      {
+        "actions": 19,
+        "case": "optional",
+        "checkedFields": 15,
+        "mailOccurrences": 12,
+        "priorMailFieldEdges": 14,
+        "sha256": "ad2a7cc32b2a27bcf186d9b95293050a929697c234e390979f62cf67c192dbd6",
+        "typedKnownMailParameterEquality": true
+      },
+      {
+        "actions": 21,
+        "case": "references",
+        "checkedFields": 47,
+        "mailOccurrences": 12,
+        "priorMailFieldEdges": 47,
+        "sha256": "97d0613f08086ca8698775128560cc2a47cda81ebea33144fe46cc8195799ee7",
+        "typedKnownMailParameterEquality": true
+      },
+      {
+        "actions": 11,
+        "case": "repeated-occurrences",
+        "checkedFields": 16,
+        "mailOccurrences": 10,
+        "priorMailFieldEdges": 8,
+        "sha256": "bc975d9ff2a3bb913eab1fd967db62e785bc88667b722314dda1b988671deac4",
+        "typedKnownMailParameterEquality": true
+      }
+    ],
+    "literalFalseEmptyTextOmissionPreserved": true,
+    "noPositiveGraphConsumesNativeVoidIdentity": true,
+    "scope": "Read-only independent typed Mail-parameter reconstruction against actual native contract and actual earlier UUID/name producers; no generic whole-workflow test replay or additional gate claim.",
+    "totalMailFieldEdges": 102
+  },
+  "limits": [
+    "Standalone authoring/serialization component; original Pack assembly, installed consumer and dependency locks unchanged.",
+    "Opaque synthetic producers establish wire provenance only; Mail account/message/mailbox/entity runtime validity is not established.",
+    "Only prior named ActionOutput references admitted for entity/recipient/array fields; extra native catalog carriers are not implicitly inherited.",
+    "ShowWhenRun, CurrentDate, literal arrays, mutable/global references and aggrandizements remain excluded.",
+    "No Mail launch, entity/account/options query, provider operation, sending/deletion, signing, import, product release or TestFlight acceptance.",
+    "Original failures and operational admission stops remain separate from final source/retained-output qualification."
+  ],
+  "originalPure": {
+    "binarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+    "clean": true,
+    "currentHashesMatchBuild": true,
+    "executionsByReviewer": 0,
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "trackedFiles": 112
+  },
+  "ownership": "ROOT allocated read-only independent peer after current Asana1221198359378840, canonical Heartbeat, GitHub and actual Mac2 scope checks; reviewer wrote only own review evidence namespace.",
+  "publicEvidence": {
+    "allArchiveMembersVerifiedAgainstRetainedOriginals": true,
+    "allProjectionKeptFieldsTypedExact": true,
+    "archiveMembers": 293,
+    "archiveSHA256": "59faab5e92bae2e307d2b7906a29613ddfa72823624412968f3bf963c5f95239",
+    "exactOriginalMembers": 278,
+    "historicalNativeNotesUnmodified": true,
+    "omissionOnlyExplicitProjections": 15,
+    "privateOriginalHashOnlyEntries": 3,
+    "privateOtherOwnerInventoryNotIncluded": true,
+    "qualificationSHA256": "9f2f26f9479d8efb5caec77eef4bbc824b2f1af2f29ab88c4d8c5621930eebbd"
+  },
+  "readerHistory": [
+    {
+      "phase": "Initial GCP original read",
+      "result": "PermissionError; no permission change or retry under elevated identity. Owner supplied exact10-file Mac2 custody."
+    },
+    {
+      "phase": "audit01",
+      "receipt": {
+        "bytes": 5835,
+        "path": "audit01.json",
+        "sha256": "a238aec0c6bed3637e469bd4d5478c8b792ff7653fff263e1b3cc4160465f404"
+      },
+      "result": "Reader assumed final README was execution input; resolved to retained initial README with exact original hash."
+    },
+    {
+      "phase": "audit02",
+      "receipt": {
+        "bytes": 31143,
+        "path": "audit02.json",
+        "sha256": "839c268f17691ca04f6e384efd92ad3f09aba3bb024798fcf8a7c6b158159c0e"
+      },
+      "result": "Reader used singular recipient label; original native profile is recipients. Corrected only independent reader."
+    },
+    {
+      "phase": "source-correction04",
+      "result": "Reader searched for standalone test preimage; exact original is recovered from full retained patch and authenticated preimage hash."
+    },
+    {
+      "phase": "source-correction05",
+      "result": "Reader hunk regex escaping error before patch reconstruction; corrected reader only."
+    },
+    {
+      "phase": "audit03",
+      "receipt": {
+        "bytes": 84637,
+        "path": "audit03.json",
+        "sha256": "cd6633e229f121a347d8d6b8e81e76a1870d4a36eeac61ab6266769cbc1d11d6"
+      },
+      "result": "PASS read-only bytes, accounting, typed parameter graphs and projection fidelity."
+    },
+    {
+      "phase": "source-correction06",
+      "receipt": {
+        "bytes": 6860,
+        "path": "source-correction06.json",
+        "sha256": "0be9d7884ea50e199e13d8b450ab8333919be50a1d6868e8838aae2a0501e58b"
+      },
+      "result": "PASS exact reverse patch/method bodies, initial two graphs and29 committed Git objects."
+    }
+  ],
+  "reviewerAgent": "agent-a9f57415d0614d078c6ad21ad9602c36",
+  "reviewerProductTestCompilerNativeProviderExecutions": 0,
+  "schema": "pure-mail-independent-component-peer/1",
+  "sourceCommit": "0927b29ae0fe3855486fe2953071f077c61c205f",
+  "sourceManifest": {
+    "allCurrentAndGitObjectsMatch": true,
+    "fileCount": 29,
+    "files": [
+      {
+        "bytes": 6484,
+        "path": "tools/pure-pack-apple-mail/Mail.cherri",
+        "sha256": "5572ba87a483db38bb066904fc3610e42ed30cf5c8b702f5155e504f19be532c"
+      },
+      {
+        "bytes": 14852,
+        "path": "tools/pure-pack-apple-mail/README.md",
+        "sha256": "457ef3e890655b7b31f537defd7d7836276ce284c93d71db8b4657c3e612985c"
+      },
+      {
+        "bytes": 2132,
+        "path": "tools/pure-pack-apple-mail/encode_mail_descriptors.py",
+        "sha256": "58dd449c3a8228929116ca1e67b8d94677cc100fddb09fa02675a7098d684000"
+      },
+      {
+        "bytes": 2038,
+        "path": "tools/pure-pack-apple-mail/fixtures/all-fields.cherri",
+        "sha256": "3a6fa1cc597d1154ed20daa084de4b19430aad3b685288278f6a3c48f2098bc7"
+      },
+      {
+        "bytes": 1429,
+        "path": "tools/pure-pack-apple-mail/fixtures/cases.json",
+        "sha256": "1756b504ebe329928bbefc095c8c10267e3d93e1677ad0076da878009eedb877"
+      },
+      {
+        "bytes": 235,
+        "path": "tools/pure-pack-apple-mail/fixtures/descriptor-literal-baseline.cherri",
+        "sha256": "8b373f75f18a7c0b159a4cced7bb1524aeadc296569ee556e4ed4e2ab5760481"
+      },
+      {
+        "bytes": 137,
+        "path": "tools/pure-pack-apple-mail/fixtures/expressible-output.cherri",
+        "sha256": "1e6236afb68a8cdeb2b23ebf83be8c5c69101d64374991efb16da30bbe5e3cfb"
+      },
+      {
+        "bytes": 328,
+        "path": "tools/pure-pack-apple-mail/fixtures/expressible-void.cherri",
+        "sha256": "253beee8c769841c27ef8fc5992dcd8162e7109f07d347ded09bf56b62c6b91f"
+      },
+      {
+        "bytes": 1707,
+        "path": "tools/pure-pack-apple-mail/fixtures/optional.cherri",
+        "sha256": "8201c8ef54a4e0be95d6ed071c4ca9c149dc1847db78840d7a8d2f20db9aa23a"
+      },
+      {
+        "bytes": 2155,
+        "path": "tools/pure-pack-apple-mail/fixtures/references.cherri",
+        "sha256": "5a7bb953576c55557b5b0ac923a04670815cfcd99ce95f06d093cab8a6c902e8"
+      },
+      {
+        "bytes": 159,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-currentdate.cherri",
+        "sha256": "78552fb83f4a92b79bd4c039f293d71e4c9d7abfa504c3230dda05a43b1106ea"
+      },
+      {
+        "bytes": 160,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-date-literal.cherri",
+        "sha256": "5571a52ad6bb0a9a1f03b1aa1ec9ada727ea7ad2a458267cfde506288ae26c96"
+      },
+      {
+        "bytes": 151,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-descriptor-mismatch.cherri",
+        "sha256": "a5f606cf602487119cd610f2437d22c20e5bcd603be7c0e4560fb6b98dc8cc68"
+      },
+      {
+        "bytes": 179,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-flag-literal.cherri",
+        "sha256": "41d50a1d5b838cf01bf283fe3de0719665c23d3d030bc1c26ff71bf267b4d0e5"
+      },
+      {
+        "bytes": 202,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-flag-token.cherri",
+        "sha256": "b4565a1a7543a87c854e9a3b45099a6cb4c90d753dfacde0bb241d96f9a392e9"
+      },
+      {
+        "bytes": 115,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-global.cherri",
+        "sha256": "59d082ecfd3fc587354f4fc099b30c7d7181dbf0b79bed4e4c454626b7662f7c"
+      },
+      {
+        "bytes": 59,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-missing-descriptor.cherri",
+        "sha256": "5d3a8e30aa34b07a1aae081f2c63efb07c0b0ed843f572b7a4b143f27ac62a94"
+      },
+      {
+        "bytes": 156,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-missing-required.cherri",
+        "sha256": "2c37bceefb8bf5b03cbe22d6419a81e73ab6ba1cdc99aa0b778bb9027f2677f0"
+      },
+      {
+        "bytes": 162,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-mutable.cherri",
+        "sha256": "8db47db450ebabc672bf216b11be10c0ebde6cb8d3ca16cdedd180c8a7403163"
+      },
+      {
+        "bytes": 161,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-required-nil.cherri",
+        "sha256": "bc35a3b96c52d9ab3d21728547917ce6e496aa8a1030e9627eb5f4efc90e45dc"
+      },
+      {
+        "bytes": 87,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-unbound-output.cherri",
+        "sha256": "2910b1d23a539b5d65d33bf945186e2772e539b3f686d5a3ce135c40829fc6b1"
+      },
+      {
+        "bytes": 148,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-unbound-void.cherri",
+        "sha256": "e54279206f85f83e4d0d3bdfe65ff87a5da7acbaa1a1256c1ef9a5ca53dc2edf"
+      },
+      {
+        "bytes": 200,
+        "path": "tools/pure-pack-apple-mail/fixtures/reject-void-consumer.cherri",
+        "sha256": "661845eb566e0e393044615879b20e2c42fc99c7ec41bbf08ae48b24d496d0c5"
+      },
+      {
+        "bytes": 1110,
+        "path": "tools/pure-pack-apple-mail/fixtures/repeated-occurrences.cherri",
+        "sha256": "4edab2d7d51c70f86dd57d4d1af967810a94a50af6dcee6320ff62542f8dba3a"
+      },
+      {
+        "bytes": 43529,
+        "path": "tools/pure-pack-apple-mail/native-contract.json",
+        "sha256": "bf65a7d2a1137a24629673b703067133183cb70b26e4002e11bb1eae698d4dfa"
+      },
+      {
+        "bytes": 2363,
+        "path": "tools/pure-pack-apple-mail/provenance.json",
+        "sha256": "fa7c6555c24202453e1d9d2a7995708410a9a4e39f3a4478ec8be6ad644cf888"
+      },
+      {
+        "bytes": 10796,
+        "path": "tools/pure-pack-apple-mail/run_original_pure.py",
+        "sha256": "41a006da7ae6a02bd969581e458b7d176ec11aaebb96e3c68ff6208e9a74b328"
+      },
+      {
+        "bytes": 23572,
+        "path": "tools/pure-pack-apple-mail/test_verify_mail.py",
+        "sha256": "fd5b033664fd300784bbe461c8cbded11f995daa34b7a60058a91fe1b8ecabaf"
+      },
+      {
+        "bytes": 9650,
+        "path": "tools/pure-pack-apple-mail/verify_mail.py",
+        "sha256": "47baa501a377e1382bf6df3b7529af0a0988e6ca44d63a3f17d6e2a40cea824c"
+      }
+    ],
+    "sha256": "0cc61825d0b4df242dc9169b33bee448b4cfe3a2d49cdf86970bbf07b19e9213"
+  }
+}

@@ -132,7 +132,7 @@ def walk(value, visit, index=None):
     descend(value, 0)
 
 
-def verify(workflow):
+def verify(workflow, *, allow_parameterless_unrelated=False):
     require(type(workflow) is dict and type(workflow.get("WFWorkflowActions")) is list,
             "E_WORKFLOW")
     walk(workflow, lambda node: None)
@@ -142,8 +142,11 @@ def verify(workflow):
     for index, action in enumerate(actions):
         require(type(action) is dict
                 and type(action.get("WFWorkflowActionIdentifier")) is str
-                and type(action.get("WFWorkflowActionParameters")) is dict, "E_ACTION", index)
-        identifier, params = action["WFWorkflowActionIdentifier"], action["WFWorkflowActionParameters"]
+                and ("WFWorkflowActionParameters" in action
+                     or (allow_parameterless_unrelated
+                         and action["WFWorkflowActionIdentifier"] not in PROFILES))
+                and type(action.get("WFWorkflowActionParameters", {})) is dict, "E_ACTION", index)
+        identifier, params = action["WFWorkflowActionIdentifier"], action.get("WFWorkflowActionParameters", {})
         require(not identifier.startswith("com.apple.Maps.") or identifier in PROFILES,
                 "E_MAPS_IDENTIFIER", index)
         if "UUID" in params:
@@ -177,11 +180,11 @@ def verify(workflow):
             if node.get("Type") == "Variable":
                 name = node.get("VariableName")
                 require(type(name) is not str or name not in void_names, "E_VOID_REFERENCE", index)
-        walk(action["WFWorkflowActionParameters"], reject_void, index)
+        walk(action.get("WFWorkflowActionParameters", {}), reject_void, index)
 
     checked, fields, edges = [], {}, []
     for index, action in enumerate(actions):
-        identifier, params = action["WFWorkflowActionIdentifier"], action["WFWorkflowActionParameters"]
+        identifier, params = action["WFWorkflowActionIdentifier"], action.get("WFWorkflowActionParameters", {})
         if identifier not in PROFILES:
             continue
         profile = PROFILES[identifier]

@@ -1,0 +1,272 @@
+{
+  "at": "2026-12-06T07:36:56.585253+00:00",
+  "base": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "sourceCommit": "0927b29ae0fe3855486fe2953071f077c61c205f",
+  "sourceFiles": [
+    {
+      "bytes": 6484,
+      "path": "tools/pure-pack-apple-mail/Mail.cherri",
+      "sha256": "5572ba87a483db38bb066904fc3610e42ed30cf5c8b702f5155e504f19be532c"
+    },
+    {
+      "bytes": 14852,
+      "path": "tools/pure-pack-apple-mail/README.md",
+      "sha256": "457ef3e890655b7b31f537defd7d7836276ce284c93d71db8b4657c3e612985c"
+    },
+    {
+      "bytes": 2132,
+      "path": "tools/pure-pack-apple-mail/encode_mail_descriptors.py",
+      "sha256": "58dd449c3a8228929116ca1e67b8d94677cc100fddb09fa02675a7098d684000"
+    },
+    {
+      "bytes": 2038,
+      "path": "tools/pure-pack-apple-mail/fixtures/all-fields.cherri",
+      "sha256": "3a6fa1cc597d1154ed20daa084de4b19430aad3b685288278f6a3c48f2098bc7"
+    },
+    {
+      "bytes": 1429,
+      "path": "tools/pure-pack-apple-mail/fixtures/cases.json",
+      "sha256": "1756b504ebe329928bbefc095c8c10267e3d93e1677ad0076da878009eedb877"
+    },
+    {
+      "bytes": 235,
+      "path": "tools/pure-pack-apple-mail/fixtures/descriptor-literal-baseline.cherri",
+      "sha256": "8b373f75f18a7c0b159a4cced7bb1524aeadc296569ee556e4ed4e2ab5760481"
+    },
+    {
+      "bytes": 137,
+      "path": "tools/pure-pack-apple-mail/fixtures/expressible-output.cherri",
+      "sha256": "1e6236afb68a8cdeb2b23ebf83be8c5c69101d64374991efb16da30bbe5e3cfb"
+    },
+    {
+      "bytes": 328,
+      "path": "tools/pure-pack-apple-mail/fixtures/expressible-void.cherri",
+      "sha256": "253beee8c769841c27ef8fc5992dcd8162e7109f07d347ded09bf56b62c6b91f"
+    },
+    {
+      "bytes": 1707,
+      "path": "tools/pure-pack-apple-mail/fixtures/optional.cherri",
+      "sha256": "8201c8ef54a4e0be95d6ed071c4ca9c149dc1847db78840d7a8d2f20db9aa23a"
+    },
+    {
+      "bytes": 2155,
+      "path": "tools/pure-pack-apple-mail/fixtures/references.cherri",
+      "sha256": "5a7bb953576c55557b5b0ac923a04670815cfcd99ce95f06d093cab8a6c902e8"
+    },
+    {
+      "bytes": 159,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-currentdate.cherri",
+      "sha256": "78552fb83f4a92b79bd4c039f293d71e4c9d7abfa504c3230dda05a43b1106ea"
+    },
+    {
+      "bytes": 160,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-date-literal.cherri",
+      "sha256": "5571a52ad6bb0a9a1f03b1aa1ec9ada727ea7ad2a458267cfde506288ae26c96"
+    },
+    {
+      "bytes": 151,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-descriptor-mismatch.cherri",
+      "sha256": "a5f606cf602487119cd610f2437d22c20e5bcd603be7c0e4560fb6b98dc8cc68"
+    },
+    {
+      "bytes": 179,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-flag-literal.cherri",
+      "sha256": "41d50a1d5b838cf01bf283fe3de0719665c23d3d030bc1c26ff71bf267b4d0e5"
+    },
+    {
+      "bytes": 202,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-flag-token.cherri",
+      "sha256": "b4565a1a7543a87c854e9a3b45099a6cb4c90d753dfacde0bb241d96f9a392e9"
+    },
+    {
+      "bytes": 115,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-global.cherri",
+      "sha256": "59d082ecfd3fc587354f4fc099b30c7d7181dbf0b79bed4e4c454626b7662f7c"
+    },
+    {
+      "bytes": 59,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-missing-descriptor.cherri",
+      "sha256": "5d3a8e30aa34b07a1aae081f2c63efb07c0b0ed843f572b7a4b143f27ac62a94"
+    },
+    {
+      "bytes": 156,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-missing-required.cherri",
+      "sha256": "2c37bceefb8bf5b03cbe22d6419a81e73ab6ba1cdc99aa0b778bb9027f2677f0"
+    },
+    {
+      "bytes": 162,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-mutable.cherri",
+      "sha256": "8db47db450ebabc672bf216b11be10c0ebde6cb8d3ca16cdedd180c8a7403163"
+    },
+    {
+      "bytes": 161,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-required-nil.cherri",
+      "sha256": "bc35a3b96c52d9ab3d21728547917ce6e496aa8a1030e9627eb5f4efc90e45dc"
+    },
+    {
+      "bytes": 87,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-unbound-output.cherri",
+      "sha256": "2910b1d23a539b5d65d33bf945186e2772e539b3f686d5a3ce135c40829fc6b1"
+    },
+    {
+      "bytes": 148,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-unbound-void.cherri",
+      "sha256": "e54279206f85f83e4d0d3bdfe65ff87a5da7acbaa1a1256c1ef9a5ca53dc2edf"
+    },
+    {
+      "bytes": 200,
+      "path": "tools/pure-pack-apple-mail/fixtures/reject-void-consumer.cherri",
+      "sha256": "661845eb566e0e393044615879b20e2c42fc99c7ec41bbf08ae48b24d496d0c5"
+    },
+    {
+      "bytes": 1110,
+      "path": "tools/pure-pack-apple-mail/fixtures/repeated-occurrences.cherri",
+      "sha256": "4edab2d7d51c70f86dd57d4d1af967810a94a50af6dcee6320ff62542f8dba3a"
+    },
+    {
+      "bytes": 43529,
+      "path": "tools/pure-pack-apple-mail/native-contract.json",
+      "sha256": "bf65a7d2a1137a24629673b703067133183cb70b26e4002e11bb1eae698d4dfa"
+    },
+    {
+      "bytes": 2363,
+      "path": "tools/pure-pack-apple-mail/provenance.json",
+      "sha256": "fa7c6555c24202453e1d9d2a7995708410a9a4e39f3a4478ec8be6ad644cf888"
+    },
+    {
+      "bytes": 10796,
+      "path": "tools/pure-pack-apple-mail/run_original_pure.py",
+      "sha256": "41a006da7ae6a02bd969581e458b7d176ec11aaebb96e3c68ff6208e9a74b328"
+    },
+    {
+      "bytes": 23572,
+      "path": "tools/pure-pack-apple-mail/test_verify_mail.py",
+      "sha256": "fd5b033664fd300784bbe461c8cbded11f995daa34b7a60058a91fe1b8ecabaf"
+    },
+    {
+      "bytes": 9650,
+      "path": "tools/pure-pack-apple-mail/verify_mail.py",
+      "sha256": "47baa501a377e1382bf6df3b7529af0a0988e6ca44d63a3f17d6e2a40cea824c"
+    }
+  ],
+  "gitObjectReadbackCount": 29,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "42c97d66aabed22294c633c4cc1cc5586c157e7d\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit": 0,
+      "stdout": "next/pure-apple-mail-4343abda\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "-f",
+        "--",
+        "tools/pure-pack-apple-mail/Mail.cherri",
+        "tools/pure-pack-apple-mail/README.md",
+        "tools/pure-pack-apple-mail/encode_mail_descriptors.py",
+        "tools/pure-pack-apple-mail/fixtures/all-fields.cherri",
+        "tools/pure-pack-apple-mail/fixtures/cases.json",
+        "tools/pure-pack-apple-mail/fixtures/descriptor-literal-baseline.cherri",
+        "tools/pure-pack-apple-mail/fixtures/expressible-output.cherri",
+        "tools/pure-pack-apple-mail/fixtures/expressible-void.cherri",
+        "tools/pure-pack-apple-mail/fixtures/optional.cherri",
+        "tools/pure-pack-apple-mail/fixtures/references.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-currentdate.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-date-literal.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-descriptor-mismatch.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-flag-literal.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-flag-token.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-global.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-missing-descriptor.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-missing-required.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-mutable.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-required-nil.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-unbound-output.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-unbound-void.cherri",
+        "tools/pure-pack-apple-mail/fixtures/reject-void-consumer.cherri",
+        "tools/pure-pack-apple-mail/fixtures/repeated-occurrences.cherri",
+        "tools/pure-pack-apple-mail/native-contract.json",
+        "tools/pure-pack-apple-mail/provenance.json",
+        "tools/pure-pack-apple-mail/run_original_pure.py",
+        "tools/pure-pack-apple-mail/test_verify_mail.py",
+        "tools/pure-pack-apple-mail/verify_mail.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-status"
+      ],
+      "exit": 0,
+      "stdout": "A\ttools/pure-pack-apple-mail/Mail.cherri\nA\ttools/pure-pack-apple-mail/README.md\nA\ttools/pure-pack-apple-mail/encode_mail_descriptors.py\nA\ttools/pure-pack-apple-mail/fixtures/all-fields.cherri\nA\ttools/pure-pack-apple-mail/fixtures/cases.json\nA\ttools/pure-pack-apple-mail/fixtures/descriptor-literal-baseline.cherri\nA\ttools/pure-pack-apple-mail/fixtures/expressible-output.cherri\nA\ttools/pure-pack-apple-mail/fixtures/expressible-void.cherri\nA\ttools/pure-pack-apple-mail/fixtures/optional.cherri\nA\ttools/pure-pack-apple-mail/fixtures/references.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-currentdate.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-date-literal.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-descriptor-mismatch.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-flag-literal.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-flag-token.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-global.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-missing-descriptor.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-missing-required.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-mutable.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-required-nil.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-unbound-output.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-unbound-void.cherri\nA\ttools/pure-pack-apple-mail/fixtures/reject-void-consumer.cherri\nA\ttools/pure-pack-apple-mail/fixtures/repeated-occurrences.cherri\nA\ttools/pure-pack-apple-mail/native-contract.json\nA\ttools/pure-pack-apple-mail/provenance.json\nA\ttools/pure-pack-apple-mail/run_original_pure.py\nA\ttools/pure-pack-apple-mail/test_verify_mail.py\nA\ttools/pure-pack-apple-mail/verify_mail.py\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-m",
+        "Add original-Pure Apple Mail authoring profiles"
+      ],
+      "exit": 0,
+      "stdout": "[next/pure-apple-mail-4343abda 0927b29] Add original-Pure Apple Mail authoring profiles\n 29 files changed, 2876 insertions(+)\n create mode 100644 tools/pure-pack-apple-mail/Mail.cherri\n create mode 100644 tools/pure-pack-apple-mail/README.md\n create mode 100644 tools/pure-pack-apple-mail/encode_mail_descriptors.py\n create mode 100644 tools/pure-pack-apple-mail/fixtures/all-fields.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/cases.json\n create mode 100644 tools/pure-pack-apple-mail/fixtures/descriptor-literal-baseline.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/expressible-output.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/expressible-void.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/optional.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/references.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-currentdate.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-date-literal.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-descriptor-mismatch.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-flag-literal.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-flag-token.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-global.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-missing-descriptor.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-missing-required.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-mutable.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-required-nil.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-unbound-output.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-unbound-void.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/reject-void-consumer.cherri\n create mode 100644 tools/pure-pack-apple-mail/fixtures/repeated-occurrences.cherri\n create mode 100644 tools/pure-pack-apple-mail/native-contract.json\n create mode 100644 tools/pure-pack-apple-mail/provenance.json\n create mode 100644 tools/pure-pack-apple-mail/run_original_pure.py\n create mode 100644 tools/pure-pack-apple-mail/test_verify_mail.py\n create mode 100644 tools/pure-pack-apple-mail/verify_mail.py\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "0927b29ae0fe3855486fe2953071f077c61c205f\n",
+      "stderr": ""
+    }
+  ],
+  "evidenceStillUncommitted": true,
+  "testsRun": 0,
+  "compilerCalls": 0
+}

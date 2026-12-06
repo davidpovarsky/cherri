@@ -1,0 +1,7 @@
+#include '../wordpress.cherri'
+#ref fullFields eyJXRlNlcmlhbGl6YXRpb25UeXBlIjoiV0ZEaWN0aW9uYXJ5RmllbGRWYWx1ZSIsIlZhbHVlIjp7IldGRGljdGlvbmFyeUZpZWxkVmFsdWVJdGVtcyI6W3siV0ZJdGVtVHlwZSI6MCwiV0ZLZXkiOnsiV0ZTZXJpYWxpemF0aW9uVHlwZSI6IldGVGV4dFRva2VuU3RyaW5nIiwiVmFsdWUiOnsic3RyaW5nIjoi16nXnNeV150ifX0sIldGVmFsdWUiOnsiV0ZTZXJpYWxpemF0aW9uVHlwZSI6IldGVGV4dFRva2VuU3RyaW5nIiwiVmFsdWUiOnsic3RyaW5nIjoidmFsdWXwn6eqIn19fV19fQ==
+const content = "תוכן 🧪"
+const image = "synthetic image placeholder"
+const label = "פרויקט"
+const post = purePostToWordPress(content, "🧪 {label} + {label}", "synthetic-account", "synthetic-blog", "page", "quote", "draft", "alpha,beta", "tag", true, false, "url-slug", "excerpt {label}", "2026-12-06 12:34", "default", image, true, fullFields)
+const result = "Post {post}"

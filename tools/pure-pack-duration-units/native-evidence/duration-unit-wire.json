@@ -1,0 +1,177 @@
+[
+  {
+    "identifier" : "is.workflow.actions.setters.calendarevents",
+    "isMissing" : false,
+    "name" : "duration_sec_30",
+    "serialized" : {
+      "Mode" : "Set",
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : {
+        "Value" : {
+          "Magnitude" : "30",
+          "Unit" : "sec"
+        },
+        "WFSerializationType" : "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName" : "Duration"
+    },
+    "submitted" : {
+      "Mode" : "Set",
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : {
+        "Value" : {
+          "Magnitude" : "30",
+          "Unit" : "sec"
+        },
+        "WFSerializationType" : "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName" : "Duration"
+    },
+    "validity" : {
+      "Mode" : true,
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : true,
+      "WFContentItemPropertyName" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.setters.calendarevents",
+    "isMissing" : false,
+    "name" : "duration_min_0.5",
+    "serialized" : {
+      "Mode" : "Set",
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : {
+        "Value" : {
+          "Magnitude" : "0.5",
+          "Unit" : "min"
+        },
+        "WFSerializationType" : "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName" : "Duration"
+    },
+    "submitted" : {
+      "Mode" : "Set",
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : {
+        "Value" : {
+          "Magnitude" : "0.5",
+          "Unit" : "min"
+        },
+        "WFSerializationType" : "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName" : "Duration"
+    },
+    "validity" : {
+      "Mode" : true,
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : true,
+      "WFContentItemPropertyName" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.setters.calendarevents",
+    "isMissing" : false,
+    "name" : "duration_hr_1.25",
+    "serialized" : {
+      "Mode" : "Set",
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : {
+        "Value" : {
+          "Magnitude" : "1.25",
+          "Unit" : "hr"
+        },
+        "WFSerializationType" : "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName" : "Duration"
+    },
+    "submitted" : {
+      "Mode" : "Set",
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : {
+        "Value" : {
+          "Magnitude" : "1.25",
+          "Unit" : "hr"
+        },
+        "WFSerializationType" : "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName" : "Duration"
+    },
+    "validity" : {
+      "Mode" : true,
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : true,
+      "WFContentItemPropertyName" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.setters.calendarevents",
+    "isMissing" : false,
+    "name" : "duration_days_2.5",
+    "serialized" : {
+      "Mode" : "Set",
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : {
+        "Value" : {
+          "Magnitude" : "2.5",
+          "Unit" : "days"
+        },
+        "WFSerializationType" : "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName" : "Duration"
+    },
+    "submitted" : {
+      "Mode" : "Set",
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : {
+        "Value" : {
+          "Magnitude" : "2.5",
+          "Unit" : "days"
+        },
+        "WFSerializationType" : "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName" : "Duration"
+    },
+    "validity" : {
+      "Mode" : true,
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : true,
+      "WFContentItemPropertyName" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.setters.calendarevents",
+    "isMissing" : false,
+    "name" : "duration_min_0",
+    "serialized" : {
+      "Mode" : "Set",
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : {
+        "Value" : {
+          "Magnitude" : "0",
+          "Unit" : "min"
+        },
+        "WFSerializationType" : "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName" : "Duration"
+    },
+    "submitted" : {
+      "Mode" : "Set",
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : {
+        "Value" : {
+          "Magnitude" : "0",
+          "Unit" : "min"
+        },
+        "WFSerializationType" : "WFQuantityFieldValue"
+      },
+      "WFContentItemPropertyName" : "Duration"
+    },
+    "validity" : {
+      "Mode" : true,
+      "ValueLabel" : true,
+      "WFCalendarEventContentItemDuration" : true,
+      "WFContentItemPropertyName" : true
+    }
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "schema": "pure-wordpress-provenance/1",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "agent": "agent-b677d952fe974b5cb14c8fc5bee2dfc7",
+  "asanaTask": "1221197009626446",
+  "branch": "next/pure-wordpress-4343abda",
+  "base": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "scope": "tools/pure-pack-wordpress/** only",
+  "originalPure": {
+    "source": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "trackedFiles": 112,
+    "binarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+    "buildReceiptSHA256": "8169416a9e42fc0c6c46c37eacbf8d92db7f4d38f103f75f0c66a357b6307bc0"
+  },
+  "nativeContract": {
+    "pullRequest": "https://github.com/davidpovarsky/cherri/pull/45",
+    "head": "3a09efb397e865cd72643db7c1762a9b61b35057",
+    "contractSHA256": "6e0de0e23780dba66d6d95a9cc5f581016191170486099db69f3a18316264962",
+    "identifier": "is.workflow.actions.wordpress.post",
+    "class": "WFWordPressPostAction",
+    "provider": "WFBundledActionProvider",
+    "observedNativeFields": 18,
+    "profiles": [
+      "purePostToWordPress",
+      "purePostToWordPressReferences"
+    ],
+    "nativeActionCount": 1,
+    "historicalP10AcceptanceInherited": false
+  },
+  "newNativeObservation": {
+    "cases": 2,
+    "parameterStates": 7,
+    "receiptSHA256": "f0c40a3af97201b6cb73e5f16ee744cc6ad38f7814225fdb6a05a145d7bd914b",
+    "nativeNormalization": {
+      "field": "CustomFields.Value.WFDictionaryFieldValueItems[*].WFItemType",
+      "from": "positive plist real zero",
+      "to": "plist integer zero",
+      "observedPaths": 3,
+      "rewrittenByComponent": false
+    },
+    "providerExecutions": 0,
+    "guiExecutions": 0,
+    "simulatorExecutions": 0
+  },
+  "qualification": {
+    "acceptedMethods": 28,
+    "originalCohortPass": 27,
+    "deltaPass": 1,
+    "singleAllGreenCohort": false,
+    "cliExits": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "finalReceiptSHA256": "74c0a79d469f3886c65188edd2f353fb733f7b6bfcb56b60c3b3c6ec0c58a068",
+    "originalFailuresRetained": true
+  },
+  "protected": [
+    "Original Pure source and binary",
+    "Pack assembly and component locks",
+    "Existing consumers",
+    "Reserved complex predicates, Images, Reminder and Date owners"
+  ],
+  "publication": {
+    "integrationAdopted": false,
+    "providerExecuted": false,
+    "signingPerformed": false
+  }
+}

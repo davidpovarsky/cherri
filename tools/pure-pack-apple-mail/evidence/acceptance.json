@@ -1,0 +1,36 @@
+{
+  "actualQualification": {
+    "actualCandidateCalls": 21,
+    "actualPriorMailFieldEdges": 102,
+    "cliAssertionsIncludedIn35": 2,
+    "historicalUnexpectedFixtureFailures": 3,
+    "initialExpressibilityCalls": 2,
+    "intentionalCompilerRefusals": 2,
+    "positiveGraphs": 4,
+    "selectedCandidateIdentities": 18,
+    "selectedUnsignedArtifacts": 16,
+    "verifierMethods": 35
+  },
+  "at": "2026-12-06T07:43:20.197953+00:00",
+  "base": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "decision": "ACCEPT_SCOPED_ORIGINAL_PURE_MAIL_COMPONENT",
+  "independentPeer": {
+    "bytes": 15587,
+    "path": "independent-review.original.json",
+    "sha256": "f74c0a1f1c23b5a47a49bdc4eaa7a891f20f82c9b9595a2e615f2ccd50f7bd75"
+  },
+  "limits": [
+    "Original unsigned-output serialization and strict Mail parameter/reference qualification only.",
+    "Synthetic text producers are not proof of Mail entities, accounts or provider behavior.",
+    "No generic whole-workflow equality test, new native observation, Mail/provider execution, signing/import, assembly rollout or overall product acceptance.",
+    "Independent peer performed zero product/test/compiler/native/provider executions."
+  ],
+  "originalArchiveSHA256": "59faab5e92bae2e307d2b7906a29613ddfa72823624412968f3bf963c5f95239",
+  "qualificationHistoricalStatusPreserved": true,
+  "qualificationOriginalSHA256": "9f2f26f9479d8efb5caec77eef4bbc824b2f1af2f29ab88c4d8c5621930eebbd",
+  "schema": "pure-mail-scoped-component-acceptance/1",
+  "sourceBoundary": "Only tools/pure-pack-apple-mail/** added. Original Pure112, binary cb13, original Pack helpers/assembly/consumer/locks remain unchanged.",
+  "sourceCommit": "0927b29ae0fe3855486fe2953071f077c61c205f",
+  "sourceCommitReadbackSHA256": "75cd11c00eff523e8d099eec6f3c6ef45be55fe8bf13cff732492abd39dd7b08",
+  "sourceManifestSHA256": "0cc61825d0b4df242dc9169b33bee448b4cfe3a2d49cdf86970bbf07b19e9213"
+}

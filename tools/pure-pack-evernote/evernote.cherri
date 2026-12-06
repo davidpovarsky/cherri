@@ -1,0 +1,30 @@
+// Opt-in Evernote workflows for unchanged Original Cherri.
+// Required read-only wire gate: verify_evernote.py before publication.
+// Native identifiers/keys come from the retained PR37 Apple parameter contract.
+// Notebook/tag fields and dynamic write-mode carriers are deliberately unsupported.
+
+enum pureEvernoteWriteMode { 'Append', 'Prepend' }
+
+action 'evernote.new' pureCreateEvernoteNote(
+    variable content: 'WFInput',
+    text ?title: 'WFEvernoteNoteTitle'
+): variable
+
+action 'evernote.append' pureAppendToEvernote(
+    variable content: 'WFInput',
+    text ?title: 'WFEvernoteNotesTitleSearch',
+    pureEvernoteWriteMode ?mode: 'WFEvernoteWriteMode'
+): variable
+
+action 'evernote.get' pureGetEvernoteNotes(
+    text ?title: 'WFEvernoteNotesTitleSearch',
+    number ?count: 'WFEvernoteNotesCount'
+): variable
+
+action 'evernote.getlink' pureGetEvernoteNoteLink(
+    variable notes: 'WFInput',
+    bool ?inAppLink: 'WFEvernoteShareInAppLink'
+): variable
+
+// This authors a deletion action; qualification never executes it.
+action 'evernote.delete' pureDeleteEvernoteNotes(variable notes: 'WFInput')

@@ -1,0 +1,13 @@
+Error: Invalid value 'Replace' for argument 'mode'.
+
+
+### `pureAppendToEvernote()`
+
+```
+enum pureEvernoteWriteMode {
+    'Append',
+    'Prepend',
+}
+
+pureAppendToEvernote(..., ..., pureEvernoteWriteMode ?mode): variable
+``` (3:45)

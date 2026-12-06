@@ -1,0 +1,4 @@
+#include '../Mail.cherri'
+const message = "synthetic prior producer"
+const anchor = pureSetMailMessageRead(pureMailDescriptorSetMailMessageIsRead, message, false)
+const leaked = "unexpected {anchor}"

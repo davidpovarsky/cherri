@@ -1,0 +1,82 @@
+[
+  {
+    "name": "duration_sec_30",
+    "id": "is.workflow.actions.setters.calendarevents",
+    "params": {
+      "WFContentItemPropertyName": "Duration",
+      "Mode": "Set",
+      "ValueLabel": true,
+      "WFCalendarEventContentItemDuration": {
+        "Value": {
+          "Magnitude": "30",
+          "Unit": "sec"
+        },
+        "WFSerializationType": "WFQuantityFieldValue"
+      }
+    }
+  },
+  {
+    "name": "duration_min_0.5",
+    "id": "is.workflow.actions.setters.calendarevents",
+    "params": {
+      "WFContentItemPropertyName": "Duration",
+      "Mode": "Set",
+      "ValueLabel": true,
+      "WFCalendarEventContentItemDuration": {
+        "Value": {
+          "Magnitude": "0.5",
+          "Unit": "min"
+        },
+        "WFSerializationType": "WFQuantityFieldValue"
+      }
+    }
+  },
+  {
+    "name": "duration_hr_1.25",
+    "id": "is.workflow.actions.setters.calendarevents",
+    "params": {
+      "WFContentItemPropertyName": "Duration",
+      "Mode": "Set",
+      "ValueLabel": true,
+      "WFCalendarEventContentItemDuration": {
+        "Value": {
+          "Magnitude": "1.25",
+          "Unit": "hr"
+        },
+        "WFSerializationType": "WFQuantityFieldValue"
+      }
+    }
+  },
+  {
+    "name": "duration_days_2.5",
+    "id": "is.workflow.actions.setters.calendarevents",
+    "params": {
+      "WFContentItemPropertyName": "Duration",
+      "Mode": "Set",
+      "ValueLabel": true,
+      "WFCalendarEventContentItemDuration": {
+        "Value": {
+          "Magnitude": "2.5",
+          "Unit": "days"
+        },
+        "WFSerializationType": "WFQuantityFieldValue"
+      }
+    }
+  },
+  {
+    "name": "duration_min_0",
+    "id": "is.workflow.actions.setters.calendarevents",
+    "params": {
+      "WFContentItemPropertyName": "Duration",
+      "Mode": "Set",
+      "ValueLabel": true,
+      "WFCalendarEventContentItemDuration": {
+        "Value": {
+          "Magnitude": "0",
+          "Unit": "min"
+        },
+        "WFSerializationType": "WFQuantityFieldValue"
+      }
+    }
+  }
+]
