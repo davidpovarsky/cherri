@@ -51,7 +51,18 @@ PROVIDER_CONTROL_NAMES = {
     "provider_generation_discards_build", "provider_issue_discards_build",
     "provider_generation_discards_completion", "provider_filters_completion",
 }
-CONTROL_NAMES = ORIGINAL_CONTROL_NAMES | DOCUMENT_CONTROL_NAMES | PROVIDER_CONTROL_NAMES
+LANGUAGE_DOCUMENT_CONTROL_NAMES = {
+    "language_analysis_owner_forwarded",
+    "language_completion_owner_forwarded",
+    "language_completion_owner_changed_drops_result",
+    "language_completion_document_changed_drops_result",
+    "language_completion_generation_changed_drops_result",
+    "language_completion_closed_owner_drops_result",
+    "language_completion_missing_owner_does_not_dispatch",
+    "language_completion_unregistered_owner_does_not_dispatch",
+}
+CONTROL_NAMES = (ORIGINAL_CONTROL_NAMES | DOCUMENT_CONTROL_NAMES |
+                 PROVIDER_CONTROL_NAMES | LANGUAGE_DOCUMENT_CONTROL_NAMES)
 
 # The portable producer compiles without -D DEBUG. Preserve these exact three
 # production observation blocks in its generated source; they remain inactive.
@@ -92,6 +103,11 @@ def completion_types(compiler_source: str) -> str:
         region(compiler_source, "struct CherriTextEditItem:", "\nstruct CherriRenameResponse:"),
     ))
 
+def completion_identity(editor_source: str) -> str:
+    """Use the exact production request/owner/document/provider identity."""
+    return region(editor_source, "    private struct ProviderCompletionIdentity:",
+                  "\n    private func providerPermitsCompletion")
+
 def generate(repo: Path) -> tuple[str, dict[str, bytes]]:
     paths = {
         "workspace": "ios/CherriApp/App/WorkspaceView.swift",
@@ -101,6 +117,7 @@ def generate(repo: Path) -> tuple[str, dict[str, bytes]]:
         "template": "tools/p10r15/editor_publication_probe.swift",
         "producer": "tools/p10r15/editor_publication_probe.py",
         "document_context": "ios/CherriApp/Compiler/CherriDocumentCompileContext.swift",
+        "language_documents": "ios/CherriApp/Editor/CherriNativeLanguageDocuments.swift",
     }
     files = {rel: (repo / rel).read_bytes() for rel in paths.values()}
     get = lambda name: files[paths[name]].decode("utf-8", errors="strict")
@@ -110,12 +127,13 @@ def generate(repo: Path) -> tuple[str, dict[str, bytes]]:
     item = completion_types(get("compiler_types"))
     current_request = region(get("workspace"), "    private var currentBuildRequest:", "\n    @MainActor\n    private func formatSource")
     template = get("template")
-    for marker in ("__ACTUAL_BUILD_METHOD__", "__ACTUAL_COMPLETION_METHOD__", "__ACTUAL_BUILD_REQUEST__"):
+    for marker in ("__ACTUAL_BUILD_METHOD__", "__ACTUAL_COMPLETION_METHOD__", "__ACTUAL_BUILD_REQUEST__", "__ACTUAL_COMPLETION_IDENTITY__"):
         if template.count(marker) != 1:
             raise ValueError("template must own exactly one method placeholder")
     generated = template.replace("__ACTUAL_BUILD_METHOD__", build.replace("private func ", "func ", 1))
     generated = generated.replace("__ACTUAL_COMPLETION_METHOD__", completion.replace("private func ", "func ", 1))
     generated = generated.replace("__ACTUAL_BUILD_REQUEST__", current_request.replace("private var ", "var ", 1))
+    generated = generated.replace("__ACTUAL_COMPLETION_IDENTITY__", completion_identity(get("completion")))
     generated = "import Foundation\n" + item + "\n" + generated
     owned = repo / "ios/CherriApp/Editor/CherriEditorBuildRequest.swift"
     if owned.exists():
