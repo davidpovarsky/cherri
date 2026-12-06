@@ -1,0 +1,816 @@
+{
+  "schemaVersion": 1,
+  "note": "Hash-only manifest of original synthetic test request, response, source, refusal and edit observations. Raw observations remain in the private delivery archive; no URI/path substitution is represented as original output.",
+  "files": [
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestAuthorizedImportsAndInvalidation/authorized-overlay.json",
+      "bytes": 1732,
+      "sha256": "a37d564c1564345a7028cbc3e749192c79f9c55de76f79b758c211df3efa836c"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestAuthorizedImportsAndInvalidation/scope-refusal.json",
+      "bytes": 151,
+      "sha256": "6a3226187fc7720633be8749e8fc6142faeb42fe0088f16f21dc093ba8282177"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestConcurrentSourceIsolation/concurrency.json",
+      "bytes": 1237,
+      "sha256": "5ebdddb56e485abae334b24783b26cc82a822ef16474cc4adc27c1c4306b2d14"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestExactSnapshotGuards/accepted.json",
+      "bytes": 1058,
+      "sha256": "0338ffe3475d8905be71747e05a90983ce41fb6345ccf24589d02fa8ec9777b4"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestExactSnapshotGuards__clamped_character/refusal.json",
+      "bytes": 575,
+      "sha256": "03ee95dd22c990c91f2ed7264dad3033c5cba7d843b1f147fbedeef57fc94501"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestExactSnapshotGuards__clamped_line/refusal.json",
+      "bytes": 575,
+      "sha256": "b6f112bc50784747a9a61c12dec5f834a66546360008afe436b3fa22f127a597"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestExactSnapshotGuards__negative_character/refusal.json",
+      "bytes": 574,
+      "sha256": "a12a61d93b1f0ba4d247843bfab1a05f31f71b5b8adddd3fd61b046d43b38935"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestExactSnapshotGuards__negative_line/refusal.json",
+      "bytes": 575,
+      "sha256": "63adf1d1e2157886729dd074e05fd584319ba08e5b9b1c4aec989da8e6a224dd"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestExactSnapshotGuards__split_surrogate/refusal.json",
+      "bytes": 573,
+      "sha256": "11cc9fdb2f15ef9778e30f3f2a4e3a09ea434e9fd26099c9b8cec0ddc92578a5"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestExactSnapshotGuards__stale_version/refusal.json",
+      "bytes": 584,
+      "sha256": "0aa21c8e71b78b0c75a22b22b3a8796889fbbe48ddbf503d415edc1ada07a3bc"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestExactSnapshotGuards__unopened_uri/refusal.json",
+      "bytes": 602,
+      "sha256": "48a81524ba58767e659a6e8ae8b165ca7337dfb296e4c0049c68085a5b0d2db3"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestExactSnapshotGuards__wrong_hash/refusal.json",
+      "bytes": 579,
+      "sha256": "08100ca171a3a1b81510546f53f645bba0fe0a4e3668205fb4244a1fecd4dcbd"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestImportedTypeAndEnumDestinations__enum/bound-original.json",
+      "bytes": 4385,
+      "sha256": "3ecb9aa1714cf4072e6ffdb4fc801468086ef05d91259cad5dcb1e7a7b1c9c68"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestImportedTypeAndEnumDestinations__enum_member/bound-original.json",
+      "bytes": 4393,
+      "sha256": "8766b7acedc7ac47e19f3d1a0cfaf329f9cceda55a0cb8146f2deb0dcd2afbbe"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestImportedTypeAndEnumDestinations__type/bound-original.json",
+      "bytes": 4379,
+      "sha256": "ba9a0800c82dcb1faa04e2e1d8da810c44e399b8ce65c245a228da4d37a43bfd"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestModuleAliasEditAndIncompleteCompletion__explicit/alias-proposal.json",
+      "bytes": 2736,
+      "sha256": "cdf28f059ec57e95cce496234b3b1c6371be9bcfe38b5e5d34dbbc9e1ff7091b"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestModuleAliasEditAndIncompleteCompletion__explicit/incomplete-completion.json",
+      "bytes": 1761,
+      "sha256": "0817afb141e10b56fde802cece8ba779d9ab2cc7fa4b52a8bec59604406ea094"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestModuleAliasEditAndIncompleteCompletion__implicit/alias-proposal.json",
+      "bytes": 2733,
+      "sha256": "8c48c6133052270341d00712b41998325512158f217ab4badfcd9ccd9de8306b"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestModuleAliasEditAndIncompleteCompletion__implicit/incomplete-completion.json",
+      "bytes": 1754,
+      "sha256": "a809969253b5e599707f27fce8dcdf4c9573cc11703208aef68612b0f2879c83"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__enum/capability.json",
+      "bytes": 1780,
+      "sha256": "635d03c7147ff29fbd9c21a951e5002d4f3c350b72fb4b080d6ee36ce7123143"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__enum/edit.json",
+      "bytes": 2344,
+      "sha256": "7155f6fe76d858f4599e894447563ae84b4c4978a1797f70992da517e4abe046"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__enum_member/capability.json",
+      "bytes": 1879,
+      "sha256": "cacc762691a24acd5cb054edd13164e1258c6f1166357581c5d28025d62e92aa"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__function/capability.json",
+      "bytes": 1802,
+      "sha256": "2c0a74732df062d5606aa14177128a5f586f1253435ad2d19d6c586b4ee4e0d5"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__function/edit.json",
+      "bytes": 2364,
+      "sha256": "f10f79a5c1ca66809b462d0bc7df4dbd8714de9a393896d52f740c3b5ac9c2f7"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__local/capability.json",
+      "bytes": 1796,
+      "sha256": "f4ebb41868fd852eecb9b3b5f70c669ada094075fa07baf20d9b47e934d6c513"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__local/edit.json",
+      "bytes": 2343,
+      "sha256": "6ec4554bdb0fc75dd3e7f622932c172b72a159bacdc01a0b7ece59c8afc92512"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__parameter/capability.json",
+      "bytes": 1811,
+      "sha256": "581fd920ba7958b90133565b8dad63ec0aae6c72ce13f996706842c44e03c897"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__parameter/edit.json",
+      "bytes": 2357,
+      "sha256": "faaf30c58710e219407149445b2e5e3bdce7addfcf1547c0bc3c301fd80e987c"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__type/capability.json",
+      "bytes": 1778,
+      "sha256": "cb2ac9c7c919b97693c21ecbff9153b62dbccb47f1206beb1a50b5e755b14c00"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__type/edit.json",
+      "bytes": 3372,
+      "sha256": "9f031a1a9b492c706bb543ba7b314eba7accbbb0657ac3db7e794d1977bc08a6"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__completion/request.json",
+      "bytes": 305,
+      "sha256": "f109272703f8947d59d9a26e66d877bef571b8f221f6fe495b08651b4bb9034e"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__completion/response.json",
+      "bytes": 2214,
+      "sha256": "7ce5b77603a5e0a9d1d5c23e42620e11a39480c3c9eded864e68f443a40ecd6f"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__completion/source.json",
+      "bytes": 599,
+      "sha256": "be951c79f2db89ca5b1de923a4a3e984baa1cf3cc04c2b241606077a3dcee1c0"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__definition/request.json",
+      "bytes": 305,
+      "sha256": "e846f9e45ea5520cf0128942955fa75274fcdd670f5dcfe88a3251fac5a2fe79"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__definition/response.json",
+      "bytes": 1419,
+      "sha256": "90469c12164a225a5d5cf7e41b546747b6c1e613e033a6dacb52f37252c51111"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__definition/source.json",
+      "bytes": 599,
+      "sha256": "be951c79f2db89ca5b1de923a4a3e984baa1cf3cc04c2b241606077a3dcee1c0"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__hover/old-fixed-uri-baseline.json",
+      "bytes": 18,
+      "sha256": "467483ad4afd4d5551061cd22ed3e250721f60316ffab2f1b36c77b451e78135"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__hover/request.json",
+      "bytes": 300,
+      "sha256": "977dc0fe4b364a7c4b7fdea7f2655a3bd3fbdd34cdd0dc13bf8bf1d811a4667f"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__hover/response.json",
+      "bytes": 1389,
+      "sha256": "91bd3e49d985403bca9666e0fd36e306e9115e24b5c3a39b76e62d3275b564cf"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__hover/source.json",
+      "bytes": 599,
+      "sha256": "be951c79f2db89ca5b1de923a4a3e984baa1cf3cc04c2b241606077a3dcee1c0"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__rename/request.json",
+      "bytes": 324,
+      "sha256": "1c2ac098bbb1aa145e41e6300572f6f8991ffddf47ea58b188b0054ed146ccf0"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__rename/response.json",
+      "bytes": 2509,
+      "sha256": "f5f55119f3c87b815691d84d7b29e9c79c22561789e86e542468c942235543d2"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__rename/source.json",
+      "bytes": 599,
+      "sha256": "be951c79f2db89ca5b1de923a4a3e984baa1cf3cc04c2b241606077a3dcee1c0"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameCapability/request.json",
+      "bytes": 310,
+      "sha256": "6128297d4e818e8acbaeee93a826580623c4ccaf8c0fa0e3db00eb3a78886612"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameCapability/response.json",
+      "bytes": 138,
+      "sha256": "4f7dc8319db7ff45152750dd35b01e3dcb93ebff421f9d2b03cb73264d1f856c"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameCapability/source.json",
+      "bytes": 599,
+      "sha256": "be951c79f2db89ca5b1de923a4a3e984baa1cf3cc04c2b241606077a3dcee1c0"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameModuleAlias/request.json",
+      "bytes": 334,
+      "sha256": "62df33af96235bd86eecf5e5bd531d272acf6c03430cc7e8ece90df83e0e7deb"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameModuleAlias/response.json",
+      "bytes": 2256,
+      "sha256": "c1f8ef7a863690b83b49eb5b777bb01f9e06f6bffd2ba370e46b0bf8fd0fe1dc"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameModuleAlias/source.json",
+      "bytes": 599,
+      "sha256": "be951c79f2db89ca5b1de923a4a3e984baa1cf3cc04c2b241606077a3dcee1c0"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameTypeSymbol/request.json",
+      "bytes": 338,
+      "sha256": "7f665d10faa7429bbcc9e8b9de0ff9917b6187581519da2c9ccbeb492fb2a0c0"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameTypeSymbol/response.json",
+      "bytes": 2270,
+      "sha256": "a1c00fdc62438e0cb048a0f2cd171ae7fd51edc4a1820ae5126f3c5c02f2b2af"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameTypeSymbol/source.json",
+      "bytes": 599,
+      "sha256": "be951c79f2db89ca5b1de923a4a3e984baa1cf3cc04c2b241606077a3dcee1c0"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__signatureHelp/request.json",
+      "bytes": 308,
+      "sha256": "c8783fed8e5f7929514031411db847b590f5d7a44a16bf6a7bc5a3c957470821"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__signatureHelp/response.json",
+      "bytes": 1325,
+      "sha256": "fadf6a2b24bafd342937befc9bf4df1a14aff9ab710876e536ad722c33915f68"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__signatureHelp/source.json",
+      "bytes": 599,
+      "sha256": "be951c79f2db89ca5b1de923a4a3e984baa1cf3cc04c2b241606077a3dcee1c0"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorOriginalNamedLabelCapability/capability.json",
+      "bytes": 1344,
+      "sha256": "03fef016677a46826ab7bfb954e8409946f38c98d2baa4047781fc41e1fa4818"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorOriginalNamedLabelCapability/rename.json",
+      "bytes": 1930,
+      "sha256": "87c0c9f82b9c35ea31b943677f98ad493b08d905b2e7a116ec32d92ba973af3f"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle/lifecycle.json",
+      "bytes": 1203,
+      "sha256": "9d925d76b094c4c4d8eff77284d66a42e2cf5c9c7bfe0ea1246f503a94b7d7a3"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__float_version/refusal.json",
+      "bytes": 440,
+      "sha256": "946d0dbb1b288ee6fbe49669a8d256fafc97b20fcaa83162dfa10cf3bf6781bf"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__malformed/refusal.json",
+      "bytes": 166,
+      "sha256": "0d3572c0587750fe67b8c11cbf0b91a0b10c873717bf35e6bd3e9589319339ac"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__missing_hash/refusal.json",
+      "bytes": 396,
+      "sha256": "40887ad541e0f87b8f0a175dd5b48ca4d608b6f21ef1adcfa3f80a6f3f33f825"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__missing_uri/refusal.json",
+      "bytes": 381,
+      "sha256": "3b9d5b94d30d5b0da1bdeda56ad883a64ad8149426c2c3a55d0d00b752a20171"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__missing_version/refusal.json",
+      "bytes": 462,
+      "sha256": "4748e52fdd228e5f9456b1cf561e9abaf395a11b210a8a7bf2f56ffbb8eef093"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__null/refusal.json",
+      "bytes": 207,
+      "sha256": "dba7a7b80b24e504c48f9c50a5b5cfbf598274a35a83525eede7abf86ca6fa88"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__overflow_version/refusal.json",
+      "bytes": 450,
+      "sha256": "ec3327cd09edb69096d038607a32ee0feba4c31e41e227217b7ee7d3ac10bb03"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__query_extra_new_name/refusal.json",
+      "bytes": 490,
+      "sha256": "dcd4f6002de0f0f755e35ab5039fc370f51c2f3a7860cfb02b347ced1c6acd7e"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__rename_missing_new_name/refusal.json",
+      "bytes": 467,
+      "sha256": "44710e11227018e7afbb734ac4695623f62e218c05b72444dffc8c49ebec7553"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__split_surrogate/refusal.json",
+      "bytes": 441,
+      "sha256": "a248dcc0b8b55aae5fd7cf83f854e67b0a839f6ae1a5f2991b457761d4b92e85"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__stale_version/refusal.json",
+      "bytes": 452,
+      "sha256": "375f880d740dad365418224f5051795e88aaaf903dc2440f1454f90e1fda288d"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__trailing/refusal.json",
+      "bytes": 457,
+      "sha256": "edd87dd5bc0a28495037e2d78cbf229992f661bcd9e78c084cb24f51de8dc510"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__unknown_method/refusal.json",
+      "bytes": 461,
+      "sha256": "0732dac21c33d0162961518485bb4581bc3e4ddc351b1a791c9b0d1ad0eeccea"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__unknown_overlay_grant/refusal.json",
+      "bytes": 490,
+      "sha256": "316ab70170ec4cb6e21de07d46765bbb0d98c530b07b0493d828ecf1252ce27d"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__unknown_root_grant/refusal.json",
+      "bytes": 453,
+      "sha256": "71c7c60040275e701f539623156ab0eb5587411e5b6d1e7e50ea9e2305f4d478"
+    },
+    {
+      "attempt": "focused01",
+      "fixture": "TestFinalMobileEditorStrictJSONAndLifecycle__wrong_position_type/refusal.json",
+      "bytes": 442,
+      "sha256": "d249a5c50c71eaadd1f4a891aee1828e14460aa628a819c5d3c24939aa6ff1b0"
+    },
+    {
+      "attempt": "original-token01",
+      "fixture": "TestFinalEditorRequestImportedSourcePreservesDeclarationTokens/original-token-observations.json",
+      "bytes": 6278,
+      "sha256": "9f3d3ee13391660386e2d35b9d1d012cb911e8f10057d6c161a1ca361889948c"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestAuthorizedImportsAndInvalidation/authorized-overlay.json",
+      "bytes": 1737,
+      "sha256": "40eeeafbb8871ba6f19c7876b9e734c36b8cab603a66dd6b816ba0ee07f18a43"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestAuthorizedImportsAndInvalidation/scope-refusal.json",
+      "bytes": 151,
+      "sha256": "6a3226187fc7720633be8749e8fc6142faeb42fe0088f16f21dc093ba8282177"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestContextualBindingNames__let_copy/original-contextual-binding.json",
+      "bytes": 3358,
+      "sha256": "a364f9ad0e03a7e53057ce5d8ef78cb1c77ca54eedb5fa526df41548d9489df8"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestContextualBindingNames__let_in/original-contextual-binding.json",
+      "bytes": 3324,
+      "sha256": "22e717a11c04c4f9c6e2b43ffd4b456cadad5c547eda653161f849e01a892ef5"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestContextualBindingNames__let_let/original-contextual-binding.json",
+      "bytes": 3341,
+      "sha256": "dae7d76c67f2f325a77c1c1884d6de002b2823115f5fb669ea2f53fa306c12a3"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestContextualBindingNames__let_type/original-contextual-binding.json",
+      "bytes": 3358,
+      "sha256": "3047f6d69dd3cce782b08edb8b7c877b1395fa9c9f987482363124485416a6b9"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestContextualBindingNames__let_var/original-contextual-binding.json",
+      "bytes": 3341,
+      "sha256": "656155171e72edb941b0e5b57f2d598b492e8f2b4ede40e1166dcbd890101ca5"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestContextualBindingNames__let_while/original-contextual-binding.json",
+      "bytes": 3381,
+      "sha256": "a0bac1250b73f477813a897dd50a5b30a997d0bcec9f66bc530883dd3296be3f"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestContextualBindingNames__var_copy/original-contextual-binding.json",
+      "bytes": 3358,
+      "sha256": "e09bd7bc135cf93681c19a32e2774c726e3cc1891f24242298f3bf46fad5c4c4"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestContextualBindingNames__var_in/original-contextual-binding.json",
+      "bytes": 3324,
+      "sha256": "a9a341408ba212c6c772355590a274258fc184d65f24617fa423a278f07206a4"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestContextualBindingNames__var_let/original-contextual-binding.json",
+      "bytes": 3341,
+      "sha256": "2d9c8e4b45fcd6fe2454b6e5944cce8c066ebca3703a23afd4d83536b7878086"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestContextualBindingNames__var_type/original-contextual-binding.json",
+      "bytes": 3358,
+      "sha256": "8e0e6dd9c76feb10b9939830918df0d7d0af3787170582282d8c11f71e4d6a5f"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestContextualBindingNames__var_var/original-contextual-binding.json",
+      "bytes": 3341,
+      "sha256": "ffe802fc728776857f3eadfb1ce438a0909b2444b76c4c9bdfab0cd6a2eed4bd"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestContextualBindingNames__var_while/original-contextual-binding.json",
+      "bytes": 3381,
+      "sha256": "5dc79aaae1a3b331d0bf5249f2d7613165e1167536c4cdb4183dd69d6b08d6e9"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestImportedSourcePreservesDeclarationTokens/original-token-observations.json",
+      "bytes": 5565,
+      "sha256": "0f16391324d43f6df8506fd02b7fb1faa6701147730ff772595b4ec297ab2c23"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestImportedTypeAndEnumDestinations__enum/bound-original.json",
+      "bytes": 4373,
+      "sha256": "3a974230abe18d683d3bbd57155ee073218058afb97cfd99b6cf51aae198138c"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestImportedTypeAndEnumDestinations__enum_member/bound-original.json",
+      "bytes": 4381,
+      "sha256": "63702c6c0245feec194a314cce068e6f97a36c0a88dce2a34c3e3547af4ede41"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestImportedTypeAndEnumDestinations__type/bound-original.json",
+      "bytes": 4367,
+      "sha256": "c830cb975acf54c5ec2d2c5d576483805e05da3012dad7d815cf0a02ead5335f"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestModuleAliasEditAndIncompleteCompletion__explicit/alias-proposal.json",
+      "bytes": 2736,
+      "sha256": "5b4cd087a92674a8687aa45e55435c029a2a8827e062859c89128b0366f65fbe"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestModuleAliasEditAndIncompleteCompletion__explicit/incomplete-completion.json",
+      "bytes": 1761,
+      "sha256": "be5904534cc4fb26d1e93820882ca3290c91838f41564c3149fceb60e1621d0e"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestModuleAliasEditAndIncompleteCompletion__implicit/alias-proposal.json",
+      "bytes": 2727,
+      "sha256": "b742850a8942bffcb129d35e6f312665684f41abd38d7938792ed3b1d318bb20"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestModuleAliasEditAndIncompleteCompletion__implicit/incomplete-completion.json",
+      "bytes": 1750,
+      "sha256": "910457adb598e738d1f5c964504476aa26a80afa93498a22e57f06d64cd725fb"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__enum/capability.json",
+      "bytes": 1780,
+      "sha256": "635d03c7147ff29fbd9c21a951e5002d4f3c350b72fb4b080d6ee36ce7123143"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__enum/edit.json",
+      "bytes": 2344,
+      "sha256": "7155f6fe76d858f4599e894447563ae84b4c4978a1797f70992da517e4abe046"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__enum_member/capability.json",
+      "bytes": 1879,
+      "sha256": "cacc762691a24acd5cb054edd13164e1258c6f1166357581c5d28025d62e92aa"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__function/capability.json",
+      "bytes": 1802,
+      "sha256": "2c0a74732df062d5606aa14177128a5f586f1253435ad2d19d6c586b4ee4e0d5"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__function/edit.json",
+      "bytes": 2364,
+      "sha256": "f10f79a5c1ca66809b462d0bc7df4dbd8714de9a393896d52f740c3b5ac9c2f7"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__local/capability.json",
+      "bytes": 1796,
+      "sha256": "f4ebb41868fd852eecb9b3b5f70c669ada094075fa07baf20d9b47e934d6c513"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__local/edit.json",
+      "bytes": 2343,
+      "sha256": "6ec4554bdb0fc75dd3e7f622932c172b72a159bacdc01a0b7ece59c8afc92512"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__parameter/capability.json",
+      "bytes": 1811,
+      "sha256": "581fd920ba7958b90133565b8dad63ec0aae6c72ce13f996706842c44e03c897"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__parameter/edit.json",
+      "bytes": 2357,
+      "sha256": "faaf30c58710e219407149445b2e5e3bdce7addfcf1547c0bc3c301fd80e987c"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__type/capability.json",
+      "bytes": 1778,
+      "sha256": "cb2ac9c7c919b97693c21ecbff9153b62dbccb47f1206beb1a50b5e755b14c00"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalEditorRequestOriginalCapabilitiesAndRename__type/edit.json",
+      "bytes": 3372,
+      "sha256": "9f031a1a9b492c706bb543ba7b314eba7accbbb0657ac3db7e794d1977bc08a6"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__completion/request.json",
+      "bytes": 305,
+      "sha256": "01a0b88a1954d4fdd29d0c5dd863780984ea1ecdac0b0f69394a67dc7c307c0f"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__completion/response.json",
+      "bytes": 2214,
+      "sha256": "a5286f83c2c9aa9d3c48b7446af77e4b7d0a6631d0426c80232e1d946adf5ab2"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__completion/source.json",
+      "bytes": 599,
+      "sha256": "4beb6296a904781e5a55d186e444771a1f53fe8b273b2c5c0288339e569cb3b0"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__definition/request.json",
+      "bytes": 305,
+      "sha256": "360c6150eecd7cc32b525a37c930375ed0e9e606068d659115cee1ecd1008e3b"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__definition/response.json",
+      "bytes": 1419,
+      "sha256": "8d9cd4ea3be2f3a1235de55067fb5d09b7a519dd52e399e73e4f29234170e0ce"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__definition/source.json",
+      "bytes": 599,
+      "sha256": "4beb6296a904781e5a55d186e444771a1f53fe8b273b2c5c0288339e569cb3b0"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__hover/old-fixed-uri-baseline.json",
+      "bytes": 18,
+      "sha256": "467483ad4afd4d5551061cd22ed3e250721f60316ffab2f1b36c77b451e78135"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__hover/request.json",
+      "bytes": 300,
+      "sha256": "ff35a7cf3fda95e127439a08808df535d86f2cf182b81aa7dbef3c7746b68949"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__hover/response.json",
+      "bytes": 1389,
+      "sha256": "abdfa97c8285dd54b709dd86d94f5124437fb15b4ca55c9c63b56bbfab83ff5c"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__hover/source.json",
+      "bytes": 599,
+      "sha256": "4beb6296a904781e5a55d186e444771a1f53fe8b273b2c5c0288339e569cb3b0"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__rename/request.json",
+      "bytes": 324,
+      "sha256": "b5e519cfd793a123c8f111dd40ad7b1498ec9adb80b0a77b526c3fc15403c565"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__rename/response.json",
+      "bytes": 2509,
+      "sha256": "bac2855a7eff35b713f2a337c4ad71356a6991f0754e7c7e87bdf4977daa3ac5"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__rename/source.json",
+      "bytes": 599,
+      "sha256": "4beb6296a904781e5a55d186e444771a1f53fe8b273b2c5c0288339e569cb3b0"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameCapability/request.json",
+      "bytes": 310,
+      "sha256": "353ebed13e1ae2a37953caa6e28efa9d48cda3dcbc35f5230614727690be90f1"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameCapability/response.json",
+      "bytes": 1813,
+      "sha256": "c7efaca03d913251be9d7e0df1f21f6c9d35411cd0f9c0decb091741837f6c07"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameCapability/source.json",
+      "bytes": 599,
+      "sha256": "4beb6296a904781e5a55d186e444771a1f53fe8b273b2c5c0288339e569cb3b0"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameModuleAlias/request.json",
+      "bytes": 334,
+      "sha256": "c7367cc385edeaf633762ee8232f68f60d9345d2a41e2f971012bdd2c7e76740"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameModuleAlias/response.json",
+      "bytes": 2256,
+      "sha256": "93970017ebb7cb1cd47ec039fdd87e73e2ac88bf125e0a770fc84cac1bdb857b"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameModuleAlias/source.json",
+      "bytes": 599,
+      "sha256": "4beb6296a904781e5a55d186e444771a1f53fe8b273b2c5c0288339e569cb3b0"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameTypeSymbol/request.json",
+      "bytes": 338,
+      "sha256": "2b298bfa6b7ed7f28d86f371da60ac313d60a731a485143d8d280385eaf9416e"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameTypeSymbol/response.json",
+      "bytes": 2270,
+      "sha256": "14797e9c7c935a75272a1bb0c5dcbf9d03c460bd8020e66820e80cbbcf50d00f"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__renameTypeSymbol/source.json",
+      "bytes": 599,
+      "sha256": "4beb6296a904781e5a55d186e444771a1f53fe8b273b2c5c0288339e569cb3b0"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__signatureHelp/request.json",
+      "bytes": 308,
+      "sha256": "e0a29fd3a44778796f8d1792f6b91ffd60665dd39764be61b7adb5767d63e2d7"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__signatureHelp/response.json",
+      "bytes": 1325,
+      "sha256": "711f3eead460728718679e425e5ee3e68a8292222ebc35047b4bc3b612bab5cb"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorActualMethodResponses__signatureHelp/source.json",
+      "bytes": 599,
+      "sha256": "4beb6296a904781e5a55d186e444771a1f53fe8b273b2c5c0288339e569cb3b0"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorOriginalNamedLabelCapability/capability.json",
+      "bytes": 1340,
+      "sha256": "dcc0473d7ba4a2e7baa01d25befb6647cdda79f01e987f9f2b312aeaedd59e84"
+    },
+    {
+      "attempt": "focused02",
+      "fixture": "TestFinalMobileEditorOriginalNamedLabelCapability/rename.json",
+      "bytes": 1927,
+      "sha256": "8643f9312adfdc54bca9c42e08418d92ea1eb96415e61d530f3977d90e37b8c7"
+    }
+  ]
+}
