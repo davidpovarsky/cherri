@@ -854,3 +854,8 @@ Task1221203671396428: original service, shared mobile JSON and explicit LSP enum
 ## Native selection acknowledgement — 2026-12-06
 
 The actual E03 definition reveal failure exposed a one-shot anchor that could consume navigation before original UIKit selection delivery. The current-document definition/reference path now joins the existing post-position native-view observer to its own immutable render and verifies original document/action ownership, exact source/caret, native view/window and unambiguous lookup before native scroll and banner publication. Imported read-only navigation is preserved. Twelve additive native controls are staged; build/runtime acceptance is pending with the coordinating root. See docs/ios/native-selection-delivery-20261206.md.
+
+
+## 2026-12-06 — Final original gates and CI publication recovery
+
+Source 4939 passed 53 original Linux release gates and six local language clauses through 1,936 exact inner Go identities. Fixture enrollment 9eef1299 preserves all 57 prior entries and adds all nine retained missing fixtures. Adapter 772bdafc preserves all 44 original controlled assertion methods and adds eight current document lifecycle controls; actual portable Swift 52/52 and original strict intake verified. No production Go/Swift changed and the original 1,113-input gate fingerprint is unchanged. Full 56/179, native UI and distribution acceptance remains separate. Public evidence: docs/language-v2/evidence/final-gate-recovery-20261206/README.md.

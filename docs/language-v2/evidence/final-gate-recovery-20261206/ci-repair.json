@@ -1,0 +1,930 @@
+{
+  "schemaVersion": 1,
+  "baselineSource": "4939c84014eb165ad7a47847ea970c74a604e0bd",
+  "fixtureCommit": "9eef1299ab6e7c16f424d32271afcf6542860f99",
+  "adapterCommit": "772bdafc23a290c171ec733025bd357216711bb9",
+  "baselineCI": {
+    "workflow": "Shortcut Corpus Analysis",
+    "runID": 47711643610,
+    "jobID": 146278545853,
+    "mergeCommit": "bb72f418a3e87fc9694dda09927aeadb70c8c5f9",
+    "sourceTree": "e932f10f8c355e8e3291933c17adb2e676355f61",
+    "originalLogSHA256": "85cd020522e6e3f043de20db43aeabf7fe1ee4b24af79abf3ff5e888491a26e8",
+    "treeEqualsBaseline": true,
+    "failureScope": [
+      "TestGate_RepositoryFixtureInventory",
+      "TestEditorContractActualProductionEvidence/E05",
+      "TestEditorContractCanonicalSwiftExecutionPaths/E05"
+    ]
+  },
+  "fixtureEnrollment": {
+    "before": 57,
+    "after": 66,
+    "originalEntriesAndOrderPreserved": true,
+    "existingFixtureBytesUnchanged": true,
+    "originalInventoryAndParityImplementationUnchanged": true,
+    "added": [
+      {
+        "path": "tests/apple-builtin-reading-publishing-dynamic-v2-20261206.cherri",
+        "sha256": "8e62440020972dd5dc08431b4002864eba2ea8b0187d09de20b841505c07ea64"
+      },
+      {
+        "path": "tests/apple-builtin-reading-publishing-full-legacy-20261206.cherri",
+        "sha256": "2ed06402e0f58437f7e09a7b2de3b2e475d57edee01c8dfe695960759b4f5ef7"
+      },
+      {
+        "path": "tests/apple-builtin-reading-publishing-full-v2-20261206.cherri",
+        "sha256": "e23ced5e6f7e8e84eb560fae92c0c38882cc728474bdc854a234cb6242e0416c"
+      },
+      {
+        "path": "tests/apple-builtin-reading-publishing-references-v2-20261206.cherri",
+        "sha256": "84d9d6e225a8799a9d2d0f2b671b887305948608e51165dadc018926e2e4a27e"
+      },
+      {
+        "path": "tests/apple-builtin-wordpress-boundaries-v2-20261206.cherri",
+        "sha256": "38c3f14b4e84fd0444f34ee666c798dfa94eb030d6e3ffb218e5a433bdd8ac13"
+      },
+      {
+        "path": "tests/apple-builtin-wordpress-dynamic-v2-20261206.cherri",
+        "sha256": "f18e598338aafb437046862e7d0d075d5bbf0ed2fe71d7ccb852631edf068e53"
+      },
+      {
+        "path": "tests/apple-builtin-wordpress-full-legacy-20261206.cherri",
+        "sha256": "4510dabe2bb025e9a56d6098ec3163d96fee81175de688d98459638d67e5cf63"
+      },
+      {
+        "path": "tests/apple-builtin-wordpress-full-v2-20261206.cherri",
+        "sha256": "45ae9244dfa7f0e6f4bb4eb61421008023fcafa83d5677a9fde8b05e76b2cefe"
+      },
+      {
+        "path": "tests/apple-builtin-wordpress-workflow-v2-20261206.cherri",
+        "sha256": "55a04340ca5fceb2095fb280bb299b5ee19d86c3b80c657a8542d2038ece693d"
+      }
+    ],
+    "originalCheck": "go test -count=1 -json -timeout=1m ./tools/legacy-parity -run ^TestGate_RepositoryFixtureInventory$",
+    "passed": true,
+    "receiptSHA256": "e956446bebefe5d910bd9006450bd44ae806ea68176a69e66ade02f5d7453fbf"
+  },
+  "publicationProbe": {
+    "scope": "portable Swift control-flow only, controlled backend adapters",
+    "originalAssertions": 44,
+    "addedOwnerDocumentControls": 8,
+    "controls": [
+      {
+        "event": "control",
+        "name": "current_success",
+        "observation": {
+          "compiled": "CURRENT",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "late_success_after_newer",
+        "observation": {
+          "compiled": "NEW",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "late_analysis_after_newer",
+        "observation": {
+          "compiled": "NEW",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "late_generic_error_after_newer",
+        "observation": {
+          "compiled": "NEW",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "canonical_unicode_is_not_same_snapshot",
+        "observation": {
+          "compiled": "NEW_UTF16",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "cancelled_same_source_does_not_publish",
+        "observation": {
+          "compiled": "HELD",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "old_completion_cannot_clear_new_busy",
+        "observation": {
+          "busyWhileNewerPending": true,
+          "compiled": "NEW",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "current_error_is_not_suppressed",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "CURRENT_COMPILE",
+          "diagnostics": [
+            "CURRENT_ANALYSIS"
+          ],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "unicode_snapshot_without_replacement",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "unsigned_success_clears_previous_signed_url",
+        "observation": {
+          "compiled": "NEW_UNSIGNED",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "manual_stale_success",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "same_source_replacement",
+        "observation": {
+          "compiled": "NEW_SAME",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "source_aba_replacement",
+        "observation": {
+          "compiled": "NEW_A",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "changed_mode_without_new_request",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "changed_name_without_new_request",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "pre_cancelled_request_does_not_compile",
+        "observation": {
+          "actualCompileCalls": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "current_generic_error",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "The operation couldn’t be completed. (main.ProbeError error 1.)",
+          "diagnostics": [
+            "The operation couldn’t be completed. (main.ProbeError error 1.)"
+          ],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "stale_after_catalog_await_cannot_write",
+        "observation": {
+          "compiled": "NEW_UNSIGNED",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "cancelled_analysis_does_not_publish",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "HELD",
+          "diagnostics": [
+            "HELD"
+          ],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "current_signed_adapter_publication",
+        "observation": {
+          "compiled": "CURRENT_SIGNED",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 1
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "document_context_forwarded",
+        "observation": {
+          "compiled": "CONTEXT",
+          "diagnostic": "",
+          "diagnostics": [],
+          "exactContextForwarded": true,
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "document_uri_change_drops_result",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "document_identity_change_drops_result",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "document_revision_aba_drops_result",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "asset_revision_change_drops_result",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "preparation_owns_busy_indicator",
+        "observation": {
+          "busyDuringPreparation": true,
+          "compiled": "PREPARED",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "noCompileBeforePreparation": true,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "preparation_failure_clears_old_artifacts",
+        "observation": {
+          "compiled": "",
+          "compiledCallsDelta": 0,
+          "diagnostic": "PROJECT_PREPARATION_FAILED",
+          "diagnostics": [
+            "PROJECT_PREPARATION_FAILED"
+          ],
+          "hasSignedURL": false,
+          "isCompiling": false,
+          "isSigning": false,
+          "lastBuildOutcome": "Signing failed",
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "cancelled_preparation_does_not_publish",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "old_preparation_cannot_clear_new_busy",
+        "observation": {
+          "busyWhileNewerPending": true,
+          "compiled": "NEW_CONTEXT",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "old_preparation_failure_cannot_replace_new_result",
+        "observation": {
+          "compiled": "NEW_CONTEXT",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "observer_cancellation_does_not_publish_diagnostic",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "observer_revision_captured_after_preparation",
+        "observation": {
+          "compiled": "AFTER_OBSERVATION",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "current_completion",
+        "observation": {
+          "completed": true,
+          "items": [
+            "CONTROLLED_ITEM"
+          ]
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "different_source",
+        "observation": {
+          "completed": false,
+          "items": []
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "different_caret",
+        "observation": {
+          "completed": false,
+          "items": []
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "canonical_unicode",
+        "observation": {
+          "completed": false,
+          "items": []
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "cancelled_completion",
+        "observation": {
+          "completed": false,
+          "items": []
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "selection_range_does_not_call_completion",
+        "observation": {
+          "completed": true
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "provider_activation_blocks_build",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "provider_issue_blocks_build",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "PROVIDER_REQUIRES_ACTIVATION",
+          "diagnostics": [],
+          "hasSignedURL": false,
+          "isCompiling": false,
+          "isSigning": false,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "provider_generation_discards_build",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "providerBuildIssue": "",
+          "providerGeneration": 1,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "provider_issue_discards_build",
+        "observation": {
+          "compiled": "",
+          "diagnostic": "",
+          "diagnostics": [],
+          "isCompiling": false,
+          "isSigning": false,
+          "providerBuildIssue": "PROVIDER_BECAME_UNAVAILABLE",
+          "providerGeneration": 0,
+          "signedWrites": 0
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "provider_generation_discards_completion",
+        "observation": {
+          "completed": false,
+          "completedGeneration": 0,
+          "items": [],
+          "providerGeneration": 2
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "provider_filters_completion",
+        "observation": {
+          "completed": true,
+          "completedGeneration": 1,
+          "items": [],
+          "providerGeneration": 1
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "language_analysis_owner_forwarded",
+        "observation": {
+          "diagnostics": [
+            "OWNED_ANALYSIS"
+          ],
+          "exactOwner": true
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "language_completion_owner_forwarded",
+        "observation": {
+          "completed": true,
+          "exactDispatchedOwner": true,
+          "exactLookup": true,
+          "items": [
+            "OWNED_ITEM"
+          ]
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "language_completion_owner_changed_drops_result",
+        "observation": {
+          "completed": false,
+          "exactDispatchedOwner": true,
+          "exactLookup": false,
+          "items": []
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "language_completion_document_changed_drops_result",
+        "observation": {
+          "completed": false,
+          "exactDispatchedOwner": true,
+          "exactLookup": false,
+          "items": []
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "language_completion_generation_changed_drops_result",
+        "observation": {
+          "completed": false,
+          "exactDispatchedOwner": true,
+          "exactLookup": false,
+          "items": []
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "language_completion_closed_owner_drops_result",
+        "observation": {
+          "completed": false,
+          "exactDispatchedOwner": true,
+          "exactLookup": false,
+          "items": []
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "language_completion_missing_owner_does_not_dispatch",
+        "observation": {
+          "completed": true,
+          "controlledBackendCalls": 0,
+          "items": []
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      },
+      {
+        "event": "control",
+        "name": "language_completion_unregistered_owner_does_not_dispatch",
+        "observation": {
+          "completed": true,
+          "controlledBackendCalls": 0,
+          "items": []
+        },
+        "result": "PASS",
+        "scope": "controlled adapter; actual production method body"
+      }
+    ],
+    "summary": {
+      "event": "summary",
+      "controls": 52,
+      "failed": 0,
+      "uiExecuted": false,
+      "realCompilerExecuted": false
+    },
+    "sourceInputs": [
+      {
+        "path": "ios/CherriApp/App/WorkspaceView.swift",
+        "bytes": 54441,
+        "sha256": "0baaa95e300cb95045b405af16b9476f7a9d03fe78034792d16efd16e38e920e"
+      },
+      {
+        "path": "ios/CherriApp/Compiler/CherriCompiler.swift",
+        "bytes": 36261,
+        "sha256": "c098f534526220213ffd79149be420af3e500743d5787a1dbcddd12481fbdd98"
+      },
+      {
+        "path": "ios/CherriApp/Compiler/CherriDocumentCompileContext.swift",
+        "bytes": 1766,
+        "sha256": "bf773227e86fc93eb2ca2d09ecb46d79c0e817572ddd8bb143b9629f7c141156"
+      },
+      {
+        "path": "ios/CherriApp/Editor/CherriCompletionRequest.swift",
+        "bytes": 3212,
+        "sha256": "acab08c25cd2481013cf47eb229e1d621e7e21a2c4ed840c89395eee909c5eb4"
+      },
+      {
+        "path": "ios/CherriApp/Editor/CherriEditorBuildRequest.swift",
+        "bytes": 2088,
+        "sha256": "f8e6b37a1e9c10d05be3a05b5b9c8d035cb3295e1b10f2422199bc137c9ed5e1"
+      },
+      {
+        "path": "ios/CherriApp/Editor/CherriEditorView.swift",
+        "bytes": 40164,
+        "sha256": "0cc157b787ec8931cffb11e03ce15acee95b33bcf12e2940b5f6d22378a1d78e"
+      },
+      {
+        "path": "ios/CherriApp/Editor/CherriNativeLanguageDocuments.swift",
+        "bytes": 15375,
+        "sha256": "365c042372b2d9222445b5b50a654194723925ceb0d2b443ef63e00aac8c76cb"
+      },
+      {
+        "path": "tools/p10r15/editor_publication_probe.py",
+        "bytes": 14149,
+        "sha256": "4aa48988e69b312bf2e0d6ddb4ee0cf4759c2dfb35d3ac019aec132c6da1fa86"
+      },
+      {
+        "path": "tools/p10r15/editor_publication_probe.swift",
+        "bytes": 47590,
+        "sha256": "ed8ba94facfc3fdbaf9815f3e29303c3fb91b39801a5a9c27582ce870d205005"
+      }
+    ],
+    "generated": {
+      "path": "editor-publication-generated.swift",
+      "bytes": 57115,
+      "sha256": "e6b83e9e8b324bdcd3eff98bf4c639488865d4bd125480cd2857706f13353b73"
+    },
+    "binary": {
+      "bytes": 697288,
+      "sha256": "a371677bf30c0f3e0d26e32168ebd4542bcd8a3e70faf0849a6083c220b857cf"
+    },
+    "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "swiftBinarySHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "compileBudgetSeconds": 90,
+    "executionBudgetSeconds": 45,
+    "red": {
+      "source": "4939c84014eb165ad7a47847ea970c74a604e0bd",
+      "compileExitCode": 1,
+      "execution": null,
+      "receiptSHA256": "c245e5c30f41e4932d6ffe4cc4638b40202e5a624fa0012e0aa35f3090d5ce14",
+      "stderrSHA256": "468c6d156f8ef8be7cfb8ee390dbe5f6698721451309e1a72a111905b4fe61a1",
+      "cause": "Current extracted methods refer to the native-language document lifecycle; the controlled template lacked that adapter and its owner/completion identity state."
+    },
+    "green": {
+      "source": "772bdafc23a290c171ec733025bd357216711bb9",
+      "compileExitCode": 0,
+      "executionExitCode": 0,
+      "receiptSHA256": "26c6086bcf541d1f2072c6c36302d1e4f2ef6a18a946fdf1286c2197334c659c",
+      "compileStdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compileStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executeStdoutSHA256": "411ed49a8fb4b7d4b9fcdb32784eaf25b2491315722247f2bac2d9015b91762c",
+      "executeStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "strictReadOnlyIntakeSHA256": "1c0cf1fc3f6c96c247843e4cbefcb02ec9c8393c62ed139dd9ac0a5fbc21a1ef",
+      "strictReadOnlyResult": {
+        "kind": "publication",
+        "controls": 52,
+        "source": "772bdafc23a290c171ec733025bd357216711bb9",
+        "ui_executed": false,
+        "result": "VERIFIED"
+      }
+    },
+    "priorNotRunPreparations": [
+      {
+        "reason": "Host default Python3.9 does not implement Path.write_text(newline); no swiftc invocation. Existing Python3.12 used for actual RED/GREEN.",
+        "receiptSHA256": "4525967d23b4b6560c390faa6ae4f4843aeab5270be1ffcb31af5187c301808f"
+      },
+      {
+        "reason": "Initial GREEN admission observed unrelated native test jobs; no target invocation. Narrow own-scope admission preserved those jobs."
+      },
+      {
+        "reason": "Shared Mac GitHub thin-pack fetch failed before target invocation. Verified exact nine-source closure was transferred instead; shared object store was not repaired."
+      }
+    ],
+    "originalByteArchiveSHA256": "c9417d2726d6ad27d6417b058a5d3979da0d0219e2b3f84b59a48d1fb7051a71"
+  },
+  "dependencyClosure": {
+    "source": "772bdafc23a290c171ec733025bd357216711bb9",
+    "fingerprint": "1fb9c49303c600375ee4de72767fff3d490837192b1c0e411deda94287fa2cb9",
+    "unchanged_from4939": true,
+    "dependency_count": 1113,
+    "changed_paths": [
+      "tests/fixtures-manifest.json",
+      "tools/language-acceptance/editor_contract_inventory.json",
+      "tools/p10r15/editor_publication_probe.py",
+      "tools/p10r15/editor_publication_probe.swift",
+      "tools/p10r15/editor_swift_intake.py"
+    ],
+    "changed_dependencies": [],
+    "patterns": [
+      "*.go",
+      "go.mod",
+      "go.sum",
+      "third_party/go-plist/**/*.go",
+      "third_party/go-plist/go.mod",
+      "third_party/go-plist/go.sum",
+      "internal/**/*.go",
+      "tools/language-schema/*.go",
+      "tools/p10r3/generate_catalog_and_pack_ledgers.py",
+      "tools/p10r3/run_release_gates.py",
+      "tools/p10r3/protected_ios.py",
+      "docs/apple-runtime/p10/r23-protected-ios-review.json",
+      "actions/*.cherri",
+      "actions_std.go",
+      "actions_catalog.go",
+      "action.go",
+      "decompile.go",
+      "mobile_compiler.go",
+      "parser.go",
+      "raw_actions.go",
+      "internal/language/schema/generated_registry.go",
+      "internal/shortcutcompare/compare.go",
+      "p10_catalog_execution_test.go",
+      "p10_structural_roundtrip_test.go",
+      "docs/apple-runtime/p10/p10-action-ledger.json",
+      "docs/apple-runtime/p10/p10-505-execution-evidence.json",
+      "docs/apple-runtime/p10/coverage-evidence.schema.json"
+    ],
+    "kind": "read-only exact original dependency algorithm; no gate execution"
+  },
+  "productionGoSwiftChanged": false,
+  "wholeCIClaimedPassed": false,
+  "E05UIAcceptanceClaimed": false,
+  "whole179Closure": false
+}
