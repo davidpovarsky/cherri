@@ -31,7 +31,9 @@ FINAL_RESERVE = 120
 STREAM_LIMIT = 2 * 1024 * 1024
 ARCHIVE_LIMIT = 9 * 1024 * 1024
 PRIVATE_LIMIT = 24 * 1024 * 1024
-MAX_FILES = 10000
+# Complete current trees exceed 10,000 members; retain a finite inventory
+# bound while every tracked physical byte and all capture budgets stay checked.
+MAX_FILES = 16384
 SIMCTL = ["xcrun", "simctl", "list", "runtimes"]
 NATIVE = ["bash", SCRIPT_PATH]
 NATIVE_TERMINAL_LINE = b"IOS27_SHORTCUTS_RUNTIME_POC=PASS (All 5 fixtures verified pass)\n"
@@ -261,6 +263,7 @@ def snapshot(repo, private, capture, context, phase, deadline):
     for entry in listing.split(b"\0"):
         if not entry:
             continue
+        require(len(rows) < MAX_FILES, "SOURCE_FILE_COUNT_EXCEEDED")
         metadata, name = entry.split(b"\t", 1)
         mode, kind, blob = metadata.decode("ascii").split()
         relative = name.decode("utf-8")
@@ -280,8 +283,7 @@ def snapshot(repo, private, capture, context, phase, deadline):
                 require(time.monotonic() < deadline - 30, "SOURCE_OBSERVATION_DEADLINE")
                 content.update(block)
                 identity.update(block)
-        require(identity.hexdigest() == blob and len(rows) < MAX_FILES,
-                "SOURCE_PHYSICAL_BLOB_CHANGED")
+        require(identity.hexdigest() == blob, "SOURCE_PHYSICAL_BLOB_CHANGED")
         rows[relative] = {"blob": blob, "mode": mode, "bytes": size, "sha256": content.hexdigest()}
     require(rows, "SOURCE_EMPTY")
     value = {"head": head, "tree": tree, "trackedPhysicalInputs": rows,

@@ -476,5 +476,93 @@ class OriginalR22CaptureTests(unittest.TestCase):
                          "6770bf59df007d66733c8c860b72ffab924d655d911723cad202934fded67f8f")
 
 
+
+class OriginalR22PhysicalSourceTests(unittest.TestCase):
+    """Real Git/physical-file checks; these invoke no native runtime gate."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.repo = self.root / "source"
+        self.repo.mkdir()
+        self.private = self.root / "private"
+        self.private.mkdir()
+        qa = REPO / observer.QA
+        sys.path.insert(0, str(qa))
+        self.addCleanup(lambda: sys.path.remove(str(qa)))
+        import project_prerequisite_observation
+        self.capture = project_prerequisite_observation.capture
+        self.git("init", "-q")
+
+    def git(self, *args):
+        return subprocess.check_output(
+            ["git", "-C", str(self.repo), *args], stderr=subprocess.PIPE
+        )
+
+    def commit(self):
+        self.git("add", ".")
+        self.git("-c", "user.name=R22 source control",
+                 "-c", "user.email=r22-control@example.invalid",
+                 "commit", "-qm", "Synthetic physical source")
+        return self.git("rev-parse", "HEAD").decode().strip()
+
+    def observe(self, head, phase="before"):
+        return observer.snapshot(
+            self.repo, self.private, self.capture, {"sourceCommitSha": head},
+            phase, time.monotonic() + 90
+        )
+
+    def test_complete_physical_snapshot_includes_more_than_ten_thousand_files(self):
+        raw = b"original source bytes\n"
+        count = 10001
+        for index in range(count):
+            (self.repo / ("source-%05d" % index)).write_bytes(raw)
+        head = self.commit()
+        actual = self.observe(head)
+        rows = actual["trackedPhysicalInputs"]
+        self.assertEqual(len(rows), count)
+        self.assertEqual(set(rows), {"source-%05d" % i for i in range(count)})
+        expected_sha = hashlib.sha256(raw).hexdigest()
+        self.assertTrue(all(row["sha256"] == expected_sha for row in rows.values()))
+        self.assertEqual(actual["head"], head)
+        self.assertEqual(actual["trackedStatus"], "")
+
+    def test_file_capacity_is_still_enforced_before_extra_member_is_read(self):
+        for index in range(3):
+            (self.repo / ("source-%d" % index)).write_bytes(b"original")
+        head = self.commit()
+        with mock.patch.object(observer, "MAX_FILES", 2):
+            with self.assertRaisesRegex(observer.Rejected, "SOURCE_FILE_COUNT_EXCEEDED"):
+                self.observe(head)
+        self.assertFalse((self.private / "source.before.original.json").exists())
+
+    def test_clean_git_status_cannot_hide_changed_physical_bytes(self):
+        file = self.repo / "source"
+        file.write_bytes(b"original")
+        head = self.commit()
+        self.git("update-index", "--assume-unchanged", "source")
+        file.write_bytes(b"modified")
+        self.assertEqual(self.git("status", "--porcelain", "--untracked-files=no"), b"")
+        with self.assertRaisesRegex(observer.Rejected, "SOURCE_PHYSICAL_BLOB_CHANGED"):
+            self.observe(head)
+
+    def test_symlink_source_is_still_rejected(self):
+        (self.repo / "target").write_bytes(b"original")
+        (self.repo / "source").symlink_to("target")
+        head = self.commit()
+        with self.assertRaisesRegex(observer.Rejected, "SOURCE_MEMBER_TYPE"):
+            self.observe(head)
+
+    def test_physical_executable_mode_is_still_verified(self):
+        file = self.repo / "source"
+        file.write_bytes(b"original")
+        head = self.commit()
+        self.git("config", "core.filemode", "false")
+        file.chmod(0o755)
+        self.assertEqual(self.git("status", "--porcelain", "--untracked-files=no"), b"")
+        with self.assertRaisesRegex(observer.Rejected, "SOURCE_MEMBER_MISSING"):
+            self.observe(head)
+
+
 if __name__ == "__main__":
     unittest.main()
