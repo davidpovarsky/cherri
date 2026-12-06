@@ -1833,6 +1833,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 			a.checkAppleMailWorkflowReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			a.checkAppleMapsNavigationReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			a.checkAppleSafariWorkflowReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
+			a.checkApplePreviewWorkflowReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			argType := unwrapDynamicOptional(a.analyzeSetupArgument(actionSchema, primParam, call.PrimaryArg, scope, callName))
 			a.loopResultCountBody = previousLoopResultBody
 			if isVoidValue(argType) {
@@ -1917,6 +1918,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 		a.checkAppleMailWorkflowReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		a.checkAppleMapsNavigationReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		a.checkAppleSafariWorkflowReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
+		a.checkApplePreviewWorkflowReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		argType := unwrapDynamicOptional(a.analyzeSetupArgument(actionSchema, param, nArg.Value, scope, callName))
 		if isVoidValue(argType) {
 			a.error(CodeArgumentType, nArg.Value.NodeSpan(), "Void cannot be passed as an argument value")

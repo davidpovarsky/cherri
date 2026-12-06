@@ -1,0 +1,247 @@
+{
+  "schema": "cherri-public-independent-review-projection/1",
+  "isOriginalReceipt": false,
+  "originalReceipt": {
+    "sha256": "3714d8858782a86f66548810989b7751b7e482dccb3e0f8832a666a8842434c8",
+    "bytes": 6658,
+    "retainedPrivately": true
+  },
+  "omittedPrivateJSONPointers": [],
+  "retainedOriginalFields": {
+    "schema": "cherri-independent-source-output-review/1",
+    "reviewer": "CHERRI-FINAL-COMPLETION-PRO/compiler_lsp",
+    "sourceCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+    "baseCommit": "e7b8956ec86b0809fb87bc11ae41db672da68a5d",
+    "packetSHA256": "efef916ad7a2c0b03c3f188f7e648eaf12a496da85ac7d3b08d9ab5bc0c53547",
+    "status": "PASS_BOUNDED_SOURCE_AND_ORIGINAL_OUTPUT_REVIEW",
+    "checks": [
+      {
+        "check": "Immutable source and original receipt pins",
+        "status": "PASS",
+        "details": {
+          "sourceFiles": 15,
+          "receiptFiles": 16
+        }
+      },
+      {
+        "check": "Existing complete schema blocks preserved",
+        "status": "PASS",
+        "details": {
+          "prior": 634,
+          "added": 17
+        }
+      },
+      {
+        "check": "Existing complete catalog objects preserved",
+        "status": "PASS",
+        "details": {
+          "prior": 634,
+          "added": [
+            "autoEnhancePreviewDocuments",
+            "bookmarkPreviewPages",
+            "closePreviewDocuments",
+            "deletePreviewPages",
+            "exportPreviewDocuments",
+            "flipPreviewDocuments",
+            "getPreviewPages",
+            "insertPreviewPages",
+            "openPreviewDocuments",
+            "removePreviewBackground",
+            "resizePreviewDocuments",
+            "revealPreviewDocument",
+            "revealPreviewPage",
+            "rotatePreviewDocuments",
+            "rotatePreviewPages",
+            "savePreviewDocuments",
+            "searchPreviewDocuments"
+          ]
+        }
+      },
+      {
+        "check": "Transferred native originals mac-native-transfer.json",
+        "status": "PASS",
+        "details": {
+          "files": 44,
+          "executions": 0
+        }
+      },
+      {
+        "check": "Transferred native originals mac-native-enum07-transfer.json",
+        "status": "PASS",
+        "details": {
+          "files": 7,
+          "executions": 0
+        }
+      },
+      {
+        "check": "Raw original Apple state accounting",
+        "status": "PASS",
+        "details": {
+          "actions": 17,
+          "fields": 30,
+          "states": 149,
+          "valid": 137,
+          "refusedAndOpen": 12,
+          "nativeNormalizations": 8,
+          "runtime": "NOT_RUN"
+        }
+      },
+      {
+        "check": "Factory exact metadata contracts and reviewed pre-promotion guards",
+        "status": "PASS",
+        "details": {
+          "actions": 17,
+          "orderedFields": 30,
+          "nativeReferenceFields": [
+            [
+              "AutoEnhanceIntent",
+              "target"
+            ],
+            [
+              "BookmarkIntent",
+              "pages"
+            ],
+            [
+              "CloseIntent",
+              "documents"
+            ],
+            [
+              "DeletePageIntent",
+              "entities"
+            ],
+            [
+              "ExportIntent",
+              "documents"
+            ],
+            [
+              "ExportIntent",
+              "folder"
+            ],
+            [
+              "FlipIntent",
+              "documents"
+            ],
+            [
+              "GetPagesIntent",
+              "documents"
+            ],
+            [
+              "InsertPageIntent",
+              "files"
+            ],
+            [
+              "InsertPageIntent",
+              "page"
+            ],
+            [
+              "OpenIntent",
+              "files"
+            ],
+            [
+              "RemoveBackgroundIntent",
+              "documents"
+            ],
+            [
+              "ResizeIntent",
+              "documents"
+            ],
+            [
+              "RevealDocumentIntent",
+              "target"
+            ],
+            [
+              "RevealPageIntent",
+              "target"
+            ],
+            [
+              "RotateIntent",
+              "documents"
+            ],
+            [
+              "RotatePageIntent",
+              "pages"
+            ],
+            [
+              "SaveIntent",
+              "documents"
+            ],
+            [
+              "SearchIntent",
+              "documents"
+            ]
+          ],
+          "guardCallSites": [
+            "Legacy checkArg",
+            "V2 primary",
+            "V2 named"
+          ]
+        }
+      },
+      {
+        "check": "Original raw Go event accounting",
+        "status": "PASS",
+        "details": {
+          "distinctNamedPasses": 1397,
+          "strictImportCells": 1032,
+          "parents": [
+            "TestApplePreviewWorkflowsAllReferenceKinds",
+            "TestApplePreviewWorkflowsCatalogMetadata",
+            "TestApplePreviewWorkflowsDeclaredEnumSerialization",
+            "TestApplePreviewWorkflowsInvalidArguments",
+            "TestApplePreviewWorkflowsLiteralStates",
+            "TestApplePreviewWorkflowsNamedAuthoring",
+            "TestApplePreviewWorkflowsOpaqueEnums",
+            "TestApplePreviewWorkflowsOptionalOmission",
+            "TestApplePreviewWorkflowsOriginalEvidence",
+            "TestApplePreviewWorkflowsSemanticDecompile"
+          ],
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      {
+        "check": "Independent readback of all strict original CLI artifacts",
+        "status": "PASS",
+        "details": {
+          "completeTypedRoots": 16,
+          "normalizations": 0,
+          "earlierEdgesPerWorkflow": 15
+        }
+      },
+      {
+        "check": "Independent readback of semantic CLI roots",
+        "status": "PASS",
+        "details": {
+          "completeComparisons": 4,
+          "normalization": "Only action UUID renaming/unreferenced UUID and CustomOutputName/ActionOutput.OutputName; every other typed root value and edge retained"
+        }
+      },
+      {
+        "check": "Provenance append-only preservation",
+        "status": "PASS",
+        "details": {
+          "priorEntriesExact": 150,
+          "newEntries": 17,
+          "firstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4"
+        }
+      },
+      {
+        "check": "Published evidence proposal pins",
+        "status": "PASS",
+        "details": {
+          "files": 14,
+          "provenanceSHA256": "14f7069c958324787c4db055e10d14dfb5d06da1eec6caea1bbbabcb9d5c5212"
+        }
+      }
+    ],
+    "scope": "Read-only review; zero compiler, Go test, native, UI or CLI producer executions. All observations from retained original files.",
+    "limits": [
+      "12 original native enum validity refusals remain OPEN.",
+      "No Preview provider/runtime, device/UI, signing or product release acceptance.",
+      "Canonical634 cohort remains unchanged. Candidate651 remains separate.",
+      "Subsequent original C0 Preview fixture-only delta is outside this immutable8bc product review and needs its own retained output review."
+    ],
+    "reviewLocatorCorrection": "An initial reviewer transfer-path join omitted enum-index07; corrected using the original manifest root. The original probe spells the launch scope NOT_REQUESTED, which the review now checks exactly. No producer rerun or source changes."
+  },
+  "scope": "Explicit projection of the separate review of immutable8bc source and retained original outputs; no compiler/test/native producer rerun. Later test-only C0 adoption has its own addendum."
+}

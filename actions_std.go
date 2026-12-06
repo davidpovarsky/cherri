@@ -75,6 +75,23 @@ func actionInstanceUUID() map[string]any {
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
+	"autoEnhancePreviewDocuments": newApplePreviewWorkflowAction("AutoEnhanceIntent"),
+	"bookmarkPreviewPages":        newApplePreviewWorkflowAction("BookmarkIntent"),
+	"closePreviewDocuments":       newApplePreviewWorkflowAction("CloseIntent"),
+	"deletePreviewPages":          newApplePreviewWorkflowAction("DeletePageIntent"),
+	"exportPreviewDocuments":      newApplePreviewWorkflowAction("ExportIntent"),
+	"flipPreviewDocuments":        newApplePreviewWorkflowAction("FlipIntent"),
+	"getPreviewPages":             newApplePreviewWorkflowAction("GetPagesIntent"),
+	"insertPreviewPages":          newApplePreviewWorkflowAction("InsertPageIntent"),
+	"openPreviewDocuments":        newApplePreviewWorkflowAction("OpenIntent"),
+	"removePreviewBackground":     newApplePreviewWorkflowAction("RemoveBackgroundIntent"),
+	"resizePreviewDocuments":      newApplePreviewWorkflowAction("ResizeIntent"),
+	"revealPreviewDocument":       newApplePreviewWorkflowAction("RevealDocumentIntent"),
+	"revealPreviewPage":           newApplePreviewWorkflowAction("RevealPageIntent"),
+	"rotatePreviewDocuments":      newApplePreviewWorkflowAction("RotateIntent"),
+	"rotatePreviewPages":          newApplePreviewWorkflowAction("RotatePageIntent"),
+	"savePreviewDocuments":        newApplePreviewWorkflowAction("SaveIntent"),
+	"searchPreviewDocuments":      newApplePreviewWorkflowAction("SearchIntent"),
 	"bookmarkSafariTab":           newAppleSafariWorkflowAction("BookmarkTabIntent"),
 	"bookmarkSafariURL":           newAppleSafariWorkflowAction("BookmarkURLIntent"),
 	"closeSafariTab":              newAppleSafariWorkflowAction("CloseTab"),

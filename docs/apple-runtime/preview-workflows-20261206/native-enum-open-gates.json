@@ -1,0 +1,176 @@
+{
+  "status": "OPEN",
+  "originalNativeSHA256": "90d8dbd0475fe08658eef6de4e6df0ab69b0b984e8c5a4e85260567782573bff",
+  "records": [
+    {
+      "action": "com.apple.Preview.ExportIntent",
+      "parameter": "type",
+      "state": {
+        "actualStateClass": "WFLinkEnumerationSubstitutableState",
+        "constructed": true,
+        "expectedOriginalEnumCase": "jpeg",
+        "input": "jpeg",
+        "name": "original-enum-jpeg",
+        "nativeValid": false,
+        "route": "original-link-value",
+        "serialized": "jpeg"
+      }
+    },
+    {
+      "action": "com.apple.Preview.ExportIntent",
+      "parameter": "type",
+      "state": {
+        "actualStateClass": "WFLinkEnumerationSubstitutableState",
+        "constructed": true,
+        "expectedOriginalEnumCase": "png",
+        "input": "png",
+        "name": "original-enum-png",
+        "nativeValid": false,
+        "route": "original-link-value",
+        "serialized": "png"
+      }
+    },
+    {
+      "action": "com.apple.Preview.ExportIntent",
+      "parameter": "type",
+      "state": {
+        "actualStateClass": "WFLinkEnumerationSubstitutableState",
+        "constructed": true,
+        "expectedOriginalEnumCase": "tiff",
+        "input": "tiff",
+        "name": "original-enum-tiff",
+        "nativeValid": false,
+        "route": "original-link-value",
+        "serialized": "tiff"
+      }
+    },
+    {
+      "action": "com.apple.Preview.ExportIntent",
+      "parameter": "type",
+      "state": {
+        "actualStateClass": "WFLinkEnumerationSubstitutableState",
+        "constructed": true,
+        "expectedOriginalEnumCase": "heic",
+        "input": "heic",
+        "name": "original-enum-heic",
+        "nativeValid": false,
+        "route": "original-link-value",
+        "serialized": "heic"
+      }
+    },
+    {
+      "action": "com.apple.Preview.ExportIntent",
+      "parameter": "type",
+      "state": {
+        "actualStateClass": "WFLinkEnumerationSubstitutableState",
+        "constructed": true,
+        "expectedOriginalEnumCase": "pdf",
+        "input": "pdf",
+        "name": "original-enum-pdf",
+        "nativeValid": false,
+        "route": "original-link-value",
+        "serialized": "pdf"
+      }
+    },
+    {
+      "action": "com.apple.Preview.GetPagesIntent",
+      "parameter": "pageSelector",
+      "state": {
+        "actualStateClass": "WFLinkEnumerationSubstitutableState",
+        "constructed": true,
+        "expectedOriginalEnumCase": "current",
+        "input": "current",
+        "name": "original-enum-current",
+        "nativeValid": false,
+        "route": "original-link-value",
+        "serialized": "current"
+      }
+    },
+    {
+      "action": "com.apple.Preview.GetPagesIntent",
+      "parameter": "pageSelector",
+      "state": {
+        "actualStateClass": "WFLinkEnumerationSubstitutableState",
+        "constructed": true,
+        "expectedOriginalEnumCase": "previous",
+        "input": "previous",
+        "name": "original-enum-previous",
+        "nativeValid": false,
+        "route": "original-link-value",
+        "serialized": "previous"
+      }
+    },
+    {
+      "action": "com.apple.Preview.GetPagesIntent",
+      "parameter": "pageSelector",
+      "state": {
+        "actualStateClass": "WFLinkEnumerationSubstitutableState",
+        "constructed": true,
+        "expectedOriginalEnumCase": "next",
+        "input": "next",
+        "name": "original-enum-next",
+        "nativeValid": false,
+        "route": "original-link-value",
+        "serialized": "next"
+      }
+    },
+    {
+      "action": "com.apple.Preview.GetPagesIntent",
+      "parameter": "pageSelector",
+      "state": {
+        "actualStateClass": "WFLinkEnumerationSubstitutableState",
+        "constructed": true,
+        "expectedOriginalEnumCase": "first",
+        "input": "first",
+        "name": "original-enum-first",
+        "nativeValid": false,
+        "route": "original-link-value",
+        "serialized": "first"
+      }
+    },
+    {
+      "action": "com.apple.Preview.GetPagesIntent",
+      "parameter": "pageSelector",
+      "state": {
+        "actualStateClass": "WFLinkEnumerationSubstitutableState",
+        "constructed": true,
+        "expectedOriginalEnumCase": "last",
+        "input": "last",
+        "name": "original-enum-last",
+        "nativeValid": false,
+        "route": "original-link-value",
+        "serialized": "last"
+      }
+    },
+    {
+      "action": "com.apple.Preview.GetPagesIntent",
+      "parameter": "pageSelector",
+      "state": {
+        "actualStateClass": "WFLinkEnumerationSubstitutableState",
+        "constructed": true,
+        "expectedOriginalEnumCase": "all",
+        "input": "all",
+        "name": "original-enum-all",
+        "nativeValid": false,
+        "route": "original-link-value",
+        "serialized": "all"
+      }
+    },
+    {
+      "action": "com.apple.Preview.GetPagesIntent",
+      "parameter": "pageSelector",
+      "state": {
+        "actualStateClass": "WFLinkEnumerationSubstitutableState",
+        "constructed": true,
+        "expectedOriginalEnumCase": "specific",
+        "input": "specific",
+        "name": "original-enum-specific",
+        "nativeValid": false,
+        "route": "original-link-value",
+        "serialized": "specific"
+      }
+    }
+  ],
+  "reason": "Original native detached helper has nil enum metadata and no possible states. Actual qualified actionIdentifier overload retains missing context. Indexed metadata read terminated with SIGSEGV before states. No substituted WFItems or invented validation metadata.",
+  "deferredRuntime": true
+}

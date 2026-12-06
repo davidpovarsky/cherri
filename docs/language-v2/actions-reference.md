@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `dd56e663d7dfeabf523b9dcf1752a2e69bdcdb856419e985ea2942db0236a384`  
-**Total Actions:** 634  
+**Schema Fingerprint:** `ac8a61e1d0cf4b9a6b2949bdba4908f08e3f1d592e88f31d93b8b99b60432977`  
+**Total Actions:** 651  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -15,7 +15,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Contacts](#module-contacts) (4 actions)
 - [Controlflow](#module-controlflow) (7 actions)
 - [Device](#module-device) (45 actions)
-- [Documents](#module-documents) (30 actions)
+- [Documents](#module-documents) (47 actions)
 - [General](#module-general) (446 actions)
 - [Intelligence](#module-intelligence) (1 actions)
 - [Location](#module-location) (4 actions)
@@ -1335,6 +1335,46 @@ appendToEvernote(content: AnyContent, title?: Text, mode?: Text) -> AnyContent
 
 ---
 
+### `autoEnhancePreviewDocuments`
+
+**Title:** Auto Enhance Preview Documents  
+**Apple Identifier:** `com.apple.Preview.AutoEnhanceIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview AutoEnhanceIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+autoEnhancePreviewDocuments(target: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `List<AnyContent>` | Yes | - | `target` | - |
+
+**App Intent:** `AutoEnhanceIntent` (Bundle: `com.apple.Preview`)
+
+---
+
+### `bookmarkPreviewPages`
+
+**Title:** Bookmark Preview Pages  
+**Apple Identifier:** `com.apple.Preview.BookmarkIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview BookmarkIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+bookmarkPreviewPages(pages: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `pages` | `List<AnyContent>` | Yes | - | `pages` | - |
+
+**App Intent:** `BookmarkIntent` (Bundle: `com.apple.Preview`)
+
+---
+
 ### `changeBookAppearance`
 
 **Title:** Change Book Appearance  
@@ -1411,6 +1451,25 @@ closeNotesView(target: Text)
 | `target` | `Text` | Yes | - | `target` | attachmentBrowser, folderList |
 
 **App Intent:** `CloseAppLocationLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `closePreviewDocuments`
+
+**Title:** Close Preview Documents  
+**Apple Identifier:** `com.apple.Preview.CloseIntent`  
+
+Authors the native Preview CloseIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+closePreviewDocuments(documents: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `documents` | `List<AnyContent>` | Yes | - | `documents` | - |
+
+**App Intent:** `CloseIntent` (Bundle: `com.apple.Preview`)
 
 ---
 
@@ -1524,6 +1583,25 @@ deleteEvernoteNotes(notes: AnyContent)
 
 ---
 
+### `deletePreviewPages`
+
+**Title:** Delete Preview Pages  
+**Apple Identifier:** `com.apple.Preview.DeletePageIntent`  
+
+Authors the native Preview DeletePageIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+deletePreviewPages(entities: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeletePageIntent` (Bundle: `com.apple.Preview`)
+
+---
+
 ### `emphasizeNotesSelection`
 
 **Title:** Emphasize Notes Selection  
@@ -1540,6 +1618,29 @@ emphasizeNotesSelection(color: Text)
 | `color` | `Text` | Yes | - | `emphasisColor` | body, purple, pink, orange, mint, blue |
 
 **App Intent:** `EmphasisLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `exportPreviewDocuments`
+
+**Title:** Export Preview Documents  
+**Apple Identifier:** `com.apple.Preview.ExportIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview ExportIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+exportPreviewDocuments(documents: List<AnyContent>, type?: Text, folder: AnyContent, overwriteIfExists: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `documents` | `List<AnyContent>` | Yes | - | `documents` | - |
+| `type` | `Text` | No | - | `type` | jpeg, png, tiff, heic, pdf |
+| `folder` | `AnyContent` | Yes | - | `folder` | - |
+| `overwriteIfExists` | `Bool` | Yes | - | `overwriteIfExists` | - |
+
+**App Intent:** `ExportIntent` (Bundle: `com.apple.Preview`)
 
 ---
 
@@ -1561,6 +1662,27 @@ filterFiles(files: AnyContent, filter?: AnyContent, limit?: Number, sortBy?: Tex
 | `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
 | `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | File Size, File Extension, Creation Date, File Path, Last Modified Date, Name, Random |
 | `orderBy` | `Text` | No | - | `WFContentItemSortOrder` | Smallest First, Biggest First, Latest First, Oldest First, A to Z, Z to A |
+
+---
+
+### `flipPreviewDocuments`
+
+**Title:** Flip Preview Documents  
+**Apple Identifier:** `com.apple.Preview.FlipIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview FlipIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+flipPreviewDocuments(documents: List<AnyContent>, horizontally: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `documents` | `List<AnyContent>` | Yes | - | `documents` | - |
+| `horizontally` | `Bool` | Yes | - | `horizontally` | - |
+
+**App Intent:** `FlipIntent` (Bundle: `com.apple.Preview`)
 
 ---
 
@@ -1640,6 +1762,49 @@ getFileFromFolder(folder: Text, path: Text, errorIfNotFound?: Bool = true)
 | `folder` | `Text` | Yes | - | `` | - |
 | `path` | `Text` | Yes | - | `WFGetFilePath` | - |
 | `errorIfNotFound` | `Bool` | No | `true` | `WFFileErrorIfNotFound` | - |
+
+---
+
+### `getPreviewPages`
+
+**Title:** Get Pages in Preview Documents  
+**Apple Identifier:** `com.apple.Preview.GetPagesIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview GetPagesIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+getPreviewPages(pageSelector: Text, pages?: List<AnyContent>, documents: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `pageSelector` | `Text` | Yes | - | `pageSelector` | current, previous, next, first, last, all, specific |
+| `pages` | `List<AnyContent>` | No | - | `pages` | - |
+| `documents` | `List<AnyContent>` | Yes | - | `documents` | - |
+
+**App Intent:** `GetPagesIntent` (Bundle: `com.apple.Preview`)
+
+---
+
+### `insertPreviewPages`
+
+**Title:** Insert Pages in Preview  
+**Apple Identifier:** `com.apple.Preview.InsertPageIntent`  
+
+Authors the native Preview InsertPageIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+insertPreviewPages(files: List<AnyContent>, isAfter: Bool, page: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `files` | `List<AnyContent>` | Yes | - | `files` | - |
+| `isAfter` | `Bool` | Yes | - | `isAfter` | - |
+| `page` | `AnyContent` | Yes | - | `page` | - |
+
+**App Intent:** `InsertPageIntent` (Bundle: `com.apple.Preview`)
 
 ---
 
@@ -1775,6 +1940,26 @@ openNotesView(target: Text)
 
 ---
 
+### `openPreviewDocuments`
+
+**Title:** Open Preview Documents  
+**Apple Identifier:** `com.apple.Preview.OpenIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview OpenIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+openPreviewDocuments(files: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `files` | `List<AnyContent>` | Yes | - | `files` | - |
+
+**App Intent:** `OpenIntent` (Bundle: `com.apple.Preview`)
+
+---
+
 ### `playAudiobook`
 
 **Title:** Play Audiobook  
@@ -1795,6 +1980,150 @@ playAudiobook(target: AnyContent)
 
 ---
 
+### `removePreviewBackground`
+
+**Title:** Remove Image Background in Preview  
+**Apple Identifier:** `com.apple.Preview.RemoveBackgroundIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview RemoveBackgroundIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+removePreviewBackground(documents: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `documents` | `List<AnyContent>` | Yes | - | `documents` | - |
+
+**App Intent:** `RemoveBackgroundIntent` (Bundle: `com.apple.Preview`)
+
+---
+
+### `resizePreviewDocuments`
+
+**Title:** Resize Preview Documents  
+**Apple Identifier:** `com.apple.Preview.ResizeIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview ResizeIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+resizePreviewDocuments(documents: List<AnyContent>, width?: Number, height?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `documents` | `List<AnyContent>` | Yes | - | `documents` | - |
+| `width` | `Number` | No | - | `width` | - |
+| `height` | `Number` | No | - | `height` | - |
+
+**App Intent:** `ResizeIntent` (Bundle: `com.apple.Preview`)
+
+---
+
+### `revealPreviewDocument`
+
+**Title:** Reveal Preview Document  
+**Apple Identifier:** `com.apple.Preview.RevealDocumentIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview RevealDocumentIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+revealPreviewDocument(target: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `RevealDocumentIntent` (Bundle: `com.apple.Preview`)
+
+---
+
+### `revealPreviewPage`
+
+**Title:** Reveal Preview Page  
+**Apple Identifier:** `com.apple.Preview.RevealPageIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview RevealPageIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+revealPreviewPage(target: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `RevealPageIntent` (Bundle: `com.apple.Preview`)
+
+---
+
+### `rotatePreviewDocuments`
+
+**Title:** Rotate Preview Documents  
+**Apple Identifier:** `com.apple.Preview.RotateIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview RotateIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+rotatePreviewDocuments(documents: List<AnyContent>, isClockwise: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `documents` | `List<AnyContent>` | Yes | - | `documents` | - |
+| `isClockwise` | `Bool` | Yes | - | `isClockwise` | - |
+
+**App Intent:** `RotateIntent` (Bundle: `com.apple.Preview`)
+
+---
+
+### `rotatePreviewPages`
+
+**Title:** Rotate Preview Pages  
+**Apple Identifier:** `com.apple.Preview.RotatePageIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview RotatePageIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+rotatePreviewPages(pages: List<AnyContent>, isClockwise: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `pages` | `List<AnyContent>` | Yes | - | `pages` | - |
+| `isClockwise` | `Bool` | Yes | - | `isClockwise` | - |
+
+**App Intent:** `RotatePageIntent` (Bundle: `com.apple.Preview`)
+
+---
+
+### `savePreviewDocuments`
+
+**Title:** Save Preview Documents  
+**Apple Identifier:** `com.apple.Preview.SaveIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Preview SaveIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+savePreviewDocuments(documents: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `documents` | `List<AnyContent>` | Yes | - | `documents` | - |
+
+**App Intent:** `SaveIntent` (Bundle: `com.apple.Preview`)
+
+---
+
 ### `searchBooks`
 
 **Title:** Search Books  
@@ -1811,6 +2140,26 @@ searchBooks(search: Text)
 | `search` | `Text` | Yes | - | `searchPhrase` | - |
 
 **App Intent:** `SearchBooksIntent` (Bundle: `com.apple.iBooksX`)
+
+---
+
+### `searchPreviewDocuments`
+
+**Title:** Search Preview Documents  
+**Apple Identifier:** `com.apple.Preview.SearchIntent`  
+
+Authors the native Preview SearchIntent. Document/page entities and files use qualified supplied references; their arrays also accept an explicit empty array. Page selectors and export types follow the original Preview enums. Page-number text arrays preserve the native zero/multiple-value array and singleton text encodings. Numeric dimensions retain integers or fractional values. Omitted optional parameters remain absent. Compilation does not launch Preview, read or modify user documents, or execute the action. Native parameter-state qualification does not establish provider execution or runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+searchPreviewDocuments(documents: List<AnyContent>, criteria: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `documents` | `List<AnyContent>` | Yes | - | `documents` | - |
+| `criteria` | `Text` | Yes | - | `criteria` | - |
+
+**App Intent:** `SearchIntent` (Bundle: `com.apple.Preview`)
 
 ---
 

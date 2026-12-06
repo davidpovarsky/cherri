@@ -1507,6 +1507,10 @@ func hasDuplicateParamLabels(params []parameterDefinition) bool {
 }
 
 func (ctx *semanticImportContext) renderParameterValuePair(p parameterDefinition, rawVal any) (semanticExprPair, bool) {
+	if values, ok := applePreviewTextArraySourceValue(ctx.currentSynthActionIdent, p.key, rawVal); ok {
+		return ctx.renderArrayLiteralPair(values)
+	}
+
 	if p.key == "target" {
 		if option, ok := appleBooksDynamicTargetSourceValue(ctx.currentSynthActionIdent, rawVal); ok {
 			return ctx.renderStringPair(option)
@@ -1531,7 +1535,7 @@ func (ctx *semanticImportContext) renderParameterValuePair(p parameterDefinition
 		case "WFTextTokenAttachment":
 			// These native string-state pickers preserve the attachment carrier.
 			// Render ordinary references so Legacy does not need a rawRef text adapter.
-			if isImgurEnumParameter(ctx.currentSynthActionIdent, p.key) || isTrelloEnumParameter(ctx.currentSynthActionIdent, p.key) || isEvernoteEnumParameter(ctx.currentSynthActionIdent, p.key) || isWordPressStringStateParameter(ctx.currentSynthActionIdent, p.key) || isReadingPublishingStringStateParameter(ctx.currentSynthActionIdent, p.key) || isContentDeliveryStringStateParameter(ctx.currentSynthActionIdent, p.key) || isAppleMailWorkflowEnumParameter(ctx.currentSynthActionIdent, p.key) || isAppleMapsTransportationParameter(ctx.currentSynthActionIdent, p.key) || isAppleSafariViewParameter(ctx.currentSynthActionIdent, p.key) {
+			if isImgurEnumParameter(ctx.currentSynthActionIdent, p.key) || isTrelloEnumParameter(ctx.currentSynthActionIdent, p.key) || isEvernoteEnumParameter(ctx.currentSynthActionIdent, p.key) || isWordPressStringStateParameter(ctx.currentSynthActionIdent, p.key) || isReadingPublishingStringStateParameter(ctx.currentSynthActionIdent, p.key) || isContentDeliveryStringStateParameter(ctx.currentSynthActionIdent, p.key) || isAppleMailWorkflowEnumParameter(ctx.currentSynthActionIdent, p.key) || isAppleMapsTransportationParameter(ctx.currentSynthActionIdent, p.key) || isAppleSafariViewParameter(ctx.currentSynthActionIdent, p.key) || isApplePreviewEnumParameter(ctx.currentSynthActionIdent, p.key) {
 				return ctx.renderSerializedAttachmentPair(m, false)
 			}
 			if p.validType == String || p.validType == RawString {

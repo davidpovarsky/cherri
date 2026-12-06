@@ -1,0 +1,69 @@
+{
+  "implementationCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+  "files": {
+    "action.go": {
+      "bytes": 59128,
+      "sha256": "39df49e5bf481c29643ad4e9317a24aa44e400a4dcf21825da2ec9b9adf9d9c2"
+    },
+    "actions_apple_preview_workflows.go": {
+      "bytes": 13113,
+      "sha256": "84f9d87a865efc3197fc13dc66b084fe40552951c6463ec68f3716595319a78c"
+    },
+    "actions_std.go": {
+      "bytes": 129803,
+      "sha256": "0d279bf3cf9eeb549e3e765a0deeb026ed6df312185780bc23b8907ba562b7e5"
+    },
+    "apple_preview_workflows_native_test.go": {
+      "bytes": 26151,
+      "sha256": "b2dcddf0fc0bef30716fa120bba559980547130726983a0c6401f205bf547bf0"
+    },
+    "decompile.go": {
+      "bytes": 103415,
+      "sha256": "a29264efba3a7f063c82706325192953c68cfa0ed19c984c3a6aea4601c5c986"
+    },
+    "docs/apple-preview-workflows-20261206.md": {
+      "bytes": 7284,
+      "sha256": "d89d10630bf2ed5f3655d72c995c04100ab7c919c3811e27fe79c6a5b4a392a8"
+    },
+    "docs/language-v2/actions-reference.md": {
+      "bytes": 372080,
+      "sha256": "af408b740743ad2c67757e232b47a0b4afe050987aa54b43244532cdb325cd1f"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 80859,
+      "sha256": "00b92ddb2db5c8ebe452bba5f77dfd3f46da8f49279dc8ac5d021b1486b69cb9"
+    },
+    "internal/language/analysis/apple_preview_reference_args.go": {
+      "bytes": 2887,
+      "sha256": "26f4b28a94c3b13957f7615f33316ad8338401ffd4b48adf563fcae25a4a979c"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 1000769,
+      "sha256": "dcaf0114f5941653a93cf67b1c9e2d470e2f0d4e1220b46164ef9a6baf3734d8"
+    },
+    "semantic_import_planner.go": {
+      "bytes": 132390,
+      "sha256": "83722e0992191f8ae011f0e2fe1c2f33b7b7abdbf15b1763f38aad7d76ad20ec"
+    },
+    "testdata/apple-preview-workflows-native/extract.actionsdata.json": {
+      "bytes": 47781,
+      "sha256": "7fd574921e8051deb2c0683c7c472e66e15492ceb61973f5c053f1fbb32c1e20"
+    },
+    "testdata/apple-preview-workflows-native/native01.json": {
+      "bytes": 143525,
+      "sha256": "90d8dbd0475fe08658eef6de4e6df0ab69b0b984e8c5a4e85260567782573bff"
+    },
+    "tests/apple-preview-workflows-20261206/workflow-legacy.cherri": {
+      "bytes": 1179,
+      "sha256": "81d5d760603747e1edaad20f3627dafdc70c79cc3aa280002d770c0c10f41bff"
+    },
+    "tests/apple-preview-workflows-20261206/workflow-v2.cherri": {
+      "bytes": 1284,
+      "sha256": "87dfddce595995136bc88520fc2046e0f111f6309805c3e5bfe43ac6c44ff4ff"
+    },
+    "text_parameter_codec.go": {
+      "bytes": 2428,
+      "sha256": "305739d1a03123b6b3bd8939a79ab49797de15ce31b68e5af778ab5d6c9841a3"
+    }
+  }
+}
