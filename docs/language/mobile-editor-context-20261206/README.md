@@ -87,3 +87,7 @@ The new real-document fixture exposed an existing scope-span bug for legal conte
 Focused tests cover actual wire responses, original operation equivalence on new fixtures, imported definitions and types, overlay invalidation, authorization boundaries, source identity, strict coordinates, immutable results, concurrent document updates, named labels and versioned proposals. Private evidence preserves exact request/response/source JSON together with the producing source manifest and original Go output. Public qualification records their immutable hashes and any failed attempts separately.
 
 Go service/JSON acceptance does not by itself establish C ABI linking, native UI behavior, Apple runtime acceptance or release availability. The coordinated native consumer and original Apple build must accept the final combined source separately.
+
+## Recorded result
+
+[Qualification](qualification.json) records 66 distinct accepted names in 11 parent methods: 39 final-source passes plus 27 retained boundary controls. The failed initial source-token observation and its isolated causal regression are preserved, followed by the affected-path continuation. The [fixture manifest](original-fixtures.json) pins all 135 original observation files. There was no replay of the accepted historical compiler, References, catalog or NativeWorkflow cohorts. Apple linking and native UI acceptance remain separate.
