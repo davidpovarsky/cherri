@@ -1,0 +1,355 @@
+{
+  "schema": "cherri-independent-review-public-projection/1",
+  "isOriginalReceipt": false,
+  "originalReceipt": {
+    "bytes": 11295,
+    "sha256": "4c61db525e2b4c224a74abb47125e54936a69ade48ceb27f1cedd596e3fb1e96"
+  },
+  "reviewAuthority": "Independent compiler/language-service lane",
+  "omittedPrivateJSONPointers": [
+    "/reviewer"
+  ],
+  "retainedOriginalFields": {
+    "status": "PASS_SCOPED_SOURCE_AND_ORIGINAL_OUTPUT_REVIEW",
+    "at": "2026-12-06T22:10:42.617959+00:00",
+    "sourceCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+    "baseCommit": "52e2a67a46a1bf4477c37fd1b344b3493cdadcb8",
+    "packetSHA256": "10a34447148ab35c7b335315550834a688e971baa65db019c845579865b60efd",
+    "changedSourceFiles": [
+      {
+        "path": "action.go",
+        "sha256": "fb6d4434d81a590524e777f1f5dd24484a565888ca172947c00ba8eec6a4eb2d",
+        "matchesCommit": true
+      },
+      {
+        "path": "actions_std.go",
+        "sha256": "82080f8feca8911b45d05fc88bc00d796a08ede1c56546dce0c7dc44e8d46859",
+        "matchesCommit": true
+      },
+      {
+        "path": "actions_apple_shortcuts_workflows.go",
+        "sha256": "b6171f07d1a3a99b792f39e09bed3afc339c77fd6fbea0a0c6013b7fbb959435",
+        "matchesCommit": true
+      },
+      {
+        "path": "apple_shortcuts_catalog_execution_test.go",
+        "sha256": "9b3128144bec841136ca3123292bb525cf4904544cbd616f2953737a2ff66390",
+        "matchesCommit": true
+      },
+      {
+        "path": "apple_shortcuts_factory_identity_test.go",
+        "sha256": "99b19a66d4549a4a5a158d2c3c6f8d7d5ae4c09560dd61ad26146e85969d0ff6",
+        "matchesCommit": true
+      },
+      {
+        "path": "apple_shortcuts_workflows_native_test.go",
+        "sha256": "1d65aa24639baf0d849f24c6547bf594628f99d861562b6894070e286e1ba938",
+        "matchesCommit": true
+      },
+      {
+        "path": "decompile.go",
+        "sha256": "634e79d6858b73252a3b5580296c7e332b3fdc0741404a9b3b1b8b0feae15207",
+        "matchesCommit": true
+      },
+      {
+        "path": "import.go",
+        "sha256": "360523538140f95900988d90ec0d5f95f1c00083b2ccc9e70a9d556364322c40",
+        "matchesCommit": true
+      },
+      {
+        "path": "variables.go",
+        "sha256": "d94814340e8f5e8c910e81e4640f0757ac96162e2197264e7f28a64da8ee6e52",
+        "matchesCommit": true
+      },
+      {
+        "path": "semantic_import_identifier_names.go",
+        "sha256": "668fc17e3b2e60dab8aa317b8c44cf94ad4540509df6561aa7037e8c97b41286",
+        "matchesCommit": true
+      },
+      {
+        "path": "semantic_import_identifier_names_test.go",
+        "sha256": "1ff43cf8f71d182a7d942502e344f504e1960b067617d88f75be888d6c638466",
+        "matchesCommit": true
+      },
+      {
+        "path": "docs/apple-shortcuts-workflows-20261206.md",
+        "sha256": "77342b53a64c7bacf53b651e37e6f72995de8ad3e6f7b76e613e8897bbca443b",
+        "matchesCommit": true
+      },
+      {
+        "path": "docs/language-v2/actions-reference.md",
+        "sha256": "9c13a293cde245c9397e83aeedcad044b51450d2e5a2d3923d7b6b96257429d2",
+        "matchesCommit": true
+      },
+      {
+        "path": "internal/language/analysis/analyzer.go",
+        "sha256": "be149333d34f83084817b9af7d3c76c964b3ab2aa7541ff736cf8c3b0c35b4cb",
+        "matchesCommit": true
+      },
+      {
+        "path": "internal/language/analysis/apple_shortcuts_reference_args.go",
+        "sha256": "f49ae183c8d2e30e089a3788ae66b763b801730d5abd94c60a44b00d600d3a1e",
+        "matchesCommit": true
+      },
+      {
+        "path": "internal/language/schema/generated_registry.go",
+        "sha256": "e3108cdc00bf739ad2a971011680f7152cee397c817340a4bbc865b262d5f830",
+        "matchesCommit": true
+      },
+      {
+        "path": "p10_native_reference_fixture_test.go",
+        "sha256": "e279860f3420df1e7fd1c4e85823b33c7d53e381816301bf9a53cf5aacb5d9df",
+        "matchesCommit": true
+      },
+      {
+        "path": "semantic_import_planner.go",
+        "sha256": "b7e7ebfbe1eb6e0a46345d1351e9473c4ec95a5f04d3cca79d37bb93e5f98042",
+        "matchesCommit": true
+      },
+      {
+        "path": "text_parameter_codec.go",
+        "sha256": "16e7529c02901eee607f11e8c474a9cc9b666e767bab1bb1a000ecc2bf3a8dda",
+        "matchesCommit": true
+      },
+      {
+        "path": "testdata/apple-shortcuts-workflows-native/extract.actionsdata.json",
+        "sha256": "1d65edcfc9ce1dc3cc8a2cb6e97d81778a94435186520ecf33d4f01832a0dc97",
+        "matchesCommit": true
+      },
+      {
+        "path": "testdata/apple-shortcuts-workflows-native/native01.json",
+        "sha256": "1173c38c704295ef25f40986d265f5bfbef23cdba32055e2634ea8247970be17",
+        "matchesCommit": true
+      },
+      {
+        "path": "tests/apple-shortcuts-workflows-20261206/workflow-legacy.cherri",
+        "sha256": "f0cbd185be07da9917d3f4392cce216c90eeb67f388d5c4e3ecc91f02cfe0097",
+        "matchesCommit": true
+      },
+      {
+        "path": "tests/apple-shortcuts-workflows-20261206/workflow-v2.cherri",
+        "sha256": "a1c91f3e41e7e61bcf871948eac573959926a435be79c234e5f4b3c921a714ca",
+        "matchesCommit": true
+      }
+    ],
+    "evidencePinsVerified": 377,
+    "evidenceBytesVerified": 8384765,
+    "completeSourcePinsVerified": 1406,
+    "rawEventStreams": [
+      {
+        "path": "scoped-go01/go-events.original.jsonl",
+        "events": 3159,
+        "terminal": 673,
+        "passes": 673,
+        "failures": 0
+      },
+      {
+        "path": "scoped-go02/go-events.original.jsonl",
+        "events": 124,
+        "terminal": 16,
+        "passes": 5,
+        "failures": 11
+      },
+      {
+        "path": "scoped-go03/go-events.original.jsonl",
+        "events": 77,
+        "terminal": 17,
+        "passes": 17,
+        "failures": 0
+      }
+    ],
+    "latestDistinctPassingIdentities": 690,
+    "independentCompleteTypedRootComparisons": [
+      {
+        "name": "legacy-xml-hybrid-legacy",
+        "originalSHA256": "6e7687e192802fc2f3612e86f92707353cbf55505e170fbee9042b8fb0a3c0e5",
+        "recompiledSHA256": "84831bc62c41080b440e16615884cdacf65dd2451ef76568d79a510c83cab52a",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "legacy-xml-hybrid-v2",
+        "originalSHA256": "6e7687e192802fc2f3612e86f92707353cbf55505e170fbee9042b8fb0a3c0e5",
+        "recompiledSHA256": "b582b95b71ca2bf64e66f2e82ae17debd77442b4df1f4b5bfaa48ba95fca2dad",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "legacy-xml-lossless-legacy",
+        "originalSHA256": "6e7687e192802fc2f3612e86f92707353cbf55505e170fbee9042b8fb0a3c0e5",
+        "recompiledSHA256": "84831bc62c41080b440e16615884cdacf65dd2451ef76568d79a510c83cab52a",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "legacy-xml-lossless-v2",
+        "originalSHA256": "6e7687e192802fc2f3612e86f92707353cbf55505e170fbee9042b8fb0a3c0e5",
+        "recompiledSHA256": "b582b95b71ca2bf64e66f2e82ae17debd77442b4df1f4b5bfaa48ba95fca2dad",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "legacy-binary-hybrid-legacy",
+        "originalSHA256": "a0645911de9c95aa5a34cff51a86fd0febe264db752fc52d0fde190d6d0f2bac",
+        "recompiledSHA256": "84831bc62c41080b440e16615884cdacf65dd2451ef76568d79a510c83cab52a",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "legacy-binary-hybrid-v2",
+        "originalSHA256": "a0645911de9c95aa5a34cff51a86fd0febe264db752fc52d0fde190d6d0f2bac",
+        "recompiledSHA256": "b582b95b71ca2bf64e66f2e82ae17debd77442b4df1f4b5bfaa48ba95fca2dad",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "legacy-binary-lossless-legacy",
+        "originalSHA256": "a0645911de9c95aa5a34cff51a86fd0febe264db752fc52d0fde190d6d0f2bac",
+        "recompiledSHA256": "84831bc62c41080b440e16615884cdacf65dd2451ef76568d79a510c83cab52a",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "legacy-binary-lossless-v2",
+        "originalSHA256": "a0645911de9c95aa5a34cff51a86fd0febe264db752fc52d0fde190d6d0f2bac",
+        "recompiledSHA256": "b582b95b71ca2bf64e66f2e82ae17debd77442b4df1f4b5bfaa48ba95fca2dad",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "v2-xml-hybrid-legacy",
+        "originalSHA256": "0b6e3e76ebeacb400fafa01f85c6f1a73a0dba15416caff948b3fa053861bfd7",
+        "recompiledSHA256": "b873ea7256ac79c366327dfb02631717375f0e67edceb2ff47b6d44cffd06801",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "v2-xml-hybrid-v2",
+        "originalSHA256": "0b6e3e76ebeacb400fafa01f85c6f1a73a0dba15416caff948b3fa053861bfd7",
+        "recompiledSHA256": "37adcdb323fb5fca15ead7d72ba86c11203f8968b409688480be2d0b6c6857c9",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "v2-xml-lossless-legacy",
+        "originalSHA256": "0b6e3e76ebeacb400fafa01f85c6f1a73a0dba15416caff948b3fa053861bfd7",
+        "recompiledSHA256": "b873ea7256ac79c366327dfb02631717375f0e67edceb2ff47b6d44cffd06801",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "v2-xml-lossless-v2",
+        "originalSHA256": "0b6e3e76ebeacb400fafa01f85c6f1a73a0dba15416caff948b3fa053861bfd7",
+        "recompiledSHA256": "37adcdb323fb5fca15ead7d72ba86c11203f8968b409688480be2d0b6c6857c9",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "v2-binary-hybrid-legacy",
+        "originalSHA256": "6f933de21d9e79c026acafccb9da248963a52bac15e02c3369784d8ecd3ec970",
+        "recompiledSHA256": "b873ea7256ac79c366327dfb02631717375f0e67edceb2ff47b6d44cffd06801",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "v2-binary-hybrid-v2",
+        "originalSHA256": "6f933de21d9e79c026acafccb9da248963a52bac15e02c3369784d8ecd3ec970",
+        "recompiledSHA256": "37adcdb323fb5fca15ead7d72ba86c11203f8968b409688480be2d0b6c6857c9",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "v2-binary-lossless-legacy",
+        "originalSHA256": "6f933de21d9e79c026acafccb9da248963a52bac15e02c3369784d8ecd3ec970",
+        "recompiledSHA256": "b873ea7256ac79c366327dfb02631717375f0e67edceb2ff47b6d44cffd06801",
+        "completeTypedRootEqual": true
+      },
+      {
+        "name": "v2-binary-lossless-v2",
+        "originalSHA256": "6f933de21d9e79c026acafccb9da248963a52bac15e02c3369784d8ecd3ec970",
+        "recompiledSHA256": "37adcdb323fb5fca15ead7d72ba86c11203f8968b409688480be2d0b6c6857c9",
+        "completeTypedRootEqual": true
+      }
+    ],
+    "priorCompleteCatalogObjectsExact": 667,
+    "newCallables": [
+      "addShortcutToHomeScreen",
+      "changeShortcutIcon",
+      "getShortcutAttribute",
+      "moveShortcutsToFolder",
+      "openShortcutsFolder",
+      "renameShortcut",
+      "setShortcutAttribute"
+    ],
+    "priorRegistryPreservedByInsertionOnly": true,
+    "nativeOriginalMetadataAndFixtureExact": true,
+    "nativeValid": 52,
+    "nativeAttempted": 68,
+    "nativeUnresolved": 16,
+    "nativeDescriptorProvenance": "Original provider returns INAppIntentDescriptor serializedRepresentation; TeamIdentifier is observed rather than injected by the fixture.",
+    "reviewedScope": [
+      "all seven action contracts, fifteen fields, nine early native-reference boundaries and exact original optionality/availability",
+      "original parameter-state byte/type equality and explicit sixteen enum native-validity refusals",
+      "source-bound 673 family identities plus seventeen focused output-name regression identities, with failed cohorts preserved",
+      "semantic V2-only action-output keyword handling, original duplicate allocation and deferred context restoration; old Legacy and unaffected source remain outside the new branch",
+      "seven original C0 per-entry executions explicitly retain NEEDS_EVIDENCE and BLOCKED_DEVICE",
+      "all sixteen retained strict complete roots independently compared without normalization; original semantic root/producer checks separately retained"
+    ],
+    "producerInvocations": 0,
+    "compilerInvocations": 0,
+    "nativeInvocations": 0,
+    "historicalSuitesReplayed": false,
+    "canonical634Promoted": false,
+    "fullProductAcceptanceClaimed": false,
+    "publicProvenanceFollowupPending": true
+  },
+  "publicProvenanceAddendum": {
+    "originalReceipt": {
+      "bytes": 3967,
+      "sha256": "4115548cc5932363acd75ea300247ead5c8fd9292ffe88d3d42791b2222aae07"
+    },
+    "retainedOriginalFields": {
+      "status": "PASS_SEPARATE_PUBLIC_PROOF_PROVENANCE_REVIEW",
+      "sourceCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+      "priorEntriesExact": 183,
+      "newEntries": 7,
+      "provenanceEntries": 190,
+      "sourcePinsExact": 23,
+      "runtimeInputPinsExact": 32,
+      "publicProjection": {
+        "file": "derived-comparison-manifest.json",
+        "changedJSONPointers": [
+          "/runtimeEvidenceDir"
+        ],
+        "allOtherJSONValuesExact": true,
+        "originalSHA256": "bc26f773c3bac31c1e78100b36ca22e24111529ab13c7df53c39a2c9d7e0c207",
+        "publicSHA256": "937984d0004b5d4a3a1055ab67d4da8bd9443677345cf040007a13a8445362dc"
+      },
+      "publicFiles": {
+        "docs/fork-action-provenance.json": "d7f34af08dd6dd2c222defbdcbb76a4db42b1d73045500ed19b194db5d016fb6",
+        "docs/apple-runtime/shortcuts-workflows-20261206/native-enum-context.json": "ab5610a061e5ff0062fad73ff55cbe3660f71e5f636c7c56487ff953f59ad313",
+        "docs/apple-runtime/shortcuts-workflows-20261206/qualification.json": "5ace3b3b11dea702c1790eec3f81993637ea3a9e42e5e1e860f8d69c0732b911",
+        "docs/apple-runtime/shortcuts-workflows-20261206/native-enum-open-gates.json": "588a6de39ed7afe3c1fdf013bb72c84051a2781ca85fbd29e2b23e0dd776f2ad",
+        "docs/apple-runtime/shortcuts-workflows-20261206/source-manifest.json": "76e013a7fae9a58b9e37005fb94062108d902ce7315eec2ee40e3306ea6c2418",
+        "docs/apple-runtime/shortcuts-workflows-20261206/original-catalog-executor.json": "5c67b96e857d946bc2249fb3a37ab9f5c18d88703cd3fdec755e47480db59764",
+        "docs/apple-runtime/shortcuts-workflows-20261206/README.md": "507303076bce3acc643bd81b4d704387802eabe167ae2b3d005eda54df53b086",
+        "docs/apple-runtime/shortcuts-workflows-20261206/upstream-baseline-absence.json": "8ed15621bb4649994d0c8db996aa1dd96360fbeb55f3e7672980168520640d9b",
+        "docs/apple-runtime/shortcuts-catalog-reconciliation-20261206/missing-apple-app-intents.json": "7205590894191f9d8fa07f46b8559ada839436e0364a31d2b58933711132fe72",
+        "docs/apple-runtime/shortcuts-catalog-reconciliation-20261206/derived-comparison-manifest.json": "937984d0004b5d4a3a1055ab67d4da8bd9443677345cf040007a13a8445362dc",
+        "docs/apple-runtime/shortcuts-catalog-reconciliation-20261206/missing-builtins.json": "e6b23f002d35956d70a9078e10b0b69227e79d6b995eaf58a905ab5fd683d757",
+        "docs/apple-runtime/shortcuts-catalog-reconciliation-20261206/source-boundary.json": "b74e9f8dcf3be04544269efae856e2f234c3d55ae015f83de11c16523d14abe3",
+        "docs/apple-runtime/shortcuts-catalog-reconciliation-20261206/parameter-dispositions.json": "dbba271ed393b0cdb790f5859df5f1ad228fe8f33dab4d2e88a99d8865b60ea3",
+        "docs/apple-runtime/shortcuts-catalog-reconciliation-20261206/README.md": "0d685c9963bd2d2297c4ab5423ece7596ce566d30b03923a959a69e6d2fad957",
+        "docs/apple-runtime/shortcuts-catalog-reconciliation-20261206/missing-toolkit-apple-actions.json": "982bc77aa5fcaa41b710395a624d41bb52ce38066e4076356c14483d48908ab1",
+        "docs/apple-runtime/shortcuts-catalog-reconciliation-20261206/comparison-summary.json": "3e89bcbc27f44c770530b0804111091cecfa0844fd15573136023dcbb979dd81",
+        "docs/apple-runtime/shortcuts-catalog-reconciliation-20261206/parameter-surface-gaps.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "canonicalCatalog": 634,
+      "candidateCatalog": 674,
+      "nativeAcceptance": "52/68 valid; 16 OPEN retained",
+      "targetInvocations": 0,
+      "previousImplementationReviewSHA256": "4c61db525e2b4c224a74abb47125e54936a69ade48ceb27f1cedd596e3fb1e96",
+      "privacyScope": {
+        "newFilesAndAppendedEntries": "No private infrastructure locators",
+        "priorUnmodifiedInfrastructureRecordsWithLocators": [
+          139,
+          142,
+          144,
+          145,
+          146,
+          147,
+          151
+        ],
+        "firstMetadataCheck": "Whole historical provenance locator check stopped before receipt; subsequent exact comparison attributes all seven locators to unchanged baseline. No source/producer test failed."
+      },
+      "recordedAtUTC": "2026-12-06T22:15:21.538444+00:00"
+    }
+  },
+  "scope": "Original main receipt records its then-pending public followup; the separate immutable addendum closes that source/provenance review. No compiler/native producer ran, canonical634 was not promoted and full product/runtime acceptance is not claimed."
+}

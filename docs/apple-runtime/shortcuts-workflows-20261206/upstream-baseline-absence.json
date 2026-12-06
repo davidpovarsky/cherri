@@ -1,0 +1,27 @@
+{
+  "status": "ABSENT_AT_RECORDED_UPSTREAM_BASELINE",
+  "baselineSHA": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+  "terms": [
+    "com.apple.shortcuts.AddShortcutToHomeScreenAction",
+    "com.apple.shortcuts.ChangeShortcutIconAction",
+    "com.apple.shortcuts.GetShortcutAttributesAction",
+    "com.apple.shortcuts.MoveShortcutToFolderAction",
+    "com.apple.shortcuts.OpenNavigationDestinationAction",
+    "com.apple.shortcuts.RenameShortcutAction",
+    "com.apple.shortcuts.SetShortcutAttributesAction",
+    "addShortcutToHomeScreen",
+    "changeShortcutIcon",
+    "getShortcutAttribute",
+    "moveShortcutsToFolder",
+    "openShortcutsFolder",
+    "renameShortcut",
+    "setShortcutAttribute"
+  ],
+  "pathspecs": [
+    "*.go",
+    "*.cherri"
+  ],
+  "exitCode": 1,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Recorded historical upstream baseline only; not a claim about future upstream changes."
+}
