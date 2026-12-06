@@ -1,0 +1,65 @@
+{
+  "schema": "cherri-native-documentation-code-direction-summary/1",
+  "status": "SOURCE_ONLY",
+  "repository": "davidpovarsky/cherri",
+  "branch": "supplementary/native-documentation-code-direction-67096aab",
+  "baseCommit": "eea0dc214206204fd8efaa25e9a5641b4c4b0043",
+  "implementationCommit": "4584e10cbb485c7dc94eed24c752a129fed5a84e",
+  "implementationTree": "06d62f87d779b6ba262616b1ca27aecc6e3752fa",
+  "source": {
+    "path": "ios/CherriApp/Documentation/DocumentationSearchView.swift",
+    "originalBytes": 8230,
+    "originalSHA256": "01192165c4b4b984d1fcdb08100adf0629dc44706265dbd29b744dae9b2f3e29",
+    "candidateBytes": 8304,
+    "candidateSHA256": "0ae50a0b527eaf428fabdd4cb535f89182bed05e7b8a7c5ca0a19c9a2505b2d9",
+    "addedLines": 1,
+    "removedLines": 0,
+    "scope": "Left-to-right layout environment on the original horizontal code ScrollView only.",
+    "wholeFileInverseExact": true,
+    "preserved": "Verbatim example text, native selection/scrolling components, prose/chrome RTL inheritance, index/resources/search/IDs and all other source lines."
+  },
+  "independentSourceReview": {
+    "status": "PASS_SOURCE_REVIEW_ONLY",
+    "sha256": "c5090eddc5497046f5718e97a1ddcc52662d3c279040956abaaadc645ecce83e",
+    "findings": [],
+    "fullTreeIdentitiesAndModesCompared": 9320,
+    "changedBodyRead": true,
+    "allUnchangedBodiesRead": false
+  },
+  "ownerVerifiedPublication": {
+    "canonicalRefParentAndTree": true,
+    "fullLeafIdentitiesCompared": 9320,
+    "changedSwiftBodyExact": true,
+    "independentReplay": false
+  },
+  "ownerVerifiedCustody": {
+    "records": 31,
+    "membersIncludingInventory": 32,
+    "archiveBytes": 2084769,
+    "archiveSHA256": "3e95435eb39506742749d8a1bf3d0053e3fc02da770032c1b9bab1152e9f4b4f",
+    "allMembersReadBack": true,
+    "durableSaveConfirmed": true,
+    "independentReplay": false
+  },
+  "execution": {
+    "newTestMethods": 0,
+    "testsExecuted": 0,
+    "swiftCompile": "NOT_RUN",
+    "sdkTypecheck": "NOT_RUN",
+    "nativeUI": "NOT_RUN",
+    "baselineVisual": "NOT_RUN",
+    "macDispatches": 0,
+    "manualCIDispatches": 0
+  },
+  "boundaries": [
+    "Source/public-API rationale; no reproduced native visual failure or accepted visual result.",
+    "Does not rewrite example text or assert a change to Unicode bidi ordering, initial scroll offset or VoiceOver behavior.",
+    "No copied or borrowed native/SDK/test credit.",
+    "Existing primary native owner retains actual qualification and integration; no new S/release waiting condition."
+  ],
+  "publications": "Changed Swift source and authored summaries only; raw originals and private owner records excluded.",
+  "apiReferences": [
+    "https://developer.apple.com/documentation/swiftui/layoutdirection",
+    "https://developer.apple.com/documentation/swiftui/environmentvalues/layoutDirection"
+  ]
+}
