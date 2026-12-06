@@ -1514,6 +1514,9 @@ func (ctx *semanticImportContext) renderParameterValuePair(p parameterDefinition
 	if value, ok := contentDeliveryAppBundleSourceValue(ctx.currentSynthActionIdent, p.key, rawVal); ok {
 		return ctx.renderStringPair(value)
 	}
+	if reference, ok := appleMailWorkflowDateReference(ctx.currentSynthActionIdent, p.key, rawVal); ok {
+		return ctx.renderAttachmentBodyPair(reference, false)
+	}
 	// Check attachment / token structures first across all types (Variable, Text, Integer, etc.)
 	if m, ok := rawVal.(map[string]any); ok {
 		ser, _ := m["WFSerializationType"].(string)
