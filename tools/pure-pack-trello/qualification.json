@@ -44,6 +44,7 @@
     "reviewerCompilerOrTestExecutions": 0,
     "status": "ACCEPTED_SCOPED_COMPONENT"
   },
+  "initialIncompleteSourceCommit": "401dac8d43d3fd31682c73e119b7ea3f8f065051",
   "limits": {
     "consumerLocksChanged": false,
     "fullProjectGateCredit": false,
@@ -352,13 +353,14 @@
   ],
   "privateOriginalCustody": {
     "allOriginalMembersReadbackMatched": true,
-    "bytes": 201236,
+    "bytes": 205797,
     "containsGitOrDependencyCaches": false,
     "includesFailedOriginals": true,
-    "members": 146,
-    "schema": "pure-trello-private-custody/1",
-    "sha256": "1a961a6f008f107097e3cffb1cec3a61081f6fd9dfd8dfab4c7a002fb71b6260",
-    "sourceCommit": "401dac8d43d3fd31682c73e119b7ea3f8f065051"
+    "members": 171,
+    "qualifiedSourceMembers": 24,
+    "schema": "pure-trello-complete-private-custody/1",
+    "sha256": "c2c4aa75b408fc9729aee748d3f31be117aca2c173b07709e243b5295fda9cde",
+    "sourceCommit": "844d548e03c668e7b604411331fe746769d83f0f"
   },
   "producer": {
     "binarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
@@ -419,8 +421,19 @@
     "evidence/cli-reject-dynamic-enum.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "evidence/wire-tests-01.original.log": "be14632dd4c9f587b034410ea69cb36cfee5b4ae15a0eb1386ecff78c6e9ff27"
   },
+  "publicationCorrection": {
+    "all24SourceMembersReadbackFromGit": true,
+    "all50PublicEvidenceMembersWillBeVerifiedFromDeliveryGit": true,
+    "codeBytesChanged": false,
+    "historyRewritten": false,
+    "originalPeerReceiptUnchanged": true,
+    "reason": "Inherited *.cherri and unsigned shortcut ignore rules omitted18 reviewed source files and9 reviewed synthetic outputs from the initial publication.",
+    "sourceCorrectionReceipt": "publication-correction.json",
+    "sourceCorrectionReceiptSHA256": "313aa102f9c336c1fa24780e9672e3e9807a6103cc78a3c3c81016d4e62ab593",
+    "testsRepeated": false
+  },
   "schema": "pure-trello-qualification/1",
-  "sourceCommit": "401dac8d43d3fd31682c73e119b7ea3f8f065051",
+  "sourceCommit": "844d548e03c668e7b604411331fe746769d83f0f",
   "sourceFilesManifest": "manifest.json",
   "wireTests": {
     "errors": 0,
