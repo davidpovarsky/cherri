@@ -1,0 +1,65 @@
+{
+  "schema": "original-pure-maps-source-provenance/1",
+  "status": "ORIGINAL_PURE_17_OUTCOMES_PORTABLE_34_PASS",
+  "base": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "nativeCatalog": {
+    "sourceCommit": "095fa39e7e14d14f7a4fa53f544f4f6bc4b1b428",
+    "deliveryCommit": "6306364ba57876d7af302013659ec4fd5825c3b9",
+    "pullRequest": "https://github.com/davidpovarsky/cherri/pull/56",
+    "metadataSHA256": "d10bea6b40ca797fe12bee8414b73c4ff0273bccdff06e4d054422d8130543bc",
+    "carriersSHA256": "8519fda19c3f160811287886095d3a6250208ec0c72bd00ba9f11b14d00cf1cf",
+    "factorySHA256": "b5c66af4fbed2ff5a0e1abb5609ed28b01fae39db661b5d8c52e703ea98415d6",
+    "nativeReplayed": false
+  },
+  "originalPure": {
+    "commit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "trackedFiles": 112,
+    "binarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+    "buildReceiptSHA256": "8169416a9e42fc0c6c46c37eacbf8d92db7f4d38f103f75f0c66a357b6307bc0",
+    "modified": false
+  },
+  "reuse": {
+    "referenceHelper": "tools/pure-pack-setters/verify_title_setters.py",
+    "referenceSHA256": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e",
+    "captureHelper": "tools/pure-pack-notes/run_original_pure.py",
+    "captureSHA256": "80f0a1b8d00a0ee677c93b57c19b6fc30ad7b607f260cd72ecb9377dbd943920"
+  },
+  "scope": {
+    "nativeIDs": 3,
+    "distinctNativeFields": 9,
+    "authoringDeclarations": 4,
+    "literalArrays": false,
+    "entityTypeValidity": false,
+    "providerExecution": false,
+    "assemblyAdoption": false,
+    "sourcePlistRewrite": false
+  },
+  "firstQualification": {
+    "receiptSHA256": "b1a9e4add8641882a1fd199e7072b5d635bb035cfac64bb2dd2ba4858d49be77",
+    "wireSHA256": "a1089bdab76032a3fe626cc78a43d3a411ddc0fd321b0ec97ab0e95af654e925",
+    "actualCompilerCalls": 3,
+    "positiveActions": 4,
+    "positiveNativeMapsActions": 3,
+    "nativeFields": 9,
+    "realPriorEdges": 7,
+    "negativeStaticArraysRefused": true,
+    "nativeCalls": 0
+  },
+  "continuationQualification": {
+    "newCompilerCalls": 14,
+    "reusedPriorCompilerCalls": 3,
+    "firstPendingBatchActualCalls": 10,
+    "remainingPendingBatchActualCalls": 4,
+    "priorInputsReplayed": false,
+    "portableMethods": 34,
+    "portablePassed": 34,
+    "portableSkipped": 0,
+    "originalFirstPendingBatchSHA256": "ae6c393709ae6c4133f0012b7af7d95cfcf5053eb677945c7c436f4837f08b0e",
+    "originalRemainingBatchSHA256": "4decc2807936d24b6a0c1262db12af5804e8621d111f86d441690003cace17d1",
+    "portableReceiptSHA256": "a31f6a16313df73e7068c927c90cc81e2b3840297b1701c658f6c730a0a90858",
+    "caseIndexSHA256": "497b705fe2153d952161d08a3b238e0f172d49868c25726056f9052d732bd7fb",
+    "moduleAndVerifierUnchanged": true,
+    "nativeCalls": 0,
+    "oracleCorrection": "reject-transport-string expects original compiler type rejection and no artifact; stronger exact diagnostic assertions, no removed checks"
+  }
+}
