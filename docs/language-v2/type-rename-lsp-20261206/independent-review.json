@@ -1,0 +1,431 @@
+{
+  "schema": "cherri-independent-source-and-retained-qualification-review/1",
+  "createdUTC": "2026-12-06T06:29:00.795555+00:00",
+  "decision": "ACCEPT_SCOPED_LSP_TYPE_RENAME_SOURCE_AND_RETAINED_PROTOCOL_QUALIFICATION",
+  "blockers": [],
+  "ownerTask": "1221198181150209",
+  "authorAgent": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "reviewer": {
+    "agent": "agent-b677d952fe974b5cb14c8fc5bee2dfc7",
+    "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+    "authoredCandidate": false,
+    "productBuildTestCLIOrNativeExecutions": 0,
+    "writes": "only own reviewer evidence directory"
+  },
+  "source": {
+    "workspace": "/mnt/development/cherri-next-compiler-4343abda/type-rename-lsp-source",
+    "branch": "next/lsp-type-rename-4343abda",
+    "base": "59f551beba35082d64e68c567fbdfcced6e0468a",
+    "uncommittedFrozenSource": true,
+    "manifestSHA256": "58889add891665e9c97fe898e8cee7730e29cfef56c720fe1841f998b24d3239",
+    "archiveSHA256": "f94985795d962474a66e2479a96c8f0bc50ec10679931638323ab93cb1a0daa4",
+    "inputs": [
+      {
+        "path": "internal/language/lsp/server.go",
+        "bytes": 13450,
+        "sha256": "ba92fb688c6605f1542b0f6ae7f6336cd331ac7a8a97603382ea44ab64132a90"
+      },
+      {
+        "path": "internal/language/lsp/type_rename.go",
+        "bytes": 2532,
+        "sha256": "ce0cf8902d01e7ade9657f5a8a1fc1745b02b8c3aaaea3f9af94d0519a5dcd48"
+      },
+      {
+        "path": "internal/language/lsp/type_rename_test.go",
+        "bytes": 25170,
+        "sha256": "3785bb5cc04a0d447d54caac06fcb94c1420002a1f73d2382e24b640e8f72136"
+      },
+      {
+        "path": "internal/language/lsp/position_wire.go",
+        "bytes": 1664,
+        "sha256": "e3a919a04c60a5880b74323f8c12218f1848c7f1d50fdb138e48b3a16637481f"
+      },
+      {
+        "path": "internal/language/service/type_rename.go",
+        "bytes": 19183,
+        "sha256": "1ce07a77aecb0aada22401b97686aa1d8a886b3412b3cc4f2c6daba1f70255c8"
+      },
+      {
+        "path": "internal/language/service/service.go",
+        "bytes": 33872,
+        "sha256": "16342d6f4b3ddaef5044289b67f8114a47a8c7fb5cb785cc64c2fe7c0d201886"
+      },
+      {
+        "path": "internal/language/service/semantic_symbols.go",
+        "bytes": 5904,
+        "sha256": "06bbb7b6b82fc2d7ef3a1b88fd60704500ce36f326614f0855a17af1113e60c4"
+      },
+      {
+        "path": "internal/language/service/type_alias_symbols.go",
+        "bytes": 15216,
+        "sha256": "20567cc387e0d9227b27a07a8cac65cd40845b85191c871a4ae248f928dfed55"
+      },
+      {
+        "path": "internal/language/service/module_enums.go",
+        "bytes": 17443,
+        "sha256": "d5fa23bff076e8af0e2b5feb4b98d9b747bc3ddd599c90e8c85b354b7561ba96"
+      },
+      {
+        "path": "mobile_language_service.go",
+        "bytes": 6354,
+        "sha256": "4169c8d5cafb7dc8976bb3d0a1ee3a9cf769a6fd20309e6f8ada13d57f519f55"
+      },
+      {
+        "path": "language_cli_adapter.go",
+        "bytes": 15964,
+        "sha256": "94b4fd6ab51b679de2dc0a24dce867a6f4fc23a7fa158be5f96d0da7718d2058"
+      },
+      {
+        "path": "internal/language/service/context_position.go",
+        "bytes": 1315,
+        "sha256": "28db417692f05518a177400ca700d3ae655651ad35cfcdd390a6cae398d8e1d7"
+      },
+      {
+        "path": "internal/language/source/span.go",
+        "bytes": 7597,
+        "sha256": "3abfacae149d79bec6a094c39e34fa5ee3f97c680a3e5b587e0a45eaf540fab6"
+      }
+    ],
+    "all13DiskArchiveInputsExact": true,
+    "baseGitObjectsCompared": 9561,
+    "allOriginalFilesExactExceptTwoLineDispatch": true,
+    "serverInverse": {
+      "twoLinesRemoved": true,
+      "baseSHA256": "e8f32ac6158e7a3497e4f689637903532cba7a3a07554ba9b37e012d62b8c8f8",
+      "currentSHA256": "ba92fb688c6605f1542b0f6ae7f6336cd331ac7a8a97603382ea44ab64132a90",
+      "completeBaseExact": true
+    }
+  },
+  "ownership": {
+    "freshAsanaTaskRead": true,
+    "GitHubPR54ExactBaseRead": true,
+    "heartbeatAndHostReceipt": "/mnt/development/cherri-next-inspector-transfer-4343abda/evidence/lsp-type-rename-independent-review/ownership-intake.original.json",
+    "receiptSHA256": "29b41c23f7b387f2ebe5c2c97fdd9324d3f02dd620e30ead3ca0fd56aad81f02",
+    "noProducerReplayedOrClaimOverridden": true
+  },
+  "findings": [
+    {
+      "topic": "Explicit request and version identity",
+      "assessment": "Only the new cherri/renameTypeSymbol route is added. Pointer-backed string/int32 fields distinguish missing/null input from valid zero and signed document versions; malformed values are rejected before the original service. The returned TextDocumentEdit carries the same URI and a non-null captured version."
+    },
+    {
+      "topic": "Exact position before refactoring",
+      "assessment": "The original source adapter deliberately clamps line/character positions and advances across split surrogate boundaries. The new handler round-trips the returned Position through the original LSPLine/LSPCharacterColumn methods and refuses any mismatch before RenameTypeSymbol. The retained causal wrong-line request demonstrably returned a real line-0 edit under the first handler; the unchanged causal assertion passes with the new guard."
+    },
+    {
+      "topic": "Original service and namespace semantics",
+      "assessment": "The unchanged PR54 RenameTypeSymbol service holds its own document lock, validates URI/version/source coordinates, reuses the original parser/analyzer/authorized module graph, proposes document-local exact edits, and refuses ambiguous/imported/value-only/collision cases. The handler delegates to it without replacing or mutating document or imported-file contents."
+    },
+    {
+      "topic": "Atomic response and no-op",
+      "assessment": "All service errors become one RequestFailed response with no partial edits. Success uses the original wireRange conversion. A valid same-name request produces an empty edits array, not null; explicit source edits remain version-bound. No workspace/applyEdit request is emitted."
+    },
+    {
+      "topic": "Compatibility",
+      "assessment": "Removing exactly two dispatch lines reproduces the complete original server. All 9,561 base Git blobs were independently compared with current bytes, with only that exact inverse for server.go. Original initialize, framing/IDs/notifications, standard Rename, source position helpers, service, CLI and mobile adapter remain unchanged. Seven original LSP methods provide 29 retained compatibility identities."
+    },
+    {
+      "topic": "Meaningful original evidence",
+      "assessment": "Read the entire new test file and both full producer scripts. Original baseline assertions were preserved; test-only additions are a raw large-ID assertion, two int32 version-boundary negatives, and the separately executed causal wrong-line case. All five producer scripts are byte-identical and their exact selection/exit/raw outputs are retained. No reviewer execution occurred."
+    },
+    {
+      "topic": "Actual CLI",
+      "assessment": "Independently parsed the retained Content-Length request/response bytes with exact integer IDs, checked 29 inputs/21 unique responses/5 diagnostic notifications, explicit refusal codes, unchanged initialize and standard Rename null result, and independently applied nine returned UTF-16 edit/no-op results to complete captured source text. All four retained fixture files and all 9,563 CLI source inputs still match their recorded hashes."
+    }
+  ],
+  "qualification": {
+    "originalQualificationSHA256": "17c2aaed64804aca254eff74bf1fbe087e2acfc560bfb5d35005e18f32cf1a0f",
+    "counting": "Latest distinct named parent/subtest outcomes across five original finite cohorts; not one 113-case run",
+    "distinctAccepted": 113,
+    "newIdentities": 84,
+    "newMethods": 9,
+    "originalCompatibilityIdentities": 29,
+    "originalMethods": 7,
+    "cohorts": [
+      {
+        "name": "baseline01",
+        "receiptSHA256": "d2f965aa6bf9f3cbfd2b368bba064e860b735cbc0182ba4e8f2b9864ce71b2e6",
+        "stdoutSHA256": "55336ecc1b62b66bc949c2c21e48313e1cb4521da4afde44a6dc085ce2a93d49",
+        "sourceArchiveSHA256": "f6318c49c38a32bd25bdbe1a2c898d1bfc07cf27ca6bac24c7ef74dd5e2b0fec",
+        "archiveMembers": 19,
+        "producerSHA256": "25e466ae842e578321094d6185eb8c514c46f4fa796cd32e37c86dad7195a8ad",
+        "counts": {
+          "run": 3,
+          "pass": 0,
+          "fail": 3,
+          "skip": 0
+        }
+      },
+      {
+        "name": "candidate01",
+        "receiptSHA256": "35e31f7cf60b870cb3002af6fed95d1839a56c167f52426517deae8ccc13d1f9",
+        "stdoutSHA256": "2f2268b51c5eedf766c01c1c72d2a4ed714b6c7295497ccd41709b0489bbb231",
+        "sourceArchiveSHA256": "317fd8a24ee7ebce823d4e45678ef57d11e7b98d5edde5604f3a2459cfb75bea",
+        "archiveMembers": 20,
+        "producerSHA256": "25e466ae842e578321094d6185eb8c514c46f4fa796cd32e37c86dad7195a8ad",
+        "counts": {
+          "run": 83,
+          "pass": 79,
+          "fail": 4,
+          "skip": 0
+        }
+      },
+      {
+        "name": "causal-position02",
+        "receiptSHA256": "b5264b04d3319a63e41ad02cd23f4c5759cfe16d68b541a3feeca9aa349cab9f",
+        "stdoutSHA256": "e8fb1180d78544b0c2039a7ddd680dfaac9a23115bb2b4a13fffb60b78732484",
+        "sourceArchiveSHA256": "bb3c801f4534c205399304b8433651518efcac5b0ef36ac8484c3466e161eb57",
+        "archiveMembers": 20,
+        "producerSHA256": "25e466ae842e578321094d6185eb8c514c46f4fa796cd32e37c86dad7195a8ad",
+        "counts": {
+          "run": 1,
+          "pass": 0,
+          "fail": 1,
+          "skip": 0
+        }
+      },
+      {
+        "name": "position-fix03",
+        "receiptSHA256": "efe4b984af7e611cb1d1e1e8f4dcd9c4f0092611b6143644c32b01511424c39a",
+        "stdoutSHA256": "e51e09d2c8a20ff9d9328adc2e3e99aab09cd3b74eb7f13b5da33266ffb85a80",
+        "sourceArchiveSHA256": "a55bf061f9a8f3cb020817ec5abd07b164ec33200b457b903d028942bbe365f7",
+        "archiveMembers": 20,
+        "producerSHA256": "25e466ae842e578321094d6185eb8c514c46f4fa796cd32e37c86dad7195a8ad",
+        "counts": {
+          "run": 14,
+          "pass": 14,
+          "fail": 0,
+          "skip": 0
+        }
+      },
+      {
+        "name": "compatibility04",
+        "receiptSHA256": "939a9590078359239609ea31d566946cbed6a946e52353a5fe7257b8b87351fc",
+        "stdoutSHA256": "8e2ba0bdd6d9f0339b6a84b9f32aee473630aa4b6263210b9e668e90256a9fa8",
+        "sourceArchiveSHA256": "d2738254268eb64ad667de8cb302d5c73e3214119a5c364766edc1cb891f6c10",
+        "archiveMembers": 20,
+        "producerSHA256": "25e466ae842e578321094d6185eb8c514c46f4fa796cd32e37c86dad7195a8ad",
+        "counts": {
+          "run": 29,
+          "pass": 29,
+          "fail": 0,
+          "skip": 0
+        }
+      }
+    ],
+    "allEarlierFailuresRetained": true,
+    "actualWrongLineEditFailure": "b5264b04d3319a63e41ad02cd23f4c5759cfe16d68b541a3feeca9aa349cab9f",
+    "testAssertionsNotWeakened": true,
+    "newCausalCaseWasExecutedAgainstOldHandlerBeforeFix": true
+  },
+  "actualCLI": {
+    "receiptSHA256": "b45a05f0709f0c134800990472cca8bd5d215aac50779d2398e40bfe7ae2850a",
+    "producerSHA256": "b6ad7c5209827f05de9e158676538ca0c3a29b0c71f7af490b53c02b2392f314",
+    "binarySHA256": "c7ac5e7aa2c1bfe817b768fbd2842b2069150bab2e55a28baad942041fd115a7",
+    "allSourceInputCount": 9563,
+    "allSourceInputManifestSHA256": "fbcf84863508094aa347ba3601f2306c9e172f7e0fc2ffb36e2ff1321ca632a9",
+    "allInputBytesStillExact": true,
+    "requestsSHA256": "8f67b406c6632afa2de17d2373cc71c4f02137e3eef48851c0058232d39bd0ae",
+    "stdoutSHA256": "34d5660ab9d806c759750280cac1f0801a5bf52a364cce18b28dc193b80f96dc",
+    "requests": 29,
+    "responses": 21,
+    "diagnosticNotifications": 5,
+    "explicitErrorCodes": {
+      "split": -32602,
+      "outside": -32602,
+      "missing_version": -32602,
+      "stale": -32803,
+      "imported": -32803,
+      "stale_after_change": -32803,
+      "closed": -32602,
+      "stale_reopen": -32803,
+      "after_shutdown": -32600
+    },
+    "independentFullSourceEditProofs": [
+      {
+        "id": "alias",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/a.cherri",
+        "version": 7,
+        "editCount": 2,
+        "sourceSHA256": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+        "updatedSHA256": "d90c321730659ea59079543112ae8ef0cec720a91d9c92724b6defc46adbe1ac",
+        "expectedFullSourceExact": true
+      },
+      {
+        "id": "alias_repeat",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/a.cherri",
+        "version": 7,
+        "editCount": 2,
+        "sourceSHA256": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+        "updatedSHA256": "d90c321730659ea59079543112ae8ef0cec720a91d9c92724b6defc46adbe1ac",
+        "expectedFullSourceExact": true
+      },
+      {
+        "id": "enum",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/b.cherri",
+        "version": 9,
+        "editCount": 3,
+        "sourceSHA256": "a6d32da59a905b118b90368c8b4013cb8dd1bb17e2ff4ddeceabaddd31a7f6c9",
+        "updatedSHA256": "1733be83a73448f26e48582045b19dcc1099f898214646ceb35965a2c5cf0b6e",
+        "expectedFullSourceExact": true
+      },
+      {
+        "id": "enum_noop",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/b.cherri",
+        "version": 9,
+        "editCount": 0,
+        "sourceSHA256": "a6d32da59a905b118b90368c8b4013cb8dd1bb17e2ff4ddeceabaddd31a7f6c9",
+        "updatedSHA256": "a6d32da59a905b118b90368c8b4013cb8dd1bb17e2ff4ddeceabaddd31a7f6c9",
+        "expectedFullSourceExact": true
+      },
+      {
+        "id": "local_alias",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/main.cherri",
+        "version": 11,
+        "editCount": 2,
+        "sourceSHA256": "97887060b1e9c734fba74011c04b45fb0790fa712688129a164b2dd861630463",
+        "updatedSHA256": "8aa27abacf35c1ef9c7ce016b0a609e5b4a1b18eb3a8059a037fa09657f6baa8",
+        "expectedFullSourceExact": true
+      },
+      {
+        "id": "current",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/a.cherri",
+        "version": 8,
+        "editCount": 2,
+        "sourceSHA256": "b4292c111de8001b53f6c52e59a82f56d147380db3c802ffb4c1207923cef946",
+        "updatedSHA256": "359dfa85959be669e059ab315005c65b0d0ef6f6cbf0974fd9acdabfc152fae7",
+        "expectedFullSourceExact": true
+      },
+      {
+        "id": "reopened",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/a.cherri",
+        "version": 9,
+        "editCount": 2,
+        "sourceSHA256": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+        "updatedSHA256": "d90c321730659ea59079543112ae8ef0cec720a91d9c92724b6defc46adbe1ac",
+        "expectedFullSourceExact": true
+      },
+      {
+        "id": "noop",
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/a.cherri",
+        "version": 9,
+        "editCount": 0,
+        "sourceSHA256": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+        "updatedSHA256": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+        "expectedFullSourceExact": true
+      },
+      {
+        "id": 9007199254740993,
+        "uri": "file:///mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/fixtures/a.cherri",
+        "version": 9,
+        "editCount": 2,
+        "sourceSHA256": "0871429ec59384c738aa8d37fda0ee976c646206812656c7b837969469800bff",
+        "updatedSHA256": "d90c321730659ea59079543112ae8ef0cec720a91d9c92724b6defc46adbe1ac",
+        "expectedFullSourceExact": true
+      }
+    ],
+    "largeNumericIDExact": true,
+    "originalStandardRenameAliasNull": true,
+    "originalCapabilities": {
+      "completionProvider": {
+        "triggerCharacters": [
+          ".",
+          ":",
+          "\""
+        ]
+      },
+      "definitionProvider": true,
+      "documentFormattingProvider": true,
+      "hoverProvider": true,
+      "positionEncoding": "utf-16",
+      "renameProvider": true,
+      "signatureHelpProvider": {
+        "triggerCharacters": [
+          "(",
+          ","
+        ]
+      },
+      "textDocumentSync": 1
+    },
+    "commands": [
+      {
+        "exitCode": 0,
+        "argv": [
+          "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+          "version"
+        ],
+        "startUTC": "2026-12-06T06:21:17.427312+00:00",
+        "endUTC": "2026-12-06T06:21:17.444835+00:00",
+        "elapsedSeconds": 0.017542090034112334,
+        "stdout": {
+          "path": "go-version.stdout",
+          "sha256": "07b0d66d21bcdfdc8456adcb17203f3af8656dc11549da62e6940f99b8d45444"
+        },
+        "stderr": {
+          "path": "go-version.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "exitCode": 0,
+        "argv": [
+          "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+          "build",
+          "-p",
+          "2",
+          "-o",
+          "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/cherri",
+          "."
+        ],
+        "startUTC": "2026-12-06T06:21:17.445936+00:00",
+        "endUTC": "2026-12-06T06:22:21.076965+00:00",
+        "elapsedSeconds": 63.631034898979124,
+        "stdout": {
+          "path": "build.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "build.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "exitCode": 0,
+        "argv": [
+          "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename-lsp/cli05/cherri",
+          "lsp"
+        ],
+        "startUTC": "2026-12-06T06:22:21.219350+00:00",
+        "endUTC": "2026-12-06T06:22:22.088551+00:00",
+        "elapsedSeconds": 0.8692008689977229,
+        "stdout": {
+          "path": "stdio.stdout",
+          "sha256": "34d5660ab9d806c759750280cac1f0801a5bf52a364cce18b28dc193b80f96dc"
+        },
+        "stderr": {
+          "path": "stdio.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ]
+  },
+  "audit": {
+    "path": "/mnt/development/cherri-next-inspector-transfer-4343abda/evidence/lsp-type-rename-independent-review/retained-evidence-audit02.original.json",
+    "bytes": 3135572,
+    "sha256": "680ef5004401240c9caaee6b4ec90f04b06975ac01a8313b45759fd2d79b3113",
+    "originalReviewerAuditFailureRetained": {
+      "receipt": "retained-evidence-audit01.original.json",
+      "sha256": "1ab974f101c7b39e64e83abc355d1541e49a30c3dd8a6d7d03a45eaca076a4c7",
+      "cause": "Reviewer first assumed execution archive contains only manifest source members; each original archive also intentionally retains producer.original.py. Corrected exact-set check admits only that one original file and byte-compares it to the retained producer. No product/test/source changes or replay."
+    },
+    "correctionDidNotChangeCandidateOrAcceptanceConditions": true
+  },
+  "limits": [
+    "This peer accepts the new opt-in LSP route and retained original source/protocol qualification only.",
+    "No Go tests, compiler/build, LSP process, provider, native, simulator, AX or runtime command was executed by the reviewer.",
+    "No automatic client adoption, mobile/C ABI integration, cross-file rename, standard Rename capability expansion or release claim.",
+    "The original full 56/179/native330 and PR54 155-identity gates were not replayed; existing ownership remains reserved.",
+    "Current original qualification-tests06 records CLI pending historically; the separate terminal CLI receipt b45a05f0 supplies its actual later result.",
+    "Source was uncommitted during the peer; publication must preserve these exact input bytes and attach this original receipt separately."
+  ]
+}

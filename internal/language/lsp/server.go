@@ -407,6 +407,8 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 			}
 		}
 
+	case "cherri/renameTypeSymbol":
+		s.handleTypeSymbolRename(msg)
 	case "textDocument/rename":
 		var p struct {
 			TextDocument struct {
