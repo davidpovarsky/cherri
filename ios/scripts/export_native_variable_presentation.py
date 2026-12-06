@@ -11,26 +11,26 @@ import json
 from pathlib import Path
 import re
 
-PIN = "3c8e19cb2c331d0572394fcbd3a1b385dfaaf3a3"
-INPUT_SHA256 = {'value.ts': '952c6b2a0414b7433ff3353f35e3bcab02c8d0ea3bc3ef77fca04d6b464e3cd3', 'render.ts': '277ed6b39be0556f32b09018dc55ab4c6ae902855c31eaed8a21135f8621f082'}
+PIN = "b9e13793999165253e39be7f918b5d4dadf0eb75"
+INPUT_SHA256 = {'render.ts': '79597088245994603eb2c0bfc1d5bc226b47bcb8c3a18fb0dd45635e9e729a32', 'value.ts': 'e3de98582b84486ee8655597b5506295c58854ed88085682063ba8e33683befb'}
 
 
 def extract(value, render):
     coercions = re.search(r"export const contentItemTypes\s*=\s*(\{.*?\});", render, re.S)
     globals_decl = re.search(r"const globals\s*=\s*\[(.*?)\];", value, re.S)
     icons = re.search(r"function globalIcon\(.*?\)\s*\{(.*?)\n\}", value, re.S)
-    label = re.search(r"switch \(varName\)\s*\{(.*?)\n\s*\}", value, re.S)
+    label = re.search(r"switch \(type\)\s*\{(.*?)\n        \}\n        if \(globals\.includes\(type\)\)", value, re.S)
     if not all([coercions, globals_decl, icons, label]):
         raise ValueError("Unsupported preview variable metadata declarations")
     types = json.loads(re.sub(r",\s*}", "}", coercions.group(1)))
     global_names = re.findall(r"'([^']+)'", globals_decl.group(1))
     icon_map = dict(re.findall(r"case\s*'([^']+)':\s*return\s*'([^']+)';", icons.group(1)))
     labels = dict(re.findall(r"case\s*'([^']+)':\s*varName\s*=\s*['\"]([^'\"]+)['\"]", label.group(1)))
-    if set(global_names) != set(icon_map) or len(types) < 15 or len(labels) < 4:
+    if set(global_names) != set(icon_map) or len(types) < 15 or set(labels) != {"DeviceDetails", "ExtensionInput", "CurrentDate", "Ask"}:
         raise ValueError("Unexpected metadata coverage")
-    # renderInlineRef derives ExtensionInput's label from this original alias.
-    if "ShortcutInput" in labels:
-        labels["ExtensionInput"] = labels["ShortcutInput"]
+    # The current renderer selects ExtensionInput by type. Preserve the original
+    # native ShortcutInput alias using that same shared label, not a second catalog.
+    labels["ShortcutInput"] = labels["ExtensionInput"]
     return {"version": 1, "source": "davidpovarsky/preview-shortcut@" + PIN,
             "coercions": types, "globalIcons": icon_map, "globalLabels": labels}
 
