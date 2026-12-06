@@ -316,12 +316,16 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
             // The observed UIKit overflow item returned to the real toolbar
             // without opening the SwiftUI Menu. Activate that actual control.
             let toolbarOptions = app.navigationBars.descendants(matching: .any).matching(identifier: "workspaceOptionsButton")
-            // UI10's before/final AX proves the overflow-backed submenu
-            // disappears while Options becomes a real navigation-bar control.
-            // Wait for that actual relocation, then open the stable control.
-            // Keep the original four-second transition allowance.
-            XCTAssertTrue(wait(4) { self.visible(toolbarOptions) != nil })
-            try XCTUnwrap(visible(toolbarOptions)).tap()
+            // UI10 observed relocation to the toolbar. References UI01 instead
+            // shows the exact enabled history row already open in the overflow
+            // submenu. Require one observed native route within the same bound;
+            // avoid a second Options tap when its submenu is already visible.
+            XCTAssertTrue(wait(4) {
+                currentHistoryButton() != nil || self.visible(toolbarOptions) != nil
+            })
+            if currentHistoryButton() == nil {
+                try XCTUnwrap(visible(toolbarOptions)).tap()
+            }
         }
         attach("Actual source-history menu for \(identifier)")
         let ready = wait(8) { currentHistoryButton() != nil }
