@@ -1,0 +1,231 @@
+{
+  "implementationSHA": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+  "interpretation": "The thirteen original routes remain refused. Separately observed native routes qualify these authored parameter forms; this does not claim native action or provider execution.",
+  "oldRefusalCount": 13,
+  "preservedOldReceiptSHA256": "19616748bf0c7213fb6a42c994036298fcbc523aa327d10d64921fb3c998a4bd",
+  "qualifiedNewReceiptSHA256": "70682ca41ff1f74a869c3e1f1790a822f4ef78f15eb6c9ba7324a242eca1c6b4",
+  "routes": [
+    {
+      "identifier": "com.apple.Safari.BookmarkURLIntent",
+      "key": "url",
+      "oldConstructed": false,
+      "oldName": "literal-url-empty",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "original-link-value",
+      "qualifiedReplacement": [
+        {
+          "name": "literal-url-empty-whole",
+          "nativeValid": true,
+          "route": "whole-parameter-state",
+          "stateClass": "WFURLStringParameterState"
+        }
+      ]
+    },
+    {
+      "identifier": "com.apple.Safari.BookmarkURLIntent",
+      "key": "url",
+      "oldConstructed": false,
+      "oldName": "literal-url-https",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "original-link-value",
+      "qualifiedReplacement": [
+        {
+          "name": "literal-url-https-whole",
+          "nativeValid": true,
+          "route": "whole-parameter-state",
+          "stateClass": "WFURLStringParameterState"
+        }
+      ]
+    },
+    {
+      "identifier": "com.apple.Safari.CloseView",
+      "key": "target",
+      "oldConstructed": false,
+      "oldName": "observed-bookmarks-wrapper-inverse",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "whole-parameter-state",
+      "qualifiedReplacement": [
+        {
+          "name": "forward-validity-bookmarks",
+          "nativeValid": true,
+          "route": "original-forward-new-validity",
+          "stateClass": "WFLinkDynamicOptionSubstitutableState"
+        }
+      ]
+    },
+    {
+      "identifier": "com.apple.Safari.CreateReadingListItem",
+      "key": "url",
+      "oldConstructed": false,
+      "oldName": "literal-url-empty",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "original-link-value",
+      "qualifiedReplacement": [
+        {
+          "name": "literal-url-empty-whole",
+          "nativeValid": true,
+          "route": "whole-parameter-state",
+          "stateClass": "WFURLStringParameterState"
+        }
+      ]
+    },
+    {
+      "identifier": "com.apple.Safari.CreateReadingListItem",
+      "key": "url",
+      "oldConstructed": false,
+      "oldName": "literal-url-https",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "original-link-value",
+      "qualifiedReplacement": [
+        {
+          "name": "literal-url-https-whole",
+          "nativeValid": true,
+          "route": "whole-parameter-state",
+          "stateClass": "WFURLStringParameterState"
+        }
+      ]
+    },
+    {
+      "identifier": "com.apple.Safari.LoadURLInTab",
+      "key": "url",
+      "oldConstructed": false,
+      "oldName": "literal-url-empty",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "original-link-value",
+      "qualifiedReplacement": [
+        {
+          "name": "literal-url-empty-whole",
+          "nativeValid": true,
+          "route": "whole-parameter-state",
+          "stateClass": "WFURLStringParameterState"
+        }
+      ]
+    },
+    {
+      "identifier": "com.apple.Safari.LoadURLInTab",
+      "key": "url",
+      "oldConstructed": false,
+      "oldName": "literal-url-https",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "original-link-value",
+      "qualifiedReplacement": [
+        {
+          "name": "literal-url-https-whole",
+          "nativeValid": true,
+          "route": "whole-parameter-state",
+          "stateClass": "WFURLStringParameterState"
+        }
+      ]
+    },
+    {
+      "identifier": "com.apple.Safari.OpenView",
+      "key": "target",
+      "oldConstructed": false,
+      "oldName": "observed-bookmarks-wrapper-inverse",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "whole-parameter-state",
+      "qualifiedReplacement": [
+        {
+          "name": "forward-validity-bookmarks",
+          "nativeValid": true,
+          "route": "original-forward-new-validity",
+          "stateClass": "WFLinkDynamicOptionSubstitutableState"
+        }
+      ]
+    },
+    {
+      "identifier": "com.apple.Safari.SearchTabs",
+      "key": "criteria",
+      "oldConstructed": false,
+      "oldName": "ActionOutput",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "whole-parameter-state",
+      "qualifiedReplacement": [
+        {
+          "name": "ActionOutput-text",
+          "nativeValid": true,
+          "route": "whole-parameter-state",
+          "stateClass": "WFVariableStringParameterState"
+        }
+      ]
+    },
+    {
+      "identifier": "com.apple.Safari.SearchTabs",
+      "key": "criteria",
+      "oldConstructed": false,
+      "oldName": "ExtensionInput",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "whole-parameter-state",
+      "qualifiedReplacement": [
+        {
+          "name": "ExtensionInput-text",
+          "nativeValid": true,
+          "route": "whole-parameter-state",
+          "stateClass": "WFVariableStringParameterState"
+        }
+      ]
+    },
+    {
+      "identifier": "com.apple.Safari.SearchTabs",
+      "key": "criteria",
+      "oldConstructed": false,
+      "oldName": "Variable",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "whole-parameter-state",
+      "qualifiedReplacement": [
+        {
+          "name": "Variable-text",
+          "nativeValid": true,
+          "route": "whole-parameter-state",
+          "stateClass": "WFVariableStringParameterState"
+        }
+      ]
+    },
+    {
+      "identifier": "com.apple.Safari.SearchTabs",
+      "key": "criteria",
+      "oldConstructed": false,
+      "oldName": "criteria-plain-empty",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "original-link-value",
+      "qualifiedReplacement": [
+        {
+          "name": "criteria-plain-empty-whole",
+          "nativeValid": true,
+          "route": "whole-parameter-state",
+          "stateClass": "WFVariableStringParameterState"
+        }
+      ]
+    },
+    {
+      "identifier": "com.apple.Safari.SearchTabs",
+      "key": "criteria",
+      "oldConstructed": false,
+      "oldName": "criteria-plain-text",
+      "oldNativeValid": null,
+      "oldRefusalPreserved": true,
+      "oldRoute": "original-link-value",
+      "qualifiedReplacement": [
+        {
+          "name": "criteria-plain-text-whole",
+          "nativeValid": true,
+          "route": "whole-parameter-state",
+          "stateClass": "WFVariableStringParameterState"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,21 @@
+{
+  "baseSHA": "6306364ba57876d7af302013659ec4fd5825c3b9",
+  "differingTypedTreePaths": 0,
+  "distinctNamedGoPasses": 2028,
+  "hybridPlansVerified": 8,
+  "implementationSHA": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+  "nativeMetadataActionsVerified": 24,
+  "nativeRefusedStatesPreserved": 13,
+  "nativeValidStatesVerified": 135,
+  "newGoOrNativeExecutions": 0,
+  "originalReviewSHA256": "22dbe611c6d051048b935226054892462afd78752954e43114eeea9006e64ec4",
+  "previousCatalogObjectsPreserved": 610,
+  "previousSchemaBlocksPreserved": 610,
+  "qualification": "Source and retained original outputs independently reviewed without rerunning tests. The native phase03 manifest is a historical metadata-state input binding; final Go and CLI source hashes independently match the implementation commit. Native provider/action execution, target availability outside the observed host, integration and overall product acceptance remain open.",
+  "reviewerRole": "Independent compiler and language-services owner",
+  "safariNaturalVerifiedPerPlan": 24,
+  "schemaVersion": 1,
+  "sourcePinsVerified": 14,
+  "status": "PASS_SCOPED_SOURCE_AND_RETAINED_OUTPUT_REVIEW",
+  "wholeWorkflowCLITypedTreeComparisons": 16
+}

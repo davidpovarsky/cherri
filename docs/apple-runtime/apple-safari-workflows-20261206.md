@@ -120,3 +120,14 @@ The first CLI validator correctly compiled the Legacy workflow but counted six l
 - Original missing-API CLI receipt: `7cad67502af8c515a0afe6e6ab945f25f745f02c970f2fe797a2cc20023ad491`.
 
 Original controller preparation defects and their zero-call receipts remain in the private evidence record. They are not reclassified as compiler failures or native-state results.
+
+## Machine-readable delivery
+
+- [Qualified source and acceptance receipt](safari-workflows-20261206/qualification.json).
+- [Compressed exact passing test identity index](safari-workflows-20261206/test-identities.json.gz).
+- [Thirteen retained route refusals and separately qualified replacements](safari-workflows-20261206/route-resolutions.json).
+- [Independent source and retained-output review](safari-workflows-20261206/independent-review.json).
+- [Recorded upstream baseline absence](safari-workflows-20261206/upstream-baseline-absence.json).
+- [Current catalog comparison against frozen Apple source populations](catalog-reconciliation-20261206/README.md).
+
+The independent review verified the final implementation and all retained compiler/CLI outputs without additional executions. Native phase03 has its own historical source manifest; the later compiler repair and documentation changes are bound by the separate final Go/CLI source pins. Historical native probe inputs and original failed receipts remain retained.
