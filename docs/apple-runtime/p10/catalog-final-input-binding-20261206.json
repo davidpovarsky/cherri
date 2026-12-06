@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "debe128ffa8f1e5ddf1babbb3d9329f9e7c79718",
+  "semanticCompilerSource": "a3b2e5a63a688ad7792deab59c32795f87f25dab",
+  "semanticGoInputsUnchanged": true,
+  "reason": "The original source fingerprint includes the repaired original ledger producer and its Python tests; original --verify rejected the older source binding before refresh.",
+  "originalProducer": {
+    "command": [
+      "python3",
+      "tools/p10r3/generate_action_contract_coverage.py",
+      "--refresh"
+    ],
+    "exit": 0,
+    "elapsedSeconds": 132.06133476900868
+  },
+  "sourceFingerprint": "e8054439365118b52d43d216124744d5bc24ed747a38884d314cc673400080a4",
+  "inputDependencyFingerprint": "f445709111d7c724789909a9be340d46d9b97e3241db32d97fcc0f5c828f9854",
+  "executionSHA256": "1e93dbb1bf4215b62a50205dd1daf73238fa006a15ebc2bab5721cf3ba7fe5bf",
+  "contractSHA256": "cfd0ac9dafef8b81f845e8091e262170a38267db7c45334da821716c84dbf347",
+  "counts": {
+    "totalCatalogEntries": 634,
+    "callableCount": 626,
+    "constructCount": 8,
+    "legacyPassCount": 634,
+    "v2PassCount": 634,
+    "plistIdentifierPassCount": 634,
+    "parameterContractPassCount": 634,
+    "decompilePassCount": 634,
+    "roundTripPassCount": 634,
+    "structuralRoundTripCount": 634,
+    "nativeSpecimenParityCount": 0,
+    "appleRuntimeExecutedCount": 0
+  },
+  "projectionAfterHistoricalLedger": {
+    "originalFunctions": [
+      "validate_receipt",
+      "build_contracts",
+      "write_json",
+      "render_markdown"
+    ],
+    "reason": "Historical ledger generation changed its sourceSha after C0 projection. Exact comparison found only 634 historicalPurePack.sourceSha fields changed; original projection then regenerated these reports from the same validated test receipt.",
+    "testReexecuted": false,
+    "checks": [
+      {
+        "label": "C0-verify",
+        "command": [
+          "python3",
+          "tools/p10r3/generate_action_contract_coverage.py",
+          "--verify"
+        ],
+        "exit": 0,
+        "stdoutSHA256": "560583a0fab3141b629ffbb2c12ea8033547f3fc694f7e2b50d22581e2c5eb11",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "consistency",
+        "command": [
+          "python3",
+          "tools/p10r3/verify_ledger_consistency.py"
+        ],
+        "exit": 0,
+        "stdoutSHA256": "155ff015f015212b2c255833a69af3c80df838116da87e1d8f34dd6b0cab927b",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "docs/apple-runtime/p10/apple-discovered-not-supported.md",
+      "sha256": "c26b5e845ff6a70d5a74a4fc58258aed7b17231eee26716712333a88017def63"
+    },
+    {
+      "path": "docs/apple-runtime/p10/baseline-state.json",
+      "sha256": "cd08273bdcc77db6577cdd4fa23892d930a7256be57b2a2eab7837a603a745ed"
+    },
+    {
+      "path": "docs/apple-runtime/p10/catalog-supported-by-compiler.md",
+      "sha256": "c28fd190359771d13479a7f3e6d2f00c051daa41c664f65121416ff5da7650fc"
+    },
+    {
+      "path": "docs/apple-runtime/p10/p10-505-catalog-coverage-matrix.json",
+      "sha256": "4a781489a2fdd71e88bbc29c6f9a000bc3e30d6b3ee79b94bf7430784ac1b1f6"
+    },
+    {
+      "path": "docs/apple-runtime/p10/p10-505-execution-evidence.json",
+      "sha256": "1e93dbb1bf4215b62a50205dd1daf73238fa006a15ebc2bab5721cf3ba7fe5bf"
+    },
+    {
+      "path": "docs/apple-runtime/p10/p10-apple-cherri-crosswalk.json",
+      "sha256": "f895d318e165c9cf5089d959dc86aada1cdbdd87b6a74156f4beac835ed69c10"
+    },
+    {
+      "path": "docs/apple-runtime/p10/p10-pack-15-go-only-audit.json",
+      "sha256": "a14087e9c2bf9c173b3f49ac964e3f4ca00f036ddd7df06544365353407c677b"
+    },
+    {
+      "path": "docs/apple-runtime/p10/pure-pack-portability.md",
+      "sha256": "8cdbf2cbf6e5a00f132c7a27aa05ae8b7ea632f5e484bff100432a2978e9f042"
+    },
+    {
+      "path": "docs/apple-runtime/p10r15/action-contract-coverage.json",
+      "sha256": "cfd0ac9dafef8b81f845e8091e262170a38267db7c45334da821716c84dbf347"
+    },
+    {
+      "path": "docs/apple-runtime/p10r15/action-contract-coverage.md",
+      "sha256": "2e82a1e0387c552f19c5af7bb0949413fcf31ecfdfdea6de4d6f7066e3418bc6"
+    },
+    {
+      "path": "docs/apple-runtime/p10r15/action-contract-execution.json",
+      "sha256": "6d893e45c3de0cf378fa305af5d1504d6088c8833bb18959721d2b2f4c62eed8"
+    }
+  ],
+  "scope": "Complete current catalog compiler/decompiler gate and canonical report binding only. Native runtime, full 56 gates and aggregate 179 requirements remain independent."
+}
