@@ -1,0 +1,194 @@
+{
+  "started": "2026-12-06T00:51:44.510800+00:00",
+  "finished": "2026-12-06T00:51:59.290794+00:00",
+  "command": [
+    "/Users/m1/toolchains/go1.26.5/bin/go",
+    "test",
+    "-mod=readonly",
+    "-p=1",
+    "-count=1",
+    "-json",
+    "-run",
+    "^TestAppleBuiltinWordPressCompileAndRoundTrip$/^empty_text_false_empty_dictionary$",
+    "."
+  ],
+  "cwd": "/Users/m1/builds/cherri-next-wordpress-4343abda/source",
+  "environment": {
+    "GOCACHE": "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/go-cache",
+    "GOMODCACHE": "/Users/m1/caches/go-mod",
+    "GOMAXPROCS": "2",
+    "GOTOOLCHAIN": "local"
+  },
+  "exit_code": 0,
+  "input_count": 1295,
+  "input_manifest_sha256": "d744f22e9d881c2ad22a4a98c0b24715f851de06b90d768a17d4f0b6afa30bfd",
+  "changed_inputs": [],
+  "counts": {
+    "run": 19,
+    "pass": 19
+  },
+  "events": [
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true/wordpress-empty_text_false_empty_dictionary/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false/wordpress-empty_text_false_empty_dictionary/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip",
+      "action": "pass"
+    }
+  ],
+  "files": {
+    "stdout.jsonl": {
+      "sha256": "5e405a9a89a732074241866af29388b23d11bcbb48d4df85d566e5bd5e07c3a1",
+      "bytes": 38603
+    },
+    "stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

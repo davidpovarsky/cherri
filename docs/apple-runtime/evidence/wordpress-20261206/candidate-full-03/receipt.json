@@ -1,0 +1,3939 @@
+{
+  "started": "2026-12-06T00:49:22.451040+00:00",
+  "finished": "2026-12-06T00:49:45.090280+00:00",
+  "command": [
+    "/Users/m1/toolchains/go1.26.5/bin/go",
+    "test",
+    "-mod=readonly",
+    "-p=1",
+    "-count=1",
+    "-json",
+    "-run",
+    "^TestAppleBuiltinWordPress",
+    "."
+  ],
+  "cwd": "/Users/m1/builds/cherri-next-wordpress-4343abda/source",
+  "environment": {
+    "GOCACHE": "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/go-cache",
+    "GOMODCACHE": "/Users/m1/caches/go-mod",
+    "GOMAXPROCS": "2",
+    "GOTOOLCHAIN": "local"
+  },
+  "exit_code": 1,
+  "input_count": 1294,
+  "input_manifest_sha256": "a9687f94a8af9d86ec0595541f69366857c7879d14bf91a3ac139b10239f4543",
+  "changed_inputs": [],
+  "counts": {
+    "run": 487,
+    "pass": 484,
+    "fail": 3
+  },
+  "events": [
+    {
+      "test": "TestAppleBuiltinWordPressNamedAuthoring",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressNamedAuthoring/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressNamedAuthoring/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressNamedAuthoring/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressNamedAuthoring/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressNamedAuthoring",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true/wordpress-postType/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false/wordpress-postType/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/postType/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true/wordpress-format/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false/wordpress-format/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/format/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true/wordpress-status/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false/wordpress-status/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/status/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true/wordpress-categories/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false/wordpress-categories/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/categories/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true/wordpress-tags/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false/wordpress-tags/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/tags/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true/wordpress-template/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false/wordpress-template/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers/template/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressDynamicPickers",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressReferenceBoundary",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressReferenceBoundary/content/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressReferenceBoundary/content/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressReferenceBoundary/content/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressReferenceBoundary/content/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressReferenceBoundary/featuredImage/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressReferenceBoundary/featuredImage/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressReferenceBoundary/featuredImage/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressReferenceBoundary/featuredImage/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressReferenceBoundary",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/WFInput",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/WFInput",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Title",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Title",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/WFAccount",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/WFAccount",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Blog",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Blog",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Type",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Type",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Format",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Format",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Status",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Status",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Categories",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Categories",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Tags",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Tags",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Advanced",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Advanced",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/AllowComments",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/AllowComments",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Slug",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Slug",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Excerpt",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Excerpt",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Date",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Date",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Template",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/Template",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/ThumbnailImage",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/ThumbnailImage",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/ShowCustomFields",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/ShowCustomFields",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/CustomFields",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog/CustomFields",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCatalog",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true/wordpress-minimal/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false/wordpress-minimal/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/minimal/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true/wordpress-all_18/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false/wordpress-all_18/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_18/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true/wordpress-all_optional_nil/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false/wordpress-all_optional_nil/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/all_optional_nil/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_true",
+      "action": "fail"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/empty_text_false_empty_dictionary/legacy_false",
+      "action": "fail"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true/wordpress-inactive_advanced_fields/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false/wordpress-inactive_advanced_fields/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/inactive_advanced_fields/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true/wordpress-omitted_controls_with_fields/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false/wordpress-omitted_controls_with_fields/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/omitted_controls_with_fields/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true/wordpress-dynamic_text_and_date/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false/wordpress-dynamic_text_and_date/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_text_and_date/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true/wordpress-dynamic_comments/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false/wordpress-dynamic_comments/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/dynamic_comments/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true/wordpress-native_clipboard_content/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false/wordpress-native_clipboard_content/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip/native_clipboard_content/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressCompileAndRoundTrip",
+      "action": "fail"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/nil_content/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/nil_content/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/nil_content/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/nil_content/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/ask_content/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/ask_content/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/ask_content/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/ask_content/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/dictionary_content/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/dictionary_content/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/dictionary_content/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/dictionary_content/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/list_content/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/list_content/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/list_content/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/list_content/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/number_content/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/number_content/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/number_content/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/number_content/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/image_ask/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/image_ask/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/image_ask/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/image_ask/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/image_dictionary/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/image_dictionary/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/image_dictionary/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/image_dictionary/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/account_reference/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/account_reference/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/account_reference/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/account_reference/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/blog_reference/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/blog_reference/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/blog_reference/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/blog_reference/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/advanced_reference/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/advanced_reference/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/advanced_reference/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/advanced_reference/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/advanced_number/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/advanced_number/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/advanced_number/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/advanced_number/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/advanced_text/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/advanced_text/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/advanced_text/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/advanced_text/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_toggle_reference/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_toggle_reference/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_toggle_reference/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_toggle_reference/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_toggle_number/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_toggle_number/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_toggle_number/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_toggle_number/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_reference/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_reference/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_reference/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_reference/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_number/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_number/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_number/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_number/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_bool/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_bool/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_bool/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_bool/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_nested/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_nested/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_nested/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_nested/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_list/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_list/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_list/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_list/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_null/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_null/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_null/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/custom_dictionary_null/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/comments_text/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/comments_text/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/comments_text/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/comments_text/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/comments_date/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/comments_date/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/comments_date/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/comments_date/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/postType_current_date/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/postType_current_date/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/postType_current_date/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/postType_current_date/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/format_current_date/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/format_current_date/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/format_current_date/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/format_current_date/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/status_current_date/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/status_current_date/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/status_current_date/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/status_current_date/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/categories_current_date/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/categories_current_date/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/categories_current_date/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/categories_current_date/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/tags_current_date/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/tags_current_date/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/tags_current_date/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/tags_current_date/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/template_current_date/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/template_current_date/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/template_current_date/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments/template_current_date/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressInvalidArguments",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token/wordpress-opaque-historical_post_type_token/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/historical_post_type_token",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object/wordpress-opaque-saved_account_object/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/saved_account_object",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account/wordpress-opaque-dynamic_account/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_account",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog/wordpress-opaque-dynamic_blog/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_blog",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced/wordpress-opaque-integer_advanced/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_advanced",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle/wordpress-opaque-integer_custom_toggle/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/integer_custom_toggle",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced/wordpress-opaque-dynamic_advanced/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/dynamic_advanced",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference/wordpress-opaque-whole_dictionary_reference/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/whole_dictionary_reference",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary/wordpress-opaque-numeric_dictionary/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/numeric_dictionary",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content/wordpress-opaque-literal_content/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_content",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image/wordpress-opaque-literal_image/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/literal_image",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter/wordpress-opaque-unknown_parameter/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact/unknown_parameter",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressOpaqueNativeShapesStayExact",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false/wordpress-presence/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true/wordpress-presence/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters/present_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressAbsentAndEmptyParameters",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true/wordpress-workflow/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_true",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/1/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/1/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/1/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/1/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/1/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/1/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/1/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/1/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/2/hybrid/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/2/hybrid/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/2/hybrid/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/2/hybrid/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/2/lossless/legacy",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/2/lossless/legacy",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/2/lossless/v2",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false/wordpress-workflow/2/lossless/v2",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences/legacy_false",
+      "action": "pass"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressWorkflowReferences",
+      "action": "pass"
+    }
+  ],
+  "files": {
+    "stdout.jsonl": {
+      "sha256": "e82ba533257311b1881417b6178afbd659127b20cdd8373db18ff3422ccbfb65",
+      "bytes": 795543
+    },
+    "stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

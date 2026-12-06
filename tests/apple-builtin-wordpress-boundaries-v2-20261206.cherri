@@ -1,0 +1,7 @@
+shortcut "Synthetic WordPress qualification" {
+target: "macos"
+minVersion: "27.0"
+}
+postToWordPress(ShortcutInput)
+postToWordPress(ShortcutInput, advanced: false, allowComments: false, slug: "", showCustomFields: false, customFields: {})
+postToWordPress(ShortcutInput, customFields: {"alpha":"text","empty":""})

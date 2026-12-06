@@ -1,0 +1,5 @@
+shortcut "Synthetic WordPress qualification" {
+target: "macos"
+minVersion: "27.0"
+}
+postToWordPress(ShortcutInput, title: "כותרת 🧪", account: "synthetic-account", blog: "synthetic-blog", postType: "opaque-post-type", format: "opaque-format", status: "opaque-status", categories: "synthetic-category", tags: "synthetic-tag", advanced: true, allowComments: false, slug: "synthetic-slug", excerpt: "תיאור", date: "2026-12-06 10:30", template: "opaque-template", featuredImage: ShortcutInput, showCustomFields: true, customFields: {"alpha":"text","empty":""})

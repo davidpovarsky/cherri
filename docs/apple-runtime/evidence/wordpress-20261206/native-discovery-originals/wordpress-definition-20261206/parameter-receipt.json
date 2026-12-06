@@ -1,0 +1,195 @@
+{
+  "command": [
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/wordpress-definition-20261206/parameter-probe.js",
+    "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/wordpress-definition-20261206/parameter-definitions.json"
+  ],
+  "exit": 0,
+  "runtimeExecuted": false,
+  "sha256": "4fdc7485128fb15aab0062e0fe837119f4ee9fc5f17a5caed729e5e17c6bd706",
+  "data": {
+    "identifier": "is.workflow.actions.wordpress.post",
+    "parameters": [
+      {
+        "AccountClass": "WFWordPressAccount",
+        "Class": "WFAccountPickerParameter",
+        "DisallowedVariableTypes": [
+          "Ask",
+          "Variable"
+        ],
+        "Key": "WFAccount",
+        "Label": "<_NSLocalizedStringResource>"
+      },
+      {
+        "Class": "WFDynamicEnumerationParameter",
+        "DisallowedVariableTypes": [
+          "Ask",
+          "Variable"
+        ],
+        "Key": "Blog",
+        "Label": "<_NSLocalizedStringResource>"
+      },
+      {
+        "Class": "WFTextInputParameter",
+        "Key": "Title",
+        "Label": "<_NSLocalizedStringResource>",
+        "Placeholder": "<_NSLocalizedStringResource>",
+        "TextAlignment": "Right"
+      },
+      {
+        "Class": "WFDynamicEnumerationParameter",
+        "Key": "Type",
+        "Label": "<_NSLocalizedStringResource>"
+      },
+      {
+        "Class": "WFDynamicEnumerationParameter",
+        "Key": "Format",
+        "Label": "<_NSLocalizedStringResource>"
+      },
+      {
+        "Class": "WFDynamicEnumerationParameter",
+        "Key": "Status",
+        "Label": "<_NSLocalizedStringResource>"
+      },
+      {
+        "Class": "WFDynamicTagFieldParameter",
+        "Key": "Categories",
+        "Label": "<_NSLocalizedStringResource>",
+        "Placeholder": "<_NSLocalizedStringResource>",
+        "TextAlignment": "Right"
+      },
+      {
+        "Class": "WFDynamicTagFieldParameter",
+        "Key": "Tags",
+        "Label": "<_NSLocalizedStringResource>",
+        "Placeholder": "<_NSLocalizedStringResource>",
+        "TextAlignment": "Right"
+      },
+      {
+        "Class": "WFExpandingParameter",
+        "Key": "Advanced",
+        "Label": "<_NSLocalizedStringResource>"
+      },
+      {
+        "Class": "WFSwitchParameter",
+        "Key": "AllowComments",
+        "Label": "<_NSLocalizedStringResource>",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "Advanced",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ]
+      },
+      {
+        "Class": "WFTextInputParameter",
+        "Key": "Slug",
+        "Label": "<_NSLocalizedStringResource>",
+        "Placeholder": "<_NSLocalizedStringResource>",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "Advanced",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ],
+        "TextAlignment": "Right"
+      },
+      {
+        "Class": "WFTextInputParameter",
+        "Key": "Excerpt",
+        "Label": "<_NSLocalizedStringResource>",
+        "Placeholder": "<_NSLocalizedStringResource>",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "Advanced",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ],
+        "TextAlignment": "Right"
+      },
+      {
+        "Class": "WFDateFieldParameter",
+        "Key": "Date",
+        "Label": "<_NSLocalizedStringResource>",
+        "Placeholder": "<_NSLocalizedStringResource>",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "Advanced",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ],
+        "ResultType": "String",
+        "TextAlignment": "Right"
+      },
+      {
+        "Class": "WFDynamicEnumerationParameter",
+        "Key": "Template",
+        "Label": "<_NSLocalizedStringResource>",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "Advanced",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ]
+      },
+      {
+        "Class": "WFVariablePickerParameter",
+        "Key": "ThumbnailImage",
+        "Label": "<_NSLocalizedStringResource>",
+        "Placeholder": "<_NSLocalizedStringResource>",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "Advanced",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ]
+      },
+      {
+        "Class": "WFExpandingParameter",
+        "Key": "ShowCustomFields",
+        "Label": "<_NSLocalizedStringResource>",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "Advanced",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ]
+      },
+      {
+        "AllowedValueTypes": [
+          0
+        ],
+        "Class": "WFDictionaryParameter",
+        "Key": "CustomFields",
+        "Label": "<_NSLocalizedStringResource>",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "Advanced",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          },
+          {
+            "WFParameterKey": "ShowCustomFields",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ]
+      },
+      {
+        "Class": "WFVariablePickerParameter",
+        "Key": "WFInput",
+        "Label": "<_NSLocalizedStringResource>",
+        "Placeholder": "<_NSLocalizedStringResource>"
+      }
+    ]
+  }
+}

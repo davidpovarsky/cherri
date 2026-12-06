@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-12-06T00:46:12.335856+00:00",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "writer_agent_id": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "owner": "/root/action_catalog",
+  "task": "1221196512324310",
+  "source": "/Users/m1/builds/cherri-next-wordpress-4343abda/source",
+  "base": "b635979e050bd58f23d14e4c928fe2eed276452e",
+  "before": {
+    "actions_builtin_wordpress.go": "18c0a9a07e84dfb4bf60c27a692c8f1f3b7be7f3bfecfd17f9d5444b20ceafb7",
+    "internal/language/analysis/analyzer.go": "91e663126171c08dafabedf6a50344698b51b2275386c80d8421899c534ba2ce",
+    "semantic_import_planner.go": "d63b31f2edfcd6ed843a76a381f4462b48beb083eb45dc94a01b961ff888bce6"
+  },
+  "after": {
+    "internal/language/analysis/analyzer.go": {
+      "sha256": "4edfce481002af738ca4824563d95ab5276bc8221b4cd2ffa185d7acdd6ad833",
+      "bytes": 78918
+    },
+    "semantic_import_planner.go": {
+      "sha256": "cb44f55e238a24941a410a04435b799dddaebb4c2245b09526ccbaf87821bc54",
+      "bytes": 130929
+    },
+    "internal/language/analysis/wordpress_reference_args.go": {
+      "sha256": "58985bbab49a0b066c4d515e3af0e9157c519f5d3655fbe7f09be91c840395d6",
+      "bytes": 775
+    }
+  },
+  "patch_sha256": "b3b2c18364e2f88b026140b3037acd5c19a6e3752a7c2be058e6967ff27f5a8d",
+  "gofmt_exit": 0,
+  "diff_check_exit": 0,
+  "scope": "Exact WordPress native ID, six string-state picker keys, only WFInput/ThumbnailImage reference guards before literal promotion; original Books/Trello provenance and generic serializers unchanged.",
+  "verification": "Read frozen source, producer RED receipt and current process state; no Go or native tests executed by handoff writer.",
+  "red_receipt_sha256": "2d1394ff7f491a5be302809c630d3b3307146b1a903cd07c51f4d4819060b00b",
+  "remaining": "Catalog owner to run original frozen assertions against this exact revision."
+}

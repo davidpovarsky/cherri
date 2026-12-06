@@ -1,0 +1,132 @@
+{
+  "at": "2026-12-06T00:31:19.160993+00:00",
+  "command": [
+    "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/bin/cherri-producer-02",
+    "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/wordpress-wire-20261206/original-dictionaries.cherri",
+    "--output",
+    "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/wordpress-wire-20261206/original-dictionaries.shortcut",
+    "--skip-sign"
+  ],
+  "exit": 0,
+  "binarySHA256": "e20976c7630741723c9ad97342d79cbef72ed536d156bcfd2125f67b2066e541",
+  "sourceSHA256": "7a06e83d10d71cbbc08b39e2a5af98afa4068f6cc6e694d46df2fab9a3b6737a",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runtimeExecuted": false,
+  "outputSHA256": "39794135334fab513bb9f861d72c8a93fdbf2c74a9d0290de109f30d8ac86346",
+  "actions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "CustomOutputName": "source",
+        "UUID": "1D76FC0C-B2CA-462C-8386-2FA7F6DC936F",
+        "WFTextActionText": "public synthetic value"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.dictionary",
+      "WFWorkflowActionParameters": {
+        "CustomOutputName": "plain",
+        "UUID": "64A02EF8-DC6F-4C6B-BEC3-851B6FC80D40",
+        "WFItems": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "alpha"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "text"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "empty"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": ""
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.dictionary",
+      "WFWorkflowActionParameters": {
+        "CustomOutputName": "dynamic",
+        "UUID": "C8F30945-EE3F-46F6-8125-B7C2BAF59AFF",
+        "WFItems": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "unicode"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "\ud83e\uddea {source}"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.dictionary",
+      "WFWorkflowActionParameters": {
+        "CustomOutputName": "numeric",
+        "UUID": "0FE5C6A9-D34A-41DA-9CF5-C6FD891CD69F",
+        "WFItems": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 3,
+                "WFKey": {
+                  "Value": {
+                    "string": "count"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "1"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.nothing"
+    }
+  ]
+}

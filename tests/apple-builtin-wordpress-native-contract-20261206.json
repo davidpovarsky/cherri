@@ -1,0 +1,490 @@
+{
+  "schema": "cherri-wordpress-native-contract/1",
+  "base_commit": "b635979e050bd58f23d14e4c928fe2eed276452e",
+  "callable": "postToWordPress",
+  "native_identifier": "is.workflow.actions.wordpress.post",
+  "native_class": "WFWordPressPostAction",
+  "provider": "WFBundledActionProvider",
+  "app_intent_descriptor": null,
+  "runtime_executed": false,
+  "catalog_entry": {
+    "name": "postToWordPress",
+    "shortcutIdentifier": "is.workflow.actions.wordpress.post",
+    "title": "Post to WordPress",
+    "description": "Creates a WordPress post from a content reference and returns its native URL. Optional fields remain absent when omitted. Account and blog are supplied literal values; postType, format, status, categories, tags and template accept opaque text or native references. advanced and showCustomFields are literal Boolean controls; fields are preserved even when a control is false or absent. customFields accepts a flat literal dictionary of text values. Requires WordPress access in Shortcuts.",
+    "category": "sharing",
+    "subcategory": "WordPress",
+    "parameters": [
+      {
+        "name": "content",
+        "key": "WFInput",
+        "type": "variable"
+      },
+      {
+        "name": "title",
+        "key": "Title",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "name": "account",
+        "key": "WFAccount",
+        "type": "text",
+        "optional": true,
+        "literal": true
+      },
+      {
+        "name": "blog",
+        "key": "Blog",
+        "type": "text",
+        "optional": true,
+        "literal": true
+      },
+      {
+        "name": "postType",
+        "key": "Type",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "name": "format",
+        "key": "Format",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "name": "status",
+        "key": "Status",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "name": "categories",
+        "key": "Categories",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "name": "tags",
+        "key": "Tags",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "name": "advanced",
+        "key": "Advanced",
+        "type": "bool",
+        "optional": true,
+        "literal": true
+      },
+      {
+        "name": "allowComments",
+        "key": "AllowComments",
+        "type": "bool",
+        "optional": true
+      },
+      {
+        "name": "slug",
+        "key": "Slug",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "name": "excerpt",
+        "key": "Excerpt",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "name": "date",
+        "key": "Date",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "name": "template",
+        "key": "Template",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "name": "featuredImage",
+        "key": "ThumbnailImage",
+        "type": "variable",
+        "optional": true
+      },
+      {
+        "name": "showCustomFields",
+        "key": "ShowCustomFields",
+        "type": "bool",
+        "optional": true,
+        "literal": true
+      },
+      {
+        "name": "customFields",
+        "key": "CustomFields",
+        "type": "dictionary",
+        "optional": true,
+        "literal": true
+      }
+    ],
+    "outputType": "variable",
+    "builtin": true,
+    "insertionSnippet": "postToWordPress(<#content#>)"
+  },
+  "parameters": [
+    {
+      "name": "content",
+      "key": "WFInput",
+      "type": "variable",
+      "observed_native_parameter": {
+        "class": "WFVariablePickerParameter",
+        "default": null,
+        "key": "WFInput",
+        "stateClass": "WFVariableParameterState",
+        "variableTypes": [
+          "CurrentApp",
+          "Clipboard",
+          "Variable",
+          "DeviceDetails",
+          "TriggerOutput",
+          "ExtensionInput",
+          "ActionOutput",
+          "CurrentDate"
+        ]
+      }
+    },
+    {
+      "name": "title",
+      "key": "Title",
+      "type": "text",
+      "optional": true,
+      "observed_native_parameter": {
+        "class": "WFTextInputParameter",
+        "default": null,
+        "key": "Title",
+        "stateClass": "WFVariableStringParameterState",
+        "variableTypes": [
+          "CurrentApp",
+          "Clipboard",
+          "Ask",
+          "Variable",
+          "DeviceDetails",
+          "TriggerOutput",
+          "ExtensionInput",
+          "ActionOutput",
+          "CurrentDate"
+        ]
+      }
+    },
+    {
+      "name": "account",
+      "key": "WFAccount",
+      "type": "text",
+      "optional": true,
+      "literal": true,
+      "observed_native_parameter": {
+        "class": "WFAccountPickerParameter",
+        "default": null,
+        "key": "WFAccount",
+        "stateClass": "WFStringSubstitutableState",
+        "variableTypes": []
+      }
+    },
+    {
+      "name": "blog",
+      "key": "Blog",
+      "type": "text",
+      "optional": true,
+      "literal": true,
+      "observed_native_parameter": {
+        "class": "WFDynamicEnumerationParameter",
+        "default": null,
+        "key": "Blog",
+        "stateClass": "WFStringSubstitutableState",
+        "variableTypes": []
+      }
+    },
+    {
+      "name": "postType",
+      "key": "Type",
+      "type": "text",
+      "optional": true,
+      "observed_native_parameter": {
+        "class": "WFDynamicEnumerationParameter",
+        "default": null,
+        "key": "Type",
+        "stateClass": "WFStringSubstitutableState",
+        "variableTypes": [
+          "Ask",
+          "ActionOutput",
+          "Variable",
+          "TriggerOutput",
+          "ExtensionInput"
+        ]
+      }
+    },
+    {
+      "name": "format",
+      "key": "Format",
+      "type": "text",
+      "optional": true,
+      "observed_native_parameter": {
+        "class": "WFDynamicEnumerationParameter",
+        "default": null,
+        "key": "Format",
+        "stateClass": "WFStringSubstitutableState",
+        "variableTypes": [
+          "Ask",
+          "ActionOutput",
+          "Variable",
+          "TriggerOutput",
+          "ExtensionInput"
+        ]
+      }
+    },
+    {
+      "name": "status",
+      "key": "Status",
+      "type": "text",
+      "optional": true,
+      "observed_native_parameter": {
+        "class": "WFDynamicEnumerationParameter",
+        "default": null,
+        "key": "Status",
+        "stateClass": "WFStringSubstitutableState",
+        "variableTypes": [
+          "Ask",
+          "ActionOutput",
+          "Variable",
+          "TriggerOutput",
+          "ExtensionInput"
+        ]
+      }
+    },
+    {
+      "name": "categories",
+      "key": "Categories",
+      "type": "text",
+      "optional": true,
+      "observed_native_parameter": {
+        "class": "WFDynamicTagFieldParameter",
+        "default": null,
+        "key": "Categories",
+        "stateClass": "WFStringSubstitutableState",
+        "variableTypes": [
+          "Ask",
+          "ActionOutput",
+          "Variable",
+          "TriggerOutput",
+          "ExtensionInput"
+        ]
+      }
+    },
+    {
+      "name": "tags",
+      "key": "Tags",
+      "type": "text",
+      "optional": true,
+      "observed_native_parameter": {
+        "class": "WFDynamicTagFieldParameter",
+        "default": null,
+        "key": "Tags",
+        "stateClass": "WFStringSubstitutableState",
+        "variableTypes": [
+          "Ask",
+          "ActionOutput",
+          "Variable",
+          "TriggerOutput",
+          "ExtensionInput"
+        ]
+      }
+    },
+    {
+      "name": "advanced",
+      "key": "Advanced",
+      "type": "bool",
+      "optional": true,
+      "literal": true,
+      "observed_native_parameter": {
+        "class": "WFExpandingParameter",
+        "default": null,
+        "key": "Advanced",
+        "stateClass": "WFNumberParameterState",
+        "variableTypes": []
+      }
+    },
+    {
+      "name": "allowComments",
+      "key": "AllowComments",
+      "type": "bool",
+      "optional": true,
+      "observed_native_parameter": {
+        "class": "WFSwitchParameter",
+        "default": null,
+        "key": "AllowComments",
+        "stateClass": "WFBooleanSubstitutableState",
+        "variableTypes": [
+          "Ask",
+          "ActionOutput",
+          "Variable",
+          "TriggerOutput",
+          "ExtensionInput"
+        ]
+      }
+    },
+    {
+      "name": "slug",
+      "key": "Slug",
+      "type": "text",
+      "optional": true,
+      "observed_native_parameter": {
+        "class": "WFTextInputParameter",
+        "default": null,
+        "key": "Slug",
+        "stateClass": "WFVariableStringParameterState",
+        "variableTypes": [
+          "CurrentApp",
+          "Clipboard",
+          "Ask",
+          "Variable",
+          "DeviceDetails",
+          "TriggerOutput",
+          "ExtensionInput",
+          "ActionOutput",
+          "CurrentDate"
+        ]
+      }
+    },
+    {
+      "name": "excerpt",
+      "key": "Excerpt",
+      "type": "text",
+      "optional": true,
+      "observed_native_parameter": {
+        "class": "WFTextInputParameter",
+        "default": null,
+        "key": "Excerpt",
+        "stateClass": "WFVariableStringParameterState",
+        "variableTypes": [
+          "CurrentApp",
+          "Clipboard",
+          "Ask",
+          "Variable",
+          "DeviceDetails",
+          "TriggerOutput",
+          "ExtensionInput",
+          "ActionOutput",
+          "CurrentDate"
+        ]
+      }
+    },
+    {
+      "name": "date",
+      "key": "Date",
+      "type": "text",
+      "optional": true,
+      "observed_native_parameter": {
+        "class": "WFDateFieldParameter",
+        "default": null,
+        "key": "Date",
+        "stateClass": "WFDateFieldParameterState",
+        "variableTypes": [
+          "CurrentApp",
+          "Clipboard",
+          "Ask",
+          "Variable",
+          "DeviceDetails",
+          "TriggerOutput",
+          "ExtensionInput",
+          "ActionOutput",
+          "CurrentDate"
+        ]
+      }
+    },
+    {
+      "name": "template",
+      "key": "Template",
+      "type": "text",
+      "optional": true,
+      "observed_native_parameter": {
+        "class": "WFDynamicEnumerationParameter",
+        "default": null,
+        "key": "Template",
+        "stateClass": "WFStringSubstitutableState",
+        "variableTypes": [
+          "Ask",
+          "ActionOutput",
+          "Variable",
+          "TriggerOutput",
+          "ExtensionInput"
+        ]
+      }
+    },
+    {
+      "name": "featuredImage",
+      "key": "ThumbnailImage",
+      "type": "variable",
+      "optional": true,
+      "observed_native_parameter": {
+        "class": "WFVariablePickerParameter",
+        "default": null,
+        "key": "ThumbnailImage",
+        "stateClass": "WFVariableParameterState",
+        "variableTypes": [
+          "CurrentApp",
+          "Clipboard",
+          "Variable",
+          "DeviceDetails",
+          "TriggerOutput",
+          "ExtensionInput",
+          "ActionOutput",
+          "CurrentDate"
+        ]
+      }
+    },
+    {
+      "name": "showCustomFields",
+      "key": "ShowCustomFields",
+      "type": "bool",
+      "optional": true,
+      "literal": true,
+      "observed_native_parameter": {
+        "class": "WFExpandingParameter",
+        "default": null,
+        "key": "ShowCustomFields",
+        "stateClass": "WFNumberParameterState",
+        "variableTypes": []
+      }
+    },
+    {
+      "name": "customFields",
+      "key": "CustomFields",
+      "type": "dictionary",
+      "optional": true,
+      "literal": true,
+      "observed_native_parameter": {
+        "class": "WFDictionaryParameter",
+        "default": null,
+        "key": "CustomFields",
+        "stateClass": "WFDictionaryParameterState",
+        "variableTypes": [
+          "CurrentApp",
+          "Clipboard",
+          "Ask",
+          "Variable",
+          "DeviceDetails",
+          "TriggerOutput",
+          "ExtensionInput",
+          "ActionOutput",
+          "CurrentDate"
+        ]
+      }
+    }
+  ],
+  "native_metadata_sha256": "b60fa140e4ea7e928a49c01dac67089ba90e695c7b374d5880244363115815a2",
+  "native_definition_sha256": "5ff29895b115658d7e39f6d1b5f24076a2bbf1c8684f5db4b7e0d39f5ef60388",
+  "native_parameter_definitions_sha256": "4fdc7485128fb15aab0062e0fe837119f4ee9fc5f17a5caed729e5e17c6bd706",
+  "empty_custom_fields_contract": "Exact CustomFields empty literal uses original explicit empty WFDictionaryFieldValueItems wrapper. Original missing-items Value:{} is preserved by exact import fallback; Apple serialized that earlier form to null.",
+  "qualification_union_sha256": "474442d42409ba68a40e0a457cdc7082c1b59615794ae04b29543532b3a14f86"
+}

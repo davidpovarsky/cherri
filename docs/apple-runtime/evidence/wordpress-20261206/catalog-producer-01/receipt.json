@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-06T00:42:15.938403+00:00",
+  "commands": [
+    {
+      "name": "build",
+      "argv": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "build",
+        "-mod=readonly",
+        "-p=1",
+        "-o",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-producer-01",
+        "."
+      ],
+      "exit": 0
+    },
+    {
+      "name": "catalog",
+      "argv": [
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-producer-01",
+        "--actions-json"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "registry",
+      "argv": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "run",
+        "-mod=readonly",
+        "-p=1",
+        "./tools/language-schema",
+        "--catalog-file=/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/catalog-producer-01/catalog.stdout"
+      ],
+      "exit": 0
+    }
+  ],
+  "binary_sha256": "59d8d5d6de20ccb121593bb0f7794041a1625f8666845490ff1bbfed7e63d497",
+  "catalog_entries": 588,
+  "files": {
+    "catalog.stdout": {
+      "sha256": "3c45693171c1c3d5402e449cc9bac82183b138e3e877f55b5dc338580c2491cd",
+      "bytes": 300854
+    },
+    "registry.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "registry.stdout": {
+      "sha256": "7a012b604053514dbc70a12313d62a7a445787ee719d17b2482e861d4020667d",
+      "bytes": 107
+    },
+    "catalog.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "schema_sha256": "b1b465c6549083c61f61f11143deb636fe709e16b70e3a45f43fb9fc6c268466"
+}

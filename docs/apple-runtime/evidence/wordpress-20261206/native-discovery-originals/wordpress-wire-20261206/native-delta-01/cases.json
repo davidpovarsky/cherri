@@ -1,0 +1,58 @@
+[
+  {
+    "name": "literal_content",
+    "params": {
+      "WFInput": "public synthetic content",
+      "ThumbnailImage": "public synthetic image label"
+    },
+    "id": "is.workflow.actions.wordpress.post"
+  },
+  {
+    "name": "text_carrier_content",
+    "params": {
+      "WFInput": {
+        "Value": {
+          "string": "public synthetic content"
+        },
+        "WFSerializationType": "WFTextTokenString"
+      }
+    },
+    "id": "is.workflow.actions.wordpress.post"
+  },
+  {
+    "name": "dynamic_account_blog",
+    "params": {
+      "WFAccount": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "Blog": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    },
+    "id": "is.workflow.actions.wordpress.post"
+  },
+  {
+    "name": "dynamic_expanders",
+    "params": {
+      "Advanced": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "ShowCustomFields": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    },
+    "id": "is.workflow.actions.wordpress.post"
+  }
+]

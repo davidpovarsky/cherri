@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-06T00:50:21.067938+00:00",
+  "command": [
+    "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/bin/cherri-producer-02",
+    "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/original-empty-dictionary-01/original-empty.cherri",
+    "--output",
+    "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/original-empty-dictionary-01/original-empty.shortcut",
+    "--skip-sign"
+  ],
+  "exit": 0,
+  "binary_sha256": "e20976c7630741723c9ad97342d79cbef72ed536d156bcfd2125f67b2066e541",
+  "original_source_commit": "b635979e050bd58f23d14e4c928fe2eed276452e",
+  "files": {
+    "original-empty.cherri": {
+      "sha256": "6134a7cb9bc54c4ec920ddff96e573aa4018fb5b1ff3d6a447922a8a331e3790",
+      "bytes": 101
+    },
+    "stdout.original": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stderr.original": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "original-empty_unsigned.shortcut": {
+      "sha256": "9793df62aa2130216e07680a615b575e301af862ea67f196cc6dc64e67af70bb",
+      "bytes": 2639
+    }
+  },
+  "original_dictionary": {
+    "Value": {
+      "WFDictionaryFieldValueItems": []
+    },
+    "WFSerializationType": "WFDictionaryFieldValue"
+  }
+}

@@ -1,0 +1,5 @@
+shortcut "Synthetic original empty parameter" {
+target: "macos"
+minVersion: "27.0"
+}
+downloadURL("https://example.invalid/", headers: {})

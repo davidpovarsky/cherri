@@ -1,0 +1,124 @@
+{
+  "started": "2026-12-06T00:55:16.951181+00:00",
+  "source_pins": {
+    "actions_builtin_wordpress.go": "22ff399a6c4ec019f02e54cb9439947b1e93bdfe5ad7a7e5d04d991c473ba7d8",
+    "actions_std.go": "59138fd6eb2a7974e7f2e472000ac7ba196a86471fa414d475731d25592748de",
+    "action.go": "502c7c706499b3739036319d6f8d669148cae60471d5e1aba77b16c05f645a43",
+    "text_parameter_codec.go": "24b1eefa5f22271f7cb90d87c9a38f067755e2967977b42b76d60272a419435c",
+    "internal/language/analysis/analyzer.go": "4edfce481002af738ca4824563d95ab5276bc8221b4cd2ffa185d7acdd6ad833",
+    "internal/language/analysis/wordpress_reference_args.go": "58985bbab49a0b066c4d515e3af0e9157c519f5d3655fbe7f09be91c840395d6",
+    "semantic_import_planner.go": "cb44f55e238a24941a410a04435b799dddaebb4c2245b09526ccbaf87821bc54",
+    "internal/language/schema/generated_registry.go": "b1b465c6549083c61f61f11143deb636fe709e16b70e3a45f43fb9fc6c268466",
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+    "language_backend_adapter.go": "70ec91455015c8490f2863b9057be38eb7e43ce5711b4f7baa7696e9ddf514cb",
+    "language_typed_literal_adapter.go": "338e98666f9b8a5534345824b4c06625279b66e28c1b00fe21cab7388b425a80",
+    "shortcutgen.go": "90a808dcbbbba1cd2df8f26a1d899af8aefe28a8731425a0397245327d108770",
+    "wordpress_native_test.go": "85c9b1e9e804677d3a308230fd2e53e0a4b3aea5600ef96227db6ab66efd8c01"
+  },
+  "runtime_executed": false,
+  "commands": [
+    {
+      "name": "build",
+      "argv": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "build",
+        "-mod=readonly",
+        "-p=1",
+        "-o",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+        "."
+      ],
+      "started": "2026-12-06T00:55:16.951303+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T00:55:21.094179+00:00"
+    },
+    {
+      "name": "catalog",
+      "argv": [
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+        "--actions-json"
+      ],
+      "started": "2026-12-06T00:55:21.128540+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T00:55:21.764227+00:00"
+    },
+    {
+      "name": "schema-verify",
+      "argv": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "run",
+        "-mod=readonly",
+        "-p=1",
+        "./tools/language-schema",
+        "--catalog-file=/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-05/catalog.stdout",
+        "--verify-generated"
+      ],
+      "started": "2026-12-06T00:55:21.766049+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T00:55:22.350827+00:00"
+    },
+    {
+      "name": "compile-full-v2",
+      "argv": [
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-full-v2-20261206.cherri",
+        "--output",
+        "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-05/full-v2.shortcut",
+        "--skip-sign"
+      ],
+      "started": "2026-12-06T00:55:22.379136+00:00",
+      "exit": 0,
+      "finished": "2026-12-06T00:55:22.551076+00:00"
+    }
+  ],
+  "binary_sha256": "9801ca7763c09529fa46ac90932f13772b099710015ea05d0d9f030078dc6c24",
+  "catalog": {
+    "entries": 588,
+    "prior_entries_exact": 587,
+    "new_names": [
+      "postToWordPress"
+    ]
+  },
+  "status": "FAIL",
+  "error": "[Errno 2] No such file or directory: '/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-05/full-v2_unsigned.shortcut'",
+  "finished": "2026-12-06T00:55:22.553184+00:00",
+  "changed_source_files": [],
+  "files": {
+    "catalog.stdout": {
+      "sha256": "3c45693171c1c3d5402e449cc9bac82183b138e3e877f55b5dc338580c2491cd",
+      "bytes": 300854
+    },
+    "compile-full-v2.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "schema-verify.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "schema-verify.stdout": {
+      "sha256": "ef03b7be992784093a638f4565b3281a809f76abe47162c1381b981d23e79fda",
+      "bytes": 115
+    },
+    "compile-full-v2.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "catalog.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "commands.partial.json": {
+      "sha256": "945b10273519ce198e832a6563a5bcec15e7b922b415156d3b694522e9e86006",
+      "bytes": 1631
+    }
+  }
+}

@@ -1,0 +1,61 @@
+[
+  {
+    "name": "compile-full-legacy",
+    "argv": [
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-full-legacy-20261206.cherri",
+      "--skip-sign",
+      "--legacy"
+    ],
+    "started": "2026-12-06T00:57:46.888655+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T00:57:46.983189+00:00"
+  },
+  {
+    "name": "compile-dynamic-v2",
+    "argv": [
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-dynamic-v2-20261206.cherri",
+      "--skip-sign"
+    ],
+    "started": "2026-12-06T00:57:46.984313+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T00:57:47.081073+00:00"
+  },
+  {
+    "name": "compile-workflow-v2",
+    "argv": [
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-workflow-v2-20261206.cherri",
+      "--skip-sign"
+    ],
+    "started": "2026-12-06T00:57:47.083258+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T00:57:47.144625+00:00"
+  },
+  {
+    "name": "compile-boundaries-v2",
+    "argv": [
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/bin/cherri-wordpress-final",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/source/tests/apple-builtin-wordpress-boundaries-v2-20261206.cherri",
+      "--skip-sign"
+    ],
+    "started": "2026-12-06T00:57:47.148173+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T00:57:47.214954+00:00"
+  },
+  {
+    "name": "native",
+    "argv": [
+      "/usr/bin/osascript",
+      "-l",
+      "JavaScript",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-06/probe.js",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-06/cases.json",
+      "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-06/native-output.json"
+    ],
+    "started": "2026-12-06T00:57:47.220637+00:00",
+    "exit": 0,
+    "finished": "2026-12-06T00:57:47.824148+00:00"
+  }
+]

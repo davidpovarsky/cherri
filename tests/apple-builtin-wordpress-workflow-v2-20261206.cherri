@@ -1,0 +1,9 @@
+shortcut "Synthetic WordPress qualification" {
+target: "macos"
+minVersion: "27.0"
+}
+let content = text("Synthetic post content")
+let option = text("opaque-picker-value")
+let image = getVariable(ShortcutInput)
+let post = postToWordPress(content, title: "Synthetic title", postType: option, format: option, status: option, categories: option, tags: option, template: option, featuredImage: image)
+getVariable(post)

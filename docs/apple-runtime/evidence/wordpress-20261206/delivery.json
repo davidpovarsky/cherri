@@ -1,0 +1,14 @@
+{
+  "schema": "cherri-wordpress-delivery/1",
+  "utc": "2026-12-06T01:20:04.475738+00:00",
+  "base_commit": "b635979e050bd58f23d14e4c928fe2eed276452e",
+  "source_unchanged_since_peer": true,
+  "independent_peer_sha256": "e55e2a78fe4bb2c600a152923aeb2abe8b30466bc40b051b6a4190855d87b0c2",
+  "qualification_sha256": "cd0d1eba6affadd070e0f5765009716c156ce04d012d2fec32c51dd3cb139997",
+  "pre_peer_manifest_sha256": "73219af12e51d84c718becc567b827d4c089f57b1025ecce3dc94f1b016b1abe",
+  "prior_catalog_sha256": "61fced8beb083a8f33a64ccf876b92d245bdb7cb13e31eeec51748a647a85032",
+  "prior_catalog_count": 587,
+  "final_catalog_count": 588,
+  "acceptance": "Scoped source and retained incremental qualification only;512 named accepted/376 strict;native5 earlier cases43states plus1 repaired case6states. No provider/account/UI/fullCI/release acceptance.",
+  "cli_output_path_note": "Original file-form --output <path> attempt wrote beside source and remains retained. Compiler owner read-only triage identifies original args-parser equals-value syntax (--output=<path>); separate compile subcommand supports space-value. This was not diagnosed as a product defect and no replay or product fix was made."
+}

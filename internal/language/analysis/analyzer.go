@@ -1826,6 +1826,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 			a.loopResultCountBody = schema.LoopResultItemsCountBody(call, actionSchema)
 			a.checkTrelloReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			a.checkEvernoteReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
+			a.checkWordPressReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			argType := unwrapDynamicOptional(a.analyzeSetupArgument(actionSchema, primParam, call.PrimaryArg, scope, callName))
 			a.loopResultCountBody = previousLoopResultBody
 			if isVoidValue(argType) {
@@ -1904,6 +1905,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 
 		a.checkTrelloReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		a.checkEvernoteReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
+		a.checkWordPressReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		argType := unwrapDynamicOptional(a.analyzeSetupArgument(actionSchema, param, nArg.Value, scope, callName))
 		if isVoidValue(argType) {
 			a.error(CodeArgumentType, nArg.Value.NodeSpan(), "Void cannot be passed as an argument value")
@@ -2184,6 +2186,11 @@ func isAttachmentCapableTextParamSchema(appleIdentifier, wireKey string, expr sy
 		}
 	case "is.workflow.actions.evernote.append":
 		return wireKey == "WFEvernoteWriteMode" && isReferenceLikeExpr(expr)
+	case "is.workflow.actions.wordpress.post":
+		switch wireKey {
+		case "Type", "Format", "Status", "Categories", "Tags", "Template":
+			return isReferenceLikeExpr(expr)
+		}
 	case "is.workflow.actions.trello.add.list":
 		return wireKey == "WFTrelloPosition" && isReferenceLikeExpr(expr)
 	case "is.workflow.actions.trello.add.card":

@@ -1,0 +1,75 @@
+{
+  "command": [
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/wordpress-definition-20261206/probe.js",
+    "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/wordpress-definition-20261206/definition.json"
+  ],
+  "exit": 0,
+  "probeSHA256": "82d081692dbdaee0c1970fb7f0703377655a914468e902bee529694c528b7fe6",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runtimeExecuted": false,
+  "outputSHA256": "5ff29895b115658d7e39f6d1b5f24076a2bbf1c8684f5db4b7e0d39f5ef60388",
+  "definition": {
+    "definition": {
+      "ActionClass": "WFWordPressPostAction",
+      "AppDefinition": {
+        "BundleIdentifier": "org.wordpress",
+        "Name": "WordPress",
+        "TeamIdentifier": "PZYM8XX95Q"
+      },
+      "Description": "<WFActionDescriptionDefinition>",
+      "FillingProvider": "WFBundledActionProvider",
+      "Input": {
+        "Multiple": true,
+        "ParameterKey": "WFInput",
+        "Required": true,
+        "Types": [
+          "WFRichTextContentItem",
+          "WFStringContentItem",
+          "WFImageContentItem"
+        ]
+      },
+      "Name": "<_NSLocalizedStringResource>",
+      "Output": {
+        "DisclosureLevel": "Public",
+        "Multiple": false,
+        "OutputName": "<_NSLocalizedStringResource>",
+        "Types": [
+          "NSURL"
+        ]
+      },
+      "Parameters": [
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>",
+        "<WFParameterDefinition>"
+      ],
+      "ParameterSummary": "<WFParameterSummary>",
+      "RequiredResources": [
+        {
+          "WFAccountClass": "WFWordPressAccount",
+          "WFResourceClass": "WFAccountAccessResource"
+        },
+        "WFRemoteServerAccessResource"
+      ]
+    },
+    "identifier": "is.workflow.actions.wordpress.post"
+  }
+}

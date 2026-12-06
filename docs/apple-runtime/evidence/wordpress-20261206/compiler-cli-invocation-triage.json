@@ -1,0 +1,57 @@
+{
+  "schema": "cherri-cli-invocation-triage/1",
+  "reviewer_agent": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "observation_receipt": {
+    "path": "/Users/m1/builds/cherri-next-wordpress-4343abda/evidence/final-producer-native-05/receipt.json",
+    "sha256": "2a877bf8a51b5719aa9c8988ae58fd056ddc9d36631cb7afe8e7a022bef762f6"
+  },
+  "source_base": "b635979e050bd58f23d14e4c928fe2eed276452e",
+  "verified_original_cli_pins": {
+    "args.go": {
+      "sha256": "46915519af85d5c79271fc03beda6363c68ccf1872756d2b6db61b448bd1a96a",
+      "bytes": 7244
+    },
+    "main.go": {
+      "sha256": "d718f7894c7e1a5760143c625d512f89752e96ed6e096b769d023fe797ed699c",
+      "bytes": 11647
+    },
+    "language_cli_adapter.go": {
+      "sha256": "94b4fd6ab51b679de2dc0a24dce867a6f4fc23a7fa158be5f96d0da7718d2058",
+      "bytes": 15964
+    },
+    "language_emit_adapter.go": {
+      "sha256": "f42cdf1c287bd646575c5852c170f0c5aebe57885e70c9fcfa8246ffa8b48d30",
+      "bytes": 17942
+    },
+    "go.mod": {
+      "sha256": "34c29861931deaf11572abd63be752e5edbad045fad721f9d7c7b33dce016f53",
+      "bytes": 1752,
+      "parser_dependency": [
+        "require github.com/electrikmilk/args-parser v1.1.3"
+      ]
+    }
+  },
+  "original_cached_parser": {
+    "version": "github.com/electrikmilk/args-parser v1.1.3",
+    "sha256": "704d13c236e9f1ed7e46f13a7f9112ec53a9245dcf3c58a61cb6142cf21f16e0"
+  },
+  "classification": "SOURCE_SUPPORTED_OPERATOR_FLAG_FORM_AND_EXPECTED_DESTINATION_MISMATCH",
+  "findings": [
+    "The retained argv uses file form <file.cherri> --output <path> --skip-sign, not --unsigned and not the compile subcommand.",
+    "Original args-parser v1.1.3 binds values only from equals-form arguments; its usage printer advertises --output=. The separate path is stored as another empty key, so main.go observes output present but its value empty.",
+    "The compile subcommand in language_cli_adapter.go independently accepts both --output=<path> and --output <path>. Its space-value handling does not apply to the plain file form.",
+    "CompileFileV2 writes a nonempty explicit unsigned destination exactly as supplied. It does not append _unsigned to that explicit path. Only the empty-destination path writes source-sibling default artifacts.",
+    "The observed source-sibling output and exit0 are consistent with the original argv parser. No compiler behavior defect is established by this observation."
+  ],
+  "source_supported_invocations": [
+    "cherri source.cherri --output=/exact/destination.shortcut --skip-sign",
+    "cherri compile source.cherri --output /exact/destination.shortcut --skip-sign"
+  ],
+  "limits": [
+    "Read-only source/receipt triage only. No CLI process, compiler, test, native action or corrected invocation was executed by reviewer.",
+    "Original failed producer receipt and all actual outputs remain unchanged. This clarification does not turn that producer attempt into success.",
+    "No change to args.go, dependency parser, CLI pipeline or WordPress source/test packet is requested."
+  ],
+  "utc": "2026-12-06T01:19:48.651115+00:00"
+}
