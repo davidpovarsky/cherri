@@ -1,0 +1,13 @@
+// Synthetic wire qualification only; compiling does not execute Mail actions.
+archiveMailMessages(ShortcutInput)
+composeMailDraft(ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput)
+deleteMailDrafts(ShortcutInput)
+deleteMailMessages(ShortcutInput)
+forwardMailMessage(ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput)
+replyToMailMessage(ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput)
+saveMailDraft(ShortcutInput)
+sendMailDraft(ShortcutInput, ShortcutInput)
+sendMailMessage(ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput)
+setMailMessageRead(ShortcutInput, ShortcutInput)
+unsubscribeMailMessages(ShortcutInput)
+updateMailMessages(ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput, ShortcutInput)

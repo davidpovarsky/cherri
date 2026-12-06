@@ -1,0 +1,1207 @@
+{
+  "actionExecution" : "NOT_RUN",
+  "dateObservations" : [
+
+  ],
+  "entityQuery" : "NOT_RUN",
+  "MailLaunch" : "NOT_REQUESTED",
+  "nativeActions" : [
+
+  ],
+  "recipientObservations" : [
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "to",
+      "name" : "ActionOutput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "to",
+      "name" : "ExtensionInput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "to",
+      "name" : "Variable",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : false,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : [
+
+      ],
+      "key" : "to",
+      "name" : "raw-empty-array",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "stateClass" : "WFEmailAddressSubstitutableState"
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "key" : "to",
+      "name" : "original-emailAddress-literal-carrier",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "cc",
+      "name" : "ActionOutput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "cc",
+      "name" : "ExtensionInput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "cc",
+      "name" : "Variable",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : false,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : [
+
+      ],
+      "key" : "cc",
+      "name" : "raw-empty-array",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "stateClass" : "WFEmailAddressSubstitutableState"
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "key" : "cc",
+      "name" : "original-emailAddress-literal-carrier",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "bcc",
+      "name" : "ActionOutput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "bcc",
+      "name" : "ExtensionInput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "bcc",
+      "name" : "Variable",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : false,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : [
+
+      ],
+      "key" : "bcc",
+      "name" : "raw-empty-array",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "stateClass" : "WFEmailAddressSubstitutableState"
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "input" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "key" : "bcc",
+      "name" : "original-emailAddress-literal-carrier",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "to",
+      "name" : "ActionOutput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "to",
+      "name" : "ExtensionInput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "to",
+      "name" : "Variable",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : false,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : [
+
+      ],
+      "key" : "to",
+      "name" : "raw-empty-array",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "stateClass" : "WFEmailAddressSubstitutableState"
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "key" : "to",
+      "name" : "original-emailAddress-literal-carrier",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "cc",
+      "name" : "ActionOutput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "cc",
+      "name" : "ExtensionInput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "cc",
+      "name" : "Variable",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : false,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : [
+
+      ],
+      "key" : "cc",
+      "name" : "raw-empty-array",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "stateClass" : "WFEmailAddressSubstitutableState"
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "key" : "cc",
+      "name" : "original-emailAddress-literal-carrier",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "bcc",
+      "name" : "ActionOutput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "bcc",
+      "name" : "ExtensionInput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "bcc",
+      "name" : "Variable",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : false,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : [
+
+      ],
+      "key" : "bcc",
+      "name" : "raw-empty-array",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "stateClass" : "WFEmailAddressSubstitutableState"
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "input" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "key" : "bcc",
+      "name" : "original-emailAddress-literal-carrier",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "to",
+      "name" : "ActionOutput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "to",
+      "name" : "ExtensionInput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "to",
+      "name" : "Variable",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : false,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : [
+
+      ],
+      "key" : "to",
+      "name" : "raw-empty-array",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "stateClass" : "WFEmailAddressSubstitutableState"
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "key" : "to",
+      "name" : "original-emailAddress-literal-carrier",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "cc",
+      "name" : "ActionOutput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "cc",
+      "name" : "ExtensionInput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "cc",
+      "name" : "Variable",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : false,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : [
+
+      ],
+      "key" : "cc",
+      "name" : "raw-empty-array",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "stateClass" : "WFEmailAddressSubstitutableState"
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "key" : "cc",
+      "name" : "original-emailAddress-literal-carrier",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "bcc",
+      "name" : "ActionOutput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "OutputName" : "Stored Content",
+          "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "bcc",
+      "name" : "ExtensionInput",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "key" : "bcc",
+      "name" : "Variable",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "Type" : "Variable",
+          "VariableName" : "MailFixtureValue"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    },
+    {
+      "accepted" : false,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : [
+
+      ],
+      "key" : "bcc",
+      "name" : "raw-empty-array",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "stateClass" : "WFEmailAddressSubstitutableState"
+    },
+    {
+      "accepted" : true,
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "input" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "key" : "bcc",
+      "name" : "original-emailAddress-literal-carrier",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "route" : "whole-parameter-state",
+      "serialized" : {
+        "Value" : {
+          "WFContactFieldValues" : [
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-first@example.invalid"
+              }
+            },
+            {
+              "EntryType" : 2,
+              "SerializedEntry" : {
+                "link.contentkit.emailaddress" : "mail-second@example.invalid"
+              }
+            }
+          ]
+        },
+        "WFSerializationType" : "WFContactFieldValue"
+      },
+      "stateClass" : "WFEmailAddressSubstitutableState",
+      "valid" : true
+    }
+  ],
+  "schemaVersion" : 1,
+  "scope" : "Mail whole recipient fields and actual ShowWhenRun parameter metadata",
+  "showWhenRunObservations" : [
+
+  ],
+  "status" : "IN_PROGRESS"
+}

@@ -1,0 +1,19 @@
+{
+  "Value": {
+    "WFContactFieldValues": [
+      {
+        "EntryType": 2,
+        "SerializedEntry": {
+          "link.contentkit.emailaddress": "mail-first@example.invalid"
+        }
+      },
+      {
+        "EntryType": 2,
+        "SerializedEntry": {
+          "link.contentkit.emailaddress": "mail-second@example.invalid"
+        }
+      }
+    ]
+  },
+  "WFSerializationType": "WFContactFieldValue"
+}

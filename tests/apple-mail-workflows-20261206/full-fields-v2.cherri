@@ -1,0 +1,13 @@
+// Synthetic wire qualification only; compiling does not execute Mail actions.
+archiveMailMessages(ShortcutInput)
+composeMailDraft(ShortcutInput, cc: ShortcutInput, bcc: ShortcutInput, subject: ShortcutInput, body: ShortcutInput, account: ShortcutInput, attachments: ShortcutInput)
+deleteMailDrafts(ShortcutInput)
+deleteMailMessages(ShortcutInput)
+forwardMailMessage(ShortcutInput, to: ShortcutInput, cc: ShortcutInput, bcc: ShortcutInput, subject: ShortcutInput, body: ShortcutInput, account: ShortcutInput, attachments: ShortcutInput)
+replyToMailMessage(ShortcutInput, to: ShortcutInput, cc: ShortcutInput, bcc: ShortcutInput, subject: ShortcutInput, body: ShortcutInput, account: ShortcutInput, attachments: ShortcutInput, replyAll: ShortcutInput)
+saveMailDraft(ShortcutInput)
+sendMailDraft(ShortcutInput, scheduledAt: ShortcutInput)
+sendMailMessage(ShortcutInput, cc: ShortcutInput, bcc: ShortcutInput, attachments: ShortcutInput, subject: ShortcutInput, body: ShortcutInput, account: ShortcutInput, inReplyTo: ShortcutInput)
+setMailMessageRead(ShortcutInput, read: ShortcutInput)
+unsubscribeMailMessages(ShortcutInput)
+updateMailMessages(ShortcutInput, read: ShortcutInput, flagged: ShortcutInput, junk: ShortcutInput, flagColor: ShortcutInput, mailbox: ShortcutInput)
