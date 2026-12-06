@@ -276,5 +276,13 @@
       "originalReceiptSHA256": "4decc2807936d24b6a0c1262db12af5804e8621d111f86d441690003cace17d1"
     }
   ],
-  "implementationCommit": "4d30d1b580e85de1c675b60f877afdae17eb80fc"
+  "implementationCommit": "4d30d1b580e85de1c675b60f877afdae17eb80fc",
+  "independentReview": {
+    "receiptSHA256": "611d222ee700d72747b05e21892f06cc93b8b0068a9a2b0fb7f05f49f8eeca59",
+    "status": "ACCEPTED_BOUNDED_MAPS_WIRE",
+    "reviewedSourceCommit": "4d30d1b580e85de1c675b60f877afdae17eb80fc",
+    "compilerReplay": false,
+    "portableReplay": false,
+    "sourceAndOriginalOutputReview": true
+  }
 }

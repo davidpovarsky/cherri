@@ -62,5 +62,13 @@
     "nativeCalls": 0,
     "oracleCorrection": "reject-transport-string expects original compiler type rejection and no artifact; stronger exact diagnostic assertions, no removed checks"
   },
-  "implementationCommit": "4d30d1b580e85de1c675b60f877afdae17eb80fc"
+  "implementationCommit": "4d30d1b580e85de1c675b60f877afdae17eb80fc",
+  "independentReview": {
+    "receiptSHA256": "611d222ee700d72747b05e21892f06cc93b8b0068a9a2b0fb7f05f49f8eeca59",
+    "status": "ACCEPTED_BOUNDED_MAPS_WIRE",
+    "reviewedSourceCommit": "4d30d1b580e85de1c675b60f877afdae17eb80fc",
+    "compilerReplay": false,
+    "portableReplay": false,
+    "sourceAndOriginalOutputReview": true
+  }
 }
