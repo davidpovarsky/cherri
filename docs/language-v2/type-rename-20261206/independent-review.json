@@ -1,0 +1,145 @@
+{
+  "schema": "cherri-independent-type-enum-rename-review/1",
+  "status": "ACCEPTED_SCOPED_COMPONENT",
+  "reviewer": {
+    "agentId": "agent-b677d952fe974b5cb14c8fc5bee2dfc7",
+    "conversationId": "conv-4343abda95674a4aa2f067e7634dc8af",
+    "role": "independent read-only source and retained-evidence reviewer"
+  },
+  "authorAgentId": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "task": "1221197896543824",
+  "source": {
+    "root": "/mnt/development/cherri-next-compiler-4343abda/type-rename-source",
+    "branch": "next/editor-type-rename-4343abda",
+    "base": "1dacf6b58a5bcd7b8335de8a9576586869b053fe",
+    "stateAtReview": "two new frozen Go files; no published source commit assumed",
+    "files": {
+      "internal/language/service/type_rename.go": {
+        "bytes": 19183,
+        "sha256": "1ce07a77aecb0aada22401b97686aa1d8a886b3412b3cc4f2c6daba1f70255c8"
+      },
+      "internal/language/service/type_rename_test.go": {
+        "bytes": 18624,
+        "sha256": "5fed614a1a3b90b69a9dc0d44accc8a7151b89def88d9296e314233dc37cac95"
+      }
+    }
+  },
+  "sourceRead": [
+    "Read complete new 19,183-byte implementation and all 18,624 bytes of tests; no original source or author namespace was modified.",
+    "Read original completeAliasType/typeAliasInProgram, enum name/suffix/contains span helpers, semantic identifier bindings, original collectScopesAndRefs, rune position conversion, identifier guard, sameEditorModuleMetadata and original authorized module resolver.",
+    "Read original shallow cloneStatements and exact original parser OptionalTypeAnnotation construction. The original parser gives named optional wrapper and inner named annotation the same span; distinguishing annotation AST kind preserves both semantic meanings.",
+    "Explicit RenameTypeSymbol requires current URI/document identity and captured version, uses existing 1-based line/rune-column input contract, and returns original source TextEdit spans containing both rune and UTF-16 coordinates.",
+    "Original parser identities are captured before analysis; actual complete resolved annotation and EnumValues/ExprTypes identities authenticate local type/enum occurrences. Imported definitions, enum members/raw values, comments/string literals and lexical value shadows do not gain rename ownership.",
+    "New name validation refuses reserved/primitive/generic/action/import/value/type/enum collisions. Every edit must match exact original bytes, sorted nonoverlapping spans and selected declaration identity; unsuccessful proposals return no partial text or edits.",
+    "Fresh proposed source is reparsed/reanalyzed under the service lock with the existing authorized module overlay/resolver. Dependency metadata/import edges and complete authored type/expression/wire/context/reference bindings are compared after offset mapping. Open document identity/content/version remain unchanged.",
+    "Authored copy/paste type identity is supported only because the original analyzer's shallow copy preserves original AST pointers; unresolved authored copy annotations/enum expressions still fail closed. The original failed blanket-rejection oracle is retained and replaced by a dedicated exact-source/full-lowered-workflow positive.",
+    "Original old Rename, parser/analyzer/lowerer, mobile and LSP sources remain unchanged; the new opt-in API does not claim consumer adoption."
+  ],
+  "independentEvidence": {
+    "ownership": "ownership-preflight01.original.json",
+    "ownershipSHA256": "8ff8f093f0bd995ee35348c9f8656c2f15e0e46e02e15d561c826ad2e2a9ca72",
+    "byteAudit": "readonly-byte-and-cohort-audit01.original.json",
+    "byteAuditSHA256": "17cc6dfe6079b73edb067459a0985711f5d26397cc3bb9ed7174b76bd99f61cc",
+    "qualificationAudit": "readonly-original-qualification-audit02.original.json",
+    "qualificationAuditSHA256": "830bdbf43d10068d04a8501378d7e04a566d3279628ad1739a564a5afb0f1c4b",
+    "originalTrackedFiles": 9552,
+    "originalTrackedBytes": 341297722,
+    "originalGitBlobAndModeMismatches": 0,
+    "frozenInputCount": 23,
+    "protectedSelectedOriginalCount": 21,
+    "frozenManifestSHA256": "70944da77d7c3c71249d24510aac0c0a06f3b631effd85cb7b4c116a654cec53",
+    "frozenTwoFileArchiveSHA256": "cf868437dfdc22ad3792fb1ec018037b4b8e3129947fa211dff88d920e33c091",
+    "qualificationUnionSHA256": "a22bcf87fa148612fa1ec50f8db481b65e0456375824034c8e2cc09775f0f749",
+    "wholeRawHistoryAndAcceptedUnionMatched": true,
+    "allSevenExecutionArchivesMatchInputManifests": true,
+    "allSevenRawStreamAndReceiptHashesMatched": true,
+    "sourceRepair04InverseSHA256": "a081e45eadb643b9afb78a4159c52c9fe4ec46be094ccf8c7d0daf9dbf56f649"
+  },
+  "retainedQualification": {
+    "claim": "155 distinct latest accepted identities incrementally across retained cohorts, not one 155-test execution",
+    "acceptedTotal": 155,
+    "newNamedIdentities": 70,
+    "newMethods": 10,
+    "originalNamedIdentities": 85,
+    "originalMethods": 14,
+    "currentUnresolvedIdentities": 0,
+    "cohorts": [
+      {
+        "name": "baseline01",
+        "run": 10,
+        "pass": 0,
+        "fail": 10,
+        "scope": "eight API-absent leaves plus two parents"
+      },
+      {
+        "name": "candidate01",
+        "run": 0,
+        "pass": 0,
+        "fail": 0,
+        "scope": "actual Go build failed on err redeclarations; zero named tests executed"
+      },
+      {
+        "name": "candidate02",
+        "run": 10,
+        "pass": 10,
+        "fail": 0
+      },
+      {
+        "name": "candidate03",
+        "run": 69,
+        "pass": 64,
+        "fail": 5
+      },
+      {
+        "name": "candidate04-affected",
+        "run": 7,
+        "pass": 5,
+        "fail": 2
+      },
+      {
+        "name": "candidate05-affected",
+        "run": 3,
+        "pass": 3,
+        "fail": 0
+      },
+      {
+        "name": "compatibility06",
+        "run": 112,
+        "pass": 112,
+        "fail": 0,
+        "scope": "85 original identities and current affected boundary identities"
+      }
+    ],
+    "positiveFullWorkflowPairs": 15,
+    "positivePairsIndependentChecks": "Exact retained output/input hashes, typed complete NativeWorkflow equality, exact expected source, original UTF-8 byte splice, ordered nonoverlapping edits, replacement name and every rune/UTF-16 coordinate independently checked.",
+    "largeDocument": {
+      "bindings": 160,
+      "edits": 161,
+      "elapsedNanoseconds": 66370464,
+      "resultSHA256": "93b5ad928ffd8b2106975728233c02c4f303f33832e077d17976b43b999ce963",
+      "scope": "one retained bounded service result, not project performance acceptance"
+    },
+    "failurePreservation": "API-absent baseline, build failure, same-span optional semantic-key failure, wrong copy rejection expectation and both original Map/Record shadow fixture analysis failures retained unchanged. Final Text coercion/member shadow fixture preserves original semantic assertion and exact full lowerer comparison."
+  },
+  "findings": [],
+  "limits": [
+    "Reviewer ran no Go/compiler/test/native/provider/UI process. Python work only read original source/data/archives, independently hashed and compared retained evidence, and wrote this review namespace.",
+    "No full 56/179/330 gate, serialized shortcut equality, Apple runtime, LSP/mobile consumer integration, main merge or product release is accepted here.",
+    "Original full NativeWorkflow equality is a lowerer contract, not a native device observation.",
+    "Coordinates admitted by the new Go API are the existing service's line/rune columns; returned spans retain explicit UTF-16 coordinates. No unimplemented UTF-16-input consumer is claimed.",
+    "All old and failed evidence remains original. Accepted counts exclude the explicitly retired wrong expanded-copy refusal oracle."
+  ],
+  "completedUTC": "2026-12-06T05:39:46.514766+00:00",
+  "reviewerOnlyFailures": [
+    {
+      "path": "/mnt/development/cherri-next-inspector-transfer-4343abda/evidence/type-rename-independent-peer/reviewer-rg-unavailable.original.json",
+      "sha256": "18988f006b8b694fa5349c49837a214c347abdb540f21ee380e65d472ab18eae",
+      "scope": "Read-only rg lookup failed FileNotFound before source read; Python file reading used. No qualification or source changed."
+    },
+    {
+      "path": "/mnt/development/cherri-next-inspector-transfer-4343abda/evidence/type-rename-independent-peer/reviewer-receipt-writer01-failed.original.json",
+      "sha256": "e2500ea34ef0587f61b6a3acaa35d1c9ce00c6e1e7dc8604aa6faaa667f29767",
+      "scope": "Reviewer-only receipt writer failed before acceptance was written because JSON true was used as a Python literal; json.loads correction only. No author source/test/native execution."
+    }
+  ]
+}

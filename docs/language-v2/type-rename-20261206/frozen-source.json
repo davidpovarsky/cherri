@@ -1,0 +1,132 @@
+{
+  "utc": "2026-12-06T05:34:26.384512+00:00",
+  "task": "1221197896543824",
+  "agent": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "branch": "next/editor-type-rename-4343abda",
+  "head": "1dacf6b58a5bcd7b8335de8a9576586869b053fe",
+  "base": "1dacf6b58a5bcd7b8335de8a9576586869b053fe",
+  "owned_files": [
+    "internal/language/service/type_rename.go",
+    "internal/language/service/type_rename_test.go"
+  ],
+  "inputs": {
+    "internal/language/service/type_rename.go": {
+      "bytes": 19183,
+      "sha256": "1ce07a77aecb0aada22401b97686aa1d8a886b3412b3cc4f2c6daba1f70255c8"
+    },
+    "internal/language/service/type_rename_test.go": {
+      "bytes": 18624,
+      "sha256": "5fed614a1a3b90b69a9dc0d44accc8a7151b89def88d9296e314233dc37cac95"
+    },
+    "internal/language/service/service.go": {
+      "bytes": 33872,
+      "sha256": "16342d6f4b3ddaef5044289b67f8114a47a8c7fb5cb785cc64c2fe7c0d201886",
+      "base_git_bytes_match": true
+    },
+    "internal/language/service/semantic_symbols.go": {
+      "bytes": 5904,
+      "sha256": "06bbb7b6b82fc2d7ef3a1b88fd60704500ce36f326614f0855a17af1113e60c4",
+      "base_git_bytes_match": true
+    },
+    "internal/language/service/type_alias_symbols.go": {
+      "bytes": 15216,
+      "sha256": "20567cc387e0d9227b27a07a8cac65cd40845b85191c871a4ae248f928dfed55",
+      "base_git_bytes_match": true
+    },
+    "internal/language/service/module_enums.go": {
+      "bytes": 17443,
+      "sha256": "d5fa23bff076e8af0e2b5feb4b98d9b747bc3ddd599c90e8c85b354b7561ba96",
+      "base_git_bytes_match": true
+    },
+    "internal/language/service/module_analysis.go": {
+      "bytes": 2473,
+      "sha256": "e470453b9f20e3e91eedc7e767ca39cd41bf0b235e50210a23e6db36939479e6",
+      "base_git_bytes_match": true
+    },
+    "internal/language/service/module_symbols.go": {
+      "bytes": 18839,
+      "sha256": "0f467bb5074bcca17e87f4ba845e8ae3555396e66d5b13fb79e5f137848ab983",
+      "base_git_bytes_match": true
+    },
+    "internal/language/analysis/type_aliases.go": {
+      "bytes": 2629,
+      "sha256": "2a380ae14ebb2ed791d5a52fa41261e85e19e54f3799baedbc2a980d0aeae985",
+      "base_git_bytes_match": true
+    },
+    "internal/language/analysis/module_enums.go": {
+      "bytes": 10660,
+      "sha256": "463bfcb76616ab049363d73513a2ae3ab85b1f336995e2d3d5c9d9ae91c50559",
+      "base_git_bytes_match": true
+    },
+    "internal/language/analysis/enums.go": {
+      "bytes": 4972,
+      "sha256": "3df20ef59ce1b0a4b98b99158cec55244bc110fbb7a381038d1939caef369c69",
+      "base_git_bytes_match": true
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 77414,
+      "sha256": "e1df74e4253c247e9233d5fa88e155551b828e80de246cb36197c43e9f0549ab",
+      "base_git_bytes_match": true
+    },
+    "internal/language/syntax/ast.go": {
+      "bytes": 11456,
+      "sha256": "0b6485bf9a522b909c1e7b968ff6996a5587f47111fb1f252c6361cbdc1c9115",
+      "base_git_bytes_match": true
+    },
+    "internal/language/syntax/parser.go": {
+      "bytes": 44872,
+      "sha256": "b07a369b6076f1191046a0be75f9314930f815560b2c062500a533657966e6a2",
+      "base_git_bytes_match": true
+    },
+    "internal/language/source/span.go": {
+      "bytes": 7597,
+      "sha256": "3abfacae149d79bec6a094c39e34fa5ee3f97c680a3e5b587e0a45eaf540fab6",
+      "base_git_bytes_match": true
+    },
+    "mobile_language_service.go": {
+      "bytes": 6354,
+      "sha256": "4169c8d5cafb7dc8976bb3d0a1ee3a9cf769a6fd20309e6f8ada13d57f519f55",
+      "base_git_bytes_match": true
+    },
+    "internal/language/lsp/server.go": {
+      "bytes": 13385,
+      "sha256": "e8f32ac6158e7a3497e4f689637903532cba7a3a07554ba9b37e012d62b8c8f8",
+      "base_git_bytes_match": true
+    },
+    "internal/language/service/p15_editor_symbols_contract_test.go": {
+      "bytes": 18987,
+      "sha256": "28299b239502771d4a5e0fc5bcb5e733b55c7ee4049b2c94b8326a9f69d15386",
+      "base_git_bytes_match": true
+    },
+    "internal/language/service/p15_type_alias_services_test.go": {
+      "bytes": 14922,
+      "sha256": "159c1fa393c1183cff79a6eb4ff874c5858ea783f53a89eaa3091bb65343747f",
+      "base_git_bytes_match": true
+    },
+    "internal/language/service/service_test.go": {
+      "bytes": 7381,
+      "sha256": "66cb02dba01c55c15d390ca164905e0e725271406b9b3f6673332e76b3acfc32",
+      "base_git_bytes_match": true
+    },
+    "internal/language/service/p15_module_enums_test.go": {
+      "bytes": 15619,
+      "sha256": "bd6d282fb832841be958a42b14b2aefaf7073b60470bc9ffd9b18d69c2d72378",
+      "base_git_bytes_match": true
+    },
+    "internal/language/service/p15_module_services_safety_test.go": {
+      "bytes": 8450,
+      "sha256": "fae1e77fa78fce1d800ec56e594076374566363aeb0f3a99102510844c2c7c03",
+      "base_git_bytes_match": true
+    },
+    "internal/language/service/scoped_block_editor_test.go": {
+      "bytes": 13230,
+      "sha256": "69590574b423d7796de436b699381d583d3d49ffdde0d5532efec078d1be530f",
+      "base_git_bytes_match": true
+    }
+  },
+  "protected_original_count": 21,
+  "status": "?? internal/language/service/type_rename.go\n?? internal/language/service/type_rename_test.go\n",
+  "patch_sha256": "f6206b94c945a1cf2b238d7b452096b32354776fcba3185b6ed2cf3dd38dd3ae",
+  "archive_sha256": "cf868437dfdc22ad3792fb1ec018037b4b8e3129947fa211dff88d920e33c091",
+  "execution_scope": "candidate05 affected terminal3PASS; compatibility06 sole GCP producer active or terminal, no reviewer execution requested"
+}
