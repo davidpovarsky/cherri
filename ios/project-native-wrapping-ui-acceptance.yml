@@ -1,0 +1,32 @@
+# Real document/editor acceptance for the native wrapping controls.
+include:
+  - project.yml
+
+targets:
+  CherriNativeWrappingUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CherriUITests/NativeCrossScopeSourceEditingUITests.swift
+      - path: CherriUITests/LocalDocumentBrowserStartup.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriNativeWrappingUITests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriNativeWrappingUIAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriNativeWrappingUITests: [test]
+    test:
+      targets:
+        - name: CherriNativeWrappingUITests
+          parallelizable: false
+    run:
+      config: Debug

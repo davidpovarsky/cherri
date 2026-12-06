@@ -473,3 +473,93 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         attach("Rebuilt nested Repeat and If preview")
     }
 }
+
+
+extension NativeCrossScopeSourceEditingUITests {
+    private func openWrap(_ kind: String, at index: Int = 0) throws {
+        try reveal("nativeActionOptions_\(index)").tap()
+        // UI01's original AX proves UIKit preserves the visible menu labels
+        // but drops these SwiftUI accessibility identifiers. Resolve the exact
+        // localized native menu row after opening the source-bound action.
+        let titles = ["Wrap in If": "עטיפה בתנאי", "Wrap in Repeat": "עטיפה בחזרה",
+                      "Wrap in Menu": "עטיפה בתפריט"]
+        try button(language == "he" ? try XCTUnwrap(titles[kind]) : kind).tap()
+        XCTAssertTrue(app.buttons["nativeWrapApply"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+    }
+
+    private func applyWrap(expected: String) throws {
+        let apply = app.buttons["nativeWrapApply"]
+        XCTAssertTrue(apply.exists && apply.isEnabled && apply.isHittable)
+        apply.tap()
+        XCTAssertTrue(wait(20) { !self.app.buttons["nativeWrapApply"].exists },
+                      "A successful original-compiler edit must dismiss its sheet")
+        try selectPane("code")
+        try expectSource(expected)
+        XCTAssertTrue(app.staticTexts["compiledStatusText"].exists,
+                      "Publish only the original compiler's accepted complete graph")
+        attach("Actual source after native wrapping")
+        try history("undoSourceButton", expected: original)
+        try history("redoSourceButton", expected: expected)
+        try buildAndShowPreview()
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+    }
+
+    func testActualIfWrapPublishesSourceAndSingleUndo() throws {
+        original = "// keep authored comment\nwait(9)\nwait(7)\n"
+        try prepareDocument(hebrew: false)
+        try buildAndShowPreview()
+        try openWrap("Wrap in If")
+        try button("nativeWrapCancel").tap()
+        try selectPane("code")
+        try expectSource(original)
+        try selectPane("preview")
+        try openWrap("Wrap in If")
+        let condition = app.switches["nativeWrapCondition"]
+        XCTAssertTrue(condition.exists && condition.isHittable)
+        XCTAssertEqual(condition.value as? String, "1")
+        attach("Actual native condition before changing its switch")
+        // UI05's recorded native row kept its trailing switch on after a
+        // center-row tap. Tap the observed switch area inside the same AX
+        // control, then require its actual off value before applying.
+        condition.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        XCTAssertTrue(wait(5) { (condition.value as? String) == "0" },
+                      "The native condition switch must actually become off")
+        attach("Actual native condition after changing its switch")
+        try applyWrap(expected: "// keep authored comment\nif false {\nwait(9)\n}\nwait(7)\n")
+    }
+
+    func testActualRepeatWrapReadsNativeCountAndHistory() throws {
+        original = "wait(9)\nwait(7)\n"
+        try prepareDocument(hebrew: false)
+        try buildAndShowPreview()
+        try openWrap("Wrap in Repeat")
+        let stepper = app.steppers["nativeWrapRepeatStepper"]
+        XCTAssertTrue(stepper.exists && stepper.isHittable)
+        // UI03's original AX exposes the native Stepper's suffixed child ID.
+        let increment = stepper.buttons["nativeWrapRepeatStepper-Increment"]
+        XCTAssertTrue(increment.exists && increment.isHittable)
+        increment.tap()
+        try applyWrap(expected: "repeat 3 {\nwait(9)\n}\nwait(7)\n")
+    }
+
+    func testActualMenuWrapMovesWholeGroupIntoChosenBranch() throws {
+        original = "repeat 2 {\n  wait(9) // preserve body\n}\nwait(7)\n"
+        try prepareDocument(hebrew: false)
+        try buildAndShowPreview()
+        try openWrap("Wrap in Menu")
+        try button("nativeWrapAddChoice").tap()
+        try button("nativeWrapPayloadChoice").tap()
+        try button("Option 2").tap()
+        try applyWrap(expected: "menu(\"Choose an option\") {\ncase \"Option 1\" {\nnothing()\n}\ncase \"Option 2\" {\nrepeat 2 {\n  wait(9) // preserve body\n}\n}\ncase \"Option 3\" {\nnothing()\n}\n}\nwait(7)\n")
+    }
+
+    func testActualHebrewMenuWrapPreservesDocumentAndHistory() throws {
+        original = "// Hebrew document\nwait(9)\nwait(7)\n"
+        try prepareDocument(hebrew: true)
+        try buildAndShowPreview()
+        try openWrap("Wrap in Menu")
+        XCTAssertEqual(app.textFields["nativeWrapMenuPrompt"].value as? String, "בחירת אפשרות")
+        try applyWrap(expected: "// Hebrew document\nmenu(\"בחירת אפשרות\") {\ncase \"אפשרות 1\" {\nwait(9)\n}\ncase \"אפשרות 2\" {\nnothing()\n}\n}\nwait(7)\n")
+    }
+}
