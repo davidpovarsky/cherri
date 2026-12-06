@@ -1,0 +1,392 @@
+{
+  "at": "2026-12-06T01:50:57.685030+00:00",
+  "author_agent_id": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "task": "1221197087416214",
+  "base": "00cb1394ebb9d8a6b1118dc3c88458a479e29bfc",
+  "branch": "next/compiler-type-alias-services-4343abda",
+  "current_inputs": {
+    "internal/language/service/type_alias_symbols.go": {
+      "sha256": "20567cc387e0d9227b27a07a8cac65cd40845b85191c871a4ae248f928dfed55",
+      "bytes": 15216
+    },
+    "internal/language/service/service.go": {
+      "sha256": "16342d6f4b3ddaef5044289b67f8114a47a8c7fb5cb785cc64c2fe7c0d201886",
+      "bytes": 33872
+    },
+    "internal/language/service/module_symbols.go": {
+      "sha256": "0f467bb5074bcca17e87f4ba845e8ae3555396e66d5b13fb79e5f137848ab983",
+      "bytes": 18839
+    },
+    "internal/language/lsp/position_wire.go": {
+      "sha256": "e3a919a04c60a5880b74323f8c12218f1848c7f1d50fdb138e48b3a16637481f",
+      "bytes": 1664
+    },
+    "internal/language/service/p15_type_alias_services_test.go": {
+      "sha256": "159c1fa393c1183cff79a6eb4ff874c5858ea783f53a89eaa3091bb65343747f",
+      "bytes": 14922
+    },
+    "internal/language/service/p15_type_alias_edges_test.go": {
+      "sha256": "6f4144e8e99e276de8950b6d92af9bbf8b5ff5768f58b9095fd44a17b32a0228",
+      "bytes": 4531
+    },
+    "internal/language/lsp/p15_type_alias_wire_test.go": {
+      "sha256": "97e0f5582de14dceceee439108b63cd8a733cb46675beb29c420b4cb8e049886",
+      "bytes": 2967
+    }
+  },
+  "unchanged_original_boundaries": {
+    "internal/language/service/module_enums.go": "d5fa23bff076e8af0e2b5feb4b98d9b747bc3ddd599c90e8c85b354b7561ba96",
+    "internal/language/service/module_analysis.go": "e470453b9f20e3e91eedc7e767ca39cd41bf0b235e50210a23e6db36939479e6",
+    "internal/language/service/semantic_symbols.go": "06bbb7b6b82fc2d7ef3a1b88fd60704500ce36f326614f0855a17af1113e60c4",
+    "internal/language/service/enum_completion.go": "a5e114f4eb92a7f8bf505915e4e42cb197d4968cfa879b6fd9b84503cb5c32d5",
+    "internal/language/service/completion_edits.go": "727a5bdf70605744ce35a188292848bd9f005cae3baf3f4484e8e31b4420a0fb",
+    "internal/language/service/typed_completion.go": "c818ac5f77ed0086b12fcdb0832ac93e9a153ae03db7a3cba84d711026073e35",
+    "internal/language/service/p15_editor_completion_contract_test.go": "41c4b60a5f06eed73437b048392292b7b348ede1f12f21121914da19f2106eef",
+    "internal/language/service/p15_editor_symbols_contract_test.go": "28299b239502771d4a5e0fc5bcb5e733b55c7ee4049b2c94b8326a9f69d15386",
+    "internal/language/service/p15_module_services_safety_test.go": "fae1e77fa78fce1d800ec56e594076374566363aeb0f3a99102510844c2c7c03",
+    "internal/language/analysis/type_aliases.go": "2a380ae14ebb2ed791d5a52fa41261e85e19e54f3799baedbc2a980d0aeae985",
+    "internal/language/analysis/analyzer.go": "e1df74e4253c247e9233d5fa88e155551b828e80de246cb36197c43e9f0549ab",
+    "internal/language/analysis/module_imports.go": "7485ee8bc507f99e59ababdf589d1e487eeab5aea0aaad5fe2726be8b9fec620",
+    "internal/language/analysis/module_enums.go": "463bfcb76616ab049363d73513a2ae3ab85b1f336995e2d3d5c9d9ae91c50559",
+    "internal/language/modules/graph.go": "ed688429c96c6f63543439e809a11d6e3bf24c1bb5d01d4ef2c7ff2bda7719f7",
+    "internal/language/syntax/ast.go": "0b6485bf9a522b909c1e7b968ff6996a5587f47111fb1f252c6361cbdc1c9115",
+    "internal/language/syntax/parser.go": "b07a369b6076f1191046a0be75f9314930f815560b2c062500a533657966e6a2",
+    "internal/language/types/types.go": "f3baaa98de4d4a4871fbc9100d86205ba0fa6873cfc2c33883499fad306c4bd2",
+    "go.mod": "34c29861931deaf11572abd63be752e5edbad045fad721f9d7c7b33dce016f53",
+    "go.sum": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c"
+  },
+  "cohorts": {
+    "baseline01": {
+      "exit": 1,
+      "elapsed_seconds": 42.0430695519899,
+      "timed_out": false,
+      "counts": {
+        "run": 47,
+        "fail": 30,
+        "pass": 17
+      },
+      "run_unique": 47,
+      "run_duplicate_count": 0,
+      "failed": [
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/imported",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/optional",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/list",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/map",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/record",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/union",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/forward",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/unicode",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/alias_rhs",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/nested_generic",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/nested_record",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/return_type",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/local",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/local_forward",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/local_declaration",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition/type_namespace_not_value_shadow",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasHoverAndDefinition",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasCompletionAndInsertion/qualified_empty",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasCompletionAndInsertion/qualified_mid_token",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasCompletionAndInsertion/local_empty",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasCompletionAndInsertion/local_mid_token",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasCompletionAndInsertion/local_forward",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasCompletionAndInsertion/function_parameter",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasCompletionAndInsertion/function_return",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasCompletionAndInsertion/generic_argument",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasCompletionAndInsertion/record_field_type",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasCompletionAndInsertion/rhs",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasCompletionAndInsertion",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasOverlayCacheAndReadOnly",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasAccessDenied"
+      ],
+      "files": {
+        "receipt.json": {
+          "sha256": "28a8955421bf0a04ade106b35c65a64ec0debe410b85b4b889d761d7ee0f3157",
+          "bytes": 5266
+        },
+        "stdout.jsonl": {
+          "sha256": "8aae922876cdcb7eed9951845a2678b60c5c7b25683b330470b85a6625000422",
+          "bytes": 61002
+        },
+        "stderr.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "producer.original.py": {
+          "sha256": "664e759ae8cf7efeb5228191887f7deb159cf56150d962b7c18137c43cce346d",
+          "bytes": 3790
+        },
+        "source-before.json": {
+          "sha256": "db705940e7be2fd9037e20358aab77f77ac57171127255a128af6d9a2cd7a618",
+          "bytes": 2637
+        },
+        "source-after.json": {
+          "sha256": "db705940e7be2fd9037e20358aab77f77ac57171127255a128af6d9a2cd7a618",
+          "bytes": 2637
+        },
+        "source-inputs.tar.gz": {
+          "sha256": "c9a78a8706ae5d844736c97f3eb0b3042bf4274907171f4dd31c63eded1cee15",
+          "bytes": 83026
+        },
+        "named-events.json": {
+          "sha256": "010a4a4645e757a186687c253d83cb061ea807d321552bd0b96d7cf9333fd3f3",
+          "bytes": 13012
+        }
+      }
+    },
+    "candidate01": {
+      "exit": 1,
+      "elapsed_seconds": 13.187108949001413,
+      "timed_out": false,
+      "counts": {
+        "run": 61,
+        "pass": 60,
+        "fail": 1
+      },
+      "run_unique": 61,
+      "run_duplicate_count": 0,
+      "failed": [
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasOverlayCacheAndReadOnly"
+      ],
+      "files": {
+        "receipt.json": {
+          "sha256": "4d789c91846bc531c32c00cd946a79132c450ae506e21e7aefee3e2da3b94e0f",
+          "bytes": 3952
+        },
+        "stdout.jsonl": {
+          "sha256": "5143cf1a82d630709909f1379b17222e49fbb4fc767326770bd8b007bf9f6047",
+          "bytes": 61193
+        },
+        "stderr.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "producer.original.py": {
+          "sha256": "5c72dc01f4dc9b45b08ef995a78901fe6e4e433f14df648106d113a61c90ef7b",
+          "bytes": 4016
+        },
+        "source-before.json": {
+          "sha256": "d869f3cd67a021740b02661165c392024845939d22103c1181b3403535ab7fd4",
+          "bytes": 2881
+        },
+        "source-after.json": {
+          "sha256": "d869f3cd67a021740b02661165c392024845939d22103c1181b3403535ab7fd4",
+          "bytes": 2881
+        },
+        "source-inputs.tar.gz": {
+          "sha256": "7d9e359133cf1502b07eca5afb600f66bc56975e6d5afbfefe8cf41b9b23fcf9",
+          "bytes": 86603
+        },
+        "named-events.json": {
+          "sha256": "00d17a4016c638185ddbf39330dc03e2279858d09c913f7467cd8dae40e6307b",
+          "bytes": 16862
+        }
+      }
+    },
+    "candidate02-snapshot": {
+      "exit": 0,
+      "elapsed_seconds": 7.300647082040086,
+      "timed_out": false,
+      "counts": {
+        "run": 2,
+        "pass": 2
+      },
+      "run_unique": 2,
+      "run_duplicate_count": 0,
+      "failed": [],
+      "files": {
+        "receipt.json": {
+          "sha256": "f3a50091d4b97a558ddf8d7614a1d3a6666a50ad4919438ba3cce9cd20ecc227",
+          "bytes": 3970
+        },
+        "stdout.jsonl": {
+          "sha256": "a2db25f4c87f497d9e525a2886117650adde6ebfbd880683004579cb862ff4f3",
+          "bytes": 2289
+        },
+        "stderr.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "producer.original.py": {
+          "sha256": "f6285ad679e8ec591a29b2ed29cf04bf8fe2e6bc633270fe29576a82bb2e3bce",
+          "bytes": 4116
+        },
+        "source-before.json": {
+          "sha256": "2941b13da5e6dbe85f14685e3f821f73452ab317e829507160e6053df9c086be",
+          "bytes": 2881
+        },
+        "source-after.json": {
+          "sha256": "2941b13da5e6dbe85f14685e3f821f73452ab317e829507160e6053df9c086be",
+          "bytes": 2881
+        },
+        "source-inputs.tar.gz": {
+          "sha256": "ca11ef47172d3bc4c2a4bd2e2f30c953d0f64e7b05991d0acd969bae1b8fbb9d",
+          "bytes": 86655
+        },
+        "named-events.json": {
+          "sha256": "61a18b50dc733f7a8bf764efb2e66f0fef9c5f0583592bab438524086b2ecdab",
+          "bytes": 507
+        }
+      }
+    },
+    "edges03-before": {
+      "exit": 1,
+      "elapsed_seconds": 6.4538239449611865,
+      "timed_out": false,
+      "counts": {
+        "run": 10,
+        "fail": 3,
+        "pass": 7
+      },
+      "run_unique": 10,
+      "run_duplicate_count": 0,
+      "failed": [
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasIncompleteTypeEOF/local_binding",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasIncompleteTypeEOF/local_rhs",
+        "github.com/electrikmilk/cherri/internal/language/service/TestNEXTTypeAliasIncompleteTypeEOF"
+      ],
+      "files": {
+        "receipt.json": {
+          "sha256": "1e961a301120b524070291b1e84235a4baac0855bc3ca1b45c8af7e07560ef92",
+          "bytes": 4216
+        },
+        "stdout.jsonl": {
+          "sha256": "44f2a4cc6552ba62b62f119570a716c9a0606f68108b72e3650b0afbc2419377",
+          "bytes": 295365
+        },
+        "stderr.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "producer.original.py": {
+          "sha256": "5572484f7be574694cea2dd42041f1f7676600c126461441175e257fa88c8774",
+          "bytes": 4115
+        },
+        "source-before.json": {
+          "sha256": "1792a79a75cce47c22388b2edf099d4deb57b18a70b6744518b91d575d00d6d3",
+          "bytes": 3009
+        },
+        "source-after.json": {
+          "sha256": "1792a79a75cce47c22388b2edf099d4deb57b18a70b6744518b91d575d00d6d3",
+          "bytes": 3009
+        },
+        "source-inputs.tar.gz": {
+          "sha256": "e373f16769df85e65ead247f950cb2e6d9ffca06d285aef4d29d6ac0059f0b7e",
+          "bytes": 87373
+        },
+        "named-events.json": {
+          "sha256": "47f379ca24d0daa42782330130e7f7e29c162983af4a67ee7a73b9a3ada3dbaa",
+          "bytes": 2751
+        }
+      }
+    },
+    "edges04-after": {
+      "exit": 0,
+      "elapsed_seconds": 6.000705171027221,
+      "timed_out": false,
+      "counts": {
+        "run": 29,
+        "pass": 29
+      },
+      "run_unique": 29,
+      "run_duplicate_count": 0,
+      "failed": [],
+      "files": {
+        "receipt.json": {
+          "sha256": "7b97a6404a2f84821cefa89848dd7868b15a1bcb3633dbdf0e6a246f661c4330",
+          "bytes": 4052
+        },
+        "stdout.jsonl": {
+          "sha256": "892a89761d7212a2212cfc983d62a421128ded8360bb949abb86581ab7134b80",
+          "bytes": 27141
+        },
+        "stderr.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "producer.original.py": {
+          "sha256": "af93f224d9aab6719a0dc48ee2f9bc9fc7cf7e6dcf7b36d2cfaa965be5d47895",
+          "bytes": 4117
+        },
+        "source-before.json": {
+          "sha256": "eb108df0c0b1f2474d87f48d5b15cd5d2fe4118295257ec3a19302fba43ec73b",
+          "bytes": 3009
+        },
+        "source-after.json": {
+          "sha256": "eb108df0c0b1f2474d87f48d5b15cd5d2fe4118295257ec3a19302fba43ec73b",
+          "bytes": 3009
+        },
+        "source-inputs.tar.gz": {
+          "sha256": "8a277ca1ec29a844b33203573faf570af50e82babf238251a4b28a289a317dc9",
+          "bytes": 88366
+        },
+        "named-events.json": {
+          "sha256": "32721608a0636dbe3c8f8db05642c0d687c6a5e86df2686a205c04b268e104aa",
+          "bytes": 8140
+        }
+      }
+    },
+    "compatibility05": {
+      "exit": 0,
+      "elapsed_seconds": 6.416701766022015,
+      "timed_out": false,
+      "counts": {
+        "run": 35,
+        "pass": 35
+      },
+      "run_unique": 35,
+      "run_duplicate_count": 0,
+      "failed": [],
+      "files": {
+        "receipt.json": {
+          "sha256": "10a30068ec4a12d05459e67fa285d8863f228110d22e3799aed796dcd37c10d3",
+          "bytes": 4493
+        },
+        "stdout.jsonl": {
+          "sha256": "967d2290f60842746fbb56df586eb98a372b5cbfa5ebf725fb9fc3fab74c1891",
+          "bytes": 32415
+        },
+        "stderr.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "producer.original.py": {
+          "sha256": "f4924437eb439a553c1eadee6d1acf08f6d1b88b489ac74866681857717a94bc",
+          "bytes": 4415
+        },
+        "source-before.json": {
+          "sha256": "3d3cbe0b1b47d6895113dedb549937dc786e6f2ef8d0b967f6eec2fc3e20f17c",
+          "bytes": 3260
+        },
+        "source-after.json": {
+          "sha256": "3d3cbe0b1b47d6895113dedb549937dc786e6f2ef8d0b967f6eec2fc3e20f17c",
+          "bytes": 3260
+        },
+        "source-inputs.tar.gz": {
+          "sha256": "52e6aded06c817dd75c377e4b82431129df6ea89f3dc2ec30b41907a73db506b",
+          "bytes": 92415
+        },
+        "named-events.json": {
+          "sha256": "e2c6d6ece111ad9a63362341a2d3bed5f27d2493840fc707a38c51d1d7e3f0ef",
+          "bytes": 9756
+        }
+      }
+    }
+  },
+  "accepted_unique_named_events": 112,
+  "new_feature_unique_named_events": 77,
+  "existing_compatibility_unique_named_events": 35,
+  "unresolved_final_identities": [],
+  "acceptance_method": "Incremental distinct named-event union. Original RED receipts remain immutable. No single 112-event green run is claimed.",
+  "corrections": {
+    "snapshot": "Original entry/root Module.File can be nil. Snapshot records HasFile and empty Text rather than dereference; does not omit the node or change immutability/overlay assertions. Test-only before/after and receipt retained.",
+    "eof": "Actual local missing-type EOF failures repaired only in new helper. Zero-width annotation at exact EOF must be pointer-identical to an authored type slot in original Program. Added four incomplete-value EOF controls, retained existing assertions."
+  },
+  "limits": [
+    "Independent source/evidence peer pending at creation of this receipt.",
+    "No parser, original compiler type-alias rules, lowerer, registry, codec, source loader/cache or Rename implementation changed.",
+    "No Apple/native, UI, provider, signing, release, original 56/179 or full-CI acceptance claimed.",
+    "Existing native completion-kind mismatch remains separate; new type kind6 offered only at proven original type positions and mapped to LSP Class7."
+  ]
+}

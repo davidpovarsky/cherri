@@ -1,0 +1,221 @@
+{
+  "schema": "cherri.independent-source-evidence-review.v1",
+  "decision": "ACCEPT_SCOPED_SOURCE_AND_RETAINED_QUALIFICATION",
+  "reviewer_agent_id": "agent-b677d952fe974b5cb14c8fc5bee2dfc7",
+  "author_agent_id": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "task": "1221197087416214",
+  "branch": "next/compiler-type-alias-services-4343abda",
+  "base": "00cb1394ebb9d8a6b1118dc3c88458a479e29bfc",
+  "review_method": "Independent full read of the new type-alias helper, three test files, exact shared hooks and original service/compiler context; byte/hash and raw-event audit of retained producer evidence. No tests, compiler, native, provider or product execution by reviewer. No author source modifications.",
+  "ownership": {
+    "task_read": "2026-12-06T01:53:46Z; explicit frozen peer scope",
+    "github": "PR43 OPEN/DRAFT at exact00cb1394 original base",
+    "heartbeat_at": "2026-12-06T01:55:46Z",
+    "heartbeat_sha256": "a86c0fcbe9fc210cedc3d6e003c3d2c14628a4569b91a08ff3276235de2c9533",
+    "state": "Author frozen77 new+35 compatibility; no matching producer; reviewer owns only new review evidence directory",
+    "mailbox": "Unread list contained only the already-read fleet announcement; no scope conflict",
+    "root_allocation": "Explicit independent read-only alias peer"
+  },
+  "source_findings": [
+    "Resolves local and direct imported authored type aliases through the original defining TypeAnnotations and authorized module graph. No alias compiler, resolver or cache implementation is replaced.",
+    "Actual NamedTypeAnnotation identity, original document/span and moduleTypePosition restrict completion/hover/definition to type positions. The zero-width exact EOF exception requires pointer-identical membership in an authored original AST type slot.",
+    "Incomplete value expressions, named arguments, ordinary member namespaces, literals and comments do not gain type-only candidates. The four new EOF value negative cases and retained original non-symbol cases exercise this boundary.",
+    "DefinitionLocation preserves the actual defining local module URI and declaration name span. Duplicate declarations/import aliases, unresolved/cyclic/unknown types and inaccessible or migrated modules fail closed. No cross-file Rename or span-only Definition changes.",
+    "Type completion uses whole original identifier replacement, stable label ordering and existing qualified enum completion. It preserves original token offsets and byte/rune/UTF-16 mapping with real Unicode and escaped URI fixtures.",
+    "CompletionKindType adds service ordinal6; existing0..5 remain unchanged. LSP maps type6 to Class7 and leaves old mappings/fallback intact. This is not acceptance of a native value-picker integration.",
+    "Hooks are bounded to Complete, Hover, DefinitionLocation and LSP kind mapping. Original parser, alias analysis, module authorization, original source graph, cache, compiler/lowerer/registry/codec and Rename remain byte-identical across19 protected boundaries.",
+    "Original parser-based analyzeDocumentLocked always installs the original Program/Analyzer pair used by editorDocument; no new invalid DocumentState creation is introduced.",
+    "Snapshot correction records a nil original root Module.File as HasFile=false without omitting that module or weakening immutability/overlay assertions. EOF repair is limited to new helper membership checks and adds four negative controls."
+  ],
+  "evidence_findings": {
+    "original_qualification": {
+      "sha256": "b24c5322c438df381eca6a4f456a07a8c12204a7bab1e69ff28d052cc0dc8ffe",
+      "bytes": 18134
+    },
+    "frozen_manifest": {
+      "sha256": "b7926b0bc35e8aef9f1120005f11f7e86fed1cf0502221dc7abcbe819db7b63d",
+      "bytes": 1122
+    },
+    "frozen_archive": {
+      "sha256": "a1d9478cc00906db8546918cbd8a94e7e998a671b8e2557393ddcd8795c70606",
+      "bytes": 23090,
+      "members": 7
+    },
+    "shared_hooks_patch": {
+      "sha256": "a0521d91b25f2fe81f8777b2c19a50177a2734043c43d4213a674793739c5a88",
+      "bytes": 1898
+    },
+    "audit_sha256": "75dc3cf654e7d0fe5aa33aa15dc6755cf2f4689eb1df49b881b1a5970dec7404",
+    "cohort_files_verified": 48,
+    "cohort_source_member_counts": {
+      "baseline01": 23,
+      "candidate01": 25,
+      "candidate02-snapshot": 25,
+      "edges03-before": 26,
+      "edges04-after": 26,
+      "compatibility05": 28
+    },
+    "all_source_before_after_equal": true,
+    "all_archived_sources_match_recorded_bytes": true,
+    "accepted_latest_union": 112,
+    "new_named_identities": 77,
+    "original_compatibility_named_identities": 35,
+    "unresolved_latest_identities": 0,
+    "identities_include_parent_and_subtest_events": true,
+    "single_112_green_run_claim": false,
+    "actual_cohorts": [
+      {
+        "name": "baseline01",
+        "exit": 1,
+        "run": 47,
+        "pass": 17,
+        "fail": 30
+      },
+      {
+        "name": "candidate01",
+        "exit": 1,
+        "run": 61,
+        "pass": 60,
+        "fail": 1
+      },
+      {
+        "name": "candidate02-snapshot",
+        "exit": 0,
+        "run": 2,
+        "pass": 2,
+        "fail": 0
+      },
+      {
+        "name": "edges03-before",
+        "exit": 1,
+        "run": 10,
+        "pass": 7,
+        "fail": 3
+      },
+      {
+        "name": "edges04-after",
+        "exit": 0,
+        "run": 29,
+        "pass": 29,
+        "fail": 0
+      },
+      {
+        "name": "compatibility05",
+        "exit": 0,
+        "run": 35,
+        "pass": 35,
+        "fail": 0
+      }
+    ],
+    "raw_go_events_independently_recounted": true,
+    "original_accepted_identity_mapping_reproduced": true,
+    "duplicate_runs_per_cohort": 0,
+    "retained_failures": "Original missing-feature baseline, nil-root snapshot failure and local incomplete-type EOF failures remain immutable. Separate corrected cohorts supply only later accepted identities.",
+    "original_producers_read": "All six producers inspected; bounded original go test selectors, exact source before/after and full per-cohort source archives. No test replay by reviewer."
+  },
+  "frozen_inputs": {
+    "internal/language/service/type_alias_symbols.go": {
+      "sha256": "20567cc387e0d9227b27a07a8cac65cd40845b85191c871a4ae248f928dfed55",
+      "bytes": 15216
+    },
+    "internal/language/service/service.go": {
+      "sha256": "16342d6f4b3ddaef5044289b67f8114a47a8c7fb5cb785cc64c2fe7c0d201886",
+      "bytes": 33872
+    },
+    "internal/language/service/module_symbols.go": {
+      "sha256": "0f467bb5074bcca17e87f4ba845e8ae3555396e66d5b13fb79e5f137848ab983",
+      "bytes": 18839
+    },
+    "internal/language/lsp/position_wire.go": {
+      "sha256": "e3a919a04c60a5880b74323f8c12218f1848c7f1d50fdb138e48b3a16637481f",
+      "bytes": 1664
+    },
+    "internal/language/service/p15_type_alias_services_test.go": {
+      "sha256": "159c1fa393c1183cff79a6eb4ff874c5858ea783f53a89eaa3091bb65343747f",
+      "bytes": 14922
+    },
+    "internal/language/service/p15_type_alias_edges_test.go": {
+      "sha256": "6f4144e8e99e276de8950b6d92af9bbf8b5ff5768f58b9095fd44a17b32a0228",
+      "bytes": 4531
+    },
+    "internal/language/lsp/p15_type_alias_wire_test.go": {
+      "sha256": "97e0f5582de14dceceee439108b63cd8a733cb46675beb29c420b4cb8e049886",
+      "bytes": 2967
+    }
+  },
+  "selected_original_observations": [
+    {
+      "path": "candidate01/fixtures/TestNEXTTypeAliasHoverAndDefinition__unicode/inputs.json",
+      "sha256": "76fc4f2fa0c4fa7269d1f21faba24881bfe4905e2a138ce20c582c44b04546c1",
+      "bytes": 428
+    },
+    {
+      "path": "candidate01/fixtures/TestNEXTTypeAliasHoverAndDefinition__unicode/responses.json",
+      "sha256": "4c38b67e304130dffd3d3d0711c35b4d6fffe9d8244314364fdefc91111385e1",
+      "bytes": 1048
+    },
+    {
+      "path": "edges04-after/fixtures/TestNEXTTypeAliasIncompleteTypeEOF__local_binding/inputs.json",
+      "sha256": "b36ffd2cf40b6b4a7dbca0d12f4aaa81893c161245ed00c5d20c4e864926bd8c",
+      "bytes": 427
+    },
+    {
+      "path": "edges04-after/fixtures/TestNEXTTypeAliasIncompleteTypeEOF__local_binding/completion.json",
+      "sha256": "53bb872524ae5cc292e1349284d2bf91fdcf84822c383e44e1c02176056336d9",
+      "bytes": 609
+    },
+    {
+      "path": "edges04-after/fixtures/TestNEXTTypeAliasIncompleteValueEOF__argument_namespace/inputs.json",
+      "sha256": "eaec2df308458f2b8bbf6526911742073ba536fddb51a8f8ececd384c7bcf491",
+      "bytes": 419
+    },
+    {
+      "path": "edges04-after/fixtures/TestNEXTTypeAliasIncompleteValueEOF__argument_namespace/completion.json",
+      "sha256": "28568cc8e5c1deffc1f6ae1b3cc3bcd7846daabb49d3691e1fa12c54a5342669",
+      "bytes": 1222
+    }
+  ],
+  "documentation_read": {
+    "path": "docs/language-v2/type-alias-editor-services-20261206/README.md",
+    "sha256": "f883209e20569816a5294a4544755f129b851a8b7e114cfb0e769c8f15509b62"
+  },
+  "blocking_findings": [],
+  "limitations": [
+    "Acceptance is limited to the frozen editor-service/LSP source and retained bounded qualification. No full Go/CI, original56 gates/179 requirements, Apple/native/UI/provider/signing/TestFlight/release acceptance.",
+    "Native consumer completion-kind behavior is a separate owner scope. New service kind6 was reviewed only for type-context isolation and tested LSP wire mapping.",
+    "The original qualification still truthfully records peer pending at its creation. This later receipt supplies a separate observation without rewriting any earlier outcome.",
+    "Publication, source/docs/archive packaging and resulting provider workflow behavior remain the author delivery step."
+  ],
+  "at": "2026-12-06T02:04:44.598935+00:00",
+  "baseline_original_production_files_verified": {
+    "internal/language/service/service.go": "cf8fd661d085784bdd04a161bea2024b7735f1c745a95374483784e9231fd6ba",
+    "internal/language/service/module_symbols.go": "3cd4c550ed97b1d6560f22999de614c886a5bcbca041efa7469f0d5e60bc66e5",
+    "internal/language/service/module_enums.go": "d5fa23bff076e8af0e2b5feb4b98d9b747bc3ddd599c90e8c85b354b7561ba96",
+    "internal/language/service/module_analysis.go": "e470453b9f20e3e91eedc7e767ca39cd41bf0b235e50210a23e6db36939479e6",
+    "internal/language/service/semantic_symbols.go": "06bbb7b6b82fc2d7ef3a1b88fd60704500ce36f326614f0855a17af1113e60c4",
+    "internal/language/service/enum_completion.go": "a5e114f4eb92a7f8bf505915e4e42cb197d4968cfa879b6fd9b84503cb5c32d5",
+    "internal/language/service/completion_edits.go": "727a5bdf70605744ce35a188292848bd9f005cae3baf3f4484e8e31b4420a0fb",
+    "internal/language/service/typed_completion.go": "c818ac5f77ed0086b12fcdb0832ac93e9a153ae03db7a3cba84d711026073e35",
+    "internal/language/service/p15_editor_completion_contract_test.go": "41c4b60a5f06eed73437b048392292b7b348ede1f12f21121914da19f2106eef",
+    "internal/language/service/p15_editor_symbols_contract_test.go": "28299b239502771d4a5e0fc5bcb5e733b55c7ee4049b2c94b8326a9f69d15386",
+    "internal/language/service/p15_module_services_safety_test.go": "fae1e77fa78fce1d800ec56e594076374566363aeb0f3a99102510844c2c7c03",
+    "internal/language/analysis/type_aliases.go": "2a380ae14ebb2ed791d5a52fa41261e85e19e54f3799baedbc2a980d0aeae985",
+    "internal/language/analysis/analyzer.go": "e1df74e4253c247e9233d5fa88e155551b828e80de246cb36197c43e9f0549ab",
+    "internal/language/analysis/module_imports.go": "7485ee8bc507f99e59ababdf589d1e487eeab5aea0aaad5fe2726be8b9fec620",
+    "internal/language/analysis/module_enums.go": "463bfcb76616ab049363d73513a2ae3ab85b1f336995e2d3d5c9d9ae91c50559",
+    "internal/language/modules/graph.go": "ed688429c96c6f63543439e809a11d6e3bf24c1bb5d01d4ef2c7ff2bda7719f7",
+    "internal/language/syntax/ast.go": "0b6485bf9a522b909c1e7b968ff6996a5587f47111fb1f252c6361cbdc1c9115",
+    "internal/language/syntax/parser.go": "b07a369b6076f1191046a0be75f9314930f815560b2c062500a533657966e6a2",
+    "internal/language/types/types.go": "f3baaa98de4d4a4871fbc9100d86205ba0fa6873cfc2c33883499fad306c4bd2",
+    "internal/language/lsp/position_wire.go": "acabb96ae471db27650f87b41af5af3c99ced15d149e544d4f16677cb7176025",
+    "go.mod": "34c29861931deaf11572abd63be752e5edbad045fad721f9d7c7b33dce016f53",
+    "go.sum": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c"
+  },
+  "review_evidence_directory": "/mnt/development/cherri-next-alias-review-4343abda/evidence",
+  "retained_audit": {
+    "path": "/mnt/development/cherri-next-alias-review-4343abda/evidence/retained-evidence-audit.json",
+    "sha256": "75dc3cf654e7d0fe5aa33aa15dc6755cf2f4689eb1df49b881b1a5970dec7404",
+    "bytes": 18218
+  }
+}
