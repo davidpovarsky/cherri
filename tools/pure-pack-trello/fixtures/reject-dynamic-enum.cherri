@@ -1,0 +1,3 @@
+#include '../trello.cherri'
+const choice = "Cards"
+pureGetTrelloItems(choice)

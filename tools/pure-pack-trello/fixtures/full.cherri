@@ -1,0 +1,15 @@
+#include '../trello.cherri'
+
+// Synthetic compiled graph only; do not execute against a Trello account.
+const suffix = "QA 🧪"
+const due = "2026-12-06 10:30"
+const attachment = "public synthetic attachment placeholder"
+const board = pureCreateTrelloBoard("פרויקט", "")
+const list = pureCreateTrelloList("שחרור {suffix}", board, "Bottom")
+const card = pureAddTrelloCard("כרטיס {suffix}", board, list, due, "Top", attachment, "🧪 {suffix} + {suffix}")
+const cards = pureGetTrelloItems("Cards", board, list)
+const description = pureGetDetailsOfTrelloItem(card, "Description")
+const url = pureGetDetailsOfTrelloItem(card, "URL")
+const cardDate = pureGetDetailsOfTrelloItem(card, "Card Due Date")
+const cardAttachments = pureGetDetailsOfTrelloItem(card, "Card Attachments")
+const name = pureGetDetailsOfTrelloItem(card, "Name")

@@ -1,0 +1,10 @@
+#include '../trello.cherri'
+
+const board = pureCreateTrelloBoard("Board")
+const list = pureCreateTrelloList("List", board)
+const card = pureAddTrelloCard("Card", board, list)
+const boards = pureGetTrelloItems()
+const lists = pureGetTrelloItems("Lists", board)
+const cards = pureGetTrelloItems("Cards", board, list)
+const name = pureGetDetailsOfTrelloItem(card, "Name")
+pureGetTrelloItems()
