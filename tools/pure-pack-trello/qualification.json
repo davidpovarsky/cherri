@@ -1,0 +1,455 @@
+{
+  "baseCommit": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "cli": {
+    "cases": [
+      {
+        "exit": 0,
+        "inputSHA256": "6609a211c242319c261f0cb7dd85fdc4b102ea7cb497c84b8022dd69861a2841",
+        "inputUnchanged": true,
+        "name": "full"
+      },
+      {
+        "exit": 1,
+        "inputSHA256": "8c0ea2eb5badb2f7ffdc4f4d73ce7882bac304bc7de70fb52336354171870e71",
+        "inputUnchanged": true,
+        "name": "reject-dynamic-enum"
+      }
+    ],
+    "originalReceiptSHA256": "a29f2efdffe0d69c579ea1e209840fb6379b4c6b2036a09bc4965e63a744f45e",
+    "sourceUnchanged": true,
+    "status": "PASS"
+  },
+  "coverage": {
+    "dynamicEnums": "unsupported; required validator rejects actual emitted TokenString",
+    "nativeActions": 5,
+    "nativeParameterKeys": 17,
+    "originalHeaderControl": true,
+    "references": "earlier unique named ActionOutput only",
+    "strictFullWorkflowActionCounts": [
+      12,
+      8,
+      7
+    ]
+  },
+  "failuresPreserved": [
+    "Original APIs absent before extension (five baseline failures).",
+    "candidate-01: original enum/literal syntax unsupported.",
+    "boundaries-01: harness expected literal Board to compile; original compiler correctly rejected it. Expected exit corrected; no rerun."
+  ],
+  "independentPeer": {
+    "audit": "pure-trello-readonly-audit.json",
+    "auditSHA256": "00ebf46ed55452f4629edd604f1a55eac56b723adcd92a3837ce490a9011d48a",
+    "receipt": "pure-trello-independent-review.json",
+    "receiptSHA256": "1606bc4dc0a62923395a45558aa9acf5794a144c9f5b0ac57840a5a9e301b7e1",
+    "reviewerCompilerOrTestExecutions": 0,
+    "status": "ACCEPTED_SCOPED_COMPONENT"
+  },
+  "limits": {
+    "consumerLocksChanged": false,
+    "fullProjectGateCredit": false,
+    "historicalP10AcceptanceInherited": false,
+    "nativeExecutions": 0,
+    "packAssemblyAdopted": false,
+    "providerOperations": 0,
+    "pureCoreChanged": false,
+    "signingCalls": 0
+  },
+  "originalCompilerBatches": [
+    {
+      "driverSHA256": "b06ede51c229590cd0053575243161710a197238a656f226c6a27ca84797c106",
+      "error": null,
+      "inputsUnchanged": true,
+      "name": "baseline-01",
+      "receiptSHA256": "694bbf0c2cb478425c2c8aa81849b01b74d9d4e2376c2e1b1b7b4892bb3aa8b8",
+      "selectedCases": [
+        "missing-board",
+        "missing-list",
+        "missing-card",
+        "missing-get",
+        "missing-details"
+      ],
+      "status": "EXECUTED_NEW_ORIGINAL_PURE_BATCH",
+      "steps": [
+        {
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "name": "missing-board",
+          "seconds": 0.11949504099902697,
+          "sourceSHA256": "8949124070a389de9a9b4f75e7f624dce747ddca1396ec3bb19e8e0355880a6c",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "2c456d94a1a1fd06f1a3c10aaa0147c4dd93879d0f25e483ec5bd74797cb3c70",
+          "timedOut": false
+        },
+        {
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "name": "missing-list",
+          "seconds": 0.1429039580107201,
+          "sourceSHA256": "b0becaa79d8e6f9761ff09aaa3e22f7f63903b13b7ee864400306da195c2903e",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "5c61f78577c078e48a96895f28fca01cc4a202b746b377dfb3510ce668d76289",
+          "timedOut": false
+        },
+        {
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "name": "missing-card",
+          "seconds": 0.11682454100809991,
+          "sourceSHA256": "94ca3247c9006cb8eb250081ac1ade66acd0197a5b8bb1933eca1aecb602812a",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "623027b69213e0e46e1a4fba6577b085fc98d84091804e6fa1698773915c0997",
+          "timedOut": false
+        },
+        {
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "name": "missing-get",
+          "seconds": 0.089007083006436,
+          "sourceSHA256": "df03313f20663332b44187d572614abbdf351e0fe7dc0c7e46759edd1640ceec",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "5f27395153d661e98058daad15c6616ff4d6ca5a15c07dfe31b1af8c027615b1",
+          "timedOut": false
+        },
+        {
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "name": "missing-details",
+          "seconds": 0.07678850000957027,
+          "sourceSHA256": "a83f733e748505f0498ef5cf42023b358497f8436a838dcd22dd29c7e5aa7fad",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "0a63704cd171ece342eb78bbb65fad62481ed9122b18991fdbba94c210e19ba4",
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "driverSHA256": "b06ede51c229590cd0053575243161710a197238a656f226c6a27ca84797c106",
+      "error": "ValueError: Unexpected original compiler result: full",
+      "inputsUnchanged": true,
+      "name": "candidate-01",
+      "receiptSHA256": "a1457ddf0e23211102837b966c53ccc4bc179d42208be6676da88e6df5c41327",
+      "selectedCases": [
+        "full",
+        "minimal",
+        "optional-nil",
+        "original-header",
+        "reject-enum",
+        "reject-dynamic-enum"
+      ],
+      "status": "FAIL",
+      "steps": [
+        {
+          "exitCode": 1,
+          "expectedExitCode": 0,
+          "name": "full",
+          "seconds": 0.019271541998023167,
+          "sourceSHA256": "6ae3487fa36a4b7958f9d61def37ea4f32d4f113e984727b664859915b9f21ef",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "a78066f3d1532f313e12dfe3277ea2bd30d2234b054c6837eb0b4ad4d4c6bc86",
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "driverSHA256": "b06ede51c229590cd0053575243161710a197238a656f226c6a27ca84797c106",
+      "error": null,
+      "inputsUnchanged": true,
+      "name": "candidate-02",
+      "receiptSHA256": "11bb1629a9248e0c5f7baacb31414c3d45f2e2ad88cdce826133deee5bb17bbb",
+      "selectedCases": [
+        "full",
+        "minimal",
+        "optional-nil",
+        "original-header",
+        "reject-enum",
+        "reject-dynamic-enum"
+      ],
+      "status": "EXECUTED_NEW_ORIGINAL_PURE_BATCH",
+      "steps": [
+        {
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "name": "full",
+          "retainedArtifact": "evidence/candidate-02/full_unsigned.shortcut",
+          "seconds": 0.017437667003832757,
+          "sourceSHA256": "6ae3487fa36a4b7958f9d61def37ea4f32d4f113e984727b664859915b9f21ef",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timedOut": false,
+          "unsignedBytes": 10913,
+          "unsignedSHA256": "6609a211c242319c261f0cb7dd85fdc4b102ea7cb497c84b8022dd69861a2841"
+        },
+        {
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "name": "minimal",
+          "retainedArtifact": "evidence/candidate-02/minimal_unsigned.shortcut",
+          "seconds": 0.012907875003293157,
+          "sourceSHA256": "bbbd4ec3cdcd4d7b09f57ca1fc414ae64a3cf39041a229ee8af4ccf2ef9bf56a",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timedOut": false,
+          "unsignedBytes": 6197,
+          "unsignedSHA256": "9198ea5547dc6b421d571b0cdd8fb189973eedc8c244111fbf7dc627755597ee"
+        },
+        {
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "name": "optional-nil",
+          "retainedArtifact": "evidence/candidate-02/optional-nil_unsigned.shortcut",
+          "seconds": 0.014216584007954225,
+          "sourceSHA256": "0f6cd542d877a975b4735eab94c3a74f1accb5343917cb4777b45daebab9e512",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timedOut": false,
+          "unsignedBytes": 6604,
+          "unsignedSHA256": "6a282f4648b146d487304a840042e0198c572f169df381bb1190d6d4dec5b22c"
+        },
+        {
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "name": "original-header",
+          "retainedArtifact": "evidence/candidate-02/original-header_unsigned.shortcut",
+          "seconds": 0.012579083995660767,
+          "sourceSHA256": "7dd8c74f07d0a9dcf33462aee7bb9179559af96693c52a78dd82966d4b3e8720",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timedOut": false,
+          "unsignedBytes": 2210,
+          "unsignedSHA256": "5a2b439b129d86e4a2a02c35b0a1528d69cb8e934e26d90c1166dbb27f672915"
+        },
+        {
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "name": "reject-enum",
+          "seconds": 0.012298624991672114,
+          "sourceSHA256": "f924590fd4c9212351cfca92a1c744b6c9cdd7837c916eba50795c647c0d89c7",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "5dbb3d0aeb4f8b55bc6c807f3be8f31a1f389ec416bd086762d8af1a176c896e",
+          "timedOut": false
+        },
+        {
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "name": "reject-dynamic-enum",
+          "retainedArtifact": "evidence/candidate-02/reject-dynamic-enum_unsigned.shortcut",
+          "seconds": 0.01276454099570401,
+          "sourceSHA256": "6091ecbe168a13e4c8084e628859e4fde5661813863c5d2119346890a39842a1",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timedOut": false,
+          "unsignedBytes": 2751,
+          "unsignedSHA256": "8c0ea2eb5badb2f7ffdc4f4d73ce7882bac304bc7de70fb52336354171870e71"
+        }
+      ]
+    },
+    {
+      "driverSHA256": "b06ede51c229590cd0053575243161710a197238a656f226c6a27ca84797c106",
+      "error": "ValueError: Unexpected original compiler result: reject-literal-board",
+      "inputsUnchanged": true,
+      "name": "boundaries-01",
+      "receiptSHA256": "774ba3a7095a808cf278651adffccf4ae258df6f51f8c1b4aeff0a276797d7c2",
+      "selectedCases": [
+        "reject-required-nil",
+        "reject-literal-board",
+        "reject-input-board",
+        "reject-mutable-board",
+        "reject-dynamic-pickers",
+        "reject-name-type"
+      ],
+      "status": "FAIL",
+      "steps": [
+        {
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "name": "reject-required-nil",
+          "retainedArtifact": "evidence/boundaries-01/reject-required-nil_unsigned.shortcut",
+          "seconds": 0.01670595901669003,
+          "sourceSHA256": "d0707b7e94205e3d63101e958dba81d6e020a02586556f49eff66cdb06b146b8",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timedOut": false,
+          "unsignedBytes": 1992,
+          "unsignedSHA256": "fe11307ab7d0ba39c0af238b27ab2067787f1a0b067496f5411bec23d0f237e5"
+        },
+        {
+          "exitCode": 1,
+          "expectedExitCode": 0,
+          "name": "reject-literal-board",
+          "seconds": 0.012531167012639344,
+          "sourceSHA256": "61c4e04877c888f7271123318fdf12f52ff8341c81a6825592c4b938cf959ca2",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "cc4005a37bc544023f6c60ff070cd77e628a06444feb98824356a29f8b5956be",
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "driverSHA256": "b06ede51c229590cd0053575243161710a197238a656f226c6a27ca84797c106",
+      "error": null,
+      "inputsUnchanged": true,
+      "name": "boundaries-02",
+      "receiptSHA256": "264c4906f6535a22387d1d5237e53648426ee13528d3f02724b2a697a2b26c73",
+      "selectedCases": [
+        "reject-input-board",
+        "reject-mutable-board",
+        "reject-dynamic-pickers",
+        "reject-name-type"
+      ],
+      "status": "EXECUTED_NEW_ORIGINAL_PURE_BATCH",
+      "steps": [
+        {
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "name": "reject-input-board",
+          "retainedArtifact": "evidence/boundaries-02/reject-input-board_unsigned.shortcut",
+          "seconds": 0.01602820900734514,
+          "sourceSHA256": "e69eee3a64e00fe7baa698500c879a6b0e9b46a3c54409720cb12e879c3ef174",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timedOut": false,
+          "unsignedBytes": 2317,
+          "unsignedSHA256": "acc7804e9ee395f0197fada7f858204bfe6c09a4f7df289005d9a11e74aebf8b"
+        },
+        {
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "name": "reject-mutable-board",
+          "retainedArtifact": "evidence/boundaries-02/reject-mutable-board_unsigned.shortcut",
+          "seconds": 0.011781957990024239,
+          "sourceSHA256": "d7ad6b11605f2e2263d32e04e80baaf93e425989eaf50464e289e552cf1ec8a5",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timedOut": false,
+          "unsignedBytes": 3203,
+          "unsignedSHA256": "a0d57ebbb80decc708c4cc715388da980a786b67ba1481bf03acf99dfead3e02"
+        },
+        {
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "name": "reject-dynamic-pickers",
+          "retainedArtifact": "evidence/boundaries-02/reject-dynamic-pickers_unsigned.shortcut",
+          "seconds": 0.012593832972925156,
+          "sourceSHA256": "57a679a1c00a990c8e8931109d844a3b5ea5d216996441fa40fa4f628c6e0d66",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timedOut": false,
+          "unsignedBytes": 6010,
+          "unsignedSHA256": "57812f4feb0facde646a6703df8c178f1b1e2901971344979a35936af34eb811"
+        },
+        {
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "name": "reject-name-type",
+          "seconds": 0.011828874994534999,
+          "sourceSHA256": "b60bffad5c690b5346f555b174f242c58405e7c85030ec78af7e00f85e3fd0fe",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "5d4a8f9ff713c2d5be4fa6c136237353baa8ba4948312053ae202ee1af476daa",
+          "timedOut": false
+        }
+      ]
+    }
+  ],
+  "privateOriginalCustody": {
+    "allOriginalMembersReadbackMatched": true,
+    "bytes": 201236,
+    "containsGitOrDependencyCaches": false,
+    "includesFailedOriginals": true,
+    "members": 146,
+    "schema": "pure-trello-private-custody/1",
+    "sha256": "1a961a6f008f107097e3cffb1cec3a61081f6fd9dfd8dfab4c7a002fb71b6260",
+    "sourceCommit": "401dac8d43d3fd31682c73e119b7ea3f8f065051"
+  },
+  "producer": {
+    "binarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+    "buildReceiptSHA256": "8169416a9e42fc0c6c46c37eacbf8d92db7f4d38f103f75f0c66a357b6307bc0",
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "sourceFiles": 112,
+    "sourceFilesUnchangedEveryBatch": true
+  },
+  "publicEvidenceSHA256": {
+    "evidence/baseline-01/missing-board.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/baseline-01/missing-board.stdout.original": "2c456d94a1a1fd06f1a3c10aaa0147c4dd93879d0f25e483ec5bd74797cb3c70",
+    "evidence/baseline-01/missing-card.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/baseline-01/missing-card.stdout.original": "623027b69213e0e46e1a4fba6577b085fc98d84091804e6fa1698773915c0997",
+    "evidence/baseline-01/missing-details.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/baseline-01/missing-details.stdout.original": "0a63704cd171ece342eb78bbb65fad62481ed9122b18991fdbba94c210e19ba4",
+    "evidence/baseline-01/missing-get.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/baseline-01/missing-get.stdout.original": "5f27395153d661e98058daad15c6616ff4d6ca5a15c07dfe31b1af8c027615b1",
+    "evidence/baseline-01/missing-list.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/baseline-01/missing-list.stdout.original": "5c61f78577c078e48a96895f28fca01cc4a202b746b377dfb3510ce668d76289",
+    "evidence/boundaries-01/reject-literal-board.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/boundaries-01/reject-literal-board.stdout.original": "cc4005a37bc544023f6c60ff070cd77e628a06444feb98824356a29f8b5956be",
+    "evidence/boundaries-01/reject-required-nil.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/boundaries-01/reject-required-nil.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/boundaries-01/reject-required-nil_unsigned.shortcut": "fe11307ab7d0ba39c0af238b27ab2067787f1a0b067496f5411bec23d0f237e5",
+    "evidence/boundaries-02/reject-dynamic-pickers.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/boundaries-02/reject-dynamic-pickers.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/boundaries-02/reject-dynamic-pickers_unsigned.shortcut": "57812f4feb0facde646a6703df8c178f1b1e2901971344979a35936af34eb811",
+    "evidence/boundaries-02/reject-input-board.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/boundaries-02/reject-input-board.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/boundaries-02/reject-input-board_unsigned.shortcut": "acc7804e9ee395f0197fada7f858204bfe6c09a4f7df289005d9a11e74aebf8b",
+    "evidence/boundaries-02/reject-mutable-board.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/boundaries-02/reject-mutable-board.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/boundaries-02/reject-mutable-board_unsigned.shortcut": "a0d57ebbb80decc708c4cc715388da980a786b67ba1481bf03acf99dfead3e02",
+    "evidence/boundaries-02/reject-name-type.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/boundaries-02/reject-name-type.stdout.original": "5d4a8f9ff713c2d5be4fa6c136237353baa8ba4948312053ae202ee1af476daa",
+    "evidence/candidate-01/full.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/full.stdout.original": "a78066f3d1532f313e12dfe3277ea2bd30d2234b054c6837eb0b4ad4d4c6bc86",
+    "evidence/candidate-02/full.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-02/full.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-02/full_unsigned.shortcut": "6609a211c242319c261f0cb7dd85fdc4b102ea7cb497c84b8022dd69861a2841",
+    "evidence/candidate-02/minimal.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-02/minimal.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-02/minimal_unsigned.shortcut": "9198ea5547dc6b421d571b0cdd8fb189973eedc8c244111fbf7dc627755597ee",
+    "evidence/candidate-02/optional-nil.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-02/optional-nil.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-02/optional-nil_unsigned.shortcut": "6a282f4648b146d487304a840042e0198c572f169df381bb1190d6d4dec5b22c",
+    "evidence/candidate-02/original-header.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-02/original-header.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-02/original-header_unsigned.shortcut": "5a2b439b129d86e4a2a02c35b0a1528d69cb8e934e26d90c1166dbb27f672915",
+    "evidence/candidate-02/reject-dynamic-enum.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-02/reject-dynamic-enum.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-02/reject-dynamic-enum_unsigned.shortcut": "8c0ea2eb5badb2f7ffdc4f4d73ce7882bac304bc7de70fb52336354171870e71",
+    "evidence/candidate-02/reject-enum.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-02/reject-enum.stdout.original": "5dbb3d0aeb4f8b55bc6c807f3be8f31a1f389ec416bd086762d8af1a176c896e",
+    "evidence/cli-full.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cli-full.stdout.original": "85c1a5329541e4e3c8b8be581ab82c90b29ae52cad735734bbc48aa5beff8471",
+    "evidence/cli-reject-dynamic-enum.stderr.original": "de21e14fa97a54f274e0cd5d1f060953f7a1ea0be32381c719b894d0ac55994d",
+    "evidence/cli-reject-dynamic-enum.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/wire-tests-01.original.log": "be14632dd4c9f587b034410ea69cb36cfee5b4ae15a0eb1386ecff78c6e9ff27"
+  },
+  "schema": "pure-trello-qualification/1",
+  "sourceCommit": "401dac8d43d3fd31682c73e119b7ea3f8f065051",
+  "sourceFilesManifest": "manifest.json",
+  "wireTests": {
+    "errors": 0,
+    "failures": 0,
+    "inputsUnchanged": true,
+    "originalReceiptSHA256": "1392010156fdcccd03456e2bf1388d3e579f3b53079e5879f9ccfaa0a2304e42",
+    "retainedOriginalFilesChecked": 41,
+    "skipped": 0,
+    "status": "PASS",
+    "testMethodNames": [
+      "__main__.TrelloTests.test_actual_compiled_unsupported_references_fail_closed",
+      "__main__.TrelloTests.test_actual_dynamic_lookup_enum_fails_closed",
+      "__main__.TrelloTests.test_actual_original_compile_rejections",
+      "__main__.TrelloTests.test_each_actual_dynamic_picker_carrier_fails_closed",
+      "__main__.TrelloTests.test_empty_lookup_container_presence_and_xml_binary_reader",
+      "__main__.TrelloTests.test_five_actual_missing_api_baselines",
+      "__main__.TrelloTests.test_full_exact_tree_all_seventeen_fields",
+      "__main__.TrelloTests.test_minimal_exact_tree_optional_absence",
+      "__main__.TrelloTests.test_native_contract_exact_ids_keys_states_choices",
+      "__main__.TrelloTests.test_native_required_and_unknown_fields_fail_closed",
+      "__main__.TrelloTests.test_nil_empty_inactive_parameters_exact_tree",
+      "__main__.TrelloTests.test_original_header_control",
+      "__main__.TrelloTests.test_receipts_original_producer_and_no_execution",
+      "__main__.TrelloTests.test_ref_identity_order_name_and_duplicates_fail_closed",
+      "__main__.TrelloTests.test_reference_envelope_and_enum_falsey_fail_closed",
+      "__main__.TrelloTests.test_scope_and_corrupt_input_are_honest",
+      "__main__.TrelloTests.test_text_utf16_ranges_and_carriers_fail_closed",
+      "__main__.TrelloTests.test_uuid_case_equivalence_does_not_mutate_wire"
+    ],
+    "testMethodsRun": 18
+  }
+}
