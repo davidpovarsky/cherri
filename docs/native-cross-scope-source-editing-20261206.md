@@ -59,7 +59,7 @@ Two new methods in `NativeCrossScopeSourceEditingUITests.swift` type the authore
 
 The optional `CherriCrossScopeUIAcceptance` scheme includes the unchanged production application, pinned CodeEditorView and SwiftShortcuts, original resource guards and local document-browser startup helper. The test setup derives from the already qualified PR44 UI helpers (original SHA `a67612454f5b5a1d814c519a002eafa1a80447e3d4cec9ab474c2036c1a749c6`), without modifying that original file. No application-state injection, script injection, runtime WebView or provider operation is used.
 
-The component source is committed as `9093b88da48d28e6a21b08bc60b636cc57cadaa0`. Application qualification remains **partial**:
+The component source is committed as `9093b88da48d28e6a21b08bc60b636cc57cadaa0`. **Both allocated application gesture methods passed in distinct original UI cohorts**. These results qualify the two source/history scenarios below; they are not a full application-suite run:
 
 | Original UI cohort | Actual result | Scope |
 | --- | --- | --- |
@@ -67,8 +67,11 @@ The component source is committed as `9093b88da48d28e6a21b08bc60b636cc57cadaa0`.
 | UI06 | Root-action case FAIL | XCTest accessibility identity failed before the gesture. |
 | UI07 | Root-action case FAIL, 67.809 seconds | The gesture was attempted, the viewport scrolled during the edge hold, and the authored source remained unchanged. |
 | UI08 | Root-action case FAIL, 81.598 seconds; xcodebuild exit 65 | Faster release kept the viewport stationary, but the authored source remained unchanged. All 189 pinned inputs stayed identical; no timeout occurred. |
+| UI09 | Root-action transfer PASS, 85.858 seconds; xcodebuild exit 0 | The same test source and 189 inputs after a fresh boot of the owned simulator: actual root Wait into If, exact source, Undo, Redo and original rebuild. No timeout or skipped test. |
 
 UI08's original UIKit log records the actual drag session entering `Connecting`, then `_UIDruidSourceConnection` timing out and cancelling the drag, followed by `NoDragAllowed`. This observation explains the absence of a completed drag in that run. It does not establish successful root-action UI behavior or diagnose every earlier failure. The source planner and original production drag implementation were unchanged throughout these UI cohorts.
+
+UI09 followed a shutdown and fresh boot of the owned simulator. No production or test source changed between UI08 and UI09. Its original UIKit log records the actual drop request, `performDropWithItemCollection`, the destination entering `Dropped` and the source completing the drag. The successful original XCTest checks the full source/history/rebuild behavior. The earlier connection failure and every failed cohort remain retained.
 
 The latest test source is `014f614c5ea49d4e71209c66170124c006551acc0b73d60b634c26d96ba331e2`. It retains the same authored fixture, action identities and full source/history/rebuild assertions. Its viewport logic uses observed native control geometry and actual gestures; no drag payload or app state is injected. The root case's release timing differs from the retained Repeat case's slow drag and one-second hold.
 
@@ -79,7 +82,12 @@ The latest test source is `014f614c5ea49d4e71209c66170124c006551acc0b73d60b634c2
 | UI08 raw log | `4d5051efd930e42a6cbec6d2b84964296a9dd88bc9a85b4a17ce4043c5954bbf` |
 | UI08 test summary | `15bb2208ead1b320f655c546989e270ba027fadb377aced174b43717ceadba68` |
 | UI08 original UIKit drag log | `61475cfb597702220d641b69c231c8ba96958e35c8ecb04638a6e810fdd53687` |
+| UI09 raw log | `4a2efc4eabe4b2352a96048ab1f42f51ce978a2cfc0eec8040f666d3ad4be787` |
+| UI09 original producer receipt | `39985c6cca21ad9e1352ffe9ec99a8397a852c1a1cc760413a090c59ac9b0ca5` |
+| UI09 test summary | `871b0a9f8f35e2b792e869bd3f34d56559c72d2db8f7e0ce36e8c040a0000664` |
+| UI09 original UIKit drag log | `0b8f7345fb0ef394e86a3da03155884a190f6fb460c770c866ed1b92c2363416` |
+| Fresh owned-device boot receipt | `4d04bcf2afcf8e1cc230ae098d7958a5db612c68614ff69e59bc6b908039f1b0` |
 
-The original failed cohorts, xcresults, screenshots, recordings and source bytes are retained privately. No raw capture, user corpus or build product is committed. The draft component remains open until the remaining actual root-action gesture succeeds with the complete source/history assertions.
+The original failed cohorts, xcresults, screenshots, recordings and source bytes are retained privately. No raw capture, user corpus or build product is committed. The bounded gesture gate is satisfied by the retained Repeat result in UI05 and root-action result in UI09. No accepted scenario was replayed to build a larger passing count. The draft remains subject to independent evidence review and original-owner integration.
 
 This component does not close the original native330, 56-gate or 179-requirement matrices, Apple Shortcuts runtime acceptance, signing, release or TestFlight distribution.
