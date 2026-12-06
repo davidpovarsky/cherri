@@ -849,3 +849,8 @@ This candidate awaits the additive original Go bridge integration, native compil
 ## FINAL enum member rename — 2026-12-06
 
 Task1221203671396428: original service, shared mobile JSON and explicit LSP enum-member rename preserve native wire values and exact authorized source identity. Current capability RED retained. Source-bound union46 named passes/10 parents,9 complete NativeWorkflow pairs:29 retained service identities plus17 corrected/new protocol identities, no accepted case replay. The two initial invalid-language examples and their original bytes are retained. Native consumer/Apple acceptance remains root-owned and open. See docs/language/enum-member-rename-20261206/README.md.
+
+
+## 2026-12-06 — Final original gates and CI publication recovery
+
+Source 4939 passed 53 original Linux release gates and six local language clauses through 1,936 exact inner Go identities. Fixture enrollment 9eef1299 preserves all 57 prior entries and adds all nine retained missing fixtures. Adapter 772bdafc preserves all 44 original controlled assertion methods and adds eight current document lifecycle controls; actual portable Swift 52/52 and original strict intake verified. No production Go/Swift changed and the original 1,113-input gate fingerprint is unchanged. Full 56/179, native UI and distribution acceptance remains separate. Public evidence: docs/language-v2/evidence/final-gate-recovery-20261206/README.md.
