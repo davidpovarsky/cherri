@@ -1,0 +1,102 @@
+[
+  {
+    "identifier" : "is.workflow.actions.wordpress.post",
+    "isMissing" : false,
+    "name" : "literal_content",
+    "serialized" : {
+      "ThumbnailImage" : null,
+      "WFInput" : null
+    },
+    "submitted" : {
+      "ThumbnailImage" : "public synthetic image label",
+      "WFInput" : "public synthetic content"
+    },
+    "validity" : {
+      "ThumbnailImage" : false,
+      "WFInput" : false
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.wordpress.post",
+    "isMissing" : false,
+    "name" : "text_carrier_content",
+    "serialized" : {
+      "WFInput" : null
+    },
+    "submitted" : {
+      "WFInput" : {
+        "Value" : {
+          "string" : "public synthetic content"
+        },
+        "WFSerializationType" : "WFTextTokenString"
+      }
+    },
+    "validity" : {
+      "WFInput" : false
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.wordpress.post",
+    "isMissing" : false,
+    "name" : "dynamic_account_blog",
+    "serialized" : {
+      "Blog" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFAccount" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "Blog" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFAccount" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "Blog" : true,
+      "WFAccount" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.wordpress.post",
+    "isMissing" : false,
+    "name" : "dynamic_expanders",
+    "serialized" : {
+      "Advanced" : null,
+      "ShowCustomFields" : null
+    },
+    "submitted" : {
+      "Advanced" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "ShowCustomFields" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "Advanced" : true,
+      "ShowCustomFields" : true
+    }
+  }
+]

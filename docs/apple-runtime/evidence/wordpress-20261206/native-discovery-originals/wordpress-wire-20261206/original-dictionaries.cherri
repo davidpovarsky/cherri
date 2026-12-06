@@ -1,0 +1,8 @@
+shortcut "Synthetic WordPress parameter-state qualification" {
+target: "macos"
+minVersion: "27.0"
+}
+let source = "public synthetic value"
+let plain = {"alpha": "text", "empty": ""}
+let dynamic = {"unicode": "🧪 {source}"}
+let numeric = {"count": 1}

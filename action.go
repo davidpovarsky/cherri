@@ -524,6 +524,11 @@ func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]a
 			continue
 		}
 
+		if value, handled := canonicalWordPressCustomFieldsValue(param, arguments[i]); handled {
+			params[param.key] = value
+			continue
+		}
+
 		if param.key == "WFContentItemFilter" {
 			val := arguments[i].value
 			if vv, ok := val.(varValue); ok {
@@ -881,7 +886,7 @@ func isNumericOrTextImageParamKey(key string) bool {
 // It is not the default authored Text encoder; variableTypes alone cannot
 // determine whether a parameter uses an attachment or token-string envelope.
 func isAttachmentCapableTextParam(actionIdent string, paramKey string) bool {
-	if isTrelloEnumParameter(actionIdent, paramKey) || isEvernoteEnumParameter(actionIdent, paramKey) {
+	if isTrelloEnumParameter(actionIdent, paramKey) || isEvernoteEnumParameter(actionIdent, paramKey) || isWordPressStringStateParameter(actionIdent, paramKey) {
 		return true
 	}
 	if isImgurEnumParameter(actionIdent, paramKey) {
@@ -1036,6 +1041,7 @@ func getArgValue(argument actionArgument) any {
 func checkArg(param *parameterDefinition, argument *actionArgument) {
 	checkTrelloReferenceArgument(*param, *argument)
 	checkEvernoteReferenceArgument(*param, *argument)
+	checkWordPressReferenceArgument(*param, *argument)
 	if argument.valueType == Variable && argument.value == Ask {
 		return
 	}

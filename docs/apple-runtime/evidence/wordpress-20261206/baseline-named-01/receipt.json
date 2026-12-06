@@ -1,0 +1,66 @@
+{
+  "started": "2026-12-06T00:39:41.768038+00:00",
+  "finished": "2026-12-06T00:39:59.512836+00:00",
+  "command": [
+    "/Users/m1/toolchains/go1.26.5/bin/go",
+    "test",
+    "-mod=readonly",
+    "-p=1",
+    "-count=1",
+    "-json",
+    "-run",
+    "^TestAppleBuiltinWordPressNamedAuthoring$",
+    "."
+  ],
+  "cwd": "/Users/m1/builds/cherri-next-wordpress-4343abda/source",
+  "environment": {
+    "GOCACHE": "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/go-cache",
+    "GOMODCACHE": "/Users/m1/caches/go-mod",
+    "GOMAXPROCS": "2",
+    "GOTOOLCHAIN": "local"
+  },
+  "exit_code": 1,
+  "input_count": 1290,
+  "input_manifest_sha256": "756a0d8204e5b8836c1495ba34c26fc9a297777c80c54cac55b4682a36dbbec3",
+  "changed_inputs": [],
+  "counts": {
+    "run": 3,
+    "fail": 3
+  },
+  "events": [
+    {
+      "test": "TestAppleBuiltinWordPressNamedAuthoring",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressNamedAuthoring/legacy_true",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressNamedAuthoring/legacy_true",
+      "action": "fail"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressNamedAuthoring/legacy_false",
+      "action": "run"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressNamedAuthoring/legacy_false",
+      "action": "fail"
+    },
+    {
+      "test": "TestAppleBuiltinWordPressNamedAuthoring",
+      "action": "fail"
+    }
+  ],
+  "files": {
+    "stdout.jsonl": {
+      "sha256": "3a6eee9af6228e3b8d053d5e53ad2f5aa6078695562321b6b38c57fd50f10e64",
+      "bytes": 3981
+    },
+    "stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

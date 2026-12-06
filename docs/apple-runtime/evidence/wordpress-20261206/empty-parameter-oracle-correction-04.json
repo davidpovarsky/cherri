@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-06T00:51:44.148055+00:00",
+  "production_changed": false,
+  "old_test_sha256": "abc80d8ab291b631479f71d7419cacc0abf2a394f122f9593dc18b3df0ce76a8",
+  "new_test_sha256": "85c9b1e9e804677d3a308230fd2e53e0a4b3aea5600ef96227db6ab66efd8c01",
+  "original_empty_parameter_fixture_sha256": "fe7dc9e0bbbc60a522a9214c3c978cf43aa157105a3f8704fdeb46d2f118afc6",
+  "reason": "Previous expected dictionary copied the standalone Dictionary empty-array shape. Original automatic Dict parameter encoder has Value:{}; original b635 CLI compilation independently retained both forms. This changes only expected data, with strict complete-tree equality still required.",
+  "harness_note": "Go exit_code always retained correctly; outer Python runner now propagates Go exit status too, preventing subsequent stages on failure."
+}

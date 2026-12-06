@@ -1,0 +1,24 @@
+[
+  {
+    "name": "boundaries-v2_1",
+    "id": "is.workflow.actions.wordpress.post",
+    "params": {
+      "Advanced": false,
+      "AllowComments": false,
+      "CustomFields": {
+        "Value": {
+          "WFDictionaryFieldValueItems": []
+        },
+        "WFSerializationType": "WFDictionaryFieldValue"
+      },
+      "ShowCustomFields": false,
+      "Slug": "",
+      "WFInput": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  }
+]

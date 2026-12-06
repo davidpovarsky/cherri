@@ -1,0 +1,11 @@
+{
+  "cause": "Original canonical backend converts ValString into RawString and ValDict into existing typed dictionary items; the new WordPress checker originally accepted only Legacy String/map shapes. Native serialization unchanged.",
+  "original_adapter_path": "language_backend_adapter.go",
+  "original_adapter_sha256": "70ec91455015c8490f2863b9057be38eb7e43ce5711b4f7baa7696e9ddf514cb",
+  "original_typed_encoder_sha256": "338e98666f9b8a5534345824b4c06625279b66e28c1b00fe21cab7388b425a80",
+  "before_helper_sha256": "18c0a9a07e84dfb4bf60c27a692c8f1f3b7be7f3bfecfd17f9d5444b20ceafb7",
+  "after_helper_sha256": "22ff399a6c4ec019f02e54cb9439947b1e93bdfe5ad7a7e5d04d991c473ba7d8",
+  "test_sha256": "abc80d8ab291b631479f71d7419cacc0abf2a394f122f9593dc18b3df0ce76a8",
+  "failure_receipt_sha256": "17975c93b8dd915a9564e12c4d766e222cd5a1cdc1bb03819ffdf21a7c38e6be",
+  "scope": "Two original representation acceptances in the new WordPress validator only; no serializer, analyzer, planner or provenance edit."
+}

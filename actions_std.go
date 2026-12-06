@@ -1885,6 +1885,7 @@ var actions = map[string]*actionDefinition{
 			}
 		},
 	},
+	"postToWordPress":        newPostToWordPressAction(),
 	"getDropboxFile":         newGetDropboxFileAction(),
 	"appendToDropboxFile":    newAppendToDropboxFileAction(),
 	"createDropboxFolder":    newCreateDropboxFolderAction(),

@@ -1,0 +1,5 @@
+shortcut "Synthetic WordPress qualification" {
+target: "macos"
+minVersion: "27.0"
+}
+postToWordPress(ShortcutInput, title: ShortcutInput, postType: ShortcutInput, format: ShortcutInput, status: ShortcutInput, categories: ShortcutInput, tags: ShortcutInput, allowComments: ShortcutInput, slug: Clipboard, excerpt: CurrentDate, date: CurrentDate, template: ShortcutInput, featuredImage: Clipboard)

@@ -1,0 +1,121 @@
+{
+  "at": "2026-12-06T00:33:39.145233+00:00",
+  "command": [
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/wordpress-wire-20261206/native-delta-01/probe.js",
+    "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/wordpress-wire-20261206/native-delta-01/cases.json",
+    "/Users/m1/builds/cherri-next-catalog-discovery-4343abda/evidence/wordpress-wire-20261206/native-delta-01/output.json"
+  ],
+  "exit": 0,
+  "inputSHA256": "ecc81b2f4f082caffe5a39cc5471a47931845c8ead8d709bfdd0f4f27d8e767a",
+  "probeSHA256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runtimeExecuted": false,
+  "providerOperations": 0,
+  "outputSHA256": "4d7a54b0f865135c0121da254be81f8740f0180399aec64a8872bbab46271499",
+  "observations": [
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "literal_content",
+      "serialized": {
+        "ThumbnailImage": null,
+        "WFInput": null
+      },
+      "submitted": {
+        "ThumbnailImage": "public synthetic image label",
+        "WFInput": "public synthetic content"
+      },
+      "validity": {
+        "ThumbnailImage": false,
+        "WFInput": false
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "text_carrier_content",
+      "serialized": {
+        "WFInput": null
+      },
+      "submitted": {
+        "WFInput": {
+          "Value": {
+            "string": "public synthetic content"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      },
+      "validity": {
+        "WFInput": false
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "dynamic_account_blog",
+      "serialized": {
+        "Blog": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFAccount": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "submitted": {
+        "Blog": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFAccount": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "validity": {
+        "Blog": true,
+        "WFAccount": true
+      }
+    },
+    {
+      "identifier": "is.workflow.actions.wordpress.post",
+      "isMissing": false,
+      "name": "dynamic_expanders",
+      "serialized": {
+        "Advanced": null,
+        "ShowCustomFields": null
+      },
+      "submitted": {
+        "Advanced": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "ShowCustomFields": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      },
+      "validity": {
+        "Advanced": true,
+        "ShowCustomFields": true
+      }
+    }
+  ]
+}
