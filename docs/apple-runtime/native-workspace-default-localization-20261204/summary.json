@@ -1,0 +1,419 @@
+{
+  "schema": "cherri-native-workspace-default-localization-source-summary/v1",
+  "status": "SOURCE_ONLY",
+  "implementationCommit": "26331407128d1e40a2c9b6a783683eaa99aa41af",
+  "baseCommit": "eea0dc214206204fd8efaa25e9a5641b4c4b0043",
+  "implementationTree": "2a1b957c19d7f636ba3485159012ee4b07d2ff16",
+  "productFiles": [
+    {
+      "path": "ios/CherriApp/Resources/en.lproj/Localizable.strings",
+      "mode": "100644",
+      "bytes": 1290,
+      "sha256": "44d62c626ebc4933566a510aada4534a52d4f22647c292ba9cad0df6fdb24931",
+      "gitBlob": "21615c1ecb6d49872c784a65096c3e14b33ea83c"
+    },
+    {
+      "path": "ios/CherriApp/Resources/he.lproj/Localizable.strings",
+      "mode": "100644",
+      "bytes": 1703,
+      "sha256": "8717227e36b988794ff657d5cf4467442b0e5a7d18ac6e9834ea7916fe575406",
+      "gitBlob": "52d6b3baaee5bfee9ea337bfcd3b80c10435ae40"
+    }
+  ],
+  "keys": [
+    {
+      "key": "Workspace",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 88,
+          "source": "Picker(\"Workspace\", selection: compactPaneSelection) {"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Sign",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 206,
+          "source": "Label(\"Sign\", systemImage: \"checkmark.seal.fill\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Share",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 213,
+          "source": "Label(\"Share\", systemImage: \"square.and.arrow.up\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Undo Source Edit",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 220,
+          "source": "Label(\"Undo Source Edit\", systemImage: \"arrow.uturn.backward\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Redo Source Edit",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 225,
+          "source": "Label(\"Redo Source Edit\", systemImage: \"arrow.uturn.forward\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Documentation",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 251,
+          "source": "Label(\"Documentation\", systemImage: \"doc.text.magnifyingglass\")"
+        }
+      ],
+      "unaffectedOccurrences": [
+        {
+          "path": "ios/CherriApp/Documentation/DocumentationSearchView.swift",
+          "line": 76,
+          "source": ".navigationTitle(DocumentationText.text(\"Documentation\"))"
+        },
+        {
+          "path": "ios/CherriApp/Documentation/DocumentationText.swift",
+          "line": 7,
+          "source": "bundle.localizedString(forKey: key, value: key, table: \"Documentation\")"
+        },
+        {
+          "path": "ios/CherriApp/Documentation/DocumentationIndex.swift",
+          "line": 45,
+          "source": "subdirectory: \"Documentation\") else {"
+        }
+      ]
+    },
+    {
+      "key": "Import Shortcut Plist",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 258,
+          "source": "Label(\"Import Shortcut Plist\", systemImage: \"square.and.arrow.down\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Restore Source Before Visual Edits",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 265,
+          "source": "Label(\"Restore Source Before Visual Edits\", systemImage: \"arrow.uturn.backward\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Language",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 269,
+          "source": "Picker(\"Language\", selection: $languageMode) {"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Automatic",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 272,
+          "source": "Text(\"Automatic\").tag(CherriLanguageMode.auto)"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Format Source",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 280,
+          "source": "Label(\"Format Source\", systemImage: \"text.alignleft\")"
+        }
+      ],
+      "unaffectedOccurrences": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 681,
+          "source": "try sourceEditor.publish(formatted, actionName: \"Format Source\")"
+        }
+      ]
+    },
+    {
+      "key": "Live Preview",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 286,
+          "source": "Toggle(\"Live Preview\", isOn: $livePreview)"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Sign Shortcut with HubSign?",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 294,
+          "source": ".alert(\"Sign Shortcut with HubSign?\", isPresented: $showSigningConfirmation) {"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Cancel",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/Editor/CherriEditorView.swift",
+          "line": 212,
+          "source": "Button(\"Cancel\", role: .cancel) {}"
+        },
+        {
+          "path": "ios/CherriApp/Editor/CherriEditorView.swift",
+          "line": 374,
+          "source": "Button(\"Cancel\", role: .cancel) {}"
+        },
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 295,
+          "source": "Button(\"Cancel\", role: .cancel) {}"
+        }
+      ],
+      "unaffectedOccurrences": [
+        {
+          "path": "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift",
+          "line": 25,
+          "source": "Button(NativeSourceParameterText.text(\"Cancel\")) { dismiss() }"
+        },
+        {
+          "path": "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift",
+          "line": 240,
+          "source": "Button(NativeSourceParameterText.text(\"Cancel\")) { child = nil }"
+        },
+        {
+          "path": "ios/CherriApp/Preview/NativeShortcutPreview.swift",
+          "line": 89,
+          "source": "Button(NativePreviewControlText.text(\"Cancel\"), role: .cancel) {"
+        },
+        {
+          "path": "ios/CherriApp/Editor/ActionPaletteView.swift",
+          "line": 94,
+          "source": "Button(ActionPaletteText.value(\"Cancel\"), role: .cancel) {}"
+        }
+      ]
+    },
+    {
+      "key": "Send and Sign",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 296,
+          "source": "Button(\"Send and Sign\") {"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Signing sends the generated Shortcut plist to Cherri's existing HubSign service. Editing, Build, and live Preview stay on this device.",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 300,
+          "source": "Text(\"Signing sends the generated Shortcut plist to Cherri's existing HubSign service. Editing, Build, and live Preview stay on this device.\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "No Preview Yet",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 463,
+          "source": "\"No Preview Yet\","
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Build the Cherri source to render the Shortcut preview.",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 465,
+          "source": "description: Text(\"Build the Cherri source to render the Shortcut preview.\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Syncing visual edit to Cherri…",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 502,
+          "source": "Text(\"Syncing visual edit to Cherri…\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Decompiling Shortcut…",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 506,
+          "source": "Text(\"Decompiling Shortcut…\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Signing Shortcut…",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 510,
+          "source": "Text(\"Signing Shortcut…\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Compiling…",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 514,
+          "source": "Text(\"Compiling…\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    },
+    {
+      "key": "Ready",
+      "defaultTableConsumers": [
+        {
+          "path": "ios/CherriApp/App/WorkspaceView.swift",
+          "line": 532,
+          "source": "Text(\"Ready\")"
+        }
+      ],
+      "unaffectedOccurrences": []
+    }
+  ],
+  "keyCountPerLocale": 23,
+  "defaultTableConsumerCount": 25,
+  "deferredKeys": [
+    "Build",
+    "Options"
+  ],
+  "deferredSelectorHelpers": [
+    "ios/CherriUITests/NativeWorkspaceLayoutUITests.swift",
+    "ios/CherriUITests/NativePreviewControlLocalizationUITests.swift",
+    "ios/CherriUITests/NativeSourceParameterLocalizationUITests.swift",
+    "ios/CherriUITests/NativeRichVariableLocalizationUITests.swift"
+  ],
+  "englishSelectorCompatibility": {
+    "launchLanguage": "Explicit -AppleLanguages (en)",
+    "testFiles": [
+      "ios/CherriUITests/CherriJoinedContractUITests.swift",
+      "ios/CherriUITests/CherriPreviewDocumentUITests.swift"
+    ],
+    "englishValuesEqualOriginalKeys": true,
+    "testsChanged": false,
+    "testsReplayed": false
+  },
+  "nativeVerification": {
+    "newTestMethods": 0,
+    "executedTestMethods": 0,
+    "swiftCompilation": "NOT_RUN",
+    "foundationBundleLookup": "NOT_RUN",
+    "sdkTypecheck": "NOT_RUN",
+    "generatedProjectOrInstalledBundle": "NOT_RUN",
+    "nativeUI": "NOT_RUN",
+    "visualRTLAccessibility": "NOT_RUN",
+    "qualificationOwner": "Existing native integration owner; no additional release condition"
+  },
+  "staticVerification": {
+    "status": "PASS_STATIC_SOURCE_ONLY",
+    "inheritedLeafIdentitiesPreserved": 9320,
+    "implementationLeafIdentities": 9322,
+    "newLeaves": 2,
+    "appSwiftBodiesUnchanged": 47,
+    "uiTestSwiftBodiesUnchanged": 16,
+    "originalProjectBodyUnchanged": true,
+    "privateReceiptSHA256": "5623d6f900ae85d24641fb8618557375c80c8c0374b0bdfd204d977b701d455c",
+    "sourceInclusionBoundary": "Existing CherriApp source entry includes locale folders; no generated-project or installed-bundle verification."
+  },
+  "historicalStaticFailure": {
+    "preserved": true,
+    "stage": "Git tree construction in a sparse checkout",
+    "nativeRunStarted": false,
+    "productBytesChanged": false,
+    "resolution": "Full inherited identity and new byte checks precede write-tree --missing-ok; original failed record retained."
+  },
+  "independentSourceReview": {
+    "sha256": "ef613566588c345521b7e8d24161a47d40cc383c89048fc0e7dd1a02d60c9908",
+    "status": "PASS_SOURCE_REVIEW_ONLY",
+    "sourceAndIdentityCheckCount": 9593,
+    "readFileCount": 82,
+    "newKeysPerLocale": 23,
+    "defaultConsumers": 25,
+    "testMethodsExecuted": 0,
+    "nativeRuntimeExecuted": false,
+    "boundary": "Independent source, original literal-call-site and official API review; no runtime verification. Canonical publication and private custody below were performed by the owner afterward."
+  },
+  "ownerVerifiedCanonicalReadback": {
+    "status": "PASS_OWNER_CANONICAL_READBACK",
+    "receiptSHA256": "be1a9fe2cef16781efb857e901cdd6a9598620af3bbc9db4ebe5cfcec4c7f9f6",
+    "leafIdentities": 9322,
+    "resourceBodies": 2,
+    "parentAndRefExact": true,
+    "bodyBoundary": "Full tree identities and both changed bodies, not every inherited blob body."
+  },
+  "ownerVerifiedPrivateCustody": {
+    "status": "ARCHIVE_VERIFIED_AND_SAVE_CONFIRMED",
+    "archiveSHA256": "504cced7bca11acf96e1e2764528a3aa84f126de66c8ee6186e2f12356ce8ba9",
+    "archiveBytes": 2423998,
+    "inventorySHA256": "b0cbdd4682412f2529733b6417d39a0d7fda70b614a2c478499ea334e2782f52",
+    "originalRecords": 67,
+    "membersIncludingInventory": 68,
+    "allMembersExact": true,
+    "laterProviderReceiptSHA256": "47811ad6a457326fb901acbc385de95852e548806b382f022e32352d13120eac",
+    "initialPendingCustodyReceiptRetainedUnchanged": true,
+    "gitBackedCopiesNotDuplicated": 69,
+    "boundary": "Owner-only archive readback and later successful save; source code remains bound to public canonical Git objects. No independent reviewer replay of custody is asserted."
+  },
+  "privacy": "Only authored resource files and these summaries added publicly; raw ownership/provider/official-doc/reviewer/static receipts excluded.",
+  "apiReferences": [
+    "https://developer.apple.com/documentation/swiftui/text/init(_:tablename:bundle:comment:)",
+    "https://developer.apple.com/documentation/swiftui/localizedstringkey"
+  ]
+}
