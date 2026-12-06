@@ -1,0 +1,5 @@
+#include '../wordpress.cherri'
+const content = "empty fields content"
+const picker = "opaque choice"
+const emptyFields = purePostToWordPress(content, "", nil, nil, nil, nil, nil, nil, nil, false, nil, nil, nil, nil, nil, nil, false, pureWordPressEmptyCustomFields)
+const referenceEmpty = purePostToWordPressReferences(content, nil, nil, nil, picker, picker, picker, picker, picker, nil, false, nil, nil, nil, picker, nil, nil, pureWordPressEmptyCustomFields)

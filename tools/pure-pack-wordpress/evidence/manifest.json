@@ -1,0 +1,47 @@
+{
+  "members": {
+    "original-file-map.json": {
+      "bytes": 46584,
+      "sha256": "8485f5779df3b121e692a0b8795896d03685173b01c06d0c0ce20028e24bf37e"
+    },
+    "originals.tar.gz": {
+      "bytes": 536959,
+      "sha256": "192069b8991ab1dad2a32f761eb60370b0809e9e9b8ca5acee6bcc276d1c4992"
+    },
+    "peer/independent-review.json": {
+      "bytes": 9562,
+      "sha256": "a49b63827411c10a545e57a6e937f1258a6e710c4ce94f94559853e4e2ebada8"
+    },
+    "peer/public-packet-audit.json": {
+      "bytes": 43434,
+      "sha256": "e9c58bc75f576b86d8f5b7b68716a6d61aa006c8aecfd9f26db885403d0a24e0"
+    },
+    "peer/read-only-audit.json": {
+      "bytes": 87349,
+      "sha256": "421f96148e4a609e894a35b6fbd7f69ad2c34c619b782624456b13569115b632"
+    },
+    "peer/source-git-readback.json": {
+      "bytes": 7952,
+      "sha256": "2656affbc62b3e882f733504c4ad1ad0755e253070b99fea909b4120c9761018"
+    },
+    "pre-peer-manifest.original.json": {
+      "bytes": 718,
+      "sha256": "bfb81e923a6ded9af6e871b0bc8e9f4e77d4d668296251a3840a73ec18fccbdc"
+    },
+    "pre-peer-qualification.original.json": {
+      "bytes": 8403,
+      "sha256": "4555d4ef99650c7292036ec445e7f0051a4bcbc572a1c2b188f26445b984ed44"
+    },
+    "qualification.json": {
+      "bytes": 8768,
+      "sha256": "84a05024f89a2021c24665cbd8df5e1e5b50158a623f1e68e373aabff2e7d721"
+    },
+    "source-manifest.json": {
+      "bytes": 5927,
+      "sha256": "02e44fb051dc26e2b2c8768a331a30e367453361ba208b59b5efffd17a413e79"
+    }
+  },
+  "peerPending": false,
+  "schema": "pure-wordpress-public-evidence/1",
+  "sourceCommit": "c84548eb0e852e9bf938bcc582a27d3e97e87011"
+}
