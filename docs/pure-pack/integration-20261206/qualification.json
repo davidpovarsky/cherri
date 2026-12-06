@@ -1,0 +1,147 @@
+{
+  "schema": "pure-accepted-integration-qualification/1",
+  "status": "PASS_SOURCE_INTEGRATION_CLOSURE",
+  "dateUTC": "2026-12-06",
+  "source": {
+    "base": "563d8b24f278fc7deb8365a72e27a42c8821b043",
+    "qualifiedIntegratedCommit": "988af109508dcf93255a063bc47b0a514c420b75",
+    "acceptedMapsCommit": "636ad9bec0d4e4d4fddd20b574fb723660fbfef8",
+    "acceptedPackCommit": "88e7c2a7611594b7fd3f24b3cfaa65e61aea4515",
+    "originalCommitsIntegrated": 12,
+    "sourceUnchangedDuringQualification": true,
+    "allOriginalPurePatchesEquivalent": true
+  },
+  "sourceClosure": {
+    "acceptedScopedFilesExact": 514,
+    "acceptedScopedMismatches": [],
+    "currentOnlyPureFilesPreserved": 12,
+    "currentOnlyPureFiles": [
+      "tools/pure-pack-urls/README.md",
+      "tools/pure-pack-urls/fixtures/acceptance.cherri",
+      "tools/pure-pack-urls/fixtures/original-event-url.cherri",
+      "tools/pure-pack-urls/fixtures/reject-extra-mode.cherri",
+      "tools/pure-pack-urls/fixtures/reject-structured-url.cherri",
+      "tools/pure-pack-urls/fixtures/shortcut-input.cherri",
+      "tools/pure-pack-urls/manifest.json",
+      "tools/pure-pack-urls/qualification.json",
+      "tools/pure-pack-urls/run_original_pure.py",
+      "tools/pure-pack-urls/test_url_setters.py",
+      "tools/pure-pack-urls/urls_setters.cherri",
+      "tools/pure-pack-urls/verify_url_setters.py"
+    ],
+    "originalPureFilesExact": 112,
+    "goSwiftAndOtherBaseFilesUnchanged": true,
+    "sharedMetadataDelta": [
+      "PROJECT_BOARD.md: retain both original historical entries and current board",
+      "docs/fork-action-provenance.json: append original consumer and Images entries with verified integration ancestry and preserved original provenance"
+    ],
+    "priorInfrastructureEntriesExact": 240,
+    "priorActionEntriesExact": 150
+  },
+  "lockedInputs": {
+    "materializedFiles": 80,
+    "basePackFiles": 23,
+    "componentFiles": 57,
+    "originMethod": "Exact sourceCommit:path and gitBlob from existing locks, verified by byte length and SHA-256 before writing isolated input copies. No working-tree source substitution.",
+    "originIndex": "locked-input-origins.json",
+    "originIndexSHA256": "bc705978cb8ec4ae4df0b7bd504738937bb7a184732f43f17b4044266ac0ce7a",
+    "priorityManifest": {
+      "sourceCommit": "8321d0ac2ae283145ddc332b90faec8b9fbf7b59",
+      "lockedSHA256": "1fb32ef7f34b477f57218cfa9ca992ef07a88ef701d221fcd3b6ae435ae459c1",
+      "currentHistoricalQualificationSHA256": "555dbd479404b1692926e2c8a0cc198bc823462b8d0a98ca4b66653262266770",
+      "resolution": "Use the original locked manifest in an isolated assembly input directory; retain the later qualified manifest in the source checkout. Locks and guards are unchanged."
+    }
+  },
+  "currentIntegrationQualification": {
+    "originalAssemblerInvocations": 1,
+    "originalConsumerBootstrapInvocations": 1,
+    "compilerInvocations": 0,
+    "componentTestReplays": 0,
+    "nativeInvocations": 0,
+    "packageFilesExact": 105,
+    "assembledPackage": {
+      "archive": {
+        "bytes": 121168,
+        "sha256": "b927b02ed13f6be515d0b8f1c2516f039aae8eaed4a972211da9cebba127c789"
+      },
+      "counts": {
+        "baseModules": 20,
+        "modules": 38,
+        "setterCallables": 18,
+        "setterProfiles": 17,
+        "supplementaryModules": 18,
+        "workflowActionProfiles": 29,
+        "workflowComponents": 6
+      },
+      "fileCount": 105,
+      "installed": false,
+      "manifestSHA256": "68aa618b6d10f46e1f4f2bd0837287d7386edb4373140ef22a49e1c378aa037b",
+      "nativeRuntimeCredit": false,
+      "ok": true,
+      "status": "VERIFIED_ASSEMBLED_PACKAGE_BYTES"
+    },
+    "consumerBootstrap": {
+      "packageSnapshotVerified": true,
+      "originalProducerSnapshotVerified": true,
+      "runtimeFilesVerified": 4,
+      "producer": {
+        "sourceFiles": 112,
+        "sourceIdentity": [
+          "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+          "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+          "https://github.com/electrikmilk/cherri.git"
+        ],
+        "binary": {
+          "bytes": 20008060,
+          "sha256": "94fdb705085ff9f027b5682ce7a8501ec28066f01eb4861fe81e4ba66b0ff33b"
+        },
+        "buildReceipt": {
+          "bytes": 15805,
+          "sha256": "9f42200636912e30f66411ffa93add403fbdc74d3a7485d3da2c3aa51f5fb0cf"
+        }
+      },
+      "sourceRewritten": false
+    },
+    "receiptSHA256": "da83a903105ad292aaf8f77eba45ddcd267c4c713925c4d3fa90b37e0c463fa9",
+    "assemblyStdoutSHA256": "01a567ad74e9efbc1fc2d6012b33365c9ddc4575ffc31d0fd8b1221ad6011cd3",
+    "consumerBootstrapStdoutSHA256": "fcf7ac584f831b832671131c04cd81eb06cc5e6bf8a9d4ccd3b560d70e3a2f97"
+  },
+  "retainedOriginalQualification": {
+    "maps": {
+      "source": "636ad9bec0d4e4d4fddd20b574fb723660fbfef8",
+      "distinctInputs": 17,
+      "portableMethods": 34,
+      "peerReviewSHA256": "611d222ee700d72747b05e21892f06cc93b8b0068a9a2b0fb7f05f49f8eeca59",
+      "record": "tools/pure-pack-apple-maps/qualification.json"
+    },
+    "pack": {
+      "source": "88e7c2a7611594b7fd3f24b3cfaa65e61aea4515",
+      "originalCompilerInvocations": 8,
+      "selectedQualificationCases": 7,
+      "retainedExcludedIneffectiveControl": 1,
+      "portableMethods": 21,
+      "positiveWholeWorkflow": {
+        "actions": 101,
+        "producerUUIDs": 99,
+        "backwardReferenceEdges": 140
+      },
+      "peerReviewSHA256": "00379bf9c213840d833e9193fd11ba7785e5d695207a946fe9f7060443aca0f9",
+      "record": "tools/pure-pack-integration/composed-actions-qualification.json"
+    },
+    "replayed": false
+  },
+  "evidence": {
+    "sourceClosureSHA256": "1bfec1c7601c479cc0df9b7cd4e8127e9c4d94d8e4678446768b6ddad0a31fb9",
+    "patchEquivalenceSHA256": "d4ccedcd70dcb02b065a2f0405a52f5197b5964adcac840fdb6badf6f1cd472a",
+    "originalCommitMapSHA256": "cd75ebc193a5ba301d77478b3ffb43d8cb3169f3f9cd1e32872b8f6b4727928b"
+  },
+  "limits": {
+    "nativeRuntimeCredit": false,
+    "providerEffectsCredit": false,
+    "installedServiceChanged": false,
+    "signingPerformed": false,
+    "pureEngineChanged": false,
+    "compilerDefaultsChanged": false,
+    "wholeProjectAccepted": false
+  }
+}

@@ -7505,7 +7505,7 @@
     },
     {
       "name": "Checked unsigned consumer for the composed Pure Apple Actions Pack",
-      "firstForkCommit": "374c24ddd9ee4960215777349449e52708b703f2",
+      "firstForkCommit": "a8ed26839a178ae93789b02859f27109cce02508",
       "locations": [
         "tools/pure-pack-consumer/compile_pack.py",
         "tools/pure-pack-consumer/consumer.lock.json",
@@ -7517,11 +7517,13 @@
       "reason": "The composed30-module Pack had a verified assembler and full-document gate but no checked authored-project consumer; the installed original wrapper still assumes20 modules.",
       "change": "Stage unchanged source/index/modules beside the entry, invoke the pinned original compiler through the existing sealed executable/process helper, apply unchanged filter and composed gates to the whole output, and atomically publish only the validated bytes. Preserve old output on precommit failure and distinguish committed or unknown postcommit outcomes.",
       "evidence": "One initial interpreter capability refusal made0compiler calls/0test runs and preserved its28-byte destination. A separate system-Python continuation made exactly3compiler calls(0/0/1), with consumer exits0/1/1;24unique focused methods passed once. The successful7-action/6UUID/4setter/5back-reference typed graph and whole baseline header matched. Original result2ac7ad75f26d8c9fde1fc0296e042389575be6d0ab7653da79d1a2994b148b29. Independent original-output peer8e81e48540f7d1536763b56da66048aeba0996c9671378345dc395aea02afa3e verified1182conditions/676files without replay.",
-      "note": "Infrastructure only. Original Pure/service/components/installed wrapper remain unchanged; no signing, deployment, native runtime, TestFlight or complete15-action coverage credit. Failure receipts remain failures and originals stay separate from public summaries."
+      "note": "Infrastructure only. Original Pure/service/components/installed wrapper remain unchanged; no signing, deployment, native runtime, TestFlight or complete15-action coverage credit. Failure receipts remain failures and originals stay separate from public summaries.",
+      "originalFirstForkCommit": "374c24ddd9ee4960215777349449e52708b703f2",
+      "integrationEvidence": "docs/pure-pack/integration-20261206/qualification.json"
     },
     {
       "name": "Original Pure named-output Reminder Images setter extension",
-      "firstForkCommit": "acbd7c73aa11b37f47d6ed3331d086c7a51704bb",
+      "firstForkCommit": "633f091b809d3bd0e591a1803892171dfe7a7910",
       "locations": [
         "tools/pure-pack-reminder-images/reminder_images_setter.cherri",
         "tools/pure-pack-reminder-images/verify_reminder_images.py",
@@ -7533,7 +7535,9 @@
       "reason": "The retained native Reminder Images property uses an attachment parameter, while the original Pure source lacks the editReminder callable and the closed composed package does not yet include an Images profile.",
       "change": "Provide an opt-in original-DSL setter using the retained WFReminderContentItemImages/WFInput variable attachment contract, exact Images property and Set mode, without ValueLabel. Reuse the unchanged full-document named-output reference primitive and reject unsupported forms without rewriting output.",
       "evidence": "Eight actual compiler calls include one preserved duplicate-basic parser failure and seven corrected calls with exits 0/0/1/1/1/0/0. The second qualification remained FAIL at a ShortcutInput-header oracle preflight before methods. A separate zero-compiler continuation used the same four original Plists and passed eleven distinct methods: full nine-action/four-setter/eight-UUID/eight-back-reference typed graph and whole headers; unsupported global/nil outputs remain rejected. Artifact result e9658eb44d588a073448b5d3d8009ba4d038039c7e513d9242a54ac847343d15; independent original-output peer 137cac1f5452d78a66797b0519a515cb73771bc3f62bfe5440d35bc26dec1457 checked 402 conditions/287 full-file reads without replay.",
-      "note": "Infrastructure component only; synthetic Reminder targets and compiled photo selectors do not prove Reminder/image content types. No native, signing, installed package or 31-module/17-profile release credit. Both original failure receipts remain unchanged."
+      "note": "Infrastructure component only; synthetic Reminder targets and compiled photo selectors do not prove Reminder/image content types. No native, signing, installed package or 31-module/17-profile release credit. Both original failure receipts remain unchanged.",
+      "originalFirstForkCommit": "acbd7c73aa11b37f47d6ed3331d086c7a51704bb",
+      "integrationEvidence": "docs/pure-pack/integration-20261206/qualification.json"
     }
   ]
 }
