@@ -1,0 +1,150 @@
+{
+  "base_commit": "3a09efb397e865cd72643db7c1762a9b61b35057",
+  "files": {
+    "action.go": {
+      "bytes": 58515,
+      "sha256": "173253a2b96189c2f6d96c54729d1e002e59b8082fe0a603579353aecd058527"
+    },
+    "actions_builtin_reading_publishing.go": {
+      "bytes": 6765,
+      "sha256": "bdcfa7760b701022632ff50ed2d07ad0bc2fdd638188b0bcb435cf548f609609"
+    },
+    "actions_std.go": {
+      "bytes": 124994,
+      "sha256": "6ec76c911a512f47240cc9b2dd571d4eed6cbaecc138e31a3b350afa251ba47a"
+    },
+    "docs/apple-runtime/evidence/reading-publishing-20261206/independent-review.json": {
+      "bytes": 14441,
+      "sha256": "a8e09edd69ed6525c7b983b9865d8c2d47d09d1747708d45a95b27cb1dfd0afa"
+    },
+    "docs/apple-runtime/evidence/reading-publishing-20261206/manifest.before-independent-peer.json": {
+      "bytes": 1271,
+      "sha256": "18e3d3a232990a1ff2fb6795a07a0adf756c422ace041a4233dd5ca6ef38c263"
+    },
+    "docs/apple-runtime/evidence/reading-publishing-20261206/original-file-map.json": {
+      "bytes": 49667,
+      "sha256": "8f65da81d6df71f2c0840eac24ed278094aff8a09bd69861ea531dab0be569c2"
+    },
+    "docs/apple-runtime/evidence/reading-publishing-20261206/original-full-to-final-test.patch.gz": {
+      "bytes": 437,
+      "sha256": "1b90e18db2aaaa0e5d2a4a95e8fb2382406d38daeafae900259d5b32385eb4de"
+    },
+    "docs/apple-runtime/evidence/reading-publishing-20261206/originals.tar.gz": {
+      "bytes": 1104925,
+      "sha256": "bae57abac85e44316846799a4d57984ed7603eeb4fb292db577e8ce8d297b9a8"
+    },
+    "docs/apple-runtime/evidence/reading-publishing-20261206/packaging-diffcheck-failure.original.json": {
+      "bytes": 2442,
+      "sha256": "07c4d4d1e0d805f082a837592516b61c6f30df768cf4f7acfbfdc099aca21945"
+    },
+    "docs/apple-runtime/evidence/reading-publishing-20261206/qualification.json": {
+      "bytes": 7496,
+      "sha256": "9a133b2e5d55fa4e59b213772c31688ce38b6aa8662d604307b4df8ef7b93ced"
+    },
+    "docs/apple-runtime/evidence/reading-publishing-20261206/source-manifest.json": {
+      "bytes": 4290,
+      "sha256": "9cb8f73da9576b045038598fef6fd098e58ce6b11cad266e48dc4b5ac60cfe01"
+    },
+    "docs/apple-runtime/reading-publishing-20261206.md": {
+      "bytes": 9783,
+      "sha256": "757f9ff2925b8286380c83d7942e16d96a09635db22abef8b3ef63d83264fa72"
+    },
+    "import_provenance.go": {
+      "bytes": 20496,
+      "sha256": "a6417aeacfafbcf0e6a60b1feea2a2fedea119012f443a527c2eb7621c27d35b"
+    },
+    "instapaper_import_presence.go": {
+      "bytes": 4392,
+      "sha256": "e6f2e39ed00be94944195ea0abaebf948009ab074190b0562ac077db1673fba7"
+    },
+    "instapaper_import_presence_test.go": {
+      "bytes": 14301,
+      "sha256": "ecb1aa5b00c2fa3cfbf919f922536591f078d2eddb13c2bfed428787a12d86cd"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 79442,
+      "sha256": "76ea1519893db4242546abae372041a71c21e2dd01122f3116e7a372a318e190"
+    },
+    "internal/language/analysis/reading_publishing_reference_args.go": {
+      "bytes": 799,
+      "sha256": "dd75e8ea79eb0b6277e1b51b139693805492075951dcffd5838be0812ffe1b1d"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 873271,
+      "sha256": "f45da32030800f65c49c219330ee6f4925e4ee762eaff8478b86b846219c7dbd"
+    },
+    "reading_publishing_native_test.go": {
+      "bytes": 25328,
+      "sha256": "840b4ddc69e34a10f3f9d5675bf6dd2a02bc3f3e26df266c060e91a7f46649e3"
+    },
+    "semantic_import_planner.go": {
+      "bytes": 131071,
+      "sha256": "a2e86bab0d1ee487e164a28e4d10a8b62c55c009d78af60ed231046ff760defe"
+    },
+    "tests/apple-builtin-reading-publishing-bookmark-definitions-20261206.json": {
+      "bytes": 7619,
+      "sha256": "e8b8c9c44b75753dc6feaa9d37ab752310d6c987d04731315d3ae5b3bd3be4c8"
+    },
+    "tests/apple-builtin-reading-publishing-dynamic-v2-20261206.cherri": {
+      "bytes": 351,
+      "sha256": "8e62440020972dd5dc08431b4002864eba2ea8b0187d09de20b841505c07ea64"
+    },
+    "tests/apple-builtin-reading-publishing-full-legacy-20261206.cherri": {
+      "bytes": 293,
+      "sha256": "2ed06402e0f58437f7e09a7b2de3b2e475d57edee01c8dfe695960759b4f5ef7"
+    },
+    "tests/apple-builtin-reading-publishing-full-v2-20261206.cherri": {
+      "bytes": 388,
+      "sha256": "e23ced5e6f7e8e84eb560fae92c0c38882cc728474bdc854a234cb6242e0416c"
+    },
+    "tests/apple-builtin-reading-publishing-native-contract-20261206.json": {
+      "bytes": 21878,
+      "sha256": "419adc39d48975d26c2100d7a2f514f8834ff9e4d5992a8738e333f54e9a1129"
+    },
+    "tests/apple-builtin-reading-publishing-native-metadata-20261206.json": {
+      "bytes": 16610,
+      "sha256": "8fc4e108158d09fb6674d18e2405af85038fd38d53f79b74e222c3d90cbacc9f"
+    },
+    "tests/apple-builtin-reading-publishing-native-probe-20261206.js": {
+      "bytes": 7699,
+      "sha256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69"
+    },
+    "tests/apple-builtin-reading-publishing-publishing-definitions-20261206.json": {
+      "bytes": 10981,
+      "sha256": "3af1d2069149cf103684f3faa967d9f62651875d0e46bb1582fec72af4392afa"
+    },
+    "tests/apple-builtin-reading-publishing-references-v2-20261206.cherri": {
+      "bytes": 273,
+      "sha256": "84d9d6e225a8799a9d2d0f2b671b887305948608e51165dadc018926e2e4a27e"
+    },
+    "text_parameter_codec.go": {
+      "bytes": 2042,
+      "sha256": "ed962a1b2780391af11fd724ada8bad361b68d4852009e422a2e0b47b82dbe12"
+    }
+  },
+  "independent_review": {
+    "bytes": 14441,
+    "decision": "ACCEPT_SCOPED_SOURCE_AND_RETAINED_QUALIFICATION",
+    "path": "docs/apple-runtime/evidence/reading-publishing-20261206/independent-review.json",
+    "reviewer_executions": 0,
+    "sha256": "a8e09edd69ed6525c7b983b9865d8c2d47d09d1747708d45a95b27cb1dfd0afa"
+  },
+  "packaging_correction": {
+    "compressed_copy": {
+      "bytes": 437,
+      "sha256": "1b90e18db2aaaa0e5d2a4a95e8fb2382406d38daeafae900259d5b32385eb4de"
+    },
+    "decompressed_bytes_match": true,
+    "gate_weakened": false,
+    "original_git_diff_check": "FAIL because diff context lines contain required space before tab",
+    "original_patch_sha256": "7aa068b1335ac0d38089ad66c2021859236c874148843e88c88783c9da01cbb3",
+    "source_or_test_changes": 0
+  },
+  "qualification_at_creation": "Original qualification9a133b2e remains byte-exact and says pending at creation; attached later independent receipt closes scoped review.",
+  "schema": "reading-publishing-delivery-manifest/1",
+  "source_manifest": {
+    "bytes": 4290,
+    "sha256": "9cb8f73da9576b045038598fef6fd098e58ce6b11cad266e48dc4b5ac60cfe01"
+  },
+  "stage": "accepted-scoped-component-before-git-publication"
+}

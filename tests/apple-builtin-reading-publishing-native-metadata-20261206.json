@@ -1,0 +1,598 @@
+{
+  "actions" : {
+    "is.workflow.actions.gethomeaccessorystate" : {
+      "class" : "WFGetHomeAccessoryStateAction",
+      "definition" : "<WFActionDefinition>",
+      "identifier" : "is.workflow.actions.gethomeaccessorystate",
+      "isMissing" : false,
+      "parameters" : [
+        {
+          "class" : "WFHomePickerParameter",
+          "default" : null,
+          "key" : "WFHome",
+          "stateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+
+          ]
+        },
+        {
+          "class" : "WFHomeServicePickerParameter",
+          "default" : null,
+          "key" : "WFHMService",
+          "stateClass" : "WFHMServiceParameterState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFHomeCharacteristicPickerParameter",
+          "default" : null,
+          "key" : "WFHMCharacteristic",
+          "stateClass" : "WFHMCharacteristicSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.homeaccessory" : {
+      "class" : "WFHomeAccessoryAction",
+      "definition" : "<WFActionDefinition>",
+      "identifier" : "is.workflow.actions.homeaccessory",
+      "isMissing" : false,
+      "parameters" : [
+        {
+          "class" : "WFHomePickerParameter",
+          "default" : null,
+          "key" : "WFHome",
+          "stateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+
+          ]
+        },
+        {
+          "class" : "WFHomeAccessoryPickerParameter",
+          "default" : null,
+          "key" : "WFHomeTriggerActionSets",
+          "stateClass" : "WFHFTriggerActionSetsBuilderParameterState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.instapaper.add" : {
+      "class" : "WFInstapaperAddAction",
+      "definition" : "<WFActionDefinition>",
+      "identifier" : "is.workflow.actions.instapaper.add",
+      "isMissing" : false,
+      "parameters" : [
+        {
+          "class" : "WFDynamicEnumerationParameter",
+          "default" : null,
+          "key" : "WFInstapaperFolder",
+          "stateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFInputURL",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.instapaper.get" : {
+      "class" : "WFInstapaperGetAction",
+      "definition" : "<WFActionDefinition>",
+      "identifier" : "is.workflow.actions.instapaper.get",
+      "isMissing" : false,
+      "parameters" : [
+        {
+          "class" : "WFDynamicEnumerationParameter",
+          "default" : null,
+          "key" : "WFInstapaperFolder",
+          "stateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFStepperParameter",
+          "default" : 5,
+          "key" : "WFBookmarkCount",
+          "stateClass" : "WFNumberSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.pinboard.add" : {
+      "class" : "WFPinboardAddAction",
+      "definition" : "<WFActionDefinition>",
+      "identifier" : "is.workflow.actions.pinboard.add",
+      "isMissing" : false,
+      "parameters" : [
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFPinTitle",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFPinTags",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "key" : "WFPinPublic",
+          "stateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFSwitchParameter",
+          "default" : true,
+          "key" : "WFPinUnread",
+          "stateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFPinDescription",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFPinboardURL",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.pinboard.get" : {
+      "class" : "WFPinboardGetAction",
+      "definition" : "<WFActionDefinition>",
+      "identifier" : "is.workflow.actions.pinboard.get",
+      "isMissing" : false,
+      "parameters" : [
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFPinTags",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFStepperParameter",
+          "default" : 5,
+          "key" : "WFBookmarkCount",
+          "stateClass" : "WFNumberSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.todoist.add" : {
+      "class" : "WFTodoistAddAction",
+      "definition" : "<WFActionDefinition>",
+      "identifier" : "is.workflow.actions.todoist.add",
+      "isMissing" : false,
+      "parameters" : [
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFTodoistContent",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFTodoistProjectPickerParameter",
+          "default" : "Inbox",
+          "key" : "WFTodoistProject",
+          "stateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFDateFieldParameter",
+          "default" : null,
+          "key" : "WFTodoistDueDate",
+          "stateClass" : "WFDateFieldParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFDateFieldParameter",
+          "default" : null,
+          "key" : "WFTodoistReminder",
+          "stateClass" : "WFDateFieldParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "choices" : [
+            "Email",
+            "Push Notification",
+            "Text Message"
+          ],
+          "class" : "WFEnumerationParameter",
+          "default" : "Email",
+          "key" : "WFTodoistReminderType",
+          "stateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "choices" : [
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "class" : "WFEnumerationParameter",
+          "default" : "4",
+          "key" : "WFTodoistPriority",
+          "stateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFTodoistNotes",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFVariablePickerParameter",
+          "default" : null,
+          "key" : "WFTodoistFile",
+          "stateClass" : "WFVariableParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.tumblr.post" : {
+      "class" : "WFTumblrPostAction",
+      "definition" : "<WFActionDefinition>",
+      "identifier" : "is.workflow.actions.tumblr.post",
+      "isMissing" : false,
+      "parameters" : [
+        {
+          "class" : "WFVariablePickerParameter",
+          "default" : null,
+          "key" : "WFInput",
+          "stateClass" : "WFVariableParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFTumblrComposeInAppParameter",
+          "default" : false,
+          "key" : "WFComposeInApp",
+          "stateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFTumblrBlogPickerParameter",
+          "default" : null,
+          "key" : "WFBlogName",
+          "stateClass" : "WFTumblrBlogSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFDynamicEnumerationParameter",
+          "default" : "Text",
+          "key" : "WFPostType",
+          "stateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "choices" : [
+            "Post Now",
+            "Add to Queue",
+            "Save as Draft",
+            "Post Privately"
+          ],
+          "class" : "WFEnumerationParameter",
+          "default" : "Post Now",
+          "key" : "WFPostState",
+          "stateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFPostTitle",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFPostSource",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFPostCaption",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFPostTags",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFTextInputParameter",
+          "default" : null,
+          "key" : "WFPostDescription",
+          "stateClass" : "WFVariableStringParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Ask",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        }
+      ]
+    }
+  },
+  "provider" : "WFBundledActionProvider",
+  "requested" : [
+    "is.workflow.actions.instapaper.get",
+    "is.workflow.actions.instapaper.add",
+    "is.workflow.actions.pinboard.get",
+    "is.workflow.actions.pinboard.add",
+    "is.workflow.actions.todoist.add",
+    "is.workflow.actions.tumblr.post",
+    "is.workflow.actions.homeaccessory",
+    "is.workflow.actions.gethomeaccessorystate"
+  ],
+  "runtimeExecuted" : false
+}

@@ -1,0 +1,230 @@
+{
+  "actions" : {
+    "is.workflow.actions.instapaper.add" : {
+      "definition" : {
+        "ActionClass" : "WFInstapaperAddAction",
+        "AppDefinition" : {
+          "BundleIdentifier" : "com.marcoarment.instapaperpro",
+          "Name" : "Instapaper",
+          "TeamIdentifier" : "CAM49M58WK"
+        },
+        "Description" : "<WFActionDescriptionDefinition>",
+        "FillingProvider" : "WFBundledActionProvider",
+        "Input" : {
+          "Multiple" : true,
+          "ParameterKey" : "WFInputURL",
+          "Required" : true,
+          "Types" : [
+            "WFURLContentItem"
+          ]
+        },
+        "InputPassthrough" : true,
+        "Name" : "<_NSLocalizedStringResource>",
+        "Parameters" : [
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>"
+        ],
+        "ParameterSummary" : "<WFParameterSummary>",
+        "RequiredResources" : [
+          "WFInstapaperAccessResource",
+          "WFMainThreadResource",
+          "WFRemoteServerAccessResource"
+        ]
+      },
+      "identifier" : "is.workflow.actions.instapaper.add",
+      "parameters" : [
+        {
+          "AlwaysShowsButton" : true,
+          "Class" : "WFDynamicEnumerationParameter",
+          "Description" : "<_NSLocalizedStringResource>",
+          "Key" : "WFInstapaperFolder",
+          "Label" : "<_NSLocalizedStringResource>",
+          "NoneLabel" : "None"
+        },
+        {
+          "AutocapitalizationType" : "None",
+          "Class" : "WFTextInputParameter",
+          "DisableAutocorrection" : true,
+          "Key" : "WFInputURL",
+          "KeyboardType" : "URL",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>",
+          "TextContentType" : "URL"
+        }
+      ]
+    },
+    "is.workflow.actions.instapaper.get" : {
+      "definition" : {
+        "ActionClass" : "WFInstapaperGetAction",
+        "AppDefinition" : {
+          "BundleIdentifier" : "com.marcoarment.instapaperpro",
+          "Name" : "Instapaper",
+          "TeamIdentifier" : "CAM49M58WK"
+        },
+        "Description" : "<WFActionDescriptionDefinition>",
+        "FillingProvider" : "WFBundledActionProvider",
+        "Name" : "<_NSLocalizedStringResource>",
+        "Output" : {
+          "Multiple" : true,
+          "OutputName" : "<_NSLocalizedStringResource>",
+          "Types" : [
+            "WFURLContentItem"
+          ]
+        },
+        "Parameters" : [
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>"
+        ],
+        "ParameterSummary" : "<WFParameterSummary>",
+        "RequiredResources" : [
+          "WFInstapaperAccessResource",
+          "WFRemoteServerAccessResource"
+        ]
+      },
+      "identifier" : "is.workflow.actions.instapaper.get",
+      "parameters" : [
+        {
+          "AlwaysShowsButton" : true,
+          "Class" : "WFDynamicEnumerationParameter",
+          "Description" : "<_NSLocalizedStringResource>",
+          "Key" : "WFInstapaperFolder",
+          "Label" : "<_NSLocalizedStringResource>",
+          "NoneLabel" : "None"
+        },
+        {
+          "Class" : "WFStepperParameter",
+          "DefaultValue" : 5,
+          "Key" : "WFBookmarkCount",
+          "StepperDescription" : "<_NSLocalizedStringResource>",
+          "StepperNoun" : "<_NSLocalizedStringResource>",
+          "StepperPrefix" : "<_NSLocalizedStringResource>"
+        }
+      ]
+    },
+    "is.workflow.actions.pinboard.add" : {
+      "definition" : {
+        "ActionClass" : "WFPinboardAddAction",
+        "ActionKeywords" : "<_NSLocalizedStringResource>",
+        "Description" : "<WFActionDescriptionDefinition>",
+        "Discontinued" : true,
+        "FillingProvider" : "WFBundledActionProvider",
+        "IconName" : "Pinboard",
+        "Input" : {
+          "Multiple" : false,
+          "ParameterKey" : "WFPinboardURL",
+          "Required" : true,
+          "Types" : [
+            "WFURLContentItem"
+          ]
+        },
+        "InputPassthrough" : true,
+        "Name" : "<_NSLocalizedStringResource>",
+        "Parameters" : [
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>"
+        ],
+        "ParameterSummary" : "<WFParameterSummary>",
+        "RequiredResources" : [
+          "WFPinboardAccessResource",
+          "WFRemoteServerAccessResource"
+        ]
+      },
+      "identifier" : "is.workflow.actions.pinboard.add",
+      "parameters" : [
+        {
+          "AutocapitalizationType" : "Words",
+          "Class" : "WFTextInputParameter",
+          "Key" : "WFPinTitle",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "AutocapitalizationType" : "None",
+          "Class" : "WFTextInputParameter",
+          "Key" : "WFPinTags",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFSwitchParameter",
+          "DefaultValue" : true,
+          "Key" : "WFPinPublic",
+          "Label" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFSwitchParameter",
+          "DefaultValue" : true,
+          "Key" : "WFPinUnread",
+          "Label" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFTextInputParameter",
+          "Key" : "WFPinDescription",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Multiline" : true,
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFTextInputParameter",
+          "DisableAutocorrection" : true,
+          "Key" : "WFPinboardURL",
+          "KeyboardType" : "URL",
+          "Label" : "<_NSLocalizedStringResource>",
+          "TextContentType" : "URL"
+        }
+      ]
+    },
+    "is.workflow.actions.pinboard.get" : {
+      "definition" : {
+        "ActionClass" : "WFPinboardGetAction",
+        "ActionKeywords" : "<_NSLocalizedStringResource>",
+        "Description" : "<WFActionDescriptionDefinition>",
+        "Discontinued" : true,
+        "FillingProvider" : "WFBundledActionProvider",
+        "IconName" : "Pinboard",
+        "Name" : "<_NSLocalizedStringResource>",
+        "Output" : {
+          "Multiple" : true,
+          "OutputName" : "<_NSLocalizedStringResource>",
+          "Types" : [
+            "WFURLContentItem"
+          ]
+        },
+        "Parameters" : [
+          "<WFParameterDefinition>",
+          "<WFParameterDefinition>"
+        ],
+        "ParameterSummary" : "<WFParameterSummary>",
+        "RequiredResources" : [
+          "WFPinboardAccessResource",
+          "WFRemoteServerAccessResource"
+        ]
+      },
+      "identifier" : "is.workflow.actions.pinboard.get",
+      "parameters" : [
+        {
+          "AutocapitalizationType" : "None",
+          "Class" : "WFTextInputParameter",
+          "Description" : "<_NSLocalizedStringResource>",
+          "Key" : "WFPinTags",
+          "Label" : "<_NSLocalizedStringResource>",
+          "Placeholder" : "<_NSLocalizedStringResource>"
+        },
+        {
+          "Class" : "WFStepperParameter",
+          "DefaultValue" : 5,
+          "Key" : "WFBookmarkCount",
+          "StepperDescription" : "<_NSLocalizedStringResource>",
+          "StepperNoun" : "<_NSLocalizedStringResource>",
+          "StepperPrefix" : "<_NSLocalizedStringResource>"
+        }
+      ]
+    }
+  },
+  "provider" : "WFBundledActionProvider",
+  "runtimeExecuted" : false
+}

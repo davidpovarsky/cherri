@@ -1,0 +1,204 @@
+{
+  "base_commit": "3a09efb397e865cd72643db7c1762a9b61b35057",
+  "branch": "next/reading-publishing-catalog-4343abda",
+  "catalog": {
+    "entries": 591,
+    "final_catalog_sha256": "018b974fd3936d60513b2b52921528ce130ddce49bb9121337cc5d4319b12941",
+    "new_apple_identifiers": 0,
+    "new_bundled_third_party_actions": 3,
+    "new_named_apis": [
+      "getInstapaperBookmarks",
+      "addToInstapaper",
+      "postToTumblr"
+    ],
+    "prior_catalog_sha256": "3c45693171c1c3d5402e449cc9bac82183b138e3e877f55b5dc338580c2491cd",
+    "prior_entries_identical": 588
+  },
+  "created_at": "2026-12-06T02:05:16.443292+00:00",
+  "family_qualification": {
+    "accepted_distinct_named": 895,
+    "cohorts": [
+      {
+        "exit": 1,
+        "family_named": 788,
+        "label": "candidate-full-02",
+        "named_counts": {
+          "fail": 3,
+          "pass": 785
+        },
+        "raw_sha256": "cc3d53c29a71bc150301c90a93b99e88b78457f8d82157581e9274d5df464a45",
+        "receipt_sha256": "5e2caaae446ca6a80ba3658dfe9fb530c1fb6225d790ee94c866e3b9d635ed28",
+        "strict_cell_events": 632,
+        "trello_named": 0
+      },
+      {
+        "exit": 0,
+        "family_named": 162,
+        "label": "presence-safety-05",
+        "named_counts": {
+          "pass": 265
+        },
+        "raw_sha256": "64b40986323d63397cc10dfa7d6e49d131eb16f99c4ded790f5e71ed50e341d8",
+        "receipt_sha256": "25770c62d23be6a4d9d386fd46c9627c85f1d65a44879e120917b0e1d5ab5dd5",
+        "strict_cell_events": 128,
+        "trello_named": 103
+      },
+      {
+        "exit": 0,
+        "family_named": 19,
+        "label": "absence-readability-06",
+        "named_counts": {
+          "pass": 19
+        },
+        "raw_sha256": "faa3066f98da122c6b2822c53fae4a5a2ff128582069dd57b1b2dd889998ab46",
+        "receipt_sha256": "64f5232fc042ace2e4e79f20f291e269386df7d858c5bac7aeeef478c6541d80",
+        "strict_cell_events": 16,
+        "trello_named": 0
+      }
+    ],
+    "counting_rule": "Latest outcome per exact named identity across candidate-full-02, presence-safety-05 and absence-readability-06; parent identities included. No sums of overlapping cohorts.",
+    "methods": 17,
+    "raw_identity_union": {
+      "bytes": 676032,
+      "sha256": "66f431f524da35011972f3951a1637624134afa6837e30c9b993fedde405f580"
+    },
+    "single_full_green_run": false,
+    "strict_full_tree_cells": 672,
+    "unresolved": 0
+  },
+  "final_cli": {
+    "binary_sha256": "f004beb7d4ce47a361928e60c17d5f1fc0d9a0c6f936e442139c32749a8ef157",
+    "commands": [
+      {
+        "argv": [
+          "/Users/m1/toolchains/go1.26.5/bin/go",
+          "build",
+          "-mod=readonly",
+          "-p=1",
+          "-o",
+          "/Users/m1/builds/cherri-next-reading-publishing-4343abda/bin/cherri-reading-publishing-final-07",
+          "."
+        ],
+        "exit": 0,
+        "finished": "2026-12-06T01:58:38.110433+00:00",
+        "name": "build",
+        "started": "2026-12-06T01:58:34.680800+00:00"
+      },
+      {
+        "argv": [
+          "/Users/m1/builds/cherri-next-reading-publishing-4343abda/bin/cherri-reading-publishing-final-07",
+          "--actions-json"
+        ],
+        "exit": 0,
+        "finished": "2026-12-06T01:58:38.682132+00:00",
+        "name": "catalog",
+        "started": "2026-12-06T01:58:38.143276+00:00"
+      },
+      {
+        "argv": [
+          "/Users/m1/toolchains/go1.26.5/bin/go",
+          "run",
+          "-mod=readonly",
+          "-p=1",
+          "./tools/language-schema",
+          "--catalog-file=/Users/m1/builds/cherri-next-reading-publishing-4343abda/evidence/final-cli-07/catalog.stdout",
+          "--verify-generated"
+        ],
+        "exit": 0,
+        "finished": "2026-12-06T01:58:39.164787+00:00",
+        "name": "schema-verify",
+        "started": "2026-12-06T01:58:38.686958+00:00"
+      }
+    ],
+    "native_or_provider_executions": 0,
+    "receipt": {
+      "bytes": 153527,
+      "sha256": "faca7b3a2d825c306850e1a74edc4e77068db0cb5ad203e570d9736c5a669824"
+    },
+    "source_inputs_unchanged": true
+  },
+  "independent_review": "pending; production/tests frozen, no replay requested",
+  "native_contract": {
+    "bytes": 21878,
+    "path": "tests/apple-builtin-reading-publishing-native-contract-20261206.json",
+    "sha256": "419adc39d48975d26c2100d7a2f514f8834ff9e4d5992a8738e333f54e9a1129"
+  },
+  "native_qualification": {
+    "actual_uuid_edges": 7,
+    "cases": 9,
+    "forward_fixture_action_counts": {
+      "dynamic-v2": 4,
+      "full-legacy": 3,
+      "full-v2": 4,
+      "references-v2": 6
+    },
+    "foundation_numeric_subtypes_not_claimed": true,
+    "no_native_replay_after_extension": true,
+    "original_forward_receipt": {
+      "bytes": 157605,
+      "sha256": "62c04559faf4481942ccd44855416cfcf439d6a85c2cdcfa42a45dcd57481fea"
+    },
+    "parameter_states": 37,
+    "produced_before_import_only_presence_extension": true,
+    "producer_binary_sha256": "76bd42377f62e11fb485155cece7a9376755bdcfae89e27d5cd255153e4abc5d",
+    "receipt": {
+      "bytes": 167722,
+      "sha256": "5102299f1800f6466fcd86da09c13ff894e3f7e74d8b7450c28fdf32b3335e30"
+    },
+    "runtime_or_provider_execution": false,
+    "typed_json_states_all_exact_valid_nonmissing": true
+  },
+  "not_claimed": [
+    "provider or account access",
+    "network/service execution",
+    "iOS or Watch qualification",
+    "UI or AX acceptance",
+    "signing or distribution",
+    "full CI",
+    "original 56 gates or 179 requirements",
+    "assembled Actions Pack adoption",
+    "overall project completion"
+  ],
+  "preserved_failures": [
+    "Original missing-API baseline: 7 named FAIL.",
+    "First seam cohort: 101 named events, 88 PASS, 13 FAIL; five dynamic picker pairs and V2 literal content boundary.",
+    "Full candidate: 785 PASS, 3 FAIL; both V2 no-argument named-import leaves and parent. Original assertions retained and affected-only rerun passed.",
+    "Initial forward controller expected one V2 output; actual two aliases byte-identical. Five original commands exit0; no replay, bounded continuation consumes them.",
+    "Two malformed handwritten TokenStrings lost attachments in native discovery; original bytes retained, separate positive delta uses exact prior qualified compiler carrier.",
+    "Actual Mac compose true normalizes false; named path explicitly bounded, raw historical/platform wire retained."
+  ],
+  "public_originals": {
+    "all_members_byte_compared_to_originals": true,
+    "archive": {
+      "bytes": 1104925,
+      "sha256": "bae57abac85e44316846799a4d57984ed7603eeb4fb292db577e8ce8d297b9a8"
+    },
+    "file_map": {
+      "bytes": 49667,
+      "sha256": "8f65da81d6df71f2c0840eac24ed278094aff8a09bd69861ea531dab0be569c2"
+    },
+    "member_count": 149
+  },
+  "schema": "reading-publishing-qualified-component/1",
+  "source_manifest": {
+    "bytes": 4290,
+    "sha256": "9cb8f73da9576b045038598fef6fd098e58ce6b11cad266e48dc4b5ac60cfe01"
+  },
+  "status": "IMPLEMENTED_AND_BOUNDED_QUALIFICATION_PASS_PENDING_INDEPENDENT_REVIEW",
+  "unchanged_trello_regression": {
+    "counted_inside_family": false,
+    "distinct_named": 103,
+    "methods": 6,
+    "source_controls": {
+      "trello_import_presence.go": {
+        "bytes": 4128,
+        "sha256": "47e2bb7d6918382a00c89e0124735594d2410633f1050ada744b16365c2e6257"
+      },
+      "trello_import_presence_test.go": {
+        "bytes": 13209,
+        "sha256": "3447a7ad1d15f4e1d57e374eb4f6df15051d9dba8b647ef3b946f21f924baeb7"
+      }
+    },
+    "strict_full_tree_cells": 40
+  }
+}
