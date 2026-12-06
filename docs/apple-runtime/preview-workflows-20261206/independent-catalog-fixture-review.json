@@ -1,0 +1,119 @@
+{
+  "schema": "cherri-public-independent-review-projection/1",
+  "isOriginalReceipt": false,
+  "originalReceipt": {
+    "sha256": "031a071f17ae0fc513444ae28af0f700e1f99b30c486d4d404d2b43c7871cfba",
+    "bytes": 4540,
+    "retainedPrivately": true
+  },
+  "omittedPrivateJSONPointers": [],
+  "retainedOriginalFields": {
+    "schema": "cherri-independent-preview-catalog-fixture-review/1",
+    "status": "PASS_BOUNDED_TEST_ONLY_SOURCE_OUTPUT_REVIEW",
+    "implementationCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+    "testOnlyCommit": "2b77eb8e6720179fbd72774db9b3f383ec564b64",
+    "reviewedSourceFiles": {
+      "p10_native_reference_fixture_test.go": "d5fa3ea405a5812db2125e5ee95a720e666f910c23ccdf8683bcf2e894667c06",
+      "apple_preview_catalog_execution_test.go": "d8654807ff3aa545073e0dfe5814a8344471c2660f23ca6d223e83c1f78b7d20"
+    },
+    "sharedOriginalExecutorsUnchanged": {
+      "p10_catalog_execution_test.go": "b14e1e7f049490ab0eb8107128b799142b0dcb0de518cfc0a95b5b12bf0477a3",
+      "p10_structural_roundtrip_test.go": "0455349001775d802961e830f9a2472dce9deeb13e493539df34952c55235462"
+    },
+    "originalRawGoSHA256": "8ca056fcbaf62cc139d4baa915b1a2c773b378d3fdf0ec23f88dd385552a9561",
+    "distinctNamedGoPasses": 18,
+    "entries": [
+      {
+        "name": "autoEnhancePreviewDocuments",
+        "sha256": "0c5e5bac635cda0e4d6e1e5734dddce2a13844885fef3f369fbe1ef89ffe8941",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "bookmarkPreviewPages",
+        "sha256": "efe6f385928b3097e0fe63910454972cbfd973c94dcbe5cebf9e444fac923b42",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "closePreviewDocuments",
+        "sha256": "307c0a4ce9f0ff41ac7c05a54f18789a01aa13ecd45886f72e9d6d868653eb62",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "deletePreviewPages",
+        "sha256": "1a12569515e3607590c06b66187a891b49d470d8a6e5de35cbb7c64b87667475",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "exportPreviewDocuments",
+        "sha256": "3a854e798eb9ef42c08a6873bdfe89b9497346a754bcb6fdbf4c08a1ce4e9760",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "flipPreviewDocuments",
+        "sha256": "846a087bd996bdcbbd029755459b03fffe6ff8b20fa01a7ebe22b248a4df8865",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "getPreviewPages",
+        "sha256": "3ded90ca9174116e4bf27e36839fb0376c0ae533e35f7e30a5f4c31c6bac19ec",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "insertPreviewPages",
+        "sha256": "7c8286223dba77060a5d440478b70a18b988182573e581f826652a7b1f7561ce",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "openPreviewDocuments",
+        "sha256": "444d9eb36a8a218f12dcedf74e124e63af12b4213380cb807995649670a4bdd8",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "removePreviewBackground",
+        "sha256": "e78cbeaf267828a925f6f27fafca6ad20cd4d0d7e00e6038a81d919d05930185",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "resizePreviewDocuments",
+        "sha256": "83e373798f1670aa577d22c5a0ca0668211ad60e6d344493ea36d0ef2213973f",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "revealPreviewDocument",
+        "sha256": "74bf0e3d980f1725b202637976de8422ae367d7c1bcc616b18ee699d4c6be9de",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "revealPreviewPage",
+        "sha256": "e5f85aef1d075cb03c8110d4fd7e6a1714302af4b7a94978d7ace4cd12894ab6",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "rotatePreviewDocuments",
+        "sha256": "b6576d77f67596a6381c91f8e3fc49be195d831dba3fc262df85e577e121c78a",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "rotatePreviewPages",
+        "sha256": "d727d4b7275f51d1ec8bcd754f7304733dcf4e4e4044777cd2e2e423f2b4422b",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "savePreviewDocuments",
+        "sha256": "45571601bc0240292fcd24abd29d883d8d5f1240b6b98ca7620c2daa836878a5",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      },
+      {
+        "name": "searchPreviewDocuments",
+        "sha256": "7bf7b9fbfdd3fe656056b5849bf9e0bf70479c0f3320cc8fa46371042c6bd1e2",
+        "comparisonMode": "FULL_WORKFLOW_SEMANTIC_COMPARISON"
+      }
+    ],
+    "nativeReferenceFieldsGroundedInExistingEvidence": 19,
+    "prior634Replayed": 0,
+    "reviewProducerExecutions": 0,
+    "full651CatalogAcceptance": false,
+    "nativeScope": "All17 rows remain NEEDS_EVIDENCE/BLOCKED_DEVICE. The original12 enum refusals stay OPEN. No native runtime or release credit."
+  },
+  "scope": "Separate read-only review of the two-file test-only C0 fixture adoption and retained17 entry outputs. No producer execution or full634 replay. Main implementation8bc review unchanged."
+}
