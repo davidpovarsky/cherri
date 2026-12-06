@@ -1,0 +1,605 @@
+[
+  {
+    "identifier" : "is.workflow.actions.runextension",
+    "isMissing" : false,
+    "name" : "share-minimum",
+    "serialized" : {
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.runextension",
+    "isMissing" : false,
+    "name" : "share-installed-app-descriptor",
+    "serialized" : {
+      "WFApp" : {
+        "BundleIdentifier" : "com.apple.TextEdit",
+        "Name" : "TextEdit",
+        "TeamIdentifier" : "0000000000"
+      },
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFApp" : {
+        "BundleIdentifier" : "com.apple.TextEdit"
+      },
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFApp" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.runextension",
+    "isMissing" : false,
+    "name" : "share-app-string-boundary",
+    "serialized" : {
+      "WFApp" : {
+        "BundleIdentifier" : "com.apple.TextEdit",
+        "Name" : "TextEdit",
+        "TeamIdentifier" : "0000000000"
+      },
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFApp" : "com.apple.TextEdit",
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFApp" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.runextension",
+    "isMissing" : false,
+    "name" : "share-app-reference-boundary",
+    "serialized" : {
+      "WFApp" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFApp" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFApp" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.lightroom.import",
+    "isMissing" : false,
+    "name" : "lightroom-minimum",
+    "serialized" : {
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.lightroom.import",
+    "isMissing" : false,
+    "name" : "lightroom-inactive-preset-group",
+    "serialized" : {
+      "applyPreset" : false,
+      "presetGroup" : "Color",
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "applyPreset" : false,
+      "presetGroup" : "Color",
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "applyPreset" : true,
+      "presetGroup" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.lightroom.import",
+    "isMissing" : false,
+    "name" : "lightroom-reference-preset",
+    "serialized" : {
+      "applyPreset" : true,
+      "preset" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "presetGroup" : "Color",
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "applyPreset" : true,
+      "preset" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "presetGroup" : "Color",
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "applyPreset" : true,
+      "preset" : true,
+      "presetGroup" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.lightroom.import",
+    "isMissing" : false,
+    "name" : "lightroom-ask-selectors",
+    "serialized" : {
+      "applyPreset" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "preset" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "presetGroup" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "applyPreset" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "preset" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "presetGroup" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "applyPreset" : true,
+      "preset" : true,
+      "presetGroup" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.lightroom.import",
+    "isMissing" : false,
+    "name" : "lightroom-group-reference-boundary",
+    "serialized" : {
+      "applyPreset" : true,
+      "presetGroup" : "Color",
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "applyPreset" : true,
+      "presetGroup" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "applyPreset" : true,
+      "presetGroup" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.lightroom.import",
+    "isMissing" : false,
+    "name" : "lightroom-empty-preset-boundary",
+    "serialized" : {
+      "applyPreset" : true,
+      "preset" : null,
+      "presetGroup" : "Color",
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "applyPreset" : true,
+      "preset" : "",
+      "presetGroup" : "Color",
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "applyPreset" : true,
+      "preset" : false,
+      "presetGroup" : true,
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.goodreader.open",
+    "isMissing" : false,
+    "name" : "goodreader-reference",
+    "serialized" : {
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFInput" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFInput" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.image.convert.finder",
+    "isMissing" : false,
+    "name" : "finder-minimum",
+    "serialized" : {
+      "WFImage" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFImage" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFImage" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.image.convert.finder",
+    "isMissing" : false,
+    "name" : "finder-png-original-false",
+    "serialized" : {
+      "WFFileFormat" : "PNG",
+      "WFImage" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFPreserveMetadata" : false,
+      "WFSize" : "Original"
+    },
+    "submitted" : {
+      "WFFileFormat" : "PNG",
+      "WFImage" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFPreserveMetadata" : false,
+      "WFSize" : "Original"
+    },
+    "validity" : {
+      "WFFileFormat" : true,
+      "WFImage" : true,
+      "WFPreserveMetadata" : true,
+      "WFSize" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.image.convert.finder",
+    "isMissing" : false,
+    "name" : "finder-jpeg-small-true",
+    "serialized" : {
+      "WFFileFormat" : "JPEG",
+      "WFImage" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFPreserveMetadata" : true,
+      "WFSize" : "Small"
+    },
+    "submitted" : {
+      "WFFileFormat" : "JPEG",
+      "WFImage" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFPreserveMetadata" : true,
+      "WFSize" : "Small"
+    },
+    "validity" : {
+      "WFFileFormat" : true,
+      "WFImage" : true,
+      "WFPreserveMetadata" : true,
+      "WFSize" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.image.convert.finder",
+    "isMissing" : false,
+    "name" : "finder-heif-large-false",
+    "serialized" : {
+      "WFFileFormat" : "HEIF",
+      "WFImage" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFPreserveMetadata" : false,
+      "WFSize" : "Large"
+    },
+    "submitted" : {
+      "WFFileFormat" : "HEIF",
+      "WFImage" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFPreserveMetadata" : false,
+      "WFSize" : "Large"
+    },
+    "validity" : {
+      "WFFileFormat" : true,
+      "WFImage" : true,
+      "WFPreserveMetadata" : true,
+      "WFSize" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.image.convert.finder",
+    "isMissing" : false,
+    "name" : "finder-dynamic-medium",
+    "serialized" : {
+      "WFFileFormat" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFImage" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFPreserveMetadata" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFSize" : "Medium"
+    },
+    "submitted" : {
+      "WFFileFormat" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFImage" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFPreserveMetadata" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFSize" : "Medium"
+    },
+    "validity" : {
+      "WFFileFormat" : true,
+      "WFImage" : true,
+      "WFPreserveMetadata" : true,
+      "WFSize" : true
+    }
+  },
+  {
+    "identifier" : "is.workflow.actions.image.convert.finder",
+    "isMissing" : false,
+    "name" : "finder-ask-enums",
+    "serialized" : {
+      "WFFileFormat" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFImage" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFSize" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "submitted" : {
+      "WFFileFormat" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFImage" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "WFSize" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "WFFileFormat" : true,
+      "WFImage" : true,
+      "WFSize" : true
+    }
+  }
+]

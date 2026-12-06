@@ -1829,6 +1829,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 			a.checkEvernoteReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			a.checkWordPressReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			a.checkReadingPublishingReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
+			a.checkContentDeliveryReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			argType := unwrapDynamicOptional(a.analyzeSetupArgument(actionSchema, primParam, call.PrimaryArg, scope, callName))
 			a.loopResultCountBody = previousLoopResultBody
 			if isVoidValue(argType) {
@@ -1909,6 +1910,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 		a.checkEvernoteReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		a.checkWordPressReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		a.checkReadingPublishingReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
+		a.checkContentDeliveryReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		argType := unwrapDynamicOptional(a.analyzeSetupArgument(actionSchema, param, nArg.Value, scope, callName))
 		if isVoidValue(argType) {
 			a.error(CodeArgumentType, nArg.Value.NodeSpan(), "Void cannot be passed as an argument value")
@@ -2187,6 +2189,10 @@ func isAttachmentCapableTextParamSchema(appleIdentifier, wireKey string, expr sy
 		if wireKey == "URL" {
 			return isReferenceLikeExpr(expr)
 		}
+	case "is.workflow.actions.lightroom.import":
+		return wireKey == "presetGroup" && isReferenceLikeExpr(expr)
+	case "is.workflow.actions.image.convert.finder":
+		return (wireKey == "WFFileFormat" || wireKey == "WFSize") && isReferenceLikeExpr(expr)
 	case "is.workflow.actions.evernote.append":
 		return wireKey == "WFEvernoteWriteMode" && isReferenceLikeExpr(expr)
 	case "is.workflow.actions.instapaper.get", "is.workflow.actions.instapaper.add":
