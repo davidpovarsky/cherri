@@ -563,3 +563,50 @@ extension NativeCrossScopeSourceEditingUITests {
         try applyWrap(expected: "// Hebrew document\nmenu(\"בחירת אפשרות\") {\ncase \"אפשרות 1\" {\nwait(9)\n}\ncase \"אפשרות 2\" {\nnothing()\n}\n}\nwait(7)\n")
     }
 }
+
+
+extension NativeCrossScopeSourceEditingUITests {
+    func testActualFindReferencesNavigatesDeclarationAndPreservesHistory() throws {
+        // A caret at the final identifier's UTF-16 end is accepted by the
+        // original resolver. Type every byte through the actual native editor.
+        original = "let value=1\nlet other=value"
+        try prepareDocument(hebrew: false)
+        try button("findReferencesButton").tap()
+        XCTAssertTrue(app.buttons["referenceDismiss"].waitForExistence(timeout: 12))
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+        let declaration = app.buttons["referenceResult_0"]
+        let usage = app.buttons["referenceResult_1"]
+        XCTAssertTrue(declaration.exists && usage.exists)
+        XCTAssertTrue(declaration.label.contains("Declaration"))
+        XCTAssertTrue(declaration.label.contains("1:5"))
+        XCTAssertTrue(usage.label.contains("Usage"))
+        XCTAssertTrue(usage.label.contains("2:11"))
+        attach("Actual native symbol references from authored document")
+
+        let declarations = app.switches["referenceIncludeDeclarations"]
+        XCTAssertTrue(declarations.exists && declarations.isHittable)
+        XCTAssertEqual(declarations.value as? String, "1")
+        declarations.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        XCTAssertTrue(wait(5) { declarations.value as? String == "0" })
+        XCTAssertFalse(declaration.exists)
+        XCTAssertTrue(usage.exists)
+        declarations.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        XCTAssertTrue(wait(5) { declarations.value as? String == "1" })
+        XCTAssertTrue(declaration.exists && declaration.isHittable)
+        declaration.tap()
+
+        XCTAssertTrue(wait(8) { !self.app.buttons["referenceDismiss"].exists })
+        try expectSource(original)
+        XCTAssertTrue(app.staticTexts["definitionContent"].exists)
+        attach("Actual declaration selected without a source mutation")
+        let editor = app.textViews["cherriCodeEditor"]
+        XCTAssertTrue(editor.exists && editor.isHittable)
+        // Typing over the revealed selection proves its real range. Navigation
+        // itself must not add a source undo entry.
+        editor.typeText("x")
+        try expectSource("let x=1\nlet other=value")
+        try history("undoSourceButton", expected: original)
+        try history("redoSourceButton", expected: "let x=1\nlet other=value")
+        attach("Actual reference navigation and one source undo redo")
+    }
+}
