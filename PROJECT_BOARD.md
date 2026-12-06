@@ -731,3 +731,8 @@ original failed run is retained and corrected execution remains required. The
 shared registry, reference, and native Actions resource require actual generation
 from this selected source. No combined compiler, native, Pack installation, or
 final acceptance is claimed.
+
+
+## 2026-12-06 — Native function source parameter continuation
+
+Recovered the original function-map consumer and its retained two-method failing baseline without replay. The isolated continuation preserves the accepted wrapping methods and routes captured native-card arguments through the original C validator even when owner or parameter metadata disappears. Added the exact Browser origin argument and four focused compatibility/refusal controls; the original 15 recovered methods remain byte-identical. The candidate's 19 new/recovered methods and four affected original methods await coordinated Apple execution using the accepted original C library. No Go compiler, Pure engine, References implementation or protected UI-test source changed.

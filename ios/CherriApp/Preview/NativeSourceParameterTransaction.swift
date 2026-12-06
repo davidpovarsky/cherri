@@ -124,8 +124,9 @@ enum NativeSourceParameterTransaction {
                       publish: (String, CompiledShortcut) throws -> Void) async throws -> Bool {
         guard !Task.isCancelled, isCurrent() else { return false }
         let original = transaction.original
+        let availableRegions = regions(compiled: original, catalog: catalog)
         guard original.actualMode == "v2", edit.compilationID == original.id,
-              regions(compiled: original, catalog: catalog).contains(edit.region) else {
+              availableRegions.contains(edit.region) else {
             throw NativeSourceExpressionIndex.Failure.stale
         }
         let index = try NativeSourceExpressionIndex(original.sourceRequest.source)
@@ -133,15 +134,25 @@ enum NativeSourceParameterTransaction {
             throw NativeSourceExpressionIndex.Failure.stale
         }
         if edit.replacement.utf8.elementsEqual(edit.expectedExpression.utf8) { return false }
+        if edit.origin == .nativeCard {
+            // Card intent is captured by the UI, independently of this map.
+            // Recheck the existing call or named-collection join; missing
+            // metadata must not turn a card into a source-browser edit.
+            let mapped = mappedRegions(compiled: original, all: availableRegions,
+                                       actions: try NativeShortcutAction.decode(original.plist))
+            guard mapped.values.filter({ $0.contains(edit.region) }).count == 1 else {
+                throw NativeSourceExpressionIndex.Failure.stale
+            }
+        }
         try await validate(edit.replacement)
         guard !Task.isCancelled, isCurrent() else { return false }
         let source = try NativeSourceExpressionIndex.replacing(
             original.sourceRequest.source, range: edit.region.range, with: edit.replacement
         )
-        if let target = try mappedVersion3Argument(compiled: original, region: edit.region) {
-            // Native cards and the source browser share this transaction. A
-            // mapped v3 argument always goes through the original C validator,
-            // even when its optional function owner has been removed.
+        if let target = try mappedArgument(compiled: original, region: edit.region, origin: edit.origin) {
+            // Every card argument and every mapped v3 browser argument uses
+            // the original C validator. Older authentic card maps retain
+            // their original versioned bridge contract.
             let response = try await CherriCompiler.editPreviewSource(
                 compiled: original, actionIndex: target.index,
                 parameterKey: target.key, newExpression: edit.replacement
@@ -162,18 +173,24 @@ enum NativeSourceParameterTransaction {
         return true
     }
 
-    /// Unmapped authored expressions retain the original source-browser path.
-    /// A matching map entry may never evade C validation by omitting its owner.
-    private static func mappedVersion3Argument(
-        compiled: CompiledShortcut, region: NativeSourceExpressionIndex.Region
+    /// Only a source-browser argument may be genuinely unmapped. Card intent
+    /// survives absent entries, parameters, owners and version downgrades.
+    /// Named collection bindings retain their separately verified source join.
+    private static func mappedArgument(
+        compiled: CompiledShortcut, region: NativeSourceExpressionIndex.Region,
+        origin: NativeSourceParameterEdit.Origin
     ) throws -> (index: Int, key: String)? {
-        guard let map = compiled.previewSourceMap else { return nil }
+        let requiresMapping = origin == .nativeCard
+        guard let map = compiled.previewSourceMap else {
+            guard !requiresMapping else { throw NativeSourceExpressionIndex.Failure.stale }
+            return nil
+        }
         // A v3 owner cannot become an unchecked source-browser edit by
         // downgrading its map version or supplying an unsupported version.
         guard map.supportsNativeSourceEditing else {
             throw NativeSourceExpressionIndex.Failure.stale
         }
-        guard map.version == 3 else { return nil }
+        guard map.version == 3 || requiresMapping else { return nil }
         guard map.supportsNativeSourceEditing, compiled.actualMode == "v2",
               map.mode == compiled.actualMode, map.name == compiled.name,
               map.buildProfile == compiled.sourceRequest.buildProfile.rawValue,
@@ -185,14 +202,20 @@ enum NativeSourceParameterTransaction {
         }
         guard case .argument(let call) = region.origin else { return nil }
         let entries = map.entries.filter { $0.callStart == call.lowerBound && $0.callEnd == call.upperBound }
-        guard !entries.isEmpty else { return nil }
+        guard !entries.isEmpty else {
+            guard !requiresMapping else { throw NativeSourceExpressionIndex.Failure.stale }
+            return nil
+        }
         guard entries.count == 1, let entry = entries.first else {
             throw NativeSourceExpressionIndex.Failure.stale
         }
         let parameters = entry.parameters.filter {
             $0.argumentStart == region.range.lowerBound && $0.argumentEnd == region.range.upperBound
         }
-        guard !parameters.isEmpty else { return nil }
+        guard !parameters.isEmpty else {
+            guard !requiresMapping else { throw NativeSourceExpressionIndex.Failure.stale }
+            return nil
+        }
         guard parameters.count == 1, let parameter = parameters.first,
               map.entries.filter({ $0.actionIndex == entry.actionIndex }).count == 1 else {
             throw NativeSourceExpressionIndex.Failure.stale
