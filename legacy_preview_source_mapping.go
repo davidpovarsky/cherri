@@ -132,7 +132,21 @@ func legacyPreviewResetLines() {
 		}
 	}
 	state.lines = flattened
-	state.runes = nil
+	// Origins stay request-local. Reserve the exact normalized rune count and
+	// reuse this request's storage across parser passes; growing one rune at a
+	// time copied large generated include prefixes on every reset.
+	runeCount := 0
+	if len(state.lines) > 0 {
+		runeCount = len(state.lines) - 1
+	}
+	for _, line := range state.lines {
+		runeCount += utf8.RuneCountInString(line.text)
+	}
+	if cap(state.runes) < runeCount {
+		state.runes = make([]legacyPreviewByteOrigin, 0, runeCount)
+	} else {
+		state.runes = state.runes[:0]
+	}
 	for index, line := range state.lines {
 		for offset, char := range line.text {
 			origin := legacyPreviewByteOrigin{-1, -1}
