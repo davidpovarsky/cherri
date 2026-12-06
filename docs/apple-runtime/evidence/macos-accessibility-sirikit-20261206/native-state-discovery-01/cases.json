@@ -1,0 +1,918 @@
+[
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAccessibilityKeyboardIntent",
+    "name": "UAToggleAccessibilityKeyboardIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAccessibilityKeyboardIntent",
+    "name": "UAToggleAccessibilityKeyboardIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAccessibilityKeyboardIntent",
+    "name": "UAToggleAccessibilityKeyboardIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAccessibilityKeyboardIntent",
+    "name": "UAToggleAccessibilityKeyboardIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAlternatePointerActionsIntent",
+    "name": "UAToggleAlternatePointerActionsIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAlternatePointerActionsIntent",
+    "name": "UAToggleAlternatePointerActionsIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAlternatePointerActionsIntent",
+    "name": "UAToggleAlternatePointerActionsIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAlternatePointerActionsIntent",
+    "name": "UAToggleAlternatePointerActionsIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAudioDescriptionsIntent",
+    "name": "UAToggleAudioDescriptionsIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAudioDescriptionsIntent",
+    "name": "UAToggleAudioDescriptionsIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAudioDescriptionsIntent",
+    "name": "UAToggleAudioDescriptionsIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAudioDescriptionsIntent",
+    "name": "UAToggleAudioDescriptionsIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleBackgroundSoundsIntent",
+    "name": "UAToggleBackgroundSoundsIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleBackgroundSoundsIntent",
+    "name": "UAToggleBackgroundSoundsIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleBackgroundSoundsIntent",
+    "name": "UAToggleBackgroundSoundsIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleBackgroundSoundsIntent",
+    "name": "UAToggleBackgroundSoundsIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleCaptionsIntent",
+    "name": "UAToggleCaptionsIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleCaptionsIntent",
+    "name": "UAToggleCaptionsIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleCaptionsIntent",
+    "name": "UAToggleCaptionsIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleCaptionsIntent",
+    "name": "UAToggleCaptionsIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleClassicInvertIntent",
+    "name": "UAToggleClassicInvertIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleClassicInvertIntent",
+    "name": "UAToggleClassicInvertIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleClassicInvertIntent",
+    "name": "UAToggleClassicInvertIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleClassicInvertIntent",
+    "name": "UAToggleClassicInvertIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleColorFiltersIntent",
+    "name": "UAToggleColorFiltersIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleColorFiltersIntent",
+    "name": "UAToggleColorFiltersIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleColorFiltersIntent",
+    "name": "UAToggleColorFiltersIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleColorFiltersIntent",
+    "name": "UAToggleColorFiltersIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleContrastIntent",
+    "name": "UAToggleContrastIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleContrastIntent",
+    "name": "UAToggleContrastIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleContrastIntent",
+    "name": "UAToggleContrastIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleContrastIntent",
+    "name": "UAToggleContrastIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleFullKeyboardAccessIntent",
+    "name": "UAToggleFullKeyboardAccessIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleFullKeyboardAccessIntent",
+    "name": "UAToggleFullKeyboardAccessIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleFullKeyboardAccessIntent",
+    "name": "UAToggleFullKeyboardAccessIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleFullKeyboardAccessIntent",
+    "name": "UAToggleFullKeyboardAccessIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "name": "UAToggleHeadPointerIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "name": "UAToggleHeadPointerIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "name": "UAToggleHeadPointerIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "name": "UAToggleHeadPointerIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTextIntent",
+    "name": "UAToggleHoverTextIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTextIntent",
+    "name": "UAToggleHoverTextIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTextIntent",
+    "name": "UAToggleHoverTextIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTextIntent",
+    "name": "UAToggleHoverTextIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTypingIntent",
+    "name": "UAToggleHoverTypingIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTypingIntent",
+    "name": "UAToggleHoverTypingIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTypingIntent",
+    "name": "UAToggleHoverTypingIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTypingIntent",
+    "name": "UAToggleHoverTypingIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveCaptionsIntent",
+    "name": "UAToggleLiveCaptionsIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveCaptionsIntent",
+    "name": "UAToggleLiveCaptionsIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveCaptionsIntent",
+    "name": "UAToggleLiveCaptionsIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveCaptionsIntent",
+    "name": "UAToggleLiveCaptionsIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveSpeechIntent",
+    "name": "UAToggleLiveSpeechIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveSpeechIntent",
+    "name": "UAToggleLiveSpeechIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveSpeechIntent",
+    "name": "UAToggleLiveSpeechIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveSpeechIntent",
+    "name": "UAToggleLiveSpeechIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMonoAudioIntent",
+    "name": "UAToggleMonoAudioIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMonoAudioIntent",
+    "name": "UAToggleMonoAudioIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMonoAudioIntent",
+    "name": "UAToggleMonoAudioIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMonoAudioIntent",
+    "name": "UAToggleMonoAudioIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMotionCuesIntent",
+    "name": "UAToggleMotionCuesIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMotionCuesIntent",
+    "name": "UAToggleMotionCuesIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMotionCuesIntent",
+    "name": "UAToggleMotionCuesIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMotionCuesIntent",
+    "name": "UAToggleMotionCuesIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMouseKeysIntent",
+    "name": "UAToggleMouseKeysIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMouseKeysIntent",
+    "name": "UAToggleMouseKeysIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMouseKeysIntent",
+    "name": "UAToggleMouseKeysIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMouseKeysIntent",
+    "name": "UAToggleMouseKeysIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleReduceMotionIntent",
+    "name": "UAToggleReduceMotionIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleReduceMotionIntent",
+    "name": "UAToggleReduceMotionIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleReduceMotionIntent",
+    "name": "UAToggleReduceMotionIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleReduceMotionIntent",
+    "name": "UAToggleReduceMotionIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSlowKeysIntent",
+    "name": "UAToggleSlowKeysIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSlowKeysIntent",
+    "name": "UAToggleSlowKeysIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSlowKeysIntent",
+    "name": "UAToggleSlowKeysIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSlowKeysIntent",
+    "name": "UAToggleSlowKeysIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSmartInvertIntent",
+    "name": "UAToggleSmartInvertIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSmartInvertIntent",
+    "name": "UAToggleSmartInvertIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSmartInvertIntent",
+    "name": "UAToggleSmartInvertIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSmartInvertIntent",
+    "name": "UAToggleSmartInvertIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleStickyKeysIntent",
+    "name": "UAToggleStickyKeysIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleStickyKeysIntent",
+    "name": "UAToggleStickyKeysIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleStickyKeysIntent",
+    "name": "UAToggleStickyKeysIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleStickyKeysIntent",
+    "name": "UAToggleStickyKeysIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSwitchControlIntent",
+    "name": "UAToggleSwitchControlIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSwitchControlIntent",
+    "name": "UAToggleSwitchControlIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSwitchControlIntent",
+    "name": "UAToggleSwitchControlIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSwitchControlIntent",
+    "name": "UAToggleSwitchControlIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleTransparencyIntent",
+    "name": "UAToggleTransparencyIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleTransparencyIntent",
+    "name": "UAToggleTransparencyIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleTransparencyIntent",
+    "name": "UAToggleTransparencyIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleTransparencyIntent",
+    "name": "UAToggleTransparencyIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceControlIntent",
+    "name": "UAToggleVoiceControlIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceControlIntent",
+    "name": "UAToggleVoiceControlIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceControlIntent",
+    "name": "UAToggleVoiceControlIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceControlIntent",
+    "name": "UAToggleVoiceControlIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceOverIntent",
+    "name": "UAToggleVoiceOverIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceOverIntent",
+    "name": "UAToggleVoiceOverIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceOverIntent",
+    "name": "UAToggleVoiceOverIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceOverIntent",
+    "name": "UAToggleVoiceOverIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleZoomIntent",
+    "name": "UAToggleZoomIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleZoomIntent",
+    "name": "UAToggleZoomIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleZoomIntent",
+    "name": "UAToggleZoomIntent/toggle_omitted",
+    "params": {
+      "operation": "toggle"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleZoomIntent",
+    "name": "UAToggleZoomIntent/turn_omitted",
+    "params": {
+      "operation": "turn"
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "name": "HeadPointer/dynamic_ExtensionInput",
+    "params": {
+      "ShowWhenRun": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "operation": "turn",
+      "state": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "name": "HeadPointer/dynamic_ActionOutput",
+    "params": {
+      "ShowWhenRun": {
+        "Value": {
+          "OutputName": "Synthetic Boolean",
+          "OutputUUID": "00000000-0000-4000-8000-000000000001",
+          "Type": "ActionOutput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "operation": "turn",
+      "state": {
+        "Value": {
+          "OutputName": "Synthetic Boolean",
+          "OutputUUID": "00000000-0000-4000-8000-000000000001",
+          "Type": "ActionOutput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "name": "HeadPointer/dynamic_Variable",
+    "params": {
+      "ShowWhenRun": {
+        "Value": {
+          "Type": "Variable",
+          "VariableName": "Synthetic Enabled"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "operation": "turn",
+      "state": {
+        "Value": {
+          "Type": "Variable",
+          "VariableName": "Synthetic Enabled"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "name": "HeadPointer/dynamic_Ask",
+    "params": {
+      "ShowWhenRun": {
+        "Value": {
+          "Prompt": "Synthetic Boolean?",
+          "Type": "Ask"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "operation": "turn",
+      "state": {
+        "Value": {
+          "Prompt": "Synthetic Boolean?",
+          "Type": "Ask"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  }
+]

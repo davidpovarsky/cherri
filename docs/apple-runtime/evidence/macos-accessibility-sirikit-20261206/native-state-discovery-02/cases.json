@@ -1,0 +1,60 @@
+[
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "name": "UAToggleHeadPointerIntent/turn_on",
+    "params": {
+      "ShowWhenRun": false,
+      "operation": "turn",
+      "state": true
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "name": "UAToggleHeadPointerIntent/turn_off",
+    "params": {
+      "ShowWhenRun": true,
+      "operation": "turn",
+      "state": false
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "name": "HeadPointer/dynamic_ExtensionInput",
+    "params": {
+      "ShowWhenRun": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "operation": "turn",
+      "state": {
+        "Value": {
+          "Type": "ExtensionInput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  },
+  {
+    "id": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "name": "HeadPointer/dynamic_Variable",
+    "params": {
+      "ShowWhenRun": {
+        "Value": {
+          "Type": "Variable",
+          "VariableName": "Synthetic Enabled"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "operation": "turn",
+      "state": {
+        "Value": {
+          "Type": "Variable",
+          "VariableName": "Synthetic Enabled"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  }
+]

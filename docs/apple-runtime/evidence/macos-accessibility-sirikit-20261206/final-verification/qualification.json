@@ -1,0 +1,151 @@
+{
+  "accepted_test_identities_sha256": "1f1903a4ebc32ce8234f1e02ed716ae28092b07a36afa004f02189e6a22ee6bc",
+  "actual_compiled_producer_refs": [
+    {
+      "consumer_index": 2,
+      "key": "ShowWhenRun",
+      "producer_index": 0,
+      "workflow": "dynamic"
+    },
+    {
+      "consumer_index": 2,
+      "key": "state",
+      "producer_index": 0,
+      "workflow": "dynamic"
+    }
+  ],
+  "binary_sha256": "e20976c7630741723c9ad97342d79cbef72ed536d156bcfd2125f67b2066e541",
+  "bounds": [
+    "No action execution or accessibility setting changes.",
+    "Native parameter-state validation on macOS27.0/26A428; no iOS availability proof, UI behavior or release acceptance.",
+    "BackgroundSounds original state relationship omits ParentName; authoring conservatively requires explicit turn for state.",
+    "Native omitted operation and unknown/unqualified forms retain exact fallback; no defaults inserted."
+  ],
+  "catalog_count": 587,
+  "commands": [
+    {
+      "command": [
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/bin/cherri-producer-02",
+        "--actions-json"
+      ],
+      "exit": 0,
+      "name": "catalog"
+    },
+    {
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "run",
+        "-p",
+        "1",
+        "./tools/language-schema",
+        "--catalog-file=/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/final-verification/catalog.stdout",
+        "--verify-generated"
+      ],
+      "exit": 0,
+      "name": "schema"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "name": "diff"
+    }
+  ],
+  "exact_typed_comparison": true,
+  "files": {
+    "accepted-test-identities.json": {
+      "bytes": 77822,
+      "sha256": "1f1903a4ebc32ce8234f1e02ed716ae28092b07a36afa004f02189e6a22ee6bc"
+    },
+    "catalog.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalog.stdout": {
+      "bytes": 298801,
+      "sha256": "61fced8beb083a8f33a64ccf876b92d245bdb7cb13e31eeec51748a647a85032"
+    },
+    "diff.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "diff.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "schema.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "schema.stdout": {
+      "bytes": 115,
+      "sha256": "ef03b7be992784093a638f4565b3281a809f76abe47162c1381b981d23e79fda"
+    },
+    "verifier.py": {
+      "bytes": 7453,
+      "sha256": "ea12ac32722085fa8365560dcdd9e15105ce7eedb38f17f1e5fbaf7e23108294"
+    }
+  },
+  "final_test_sha256": "3b3cea5c813459318e152e8265765bb4a03c44b3e58eda6370682219a7f7b9fd",
+  "native_carrier_types": [
+    "ActionOutput",
+    "Ask",
+    "ExtensionInput"
+  ],
+  "native_cases": 31,
+  "native_identity_count": 26,
+  "native_output_sha256": "3a890c7c8b2ea25a85187ef5ff3737560ff51cf86249101b0e7274112e80aeb0",
+  "native_parameters": 92,
+  "native_receipt_sha256": "a93e9d8aa817c4f6326bdc5fea79fe00ecf278de259782e6cce5f3650ca1147b",
+  "new_apple_sirikit_identities": 26,
+  "new_modern_app_intent_descriptors": 0,
+  "new_third_party_actions": 0,
+  "prior561_unchanged": true,
+  "product_pins": {
+    "actions_macos_accessibility_sirikit.go": "24f5cab59288746f01ada4874af9284345f7123125a3304027bc709146e7e7b9",
+    "actions_std.go": "47ac77034e6e3a327c8fd2ed3c578d07c637471d4031bb00426286eac8b6e331",
+    "internal/language/schema/generated_registry.go": "31a37e27f3175d1ce2236e7bf77f3f35db3accbc3de9dbdd6469add41ac69c52"
+  },
+  "product_unchanged": true,
+  "schema": "macos-accessibility-final-component-qualification/1",
+  "strict_import_cells": 160,
+  "test_phases": [
+    {
+      "fail": 29,
+      "pass": 730,
+      "path": "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/candidate-01/stdout.jsonl",
+      "run": 759,
+      "sha256": "384845442decad8221b6cdc03e9d52eefe0294a9d425a0fc6e2c1dd56c8d7f94",
+      "skip": 0
+    },
+    {
+      "fail": 0,
+      "pass": 2,
+      "path": "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/candidate-02-delta/background-source.stdout.jsonl",
+      "run": 2,
+      "sha256": "43ebe09bd09ca3d99813f4f8d5b7a2b047ed6cc605dde189e4f0059f08faf2d0",
+      "skip": 0
+    },
+    {
+      "fail": 0,
+      "pass": 9,
+      "path": "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/candidate-02-delta/native-omission.stdout.jsonl",
+      "run": 9,
+      "sha256": "3191d4bd4d2c2635a01c9882c1bba2d10213e3e6b0daf40256d8616eaa066ca0",
+      "skip": 0
+    },
+    {
+      "fail": 0,
+      "pass": 27,
+      "path": "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/candidate-02-delta/v2-callable.stdout.jsonl",
+      "run": 27,
+      "sha256": "b3a649b205e5fdeb74687679173760921686051b93a309aedd5fe1fc8e0b1e8c",
+      "skip": 0
+    }
+  ],
+  "unique_accepted_test_identities": 768,
+  "verified_utc": "2026-12-06T00:00:14.169148+00:00"
+}

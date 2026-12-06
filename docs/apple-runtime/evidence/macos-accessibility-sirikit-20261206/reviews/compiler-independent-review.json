@@ -1,0 +1,209 @@
+{
+  "schema": "cherri-independent-source-evidence-review/1",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "reviewer": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "reviewerTask": "/root/compiler_acceptance",
+  "task": "1221196452419428",
+  "component": "26 macOS UniversalAccess SiriKit accessibility controls",
+  "workspace": "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/source",
+  "base": "4c9d82dae7ba0586df7efd7ebdecfada1877edfb",
+  "decision": "ACCEPTED_BOUNDED_SOURCE_AND_RETAINED_EVIDENCE",
+  "blockingFindings": [],
+  "read": [
+    "Full new factory/check, exact26 canonical registration additions, all575 test-file lines, exact test-only correction, original strict import helper, actual Apple source metadata projection, final native producer/probe/verifier, original control receipts, complete README and final manifest.",
+    "Independently compared all13 current source/fixture inputs, all116 pre-peer delivery members, seven packaged gzip decodings, all final native receipt file pins, original and new catalogs, raw test event identities and native compiled-input/output records."
+  ],
+  "sourcePins": {
+    "action.go": "c22ea9b1c7c749bfd5dcf9cf684ba3f6d29f0d5fd3a39cd62fa5ab3569dbe39d",
+    "actions_macos_accessibility_sirikit.go": "24f5cab59288746f01ada4874af9284345f7123125a3304027bc709146e7e7b9",
+    "actions_std.go": "47ac77034e6e3a327c8fd2ed3c578d07c637471d4031bb00426286eac8b6e331",
+    "derived_uuid_test.go": "818bed8e5c4f9b9004a7d74931fc412b59c728843a61b97c6ebe22ac3799aeb7",
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+    "internal/language/analysis/analyzer.go": "91e663126171c08dafabedf6a50344698b51b2275386c80d8421899c534ba2ce",
+    "internal/language/schema/generated_registry.go": "31a37e27f3175d1ce2236e7bf77f3f35db3accbc3de9dbdd6469add41ac69c52",
+    "macos_accessibility_sirikit_test.go": "3b3cea5c813459318e152e8265765bb4a03c44b3e58eda6370682219a7f7b9fd",
+    "semantic_import_planner.go": "d63b31f2edfcd6ed843a76a381f4462b48beb083eb45dc94a01b961ff888bce6",
+    "tests/apple-macos-accessibility-metadata-20261205.json": "dead5a5a8d971354f8a76f9cad3abb6ec8a0c35da8f129fc59cbc9eb797be976",
+    "tests/apple-macos-accessibility-source-20261205.json": "a6cf8be126500531a93caa7a6a8e975a8a97569cf52ff7c3854d076356886357",
+    "text_parameter_codec.go": "7b2447d6eca12bce6a121e6f9621b4ae8e5e7f17d944fe3ed788c97024164c1f",
+    "tools/language-schema/main.go": "dcf90f5e01f5ad4d1882fb5a57b57a1cfe5f0dc1b05daab25a7c9d57e02ae123"
+  },
+  "observations": [
+    "The native identity sets match across26 registrations, current provider metadata, exact Apple intent names and the final31-case observations. The actual system intentdefinition is257559bytes with SHA f298e24ece6eb3070a0d38cc80e1fc986a65363ccddf660e582604b5d2ea6289. Every retained field in all26 parameter projections and both selected enum projections strictly matches that original file; the fixture intentionally omits unrelated display/prompt metadata and other enum families.",
+    "The factory uses exact SiriKit identifiers, native string turn/toggle operation, Boolean state and ShowWhenRun, required explicit literal operation, optional omission, and original UUID emission. It adds no modern AppIntent descriptor, fabricated output, minimum OS version, native defaults or general serialization changes.",
+    "BackgroundSounds preserves the original missing relationship ParentName; the named API's explicit-turn state condition is a conservative authoring boundary, not a claim that the native runtime rejects every stored alternative.",
+    "The existing action encoder, text codec, analyzer, semantic importer, provenance, schema generator and original full typed-tree acceptance helper remain byte-identical to the base. All561 prior catalog entries are recursively type-identical;26 are added for587 total records, including language constructs.",
+    "The exact test-only patch changes two mistaken new test oracles and adds the native operation-omission exact-fallback control. Original successful CLI output proves the exact V2 trailing Nothing including absent parameters; the full plist control and candidate Nothing nodes are strictly identical. The actual Apple source proves the BackgroundSounds exception. No production code or original assertion was changed to fabricate success.",
+    "Raw incremental results independently counted: original missing-feature baseline53FAIL; candidate01759namedRUN with730PASS29FAIL; affected-only phases2+9+27PASS. The union is768distinct accepted identities across9top-level methods,160strict XML/binary/hybrid/lossless/Legacy/V2 import cells, and no unresolved failed identity. This is not a single clean full-cohort run.",
+    "Reconstructed all31 submitted native cases from the four retained actual CLI plist outputs and compared exact scalar kinds, ordered arrays, all keys and values. Native output preserves all92 submitted parameter states, has26distinct originalIDs, true validity for every submitted key and no missing instance. Both ActionOutput edges resolve to the real earlier compiled producer.",
+    "The final JXA probe reads actual provider instances, copies serialized parameters, inspects native parameter states, reads their serialized representation and validity. It does not execute the settings actions. Final owner receipt contains four compile exits0 and one probe exit0; earlier four-case observation has its own exit0 and retains Variable carriers. Initial larger observation TIMEOUT receives no acceptance credit."
+  ],
+  "verification": {
+    "all13CurrentInputsMatch": true,
+    "prePeerManifest": {
+      "sha256": "52e4d8e2d48c7f64405be70592b39a35f6d15c20a93ce04b44ae0a221825f3fd",
+      "members": 116,
+      "matched": 116,
+      "mismatches": []
+    },
+    "allSevenGzipCopiesMatchOriginals": true,
+    "allNativeFilePinsMatch": true,
+    "actualAppleProjection": {
+      "intentParameters": {
+        "UAToggleZoomIntent": true,
+        "UAToggleVoiceOverIntent": true,
+        "UAToggleVoiceControlIntent": true,
+        "UAToggleSwitchControlIntent": true,
+        "UAToggleSmartInvertIntent": true,
+        "UAToggleClassicInvertIntent": true,
+        "UAToggleTransparencyIntent": true,
+        "UAToggleContrastIntent": true,
+        "UAToggleMonoAudioIntent": true,
+        "UAToggleAudioDescriptionsIntent": true,
+        "UAToggleCaptionsIntent": true,
+        "UAToggleReduceMotionIntent": true,
+        "UAToggleHeadPointerIntent": true,
+        "UAToggleAlternatePointerActionsIntent": true,
+        "UAToggleColorFiltersIntent": true,
+        "UAToggleMouseKeysIntent": true,
+        "UAToggleSlowKeysIntent": true,
+        "UAToggleStickyKeysIntent": true,
+        "UAToggleAccessibilityKeyboardIntent": true,
+        "UAToggleFullKeyboardAccessIntent": true,
+        "UAToggleLiveCaptionsIntent": true,
+        "UAToggleLiveSpeechIntent": true,
+        "UAToggleHoverTextIntent": true,
+        "UAToggleHoverTypingIntent": true,
+        "UAToggleMotionCuesIntent": true,
+        "UAToggleBackgroundSoundsIntent": true
+      },
+      "enums": {
+        "Operation": true,
+        "State": true
+      },
+      "scope": "Fixture intentionally selects parameter/enum metadata keys and two enum definitions; full-file-equality was not applicable. All retained field values compared strictly against actual Apple file."
+    },
+    "incrementalTestPhases": [
+      {
+        "path": "candidate-01/stdout.jsonl",
+        "sha256": "384845442decad8221b6cdc03e9d52eefe0294a9d425a0fc6e2c1dd56c8d7f94",
+        "events": {
+          "run": 759,
+          "pass": 730,
+          "fail": 29,
+          "skip": 0
+        },
+        "runEqualsTerminal": true
+      },
+      {
+        "path": "candidate-02-delta/background-source.stdout.jsonl",
+        "sha256": "43ebe09bd09ca3d99813f4f8d5b7a2b047ed6cc605dde189e4f0059f08faf2d0",
+        "events": {
+          "run": 2,
+          "pass": 2,
+          "fail": 0,
+          "skip": 0
+        },
+        "runEqualsTerminal": true
+      },
+      {
+        "path": "candidate-02-delta/native-omission.stdout.jsonl",
+        "sha256": "3191d4bd4d2c2635a01c9882c1bba2d10213e3e6b0daf40256d8616eaa066ca0",
+        "events": {
+          "run": 9,
+          "pass": 9,
+          "fail": 0,
+          "skip": 0
+        },
+        "runEqualsTerminal": true
+      },
+      {
+        "path": "candidate-02-delta/v2-callable.stdout.jsonl",
+        "sha256": "b3a649b205e5fdeb74687679173760921686051b93a309aedd5fe1fc8e0b1e8c",
+        "events": {
+          "run": 27,
+          "pass": 27,
+          "fail": 0,
+          "skip": 0
+        },
+        "runEqualsTerminal": true
+      }
+    ],
+    "union": {
+      "accepted": 768,
+      "ran": 768,
+      "unresolved": [],
+      "topMethods": 9,
+      "strictCells": 160
+    },
+    "nativeComparison": {
+      "cases": 31,
+      "observations": 31,
+      "identities": 26,
+      "parameters": 92,
+      "errors": [],
+      "scope": "retained actual owner output; no native execution by reviewer"
+    },
+    "reconstructedCasesMatch": true,
+    "producerEdges": [
+      {
+        "workflow": "dynamic",
+        "consumer": 2,
+        "parameter": "ShowWhenRun",
+        "producer": 0,
+        "prior": true
+      },
+      {
+        "workflow": "dynamic",
+        "consumer": 2,
+        "parameter": "state",
+        "producer": 0,
+        "prior": true
+      }
+    ],
+    "catalog": {
+      "old": 561,
+      "new": 587,
+      "added": 26,
+      "allPriorExact": true,
+      "duplicates": 0
+    },
+    "sharedUnchanged": {
+      "action.go": true,
+      "text_parameter_codec.go": true,
+      "semantic_import_planner.go": true,
+      "import_provenance.go": true,
+      "internal/language/analysis/analyzer.go": true,
+      "tools/language-schema/main.go": true,
+      "p15_native_acceptance_test.go": true
+    },
+    "originalNothingComparison": {
+      "originalLast": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.nothing"
+      },
+      "candidateLast": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.nothing"
+      },
+      "strictlyEqual": true
+    },
+    "binarySha256": "e20976c7630741723c9ad97342d79cbef72ed536d156bcfd2125f67b2066e541"
+  },
+  "evidencePins": {
+    "qualification": "27337c35c2196d26b0827b11bbf471be19d80fd82f80aac53384caaffb867b74",
+    "acceptedIdentities": "1f1903a4ebc32ce8234f1e02ed716ae28092b07a36afa004f02189e6a22ee6bc",
+    "nativeReceipt": "a93e9d8aa817c4f6326bdc5fea79fe00ecf278de259782e6cce5f3650ca1147b",
+    "nativeOutput": "3a890c7c8b2ea25a85187ef5ff3737560ff51cf86249101b0e7274112e80aeb0",
+    "testOnlyCorrection": "7f3992f146a34aab774857682a681accff6746bff4d7d4f7481221df6db874b1",
+    "readme": "b6930efd07ec18df5be1c0d6a6c9cf8088d7f719c5b2b23dd5db944c96e0deae"
+  },
+  "reviewerExecutedTests": false,
+  "reviewerExecutedNativeProbe": false,
+  "reviewerChangedProduction": false,
+  "limits": [
+    "No action/settings execution, Apple Shortcuts card/AX observation, physical-device, signing, TestFlight or release acceptance is inferred.",
+    "macOS native parameter-state observation does not establish iOS availability or a minimum supported OS version.",
+    "Named test identities include parent methods and subtests;587catalog records are not587distinct Apple actions.",
+    "Initial timeouts and old CLI filename-assumption error remain original evidence with no success credit. The bounded later producing phases are identified separately."
+  ],
+  "reviewedAtUTC": "2026-12-06T00:05:44.455779+00:00"
+}

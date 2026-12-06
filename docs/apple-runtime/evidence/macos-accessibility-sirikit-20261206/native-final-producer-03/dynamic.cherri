@@ -1,0 +1,7 @@
+shortcut "Synthetic macOS accessibility native qualification" {
+target: "macos"
+minVersion: "27.0"
+}
+let enabled = getVariable(ShortcutInput)
+setMacHeadPointer("turn", state: ShortcutInput, showWhenRun: ShortcutInput)
+setMacHeadPointer("turn", state: enabled, showWhenRun: enabled)

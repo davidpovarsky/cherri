@@ -1,0 +1,872 @@
+[
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAccessibilityKeyboardIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_0",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAlternatePointerActionsIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_1",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAudioDescriptionsIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_2",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleBackgroundSoundsIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_3",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleCaptionsIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_4",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleClassicInvertIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_5",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleColorFiltersIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_6",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleContrastIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_7",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleFullKeyboardAccessIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_8",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_9",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTextIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_10",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTypingIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_11",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveCaptionsIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_12",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveSpeechIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_13",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMonoAudioIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_14",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMotionCuesIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_15",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMouseKeysIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_16",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleReduceMotionIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_17",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSlowKeysIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_18",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSmartInvertIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_19",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleStickyKeysIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_20",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSwitchControlIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_21",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleTransparencyIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_22",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceControlIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_23",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceOverIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_24",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleZoomIntent",
+    "isMissing" : false,
+    "name" : "compiled_family_25",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : false,
+      "state" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "isMissing" : false,
+    "name" : "compiled_relationship_0",
+    "serialized" : {
+      "operation" : "toggle",
+      "ShowWhenRun" : false
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "toggle",
+      "ShowWhenRun" : false
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "isMissing" : false,
+    "name" : "compiled_relationship_1",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : true,
+      "state" : true
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : true,
+      "state" : true
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "isMissing" : false,
+    "name" : "compiled_dynamic_1",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "state" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "state" : {
+        "Value" : {
+          "Type" : "ExtensionInput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "isMissing" : false,
+    "name" : "compiled_dynamic_2",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : {
+        "Value" : {
+          "OutputName" : "enabled",
+          "OutputUUID" : "3F98F503-F771-4354-BB36-D772EA7E51DC",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "state" : {
+        "Value" : {
+          "OutputName" : "enabled",
+          "OutputUUID" : "3F98F503-F771-4354-BB36-D772EA7E51DC",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : {
+        "Value" : {
+          "OutputName" : "enabled",
+          "OutputUUID" : "3F98F503-F771-4354-BB36-D772EA7E51DC",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "state" : {
+        "Value" : {
+          "OutputName" : "enabled",
+          "OutputUUID" : "3F98F503-F771-4354-BB36-D772EA7E51DC",
+          "Type" : "ActionOutput"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  },
+  {
+    "class" : "WFHandleCustomIntentAction",
+    "identifier" : "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+    "isMissing" : false,
+    "name" : "compiled_ask_0",
+    "serialized" : {
+      "operation" : "turn",
+      "ShowWhenRun" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "state" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "stateClasses" : {
+      "operation" : "WFStringSubstitutableState",
+      "ShowWhenRun" : "WFBooleanSubstitutableState",
+      "state" : "WFBooleanSubstitutableState"
+    },
+    "submitted" : {
+      "operation" : "turn",
+      "ShowWhenRun" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      },
+      "state" : {
+        "Value" : {
+          "Type" : "Ask"
+        },
+        "WFSerializationType" : "WFTextTokenAttachment"
+      }
+    },
+    "validity" : {
+      "operation" : true,
+      "ShowWhenRun" : true,
+      "state" : true
+    }
+  }
+]

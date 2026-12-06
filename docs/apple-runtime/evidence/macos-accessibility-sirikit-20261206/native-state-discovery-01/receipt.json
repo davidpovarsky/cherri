@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-state-discovery-01/probe.js",
+    "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-state-discovery-01/cases.json",
+    "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-state-discovery-01/output.json"
+  ],
+  "duration_seconds": 45.175247708,
+  "exit": null,
+  "files": {
+    "cases.json": {
+      "bytes": 25280,
+      "sha256": "bd0255e9dbe5243467bd28c0df87cdaa52205aef79a113b085637b802cbc9702"
+    },
+    "probe.js": {
+      "bytes": 7874,
+      "sha256": "155bbc5c2c0547b81b1d96fdf58ad2ec9b7fbdedcf131bfcfd37037e80770d94"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope": "Native parameter-state deserialization/validation only. No action execution or settings changes.",
+  "status": "timeout",
+  "utc": "2026-12-05T23:38:18.854859+00:00"
+}

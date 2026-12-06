@@ -1,0 +1,121 @@
+{
+  "binary_sha256": "e20976c7630741723c9ad97342d79cbef72ed536d156bcfd2125f67b2066e541",
+  "commands": [
+    {
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "build",
+        "-p",
+        "1",
+        "-o",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/bin/cherri-producer-02",
+        "."
+      ],
+      "end": "2026-12-05T23:52:06.729684+00:00",
+      "exit": 0,
+      "name": "build",
+      "start": "2026-12-05T23:51:53.471859+00:00"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/bin/cherri-producer-02",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/original-output-controls-02/candidate-v2.cherri",
+        "--output",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/original-output-controls-02/candidate-v2.shortcut",
+        "--skip-sign"
+      ],
+      "end": "2026-12-05T23:52:07.371762+00:00",
+      "exit": 0,
+      "name": "candidate-v2",
+      "start": "2026-12-05T23:52:06.729990+00:00"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/bin/cherri-producer-02",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/original-output-controls-02/candidate-legacy.cherri",
+        "--output",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/original-output-controls-02/candidate-legacy.shortcut",
+        "--skip-sign",
+        "--legacy"
+      ],
+      "end": "2026-12-05T23:52:07.496803+00:00",
+      "exit": 0,
+      "name": "candidate-legacy",
+      "start": "2026-12-05T23:52:07.380299+00:00"
+    }
+  ],
+  "files": {
+    "build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-legacy.cherri": {
+      "bytes": 57,
+      "sha256": "5c590fa13c2f54c5e728b9fbca6388649c6f8d1de518accda48cce828a7f7858"
+    },
+    "candidate-legacy.shortcut": {
+      "bytes": 2107,
+      "sha256": "e2ee17764608422600c03abcd9477ef9f2d64a8b1617809e84bbdf98b766c11e"
+    },
+    "candidate-legacy.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-legacy.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-v2.cherri": {
+      "bytes": 152,
+      "sha256": "cd7fa0b9e85b9581c04f4e735385e5a6efa6fc386b4ba0091485d77dade27e2b"
+    },
+    "candidate-v2.shortcut": {
+      "bytes": 2491,
+      "sha256": "5af7b289ace3f85f4bf1786aa76277dd6ed097d6a0c0ce0f8fab8a8780ba809a"
+    },
+    "candidate-v2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-v2.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-v2_unsigned.shortcut": {
+      "bytes": 2491,
+      "sha256": "5af7b289ace3f85f4bf1786aa76277dd6ed097d6a0c0ce0f8fab8a8780ba809a"
+    },
+    "producer.py": {
+      "bytes": 2788,
+      "sha256": "c8180f14d5366209b18f7f7976d81e5f2f79236e4892337a5d19c3ad466dfbe5"
+    }
+  },
+  "graphs": {
+    "candidate-v2": [
+      {
+        "WFWorkflowActionIdentifier": "com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent",
+        "WFWorkflowActionParameters": {
+          "ShowWhenRun": false,
+          "UUID": "7e3566ca-44dd-4d92-a5c4-bdb48d558416",
+          "operation": "turn",
+          "state": false
+        }
+      },
+      {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.nothing"
+      }
+    ]
+  },
+  "original_binary_sha256": "6b64d151f7a6f03456c4297a0883739756c23ef3fd7c9251253ada6b3980479d",
+  "product_pins": {
+    "actions_macos_accessibility_sirikit.go": "24f5cab59288746f01ada4874af9284345f7123125a3304027bc709146e7e7b9",
+    "actions_std.go": "47ac77034e6e3a327c8fd2ed3c578d07c637471d4031bb00426286eac8b6e331",
+    "internal/language/schema/generated_registry.go": "31a37e27f3175d1ce2236e7bf77f3f35db3accbc3de9dbdd6469add41ac69c52"
+  },
+  "product_unchanged": true,
+  "status": "[Errno 2] No such file or directory: '/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/original-output-controls-02/candidate-legacy_unsigned.shortcut'"
+}

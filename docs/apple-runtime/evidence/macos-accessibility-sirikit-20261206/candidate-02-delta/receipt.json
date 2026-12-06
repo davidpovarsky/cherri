@@ -1,0 +1,142 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-count=1",
+        "-timeout",
+        "90s",
+        "-json",
+        "-run",
+        "^TestMacOSAccessibilitySiriKitCallable$/^setMac.*/^legacy_false$",
+        "."
+      ],
+      "counts": {
+        "fail": 0,
+        "pass": 27,
+        "run": 27,
+        "skip": 0
+      },
+      "end": "2026-12-05T23:56:03.158630+00:00",
+      "exit": 0,
+      "name": "v2-callable",
+      "start": "2026-12-05T23:55:39.809922+00:00"
+    },
+    {
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-count=1",
+        "-timeout",
+        "90s",
+        "-json",
+        "-run",
+        "^TestMacOSAccessibilitySiriKitNativeContract$/^setMacBackgroundSounds$",
+        "."
+      ],
+      "counts": {
+        "fail": 0,
+        "pass": 2,
+        "run": 2,
+        "skip": 0
+      },
+      "end": "2026-12-05T23:56:05.909862+00:00",
+      "exit": 0,
+      "name": "background-source",
+      "start": "2026-12-05T23:56:03.158659+00:00"
+    },
+    {
+      "command": [
+        "/Users/m1/toolchains/go1.26.5/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-count=1",
+        "-timeout",
+        "90s",
+        "-json",
+        "-run",
+        "^TestMacOSAccessibilitySiriKitNativeOmittedOperation$",
+        "."
+      ],
+      "counts": {
+        "fail": 0,
+        "pass": 9,
+        "run": 9,
+        "skip": 0
+      },
+      "end": "2026-12-05T23:56:08.238507+00:00",
+      "exit": 0,
+      "name": "native-omission",
+      "start": "2026-12-05T23:56:05.909902+00:00"
+    }
+  ],
+  "counts": {
+    "fail": 0,
+    "pass": 38,
+    "run": 38,
+    "skip": 0
+  },
+  "failed_names": [],
+  "files": {
+    "background-source.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "background-source.stdout.jsonl": {
+      "bytes": 2211,
+      "sha256": "43ebe09bd09ca3d99813f4f8d5b7a2b047ed6cc605dde189e4f0059f08faf2d0"
+    },
+    "input-manifest.json": {
+      "bytes": 1369,
+      "sha256": "71944192d72a8067521f18212b7b9c57cfb8ffb085c279d7592aea1ffcbe8a4e"
+    },
+    "native-omission.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-omission.stdout.jsonl": {
+      "bytes": 16647,
+      "sha256": "3191d4bd4d2c2635a01c9882c1bba2d10213e3e6b0daf40256d8616eaa066ca0"
+    },
+    "producer.py": {
+      "bytes": 2951,
+      "sha256": "6c7eff88b9451a2822032e6d3df224aeb50bf685e0351afb0f1b17b55e306e27"
+    },
+    "source-inputs.tar.gz": {
+      "bytes": 182895,
+      "sha256": "91c7b6562c5feb3013677d7357097422b4a9d9ea01eb2c3860517f23e5fba3bf"
+    },
+    "v2-callable.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v2-callable.stdout.jsonl": {
+      "bytes": 25696,
+      "sha256": "b3a649b205e5fdeb74687679173760921686051b93a309aedd5fe1fc8e0b1e8c"
+    }
+  },
+  "inputs_unchanged": true,
+  "source_pins": {
+    "action.go": "c22ea9b1c7c749bfd5dcf9cf684ba3f6d29f0d5fd3a39cd62fa5ab3569dbe39d",
+    "actions_macos_accessibility_sirikit.go": "24f5cab59288746f01ada4874af9284345f7123125a3304027bc709146e7e7b9",
+    "actions_std.go": "47ac77034e6e3a327c8fd2ed3c578d07c637471d4031bb00426286eac8b6e331",
+    "derived_uuid_test.go": "818bed8e5c4f9b9004a7d74931fc412b59c728843a61b97c6ebe22ac3799aeb7",
+    "import_provenance.go": "c0a72ddc0a48e8ee661b3f75edc8a21d4bce374b26a9110b84d00dd965b60e6c",
+    "internal/language/analysis/analyzer.go": "91e663126171c08dafabedf6a50344698b51b2275386c80d8421899c534ba2ce",
+    "internal/language/schema/generated_registry.go": "31a37e27f3175d1ce2236e7bf77f3f35db3accbc3de9dbdd6469add41ac69c52",
+    "macos_accessibility_sirikit_test.go": "3b3cea5c813459318e152e8265765bb4a03c44b3e58eda6370682219a7f7b9fd",
+    "semantic_import_planner.go": "d63b31f2edfcd6ed843a76a381f4462b48beb083eb45dc94a01b961ff888bce6",
+    "tests/apple-macos-accessibility-metadata-20261205.json": "dead5a5a8d971354f8a76f9cad3abb6ec8a0c35da8f129fc59cbc9eb797be976",
+    "tests/apple-macos-accessibility-source-20261205.json": "a6cf8be126500531a93caa7a6a8e975a8a97569cf52ff7c3854d076356886357",
+    "text_parameter_codec.go": "7b2447d6eca12bce6a121e6f9621b4ae8e5e7f17d944fe3ed788c97024164c1f",
+    "tools/language-schema/main.go": "dcf90f5e01f5ad4d1882fb5a57b57a1cfe5f0dc1b05daab25a7c9d57e02ae123"
+  },
+  "strict_pass_cells": 8,
+  "unique_run_names": 38
+}

@@ -1,0 +1,474 @@
+{
+  "base": "4c9d82dae7ba0586df7efd7ebdecfada1877edfb",
+  "files": {
+    "actions_macos_accessibility_sirikit.go": {
+      "bytes": 2493,
+      "sha256": "24f5cab59288746f01ada4874af9284345f7123125a3304027bc709146e7e7b9"
+    },
+    "actions_std.go": {
+      "bytes": 124770,
+      "sha256": "47ac77034e6e3a327c8fd2ed3c578d07c637471d4031bb00426286eac8b6e331"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/baseline-01/receipt.json": {
+      "bytes": 934,
+      "sha256": "3da8ec03ad4617b051b1e57602ebda79363221778bc80e79afe0046eb8272a95"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/baseline-01/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/baseline-01/stdout.jsonl.gz": {
+      "bytes": 4407,
+      "sha256": "dcbec6146c3bb0233b5259696327d97615004929c2d41cd2e0f8fb33729fc391"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/baseline-01/test-source.go.txt": {
+      "bytes": 4369,
+      "sha256": "ea30d1c9ef6bcc89af1d2c928421a14224c6c6a37fc42f2e5b627afbc4f22885"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/callable-map.json": {
+      "bytes": 3537,
+      "sha256": "289917bacad59b925c944bb1b75ff6dfba1ee2d6fd45645dae9f2c85ee19bfb6"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-01/input-manifest.json": {
+      "bytes": 1369,
+      "sha256": "f424d3dfb7ffc2310c28e1bf39e69ecbf2733c6982754d2b9d8c4723daa59d8c"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-01/producer.py": {
+      "bytes": 3065,
+      "sha256": "306b3ea4a11309416369705cd360b15efb4d1664552f63eae0af1e13482f8d3c"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-01/receipt.json": {
+      "bytes": 4868,
+      "sha256": "5667e2aff83408796226476d191697d962c7e9b798b538c98ad399220e1a8922"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-01/source-inputs.tar.gz": {
+      "bytes": 182092,
+      "sha256": "97495587aeb002f0f5aaf0560613cb337ce32b8023496cd72f5264972857b9c9"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-01/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-01/stdout.jsonl.gz": {
+      "bytes": 42906,
+      "sha256": "34e896278a346342ba673b57091cebfed5bd037f9a4a7fc5fb6eb270592a5d0f"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-02-delta/background-source.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-02-delta/background-source.stdout.jsonl.gz": {
+      "bytes": 370,
+      "sha256": "9c9b13f1cd2fe48ba06f2fec26a9897e361a11e0a86da79686e1fb674f280b27"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-02-delta/input-manifest.json": {
+      "bytes": 1369,
+      "sha256": "71944192d72a8067521f18212b7b9c57cfb8ffb085c279d7592aea1ffcbe8a4e"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-02-delta/native-omission.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-02-delta/native-omission.stdout.jsonl.gz": {
+      "bytes": 1322,
+      "sha256": "f1a4271dfa84d48a1a6259499de21070c4f91c78ff288d07884e1f65cdafada0"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-02-delta/producer.py": {
+      "bytes": 2951,
+      "sha256": "6c7eff88b9451a2822032e6d3df224aeb50bf685e0351afb0f1b17b55e306e27"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-02-delta/receipt.json": {
+      "bytes": 4585,
+      "sha256": "be5dd4058f83105143734ff7568b68642b875389eb038015e964421fcb2167f5"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-02-delta/source-inputs.tar.gz": {
+      "bytes": 182895,
+      "sha256": "91c7b6562c5feb3013677d7357097422b4a9d9ea01eb2c3860517f23e5fba3bf"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-02-delta/v2-callable.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-02-delta/v2-callable.stdout.jsonl.gz": {
+      "bytes": 1681,
+      "sha256": "4cd2273883c4cb191a434d38cb4554f0d971e0c994cde49798d8d621001b93c3"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-build-01/build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-build-01/build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-build-01/catalog.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-build-01/catalog.stdout.gz": {
+      "bytes": 45436,
+      "sha256": "dd54c02ff87cebf255d3cdc73eafca86a4d82ba9e4996d9ce2724163245342bc"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-build-01/diff-check.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-build-01/diff-check.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-build-01/receipt.json": {
+      "bytes": 4648,
+      "sha256": "600a25c20ce713c9c218a7077d54bace08ccb70f39a8943cc57ce1ecb3930a26"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-build-01/schema.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/candidate-build-01/schema.stdout": {
+      "bytes": 107,
+      "sha256": "444820a9957b7ee09553bee833bae9e66e396b2f93a6c8563d343ae2c80d6141"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/custody-copies.json": {
+      "bytes": 39590,
+      "sha256": "d213b8647311e81ce80d1c9d49b01de299da2cee7a6adfc89e0845fd2afea082"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/final-verification/accepted-test-identities.json": {
+      "bytes": 77822,
+      "sha256": "1f1903a4ebc32ce8234f1e02ed716ae28092b07a36afa004f02189e6a22ee6bc"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/final-verification/catalog.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/final-verification/catalog.stdout.gz": {
+      "bytes": 45436,
+      "sha256": "dd54c02ff87cebf255d3cdc73eafca86a4d82ba9e4996d9ce2724163245342bc"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/final-verification/diff.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/final-verification/diff.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/final-verification/qualification.json": {
+      "bytes": 5118,
+      "sha256": "27337c35c2196d26b0827b11bbf471be19d80fd82f80aac53384caaffb867b74"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/final-verification/schema.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/final-verification/schema.stdout": {
+      "bytes": 115,
+      "sha256": "ef03b7be992784093a638f4565b3281a809f76abe47162c1381b981d23e79fda"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/final-verification/verifier.py": {
+      "bytes": 7453,
+      "sha256": "ea12ac32722085fa8365560dcdd9e15105ce7eedb38f17f1e5fbaf7e23108294"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/isolated-base.json": {
+      "bytes": 1217,
+      "sha256": "d02058e9612ed15a55b4fb152f4ecac55775abbdd6ba5a6c9ad40d40fa19e419"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/ask.cherri": {
+      "bytes": 157,
+      "sha256": "5c401c95e87e4ce722688d1a5cfeb8f5f74a2a8784f051cc180941fadb0d24de"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/ask.shortcut": {
+      "bytes": 2879,
+      "sha256": "31679ef6e76cbe5920b1133ff5801aa08d429aa6eda0ef1f690ea3b0f9745174"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/ask_unsigned.shortcut": {
+      "bytes": 2879,
+      "sha256": "31679ef6e76cbe5920b1133ff5801aa08d429aa6eda0ef1f690ea3b0f9745174"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/cases.json": {
+      "bytes": 7921,
+      "sha256": "bf8860b709e0996c43e3de7100629878030134865dd160fbb43c83e9fe15454f"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/compile-ask.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/compile-ask.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/compile-dynamic.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/compile-dynamic.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/compile-family.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/compile-family.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/compile-relationship.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/compile-relationship.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/dynamic.cherri": {
+      "bytes": 282,
+      "sha256": "c855b5ec30652de76cb1f3d563411b0707e65c3487150ddffa71a9eb7fc48065"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/dynamic.shortcut": {
+      "bytes": 4610,
+      "sha256": "d2259f3eefe9fb993d6872a4dc53c4c5411b33feab324a95091c3c787073ce60"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/dynamic_unsigned.shortcut": {
+      "bytes": 4610,
+      "sha256": "d2259f3eefe9fb993d6872a4dc53c4c5411b33feab324a95091c3c787073ce60"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/family.cherri": {
+      "bytes": 1689,
+      "sha256": "3eb085fb791f5a574234adf549c886139bff751c253cc01ff829eb6cec375913"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/family.shortcut": {
+      "bytes": 13313,
+      "sha256": "25e6b248b2a786fc0d73a34c3f10fe3d9db6a2680c3ec550fe883ac772a4681d"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/family_unsigned.shortcut": {
+      "bytes": 13313,
+      "sha256": "25e6b248b2a786fc0d73a34c3f10fe3d9db6a2680c3ec550fe883ac772a4681d"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/native-output.json": {
+      "bytes": 23450,
+      "sha256": "3a890c7c8b2ea25a85187ef5ff3737560ff51cf86249101b0e7274112e80aeb0"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/native-progress.json": {
+      "bytes": 25255,
+      "sha256": "ab6b6c04f0f09e7514ba35476c3b03f67d112f21d0e33bd301e3302cd377d049"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/native-state.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/native-state.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/probe.js": {
+      "bytes": 8297,
+      "sha256": "3e527dab3b576b78ec1f0701c9c1a1a12d4ed9a69a3d5c4898fd8b81b31f7cc4"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/producer.py": {
+      "bytes": 4780,
+      "sha256": "e624d4374830192e2ad34285e994e0046918be02ae40bf79dbbc79d4eede8016"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/receipt.json": {
+      "bytes": 7805,
+      "sha256": "a93e9d8aa817c4f6326bdc5fea79fe00ecf278de259782e6cce5f3650ca1147b"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/relationship.cherri": {
+      "bytes": 207,
+      "sha256": "5f772f644fe773021a8642c21d21051521caa2c44f7c6f39ee7fb1c0fc3522e3"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/relationship.shortcut": {
+      "bytes": 2887,
+      "sha256": "289762f134107bb8a305284f0bbd93155388d80a34afffb6b71dbcd0199ed27a"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-final-producer-03/relationship_unsigned.shortcut": {
+      "bytes": 2887,
+      "sha256": "289762f134107bb8a305284f0bbd93155388d80a34afffb6b71dbcd0199ed27a"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-source/metadata-probe.js": {
+      "bytes": 8351,
+      "sha256": "17a5802bc5aa9ef0dcc0ab4b0184ec02e91fc45604ba64085c4c0bcef2ecfbb3"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-source/metadata-receipt.json": {
+      "bytes": 1394,
+      "sha256": "501ee6988620244cd6c3a3716b51b567313b7753b1ed67d824812802c9871d7e"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-source/metadata.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-source/metadata.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-source/target-ids.json": {
+      "bytes": 2027,
+      "sha256": "545eb4e238851ad32bfe0614bd30a0a40c02b0158f5b6c1cc118989f29010d0e"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-state-discovery-01/cases.json": {
+      "bytes": 25280,
+      "sha256": "bd0255e9dbe5243467bd28c0df87cdaa52205aef79a113b085637b802cbc9702"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-state-discovery-01/probe.js": {
+      "bytes": 7874,
+      "sha256": "155bbc5c2c0547b81b1d96fdf58ad2ec9b7fbdedcf131bfcfd37037e80770d94"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-state-discovery-01/receipt.json": {
+      "bytes": 1165,
+      "sha256": "8499643b648f1ee5f0ac251fcc4d1a55e2fa77b420489df7be1b1e2e0023c1ef"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-state-discovery-01/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-state-discovery-01/stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-state-discovery-02/cases.json": {
+      "bytes": 1540,
+      "sha256": "74458b63f2fa4fb3e2c7528d6963efb6824ef8b72c0bad16cfc9a581269872a5"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-state-discovery-02/output.json": {
+      "bytes": 4039,
+      "sha256": "78722cf86486f42cf7778efb3e3c05e40ac8c17150d70d7357d605897c9f34b7"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-state-discovery-02/probe.js": {
+      "bytes": 8297,
+      "sha256": "3e527dab3b576b78ec1f0701c9c1a1a12d4ed9a69a3d5c4898fd8b81b31f7cc4"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-state-discovery-02/progress.json": {
+      "bytes": 4400,
+      "sha256": "9422b6ea112b0ad6ac5e268a5fd4aad947294bc99d75e2ee3156211bf349d700"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-state-discovery-02/receipt.json": {
+      "bytes": 1564,
+      "sha256": "6ea53e4e2c937d48c9398d3ea1d4579bb6e8924c4e464b7ed79c3853eca9015d"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-state-discovery-02/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/native-state-discovery-02/stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/candidate-legacy.cherri": {
+      "bytes": 57,
+      "sha256": "5c590fa13c2f54c5e728b9fbca6388649c6f8d1de518accda48cce828a7f7858"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/candidate-legacy.shortcut": {
+      "bytes": 2107,
+      "sha256": "e2ee17764608422600c03abcd9477ef9f2d64a8b1617809e84bbdf98b766c11e"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/candidate-legacy.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/candidate-legacy.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/candidate-v2.cherri": {
+      "bytes": 152,
+      "sha256": "cd7fa0b9e85b9581c04f4e735385e5a6efa6fc386b4ba0091485d77dade27e2b"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/candidate-v2.shortcut": {
+      "bytes": 2491,
+      "sha256": "5af7b289ace3f85f4bf1786aa76277dd6ed097d6a0c0ce0f8fab8a8780ba809a"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/candidate-v2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/candidate-v2.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/candidate-v2_unsigned.shortcut": {
+      "bytes": 2491,
+      "sha256": "5af7b289ace3f85f4bf1786aa76277dd6ed097d6a0c0ce0f8fab8a8780ba809a"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/producer.py": {
+      "bytes": 2788,
+      "sha256": "c8180f14d5366209b18f7f7976d81e5f2f79236e4892337a5d19c3ad466dfbe5"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-02/receipt.json": {
+      "bytes": 4483,
+      "sha256": "5e3e994ee675327b44eb3cd5d3050b0f04282ac60fccf838c6121af20d3b8eb6"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-03/original-control.cherri": {
+      "bytes": 107,
+      "sha256": "305bcf76ac42530b5bb5ebb9656f688cfe41ea3509484418c71b8e395c168ab9"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-03/original-control.shortcut": {
+      "bytes": 2176,
+      "sha256": "73df0c4209457576fb25b3d4b879b00ce3740ff6183bd2c6069db231d6955c1e"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-03/original-control_unsigned.shortcut": {
+      "bytes": 2176,
+      "sha256": "73df0c4209457576fb25b3d4b879b00ce3740ff6183bd2c6069db231d6955c1e"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-03/producer.py": {
+      "bytes": 2224,
+      "sha256": "c02beda2d777f65f15b93fbc655818c6ba47202b6b2b3edac84a40094c05b1ca"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-03/receipt.json": {
+      "bytes": 2758,
+      "sha256": "6bcff6be393f2f75e51e67d1cff565f52ccbf6050134611f3eb9c3900202af31"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-03/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/original-output-controls-03/stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/reviews/compiler-independent-review.json": {
+      "bytes": 11527,
+      "sha256": "ec0079742ad44858699d22f9337ae32bcc3a3d8539b058d42eea2e4d0e952fb3"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/test-correction-02/receipt.json": {
+      "bytes": 1136,
+      "sha256": "a81ae650e095a84d9166cb6e3ef1664ddda4d74a22ec9a0af96ce9b7288cd36d"
+    },
+    "docs/apple-runtime/evidence/macos-accessibility-sirikit-20261206/test-correction-02/test-only.patch": {
+      "bytes": 3221,
+      "sha256": "7f3992f146a34aab774857682a681accff6746bff4d7d4f7481221df6db874b1"
+    },
+    "docs/apple-runtime/macos-accessibility-sirikit-20261206.md": {
+      "bytes": 10389,
+      "sha256": "b6930efd07ec18df5be1c0d6a6c9cf8088d7f719c5b2b23dd5db944c96e0deae"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 857804,
+      "sha256": "31a37e27f3175d1ce2236e7bf77f3f35db3accbc3de9dbdd6469add41ac69c52"
+    },
+    "macos_accessibility_sirikit_test.go": {
+      "bytes": 25566,
+      "sha256": "3b3cea5c813459318e152e8265765bb4a03c44b3e58eda6370682219a7f7b9fd"
+    },
+    "tests/apple-macos-accessibility-metadata-20261205.json": {
+      "bytes": 37179,
+      "sha256": "dead5a5a8d971354f8a76f9cad3abb6ec8a0c35da8f129fc59cbc9eb797be976"
+    },
+    "tests/apple-macos-accessibility-native-probe-20261205.js": {
+      "bytes": 8297,
+      "sha256": "3e527dab3b576b78ec1f0701c9c1a1a12d4ed9a69a3d5c4898fd8b81b31f7cc4"
+    },
+    "tests/apple-macos-accessibility-source-20261205.json": {
+      "bytes": 58814,
+      "sha256": "a6cf8be126500531a93caa7a6a8e975a8a97569cf52ff7c3854d076356886357"
+    }
+  },
+  "phase": "after-independent-peer-attachment"
+}

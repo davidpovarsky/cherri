@@ -1,0 +1,202 @@
+{
+  "binary_sha256": "e20976c7630741723c9ad97342d79cbef72ed536d156bcfd2125f67b2066e541",
+  "commands": [
+    {
+      "command": [
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/bin/cherri-producer-02",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-final-producer-03/family.cherri",
+        "--output",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-final-producer-03/family.shortcut",
+        "--skip-sign"
+      ],
+      "end": "2026-12-05T23:56:50.056468+00:00",
+      "exit": 0,
+      "name": "compile-family",
+      "start": "2026-12-05T23:56:49.987068+00:00",
+      "status": "completed"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/bin/cherri-producer-02",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-final-producer-03/relationship.cherri",
+        "--output",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-final-producer-03/relationship.shortcut",
+        "--skip-sign"
+      ],
+      "end": "2026-12-05T23:56:50.114852+00:00",
+      "exit": 0,
+      "name": "compile-relationship",
+      "start": "2026-12-05T23:56:50.057621+00:00",
+      "status": "completed"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/bin/cherri-producer-02",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-final-producer-03/dynamic.cherri",
+        "--output",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-final-producer-03/dynamic.shortcut",
+        "--skip-sign"
+      ],
+      "end": "2026-12-05T23:56:50.174991+00:00",
+      "exit": 0,
+      "name": "compile-dynamic",
+      "start": "2026-12-05T23:56:50.115280+00:00",
+      "status": "completed"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/bin/cherri-producer-02",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-final-producer-03/ask.cherri",
+        "--output",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-final-producer-03/ask.shortcut",
+        "--skip-sign"
+      ],
+      "end": "2026-12-05T23:56:50.232067+00:00",
+      "exit": 0,
+      "name": "compile-ask",
+      "start": "2026-12-05T23:56:50.176396+00:00",
+      "status": "completed"
+    },
+    {
+      "command": [
+        "/usr/bin/osascript",
+        "-l",
+        "JavaScript",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-final-producer-03/probe.js",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-final-producer-03/cases.json",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-final-producer-03/native-output.json",
+        "/Users/m1/builds/cherri-next-macos-accessibility-4343abda/evidence/native-final-producer-03/native-progress.json"
+      ],
+      "end": "2026-12-05T23:56:53.702845+00:00",
+      "exit": 0,
+      "name": "native-state",
+      "start": "2026-12-05T23:56:50.233210+00:00",
+      "status": "completed"
+    }
+  ],
+  "end": "2026-12-05T23:56:53.703142+00:00",
+  "files": {
+    "ask.cherri": {
+      "bytes": 157,
+      "sha256": "5c401c95e87e4ce722688d1a5cfeb8f5f74a2a8784f051cc180941fadb0d24de"
+    },
+    "ask.shortcut": {
+      "bytes": 2879,
+      "sha256": "31679ef6e76cbe5920b1133ff5801aa08d429aa6eda0ef1f690ea3b0f9745174"
+    },
+    "ask_unsigned.shortcut": {
+      "bytes": 2879,
+      "sha256": "31679ef6e76cbe5920b1133ff5801aa08d429aa6eda0ef1f690ea3b0f9745174"
+    },
+    "cases.json": {
+      "bytes": 7921,
+      "sha256": "bf8860b709e0996c43e3de7100629878030134865dd160fbb43c83e9fe15454f"
+    },
+    "compile-ask.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-ask.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-dynamic.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-dynamic.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-family.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-family.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-relationship.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-relationship.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dynamic.cherri": {
+      "bytes": 282,
+      "sha256": "c855b5ec30652de76cb1f3d563411b0707e65c3487150ddffa71a9eb7fc48065"
+    },
+    "dynamic.shortcut": {
+      "bytes": 4610,
+      "sha256": "d2259f3eefe9fb993d6872a4dc53c4c5411b33feab324a95091c3c787073ce60"
+    },
+    "dynamic_unsigned.shortcut": {
+      "bytes": 4610,
+      "sha256": "d2259f3eefe9fb993d6872a4dc53c4c5411b33feab324a95091c3c787073ce60"
+    },
+    "family.cherri": {
+      "bytes": 1689,
+      "sha256": "3eb085fb791f5a574234adf549c886139bff751c253cc01ff829eb6cec375913"
+    },
+    "family.shortcut": {
+      "bytes": 13313,
+      "sha256": "25e6b248b2a786fc0d73a34c3f10fe3d9db6a2680c3ec550fe883ac772a4681d"
+    },
+    "family_unsigned.shortcut": {
+      "bytes": 13313,
+      "sha256": "25e6b248b2a786fc0d73a34c3f10fe3d9db6a2680c3ec550fe883ac772a4681d"
+    },
+    "native-output.json": {
+      "bytes": 23450,
+      "sha256": "3a890c7c8b2ea25a85187ef5ff3737560ff51cf86249101b0e7274112e80aeb0"
+    },
+    "native-progress.json": {
+      "bytes": 25255,
+      "sha256": "ab6b6c04f0f09e7514ba35476c3b03f67d112f21d0e33bd301e3302cd377d049"
+    },
+    "native-state.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-state.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "probe.js": {
+      "bytes": 8297,
+      "sha256": "3e527dab3b576b78ec1f0701c9c1a1a12d4ed9a69a3d5c4898fd8b81b31f7cc4"
+    },
+    "producer.py": {
+      "bytes": 4780,
+      "sha256": "e624d4374830192e2ad34285e994e0046918be02ae40bf79dbbc79d4eede8016"
+    },
+    "relationship.cherri": {
+      "bytes": 207,
+      "sha256": "5f772f644fe773021a8642c21d21051521caa2c44f7c6f39ee7fb1c0fc3522e3"
+    },
+    "relationship.shortcut": {
+      "bytes": 2887,
+      "sha256": "289762f134107bb8a305284f0bbd93155388d80a34afffb6b71dbcd0199ed27a"
+    },
+    "relationship_unsigned.shortcut": {
+      "bytes": 2887,
+      "sha256": "289762f134107bb8a305284f0bbd93155388d80a34afffb6b71dbcd0199ed27a"
+    }
+  },
+  "fully_observed_cases": 31,
+  "native_completed": true,
+  "product_pins": {
+    "actions_macos_accessibility_sirikit.go": "24f5cab59288746f01ada4874af9284345f7123125a3304027bc709146e7e7b9",
+    "actions_std.go": "47ac77034e6e3a327c8fd2ed3c578d07c637471d4031bb00426286eac8b6e331",
+    "internal/language/schema/generated_registry.go": "31a37e27f3175d1ce2236e7bf77f3f35db3accbc3de9dbdd6469add41ac69c52"
+  },
+  "product_unchanged": true,
+  "retained_cases": 31,
+  "retained_states": 92,
+  "scope": "Actual final-product V2 compiler outputs inspected through original native parameter states; no action/settings execution, no account calls. Each native phase checkpoints progress.",
+  "start": "2026-12-05T23:56:49.986631+00:00",
+  "state_failures": [],
+  "submitted_cases": 31
+}

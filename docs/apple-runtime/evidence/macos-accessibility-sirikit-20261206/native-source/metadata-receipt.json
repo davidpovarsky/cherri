@@ -1,0 +1,41 @@
+{
+  "command": [
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "/Users/m1/builds/cherri-next-mac-accessibility-discovery-4343abda/metadata-probe.js",
+    "/Users/m1/builds/cherri-next-mac-accessibility-discovery-4343abda/target-ids.json",
+    "/Users/m1/builds/cherri-next-mac-accessibility-discovery-4343abda/native-metadata.json"
+  ],
+  "duration_seconds": 19.716773,
+  "exit": 0,
+  "files": {
+    "metadata-probe.js": {
+      "bytes": 8351,
+      "sha256": "17a5802bc5aa9ef0dcc0ab4b0184ec02e91fc45604ba64085c4c0bcef2ecfbb3"
+    },
+    "metadata.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "metadata.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-metadata.json": {
+      "bytes": 37179,
+      "sha256": "dead5a5a8d971354f8a76f9cad3abb6ec8a0c35da8f129fc59cbc9eb797be976"
+    },
+    "native-source-definition.json": {
+      "bytes": 58814,
+      "sha256": "a6cf8be126500531a93caa7a6a8e975a8a97569cf52ff7c3854d076356886357"
+    },
+    "target-ids.json": {
+      "bytes": 2027,
+      "sha256": "545eb4e238851ad32bfe0614bd30a0a40c02b0158f5b6c1cc118989f29010d0e"
+    }
+  },
+  "scope": "Metadata only. No action execution or settings changes.",
+  "started_utc": "2026-12-05T23:32:02.891046+00:00",
+  "status": "completed"
+}
