@@ -85,3 +85,16 @@ The unchanged guarded consumer actually compiled and atomically published the ne
 Execution history is retained accurately. The first dispatch refused the source location before any compiler call; the exact authored source was then placed inside the required jobs directory. The first attempt at a parameterless Maps control used a custom zero-argument alias which emitted no Maps action, leaving only Nothing. That original unexpected result is retained and excluded from native-control credit. The corrected controls use the original `rawAction` representation documented by the unchanged decompiler. The positive mixed workflow was reused without replay. There were eight actual compiler calls: seven selected qualification inputs and that one ineffective control.
 
 See [composed-actions-qualification.json](composed-actions-qualification.json) for exact source, package, producer, output and receipt identities. This is actual external-package consumer adoption and bounded wire acceptance. Installed service rollout, native entity validity, provider effects, signing and Apple runtime acceptance remain separate gates. The nested component guard reports retain their original component-level scope; the composition result records the separate package adoption.
+
+### Independent composed-consumer review
+
+Implementation `6e557a0ce72af8a0a0cb4b85225539f6f14638cd` received a separate
+source and retained-output review, without compiler or test replay. The reviewer
+verified all 112 original Pure files, 105 package files, the unchanged 11 old
+component records, all seven selected original consumer receipts and the 21
+portable method results. Full typed comparison covered 101 actions, 99 UUIDs
+and 140 backward reference edges, including original native Maps/Mail
+descriptors. The ineffective eighth compiler control remains retained and
+excluded. This accepts the bounded actual composition; native runtime/provider,
+signing and installed-service replacement remain separate gates. See
+`composed-actions-peer-review.json` for the original review receipt binding.
