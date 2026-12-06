@@ -359,8 +359,13 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 	}
 
 	var nestedPreviewOrigins *lower.NestedVisualSourceOrigins
+	var functionPreviewOrigins *lower.FunctionVisualSourceOrigins
+	var functionPreviewOwners *lower.FunctionVisualSourceOwners
 	if options.previewSourceMap != nil && options.PreviewSourceMapVersion == nestedPreviewSourceMapVersion {
 		nestedPreviewOrigins = lower.CaptureNestedVisualSourceOrigins(prog)
+	}
+	if options.previewSourceMap != nil && options.PreviewSourceMapVersion == functionPreviewSourceMapVersion {
+		functionPreviewOrigins = lower.CaptureFunctionVisualSourceOrigins(prog)
 	}
 	reg := schema.DefaultRegistry()
 	graph, issue := modules.Resolve(prog, filePath, options.VirtualModules, reg, migrate.MigrateModuleSource)
@@ -412,6 +417,8 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 	if options.previewSourceMap != nil {
 		if options.PreviewSourceMapVersion == nestedPreviewSourceMapVersion {
 			lowerer.EnableNestedVisualSourceOrigins(nestedPreviewOrigins)
+		} else if options.PreviewSourceMapVersion == functionPreviewSourceMapVersion {
+			functionPreviewOwners = lowerer.EnableFunctionVisualSourceOrigins(prog, functionPreviewOrigins)
 		} else {
 			lowerer.EnableVisualSourceOrigins(prog)
 		}
@@ -433,6 +440,8 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 		if options.PreviewSourceMapVersion == nestedPreviewSourceMapVersion {
 			options.previewSourceMap.Version = nestedPreviewSourceMapVersion
 			options.previewSourceMap.IntegritySHA256 = previewMapIntegrity(*options.previewSourceMap)
+		} else if options.PreviewSourceMapVersion == functionPreviewSourceMapVersion {
+			*options.previewSourceMap = finalizeFunctionPreviewSourceMap(*options.previewSourceMap, session.previewSourceCandidates, functionPreviewOwners)
 		}
 	}
 	if options.mobileCallableNames != nil {

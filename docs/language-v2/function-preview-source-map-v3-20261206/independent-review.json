@@ -1,0 +1,214 @@
+{
+  "schema": "cherri.independent.component-review.v1",
+  "result": "ACCEPTED_SCOPED_SOURCE_AND_RETAINED_QUALIFICATION",
+  "reviewer": {
+    "agent_id": "agent-b677d952fe974b5cb14c8fc5bee2dfc7",
+    "task_path": "/root/pack_preview_inspector",
+    "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+    "independent_of": "function-map v3 implementation, tests and original qualification producers"
+  },
+  "scope": "Explicit v3 current-document function-body parameter provenance and exact existing-argument edits; existing v1/v2/Legacy boundaries retained.",
+  "asana_task": "1221197135882098",
+  "source_root": "/mnt/development/cherri-next-compiler-4343abda/function-source",
+  "branch": "next/compiler-function-origins-4343abda",
+  "base": "3a67e1c622f27923df09487dbd97cf7e38f9f9f2",
+  "ownership": {
+    "observed_at": "2026-12-06T02:33:20.370513+00:00",
+    "asana": "Actual task and parent owner read; compiler retains implementation lease; reviewer read-only.",
+    "heartbeat_sha256": "931ffbfee23f5439ca535790fd58f8f6a6500dec2c3cd6a59a9e1b4858f73533",
+    "github": {
+      "url": "https://github.com/davidpovarsky/cherri/pull/32",
+      "state": "open",
+      "draft": true,
+      "head": "3a67e1c622f27923df09487dbd97cf7e38f9f9f2",
+      "base": "ea1242e099cdc0b52bca5d131579806436a27fc7"
+    },
+    "host": "GCP Sentinel authorized read route; actual HEAD/base and exact expected thirteen-file changes read. No parallel qualification started."
+  },
+  "source_manifest": {
+    "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/function-source/frozen-source03/manifest.json",
+    "sha256": "e23dda0277ac90cca1f150740baa47b5b68c0384055a4c8828b5bc572b3db196",
+    "source_archive_sha256": "541be4fce08fb1a47f46e2ed25f9621d3ee35986dc9cfb56dd4a99972459a2a1"
+  },
+  "files": {
+    "preview_source_mapping_version.go": {
+      "sha256": "52c5446d3c9e9792e7c307dfa10544334350ecc6b359a1bf260ead96850c508f",
+      "bytes": 938
+    },
+    "preview_source_mapping.go": {
+      "sha256": "69f66dd21de8c8bf8b9b48fd0d0d73944ce8bcb1e7bd8cac5a14f106ad203020",
+      "bytes": 16474
+    },
+    "language_emit_adapter.go": {
+      "sha256": "07e0e167efc2ddebc050b27d5ea328d111301651632eab5da1fbb6271481358d",
+      "bytes": 19287
+    },
+    "internal/language/syntax/visual_source_function_calls.go": {
+      "sha256": "bfc119837bf61ae00eec529ab295a43d2c6b7daf6f01a31dee8f584e36620cfc",
+      "bytes": 1963
+    },
+    "internal/language/lower/visual_source_functions.go": {
+      "sha256": "f6dc33886f3b700f49f135e40fd992dd42cfa94f668529c2f9d7866831383b1a",
+      "bytes": 5644
+    },
+    "internal/language/service/visual_source_argument_functions.go": {
+      "sha256": "5c0c7e68a63470660d8b4bb7b10e02d7a9240d7f210715e51ddd246478a472d8",
+      "bytes": 3220
+    },
+    "preview_source_mapping_functions.go": {
+      "sha256": "87ca067842bae86eb3c13db3952f25aa1a22aeee5505f65c7c24038957222b94",
+      "bytes": 3335
+    },
+    "p15_nested_preview_source_map_test.go": {
+      "sha256": "392ada2e34b663012e4505351a36409d643a8308823e30edb39763843c2b0cdf",
+      "bytes": 14266
+    },
+    "p15_function_preview_source_map_test.go": {
+      "sha256": "2c76d55569475a05caf4967c1852c8b02968f18c69a5061bbb9953ff709e8dfb",
+      "bytes": 6236
+    },
+    "p15_function_preview_source_boundaries_test.go": {
+      "sha256": "0bf1d83df02e0fcdfb9de5f937e73bb3f54b7c26ff87cd05ef0be9b132424793",
+      "bytes": 15427
+    },
+    "internal/language/syntax/visual_source_function_calls_test.go": {
+      "sha256": "7332d9b8a4e35979f24f814965309af3bec4cbbe9b395a0e2468dc6d92f63abe",
+      "bytes": 2765
+    },
+    "internal/language/lower/visual_source_functions_test.go": {
+      "sha256": "24a83239cccc8cc810731eaa296cbbcda401edb7bd594b62c2d6bb254c663c31",
+      "bytes": 7856
+    },
+    "internal/language/service/visual_source_argument_functions_test.go": {
+      "sha256": "448b8a0823827e854ba132119be5cc3c6ece05b1693b065da57f7d77082a0377",
+      "bytes": 5440
+    }
+  },
+  "protected_originals": {
+    "internal/language/syntax/ast.go": {
+      "sha256": "0b6485bf9a522b909c1e7b968ff6996a5587f47111fb1f252c6361cbdc1c9115",
+      "equal_to_base": true
+    },
+    "internal/language/syntax/visual_source_calls.go": {
+      "sha256": "cb9f16b6af27255c476c1b28c9ba736a3824109f8283e166fbbdc7841d978426",
+      "equal_to_base": true
+    },
+    "internal/language/lower/lower.go": {
+      "sha256": "a8a74462753cfec7b614861d250ffe00ca61217d3c0ba24782f8a361f3d6a5db",
+      "equal_to_base": true
+    },
+    "internal/language/lower/visual_source.go": {
+      "sha256": "3714a043ef330e4c90719874decf3fd87cb41f006bca1bb12f7764f394a477e9",
+      "equal_to_base": true
+    },
+    "internal/language/lower/visual_source_nested.go": {
+      "sha256": "9fe30a4fd9303675de3d516f4d8a7faa77b3a24878d6c78e42b434620deb52be",
+      "equal_to_base": true
+    },
+    "internal/language/service/visual_source_argument.go": {
+      "sha256": "54ba96f8c06639263d6982352a3417a2365da7433e431cf447b9892cdf6b6cf8",
+      "equal_to_base": true
+    },
+    "internal/language/service/visual_source_argument_nested.go": {
+      "sha256": "1f0b63bee6c01c828fa732370c54b4edb0f609d44cd5adca699a2894f1f7b765",
+      "equal_to_base": true
+    },
+    "mobile_compiler.go": {
+      "sha256": "f6efeed6bf79322b9fab384aaddafca3dce432e75a08b47a6fc48e8fac066711",
+      "equal_to_base": true
+    },
+    "mobile_document_context.go": {
+      "sha256": "3ee786b059a9781f8ae6a38fb4855a660842dea83e238fd542bbc71525769956",
+      "equal_to_base": true
+    },
+    "build_profile.go": {
+      "sha256": "a4d1dc041679d9982b60bc05e27ee2f9bb75a6bee2fcfe3dc7b44db666cdda1c",
+      "equal_to_base": true
+    },
+    "language_backend_adapter.go": {
+      "sha256": "70ec91455015c8490f2863b9057be38eb7e43ce5711b4f7baa7696e9ddf514cb",
+      "equal_to_base": true
+    }
+  },
+  "qualification": {
+    "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/function-source/qualification.original.json",
+    "sha256": "e4e98e163bcb3bfdbb2e42b4919d46f92ba5bdd56e8ca06b246aed4e481f3022",
+    "accepted_identities_sha256": "3b6af0a384094476d610d55dc3a3e78e6dc9c5bdd5f2f8833a21485c2efde10f"
+  },
+  "reviewer_actions": [
+    "Read complete seven production inputs, complete five new test files and exact old-test fixture delta.",
+    "Read unchanged original source visitors, lowerer original function dispatch and canonical writer identity, original scalar/argument validator, map integrity/document/plist/action guards, and all focused producer logic.",
+    "Independently rehashed thirteen source files and matched each byte to frozen archive; matched eleven protected files to actual base Git objects; exact shared patch equals current tracked Git delta.",
+    "Independently parsed original Go JSON streams: baseline 4 FAIL; candidate01 4 PASS; candidate02 96 PASS; compatibility03 37 PASS. Exact identity union equals retained author identity file.",
+    "Independently compared three complete original v2 response JSON files to candidate bytes and twelve retained v2/v3 native byte pairs.",
+    "Independently decoded twelve original/rebuilt full plist trees and required exactly the mapped typed scalar delta, with source bytes otherwise identical.",
+    "Wrote only own reviewer evidence namespace. No product source/test mutation, compiler/test replay, native/UI/provider/signing operation."
+  ],
+  "findings": [
+    {
+      "area": "Original source identity",
+      "decision": "ACCEPT",
+      "detail": "Function declarations/call pointers are captured before module resolution and analyzer expansion. Unique current-document declaration/name/body pointer/span and call/owner membership are revalidated before unchanged lowering; equal-offset clones, moved/repeated nodes and post-analysis insertions cannot gain function provenance."
+    },
+    {
+      "area": "Source membership",
+      "decision": "ACCEPT",
+      "detail": "Only direct authored statements/bindings/returns and exact If/Else/Menu/Repeat/For bodies are visited. Arguments, defaults, callback blocks, copy expansions, imported documents and generated/raw emissions remain excluded. Top/control v2 visitor behavior is reused without broadening its established contract."
+    },
+    {
+      "area": "Native join and repeated emission",
+      "decision": "ACCEPT",
+      "detail": "Mapping reuses original canonical parameter-map identity and actual argument-to-wire writes. v3 counts every candidate per call range, including candidates filtered later, and refuses repeated emissions rather than selecting a convenient survivor."
+    },
+    {
+      "area": "Edit validation",
+      "decision": "ACCEPT",
+      "detail": "Function edits require explicit matching declaration ownership and actual exact call membership in reparsed original source. Missing/forged owners and owner metadata on top-level calls fail. The original argument/expression validator checks the exact call slice; only its resulting slice is spliced back. No source reconstruction from plist."
+    },
+    {
+      "area": "Version and document boundaries",
+      "decision": "ACCEPT",
+      "detail": "Default0/explicit1 remain v1; v2 stays opt-in unchanged. Explicit3 requires V2 mode. Existing source/plist/name/profile/document/asset-revision/integrity/action/wire/range guards remain; old versions reject function metadata."
+    },
+    {
+      "area": "Retained qualification",
+      "decision": "ACCEPT",
+      "detail": "137 distinct named Go events comprise 100 new across 4+96 runs and 37 original compatibility events across a separate run, over 21 top-level methods. Parent/subtest identities are counted as actual events, not 137 independent methods or one complete run. Original baseline failures remain."
+    }
+  ],
+  "blocking_findings": [],
+  "limitations": [
+    "No Swift/native structural consumer was opted into version3. Function metadata authorizes only exact parameter provenance, never group duplication/reordering or structural edits.",
+    "The integrity digest detects accidental mutation and is not authentication against a hostile direct C caller. Existing API trust boundary requires the original compiler-owned sidecar.",
+    "Whole-plist comparisons use retained compiler output, not observed Apple Shortcuts execution. No iOS build, signed distribution, provider operation, TestFlight, full56/179/CI/performance gate is claimed.",
+    "Two reviewer-only read scripts assumed optional paths that were absent: frozen-source03/receipt.json and compatibility03/compile-originals. Both original failures are retained; actual qualification/receipts and available artifacts were used. They are not product qualification failures."
+  ],
+  "retained_audit": {
+    "path": "/mnt/development/cherri-next-function-map-review-4343abda/evidence/retained-audit.json",
+    "sha256": "5c139ae2b30043c9a4b1d7c510120b4807d1189ff3e516a80923adb276fc4570",
+    "bytes": 61272
+  },
+  "reviewed_at": "2026-12-06T02:39:31.677602+00:00",
+  "retained_review_observations": {
+    "preflight.original.json": {
+      "sha256": "d86343a123be095862d8faeffad52118dbb2bfd8e607b0f3bb907e89ed4235fd",
+      "bytes": 5784
+    },
+    "asana-task.original.json": {
+      "sha256": "e4b19454aa823915385de1f4149a3bd61bde3b09178bbb644e18c3f1a0bfd2b7",
+      "bytes": 6109
+    },
+    "github-pr32.original.json": {
+      "sha256": "5dc5d4969a2de9a172b5b2ef293f9b9e343a98a1ca04037ad7023d22feffcc61",
+      "bytes": 21994
+    },
+    "reviewer-read-failure-01.original.json": {
+      "sha256": "49e0d5f4ffe44632ea8240b05f1eca97cea4ca7d28b02681e03727de1cc25dc2",
+      "bytes": 42399
+    },
+    "reviewer-read-failure-02.original.json": {
+      "sha256": "91eed74eb0b74b6971c548859e90cb403efb5ebc04060ad9e91ec228849178df",
+      "bytes": 4429
+    }
+  }
+}

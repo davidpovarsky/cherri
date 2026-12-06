@@ -35,11 +35,12 @@ type previewSourceMap struct {
 }
 
 type previewSourceEntry struct {
-	ActionIndex      int                      `json:"actionIndex"`
-	ActionIdentifier string                   `json:"actionIdentifier"`
-	CallStart        int                      `json:"callStart"`
-	CallEnd          int                      `json:"callEnd"`
-	Parameters       []previewSourceParameter `json:"parameters"`
+	ActionIndex      int                         `json:"actionIndex"`
+	ActionIdentifier string                      `json:"actionIdentifier"`
+	CallStart        int                         `json:"callStart"`
+	CallEnd          int                         `json:"callEnd"`
+	Parameters       []previewSourceParameter    `json:"parameters"`
+	Function         *previewSourceFunctionOwner `json:"function,omitempty"`
 }
 
 type previewSourceParameter struct {
@@ -286,6 +287,11 @@ func applyPreviewSourceEdit(request previewSourceEditRequest) (string, error) {
 	if mapping.IntegritySHA256 != previewMapIntegrity(*mapping) {
 		return request.Source, fmt.Errorf("native preview source map integrity check failed; source preserved")
 	}
+	if version == functionPreviewSourceMapVersion {
+		if err := validateFunctionPreviewSourceEntries(*mapping, request.Source); err != nil {
+			return request.Source, err
+		}
+	}
 	plistBytes, err := base64.StdEncoding.DecodeString(request.PlistBase64)
 	if err != nil || mapping.PlistSHA256 != previewBytesSHA(plistBytes) {
 		return request.Source, fmt.Errorf("native preview plist does not match its source map; source preserved")
@@ -302,6 +308,9 @@ func applyPreviewSourceEdit(request previewSourceEditRequest) (string, error) {
 	previousIndex := -1
 	for index := range mapping.Entries {
 		entry := &mapping.Entries[index]
+		if version != functionPreviewSourceMapVersion && entry.Function != nil {
+			return request.Source, fmt.Errorf("native preview function ownership requires version 3; source preserved")
+		}
 		if entry.ActionIndex <= previousIndex || entry.ActionIndex < 0 || entry.ActionIndex >= len(actions) ||
 			entry.CallStart < 0 || entry.CallStart >= entry.CallEnd || entry.CallEnd > len(request.Source) || len(entry.Parameters) == 0 {
 			return request.Source, fmt.Errorf("native preview source map contains an invalid or ambiguous action origin")
@@ -340,6 +349,9 @@ func applyPreviewSourceEdit(request previewSourceEditRequest) (string, error) {
 				return applyLegacyPreviewSourceArgument(request.Source, parameter.ArgumentStart, parameter.ArgumentEnd, request.NewExpression)
 			}
 			svc := service.NewService(schema.DefaultRegistry())
+			if version == functionPreviewSourceMapVersion {
+				return applyFunctionPreviewSourceArgument(svc, request.Source, *selected, parameter, request.NewExpression)
+			}
 			if version == nestedPreviewSourceMapVersion {
 				return svc.ApplyNestedVisualSourceArgument(request.Source, selected.CallStart, selected.CallEnd, parameter.ArgumentStart, parameter.ArgumentEnd, request.NewExpression)
 			}
