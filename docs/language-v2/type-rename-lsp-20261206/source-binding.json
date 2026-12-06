@@ -1,0 +1,15 @@
+{
+  "createdUTC": "2026-12-06T06:32:10.814852+00:00",
+  "base": "59f551beba35082d64e68c567fbdfcced6e0468a",
+  "productCommit": "94e6cf647ef2e5e307cccfab40469a6a3cb94a2a",
+  "branch": "next/lsp-type-rename-4343abda",
+  "sourceInputs": {
+    "internal/language/lsp/server.go": "ba92fb688c6605f1542b0f6ae7f6336cd331ac7a8a97603382ea44ab64132a90",
+    "internal/language/lsp/type_rename.go": "ce0cf8902d01e7ade9657f5a8a1fc1745b02b8c3aaaea3f9af94d0519a5dcd48",
+    "internal/language/lsp/type_rename_test.go": "3785bb5cc04a0d447d54caac06fcb94c1420002a1f73d2382e24b640e8f72136"
+  },
+  "sourceManifestSHA256": "58889add891665e9c97fe898e8cee7730e29cfef56c720fe1841f998b24d3239",
+  "independentReviewSHA256": "b8f0415a4e7f0808e7b12cdccd181b291b730a45667eaf41c1ba514cf40d4ca3",
+  "buildSourceUnchangedAfterTests": true,
+  "publicationDoesNotReplayQualification": true
+}
