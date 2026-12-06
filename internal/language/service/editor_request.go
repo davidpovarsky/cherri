@@ -108,6 +108,9 @@ func (s *Service) EditorRequestUTF16(request EditorRequest) (EditorResult, error
 	var edits []TextEdit
 	var err error
 	switch request.Method {
+	case "renameEnumMember":
+		updated, edits, err = s.renameEnumMemberLocked(request.URI, request.Version,
+			position.Line, position.Column, request.NewName, &doc)
 	case "renameTypeSymbol":
 		updated, edits, err = s.renameTypeSymbolLocked(request.URI, request.Version,
 			position.Line, position.Column, request.NewName, &doc)
@@ -188,7 +191,7 @@ func (s *Service) EditorRequestUTF16(request EditorRequest) (EditorResult, error
 			}
 		}
 	}
-	if request.Method == "rename" || request.Method == "renameTypeSymbol" || request.Method == "renameModuleAlias" {
+	if request.Method == "rename" || request.Method == "renameTypeSymbol" || request.Method == "renameModuleAlias" || request.Method == "renameEnumMember" {
 		if err := editorValidateEdits(result.Documents, request.URI, current.File.Content, updated, edits); err != nil {
 			return EditorResult{}, err
 		}
@@ -343,7 +346,7 @@ func editorRenameCapability(index *referenceIndex, uri string, offset int) (*Edi
 	for _, members := range index.members {
 		for _, symbol := range members {
 			if symbol == selected {
-				result.Kind, result.RenameMethod = "enumMember", ""
+				result.Kind, result.RenameMethod = "enumMember", "renameEnumMember"
 			}
 		}
 	}

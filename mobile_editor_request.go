@@ -85,7 +85,7 @@ func editorRequestForMobile(requestJSON string) mobileEditorResponse {
 		request.Position == nil || request.Position.Line == nil || request.Position.Character == nil {
 		return reject("INVALID_EDITOR_REQUEST", "editor request requires method, uri, version, sha256 and position")
 	}
-	rename := *request.Method == "rename" || *request.Method == "renameTypeSymbol" || *request.Method == "renameModuleAlias"
+	rename := *request.Method == "rename" || *request.Method == "renameTypeSymbol" || *request.Method == "renameModuleAlias" || *request.Method == "renameEnumMember"
 	if rename != (request.NewName != nil) {
 		return reject("INVALID_EDITOR_REQUEST", "newName is required only for explicit rename operations")
 	}

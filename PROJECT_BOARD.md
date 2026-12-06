@@ -844,3 +844,8 @@ the first setup failure remains retained.
 The original SwiftUI editor now routes completion, hover, definition, signature help and explicit symbol rename through the versioned document lifecycle used by References. Imported definitions reuse the original read-only native CodeEditor. Proposed source edits require exact document identity, version, original digest, non-overlapping UTF-16 spans and the complete resulting source digest before the existing UndoManager publishes them. Diagnostics use the same actual owner.
 
 This candidate awaits the additive original Go bridge integration, native compilation, new document-context unit controls and focused original editor UI cases. No runtime acceptance is claimed by this source checkpoint. The original reference conflict message and accepted test bodies are preserved.
+
+
+## FINAL enum member rename — 2026-12-06
+
+Task1221203671396428: original service, shared mobile JSON and explicit LSP enum-member rename preserve native wire values and exact authorized source identity. Current capability RED retained. Source-bound union46 named passes/10 parents,9 complete NativeWorkflow pairs:29 retained service identities plus17 corrected/new protocol identities, no accepted case replay. The two initial invalid-language examples and their original bytes are retained. Native consumer/Apple acceptance remains root-owned and open. See docs/language/enum-member-rename-20261206/README.md.
