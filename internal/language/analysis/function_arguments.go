@@ -61,7 +61,7 @@ func (a *Analyzer) checkUserFunctionArguments(fn *syntax.FunctionDecl, call *syn
 		}
 		param := fn.Parameters[parameterIndex]
 		diagnosticStart := len(a.diagnostics)
-		actual := a.analyzeEnumContext(argument, scope, a.enumCatalog.TypeName(param.TypeExpr))
+		actual := a.analyzeEnumContext(argument, scope, a.functionEnumTypeName(fn, param.TypeExpr))
 		if isVoidValue(actual) {
 			a.error(CodeArgumentType, argument.NodeSpan(), "Void cannot be passed as an argument value")
 			return

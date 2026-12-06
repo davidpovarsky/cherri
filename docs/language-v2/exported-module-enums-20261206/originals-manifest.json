@@ -1,0 +1,3066 @@
+{
+  "schema": "cherri-original-evidence-members/1",
+  "archive": "originals.tar.gz",
+  "archive_sha256": "3227d3408458cefef8fe868fb1cfa31679328b05437b5743b5cdfa565334a43f",
+  "archive_bytes": 762818,
+  "member_count": 611,
+  "member_bytes": 1927030,
+  "restored_all_members": true,
+  "members": [
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_context--literal-control/lib.cherri",
+      "bytes": 209,
+      "sha256": "5385a5b490d026b21b153cf578fbea51d85bfa710e575fb202cc9520abd2fe8d"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_context--literal-control/result.json",
+      "bytes": 204,
+      "sha256": "8c4b4bed97511355c82ead364538376f15142c7c2f2c522190cd5b144cc73cfb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_context--literal-control/source.cherri",
+      "bytes": 50,
+      "sha256": "b28484291945b19323f7918ee9e8cee5d3ee7470c22d45c5c2b301810786a9b4"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_qualified--literal-control/lib.cherri",
+      "bytes": 209,
+      "sha256": "5385a5b490d026b21b153cf578fbea51d85bfa710e575fb202cc9520abd2fe8d"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_qualified--literal-control/result.json",
+      "bytes": 211,
+      "sha256": "d1e5545648d957074304e15c4a75e656b776481e760cd6dc977ae664832e9f56"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_qualified--literal-control/source.cherri",
+      "bytes": 55,
+      "sha256": "fc0a02f23aa4f6f9a0ef80fa6bf04a2c7d2c1d80660eb527a7c39015c80744dc"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__caller_same_name--literal-control/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__caller_same_name--literal-control/result.json",
+      "bytes": 206,
+      "sha256": "2a8fd171b503554505a9be26f42873a73f75f131ce4c799dc8c0c544952f2144"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__caller_same_name--literal-control/source.cherri",
+      "bytes": 86,
+      "sha256": "7aad1418ca94486ce4b665eaf48e97e2229199a5030f1db8189e929670442a61"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--enum-candidate/output.plist",
+      "bytes": 3466,
+      "sha256": "279b24684ff7baa8417c92cab21f9324621b0aa19c8f3089f793fedfc75f35df"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "58a0c727e32c9caa6c3320bc85dda4213ce251a699445054c215ad7a184a4418"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--enum-candidate/source.cherri",
+      "bytes": 50,
+      "sha256": "ad2a028406d0377ca7e1ff711632b48fa9cc5dfd0309d41f6f0e3a2f07e976a6"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--literal-control/output.plist",
+      "bytes": 2289,
+      "sha256": "ae18b1048ab9982717f2014aa1e34a07098a6861e03b9149113f68d8b1eaaa72"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "538daefdc1a6d8ce2397d0c987c5f36a40775644f987330bb5f343454d0e08af"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--literal-control/source.cherri",
+      "bytes": 38,
+      "sha256": "d057c3af961404f7188a8f847ef2e1d8d8045f909df694b4b0610c51a4ef2a7b"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--enum-candidate/result.json",
+      "bytes": 404,
+      "sha256": "1269af599594fe8be6f223b1e99bfd51041410a700d5129af9a0d798fb52965f"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--enum-candidate/source.cherri",
+      "bytes": 96,
+      "sha256": "e4d9b696203f3a961dadbcccefa89a4a9535eca73f456f354dada146eca93147"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--literal-control/output.plist",
+      "bytes": 3206,
+      "sha256": "c2a2cf0a67a53a268327383076f6e952585b912984831bc4ca89742fccbf9c33"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "d2f5afe37cb83b03a1f9680ff370c43726882f36d5f2a01a2585222dd4de6620"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--literal-control/source.cherri",
+      "bytes": 90,
+      "sha256": "3da6af3a355b6d433b4c030bfd036700bda90eef5a5ec7d065d25c28cb61b919"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--enum-candidate/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--enum-candidate/result.json",
+      "bytes": 224,
+      "sha256": "063033974aae79dccbd12caef22f3034d8f6fd95ddc61ae882a837e767fa812f"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--enum-candidate/source.cherri",
+      "bytes": 44,
+      "sha256": "bd6ff0443c40397558980e6ff67e5e380b2ae07d0526fb09504c3f8aaeee84ad"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--literal-control/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--literal-control/output.plist",
+      "bytes": 27277,
+      "sha256": "6d4979768bbdd6b2c6e656aa91429e2728d5ecd5368bcf0a7d6d1efac1cbf0d3"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--literal-control/result.json",
+      "bytes": 35,
+      "sha256": "9c7d5f35646f51cfce31ef89801058b2710dc629cd5282aa25b87fcc53425653"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--literal-control/source.cherri",
+      "bytes": 50,
+      "sha256": "1e04ddbcb11bcabaeeef467d272f8334cb1f51bc0c160b36069dc97f9f712fe9"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--enum-candidate/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--enum-candidate/result.json",
+      "bytes": 229,
+      "sha256": "b842b3af7511d9b4e7b557c35e2f6471a36c168f38fcda2b236f1f79bdf12f38"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--enum-candidate/source.cherri",
+      "bytes": 52,
+      "sha256": "9aa62526240a09e83fda46c5435dbf6a304c61d7297566c0166550fa34b4f988"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--literal-control/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--literal-control/output.plist",
+      "bytes": 27245,
+      "sha256": "1a9003e0ed8c965958c14ba1411aa446f725067bdd05d29f0b629fd00028c62c"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--literal-control/result.json",
+      "bytes": 35,
+      "sha256": "8e0189be8712771dfc49aec42eaa4ec8626f01d5f3d1f7e78902ce4f070de974"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--literal-control/source.cherri",
+      "bytes": 48,
+      "sha256": "00898ae468fb82cc6f0a7ed926419cf78fc07cb6e608b36cb24398ba2d314edd"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--enum-candidate/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--enum-candidate/result.json",
+      "bytes": 210,
+      "sha256": "39a141ebcccee7c8462ade39fbf707af95c5b2664a79ba884e6510835af3bbd2"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--enum-candidate/source.cherri",
+      "bytes": 52,
+      "sha256": "753090103b80bc05b0f79a0b47b9523219b870667324a5674c33f7ea696fa627"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--literal-control/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--literal-control/output.plist",
+      "bytes": 27277,
+      "sha256": "0a2789c07587c3e13630793a4870b70a08c51331cd138983c7f581e393973e7e"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--literal-control/result.json",
+      "bytes": 35,
+      "sha256": "9c7d5f35646f51cfce31ef89801058b2710dc629cd5282aa25b87fcc53425653"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--literal-control/source.cherri",
+      "bytes": 50,
+      "sha256": "1e04ddbcb11bcabaeeef467d272f8334cb1f51bc0c160b36069dc97f9f712fe9"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--enum-candidate/output.plist",
+      "bytes": 3464,
+      "sha256": "78a8470c40b00e94a13a447dd36f064c38b6911d86e200234ad0ca0ab2c4d21d"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "bc48cd2969a477a8fdc9fb578d59cb2b8caaf17a2b7b3884e4303138e5d0eb87"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--enum-candidate/source.cherri",
+      "bytes": 48,
+      "sha256": "428266d575b9ccc84d6ea509ffb5158af0ef76b0a76935a623605c05ad2588b0"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--literal-control/output.plist",
+      "bytes": 2305,
+      "sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "1cef598d11316455c3925d3a9390d645316aede72ee29ab26c99dfb13d1291ae"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--literal-control/source.cherri",
+      "bytes": 46,
+      "sha256": "1d1ae92245352cb1629c1e55224577be93922032b75c49798d34ee4e453c0117"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--enum-candidate/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--enum-candidate/result.json",
+      "bytes": 211,
+      "sha256": "181eb6e2f1a64b5a7960c1ca7a2420acbcaa8c5f7635edaca17b4d045e70d3e4"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--enum-candidate/source.cherri",
+      "bytes": 87,
+      "sha256": "9cc20a4da91e57ebb6b1dd4b15cca5140e6ccbe443fb44fd697b11ab8ccf0850"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--literal-control/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--literal-control/output.plist",
+      "bytes": 27277,
+      "sha256": "a85c04fd207292e690c3d1ca73feefd9c9d0308befa0824b43c4503d3f9d3f3f"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--literal-control/result.json",
+      "bytes": 35,
+      "sha256": "9c7d5f35646f51cfce31ef89801058b2710dc629cd5282aa25b87fcc53425653"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--literal-control/source.cherri",
+      "bytes": 82,
+      "sha256": "4b581849ca08836884a970f4b848a56de880a7d60f1220d5ab1c6c0434fd9b5d"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--enum-candidate/inner.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--enum-candidate/lib.cherri",
+      "bytes": 161,
+      "sha256": "f863648043b35fe010b32a331925baea61ce74e215a89490ad79f1af6a409763"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--enum-candidate/result.json",
+      "bytes": 540,
+      "sha256": "a1a5cd5b985fce17df49f4324556b0d656eac603d731d78e83c10db70f84d4f5"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--enum-candidate/source.cherri",
+      "bytes": 47,
+      "sha256": "71b152eead74d9a584be1ee99a18936e2246e18b24d365223470fcfdb645a90f"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--literal-control/inner.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--literal-control/lib.cherri",
+      "bytes": 155,
+      "sha256": "97c25bd09e7f14251f43af00dc1c5d2f01343347d42d2c0f3967467fcffd312e"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--literal-control/output.plist",
+      "bytes": 24474,
+      "sha256": "33653c279eb2abd3fb10595f8c0cf3b05cdc37118fbfc6462283bc0df3d33bd3"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--literal-control/result.json",
+      "bytes": 35,
+      "sha256": "729b9206f01ff6b66edf7113a5cdf2a0dcdbf387d9c966fc29ff8ef16c003288"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--literal-control/source.cherri",
+      "bytes": 53,
+      "sha256": "feb76872312d588a3f81ba780f955faed36784f01c8462a5b7316fa6334313d7"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--enum-candidate/result.json",
+      "bytes": 995,
+      "sha256": "27bccc6dad653995bfb45687e4c1cb4266a9846f3f60f6ea7abaa46525fbc108"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--enum-candidate/source.cherri",
+      "bytes": 82,
+      "sha256": "b6dfd8de02023e956d6784e8e51cd4af545c7e9f05cb8734949e930850760195"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--literal-control/output.plist",
+      "bytes": 4732,
+      "sha256": "e4742c1ce9452eeb9eeb81c3612b21de69f2891849533903453f9497cb2f5f37"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "96dc48388b7b576efc28c0ac86bc6675b3799bae66f4782dde30f47736582172"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--literal-control/source.cherri",
+      "bytes": 80,
+      "sha256": "25347cca8587aa32a874c580d13c9c1998326471d51649b56f6b3ebbddba2898"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--enum-candidate/result.json",
+      "bytes": 581,
+      "sha256": "2689a6adb3b30373b5d63172e27736c3bf53486da66c1b78d81a4a4334c0eebf"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--enum-candidate/source.cherri",
+      "bytes": 67,
+      "sha256": "7eb1f25ac9040375d8fcfcac5e8a3dc38361ed4f63bebb3562332d88231ac0e3"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--literal-control/output.plist",
+      "bytes": 3206,
+      "sha256": "7b33775e0ccfd031551b7602afa9dceb85d6a90d312b6efa454e1b282cc6080c"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "d2f5afe37cb83b03a1f9680ff370c43726882f36d5f2a01a2585222dd4de6620"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--literal-control/source.cherri",
+      "bytes": 69,
+      "sha256": "06ce4032b3088cfbd8ffa492137ea7cdebc51aff01c2ea447048cbda6b93b5a6"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--enum-candidate/output.plist",
+      "bytes": 3468,
+      "sha256": "3772114d5cfcfa027acd6ec2eb997c8817973420cde99cdc7b9c5ce379fc8927"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "a3d7ee2b6676ddc6013ad4bb6dca1ad25cb014e17dd98aab1271f46cf153ca48"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--enum-candidate/source.cherri",
+      "bytes": 52,
+      "sha256": "28808969a6f189af71449d76c8a4fb26c6171d9772a627658481b08bedf61b58"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--literal-control/output.plist",
+      "bytes": 2310,
+      "sha256": "b144511d6ce2e13c194535dd15f0f0912595594d7b2bb5e9a66f2b937c6ad336"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "5233e10344237da30bdcb09cd8ad510fc23e74bce78555a76c0b83be30c50774"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--literal-control/source.cherri",
+      "bytes": 51,
+      "sha256": "7ae2c4188e1e959875477e1db7c979b5f9d5ec1a5be3705a858e792eda6ec7b3"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--enum-candidate/output.plist",
+      "bytes": 3468,
+      "sha256": "5bc6003334e9ca22efa8a34ef58131bab10a8f0dd14143daf30b9d4b34a5fa8f"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "a3d7ee2b6676ddc6013ad4bb6dca1ad25cb014e17dd98aab1271f46cf153ca48"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--enum-candidate/source.cherri",
+      "bytes": 85,
+      "sha256": "c5b643915a8a76740cfe1b6dec98ad0abf99de326c332ef2a85c3230834e596c"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--literal-control/output.plist",
+      "bytes": 2305,
+      "sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "1cef598d11316455c3925d3a9390d645316aede72ee29ab26c99dfb13d1291ae"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--literal-control/source.cherri",
+      "bytes": 79,
+      "sha256": "8b375e9fc9dc2bdf9ec4e0e5f774930069b59efdf728129f177b161eb355736f"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__action_context_missing--rejected/lib.cherri",
+      "bytes": 209,
+      "sha256": "5385a5b490d026b21b153cf578fbea51d85bfa710e575fb202cc9520abd2fe8d"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__action_context_missing--rejected/result.json",
+      "bytes": 194,
+      "sha256": "6e64ae741e6894afebb3d8bbf8c8429e294bbda9a9b65a552fb48a3118c7bbca"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__action_context_missing--rejected/source.cherri",
+      "bytes": 48,
+      "sha256": "cb6e423fece9676b156945dbe794cf32fdac456159527c6084d6ba85fe6df32c"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__bare_enum_type--rejected/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__bare_enum_type--rejected/output.plist",
+      "bytes": 3203,
+      "sha256": "630d627ccb6dcf50675c47bc70e3936235a33abaff30c3f723c4d5b651f6c542"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__bare_enum_type--rejected/result.json",
+      "bytes": 34,
+      "sha256": "1da211e23bf769d910d1a85be39ae6b466e605097b463d9e6434bf0a2583cdaf"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__bare_enum_type--rejected/source.cherri",
+      "bytes": 44,
+      "sha256": "a0b0b2196620acb4fe2994f88fcff4869e97fc0684a2ddea0abd7c481f053271"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__distinct_module_same_name_and_wire--rejected/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__distinct_module_same_name_and_wire--rejected/other.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__distinct_module_same_name_and_wire--rejected/result.json",
+      "bytes": 231,
+      "sha256": "356e1c05a2f4eca64275a3e548a40614eb5688882437af12e61758b2292762dd"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__distinct_module_same_name_and_wire--rejected/source.cherri",
+      "bytes": 87,
+      "sha256": "7aaa0335736b2d92e68c279a8ea8c80a933f32fb9558cde243c2514efdc44e09"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_context_missing--rejected/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_context_missing--rejected/result.json",
+      "bytes": 241,
+      "sha256": "581805b27a80013c3b10425b60d64b0d84266aca477819b4e664be5b284d82dd"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_context_missing--rejected/source.cherri",
+      "bytes": 48,
+      "sha256": "ac51c307b97f0cc6e72efbad475a62f5c169ee3e7c6ca8c40e5350751b9ba5f5"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_raw_domain--rejected/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_raw_domain--rejected/output.plist",
+      "bytes": 27281,
+      "sha256": "4fe68f5e25fc7607f441c63bca5528b4d9ff43a439ed56d41f37a24ea631c2f3"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_raw_domain--rejected/result.json",
+      "bytes": 35,
+      "sha256": "401463f5b5213b0dd259b64a3ce7aaa8de3c82a45ed1acc985207a16c769292c"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_raw_domain--rejected/source.cherri",
+      "bytes": 52,
+      "sha256": "be20468e88e6b595492bc191094f659db36872efcda757026704ea17d9fb87b9"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__local_declaration_is_not_import--rejected/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__local_declaration_is_not_import--rejected/output.plist",
+      "bytes": 27277,
+      "sha256": "a9e40f68f91a434e9b4d7ee8e1628e4e7a1f76c5a8a40f252156be919c30a161"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__local_declaration_is_not_import--rejected/result.json",
+      "bytes": 35,
+      "sha256": "9c7d5f35646f51cfce31ef89801058b2710dc629cd5282aa25b87fcc53425653"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__local_declaration_is_not_import--rejected/source.cherri",
+      "bytes": 79,
+      "sha256": "10a547969ebcc83c83ba95d2dbc2987aefc8a4f58a995a0b48116ef55e61b3bf"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_enum_export--rejected/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_enum_export--rejected/output.plist",
+      "bytes": 3466,
+      "sha256": "06a07778e8f251c217e3b9c54c09b5f74e9411ccb9390bed78a64a078396a29e"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_enum_export--rejected/result.json",
+      "bytes": 34,
+      "sha256": "58a0c727e32c9caa6c3320bc85dda4213ce251a699445054c215ad7a184a4418"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_enum_export--rejected/source.cherri",
+      "bytes": 50,
+      "sha256": "1fd72f3b8a6d8af51e2e760ab46d4a3439c79142967f45d790309cddd5f16f47"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_member--rejected/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_member--rejected/output.plist",
+      "bytes": 3468,
+      "sha256": "3cc797b84a1a31a51b6daac9e10621cab1df435c46e4795e25f5008d79cda550"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_member--rejected/result.json",
+      "bytes": 34,
+      "sha256": "a3d7ee2b6676ddc6013ad4bb6dca1ad25cb014e17dd98aab1271f46cf153ca48"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_member--rejected/source.cherri",
+      "bytes": 52,
+      "sha256": "ae26c628143a202dcaa599c435fc8c27782df54c098aa0bee0617a116de5b546"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unqualified_export_does_not_leak--rejected/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unqualified_export_does_not_leak--rejected/result.json",
+      "bytes": 202,
+      "sha256": "3a3e49409b07475d061907dd4934957bc4d664065b288f7d0aa43e2e555778a5"
+    },
+    {
+      "path": "baseline01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unqualified_export_does_not_leak--rejected/source.cherri",
+      "bytes": 44,
+      "sha256": "18a88ca17d0120f315fb9756b92e4445a80ce34472c933f9d6e2667f7e1b9b25"
+    },
+    {
+      "path": "baseline01/receipt.json",
+      "bytes": 3598,
+      "sha256": "b2ac10f4e5012bb3ff11680f048211a81db43ee641a5a49a1f16bcc2ddcbba39"
+    },
+    {
+      "path": "baseline01/source-inputs.tar.gz",
+      "bytes": 76168,
+      "sha256": "696fd4150379d33ea8d23e857b84a7cac1672e5594e958d002d8d9215efe7624"
+    },
+    {
+      "path": "baseline01/source-manifest.json",
+      "bytes": 1009,
+      "sha256": "a0a97f7ac9300c757c09206cacf26d9bc649dd20e3784dc5d814b9074e81899b"
+    },
+    {
+      "path": "baseline01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/stdout.jsonl",
+      "bytes": 36693,
+      "sha256": "90b4afb3966de5e2e216b49cd661b9d490604da2c8a57b947f84ea76d5aa9e85"
+    },
+    {
+      "path": "candidate01-shared.patch",
+      "bytes": 8760,
+      "sha256": "fc4a9494feb5a4ff01a24da64d92e6bc4a149ec867839948dd9025253e5625f2"
+    },
+    {
+      "path": "candidate01-source.json",
+      "bytes": 1217,
+      "sha256": "a04f5b9833961871a666efcee973a0a859768411b6df123739e99269c6da1dff"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_context--enum-candidate/lib.cherri",
+      "bytes": 209,
+      "sha256": "5385a5b490d026b21b153cf578fbea51d85bfa710e575fb202cc9520abd2fe8d"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_context--enum-candidate/output.plist",
+      "bytes": 2305,
+      "sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_context--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "1cef598d11316455c3925d3a9390d645316aede72ee29ab26c99dfb13d1291ae"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_context--enum-candidate/source.cherri",
+      "bytes": 44,
+      "sha256": "98745b053bbb0eb86c0db2560896ffc46efaf4bc85840e328dbea0a17a14c866"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_context--literal-control/lib.cherri",
+      "bytes": 209,
+      "sha256": "5385a5b490d026b21b153cf578fbea51d85bfa710e575fb202cc9520abd2fe8d"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_context--literal-control/output.plist",
+      "bytes": 2305,
+      "sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_context--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "1cef598d11316455c3925d3a9390d645316aede72ee29ab26c99dfb13d1291ae"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_context--literal-control/source.cherri",
+      "bytes": 50,
+      "sha256": "b28484291945b19323f7918ee9e8cee5d3ee7470c22d45c5c2b301810786a9b4"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_qualified--enum-candidate/lib.cherri",
+      "bytes": 209,
+      "sha256": "5385a5b490d026b21b153cf578fbea51d85bfa710e575fb202cc9520abd2fe8d"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_qualified--enum-candidate/output.plist",
+      "bytes": 2310,
+      "sha256": "b144511d6ce2e13c194535dd15f0f0912595594d7b2bb5e9a66f2b937c6ad336"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_qualified--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "5233e10344237da30bdcb09cd8ad510fc23e74bce78555a76c0b83be30c50774"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_qualified--enum-candidate/source.cherri",
+      "bytes": 56,
+      "sha256": "d9a62de6fbf0c49b23aabb65d24d62ede9bbce321fcba0f3b671896fba709206"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_qualified--literal-control/lib.cherri",
+      "bytes": 209,
+      "sha256": "5385a5b490d026b21b153cf578fbea51d85bfa710e575fb202cc9520abd2fe8d"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_qualified--literal-control/output.plist",
+      "bytes": 2310,
+      "sha256": "b144511d6ce2e13c194535dd15f0f0912595594d7b2bb5e9a66f2b937c6ad336"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_qualified--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "5233e10344237da30bdcb09cd8ad510fc23e74bce78555a76c0b83be30c50774"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__action_qualified--literal-control/source.cherri",
+      "bytes": 55,
+      "sha256": "fc0a02f23aa4f6f9a0ef80fa6bf04a2c7d2c1d80660eb527a7c39015c80744dc"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__caller_same_name--enum-candidate/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__caller_same_name--enum-candidate/output.plist",
+      "bytes": 27277,
+      "sha256": "c6cb5bd46d680f760613939bff7c2dfc3418223f91e230fa2798a13ad1ff49b2"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__caller_same_name--enum-candidate/result.json",
+      "bytes": 35,
+      "sha256": "9c7d5f35646f51cfce31ef89801058b2710dc629cd5282aa25b87fcc53425653"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__caller_same_name--enum-candidate/source.cherri",
+      "bytes": 80,
+      "sha256": "99621511d6626e412e009dc55909185e31100ea61236606ea180917f29d22634"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__caller_same_name--literal-control/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__caller_same_name--literal-control/output.plist",
+      "bytes": 27277,
+      "sha256": "edc34593b9e788599f1fa9214a41c1da40c1f3c487e2b2dc5ba34941da1c966a"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__caller_same_name--literal-control/result.json",
+      "bytes": 35,
+      "sha256": "9c7d5f35646f51cfce31ef89801058b2710dc629cd5282aa25b87fcc53425653"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__caller_same_name--literal-control/source.cherri",
+      "bytes": 86,
+      "sha256": "7aad1418ca94486ce4b665eaf48e97e2229199a5030f1db8189e929670442a61"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--enum-candidate/output.plist",
+      "bytes": 2289,
+      "sha256": "ae18b1048ab9982717f2014aa1e34a07098a6861e03b9149113f68d8b1eaaa72"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "538daefdc1a6d8ce2397d0c987c5f36a40775644f987330bb5f343454d0e08af"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--enum-candidate/source.cherri",
+      "bytes": 50,
+      "sha256": "ad2a028406d0377ca7e1ff711632b48fa9cc5dfd0309d41f6f0e3a2f07e976a6"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--literal-control/output.plist",
+      "bytes": 2289,
+      "sha256": "ae18b1048ab9982717f2014aa1e34a07098a6861e03b9149113f68d8b1eaaa72"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "538daefdc1a6d8ce2397d0c987c5f36a40775644f987330bb5f343454d0e08af"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__empty_wire--literal-control/source.cherri",
+      "bytes": 38,
+      "sha256": "d057c3af961404f7188a8f847ef2e1d8d8045f909df694b4b0610c51a4ef2a7b"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--enum-candidate/output.plist",
+      "bytes": 3206,
+      "sha256": "a08cba0b3956a62759cf960a15d3fc124627ad9d0c43ddea360b922d4511edde"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "d2f5afe37cb83b03a1f9680ff370c43726882f36d5f2a01a2585222dd4de6620"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--enum-candidate/source.cherri",
+      "bytes": 96,
+      "sha256": "e4d9b696203f3a961dadbcccefa89a4a9535eca73f456f354dada146eca93147"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--literal-control/output.plist",
+      "bytes": 3206,
+      "sha256": "0deae0d23bc8288c20a13e8fb3ca54b4d27a17b9012574adc2bcaf627f2eb922"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "d2f5afe37cb83b03a1f9680ff370c43726882f36d5f2a01a2585222dd4de6620"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--literal-control/source.cherri",
+      "bytes": 90,
+      "sha256": "3da6af3a355b6d433b4c030bfd036700bda90eef5a5ec7d065d25c28cb61b919"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--enum-candidate/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--enum-candidate/output.plist",
+      "bytes": 27277,
+      "sha256": "0c2b1383a38a0cffcd0ba1426b0fadb874d7c95b656e0775e128bf4c67c84d11"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--enum-candidate/result.json",
+      "bytes": 35,
+      "sha256": "9c7d5f35646f51cfce31ef89801058b2710dc629cd5282aa25b87fcc53425653"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--enum-candidate/source.cherri",
+      "bytes": 44,
+      "sha256": "bd6ff0443c40397558980e6ff67e5e380b2ae07d0526fb09504c3f8aaeee84ad"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--literal-control/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--literal-control/output.plist",
+      "bytes": 27277,
+      "sha256": "b452a82e67a59aef911290c9cd2bdb40fb0d54ac3add5633b8225b02c9f98003"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--literal-control/result.json",
+      "bytes": 35,
+      "sha256": "9c7d5f35646f51cfce31ef89801058b2710dc629cd5282aa25b87fcc53425653"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_context--literal-control/source.cherri",
+      "bytes": 50,
+      "sha256": "1e04ddbcb11bcabaeeef467d272f8334cb1f51bc0c160b36069dc97f9f712fe9"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--enum-candidate/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--enum-candidate/output.plist",
+      "bytes": 27245,
+      "sha256": "c9173741e2115849362c3d831c49217403a2a7376a589294c839513fdad26013"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--enum-candidate/result.json",
+      "bytes": 35,
+      "sha256": "8e0189be8712771dfc49aec42eaa4ec8626f01d5f3d1f7e78902ce4f070de974"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--enum-candidate/source.cherri",
+      "bytes": 52,
+      "sha256": "9aa62526240a09e83fda46c5435dbf6a304c61d7297566c0166550fa34b4f988"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--literal-control/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--literal-control/output.plist",
+      "bytes": 27245,
+      "sha256": "c899806716fe514b82a6db08ff871abe6d6416634067b3776574dbacd154aa29"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--literal-control/result.json",
+      "bytes": 35,
+      "sha256": "8e0189be8712771dfc49aec42eaa4ec8626f01d5f3d1f7e78902ce4f070de974"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_named_empty--literal-control/source.cherri",
+      "bytes": 48,
+      "sha256": "00898ae468fb82cc6f0a7ed926419cf78fc07cb6e608b36cb24398ba2d314edd"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--enum-candidate/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--enum-candidate/output.plist",
+      "bytes": 27277,
+      "sha256": "f20fead1c6c4616d17314e6d9381aa5e1b3f799ee49dd4f03110f9d2932ab034"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--enum-candidate/result.json",
+      "bytes": 35,
+      "sha256": "9c7d5f35646f51cfce31ef89801058b2710dc629cd5282aa25b87fcc53425653"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--enum-candidate/source.cherri",
+      "bytes": 52,
+      "sha256": "753090103b80bc05b0f79a0b47b9523219b870667324a5674c33f7ea696fa627"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--literal-control/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--literal-control/output.plist",
+      "bytes": 27277,
+      "sha256": "c354c75f3dba9593692f1788c2fea0a7fc1ebd2b3a887d12a45ade11e6d67cf0"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--literal-control/result.json",
+      "bytes": 35,
+      "sha256": "9c7d5f35646f51cfce31ef89801058b2710dc629cd5282aa25b87fcc53425653"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__function_qualified--literal-control/source.cherri",
+      "bytes": 50,
+      "sha256": "1e04ddbcb11bcabaeeef467d272f8334cb1f51bc0c160b36069dc97f9f712fe9"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--enum-candidate/output.plist",
+      "bytes": 2305,
+      "sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "1cef598d11316455c3925d3a9390d645316aede72ee29ab26c99dfb13d1291ae"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--enum-candidate/source.cherri",
+      "bytes": 48,
+      "sha256": "428266d575b9ccc84d6ea509ffb5158af0ef76b0a76935a623605c05ad2588b0"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--literal-control/output.plist",
+      "bytes": 2305,
+      "sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "1cef598d11316455c3925d3a9390d645316aede72ee29ab26c99dfb13d1291ae"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__qualified--literal-control/source.cherri",
+      "bytes": 46,
+      "sha256": "1d1ae92245352cb1629c1e55224577be93922032b75c49798d34ee4e453c0117"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--enum-candidate/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--enum-candidate/output.plist",
+      "bytes": 27277,
+      "sha256": "b75c19019acddb6c137c8f2ec0c63b7d000a4ee80884e5ef6d7c7b2a6443944e"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--enum-candidate/result.json",
+      "bytes": 35,
+      "sha256": "9c7d5f35646f51cfce31ef89801058b2710dc629cd5282aa25b87fcc53425653"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--enum-candidate/source.cherri",
+      "bytes": 87,
+      "sha256": "9cc20a4da91e57ebb6b1dd4b15cca5140e6ccbe443fb44fd697b11ab8ccf0850"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--literal-control/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--literal-control/output.plist",
+      "bytes": 27277,
+      "sha256": "cb19d88b3ad155b172b7823b2a622d2a57d3fe6420ff2e7c2cead9c7fed99bc1"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--literal-control/result.json",
+      "bytes": 35,
+      "sha256": "9c7d5f35646f51cfce31ef89801058b2710dc629cd5282aa25b87fcc53425653"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--literal-control/source.cherri",
+      "bytes": 82,
+      "sha256": "4b581849ca08836884a970f4b848a56de880a7d60f1220d5ab1c6c0434fd9b5d"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--enum-candidate/inner.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--enum-candidate/lib.cherri",
+      "bytes": 161,
+      "sha256": "f863648043b35fe010b32a331925baea61ce74e215a89490ad79f1af6a409763"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--enum-candidate/output.plist",
+      "bytes": 24474,
+      "sha256": "eb1026ec14c5225b334d2ec1ec63fbcad1bef951cc758fba2bdd8f03502079ec"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--enum-candidate/result.json",
+      "bytes": 35,
+      "sha256": "729b9206f01ff6b66edf7113a5cdf2a0dcdbf387d9c966fc29ff8ef16c003288"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--enum-candidate/source.cherri",
+      "bytes": 47,
+      "sha256": "71b152eead74d9a584be1ee99a18936e2246e18b24d365223470fcfdb645a90f"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--literal-control/inner.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--literal-control/lib.cherri",
+      "bytes": 155,
+      "sha256": "97c25bd09e7f14251f43af00dc1c5d2f01343347d42d2c0f3967467fcffd312e"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--literal-control/output.plist",
+      "bytes": 24474,
+      "sha256": "81915a59cb5ea2c811f07c36e7c6728ba2ce1ff8c7cc935867180fce341d9390"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--literal-control/result.json",
+      "bytes": 35,
+      "sha256": "729b9206f01ff6b66edf7113a5cdf2a0dcdbf387d9c966fc29ff8ef16c003288"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__transitive_context--literal-control/source.cherri",
+      "bytes": 53,
+      "sha256": "feb76872312d588a3f81ba780f955faed36784f01c8462a5b7316fa6334313d7"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--enum-candidate/output.plist",
+      "bytes": 4732,
+      "sha256": "1cfb91daa978a7fc0d658ffc92533caaeb48c13d3c21275f49a391545c60d51e"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "96dc48388b7b576efc28c0ac86bc6675b3799bae66f4782dde30f47736582172"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--enum-candidate/source.cherri",
+      "bytes": 82,
+      "sha256": "b6dfd8de02023e956d6784e8e51cd4af545c7e9f05cb8734949e930850760195"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--literal-control/output.plist",
+      "bytes": 4732,
+      "sha256": "0b55608220e307624e025fff5a5945f38303c3b27978387ce472c2826dc9fc9b"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "96dc48388b7b576efc28c0ac86bc6675b3799bae66f4782dde30f47736582172"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_assignment--literal-control/source.cherri",
+      "bytes": 80,
+      "sha256": "25347cca8587aa32a874c580d13c9c1998326471d51649b56f6b3ebbddba2898"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--enum-candidate/output.plist",
+      "bytes": 3206,
+      "sha256": "914d80d873fc916ef84dd8f0d4d5dbf11bb2b4740f9e0c78295d9299b60b694c"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "d2f5afe37cb83b03a1f9680ff370c43726882f36d5f2a01a2585222dd4de6620"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--enum-candidate/source.cherri",
+      "bytes": 67,
+      "sha256": "7eb1f25ac9040375d8fcfcac5e8a3dc38361ed4f63bebb3562332d88231ac0e3"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--literal-control/output.plist",
+      "bytes": 3206,
+      "sha256": "42255e24b1b9a47e9bee3aae1168a5870cfd6ad031ca46bf25ec54f2c85d03d9"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "d2f5afe37cb83b03a1f9680ff370c43726882f36d5f2a01a2585222dd4de6620"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__typed_binding--literal-control/source.cherri",
+      "bytes": 69,
+      "sha256": "06ce4032b3088cfbd8ffa492137ea7cdebc51aff01c2ea447048cbda6b93b5a6"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--enum-candidate/output.plist",
+      "bytes": 2310,
+      "sha256": "b144511d6ce2e13c194535dd15f0f0912595594d7b2bb5e9a66f2b937c6ad336"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "5233e10344237da30bdcb09cd8ad510fc23e74bce78555a76c0b83be30c50774"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--enum-candidate/source.cherri",
+      "bytes": 52,
+      "sha256": "28808969a6f189af71449d76c8a4fb26c6171d9772a627658481b08bedf61b58"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--literal-control/output.plist",
+      "bytes": 2310,
+      "sha256": "b144511d6ce2e13c194535dd15f0f0912595594d7b2bb5e9a66f2b937c6ad336"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "5233e10344237da30bdcb09cd8ad510fc23e74bce78555a76c0b83be30c50774"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__unicode_wire--literal-control/source.cherri",
+      "bytes": 51,
+      "sha256": "7ae2c4188e1e959875477e1db7c979b5f9d5ec1a5be3705a858e792eda6ec7b3"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--enum-candidate/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--enum-candidate/output.plist",
+      "bytes": 2305,
+      "sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--enum-candidate/result.json",
+      "bytes": 34,
+      "sha256": "1cef598d11316455c3925d3a9390d645316aede72ee29ab26c99dfb13d1291ae"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--enum-candidate/source.cherri",
+      "bytes": 85,
+      "sha256": "c5b643915a8a76740cfe1b6dec98ad0abf99de326c332ef2a85c3230834e596c"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--literal-control/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--literal-control/output.plist",
+      "bytes": 2305,
+      "sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--literal-control/result.json",
+      "bytes": 34,
+      "sha256": "1cef598d11316455c3925d3a9390d645316aede72ee29ab26c99dfb13d1291ae"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--literal-control/source.cherri",
+      "bytes": 79,
+      "sha256": "8b375e9fc9dc2bdf9ec4e0e5f774930069b59efdf728129f177b161eb355736f"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__action_context_missing--rejected/lib.cherri",
+      "bytes": 209,
+      "sha256": "5385a5b490d026b21b153cf578fbea51d85bfa710e575fb202cc9520abd2fe8d"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__action_context_missing--rejected/result.json",
+      "bytes": 215,
+      "sha256": "2f0745a863e3295b1a2516cd0f4ca0073ad58bfc3bbfc74edc5ec0ebef357db3"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__action_context_missing--rejected/source.cherri",
+      "bytes": 48,
+      "sha256": "cb6e423fece9676b156945dbe794cf32fdac456159527c6084d6ba85fe6df32c"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__bare_enum_type--rejected/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__bare_enum_type--rejected/result.json",
+      "bytes": 204,
+      "sha256": "95478d2cda7dd0e70533ae5c501db8401ba19e252cdb0227f235032bbca3f2c8"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__bare_enum_type--rejected/source.cherri",
+      "bytes": 44,
+      "sha256": "a0b0b2196620acb4fe2994f88fcff4869e97fc0684a2ddea0abd7c481f053271"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__distinct_module_same_name_and_wire--rejected/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__distinct_module_same_name_and_wire--rejected/other.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__distinct_module_same_name_and_wire--rejected/result.json",
+      "bytes": 242,
+      "sha256": "a1a9c892a6cfc2208e780c7e687cf5142e6e193f76bab6f53fb010ce79f50091"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__distinct_module_same_name_and_wire--rejected/source.cherri",
+      "bytes": 87,
+      "sha256": "7aaa0335736b2d92e68c279a8ea8c80a933f32fb9558cde243c2514efdc44e09"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_context_missing--rejected/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_context_missing--rejected/result.json",
+      "bytes": 215,
+      "sha256": "5cfc9979df1a322629457bd7683d24452798f9b6f17160b484f5e8411f9cc2f6"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_context_missing--rejected/source.cherri",
+      "bytes": 48,
+      "sha256": "ac51c307b97f0cc6e72efbad475a62f5c169ee3e7c6ca8c40e5350751b9ba5f5"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_raw_domain--rejected/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_raw_domain--rejected/result.json",
+      "bytes": 220,
+      "sha256": "959ec13ce3c23463cb192b972864a76e2faf83d33d58e9cc4b291133f5a86163"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__function_raw_domain--rejected/source.cherri",
+      "bytes": 52,
+      "sha256": "be20468e88e6b595492bc191094f659db36872efcda757026704ea17d9fb87b9"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__local_declaration_is_not_import--rejected/lib.cherri",
+      "bytes": 128,
+      "sha256": "f512cd619bd788d0e517247964b9ddef5b753e22a589a334ec7fcdccc2758c25"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__local_declaration_is_not_import--rejected/result.json",
+      "bytes": 233,
+      "sha256": "be40f14d098d4e448e2eb844539d60475857c12209cbb9797793f940f5377a57"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__local_declaration_is_not_import--rejected/source.cherri",
+      "bytes": 79,
+      "sha256": "10a547969ebcc83c83ba95d2dbc2987aefc8a4f58a995a0b48116ef55e61b3bf"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_enum_export--rejected/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_enum_export--rejected/result.json",
+      "bytes": 215,
+      "sha256": "c55cc910d3f1c9e9f247a9ef360b130d7a14af7fb2f2ab55d133dd65b1bbb2d1"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_enum_export--rejected/source.cherri",
+      "bytes": 50,
+      "sha256": "1fd72f3b8a6d8af51e2e760ab46d4a3439c79142967f45d790309cddd5f16f47"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_member--rejected/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_member--rejected/result.json",
+      "bytes": 206,
+      "sha256": "1eece30ad05240a9722a0ef31d4d3ad73ad2435bc710192fc9876f116b118c1b"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unknown_member--rejected/source.cherri",
+      "bytes": 52,
+      "sha256": "ae26c628143a202dcaa599c435fc8c27782df54c098aa0bee0617a116de5b546"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unqualified_export_does_not_leak--rejected/lib.cherri",
+      "bytes": 70,
+      "sha256": "7172d90edabd1c986de79118c73fbbf43093582f49858630675e908bfefc6bcb"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unqualified_export_does_not_leak--rejected/result.json",
+      "bytes": 203,
+      "sha256": "c1f20074aa9e47f03e5a650a52facbad1fa1bb15635dbfe64a9c42fd76e51a80"
+    },
+    {
+      "path": "candidate01/actual-compile-inputs/TestNEXTImportedEnumDiagnosticsAndIsolation__unqualified_export_does_not_leak--rejected/source.cherri",
+      "bytes": 44,
+      "sha256": "18a88ca17d0120f315fb9756b92e4445a80ce34472c933f9d6e2667f7e1b9b25"
+    },
+    {
+      "path": "candidate01/producer.original.py",
+      "bytes": 2652,
+      "sha256": "704fcda16cf964c3a1bbe321ac4f22dc00782b44744bffb530e49f58703d9d2d"
+    },
+    {
+      "path": "candidate01/receipt.json",
+      "bytes": 2523,
+      "sha256": "b625abf6bfef781245b83e61b66bb51b8145649f40497f0ea0a17bce8dd52727"
+    },
+    {
+      "path": "candidate01/source-inputs.tar.gz",
+      "bytes": 87174,
+      "sha256": "bcc61d5c0914adbdf8c4398ee6e9e17e0496fe43de9bac71ea60b702456719d2"
+    },
+    {
+      "path": "candidate01/source-manifest.json",
+      "bytes": 1328,
+      "sha256": "28538c52968137777c15889d79703414513a7b022bac3ea8203724f6f10ef67c"
+    },
+    {
+      "path": "candidate01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/stdout.jsonl",
+      "bytes": 68585,
+      "sha256": "1a18f09c6f223e6137682db923cb43f82fa3604599da19b82e99971b218cfb7e"
+    },
+    {
+      "path": "final-candidate/accepted-test-identities.json",
+      "bytes": 50396,
+      "sha256": "494b68dc3e3d12ebbb18c5ae9889505f199240a9f293e03b801f5057b14f231e"
+    },
+    {
+      "path": "final-candidate/qualification.json",
+      "bytes": 5204,
+      "sha256": "78271108065aed53feaed08f89f58b993f4d54258fdcd9ad9c89dd735e1c5c02"
+    },
+    {
+      "path": "final-candidate/source-inputs.tar.gz",
+      "bytes": 48468,
+      "sha256": "9b88ac3a93e6db4656f39582a8e6f3baea8bb1bfac0f5ee10d69195ab8a20aa1"
+    },
+    {
+      "path": "final-candidate/source-manifest.json",
+      "bytes": 2160,
+      "sha256": "aad802ea8b7238d2bfc1b85cf654f366675c52c5b21115f8c203ac79cf17b55b"
+    },
+    {
+      "path": "final-candidate/tracked-shared.patch",
+      "bytes": 10760,
+      "sha256": "ffadf1e247d846fad64c012fbf27e565932c8c1e0e39ad91732e7bbb2d215f1c"
+    },
+    {
+      "path": "final-qualification-producer.original.py",
+      "bytes": 6268,
+      "sha256": "5886af3a33adc4c0e28541841838d23dea06d3809bd082d71f396835bc65130d"
+    },
+    {
+      "path": "independent-peer.original.json",
+      "bytes": 15321,
+      "sha256": "a8717368e8a737b91025f6bc052d440fde7aa4c3b5d7e695fbbcc4df8187ee5d"
+    },
+    {
+      "path": "native-owner-and-c04-service03-producer.py",
+      "bytes": 3001,
+      "sha256": "9d971d91f5dc1bf7c1c0603ebf848ff51294a66522d883fb9776c6fe6d2090f8"
+    },
+    {
+      "path": "native-owner-and-c04-service03/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-literal-control/lib.cherri",
+      "bytes": 66,
+      "sha256": "01263bdad529d8185b45554f6e8b852d663f570805cca52cdc3ab6dcce4c6e7f"
+    },
+    {
+      "path": "native-owner-and-c04-service03/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-literal-control/result.json",
+      "bytes": 296,
+      "sha256": "7b384e66e96d8d4b3bd0b10c18d552c9a1a0923f6ecc62dfb42caf46af31f749"
+    },
+    {
+      "path": "native-owner-and-c04-service03/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-literal-control/source.cherri",
+      "bytes": 94,
+      "sha256": "f65edb3b657e8bdca81eccd4213845d0b8ef4f27a250abdd796d53f8624ab3b9"
+    },
+    {
+      "path": "native-owner-and-c04-service03/receipt.json",
+      "bytes": 2914,
+      "sha256": "974bf379ffbd53eec93cac96aaea5ce1cc66b952b698bd2fab09510e640b357a"
+    },
+    {
+      "path": "native-owner-and-c04-service03/source-inputs.tar.gz",
+      "bytes": 110418,
+      "sha256": "d6da2f287377efcfe20df6e930e1524a4b6327b661eee72d59cfe79204411c2e"
+    },
+    {
+      "path": "native-owner-and-c04-service03/source-manifest.json",
+      "bytes": 2004,
+      "sha256": "d8077003f7c2494ba8e1d6557019d600f0028beedef3cde67ea7a0071bb96de2"
+    },
+    {
+      "path": "native-owner-and-c04-service03/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-owner-and-c04-service03/stdout.jsonl",
+      "bytes": 14944,
+      "sha256": "bf7687d26ca28e3486323a69c98adcd8a4485d4ea27e56dc68a2acdac06b7d12"
+    },
+    {
+      "path": "native-owner-fixture-correction04/after.go",
+      "bytes": 1561,
+      "sha256": "bd42276f70b86e691b764dda2d53e3dc634997b287055626c130ce49762dadc5"
+    },
+    {
+      "path": "native-owner-fixture-correction04/before.go",
+      "bytes": 1471,
+      "sha256": "b88f22006580aca0fe6c6896cf006a1025dc7c90115e32b13974ef3008a3579d"
+    },
+    {
+      "path": "native-owner-fixture-correction04/receipt.json",
+      "bytes": 568,
+      "sha256": "d4f1f3e764f547f8396630dbf01dfe316f0edd2f23c03a5ac7ec40bcd9deeedd"
+    },
+    {
+      "path": "native-owner-fixture-correction04/test-only.patch",
+      "bytes": 1668,
+      "sha256": "b27121bbc81f481eff332523adf4c8941bdaa1d9935d8e27b258c581bef12475"
+    },
+    {
+      "path": "native-owner04-producer.original.py",
+      "bytes": 2925,
+      "sha256": "147ece9c76584f56012235baf8119e4d4004d6bb2c0a70ba3406697deaabfaad"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-context-candidate/lib.cherri",
+      "bytes": 84,
+      "sha256": "0feee78ffb6697240594abaa22dc6ab98b2e477eb47312d231b7eb17a12026b9"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-context-candidate/output.plist",
+      "bytes": 27344,
+      "sha256": "dd722dfdc9e4cbf888baf8ac80e8ad39675061b86a64a7e910450c1e0e54285e"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-context-candidate/result.json",
+      "bytes": 35,
+      "sha256": "ecc545db0ef0d03eae5102f2bd70642d81a407f48579b6a41581c9fcd5984093"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-context-candidate/source.cherri",
+      "bytes": 111,
+      "sha256": "ed00544deb2eeaf2b18ead1ad2bc28afe7bcf2818f01d70c4885713169fd7925"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-invalid-lib.nextImportedNativeChoice(\"caller-only\")\n/lib.cherri",
+      "bytes": 84,
+      "sha256": "0feee78ffb6697240594abaa22dc6ab98b2e477eb47312d231b7eb17a12026b9"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-invalid-lib.nextImportedNativeChoice(\"caller-only\")\n/result.json",
+      "bytes": 212,
+      "sha256": "51cd4b1687ecf19b6540345c9babc0bceb3a5ab6233a429bffe57eba78ab1c16"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-invalid-lib.nextImportedNativeChoice(\"caller-only\")\n/source.cherri",
+      "bytes": 118,
+      "sha256": "1ac380222b50b347f72fc035c60af5174dd725fcdbd29fba15a87218501b7c1c"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-invalid-lib.nextImportedNativeChoice(.Bogus)\n/lib.cherri",
+      "bytes": 84,
+      "sha256": "0feee78ffb6697240594abaa22dc6ab98b2e477eb47312d231b7eb17a12026b9"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-invalid-lib.nextImportedNativeChoice(.Bogus)\n/result.json",
+      "bytes": 202,
+      "sha256": "dcaa32612a4e77290f51eb113b197997b6bf76cc8a20c12c29634c168640f743"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-invalid-lib.nextImportedNativeChoice(.Bogus)\n/source.cherri",
+      "bytes": 111,
+      "sha256": "72b66f516f8b769741f4a9b08fd6eeb7da2c0495ea920acb121aeb52c060a4a6"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-literal-control/lib.cherri",
+      "bytes": 84,
+      "sha256": "0feee78ffb6697240594abaa22dc6ab98b2e477eb47312d231b7eb17a12026b9"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-literal-control/output.plist",
+      "bytes": 27344,
+      "sha256": "eef2ce4cd7570c477278d114acd0529fb74deade5dad5f88ca7b3f2d38876d15"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-literal-control/result.json",
+      "bytes": 35,
+      "sha256": "ecc545db0ef0d03eae5102f2bd70642d81a407f48579b6a41581c9fcd5984093"
+    },
+    {
+      "path": "native-owner04/actual-compile-inputs/TestNEXTImportedEnumNativeOwnerGraph--native-literal-control/source.cherri",
+      "bytes": 112,
+      "sha256": "0351b75d40f811a03a8aa3cdfede3e1335a7e8d62e47baa5eec635be561bb0ac"
+    },
+    {
+      "path": "native-owner04/receipt.json",
+      "bytes": 2806,
+      "sha256": "1927fbc365d071fd67706a2f2d20ace6a38508708b11b751e8410cdee700ceac"
+    },
+    {
+      "path": "native-owner04/source-inputs.tar.gz",
+      "bytes": 110430,
+      "sha256": "2cf1f1310163d4d74235961f8b04b7632ab9d1188ce2e7e171b5b2415c530f88"
+    },
+    {
+      "path": "native-owner04/source-manifest.json",
+      "bytes": 2004,
+      "sha256": "df66a5feefa30e61d6c583eb9bf1a812e73f82d56d3b55979e17a74d2b5cecb2"
+    },
+    {
+      "path": "native-owner04/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-owner04/stdout.jsonl",
+      "bytes": 1233,
+      "sha256": "231f60ed708190483690b93189e4c89fd6ad07c3d421651ea31bd87e27d7dfa7"
+    },
+    {
+      "path": "ownership-preflight.json",
+      "bytes": 4039,
+      "sha256": "d0097a55adfafd712014202587534d118178802e0a2a1abe8b013b30cda252c5"
+    },
+    {
+      "path": "publication-workflow-preflight.original.json",
+      "bytes": 25133,
+      "sha256": "71b717ba5108152ce906806d0aa682fe5a14fc9068d0680fec57361045839b29"
+    },
+    {
+      "path": "service-baseline01-producer.py",
+      "bytes": 2655,
+      "sha256": "84bd1f388ceafef2d5baa5093278ae6adaae97d2c6e4ea16067075b91163583f"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorAccessDenied/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorAccessDenied/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorAliasIdentity/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorAliasIdentity/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__action_context/main.cherri",
+      "bytes": 55,
+      "sha256": "6dc977f6036935963393758451264f407ce0ebe03d2b127084879f8cc9d49608"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__action_context/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__binding_context/main.cherri",
+      "bytes": 58,
+      "sha256": "7c0cf43319e528eaf4e80687524b446cb4934cd1f9fdd1124aac46413f428605"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__binding_context/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__caller_same_name/main.cherri",
+      "bytes": 84,
+      "sha256": "7868a7a2ae3ccbceda2abd46103efdc09549c06c47950f9641f79298fe05202c"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__caller_same_name/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__default_slot/main.cherri",
+      "bytes": 54,
+      "sha256": "b6e2bc7f3926e22a62473fd4ff40f7ec2f81af294e1a33c621cfdddbaa21c807"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__default_slot/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__function_context/main.cherri",
+      "bytes": 48,
+      "sha256": "2acece5dbaf7b13cb01503cd195d92a096ddbaad20fe92356a261e4586b16600"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__function_context/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__function_incomplete/main.cherri",
+      "bytes": 55,
+      "sha256": "3730f201941f4baf18cf72a84c204368a09f5fd11625282255b76fbda556e435"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__function_incomplete/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__named_context/main.cherri",
+      "bytes": 69,
+      "sha256": "2382d1cf1216a31022dc7fc2927ac640252e13f6b6c337d729bb35fa1466e908"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__named_context/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified/main.cherri",
+      "bytes": 53,
+      "sha256": "d88deefa863ccf6a4c8b31168152e1603c80b557ab071f135a90b75b2ea81de9"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified_mid_token/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified_mid_token/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified_whitespace/main.cherri",
+      "bytes": 57,
+      "sha256": "53fdc1b43f901a1d84db875217b9d276d7b3c8d3984182d3be0ccd35e1c5172a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified_whitespace/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__uppercase_alias/main.cherri",
+      "bytes": 91,
+      "sha256": "f979b1d2b86d701e2cee8580a06158f60606ec70846c2ecc03ee9e8863d6c6ad"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__uppercase_alias/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__contextual/main.cherri",
+      "bytes": 52,
+      "sha256": "cfc85ad3f2e51dcec33f54dee56736b265f91a2b93ac64f6282414a2356c49fd"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__contextual/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__named_action/main.cherri",
+      "bytes": 58,
+      "sha256": "2609120b86cb427f3ffeb3d5a7f31f2e604b89971c3749f6e544546b8b749e7e"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__named_action/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__qualified/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__qualified/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__qualified_empty/main.cherri",
+      "bytes": 58,
+      "sha256": "179d5777505d9301f357776552fb0ecebc6ec66c1c72a2233d0465b089b59def"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__qualified_empty/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__type_annotation/main.cherri",
+      "bytes": 61,
+      "sha256": "738a9e4a23bec2afc24bdcdb758822ece43763ba94956199611661a91f734854"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__type_annotation/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__unicode/main.cherri",
+      "bytes": 61,
+      "sha256": "e04050e9d5e9150678fb16b7cfe4c24399242d77dc7a6c4f5c239def6c04845b"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__unicode/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__value_type_token/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__value_type_token/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__namespace/main.cherri",
+      "bytes": 42,
+      "sha256": "1e80cc2dfe981ad059b800f89dcf494f0cd13c4e35c2e83a95f8ca6671922d86"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__namespace/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__namespace_mid_token/main.cherri",
+      "bytes": 46,
+      "sha256": "37793a55f0226b24d9961a02b5c4c128df532b6fb5901667242797ff279a05e2"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__namespace_mid_token/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__type/main.cherri",
+      "bytes": 57,
+      "sha256": "e467071c98c98b80e3cdfa0b09a52bd486b60da5a86c6a05d176b0ebee3e70ae"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__type/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__type_mid_token/main.cherri",
+      "bytes": 61,
+      "sha256": "738a9e4a23bec2afc24bdcdb758822ece43763ba94956199611661a91f734854"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__type_mid_token/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorOverlayAndDisk/main.cherri",
+      "bytes": 52,
+      "sha256": "cfc85ad3f2e51dcec33f54dee56736b265f91a2b93ac64f6282414a2356c49fd"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorOverlayAndDisk/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorReadonlyDomains/main.cherri",
+      "bytes": 52,
+      "sha256": "cfc85ad3f2e51dcec33f54dee56736b265f91a2b93ac64f6282414a2356c49fd"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorReadonlyDomains/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__binding_shadow/main.cherri",
+      "bytes": 89,
+      "sha256": "c7441d4558e2e0e6902b2f9c4caacd2633ada8112062ef7418000da63ed159e3"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__binding_shadow/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__comment/main.cherri",
+      "bytes": 64,
+      "sha256": "f25fc3e73fa2c3eebe129c771227e9847ef83c5333678ecb7568d2aef49902ec"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__comment/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__fstring_literal/main.cherri",
+      "bytes": 63,
+      "sha256": "daad52cb6c0921c03f9400fa3156bed0a499fdac604f5de5d304f0d59402814d"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__fstring_literal/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__invalid_domain/main.cherri",
+      "bytes": 92,
+      "sha256": "549ab2a4f47a892baaf634ff2ba8ada4c6aa76e1a4d48c5674838dcd36888e33"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__invalid_domain/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__literal/main.cherri",
+      "bytes": 58,
+      "sha256": "dd029bd79353798398b321ab27237b1cbc5cdfebfc4732d8f0366094c8ccf733"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__literal/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__non_enum_argument/main.cherri",
+      "bytes": 55,
+      "sha256": "ac3529080faf804e989efc207290f6c6c84967b9423f864e14e5417358fc28b3"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__non_enum_argument/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__parameter_shadow/main.cherri",
+      "bytes": 85,
+      "sha256": "f5751a932c5a6e648f197d72c89fa6e7ce96980764416203070ab204b9181034"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__parameter_shadow/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__record_key/main.cherri",
+      "bytes": 64,
+      "sha256": "4ebafa8532e77dad2b738ae538005c1aa6bab3760979917735fb62f6b1e72792"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__record_key/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__transitive_alias/main.cherri",
+      "bytes": 62,
+      "sha256": "8df46ff26b152dddec4cab73e2abd872b3a8b4ce7aa1fe9a256a48d3e8433fa1"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__transitive_alias/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_alias/main.cherri",
+      "bytes": 58,
+      "sha256": "a34bb05274c3eca409a5d7300ac07a6681ceaa3530785fb28a51fe321b0a72e4"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_alias/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_enum/main.cherri",
+      "bytes": 59,
+      "sha256": "6bb87d2661f8e12d7bb8640e74a2a1ee6ec169c435dd84ff39cc2aca039f4696"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_enum/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_member/main.cherri",
+      "bytes": 60,
+      "sha256": "a83b841eca01f003ae86a9b3cb4961896dcbaaaa43016bb0c0ab886ae470ead0"
+    },
+    {
+      "path": "service-baseline01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_member/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-baseline01/receipt.json",
+      "bytes": 3730,
+      "sha256": "927dc8edcf37b1094c02091e7e91fb92752f52d1143ba43dcb174909a81ef972"
+    },
+    {
+      "path": "service-baseline01/source-inputs.tar.gz",
+      "bytes": 46105,
+      "sha256": "18f0af21dce5a19dd9056c3b6939a07ea78192fdfd26e36b16397c13252938e6"
+    },
+    {
+      "path": "service-baseline01/source-manifest.json",
+      "bytes": 1275,
+      "sha256": "add6a8a03f760685f7236fde35c6ff594985dbd3498cdbcdc0bdca61bb16f5db"
+    },
+    {
+      "path": "service-baseline01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "service-baseline01/stdout.jsonl",
+      "bytes": 47842,
+      "sha256": "7d8c7fbfba1a8aa9cfec850b6f107e57981efd9b4e88d9728cbbe1e1b0c1378c"
+    },
+    {
+      "path": "service-candidate01-producer.py",
+      "bytes": 2700,
+      "sha256": "1919d112a4a916b74aca8a1b3ab1e008bac5b36ee70e8be5f58019e938946e79"
+    },
+    {
+      "path": "service-candidate01-shared.patch",
+      "bytes": 1419,
+      "sha256": "7aac722fc1141a09eabf3aa265b2bc73efc3b034d890275f4d2780b40a58b182"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorAccessDenied/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorAccessDenied/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorAliasIdentity/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorAliasIdentity/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__action_context/main.cherri",
+      "bytes": 55,
+      "sha256": "6dc977f6036935963393758451264f407ce0ebe03d2b127084879f8cc9d49608"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__action_context/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__binding_context/main.cherri",
+      "bytes": 58,
+      "sha256": "7c0cf43319e528eaf4e80687524b446cb4934cd1f9fdd1124aac46413f428605"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__binding_context/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__caller_same_name/main.cherri",
+      "bytes": 84,
+      "sha256": "7868a7a2ae3ccbceda2abd46103efdc09549c06c47950f9641f79298fe05202c"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__caller_same_name/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__default_slot/main.cherri",
+      "bytes": 54,
+      "sha256": "b6e2bc7f3926e22a62473fd4ff40f7ec2f81af294e1a33c621cfdddbaa21c807"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__default_slot/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__function_context/main.cherri",
+      "bytes": 48,
+      "sha256": "2acece5dbaf7b13cb01503cd195d92a096ddbaad20fe92356a261e4586b16600"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__function_context/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__function_incomplete/main.cherri",
+      "bytes": 55,
+      "sha256": "3730f201941f4baf18cf72a84c204368a09f5fd11625282255b76fbda556e435"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__function_incomplete/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__named_context/main.cherri",
+      "bytes": 69,
+      "sha256": "2382d1cf1216a31022dc7fc2927ac640252e13f6b6c337d729bb35fa1466e908"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__named_context/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified/main.cherri",
+      "bytes": 53,
+      "sha256": "d88deefa863ccf6a4c8b31168152e1603c80b557ab071f135a90b75b2ea81de9"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified_mid_token/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified_mid_token/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified_whitespace/main.cherri",
+      "bytes": 57,
+      "sha256": "53fdc1b43f901a1d84db875217b9d276d7b3c8d3984182d3be0ccd35e1c5172a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified_whitespace/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__uppercase_alias/main.cherri",
+      "bytes": 91,
+      "sha256": "f979b1d2b86d701e2cee8580a06158f60606ec70846c2ecc03ee9e8863d6c6ad"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__uppercase_alias/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__contextual/main.cherri",
+      "bytes": 52,
+      "sha256": "cfc85ad3f2e51dcec33f54dee56736b265f91a2b93ac64f6282414a2356c49fd"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__contextual/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__named_action/main.cherri",
+      "bytes": 58,
+      "sha256": "2609120b86cb427f3ffeb3d5a7f31f2e604b89971c3749f6e544546b8b749e7e"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__named_action/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__qualified/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__qualified/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__qualified_empty/main.cherri",
+      "bytes": 58,
+      "sha256": "179d5777505d9301f357776552fb0ecebc6ec66c1c72a2233d0465b089b59def"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__qualified_empty/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__type_annotation/main.cherri",
+      "bytes": 61,
+      "sha256": "738a9e4a23bec2afc24bdcdb758822ece43763ba94956199611661a91f734854"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__type_annotation/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__unicode/main.cherri",
+      "bytes": 61,
+      "sha256": "e04050e9d5e9150678fb16b7cfe4c24399242d77dc7a6c4f5c239def6c04845b"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__unicode/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__value_type_token/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__value_type_token/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__namespace/main.cherri",
+      "bytes": 42,
+      "sha256": "1e80cc2dfe981ad059b800f89dcf494f0cd13c4e35c2e83a95f8ca6671922d86"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__namespace/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__namespace_mid_token/main.cherri",
+      "bytes": 46,
+      "sha256": "37793a55f0226b24d9961a02b5c4c128df532b6fb5901667242797ff279a05e2"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__namespace_mid_token/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__type/main.cherri",
+      "bytes": 57,
+      "sha256": "e467071c98c98b80e3cdfa0b09a52bd486b60da5a86c6a05d176b0ebee3e70ae"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__type/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__type_mid_token/main.cherri",
+      "bytes": 61,
+      "sha256": "738a9e4a23bec2afc24bdcdb758822ece43763ba94956199611661a91f734854"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__type_mid_token/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorOverlayAndDisk/main.cherri",
+      "bytes": 52,
+      "sha256": "cfc85ad3f2e51dcec33f54dee56736b265f91a2b93ac64f6282414a2356c49fd"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorOverlayAndDisk/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorReadonlyDomains/main.cherri",
+      "bytes": 52,
+      "sha256": "cfc85ad3f2e51dcec33f54dee56736b265f91a2b93ac64f6282414a2356c49fd"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorReadonlyDomains/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__binding_shadow/main.cherri",
+      "bytes": 89,
+      "sha256": "c7441d4558e2e0e6902b2f9c4caacd2633ada8112062ef7418000da63ed159e3"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__binding_shadow/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__comment/main.cherri",
+      "bytes": 64,
+      "sha256": "f25fc3e73fa2c3eebe129c771227e9847ef83c5333678ecb7568d2aef49902ec"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__comment/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__fstring_literal/main.cherri",
+      "bytes": 63,
+      "sha256": "daad52cb6c0921c03f9400fa3156bed0a499fdac604f5de5d304f0d59402814d"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__fstring_literal/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__invalid_domain/main.cherri",
+      "bytes": 92,
+      "sha256": "549ab2a4f47a892baaf634ff2ba8ada4c6aa76e1a4d48c5674838dcd36888e33"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__invalid_domain/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__literal/main.cherri",
+      "bytes": 58,
+      "sha256": "dd029bd79353798398b321ab27237b1cbc5cdfebfc4732d8f0366094c8ccf733"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__literal/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__non_enum_argument/main.cherri",
+      "bytes": 55,
+      "sha256": "ac3529080faf804e989efc207290f6c6c84967b9423f864e14e5417358fc28b3"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__non_enum_argument/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__parameter_shadow/main.cherri",
+      "bytes": 85,
+      "sha256": "f5751a932c5a6e648f197d72c89fa6e7ce96980764416203070ab204b9181034"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__parameter_shadow/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__record_key/main.cherri",
+      "bytes": 64,
+      "sha256": "4ebafa8532e77dad2b738ae538005c1aa6bab3760979917735fb62f6b1e72792"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__record_key/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__transitive_alias/main.cherri",
+      "bytes": 62,
+      "sha256": "8df46ff26b152dddec4cab73e2abd872b3a8b4ce7aa1fe9a256a48d3e8433fa1"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__transitive_alias/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_alias/main.cherri",
+      "bytes": 58,
+      "sha256": "a34bb05274c3eca409a5d7300ac07a6681ceaa3530785fb28a51fe321b0a72e4"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_alias/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_enum/main.cherri",
+      "bytes": 59,
+      "sha256": "6bb87d2661f8e12d7bb8640e74a2a1ee6ec169c435dd84ff39cc2aca039f4696"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_enum/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_member/main.cherri",
+      "bytes": 60,
+      "sha256": "a83b841eca01f003ae86a9b3cb4961896dcbaaaa43016bb0c0ab886ae470ead0"
+    },
+    {
+      "path": "service-candidate01/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_member/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate01/receipt.json",
+      "bytes": 2317,
+      "sha256": "550c42f5e47e6074dbcc75e65cd722c660765f0d4158ce78fcbe20ccd8c2e3a7"
+    },
+    {
+      "path": "service-candidate01/source-inputs.tar.gz",
+      "bytes": 48920,
+      "sha256": "08752c9a938d76a69143e7344d1389a48c4b3a3da8dff093e0276084d7309394"
+    },
+    {
+      "path": "service-candidate01/source-manifest.json",
+      "bytes": 1390,
+      "sha256": "aca96c02580026424f313ca4c835c094b162e73dbfd575de6e5c8a9f2f30d7f1"
+    },
+    {
+      "path": "service-candidate01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "service-candidate01/stdout.jsonl",
+      "bytes": 41064,
+      "sha256": "0d628979f4f5d83a2fcfd955975c3a7e372f6330b5b6525ac8eaabf07b747415"
+    },
+    {
+      "path": "service-candidate02-producer.py",
+      "bytes": 3060,
+      "sha256": "289470843e8a5f7c7bdf09f2625034104b02d61deb3bf7041ba972812b1fecb6"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorAccessDenied/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorAccessDenied/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorAliasIdentity/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorAliasIdentity/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__action_context/main.cherri",
+      "bytes": 55,
+      "sha256": "6dc977f6036935963393758451264f407ce0ebe03d2b127084879f8cc9d49608"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__action_context/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__binding_context/main.cherri",
+      "bytes": 58,
+      "sha256": "7c0cf43319e528eaf4e80687524b446cb4934cd1f9fdd1124aac46413f428605"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__binding_context/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__caller_same_name/main.cherri",
+      "bytes": 84,
+      "sha256": "7868a7a2ae3ccbceda2abd46103efdc09549c06c47950f9641f79298fe05202c"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__caller_same_name/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__default_slot/main.cherri",
+      "bytes": 54,
+      "sha256": "b6e2bc7f3926e22a62473fd4ff40f7ec2f81af294e1a33c621cfdddbaa21c807"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__default_slot/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__function_context/main.cherri",
+      "bytes": 48,
+      "sha256": "2acece5dbaf7b13cb01503cd195d92a096ddbaad20fe92356a261e4586b16600"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__function_context/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__function_incomplete/main.cherri",
+      "bytes": 55,
+      "sha256": "3730f201941f4baf18cf72a84c204368a09f5fd11625282255b76fbda556e435"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__function_incomplete/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__named_context/main.cherri",
+      "bytes": 69,
+      "sha256": "2382d1cf1216a31022dc7fc2927ac640252e13f6b6c337d729bb35fa1466e908"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__named_context/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified/main.cherri",
+      "bytes": 53,
+      "sha256": "d88deefa863ccf6a4c8b31168152e1603c80b557ab071f135a90b75b2ea81de9"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified_mid_token/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified_mid_token/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified_whitespace/main.cherri",
+      "bytes": 57,
+      "sha256": "53fdc1b43f901a1d84db875217b9d276d7b3c8d3984182d3be0ccd35e1c5172a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__qualified_whitespace/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__uppercase_alias/main.cherri",
+      "bytes": 91,
+      "sha256": "f979b1d2b86d701e2cee8580a06158f60606ec70846c2ecc03ee9e8863d6c6ad"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorCompletions__uppercase_alias/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorDefiningNativeDomain/main.cherri",
+      "bytes": 52,
+      "sha256": "cfc85ad3f2e51dcec33f54dee56736b265f91a2b93ac64f6282414a2356c49fd"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorDefiningNativeDomain/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__alias_type/main.cherri",
+      "bytes": 92,
+      "sha256": "0d245941ee4a7a017c4a3c30ed7bcedb9bf1b69012003bff350487cea4f41f67"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__alias_type/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__contextual/main.cherri",
+      "bytes": 52,
+      "sha256": "cfc85ad3f2e51dcec33f54dee56736b265f91a2b93ac64f6282414a2356c49fd"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__contextual/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__function_type/main.cherri",
+      "bytes": 114,
+      "sha256": "d52c6f1e7ac3eda269a63a641c9781d1717181673795926263b2ba1b5f1e50a9"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__function_type/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__interpolation/main.cherri",
+      "bytes": 66,
+      "sha256": "166631cfe7f69a4f41c13c4bdb32bc3b984d1764de6eb42a34328ba6e37eafeb"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__interpolation/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__named_action/main.cherri",
+      "bytes": 58,
+      "sha256": "2609120b86cb427f3ffeb3d5a7f31f2e604b89971c3749f6e544546b8b749e7e"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__named_action/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__qualified/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__qualified/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__qualified_empty/main.cherri",
+      "bytes": 58,
+      "sha256": "179d5777505d9301f357776552fb0ecebc6ec66c1c72a2233d0465b089b59def"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__qualified_empty/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__type_annotation/main.cherri",
+      "bytes": 61,
+      "sha256": "738a9e4a23bec2afc24bdcdb758822ece43763ba94956199611661a91f734854"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__type_annotation/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__unicode/main.cherri",
+      "bytes": 61,
+      "sha256": "e04050e9d5e9150678fb16b7cfe4c24399242d77dc7a6c4f5c239def6c04845b"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__unicode/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__value_type_token/main.cherri",
+      "bytes": 56,
+      "sha256": "0aaa2fdd8cf7b0b59678ee957d549f9cc5394cbc1a66633fe2e9fc0e7cc3b16f"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorHoverDefinition__value_type_token/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__namespace/main.cherri",
+      "bytes": 42,
+      "sha256": "1e80cc2dfe981ad059b800f89dcf494f0cd13c4e35c2e83a95f8ca6671922d86"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__namespace/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__namespace_mid_token/main.cherri",
+      "bytes": 46,
+      "sha256": "37793a55f0226b24d9961a02b5c4c128df532b6fb5901667242797ff279a05e2"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__namespace_mid_token/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__type/main.cherri",
+      "bytes": 57,
+      "sha256": "e467071c98c98b80e3cdfa0b09a52bd486b60da5a86c6a05d176b0ebee3e70ae"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__type/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__type_mid_token/main.cherri",
+      "bytes": 61,
+      "sha256": "738a9e4a23bec2afc24bdcdb758822ece43763ba94956199611661a91f734854"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorNamespaceAndType__type_mid_token/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorOverlayAndDisk/main.cherri",
+      "bytes": 52,
+      "sha256": "cfc85ad3f2e51dcec33f54dee56736b265f91a2b93ac64f6282414a2356c49fd"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorOverlayAndDisk/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorReadonlyDomains/main.cherri",
+      "bytes": 52,
+      "sha256": "cfc85ad3f2e51dcec33f54dee56736b265f91a2b93ac64f6282414a2356c49fd"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorReadonlyDomains/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__binding_shadow/main.cherri",
+      "bytes": 89,
+      "sha256": "c7441d4558e2e0e6902b2f9c4caacd2633ada8112062ef7418000da63ed159e3"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__binding_shadow/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__comment/main.cherri",
+      "bytes": 64,
+      "sha256": "f25fc3e73fa2c3eebe129c771227e9847ef83c5333678ecb7568d2aef49902ec"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__comment/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__fstring_literal/main.cherri",
+      "bytes": 63,
+      "sha256": "daad52cb6c0921c03f9400fa3156bed0a499fdac604f5de5d304f0d59402814d"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__fstring_literal/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__invalid_domain/main.cherri",
+      "bytes": 92,
+      "sha256": "549ab2a4f47a892baaf634ff2ba8ada4c6aa76e1a4d48c5674838dcd36888e33"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__invalid_domain/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__literal/main.cherri",
+      "bytes": 58,
+      "sha256": "dd029bd79353798398b321ab27237b1cbc5cdfebfc4732d8f0366094c8ccf733"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__literal/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__non_enum_argument/main.cherri",
+      "bytes": 55,
+      "sha256": "ac3529080faf804e989efc207290f6c6c84967b9423f864e14e5417358fc28b3"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__non_enum_argument/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__parameter_shadow/main.cherri",
+      "bytes": 85,
+      "sha256": "f5751a932c5a6e648f197d72c89fa6e7ce96980764416203070ab204b9181034"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__parameter_shadow/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__record_key/main.cherri",
+      "bytes": 64,
+      "sha256": "4ebafa8532e77dad2b738ae538005c1aa6bab3760979917735fb62f6b1e72792"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__record_key/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__transitive_alias/main.cherri",
+      "bytes": 62,
+      "sha256": "8df46ff26b152dddec4cab73e2abd872b3a8b4ce7aa1fe9a256a48d3e8433fa1"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__transitive_alias/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_alias/main.cherri",
+      "bytes": 58,
+      "sha256": "a34bb05274c3eca409a5d7300ac07a6681ceaa3530785fb28a51fe321b0a72e4"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_alias/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_enum/main.cherri",
+      "bytes": 59,
+      "sha256": "6bb87d2661f8e12d7bb8640e74a2a1ee6ec169c435dd84ff39cc2aca039f4696"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_enum/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_member/main.cherri",
+      "bytes": 60,
+      "sha256": "a83b841eca01f003ae86a9b3cb4961896dcbaaaa43016bb0c0ab886ae470ead0"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorSafety__unknown_member/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorTransitiveContext/main.cherri",
+      "bytes": 52,
+      "sha256": "cfc85ad3f2e51dcec33f54dee56736b265f91a2b93ac64f6282414a2356c49fd"
+    },
+    {
+      "path": "service-candidate02/actual-service-inputs/TestNEXTModuleEnumEditorTransitiveContext/module-cafe.cherri",
+      "bytes": 356,
+      "sha256": "5d39698c5146bfe646093251be1b599e9674d28aa1ae29c80314f610c359b26a"
+    },
+    {
+      "path": "service-candidate02/receipt.json",
+      "bytes": 3360,
+      "sha256": "a09cc5ed71e3e341d0d3cfc2bf7339e8cb5cee9214f84549278b7dcac5cb0b3e"
+    },
+    {
+      "path": "service-candidate02/source-inputs.tar.gz",
+      "bytes": 58992,
+      "sha256": "feec1ef5c842f2a1931cfd85c57e8d3364217894cc7be9bdba92b461ddc6ee2f"
+    },
+    {
+      "path": "service-candidate02/source-manifest.json",
+      "bytes": 2473,
+      "sha256": "b6cb758bc3d85c943291cb9c2514d14487b41fb4185c966d482e90953822ccf4"
+    },
+    {
+      "path": "service-candidate02/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "service-candidate02/stdout.jsonl",
+      "bytes": 97705,
+      "sha256": "c00490e85487cda3c5f3c24358e6962eb500645030e76dc0adf76fe9b76fe89a"
+    },
+    {
+      "path": "service-context-diagnostic01-producer.original.py",
+      "bytes": 2706,
+      "sha256": "7b1c61fe965de159bfefe60f45ff77b4dbe59cdb67f78710199539dd50cd2e66"
+    },
+    {
+      "path": "service-context-diagnostic01/diagnostic-test.original.go",
+      "bytes": 1157,
+      "sha256": "305964bf4522a01806567974d2566e493a389c25558f8d9a307832437539bdb2"
+    },
+    {
+      "path": "service-context-diagnostic01/receipt.json",
+      "bytes": 661,
+      "sha256": "d453125efa8574bb3b11685bd5dffc4bfcd13f7c87262b4a98aad9a8d0ed76c7"
+    },
+    {
+      "path": "service-context-diagnostic01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "service-context-diagnostic01/stdout.jsonl",
+      "bytes": 11269,
+      "sha256": "983e3bdaa3a6d2070338da25bb7966e4deb958c443d2c955e392472b2ed5797b"
+    },
+    {
+      "path": "service-context-repair02/diagnostic-retired-from-product.go",
+      "bytes": 1157,
+      "sha256": "305964bf4522a01806567974d2566e493a389c25558f8d9a307832437539bdb2"
+    },
+    {
+      "path": "service-context-repair02/helper-after.go",
+      "bytes": 17443,
+      "sha256": "d5fa23bff076e8af0e2b5feb4b98d9b747bc3ddd599c90e8c85b354b7561ba96"
+    },
+    {
+      "path": "service-context-repair02/helper-before.go",
+      "bytes": 16820,
+      "sha256": "4c0ab897743c4df9fa4d0603890474ea4fcdea2b9b28d6bc8743ac6eaa25b146"
+    },
+    {
+      "path": "service-context-repair02/helper.patch",
+      "bytes": 1251,
+      "sha256": "39936c327b73b05a49e07bd29a2a69cd167b69bc9125fb586b947a9734f200fc"
+    },
+    {
+      "path": "service-context-repair02/test-after.go",
+      "bytes": 15339,
+      "sha256": "1648fe889ff53e1a1e749638910acff6538b5aa8733a1b5b88ff8fc80be54b74"
+    },
+    {
+      "path": "service-context-repair02/test-before.go",
+      "bytes": 14887,
+      "sha256": "adb5f4dcc356de3e1c023c6a68b373d8ce11f632956541f7ef5de8c74dc4eb14"
+    },
+    {
+      "path": "service-context-repair02/test.patch",
+      "bytes": 867,
+      "sha256": "9ab141bbf7253db30a8feb8657ecb613cf6ae5273b006cd94102f7fd8ca7a432"
+    },
+    {
+      "path": "service-test-oracle-correction01/after.go",
+      "bytes": 14887,
+      "sha256": "adb5f4dcc356de3e1c023c6a68b373d8ce11f632956541f7ef5de8c74dc4eb14"
+    },
+    {
+      "path": "service-test-oracle-correction01/before.go",
+      "bytes": 14574,
+      "sha256": "65228f82722416fc778d0b6117306d839abb03d1d7b8486f023daf8dfa61209c"
+    },
+    {
+      "path": "service-test-oracle-correction01/receipt.json",
+      "bytes": 605,
+      "sha256": "5712f5a25a5710349d936ff81a7f14896fe3b6f7052e06487870090b93f4e48a"
+    },
+    {
+      "path": "service-test-oracle-correction01/test-only.patch",
+      "bytes": 754,
+      "sha256": "7786faadc12a59cbc7e03c29c88e99dea6f5dfcad17fe90bd0aa4e184095bd59"
+    },
+    {
+      "path": "source-edit-guard-01.json",
+      "bytes": 239,
+      "sha256": "c5da76c681aac132ecb0dd8ffd512d89a610f4a4288c0db47c5cbd081d5bc4c8"
+    }
+  ]
+}

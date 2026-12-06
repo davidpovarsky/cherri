@@ -126,7 +126,12 @@ func (a *Analyzer) defineModuleImport(scope *Scope, declaration *syntax.ImportDe
 			}
 		case *syntax.ActionDecl:
 			if action, ok := child.registry.LookupAction(exported.Name); ok {
-				registerAction(declaration.Alias+"."+exported.Name, action)
+				copy := *action
+				copy.Parameters = append([]schema.ParameterSchema(nil), action.Parameters...)
+				for index := range copy.Parameters {
+					copy.Parameters[index].EnumName = a.importEnumDomain(child, copy.Parameters[index].EnumName)
+				}
+				registerAction(declaration.Alias+"."+exported.Name, &copy)
 			}
 		}
 	}

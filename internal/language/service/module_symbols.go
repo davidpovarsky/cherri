@@ -375,6 +375,9 @@ func (s *Service) DefinitionLocation(uri string, line, column int) *DefinitionRe
 	if doc == nil {
 		return nil
 	}
+	if target, matched := moduleEnumDefinition(doc, line, column); matched {
+		return target
+	}
 	if target, _ := moduleFunctionAt(doc, line, column); target != nil {
 		module := target.module
 		if module.Migrated || module.Builtin != "" || strings.HasPrefix(module.Key, "builtin:") ||

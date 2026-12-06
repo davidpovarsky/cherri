@@ -1,0 +1,62 @@
+{
+  "internal/language/analysis/module_enums.go": {
+    "sha256": "463bfcb76616ab049363d73513a2ae3ab85b1f336995e2d3d5c9d9ae91c50559",
+    "bytes": 10660,
+    "kind": "production"
+  },
+  "internal/language/analysis/enums.go": {
+    "sha256": "3df20ef59ce1b0a4b98b99158cec55244bc110fbb7a381038d1939caef369c69",
+    "bytes": 4972,
+    "kind": "production"
+  },
+  "internal/language/analysis/analyzer.go": {
+    "sha256": "e1df74e4253c247e9233d5fa88e155551b828e80de246cb36197c43e9f0549ab",
+    "bytes": 77414,
+    "kind": "production"
+  },
+  "internal/language/analysis/function_arguments.go": {
+    "sha256": "db6761f8595a98caf268682281e9d59721f719edac3f46325ec13fe766ffbae1",
+    "bytes": 4171,
+    "kind": "production"
+  },
+  "internal/language/analysis/module_imports.go": {
+    "sha256": "7485ee8bc507f99e59ababdf589d1e487eeab5aea0aaad5fe2726be8b9fec620",
+    "bytes": 5796,
+    "kind": "production"
+  },
+  "internal/language/service/module_enums.go": {
+    "sha256": "d5fa23bff076e8af0e2b5feb4b98d9b747bc3ddd599c90e8c85b354b7561ba96",
+    "bytes": 17443,
+    "kind": "production"
+  },
+  "internal/language/service/service.go": {
+    "sha256": "cf8fd661d085784bdd04a161bea2024b7735f1c745a95374483784e9231fd6ba",
+    "bytes": 33703,
+    "kind": "production"
+  },
+  "internal/language/service/module_symbols.go": {
+    "sha256": "3cd4c550ed97b1d6560f22999de614c886a5bcbca041efa7469f0d5e60bc66e5",
+    "bytes": 18747,
+    "kind": "production"
+  },
+  "p15_imported_module_enums_test.go": {
+    "sha256": "8ec213b7092c14bd3c54c30865a37b6f05e8530467153d2a36f2478d5fcfc2ff",
+    "bytes": 11455,
+    "kind": "test"
+  },
+  "p15_imported_module_enums_native_test.go": {
+    "sha256": "bd42276f70b86e691b764dda2d53e3dc634997b287055626c130ce49762dadc5",
+    "bytes": 1561,
+    "kind": "test"
+  },
+  "internal/language/service/p15_module_enums_test.go": {
+    "sha256": "bd6d282fb832841be958a42b14b2aefaf7073b60470bc9ffd9b18d69c2d72378",
+    "bytes": 15619,
+    "kind": "test"
+  },
+  "internal/language/service/p15_module_enums_edges_test.go": {
+    "sha256": "c80fd1e711017371c6052f4c941e611ec65ddf82c2dc75fcca7de731e5ebd46b",
+    "bytes": 3447,
+    "kind": "test"
+  }
+}
