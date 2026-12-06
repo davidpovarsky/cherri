@@ -1,0 +1,47 @@
+// Import and editor observation only. Never execute this synthetic shortcut.
+// New original source; no provider, account, storage, clipboard or network actions.
+text("ANCHOR_CARD_01_TOP")
+text("ANCHOR_CARD_02")
+text("ANCHOR_CARD_03")
+text("ANCHOR_CARD_04 שלום — תמונת עורך 🧭")
+text("ANCHOR_CARD_05")
+let inspectorNumber = number(2)
+if inspectorNumber == 2 {
+    text("ANCHOR_CARD_06_IF")
+    text("ANCHOR_CARD_07")
+} else {
+    text("ANCHOR_CARD_08_OTHERWISE")
+    text("ANCHOR_CARD_09")
+}
+text("ANCHOR_CARD_10")
+text("Repeated identical card")
+text("Repeated identical card")
+text("ANCHOR_CARD_11")
+text("ANCHOR_CARD_12")
+repeat 2 {
+    text("ANCHOR_CARD_13_REPEAT")
+    text("ANCHOR_CARD_14")
+    if inspectorNumber == 2 {
+        text("ANCHOR_CARD_15_NESTED")
+    } else {
+        text("ANCHOR_CARD_16_NESTED_OTHERWISE")
+    }
+}
+text("ANCHOR_CARD_17")
+text("ANCHOR_CARD_18")
+menu("ANCHOR_MENU בחירה") {
+    case "ANCHOR_ALPHA" {
+        text("ANCHOR_CARD_19_MENU_ALPHA")
+        text("ANCHOR_CARD_20")
+    }
+    case "ANCHOR_BETA" {
+        text("ANCHOR_CARD_21_MENU_BETA")
+        text("ANCHOR_CARD_22")
+    }
+}
+text("ANCHOR_CARD_23")
+text("ANCHOR_CARD_24")
+text("ANCHOR_CARD_25")
+text("ANCHOR_CARD_26")
+text("ANCHOR_CARD_27")
+text("ANCHOR_CARD_28_BOTTOM")
