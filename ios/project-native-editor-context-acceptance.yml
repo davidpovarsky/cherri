@@ -9,12 +9,15 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: CherriTests/CherriNativeEditorContextTests.swift
+      - path: CherriTests/CherriSourceSelectionDeliveryTests.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriNativeEditorContextTests
         SWIFT_VERSION: "5.0"
     dependencies:
       - target: Cherri
+      - package: CodeEditorView
+        product: CodeEditorView
 
 schemes:
   CherriNativeEditorContextAcceptance:

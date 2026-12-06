@@ -29,14 +29,29 @@ struct CherriSourceNavigation {
     let column: Int
 
     let messageOverride: String?
+    let owner: Owner?
+    let authorizesReveal: (@MainActor () -> Bool)?
+
+    struct Owner: Equatable {
+        let documentID: UUID
+        let languageOwnerID: UUID
+    }
 
     init(source: String, selection: NSRange, line: Int, column: Int,
-         messageOverride: String? = nil) {
+         messageOverride: String? = nil, owner: Owner? = nil,
+         authorizesReveal: (@MainActor () -> Bool)? = nil) {
         self.source = source
         self.selection = selection
         self.line = line
         self.column = column
         self.messageOverride = messageOverride
+        self.owner = owner
+        self.authorizesReveal = authorizesReveal
+    }
+
+    func owned(by owner: Owner, authorizesReveal: @escaping @MainActor () -> Bool) -> Self {
+        Self(source: source, selection: selection, line: line, column: column,
+             messageOverride: messageOverride, owner: owner, authorizesReveal: authorizesReveal)
     }
 
     enum Failure: Error, Equatable {
@@ -127,6 +142,8 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
     let source: String
     var nativeEditorDocumentID: UUID? = nil
     var onNativeEditorResolved: ((UITextView) -> Void)? = nil
+    var selectionDelivery: CherriSourceSelectionDelivery? = nil
+    var nativeEditorOwner: CherriSourceNavigation.Owner? = nil
     let completed: (UUID, Bool) -> Void
 
     func makeUIView(context: Context) -> Anchor {
@@ -142,6 +159,8 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
         view.documentID = nativeEditorDocumentID
         view.resolved = onNativeEditorResolved
         view.completed = completed
+        view.nativeEditorOwner = nativeEditorOwner
+        view.selectionDelivery = selectionDelivery
         if onNativeEditorResolved == nil { view.resetResolution() }
         view.scheduleResolution()
         view.scheduleReveal()
@@ -153,6 +172,16 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
         var documentID: UUID?
         var resolved: ((UITextView) -> Void)?
         var completed: ((UUID, Bool) -> Void)?
+        var nativeEditorOwner: CherriSourceNavigation.Owner?
+        var selectionDelivery: CherriSourceSelectionDelivery? {
+            didSet {
+                if oldValue !== selectionDelivery {
+                    oldValue?.detach(from: self)
+                    scheduledDelivery = nil
+                }
+            }
+        }
+        private var scheduledDelivery: CherriSourceSelectionDelivery.Ticket?
         private var scheduledID: UUID?
         private var completedID: UUID?
         private var resolutionScheduled = false
@@ -163,7 +192,10 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
 
         override func didMoveToWindow() {
             super.didMoveToWindow()
-            if window == nil { resetResolution() }
+            if window == nil {
+                resetResolution()
+                selectionDelivery?.detach(from: self)
+            }
             scheduleResolution()
             scheduleReveal()
         }
@@ -196,7 +228,43 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
             }
         }
 
+        func selectionWasDelivered(_ delivery: CherriSourceSelectionDelivery) {
+            guard selectionDelivery === delivery, let navigation,
+                  navigation.id != completedID, let ticket = delivery.ticket,
+                  scheduledDelivery != ticket,
+                  documentID == nativeEditorOwner?.documentID,
+                  let editor = delivery.nativeEditor(for: ticket, navigation: navigation,
+                      source: source, owner: nativeEditorOwner, anchor: self),
+                  CherriNativeEditorLocator.enclosing(self) === editor else { return }
+            scheduledDelivery = ticket
+            // Defer SwiftUI publication, not selection delivery. Revalidate the
+            // same receipt and current native editor when this block executes.
+            DispatchQueue.main.async { [weak self, weak delivery, weak editor] in
+                guard let self, let delivery, let editor,
+                      self.selectionDelivery === delivery, self.scheduledDelivery == ticket else { return }
+                self.scheduledDelivery = nil
+                guard self.navigation?.id == navigation.id,
+                      navigation.id != self.completedID,
+                      self.documentID == self.nativeEditorOwner?.documentID,
+                      delivery.nativeEditor(for: ticket, navigation: navigation,
+                          source: self.source, owner: self.nativeEditorOwner, anchor: self) === editor,
+                      CherriNativeEditorLocator.enclosing(self) === editor else { return }
+                editor.layoutIfNeeded()
+                guard delivery.nativeEditor(for: ticket, navigation: navigation,
+                          source: self.source, owner: self.nativeEditorOwner, anchor: self) === editor,
+                      CherriNativeEditorLocator.enclosing(self) === editor else { return }
+                editor.scrollRangeToVisible(navigation.selection)
+                self.completedID = navigation.id
+                self.completed?(navigation.id, true)
+            }
+        }
+
         func scheduleReveal() {
+            if let selectionDelivery {
+                guard window != nil, navigation != nil else { return }
+                selectionDelivery.attach(to: self)
+                return
+            }
             guard window != nil, let navigation, navigation.id != scheduledID,
                   navigation.id != completedID else { return }
             scheduledID = navigation.id
