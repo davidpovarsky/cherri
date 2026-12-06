@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "missing-create": 1,
+    "missing-append": 1,
+    "missing-get": 1,
+    "missing-link": 1,
+    "missing-delete": 1
+  },
+  "candidate": {
+    "full": 0,
+    "optional": 0,
+    "original-header": 0,
+    "reject-mode": 1,
+    "reject-dynamic-mode": 0,
+    "reject-required-nil": 0,
+    "reject-literal-note": 1,
+    "reject-input-note": 0,
+    "reject-mutable-note": 0,
+    "reject-count-type": 1,
+    "reject-link-type": 1
+  }
+}

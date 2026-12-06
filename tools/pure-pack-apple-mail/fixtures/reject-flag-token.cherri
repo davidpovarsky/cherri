@@ -1,0 +1,4 @@
+#include '../Mail.cherri'
+const message = "synthetic prior producer"
+const flagChoice = "red"
+const x = pureUpdateMailMessages(pureMailDescriptorUpdateMessageIntent, message, nil, nil, nil, flagChoice)

@@ -1,0 +1,217 @@
+{
+  "acceptedDistinctMethods": [
+    "test_account_blog_are_literal_and_controls_are_real_booleans",
+    "test_actual_unsupported_compiled_wires_fail_closed",
+    "test_allow_comments_keeps_boolean_or_actual_reference",
+    "test_candidate_artifact_custody_is_complete_and_case_owned",
+    "test_case_insensitive_duplicate_producer_identity_rejected",
+    "test_custom_dictionary_rejects_missing_items_nested_dynamic_and_duplicates",
+    "test_custom_fields_numeric_normalization_is_narrow_and_read_only",
+    "test_empty_shape_matches_retained_native_parameter_not_value_object",
+    "test_encoded_literal_fields_full_original_tree",
+    "test_encoder_is_original_source_and_matches_compiled_reference_bytes",
+    "test_encoder_rejects_unsafe_names_shapes_duplicates_and_bounds",
+    "test_explicit_empty_profiles_full_original_tree",
+    "test_full_original_tree_all_eighteen_fields_and_result_use",
+    "test_guard_is_read_only_and_other_actions_are_explicitly_unverified",
+    "test_input_bounds_malformed_shapes_and_no_target_rejected",
+    "test_missing_api_baselines_retain_two_delivered_and_two_discarded_profiles",
+    "test_native_contract_eighteen_observed_field_pairs",
+    "test_native_typed_boundary_preserves_originals_and_reports_exact_normalization",
+    "test_optional_nil_empty_false_and_inactive_fields",
+    "test_original_header_control",
+    "test_original_producer_source_binary_and_no_runtime_inheritance",
+    "test_output_names_require_owned_uuid",
+    "test_real_reference_identity_order_name_and_transforms",
+    "test_reference_profile_real_producers_and_chained_result",
+    "test_required_and_unknown_fields_causal_rejection",
+    "test_six_native_picker_carriers_require_plain_text_or_attachment",
+    "test_static_type_boundaries_rejected_by_actual_original_compiler",
+    "test_utf16_range_and_repeated_named_reference_guards"
+  ],
+  "allOriginalFailuresRetained": true,
+  "at": "2026-12-06T01:55:17.360780+00:00",
+  "base": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "cohorts": {
+    "artifact-tests-04.stderr.original": {
+      "accepted": [
+        "test_account_blog_are_literal_and_controls_are_real_booleans",
+        "test_actual_unsupported_compiled_wires_fail_closed",
+        "test_allow_comments_keeps_boolean_or_actual_reference",
+        "test_candidate_artifact_custody_is_complete_and_case_owned",
+        "test_case_insensitive_duplicate_producer_identity_rejected",
+        "test_custom_dictionary_rejects_missing_items_nested_dynamic_and_duplicates",
+        "test_custom_fields_numeric_normalization_is_narrow_and_read_only",
+        "test_encoded_literal_fields_full_original_tree",
+        "test_encoder_is_original_source_and_matches_compiled_reference_bytes",
+        "test_encoder_rejects_unsafe_names_shapes_duplicates_and_bounds",
+        "test_explicit_empty_profiles_full_original_tree",
+        "test_full_original_tree_all_eighteen_fields_and_result_use",
+        "test_guard_is_read_only_and_other_actions_are_explicitly_unverified",
+        "test_input_bounds_malformed_shapes_and_no_target_rejected",
+        "test_missing_api_baselines_retain_two_delivered_and_two_discarded_profiles",
+        "test_native_contract_eighteen_observed_field_pairs",
+        "test_native_typed_boundary_preserves_originals_and_reports_exact_normalization",
+        "test_optional_nil_empty_false_and_inactive_fields",
+        "test_original_header_control",
+        "test_original_producer_source_binary_and_no_runtime_inheritance",
+        "test_output_names_require_owned_uuid",
+        "test_real_reference_identity_order_name_and_transforms",
+        "test_reference_profile_real_producers_and_chained_result",
+        "test_required_and_unknown_fields_causal_rejection",
+        "test_six_native_picker_carriers_require_plain_text_or_attachment",
+        "test_static_type_boundaries_rejected_by_actual_original_compiler",
+        "test_utf16_range_and_repeated_named_reference_guards"
+      ],
+      "passCount": 27,
+      "rawSHA256": "5d938e190c33a6999feae77a0f9107e742f3a9b91f2aba9d31b93f5db9f6b679"
+    },
+    "artifact-tests-06.stderr.original": {
+      "accepted": [
+        "test_empty_shape_matches_retained_native_parameter_not_value_object"
+      ],
+      "passCount": 1,
+      "rawSHA256": "45367bf7fceca59b3c42b3171ad99d93863e43033ba9542317153388279b53c9"
+    }
+  },
+  "finalCLIExits": [
+    0,
+    1,
+    0,
+    1
+  ],
+  "finalQualificationReceiptSHA256": "74c0a79d469f3886c65188edd2f353fb733f7b6bfcb56b60c3b3c6ec0c58a068",
+  "independentPeer": {
+    "path": "peer/independent-review.json",
+    "prePeerQualificationPreserved": "pre-peer-qualification.original.json",
+    "reviewerExecution": false,
+    "sha256": "a49b63827411c10a545e57a6e937f1258a6e710c4ce94f94559853e4e2ebada8",
+    "sourceAcceptance": "ACCEPT_SCOPED_SOURCE_AND_RETAINED_QUALIFICATION"
+  },
+  "native": {
+    "cases": 2,
+    "comparisons": [
+      {
+        "allParameterStatesValid": true,
+        "inputFoundationDifferences": [],
+        "isMissing": false,
+        "name": "encoded-fields",
+        "nativeDifferences": [
+          {
+            "path": [
+              "CustomFields",
+              "Value",
+              "WFDictionaryFieldValueItems",
+              0,
+              "WFItemType"
+            ],
+            "returned": 0,
+            "returnedType": "int",
+            "submitted": 0.0,
+            "submittedType": "float"
+          },
+          {
+            "path": [
+              "CustomFields",
+              "Value",
+              "WFDictionaryFieldValueItems",
+              1,
+              "WFItemType"
+            ],
+            "returned": 0,
+            "returnedType": "int",
+            "submitted": 0.0,
+            "submittedType": "float"
+          },
+          {
+            "path": [
+              "CustomFields",
+              "Value",
+              "WFDictionaryFieldValueItems",
+              2,
+              "WFItemType"
+            ],
+            "returned": 0,
+            "returnedType": "int",
+            "submitted": 0.0,
+            "submittedType": "float"
+          }
+        ],
+        "parameterStates": 2,
+        "submittedFromOriginalTypedExact": true,
+        "typedRoundtripExact": false
+      },
+      {
+        "allParameterStatesValid": true,
+        "inputFoundationDifferences": [],
+        "isMissing": false,
+        "name": "explicit-empty",
+        "nativeDifferences": [],
+        "parameterStates": 5,
+        "submittedFromOriginalTypedExact": true,
+        "typedRoundtripExact": true
+      }
+    ],
+    "parameterStates": 7,
+    "previousCasesReplayed": 0,
+    "providerPerformCalls": 0,
+    "receiptSHA256": "f0c40a3af97201b6cb73e5f16ee744cc6ad38f7814225fdb6a05a145d7bd914b"
+  },
+  "originalFileMapSHA256": "8485f5779df3b121e692a0b8795896d03685173b01c06d0c0ce20028e24bf37e",
+  "originalGraphs": [
+    {
+      "actions": 5,
+      "actualOutputReferences": 6,
+      "name": "full",
+      "sha256": "02dc555297f952489b6bdabb94598f64848aa784dfd9ae9565646c07789ae9d9",
+      "wordPressActions": 1
+    },
+    {
+      "actions": 8,
+      "actualOutputReferences": 17,
+      "name": "references",
+      "sha256": "4b89a08de3f34cd97ed27f34a1240fb0ac521691357ff9e28c7032c228b29832",
+      "wordPressActions": 2
+    },
+    {
+      "actions": 6,
+      "actualOutputReferences": 5,
+      "name": "optional",
+      "sha256": "ba53f4e79aadedaa6b955c2b3e31f240d1ee8ddcbe11c9f26d00572f65c27a2d",
+      "wordPressActions": 5
+    },
+    {
+      "actions": 4,
+      "actualOutputReferences": 8,
+      "name": "explicit-empty",
+      "sha256": "ffc230ae1ec643fc16c5af82a4bde1b71bc90ddaab7ea9c55014f4c1a7925974",
+      "wordPressActions": 2
+    },
+    {
+      "actions": 2,
+      "actualOutputReferences": 1,
+      "name": "encoded-fields",
+      "sha256": "9ca93025f138a3aa555468bbeb55cada979d0cb8a027f78d42dee950b6c37f6c",
+      "wordPressActions": 1
+    }
+  ],
+  "originalsArchive": {
+    "bytes": 536959,
+    "members": 262,
+    "sha256": "192069b8991ab1dad2a32f761eb60370b0809e9e9b8ca5acee6bcc276d1c4992"
+  },
+  "protected": {
+    "PureBinarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+    "PureSourceChanged": false,
+    "PureSourceFiles": 112,
+    "assemblyOrConsumerChanged": false,
+    "signingPerformed": false
+  },
+  "publicationRecovery": "Exact base42c97d66 objects hydrated from authorized origin;7,852 missing blobs became zero, original HEAD/source and all source test pins unchanged.",
+  "schema": "pure-wordpress-qualified-component/1",
+  "single28PassRun": false,
+  "sourceCommit": "c84548eb0e852e9bf938bcc582a27d3e97e87011",
+  "sourceFiles": 33,
+  "sourceManifestSHA256": "02e44fb051dc26e2b2c8768a331a30e367453361ba208b59b5efffd17a413e79",
+  "status": "ACCEPTED_SCOPED_COMPONENT_WITH_EXPLICIT_NATIVE_NORMALIZATION"
+}

@@ -1,0 +1,47 @@
+{
+  "expressibility": {
+    "expressible-output": 0,
+    "expressible-void": 0
+  },
+  "baseline": {},
+  "candidate": {
+    "all-fields": 0,
+    "optional": 0,
+    "references": 0,
+    "repeated-occurrences": 0,
+    "reject-descriptor-mismatch": 0,
+    "descriptor-literal-baseline": 0,
+    "reject-required-nil": 0,
+    "reject-unbound-output": 0,
+    "reject-unbound-void": 0,
+    "reject-void-consumer": 0,
+    "reject-global": 0,
+    "reject-currentdate": 0,
+    "reject-date-literal": 0,
+    "reject-flag-token": 0,
+    "reject-flag-literal": 0,
+    "reject-mutable": 0,
+    "reject-missing-descriptor": 1,
+    "reject-missing-required": 1
+  },
+  "wireExpected": {
+    "all-fields": "PASS",
+    "optional": "PASS",
+    "references": "PASS",
+    "repeated-occurrences": "PASS",
+    "reject-descriptor-mismatch": "E_MAIL_DESCRIPTOR",
+    "descriptor-literal-baseline": "E_MAIL_DESCRIPTOR",
+    "reject-required-nil": "E_MAIL_REQUIRED:read",
+    "reject-unbound-output": "E_MAIL_UUID",
+    "reject-unbound-void": "E_MAIL_UUID",
+    "reject-void-consumer": "E_VOID_REFERENCE",
+    "reject-global": "E_REFERENCE",
+    "reject-currentdate": "E_REFERENCE",
+    "reject-date-literal": "E_MAIL_DATE",
+    "reject-flag-token": "E_INPUT_ATTACHMENT",
+    "reject-flag-literal": "E_MAIL_FLAG",
+    "reject-mutable": "E_REFERENCE",
+    "reject-missing-descriptor": "COMPILER_REJECT",
+    "reject-missing-required": "COMPILER_REJECT"
+  }
+}

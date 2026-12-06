@@ -1,0 +1,4 @@
+#include '../wordpress.cherri'
+const content = "content"
+const account = "account"
+purePostToWordPress(content, nil, account)
