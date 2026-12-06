@@ -1,0 +1,168 @@
+{
+  "status": "PASS_JSON_V2_DERIVED_IDENTITY_OPT_IN",
+  "baseCommit": "b35a63818fc2701c4939d0bc729157144cbe86bd",
+  "productSourcePins": {
+    "mobile_document_context.go": "333ee79cb754f14443ee7864012992d0b567f309c1d60d3e423c05d339df26f1"
+  },
+  "newTestSourcePins": {
+    "p15_mobile_document_derived_identity_test.go": "212481ec4de10142c74e8012eb6254ae7d6ab7d688d000df7ed71effd061437e"
+  },
+  "contract": {
+    "jsonField": "deriveUUIDs",
+    "type": "boolean",
+    "omittedDefault": false,
+    "explicitFalseDefaultUnchanged": true,
+    "forwarding": "Existing CompileOptions.DeriveUUIDs",
+    "qualifiedMode": "v2",
+    "qualifiedPreviewMapVersions": [
+      1,
+      2,
+      3
+    ],
+    "cSymbol": "Existing CherriCompileDocument",
+    "newCSymbols": 0,
+    "generatorChanged": false,
+    "uuidRewrite": false
+  },
+  "actualValidation": {
+    "toolchainVersion": "go version go1.24.13 linux/amd64",
+    "toolchainSHA256": "84a0e87421e4cc48036b48ee32374de17479b7f8592822dcc57c93aa3ff337a7",
+    "exitCode": 0,
+    "timedOut": false,
+    "elapsedSeconds": 127.92990613891743,
+    "peakRSSKiB": 1244380,
+    "sourceFiles": 1419,
+    "sourceManifestSHA256": "8d9a4262ed85c13a40558335dcac02ffc5f5d3bbe73cf89d84f028a8f304a6d5",
+    "sourceChanges": [],
+    "counts": {
+      "run": 12,
+      "pass": 12,
+      "fail": 0,
+      "skip": 0
+    },
+    "tests": [
+      {
+        "test": "TestFinalMobileDocumentDerivedUUIDsExactGraphs/map1",
+        "status": "pass",
+        "elapsed": 0.15
+      },
+      {
+        "test": "TestFinalMobileDocumentDerivedUUIDsExactGraphs/map2",
+        "status": "pass",
+        "elapsed": 0.11
+      },
+      {
+        "test": "TestFinalMobileDocumentDerivedUUIDsExactGraphs/map3",
+        "status": "pass",
+        "elapsed": 0.11
+      },
+      {
+        "test": "TestFinalMobileDocumentDerivedUUIDsExactGraphs",
+        "status": "pass",
+        "elapsed": 0.37
+      },
+      {
+        "test": "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom/omitted",
+        "status": "pass",
+        "elapsed": 0.11
+      },
+      {
+        "test": "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom/explicit_false",
+        "status": "pass",
+        "elapsed": 0.1
+      },
+      {
+        "test": "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom",
+        "status": "pass",
+        "elapsed": 0.2
+      },
+      {
+        "test": "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes/string",
+        "status": "pass",
+        "elapsed": 0
+      },
+      {
+        "test": "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes/number",
+        "status": "pass",
+        "elapsed": 0
+      },
+      {
+        "test": "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes/array",
+        "status": "pass",
+        "elapsed": 0
+      },
+      {
+        "test": "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes/object",
+        "status": "pass",
+        "elapsed": 0
+      },
+      {
+        "test": "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes",
+        "status": "pass",
+        "elapsed": 0
+      }
+    ],
+    "streams": {
+      "stdout.original.jsonl": "94dbe6ad43e251d30fdca3d9f119f5da00a78806a6cadacb392dfd83091157f0",
+      "stderr.original.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixtureFiles": {
+      "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom__explicit_false/request-2.json": "71b4553ecba7fdc5d3e97de95c437f6510361fa87e34bf7797c96190ebeee913",
+      "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom__explicit_false/request-3.json": "71b4553ecba7fdc5d3e97de95c437f6510361fa87e34bf7797c96190ebeee913",
+      "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom__explicit_false/request.json": "e90f41beb1ab588c1e6cda2a764db418745a4559eaddbc0e63d6f0e182781dff",
+      "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom__explicit_false/response-2.json": "1bce62dd7c0ebd2da7b6a231b3e956a7c6075a3ca4ae98a5af059599d54f190a",
+      "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom__explicit_false/response-3.json": "bb1d2cb05fbf9eefaf9a31021c638dc2804c6f846abfcc90dcea810a73c5562a",
+      "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom__explicit_false/response.json": "505dee26a0727201f8e4e61919bba4c541fc758f1152aff98a140436faf9a944",
+      "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom__omitted/request-2.json": "af0b1c5cdfe5082b477019fe0fa2009f57ef0d8bb9fe9326fa84d1baba329796",
+      "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom__omitted/request-3.json": "af0b1c5cdfe5082b477019fe0fa2009f57ef0d8bb9fe9326fa84d1baba329796",
+      "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom__omitted/request.json": "e90f41beb1ab588c1e6cda2a764db418745a4559eaddbc0e63d6f0e182781dff",
+      "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom__omitted/response-2.json": "f0727e2914678acc5b8289131a980dcc8a993eb6cb456faf61258cc690b4d2af",
+      "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom__omitted/response-3.json": "9a334ba601f1ead2b252b620cfa6eb7d99b6828b462fd6a61a66cd67e69c9b53",
+      "TestFinalMobileDocumentDerivedUUIDsDefaultsStayRandom__omitted/response.json": "505dee26a0727201f8e4e61919bba4c541fc758f1152aff98a140436faf9a944",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map1/edit-request.json": "3360202e80484846487957098185672182db7c6bdd47a5f04e083d38a31218c4",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map1/edit-result.json": "e1373129c10e32ada0cdd243b918733f8f9fa1b509115875f1a53e05356bee90",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map1/request-2.json": "99c1db3ee638a30cdb58727f84db4a3188396b4af63b5cf932d43fcecef24b37",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map1/request-3.json": "f3f8d3dc28e15813f35da856e6af3ae42f97d19a034640efb7c7ae4438a2b27f",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map1/request.json": "99c1db3ee638a30cdb58727f84db4a3188396b4af63b5cf932d43fcecef24b37",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map1/response-2.json": "d26f35f336cf7d0372924255221bfeedafbc74cd4ff61e668c5ab3d32bcffeb5",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map1/response-3.json": "d2d1754eba8d7dddc0c9644a03a6888dc52936201f29e827133ac6a3b3383a05",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map1/response.json": "d26f35f336cf7d0372924255221bfeedafbc74cd4ff61e668c5ab3d32bcffeb5",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map2/edit-request.json": "f55e9342e2a65fe54207c6f106a2377140d508fd347e53793d315c8d3fe883cb",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map2/edit-result.json": "e1373129c10e32ada0cdd243b918733f8f9fa1b509115875f1a53e05356bee90",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map2/request-2.json": "9371e9fca34b54f44b7362796d5e356b62946cbf39d475d73448df10af15e5aa",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map2/request-3.json": "c37919229ef53279ca5db414de0867c9c6db4a3ed81f818590e33c616645be0f",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map2/request.json": "9371e9fca34b54f44b7362796d5e356b62946cbf39d475d73448df10af15e5aa",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map2/response-2.json": "986b313adceabd5685611984a66f222432e968031cb96559bdf00edd1b7bbe08",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map2/response-3.json": "9993c5692c931db098f53393d6fb7f2a28d5022481ab47db3e00f4b12c81367e",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map2/response.json": "986b313adceabd5685611984a66f222432e968031cb96559bdf00edd1b7bbe08",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map3/edit-request.json": "d3d7a78727c8785e9aa480e3350d7f1b9c22a9fceab1549bf140e63401dce198",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map3/edit-result.json": "0c3b6d00812f05adbab6c46ad2e0928c91a485871a9650dbbdbb2302c69da8bf",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map3/request-2.json": "0486a6c89e9d7d2772366ca79d5a6e6aa9ec64cf3f4b0b09ce4c36ca0de74379",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map3/request-3.json": "c5e4ef69e44e64ea1a74f32a8ecabafa70cd082059a644a43147a9b9dbaf9c88",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map3/request.json": "0486a6c89e9d7d2772366ca79d5a6e6aa9ec64cf3f4b0b09ce4c36ca0de74379",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map3/response-2.json": "40d2915b04f61c8b5374659dc9c249c7d04e21e75d3ea0d0ddda25625dde651f",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map3/response-3.json": "c876c60f2b5738c61133ea5eb1ec5e8642ebf4522441e95d033fc83e54236c93",
+      "TestFinalMobileDocumentDerivedUUIDsExactGraphs__map3/response.json": "40d2915b04f61c8b5374659dc9c249c7d04e21e75d3ea0d0ddda25625dde651f",
+      "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes__array/request.json": "830d66734f2f99550aa23004afd3a771d337138fec039c688f08fbeb390e28f0",
+      "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes__array/response.json": "046b35d8889f553439ead2fd237091c0e67a0c53388ff0048df235519f0ebef8",
+      "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes__number/request.json": "9a6805dd14b3899abcf910cf4cb8e09d9b72e67749d248bdd5909e5c010d69e4",
+      "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes__number/response.json": "324f322c7fca4ce93dd38eaf6869171285bdabb07dedbf543c7c154f9967b9dd",
+      "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes__object/request.json": "34e8ba2db94813e7d364819f2c34b907ac8f32593c1a2e95a72507478fd7000c",
+      "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes__object/response.json": "d35d6e94bad4c427c8b04cc29b77d58fb557fde2e44cadc39d97d59822849dbd",
+      "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes__string/request.json": "26b488544fccd746b8bcd2d3ffe75834e53ab95a3bedc31904d959d7bbb197ba",
+      "TestFinalMobileDocumentDerivedUUIDsRejectWrongTypes__string/response.json": "27b61ad58a55d7b3c5e8a883346f3bbb2ba0865071cef3362bef58197d49fb22"
+    }
+  },
+  "originalReceiptSHA256": "d52e6a156eafc87a52dffb39b91f57ef162450fd1e31fca127a196377fd88615",
+  "sourceEditAudit": {
+    "CherriEditPreviewSource": "Validates original source, plist, map, document and exact argument; returns source splice without compiling.",
+    "CherriEditSourceNode": "Original parser/analyzer source edit; returns source splice without compiling.",
+    "rebuildPolicy": "Caller must opt in for both initial compile and the rebuilt snapshot. A previously random graph is not retroactively rebound."
+  },
+  "limits": [
+    "No change to omitted/false JSON requests, non-JSON C ABI defaults, original UUID generator, Pure or existing test assertions.",
+    "This qualification is for explicit V2 mobile requests. Auto/Legacy behavior is not widened or claimed as a new feature.",
+    "No C archive, Swift UI or Apple runtime was executed by this lane.",
+    "Original PR50/References/catalog634/Pure cohorts were not replayed."
+  ]
+}
