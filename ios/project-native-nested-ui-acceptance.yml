@@ -1,0 +1,33 @@
+# Bounded real application UI acceptance for new PR31/32/34 behavior.
+# The application definition and its original resource/dependency guards are included unchanged.
+include:
+  - project.yml
+
+targets:
+  CherriNextSourceEditingUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CherriUITests/NativeNestedSourceEditingUITests.swift
+      - path: CherriUITests/LocalDocumentBrowserStartup.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriNextSourceEditingUITests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriNextSourceEditingAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriNextSourceEditingUITests: [test]
+    test:
+      targets:
+        - name: CherriNextSourceEditingUITests
+          parallelizable: false
+    run:
+      config: Debug
