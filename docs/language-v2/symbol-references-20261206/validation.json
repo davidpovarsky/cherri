@@ -1,0 +1,368 @@
+{
+  "schema": "cherri.original-symbol-references-validation/v1",
+  "base": "a7c57b00feda0dabbb219f47227b6a6b8c4b361a",
+  "productionSourceSHA256": {
+    "internal/language/analysis/source_enum_domains.go": "e24aef8f9a9735ac5cbab0d876d6531ebc3f2b4b538238bcc0ac070d41a36ec2",
+    "internal/language/service/symbol_references.go": "a8eeef27c0773055006e046d08ebe333b2f9060930ff0035aa6cfe505f3e38c9",
+    "internal/language/service/symbol_references_test.go": "7edad79af0b3da94021bffe3931fcbbda2df80517fcd9fd4c3b6e0d96c84f68f",
+    "internal/language/lsp/symbol_references.go": "197c3cea7fdf7c4ee9c7f513406ffe191dd6333a1a915050db498e0ec6a47116",
+    "internal/language/lsp/symbol_references_test.go": "9e37baab3d86147a2fbe89441d2baef53dbe49bbf80308a2e0785fcffc99f058",
+    "internal/language/lsp/server.go": "b9b6e4ae2ef2133c02d349e83bcb3b2e675edf19c75285abd0620519caecf4f9",
+    "mobile_symbol_references.go": "a0a80a91c54aedf550233829247caa7f812d03a3fb79e49b9a94a336b4ca1c6c",
+    "mobile_symbol_references_test.go": "66c0f45b8938e0f160d2341ebe04730580b492381e6a7b4a708d11535947dae4",
+    "ios_symbol_references.go": "4b5d4a815855f601312d1df92eb602b46c447a3ee056c5171569778494793705"
+  },
+  "originalBaseline": {
+    "result": "FAIL_METHOD_NOT_FOUND",
+    "job": "job_b7f965b807cd",
+    "receiptSHA256": "eeede6e079713a22cb8aef60d2612a1763a62e6796722fcf8e664f91fd6114e0",
+    "eventsSHA256": "259f3beee8c091db7991772d2af4fca99367e1465f43d0a5324fd26330d82fec"
+  },
+  "validation": {
+    "job": "job_fc12ec072f39",
+    "receipt": {
+      "argv": [
+        "go1.24.13",
+        "test",
+        "-json",
+        "-count=1",
+        "-run",
+        "^TestFINALReferences",
+        "./internal/language/service",
+        "./internal/language/lsp",
+        "."
+      ],
+      "returncode": 0,
+      "seconds": 99.00598120689392
+    },
+    "eventsSHA256": "91d3a9d77a1100f5921ef3c13a9331e75786ea0d7c05b29935ae3b4911b6ef9c",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "passedIdentities": 78,
+    "parentTests": 13,
+    "failures": 0,
+    "skips": 0,
+    "identities": [
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPBasic"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/outer_shadow"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPExactSnapshots"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/parameter_labels"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/missing_version"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/function"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/null_version"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/initialization"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/fraction_version"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/stale_version"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/overflow_version"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/missing_document"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/assignment"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/unknown_document"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/unicode_crlf"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/empty_uri"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/missing_position"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/type_value_namespace"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/negative_line"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/huge_line"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/type_chain"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/huge_column"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/split_surrogate"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/enum_domain"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/missing_character"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/missing_context"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/enum_member"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/null_context"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/missing_include"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/enum_shadow"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/null_include"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale/nonboolean_include"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPMalformedAndStale"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/enum_spacing"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+        "test": "TestFINALReferencesLSPChangeAndClose"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/setup"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical/unused_without_declaration"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesLexical"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesAuthorizedModules/function_and_nested_dependency"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesAuthorizedModules/parameter_across_callers"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesAuthorizedModules/type_with_value_shadow"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesAuthorizedModules/same_named_enum_owners"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesAuthorizedModules/module_alias_not_members"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesAuthorizedModules/implicit_alias_has_no_declaration"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesAuthorizedModules/declared_action"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesAuthorizedModules"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesSnapshotInvalidation"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesRefusals/comment"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesRefusals/literal"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesRefusals/builtin"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesRefusals/primitive"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesRefusals/record_property"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesRefusals/unknown"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesRefusals/parse_error"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesRefusals"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesActionParameters"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesOriginalSourceAuthorization/migrated_not_original"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesOriginalSourceAuthorization/symlink_and_outside_overlay"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesOriginalSourceAuthorization/builtin_member"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesOriginalSourceAuthorization/builtin_alias"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesOriginalSourceAuthorization/unused_copy"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFINALReferencesOriginalSourceAuthorization"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileVersionedProducer"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileAuthorizedOverlays"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/malformed"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/null"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/array"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/empty"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/missing_version"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/stale"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/wrong_type"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/overflow"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/split_surrogate"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/clamped_line"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/clamped_column"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/missing_include"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals/unknown_source"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFINALReferencesMobileRefusals"
+      }
+    ]
+  },
+  "acceptedPriorEvidence": {
+    "PR": 58,
+    "identities": 143,
+    "fullNativeWorkflowPairs": 41,
+    "repeated": false
+  },
+  "appleArchiveAccepted": false,
+  "nativeUIAccepted": false,
+  "completeCompilerAccepted": false
+}
