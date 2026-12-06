@@ -63,6 +63,9 @@ struct CherriEditorView: View {
 
     var body: some View {
         let _ = CherriStartupLifecycleObserver.shared?.record(.editorBody, documentID: startupObservationID)
+        let selectionDelivery = CherriSourceSelectionDelivery(
+            navigation: definitionNavigation, source: text,
+            selection: editPosition.selections.first, owner: nativeNavigationOwner)
         VStack(spacing: 0) {
             if !diagnostics.isEmpty {
                 diagnosticsBanner
@@ -132,7 +135,10 @@ struct CherriEditorView: View {
                 layout: CodeEditor.LayoutConfiguration(showMinimap: false, wrapText: true)
             )
             .accessibilityIdentifier("cherriCodeEditor")
-            .environment(\.codeEditorNativeViewObserver, onNativeEditor)
+            .environment(\.codeEditorNativeViewObserver, { view, attached in
+                onNativeEditor?(view, attached)
+                selectionDelivery.observe(view, attached: attached)
+            })
             .environment(
                 \.codeEditorTheme,
                 colorScheme == .dark ? Theme.defaultDark : Theme.defaultLight
@@ -140,8 +146,11 @@ struct CherriEditorView: View {
             .background {
                 CherriSourceNavigationReveal(navigation: definitionNavigation, source: text,
                     nativeEditorDocumentID: nativeEditorDocumentID,
-                    onNativeEditorResolved: onNativeEditorResolved) { id, revealed in
+                    onNativeEditorResolved: onNativeEditorResolved,
+                    selectionDelivery: selectionDelivery, nativeEditorOwner: nativeNavigationOwner) { id, revealed in
                     guard let navigation = definitionNavigation, navigation.id == id,
+                          navigation.owner == nativeNavigationOwner,
+                          navigation.authorizesReveal?() == true,
                           navigation.matches(completionRequest) else { return }
                     let message = revealed ? navigation.message : CherriEditorNavigationText.revealFailed
                     definitionText = message
@@ -185,6 +194,10 @@ struct CherriEditorView: View {
             completedLanguageLookup = nil
             renameCapability = nil
             languageFailure = nil
+        }
+        .onChange(of: languageDocumentOwner) { _, _ in
+            definitionText = nil
+            definitionNavigation = nil
         }
         .onChange(of: completionRequest) { _, _ in
             // Already displayed information belongs to the previous source or
@@ -303,10 +316,13 @@ struct CherriEditorView: View {
                 if target.document.uri.utf8.elementsEqual(lookup.registration.uri.utf8) {
                     let navigation = CherriSourceNavigation(source: target.document.text,
                         selection: target.selection, line: target.location.range.start.line,
-                        column: target.location.range.start.character)
+                        column: target.location.range.start.character,
+                        owner: .init(documentID: action.documentID, languageOwnerID: lookup.owner),
+                        authorizesReveal: {
+                            acceptsAction(action) && languageDocuments.isCurrent(lookup)
+                        })
                     definitionNavigation = navigation
                     editPosition.selections = [navigation.selection]
-                    definitionText = navigation.message
                 } else {
                     importedDefinition = target
                 }
@@ -388,10 +404,12 @@ struct CherriEditorView: View {
         }
         // Reveal only after the native result sheet has left the hierarchy.
         // Revalidate its exact document and caret before selecting original text.
-        let navigation = target.navigation
+        let navigation = target.navigation.owned(
+            by: .init(documentID: action.documentID, languageOwnerID: search.owner),
+            authorizesReveal: { acceptsAction(action) && languageDocuments.isCurrent(search) })
+        definitionText = nil
         definitionNavigation = navigation
         editPosition.selections = [navigation.selection]
-        definitionText = navigation.message
     }
 
     private func findReferences() {
@@ -819,6 +837,11 @@ struct CherriEditorView: View {
         }
         return catalog.permitsCompletion(name, source: text, session: providerSession,
                                          mode: providerMode, now: Date(), targetOS: providerTargetOS)
+    }
+
+    private var nativeNavigationOwner: CherriSourceNavigation.Owner? {
+        guard let documentID = nativeEditorDocumentID, let languageOwnerID = languageDocumentOwner else { return nil }
+        return .init(documentID: documentID, languageOwnerID: languageOwnerID)
     }
 
     private var completionRequest: CherriCompletionRequest {

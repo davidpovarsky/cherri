@@ -849,3 +849,8 @@ This candidate awaits the additive original Go bridge integration, native compil
 ## FINAL enum member rename — 2026-12-06
 
 Task1221203671396428: original service, shared mobile JSON and explicit LSP enum-member rename preserve native wire values and exact authorized source identity. Current capability RED retained. Source-bound union46 named passes/10 parents,9 complete NativeWorkflow pairs:29 retained service identities plus17 corrected/new protocol identities, no accepted case replay. The two initial invalid-language examples and their original bytes are retained. Native consumer/Apple acceptance remains root-owned and open. See docs/language/enum-member-rename-20261206/README.md.
+
+
+## Native selection acknowledgement — 2026-12-06
+
+The actual E03 definition reveal failure exposed a one-shot anchor that could consume navigation before original UIKit selection delivery. The current-document definition/reference path now joins the existing post-position native-view observer to its own immutable render and verifies original document/action ownership, exact source/caret, native view/window and unambiguous lookup before native scroll and banner publication. Imported read-only navigation is preserved. Twelve additive native controls are staged; build/runtime acceptance is pending with the coordinating root. See docs/ios/native-selection-delivery-20261206.md.
