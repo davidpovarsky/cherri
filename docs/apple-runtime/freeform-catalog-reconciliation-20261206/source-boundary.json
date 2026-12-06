@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-06T20:41:54.578636+00:00",
+  "sourceCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+  "catalogSHA256": "c6a4958575fdc5f1adec1106175fc7e8898e228fa5ef6709ea2d28f0348ef16c",
+  "inputs": {
+    "docs/apple-runtime/macos-27/app-provided-actions.json": {
+      "bytes": 293437,
+      "sha256": "26b3124606eda104fe071321d21ac5f59c19ded7a545323c8f9e6fbeeaa08204"
+    },
+    "docs/apple-runtime/macos-27/apple-runtime-manifest.json": {
+      "bytes": 5068,
+      "sha256": "ed2261141ce2ab75106130c092d239605729bca947064124a8559d92dc8288e1"
+    },
+    "docs/apple-runtime/macos-27/apple-runtime-snapshot.json": {
+      "bytes": 4856262,
+      "sha256": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f"
+    },
+    "docs/apple-runtime/macos-27/builtin-actions.json": {
+      "bytes": 666423,
+      "sha256": "8fb303591888bcb01fe5935b1571d590add428c9bd044f0ab52dcdf99490571a"
+    },
+    "docs/apple-runtime/macos-27/parameter-encodings.json": {
+      "bytes": 520474,
+      "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+    },
+    "docs/apple-runtime/macos-27/toolkit-registry.json": {
+      "bytes": 5690409,
+      "sha256": "79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f"
+    },
+    "docs/apple-runtime/macos-27/toolkit-summary.json": {
+      "bytes": 1430,
+      "sha256": "17b8baa4283589529520618135ccd61705b010522d18c65fbd859c854b92d342"
+    },
+    "tools/shortcut-runtime/action_dispositions.py": {
+      "bytes": 10312,
+      "sha256": "2b66f39f93a3d9113939d58f64833480ea0a0c497eabd5d4cc69ee9f606e9f95"
+    },
+    "tools/shortcut-runtime/compare_cherri.py": {
+      "bytes": 20425,
+      "sha256": "3254daec046c087d67bafc88364c9affa4b4cefd8170562fc2fb0bf63c6aa894"
+    }
+  },
+  "outputs": {
+    "comparison-summary.json": {
+      "bytes": 1716,
+      "sha256": "b9506b8d0036e62f434ccc3a0cc889cabaead15af9604043ede3be485cca28f7"
+    },
+    "missing-builtins.json": {
+      "bytes": 2326,
+      "sha256": "e6b23f002d35956d70a9078e10b0b69227e79d6b995eaf58a905ab5fd683d757"
+    },
+    "missing-apple-app-intents.json": {
+      "bytes": 9606,
+      "sha256": "9918c048ccfef9c3a110aedc317a1ee04888ef2417363e95e190778ef71dee90"
+    },
+    "missing-toolkit-apple-actions.json": {
+      "bytes": 46426,
+      "sha256": "24d919d1b7fb59d8dd833a9ebca47d0103806052e4366a1a0ea507bb7693be0f"
+    },
+    "parameter-surface-gaps.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "parameter-dispositions.json": {
+      "bytes": 361996,
+      "sha256": "dbba271ed393b0cdb790f5859df5f1ad228fe8f33dab4d2e88a99d8865b60ea3"
+    },
+    "derived-comparison-manifest.json": {
+      "bytes": 1241,
+      "sha256": "b5bf2855826d9d1c60d6dfadaab1ea6b82df95475e40e2f6a33a486fd16a8d56"
+    }
+  },
+  "scope": "Candidate667 source coverage versus frozen2026-10-15 macOS27.0.1/26A434 inventories. Separate overlapping populations, not current device/runtime acceptance. Canonical634 remains independent."
+}

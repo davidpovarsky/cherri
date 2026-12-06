@@ -1,0 +1,96 @@
+{
+  "nativeValidCount": 6,
+  "scope": "Exact original dynamic Shape option normalization. No inferred enum values or unknown-envelope loss.",
+  "cases": [
+    {
+      "actionIdentifier": "com.apple.freeform.CRLInsertShapeToBoardIntent",
+      "field": "shapes",
+      "profile": "enum",
+      "name": "original-enum-circle",
+      "route": "original-link-value",
+      "constructed": true,
+      "nativeValid": true,
+      "input": "circle",
+      "serialized": {
+        "identifier": "circle",
+        "value": "circle"
+      },
+      "error": null
+    },
+    {
+      "actionIdentifier": "com.apple.freeform.CRLInsertShapeToBoardIntent",
+      "field": "shapes",
+      "profile": "enum",
+      "name": "original-enum-line",
+      "route": "original-link-value",
+      "constructed": true,
+      "nativeValid": true,
+      "input": "line",
+      "serialized": {
+        "identifier": "line",
+        "value": "line"
+      },
+      "error": null
+    },
+    {
+      "actionIdentifier": "com.apple.freeform.CRLInsertShapeToBoardIntent",
+      "field": "shapes",
+      "profile": "enum",
+      "name": "original-enum-roundedRectangle",
+      "route": "original-link-value",
+      "constructed": true,
+      "nativeValid": true,
+      "input": "roundedRectangle",
+      "serialized": {
+        "identifier": "roundedRectangle",
+        "value": "roundedRectangle"
+      },
+      "error": null
+    },
+    {
+      "actionIdentifier": "com.apple.freeform.CRLInsertShapeToBoardIntent",
+      "field": "shapes",
+      "profile": "enum",
+      "name": "original-enum-square",
+      "route": "original-link-value",
+      "constructed": true,
+      "nativeValid": true,
+      "input": "square",
+      "serialized": {
+        "identifier": "square",
+        "value": "square"
+      },
+      "error": null
+    },
+    {
+      "actionIdentifier": "com.apple.freeform.CRLInsertShapeToBoardIntent",
+      "field": "shapes",
+      "profile": "enum",
+      "name": "original-enum-star",
+      "route": "original-link-value",
+      "constructed": true,
+      "nativeValid": true,
+      "input": "star",
+      "serialized": {
+        "identifier": "star",
+        "value": "star"
+      },
+      "error": null
+    },
+    {
+      "actionIdentifier": "com.apple.freeform.CRLInsertShapeToBoardIntent",
+      "field": "shapes",
+      "profile": "enum",
+      "name": "original-enum-triangle",
+      "route": "original-link-value",
+      "constructed": true,
+      "nativeValid": true,
+      "input": "triangle",
+      "serialized": {
+        "identifier": "triangle",
+        "value": "triangle"
+      },
+      "error": null
+    }
+  ]
+}

@@ -18,6 +18,11 @@ func p10NativeReferenceFixture(actionName string, p catalogParameter) (string, b
 	case "entity", "file", "arrayEntity", "arrayFile":
 		return "ShortcutInput", true
 	}
+	// Freeform native board/file helpers accept the retained ShortcutInput carrier.
+	switch appleFreeformWorkflowParameterProfile(identifier, p.Key) {
+	case "entity", "arrayEntity", "arrayFile":
+		return "ShortcutInput", true
+	}
 	profiles := []string{
 		appleMailWorkflowParameterProfile(identifier, p.Key),
 		appleMapsNavigationParameterProfile(identifier, p.Key),
