@@ -854,3 +854,10 @@ Task1221203671396428: original service, shared mobile JSON and explicit LSP enum
 ## Native selection acknowledgement — 2026-12-06
 
 The actual E03 definition reveal failure exposed a one-shot anchor that could consume navigation before original UIKit selection delivery. The current-document definition/reference path now joins the existing post-position native-view observer to its own immutable render and verifies original document/action ownership, exact source/caret, native view/window and unambiguous lookup before native scroll and banner publication. Imported read-only navigation is preserved. Twelve additive native controls are staged; build/runtime acceptance is pending with the coordinating root. See docs/ios/native-selection-delivery-20261206.md.
+
+
+## Native collection stale-draft recovery — 2026-12-06
+
+- Added exact UTF-8 snapshot admission to the original Collection helper and both existing Browser Add/Remove controls, from current native source9ae5578d.
+- Eight new focused Foundation XCTest controls and a narrow original-app acceptance overlay are authored; runtime NOT_RUN at source publication. All pre-existing tests remain unchanged.
+- The unpublished supplementary draft's seven controls remain unrecovered/NOT_RUN; its historical source hashes are preserved in the recovery note. No recovered-test or UIKit acceptance claim is made.
