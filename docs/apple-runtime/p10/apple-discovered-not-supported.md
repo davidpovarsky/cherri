@@ -1,11 +1,11 @@
 # Apple Runtime Discovered vs Cherri Supported — Gap & Denominator Report
 
-- **Source Commit**: `aadac2ce2898f0fbdbc0e524c895e648d13a41a0`
-- **Input Dependency Fingerprint**: `25cb155310b584b9a2b74ce3dd0b7120bfa158957590011d21ea640120db4895`
+- **Source Commit**: `6aced328baeaba8898cd3843070ee23a1d0a63a6`
+- **Input Dependency Fingerprint**: `a1dc26c58eab99fe2238fab68d1415d854fab456f2cf67365e6cf95217e2f3ab`
 - **Total Raw Discovered Apple Runtime Records**: `2396`
 - **Eligible User-Facing Apple Actions**: `1527` (`487` `ELIGIBLE_USER_FACING` + `1040` `ELIGIBLE_APP_INTENT`)
 - **Excluded / Deferred Records**: `869` (`596` `EXCLUDED_NONRUNNABLE` + `131` `EXCLUDED_HIDDEN_INTERNAL` + `86` `DEFERRED_NO_EVIDENCE` + `29` `EXCLUDED_CONFIG_ONLY` + `27` `EXCLUDED_THIRD_PARTY_DEPENDENCY`)
-- **Covered Unique Apple Identifiers (`COVERED_PARTIAL`)**: `390` (`25.54%` of `1,527` eligible user-facing Apple actions; `COVERED_VERIFIED`: `0`)
+- **Covered Unique Apple Identifiers (`COVERED_PARTIAL`)**: `390` (`25.54%` of `1527` eligible user-facing Apple actions; `COVERED_VERIFIED`: `0`)
 - **Uncovered Eligible Apple Identifiers**: `1137` (`97` `NEW_NATIVE_ACTION` + `1040` `MISSING_APP_INTENT_DESCRIPTOR`)
 
 ## Authoritative Taxonomy Breakdown (`p10-action-ledger.json`)

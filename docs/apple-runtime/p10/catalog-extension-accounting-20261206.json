@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "6aced328baeaba8898cd3843070ee23a1d0a63a6",
+  "compilerSource": "a3b2e5a63a688ad7792deab59c32795f87f25dab",
+  "compilerGoInputsUnchanged": true,
+  "catalogEntries": 634,
+  "laterForkCatalogExtensions": 129,
+  "historicalPureEntries": 441,
+  "currentNamesInHistoricalPurePlusPack": 487,
+  "originalGenerator": {
+    "command": [
+      "python3",
+      "tools/p10r3/generate_catalog_and_pack_ledgers.py"
+    ],
+    "exit": 0,
+    "seconds": 23.285259060037788
+  },
+  "originalConsistency": {
+    "surfaces": 11,
+    "exit": 0,
+    "stdoutSHA256": "155ff015f015212b2c255833a69af3c80df838116da87e1d8f34dd6b0cab927b"
+  },
+  "originalNegativeControls": {
+    "methods": [
+      "test_f01_matrix_passes_schema_and_has_real_execution_refs",
+      "test_f01_negative_mutation_fake_unit_test_ref_fails_closed",
+      "test_f01_negative_mutation_invalid_source_line_fails_closed",
+      "test_f01_negative_mutation_invalid_decompile_mode_fails_closed",
+      "test_f01_negative_mutation_inflated_confirmed_runtime_fails_closed",
+      "test_f02_denominator_crosswalk_arithmetic_and_ledger_truth",
+      "test_f02_negative_mutations_across_crosswalk_and_reports_fail_closed",
+      "test_f01_generated_registry_identity_projection_rejects_corruption",
+      "test_f01_capability_count_and_e8_mutation_use_independent_current_source",
+      "test_f02_paired_report_drift_cannot_replace_generated_identity_authority",
+      "test_f02_negative_matrix_descriptions_follow_actual_current_catalog"
+    ],
+    "exit": 0,
+    "stderrSHA256": "61727b20c9c4d0de2417a8fa0294383544ba12946d7dcebfd5db957ba170f19b"
+  },
+  "newSourceMappingControls": {
+    "methods": 4,
+    "exit": 0
+  },
+  "exactTestReferenceMap": {
+    "entries": 634,
+    "equal": true,
+    "sha256": "4f98aaba37c8dc97a04761cfd7eea63fa3c5f1a35736e0a490ce97a28535e847",
+    "seconds": {
+      "original": 111.17105718603125,
+      "current": 0.6989639220410027
+    },
+    "scope": "Metadata source locator only; no compiler throughput or runtime improvement claimed."
+  },
+  "generatedFiles": [
+    {
+      "path": "docs/apple-runtime/p10/p10-505-catalog-coverage-matrix.json",
+      "sha256": "dbe40f8f8de6f6c4f3ad9303a9587fcc610269344bcb8004a720a4eaca780fe4"
+    },
+    {
+      "path": "docs/apple-runtime/p10/p10-pack-15-go-only-audit.json",
+      "sha256": "68b76149007bbbce4541aa2e6e116f3b9684df672931fa245e5a9c701517db28"
+    },
+    {
+      "path": "docs/apple-runtime/p10/p10-apple-cherri-crosswalk.json",
+      "sha256": "8705a921fb07e38e4e19dd7de690a11324ccc4e1bea8810c349c2ede65991f29"
+    },
+    {
+      "path": "docs/apple-runtime/p10/catalog-supported-by-compiler.md",
+      "sha256": "7f8b5834d25efb7b63d066bc76e8beb053e5c5ff0bd20e38f5706ad0354f9e7e"
+    },
+    {
+      "path": "docs/apple-runtime/p10/apple-discovered-not-supported.md",
+      "sha256": "65193ebdff793d50fd31902ed86fb83f6d27a02d825e5a7931c37a81c8cec25c"
+    },
+    {
+      "path": "docs/apple-runtime/p10/pure-pack-portability.md",
+      "sha256": "0b07391b79dc53b9dcd9ccf363b6d1053f1bfdc2a692fa1ed79664f6ac710ed1"
+    },
+    {
+      "path": "docs/apple-runtime/p10/baseline-state.json",
+      "sha256": "f17bc117aee43f156602833a09d9df21fda94d1131b17eb26968544d12011683"
+    },
+    {
+      "path": "docs/apple-runtime/p10/task-evidence-matrix.md",
+      "sha256": "535591beadb3593d7b5d1f3e7b1b6e5d902d128e82ff40324562bc69ce7b6130"
+    }
+  ],
+  "scope": "Current compiler coverage and historical Pure/Pack accounting. Original Apple discovery statuses are preserved. No Apple runtime, complete release-gate, complete 179-requirement, installed-consumer or publication acceptance is inferred."
+}

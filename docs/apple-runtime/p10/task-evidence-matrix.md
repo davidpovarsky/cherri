@@ -1,5 +1,17 @@
 # Cherri P10 — Complete Task-by-Task Evidence & Release Track Matrix
 
+## Current qualification — 2026-12-06
+
+The current catalog contains `634` entries (`626` callable actions and `8` compiler constructs). The original complete catalog producer passed Legacy compilation, V2 compilation, native identifier validation, parameter contracts, decompilation and structural round-trip for every entry at `e7b8956ec86b0809fb87bc11ae41db672da68a5d`. Its exact evidence is delivered by `a3b2e5a63a688ad7792deab59c32795f87f25dab`; see [the source-bound qualification](../../language-v2/integrated-634-compiler-20261206/qualification.json). This producer reports zero native specimen and Apple runtime executions.
+
+The original ledger producer now accounts separately for `129` later fork catalog extensions. Their current source locations and compiler checks do not assert portability in the historical Pure baseline (`441` entries at `bcc0095754e2cc0baaeb4d93dae172b8153b4716`) or the historical Pack at `141b9cc96cf1df3f9d1593548dc49ae8a46a256a`. Newer independent Pack extensions require their own qualifications. The original Apple discovery ledger and its historical statuses are preserved.
+
+The finite consumer tuple is compiler `a3b2e5a63a688ad7792deab59c32795f87f25dab`, documentation `9b0a27e7d1cb67f5cc2771343e233c9fb320ba61`, and Skill `bf767e61f62f8674c264ae0b036edca5ad3599c3`. The original documentation producer verified complete canonical equality for 634 catalog entries, 17 separate macros and 28 trigger families. Its original snippet producer passed 54 runnable compilations and three exact negative examples. The generated manifest binds the actual clean compiler binary. Native application, current site publication, installed consumer acceptance, the complete 56 gates and aggregate 179 requirements remain separate obligations.
+
+## Retained historical audit
+
+The sections below preserve the earlier 505-entry audit exactly. Their counts and verification labels describe that historical qualification and must not be read as a current-source product or release verdict.
+
 ## 1. Audit Findings Remediation Summary (`F-01` .. `F-08`)
 
 | Finding ID | Scope | Corrective Implementation | Verification Command / Test | Status |
