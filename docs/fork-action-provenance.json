@@ -2811,7 +2811,7 @@
         "tests/apple-builtin-sharing-metadata-20261205.json",
         "docs/apple-runtime/builtins-sharing-20261205.md"
       ],
-      "firstForkCommit": "0d16cf3f18236d4366d5324158709adf1edc4ae0",
+      "firstForkCommit": "380eae60bc82eae9cc871ff35087eadf8129481b",
       "change": "Add the original Apple-bundled Dropbox folder action with required native path and no invented output type.",
       "reason": "The original Apple native definition and parameter states identify a missing canonical callable. The source evidence is retained without fabricating identifiers or App Intent descriptors.",
       "evidence": "docs/apple-runtime/builtins-sharing-qualification-20261205.json binds source file hashes, candidate CLI and live551 catalog hashes, executed commands and the original compressed Go test stream. All267 named checks (236 leaves,31 parents) passed with200 strict XML/binary Legacy/V2 hybrid/lossless import cells, no failures or skips.",
@@ -2836,7 +2836,7 @@
         "tests/apple-builtin-sharing-metadata-20261205.json",
         "docs/apple-runtime/builtins-sharing-20261205.md"
       ],
-      "firstForkCommit": "0d16cf3f18236d4366d5324158709adf1edc4ae0",
+      "firstForkCommit": "380eae60bc82eae9cc871ff35087eadf8129481b",
       "change": "Add all eight native Imgur fields with optional omission, typed booleans, original layout/privacy enums, dynamic text and enum references, native URL result identity and verified named hybrid import.",
       "reason": "The original Apple native definition and parameter states identify a missing canonical callable. The source evidence is retained without fabricating identifiers or App Intent descriptors.",
       "evidence": "docs/apple-runtime/builtins-sharing-qualification-20261205.json binds source file hashes, candidate CLI and live551 catalog hashes, executed commands and the original compressed Go test stream. All267 named checks (236 leaves,31 parents) passed with200 strict XML/binary Legacy/V2 hybrid/lossless import cells, no failures or skips.",
@@ -2870,7 +2870,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari CreateNewBookmark contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -2904,7 +2904,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari BookmarkTabIntent contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -2938,7 +2938,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari BookmarkURLIntent contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -2972,7 +2972,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari CloseTab contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3006,7 +3006,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari CloseView contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3040,7 +3040,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari CloseWindowsIntent contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3074,7 +3074,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari CreateReadingListItem contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3108,7 +3108,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari CreateNewTab contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3142,7 +3142,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari CreateNewTabGroup contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3176,7 +3176,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari CreateNewWindow contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3210,7 +3210,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari DeleteBookmarks contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3244,7 +3244,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari DeleteTabGroups contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3278,7 +3278,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari FindOnPage contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3312,7 +3312,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari LoadURLInTab contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3346,7 +3346,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari MoveTabsToTabGroup contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3380,7 +3380,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari MoveTabsToWindowIntent contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3414,7 +3414,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari OpenBookmark contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3448,7 +3448,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari OpenReadingListItem contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3482,7 +3482,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari OpenTab contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3516,7 +3516,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari OpenTabGroup contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3550,7 +3550,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari OpenView contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3584,7 +3584,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari SearchTabs contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3618,7 +3618,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari QuickWebsiteSearchIntent contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
@@ -3652,7 +3652,7 @@
         "tests/apple-safari-workflows-20261206",
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
-      "firstForkCommit": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+      "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
       "change": "Add the original Safari ShowWindowIntent contract through the existing canonical action factory, native carrier encoding, generated schema and verified Legacy/V2 import.",
       "reason": "Installed Safari metadata and original native parameter-state observations identify a missing callable and its exact fields. Native entities, output declarations and Apple identifiers are not synthesized.",
       "evidence": "docs/apple-runtime/safari-workflows-20261206/qualification.json binds the implementation, source and original receipts: 2028 distinct named Go passes, 1544 full typed-tree import cells and 16 complete CLI round trips. independent-review.json records the separate source and retained-output review. upstream-baseline-absence.json verifies the recorded upstream baseline.",
