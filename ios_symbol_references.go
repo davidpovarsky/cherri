@@ -22,3 +22,11 @@ func CherriFindReferences(requestJSON *C.char) *C.char {
 	}
 	return C.CString(string(encoded))
 }
+
+// CherriCloseEditorDocument releases one exact URI from the shared editor
+// service, including its overlay. Other documents remain open.
+//
+//export CherriCloseEditorDocument
+func CherriCloseEditorDocument(uri *C.char) {
+	closeEditorDocumentForMobile(C.GoString(uri))
+}

@@ -364,5 +364,31 @@
   },
   "appleArchiveAccepted": false,
   "nativeUIAccepted": false,
-  "completeCompilerAccepted": false
+  "completeCompilerAccepted": false,
+  "mobileLifecycleExtension": {
+    "base": "26eed9f31d82c956b2f2086c0bf0c3c2373406a5",
+    "job": "job_6cd170957184",
+    "receipt": {
+      "argv": [
+        "go1.24.13",
+        "test",
+        "-json",
+        "-count=1",
+        "-run",
+        "^TestFINALReferencesMobileCloseDocumentScope$",
+        "."
+      ],
+      "returncode": 0,
+      "seconds": 50.98214769363403
+    },
+    "eventsSHA256": "d39b4b7267ebad9e398ca3c0ee80bb502e04759bd0e514f34a45dc2a2d19ac90",
+    "passedIdentities": 1,
+    "test": "TestFINALReferencesMobileCloseDocumentScope",
+    "changedSourceSHA256": {
+      "ios_symbol_references.go": "171755f26ca062aecd71124f1ca1b01ff59d5edcfa644ff1e5fbaf276b7462b8",
+      "mobile_symbol_references.go": "35f06d116101b9ea4d0e750aabdaaf3eb376b14a718049ec6954befb60277fca",
+      "mobile_symbol_references_test.go": "44aacdab39e8e3d67e28319acb0b3bc380fcecf989d5ae8174eeb704a72f5bfd"
+    },
+    "prior78Replayed": false
+  }
 }
