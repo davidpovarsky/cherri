@@ -1,0 +1,3 @@
+#include '../wordpress.cherri'
+@content = "mutable"
+purePostToWordPress(@content)

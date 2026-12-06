@@ -1,0 +1,11 @@
+// Opt-in native Duration quantity profile; original Pure owns serialization.
+enum pureEventDurationQuantityUnit { 'sec', 'min', 'hr', 'days' }
+
+action 'setters.calendarevents' pureSetEventDurationQuantity(
+    variable event: 'WFInput',
+    #pureEventDurationQuantityUnit duration: 'WFCalendarEventContentItemDuration'
+): variable {
+    "WFContentItemPropertyName": "Duration",
+    "Mode": "Set",
+    "ValueLabel": true
+}

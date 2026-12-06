@@ -1,0 +1,15 @@
+#include '../evernote.cherri'
+
+// Synthetic source qualification only. Do not execute provider operations.
+const content = "תוכן 🧪"
+const title = "פרויקט"
+const amount = 2.5
+const enabled = true
+const note = pureCreateEvernoteNote(content, "🧪 {title} + {title}")
+const updated = pureAppendToEvernote(content, "{title}", "Prepend")
+const notes = pureGetEvernoteNotes("חיפוש {title}", 2.5)
+const link = pureGetEvernoteNoteLink(note, true)
+const webLink = pureGetEvernoteNoteLink(updated, false)
+const dynamicNotes = pureGetEvernoteNotes(title, amount)
+const dynamicLink = pureGetEvernoteNoteLink(note, enabled)
+pureDeleteEvernoteNotes(notes)

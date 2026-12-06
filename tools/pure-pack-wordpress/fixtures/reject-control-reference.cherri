@@ -1,0 +1,4 @@
+#include '../wordpress.cherri'
+const content = "content"
+const enabled = true
+purePostToWordPress(content, nil, nil, nil, nil, nil, nil, nil, nil, enabled)

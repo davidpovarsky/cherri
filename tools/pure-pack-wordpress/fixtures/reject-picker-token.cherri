@@ -1,0 +1,4 @@
+#include '../wordpress.cherri'
+const content = "content"
+const picker = "choice"
+purePostToWordPress(content, nil, nil, nil, picker)

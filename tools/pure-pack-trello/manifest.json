@@ -1,0 +1,56 @@
+{
+  "baseCommit": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "dependencies": [
+    {
+      "path": "../pure-pack-setters/verify_title_setters.py",
+      "sha256": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e"
+    },
+    {
+      "path": "../pure-pack-notes/run_original_pure.py",
+      "sha256": "80f0a1b8d00a0ee677c93b57c19b6fc30ad7b607f260cd72ecb9377dbd943920"
+    }
+  ],
+  "filesSHA256": {
+    "README.md": "5021946223f03455eebee202aac5fb35e82a663ca0a8ae46d9f217c2389d4ace",
+    "fixtures/cases.json": "355c209144017c7a82534221b60413fa60245e0c98966705c2ffc749cd777c26",
+    "fixtures/full.cherri": "6ae3487fa36a4b7958f9d61def37ea4f32d4f113e984727b664859915b9f21ef",
+    "fixtures/minimal.cherri": "bbbd4ec3cdcd4d7b09f57ca1fc414ae64a3cf39041a229ee8af4ccf2ef9bf56a",
+    "fixtures/missing-board.cherri": "8949124070a389de9a9b4f75e7f624dce747ddca1396ec3bb19e8e0355880a6c",
+    "fixtures/missing-card.cherri": "94ca3247c9006cb8eb250081ac1ade66acd0197a5b8bb1933eca1aecb602812a",
+    "fixtures/missing-details.cherri": "a83f733e748505f0498ef5cf42023b358497f8436a838dcd22dd29c7e5aa7fad",
+    "fixtures/missing-get.cherri": "df03313f20663332b44187d572614abbdf351e0fe7dc0c7e46759edd1640ceec",
+    "fixtures/missing-list.cherri": "b0becaa79d8e6f9761ff09aaa3e22f7f63903b13b7ee864400306da195c2903e",
+    "fixtures/optional-nil.cherri": "0f6cd542d877a975b4735eab94c3a74f1accb5343917cb4777b45daebab9e512",
+    "fixtures/original-header.cherri": "7dd8c74f07d0a9dcf33462aee7bb9179559af96693c52a78dd82966d4b3e8720",
+    "fixtures/reject-dynamic-enum.cherri": "6091ecbe168a13e4c8084e628859e4fde5661813863c5d2119346890a39842a1",
+    "fixtures/reject-dynamic-pickers.cherri": "57a679a1c00a990c8e8931109d844a3b5ea5d216996441fa40fa4f628c6e0d66",
+    "fixtures/reject-enum.cherri": "f924590fd4c9212351cfca92a1c744b6c9cdd7837c916eba50795c647c0d89c7",
+    "fixtures/reject-input-board.cherri": "e69eee3a64e00fe7baa698500c879a6b0e9b46a3c54409720cb12e879c3ef174",
+    "fixtures/reject-literal-board.cherri": "61c4e04877c888f7271123318fdf12f52ff8341c81a6825592c4b938cf959ca2",
+    "fixtures/reject-mutable-board.cherri": "d7ad6b11605f2e2263d32e04e80baaf93e425989eaf50464e289e552cf1ec8a5",
+    "fixtures/reject-name-type.cherri": "b60bffad5c690b5346f555b174f242c58405e7c85030ec78af7e00f85e3fd0fe",
+    "fixtures/reject-required-nil.cherri": "d0707b7e94205e3d63101e958dba81d6e020a02586556f49eff66cdb06b146b8",
+    "native-contract.json": "d77537cad4009715f1bb624316d85f50f8a7c6f9400f8a14ff722884318c8ace",
+    "run_original_pure.py": "b06ede51c229590cd0053575243161710a197238a656f226c6a27ca84797c106",
+    "test_trello.py": "8128fe4b53b6b866a03329e944005233a5f77ca9a405df2c4575b61014b5092e",
+    "trello.cherri": "d0af85195f8f49cb661a9f35382e56ceeec8388f9f526b275d7227a00adb6267",
+    "verify_trello.py": "13bd646d7c300c81ad948754a76d8f30136116b6b4997e66e04f9c515635c347"
+  },
+  "module": "trello.cherri",
+  "nativeSourceCommit": "c5f5432d8cd11cfedc4a2ba500b1345e50eee73d",
+  "nativeSourcePath": "tests/apple-builtin-trello-metadata-20261205.json",
+  "nativeSourceSHA256": "d77537cad4009715f1bb624316d85f50f8a7c6f9400f8a14ff722884318c8ace",
+  "producerBinarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+  "requiredReadOnlyVerifier": "verify_trello.py",
+  "schema": "pure-trello-component/1",
+  "scope": {
+    "actions": 5,
+    "assemblyAdopted": false,
+    "coreChanged": false,
+    "dynamicEnumsSupported": false,
+    "nativeParameterKeys": 17,
+    "nativeRuntimeCredit": false,
+    "providerOperations": 0
+  },
+  "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716"
+}

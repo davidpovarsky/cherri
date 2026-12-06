@@ -1,0 +1,9 @@
+#include '../wordpress.cherri'
+#ref absentFields eyJXRlNlcmlhbGl6YXRpb25UeXBlIjoiV0ZEaWN0aW9uYXJ5RmllbGRWYWx1ZSIsIlZhbHVlIjp7IldGRGljdGlvbmFyeUZpZWxkVmFsdWVJdGVtcyI6W3siV0ZJdGVtVHlwZSI6MCwiV0ZLZXkiOnsiV0ZTZXJpYWxpemF0aW9uVHlwZSI6IldGVGV4dFRva2VuU3RyaW5nIiwiVmFsdWUiOnsic3RyaW5nIjoiYWJzZW50In19LCJXRlZhbHVlIjp7IldGU2VyaWFsaXphdGlvblR5cGUiOiJXRlRleHRUb2tlblN0cmluZyIsIlZhbHVlIjp7InN0cmluZyI6IiJ9fX1dfX0=
+#ref inactiveFields eyJXRlNlcmlhbGl6YXRpb25UeXBlIjoiV0ZEaWN0aW9uYXJ5RmllbGRWYWx1ZSIsIlZhbHVlIjp7IldGRGljdGlvbmFyeUZpZWxkVmFsdWVJdGVtcyI6W3siV0ZJdGVtVHlwZSI6MCwiV0ZLZXkiOnsiV0ZTZXJpYWxpemF0aW9uVHlwZSI6IldGVGV4dFRva2VuU3RyaW5nIiwiVmFsdWUiOnsic3RyaW5nIjoiaW5hY3RpdmUifX0sIldGVmFsdWUiOnsiV0ZTZXJpYWxpemF0aW9uVHlwZSI6IldGVGV4dFRva2VuU3RyaW5nIiwiVmFsdWUiOnsic3RyaW5nIjoic3RpbGwgcHJlc2VudCJ9fX1dfX0=
+const content = "optional content"
+const minimal = purePostToWordPress(content)
+const allNil = purePostToWordPress(content, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
+const emptyText = purePostToWordPress(content, "", "", "", "", "", "", "", "", false, false, "", "", "", "", nil, false)
+const absentControls = purePostToWordPress(content, nil, nil, nil, nil, nil, nil, nil, nil, nil, false, "visible despite absent control", nil, nil, nil, nil, nil, absentFields)
+const inactiveControls = purePostToWordPress(content, nil, nil, nil, nil, nil, nil, nil, nil, false, true, "visible despite false control", nil, nil, nil, nil, false, inactiveFields)

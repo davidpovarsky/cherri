@@ -1,0 +1,131 @@
+// Opt-in Instapaper and Tumblr workflows for unchanged Original Cherri.
+// Required read-only wire gate: verify_reading_publishing.py before publication.
+// Native identifiers and keys come from the retained PR48 Apple contract.
+// Picker Reference profiles emit native attachments rather than token strings.
+// Literal composeInApp=true is outside the observed macOS lossless profile.
+
+enum pureTumblrPostState { 'Post Now', 'Add to Queue', 'Save as Draft', 'Post Privately' }
+
+action 'instapaper.get' pureGetInstapaperBookmarks(
+    text ?folder: 'WFInstapaperFolder',
+    number ?count: 'WFBookmarkCount'
+): variable
+
+action 'instapaper.get' pureGetInstapaperBookmarksReference(
+    variable ?folder: 'WFInstapaperFolder',
+    number ?count: 'WFBookmarkCount'
+): variable
+
+action 'instapaper.add' pureAddToInstapaper(
+    text url: 'WFInputURL',
+    text ?folder: 'WFInstapaperFolder'
+): variable
+
+action 'instapaper.add' pureAddToInstapaperReference(
+    text url: 'WFInputURL',
+    variable ?folder: 'WFInstapaperFolder'
+): variable
+
+action 'tumblr.post' purePostToTumblr(
+    variable content: 'WFInput',
+    bool ?composeInApp: 'WFComposeInApp',
+    text ?blog: 'WFBlogName',
+    text ?postType: 'WFPostType',
+    pureTumblrPostState ?state: 'WFPostState',
+    text ?title: 'WFPostTitle',
+    text ?source: 'WFPostSource',
+    text ?caption: 'WFPostCaption',
+    text ?tags: 'WFPostTags',
+    text ?description: 'WFPostDescription'
+): variable
+
+action 'tumblr.post' purePostToTumblrBlogReference(
+    variable content: 'WFInput',
+    bool ?composeInApp: 'WFComposeInApp',
+    variable ?blog: 'WFBlogName',
+    text ?postType: 'WFPostType',
+    pureTumblrPostState ?state: 'WFPostState',
+    text ?title: 'WFPostTitle',
+    text ?source: 'WFPostSource',
+    text ?caption: 'WFPostCaption',
+    text ?tags: 'WFPostTags',
+    text ?description: 'WFPostDescription'
+): variable
+
+action 'tumblr.post' purePostToTumblrTypeReference(
+    variable content: 'WFInput',
+    bool ?composeInApp: 'WFComposeInApp',
+    text ?blog: 'WFBlogName',
+    variable ?postType: 'WFPostType',
+    pureTumblrPostState ?state: 'WFPostState',
+    text ?title: 'WFPostTitle',
+    text ?source: 'WFPostSource',
+    text ?caption: 'WFPostCaption',
+    text ?tags: 'WFPostTags',
+    text ?description: 'WFPostDescription'
+): variable
+
+action 'tumblr.post' purePostToTumblrBlogTypeReference(
+    variable content: 'WFInput',
+    bool ?composeInApp: 'WFComposeInApp',
+    variable ?blog: 'WFBlogName',
+    variable ?postType: 'WFPostType',
+    pureTumblrPostState ?state: 'WFPostState',
+    text ?title: 'WFPostTitle',
+    text ?source: 'WFPostSource',
+    text ?caption: 'WFPostCaption',
+    text ?tags: 'WFPostTags',
+    text ?description: 'WFPostDescription'
+): variable
+
+action 'tumblr.post' purePostToTumblrStateReference(
+    variable content: 'WFInput',
+    bool ?composeInApp: 'WFComposeInApp',
+    text ?blog: 'WFBlogName',
+    text ?postType: 'WFPostType',
+    variable ?state: 'WFPostState',
+    text ?title: 'WFPostTitle',
+    text ?source: 'WFPostSource',
+    text ?caption: 'WFPostCaption',
+    text ?tags: 'WFPostTags',
+    text ?description: 'WFPostDescription'
+): variable
+
+action 'tumblr.post' purePostToTumblrBlogStateReference(
+    variable content: 'WFInput',
+    bool ?composeInApp: 'WFComposeInApp',
+    variable ?blog: 'WFBlogName',
+    text ?postType: 'WFPostType',
+    variable ?state: 'WFPostState',
+    text ?title: 'WFPostTitle',
+    text ?source: 'WFPostSource',
+    text ?caption: 'WFPostCaption',
+    text ?tags: 'WFPostTags',
+    text ?description: 'WFPostDescription'
+): variable
+
+action 'tumblr.post' purePostToTumblrTypeStateReference(
+    variable content: 'WFInput',
+    bool ?composeInApp: 'WFComposeInApp',
+    text ?blog: 'WFBlogName',
+    variable ?postType: 'WFPostType',
+    variable ?state: 'WFPostState',
+    text ?title: 'WFPostTitle',
+    text ?source: 'WFPostSource',
+    text ?caption: 'WFPostCaption',
+    text ?tags: 'WFPostTags',
+    text ?description: 'WFPostDescription'
+): variable
+
+action 'tumblr.post' purePostToTumblrReferences(
+    variable content: 'WFInput',
+    bool ?composeInApp: 'WFComposeInApp',
+    variable ?blog: 'WFBlogName',
+    variable ?postType: 'WFPostType',
+    variable ?state: 'WFPostState',
+    text ?title: 'WFPostTitle',
+    text ?source: 'WFPostSource',
+    text ?caption: 'WFPostCaption',
+    text ?tags: 'WFPostTags',
+    text ?description: 'WFPostDescription'
+): variable

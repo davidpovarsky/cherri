@@ -1,0 +1,10 @@
+#include '../wordpress.cherri'
+#ref referenceFields eyJXRlNlcmlhbGl6YXRpb25UeXBlIjoiV0ZEaWN0aW9uYXJ5RmllbGRWYWx1ZSIsIlZhbHVlIjp7IldGRGljdGlvbmFyeUZpZWxkVmFsdWVJdGVtcyI6W3siV0ZJdGVtVHlwZSI6MCwiV0ZLZXkiOnsiV0ZTZXJpYWxpemF0aW9uVHlwZSI6IldGVGV4dFRva2VuU3RyaW5nIiwiVmFsdWUiOnsic3RyaW5nIjoiZW1wdHkifX0sIldGVmFsdWUiOnsiV0ZTZXJpYWxpemF0aW9uVHlwZSI6IldGVGV4dFRva2VuU3RyaW5nIiwiVmFsdWUiOnsic3RyaW5nIjoiIn19fV19fQ==
+const content = "reference content"
+const image = "synthetic image placeholder"
+const label = "שלום 🧪"
+const picker = "opaque provider choice"
+const enabled = true
+const referencedPost = purePostToWordPressReferences(content, label, "", "synthetic-blog", picker, picker, picker, picker, picker, false, enabled, "🔗 {label}", label, "תאריך {label}", picker, image, false, referenceFields)
+const reusedPost = purePostToWordPressReferences(referencedPost, nil, nil, nil, picker, nil, nil, nil, nil, nil, nil, nil, nil, nil, picker, nil, nil, pureWordPressEmptyCustomFields)
+const result = "Result {reusedPost}"

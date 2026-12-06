@@ -1,0 +1,4 @@
+#define name Pure WordPress Qualification
+#include '../wordpress.cherri'
+const content = "content"
+purePostToWordPress(content, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, "not a dictionary")

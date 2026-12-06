@@ -1,0 +1,23 @@
+#include '../duration_units.cherri'
+
+// Synthetic wire fixture. Do not execute this placeholder as a Calendar event.
+const event = "public synthetic event placeholder"
+const seconds = 30
+const minutes = 0.5
+const hours = 1.25
+const days = 2.5
+const zero = 0
+
+const literalSeconds = pureSetEventDurationQuantity(event, qty(30, "sec"))
+const literalMinutes = pureSetEventDurationQuantity(event, qty(0.5, "min"))
+const literalHours = pureSetEventDurationQuantity(event, qty(1.25, "hr"))
+const literalDays = pureSetEventDurationQuantity(event, qty(2.5, "days"))
+const literalZero = pureSetEventDurationQuantity(event, qty(0, "min"))
+const repeatedMinutes = pureSetEventDurationQuantity(event, qty(0.5, "min"))
+const legacyMinutes = pureSetEventDurationQuantity(event, qty(15, "min"))
+const dynamicSeconds = pureSetEventDurationQuantity(event, qty(seconds, "sec"))
+const dynamicMinutes = pureSetEventDurationQuantity(event, qty(minutes, "min"))
+const dynamicHours = pureSetEventDurationQuantity(event, qty(hours, "hr"))
+const dynamicDays = pureSetEventDurationQuantity(event, qty(days, "days"))
+const dynamicZero = pureSetEventDurationQuantity(event, qty(zero, "min"))
+const chainedHours = pureSetEventDurationQuantity(literalMinutes, qty(2, "hr"))

@@ -1,0 +1,26 @@
+{
+  "actionClass" : "WFContentItemSetterAction",
+  "identifier" : "is.workflow.actions.setters.calendarevents",
+  "isMissing" : false,
+  "parameters" : [
+    {
+      "class" : "WFDurationQuantityFieldParameter",
+      "defaultState" : {
+        "Value" : {
+          "Unit" : "min"
+        },
+        "WFSerializationType" : "WFQuantityFieldValue"
+      },
+      "definition" : "<WFParameterDefinition>",
+      "key" : "WFCalendarEventContentItemDuration",
+      "possibleUnits" : [
+        "sec",
+        "min",
+        "hr",
+        "days"
+      ],
+      "stateClass" : "WFQuantityParameterState"
+    }
+  ],
+  "runtimeExecuted" : false
+}

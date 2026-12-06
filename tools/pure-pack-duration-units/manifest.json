@@ -1,0 +1,111 @@
+{
+  "assembledPackReleaseQualified": false,
+  "changesPureOrFrozenPack": false,
+  "frozenDependencies": [
+    {
+      "path": "../pure-pack-duration/verify_duration_setter.py",
+      "sha256": "c2153609782174bfa1878aec9f03e9a13e11087910cbe5bf399ea00334a9daf4"
+    },
+    {
+      "path": "../pure-pack-setters/verify_title_setters.py",
+      "sha256": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e"
+    },
+    {
+      "path": "../pure-pack-notes/run_original_pure.py",
+      "sha256": "80f0a1b8d00a0ee677c93b57c19b6fc30ad7b607f260cd72ecb9377dbd943920"
+    }
+  ],
+  "guard": {
+    "bytes": 5479,
+    "path": "verify_duration_units.py",
+    "sha256": "ffcbcf949e59dad2b405b7656b04ec60a9c015d280e038bf0248d58f797f782d"
+  },
+  "installed": false,
+  "integration": {
+    "futureAssemblyAndConsumerQualificationRequired": true,
+    "guardPath": "verify_duration_units.py",
+    "manifestShape": "profiles",
+    "modulePath": "duration_units.cherri",
+    "selection": "Select this version instead of the old Duration profile in a new lock; duplicate native identifier/property profiles are forbidden.",
+    "status": "STANDALONE_COMPONENT_ONLY",
+    "unchangedOriginalRuntime": true,
+    "valueKind": "quantity"
+  },
+  "module": {
+    "bytes": 423,
+    "path": "duration_units.cherri",
+    "sha256": "c9eff860e21e887d8e7146a8f936ef81552a4d6ae1e3e4bf8d09d6cb20b4f274"
+  },
+  "nativeEvidence": {
+    "definition": "native-evidence/duration-unit-definition.json",
+    "dynamicCombinedAttempt": "native-evidence/duration-dynamic-attempt-01.json",
+    "dynamicCombinedStatus": "TIMEOUT_NO_RESULT",
+    "initialLiteralProducingProcessReceiptRetained": false,
+    "literalCases": "native-evidence/duration-unit-wire.json",
+    "literalParameterObservations": 5,
+    "literalParametersValidAndExactlyPreserved": true,
+    "nativeRuntimeCredit": false,
+    "quantityEvaluationVerified": false
+  },
+  "optIn": true,
+  "originalPackProvenance": [
+    "acbd7c73",
+    "b351b4f342a5530ef5ab4d12554abaa5739e5d13"
+  ],
+  "profiles": [
+    {
+      "callable": "pureSetEventDurationQuantity",
+      "dynamicMagnitudeContract": "Unchanged original bare ActionOutput; earlier unique explicitly named producer, no runtime evaluation",
+      "fixedParameters": {
+        "Mode": "Set",
+        "ValueLabel": true,
+        "WFContentItemPropertyName": "Duration"
+      },
+      "identifier": "is.workflow.actions.setters.calendarevents",
+      "literalMagnitudeContract": "Nonnegative integer/decimal text; integer part required, no leading zero except zero; no exponent or nonfinite form",
+      "property": "Duration",
+      "unitContract": [
+        "sec",
+        "min",
+        "hr",
+        "days"
+      ],
+      "unitContractEnforcedBy": "Required read-only gate; original Pure skips enum checking for qty values",
+      "valueKey": "WFCalendarEventContentItemDuration"
+    }
+  ],
+  "pureSourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+  "qualifiedProducer": {
+    "binarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+    "buildReceiptSHA256": "8169416a9e42fc0c6c46c37eacbf8d92db7f4d38f103f75f0c66a357b6307bc0",
+    "goVersion": "go1.26.5",
+    "historicalAcceptanceInherited": false,
+    "platform": "darwin/arm64",
+    "sourceFiles": 112,
+    "sourceUnchanged": true
+  },
+  "replacesUpstreamNames": false,
+  "schema": "cherri-pure-duration-units/1",
+  "sourceBaseCommit": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "unsupported": [
+    "Evaluation/coercion of dynamic magnitude values",
+    "Dynamic units or property/mode dispatch",
+    "Negative, exponent, nonfinite or noncanonical magnitude text",
+    "Mutable/global/aggrandized/forward reference or producer without matching CustomOutputName",
+    "Wrapped magnitude carriers, ShortcutInput and mixed setter properties in the standalone gate",
+    "Signing, Calendar execution, iPadOS device acceptance, release promotion",
+    "Complex predicate serialization and other reserved Pack components"
+  ],
+  "verification": {
+    "allWorkflowHeadersActionsParametersAndScalarTypesCompared": true,
+    "comparisonMethods": 7,
+    "comparisonSubcases": 30,
+    "compilerInvocations": 5,
+    "errors": 0,
+    "failures": 0,
+    "namedEvents": 37,
+    "qualification": "qualification.json",
+    "skipped": 0
+  },
+  "version": "0.1.0"
+}

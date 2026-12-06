@@ -1,0 +1,3 @@
+#include '../trello.cherri'
+@board = pureCreateTrelloBoard("Board")
+pureCreateTrelloList("List", @board)

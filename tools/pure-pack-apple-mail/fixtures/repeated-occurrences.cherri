@@ -1,0 +1,12 @@
+#include '../Mail.cherri'
+const messages = "synthetic repeat input"
+const flag0 = pureUpdateMailMessages(pureMailDescriptorUpdateMessageIntent, messages, nil, nil, nil, "red")
+const flag1 = pureUpdateMailMessages(pureMailDescriptorUpdateMessageIntent, messages, nil, nil, nil, "orange")
+const flag2 = pureUpdateMailMessages(pureMailDescriptorUpdateMessageIntent, messages, nil, nil, nil, "yellow")
+const flag3 = pureUpdateMailMessages(pureMailDescriptorUpdateMessageIntent, messages, nil, nil, nil, "green")
+const flag4 = pureUpdateMailMessages(pureMailDescriptorUpdateMessageIntent, messages, nil, nil, nil, "blue")
+const flag5 = pureUpdateMailMessages(pureMailDescriptorUpdateMessageIntent, messages, nil, nil, nil, "purple")
+const flag6 = pureUpdateMailMessages(pureMailDescriptorUpdateMessageIntent, messages, nil, nil, nil, "gray")
+const flag7 = pureUpdateMailMessages(pureMailDescriptorUpdateMessageIntent, messages, nil, nil, nil, "defaultColor")
+const draftOne = pureComposeMailDraft(pureMailDescriptorComposeMessageIntent)
+const draftTwo = pureComposeMailDraft(pureMailDescriptorComposeMessageIntent)

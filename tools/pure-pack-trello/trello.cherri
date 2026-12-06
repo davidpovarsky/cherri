@@ -1,0 +1,40 @@
+// Opt-in Trello workflows for unchanged Original Cherri.
+// Run verify_trello.py on the emitted unsigned shortcut before publication.
+// These bundled native IDs/keys come from the retained Apple parameter evidence.
+// No defaults, provider records, AppIntentDescriptor, fixed UUIDs or serializer.
+
+enum pureTrelloPosition { 'Top', 'Bottom' }
+enum pureTrelloItemType { 'Boards', 'Lists', 'Cards' }
+enum pureTrelloItemProperty { 'Description', 'URL', 'Card Due Date', 'Card Attachments', 'Name' }
+
+action 'trello.add.board' pureCreateTrelloBoard(
+    text name: 'WFTrelloName',
+    text ?description: 'WFTrelloDescription'
+): variable
+
+action 'trello.add.list' pureCreateTrelloList(
+    text name: 'WFTrelloName',
+    variable board: 'WFTrelloBoard',
+    pureTrelloPosition ?position: 'WFTrelloPosition'
+): variable
+
+action 'trello.add.card' pureAddTrelloCard(
+    text name: 'WFTrelloName',
+    variable board: 'WFTrelloBoard',
+    variable list: 'WFTrelloList',
+    text ?dueDate: 'WFTrelloDueDate',
+    pureTrelloPosition ?position: 'WFTrelloCardPosition',
+    variable ?attachments: 'WFTrelloAttachments',
+    text ?description: 'WFTrelloDescription'
+): variable
+
+action 'trello.get' pureGetTrelloItems(
+    pureTrelloItemType ?itemType: 'WFTrelloItemType',
+    variable ?board: 'WFTrelloBoard',
+    variable ?list: 'WFTrelloList'
+): variable
+
+action 'properties.trello' pureGetDetailsOfTrelloItem(
+    variable item: 'WFInput',
+    pureTrelloItemProperty property: 'WFContentItemPropertyName'
+): variable

@@ -1,0 +1,111 @@
+{
+  "utc": "2026-12-06T00:27:45.232857+00:00",
+  "initialIncompleteSourceCommit": "401dac8d43d3fd31682c73e119b7ea3f8f065051",
+  "completeSourceCommit": "844d548e03c668e7b604411331fe746769d83f0f",
+  "exactQualifiedFilesAdded": [
+    "tools/pure-pack-trello/fixtures/full.cherri",
+    "tools/pure-pack-trello/fixtures/minimal.cherri",
+    "tools/pure-pack-trello/fixtures/missing-board.cherri",
+    "tools/pure-pack-trello/fixtures/missing-card.cherri",
+    "tools/pure-pack-trello/fixtures/missing-details.cherri",
+    "tools/pure-pack-trello/fixtures/missing-get.cherri",
+    "tools/pure-pack-trello/fixtures/missing-list.cherri",
+    "tools/pure-pack-trello/fixtures/optional-nil.cherri",
+    "tools/pure-pack-trello/fixtures/original-header.cherri",
+    "tools/pure-pack-trello/fixtures/reject-dynamic-enum.cherri",
+    "tools/pure-pack-trello/fixtures/reject-dynamic-pickers.cherri",
+    "tools/pure-pack-trello/fixtures/reject-enum.cherri",
+    "tools/pure-pack-trello/fixtures/reject-input-board.cherri",
+    "tools/pure-pack-trello/fixtures/reject-literal-board.cherri",
+    "tools/pure-pack-trello/fixtures/reject-mutable-board.cherri",
+    "tools/pure-pack-trello/fixtures/reject-name-type.cherri",
+    "tools/pure-pack-trello/fixtures/reject-required-nil.cherri",
+    "tools/pure-pack-trello/trello.cherri"
+  ],
+  "all24SourceMembersReadBackFromGit": [
+    "README.md",
+    "fixtures/cases.json",
+    "fixtures/full.cherri",
+    "fixtures/minimal.cherri",
+    "fixtures/missing-board.cherri",
+    "fixtures/missing-card.cherri",
+    "fixtures/missing-details.cherri",
+    "fixtures/missing-get.cherri",
+    "fixtures/missing-list.cherri",
+    "fixtures/optional-nil.cherri",
+    "fixtures/original-header.cherri",
+    "fixtures/reject-dynamic-enum.cherri",
+    "fixtures/reject-dynamic-pickers.cherri",
+    "fixtures/reject-enum.cherri",
+    "fixtures/reject-input-board.cherri",
+    "fixtures/reject-literal-board.cherri",
+    "fixtures/reject-mutable-board.cherri",
+    "fixtures/reject-name-type.cherri",
+    "fixtures/reject-required-nil.cherri",
+    "native-contract.json",
+    "run_original_pure.py",
+    "test_trello.py",
+    "trello.cherri",
+    "verify_trello.py"
+  ],
+  "steps": [
+    {
+      "command": [
+        "git",
+        "add",
+        "-f",
+        "--",
+        "tools/pure-pack-trello/fixtures/full.cherri",
+        "tools/pure-pack-trello/fixtures/minimal.cherri",
+        "tools/pure-pack-trello/fixtures/missing-board.cherri",
+        "tools/pure-pack-trello/fixtures/missing-card.cherri",
+        "tools/pure-pack-trello/fixtures/missing-details.cherri",
+        "tools/pure-pack-trello/fixtures/missing-get.cherri",
+        "tools/pure-pack-trello/fixtures/missing-list.cherri",
+        "tools/pure-pack-trello/fixtures/optional-nil.cherri",
+        "tools/pure-pack-trello/fixtures/original-header.cherri",
+        "tools/pure-pack-trello/fixtures/reject-dynamic-enum.cherri",
+        "tools/pure-pack-trello/fixtures/reject-dynamic-pickers.cherri",
+        "tools/pure-pack-trello/fixtures/reject-enum.cherri",
+        "tools/pure-pack-trello/fixtures/reject-input-board.cherri",
+        "tools/pure-pack-trello/fixtures/reject-literal-board.cherri",
+        "tools/pure-pack-trello/fixtures/reject-mutable-board.cherri",
+        "tools/pure-pack-trello/fixtures/reject-name-type.cherri",
+        "tools/pure-pack-trello/fixtures/reject-required-nil.cherri",
+        "tools/pure-pack-trello/trello.cherri"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "user.name=GPT-6 Astra Pro",
+        "-c",
+        "user.email=noreply@openai.com",
+        "commit",
+        "-m",
+        "Include exact qualified Pure Trello DSL and fixtures in publication\n\nThe inherited *.cherri ignore rule omitted these reviewed files from the initial source commit. Add exactly the 18 manifest-pinned bytes, without changing code or rerunning qualification.\n\nCo-Authored-By: GPT-6 Astra Pro <noreply@openai.com>"
+      ],
+      "exit": 0,
+      "stdout": "[next/pure-trello-4343abda 844d548e] Include exact qualified Pure Trello DSL and fixtures in publication\n 18 files changed, 109 insertions(+)\n create mode 100644 tools/pure-pack-trello/fixtures/full.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/minimal.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/missing-board.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/missing-card.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/missing-details.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/missing-get.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/missing-list.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/optional-nil.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/original-header.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/reject-dynamic-enum.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/reject-dynamic-pickers.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/reject-enum.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/reject-input-board.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/reject-literal-board.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/reject-mutable-board.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/reject-name-type.cherri\n create mode 100644 tools/pure-pack-trello/fixtures/reject-required-nil.cherri\n create mode 100644 tools/pure-pack-trello/trello.cherri\n",
+      "stderr": ""
+    }
+  ],
+  "codeBytesChanged": false,
+  "testOrCompilerExecutions": 0,
+  "peerReceiptUnchanged": "1606bc4dc0a62923395a45558aa9acf5794a144c9f5b0ac57840a5a9e301b7e1"
+}
