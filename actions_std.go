@@ -75,10 +75,22 @@ func actionInstanceUUID() map[string]any {
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
-	"shareWithApps":        newShareWithAppsAction(),
-	"importToLightroom":    newImportToLightroomAction(),
-	"openInGoodReader":     newOpenInGoodReaderAction(),
-	"convertImageInFinder": newConvertImageInFinderAction(),
+	"archiveMailMessages":     newAppleMailWorkflowAction("ArchiveMessageIntent"),
+	"composeMailDraft":        newAppleMailWorkflowAction("ComposeMessageIntent"),
+	"deleteMailDrafts":        newAppleMailWorkflowAction("DeleteDraftIntent"),
+	"deleteMailMessages":      newAppleMailWorkflowAction("DeleteMessageIntent"),
+	"forwardMailMessage":      newAppleMailWorkflowAction("ForwardMessageIntent"),
+	"replyToMailMessage":      newAppleMailWorkflowAction("ReplyMessageIntent"),
+	"saveMailDraft":           newAppleMailWorkflowAction("SaveDraftIntent"),
+	"sendMailDraft":           newAppleMailWorkflowAction("SendDraftIntent"),
+	"sendMailMessage":         newAppleMailWorkflowAction("SendMail"),
+	"setMailMessageRead":      newAppleMailWorkflowAction("SetMailMessageIsRead"),
+	"unsubscribeMailMessages": newAppleMailWorkflowAction("UnsubscribeMessageIntent"),
+	"updateMailMessages":      newAppleMailWorkflowAction("UpdateMessageIntent"),
+	"shareWithApps":           newShareWithAppsAction(),
+	"importToLightroom":       newImportToLightroomAction(),
+	"openInGoodReader":        newOpenInGoodReaderAction(),
+	"convertImageInFinder":    newConvertImageInFinderAction(),
 	"setMacAccessibilityKeyboard": newMacOSAccessibilitySiriKitAction(
 		"UAToggleAccessibilityKeyboardIntent", "Set Accessibility Keyboard"),
 	"setMacAlternatePointerActions": newMacOSAccessibilitySiriKitAction(

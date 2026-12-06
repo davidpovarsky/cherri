@@ -1,0 +1,1487 @@
+{
+  "schemaVersion": 1,
+  "basis": "Original installed metadata, original native descriptors, and explicit documented API labels; no compiler implementation input",
+  "metadataSHA256": "23f8e694b57f36e7913a9d9a639863d2d8b7b7b05f8eac391f1454aff39c470b",
+  "qualifiedRawFields": 47,
+  "pendingToolKitFields": 4,
+  "actions": [
+    {
+      "name": "archiveMailMessages",
+      "intent": "ArchiveMessageIntent",
+      "identifier": "com.apple.mail.ArchiveMessageIntent",
+      "outputType": "variable",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "ArchiveMessageIntent"
+      },
+      "parameters": [
+        {
+          "name": "messages",
+          "key": "entities",
+          "kind": "array",
+          "profile": "array",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "entities",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailMessageEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter entities requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "showWhenRun",
+          "key": "ShowWhenRun",
+          "kind": "bool",
+          "profile": "show",
+          "optional": true,
+          "nativeStateQualification": "NOT_QUALIFIED",
+          "originalToolKitParameter": {
+            "booleanLabels": {
+              "false": "Off",
+              "true": "On"
+            },
+            "description": null,
+            "flags": 2,
+            "key": "ShowWhenRun",
+            "kind": "bool",
+            "name": "Show When Run",
+            "order": 1,
+            "type": {
+              "kind": "primitive",
+              "primitive": "bool"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "composeMailDraft",
+      "intent": "ComposeMessageIntent",
+      "identifier": "com.apple.mail.ComposeMessageIntent",
+      "outputType": "variable",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "ComposeMessageIntent"
+      },
+      "parameters": [
+        {
+          "name": "to",
+          "key": "to",
+          "kind": "variable",
+          "profile": "recipients",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "to",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter to requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        },
+        {
+          "name": "cc",
+          "key": "cc",
+          "kind": "variable",
+          "profile": "recipients",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "cc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter cc requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        },
+        {
+          "name": "bcc",
+          "key": "bcc",
+          "kind": "variable",
+          "profile": "recipients",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "bcc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter bcc requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        },
+        {
+          "name": "subject",
+          "key": "subject",
+          "kind": "text",
+          "profile": "text",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "subject",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            },
+            "stateQualification": "ORIGINAL_STRING_OR_ENUM_ENCODER"
+          }
+        },
+        {
+          "name": "body",
+          "key": "body",
+          "kind": "text",
+          "profile": "text",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "body",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 12
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter body requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "account",
+          "key": "account",
+          "kind": "variable",
+          "profile": "entity",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "account",
+            "optional": true,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "AccountEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter account requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "attachments",
+          "key": "attachments",
+          "kind": "array",
+          "profile": "array",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "attachments",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 12
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter attachments requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "deleteMailDrafts",
+      "intent": "DeleteDraftIntent",
+      "identifier": "com.apple.mail.DeleteDraftIntent",
+      "outputType": "",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "DeleteDraftIntent"
+      },
+      "parameters": [
+        {
+          "name": "drafts",
+          "key": "entities",
+          "kind": "array",
+          "profile": "array",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "entities",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "DraftMessageEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter entities requires a separately verified native encoder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "deleteMailMessages",
+      "intent": "DeleteMessageIntent",
+      "identifier": "com.apple.mail.DeleteMessageIntent",
+      "outputType": "variable",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "DeleteMessageIntent"
+      },
+      "parameters": [
+        {
+          "name": "messages",
+          "key": "entities",
+          "kind": "array",
+          "profile": "array",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "entities",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailMessageEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter entities requires a separately verified native encoder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "forwardMailMessage",
+      "intent": "ForwardMessageIntent",
+      "identifier": "com.apple.mail.ForwardMessageIntent",
+      "outputType": "variable",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "ForwardMessageIntent"
+      },
+      "parameters": [
+        {
+          "name": "message",
+          "key": "target",
+          "kind": "variable",
+          "profile": "entity",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "MailMessageEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter target requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "to",
+          "key": "to",
+          "kind": "variable",
+          "profile": "recipients",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "to",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter to requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        },
+        {
+          "name": "cc",
+          "key": "cc",
+          "kind": "variable",
+          "profile": "recipients",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "cc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter cc requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        },
+        {
+          "name": "bcc",
+          "key": "bcc",
+          "kind": "variable",
+          "profile": "recipients",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "bcc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter bcc requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        },
+        {
+          "name": "subject",
+          "key": "subject",
+          "kind": "text",
+          "profile": "text",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "subject",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            },
+            "stateQualification": "ORIGINAL_STRING_OR_ENUM_ENCODER"
+          }
+        },
+        {
+          "name": "body",
+          "key": "body",
+          "kind": "text",
+          "profile": "text",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "body",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 12
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter body requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "account",
+          "key": "account",
+          "kind": "variable",
+          "profile": "entity",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "account",
+            "optional": true,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "AccountEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter account requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "attachments",
+          "key": "attachments",
+          "kind": "array",
+          "profile": "array",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "attachments",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 12
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter attachments requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "replyToMailMessage",
+      "intent": "ReplyMessageIntent",
+      "identifier": "com.apple.mail.ReplyMessageIntent",
+      "outputType": "variable",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "ReplyMessageIntent"
+      },
+      "parameters": [
+        {
+          "name": "message",
+          "key": "target",
+          "kind": "variable",
+          "profile": "entity",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "MailMessageEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter target requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "to",
+          "key": "to",
+          "kind": "variable",
+          "profile": "recipients",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "to",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter to requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        },
+        {
+          "name": "cc",
+          "key": "cc",
+          "kind": "variable",
+          "profile": "recipients",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "cc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter cc requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        },
+        {
+          "name": "bcc",
+          "key": "bcc",
+          "kind": "variable",
+          "profile": "recipients",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "bcc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter bcc requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        },
+        {
+          "name": "subject",
+          "key": "subject",
+          "kind": "text",
+          "profile": "text",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "subject",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            },
+            "stateQualification": "ORIGINAL_STRING_OR_ENUM_ENCODER"
+          }
+        },
+        {
+          "name": "body",
+          "key": "body",
+          "kind": "text",
+          "profile": "text",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "body",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 12
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter body requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "account",
+          "key": "account",
+          "kind": "variable",
+          "profile": "entity",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "account",
+            "optional": true,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "AccountEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter account requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "attachments",
+          "key": "attachments",
+          "kind": "array",
+          "profile": "array",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "attachments",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 12
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter attachments requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        },
+        {
+          "name": "replyAll",
+          "key": "isReplyAll",
+          "kind": "bool",
+          "profile": "bool",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "isReplyAll",
+            "optional": false,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 1
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter isReplyAll requires a separately verified native encoder",
+            "declaredDefault": {
+              "int": {
+                "wrapper": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "saveMailDraft",
+      "intent": "SaveDraftIntent",
+      "identifier": "com.apple.mail.SaveDraftIntent",
+      "outputType": "variable",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "SaveDraftIntent"
+      },
+      "parameters": [
+        {
+          "name": "draft",
+          "key": "target",
+          "kind": "variable",
+          "profile": "entity",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "DraftMessageEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter target requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "showWhenRun",
+          "key": "ShowWhenRun",
+          "kind": "bool",
+          "profile": "show",
+          "optional": true,
+          "nativeStateQualification": "NOT_QUALIFIED",
+          "originalToolKitParameter": {
+            "booleanLabels": {
+              "false": "Off",
+              "true": "On"
+            },
+            "description": null,
+            "flags": 2,
+            "key": "ShowWhenRun",
+            "kind": "bool",
+            "name": "Show When Run",
+            "order": 1,
+            "type": {
+              "kind": "primitive",
+              "primitive": "bool"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "sendMailDraft",
+      "intent": "SendDraftIntent",
+      "identifier": "com.apple.mail.SendDraftIntent",
+      "outputType": "",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "SendDraftIntent"
+      },
+      "parameters": [
+        {
+          "name": "draft",
+          "key": "target",
+          "kind": "variable",
+          "profile": "entity",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "DraftMessageEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter target requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "scheduledAt",
+          "key": "sendLaterDate",
+          "kind": "text",
+          "profile": "date",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "sendLaterDate",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 8
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter sendLaterDate requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "showWhenRun",
+          "key": "ShowWhenRun",
+          "kind": "bool",
+          "profile": "show",
+          "optional": true,
+          "nativeStateQualification": "NOT_QUALIFIED",
+          "originalToolKitParameter": {
+            "booleanLabels": {
+              "false": "Off",
+              "true": "On"
+            },
+            "description": null,
+            "flags": 2,
+            "key": "ShowWhenRun",
+            "kind": "bool",
+            "name": "Show When Run",
+            "order": 2,
+            "type": {
+              "kind": "primitive",
+              "primitive": "bool"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "sendMailMessage",
+      "intent": "SendMail",
+      "identifier": "com.apple.mail.SendMail",
+      "outputType": "",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "SendMail"
+      },
+      "parameters": [
+        {
+          "name": "to",
+          "key": "to",
+          "kind": "array",
+          "profile": "array",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "to",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailAddresseeEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter to requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "cc",
+          "key": "cc",
+          "kind": "array",
+          "profile": "array",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "cc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailAddresseeEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter cc requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "bcc",
+          "key": "bcc",
+          "kind": "array",
+          "profile": "array",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "bcc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailAddresseeEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter bcc requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "attachments",
+          "key": "attachments",
+          "kind": "array",
+          "profile": "array",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "attachments",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 12
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter attachments requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "subject",
+          "key": "subject",
+          "kind": "text",
+          "profile": "text",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "subject",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            },
+            "stateQualification": "ORIGINAL_STRING_OR_ENUM_ENCODER"
+          }
+        },
+        {
+          "name": "body",
+          "key": "body",
+          "kind": "text",
+          "profile": "text",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "body",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 12
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter body requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "account",
+          "key": "account",
+          "kind": "variable",
+          "profile": "entity",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "account",
+            "optional": true,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "MailAccountEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter account requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "inReplyTo",
+          "key": "inReplyTo",
+          "kind": "variable",
+          "profile": "entity",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "inReplyTo",
+            "optional": true,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "MailMessage"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter inReplyTo requires a separately verified native encoder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "setMailMessageRead",
+      "intent": "SetMailMessageIsRead",
+      "identifier": "com.apple.mail.SetMailMessageIsRead",
+      "outputType": "",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "SetMailMessageIsRead"
+      },
+      "parameters": [
+        {
+          "name": "message",
+          "key": "message",
+          "kind": "variable",
+          "profile": "entity",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "message",
+            "optional": false,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "MailMessage"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter message requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "read",
+          "key": "read",
+          "kind": "bool",
+          "profile": "bool",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "read",
+            "optional": false,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 1
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter read requires a separately verified native encoder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "unsubscribeMailMessages",
+      "intent": "UnsubscribeMessageIntent",
+      "identifier": "com.apple.mail.UnsubscribeMessageIntent",
+      "outputType": "",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "UnsubscribeMessageIntent"
+      },
+      "parameters": [
+        {
+          "name": "messages",
+          "key": "messages",
+          "kind": "array",
+          "profile": "array",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "messages",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailMessageEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter messages requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "showWhenRun",
+          "key": "ShowWhenRun",
+          "kind": "bool",
+          "profile": "show",
+          "optional": true,
+          "nativeStateQualification": "NOT_QUALIFIED",
+          "originalToolKitParameter": {
+            "booleanLabels": {
+              "false": "Off",
+              "true": "On"
+            },
+            "description": null,
+            "flags": 2,
+            "key": "ShowWhenRun",
+            "kind": "bool",
+            "name": "Show When Run",
+            "order": 1,
+            "type": {
+              "kind": "primitive",
+              "primitive": "bool"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "updateMailMessages",
+      "intent": "UpdateMessageIntent",
+      "identifier": "com.apple.mail.UpdateMessageIntent",
+      "outputType": "variable",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "UpdateMessageIntent"
+      },
+      "parameters": [
+        {
+          "name": "messages",
+          "key": "target",
+          "kind": "array",
+          "profile": "array",
+          "optional": false,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailMessageEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter target requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "read",
+          "key": "isRead",
+          "kind": "bool",
+          "profile": "bool",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "isRead",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 1
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter isRead requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "flagged",
+          "key": "isFlagged",
+          "kind": "bool",
+          "profile": "bool",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "isFlagged",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 1
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter isFlagged requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "junk",
+          "key": "isJunk",
+          "kind": "bool",
+          "profile": "bool",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "isJunk",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 1
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter isJunk requires a separately verified native encoder"
+          }
+        },
+        {
+          "name": "flagColor",
+          "key": "flagColor",
+          "kind": "text",
+          "profile": "flag",
+          "optional": true,
+          "enumValues": [
+            "red",
+            "orange",
+            "yellow",
+            "green",
+            "blue",
+            "purple",
+            "gray",
+            "defaultColor"
+          ],
+          "originalMetadataParameter": {
+            "key": "flagColor",
+            "optional": true,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "FlagColor"
+                }
+              }
+            },
+            "enumIdentifier": "FlagColor",
+            "enumCases": [
+              "red",
+              "orange",
+              "yellow",
+              "green",
+              "blue",
+              "purple",
+              "gray",
+              "defaultColor"
+            ],
+            "stateQualification": "ORIGINAL_STRING_OR_ENUM_ENCODER"
+          }
+        },
+        {
+          "name": "mailbox",
+          "key": "mailbox",
+          "kind": "variable",
+          "profile": "entity",
+          "optional": true,
+          "enumValues": [],
+          "originalMetadataParameter": {
+            "key": "mailbox",
+            "optional": true,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "MailboxEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter mailbox requires a separately verified native encoder"
+          }
+        }
+      ]
+    }
+  ]
+}
