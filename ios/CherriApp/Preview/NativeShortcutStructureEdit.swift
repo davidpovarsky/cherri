@@ -270,8 +270,16 @@ struct NativeShortcutStructureEditor {
         case .move(let index, let target, let after):
             guard canEdit(index), canEdit(target), index != target,
                   let moved = ranges[index], let destination = ranges[target],
-                  !moved.overlaps(destination), scopes[index] == scopes[target] else {
+                  !moved.overlaps(destination) else {
                 throw NativeStructureError.unsupported
+            }
+            let crossesScope = scopes[index] != scopes[target]
+            if crossesScope {
+                // Cross-scope edits require the authenticated same-build V2
+                // source map and a closed dependency region. Graph-only and
+                // legacy callers retain their original same-scope contract.
+                guard mode == "v2", sourceRequired else { throw NativeStructureError.unsupported }
+                try NativeStructureTransferSafety.requireClosedRegion(actions, range: moved)
             }
             let boundary = after ? destination.upperBound : destination.lowerBound
             guard boundary != moved.lowerBound, boundary != moved.upperBound else {
@@ -281,13 +289,21 @@ struct NativeShortcutStructureEditor {
             reordered.removeSubrange(moved)
             let offset = boundary > moved.lowerBound ? boundary - moved.count : boundary
             reordered.insert(contentsOf: slice, at: offset)
+            var originalIndices = Array(actions.indices)
+            let movedIndices = Array(originalIndices[moved])
+            originalIndices.removeSubrange(moved)
+            originalIndices.insert(contentsOf: movedIndices, at: offset)
+            try rebaseMovedGeneratedNumberNames(&reordered, originalIndices: originalIndices)
             if mode == "v2" || sourceRequired {
                 let a = try sourceRegion(index), b = try sourceRegion(target)
-                guard !a.range.overlaps(b.range), a.indent == b.indent,
+                guard !a.range.overlaps(b.range), (crossesScope || a.indent == b.indent),
                       (index < target) == (a.range.lowerBound < b.range.lowerBound) else {
                     throw NativeStructureError.unsafeSource
                 }
                 let targetByte = after ? b.range.upperBound : b.range.lowerBound
+                // Keep every authored byte, including indentation, comments
+                // and multiline literal contents. The original compiler must
+                // prove the resulting graph before the document is changed.
                 let block = Array(sourceBytes[a.range])
                 var bytes = sourceBytes
                 bytes.removeSubrange(a.range)
@@ -384,15 +400,13 @@ struct NativeShortcutStructureEditor {
     /// Renumber only when every such Number owner is a proved group-header
     /// prelude and the complete original ordinal sequence is known. Authored,
     /// hidden or incomplete intervals keep the strict unchanged-name proof.
-    private func rebaseGeneratedNumberNames(_ reordered: inout [[String: Any]],
-                                            duplicating range: Range<Int>) throws {
+    private func provenGeneratedNumberIndices() throws -> [Int]? {
         func ordinal(_ name: String) -> Int? {
             if name == "Number" { return 0 }
             guard name.hasPrefix("Number"), let value = Int(name.dropFirst(6)),
                   value > 0, name == "Number" + String(value) else { return nil }
             return value
         }
-        func label(_ value: Int) -> String { value == 0 ? "Number" : "Number" + String(value) }
         var proven = Set<Int>()
         let referenceSets = try actions.map {
             try Self.outputReferences(Self.parameters($0), isActionParameters: true)
@@ -430,12 +444,41 @@ struct NativeShortcutStructureEditor {
                 numbered.append((index, number))
             }
         }
-        let copied = numbered.filter { range.contains($0.index) }
-        guard !copied.isEmpty, Set(numbered.map(\.index)) == proven,
-              numbered.enumerated().allSatisfy({ $0.offset == $0.element.ordinal }) else { return }
-        var positions = numbered.map { $0.index >= range.upperBound ? $0.index + range.count : $0.index }
-        positions += copied.map { range.upperBound + $0.index - range.lowerBound }
+        guard !numbered.isEmpty, Set(numbered.map(\.index)) == proven,
+              numbered.enumerated().allSatisfy({ $0.offset == $0.element.ordinal }) else { return nil }
+        return numbered.map(\.index)
+    }
+
+    private func rebaseGeneratedNumberNames(_ reordered: inout [[String: Any]],
+                                            duplicating range: Range<Int>) throws {
+        guard let numbered = try provenGeneratedNumberIndices() else { return }
+        let copied = numbered.filter { range.contains($0) }
+        guard !copied.isEmpty else { return }
+        var positions = numbered.map { $0 >= range.upperBound ? $0 + range.count : $0 }
+        positions += copied.map { range.upperBound + $0 - range.lowerBound }
         positions.sort()
+        try rebaseGeneratedNumberNames(&reordered, at: positions)
+    }
+
+    /// Moving a complete group can change the original compiler's global
+    /// Number ordinals without changing any authored name or reference.
+    /// Use the exact original-index permutation, under the same complete
+    /// header-ownership proof used for duplication.
+    private func rebaseMovedGeneratedNumberNames(_ reordered: inout [[String: Any]],
+                                                 originalIndices: [Int]) throws {
+        guard let numbered = try provenGeneratedNumberIndices() else { return }
+        guard originalIndices.count == actions.count,
+              Set(originalIndices) == Set(actions.indices) else {
+            throw NativeStructureError.invalidGraph
+        }
+        let owners = Set(numbered)
+        let positions = originalIndices.indices.filter { owners.contains(originalIndices[$0]) }
+        try rebaseGeneratedNumberNames(&reordered, at: positions)
+    }
+
+    private func rebaseGeneratedNumberNames(_ reordered: inout [[String: Any]],
+                                            at positions: [Int]) throws {
+        func label(_ value: Int) -> String { value == 0 ? "Number" : "Number" + String(value) }
         var renamed: [String: (old: String, new: String)] = [:]
         for (number, index) in positions.enumerated() {
             var params = try Self.parameters(reordered[index])
