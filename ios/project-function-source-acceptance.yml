@@ -43,6 +43,7 @@ targets:
     sources:
       - CherriTests/CherriFunctionSourceBridgeTests.swift
       - CherriTests/NativeFunctionStructureBoundaryTests.swift
+      - CherriTests/NativeFunctionCardOriginTests.swift
       - CherriTests/CherriNestedSourceBridgeTests.swift
       - CherriTests/CherriCompactStructureBridgeTests.swift
       - CherriTests/CherriCrossScopeStructureBridgeTests.swift
