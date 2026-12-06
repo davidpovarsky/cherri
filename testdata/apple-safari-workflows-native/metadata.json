@@ -1,0 +1,5271 @@
+{
+  "firstNativeReceiptSHA256": "4d7c8929250449eb593f33be2910df9951ff8203a4048f6536ff8031dffe4f49",
+  "firstNativeResultSHA256": "89a88eb1109a628a5412058944da33c6fac0cad9b65687402a52d7eadc8ee922",
+  "native": [
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "BookmarkTabIntent",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.BookmarkTabIntent",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "tab",
+          "states": []
+        },
+        {
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "key": "name",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "BookmarkURLIntent",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.BookmarkURLIntent",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionURLParameterDefinition",
+          "key": "url",
+          "states": []
+        },
+        {
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "key": "name",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "CloseTab",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.CloseTab",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "target",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "CloseView",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.CloseView",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "target",
+          "states": [
+            {
+              "input": "bookmarks",
+              "serialized": {
+                "identifier": "bookmarks",
+                "value": "bookmarks"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "history",
+              "serialized": {
+                "identifier": "history",
+                "value": "history"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "readingList",
+              "serialized": {
+                "identifier": "readingList",
+                "value": "readingList"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "sharedWithYou",
+              "serialized": {
+                "identifier": "sharedWithYou",
+                "value": "sharedWithYou"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "sidebar",
+              "serialized": {
+                "identifier": "sidebar",
+                "value": "sidebar"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "startPage",
+              "serialized": {
+                "identifier": "startPage",
+                "value": "startPage"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "tabOverview",
+              "serialized": {
+                "identifier": "tabOverview",
+                "value": "tabOverview"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "localTabGroup",
+              "serialized": {
+                "identifier": "localTabGroup",
+                "value": "localTabGroup"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "privateTabGroup",
+              "serialized": {
+                "identifier": "privateTabGroup",
+                "value": "privateTabGroup"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "CloseWindowsIntent",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.CloseWindowsIntent",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "key": "target",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "CreateNewBookmark",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.CreateNewBookmark",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "key": "name",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "CreateNewTab",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.CreateNewTab",
+      "parameters": []
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "CreateNewTabGroup",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.CreateNewTabGroup",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "key": "contents",
+          "states": []
+        },
+        {
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "key": "name",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "CreateNewWindow",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.CreateNewWindow",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionBoolParameterDefinition",
+          "key": "isPrivate",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "CreateReadingListItem",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.CreateReadingListItem",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "key": "name",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        },
+        {
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "key": "title",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        },
+        {
+          "helperClass": "WFLinkActionURLParameterDefinition",
+          "key": "url",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "DeleteBookmarks",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.DeleteBookmarks",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "key": "entities",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "DeleteTabGroups",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.DeleteTabGroups",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "key": "entities",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "FindOnPage",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.FindOnPage",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "key": "searchPhrase",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        },
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "tab",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "LoadURLInTab",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.LoadURLInTab",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionURLParameterDefinition",
+          "key": "url",
+          "states": []
+        },
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "tab",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "MoveTabsToTabGroup",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.MoveTabsToTabGroup",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "key": "entities",
+          "states": []
+        },
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "container",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "MoveTabsToWindowIntent",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.MoveTabsToWindowIntent",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "key": "entities",
+          "states": []
+        },
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "container",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "OpenBookmark",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.OpenBookmark",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "target",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "OpenReadingListItem",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.OpenReadingListItem",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "target",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "OpenTab",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.OpenTab",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "target",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "OpenTabGroup",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.OpenTabGroup",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "target",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "OpenView",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.OpenView",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "target",
+          "states": [
+            {
+              "input": "bookmarks",
+              "serialized": {
+                "identifier": "bookmarks",
+                "value": "bookmarks"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "history",
+              "serialized": {
+                "identifier": "history",
+                "value": "history"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "readingList",
+              "serialized": {
+                "identifier": "readingList",
+                "value": "readingList"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "sharedWithYou",
+              "serialized": {
+                "identifier": "sharedWithYou",
+                "value": "sharedWithYou"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "sidebar",
+              "serialized": {
+                "identifier": "sidebar",
+                "value": "sidebar"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "startPage",
+              "serialized": {
+                "identifier": "startPage",
+                "value": "startPage"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "tabOverview",
+              "serialized": {
+                "identifier": "tabOverview",
+                "value": "tabOverview"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "localTabGroup",
+              "serialized": {
+                "identifier": "localTabGroup",
+                "value": "localTabGroup"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "privateTabGroup",
+              "serialized": {
+                "identifier": "privateTabGroup",
+                "value": "privateTabGroup"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "QuickWebsiteSearchIntent",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.QuickWebsiteSearchIntent",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "key": "term",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        },
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "website",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "SearchTabs",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.SearchTabs",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionStringSearchCriteriaParameterDefinition",
+          "key": "criteria",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "ShowWindowIntent",
+        "BundleIdentifier": "com.apple.Safari",
+        "Name": "Safari",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Safari.ShowWindowIntent",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "target",
+          "states": []
+        }
+      ]
+    }
+  ],
+  "nativeStateValidityQueried": false,
+  "originalMetadataSHA256": "c939300a2d613fd94b0ecfbd6c06f38f9557ad7f4124bb895f41e7fbb5fed635",
+  "schemaVersion": 1,
+  "scope": "Observed installed Safari metadata and first native scalar construction/serialization only. Parameter validity and provider runtime are separate.",
+  "sourceActions": [
+    {
+      "outerIdentifier": "com.apple.Safari.BookmarkTabIntent",
+      "parameters": [
+        {
+          "key": "tab",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "TabEntity"
+              }
+            }
+          }
+        },
+        {
+          "key": "name",
+          "optional": true,
+          "samples": [
+            "Cherri coverage"
+          ],
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [
+          {
+            "domain": "browser",
+            "name": "BookmarkTabIntent",
+            "version": "1.0.0"
+          }
+        ],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.BookmarkTabIntent",
+        "identifier": "BookmarkTabIntent",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift17BookmarkTabIntentV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift17BookmarkTabIntentV",
+        "openAppWhenRun": false,
+        "outputFlags": 0,
+        "outputType": {
+          "entity": {
+            "wrapper": {
+              "typeName": "BookmarkEntity"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "tab",
+            "resolvableInputTypes": [],
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "TabEntity"
+                }
+              }
+            }
+          },
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": true,
+            "name": "name",
+            "resolvableInputTypes": [
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 2
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 0
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "array": {
+                    "wrapper": {
+                      "capabilities": 3,
+                      "memberValueType": {
+                        "primitive": {
+                          "wrapper": {
+                            "typeIdentifier": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 1,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.AssistantIntent"
+        ],
+        "typeSpecificMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.BookmarkURLIntent",
+      "parameters": [
+        {
+          "key": "url",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 11
+              }
+            }
+          }
+        },
+        {
+          "key": "name",
+          "optional": true,
+          "samples": [
+            "Cherri coverage"
+          ],
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [
+          {
+            "domain": "browser",
+            "name": "BookmarkURLIntent",
+            "version": "1.0.0"
+          }
+        ],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.BookmarkURLIntent",
+        "identifier": "BookmarkURLIntent",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift17BookmarkURLIntentV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift17BookmarkURLIntentV",
+        "openAppWhenRun": false,
+        "outputFlags": 0,
+        "outputType": {
+          "entity": {
+            "wrapper": {
+              "typeName": "BookmarkEntity"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "url",
+            "resolvableInputTypes": [
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 11
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 11
+                }
+              }
+            }
+          },
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": true,
+            "name": "name",
+            "resolvableInputTypes": [
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 2
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 0
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "array": {
+                    "wrapper": {
+                      "capabilities": 3,
+                      "memberValueType": {
+                        "primitive": {
+                          "wrapper": {
+                            "typeIdentifier": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 1,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.AssistantIntent"
+        ],
+        "typeSpecificMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.CloseTab",
+      "parameters": [
+        {
+          "key": "target",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "TabEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Closes the selected tab.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.CloseTab",
+        "identifier": "CloseTab",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift8CloseTabV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift8CloseTabV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "target",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The tab to close",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "defaultValue": "Tab",
+              "key": "Tab (App Entity)",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "TabEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.CloseEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.CloseEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.CloseEntity"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Close Tab",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.CloseView",
+      "parameters": [
+        {
+          "enumCases": [
+            "bookmarks",
+            "history",
+            "readingList",
+            "sharedWithYou",
+            "sidebar",
+            "startPage",
+            "tabOverview",
+            "localTabGroup",
+            "privateTabGroup"
+          ],
+          "enumIdentifier": "ViewEntity",
+          "key": "target",
+          "optional": false,
+          "samples": [
+            "bookmarks",
+            "history",
+            "readingList",
+            "sharedWithYou",
+            "sidebar",
+            "startPage",
+            "tabOverview",
+            "localTabGroup",
+            "privateTabGroup"
+          ],
+          "valueType": {
+            "linkEnumeration": {
+              "wrapper": {
+                "identifier": "ViewEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Closes the view in Safari.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.CloseView",
+        "identifier": "CloseView",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift9CloseViewV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift9CloseViewV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 8,
+            "dynamicOptionsSupport": 1,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "target",
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "defaultValue": "View",
+              "key": "View (App Enum)",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "ViewEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.CloseEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.CloseEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.CloseEntity"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Close View",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.CloseWindowsIntent",
+      "parameters": [
+        {
+          "key": "target",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "array": {
+              "wrapper": {
+                "capabilities": 3,
+                "memberValueType": {
+                  "entity": {
+                    "wrapper": {
+                      "typeName": "WindowEntity"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [
+          {
+            "domain": "browser",
+            "name": "CloseWindowsIntent",
+            "version": "1.0.0"
+          }
+        ],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.CloseWindowsIntent",
+        "identifier": "CloseWindowsIntent",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift18CloseWindowsIntentV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift18CloseWindowsIntentV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "target",
+            "resolvableInputTypes": [],
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "WindowEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.AssistantIntent"
+        ],
+        "typeSpecificMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.CreateNewBookmark",
+      "parameters": [
+        {
+          "key": "name",
+          "optional": true,
+          "samples": [
+            "Cherri coverage"
+          ],
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Adds the current page to Bookmarks.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.CreateNewBookmark",
+        "identifier": "CreateNewBookmark",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift17CreateNewBookmarkV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift17CreateNewBookmarkV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": true,
+            "name": "name",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The optional title for a bookmark to be created with",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "array": {
+                    "wrapper": {
+                      "capabilities": 3,
+                      "memberValueType": {
+                        "primitive": {
+                          "wrapper": {
+                            "typeIdentifier": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 0
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 2
+                    }
+                  }
+                }
+              }
+            ],
+            "title": {
+              "alternatives": [],
+              "defaultValue": "Title",
+              "key": "Title (Bookmarks App Intents)",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [],
+        "systemProtocolMetadataV2": [],
+        "systemProtocols": [],
+        "title": {
+          "alternatives": [],
+          "key": "Add Bookmark",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.CreateNewTab",
+      "parameters": [],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Opens a new tab in the current Tab Group.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.CreateNewTab",
+        "identifier": "CreateNewTab",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift12CreateNewTabV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift12CreateNewTabV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "outputType": {
+          "entity": {
+            "wrapper": {
+              "typeName": "TabEntity"
+            }
+          }
+        },
+        "parameters": [],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.CreateEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.CreateEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.CreateEntity"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "New Tab",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNActionTypeMetadataKeyEntityType",
+          {
+            "string": {
+              "wrapper": "TabEntity"
+            }
+          },
+          "LNActionTypeMetadataKeyEntityMetadata",
+          {
+            "entityMetadata": {
+              "wrapper": {
+                "allowedTargets": [
+                  {
+                    "type": 1
+                  }
+                ],
+                "assistantDefinedSchemas": [
+                  {
+                    "domain": "browser",
+                    "name": "TabEntity",
+                    "version": "1.0.0"
+                  }
+                ],
+                "availabilityAnnotations": {
+                  "LNPlatformNameWildcard": {
+                    "introducedVersion": "*"
+                  }
+                },
+                "defaultQueryIdentifier": "SafariSwift.TabQuery",
+                "displayTypeName": {
+                  "alternatives": [],
+                  "key": ""
+                },
+                "effectiveBundleIdentifiers": [],
+                "entitySyncMetadata": {
+                  "entitySyncType": 0
+                },
+                "fullyQualifiedTypeName": "SafariSwift.TabEntity",
+                "mangledTypeName": "11SafariSwift9TabEntityV",
+                "mangledTypeNameByBundleIdentifier": {},
+                "properties": [
+                  {
+                    "capabilities": 0,
+                    "identifier": "name",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "displayName",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "url",
+                    "isOptional": true,
+                    "spotlightAttributeKey": "url",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 11
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "isPrivate",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "userPrivate",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 1
+                        }
+                      }
+                    }
+                  }
+                ],
+                "requiredCapabilities": [],
+                "systemProtocolMetadata": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "systemProtocolMetadataV2": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "transferableContentTypes": {
+                  "exportableTypes": [
+                    {
+                      "contentType": "net.daringfireball.markdown"
+                    },
+                    {
+                      "contentType": "com.adobe.pdf"
+                    }
+                  ],
+                  "importableTypes": []
+                },
+                "transient": false,
+                "typeName": "TabEntity",
+                "typeSpecificMetadata": [],
+                "visibilityMetadata": {
+                  "assistantOnly": false,
+                  "isDiscoverable": true
+                }
+              }
+            }
+          }
+        ],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.CreateNewTabGroup",
+      "parameters": [
+        {
+          "key": "contents",
+          "optional": true,
+          "samples": [],
+          "valueType": {
+            "array": {
+              "wrapper": {
+                "capabilities": 3,
+                "memberValueType": {
+                  "alternative": {
+                    "wrapper": {
+                      "appEnumIdentifier": "ContentsUnionValueCases",
+                      "memberValueTypes": [
+                        {
+                          "entity": {
+                            "wrapper": {
+                              "typeName": "TabEntity"
+                            }
+                          }
+                        },
+                        {
+                          "primitive": {
+                            "wrapper": {
+                              "typeIdentifier": 11
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "key": "name",
+          "optional": true,
+          "samples": [
+            "Cherri coverage"
+          ],
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Creates a new Tab Group, optionally with specified contents.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.CreateNewTabGroup",
+        "identifier": "CreateNewTabGroup",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift17CreateNewTabGroupV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift17CreateNewTabGroupV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "outputType": {
+          "entity": {
+            "wrapper": {
+              "typeName": "TabGroupEntity"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": true,
+            "name": "contents",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The contents (URLs or existing tabs) to add to the Tab Group",
+              "table": "AppIntentsSecretFall2026"
+            },
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "key": "Contents",
+              "table": "AppIntentsSecretFall2026"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "alternative": {
+                      "wrapper": {
+                        "appEnumIdentifier": "ContentsUnionValueCases",
+                        "memberValueTypes": [
+                          {
+                            "entity": {
+                              "wrapper": {
+                                "typeName": "TabEntity"
+                              }
+                            }
+                          },
+                          {
+                            "primitive": {
+                              "wrapper": {
+                                "typeIdentifier": 11
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": true,
+            "name": "name",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "Title of the Tab Group being created",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 0
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 2
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "array": {
+                    "wrapper": {
+                      "capabilities": 3,
+                      "memberValueType": {
+                        "primitive": {
+                          "wrapper": {
+                            "typeIdentifier": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "title": {
+              "alternatives": [],
+              "defaultValue": "Title",
+              "key": "Title (Tab Group App Intents)",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.CreateEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.CreateEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.CreateEntity"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Create Tab Group",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNActionTypeMetadataKeyEntityMetadata",
+          {
+            "entityMetadata": {
+              "wrapper": {
+                "assistantDefinedSchemas": [
+                  {
+                    "domain": "browser",
+                    "name": "TabGroupEntity",
+                    "version": "1.0.0"
+                  }
+                ],
+                "availabilityAnnotations": {
+                  "LNPlatformNameWildcard": {
+                    "introducedVersion": "*"
+                  }
+                },
+                "defaultQueryIdentifier": "SafariSwift.TabGroupQuery",
+                "displayTypeName": {
+                  "alternatives": [],
+                  "key": ""
+                },
+                "effectiveBundleIdentifiers": [],
+                "entitySyncMetadata": {
+                  "entitySyncType": 0
+                },
+                "fullyQualifiedTypeName": "SafariSwift.TabGroupEntity",
+                "mangledTypeName": "11SafariSwift14TabGroupEntityV",
+                "mangledTypeNameByBundleIdentifier": {},
+                "properties": [
+                  {
+                    "capabilities": 0,
+                    "identifier": "title",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "title",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  }
+                ],
+                "requiredCapabilities": [],
+                "systemProtocolMetadata": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "systemProtocolMetadataV2": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "transient": false,
+                "typeName": "TabGroupEntity",
+                "typeSpecificMetadata": [],
+                "visibilityMetadata": {
+                  "assistantOnly": false,
+                  "isDiscoverable": true
+                }
+              }
+            }
+          },
+          "LNActionTypeMetadataKeyEntityType",
+          {
+            "string": {
+              "wrapper": "TabGroupEntity"
+            }
+          }
+        ],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.CreateNewWindow",
+      "parameters": [
+        {
+          "key": "isPrivate",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 1
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [
+          {
+            "domain": "browser",
+            "name": "CreateWindowIntent",
+            "version": "1.0.0"
+          }
+        ],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.CreateNewWindow",
+        "identifier": "CreateNewWindow",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift15CreateNewWindowV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift15CreateNewWindowV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "outputType": {
+          "entity": {
+            "wrapper": {
+              "typeName": "WindowEntity"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "capabilities": 1,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "isPrivate",
+            "resolvableInputTypes": [
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 1
+                    }
+                  }
+                }
+              }
+            ],
+            "typeSpecificMetadata": [
+              "LNValueTypeSpecificMetadataKeyDefaultValue",
+              {
+                "int": {
+                  "wrapper": 0
+                }
+              }
+            ],
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 1
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          },
+          "com.apple.link.systemProtocol.CreateEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          },
+          "com.apple.link.systemProtocol.CreateEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          "com.apple.link.systemProtocol.CreateEntity"
+        ],
+        "typeSpecificMetadata": [
+          "LNActionTypeMetadataKeyEntityMetadata",
+          {
+            "entityMetadata": {
+              "wrapper": {
+                "assistantDefinedSchemas": [
+                  {
+                    "domain": "browser",
+                    "name": "WindowEntity",
+                    "version": "1.0.0"
+                  }
+                ],
+                "availabilityAnnotations": {
+                  "LNPlatformNameWildcard": {
+                    "introducedVersion": "*"
+                  }
+                },
+                "defaultQueryIdentifier": "SafariSwift.WindowEntityQuery",
+                "displayTypeName": {
+                  "alternatives": [],
+                  "key": ""
+                },
+                "effectiveBundleIdentifiers": [],
+                "entitySyncMetadata": {
+                  "entitySyncType": 0
+                },
+                "fullyQualifiedTypeName": "SafariSwift.WindowEntity",
+                "mangledTypeName": "11SafariSwift12WindowEntityV",
+                "mangledTypeNameByBundleIdentifier": {},
+                "properties": [
+                  {
+                    "capabilities": 0,
+                    "identifier": "title",
+                    "isOptional": true,
+                    "title": {
+                      "alternatives": [],
+                      "defaultValue": "Title",
+                      "key": "Title (Window App Entity Property)",
+                      "table": "AppIntents"
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "tabs",
+                    "isOptional": false,
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "array": {
+                        "wrapper": {
+                          "capabilities": 3,
+                          "memberValueType": {
+                            "entity": {
+                              "wrapper": {
+                                "typeName": "TabEntity"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "isPrivate",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "userPrivate",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 1
+                        }
+                      }
+                    }
+                  }
+                ],
+                "requiredCapabilities": [],
+                "systemProtocolMetadata": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "systemProtocolMetadataV2": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "transient": false,
+                "typeName": "WindowEntity",
+                "typeSpecificMetadata": [],
+                "visibilityMetadata": {
+                  "assistantOnly": false,
+                  "isDiscoverable": true
+                }
+              }
+            }
+          },
+          "LNActionTypeMetadataKeyEntityType",
+          {
+            "string": {
+              "wrapper": "WindowEntity"
+            }
+          }
+        ],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.CreateReadingListItem",
+      "parameters": [
+        {
+          "key": "name",
+          "optional": true,
+          "samples": [
+            "Cherri coverage"
+          ],
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "title",
+          "optional": true,
+          "samples": [
+            "Cherri coverage"
+          ],
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "url",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 11
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Adds the current page to Reading List.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.CreateReadingListItem",
+        "identifier": "CreateReadingListItem",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift21CreateReadingListItemV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift21CreateReadingListItemV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "outputType": {
+          "entity": {
+            "wrapper": {
+              "typeName": "ReadingListItemEntity"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": true,
+            "name": "name",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The title of the Reading List Item to be created",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 0
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 2
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "array": {
+                    "wrapper": {
+                      "capabilities": 3,
+                      "memberValueType": {
+                        "primitive": {
+                          "wrapper": {
+                            "typeIdentifier": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "title": {
+              "alternatives": [],
+              "defaultValue": "Title",
+              "key": "Title (Reading List App Intents)",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          },
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": true,
+            "name": "title",
+            "resolvableInputTypes": [
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 0
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 2
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "array": {
+                    "wrapper": {
+                      "capabilities": 3,
+                      "memberValueType": {
+                        "primitive": {
+                          "wrapper": {
+                            "typeIdentifier": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "title": {
+              "alternatives": [],
+              "key": "Title"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          },
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "url",
+            "resolvableInputTypes": [
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 11
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "title": {
+              "alternatives": [],
+              "key": "Url"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 11
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.CreateEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.CreateEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.CreateEntity"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Add to Reading List",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNActionTypeMetadataKeyEntityMetadata",
+          {
+            "entityMetadata": {
+              "wrapper": {
+                "assistantDefinedSchemas": [
+                  {
+                    "domain": "browser",
+                    "name": "ReadingListItemEntity",
+                    "version": "1.0.0"
+                  }
+                ],
+                "availabilityAnnotations": {
+                  "LNPlatformNameWildcard": {
+                    "introducedVersion": "*"
+                  }
+                },
+                "defaultQueryIdentifier": "SafariSwift.ReadingListItemQuery",
+                "displayTypeName": {
+                  "alternatives": [],
+                  "key": ""
+                },
+                "effectiveBundleIdentifiers": [],
+                "entitySyncMetadata": {
+                  "entitySyncType": 1
+                },
+                "fullyQualifiedTypeName": "SafariSwift.ReadingListItemEntity",
+                "mangledTypeName": "11SafariSwift21ReadingListItemEntityV",
+                "mangledTypeNameByBundleIdentifier": {},
+                "properties": [
+                  {
+                    "capabilities": 0,
+                    "identifier": "title",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "title",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "url",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "url",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 11
+                        }
+                      }
+                    }
+                  }
+                ],
+                "requiredCapabilities": [],
+                "systemProtocolMetadata": [
+                  "com.apple.appintents.entity.Syncable",
+                  {
+                    "empty": {}
+                  },
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "systemProtocolMetadataV2": [
+                  "com.apple.appintents.entity.Syncable",
+                  {
+                    "empty": {}
+                  },
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "transient": false,
+                "typeName": "ReadingListItemEntity",
+                "typeSpecificMetadata": [],
+                "visibilityMetadata": {
+                  "assistantOnly": false,
+                  "isDiscoverable": true
+                }
+              }
+            }
+          },
+          "LNActionTypeMetadataKeyEntityType",
+          {
+            "string": {
+              "wrapper": "ReadingListItemEntity"
+            }
+          }
+        ],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.DeleteBookmarks",
+      "parameters": [
+        {
+          "key": "entities",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "array": {
+              "wrapper": {
+                "capabilities": 3,
+                "memberValueType": {
+                  "entity": {
+                    "wrapper": {
+                      "typeName": "BookmarkEntity"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [
+          {
+            "domain": "browser",
+            "name": "DeleteBookmarksIntent",
+            "version": "1.0.0"
+          }
+        ],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.DeleteBookmarks",
+        "identifier": "DeleteBookmarks",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift15DeleteBookmarksV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift15DeleteBookmarksV",
+        "openAppWhenRun": false,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "entities",
+            "resolvableInputTypes": [],
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "BookmarkEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 1,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          },
+          "com.apple.link.systemProtocol.DeleteEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          },
+          "com.apple.link.systemProtocol.DeleteEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          "com.apple.link.systemProtocol.DeleteEntity"
+        ],
+        "typeSpecificMetadata": [
+          "LNActionTypeMetadataKeyEntityType",
+          {
+            "string": {
+              "wrapper": "BookmarkEntity"
+            }
+          },
+          "LNActionTypeMetadataKeyEntityMetadata",
+          {
+            "entityMetadata": {
+              "wrapper": {
+                "assistantDefinedSchemas": [
+                  {
+                    "domain": "browser",
+                    "name": "BookmarkEntity",
+                    "version": "1.0.0"
+                  }
+                ],
+                "availabilityAnnotations": {
+                  "LNPlatformNameWildcard": {
+                    "introducedVersion": "*"
+                  }
+                },
+                "defaultQueryIdentifier": "SafariSwift.BookmarkQuery",
+                "displayTypeName": {
+                  "alternatives": [],
+                  "key": ""
+                },
+                "effectiveBundleIdentifiers": [],
+                "entitySyncMetadata": {
+                  "entitySyncType": 1
+                },
+                "fullyQualifiedTypeName": "SafariSwift.BookmarkEntity",
+                "mangledTypeName": "11SafariSwift14BookmarkEntityV",
+                "mangledTypeNameByBundleIdentifier": {},
+                "properties": [
+                  {
+                    "capabilities": 0,
+                    "identifier": "title",
+                    "isOptional": true,
+                    "title": {
+                      "alternatives": [],
+                      "defaultValue": "Title",
+                      "key": "Title (Bookmarks App Intents)",
+                      "table": "AppIntents"
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "url",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "url",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 11
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "name",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "displayName",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  }
+                ],
+                "requiredCapabilities": [],
+                "systemProtocolMetadata": [
+                  "com.apple.appintents.entity.Syncable",
+                  {
+                    "empty": {}
+                  },
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "systemProtocolMetadataV2": [
+                  "com.apple.appintents.entity.Syncable",
+                  {
+                    "empty": {}
+                  },
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "transient": false,
+                "typeName": "BookmarkEntity",
+                "typeSpecificMetadata": [],
+                "visibilityMetadata": {
+                  "assistantOnly": false,
+                  "isDiscoverable": true
+                }
+              }
+            }
+          }
+        ],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.DeleteTabGroups",
+      "parameters": [
+        {
+          "key": "entities",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "array": {
+              "wrapper": {
+                "capabilities": 3,
+                "memberValueType": {
+                  "entity": {
+                    "wrapper": {
+                      "typeName": "TabGroupEntity"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Delete one or more Safari Tab Groups.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.DeleteTabGroups",
+        "identifier": "DeleteTabGroups",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift15DeleteTabGroupsV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift15DeleteTabGroupsV",
+        "openAppWhenRun": false,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "entities",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The Tab Groups that will be deleted in Safari",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "key": "Tab Groups",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "TabGroupEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 1,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.DeleteEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.DeleteEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.DeleteEntity"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Delete Tab Groups",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNActionTypeMetadataKeyEntityType",
+          {
+            "string": {
+              "wrapper": "TabGroupEntity"
+            }
+          },
+          "LNActionTypeMetadataKeyEntityMetadata",
+          {
+            "entityMetadata": {
+              "wrapper": {
+                "assistantDefinedSchemas": [
+                  {
+                    "domain": "browser",
+                    "name": "TabGroupEntity",
+                    "version": "1.0.0"
+                  }
+                ],
+                "availabilityAnnotations": {
+                  "LNPlatformNameWildcard": {
+                    "introducedVersion": "*"
+                  }
+                },
+                "defaultQueryIdentifier": "SafariSwift.TabGroupQuery",
+                "displayTypeName": {
+                  "alternatives": [],
+                  "key": ""
+                },
+                "effectiveBundleIdentifiers": [],
+                "entitySyncMetadata": {
+                  "entitySyncType": 0
+                },
+                "fullyQualifiedTypeName": "SafariSwift.TabGroupEntity",
+                "mangledTypeName": "11SafariSwift14TabGroupEntityV",
+                "mangledTypeNameByBundleIdentifier": {},
+                "properties": [
+                  {
+                    "capabilities": 0,
+                    "identifier": "title",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "title",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  }
+                ],
+                "requiredCapabilities": [],
+                "systemProtocolMetadata": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "systemProtocolMetadataV2": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "transient": false,
+                "typeName": "TabGroupEntity",
+                "typeSpecificMetadata": [],
+                "visibilityMetadata": {
+                  "assistantOnly": false,
+                  "isDiscoverable": true
+                }
+              }
+            }
+          }
+        ],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.FindOnPage",
+      "parameters": [
+        {
+          "key": "searchPhrase",
+          "optional": false,
+          "samples": [
+            "Cherri coverage"
+          ],
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "tab",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "TabEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "actionConfiguration": {
+          "actionSummary": {
+            "wrapper": {
+              "otherParameterIdentifiers": [],
+              "summaryString": {
+                "formatString": "Find ${searchPhrase} on ${tab}",
+                "parameterIdentifiers": [
+                  "searchPhrase",
+                  "tab"
+                ]
+              },
+              "table": "AppIntents"
+            }
+          }
+        },
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [
+          {
+            "domain": "browser",
+            "name": "FindOnPageIntent",
+            "version": "1.0.0"
+          }
+        ],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.FindOnPage",
+        "identifier": "FindOnPage",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift10FindOnPageV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift10FindOnPageV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "searchPhrase",
+            "resolvableInputTypes": [
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 0
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 2
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "array": {
+                    "wrapper": {
+                      "capabilities": 3,
+                      "memberValueType": {
+                        "primitive": {
+                          "wrapper": {
+                            "typeIdentifier": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          },
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "tab",
+            "resolvableInputTypes": [],
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "TabEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.AssistantIntent"
+        ],
+        "typeSpecificMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.LoadURLInTab",
+      "parameters": [
+        {
+          "key": "url",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 11
+              }
+            }
+          }
+        },
+        {
+          "key": "tab",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "TabEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [
+          {
+            "domain": "browser",
+            "name": "LoadURLInTabIntent",
+            "version": "1.0.0"
+          }
+        ],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.LoadURLInTab",
+        "identifier": "LoadURLInTab",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift12LoadURLInTabV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift12LoadURLInTabV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "url",
+            "resolvableInputTypes": [
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 0
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 11
+                    }
+                  }
+                }
+              }
+            ],
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 11
+                }
+              }
+            }
+          },
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "tab",
+            "resolvableInputTypes": [],
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "TabEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.AssistantIntent"
+        ],
+        "typeSpecificMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.MoveTabsToTabGroup",
+      "parameters": [
+        {
+          "key": "entities",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "array": {
+              "wrapper": {
+                "capabilities": 3,
+                "memberValueType": {
+                  "entity": {
+                    "wrapper": {
+                      "typeName": "TabEntity"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "key": "container",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "TabGroupEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "actionConfiguration": {
+          "actionSummary": {
+            "wrapper": {
+              "otherParameterIdentifiers": [],
+              "summaryString": {
+                "formatString": "Move ${entities} to ${container}",
+                "parameterIdentifiers": [
+                  "entities",
+                  "container"
+                ]
+              },
+              "table": "AppIntents"
+            }
+          }
+        },
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Move Safari tabs from their current Tab Group into a new one.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.MoveTabsToTabGroup",
+        "identifier": "MoveTabsToTabGroup",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift18MoveTabsToTabGroupV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift18MoveTabsToTabGroupV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "entities",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The tabs that will be moved to the Tab Group",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "key": "Tabs",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "TabEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "container",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The Tab Group that the given set of tabs will be moved into",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "defaultValue": "Tab Group",
+              "key": "Tab Group (App Entity)",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "TabGroupEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.PutEntityInContainer",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.PutEntityInContainer",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.PutEntityInContainer"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Move Tabs to Tab Group",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.MoveTabsToWindowIntent",
+      "parameters": [
+        {
+          "key": "entities",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "array": {
+              "wrapper": {
+                "capabilities": 3,
+                "memberValueType": {
+                  "entity": {
+                    "wrapper": {
+                      "typeName": "TabEntity"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "key": "container",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "WindowEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "actionConfiguration": {
+          "actionSummary": {
+            "wrapper": {
+              "otherParameterIdentifiers": [],
+              "summaryString": {
+                "formatString": "Move ${entities} to ${container}",
+                "parameterIdentifiers": [
+                  "entities",
+                  "container"
+                ]
+              },
+              "table": "AppIntents"
+            }
+          }
+        },
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Move Safari tabs from their current window into another window.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.MoveTabsToWindowIntent",
+        "identifier": "MoveTabsToWindowIntent",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift22MoveTabsToWindowIntentV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift22MoveTabsToWindowIntentV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "entities",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The tabs that will be moved to the window",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "key": "Tabs",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "TabEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "container",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The window that the given set of tabs will be moved into",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "key": "Window",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "WindowEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.PutEntityInContainer",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.PutEntityInContainer",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.PutEntityInContainer"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Move Tabs to Window",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.OpenBookmark",
+      "parameters": [
+        {
+          "key": "target",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "BookmarkEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [
+          {
+            "domain": "system",
+            "name": "OpenIntent",
+            "version": "1.0.0"
+          }
+        ],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Opens the selected bookmark.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.OpenBookmark",
+        "identifier": "OpenBookmark",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift12OpenBookmarkV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift12OpenBookmarkV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "target",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The bookmark to be opened",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "defaultValue": "Bookmark",
+              "key": "Bookmark (App Entity)",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "BookmarkEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          {
+            "empty": {}
+          },
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          {
+            "empty": {}
+          },
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          "com.apple.link.systemProtocol.AssistantIntent"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Open Bookmark",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNActionTypeMetadataKeyEntityMetadata",
+          {
+            "entityMetadata": {
+              "wrapper": {
+                "assistantDefinedSchemas": [
+                  {
+                    "domain": "browser",
+                    "name": "BookmarkEntity",
+                    "version": "1.0.0"
+                  }
+                ],
+                "availabilityAnnotations": {
+                  "LNPlatformNameWildcard": {
+                    "introducedVersion": "*"
+                  }
+                },
+                "defaultQueryIdentifier": "SafariSwift.BookmarkQuery",
+                "displayTypeName": {
+                  "alternatives": [],
+                  "key": ""
+                },
+                "effectiveBundleIdentifiers": [],
+                "entitySyncMetadata": {
+                  "entitySyncType": 1
+                },
+                "fullyQualifiedTypeName": "SafariSwift.BookmarkEntity",
+                "mangledTypeName": "11SafariSwift14BookmarkEntityV",
+                "mangledTypeNameByBundleIdentifier": {},
+                "properties": [
+                  {
+                    "capabilities": 0,
+                    "identifier": "title",
+                    "isOptional": true,
+                    "title": {
+                      "alternatives": [],
+                      "defaultValue": "Title",
+                      "key": "Title (Bookmarks App Intents)",
+                      "table": "AppIntents"
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "url",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "url",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 11
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "name",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "displayName",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  }
+                ],
+                "requiredCapabilities": [],
+                "systemProtocolMetadata": [
+                  "com.apple.appintents.entity.Syncable",
+                  {
+                    "empty": {}
+                  },
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "systemProtocolMetadataV2": [
+                  "com.apple.appintents.entity.Syncable",
+                  {
+                    "empty": {}
+                  },
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "transient": false,
+                "typeName": "BookmarkEntity",
+                "typeSpecificMetadata": [],
+                "visibilityMetadata": {
+                  "assistantOnly": false,
+                  "isDiscoverable": true
+                }
+              }
+            }
+          },
+          "LNActionTypeMetadataKeyEntityType",
+          {
+            "string": {
+              "wrapper": "BookmarkEntity"
+            }
+          }
+        ],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.OpenReadingListItem",
+      "parameters": [
+        {
+          "key": "target",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "ReadingListItemEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Opens the selected Reading List item.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.OpenReadingListItem",
+        "identifier": "OpenReadingListItem",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift19OpenReadingListItemV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift19OpenReadingListItemV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "target",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The Reading List item that will be opened",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "key": "Reading List Item",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "ReadingListItemEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.OpenEntity"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Open Reading List Item",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNActionTypeMetadataKeyEntityType",
+          {
+            "string": {
+              "wrapper": "ReadingListItemEntity"
+            }
+          },
+          "LNActionTypeMetadataKeyEntityMetadata",
+          {
+            "entityMetadata": {
+              "wrapper": {
+                "assistantDefinedSchemas": [
+                  {
+                    "domain": "browser",
+                    "name": "ReadingListItemEntity",
+                    "version": "1.0.0"
+                  }
+                ],
+                "availabilityAnnotations": {
+                  "LNPlatformNameWildcard": {
+                    "introducedVersion": "*"
+                  }
+                },
+                "defaultQueryIdentifier": "SafariSwift.ReadingListItemQuery",
+                "displayTypeName": {
+                  "alternatives": [],
+                  "key": ""
+                },
+                "effectiveBundleIdentifiers": [],
+                "entitySyncMetadata": {
+                  "entitySyncType": 1
+                },
+                "fullyQualifiedTypeName": "SafariSwift.ReadingListItemEntity",
+                "mangledTypeName": "11SafariSwift21ReadingListItemEntityV",
+                "mangledTypeNameByBundleIdentifier": {},
+                "properties": [
+                  {
+                    "capabilities": 0,
+                    "identifier": "title",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "title",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "url",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "url",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 11
+                        }
+                      }
+                    }
+                  }
+                ],
+                "requiredCapabilities": [],
+                "systemProtocolMetadata": [
+                  "com.apple.appintents.entity.Syncable",
+                  {
+                    "empty": {}
+                  },
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "systemProtocolMetadataV2": [
+                  "com.apple.appintents.entity.Syncable",
+                  {
+                    "empty": {}
+                  },
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "transient": false,
+                "typeName": "ReadingListItemEntity",
+                "typeSpecificMetadata": [],
+                "visibilityMetadata": {
+                  "assistantOnly": false,
+                  "isDiscoverable": true
+                }
+              }
+            }
+          }
+        ],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.OpenTab",
+      "parameters": [
+        {
+          "key": "target",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "TabEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [
+          {
+            "domain": "browser",
+            "name": "SwitchToTabIntent",
+            "version": "1.0.0"
+          }
+        ],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.OpenTab",
+        "identifier": "OpenTab",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift7OpenTabV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift7OpenTabV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "target",
+            "resolvableInputTypes": [],
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "TabEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          {
+            "empty": {}
+          },
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          {
+            "empty": {}
+          },
+          "com.apple.link.systemProtocol.AssistantIntent",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          "com.apple.link.systemProtocol.AssistantIntent"
+        ],
+        "typeSpecificMetadata": [
+          "LNActionTypeMetadataKeyEntityType",
+          {
+            "string": {
+              "wrapper": "TabEntity"
+            }
+          },
+          "LNActionTypeMetadataKeyEntityMetadata",
+          {
+            "entityMetadata": {
+              "wrapper": {
+                "allowedTargets": [
+                  {
+                    "type": 1
+                  }
+                ],
+                "assistantDefinedSchemas": [
+                  {
+                    "domain": "browser",
+                    "name": "TabEntity",
+                    "version": "1.0.0"
+                  }
+                ],
+                "availabilityAnnotations": {
+                  "LNPlatformNameWildcard": {
+                    "introducedVersion": "*"
+                  }
+                },
+                "defaultQueryIdentifier": "SafariSwift.TabQuery",
+                "displayTypeName": {
+                  "alternatives": [],
+                  "key": ""
+                },
+                "effectiveBundleIdentifiers": [],
+                "entitySyncMetadata": {
+                  "entitySyncType": 0
+                },
+                "fullyQualifiedTypeName": "SafariSwift.TabEntity",
+                "mangledTypeName": "11SafariSwift9TabEntityV",
+                "mangledTypeNameByBundleIdentifier": {},
+                "properties": [
+                  {
+                    "capabilities": 0,
+                    "identifier": "name",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "displayName",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "url",
+                    "isOptional": true,
+                    "spotlightAttributeKey": "url",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 11
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "isPrivate",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "userPrivate",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 1
+                        }
+                      }
+                    }
+                  }
+                ],
+                "requiredCapabilities": [],
+                "systemProtocolMetadata": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "systemProtocolMetadataV2": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "transferableContentTypes": {
+                  "exportableTypes": [
+                    {
+                      "contentType": "net.daringfireball.markdown"
+                    },
+                    {
+                      "contentType": "com.adobe.pdf"
+                    }
+                  ],
+                  "importableTypes": []
+                },
+                "transient": false,
+                "typeName": "TabEntity",
+                "typeSpecificMetadata": [],
+                "visibilityMetadata": {
+                  "assistantOnly": false,
+                  "isDiscoverable": true
+                }
+              }
+            }
+          }
+        ],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.OpenTabGroup",
+      "parameters": [
+        {
+          "key": "target",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "TabGroupEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Opens the selected Tab Group.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.OpenTabGroup",
+        "identifier": "OpenTabGroup",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift12OpenTabGroupV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift12OpenTabGroupV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "target",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The Tab Group to be opened in Safari",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "defaultValue": "Tab Group",
+              "key": "Tab Group (App Entity)",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "TabGroupEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.OpenEntity"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Open Tab Group",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNActionTypeMetadataKeyEntityMetadata",
+          {
+            "entityMetadata": {
+              "wrapper": {
+                "assistantDefinedSchemas": [
+                  {
+                    "domain": "browser",
+                    "name": "TabGroupEntity",
+                    "version": "1.0.0"
+                  }
+                ],
+                "availabilityAnnotations": {
+                  "LNPlatformNameWildcard": {
+                    "introducedVersion": "*"
+                  }
+                },
+                "defaultQueryIdentifier": "SafariSwift.TabGroupQuery",
+                "displayTypeName": {
+                  "alternatives": [],
+                  "key": ""
+                },
+                "effectiveBundleIdentifiers": [],
+                "entitySyncMetadata": {
+                  "entitySyncType": 0
+                },
+                "fullyQualifiedTypeName": "SafariSwift.TabGroupEntity",
+                "mangledTypeName": "11SafariSwift14TabGroupEntityV",
+                "mangledTypeNameByBundleIdentifier": {},
+                "properties": [
+                  {
+                    "capabilities": 0,
+                    "identifier": "title",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "title",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  }
+                ],
+                "requiredCapabilities": [],
+                "systemProtocolMetadata": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "systemProtocolMetadataV2": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "transient": false,
+                "typeName": "TabGroupEntity",
+                "typeSpecificMetadata": [],
+                "visibilityMetadata": {
+                  "assistantOnly": false,
+                  "isDiscoverable": true
+                }
+              }
+            }
+          },
+          "LNActionTypeMetadataKeyEntityType",
+          {
+            "string": {
+              "wrapper": "TabGroupEntity"
+            }
+          }
+        ],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.OpenView",
+      "parameters": [
+        {
+          "enumCases": [
+            "bookmarks",
+            "history",
+            "readingList",
+            "sharedWithYou",
+            "sidebar",
+            "startPage",
+            "tabOverview",
+            "localTabGroup",
+            "privateTabGroup"
+          ],
+          "enumIdentifier": "ViewEntity",
+          "key": "target",
+          "optional": false,
+          "samples": [
+            "bookmarks",
+            "history",
+            "readingList",
+            "sharedWithYou",
+            "sidebar",
+            "startPage",
+            "tabOverview",
+            "localTabGroup",
+            "privateTabGroup"
+          ],
+          "valueType": {
+            "linkEnumeration": {
+              "wrapper": {
+                "identifier": "ViewEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Opens the view in Safari.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.OpenView",
+        "identifier": "OpenView",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift8OpenViewV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift8OpenViewV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 8,
+            "dynamicOptionsSupport": 1,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "target",
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "defaultValue": "View",
+              "key": "View (App Enum)",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "ViewEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.OpenEntity"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Open View",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNActionTypeMetadataKeyEntityMetadata",
+          {
+            "enumMetadata": {
+              "wrapper": {
+                "assistantDefinedSchemas": [],
+                "availabilityAnnotations": {
+                  "LNPlatformNameWildcard": {
+                    "introducedVersion": "*"
+                  }
+                },
+                "cases": [
+                  {
+                    "displayRepresentation": {
+                      "title": {
+                        "alternatives": [],
+                        "defaultValue": "Bookmarks",
+                        "key": "Bookmarks (View Identity)",
+                        "table": "AppIntents"
+                      }
+                    },
+                    "identifier": "bookmarks"
+                  },
+                  {
+                    "displayRepresentation": {
+                      "title": {
+                        "alternatives": [],
+                        "defaultValue": "History",
+                        "key": "History (View Identity)",
+                        "table": "AppIntents"
+                      }
+                    },
+                    "identifier": "history"
+                  },
+                  {
+                    "displayRepresentation": {
+                      "title": {
+                        "alternatives": [],
+                        "defaultValue": "Reading List",
+                        "key": "Reading List (View Identity)",
+                        "table": "AppIntents"
+                      }
+                    },
+                    "identifier": "readingList"
+                  },
+                  {
+                    "displayRepresentation": {
+                      "title": {
+                        "alternatives": [],
+                        "defaultValue": "Shared with You",
+                        "key": "Shared with You (View Identity)",
+                        "table": "AppIntents"
+                      }
+                    },
+                    "identifier": "sharedWithYou"
+                  },
+                  {
+                    "displayRepresentation": {
+                      "title": {
+                        "alternatives": [],
+                        "defaultValue": "Sidebar",
+                        "key": "Sidebar (View Identity)",
+                        "table": "AppIntents"
+                      }
+                    },
+                    "identifier": "sidebar"
+                  },
+                  {
+                    "displayRepresentation": {
+                      "title": {
+                        "alternatives": [],
+                        "defaultValue": "Start Page",
+                        "key": "Start Page (View Identity)",
+                        "table": "AppIntents"
+                      }
+                    },
+                    "identifier": "startPage"
+                  },
+                  {
+                    "displayRepresentation": {
+                      "title": {
+                        "alternatives": [],
+                        "defaultValue": "Tab Overview",
+                        "key": "Tab Overview (View Identity)",
+                        "table": "AppIntents"
+                      }
+                    },
+                    "identifier": "tabOverview"
+                  },
+                  {
+                    "displayRepresentation": {
+                      "title": {
+                        "alternatives": [],
+                        "defaultValue": "Default Tab Group",
+                        "key": "Default Tab Group (View Identity)",
+                        "table": "AppIntents"
+                      }
+                    },
+                    "identifier": "localTabGroup"
+                  },
+                  {
+                    "displayRepresentation": {
+                      "title": {
+                        "alternatives": [],
+                        "defaultValue": "Private Tab Group",
+                        "key": "Private Tab Group (View Identity)",
+                        "table": "AppIntents"
+                      }
+                    },
+                    "identifier": "privateTabGroup"
+                  }
+                ],
+                "displayTypeName": {
+                  "alternatives": [],
+                  "defaultValue": "View",
+                  "key": "View (App Enum)",
+                  "table": "AppIntents"
+                },
+                "effectiveBundleIdentifiers": [],
+                "fullyQualifiedTypeName": "SafariSwift.ViewIdentity",
+                "identifier": "ViewEntity",
+                "isSystem": false,
+                "mangledTypeName": "11SafariSwift12ViewIdentityO",
+                "mangledTypeNameByBundleIdentifier": {},
+                "systemProtocolMetadata": [],
+                "visibilityMetadata": {
+                  "assistantOnly": false,
+                  "isDiscoverable": true
+                }
+              }
+            }
+          },
+          "LNActionTypeMetadataKeyEntityType",
+          {
+            "string": {
+              "wrapper": "ViewEntity"
+            }
+          }
+        ],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.QuickWebsiteSearchIntent",
+      "parameters": [
+        {
+          "key": "term",
+          "optional": false,
+          "samples": [
+            "Cherri coverage"
+          ],
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        },
+        {
+          "key": "website",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "QuickWebsiteSearchProviderEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [
+          {
+            "domain": "browser",
+            "name": "SearchWebsiteIntent",
+            "version": "1.0.0"
+          }
+        ],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.QuickWebsiteSearchIntent",
+        "identifier": "QuickWebsiteSearchIntent",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift24QuickWebsiteSearchIntentV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift24QuickWebsiteSearchIntentV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "term",
+            "resolvableInputTypes": [
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "array": {
+                    "wrapper": {
+                      "capabilities": 3,
+                      "memberValueType": {
+                        "primitive": {
+                          "wrapper": {
+                            "typeIdentifier": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 2
+                    }
+                  }
+                }
+              },
+              {
+                "kindValue": 0,
+                "valueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "title": {
+              "alternatives": [],
+              "defaultValue": "Text",
+              "key": "Search Term (Quick Website Search Provider Intent Property)",
+              "table": "AppIntentsSecretFall2025"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          },
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 1,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "website",
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "defaultValue": "Website",
+              "key": "Quick Website Search Provider Entity (App Entity)",
+              "table": "AppIntentsSecretFall2025"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "QuickWebsiteSearchProviderEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [],
+        "systemProtocolMetadataV2": [],
+        "systemProtocols": [],
+        "title": {
+          "alternatives": [],
+          "key": "Search Website (Quick Website Search Provider Intent title)",
+          "table": "AppIntentsSecretFall2025"
+        },
+        "typeSpecificMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.SearchTabs",
+      "parameters": [
+        {
+          "key": "criteria",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "searchCriteria": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "actionConfiguration": {
+          "actionSummary": {
+            "wrapper": {
+              "otherParameterIdentifiers": [],
+              "summaryString": {
+                "formatString": "Search ${criteria} in tabs",
+                "parameterIdentifiers": [
+                  "criteria"
+                ]
+              },
+              "table": "AppIntents"
+            }
+          }
+        },
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Perform a search of tabs in Safari.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.SearchTabs",
+        "identifier": "SearchTabs",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift10SearchTabsV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift10SearchTabsV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 0,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "criteria",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The keyword to search current tabs for",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "key": "Keyword",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "searchCriteria": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.ShowInAppStringSearchResults",
+          {
+            "showInAppStringSearchResults": {
+              "searchScopes": [
+                "general"
+              ]
+            }
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.ShowInAppStringSearchResults",
+          {
+            "showInAppStringSearchResults": {
+              "searchScopes": [
+                "general"
+              ]
+            }
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.ShowInAppStringSearchResults"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Search Tabs",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    },
+    {
+      "outerIdentifier": "com.apple.Safari.ShowWindowIntent",
+      "parameters": [
+        {
+          "key": "target",
+          "optional": false,
+          "samples": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "WindowEntity"
+              }
+            }
+          }
+        }
+      ],
+      "raw": {
+        "assistantDefinedSchemaTraits": [],
+        "assistantDefinedSchemas": [],
+        "authenticationPolicy": 0,
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "descriptionMetadata": {
+          "descriptionText": {
+            "alternatives": [],
+            "key": "Brings the given Safari window to the foreground.",
+            "table": "AppIntents"
+          },
+          "searchKeywords": []
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "SafariSwift.ShowWindowIntent",
+        "identifier": "ShowWindowIntent",
+        "isAuthPolExplicit": false,
+        "isDiscoverable": true,
+        "mangledTypeName": "11SafariSwift16ShowWindowIntentV",
+        "mangledTypeNameByBundleIdentifier": {},
+        "mangledTypeNameByBundleIdentifierV2": {},
+        "mangledTypeNameV2": "11SafariSwift16ShowWindowIntentV",
+        "openAppWhenRun": true,
+        "outputFlags": 0,
+        "parameters": [
+          {
+            "capabilities": 0,
+            "dynamicOptionsSupport": 2,
+            "inputConnectionBehavior": 0,
+            "isInput": false,
+            "isOptional": false,
+            "name": "target",
+            "parameterDescription": {
+              "alternatives": [],
+              "key": "The Safari window to open",
+              "table": "AppIntents"
+            },
+            "resolvableInputTypes": [],
+            "title": {
+              "alternatives": [],
+              "key": "Window",
+              "table": "AppIntents"
+            },
+            "typeSpecificMetadata": [],
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "WindowEntity"
+                }
+              }
+            }
+          }
+        ],
+        "presentationStyle": 0,
+        "requiredCapabilities": [],
+        "supportedModes": 2,
+        "systemProtocolMetadata": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocolMetadataV2": [
+          "com.apple.link.systemProtocol.OpenEntity",
+          {
+            "empty": {}
+          }
+        ],
+        "systemProtocols": [
+          "com.apple.link.systemProtocol.OpenEntity"
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Show Window",
+          "table": "AppIntents"
+        },
+        "typeSpecificMetadata": [
+          "LNActionTypeMetadataKeyEntityType",
+          {
+            "string": {
+              "wrapper": "WindowEntity"
+            }
+          },
+          "LNActionTypeMetadataKeyEntityMetadata",
+          {
+            "entityMetadata": {
+              "wrapper": {
+                "assistantDefinedSchemas": [
+                  {
+                    "domain": "browser",
+                    "name": "WindowEntity",
+                    "version": "1.0.0"
+                  }
+                ],
+                "availabilityAnnotations": {
+                  "LNPlatformNameWildcard": {
+                    "introducedVersion": "*"
+                  }
+                },
+                "defaultQueryIdentifier": "SafariSwift.WindowEntityQuery",
+                "displayTypeName": {
+                  "alternatives": [],
+                  "key": ""
+                },
+                "effectiveBundleIdentifiers": [],
+                "entitySyncMetadata": {
+                  "entitySyncType": 0
+                },
+                "fullyQualifiedTypeName": "SafariSwift.WindowEntity",
+                "mangledTypeName": "11SafariSwift12WindowEntityV",
+                "mangledTypeNameByBundleIdentifier": {},
+                "properties": [
+                  {
+                    "capabilities": 0,
+                    "identifier": "title",
+                    "isOptional": true,
+                    "title": {
+                      "alternatives": [],
+                      "defaultValue": "Title",
+                      "key": "Title (Window App Entity Property)",
+                      "table": "AppIntents"
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "tabs",
+                    "isOptional": false,
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "array": {
+                        "wrapper": {
+                          "capabilities": 3,
+                          "memberValueType": {
+                            "entity": {
+                              "wrapper": {
+                                "typeName": "TabEntity"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "capabilities": 0,
+                    "identifier": "isPrivate",
+                    "isOptional": false,
+                    "spotlightAttributeKey": "userPrivate",
+                    "title": {
+                      "alternatives": [],
+                      "key": ""
+                    },
+                    "valueType": {
+                      "primitive": {
+                        "wrapper": {
+                          "typeIdentifier": 1
+                        }
+                      }
+                    }
+                  }
+                ],
+                "requiredCapabilities": [],
+                "systemProtocolMetadata": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "systemProtocolMetadataV2": [
+                  "com.apple.appintents.entity.AssistantEntity",
+                  {
+                    "empty": {}
+                  }
+                ],
+                "transient": false,
+                "typeName": "WindowEntity",
+                "typeSpecificMetadata": [],
+                "visibilityMetadata": {
+                  "assistantOnly": false,
+                  "isDiscoverable": true
+                }
+              }
+            }
+          }
+        ],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    }
+  ]
+}

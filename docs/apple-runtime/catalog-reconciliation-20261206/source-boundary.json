@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-06T17:18:50.009153+00:00",
+  "catalogSHA256": "a6eaad91b11610814ae76eae9c6049e02b8545008060f29deb11ebc6d5b6c10f",
+  "inputs": {
+    "docs/apple-runtime/macos-27/app-provided-actions.json": {
+      "bytes": 293437,
+      "sha256": "26b3124606eda104fe071321d21ac5f59c19ded7a545323c8f9e6fbeeaa08204"
+    },
+    "docs/apple-runtime/macos-27/apple-runtime-manifest.json": {
+      "bytes": 5068,
+      "sha256": "ed2261141ce2ab75106130c092d239605729bca947064124a8559d92dc8288e1"
+    },
+    "docs/apple-runtime/macos-27/apple-runtime-snapshot.json": {
+      "bytes": 4856262,
+      "sha256": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f"
+    },
+    "docs/apple-runtime/macos-27/builtin-actions.json": {
+      "bytes": 666423,
+      "sha256": "8fb303591888bcb01fe5935b1571d590add428c9bd044f0ab52dcdf99490571a"
+    },
+    "docs/apple-runtime/macos-27/parameter-encodings.json": {
+      "bytes": 520474,
+      "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+    },
+    "docs/apple-runtime/macos-27/toolkit-registry.json": {
+      "bytes": 5690409,
+      "sha256": "79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f"
+    },
+    "docs/apple-runtime/macos-27/toolkit-summary.json": {
+      "bytes": 1430,
+      "sha256": "17b8baa4283589529520618135ccd61705b010522d18c65fbd859c854b92d342"
+    },
+    "tools/shortcut-runtime/action_dispositions.py": {
+      "bytes": 10312,
+      "sha256": "2b66f39f93a3d9113939d58f64833480ea0a0c497eabd5d4cc69ee9f606e9f95"
+    },
+    "tools/shortcut-runtime/compare_cherri.py": {
+      "bytes": 20425,
+      "sha256": "3254daec046c087d67bafc88364c9affa4b4cefd8170562fc2fb0bf63c6aa894"
+    }
+  },
+  "outputs": {
+    "comparison-summary.json": {
+      "bytes": 1716,
+      "sha256": "22240a8266ae7b91e743b716e7f12430d1fff9efb6cf3f89a8aa3f5b0213b7e4"
+    },
+    "derived-comparison-manifest.json": {
+      "bytes": 1242,
+      "sha256": "2653db1f465e90853392e2632b9d50ef0004779cbb70f8176e0398800c1ed50a"
+    },
+    "generator.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "generator.stdout": {
+      "bytes": 495,
+      "sha256": "00b69865dbb3fd6129331ab81ec2b411005c4139229da01bcdb4309e2fdcf1ef"
+    },
+    "missing-apple-app-intents.json": {
+      "bytes": 11082,
+      "sha256": "b619c78eaef2b27360a17f1599b0579d185da7619f6f46ae14eec0c4b5db8c4b"
+    },
+    "missing-builtins.json": {
+      "bytes": 2326,
+      "sha256": "e6b23f002d35956d70a9078e10b0b69227e79d6b995eaf58a905ab5fd683d757"
+    },
+    "missing-toolkit-apple-actions.json": {
+      "bytes": 47598,
+      "sha256": "71a03dab380a17ff72b14e08ada0138fe5cc22a82c9462d52bdb49a63cdd6e4e"
+    },
+    "parameter-dispositions.json": {
+      "bytes": 361996,
+      "sha256": "dbba271ed393b0cdb790f5859df5f1ad228fe8f33dab4d2e88a99d8865b60ea3"
+    },
+    "parameter-surface-gaps.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "scope": "Current634-action candidate against frozen captured macOS27.0.1/26A434 source inventories, not a fresh installed device inventory or native runtime acceptance. Separate definitions, discoverable intents and ToolKit runnable populations; overlap is not summed."
+}

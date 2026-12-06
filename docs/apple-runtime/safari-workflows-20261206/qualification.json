@@ -1,0 +1,180 @@
+{
+  "baseSHA": "6306364ba57876d7af302013659ec4fd5825c3b9",
+  "boundaries": [
+    "No original56/179 acceptance-suite replay",
+    "No Safari action/provider execution, native entity or browser query, signing or installed-device UI claim",
+    "No Pure compiler change",
+    "Unknown extra keys, View envelopes or carrier variants preserve exact native fallback",
+    "Final application integration, Apple product/runtime acceptance and distribution remain separate"
+  ],
+  "catalog": {
+    "actions": 634,
+    "catalogSHA256": "a6eaad91b11610814ae76eae9c6049e02b8545008060f29deb11ebc6d5b6c10f",
+    "generatedRegistrySHA256": "e6ad293f8e1ac9aaee2b1e74fa9bafe3a6d300c7d5c606a3f43257c0dbe1eec5",
+    "generatorEncodingInputSHA256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969",
+    "predecessorCatalogSHA256": "b2fb6c483e75bf09a847635f17116513507033e7ccf24d1c11d51744cddf8c11",
+    "predecessorObjectsUnchanged": 610,
+    "priorGeneratedRegistryBlocksByteExact": 610,
+    "uniqueIdentifiers": 518
+  },
+  "cli": {
+    "SafariNaturalVerifiedDecisions": 192,
+    "compilerSHA256": "88fa1933a4bdf7c5b709acdb7bd23d39ca33f91b10f6b3308fd37a29bccc34c6",
+    "completeWorkflowGraphs": [
+      {
+        "SafariActions": 24,
+        "actualEarlierProducerEdges": 22,
+        "artifactSHA256": "087c2fb3e2f04102b66912a50c99ddc148e0bf6e1a6ff56bad9996e9fe40ed4b",
+        "explicitNativeFields": 32,
+        "mode": "legacy",
+        "totalActions": 25,
+        "verifiedOutputLabels": 6
+      },
+      {
+        "SafariActions": 24,
+        "actualEarlierProducerEdges": 22,
+        "artifactSHA256": "6493fe2873f1371a5ecad57d6228448fb597217ce19e1c71c85439d493494525",
+        "explicitNativeFields": 32,
+        "mode": "v2",
+        "totalActions": 26,
+        "verifiedOutputLabels": 6
+      }
+    ],
+    "hybridPlans": 8,
+    "originalReceiptSHA256": "db83a0f7cfc1f01f8fa15117a0ec52218f2282fbc5146fd13fdaeb1396321aee",
+    "planPostflightSHA256": "e035136d3654d135adc073920f84841cd32b544c86cf0a09f86fac608775d551",
+    "reusedOriginalLegacyArtifact": true,
+    "strictFullTypedTreeRoundTrips": 16
+  },
+  "go": {
+    "failed": 0,
+    "groups": [
+      {
+        "elapsedSeconds": 36.70858648599824,
+        "exit": 0,
+        "name": "authoring-boundaries",
+        "namedPasses": 398,
+        "stderrOriginalSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutOriginalSHA256": "2bb8189b3fe2ae8005ca339f6845fe82046f52c89253b747cc865c17b0b3e52e",
+        "strictImportCells": 160
+      },
+      {
+        "elapsedSeconds": 90.00775067898212,
+        "exit": 0,
+        "name": "references-import",
+        "namedPasses": 1124,
+        "stderrOriginalSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutOriginalSHA256": "363755632bf6ef4c65431a127bfc026de149a50e96d4078c010e5f11b94b4b70",
+        "strictImportCells": 936
+      },
+      {
+        "elapsedSeconds": 42.86396845197305,
+        "exit": 0,
+        "name": "empty-opaque",
+        "namedPasses": 506,
+        "stderrOriginalSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutOriginalSHA256": "4d7c7236b64124902c4cbc4c736dc8b6f94f88df23d586ccb6c72e617fa8e1d3",
+        "strictImportCells": 448
+      }
+    ],
+    "identityIndex": {
+      "bytes": 8736,
+      "path": "test-identities.json.gz",
+      "sha256": "ac9b3a9ad6e53ad3be3467c3f17e9a4b039a2f77b54d5e3503efda8e2e37f106"
+    },
+    "methods": 12,
+    "namedPassed": 2028,
+    "originalReceiptSHA256": "fca1d861dbeb9ba879d0933526da4b2688285545d8d298e4a819c8154a329254",
+    "passingLeaves": 1824,
+    "skipped": 0,
+    "strictFullTreeImportCells": 1544
+  },
+  "implementationSHA": "ab8a4fce45bd913fe75391db4ea055729002c0cb",
+  "nativeSource": {
+    "actions": 24,
+    "app": "Safari",
+    "build": "22625.1.29.11.27",
+    "metadataSHA256": "c939300a2d613fd94b0ecfbd6c06f38f9557ad7f4124bb895f41e7fbb5fed635",
+    "parameterPositions": 33,
+    "version": "27.0"
+  },
+  "nativeStates": {
+    "continuationAttempts": 29,
+    "continuationRawSHA256": "9e0558328049fc86d4296e4a822eb4e92cba52f99c77f340665c8b783f659403",
+    "continuationReceiptSHA256": "70682ca41ff1f74a869c3e1f1790a822f4ef78f15eb6c9ba7324a242eca1c6b4",
+    "continuationValidTypedExact": 29,
+    "firstViewValidityAssertions": 18,
+    "fixtureSHA256": "35527ea98ac8e84797ebf37d90cec8956fadf05f002a1e28e5c9f2646723ca08",
+    "newWholeFieldStates": 11,
+    "originalAttempts": 119,
+    "originalRefusalsRetained": 13,
+    "priorReusedValid": 106,
+    "scope": "Parameter-state construction, native validity and typed serialization only; no provider/action execution or browser data access"
+  },
+  "retainedFailures": {
+    "firstCLIReceiptSHA256": "f8b16750725cb3c6462359bb39d44d833f834a83986bbf8ddbc051ee33ffc94a",
+    "firstCLIStatus": "FAIL_RETAINED: validator counted6 legitimate CustomOutputName metadata as native fields; successful Legacy compile reused",
+    "firstGoReceiptSHA256": "a10bc5ff8175cd202a7be6cac307282c6915552353c124f82c543a3c9c96fc37",
+    "firstGoStatus": "FAIL_RETAINED:12 V2 entity-field negatives plus aggregate controller timeout; not counted in final2028",
+    "oldNativeRouteRefusals": 13
+  },
+  "schema": "cherri-safari-workflow-qualification/1",
+  "sourceFiles": {
+    "action.go": {
+      "bytes": 59065,
+      "sha256": "c34eaa7e22f44788daeb0b4616a24ca68388067a004547619efcbd24ccb51fdb"
+    },
+    "actions_apple_safari_workflows.go": {
+      "bytes": 13508,
+      "sha256": "17786de44af356496cd47acf0cfdd2ac1fd7c8ad16598f44d8f378b6e3d1798d"
+    },
+    "actions_std.go": {
+      "bytes": 128424,
+      "sha256": "4b1177aa8a47f8523cbdceaaf350a9f9864900ccbb8e03715c01e33258871b77"
+    },
+    "apple_safari_workflow_carriers_test.go": {
+      "bytes": 4911,
+      "sha256": "ac80b5bfff7271679018f495b1a7c0415ae1b4e5fe90c56b49e801a786b2fb42"
+    },
+    "apple_safari_workflows_native_test.go": {
+      "bytes": 20317,
+      "sha256": "86145a1d674022d78c225f4809749ae5d02ce88d9250e576bdf8f9ffd2837584"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 80658,
+      "sha256": "bb4a11be360f0efff530375c04e672f968ce2e8668d6820b7cf4a1e043f8dd53"
+    },
+    "internal/language/analysis/apple_safari_reference_args.go": {
+      "bytes": 2001,
+      "sha256": "d35ac5485615c8a33d94df63a8f30045501f5ac4ab06e058455c801793147977"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 962797,
+      "sha256": "e6ad293f8e1ac9aaee2b1e74fa9bafe3a6d300c7d5c606a3f43257c0dbe1eec5"
+    },
+    "semantic_import_planner.go": {
+      "bytes": 131944,
+      "sha256": "206d3778aa1e6369b9a80b7ea60e196b04bdd3e340f4e060a5a3d3c88d58181d"
+    },
+    "testdata/apple-safari-workflows-native/carriers.json": {
+      "bytes": 120178,
+      "sha256": "35527ea98ac8e84797ebf37d90cec8956fadf05f002a1e28e5c9f2646723ca08"
+    },
+    "testdata/apple-safari-workflows-native/metadata.json": {
+      "bytes": 159007,
+      "sha256": "e0a11dc764c96f2512b9c445bac760eaa887632aa906abbe5cfc1406602465fe"
+    },
+    "tests/apple-safari-workflows-20261206/workflow-legacy.cherri": {
+      "bytes": 933,
+      "sha256": "a030c0932f39499ab00d064c13090b47b3abec16d9a644289dc2391f7fb4a873"
+    },
+    "tests/apple-safari-workflows-20261206/workflow-v2.cherri": {
+      "bytes": 1180,
+      "sha256": "e350f4cead4d49fd9431a682789f9c8e07fc3d49f1c9c5c1197d0207a774462c"
+    },
+    "text_parameter_codec.go": {
+      "bytes": 2355,
+      "sha256": "bd29017d9d9fade5381cb1b7fd42cdbece54d821b138ae4040b7f6ca4d7316d4"
+    }
+  }
+}
