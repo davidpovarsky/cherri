@@ -396,7 +396,46 @@ final class CherriEditorUITests: XCTestCase {
         syntheticSourceResetVerified = false
         expectedSyntheticSource = nil
         let clearBtn = app.buttons["clearEditorButton"]
-        guard clearBtn.waitForExistence(timeout: 2) && clearBtn.isHittable else {
+        guard clearBtn.waitForExistence(timeout: 2) else {
+            XCTFail("Clear action must be available before entering a synthetic fixture")
+            return false
+        }
+        var revealedToolbar: XCUIElement?
+        var revealedFromRight = false
+        if !clearBtn.isHittable {
+            // The production toolbar is horizontally scrollable. Reach the
+            // exact existing control with one real gesture before the same
+            // Clear/confirmation/empty-source assertions.
+            let containers = app.scrollViews.containing(.button, identifier: "clearEditorButton")
+            guard containers.count == 1, app.buttons.matching(identifier: "clearEditorButton").count == 1 else {
+                XCTFail("The actual Clear control must have one horizontal toolbar")
+                return false
+            }
+            let toolbar = containers.element(boundBy: 0)
+            let viewport = app.frame.intersection(toolbar.frame)
+            let control = clearBtn.frame
+            guard toolbar.exists, toolbar.isHittable, clearBtn.isEnabled,
+                  clearBtn.label == "Clear Source", !viewport.isNull, !viewport.isEmpty else {
+                XCTFail("The real Clear toolbar and enabled control must be available")
+                return false
+            }
+            let observation = XCTAttachment(string:
+                "Actual Clear frame: \(control); actual toolbar viewport: \(viewport)")
+            observation.name = "Original source reset horizontal toolbar"
+            observation.lifetime = .keepAlways
+            add(observation)
+            if control.minX > viewport.maxX {
+                toolbar.swipeLeft()
+                revealedFromRight = true
+            } else if control.maxX < viewport.minX {
+                toolbar.swipeRight()
+            } else {
+                XCTFail("Clear is not hittable for a reason other than horizontal clipping")
+                return false
+            }
+            revealedToolbar = toolbar
+        }
+        guard clearBtn.isEnabled && clearBtn.isHittable else {
             XCTFail("Clear action must be available before entering a synthetic fixture")
             return false
         }
@@ -421,7 +460,19 @@ final class CherriEditorUITests: XCTestCase {
             && ProcessInfo.processInfo.systemUptime <= resetDeadline
         XCTAssertTrue(cleared, "Editor reset must expose an empty source before synthetic typing")
         syntheticSourceResetVerified = cleared
-        if cleared { recordEditorReceipt(stage: "empty-reset") }
+        if cleared {
+            recordEditorReceipt(stage: "empty-reset")
+            // Restore the same toolbar for the original feature interactions;
+            // this does not extend the completed five-second reset predicate.
+            if let toolbar = revealedToolbar {
+                guard toolbar.exists && toolbar.isHittable else {
+                    XCTFail("The real toolbar must remain available after source reset")
+                    return false
+                }
+                if revealedFromRight { toolbar.swipeRight() }
+                else { toolbar.swipeLeft() }
+            }
+        }
         return cleared
     }
 
