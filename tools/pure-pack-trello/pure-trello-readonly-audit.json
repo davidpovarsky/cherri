@@ -1,0 +1,307 @@
+{
+  "artifactsRead": 9,
+  "at": "2026-12-06T00:12:50.756667+00:00",
+  "batchInputPinsMatched": 36,
+  "batchStreamsMatched": 36,
+  "changedFiles": [
+    "tools/pure-pack-trello/README.md",
+    "tools/pure-pack-trello/fixtures/cases.json",
+    "tools/pure-pack-trello/manifest.json",
+    "tools/pure-pack-trello/native-contract.json",
+    "tools/pure-pack-trello/run_original_pure.py",
+    "tools/pure-pack-trello/test_trello.py",
+    "tools/pure-pack-trello/verify_trello.py"
+  ],
+  "cliExits": [
+    0,
+    1
+  ],
+  "cliReceiptSHA256": "a29f2efdffe0d69c579ea1e209840fb6379b4c6b2036a09bc4965e63a744f45e",
+  "coreOrTestsExecutedByReviewer": false,
+  "graphs": {
+    "full": {
+      "actions": 12,
+      "edges": [
+        [
+          4,
+          3,
+          "board"
+        ],
+        [
+          4,
+          0,
+          "suffix"
+        ],
+        [
+          5,
+          2,
+          "attachment"
+        ],
+        [
+          5,
+          3,
+          "board"
+        ],
+        [
+          5,
+          0,
+          "suffix"
+        ],
+        [
+          5,
+          0,
+          "suffix"
+        ],
+        [
+          5,
+          1,
+          "due"
+        ],
+        [
+          5,
+          4,
+          "list"
+        ],
+        [
+          5,
+          0,
+          "suffix"
+        ],
+        [
+          6,
+          3,
+          "board"
+        ],
+        [
+          6,
+          4,
+          "list"
+        ],
+        [
+          7,
+          5,
+          "card"
+        ],
+        [
+          8,
+          5,
+          "card"
+        ],
+        [
+          9,
+          5,
+          "card"
+        ],
+        [
+          10,
+          5,
+          "card"
+        ],
+        [
+          11,
+          5,
+          "card"
+        ]
+      ],
+      "references": 16,
+      "typedHeaderExact": true
+    },
+    "minimal": {
+      "actions": 8,
+      "edges": [
+        [
+          1,
+          0,
+          "board"
+        ],
+        [
+          2,
+          0,
+          "board"
+        ],
+        [
+          2,
+          1,
+          "list"
+        ],
+        [
+          4,
+          0,
+          "board"
+        ],
+        [
+          5,
+          0,
+          "board"
+        ],
+        [
+          5,
+          1,
+          "list"
+        ],
+        [
+          6,
+          2,
+          "card"
+        ]
+      ],
+      "references": 7,
+      "typedHeaderExact": true
+    },
+    "optional-nil": {
+      "actions": 7,
+      "edges": [
+        [
+          1,
+          0,
+          "board"
+        ],
+        [
+          2,
+          0,
+          "board"
+        ],
+        [
+          2,
+          1,
+          "list"
+        ],
+        [
+          4,
+          0,
+          "board"
+        ],
+        [
+          4,
+          1,
+          "list"
+        ],
+        [
+          5,
+          0,
+          "board"
+        ],
+        [
+          6,
+          0,
+          "board"
+        ],
+        [
+          6,
+          5,
+          "topList"
+        ]
+      ],
+      "references": 8,
+      "typedHeaderExact": true
+    }
+  },
+  "manifestMembers": 24,
+  "manifestSHA256": "bfd391f534165811bf9aa5ca4fbba64dc741731e467576cbe4da86f882638368",
+  "nativeIDs": 5,
+  "nativeKeys": 17,
+  "nativePR35Exact": true,
+  "originalBinarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+  "originalPureFilesMatched": 112,
+  "receipts": {
+    "baseline-01": {
+      "exits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sha256": "694bbf0c2cb478425c2c8aa81849b01b74d9d4e2376c2e1b1b7b4892bb3aa8b8",
+      "status": "EXECUTED_NEW_ORIGINAL_PURE_BATCH"
+    },
+    "boundaries-01": {
+      "exits": [
+        0,
+        1
+      ],
+      "sha256": "774ba3a7095a808cf278651adffccf4ae258df6f51f8c1b4aeff0a276797d7c2",
+      "status": "FAIL"
+    },
+    "boundaries-02": {
+      "exits": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "sha256": "264c4906f6535a22387d1d5237e53648426ee13528d3f02724b2a697a2b26c73",
+      "status": "EXECUTED_NEW_ORIGINAL_PURE_BATCH"
+    },
+    "candidate-01": {
+      "exits": [
+        1
+      ],
+      "sha256": "a1457ddf0e23211102837b966c53ccc4bc179d42208be6676da88e6df5c41327",
+      "status": "FAIL"
+    },
+    "candidate-02": {
+      "exits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "sha256": "11bb1629a9248e0c5f7baacb31414c3d45f2e2ad88cdce826133deee5bb17bbb",
+      "status": "EXECUTED_NEW_ORIGINAL_PURE_BATCH"
+    }
+  },
+  "sourceCommit": "401dac8d43d3fd31682c73e119b7ea3f8f065051",
+  "sourcePins": {
+    "README.md": "5021946223f03455eebee202aac5fb35e82a663ca0a8ae46d9f217c2389d4ace",
+    "fixtures/cases.json": "355c209144017c7a82534221b60413fa60245e0c98966705c2ffc749cd777c26",
+    "fixtures/full.cherri": "6ae3487fa36a4b7958f9d61def37ea4f32d4f113e984727b664859915b9f21ef",
+    "fixtures/minimal.cherri": "bbbd4ec3cdcd4d7b09f57ca1fc414ae64a3cf39041a229ee8af4ccf2ef9bf56a",
+    "fixtures/missing-board.cherri": "8949124070a389de9a9b4f75e7f624dce747ddca1396ec3bb19e8e0355880a6c",
+    "fixtures/missing-card.cherri": "94ca3247c9006cb8eb250081ac1ade66acd0197a5b8bb1933eca1aecb602812a",
+    "fixtures/missing-details.cherri": "a83f733e748505f0498ef5cf42023b358497f8436a838dcd22dd29c7e5aa7fad",
+    "fixtures/missing-get.cherri": "df03313f20663332b44187d572614abbdf351e0fe7dc0c7e46759edd1640ceec",
+    "fixtures/missing-list.cherri": "b0becaa79d8e6f9761ff09aaa3e22f7f63903b13b7ee864400306da195c2903e",
+    "fixtures/optional-nil.cherri": "0f6cd542d877a975b4735eab94c3a74f1accb5343917cb4777b45daebab9e512",
+    "fixtures/original-header.cherri": "7dd8c74f07d0a9dcf33462aee7bb9179559af96693c52a78dd82966d4b3e8720",
+    "fixtures/reject-dynamic-enum.cherri": "6091ecbe168a13e4c8084e628859e4fde5661813863c5d2119346890a39842a1",
+    "fixtures/reject-dynamic-pickers.cherri": "57a679a1c00a990c8e8931109d844a3b5ea5d216996441fa40fa4f628c6e0d66",
+    "fixtures/reject-enum.cherri": "f924590fd4c9212351cfca92a1c744b6c9cdd7837c916eba50795c647c0d89c7",
+    "fixtures/reject-input-board.cherri": "e69eee3a64e00fe7baa698500c879a6b0e9b46a3c54409720cb12e879c3ef174",
+    "fixtures/reject-literal-board.cherri": "61c4e04877c888f7271123318fdf12f52ff8341c81a6825592c4b938cf959ca2",
+    "fixtures/reject-mutable-board.cherri": "d7ad6b11605f2e2263d32e04e80baaf93e425989eaf50464e289e552cf1ec8a5",
+    "fixtures/reject-name-type.cherri": "b60bffad5c690b5346f555b174f242c58405e7c85030ec78af7e00f85e3fd0fe",
+    "fixtures/reject-required-nil.cherri": "d0707b7e94205e3d63101e958dba81d6e020a02586556f49eff66cdb06b146b8",
+    "native-contract.json": "d77537cad4009715f1bb624316d85f50f8a7c6f9400f8a14ff722884318c8ace",
+    "run_original_pure.py": "b06ede51c229590cd0053575243161710a197238a656f226c6a27ca84797c106",
+    "test_trello.py": "8128fe4b53b6b866a03329e944005233a5f77ca9a405df2c4575b61014b5092e",
+    "trello.cherri": "d0af85195f8f49cb661a9f35382e56ceeec8388f9f526b275d7227a00adb6267",
+    "verify_trello.py": "13bd646d7c300c81ad948754a76d8f30136116b6b4997e66e04f9c515635c347"
+  },
+  "sourceStatus": "?? tools/pure-pack-trello/evidence/\n?? tools/pure-pack-trello/qualification.json",
+  "wireLogSHA256": "be14632dd4c9f587b034410ea69cb36cfee5b4ae15a0eb1386ecff78c6e9ff27",
+  "wireMethods": 18,
+  "wireNames": [
+    "__main__.TrelloTests.test_actual_compiled_unsupported_references_fail_closed",
+    "__main__.TrelloTests.test_actual_dynamic_lookup_enum_fails_closed",
+    "__main__.TrelloTests.test_actual_original_compile_rejections",
+    "__main__.TrelloTests.test_each_actual_dynamic_picker_carrier_fails_closed",
+    "__main__.TrelloTests.test_empty_lookup_container_presence_and_xml_binary_reader",
+    "__main__.TrelloTests.test_five_actual_missing_api_baselines",
+    "__main__.TrelloTests.test_full_exact_tree_all_seventeen_fields",
+    "__main__.TrelloTests.test_minimal_exact_tree_optional_absence",
+    "__main__.TrelloTests.test_native_contract_exact_ids_keys_states_choices",
+    "__main__.TrelloTests.test_native_required_and_unknown_fields_fail_closed",
+    "__main__.TrelloTests.test_nil_empty_inactive_parameters_exact_tree",
+    "__main__.TrelloTests.test_original_header_control",
+    "__main__.TrelloTests.test_receipts_original_producer_and_no_execution",
+    "__main__.TrelloTests.test_ref_identity_order_name_and_duplicates_fail_closed",
+    "__main__.TrelloTests.test_reference_envelope_and_enum_falsey_fail_closed",
+    "__main__.TrelloTests.test_scope_and_corrupt_input_are_honest",
+    "__main__.TrelloTests.test_text_utf16_ranges_and_carriers_fail_closed",
+    "__main__.TrelloTests.test_uuid_case_equivalence_does_not_mutate_wire"
+  ],
+  "wireReceiptSHA256": "1392010156fdcccd03456e2bf1388d3e579f3b53079e5879f9ccfaa0a2304e42"
+}
