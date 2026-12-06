@@ -28,6 +28,17 @@ struct CherriSourceNavigation {
     let line: Int
     let column: Int
 
+    let messageOverride: String?
+
+    init(source: String, selection: NSRange, line: Int, column: Int,
+         messageOverride: String? = nil) {
+        self.source = source
+        self.selection = selection
+        self.line = line
+        self.column = column
+        self.messageOverride = messageOverride
+    }
+
     enum Failure: Error, Equatable {
         case stale, invalidSelection, notFound, unsupportedTarget, invalidRange
 
@@ -42,7 +53,7 @@ struct CherriSourceNavigation {
         }
     }
 
-    var message: String { CherriEditorNavigationText.location(line: line, column: column) }
+    var message: String { messageOverride ?? CherriEditorNavigationText.location(line: line, column: column) }
 
     func matches(_ current: CherriCompletionRequest) -> Bool {
         current.selection == selection && source.utf16.elementsEqual(current.source.utf16)
@@ -61,6 +72,17 @@ struct CherriSourceNavigation {
         // a file, include, URL or missing-origin range to the current document.
         guard response.uri == "file:///mobile.cherri" else { return .failure(.unsupportedTarget) }
         guard let range = response.range else { return .failure(.invalidRange) }
+        guard let selection = selection(for: range, in: requested.source) else {
+            return .failure(.invalidRange)
+        }
+        return .success(Self(source: requested.source, selection: selection,
+                             line: range.start.line, column: range.start.character))
+    }
+
+    /// Translate a range only within its authenticated source snapshot.
+    /// Both definition and reference navigation use these original UTF-16 rules.
+    static func selection(for range: CherriWireRange, in source: String) -> NSRange? {
+        let units = Array(source.utf16)
         let starts = [0] + units.indices.filter { units[$0] == 10 }.map { $0 + 1 }
 
         func offset(_ position: CherriWirePosition) -> Int? {
@@ -73,11 +95,8 @@ struct CherriSourceNavigation {
             return boundary(result, in: units) ? result : nil
         }
 
-        guard let start = offset(range.start), let end = offset(range.end), start < end else {
-            return .failure(.invalidRange)
-        }
-        return .success(Self(source: requested.source, selection: NSRange(location: start, length: end - start),
-                             line: range.start.line, column: range.start.character))
+        guard let start = offset(range.start), let end = offset(range.end), start < end else { return nil }
+        return NSRange(location: start, length: end - start)
     }
 
     private static func valid(_ range: NSRange, in units: [UInt16]) -> Bool {

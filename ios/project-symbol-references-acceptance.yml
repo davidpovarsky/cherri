@@ -1,0 +1,31 @@
+# Builds the original application and exercises only the new native References consumer.
+include:
+  - project.yml
+
+targets:
+  CherriSymbolReferencesTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CherriTests/CherriSymbolReferencesTests.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriSymbolReferencesTests
+        SWIFT_VERSION: "5.0"
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriSymbolReferencesAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriSymbolReferencesTests: [test]
+    test:
+      gatherCoverageData: false
+      targets:
+        - name: CherriSymbolReferencesTests
+          parallelizable: false
+    run:
+      config: Debug

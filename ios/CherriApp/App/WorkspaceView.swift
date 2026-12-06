@@ -52,6 +52,8 @@ struct WorkspaceView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var projectAssets = CherriProjectAssetObserver()
     @StateObject private var sourceEditor = CherriSourceEditorSession()
+    @State private var languageDocumentOwner = UUID()
+    @State private var languageDocumentIsPresented = false
     @AppStorage("Cherri.livePreview") private var livePreview = true
 
     @State private var languageMode: CherriLanguageMode = .v2
@@ -111,10 +113,21 @@ struct WorkspaceView: View {
             statusBar
         }
         .onAppear {
+            languageDocumentIsPresented = true
             CherriStartupLifecycleObserver.shared?.record(.workspaceAppeared, documentID: document.startupObservationID)
             projectAssets.activate(fileURL: fileURL)
+            CherriNativeLanguageDocuments.shared.update(
+                owner: languageDocumentOwner, registration: languageDocumentRegistration)
         }
-        .onDisappear { projectAssets.stop() }
+        .onDisappear {
+            languageDocumentIsPresented = false
+            projectAssets.stop()
+            CherriNativeLanguageDocuments.shared.close(owner: languageDocumentOwner)
+        }
+        .onChange(of: languageDocumentRegistration) { _, registration in
+            guard languageDocumentIsPresented else { return }
+            CherriNativeLanguageDocuments.shared.update(owner: languageDocumentOwner, registration: registration)
+        }
         .onChange(of: fileURL) { _, url in projectAssets.activate(fileURL: url) }
         .onChange(of: sourceEditor.notice) { _, notice in
             if let notice { diagnostic = CompilationDiagnostic(message: notice, line: 1, column: 1) }
@@ -393,6 +406,11 @@ struct WorkspaceView: View {
         isCompiling || isSigning || isImporting || isApplyingPreviewEdit || isActivatingActionsProvider
     }
 
+    private var languageDocumentRegistration: CherriLanguageDocumentRegistration {
+        .init(context: document.compileContext(fileURL: fileURL, assetRevision: projectAssets.revision),
+              source: document.text)
+    }
+
     private var editorPane: some View {
         CherriEditorView(
             text: $document.text,
@@ -417,6 +435,7 @@ struct WorkspaceView: View {
             },
             onProviderMessage: { actionsProviderNotice = $0 },
             nativeEditorDocumentID: document.sourceUndoSnapshot.documentID,
+            languageDocumentOwner: languageDocumentOwner,
             onNativeEditor: { view, attached in
                 sourceEditor.bind(view, attached: attached,
                     current: { document.sourceUndoSnapshot },

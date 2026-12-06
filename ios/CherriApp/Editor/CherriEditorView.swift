@@ -24,6 +24,7 @@ struct CherriEditorView: View {
     var onProviderDisable: (() -> Void)? = nil
     var onProviderMessage: ((String) -> Void)? = nil
     var nativeEditorDocumentID: UUID? = nil
+    var languageDocumentOwner: UUID? = nil
     var onNativeEditorResolved: ((UITextView) -> Void)? = nil
     var onNativeEditor: (@MainActor (UITextView, Bool) -> Void)? = nil
     var onSourceEdit: ((String, String) -> Void)? = nil
@@ -46,6 +47,10 @@ struct CherriEditorView: View {
     @State private var signatureText: String?
     @State private var definitionText: String?
     @State private var definitionNavigation: CherriSourceNavigation?
+    @State private var referenceSearch: CherriReferenceSearch?
+    @State private var referenceAction: CherriEditorActionRequest?
+    @State private var pendingReferenceSelection: (search: CherriReferenceSearch, target: CherriReferenceTarget)?
+    @State private var isFindingReferences = false
     @State private var showRenameAlert = false
     @State private var showClearConfirmation = false
     @State private var renameNewName = ""
@@ -189,6 +194,12 @@ struct CherriEditorView: View {
                 onSelect: { pendingPaletteAction = $0 }
             )
         }
+        .sheet(item: $referenceSearch, onDismiss: commitReferenceSelection) { search in
+            CherriReferenceResultsSheet(search: search) { target in
+                pendingReferenceSelection = (search, target)
+                referenceSearch = nil
+            }
+        }
         .alert("Rename Symbol", isPresented: $showRenameAlert) {
             TextField("New Name", text: $renameNewName)
                 .accessibilityIdentifier("renameTextField")
@@ -210,6 +221,57 @@ struct CherriEditorView: View {
             // Preserve the native alert action as one accessible control.
             // Its Rename title is the semantic identity for UI automation.
             Button("Cancel", role: .cancel) {}
+        }
+    }
+
+    private func commitReferenceSelection() {
+        defer {
+            pendingReferenceSelection = nil
+            referenceAction = nil
+        }
+        guard let pending = pendingReferenceSelection else { return }
+        let (search, target) = pending
+        guard let action = referenceAction, acceptsAction(action),
+              search.sourcePosition == completionRequest,
+              CherriNativeLanguageDocuments.shared.isCurrent(search),
+              target.document.uri.utf8.elementsEqual(search.registration.uri.utf8),
+              target.document.text.utf8.elementsEqual(text.utf8) else {
+            definitionText = CherriReferenceText.stale
+            CherriSourceNavigation.announce(CherriReferenceText.stale)
+            return
+        }
+        // Reveal only after the native result sheet has left the hierarchy.
+        // Revalidate its exact document and caret before selecting original text.
+        let navigation = target.navigation
+        definitionNavigation = navigation
+        editPosition.selections = [navigation.selection]
+        definitionText = navigation.message
+    }
+
+    private func findReferences() {
+        guard !isFindingReferences, let owner = languageDocumentOwner else { return }
+        let action = beginAction()
+        let snapshot = CherriCompletionRequest(source: action.source, selection: editPosition.selections.first)
+        guard snapshot.position != nil else {
+            definitionText = CherriReferenceText.value("cursor",
+                "Place the cursor on a symbol to find its references.")
+            return
+        }
+        isFindingReferences = true
+        referenceAction = action
+        Task { @MainActor in
+            defer { isFindingReferences = false }
+            do {
+                let result = try await CherriNativeLanguageDocuments.shared.find(
+                    owner: owner, sourcePosition: snapshot)
+                guard !Task.isCancelled, acceptsAction(action), snapshot == completionRequest,
+                      owner == languageDocumentOwner else { return }
+                referenceSearch = result
+            } catch {
+                guard !Task.isCancelled, acceptsAction(action), snapshot == completionRequest else { return }
+                definitionText = error.localizedDescription
+                CherriSourceNavigation.announce(error.localizedDescription)
+            }
         }
     }
 
@@ -328,6 +390,18 @@ struct CherriEditorView: View {
                     .accessibilityHint(CherriEditorNavigationText.hint)
                     .keyboardShortcut("j", modifiers: [.control, .command])
                     .modifier(CherriEditorControlStyle())
+
+                    Button { findReferences() } label: {
+                        if isFindingReferences { ProgressView() }
+                        else { Image(systemName: "arrow.triangle.branch") }
+                    }
+                    .accessibilityIdentifier("findReferencesButton")
+                    .accessibilityLabel(CherriReferenceText.action)
+                    .accessibilityHint(CherriReferenceText.value("hint",
+                        "Find symbol usages in the current source and its authorized imports"))
+                    .keyboardShortcut("j", modifiers: [.control, .command, .shift])
+                    .modifier(CherriEditorControlStyle())
+                    .disabled(languageDocumentOwner == nil || isFindingReferences)
 
                     Button {
                         renameTargetPosition = effectivePosition()
