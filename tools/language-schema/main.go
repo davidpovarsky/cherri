@@ -75,6 +75,20 @@ type ActionFacet struct {
 }
 
 var facets = map[string]ActionFacet{
+	"shareWithApps": {
+		// Named Share authoring accepts only an opaque literal bundle ID.
+		// Native rich and reference-valued descriptors retain exact fallback.
+		ParamAcceptedFormsOverrides: map[string][]string{
+			"appID": {"literal"},
+		},
+	},
+	"importToLightroom": {
+		// Ask is an observed attachment even though this picker omits Variable
+		// and ActionOutput. The action guard still admits only Ask here.
+		ParamAcceptedFormsOverrides: map[string][]string{
+			"presetGroup": {"literal", "attachment(output)", "attachment(variable)"},
+		},
+	},
 	"addTrelloCard": {
 		ParamAcceptedFormsOverrides: map[string][]string{
 			"dueDate": {"literal", "tokenString"},

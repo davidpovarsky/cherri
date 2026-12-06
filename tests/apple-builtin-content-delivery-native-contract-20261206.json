@@ -1,0 +1,343 @@
+{
+  "actions": [
+    {
+      "appDefinition": null,
+      "callable": "shareWithApps",
+      "class": "WFShareAction",
+      "discoverable": "not specified",
+      "identifier": "is.workflow.actions.runextension",
+      "inputDefinition": {
+        "Multiple": true,
+        "ParameterKey": "WFInput",
+        "Required": true,
+        "Types": [
+          "WFContentItem"
+        ]
+      },
+      "output": "native input passthrough",
+      "parameters": [
+        {
+          "author_type": "variable",
+          "cherri_default_injected": false,
+          "literal": false,
+          "name": "content",
+          "native_choices": [],
+          "native_class": "WFVariablePickerParameter",
+          "native_default": null,
+          "native_key": "WFInput",
+          "native_state_class": "WFVariableParameterState",
+          "native_variable_types": [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ],
+          "optional": false
+        },
+        {
+          "author_type": "text",
+          "cherri_default_injected": false,
+          "literal": true,
+          "name": "appID",
+          "native_choices": [],
+          "native_class": "WFAppPickerParameter",
+          "native_default": null,
+          "native_key": "WFApp",
+          "native_state_class": "WFAppDescriptorParameterState",
+          "native_variable_types": [],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "appDefinition": {
+        "BundleIdentifier": "com.adobe.lrmobile",
+        "Name": "Lightroom",
+        "TeamIdentifier": "JQ525L2MZD"
+      },
+      "callable": "importToLightroom",
+      "class": "WFImportToLightroomAction",
+      "discoverable": "not specified",
+      "identifier": "is.workflow.actions.lightroom.import",
+      "inputDefinition": {
+        "Multiple": true,
+        "ParameterKey": "WFInput",
+        "Required": true,
+        "Types": [
+          "WFPhotoMediaContentItem"
+        ]
+      },
+      "output": "native input passthrough",
+      "parameters": [
+        {
+          "author_type": "variable",
+          "cherri_default_injected": false,
+          "literal": false,
+          "name": "photos",
+          "native_choices": [],
+          "native_class": "WFVariablePickerParameter",
+          "native_default": null,
+          "native_key": "WFInput",
+          "native_state_class": "WFVariableParameterState",
+          "native_variable_types": [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ],
+          "optional": false
+        },
+        {
+          "author_type": "bool",
+          "cherri_default_injected": false,
+          "literal": false,
+          "name": "applyPreset",
+          "native_choices": [],
+          "native_class": "WFSwitchParameter",
+          "native_default": false,
+          "native_key": "applyPreset",
+          "native_state_class": "WFBooleanSubstitutableState",
+          "native_variable_types": [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ],
+          "optional": true
+        },
+        {
+          "author_type": "text",
+          "cherri_default_injected": false,
+          "literal": false,
+          "name": "presetGroup",
+          "native_choices": [
+            "B&W",
+            "Color",
+            "Creative",
+            "Curve",
+            "Grain",
+            "Sharpening",
+            "Vignetting"
+          ],
+          "native_class": "WFEnumerationParameter",
+          "native_default": "Color",
+          "native_key": "presetGroup",
+          "native_state_class": "WFStringSubstitutableState",
+          "native_variable_types": [
+            "Ask"
+          ],
+          "optional": true
+        },
+        {
+          "author_type": "variable",
+          "cherri_default_injected": false,
+          "literal": false,
+          "name": "preset",
+          "native_choices": [],
+          "native_class": "WFLightroomPresetPickerParameter",
+          "native_default": null,
+          "native_key": "preset",
+          "native_state_class": "WFINObjectSubstitutableState",
+          "native_variable_types": [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "appDefinition": {
+        "ActionRequiresAppInstallation": true,
+        "BundleIdentifier": "com.goodiware.goodreader4",
+        "Name": "GoodReader",
+        "TeamIdentifier": "JFJWWP64QD"
+      },
+      "callable": "openInGoodReader",
+      "class": "WFSendToGoodReaderAction",
+      "discoverable": "not specified",
+      "identifier": "is.workflow.actions.goodreader.open",
+      "inputDefinition": {
+        "Multiple": false,
+        "ParameterKey": "WFInput",
+        "Required": true,
+        "Types": [
+          "public.data"
+        ]
+      },
+      "output": "native input passthrough",
+      "parameters": [
+        {
+          "author_type": "variable",
+          "cherri_default_injected": false,
+          "literal": false,
+          "name": "file",
+          "native_choices": [],
+          "native_class": "WFVariablePickerParameter",
+          "native_default": null,
+          "native_key": "WFInput",
+          "native_state_class": "WFVariableParameterState",
+          "native_variable_types": [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ],
+          "optional": false
+        }
+      ]
+    },
+    {
+      "appDefinition": null,
+      "callable": "convertImageInFinder",
+      "class": "WFFinderImageConvertAction",
+      "discoverable": false,
+      "identifier": "is.workflow.actions.image.convert.finder",
+      "inputDefinition": {
+        "Multiple": true,
+        "ParameterKey": "WFImage",
+        "Required": true,
+        "Types": [
+          "WFImage"
+        ]
+      },
+      "output": {
+        "DisclosureLevel": "Public",
+        "Multiple": true,
+        "OutputName": "Converted Image",
+        "Types": [
+          "WFImage"
+        ]
+      },
+      "parameters": [
+        {
+          "author_type": "variable",
+          "cherri_default_injected": false,
+          "literal": false,
+          "name": "image",
+          "native_choices": [],
+          "native_class": "WFVariablePickerParameter",
+          "native_default": null,
+          "native_key": "WFImage",
+          "native_state_class": "WFVariableParameterState",
+          "native_variable_types": [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ],
+          "optional": false
+        },
+        {
+          "author_type": "text",
+          "cherri_default_injected": false,
+          "literal": false,
+          "name": "format",
+          "native_choices": [
+            "JPEG",
+            "PNG",
+            "HEIF"
+          ],
+          "native_class": "WFEnumerationParameter",
+          "native_default": "JPEG",
+          "native_key": "WFFileFormat",
+          "native_state_class": "WFStringSubstitutableState",
+          "native_variable_types": [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ],
+          "optional": true
+        },
+        {
+          "author_type": "text",
+          "cherri_default_injected": false,
+          "literal": false,
+          "name": "size",
+          "native_choices": [
+            "Small",
+            "Medium",
+            "Large",
+            "Original"
+          ],
+          "native_class": "WFEnumerationParameter",
+          "native_default": "Small",
+          "native_key": "WFSize",
+          "native_state_class": "WFStringSubstitutableState",
+          "native_variable_types": [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ],
+          "optional": true
+        },
+        {
+          "author_type": "bool",
+          "cherri_default_injected": false,
+          "literal": false,
+          "name": "preserveMetadata",
+          "native_choices": [],
+          "native_class": "WFSwitchParameter",
+          "native_default": null,
+          "native_key": "WFPreserveMetadata",
+          "native_state_class": "WFBooleanSubstitutableState",
+          "native_variable_types": [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ],
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    "Finder Discoverable:false is retained; no generic discoverability or iOS availability claim.",
+    "Share appID authoring is a literal one-key BundleIdentifier descriptor. The observed installed app gains native Name and TeamIdentifier; the compiler does not invent these fields or query an app. Rich, historical, malformed and reference-valued descriptors retain exact raw import. A constructor accepted an app reference despite metadata advertising no variable choices; literal authoring is a bounded profile, not a claim that Apple cannot preserve such wire.",
+    "Lightroom presetGroup accepts exact observed literal choices or Ask. ExtensionInput normalized to Color in the recorded native constructor and remains raw fallback.",
+    "Lightroom preset accepts a native reference. Static opaque INObjects are not fabricated; unsupported stored forms remain raw fallback. Empty string became null/invalid in the original native observation.",
+    "Optional omission, nil and false are distinct. Inactive fields are retained. No provider selections or runtime content subtypes are discovered.",
+    "Two system action variants and two bundled third-party actions are added; catalog count is not an Apple-only completion total."
+  ],
+  "observations": {
+    "actionExecutions": 0,
+    "carrierReceipt": "3e3c5cfa9dbb8d48b34885c8f68b26ee5d1b76522e9cc4277006c80b91dd1aa7",
+    "carrierStatesSHA256": "bd5762bf2a57c26b25181e847ca673cf03fa7c4dce6daf50d2c396fb20483e98",
+    "cases": 17,
+    "metadataReceipt": "8ee1306e3eb0f8f58539f5e835c61891e1fe57573b47d8f3d6ba12e213ef6447",
+    "metadataSHA256": "a5b9030a67df4a141d4af4664326819590c8e1b3dbb02927f884548142fd1fab",
+    "providerExecutions": 0,
+    "states": 47,
+    "typedJSONExactStates": 43,
+    "uiExecutions": 0,
+    "validStates": 46
+  },
+  "schema": "apple-content-delivery-contract/1",
+  "source": "Actual macOS27 bundled definitions and constructor states"
+}
