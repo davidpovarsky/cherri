@@ -307,21 +307,52 @@ def extract_pack_manifest_actions():
 
 
 def locate_real_unit_test_refs(action_names):
-    """Finds specific unit test functions/files exercising each action, including TestP10_VerifyAndRecord505CatalogExecution."""
-    test_files = sorted(REPO_ROOT.glob("*_test.go"))
-    file_contents = {tf.name: tf.read_text(encoding="utf-8") for tf in test_files}
+    """Index each test source once, preserving exact word-boundary matches and order."""
+    names = set(action_names)
+    word_names = {name for name in names if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name)}
+    other_patterns = {name: re.compile(rf"\b{re.escape(name)}\b") for name in names - word_names}
+    matches = {name: [] for name in names}
+    for path in sorted(REPO_ROOT.glob("*_test.go")):
+        if path.name == "p10_catalog_execution_test.go":
+            continue
+        content = path.read_text(encoding="utf-8")
+        present = set(re.findall(r"\b[A-Za-z_][A-Za-z0-9_]*\b", content)) & word_names
+        present.update(name for name, pattern in other_patterns.items() if pattern.search(content))
+        for name in present:
+            if len(matches[name]) < 3:
+                matches[name].append(path.name)
+    return {
+        name: "; ".join([f"p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[{name}]"]
+                        + matches[name])
+        for name in action_names
+    }
 
-    refs = {}
-    for name in action_names:
-        matched = [f"p10_catalog_execution_test.go::TestP10_VerifyAndRecord505CatalogExecution[{name}]"]
-        pattern = re.compile(rf"\b{re.escape(name)}\b")
-        for fname, content in file_contents.items():
-            if fname == "p10_catalog_execution_test.go":
-                continue
-            if pattern.search(content):
-                matched.append(fname)
-        refs[name] = "; ".join(matched[:4])
-    return refs
+
+def classify_pack_support(name, pure_names, pack_added, pack_aliases, go_only_by_name, source_map):
+    """Classify pinned historical membership separately from later compiler extensions.
+
+    A current source mapping is mandatory. This classification never asserts
+    native Apple execution or portability in a newer, independently built Pack.
+    """
+    location = source_map.get(name)
+    if (not isinstance(location, (tuple, list)) or len(location) != 2 or
+            not isinstance(location[0], str) or not location[0] or
+            type(location[1]) is not int or location[1] < 1):
+        raise RuntimeError(f"Action '{name}' has no exact current source mapping")
+    if name in go_only_by_name:
+        classification = go_only_by_name[name]["classification"]
+        if classification == "REQUIRES_APPINTENT_DESCRIPTOR":
+            return classification
+        if classification == "P10_ONLY_GO_REQUIRED":
+            return classification
+        return "UPSTREAM_CORE"
+    if name in pure_names:
+        return "UPSTREAM_CORE"
+    if name in pack_added or name in pack_aliases or name in (
+            "setAnnounceNotifications", "toggleAnnounceNotifications",
+            "setSilenceUnknownCallers", "toggleSilenceUnknownCallers"):
+        return "PACK_DECLARATIVE_MODULE"
+    return "FORK_CATALOG_EXTENSION"
 
 
 def preserved_declarations_audit(execution, execution_sha256, source_sha):
@@ -869,25 +900,8 @@ def build_all_artifacts():
         # Pure Original & Pure+Pack support classification
         in_pure = name in pure_names
         in_pack = (name in pure_names and name not in ("editEvent", "transcribeText")) or (name in pack_added) or (name in pack_aliases)
-        if name in go_only_by_name:
-            cls = go_only_by_name[name]["classification"]
-            if cls == "REQUIRES_APPINTENT_DESCRIPTOR":
-                pack_support_kind = "REQUIRES_APPINTENT_DESCRIPTOR"
-            elif cls == "P10_ONLY_GO_REQUIRED":
-                pack_support_kind = "P10_ONLY_GO_REQUIRED"
-            else:
-                pack_support_kind = "UPSTREAM_CORE"
-        elif in_pure:
-            pack_support_kind = "UPSTREAM_CORE"
-        elif name in pack_added or name in pack_aliases or name in (
-            "setAnnounceNotifications",
-            "toggleAnnounceNotifications",
-            "setSilenceUnknownCallers",
-            "toggleSilenceUnknownCallers",
-        ):
-            pack_support_kind = "PACK_DECLARATIVE_MODULE"
-        else:
-            raise RuntimeError(f"Action '{name}' not classified across Pure, Pack, or 15 Go-Only!")
+        pack_support_kind = classify_pack_support(
+            name, pure_names, pack_added, pack_aliases, go_only_by_name, source_map)
 
         # OS availability object
         mac_only = bool(item.get("macOnly", False))
@@ -964,6 +978,10 @@ def build_all_artifacts():
             limitations.append("Requires Go AppIntentDescriptor + per-instance UUID emission; not included in declarative Pure Pack.")
         elif pack_support_kind == "P10_ONLY_GO_REQUIRED":
             limitations.append("Requires Go appendParamsFunc multi-key setter dispatch; not representable as a single declarative .cherri action.")
+        elif pack_support_kind == "FORK_CATALOG_EXTENSION":
+            limitations.append(
+                "Current compiler extension absent from the pinned Pure Original and historical Pack definitions; "
+                "portability in later independent Pack extensions is not assessed by this comparison.")
         if runtime_state == "PHYSICAL_IPAD_PENDING":
             limitations.append("Live execution requires physical iOS/iPadOS 27 hardware (prepared in tests/ipad_acceptance/).")
 
@@ -1061,6 +1079,7 @@ def build_all_artifacts():
             "pureOriginalSupportedCount": sum(1 for r in rows if r["pureOriginalSupported"]),
             "purePlusPackSupportedCount": sum(1 for r in rows if r["purePlusPackSupported"]),
             "p10OnlyGoRequiredCount": sum(1 for r in rows if r["packSupportKind"] == "P10_ONLY_GO_REQUIRED"),
+            "laterForkCatalogExtensionCount": sum(1 for r in rows if r["packSupportKind"] == "FORK_CATALOG_EXTENSION"),
             "requiresAppIntentDescriptorCount": sum(
                 1 for r in rows if r["packSupportKind"] == "REQUIRES_APPINTENT_DESCRIPTOR"
             ),
@@ -1156,6 +1175,7 @@ def build_crosswalk_and_reports(matrix_505, pack_15, p10_ledger, head_sha, dep_f
                 - matrix_505["summary"]["pureOriginalSupportedCount"]
             ),
             "cherriP10OnlyGoRequiredEntries": matrix_505["summary"]["p10OnlyGoRequiredCount"],
+            "cherriLaterForkCatalogEntries": matrix_505["summary"]["laterForkCatalogExtensionCount"],
             "cherriRequiresAppIntentDescriptorEntries": matrix_505["summary"]["requiresAppIntentDescriptorCount"],
         },
         "coveredPartialReasonBreakdown": {
@@ -1359,6 +1379,8 @@ def build_crosswalk_and_reports(matrix_505, pack_15, p10_ledger, head_sha, dep_f
         f"- **Upstream Pure Baseline Commit**: `{UPSTREAM_SHA}` (`{pure_total}` catalog entries: `{pure_callables}` callable actions + `{pure_constructs}` compiler constructs)",
         f"- **Pure+Pack Overlay Commit**: `{PACK_SHA}` (`{pure_total}` Pure Original names + `{pack_new_count + pack_alias_count}` declarative Pack entries [`{pack_new_count}` new actions + `{pack_alias_count}` `*Advanced` aliases]; `{pack_supported_in_505}` of the `{p10_total}` P10 catalog entries are supported in Pure+Pack)",
         f"- **P10 Native Branch Commit**: `{head_sha}` (`{p10_total}` catalog entries). " + crosswalk["reconciliationFormula"]["pureToPackToP10Equation"],
+        "",
+        f"- **Later Fork Catalog Extensions**: `{matrix_505['summary']['laterForkCatalogExtensionCount']}` current names are absent from both pinned historical definition sets. Their exact current source locations and compiler execution evidence are recorded in the complete coverage matrix. This does not classify their portability in any later separately qualified Pack.",
         "",
         "## Exact Classification of the 15 Go-Only Actions Evaluated Between Pack and P10",
         "",
