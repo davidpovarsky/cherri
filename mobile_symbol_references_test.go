@@ -151,3 +151,25 @@ func TestFINALReferencesMobileRefusals(t *testing.T) {
 		t.Fatalf("empty success must retain collection shape: %s", encoded)
 	}
 }
+
+func TestFINALReferencesMobileCloseDocumentScope(t *testing.T) {
+	var directory = t.TempDir()
+	var first = (&url.URL{Scheme: "file", Path: filepath.Join(directory, "first.cherri")}).String()
+	var second = (&url.URL{Scheme: "file", Path: filepath.Join(directory, "second.cherri")}).String()
+	const code = "let value=1\nlet result=value\n"
+	analyzeVersionedForMobile(first, 7, code)
+	analyzeVersionedForMobile(second, 7, code)
+	defer closeEditorDocumentForMobile(first)
+	defer closeEditorDocumentForMobile(second)
+	var firstRequest = finalMobileReferenceRequest(t, first, 7, code, 4, true)
+	var secondRequest = finalMobileReferenceRequest(t, second, 7, code, 4, true)
+	closeEditorDocumentForMobile(first)
+	if result := findReferencesForMobile(firstRequest); result.OK || len(result.Locations) != 0 {
+		t.Fatal("closed native document retained source references")
+	}
+	closeEditorDocumentForMobile("")
+	closeEditorDocumentForMobile(first)
+	if result := findReferencesForMobile(secondRequest); !result.OK || len(result.Locations) != 2 || result.TextDocument.URI != second {
+		t.Fatalf("closing one URI changed another window: %+v", result)
+	}
+}

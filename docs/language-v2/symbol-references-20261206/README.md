@@ -115,6 +115,12 @@ Its response adds ok and, on refusal, error. The two result collections remain
 arrays for an empty successful response. Release the returned C string through
 the existing CherriFree.
 
+The iOS C ABI also exports CherriCloseEditorDocument(const char *uri). Call it
+when the last native view owning that exact source document closes, to remove
+its shared overlay. It preserves every other open URI. The Swift document owner
+coordinates multiple windows displaying the same URI; the service does not
+invent a window ownership model.
+
 The native application first updates the entry and any authorized source overlays
 using the original CherriAnalyzeVersioned(uri, version, source) path. References
 then use that existing shared service without opening an arbitrary path or

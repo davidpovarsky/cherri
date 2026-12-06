@@ -81,3 +81,13 @@ func findReferencesForMobile(requestJSON string) mobileReferencesResponse {
 	}
 	return response
 }
+
+// closeEditorDocumentForMobile releases exactly one previously opened URI.
+// The caller owns per-window document lifetime; closing another document must
+// not discard unrelated windows or grant a replacement source any authority.
+func closeEditorDocumentForMobile(uri string) {
+	if uri == "" {
+		return
+	}
+	sharedMobileService().CloseDocument(uri)
+}
