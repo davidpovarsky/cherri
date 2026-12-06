@@ -614,6 +614,9 @@ func lastRequiredParamIndex(entry catalogActionInfo) int {
 }
 
 func legacyArgForParam(actionName string, p catalogParameter) string {
+	if reference, qualified := p10NativeReferenceFixture(actionName, p); qualified {
+		return reference
+	}
 	if p.Enum != "" && len(p.EnumValues) > 0 {
 		return fmt.Sprintf("%q", p.EnumValues[0])
 	}
@@ -657,6 +660,9 @@ func legacyArgForParam(actionName string, p catalogParameter) string {
 }
 
 func v2ArgForParam(actionName string, p catalogParameter, sp *schema.ParameterSchema) string {
+	if reference, qualified := p10NativeReferenceFixture(actionName, p); qualified {
+		return reference
+	}
 	if p.Enum != "" && len(p.EnumValues) > 0 {
 		return fmt.Sprintf("%q", p.EnumValues[0])
 	}

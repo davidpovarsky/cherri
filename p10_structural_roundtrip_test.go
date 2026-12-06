@@ -757,6 +757,9 @@ func evaluateContractPassed(res *ParameterContractResult) {
 }
 
 func legacyNonDefaultArgForParam(actionName string, p catalogParameter) string {
+	if reference, qualified := p10NativeReferenceFixture(actionName, p); qualified {
+		return reference
+	}
 	var defaultValue string
 	if p.Default != nil {
 		defaultValue = *p.Default
@@ -778,6 +781,11 @@ func legacyNonDefaultArgForParam(actionName string, p catalogParameter) string {
 			}
 		}
 		return fmt.Sprintf("%q", p.EnumValues[0])
+	}
+	// The qualified Tumblr API preserves explicit false but rejects true;
+	// this optional picker has no authored default to replace.
+	if actionName == "postToTumblr" && p.Key == "WFComposeInApp" {
+		return "false"
 	}
 	if actionName == "createAlarm" && p.Name == "repeatWeekdays" {
 		return "[\"monday\", \"wednesday\"]"
