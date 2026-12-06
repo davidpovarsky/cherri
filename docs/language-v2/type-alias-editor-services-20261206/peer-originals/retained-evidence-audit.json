@@ -1,0 +1,519 @@
+{
+  "at": "2026-12-06T02:02:42.875617+00:00",
+  "reviewer_agent_id": "agent-b677d952fe974b5cb14c8fc5bee2dfc7",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "method": "Read retained bytes and Git objects only; no tests, compiler, native, provider or product execution",
+  "base": "00cb1394ebb9d8a6b1118dc3c88458a479e29bfc",
+  "qualification": {
+    "sha256": "b24c5322c438df381eca6a4f456a07a8c12204a7bab1e69ff28d052cc0dc8ffe",
+    "bytes": 18134
+  },
+  "accepted_file": {
+    "sha256": "6c7398936be4bb0c1dc957812b2b4b489fc3f97a9983c3fb2fc739313ff44bce",
+    "bytes": 14208
+  },
+  "cohorts": {
+    "baseline01": {
+      "exit": 1,
+      "counts": {
+        "run": 47,
+        "fail": 30,
+        "pass": 17
+      },
+      "unique_run": 47,
+      "source_count": 23,
+      "source_before_after_equal": true,
+      "all_archive_members_verified": true,
+      "pins": {
+        "receipt.json": {
+          "bytes": 5266,
+          "sha256": "28a8955421bf0a04ade106b35c65a64ec0debe410b85b4b889d761d7ee0f3157"
+        },
+        "stdout.jsonl": {
+          "bytes": 61002,
+          "sha256": "8aae922876cdcb7eed9951845a2678b60c5c7b25683b330470b85a6625000422"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "producer.original.py": {
+          "bytes": 3790,
+          "sha256": "664e759ae8cf7efeb5228191887f7deb159cf56150d962b7c18137c43cce346d"
+        },
+        "source-before.json": {
+          "bytes": 2637,
+          "sha256": "db705940e7be2fd9037e20358aab77f77ac57171127255a128af6d9a2cd7a618"
+        },
+        "source-after.json": {
+          "bytes": 2637,
+          "sha256": "db705940e7be2fd9037e20358aab77f77ac57171127255a128af6d9a2cd7a618"
+        },
+        "source-inputs.tar.gz": {
+          "bytes": 83026,
+          "sha256": "c9a78a8706ae5d844736c97f3eb0b3042bf4274907171f4dd31c63eded1cee15"
+        },
+        "named-events.json": {
+          "bytes": 13012,
+          "sha256": "010a4a4645e757a186687c253d83cb061ea807d321552bd0b96d7cf9333fd3f3"
+        }
+      },
+      "command": [
+        "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=1",
+        "-count=1",
+        "-json",
+        "-timeout=90s",
+        "-run",
+        "^TestNEXTTypeAlias",
+        "./internal/language/service"
+      ]
+    },
+    "candidate01": {
+      "exit": 1,
+      "counts": {
+        "run": 61,
+        "pass": 60,
+        "fail": 1
+      },
+      "unique_run": 61,
+      "source_count": 25,
+      "source_before_after_equal": true,
+      "all_archive_members_verified": true,
+      "pins": {
+        "receipt.json": {
+          "bytes": 3952,
+          "sha256": "4d789c91846bc531c32c00cd946a79132c450ae506e21e7aefee3e2da3b94e0f"
+        },
+        "stdout.jsonl": {
+          "bytes": 61193,
+          "sha256": "5143cf1a82d630709909f1379b17222e49fbb4fc767326770bd8b007bf9f6047"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "producer.original.py": {
+          "bytes": 4016,
+          "sha256": "5c72dc01f4dc9b45b08ef995a78901fe6e4e433f14df648106d113a61c90ef7b"
+        },
+        "source-before.json": {
+          "bytes": 2881,
+          "sha256": "d869f3cd67a021740b02661165c392024845939d22103c1181b3403535ab7fd4"
+        },
+        "source-after.json": {
+          "bytes": 2881,
+          "sha256": "d869f3cd67a021740b02661165c392024845939d22103c1181b3403535ab7fd4"
+        },
+        "source-inputs.tar.gz": {
+          "bytes": 86603,
+          "sha256": "7d9e359133cf1502b07eca5afb600f66bc56975e6d5afbfefe8cf41b9b23fcf9"
+        },
+        "named-events.json": {
+          "bytes": 16862,
+          "sha256": "00d17a4016c638185ddbf39330dc03e2279858d09c913f7467cd8dae40e6307b"
+        }
+      },
+      "command": [
+        "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=1",
+        "-count=1",
+        "-json",
+        "-timeout=90s",
+        "-run",
+        "^TestNEXTTypeAlias",
+        "./internal/language/service",
+        "./internal/language/lsp"
+      ]
+    },
+    "candidate02-snapshot": {
+      "exit": 0,
+      "counts": {
+        "run": 2,
+        "pass": 2
+      },
+      "unique_run": 2,
+      "source_count": 25,
+      "source_before_after_equal": true,
+      "all_archive_members_verified": true,
+      "pins": {
+        "receipt.json": {
+          "bytes": 3970,
+          "sha256": "f3a50091d4b97a558ddf8d7614a1d3a6666a50ad4919438ba3cce9cd20ecc227"
+        },
+        "stdout.jsonl": {
+          "bytes": 2289,
+          "sha256": "a2db25f4c87f497d9e525a2886117650adde6ebfbd880683004579cb862ff4f3"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "producer.original.py": {
+          "bytes": 4116,
+          "sha256": "f6285ad679e8ec591a29b2ed29cf04bf8fe2e6bc633270fe29576a82bb2e3bce"
+        },
+        "source-before.json": {
+          "bytes": 2881,
+          "sha256": "2941b13da5e6dbe85f14685e3f821f73452ab317e829507160e6053df9c086be"
+        },
+        "source-after.json": {
+          "bytes": 2881,
+          "sha256": "2941b13da5e6dbe85f14685e3f821f73452ab317e829507160e6053df9c086be"
+        },
+        "source-inputs.tar.gz": {
+          "bytes": 86655,
+          "sha256": "ca11ef47172d3bc4c2a4bd2e2f30c953d0f64e7b05991d0acd969bae1b8fbb9d"
+        },
+        "named-events.json": {
+          "bytes": 507,
+          "sha256": "61a18b50dc733f7a8bf764efb2e66f0fef9c5f0583592bab438524086b2ecdab"
+        }
+      },
+      "command": [
+        "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=1",
+        "-count=1",
+        "-json",
+        "-timeout=90s",
+        "-run",
+        "^TestNEXTTypeAlias(OverlayCacheAndReadOnly|AccessDenied)$",
+        "./internal/language/service"
+      ]
+    },
+    "edges03-before": {
+      "exit": 1,
+      "counts": {
+        "run": 10,
+        "fail": 3,
+        "pass": 7
+      },
+      "unique_run": 10,
+      "source_count": 26,
+      "source_before_after_equal": true,
+      "all_archive_members_verified": true,
+      "pins": {
+        "receipt.json": {
+          "bytes": 4216,
+          "sha256": "1e961a301120b524070291b1e84235a4baac0855bc3ca1b45c8af7e07560ef92"
+        },
+        "stdout.jsonl": {
+          "bytes": 295365,
+          "sha256": "44f2a4cc6552ba62b62f119570a716c9a0606f68108b72e3650b0afbc2419377"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "producer.original.py": {
+          "bytes": 4115,
+          "sha256": "5572484f7be574694cea2dd42041f1f7676600c126461441175e257fa88c8774"
+        },
+        "source-before.json": {
+          "bytes": 3009,
+          "sha256": "1792a79a75cce47c22388b2edf099d4deb57b18a70b6744518b91d575d00d6d3"
+        },
+        "source-after.json": {
+          "bytes": 3009,
+          "sha256": "1792a79a75cce47c22388b2edf099d4deb57b18a70b6744518b91d575d00d6d3"
+        },
+        "source-inputs.tar.gz": {
+          "bytes": 87373,
+          "sha256": "e373f16769df85e65ead247f950cb2e6d9ffca06d285aef4d29d6ac0059f0b7e"
+        },
+        "named-events.json": {
+          "bytes": 2751,
+          "sha256": "47f379ca24d0daa42782330130e7f7e29c162983af4a67ee7a73b9a3ada3dbaa"
+        }
+      },
+      "command": [
+        "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=1",
+        "-count=1",
+        "-json",
+        "-timeout=90s",
+        "-run",
+        "^TestNEXTTypeAlias(IncompleteTypeEOF|SameNameModuleIdentity)$",
+        "./internal/language/service"
+      ]
+    },
+    "edges04-after": {
+      "exit": 0,
+      "counts": {
+        "run": 29,
+        "pass": 29
+      },
+      "unique_run": 29,
+      "source_count": 26,
+      "source_before_after_equal": true,
+      "all_archive_members_verified": true,
+      "pins": {
+        "receipt.json": {
+          "bytes": 4052,
+          "sha256": "7b97a6404a2f84821cefa89848dd7868b15a1bcb3633dbdf0e6a246f661c4330"
+        },
+        "stdout.jsonl": {
+          "bytes": 27141,
+          "sha256": "892a89761d7212a2212cfc983d62a421128ded8360bb949abb86581ab7134b80"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "producer.original.py": {
+          "bytes": 4117,
+          "sha256": "af93f224d9aab6719a0dc48ee2f9bc9fc7cf7e6dcf7b36d2cfaa965be5d47895"
+        },
+        "source-before.json": {
+          "bytes": 3009,
+          "sha256": "eb108df0c0b1f2474d87f48d5b15cd5d2fe4118295257ec3a19302fba43ec73b"
+        },
+        "source-after.json": {
+          "bytes": 3009,
+          "sha256": "eb108df0c0b1f2474d87f48d5b15cd5d2fe4118295257ec3a19302fba43ec73b"
+        },
+        "source-inputs.tar.gz": {
+          "bytes": 88366,
+          "sha256": "8a277ca1ec29a844b33203573faf570af50e82babf238251a4b28a289a317dc9"
+        },
+        "named-events.json": {
+          "bytes": 8140,
+          "sha256": "32721608a0636dbe3c8f8db05642c0d687c6a5e86df2686a205c04b268e104aa"
+        }
+      },
+      "command": [
+        "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=1",
+        "-count=1",
+        "-json",
+        "-timeout=90s",
+        "-run",
+        "^TestNEXTTypeAlias(IncompleteTypeEOF|IncompleteValueEOF|NonTypeBoundaries)$",
+        "./internal/language/service"
+      ]
+    },
+    "compatibility05": {
+      "exit": 0,
+      "counts": {
+        "run": 35,
+        "pass": 35
+      },
+      "unique_run": 35,
+      "source_count": 28,
+      "source_before_after_equal": true,
+      "all_archive_members_verified": true,
+      "pins": {
+        "receipt.json": {
+          "bytes": 4493,
+          "sha256": "10a30068ec4a12d05459e67fa285d8863f228110d22e3799aed796dcd37c10d3"
+        },
+        "stdout.jsonl": {
+          "bytes": 32415,
+          "sha256": "967d2290f60842746fbb56df586eb98a372b5cbfa5ebf725fb9fc3fab74c1891"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "producer.original.py": {
+          "bytes": 4415,
+          "sha256": "f4924437eb439a553c1eadee6d1acf08f6d1b88b489ac74866681857717a94bc"
+        },
+        "source-before.json": {
+          "bytes": 3260,
+          "sha256": "3d3cbe0b1b47d6895113dedb549937dc786e6f2ef8d0b967f6eec2fc3e20f17c"
+        },
+        "source-after.json": {
+          "bytes": 3260,
+          "sha256": "3d3cbe0b1b47d6895113dedb549937dc786e6f2ef8d0b967f6eec2fc3e20f17c"
+        },
+        "source-inputs.tar.gz": {
+          "bytes": 92415,
+          "sha256": "52e6aded06c817dd75c377e4b82431129df6ea89f3dc2ec30b41907a73db506b"
+        },
+        "named-events.json": {
+          "bytes": 9756,
+          "sha256": "e2c6d6ece111ad9a63362341a2d3bed5f27d2493840fc707a38c51d1d7e3f0ef"
+        }
+      },
+      "command": [
+        "/mnt/development/cherri-next-compiler-4343abda/toolchain/go/bin/go",
+        "test",
+        "-mod=readonly",
+        "-p=1",
+        "-count=1",
+        "-json",
+        "-timeout=90s",
+        "-run",
+        "^(TestNEXTModuleEnumEditor(NamespaceAndType|HoverDefinition)|TestP15ModuleServicesAuthored(Hover|Completion)|TestP15E03NonSymbolPositions|TestP15E01IncompleteModuleRecoveryRemainsBounded)$",
+        "./internal/language/service"
+      ]
+    }
+  },
+  "cohort_file_pins_verified": 48,
+  "accepted_named_identities": 112,
+  "new_named_identities": 77,
+  "existing_named_identities": 35,
+  "latest_all_pass": true,
+  "accepted_matches_original": true,
+  "frozen_inputs": {
+    "internal/language/service/type_alias_symbols.go": {
+      "sha256": "20567cc387e0d9227b27a07a8cac65cd40845b85191c871a4ae248f928dfed55",
+      "bytes": 15216
+    },
+    "internal/language/service/service.go": {
+      "sha256": "16342d6f4b3ddaef5044289b67f8114a47a8c7fb5cb785cc64c2fe7c0d201886",
+      "bytes": 33872
+    },
+    "internal/language/service/module_symbols.go": {
+      "sha256": "0f467bb5074bcca17e87f4ba845e8ae3555396e66d5b13fb79e5f137848ab983",
+      "bytes": 18839
+    },
+    "internal/language/lsp/position_wire.go": {
+      "sha256": "e3a919a04c60a5880b74323f8c12218f1848c7f1d50fdb138e48b3a16637481f",
+      "bytes": 1664
+    },
+    "internal/language/service/p15_type_alias_services_test.go": {
+      "sha256": "159c1fa393c1183cff79a6eb4ff874c5858ea783f53a89eaa3091bb65343747f",
+      "bytes": 14922
+    },
+    "internal/language/service/p15_type_alias_edges_test.go": {
+      "sha256": "6f4144e8e99e276de8950b6d92af9bbf8b5ff5768f58b9095fd44a17b32a0228",
+      "bytes": 4531
+    },
+    "internal/language/lsp/p15_type_alias_wire_test.go": {
+      "sha256": "97e0f5582de14dceceee439108b63cd8a733cb46675beb29c420b4cb8e049886",
+      "bytes": 2967
+    }
+  },
+  "protected_originals": {
+    "internal/language/service/module_enums.go": {
+      "sha256": "d5fa23bff076e8af0e2b5feb4b98d9b747bc3ddd599c90e8c85b354b7561ba96",
+      "bytes": 17443,
+      "equals_original_git": true
+    },
+    "internal/language/service/module_analysis.go": {
+      "sha256": "e470453b9f20e3e91eedc7e767ca39cd41bf0b235e50210a23e6db36939479e6",
+      "bytes": 2473,
+      "equals_original_git": true
+    },
+    "internal/language/service/semantic_symbols.go": {
+      "sha256": "06bbb7b6b82fc2d7ef3a1b88fd60704500ce36f326614f0855a17af1113e60c4",
+      "bytes": 5904,
+      "equals_original_git": true
+    },
+    "internal/language/service/enum_completion.go": {
+      "sha256": "a5e114f4eb92a7f8bf505915e4e42cb197d4968cfa879b6fd9b84503cb5c32d5",
+      "bytes": 7468,
+      "equals_original_git": true
+    },
+    "internal/language/service/completion_edits.go": {
+      "sha256": "727a5bdf70605744ce35a188292848bd9f005cae3baf3f4484e8e31b4420a0fb",
+      "bytes": 2044,
+      "equals_original_git": true
+    },
+    "internal/language/service/typed_completion.go": {
+      "sha256": "c818ac5f77ed0086b12fcdb0832ac93e9a153ae03db7a3cba84d711026073e35",
+      "bytes": 3001,
+      "equals_original_git": true
+    },
+    "internal/language/service/p15_editor_completion_contract_test.go": {
+      "sha256": "41c4b60a5f06eed73437b048392292b7b348ede1f12f21121914da19f2106eef",
+      "bytes": 18061,
+      "equals_original_git": true
+    },
+    "internal/language/service/p15_editor_symbols_contract_test.go": {
+      "sha256": "28299b239502771d4a5e0fc5bcb5e733b55c7ee4049b2c94b8326a9f69d15386",
+      "bytes": 18987,
+      "equals_original_git": true
+    },
+    "internal/language/service/p15_module_services_safety_test.go": {
+      "sha256": "fae1e77fa78fce1d800ec56e594076374566363aeb0f3a99102510844c2c7c03",
+      "bytes": 8450,
+      "equals_original_git": true
+    },
+    "internal/language/analysis/type_aliases.go": {
+      "sha256": "2a380ae14ebb2ed791d5a52fa41261e85e19e54f3799baedbc2a980d0aeae985",
+      "bytes": 2629,
+      "equals_original_git": true
+    },
+    "internal/language/analysis/analyzer.go": {
+      "sha256": "e1df74e4253c247e9233d5fa88e155551b828e80de246cb36197c43e9f0549ab",
+      "bytes": 77414,
+      "equals_original_git": true
+    },
+    "internal/language/analysis/module_imports.go": {
+      "sha256": "7485ee8bc507f99e59ababdf589d1e487eeab5aea0aaad5fe2726be8b9fec620",
+      "bytes": 5796,
+      "equals_original_git": true
+    },
+    "internal/language/analysis/module_enums.go": {
+      "sha256": "463bfcb76616ab049363d73513a2ae3ab85b1f336995e2d3d5c9d9ae91c50559",
+      "bytes": 10660,
+      "equals_original_git": true
+    },
+    "internal/language/modules/graph.go": {
+      "sha256": "ed688429c96c6f63543439e809a11d6e3bf24c1bb5d01d4ef2c7ff2bda7719f7",
+      "bytes": 9586,
+      "equals_original_git": true
+    },
+    "internal/language/syntax/ast.go": {
+      "sha256": "0b6485bf9a522b909c1e7b968ff6996a5587f47111fb1f252c6361cbdc1c9115",
+      "bytes": 11456,
+      "equals_original_git": true
+    },
+    "internal/language/syntax/parser.go": {
+      "sha256": "b07a369b6076f1191046a0be75f9314930f815560b2c062500a533657966e6a2",
+      "bytes": 44872,
+      "equals_original_git": true
+    },
+    "internal/language/types/types.go": {
+      "sha256": "f3baaa98de4d4a4871fbc9100d86205ba0fa6873cfc2c33883499fad306c4bd2",
+      "bytes": 15503,
+      "equals_original_git": true
+    },
+    "go.mod": {
+      "sha256": "34c29861931deaf11572abd63be752e5edbad045fad721f9d7c7b33dce016f53",
+      "bytes": 1752,
+      "equals_original_git": true
+    },
+    "go.sum": {
+      "sha256": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c",
+      "bytes": 11884,
+      "equals_original_git": true
+    }
+  },
+  "correction_patches": {
+    "snapshot-test-only": {
+      "path": "/mnt/development/cherri-next-alias-review-4343abda/evidence/snapshot-test-only.patch",
+      "sha256": "a8773ebe27da840e28a3e218714ae965bfbbb822ae8d3d85da4f9bee479ffae4",
+      "bytes": 621,
+      "before": "38a926f68fdf9d29f0cded82af2b88569beb2a7785827ccafef8a3b8bca75545",
+      "after": "159c1fa393c1183cff79a6eb4ff874c5858ea783f53a89eaa3091bb65343747f"
+    },
+    "eof-production": {
+      "path": "/mnt/development/cherri-next-alias-review-4343abda/evidence/eof-production.patch",
+      "sha256": "72c452c3ee0adeb3f778e530314db84572b2362e0022eafee1bbb8906dceb698",
+      "bytes": 5624,
+      "before": "5417f6aae483e4e25be2cddde564900872bc34ae1c6f7e9c98506ff26b91fc92",
+      "after": "20567cc387e0d9227b27a07a8cac65cd40845b85191c871a4ae248f928dfed55"
+    },
+    "eof-negative-test": {
+      "path": "/mnt/development/cherri-next-alias-review-4343abda/evidence/eof-negative-test.patch",
+      "sha256": "b1604028564f5f7e2a31846b8c5a487aadd0ff8eec66648523842eda65a41c89",
+      "bytes": 851,
+      "before": "3fa33bc7a6d30d76bfdbda6cff6138d9b226a947f8bc0f01c9a85fabf21d22d7",
+      "after": "6f4144e8e99e276de8950b6d92af9bbf8b5ff5768f58b9095fd44a17b32a0228"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "at_utc": "2026-12-06T02:05:33.767440+00:00",
+  "base": "00cb1394ebb9d8a6b1118dc3c88458a479e29bfc",
+  "branch": "next/compiler-type-alias-services-4343abda",
+  "product_commit": "f4d5714a8d55b4e9c4c2a0e716c9c489a7423a39",
+  "product_tree": "e5ef208d10ed64f36e4fb38653b4257ed23412b1",
+  "source_files": [
+    "internal/language/service/type_alias_symbols.go",
+    "internal/language/service/service.go",
+    "internal/language/service/module_symbols.go",
+    "internal/language/lsp/position_wire.go",
+    "internal/language/service/p15_type_alias_services_test.go",
+    "internal/language/service/p15_type_alias_edges_test.go",
+    "internal/language/lsp/p15_type_alias_wire_test.go"
+  ],
+  "source_pins_unchanged": true,
+  "commit_output": "[next/compiler-type-alias-services-4343abda f4d5714] Complete local and imported type-alias editor services\n 7 files changed, 1065 insertions(+)\n create mode 100644 internal/language/lsp/p15_type_alias_wire_test.go\n create mode 100644 internal/language/service/p15_type_alias_edges_test.go\n create mode 100644 internal/language/service/p15_type_alias_services_test.go\n create mode 100644 internal/language/service/type_alias_symbols.go",
+  "remote_new_branch_before": "absent",
+  "tests_replayed": false
+}

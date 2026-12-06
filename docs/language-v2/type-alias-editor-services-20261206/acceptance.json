@@ -1,0 +1,74 @@
+{
+  "at_utc": "2026-12-06T02:05:14.731432+00:00",
+  "status": "ACCEPTED_SCOPED_EDITOR_SERVICE_COMPONENT",
+  "source_base": "00cb1394ebb9d8a6b1118dc3c88458a479e29bfc",
+  "branch": "next/compiler-type-alias-services-4343abda",
+  "author_agent_id": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "qualification_original": {
+    "path": "qualification.original.json",
+    "sha256": "b24c5322c438df381eca6a4f456a07a8c12204a7bab1e69ff28d052cc0dc8ffe"
+  },
+  "peer_original": {
+    "path": "independent-peer-review.original.json",
+    "sha256": "b7cb9da2130ad4a831f824b5c5001658a640075feff365d1b9f18a0446756ec7",
+    "bytes": 12584
+  },
+  "peer_support": [
+    {
+      "original_path": "peer-originals/eof-negative-test.patch",
+      "path": "peer-originals/eof-negative-test.patch.gz",
+      "original_sha256": "b1604028564f5f7e2a31846b8c5a487aadd0ff8eec66648523842eda65a41c89",
+      "original_bytes": 851,
+      "sha256": "d7a8db523456dde21ff709d352b79637844317ca4f46c87cc3baf2b80b9e9628",
+      "bytes": 483,
+      "decoded_bytes_verified": true
+    },
+    {
+      "original_path": "peer-originals/eof-production.patch",
+      "path": "peer-originals/eof-production.patch.gz",
+      "original_sha256": "72c452c3ee0adeb3f778e530314db84572b2362e0022eafee1bbb8906dceb698",
+      "original_bytes": 5624,
+      "sha256": "db9cbc9f698e5fb64d2235686eaaa90805fac2e7eaf3775a151b184433f950f0",
+      "bytes": 1355,
+      "decoded_bytes_verified": true
+    },
+    {
+      "path": "peer-originals/retained-evidence-audit.json",
+      "bytes": 18218,
+      "sha256": "75dc3cf654e7d0fe5aa33aa15dc6755cf2f4689eb1df49b881b1a5970dec7404"
+    },
+    {
+      "original_path": "peer-originals/snapshot-test-only.patch",
+      "path": "peer-originals/snapshot-test-only.patch.gz",
+      "original_sha256": "a8773ebe27da840e28a3e218714ae965bfbbb822ae8d3d85da4f9bee479ffae4",
+      "original_bytes": 621,
+      "sha256": "90fd7822f6690e0d139203bacbe8e14501efdc6e9df05c4e10e4ba1ec7048f68",
+      "bytes": 339,
+      "decoded_bytes_verified": true
+    }
+  ],
+  "final_inputs_rehashed": true,
+  "accepted_distinct_named_events": 112,
+  "new_feature_events": 77,
+  "existing_compatibility_events": 35,
+  "method": "Distinct latest accepted identity union of retained original cohorts, not a single 112-event run.",
+  "archive": {
+    "at_utc": "2026-12-06T02:04:58.454595+00:00",
+    "source_root": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-alias-services",
+    "restore_root": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-alias-delivery-readback01",
+    "members": 306,
+    "uncompressed_bytes": 15915705,
+    "archive_bytes": 1564781,
+    "archive_sha256": "c31bbc3d849c7b135152c4d8c4e7d96d575ab0231f855bf626c1b52bbb4e5c3b",
+    "every_member_bytes_and_sha256_equal": true,
+    "source_unchanged_after_archive": true,
+    "tests_or_compilers_executed": false
+  },
+  "limits": [
+    "No reviewer execution or test replay.",
+    "Original failed receipts and original qualification peer-pending wording remain immutable.",
+    "No native/UI/signing/provider/TestFlight/release/fullCI/56/179 claim.",
+    "No parser/compiler alias/resolver/cache/Rename behavior changed; existing native completion kind mismatch is separate."
+  ]
+}
