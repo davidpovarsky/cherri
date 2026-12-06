@@ -344,6 +344,20 @@ struct NativeShortcutStructureEditor {
     /// insert only that closed template's prefix/end actions.
     func planWrapping(_ index: Int, header: String, prefix: [[String: Any]],
                       suffix: [[String: Any]], generatedNumberPositions: [Int]) throws -> Plan {
+        try planWrapping(index, openingLines: [header], closingLines: ["}"],
+                         prefix: prefix, suffix: suffix,
+                         generatedNumberPositions: generatedNumberPositions)
+    }
+
+    /// Insert only newly authored delimiter lines. Existing payload bytes and
+    /// the original full native graph proof stay unchanged.
+    func planWrapping(_ index: Int, openingLines: [String], closingLines: [String],
+                      prefix: [[String: Any]], suffix: [[String: Any]],
+                      generatedNumberPositions: [Int]) throws -> Plan {
+        guard !openingLines.isEmpty, !closingLines.isEmpty,
+              (openingLines + closingLines).allSatisfy({
+                  !$0.utf8.contains(10) && !$0.utf8.contains(13)
+              }) else { throw NativeStructureError.unsafeSource }
         guard mode == "v2", sourceRequired, canEdit(index),
               let selected = ranges[index] else { throw NativeStructureError.unsupported }
         try NativeStructureTransferSafety.requireClosedRegion(actions, range: selected)
@@ -384,8 +398,11 @@ struct NativeShortcutStructureEditor {
         let firstNewline = sourceBytes[region.range].firstIndex(of: 10)
         let crlf = firstNewline.map { $0 > 0 && sourceBytes[$0 - 1] == 13 } ?? false
         let newline: [UInt8] = crlf ? [13, 10] : [10]
-        let opening = region.indent + Array(header.utf8) + newline
-        let closing = region.indent + [125] + newline
+        func delimiterBytes(_ lines: [String]) -> [UInt8] {
+            lines.flatMap { region.indent + Array($0.utf8) + newline }
+        }
+        let opening = delimiterBytes(openingLines)
+        let closing = delimiterBytes(closingLines)
         var bytes = sourceBytes
         bytes.insert(contentsOf: closing, at: region.range.upperBound)
         bytes.insert(contentsOf: opening, at: region.range.lowerBound)
