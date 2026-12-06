@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `ac8a61e1d0cf4b9a6b2949bdba4908f08e3f1d592e88f31d93b8b99b60432977`  
-**Total Actions:** 651  
+**Schema Fingerprint:** `5af0414182c6098ba52ab8091c010cd51f7a5da47a34e2977a1c0b07e2121359`  
+**Total Actions:** 667  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -23,6 +23,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Math](#module-math) (4 actions)
 - [Media](#module-media) (8 actions)
 - [Pdf](#module-pdf) (1 actions)
+- [Productivity](#module-productivity) (16 actions)
 - [Scripting](#module-scripting) (3 actions)
 - [Settings](#module-settings) (5 actions)
 - [Sharing](#module-sharing) (22 actions)
@@ -10078,6 +10079,334 @@ getPDFText(pdfFile: AnyContent, richText?: Bool = false, combinePages?: Bool = t
 | `combinePages` | `Bool` | No | `true` | `WFCombinePages` | - |
 | `headerText` | `Text` | No | - | `WFGetTextFromPDFPageHeader` | - |
 | `footerText` | `Text` | No | - | `WFGetTextFromPDFPageFooter` | - |
+
+---
+
+## Module: Productivity
+
+### `addFreeformFiles`
+
+**Title:** Add Files to Freeform Board  
+**Apple Identifier:** `com.apple.freeform.CRLInsertFilesToBoardIntent`  
+**Returns:** `AnyContent`  
+
+Authors the original Freeform CRLInsertFilesToBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. 
+
+```cherri
+addFreeformFiles(board: AnyContent, files: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `board` | `AnyContent` | Yes | - | `board` | - |
+| `files` | `List<AnyContent>` | Yes | - | `files` | - |
+
+**App Intent:** `CRLInsertFilesToBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `addFreeformItem`
+
+**Title:** Add Item to Freeform Board  
+**Apple Identifier:** `com.apple.freeform.CRLAddItemToBoardIntent`  
+**Returns:** `AnyContent`  
+
+Authors the original Freeform CRLAddItemToBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. 
+
+```cherri
+addFreeformItem(target: AnyContent, itemType?: Text, text?: Text, mediaItems: List<AnyContent>, url?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+| `itemType` | `Text` | No | - | `itemType` | circle, line, roundedRectangle, square, stickyNote, star, textBox, triangle, url, media |
+| `text` | `Text` | No | - | `text` | - |
+| `mediaItems` | `List<AnyContent>` | Yes | - | `mediaItems` | - |
+| `url` | `Text` | No | - | `url` | - |
+
+**App Intent:** `CRLAddItemToBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `addFreeformPhotos`
+
+**Title:** Add Photos to Freeform Board  
+**Apple Identifier:** `com.apple.freeform.CRLInsertPhotosToBoardIntent`  
+**Returns:** `AnyContent`  
+
+Authors the original Freeform CRLInsertPhotosToBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. 
+
+```cherri
+addFreeformPhotos(board: AnyContent, images: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `board` | `AnyContent` | Yes | - | `board` | - |
+| `images` | `List<AnyContent>` | Yes | - | `images` | - |
+
+**App Intent:** `CRLInsertPhotosToBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `addFreeformShape`
+
+**Title:** Add Shape to Freeform Board  
+**Apple Identifier:** `com.apple.freeform.CRLInsertShapeToBoardIntent`  
+**Returns:** `AnyContent`  
+
+Authors the original Freeform CRLInsertShapeToBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. The original metadata marks this intent deprecated. Apple names CRLAddItemToBoardIntent as its replacement.
+
+```cherri
+addFreeformShape(board: AnyContent, shapes: Text, string?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `board` | `AnyContent` | Yes | - | `board` | - |
+| `shapes` | `Text` | Yes | - | `shapes` | circle, line, roundedRectangle, square, star, triangle |
+| `string` | `Text` | No | - | `string` | - |
+
+**App Intent:** `CRLInsertShapeToBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `addFreeformStickyNote`
+
+**Title:** Add Sticky Note to Freeform Board  
+**Apple Identifier:** `com.apple.freeform.CRLAddStickyNoteToBoardIntent`  
+**Returns:** `AnyContent`  
+
+Authors the original Freeform CRLAddStickyNoteToBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. The original metadata marks this intent deprecated. Apple names CRLAddItemToBoardIntent as its replacement.
+
+```cherri
+addFreeformStickyNote(board: AnyContent, string?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `board` | `AnyContent` | Yes | - | `board` | - |
+| `string` | `Text` | No | - | `string` | - |
+
+**App Intent:** `CRLAddStickyNoteToBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `addFreeformText`
+
+**Title:** Add Text to Freeform Board  
+**Apple Identifier:** `com.apple.freeform.CRLAddTextToBoardIntent`  
+**Returns:** `AnyContent`  
+
+Authors the original Freeform CRLAddTextToBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. The original metadata marks this intent deprecated. Apple names CRLAddItemToBoardIntent as its replacement.
+
+```cherri
+addFreeformText(board: AnyContent, string?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `board` | `AnyContent` | Yes | - | `board` | - |
+| `string` | `Text` | No | - | `string` | - |
+
+**App Intent:** `CRLAddTextToBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `addFreeformURL`
+
+**Title:** Add Link to Freeform Board  
+**Apple Identifier:** `com.apple.freeform.CRLInsertURLToBoardIntent`  
+**Returns:** `AnyContent`  
+
+Authors the original Freeform CRLInsertURLToBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. The original metadata marks this intent deprecated. Apple names CRLAddItemToBoardIntent as its replacement.
+
+```cherri
+addFreeformURL(board: AnyContent, url: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `board` | `AnyContent` | Yes | - | `board` | - |
+| `url` | `Text` | Yes | - | `url` | - |
+
+**App Intent:** `CRLInsertURLToBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `deleteFreeformBoards`
+
+**Title:** Delete Freeform Boards  
+**Apple Identifier:** `com.apple.freeform.CRLDeleteBoardIntent`  
+
+Authors the original Freeform CRLDeleteBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. 
+
+```cherri
+deleteFreeformBoards(entities: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `CRLDeleteBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `makeFreeformBoard`
+
+**Title:** Make Freeform Board  
+**Apple Identifier:** `com.apple.freeform.CRLCreateBoardIntent`  
+**Returns:** `AnyContent`  
+
+Authors the original Freeform CRLCreateBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. 
+
+```cherri
+makeFreeformBoard(title?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `title` | `Text` | No | - | `title` | - |
+
+**App Intent:** `CRLCreateBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `makeFreeformBoardIOS`
+
+**Title:** Make Freeform Board with Deprecated iOS Intent  
+**Apple Identifier:** `com.apple.freeform.CRLiOSCreateBoardIntent`  
+
+Authors the original Freeform CRLiOSCreateBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple marks this deprecated intent as introduced in iOS 17.0 and obsoleted on macOS. The original metadata marks this intent deprecated. Apple names CRLCreateBoardIntent as its replacement.
+
+```cherri
+makeFreeformBoardIOS()
+```
+
+**App Intent:** `CRLiOSCreateBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `openFreeformBoard`
+
+**Title:** Open Freeform Board  
+**Apple Identifier:** `com.apple.freeform.CRLOpenBoardIntent`  
+
+Authors the original Freeform CRLOpenBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. 
+
+```cherri
+openFreeformBoard(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `CRLOpenBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `openFreeformBoardIOS`
+
+**Title:** Open Freeform Board with Deprecated iOS Intent  
+**Apple Identifier:** `com.apple.freeform.CRLiOSOpenBoardIntent`  
+
+Authors the original Freeform CRLiOSOpenBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple marks this deprecated intent as introduced in iOS 17.0 and obsoleted on macOS. The original metadata marks this intent deprecated. Apple names CRLOpenBoardIntent as its replacement.
+
+```cherri
+openFreeformBoardIOS(board: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `board` | `AnyContent` | Yes | - | `board` | - |
+
+**App Intent:** `CRLiOSOpenBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `setFreeformDotGrid`
+
+**Title:** Show or Hide Freeform Dot Grid  
+**Apple Identifier:** `com.apple.freeform.CRLChangeBoardCanvasGridIntent`  
+**Returns:** `AnyContent`  
+
+Authors the original Freeform CRLChangeBoardCanvasGridIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. 
+
+```cherri
+setFreeformDotGrid(entity: AnyContent, operation: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entity` | `AnyContent` | Yes | - | `entity` | - |
+| `operation` | `Text` | Yes | - | `operation` | show, hide, toggle |
+
+**App Intent:** `CRLChangeBoardCanvasGridIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `setFreeformFavorite`
+
+**Title:** Favorite or Unfavorite Freeform Board  
+**Apple Identifier:** `com.apple.freeform.CRLFavoriteBoardIntent_v2`  
+
+Authors the original Freeform CRLFavoriteBoardIntent_v2. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. 
+
+```cherri
+setFreeformFavorite(entity: AnyContent, operation: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entity` | `AnyContent` | Yes | - | `entity` | - |
+| `operation` | `Text` | Yes | - | `operation` | favorite, unfavorite, toggle |
+
+**App Intent:** `CRLFavoriteBoardIntent_v2` (Bundle: `com.apple.freeform`)
+
+---
+
+### `setFreeformObjectConnectors`
+
+**Title:** Show or Hide Freeform Object Connectors  
+**Apple Identifier:** `com.apple.freeform.CRLChangeBoardObjectConnectorsIntent`  
+**Returns:** `AnyContent`  
+
+Authors the original Freeform CRLChangeBoardObjectConnectorsIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. 
+
+```cherri
+setFreeformObjectConnectors(entity: AnyContent, operation: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entity` | `AnyContent` | Yes | - | `entity` | - |
+| `operation` | `Text` | Yes | - | `operation` | show, hide, toggle |
+
+**App Intent:** `CRLChangeBoardObjectConnectorsIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `updateFreeformBoard`
+
+**Title:** Update Freeform Board  
+**Apple Identifier:** `com.apple.freeform.CRLUpdateBoardIntent`  
+**Returns:** `AnyContent`  
+
+Authors the original Freeform CRLUpdateBoardIntent. Board entities and file collections use qualified supplied references; array fields also accept an explicit empty array. Text and URLs retain native text-token carriers. Shape options retain the original identifier/value envelope. Optional fields remain absent; native UI defaults are not injected. Compilation does not launch Freeform, query user boards, change feature flags, or execute an action. Metadata/state acceptance does not establish provider execution or compatible runtime entities. Apple requires FeatureFlag Freeform/AppIntents=true for this intent. The compiler does not enable or prove that capability; target runtime availability remains conditional. 
+
+```cherri
+updateFreeformBoard(target: AnyContent, title?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+| `title` | `Text` | No | - | `title` | - |
+
+**App Intent:** `CRLUpdateBoardIntent` (Bundle: `com.apple.freeform`)
 
 ---
 
