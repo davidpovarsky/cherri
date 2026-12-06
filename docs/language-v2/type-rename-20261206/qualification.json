@@ -1,0 +1,2725 @@
+{
+  "utc": "2026-12-06T05:35:30.470942+00:00",
+  "claim": "Incremental latest accepted named identities, not one combined full-suite run",
+  "task": "1221197896543824",
+  "source_production_sha256": "1ce07a77aecb0aada22401b97686aa1d8a886b3412b3cc4f2c6daba1f70255c8",
+  "source_test_sha256": "5fed614a1a3b90b69a9dc0d44accc8a7151b89def88d9296e314233dc37cac95",
+  "cohorts": {
+    "baseline01": {
+      "sha256": "b7a395b0cb911f80122e7d651a2c1f684bb4047740aacaa1f61042f63d892531",
+      "exit": 1,
+      "counts": {
+        "run": 10,
+        "pass": 0,
+        "fail": 10,
+        "skip": 0
+      },
+      "stdout_sha256": "85f83b2daff0d43a7b0e21d38052f9bdbe1cc9fc9ad1069239107efd659eda1c",
+      "archive_sha256": "2aaf3736b086a919ab37bc481e4334445cc31061675c54cd53cc8938a6a4ead1"
+    },
+    "candidate01": {
+      "sha256": "8d8f93750fecbafce62e8f3bce22b73900ccc2f764bec016dc2141292157ef61",
+      "exit": 1,
+      "counts": {
+        "run": 0,
+        "pass": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "stdout_sha256": "e9d852be31bf5b83077fbffe719cb68588114840043d0f05ff1706ea69ce67f8",
+      "archive_sha256": "e34dfe7d10efff992dc7b3705e166d7fd5c894da325e3efa31e0d19b9722ef6a"
+    },
+    "candidate02": {
+      "sha256": "041e3146831ad8056193da076b77737604e480e992f491e65a0709bf53b9e721",
+      "exit": 0,
+      "counts": {
+        "run": 10,
+        "pass": 10,
+        "fail": 0,
+        "skip": 0
+      },
+      "stdout_sha256": "df0890c4189346af4a31e42f69b6d371f35d67a74641c636d70a6c8ed6106967",
+      "archive_sha256": "86e356e97a123a18130669ab5f4e2b861181fe6ddb5713356c333e11732aca35"
+    },
+    "candidate03": {
+      "sha256": "cb0625356189caa2c692bb767f332800e09046a410dbfc2f238435c6551c8465",
+      "exit": 1,
+      "counts": {
+        "run": 69,
+        "pass": 64,
+        "fail": 5,
+        "skip": 0
+      },
+      "stdout_sha256": "5e226efd3349708ed73bb683dd2738cd597e2cec63edd23ce8ea84f0142bf673",
+      "archive_sha256": "01e5ed804a3d69d0fc313e2da5064c541db52682aa8f646f9d81d252a5db3ff9"
+    },
+    "candidate04-affected": {
+      "sha256": "4ef8e5797fc54c5b5d6b078a566bdc723cf5059748aa8574ee2225d2f1fbce14",
+      "exit": 1,
+      "counts": {
+        "run": 7,
+        "pass": 5,
+        "fail": 2,
+        "skip": 0
+      },
+      "stdout_sha256": "3b0e6175b7ef937c74ec8be2b20b443d87bd70bbc5e8e3e7628fe2c4d44bae59",
+      "archive_sha256": "d6fe06f054f0faf17bc5167be4a4c9d2aaf8be18ded6afc14d0523585d5b1de4"
+    },
+    "candidate05-affected": {
+      "sha256": "21ee21635d265d678d03baa5a64d316b460aea9e1558736b3f480bb7fcae938b",
+      "exit": 0,
+      "counts": {
+        "run": 3,
+        "pass": 3,
+        "fail": 0,
+        "skip": 0
+      },
+      "stdout_sha256": "2e4301aeaaacdfcd4fc9524d965df4cff264eba678fc14a3e514c9104510cea6",
+      "archive_sha256": "2d59e5ebd08876115e8731f0ff3a60e51708d2edbb372658fe739426df8472cb"
+    },
+    "compatibility06": {
+      "sha256": "5217ae43a5d5a13d38106b5ea13d3a26a8d68df052ac9bdf5351776c30c00e47",
+      "exit": 0,
+      "counts": {
+        "run": 112,
+        "pass": 112,
+        "fail": 0,
+        "skip": 0
+      },
+      "stdout_sha256": "9a821a92e854c58eaee6c2bea7cec1ae47d9b8ce54925e21f32ce0d6ad221d05",
+      "archive_sha256": "8b37e01b28a8f8fed42c373bd98dc17a2ba2bf2b942e49beb343a0032615a8a1"
+    }
+  },
+  "accepted_total": 155,
+  "new_named_count": 70,
+  "original_named_count": 85,
+  "new_top_level_methods": 10,
+  "original_top_level_methods": 14,
+  "remaining": {},
+  "retired_new_oracle": {
+    "TestNEXTTypeRenameBoundaries/expanded_copy_type": {
+      "reason": "Original shallow cloneStatements retains original authored AST identity; wrong blanket-rejection oracle retained and replaced by dedicated exact-source/full-lowered-workflow positive TestNEXTTypeRenameAuthoredCopyIdentity",
+      "retained_last_outcome": {
+        "cohort": "candidate03",
+        "action": "fail",
+        "elapsed": 0.09,
+        "time": "2026-12-06T05:28:15.502813408Z"
+      }
+    }
+  },
+  "accepted": {
+    "TestNEXTTypeRenameAlias/declaration": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.21,
+      "time": "2026-12-06T05:28:12.43009048Z"
+    },
+    "TestNEXTTypeRenameAlias/use_and_forward_chain": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.24,
+      "time": "2026-12-06T05:28:12.667735548Z"
+    },
+    "TestNEXTTypeRenameAlias/unicode_crlf_value_namespace": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.2,
+      "time": "2026-12-06T05:28:12.867166323Z"
+    },
+    "TestNEXTTypeRenameAlias/setup": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.2,
+      "time": "2026-12-06T05:28:13.06873677Z"
+    },
+    "TestNEXTTypeRenameAlias": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.85,
+      "time": "2026-12-06T05:28:13.06877027Z"
+    },
+    "TestNEXTTypeRenameEnum/declaration": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.21,
+      "time": "2026-12-06T05:28:13.280123059Z"
+    },
+    "TestNEXTTypeRenameEnum/qualifier": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.2,
+      "time": "2026-12-06T05:28:13.481167759Z"
+    },
+    "TestNEXTTypeRenameEnum/contextual_members": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.21,
+      "time": "2026-12-06T05:28:13.688244996Z"
+    },
+    "TestNEXTTypeRenameEnum/lowercase_to_uppercase": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.2,
+      "time": "2026-12-06T05:28:13.888160399Z"
+    },
+    "TestNEXTTypeRenameEnum": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.82,
+      "time": "2026-12-06T05:28:13.888195649Z"
+    },
+    "TestNEXTTypeRenameBoundaries/alias_collision": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.248466463Z"
+    },
+    "TestNEXTTypeRenameBoundaries/enum_collision": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.298327705Z"
+    },
+    "TestNEXTTypeRenameBoundaries/alias_to_enum": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.348137086Z"
+    },
+    "TestNEXTTypeRenameBoundaries/enum_to_alias": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.399007181Z"
+    },
+    "TestNEXTTypeRenameBoundaries/value_capture": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.45150978Z"
+    },
+    "TestNEXTTypeRenameBoundaries/function_collision": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.50268272Z"
+    },
+    "TestNEXTTypeRenameBoundaries/primitive": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:05.558274456Z"
+    },
+    "TestNEXTTypeRenameBoundaries/generic": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.611505456Z"
+    },
+    "TestNEXTTypeRenameBoundaries/action": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.663815977Z"
+    },
+    "TestNEXTTypeRenameBoundaries/keyword": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.71278783Z"
+    },
+    "TestNEXTTypeRenameBoundaries/parser_keyword": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.04,
+      "time": "2026-12-06T05:34:05.756199246Z"
+    },
+    "TestNEXTTypeRenameBoundaries/invalid_identifier": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.805000484Z"
+    },
+    "TestNEXTTypeRenameBoundaries/empty_identifier": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.85917027Z"
+    },
+    "TestNEXTTypeRenameBoundaries/member_readonly": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.910862909Z"
+    },
+    "TestNEXTTypeRenameBoundaries/member_use_readonly": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:05.957340361Z"
+    },
+    "TestNEXTTypeRenameBoundaries/raw_value_readonly": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:06.003218115Z"
+    },
+    "TestNEXTTypeRenameBoundaries/literal_readonly": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:06.057976016Z"
+    },
+    "TestNEXTTypeRenameBoundaries/comment_readonly": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:06.112107385Z"
+    },
+    "TestNEXTTypeRenameBoundaries/value_name_readonly": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:06.16788219Z"
+    },
+    "TestNEXTTypeRenameBoundaries/unresolved_type": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:06.222387546Z"
+    },
+    "TestNEXTTypeRenameBoundaries/unresolved_other_type": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:06.270623818Z"
+    },
+    "TestNEXTTypeRenameBoundaries/parse_error": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:34:06.296600582Z"
+    },
+    "TestNEXTTypeRenameBoundaries/duplicate_alias": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:06.353883767Z"
+    },
+    "TestNEXTTypeRenameBoundaries/ambiguous_alias_enum": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:06.407135702Z"
+    },
+    "TestNEXTTypeRenameBoundaries/unanalysed_copy_type": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:06.459353719Z"
+    },
+    "TestNEXTTypeRenameBoundaries/unanalysed_copy_enum": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:06.512615923Z"
+    },
+    "TestNEXTTypeRenameBoundaries": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 1.31,
+      "time": "2026-12-06T05:34:06.512644264Z"
+    },
+    "TestNEXTTypeRenameContainersAndShadows/all_type_slots": {
+      "cohort": "candidate04-affected",
+      "action": "pass",
+      "elapsed": 0.29,
+      "time": "2026-12-06T05:30:31.238713853Z"
+    },
+    "TestNEXTTypeRenameContainersAndShadows/enum_value_shadow": {
+      "cohort": "candidate05-affected",
+      "action": "pass",
+      "elapsed": 0.22,
+      "time": "2026-12-06T05:32:21.649192632Z"
+    },
+    "TestNEXTTypeRenameContainersAndShadows/nested_controls": {
+      "cohort": "candidate04-affected",
+      "action": "pass",
+      "elapsed": 0.22,
+      "time": "2026-12-06T05:30:31.488305054Z"
+    },
+    "TestNEXTTypeRenameContainersAndShadows/unicode_same_line": {
+      "cohort": "candidate04-affected",
+      "action": "pass",
+      "elapsed": 0.22,
+      "time": "2026-12-06T05:30:31.705273772Z"
+    },
+    "TestNEXTTypeRenameContainersAndShadows/enum_spacing": {
+      "cohort": "candidate04-affected",
+      "action": "pass",
+      "elapsed": 0.22,
+      "time": "2026-12-06T05:30:31.923522301Z"
+    },
+    "TestNEXTTypeRenameContainersAndShadows": {
+      "cohort": "candidate05-affected",
+      "action": "pass",
+      "elapsed": 0.22,
+      "time": "2026-12-06T05:32:21.649443006Z"
+    },
+    "TestNEXTTypeRenameVersionAndPosition/old_version": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:28:16.408654853Z"
+    },
+    "TestNEXTTypeRenameVersionAndPosition/future_version": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:28:16.40909856Z"
+    },
+    "TestNEXTTypeRenameVersionAndPosition/zero_line": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:28:16.409288601Z"
+    },
+    "TestNEXTTypeRenameVersionAndPosition/zero_column": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:28:16.409479891Z"
+    },
+    "TestNEXTTypeRenameVersionAndPosition/outside_line": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:28:16.409658041Z"
+    },
+    "TestNEXTTypeRenameVersionAndPosition/outside_column": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:28:16.409886145Z"
+    },
+    "TestNEXTTypeRenameVersionAndPosition/changed_document": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:28:16.441773558Z"
+    },
+    "TestNEXTTypeRenameVersionAndPosition/current_document": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.07,
+      "time": "2026-12-06T05:28:16.50979552Z"
+    },
+    "TestNEXTTypeRenameVersionAndPosition/closed": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:28:16.510326221Z"
+    },
+    "TestNEXTTypeRenameVersionAndPosition/reopened_stale": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:28:16.53528428Z"
+    },
+    "TestNEXTTypeRenameVersionAndPosition/same_name": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:28:16.568827694Z"
+    },
+    "TestNEXTTypeRenameVersionAndPosition": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.2,
+      "time": "2026-12-06T05:28:16.569030406Z"
+    },
+    "TestNEXTTypeRenameImportedReadOnly/let_value:kit.La§bel=\"x\"": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.23,
+      "time": "2026-12-06T05:28:16.798547793Z"
+    },
+    "TestNEXTTypeRenameImportedReadOnly/let_value:kit.Mo§de=.Ready": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.23,
+      "time": "2026-12-06T05:28:17.033087979Z"
+    },
+    "TestNEXTTypeRenameImportedReadOnly/let_value:kit.Mode=kit.Mo§de.Ready": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.25,
+      "time": "2026-12-06T05:28:17.287197538Z"
+    },
+    "TestNEXTTypeRenameImportedReadOnly/let_value:kit.Mode=kit.Mode.Re§ady": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.26,
+      "time": "2026-12-06T05:28:17.545779581Z"
+    },
+    "TestNEXTTypeRenameImportedReadOnly": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.98,
+      "time": "2026-12-06T05:28:17.545809753Z"
+    },
+    "TestNEXTTypeRenameAuthorizedOverlay/local_alias_of_import": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.16,
+      "time": "2026-12-06T05:28:17.809570309Z"
+    },
+    "TestNEXTTypeRenameAuthorizedOverlay/changed_overlay": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.07,
+      "time": "2026-12-06T05:28:17.90012854Z"
+    },
+    "TestNEXTTypeRenameAuthorizedOverlay/closed_overlay_uses_disk": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.14,
+      "time": "2026-12-06T05:28:18.036394156Z"
+    },
+    "TestNEXTTypeRenameAuthorizedOverlay/changed_disk": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.1,
+      "time": "2026-12-06T05:28:18.134385956Z"
+    },
+    "TestNEXTTypeRenameAuthorizedOverlay/import_alias_collision": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.07,
+      "time": "2026-12-06T05:28:18.202632084Z"
+    },
+    "TestNEXTTypeRenameAuthorizedOverlay/access_denied": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.01,
+      "time": "2026-12-06T05:28:18.234824261Z"
+    },
+    "TestNEXTTypeRenameAuthorizedOverlay": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.69,
+      "time": "2026-12-06T05:28:18.235031742Z"
+    },
+    "TestNEXTTypeRenameLargeDocument": {
+      "cohort": "candidate03",
+      "action": "pass",
+      "elapsed": 0.11,
+      "time": "2026-12-06T05:28:18.342447936Z"
+    },
+    "TestNEXTTypeRenameAuthoredCopyIdentity": {
+      "cohort": "candidate04-affected",
+      "action": "pass",
+      "elapsed": 0.19,
+      "time": "2026-12-06T05:30:32.111780577Z"
+    },
+    "TestNEXTTypeRenameDeclaredAction": {
+      "cohort": "candidate05-affected",
+      "action": "pass",
+      "elapsed": 0.27,
+      "time": "2026-12-06T05:32:21.918835032Z"
+    },
+    "TestP15E03ExactScopedSymbols/outer_unicode": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.07,
+      "time": "2026-12-06T05:33:59.353536147Z"
+    },
+    "TestP15E03ExactScopedSymbols/inner_shadow": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:33:59.406779783Z"
+    },
+    "TestP15E03ExactScopedSymbols/function_and_call": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:33:59.464726314Z"
+    },
+    "TestP15E03ExactScopedSymbols/parameter_and_body": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:33:59.521846139Z"
+    },
+    "TestP15E03ExactScopedSymbols/loop_shadow": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:33:59.5863309Z"
+    },
+    "TestP15E03ExactScopedSymbols/unrelated_shadow_remains": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:33:59.647103359Z"
+    },
+    "TestP15E03ExactScopedSymbols": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.36,
+      "time": "2026-12-06T05:33:59.647130295Z"
+    },
+    "TestP15E03NonSymbolPositions/quoted_literal": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:33:59.67997844Z"
+    },
+    "TestP15E03NonSymbolPositions/line_comment": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:33:59.712661389Z"
+    },
+    "TestP15E03NonSymbolPositions/fstring_literal": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:33:59.745717669Z"
+    },
+    "TestP15E03NonSymbolPositions/dictionary_key": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:33:59.778972451Z"
+    },
+    "TestP15E03NonSymbolPositions/canonical_named_label": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:33:59.807983375Z"
+    },
+    "TestP15E03NonSymbolPositions/record_member_name": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:33:59.836297267Z"
+    },
+    "TestP15E03NonSymbolPositions/type_annotation": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:33:59.865899444Z"
+    },
+    "TestP15E03NonSymbolPositions/invalid_column_is_not_clamped": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:33:59.897741319Z"
+    },
+    "TestP15E03NonSymbolPositions": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.25,
+      "time": "2026-12-06T05:33:59.897764476Z"
+    },
+    "TestP15E03RenameMustNotCapture/same_scope_duplicate": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:33:59.954368429Z"
+    },
+    "TestP15E03RenameMustNotCapture/selected_reference_captured": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.07,
+      "time": "2026-12-06T05:34:00.019957072Z"
+    },
+    "TestP15E03RenameMustNotCapture/unselected_reference_captured": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:00.08327992Z"
+    },
+    "TestP15E03RenameMustNotCapture/canonical_call_captured": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.07,
+      "time": "2026-12-06T05:34:00.155016502Z"
+    },
+    "TestP15E03RenameMustNotCapture": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.26,
+      "time": "2026-12-06T05:34:00.155057086Z"
+    },
+    "TestP15E03RenameCompleteOracleMutations/missing": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:34:00.191762356Z"
+    },
+    "TestP15E03RenameCompleteOracleMutations/extra": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:34:00.191828984Z"
+    },
+    "TestP15E03RenameCompleteOracleMutations/comment": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:34:00.191866609Z"
+    },
+    "TestP15E03RenameCompleteOracleMutations/replacement": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:34:00.191900528Z"
+    },
+    "TestP15E03RenameCompleteOracleMutations/start": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:34:00.191944743Z"
+    },
+    "TestP15E03RenameCompleteOracleMutations/end": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:34:00.192029152Z"
+    },
+    "TestP15E03RenameCompleteOracleMutations/document": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:34:00.192083936Z"
+    },
+    "TestP15E03RenameCompleteOracleMutations/rune": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:34:00.192205154Z"
+    },
+    "TestP15E03RenameCompleteOracleMutations/utf16": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:34:00.192273933Z"
+    },
+    "TestP15E03RenameCompleteOracleMutations/text_only": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:34:00.192311462Z"
+    },
+    "TestP15E03RenameCompleteOracleMutations": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.04,
+      "time": "2026-12-06T05:34:00.192341157Z"
+    },
+    "TestP15E03NamedParameterRenameOwnership": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:00.253435057Z"
+    },
+    "TestP15E03UnusedSameScopeRenameCollision": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:34:00.287851947Z"
+    },
+    "TestP15E03ParameterLabelAndScopeControls/rename_from_own_label": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:00.342918427Z"
+    },
+    "TestP15E03ParameterLabelAndScopeControls/parameter_external_label": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:00.39502171Z"
+    },
+    "TestP15E03ParameterLabelAndScopeControls/parameter_label_collision": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:34:00.428966353Z"
+    },
+    "TestP15E03ParameterLabelAndScopeControls/sibling_scopes_may_reuse_name": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.05,
+      "time": "2026-12-06T05:34:00.479699651Z"
+    },
+    "TestP15E03ParameterLabelAndScopeControls/computed_dictionary_key_is_a_reference": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:00.535400395Z"
+    },
+    "TestP15E03ParameterLabelAndScopeControls/later_parameter_default_uses_renamed_owner": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:00.598171652Z"
+    },
+    "TestP15E03ParameterLabelAndScopeControls": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.31,
+      "time": "2026-12-06T05:34:00.59819673Z"
+    },
+    "TestNEXTModuleEnumEditorHoverDefinition/qualified": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.18,
+      "time": "2026-12-06T05:34:00.775528007Z"
+    },
+    "TestNEXTModuleEnumEditorHoverDefinition/qualified_empty": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.16,
+      "time": "2026-12-06T05:34:00.936493379Z"
+    },
+    "TestNEXTModuleEnumEditorHoverDefinition/contextual": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.18,
+      "time": "2026-12-06T05:34:01.113777636Z"
+    },
+    "TestNEXTModuleEnumEditorHoverDefinition/named_action": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.16,
+      "time": "2026-12-06T05:34:01.276930576Z"
+    },
+    "TestNEXTModuleEnumEditorHoverDefinition/unicode": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.18,
+      "time": "2026-12-06T05:34:01.459462869Z"
+    },
+    "TestNEXTModuleEnumEditorHoverDefinition/type_annotation": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.18,
+      "time": "2026-12-06T05:34:01.639245648Z"
+    },
+    "TestNEXTModuleEnumEditorHoverDefinition/value_type_token": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.16,
+      "time": "2026-12-06T05:34:01.804206809Z"
+    },
+    "TestNEXTModuleEnumEditorHoverDefinition/interpolation": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.16,
+      "time": "2026-12-06T05:34:01.965018251Z"
+    },
+    "TestNEXTModuleEnumEditorHoverDefinition/alias_type": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.17,
+      "time": "2026-12-06T05:34:02.141284866Z"
+    },
+    "TestNEXTModuleEnumEditorHoverDefinition/function_type": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.17,
+      "time": "2026-12-06T05:34:02.308040937Z"
+    },
+    "TestNEXTModuleEnumEditorHoverDefinition": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 1.71,
+      "time": "2026-12-06T05:34:02.308080519Z"
+    },
+    "TestP15ModuleServicesDefinitionURIAndUnicode": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.19,
+      "time": "2026-12-06T05:34:02.497593021Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/imported": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.14,
+      "time": "2026-12-06T05:34:02.634924118Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/optional": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.14,
+      "time": "2026-12-06T05:34:02.770854843Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/list": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.14,
+      "time": "2026-12-06T05:34:02.915106671Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/map": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.13,
+      "time": "2026-12-06T05:34:03.04153894Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/record": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.16,
+      "time": "2026-12-06T05:34:03.199339019Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/union": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.14,
+      "time": "2026-12-06T05:34:03.338494707Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/forward": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.16,
+      "time": "2026-12-06T05:34:03.494006816Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/unicode": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.14,
+      "time": "2026-12-06T05:34:03.633032797Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/alias_rhs": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.14,
+      "time": "2026-12-06T05:34:03.776879932Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/nested_generic": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.12,
+      "time": "2026-12-06T05:34:03.898444772Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/nested_record": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.12,
+      "time": "2026-12-06T05:34:04.022883113Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/return_type": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.12,
+      "time": "2026-12-06T05:34:04.146569582Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/local": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.12,
+      "time": "2026-12-06T05:34:04.270996498Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/local_forward": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.13,
+      "time": "2026-12-06T05:34:04.397875869Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/local_declaration": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.15,
+      "time": "2026-12-06T05:34:04.544783933Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition/type_namespace_not_value_shadow": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.14,
+      "time": "2026-12-06T05:34:04.68777219Z"
+    },
+    "TestNEXTTypeAliasHoverAndDefinition": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 2.19,
+      "time": "2026-12-06T05:34:04.687795879Z"
+    },
+    "TestP15E03ScopedBlockParameterIdentity/inferred": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:04.74680466Z"
+    },
+    "TestP15E03ScopedBlockParameterIdentity/typed_outer_shadow": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:04.805125282Z"
+    },
+    "TestP15E03ScopedBlockParameterIdentity/outer_owner_preserved": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:04.865889747Z"
+    },
+    "TestP15E03ScopedBlockParameterIdentity/nested_callback_shadow": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:04.927620239Z"
+    },
+    "TestP15E03ScopedBlockParameterIdentity/hebrew_alias": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:04.983263143Z"
+    },
+    "TestP15E03ScopedBlockParameterIdentity/captured_read": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.06,
+      "time": "2026-12-06T05:34:05.040242204Z"
+    },
+    "TestP15E03ScopedBlockParameterIdentity": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.35,
+      "time": "2026-12-06T05:34:05.040270603Z"
+    },
+    "TestP15E03ScopedBlockRenameDoesNotCapture/same_body_local": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:34:05.073103819Z"
+    },
+    "TestP15E03ScopedBlockRenameDoesNotCapture/captured_outer_read": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:34:05.104526447Z"
+    },
+    "TestP15E03ScopedBlockRenameDoesNotCapture/nested_local_capture": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:34:05.137020811Z"
+    },
+    "TestP15E03ScopedBlockRenameDoesNotCapture": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.1,
+      "time": "2026-12-06T05:34:05.137209119Z"
+    },
+    "TestP15E03ScopedBlockHeaderBoundary/annotation_is_not_value_reference": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:34:05.170434358Z"
+    },
+    "TestP15E03ScopedBlockHeaderBoundary/missing_header_in_cannot_borrow_loop_in": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0,
+      "time": "2026-12-06T05:34:05.171703273Z"
+    },
+    "TestP15E03ScopedBlockHeaderBoundary": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:34:05.171722127Z"
+    },
+    "TestE03ScopedRenameIgnoresStringsCommentsAndShadowing": {
+      "cohort": "compatibility06",
+      "action": "pass",
+      "elapsed": 0.03,
+      "time": "2026-12-06T05:34:05.19914181Z"
+    }
+  },
+  "history": {
+    "TestNEXTTypeRenameAlias/declaration": [
+      {
+        "cohort": "baseline01",
+        "action": "fail",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:22:11.990448564Z"
+      },
+      {
+        "cohort": "candidate02",
+        "action": "pass",
+        "elapsed": 0.18,
+        "time": "2026-12-06T05:25:38.779381819Z"
+      },
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.21,
+        "time": "2026-12-06T05:28:12.43009048Z"
+      }
+    ],
+    "TestNEXTTypeRenameAlias/use_and_forward_chain": [
+      {
+        "cohort": "baseline01",
+        "action": "fail",
+        "elapsed": 0.04,
+        "time": "2026-12-06T05:22:12.033402504Z"
+      },
+      {
+        "cohort": "candidate02",
+        "action": "pass",
+        "elapsed": 0.16,
+        "time": "2026-12-06T05:25:38.939530199Z"
+      },
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.24,
+        "time": "2026-12-06T05:28:12.667735548Z"
+      }
+    ],
+    "TestNEXTTypeRenameAlias/unicode_crlf_value_namespace": [
+      {
+        "cohort": "baseline01",
+        "action": "fail",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:22:12.080245908Z"
+      },
+      {
+        "cohort": "candidate02",
+        "action": "pass",
+        "elapsed": 0.18,
+        "time": "2026-12-06T05:25:39.121606369Z"
+      },
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.2,
+        "time": "2026-12-06T05:28:12.867166323Z"
+      }
+    ],
+    "TestNEXTTypeRenameAlias/setup": [
+      {
+        "cohort": "baseline01",
+        "action": "fail",
+        "elapsed": 0.04,
+        "time": "2026-12-06T05:22:12.120283462Z"
+      },
+      {
+        "cohort": "candidate02",
+        "action": "pass",
+        "elapsed": 0.16,
+        "time": "2026-12-06T05:25:39.277883743Z"
+      },
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.2,
+        "time": "2026-12-06T05:28:13.06873677Z"
+      }
+    ],
+    "TestNEXTTypeRenameAlias": [
+      {
+        "cohort": "baseline01",
+        "action": "fail",
+        "elapsed": 0.19,
+        "time": "2026-12-06T05:22:12.120307794Z"
+      },
+      {
+        "cohort": "candidate02",
+        "action": "pass",
+        "elapsed": 0.68,
+        "time": "2026-12-06T05:25:39.277914154Z"
+      },
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.85,
+        "time": "2026-12-06T05:28:13.06877027Z"
+      }
+    ],
+    "TestNEXTTypeRenameEnum/declaration": [
+      {
+        "cohort": "baseline01",
+        "action": "fail",
+        "elapsed": 0.04,
+        "time": "2026-12-06T05:22:12.161517842Z"
+      },
+      {
+        "cohort": "candidate02",
+        "action": "pass",
+        "elapsed": 0.18,
+        "time": "2026-12-06T05:25:39.458998073Z"
+      },
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.21,
+        "time": "2026-12-06T05:28:13.280123059Z"
+      }
+    ],
+    "TestNEXTTypeRenameEnum/qualifier": [
+      {
+        "cohort": "baseline01",
+        "action": "fail",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:22:12.194715225Z"
+      },
+      {
+        "cohort": "candidate02",
+        "action": "pass",
+        "elapsed": 0.21,
+        "time": "2026-12-06T05:25:39.66935657Z"
+      },
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.2,
+        "time": "2026-12-06T05:28:13.481167759Z"
+      }
+    ],
+    "TestNEXTTypeRenameEnum/contextual_members": [
+      {
+        "cohort": "baseline01",
+        "action": "fail",
+        "elapsed": 0.04,
+        "time": "2026-12-06T05:22:12.231110796Z"
+      },
+      {
+        "cohort": "candidate02",
+        "action": "pass",
+        "elapsed": 0.17,
+        "time": "2026-12-06T05:25:39.837890094Z"
+      },
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.21,
+        "time": "2026-12-06T05:28:13.688244996Z"
+      }
+    ],
+    "TestNEXTTypeRenameEnum/lowercase_to_uppercase": [
+      {
+        "cohort": "baseline01",
+        "action": "fail",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:22:12.26464295Z"
+      },
+      {
+        "cohort": "candidate02",
+        "action": "pass",
+        "elapsed": 0.17,
+        "time": "2026-12-06T05:25:40.004741465Z"
+      },
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.2,
+        "time": "2026-12-06T05:28:13.888160399Z"
+      }
+    ],
+    "TestNEXTTypeRenameEnum": [
+      {
+        "cohort": "baseline01",
+        "action": "fail",
+        "elapsed": 0.14,
+        "time": "2026-12-06T05:22:12.264670975Z"
+      },
+      {
+        "cohort": "candidate02",
+        "action": "pass",
+        "elapsed": 0.73,
+        "time": "2026-12-06T05:25:40.004850602Z"
+      },
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.82,
+        "time": "2026-12-06T05:28:13.888195649Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/alias_collision": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:13.945670816Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.248466463Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/enum_collision": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:14.005421298Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.298327705Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/alias_to_enum": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:14.060932142Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.348137086Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/enum_to_alias": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:28:14.113499973Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.399007181Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/value_capture": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:14.173261084Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.45150978Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/function_collision": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:14.234302314Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.50268272Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/primitive": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:28:14.288302464Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:05.558274456Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/generic": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:14.34475964Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.611505456Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/action": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:14.409830997Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.663815977Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/keyword": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.07,
+        "time": "2026-12-06T05:28:14.481898305Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.71278783Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/parser_keyword": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:14.546416392Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.04,
+        "time": "2026-12-06T05:34:05.756199246Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/invalid_identifier": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:14.611174003Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.805000484Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/empty_identifier": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:14.6710783Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.85917027Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/member_readonly": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:14.732630819Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.910862909Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/member_use_readonly": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.07,
+        "time": "2026-12-06T05:28:14.806025828Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:05.957340361Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/raw_value_readonly": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:14.864334163Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:06.003218115Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/literal_readonly": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:14.924120266Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:06.057976016Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/comment_readonly": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.07,
+        "time": "2026-12-06T05:28:14.989734837Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:06.112107385Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/value_name_readonly": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.08,
+        "time": "2026-12-06T05:28:15.071913609Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:06.16788219Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/unresolved_type": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:15.136305118Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:06.222387546Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/unresolved_other_type": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.07,
+        "time": "2026-12-06T05:28:15.209326539Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:06.270623818Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/parse_error": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:28:15.241511678Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:34:06.296600582Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/duplicate_alias": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:28:15.295615314Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:06.353883767Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/ambiguous_alias_enum": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:15.354849564Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:06.407135702Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/unanalysed_copy_type": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:28:15.415921885Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:06.459353719Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/expanded_copy_type": [
+      {
+        "cohort": "candidate03",
+        "action": "fail",
+        "elapsed": 0.09,
+        "time": "2026-12-06T05:28:15.502813408Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries/unanalysed_copy_enum": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.08,
+        "time": "2026-12-06T05:28:15.584017464Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:06.512615923Z"
+      }
+    ],
+    "TestNEXTTypeRenameBoundaries": [
+      {
+        "cohort": "candidate03",
+        "action": "fail",
+        "elapsed": 1.7,
+        "time": "2026-12-06T05:28:15.584041643Z"
+      },
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 1.31,
+        "time": "2026-12-06T05:34:06.512644264Z"
+      }
+    ],
+    "TestNEXTTypeRenameContainersAndShadows/all_type_slots": [
+      {
+        "cohort": "candidate03",
+        "action": "fail",
+        "elapsed": 0.09,
+        "time": "2026-12-06T05:28:15.674839433Z"
+      },
+      {
+        "cohort": "candidate04-affected",
+        "action": "pass",
+        "elapsed": 0.29,
+        "time": "2026-12-06T05:30:31.238713853Z"
+      }
+    ],
+    "TestNEXTTypeRenameContainersAndShadows/enum_value_shadow": [
+      {
+        "cohort": "candidate03",
+        "action": "fail",
+        "elapsed": 0.04,
+        "time": "2026-12-06T05:28:15.71007827Z"
+      },
+      {
+        "cohort": "candidate04-affected",
+        "action": "fail",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:30:31.272101244Z"
+      },
+      {
+        "cohort": "candidate05-affected",
+        "action": "pass",
+        "elapsed": 0.22,
+        "time": "2026-12-06T05:32:21.649192632Z"
+      }
+    ],
+    "TestNEXTTypeRenameContainersAndShadows/nested_controls": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.22,
+        "time": "2026-12-06T05:28:15.926570195Z"
+      },
+      {
+        "cohort": "candidate04-affected",
+        "action": "pass",
+        "elapsed": 0.22,
+        "time": "2026-12-06T05:30:31.488305054Z"
+      }
+    ],
+    "TestNEXTTypeRenameContainersAndShadows/unicode_same_line": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.22,
+        "time": "2026-12-06T05:28:16.144332336Z"
+      },
+      {
+        "cohort": "candidate04-affected",
+        "action": "pass",
+        "elapsed": 0.22,
+        "time": "2026-12-06T05:30:31.705273772Z"
+      }
+    ],
+    "TestNEXTTypeRenameContainersAndShadows/enum_spacing": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.22,
+        "time": "2026-12-06T05:28:16.368534615Z"
+      },
+      {
+        "cohort": "candidate04-affected",
+        "action": "pass",
+        "elapsed": 0.22,
+        "time": "2026-12-06T05:30:31.923522301Z"
+      }
+    ],
+    "TestNEXTTypeRenameContainersAndShadows": [
+      {
+        "cohort": "candidate03",
+        "action": "fail",
+        "elapsed": 0.78,
+        "time": "2026-12-06T05:28:16.368558986Z"
+      },
+      {
+        "cohort": "candidate04-affected",
+        "action": "fail",
+        "elapsed": 0.98,
+        "time": "2026-12-06T05:30:31.923542734Z"
+      },
+      {
+        "cohort": "candidate05-affected",
+        "action": "pass",
+        "elapsed": 0.22,
+        "time": "2026-12-06T05:32:21.649443006Z"
+      }
+    ],
+    "TestNEXTTypeRenameVersionAndPosition/old_version": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:28:16.408654853Z"
+      }
+    ],
+    "TestNEXTTypeRenameVersionAndPosition/future_version": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:28:16.40909856Z"
+      }
+    ],
+    "TestNEXTTypeRenameVersionAndPosition/zero_line": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:28:16.409288601Z"
+      }
+    ],
+    "TestNEXTTypeRenameVersionAndPosition/zero_column": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:28:16.409479891Z"
+      }
+    ],
+    "TestNEXTTypeRenameVersionAndPosition/outside_line": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:28:16.409658041Z"
+      }
+    ],
+    "TestNEXTTypeRenameVersionAndPosition/outside_column": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:28:16.409886145Z"
+      }
+    ],
+    "TestNEXTTypeRenameVersionAndPosition/changed_document": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:28:16.441773558Z"
+      }
+    ],
+    "TestNEXTTypeRenameVersionAndPosition/current_document": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.07,
+        "time": "2026-12-06T05:28:16.50979552Z"
+      }
+    ],
+    "TestNEXTTypeRenameVersionAndPosition/closed": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:28:16.510326221Z"
+      }
+    ],
+    "TestNEXTTypeRenameVersionAndPosition/reopened_stale": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:28:16.53528428Z"
+      }
+    ],
+    "TestNEXTTypeRenameVersionAndPosition/same_name": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:28:16.568827694Z"
+      }
+    ],
+    "TestNEXTTypeRenameVersionAndPosition": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.2,
+        "time": "2026-12-06T05:28:16.569030406Z"
+      }
+    ],
+    "TestNEXTTypeRenameImportedReadOnly/let_value:kit.La§bel=\"x\"": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.23,
+        "time": "2026-12-06T05:28:16.798547793Z"
+      }
+    ],
+    "TestNEXTTypeRenameImportedReadOnly/let_value:kit.Mo§de=.Ready": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.23,
+        "time": "2026-12-06T05:28:17.033087979Z"
+      }
+    ],
+    "TestNEXTTypeRenameImportedReadOnly/let_value:kit.Mode=kit.Mo§de.Ready": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.25,
+        "time": "2026-12-06T05:28:17.287197538Z"
+      }
+    ],
+    "TestNEXTTypeRenameImportedReadOnly/let_value:kit.Mode=kit.Mode.Re§ady": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.26,
+        "time": "2026-12-06T05:28:17.545779581Z"
+      }
+    ],
+    "TestNEXTTypeRenameImportedReadOnly": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.98,
+        "time": "2026-12-06T05:28:17.545809753Z"
+      }
+    ],
+    "TestNEXTTypeRenameAuthorizedOverlay/local_alias_of_import": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.16,
+        "time": "2026-12-06T05:28:17.809570309Z"
+      }
+    ],
+    "TestNEXTTypeRenameAuthorizedOverlay/changed_overlay": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.07,
+        "time": "2026-12-06T05:28:17.90012854Z"
+      }
+    ],
+    "TestNEXTTypeRenameAuthorizedOverlay/closed_overlay_uses_disk": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.14,
+        "time": "2026-12-06T05:28:18.036394156Z"
+      }
+    ],
+    "TestNEXTTypeRenameAuthorizedOverlay/changed_disk": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.1,
+        "time": "2026-12-06T05:28:18.134385956Z"
+      }
+    ],
+    "TestNEXTTypeRenameAuthorizedOverlay/import_alias_collision": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.07,
+        "time": "2026-12-06T05:28:18.202632084Z"
+      }
+    ],
+    "TestNEXTTypeRenameAuthorizedOverlay/access_denied": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.01,
+        "time": "2026-12-06T05:28:18.234824261Z"
+      }
+    ],
+    "TestNEXTTypeRenameAuthorizedOverlay": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.69,
+        "time": "2026-12-06T05:28:18.235031742Z"
+      }
+    ],
+    "TestNEXTTypeRenameLargeDocument": [
+      {
+        "cohort": "candidate03",
+        "action": "pass",
+        "elapsed": 0.11,
+        "time": "2026-12-06T05:28:18.342447936Z"
+      }
+    ],
+    "TestNEXTTypeRenameAuthoredCopyIdentity": [
+      {
+        "cohort": "candidate04-affected",
+        "action": "pass",
+        "elapsed": 0.19,
+        "time": "2026-12-06T05:30:32.111780577Z"
+      }
+    ],
+    "TestNEXTTypeRenameDeclaredAction": [
+      {
+        "cohort": "candidate05-affected",
+        "action": "pass",
+        "elapsed": 0.27,
+        "time": "2026-12-06T05:32:21.918835032Z"
+      }
+    ],
+    "TestP15E03ExactScopedSymbols/outer_unicode": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.07,
+        "time": "2026-12-06T05:33:59.353536147Z"
+      }
+    ],
+    "TestP15E03ExactScopedSymbols/inner_shadow": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:33:59.406779783Z"
+      }
+    ],
+    "TestP15E03ExactScopedSymbols/function_and_call": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:33:59.464726314Z"
+      }
+    ],
+    "TestP15E03ExactScopedSymbols/parameter_and_body": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:33:59.521846139Z"
+      }
+    ],
+    "TestP15E03ExactScopedSymbols/loop_shadow": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:33:59.5863309Z"
+      }
+    ],
+    "TestP15E03ExactScopedSymbols/unrelated_shadow_remains": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:33:59.647103359Z"
+      }
+    ],
+    "TestP15E03ExactScopedSymbols": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.36,
+        "time": "2026-12-06T05:33:59.647130295Z"
+      }
+    ],
+    "TestP15E03NonSymbolPositions/quoted_literal": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:33:59.67997844Z"
+      }
+    ],
+    "TestP15E03NonSymbolPositions/line_comment": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:33:59.712661389Z"
+      }
+    ],
+    "TestP15E03NonSymbolPositions/fstring_literal": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:33:59.745717669Z"
+      }
+    ],
+    "TestP15E03NonSymbolPositions/dictionary_key": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:33:59.778972451Z"
+      }
+    ],
+    "TestP15E03NonSymbolPositions/canonical_named_label": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:33:59.807983375Z"
+      }
+    ],
+    "TestP15E03NonSymbolPositions/record_member_name": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:33:59.836297267Z"
+      }
+    ],
+    "TestP15E03NonSymbolPositions/type_annotation": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:33:59.865899444Z"
+      }
+    ],
+    "TestP15E03NonSymbolPositions/invalid_column_is_not_clamped": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:33:59.897741319Z"
+      }
+    ],
+    "TestP15E03NonSymbolPositions": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.25,
+        "time": "2026-12-06T05:33:59.897764476Z"
+      }
+    ],
+    "TestP15E03RenameMustNotCapture/same_scope_duplicate": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:33:59.954368429Z"
+      }
+    ],
+    "TestP15E03RenameMustNotCapture/selected_reference_captured": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.07,
+        "time": "2026-12-06T05:34:00.019957072Z"
+      }
+    ],
+    "TestP15E03RenameMustNotCapture/unselected_reference_captured": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:00.08327992Z"
+      }
+    ],
+    "TestP15E03RenameMustNotCapture/canonical_call_captured": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.07,
+        "time": "2026-12-06T05:34:00.155016502Z"
+      }
+    ],
+    "TestP15E03RenameMustNotCapture": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.26,
+        "time": "2026-12-06T05:34:00.155057086Z"
+      }
+    ],
+    "TestP15E03RenameCompleteOracleMutations/missing": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:34:00.191762356Z"
+      }
+    ],
+    "TestP15E03RenameCompleteOracleMutations/extra": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:34:00.191828984Z"
+      }
+    ],
+    "TestP15E03RenameCompleteOracleMutations/comment": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:34:00.191866609Z"
+      }
+    ],
+    "TestP15E03RenameCompleteOracleMutations/replacement": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:34:00.191900528Z"
+      }
+    ],
+    "TestP15E03RenameCompleteOracleMutations/start": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:34:00.191944743Z"
+      }
+    ],
+    "TestP15E03RenameCompleteOracleMutations/end": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:34:00.192029152Z"
+      }
+    ],
+    "TestP15E03RenameCompleteOracleMutations/document": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:34:00.192083936Z"
+      }
+    ],
+    "TestP15E03RenameCompleteOracleMutations/rune": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:34:00.192205154Z"
+      }
+    ],
+    "TestP15E03RenameCompleteOracleMutations/utf16": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:34:00.192273933Z"
+      }
+    ],
+    "TestP15E03RenameCompleteOracleMutations/text_only": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:34:00.192311462Z"
+      }
+    ],
+    "TestP15E03RenameCompleteOracleMutations": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.04,
+        "time": "2026-12-06T05:34:00.192341157Z"
+      }
+    ],
+    "TestP15E03NamedParameterRenameOwnership": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:00.253435057Z"
+      }
+    ],
+    "TestP15E03UnusedSameScopeRenameCollision": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:34:00.287851947Z"
+      }
+    ],
+    "TestP15E03ParameterLabelAndScopeControls/rename_from_own_label": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:00.342918427Z"
+      }
+    ],
+    "TestP15E03ParameterLabelAndScopeControls/parameter_external_label": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:00.39502171Z"
+      }
+    ],
+    "TestP15E03ParameterLabelAndScopeControls/parameter_label_collision": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:34:00.428966353Z"
+      }
+    ],
+    "TestP15E03ParameterLabelAndScopeControls/sibling_scopes_may_reuse_name": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.05,
+        "time": "2026-12-06T05:34:00.479699651Z"
+      }
+    ],
+    "TestP15E03ParameterLabelAndScopeControls/computed_dictionary_key_is_a_reference": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:00.535400395Z"
+      }
+    ],
+    "TestP15E03ParameterLabelAndScopeControls/later_parameter_default_uses_renamed_owner": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:00.598171652Z"
+      }
+    ],
+    "TestP15E03ParameterLabelAndScopeControls": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.31,
+        "time": "2026-12-06T05:34:00.59819673Z"
+      }
+    ],
+    "TestNEXTModuleEnumEditorHoverDefinition/qualified": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.18,
+        "time": "2026-12-06T05:34:00.775528007Z"
+      }
+    ],
+    "TestNEXTModuleEnumEditorHoverDefinition/qualified_empty": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.16,
+        "time": "2026-12-06T05:34:00.936493379Z"
+      }
+    ],
+    "TestNEXTModuleEnumEditorHoverDefinition/contextual": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.18,
+        "time": "2026-12-06T05:34:01.113777636Z"
+      }
+    ],
+    "TestNEXTModuleEnumEditorHoverDefinition/named_action": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.16,
+        "time": "2026-12-06T05:34:01.276930576Z"
+      }
+    ],
+    "TestNEXTModuleEnumEditorHoverDefinition/unicode": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.18,
+        "time": "2026-12-06T05:34:01.459462869Z"
+      }
+    ],
+    "TestNEXTModuleEnumEditorHoverDefinition/type_annotation": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.18,
+        "time": "2026-12-06T05:34:01.639245648Z"
+      }
+    ],
+    "TestNEXTModuleEnumEditorHoverDefinition/value_type_token": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.16,
+        "time": "2026-12-06T05:34:01.804206809Z"
+      }
+    ],
+    "TestNEXTModuleEnumEditorHoverDefinition/interpolation": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.16,
+        "time": "2026-12-06T05:34:01.965018251Z"
+      }
+    ],
+    "TestNEXTModuleEnumEditorHoverDefinition/alias_type": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.17,
+        "time": "2026-12-06T05:34:02.141284866Z"
+      }
+    ],
+    "TestNEXTModuleEnumEditorHoverDefinition/function_type": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.17,
+        "time": "2026-12-06T05:34:02.308040937Z"
+      }
+    ],
+    "TestNEXTModuleEnumEditorHoverDefinition": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 1.71,
+        "time": "2026-12-06T05:34:02.308080519Z"
+      }
+    ],
+    "TestP15ModuleServicesDefinitionURIAndUnicode": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.19,
+        "time": "2026-12-06T05:34:02.497593021Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/imported": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.14,
+        "time": "2026-12-06T05:34:02.634924118Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/optional": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.14,
+        "time": "2026-12-06T05:34:02.770854843Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/list": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.14,
+        "time": "2026-12-06T05:34:02.915106671Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/map": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.13,
+        "time": "2026-12-06T05:34:03.04153894Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/record": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.16,
+        "time": "2026-12-06T05:34:03.199339019Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/union": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.14,
+        "time": "2026-12-06T05:34:03.338494707Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/forward": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.16,
+        "time": "2026-12-06T05:34:03.494006816Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/unicode": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.14,
+        "time": "2026-12-06T05:34:03.633032797Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/alias_rhs": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.14,
+        "time": "2026-12-06T05:34:03.776879932Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/nested_generic": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.12,
+        "time": "2026-12-06T05:34:03.898444772Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/nested_record": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.12,
+        "time": "2026-12-06T05:34:04.022883113Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/return_type": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.12,
+        "time": "2026-12-06T05:34:04.146569582Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/local": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.12,
+        "time": "2026-12-06T05:34:04.270996498Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/local_forward": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.13,
+        "time": "2026-12-06T05:34:04.397875869Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/local_declaration": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.15,
+        "time": "2026-12-06T05:34:04.544783933Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition/type_namespace_not_value_shadow": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.14,
+        "time": "2026-12-06T05:34:04.68777219Z"
+      }
+    ],
+    "TestNEXTTypeAliasHoverAndDefinition": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 2.19,
+        "time": "2026-12-06T05:34:04.687795879Z"
+      }
+    ],
+    "TestP15E03ScopedBlockParameterIdentity/inferred": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:04.74680466Z"
+      }
+    ],
+    "TestP15E03ScopedBlockParameterIdentity/typed_outer_shadow": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:04.805125282Z"
+      }
+    ],
+    "TestP15E03ScopedBlockParameterIdentity/outer_owner_preserved": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:04.865889747Z"
+      }
+    ],
+    "TestP15E03ScopedBlockParameterIdentity/nested_callback_shadow": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:04.927620239Z"
+      }
+    ],
+    "TestP15E03ScopedBlockParameterIdentity/hebrew_alias": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:04.983263143Z"
+      }
+    ],
+    "TestP15E03ScopedBlockParameterIdentity/captured_read": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.06,
+        "time": "2026-12-06T05:34:05.040242204Z"
+      }
+    ],
+    "TestP15E03ScopedBlockParameterIdentity": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.35,
+        "time": "2026-12-06T05:34:05.040270603Z"
+      }
+    ],
+    "TestP15E03ScopedBlockRenameDoesNotCapture/same_body_local": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:34:05.073103819Z"
+      }
+    ],
+    "TestP15E03ScopedBlockRenameDoesNotCapture/captured_outer_read": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:34:05.104526447Z"
+      }
+    ],
+    "TestP15E03ScopedBlockRenameDoesNotCapture/nested_local_capture": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:34:05.137020811Z"
+      }
+    ],
+    "TestP15E03ScopedBlockRenameDoesNotCapture": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.1,
+        "time": "2026-12-06T05:34:05.137209119Z"
+      }
+    ],
+    "TestP15E03ScopedBlockHeaderBoundary/annotation_is_not_value_reference": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:34:05.170434358Z"
+      }
+    ],
+    "TestP15E03ScopedBlockHeaderBoundary/missing_header_in_cannot_borrow_loop_in": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0,
+        "time": "2026-12-06T05:34:05.171703273Z"
+      }
+    ],
+    "TestP15E03ScopedBlockHeaderBoundary": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:34:05.171722127Z"
+      }
+    ],
+    "TestE03ScopedRenameIgnoresStringsCommentsAndShadowing": [
+      {
+        "cohort": "compatibility06",
+        "action": "pass",
+        "elapsed": 0.03,
+        "time": "2026-12-06T05:34:05.19914181Z"
+      }
+    ]
+  },
+  "complete_lowered_workflow_pairs": {
+    "TestNEXTTypeRenameEnum__declaration": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate03/outputs/TestNEXTTypeRenameEnum__declaration/result.json",
+      "sha256": "8184f21283a040e694aef346c7d4d12b3959197c27a98c22350f5c717f14cfc6",
+      "cohort": "candidate03",
+      "action_count": 3
+    },
+    "TestNEXTTypeRenameEnum__contextual_members": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate03/outputs/TestNEXTTypeRenameEnum__contextual_members/result.json",
+      "sha256": "075032815f2f209b0728fd092fcc4d4b662b0bb490770e245404ab36aaf51972",
+      "cohort": "candidate03",
+      "action_count": 35
+    },
+    "TestNEXTTypeRenameAlias__setup": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate03/outputs/TestNEXTTypeRenameAlias__setup/result.json",
+      "sha256": "63ebe55d4d48ff0d20da5c93a6921c73eafcd9f6c5f453572c1a03a96f6116b0",
+      "cohort": "candidate03",
+      "action_count": 2
+    },
+    "TestNEXTTypeRenameEnum__lowercase_to_uppercase": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate03/outputs/TestNEXTTypeRenameEnum__lowercase_to_uppercase/result.json",
+      "sha256": "ad55644362f2c6c9f2237ef1589bc34084a8f7b88c7514bec14b3de3f44da593",
+      "cohort": "candidate03",
+      "action_count": 2
+    },
+    "TestNEXTTypeRenameEnum__qualifier": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate03/outputs/TestNEXTTypeRenameEnum__qualifier/result.json",
+      "sha256": "eafb2f24a9b5e4be20a67f85e231837046adf5bbd627e12404dc5dcb24c4f566",
+      "cohort": "candidate03",
+      "action_count": 2
+    },
+    "TestNEXTTypeRenameAlias__declaration": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate03/outputs/TestNEXTTypeRenameAlias__declaration/result.json",
+      "sha256": "34ebbe1929b6ec222098981cf2f9c507815427a76b8a49385f0326c1fcf2ac28",
+      "cohort": "candidate03",
+      "action_count": 3
+    },
+    "TestNEXTTypeRenameAlias__use_and_forward_chain": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate03/outputs/TestNEXTTypeRenameAlias__use_and_forward_chain/result.json",
+      "sha256": "4fbd0b171cb16547b58aeda9a2e49f11cc90ca626b62a9f74d0625b444219711",
+      "cohort": "candidate03",
+      "action_count": 30
+    },
+    "TestNEXTTypeRenameAlias__unicode_crlf_value_namespace": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate03/outputs/TestNEXTTypeRenameAlias__unicode_crlf_value_namespace/result.json",
+      "sha256": "7c30c65dbb0b0438e5f2d5235744d88f022746fdf5c3980000b0a5c1c072eda0",
+      "cohort": "candidate03",
+      "action_count": 2
+    },
+    "TestNEXTTypeRenameContainersAndShadows__unicode_same_line": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate04-affected/outputs/TestNEXTTypeRenameContainersAndShadows__unicode_same_line/result.json",
+      "sha256": "71a64f3af2b6adc943a8a947d20573195adf1829dcf4e94adead432f99837623",
+      "cohort": "candidate04-affected",
+      "action_count": 2
+    },
+    "TestNEXTTypeRenameContainersAndShadows__enum_spacing": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate04-affected/outputs/TestNEXTTypeRenameContainersAndShadows__enum_spacing/result.json",
+      "sha256": "d021f880ce3152380a405bb4925cc62126fbc113380ec66e96c10b9c8377f265",
+      "cohort": "candidate04-affected",
+      "action_count": 2
+    },
+    "TestNEXTTypeRenameContainersAndShadows__nested_controls": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate04-affected/outputs/TestNEXTTypeRenameContainersAndShadows__nested_controls/result.json",
+      "sha256": "d4876d409d89534f3a1d05f2a1390043aaedb63d6ded03934c9d4769c8fad4c3",
+      "cohort": "candidate04-affected",
+      "action_count": 10
+    },
+    "TestNEXTTypeRenameAuthoredCopyIdentity": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate04-affected/outputs/TestNEXTTypeRenameAuthoredCopyIdentity/result.json",
+      "sha256": "41417f1229741a5041ebbcf1c9c383dea595c1f8f6d2ad001750ba9c448d086e",
+      "cohort": "candidate04-affected",
+      "action_count": 2
+    },
+    "TestNEXTTypeRenameContainersAndShadows__all_type_slots": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate04-affected/outputs/TestNEXTTypeRenameContainersAndShadows__all_type_slots/result.json",
+      "sha256": "5ab850013375ba99695d22582e9822dff46be5a2154868bc5b54b354adb13826",
+      "cohort": "candidate04-affected",
+      "action_count": 2
+    },
+    "TestNEXTTypeRenameDeclaredAction": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate05-affected/outputs/TestNEXTTypeRenameDeclaredAction/result.json",
+      "sha256": "cd590fcf80cbe0e9e498d505168c9dd05829ca8e4318b0be7244e57cb388283a",
+      "cohort": "candidate05-affected",
+      "action_count": 2
+    },
+    "TestNEXTTypeRenameContainersAndShadows__enum_value_shadow": {
+      "path": "/mnt/development/cherri-next-compiler-4343abda/evidence/type-rename/candidate05-affected/outputs/TestNEXTTypeRenameContainersAndShadows__enum_value_shadow/result.json",
+      "sha256": "2253f6353631c71b834600568be52c37904b84202346cdbba6752861e619ba87",
+      "cohort": "candidate05-affected",
+      "action_count": 31
+    }
+  },
+  "workflow_pair_count": 15,
+  "large_document": {
+    "edits": 161,
+    "elapsed_nanoseconds": 66370464,
+    "scope": "single bounded 160-binding rename; not primary performance qualification"
+  },
+  "limits": [
+    "Unmodified old Rename and consumers; explicit new Go API only",
+    "No LSP/mobile/native/Apple/provider execution or full56/179/330 credit",
+    "Original full lowered NativeWorkflow equality is tested; no serialized plist or runtime claim"
+  ]
+}

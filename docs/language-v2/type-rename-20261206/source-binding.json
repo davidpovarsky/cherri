@@ -1,0 +1,25 @@
+{
+  "schema": "cherri-type-rename-source-binding/1",
+  "task": "1221197896543824",
+  "base": "1dacf6b58a5bcd7b8335de8a9576586869b053fe",
+  "sourceCommit": "3cb0bdf429783c346af74da35b4ff69f9f60553b",
+  "branch": "next/editor-type-rename-4343abda",
+  "intendedPRBase": "next/compiler-type-alias-services-4343abda",
+  "sourceCommitExactPins": {
+    "internal/language/service/type_rename.go": {
+      "bytes": 19183,
+      "sha256": "1ce07a77aecb0aada22401b97686aa1d8a886b3412b3cc4f2c6daba1f70255c8"
+    },
+    "internal/language/service/type_rename_test.go": {
+      "bytes": 18624,
+      "sha256": "5fed614a1a3b90b69a9dc0d44accc8a7151b89def88d9296e314233dc37cac95"
+    },
+    "docs/language-v2/type-rename-20261206/README.md": {
+      "bytes": 9689,
+      "sha256": "689053d14d9866532103709fde521fd9f04886fbd7cd017e0a87ff53045a9bc3"
+    }
+  },
+  "sourceCommitReceiptSHA256": "4daf2dcc3e8f88ddec555c1248a366503c0e5d6adb2289582eb6ad3b312a8f8b",
+  "peerOriginalSHA256": "696ce55d4c37abd0d9d179fe53c0eca4da6c6ab2ec0849f82397d4eabce39ecf",
+  "scope": "New explicit Go service capability only; old consumers/semantic/compiler files unchanged"
+}
