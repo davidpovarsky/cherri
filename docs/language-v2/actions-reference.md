@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `27c3a5ad6235650906316c54a006430ef48e53f06c5ea841c97ed60ab0acba67`  
-**Total Actions:** 549  
+**Schema Fingerprint:** `dd56e663d7dfeabf523b9dcf1752a2e69bdcdb856419e985ea2942db0236a384`  
+**Total Actions:** 634  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -14,21 +14,21 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Calendar](#module-calendar) (10 actions)
 - [Contacts](#module-contacts) (4 actions)
 - [Controlflow](#module-controlflow) (7 actions)
-- [Device](#module-device) (19 actions)
-- [Documents](#module-documents) (23 actions)
+- [Device](#module-device) (45 actions)
+- [Documents](#module-documents) (30 actions)
 - [General](#module-general) (446 actions)
 - [Intelligence](#module-intelligence) (1 actions)
-- [Location](#module-location) (1 actions)
+- [Location](#module-location) (4 actions)
 - [Mac](#module-mac) (1 actions)
 - [Math](#module-math) (4 actions)
-- [Media](#module-media) (6 actions)
+- [Media](#module-media) (8 actions)
 - [Pdf](#module-pdf) (1 actions)
 - [Scripting](#module-scripting) (3 actions)
 - [Settings](#module-settings) (5 actions)
-- [Sharing](#module-sharing) (1 actions)
+- [Sharing](#module-sharing) (22 actions)
 - [Shortcuts](#module-shortcuts) (6 actions)
 - [Text](#module-text) (4 actions)
-- [Web](#module-web) (3 actions)
+- [Web](#module-web) (29 actions)
 
 ---
 
@@ -626,6 +626,500 @@ searchSpotlight(criteria: Text)
 
 ---
 
+### `setMacAccessibilityKeyboard`
+
+**Title:** Set Accessibility Keyboard (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAccessibilityKeyboardIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacAccessibilityKeyboard(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacAlternatePointerActions`
+
+**Title:** Set Alternative Pointer Actions (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAlternatePointerActionsIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacAlternatePointerActions(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacAudioDescriptions`
+
+**Title:** Set Audio Descriptions (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleAudioDescriptionsIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacAudioDescriptions(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacBackgroundSounds`
+
+**Title:** Toggle Background Sounds (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleBackgroundSoundsIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacBackgroundSounds(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacCaptions`
+
+**Title:** Set Closed Captions+SDH (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleCaptionsIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacCaptions(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacClassicInvert`
+
+**Title:** Set Classic Invert (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleClassicInvertIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacClassicInvert(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacColorFilters`
+
+**Title:** Set Colour Filters (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleColorFiltersIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacColorFilters(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacContrast`
+
+**Title:** Set Increase Contrast (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleContrastIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacContrast(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacFullKeyboardAccess`
+
+**Title:** Set Full Keyboard Access (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleFullKeyboardAccessIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacFullKeyboardAccess(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacHeadPointer`
+
+**Title:** Set Head Pointer (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHeadPointerIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacHeadPointer(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacHoverText`
+
+**Title:** Set Hover Text (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTextIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacHoverText(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacHoverTyping`
+
+**Title:** Set Hover Typing (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleHoverTypingIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacHoverTyping(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacLiveCaptions`
+
+**Title:** Set Live Captions (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveCaptionsIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacLiveCaptions(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacLiveSpeech`
+
+**Title:** Set Live Speech (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleLiveSpeechIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacLiveSpeech(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacMonoAudio`
+
+**Title:** Set Mono Audio (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMonoAudioIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacMonoAudio(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacMotionCues`
+
+**Title:** Set Motion Cues (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMotionCuesIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacMotionCues(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacMouseKeys`
+
+**Title:** Set Mouse Keys (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleMouseKeysIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacMouseKeys(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacReduceMotion`
+
+**Title:** Set Reduce Motion (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleReduceMotionIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacReduceMotion(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacReduceTransparency`
+
+**Title:** Set Reduce Transparency (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleTransparencyIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacReduceTransparency(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacSlowKeys`
+
+**Title:** Set Slow Keys (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSlowKeysIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacSlowKeys(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacSmartInvert`
+
+**Title:** Set Smart Invert (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSmartInvertIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacSmartInvert(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacStickyKeys`
+
+**Title:** Set Sticky Keys (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleStickyKeysIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacStickyKeys(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacSwitchControl`
+
+**Title:** Set Switch Control (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleSwitchControlIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacSwitchControl(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacVoiceControl`
+
+**Title:** Set Voice Control (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceControlIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacVoiceControl(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacVoiceOver`
+
+**Title:** Set VoiceOver (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleVoiceOverIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacVoiceOver(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
+### `setMacZoom`
+
+**Title:** Set Zoom (Mac)  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UAToggleZoomIntent`  
+
+Sets or toggles this accessibility setting on macOS. Use turn with a Boolean state, or toggle without a state. Omitted state and Show When Run keep the native behavior.
+
+```cherri
+setMacZoom(operation: Text, state?: Bool, showWhenRun?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `state` | `Bool` | No | - | `state` | - |
+| `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
+
+---
+
 ### `setWatchAlwaysOn`
 
 **Title:** Set Always On  
@@ -821,6 +1315,26 @@ appendToDropboxFile(path: Text, text: Text, mode?: Text, newLine?: Bool) -> AnyC
 
 ---
 
+### `appendToEvernote`
+
+**Title:** Append to Evernote  
+**Apple Identifier:** `is.workflow.actions.evernote.append`  
+**Returns:** `AnyContent`  
+
+Finds an Evernote note by title or part of its title and adds content. mode accepts Append or Prepend; omission preserves Apple's Append default. Returns the updated native note. Notebook selection remains available through exact native import.
+
+```cherri
+appendToEvernote(content: AnyContent, title?: Text, mode?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `content` | `AnyContent` | Yes | - | `WFInput` | - |
+| `title` | `Text` | No | - | `WFEvernoteNotesTitleSearch` | - |
+| `mode` | `Text` | No | - | `WFEvernoteWriteMode` | Append, Prepend |
+
+---
+
 ### `changeBookAppearance`
 
 **Title:** Change Book Appearance  
@@ -900,6 +1414,42 @@ closeNotesView(target: Text)
 
 ---
 
+### `createDropboxFolder`
+
+**Title:** Create Dropbox Folder  
+**Apple Identifier:** `is.workflow.actions.dropbox.createfolder`  
+
+Creates a Dropbox folder at path, such as /Photos/Adventure/. Uses Apple's bundled Dropbox action and requires Dropbox access in Shortcuts. Availability depends on the Shortcuts host; no output type is advertised by the native definition.
+
+```cherri
+createDropboxFolder(path: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `path` | `Text` | Yes | - | `WFFilePath` | - |
+
+---
+
+### `createEvernoteNote`
+
+**Title:** Create Evernote Note  
+**Apple Identifier:** `is.workflow.actions.evernote.new`  
+**Returns:** `AnyContent`  
+
+Creates an Evernote note from content, with an optional title. Requires Evernote access in Shortcuts. Notebook and tag picker fields are preserved by exact native import but are not exposed by this API.
+
+```cherri
+createEvernoteNote(content: AnyContent, title?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `content` | `AnyContent` | Yes | - | `WFInput` | - |
+| `title` | `Text` | No | - | `WFEvernoteNoteTitle` | - |
+
+---
+
 ### `createJournalAudioEntry`
 
 **Title:** Create Audio Journal Entry  
@@ -954,6 +1504,23 @@ createNotesTag(name?: Text, open?: Bool) -> AnyContent
 | `open` | `Bool` | No | - | `OpenWhenRun` | - |
 
 **App Intent:** `CreateTagLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `deleteEvernoteNotes`
+
+**Title:** Delete Evernote Notes  
+**Apple Identifier:** `is.workflow.actions.evernote.delete`  
+
+Deletes the native Evernote notes supplied as references when the shortcut is run. Accepts a note variable or an earlier note result. This action has no output.
+
+```cherri
+deleteEvernoteNotes(notes: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `notes` | `AnyContent` | Yes | - | `WFInput` | - |
 
 ---
 
@@ -1016,6 +1583,44 @@ getDropboxFile(showDocumentPicker?: Bool, selectMultiple?: Bool, path?: Text, in
 | `path` | `Text` | No | - | `WFGetFilePath` | - |
 | `initialPath` | `Text` | No | - | `WFGetFileInitialDirectoryPath` | - |
 | `errorIfNotFound` | `Bool` | No | - | `WFFileErrorIfNotFound` | - |
+
+---
+
+### `getEvernoteNoteLink`
+
+**Title:** Get Evernote Note Link  
+**Apple Identifier:** `is.workflow.actions.evernote.getlink`  
+**Returns:** `AnyContent`  
+
+Gets links for native Evernote note references. inAppLink true requests an evernote:// link; omission preserves Apple's false default. notes accepts a note variable or an earlier note result, not a fabricated note name or dictionary.
+
+```cherri
+getEvernoteNoteLink(notes: AnyContent, inAppLink?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `notes` | `AnyContent` | Yes | - | `WFInput` | - |
+| `inAppLink` | `Bool` | No | - | `WFEvernoteShareInAppLink` | - |
+
+---
+
+### `getEvernoteNotes`
+
+**Title:** Get Evernote Notes  
+**Apple Identifier:** `is.workflow.actions.evernote.get`  
+**Returns:** `AnyContent`  
+
+Gets recent native Evernote notes, optionally filtering their titles and specifying a count. Omitted count preserves Apple's default of one. Notebook and tag criteria remain available through exact native import.
+
+```cherri
+getEvernoteNotes(title?: Text, count?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `title` | `Text` | No | - | `WFEvernoteNotesTitleSearch` | - |
+| `count` | `Number` | No | - | `WFEvernoteNotesCount` | - |
 
 ---
 
@@ -1111,6 +1716,24 @@ openBooksView(target: Text)
 | `target` | `Text` | Yes | - | `target` | home, library, bookStore, audiobookStore, search, manga |
 
 **App Intent:** `OpenTabBarItemIntent` (Bundle: `com.apple.iBooksX`)
+
+---
+
+### `openInGoodReader`
+
+**Title:** Open in GoodReader  
+**Apple Identifier:** `is.workflow.actions.goodreader.open`  
+**Returns:** `AnyContent`  
+
+Passes a native file reference to GoodReader, retaining the native input passthrough. Requires the installed GoodReader app and a compatible host; compiling this action does not open the app or send a file.
+
+```cherri
+openInGoodReader(file: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `file` | `AnyContent` | Yes | - | `WFInput` | - |
 
 ---
 
@@ -8779,6 +9402,71 @@ findPlaces(query: Text, location?: AnyContent, radius?: Unknown, sortBy?: Text =
 
 ---
 
+### `showPlacesInMaps`
+
+**Title:** Show Places in Maps  
+**Apple Identifier:** `com.apple.Maps.MapsShowPlacesInAppIntent`  
+
+Authors the Maps Show Places intent. places uses native PlaceEntity/CurrentLocationEntity references; attributes uses native PlaceAttributeEnum array references. Explicit empty arrays and original language text are preserved. Array arguments currently accept qualified native references or explicit empty arrays. Omitted optional values stay absent. Requires Maps and suitable native inputs at runtime; compilation does not launch Maps, query locations or navigate. Parameter-state qualification does not prove provider execution or implicit entity conversion. OpenWhenRun remains available through exact native import.
+
+```cherri
+showPlacesInMaps(places: List<AnyContent>, attributes: List<AnyContent>, languageId: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `places` | `List<AnyContent>` | Yes | - | `places` | - |
+| `attributes` | `List<AnyContent>` | Yes | - | `attributes` | - |
+| `languageId` | `Text` | Yes | - | `languageId` | - |
+
+**App Intent:** `MapsShowPlacesInAppIntent` (Bundle: `com.apple.Maps`)
+
+---
+
+### `startMapsNavigation`
+
+**Title:** Start Maps Navigation  
+**Apple Identifier:** `com.apple.Maps.StartNavigationIntent`  
+**Returns:** `AnyContent`  
+
+Authors the Maps Start Navigation intent with native origin/destination references and an observed transportation choice or reference. Optional preferences retains Apple's declared empty-array default by omission. Array arguments currently accept qualified native references or explicit empty arrays. Omitted optional values stay absent. Requires Maps and suitable native inputs at runtime; compilation does not launch Maps, query locations or navigate. Parameter-state qualification does not prove provider execution or implicit entity conversion. OpenWhenRun remains available through exact native import.
+
+```cherri
+startMapsNavigation(origin: AnyContent, destinations: List<AnyContent>, transportationType: Text, preferences?: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `origin` | `AnyContent` | Yes | - | `origin` | - |
+| `destinations` | `List<AnyContent>` | Yes | - | `destinations` | - |
+| `transportationType` | `Text` | Yes | - | `transportationType` | driving, walking, transit, cycling, any |
+| `preferences` | `List<AnyContent>` | No | - | `preferences` | - |
+
+**App Intent:** `StartNavigationIntent` (Bundle: `com.apple.Maps`)
+
+---
+
+### `updateMapsNavigation`
+
+**Title:** Update Maps Navigation  
+**Apple Identifier:** `com.apple.Maps.UpdateNavigationIntent`  
+**Returns:** `AnyContent`  
+
+Authors the Maps Update Navigation intent with a native NavigationSessionEntity reference and native waypoint references. Its native result is another NavigationSessionEntity. Array arguments currently accept qualified native references or explicit empty arrays. Omitted optional values stay absent. Requires Maps and suitable native inputs at runtime; compilation does not launch Maps, query locations or navigate. Parameter-state qualification does not prove provider execution or implicit entity conversion. OpenWhenRun remains available through exact native import.
+
+```cherri
+updateMapsNavigation(navigation: AnyContent, waypoints: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `navigation` | `AnyContent` | Yes | - | `navigation` | - |
+| `waypoints` | `List<AnyContent>` | Yes | - | `waypoints` | - |
+
+**App Intent:** `UpdateNavigationIntent` (Bundle: `com.apple.Maps`)
+
+---
+
 ## Module: Mac
 
 ### `getWindows`
@@ -8884,6 +9572,27 @@ changeVoiceMemoPlaybackSetting(changeOperation: Text, setting: Text)
 
 ---
 
+### `convertImageInFinder`
+
+**Title:** Convert Image in Finder  
+**Apple Identifier:** `is.workflow.actions.image.convert.finder`  
+**Returns:** `AnyContent`  
+
+Authors the native Finder image-conversion variant with its own format, size and metadata fields. Apple marks this action Discoverable:false; this explicit API does not make it a discoverable action. Omitted options stay absent, and false remains explicit. Qualified on macOS; no execution or cross-platform availability is implied.
+
+```cherri
+convertImageInFinder(image: AnyContent, format?: Text, size?: Text, preserveMetadata?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `image` | `AnyContent` | Yes | - | `WFImage` | - |
+| `format` | `Text` | No | - | `WFFileFormat` | JPEG, PNG, HEIF |
+| `size` | `Text` | No | - | `WFSize` | Small, Medium, Large, Original |
+| `preserveMetadata` | `Bool` | No | - | `WFPreserveMetadata` | - |
+
+---
+
 ### `createVoiceMemosFolder`
 
 **Title:** Create Voice Memos Folder  
@@ -8902,6 +9611,27 @@ createVoiceMemosFolder(name?: Text, showWhenRun?: Bool) -> AnyContent
 | `showWhenRun` | `Bool` | No | - | `ShowWhenRun` | - |
 
 **App Intent:** `CreateFolder` (Bundle: `com.apple.VoiceMemos`)
+
+---
+
+### `importToLightroom`
+
+**Title:** Import to Lightroom  
+**Apple Identifier:** `is.workflow.actions.lightroom.import`  
+**Returns:** `AnyContent`  
+
+Imports native photo references to Lightroom and preserves the input passthrough. Optional fields stay absent; inactive fields are retained. presetGroup accepts an observed literal choice or Ask, because other references are replaced by Color on the observed host. preset accepts a native reference to the opaque preset value; static INObject selections remain available through exact native import. Requires Lightroom and its provider.
+
+```cherri
+importToLightroom(photos: AnyContent, applyPreset?: Bool, presetGroup?: Text, preset?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `photos` | `AnyContent` | Yes | - | `WFInput` | - |
+| `applyPreset` | `Bool` | No | - | `applyPreset` | - |
+| `presetGroup` | `Text` | No | - | `presetGroup` | B&W, Color, Creative, Curve, Grain, Sharpening, Vignetting |
+| `preset` | `AnyContent` | No | - | `preset` | - |
 
 ---
 
@@ -9163,6 +9893,415 @@ toggleFocusMode(focusMode?: Text = "Do Not Disturb")
 
 ## Module: Sharing
 
+### `addTrelloCard`
+
+**Title:** Add Trello Card  
+**Apple Identifier:** `is.workflow.actions.trello.add.card`  
+**Returns:** `AnyContent`  
+
+Creates a card in the supplied native Trello board and list references. dueDate accepts date text or a date variable through Apple's date text state. Optional position, attachments, and description remain absent when omitted; position then uses Apple's Top default. Returns the native card.
+
+```cherri
+addTrelloCard(name: Text, board: AnyContent, list: AnyContent, dueDate?: Text, position?: Text, attachments?: AnyContent, description?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | Yes | - | `WFTrelloName` | - |
+| `board` | `AnyContent` | Yes | - | `WFTrelloBoard` | - |
+| `list` | `AnyContent` | Yes | - | `WFTrelloList` | - |
+| `dueDate` | `Text` | No | - | `WFTrelloDueDate` | - |
+| `position` | `Text` | No | - | `WFTrelloCardPosition` | Top, Bottom |
+| `attachments` | `AnyContent` | No | - | `WFTrelloAttachments` | - |
+| `description` | `Text` | No | - | `WFTrelloDescription` | - |
+
+---
+
+### `archiveMailMessages`
+
+**Title:** Archive Mail Messages  
+**Apple Identifier:** `com.apple.mail.ArchiveMessageIntent`  
+**Returns:** `AnyContent`  
+
+Authors Apple's Archive Message intent for native Mail message references. Optional arguments stay absent. Composer recipient literals are supplied through the original emailAddress action output. Entity literals are not synthesized. Requires the Mail app and suitable native inputs at runtime; compilation does not execute or send anything. Parameter-state qualification is documented separately from provider execution.
+
+```cherri
+archiveMailMessages(messages: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `messages` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `ArchiveMessageIntent` (Bundle: `com.apple.mail`)
+
+---
+
+### `composeMailDraft`
+
+**Title:** Compose Mail Draft  
+**Apple Identifier:** `com.apple.mail.ComposeMessageIntent`  
+**Returns:** `AnyContent`  
+
+Authors Apple's Compose Message intent. Its recipients and attachments have native empty-array defaults; omission preserves those defaults. Optional arguments stay absent. Composer recipient literals are supplied through the original emailAddress action output. Entity literals are not synthesized. Requires the Mail app and suitable native inputs at runtime; compilation does not execute or send anything. Parameter-state qualification is documented separately from provider execution.
+
+```cherri
+composeMailDraft(to?: AnyContent, cc?: AnyContent, bcc?: AnyContent, subject?: Text, body?: Text, account?: AnyContent, attachments?: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `to` | `AnyContent` | No | - | `to` | - |
+| `cc` | `AnyContent` | No | - | `cc` | - |
+| `bcc` | `AnyContent` | No | - | `bcc` | - |
+| `subject` | `Text` | No | - | `subject` | - |
+| `body` | `Text` | No | - | `body` | - |
+| `account` | `AnyContent` | No | - | `account` | - |
+| `attachments` | `List<AnyContent>` | No | - | `attachments` | - |
+
+**App Intent:** `ComposeMessageIntent` (Bundle: `com.apple.mail`)
+
+---
+
+### `createTrelloBoard`
+
+**Title:** Create Trello Board  
+**Apple Identifier:** `is.workflow.actions.trello.add.board`  
+**Returns:** `AnyContent`  
+
+Creates a Trello board with name and an optional description. Returns the native board for createTrelloList, addTrelloCard, or getTrelloItems. Requires Trello access in Shortcuts.
+
+```cherri
+createTrelloBoard(name: Text, description?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | Yes | - | `WFTrelloName` | - |
+| `description` | `Text` | No | - | `WFTrelloDescription` | - |
+
+---
+
+### `createTrelloList`
+
+**Title:** Create Trello List  
+**Apple Identifier:** `is.workflow.actions.trello.add.list`  
+**Returns:** `AnyContent`  
+
+Creates a list in a native Trello board reference and returns the list. board accepts a board variable or an earlier board result, not a board name. Omitted position preserves Apple's Top default.
+
+```cherri
+createTrelloList(name: Text, board: AnyContent, position?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | Yes | - | `WFTrelloName` | - |
+| `board` | `AnyContent` | Yes | - | `WFTrelloBoard` | - |
+| `position` | `Text` | No | - | `WFTrelloPosition` | Top, Bottom |
+
+---
+
+### `deleteMailDrafts`
+
+**Title:** Delete Mail Drafts  
+**Apple Identifier:** `com.apple.mail.DeleteDraftIntent`  
+
+Authors Apple's Delete Draft intent for native draft references. Optional arguments stay absent. Composer recipient literals are supplied through the original emailAddress action output. Entity literals are not synthesized. Requires the Mail app and suitable native inputs at runtime; compilation does not execute or send anything. Parameter-state qualification is documented separately from provider execution.
+
+```cherri
+deleteMailDrafts(drafts: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `drafts` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteDraftIntent` (Bundle: `com.apple.mail`)
+
+---
+
+### `deleteMailMessages`
+
+**Title:** Delete Mail Messages  
+**Apple Identifier:** `com.apple.mail.DeleteMessageIntent`  
+**Returns:** `AnyContent`  
+
+Authors Apple's Delete Message intent for native Mail message references. Optional arguments stay absent. Composer recipient literals are supplied through the original emailAddress action output. Entity literals are not synthesized. Requires the Mail app and suitable native inputs at runtime; compilation does not execute or send anything. Parameter-state qualification is documented separately from provider execution.
+
+```cherri
+deleteMailMessages(messages: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `messages` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteMessageIntent` (Bundle: `com.apple.mail`)
+
+---
+
+### `forwardMailMessage`
+
+**Title:** Forward Mail Message  
+**Apple Identifier:** `com.apple.mail.ForwardMessageIntent`  
+**Returns:** `AnyContent`  
+
+Authors Apple's Forward Message intent for a native MailMessageEntity reference. Recipients and attachments retain Apple's declared empty defaults. Optional arguments stay absent. Composer recipient literals are supplied through the original emailAddress action output. Entity literals are not synthesized. Requires the Mail app and suitable native inputs at runtime; compilation does not execute or send anything. Parameter-state qualification is documented separately from provider execution.
+
+```cherri
+forwardMailMessage(message: AnyContent, to?: AnyContent, cc?: AnyContent, bcc?: AnyContent, subject?: Text, body?: Text, account?: AnyContent, attachments?: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `message` | `AnyContent` | Yes | - | `target` | - |
+| `to` | `AnyContent` | No | - | `to` | - |
+| `cc` | `AnyContent` | No | - | `cc` | - |
+| `bcc` | `AnyContent` | No | - | `bcc` | - |
+| `subject` | `Text` | No | - | `subject` | - |
+| `body` | `Text` | No | - | `body` | - |
+| `account` | `AnyContent` | No | - | `account` | - |
+| `attachments` | `List<AnyContent>` | No | - | `attachments` | - |
+
+**App Intent:** `ForwardMessageIntent` (Bundle: `com.apple.mail`)
+
+---
+
+### `getDetailsOfTrelloItem`
+
+**Title:** Get Details of Trello Item  
+**Apple Identifier:** `is.workflow.actions.properties.trello`  
+**Returns:** `AnyContent`  
+
+Gets the selected native property of Trello board, list, or card input. Card Due Date and Card Attachments apply to cards. The output content depends on the selected property; unknown future property names remain available through exact native import.
+
+```cherri
+getDetailsOfTrelloItem(item: AnyContent, property: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `item` | `AnyContent` | Yes | - | `WFInput` | - |
+| `property` | `Text` | Yes | - | `WFContentItemPropertyName` | Description, URL, Card Due Date, Card Attachments, Name |
+
+---
+
+### `getTrelloItems`
+
+**Title:** Get Trello Items  
+**Apple Identifier:** `is.workflow.actions.trello.get`  
+**Returns:** `AnyContent`  
+
+Gets native Trello Boards, Lists, or Cards. Omitted itemType preserves Apple's Boards default. board applies to Lists and Cards; list applies to Cards. Inactive or omitted options are preserved without normalization. Results can feed other Trello actions and item details.
+
+```cherri
+getTrelloItems(itemType?: Text, board?: AnyContent, list?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `itemType` | `Text` | No | - | `WFTrelloItemType` | Boards, Lists, Cards |
+| `board` | `AnyContent` | No | - | `WFTrelloBoard` | - |
+| `list` | `AnyContent` | No | - | `WFTrelloList` | - |
+
+---
+
+### `postToTumblr`
+
+**Title:** Post to Tumblr  
+**Apple Identifier:** `is.workflow.actions.tumblr.post`  
+**Returns:** `AnyContent`  
+
+Publishes a native content reference to Tumblr and returns its native URL. Optional fields stay absent; blog and postType are opaque text or native references. Inactive title, source, caption and description fields are retained. Literal composeInApp:true is outside this API's observed macOS contract because that host changes it to false; the exact native import path preserves platform-specific wire. This restriction does not assert iOS invalidity. Requires Tumblr access in Shortcuts.
+
+```cherri
+postToTumblr(content: AnyContent, composeInApp?: Bool, blog?: Text, postType?: Text, state?: Text, title?: Text, source?: Text, caption?: Text, tags?: Text, description?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `content` | `AnyContent` | Yes | - | `WFInput` | - |
+| `composeInApp` | `Bool` | No | - | `WFComposeInApp` | - |
+| `blog` | `Text` | No | - | `WFBlogName` | - |
+| `postType` | `Text` | No | - | `WFPostType` | - |
+| `state` | `Text` | No | - | `WFPostState` | Post Now, Add to Queue, Save as Draft, Post Privately |
+| `title` | `Text` | No | - | `WFPostTitle` | - |
+| `source` | `Text` | No | - | `WFPostSource` | - |
+| `caption` | `Text` | No | - | `WFPostCaption` | - |
+| `tags` | `Text` | No | - | `WFPostTags` | - |
+| `description` | `Text` | No | - | `WFPostDescription` | - |
+
+---
+
+### `postToWordPress`
+
+**Title:** Post to WordPress  
+**Apple Identifier:** `is.workflow.actions.wordpress.post`  
+**Returns:** `AnyContent`  
+
+Creates a WordPress post from a content reference and returns its native URL. Optional fields remain absent when omitted. Account and blog are supplied literal values; postType, format, status, categories, tags and template accept opaque text or native references. advanced and showCustomFields are literal Boolean controls; fields are preserved even when a control is false or absent. customFields accepts a flat literal dictionary of text values. Requires WordPress access in Shortcuts.
+
+```cherri
+postToWordPress(content: AnyContent, title?: Text, account?: Text, blog?: Text, postType?: Text, format?: Text, status?: Text, categories?: Text, tags?: Text, advanced?: Bool, allowComments?: Bool, slug?: Text, excerpt?: Text, date?: Text, template?: Text, featuredImage?: AnyContent, showCustomFields?: Bool, customFields?: Map<Text, AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `content` | `AnyContent` | Yes | - | `WFInput` | - |
+| `title` | `Text` | No | - | `Title` | - |
+| `account` | `Text` | No | - | `WFAccount` | - |
+| `blog` | `Text` | No | - | `Blog` | - |
+| `postType` | `Text` | No | - | `Type` | - |
+| `format` | `Text` | No | - | `Format` | - |
+| `status` | `Text` | No | - | `Status` | - |
+| `categories` | `Text` | No | - | `Categories` | - |
+| `tags` | `Text` | No | - | `Tags` | - |
+| `advanced` | `Bool` | No | - | `Advanced` | - |
+| `allowComments` | `Bool` | No | - | `AllowComments` | - |
+| `slug` | `Text` | No | - | `Slug` | - |
+| `excerpt` | `Text` | No | - | `Excerpt` | - |
+| `date` | `Text` | No | - | `Date` | - |
+| `template` | `Text` | No | - | `Template` | - |
+| `featuredImage` | `AnyContent` | No | - | `ThumbnailImage` | - |
+| `showCustomFields` | `Bool` | No | - | `ShowCustomFields` | - |
+| `customFields` | `Map<Text, AnyContent>` | No | - | `CustomFields` | - |
+
+---
+
+### `replyToMailMessage`
+
+**Title:** Reply to Mail Message  
+**Apple Identifier:** `com.apple.mail.ReplyMessageIntent`  
+**Returns:** `AnyContent`  
+
+Authors Apple's Reply Message intent for a native MailMessageEntity reference. Omitted replyAll retains Apple's declared default; false remains explicit. Optional arguments stay absent. Composer recipient literals are supplied through the original emailAddress action output. Entity literals are not synthesized. Requires the Mail app and suitable native inputs at runtime; compilation does not execute or send anything. Parameter-state qualification is documented separately from provider execution.
+
+```cherri
+replyToMailMessage(message: AnyContent, to?: AnyContent, cc?: AnyContent, bcc?: AnyContent, subject?: Text, body?: Text, account?: AnyContent, attachments?: List<AnyContent>, replyAll?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `message` | `AnyContent` | Yes | - | `target` | - |
+| `to` | `AnyContent` | No | - | `to` | - |
+| `cc` | `AnyContent` | No | - | `cc` | - |
+| `bcc` | `AnyContent` | No | - | `bcc` | - |
+| `subject` | `Text` | No | - | `subject` | - |
+| `body` | `Text` | No | - | `body` | - |
+| `account` | `AnyContent` | No | - | `account` | - |
+| `attachments` | `List<AnyContent>` | No | - | `attachments` | - |
+| `replyAll` | `Bool` | No | - | `isReplyAll` | - |
+
+**App Intent:** `ReplyMessageIntent` (Bundle: `com.apple.mail`)
+
+---
+
+### `saveMailDraft`
+
+**Title:** Save Mail Draft  
+**Apple Identifier:** `com.apple.mail.SaveDraftIntent`  
+**Returns:** `AnyContent`  
+
+Authors Apple's Save Draft intent from a native DraftMessageEntity reference. Optional arguments stay absent. Composer recipient literals are supplied through the original emailAddress action output. Entity literals are not synthesized. Requires the Mail app and suitable native inputs at runtime; compilation does not execute or send anything. Parameter-state qualification is documented separately from provider execution.
+
+```cherri
+saveMailDraft(draft: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `draft` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `SaveDraftIntent` (Bundle: `com.apple.mail`)
+
+---
+
+### `sendMailDraft`
+
+**Title:** Send Mail Draft  
+**Apple Identifier:** `com.apple.mail.SendDraftIntent`  
+
+Authors Apple's Send Draft intent. scheduledAt accepts a native date reference through the original text-token date field carrier. Optional arguments stay absent. Composer recipient literals are supplied through the original emailAddress action output. Entity literals are not synthesized. Requires the Mail app and suitable native inputs at runtime; compilation does not execute or send anything. Parameter-state qualification is documented separately from provider execution.
+
+```cherri
+sendMailDraft(draft: AnyContent, scheduledAt?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `draft` | `AnyContent` | Yes | - | `target` | - |
+| `scheduledAt` | `Text` | No | - | `sendLaterDate` | - |
+
+**App Intent:** `SendDraftIntent` (Bundle: `com.apple.mail`)
+
+---
+
+### `sendMailMessage`
+
+**Title:** Send Mail Message  
+**Apple Identifier:** `com.apple.mail.SendMail`  
+
+Authors Apple's distinct Send an Email intent. to, cc and bcc require native MailAddresseeEntity references or explicit empty arrays; account uses MailAccountEntity and inReplyTo uses MailMessage. These differ from the draft-composer entity types. Optional arguments stay absent. Composer recipient literals are supplied through the original emailAddress action output. Entity literals are not synthesized. Requires the Mail app and suitable native inputs at runtime; compilation does not execute or send anything. Parameter-state qualification is documented separately from provider execution.
+
+```cherri
+sendMailMessage(to: List<AnyContent>, cc: List<AnyContent>, bcc: List<AnyContent>, attachments: List<AnyContent>, subject?: Text, body?: Text, account?: AnyContent, inReplyTo?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `to` | `List<AnyContent>` | Yes | - | `to` | - |
+| `cc` | `List<AnyContent>` | Yes | - | `cc` | - |
+| `bcc` | `List<AnyContent>` | Yes | - | `bcc` | - |
+| `attachments` | `List<AnyContent>` | Yes | - | `attachments` | - |
+| `subject` | `Text` | No | - | `subject` | - |
+| `body` | `Text` | No | - | `body` | - |
+| `account` | `AnyContent` | No | - | `account` | - |
+| `inReplyTo` | `AnyContent` | No | - | `inReplyTo` | - |
+
+**App Intent:** `SendMail` (Bundle: `com.apple.mail`)
+
+---
+
+### `setMailMessageRead`
+
+**Title:** Set Mail Message Read  
+**Apple Identifier:** `com.apple.mail.SetMailMessageIsRead`  
+
+Authors Apple's Mark Email Read intent for a native MailMessage reference and an explicit Boolean or native Boolean reference. Optional arguments stay absent. Composer recipient literals are supplied through the original emailAddress action output. Entity literals are not synthesized. Requires the Mail app and suitable native inputs at runtime; compilation does not execute or send anything. Parameter-state qualification is documented separately from provider execution.
+
+```cherri
+setMailMessageRead(message: AnyContent, read: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `message` | `AnyContent` | Yes | - | `message` | - |
+| `read` | `Bool` | Yes | - | `read` | - |
+
+**App Intent:** `SetMailMessageIsRead` (Bundle: `com.apple.mail`)
+
+---
+
+### `shareWithApps`
+
+**Title:** Share with Apps  
+**Apple Identifier:** `is.workflow.actions.runextension`  
+**Returns:** `AnyContent`  
+
+Shares a native content reference using another app's extension. Optional appID is an opaque literal bundle identifier supplied by the author; omission stays absent. The native host may enrich the app descriptor with its own name and team. Rich or reference-valued app descriptors retain exact native import fallback. Requires user interaction and a compatible installed sharing extension.
+
+```cherri
+shareWithApps(content: AnyContent, appID?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `content` | `AnyContent` | Yes | - | `WFInput` | - |
+| `appID` | `Text` | No | - | `WFApp` | - |
+
+---
+
 ### `undoSendMail`
 
 **Title:** Undo Send Mail  
@@ -9175,6 +10314,75 @@ undoSendMail()
 ```
 
 **App Intent:** `UndoSendMessageIntent` (Bundle: `com.apple.mail`)
+
+---
+
+### `unsubscribeMailMessages`
+
+**Title:** Unsubscribe Mail Messages  
+**Apple Identifier:** `com.apple.mail.UnsubscribeMessageIntent`  
+
+Authors Apple's Unsubscribe Message intent for native MailMessageEntity references. Optional arguments stay absent. Composer recipient literals are supplied through the original emailAddress action output. Entity literals are not synthesized. Requires the Mail app and suitable native inputs at runtime; compilation does not execute or send anything. Parameter-state qualification is documented separately from provider execution.
+
+```cherri
+unsubscribeMailMessages(messages: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `messages` | `List<AnyContent>` | Yes | - | `messages` | - |
+
+**App Intent:** `UnsubscribeMessageIntent` (Bundle: `com.apple.mail`)
+
+---
+
+### `updateMailMessages`
+
+**Title:** Update Mail Messages  
+**Apple Identifier:** `com.apple.mail.UpdateMessageIntent`  
+**Returns:** `AnyContent`  
+
+Authors Apple's Update Message intent with independent read, flag, junk, native flag-color and mailbox fields. Inactive fields and explicit false values are preserved. Optional arguments stay absent. Composer recipient literals are supplied through the original emailAddress action output. Entity literals are not synthesized. Requires the Mail app and suitable native inputs at runtime; compilation does not execute or send anything. Parameter-state qualification is documented separately from provider execution.
+
+```cherri
+updateMailMessages(messages: List<AnyContent>, read?: Bool, flagged?: Bool, junk?: Bool, flagColor?: Text, mailbox?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `messages` | `List<AnyContent>` | Yes | - | `target` | - |
+| `read` | `Bool` | No | - | `isRead` | - |
+| `flagged` | `Bool` | No | - | `isFlagged` | - |
+| `junk` | `Bool` | No | - | `isJunk` | - |
+| `flagColor` | `Text` | No | - | `flagColor` | red, orange, yellow, green, blue, purple, gray, defaultColor |
+| `mailbox` | `AnyContent` | No | - | `mailbox` | - |
+
+**App Intent:** `UpdateMessageIntent` (Bundle: `com.apple.mail`)
+
+---
+
+### `uploadToImgur`
+
+**Title:** Upload to Imgur  
+**Apple Identifier:** `is.workflow.actions.imgur.upload`  
+**Returns:** `AnyContent`  
+
+Uploads images to Imgur and returns their URLs. directLink applies to individual images; albumLayout and albumPrivacy apply when createAlbum is true. Omitted options stay absent, preserving Apple's defaults (anonymous on, album off, Blog layout and Hidden privacy). Requires Imgur and network access in Shortcuts.
+
+```cherri
+uploadToImgur(images: AnyContent, anonymous?: Bool, directLink?: Bool, createAlbum?: Bool, albumLayout?: Text, albumPrivacy?: Text, title?: Text, description?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `images` | `AnyContent` | Yes | - | `WFInput` | - |
+| `anonymous` | `Bool` | No | - | `WFImgurAnonymous` | - |
+| `directLink` | `Bool` | No | - | `WFImgurDirectLink` | - |
+| `createAlbum` | `Bool` | No | - | `WFImgurAlbum` | - |
+| `albumLayout` | `Text` | No | - | `WFImgurAlbumLayout` | Blog, Grid, Horizontal, Vertical |
+| `albumPrivacy` | `Text` | No | - | `WFImgurAlbumPrivacy` | Public, Hidden, Secret |
+| `title` | `Text` | No | - | `WFImgurTitle` | - |
+| `description` | `Text` | No | - | `WFImgurDescription` | - |
 
 ---
 
@@ -9372,6 +10580,44 @@ transcribeText(audio: AnyContent) -> Text
 
 ## Module: Web
 
+### `addSafariBookmark`
+
+**Title:** Add Safari Bookmark  
+**Apple Identifier:** `com.apple.Safari.CreateNewBookmark`  
+
+Authors the native Safari Add Safari Bookmark. Its original metadata declares no output value. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+addSafariBookmark(name?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+
+**App Intent:** `CreateNewBookmark` (Bundle: `com.apple.Safari`)
+
+---
+
+### `addToInstapaper`
+
+**Title:** Add to Instapaper  
+**Apple Identifier:** `is.workflow.actions.instapaper.add`  
+**Returns:** `AnyContent`  
+
+Saves URL text or native URL text references to Instapaper and preserves the native input passthrough. Optional folder stays absent when omitted. Folder values are supplied, not discovered or normalized by the compiler. Requires Instapaper access in Shortcuts.
+
+```cherri
+addToInstapaper(url: Text, folder?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `url` | `Text` | Yes | - | `WFInputURL` | - |
+| `folder` | `Text` | No | - | `WFInstapaperFolder` | - |
+
+---
+
 ### `addToReadingList`
 
 **Title:** Add to Reading List  
@@ -9386,6 +10632,321 @@ addToReadingList(url: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `url` | `Text` | Yes | - | `` | - |
+
+---
+
+### `bookmarkSafariTab`
+
+**Title:** Bookmark Safari Tab  
+**Apple Identifier:** `com.apple.Safari.BookmarkTabIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Safari Bookmark Safari Tab. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+bookmarkSafariTab(tab: AnyContent, name?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `tab` | `AnyContent` | Yes | - | `tab` | - |
+| `name` | `Text` | No | - | `name` | - |
+
+**App Intent:** `BookmarkTabIntent` (Bundle: `com.apple.Safari`)
+
+---
+
+### `bookmarkSafariURL`
+
+**Title:** Bookmark Safari URL  
+**Apple Identifier:** `com.apple.Safari.BookmarkURLIntent`  
+**Returns:** `AnyContent`  
+
+Authors the native Safari Bookmark Safari URL. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+bookmarkSafariURL(url: Text, name?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `url` | `Text` | Yes | - | `url` | - |
+| `name` | `Text` | No | - | `name` | - |
+
+**App Intent:** `BookmarkURLIntent` (Bundle: `com.apple.Safari`)
+
+---
+
+### `closeSafariTab`
+
+**Title:** Close Safari Tab  
+**Apple Identifier:** `com.apple.Safari.CloseTab`  
+
+Authors the native Safari Close Safari Tab. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+closeSafariTab(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `CloseTab` (Bundle: `com.apple.Safari`)
+
+---
+
+### `closeSafariView`
+
+**Title:** Close Safari View  
+**Apple Identifier:** `com.apple.Safari.CloseView`  
+
+Authors the native Safari Close Safari View. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+closeSafariView(target: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `Text` | Yes | - | `target` | bookmarks, history, readingList, sharedWithYou, sidebar, startPage, tabOverview, localTabGroup, privateTabGroup |
+
+**App Intent:** `CloseView` (Bundle: `com.apple.Safari`)
+
+---
+
+### `closeSafariWindows`
+
+**Title:** Close Safari Windows  
+**Apple Identifier:** `com.apple.Safari.CloseWindowsIntent`  
+
+Authors the native Safari Close Safari Windows. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+closeSafariWindows(target: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `List<AnyContent>` | Yes | - | `target` | - |
+
+**App Intent:** `CloseWindowsIntent` (Bundle: `com.apple.Safari`)
+
+---
+
+### `createSafariReadingListItem`
+
+**Title:** Create Safari Reading List Item  
+**Apple Identifier:** `com.apple.Safari.CreateReadingListItem`  
+**Returns:** `AnyContent`  
+
+Authors the native Safari Create Safari Reading List Item. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+createSafariReadingListItem(name?: Text, title?: Text, url: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `title` | `Text` | No | - | `title` | - |
+| `url` | `Text` | Yes | - | `url` | - |
+
+**App Intent:** `CreateReadingListItem` (Bundle: `com.apple.Safari`)
+
+---
+
+### `createSafariTab`
+
+**Title:** Create Safari Tab  
+**Apple Identifier:** `com.apple.Safari.CreateNewTab`  
+**Returns:** `AnyContent`  
+
+Authors the native Safari Create Safari Tab. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+createSafariTab() -> AnyContent
+```
+
+**App Intent:** `CreateNewTab` (Bundle: `com.apple.Safari`)
+
+---
+
+### `createSafariTabGroup`
+
+**Title:** Create Safari Tab Group  
+**Apple Identifier:** `com.apple.Safari.CreateNewTabGroup`  
+**Returns:** `AnyContent`  
+
+Authors the native Safari Create Safari Tab Group. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+createSafariTabGroup(contents?: List<AnyContent>, name?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `contents` | `List<AnyContent>` | No | - | `contents` | - |
+| `name` | `Text` | No | - | `name` | - |
+
+**App Intent:** `CreateNewTabGroup` (Bundle: `com.apple.Safari`)
+
+---
+
+### `createSafariWindow`
+
+**Title:** Create Safari Window  
+**Apple Identifier:** `com.apple.Safari.CreateNewWindow`  
+**Returns:** `AnyContent`  
+
+Authors the native Safari Create Safari Window. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+createSafariWindow(isPrivate: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `isPrivate` | `Bool` | Yes | - | `isPrivate` | - |
+
+**App Intent:** `CreateNewWindow` (Bundle: `com.apple.Safari`)
+
+---
+
+### `deleteSafariBookmarks`
+
+**Title:** Delete Safari Bookmarks  
+**Apple Identifier:** `com.apple.Safari.DeleteBookmarks`  
+
+Authors the native Safari Delete Safari Bookmarks. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+deleteSafariBookmarks(entities: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteBookmarks` (Bundle: `com.apple.Safari`)
+
+---
+
+### `deleteSafariTabGroups`
+
+**Title:** Delete Safari Tab Groups  
+**Apple Identifier:** `com.apple.Safari.DeleteTabGroups`  
+
+Authors the native Safari Delete Safari Tab Groups. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+deleteSafariTabGroups(entities: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteTabGroups` (Bundle: `com.apple.Safari`)
+
+---
+
+### `findInSafariPage`
+
+**Title:** Find in Safari Page  
+**Apple Identifier:** `com.apple.Safari.FindOnPage`  
+
+Authors the native Safari Find in Safari Page. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+findInSafariPage(searchPhrase: Text, tab: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `searchPhrase` | `Text` | Yes | - | `searchPhrase` | - |
+| `tab` | `AnyContent` | Yes | - | `tab` | - |
+
+**App Intent:** `FindOnPage` (Bundle: `com.apple.Safari`)
+
+---
+
+### `getInstapaperBookmarks`
+
+**Title:** Get Instapaper Bookmarks  
+**Apple Identifier:** `is.workflow.actions.instapaper.get`  
+**Returns:** `AnyContent`  
+
+Gets native bookmark URLs from Instapaper. Optional folder and count stay absent when omitted. Folder values are supplied by the author or a native reference; no provider choices are invented. Requires Instapaper access in Shortcuts.
+
+```cherri
+getInstapaperBookmarks(folder?: Text, count?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `folder` | `Text` | No | - | `WFInstapaperFolder` | - |
+| `count` | `Number` | No | - | `WFBookmarkCount` | - |
+
+---
+
+### `loadURLInSafariTab`
+
+**Title:** Load URL in Safari Tab  
+**Apple Identifier:** `com.apple.Safari.LoadURLInTab`  
+
+Authors the native Safari Load URL in Safari Tab. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+loadURLInSafariTab(url: Text, tab: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `url` | `Text` | Yes | - | `url` | - |
+| `tab` | `AnyContent` | Yes | - | `tab` | - |
+
+**App Intent:** `LoadURLInTab` (Bundle: `com.apple.Safari`)
+
+---
+
+### `moveSafariTabsToGroup`
+
+**Title:** Move Safari Tabs to Group  
+**Apple Identifier:** `com.apple.Safari.MoveTabsToTabGroup`  
+
+Authors the native Safari Move Safari Tabs to Group. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+moveSafariTabsToGroup(entities: List<AnyContent>, container: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+| `container` | `AnyContent` | Yes | - | `container` | - |
+
+**App Intent:** `MoveTabsToTabGroup` (Bundle: `com.apple.Safari`)
+
+---
+
+### `moveSafariTabsToWindow`
+
+**Title:** Move Safari Tabs to Window  
+**Apple Identifier:** `com.apple.Safari.MoveTabsToWindowIntent`  
+
+Authors the native Safari Move Safari Tabs to Window. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+moveSafariTabsToWindow(entities: List<AnyContent>, container: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+| `container` | `AnyContent` | Yes | - | `container` | - |
+
+**App Intent:** `MoveTabsToWindowIntent` (Bundle: `com.apple.Safari`)
 
 ---
 
@@ -9404,6 +10965,159 @@ openCustomXCallbackURL(url: Text, successKey?: Text, cancelKey?: Text, errorKey?
 | `cancelKey` | `Text` | No | - | `WFXCallbackCustomCancelKey` | - |
 | `errorKey` | `Text` | No | - | `WFXCallbackCustomErrorKey` | - |
 | `successURL` | `Text` | No | - | `WFXCallbackCustomSuccessURL` | - |
+
+---
+
+### `openSafariBookmark`
+
+**Title:** Open Safari Bookmark  
+**Apple Identifier:** `com.apple.Safari.OpenBookmark`  
+
+Authors the native Safari Open Safari Bookmark. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+openSafariBookmark(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenBookmark` (Bundle: `com.apple.Safari`)
+
+---
+
+### `openSafariReadingListItem`
+
+**Title:** Open Safari Reading List Item  
+**Apple Identifier:** `com.apple.Safari.OpenReadingListItem`  
+
+Authors the native Safari Open Safari Reading List Item. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+openSafariReadingListItem(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenReadingListItem` (Bundle: `com.apple.Safari`)
+
+---
+
+### `openSafariTab`
+
+**Title:** Open Safari Tab  
+**Apple Identifier:** `com.apple.Safari.OpenTab`  
+
+Authors the native Safari Open Safari Tab. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+openSafariTab(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenTab` (Bundle: `com.apple.Safari`)
+
+---
+
+### `openSafariTabGroup`
+
+**Title:** Open Safari Tab Group  
+**Apple Identifier:** `com.apple.Safari.OpenTabGroup`  
+
+Authors the native Safari Open Safari Tab Group. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+openSafariTabGroup(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenTabGroup` (Bundle: `com.apple.Safari`)
+
+---
+
+### `openSafariView`
+
+**Title:** Open Safari View  
+**Apple Identifier:** `com.apple.Safari.OpenView`  
+
+Authors the native Safari Open Safari View. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+openSafariView(target: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `Text` | Yes | - | `target` | bookmarks, history, readingList, sharedWithYou, sidebar, startPage, tabOverview, localTabGroup, privateTabGroup |
+
+**App Intent:** `OpenView` (Bundle: `com.apple.Safari`)
+
+---
+
+### `searchSafariTabs`
+
+**Title:** Search Safari Tabs  
+**Apple Identifier:** `com.apple.Safari.SearchTabs`  
+
+Authors the native Safari Search Safari Tabs. This opens the native tab-search interface; it does not return a tab-query result. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+searchSafariTabs(criteria: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `criteria` | `Text` | Yes | - | `criteria` | - |
+
+**App Intent:** `SearchTabs` (Bundle: `com.apple.Safari`)
+
+---
+
+### `searchSafariWebsite`
+
+**Title:** Search Safari Website  
+**Apple Identifier:** `com.apple.Safari.QuickWebsiteSearchIntent`  
+
+Authors the native Safari Search Safari Website. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+searchSafariWebsite(term: Text, website: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `term` | `Text` | Yes | - | `term` | - |
+| `website` | `AnyContent` | Yes | - | `website` | - |
+
+**App Intent:** `QuickWebsiteSearchIntent` (Bundle: `com.apple.Safari`)
+
+---
+
+### `showSafariWindow`
+
+**Title:** Show Safari Window  
+**Apple Identifier:** `com.apple.Safari.ShowWindowIntent`  
+
+Authors the native Safari Show Safari Window. Native entities and arrays use supplied references. Omitted optional values retain native defaults. Compilation does not launch Safari, inspect browser data or execute this action. Native parameter-state qualification is separate from runtime entity compatibility. OpenWhenRun remains available through exact native import.
+
+```cherri
+showSafariWindow(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `ShowWindowIntent` (Bundle: `com.apple.Safari`)
 
 ---
 
