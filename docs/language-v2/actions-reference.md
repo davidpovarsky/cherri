@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `5af0414182c6098ba52ab8091c010cd51f7a5da47a34e2977a1c0b07e2121359`  
-**Total Actions:** 667  
+**Schema Fingerprint:** `2a7d20c2295d1c82996fd8fbe6d303d6824a63edf05a3c139c8d09ae29eb80cc`  
+**Total Actions:** 674  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -24,7 +24,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Media](#module-media) (8 actions)
 - [Pdf](#module-pdf) (1 actions)
 - [Productivity](#module-productivity) (16 actions)
-- [Scripting](#module-scripting) (3 actions)
+- [Scripting](#module-scripting) (10 actions)
 - [Settings](#module-settings) (5 actions)
 - [Sharing](#module-sharing) (22 actions)
 - [Shortcuts](#module-shortcuts) (6 actions)
@@ -10412,6 +10412,46 @@ updateFreeformBoard(target: AnyContent, title?: Text) -> AnyContent
 
 ## Module: Scripting
 
+### `addShortcutToHomeScreen`
+
+**Title:** Add Shortcut to Home Screen  
+**Apple Identifier:** `com.apple.shortcuts.AddShortcutToHomeScreenAction`  
+
+Adds an existing shortcut to the Home Screen, with a required custom title and an optional JPEG or PNG image reference. Apple introduces this intent in iOS 18 and marks it unavailable on macOS, watchOS, tvOS and visionOS. The original title field remains required even though its native UI default is empty.
+
+```cherri
+addShortcutToHomeScreen(shortcut: AnyContent, title: Text, image?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `shortcut` | `AnyContent` | Yes | - | `shortcut` | - |
+| `title` | `Text` | Yes | - | `title` | - |
+| `image` | `AnyContent` | No | - | `image` | - |
+
+**App Intent:** `AddShortcutToHomeScreenAction` (Bundle: `com.apple.shortcuts`)
+
+---
+
+### `changeShortcutIcon`
+
+**Title:** Change Shortcut Icon  
+**Apple Identifier:** `com.apple.shortcuts.ChangeShortcutIconAction`  
+
+Opens the icon editor for the supplied shortcut. Apple's original action exposes only the shortcut reference; icon and color are chosen in the native editor.
+
+```cherri
+changeShortcutIcon(shortcut: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `shortcut` | `AnyContent` | Yes | - | `shortcut` | - |
+
+**App Intent:** `ChangeShortcutIconAction` (Bundle: `com.apple.shortcuts`)
+
+---
+
 ### `deleteShortcuts`
 
 **Title:** Delete Shortcuts  
@@ -10449,6 +10489,109 @@ generateShortcut(prompt: Text, answer?: Text) -> AnyContent
 | `answer` | `Text` | No | - | `answer` | - |
 
 **App Intent:** `GenerateShortcutAction` (Bundle: `com.apple.shortcuts`)
+
+---
+
+### `getShortcutAttribute`
+
+**Title:** Get Shortcut Attributes  
+**Apple Identifier:** `com.apple.shortcuts.GetShortcutAttributesAction`  
+**Returns:** `Bool`  
+
+Gets one original shortcut setting and returns a Boolean value.
+
+```cherri
+getShortcutAttribute(attribute: Text, shortcut: AnyContent) -> Bool
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `attribute` | `Text` | Yes | - | `attribute` | receivesInputFromSearch, showInShareSheet, showOnWatch, pinInMenuBar, onScreenContent, quickActions, allowWhenLocked |
+| `shortcut` | `AnyContent` | Yes | - | `shortcut` | - |
+
+**App Intent:** `GetShortcutAttributesAction` (Bundle: `com.apple.shortcuts`)
+
+---
+
+### `moveShortcutsToFolder`
+
+**Title:** Move Shortcut  
+**Apple Identifier:** `com.apple.shortcuts.MoveShortcutToFolderAction`  
+
+Moves supplied shortcuts to an existing Shortcuts folder. Shortcut and folder entities must be supplied references; a folder name is not a folder entity.
+
+```cherri
+moveShortcutsToFolder(shortcuts: List<AnyContent>, folder: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `shortcuts` | `List<AnyContent>` | Yes | - | `shortcuts` | - |
+| `folder` | `AnyContent` | Yes | - | `folder` | - |
+
+**App Intent:** `MoveShortcutToFolderAction` (Bundle: `com.apple.shortcuts`)
+
+---
+
+### `openShortcutsFolder`
+
+**Title:** Open Folder  
+**Apple Identifier:** `com.apple.shortcuts.OpenNavigationDestinationAction`  
+
+Opens the supplied page or folder within Shortcuts using Apple's original navigation destination reference.
+
+```cherri
+openShortcutsFolder(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenNavigationDestinationAction` (Bundle: `com.apple.shortcuts`)
+
+---
+
+### `renameShortcut`
+
+**Title:** Rename Shortcut  
+**Apple Identifier:** `com.apple.shortcuts.RenameShortcutAction`  
+**Returns:** `AnyContent`  
+
+Renames the supplied shortcut and returns the updated shortcut reference.
+
+```cherri
+renameShortcut(shortcut: AnyContent, name: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `shortcut` | `AnyContent` | Yes | - | `shortcut` | - |
+| `name` | `Text` | Yes | - | `name` | - |
+
+**App Intent:** `RenameShortcutAction` (Bundle: `com.apple.shortcuts`)
+
+---
+
+### `setShortcutAttribute`
+
+**Title:** Set Shortcut Attributes  
+**Apple Identifier:** `com.apple.shortcuts.SetShortcutAttributesAction`  
+
+Turns or toggles one original shortcut setting. Operation, attribute, shortcut and Boolean state remain explicit required fields from Apple's contract, including when the native toggle summary hides state.
+
+```cherri
+setShortcutAttribute(operation: Text, attribute: Text, shortcut: AnyContent, state: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | turn, toggle |
+| `attribute` | `Text` | Yes | - | `attribute` | receivesInputFromSearch, showInShareSheet, showOnWatch, pinInMenuBar, onScreenContent, quickActions, allowWhenLocked |
+| `shortcut` | `AnyContent` | Yes | - | `shortcut` | - |
+| `state` | `Bool` | Yes | - | `state` | - |
+
+**App Intent:** `SetShortcutAttributesAction` (Bundle: `com.apple.shortcuts`)
 
 ---
 

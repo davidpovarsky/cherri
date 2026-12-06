@@ -1,0 +1,726 @@
+{
+  "sourceCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+  "acceptedRetainedRows": 7,
+  "scope": "Original catalog/parameter executors and complete semantic comparator unchanged; only positive native reference fixture positions for the seven new actions were added. Existing667 rows were not rerun.",
+  "nativeRuntime": "NEEDS_EVIDENCE/BLOCKED_DEVICE",
+  "rows": [
+    {
+      "name": "addShortcutToHomeScreen",
+      "shortcutIdentifier": "com.apple.shortcuts.AddShortcutToHomeScreenAction",
+      "compilerConstruct": false,
+      "legacySupported": true,
+      "legacySource": "#define name ExecTest\naddShortcutToHomeScreen(ShortcutInput, \"sample\")",
+      "legacyEmittedIdent": "com.apple.shortcuts.AddShortcutToHomeScreenAction",
+      "v2Supported": true,
+      "v2Source": "addShortcutToHomeScreen(ShortcutInput, title: \"sample\")",
+      "v2EmittedIdent": "com.apple.shortcuts.AddShortcutToHomeScreenAction",
+      "plistIdentifierVerified": true,
+      "parameterContractVerified": true,
+      "decompileSupported": true,
+      "decompileMode": "native_cherri_call",
+      "decompiledSource": "#define mac false\n#define from watch, search\n\naddShortcutToHomeScreen(ShortcutInput, \"sample\")",
+      "roundTripVerified": true,
+      "structuralRoundTripPass": true,
+      "comparisonModeUsed": "FULL_WORKFLOW_SEMANTIC_COMPARISON",
+      "nativeSpecimenParityStatus": "NEEDS_EVIDENCE",
+      "appleRuntimeExecutedStatus": "BLOCKED_DEVICE",
+      "verificationStatuses": [
+        "CATALOG_DISCOVERED",
+        "SCHEMA_REGISTERED",
+        "LEGACY_COMPILE_PASS",
+        "V2_COMPILE_PASS",
+        "PLIST_IDENTIFIER_PASS",
+        "PARAMETER_CONTRACT_PASS",
+        "DECOMPILE_PASS",
+        "STRUCTURAL_ROUNDTRIP_PASS",
+        "NEEDS_EVIDENCE",
+        "BLOCKED_DEVICE"
+      ],
+      "emittedKeysSample": [
+        "AppIntentDescriptor",
+        "UUID",
+        "shortcut",
+        "title"
+      ],
+      "parameterContractDetails": {
+        "actionName": "addShortcutToHomeScreen",
+        "shortcutIdentifier": "com.apple.shortcuts.AddShortcutToHomeScreenAction",
+        "compilerConstruct": false,
+        "requiredParams": {
+          "status": "PASS",
+          "subKind": "REQUIRED_PARAMS_EMITTED",
+          "testName": "RequiredParams_addShortcutToHomeScreen",
+          "testInput": "#define name ExecTest\naddShortcutToHomeScreen(ShortcutInput, \"sample\")",
+          "expectedBehavior": "valid required arguments compile and emit expected wire keys",
+          "actualBehavior": "compiled 2 required arg(s) with verified wire keys",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#RequiredParams"
+        },
+        "missingRequiredRejected": {
+          "status": "PASS",
+          "subKind": "POSITIONAL_REQUIRED_REJECTED",
+          "testName": "MissingRequiredRejected_addShortcutToHomeScreen",
+          "testInput": "#define name ParamContractTest\naddShortcutToHomeScreen(ShortcutInput)",
+          "expectedBehavior": "compiler rejects missing required argument",
+          "actualBehavior": "rejected with error: Missing required 2nd argument 'title'.\n\n### Add Shortcut to Home Screen\n\nAdds an existing shortcut to the Home Screen, with a required custom title and an optional JPEG or PNG image reference. Apple introduces this intent in iOS 18 and marks it unavailable on macOS, watchOS, tvOS and visionOS. The original title field remains required even though its native UI default is empty.\n\n```\naddShortcutToHomeScreen(..., text title, ...)\n```\n\n**Only supported on iOS/iPadOS.**\n\n**Requires version 18 or later.**",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#MissingRequiredRejected"
+        },
+        "optionalParams": {
+          "status": "PASS",
+          "subKind": "OPTIONAL_OMITTED_AND_EXPLICIT_VERIFIED",
+          "testName": "OptionalParams_addShortcutToHomeScreen",
+          "testInput": "#define name ParamContractTest\naddShortcutToHomeScreen(ShortcutInput, \"sample\", ShortcutInput)",
+          "expectedBehavior": "compiles both without and with explicit optional arguments and emits expected wire keys",
+          "actualBehavior": "verified omitted (4 keys) vs explicit (5 keys) plist serialization",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#OptionalParams"
+        },
+        "enumValidation": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "NO_ENUM_PARAMS",
+          "testName": "EnumValidation_addShortcutToHomeScreen",
+          "expectedBehavior": "action has no enum-constrained parameters",
+          "actualBehavior": "0 enum parameters declared in schema",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#EnumValidation"
+        },
+        "dynamicReference": {
+          "status": "PASS",
+          "subKind": "DYNAMIC_VARIABLE_ACCEPTED",
+          "testName": "DynamicReference_addShortcutToHomeScreen",
+          "testInput": "#define name ParamContractTest\n@dynVar = \"sample\"\naddShortcutToHomeScreen(@dynVar, \"sample\")",
+          "expectedBehavior": "parameter shortcut accepts @dynVar and serializes dynamic reference token",
+          "actualBehavior": "verified dynamic variable token in emitted plist",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#DynamicReference"
+        },
+        "platformGate": {
+          "status": "PASS",
+          "subKind": "NON_MAC_ONLY_GATE+MIN_VERSION_GATE",
+          "testName": "PlatformGate_addShortcutToHomeScreen",
+          "testInput": "#define name MinVerGateTest\n#define version 12\naddShortcutToHomeScreen(ShortcutInput, \"sample\")",
+          "expectedBehavior": "compiler rejects action when target platform/version violates gate",
+          "actualBehavior": "rejected on #define version 12 (minVersion=18): Action 'addShortcutToHomeScreen()' is not available in set minimum version '12'",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#PlatformGate"
+        },
+        "requiredParamsVerified": true,
+        "optionalParamsVerified": true,
+        "missingRequiredRejectedBool": true,
+        "enumValidationVerified": false,
+        "dynamicReferenceVerified": true,
+        "platformGateVerified": true,
+        "contractPassed": true
+      }
+    },
+    {
+      "name": "changeShortcutIcon",
+      "shortcutIdentifier": "com.apple.shortcuts.ChangeShortcutIconAction",
+      "compilerConstruct": false,
+      "legacySupported": true,
+      "legacySource": "#define name ExecTest\nchangeShortcutIcon(ShortcutInput)",
+      "legacyEmittedIdent": "com.apple.shortcuts.ChangeShortcutIconAction",
+      "v2Supported": true,
+      "v2Source": "changeShortcutIcon(ShortcutInput)",
+      "v2EmittedIdent": "com.apple.shortcuts.ChangeShortcutIconAction",
+      "plistIdentifierVerified": true,
+      "parameterContractVerified": true,
+      "decompileSupported": true,
+      "decompileMode": "native_cherri_call",
+      "decompiledSource": "#define from watch, search\n\nchangeShortcutIcon(ShortcutInput)",
+      "roundTripVerified": true,
+      "structuralRoundTripPass": true,
+      "comparisonModeUsed": "FULL_WORKFLOW_SEMANTIC_COMPARISON",
+      "nativeSpecimenParityStatus": "NEEDS_EVIDENCE",
+      "appleRuntimeExecutedStatus": "BLOCKED_DEVICE",
+      "verificationStatuses": [
+        "CATALOG_DISCOVERED",
+        "SCHEMA_REGISTERED",
+        "LEGACY_COMPILE_PASS",
+        "V2_COMPILE_PASS",
+        "PLIST_IDENTIFIER_PASS",
+        "PARAMETER_CONTRACT_PASS",
+        "DECOMPILE_PASS",
+        "STRUCTURAL_ROUNDTRIP_PASS",
+        "NEEDS_EVIDENCE",
+        "BLOCKED_DEVICE"
+      ],
+      "emittedKeysSample": [
+        "AppIntentDescriptor",
+        "UUID",
+        "shortcut"
+      ],
+      "parameterContractDetails": {
+        "actionName": "changeShortcutIcon",
+        "shortcutIdentifier": "com.apple.shortcuts.ChangeShortcutIconAction",
+        "compilerConstruct": false,
+        "requiredParams": {
+          "status": "PASS",
+          "subKind": "REQUIRED_PARAMS_EMITTED",
+          "testName": "RequiredParams_changeShortcutIcon",
+          "testInput": "#define name ExecTest\nchangeShortcutIcon(ShortcutInput)",
+          "expectedBehavior": "valid required arguments compile and emit expected wire keys",
+          "actualBehavior": "compiled 1 required arg(s) with verified wire keys",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#RequiredParams"
+        },
+        "missingRequiredRejected": {
+          "status": "PASS",
+          "subKind": "POSITIONAL_REQUIRED_REJECTED",
+          "testName": "MissingRequiredRejected_changeShortcutIcon",
+          "testInput": "#define name ParamContractTest\nchangeShortcutIcon()",
+          "expectedBehavior": "compiler rejects missing required argument",
+          "actualBehavior": "rejected with error: Missing required 1st argument 'shortcut'.\n\n### Change Shortcut Icon\n\nOpens the icon editor for the supplied shortcut. Apple's original action exposes only the shortcut reference; icon and color are chosen in the native editor.\n\n```\nchangeShortcutIcon(variable shortcut)\n```",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#MissingRequiredRejected"
+        },
+        "optionalParams": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "NO_OPTIONAL_PARAMS",
+          "testName": "OptionalParams_changeShortcutIcon",
+          "expectedBehavior": "action has 0 optional parameters",
+          "actualBehavior": "0 optional parameters declared in schema",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#OptionalParams"
+        },
+        "enumValidation": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "NO_ENUM_PARAMS",
+          "testName": "EnumValidation_changeShortcutIcon",
+          "expectedBehavior": "action has no enum-constrained parameters",
+          "actualBehavior": "0 enum parameters declared in schema",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#EnumValidation"
+        },
+        "dynamicReference": {
+          "status": "PASS",
+          "subKind": "DYNAMIC_VARIABLE_ACCEPTED",
+          "testName": "DynamicReference_changeShortcutIcon",
+          "testInput": "#define name ParamContractTest\n@dynVar = \"sample\"\nchangeShortcutIcon(@dynVar)",
+          "expectedBehavior": "parameter shortcut accepts @dynVar and serializes dynamic reference token",
+          "actualBehavior": "verified dynamic variable token in emitted plist",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#DynamicReference"
+        },
+        "platformGate": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "UNIVERSAL_NO_GATE",
+          "testName": "PlatformGate_changeShortcutIcon",
+          "expectedBehavior": "action is universal with no macOnly/nonMacOnly/minVersion/maxVersion restriction",
+          "actualBehavior": "unrestricted platform availability",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#PlatformGate"
+        },
+        "requiredParamsVerified": true,
+        "optionalParamsVerified": false,
+        "missingRequiredRejectedBool": true,
+        "enumValidationVerified": false,
+        "dynamicReferenceVerified": true,
+        "platformGateVerified": false,
+        "contractPassed": true
+      }
+    },
+    {
+      "name": "getShortcutAttribute",
+      "shortcutIdentifier": "com.apple.shortcuts.GetShortcutAttributesAction",
+      "compilerConstruct": false,
+      "legacySupported": true,
+      "legacySource": "#define name ExecTest\ngetShortcutAttribute(\"receivesInputFromSearch\", ShortcutInput)",
+      "legacyEmittedIdent": "com.apple.shortcuts.GetShortcutAttributesAction",
+      "v2Supported": true,
+      "v2Source": "getShortcutAttribute(\"receivesInputFromSearch\", shortcut: ShortcutInput)",
+      "v2EmittedIdent": "com.apple.shortcuts.GetShortcutAttributesAction",
+      "plistIdentifierVerified": true,
+      "parameterContractVerified": true,
+      "decompileSupported": true,
+      "decompileMode": "native_cherri_call",
+      "decompiledSource": "#define from watch, search\n\ngetShortcutAttribute(\"receivesInputFromSearch\", ShortcutInput)",
+      "roundTripVerified": true,
+      "structuralRoundTripPass": true,
+      "comparisonModeUsed": "FULL_WORKFLOW_SEMANTIC_COMPARISON",
+      "nativeSpecimenParityStatus": "NEEDS_EVIDENCE",
+      "appleRuntimeExecutedStatus": "BLOCKED_DEVICE",
+      "verificationStatuses": [
+        "CATALOG_DISCOVERED",
+        "SCHEMA_REGISTERED",
+        "LEGACY_COMPILE_PASS",
+        "V2_COMPILE_PASS",
+        "PLIST_IDENTIFIER_PASS",
+        "PARAMETER_CONTRACT_PASS",
+        "DECOMPILE_PASS",
+        "STRUCTURAL_ROUNDTRIP_PASS",
+        "NEEDS_EVIDENCE",
+        "BLOCKED_DEVICE"
+      ],
+      "emittedKeysSample": [
+        "AppIntentDescriptor",
+        "UUID",
+        "attribute",
+        "shortcut"
+      ],
+      "parameterContractDetails": {
+        "actionName": "getShortcutAttribute",
+        "shortcutIdentifier": "com.apple.shortcuts.GetShortcutAttributesAction",
+        "compilerConstruct": false,
+        "requiredParams": {
+          "status": "PASS",
+          "subKind": "REQUIRED_PARAMS_EMITTED",
+          "testName": "RequiredParams_getShortcutAttribute",
+          "testInput": "#define name ExecTest\ngetShortcutAttribute(\"receivesInputFromSearch\", ShortcutInput)",
+          "expectedBehavior": "valid required arguments compile and emit expected wire keys",
+          "actualBehavior": "compiled 2 required arg(s) with verified wire keys",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#RequiredParams"
+        },
+        "missingRequiredRejected": {
+          "status": "PASS",
+          "subKind": "POSITIONAL_REQUIRED_REJECTED",
+          "testName": "MissingRequiredRejected_getShortcutAttribute",
+          "testInput": "#define name ParamContractTest\ngetShortcutAttribute(\"receivesInputFromSearch\")",
+          "expectedBehavior": "compiler rejects missing required argument",
+          "actualBehavior": "rejected with error: Missing required 2nd argument 'shortcut'.\n\n### Get Shortcut Attributes\n\nGets one original shortcut setting and returns a Boolean value.\n\n```\ngetShortcutAttribute(..., variable shortcut): bool\n```",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#MissingRequiredRejected"
+        },
+        "optionalParams": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "NO_OPTIONAL_PARAMS",
+          "testName": "OptionalParams_getShortcutAttribute",
+          "expectedBehavior": "action has 0 optional parameters",
+          "actualBehavior": "0 optional parameters declared in schema",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#OptionalParams"
+        },
+        "enumValidation": {
+          "status": "PASS",
+          "subKind": "VALID_ACCEPTED_INVALID_REJECTED",
+          "testName": "EnumValidation_getShortcutAttribute",
+          "testInput": "#define name ParamContractTest\ngetShortcutAttribute(\"__INVALID_ENUM_VALUE_P10R5__\", ShortcutInput)",
+          "expectedBehavior": "valid enum \"receivesInputFromSearch\" compiles and invalid enum is rejected",
+          "actualBehavior": "rejected invalid enum with error: Invalid value '__INVALID_ENUM_VALUE_P10R5__' for argument 'attribute'.\n\n\n### Get Shortcut Attributes\n\nGets one original shortcut setting and returns a Boolean value.\n\n```\nenum appleShortcutAttribute {\n    'receivesInputFromSearch',\n    'showInShareSheet',\n    'showOnWatch',\n    'pinInMenuBar',\n    'onScreenContent',\n    'quickActions',\n    'allowWhenLocked',\n}\n\ngetShortcutAttribute(appleShortcutAttribute attribute, ...): bool\n```",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#EnumValidation"
+        },
+        "dynamicReference": {
+          "status": "PASS",
+          "subKind": "DYNAMIC_VARIABLE_ACCEPTED",
+          "testName": "DynamicReference_getShortcutAttribute",
+          "testInput": "#define name ParamContractTest\n@dynVar = \"sample\"\ngetShortcutAttribute(\"receivesInputFromSearch\", @dynVar)",
+          "expectedBehavior": "parameter shortcut accepts @dynVar and serializes dynamic reference token",
+          "actualBehavior": "verified dynamic variable token in emitted plist",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#DynamicReference"
+        },
+        "platformGate": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "UNIVERSAL_NO_GATE",
+          "testName": "PlatformGate_getShortcutAttribute",
+          "expectedBehavior": "action is universal with no macOnly/nonMacOnly/minVersion/maxVersion restriction",
+          "actualBehavior": "unrestricted platform availability",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#PlatformGate"
+        },
+        "requiredParamsVerified": true,
+        "optionalParamsVerified": false,
+        "missingRequiredRejectedBool": true,
+        "enumValidationVerified": true,
+        "dynamicReferenceVerified": true,
+        "platformGateVerified": false,
+        "contractPassed": true
+      }
+    },
+    {
+      "name": "moveShortcutsToFolder",
+      "shortcutIdentifier": "com.apple.shortcuts.MoveShortcutToFolderAction",
+      "compilerConstruct": false,
+      "legacySupported": true,
+      "legacySource": "#define name ExecTest\nmoveShortcutsToFolder(ShortcutInput, ShortcutInput)",
+      "legacyEmittedIdent": "com.apple.shortcuts.MoveShortcutToFolderAction",
+      "v2Supported": true,
+      "v2Source": "moveShortcutsToFolder(ShortcutInput, folder: ShortcutInput)",
+      "v2EmittedIdent": "com.apple.shortcuts.MoveShortcutToFolderAction",
+      "plistIdentifierVerified": true,
+      "parameterContractVerified": true,
+      "decompileSupported": true,
+      "decompileMode": "native_cherri_call",
+      "decompiledSource": "#define from watch, search\n\nmoveShortcutsToFolder(ShortcutInput, ShortcutInput)",
+      "roundTripVerified": true,
+      "structuralRoundTripPass": true,
+      "comparisonModeUsed": "FULL_WORKFLOW_SEMANTIC_COMPARISON",
+      "nativeSpecimenParityStatus": "NEEDS_EVIDENCE",
+      "appleRuntimeExecutedStatus": "BLOCKED_DEVICE",
+      "verificationStatuses": [
+        "CATALOG_DISCOVERED",
+        "SCHEMA_REGISTERED",
+        "LEGACY_COMPILE_PASS",
+        "V2_COMPILE_PASS",
+        "PLIST_IDENTIFIER_PASS",
+        "PARAMETER_CONTRACT_PASS",
+        "DECOMPILE_PASS",
+        "STRUCTURAL_ROUNDTRIP_PASS",
+        "NEEDS_EVIDENCE",
+        "BLOCKED_DEVICE"
+      ],
+      "emittedKeysSample": [
+        "AppIntentDescriptor",
+        "UUID",
+        "folder",
+        "shortcuts"
+      ],
+      "parameterContractDetails": {
+        "actionName": "moveShortcutsToFolder",
+        "shortcutIdentifier": "com.apple.shortcuts.MoveShortcutToFolderAction",
+        "compilerConstruct": false,
+        "requiredParams": {
+          "status": "PASS",
+          "subKind": "REQUIRED_PARAMS_EMITTED",
+          "testName": "RequiredParams_moveShortcutsToFolder",
+          "testInput": "#define name ExecTest\nmoveShortcutsToFolder(ShortcutInput, ShortcutInput)",
+          "expectedBehavior": "valid required arguments compile and emit expected wire keys",
+          "actualBehavior": "compiled 2 required arg(s) with verified wire keys",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#RequiredParams"
+        },
+        "missingRequiredRejected": {
+          "status": "PASS",
+          "subKind": "POSITIONAL_REQUIRED_REJECTED",
+          "testName": "MissingRequiredRejected_moveShortcutsToFolder",
+          "testInput": "#define name ParamContractTest\nmoveShortcutsToFolder(ShortcutInput)",
+          "expectedBehavior": "compiler rejects missing required argument",
+          "actualBehavior": "rejected with error: Missing required 2nd argument 'folder'.\n\n### Move Shortcut\n\nMoves supplied shortcuts to an existing Shortcuts folder. Shortcut and folder entities must be supplied references; a folder name is not a folder entity.\n\n```\nmoveShortcutsToFolder(..., variable folder)\n```",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#MissingRequiredRejected"
+        },
+        "optionalParams": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "NO_OPTIONAL_PARAMS",
+          "testName": "OptionalParams_moveShortcutsToFolder",
+          "expectedBehavior": "action has 0 optional parameters",
+          "actualBehavior": "0 optional parameters declared in schema",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#OptionalParams"
+        },
+        "enumValidation": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "NO_ENUM_PARAMS",
+          "testName": "EnumValidation_moveShortcutsToFolder",
+          "expectedBehavior": "action has no enum-constrained parameters",
+          "actualBehavior": "0 enum parameters declared in schema",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#EnumValidation"
+        },
+        "dynamicReference": {
+          "status": "PASS",
+          "subKind": "DYNAMIC_VARIABLE_ACCEPTED",
+          "testName": "DynamicReference_moveShortcutsToFolder",
+          "testInput": "#define name ParamContractTest\n@dynVar = list(\"a\")\nmoveShortcutsToFolder(@dynVar, ShortcutInput)",
+          "expectedBehavior": "parameter shortcuts accepts @dynVar and serializes dynamic reference token",
+          "actualBehavior": "verified dynamic variable token in emitted plist",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#DynamicReference"
+        },
+        "platformGate": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "UNIVERSAL_NO_GATE",
+          "testName": "PlatformGate_moveShortcutsToFolder",
+          "expectedBehavior": "action is universal with no macOnly/nonMacOnly/minVersion/maxVersion restriction",
+          "actualBehavior": "unrestricted platform availability",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#PlatformGate"
+        },
+        "requiredParamsVerified": true,
+        "optionalParamsVerified": false,
+        "missingRequiredRejectedBool": true,
+        "enumValidationVerified": false,
+        "dynamicReferenceVerified": true,
+        "platformGateVerified": false,
+        "contractPassed": true
+      }
+    },
+    {
+      "name": "openShortcutsFolder",
+      "shortcutIdentifier": "com.apple.shortcuts.OpenNavigationDestinationAction",
+      "compilerConstruct": false,
+      "legacySupported": true,
+      "legacySource": "#define name ExecTest\nopenShortcutsFolder(ShortcutInput)",
+      "legacyEmittedIdent": "com.apple.shortcuts.OpenNavigationDestinationAction",
+      "v2Supported": true,
+      "v2Source": "openShortcutsFolder(ShortcutInput)",
+      "v2EmittedIdent": "com.apple.shortcuts.OpenNavigationDestinationAction",
+      "plistIdentifierVerified": true,
+      "parameterContractVerified": true,
+      "decompileSupported": true,
+      "decompileMode": "native_cherri_call",
+      "decompiledSource": "#define from watch, search\n\nopenShortcutsFolder(ShortcutInput)",
+      "roundTripVerified": true,
+      "structuralRoundTripPass": true,
+      "comparisonModeUsed": "FULL_WORKFLOW_SEMANTIC_COMPARISON",
+      "nativeSpecimenParityStatus": "NEEDS_EVIDENCE",
+      "appleRuntimeExecutedStatus": "BLOCKED_DEVICE",
+      "verificationStatuses": [
+        "CATALOG_DISCOVERED",
+        "SCHEMA_REGISTERED",
+        "LEGACY_COMPILE_PASS",
+        "V2_COMPILE_PASS",
+        "PLIST_IDENTIFIER_PASS",
+        "PARAMETER_CONTRACT_PASS",
+        "DECOMPILE_PASS",
+        "STRUCTURAL_ROUNDTRIP_PASS",
+        "NEEDS_EVIDENCE",
+        "BLOCKED_DEVICE"
+      ],
+      "emittedKeysSample": [
+        "AppIntentDescriptor",
+        "UUID",
+        "target"
+      ],
+      "parameterContractDetails": {
+        "actionName": "openShortcutsFolder",
+        "shortcutIdentifier": "com.apple.shortcuts.OpenNavigationDestinationAction",
+        "compilerConstruct": false,
+        "requiredParams": {
+          "status": "PASS",
+          "subKind": "REQUIRED_PARAMS_EMITTED",
+          "testName": "RequiredParams_openShortcutsFolder",
+          "testInput": "#define name ExecTest\nopenShortcutsFolder(ShortcutInput)",
+          "expectedBehavior": "valid required arguments compile and emit expected wire keys",
+          "actualBehavior": "compiled 1 required arg(s) with verified wire keys",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#RequiredParams"
+        },
+        "missingRequiredRejected": {
+          "status": "PASS",
+          "subKind": "POSITIONAL_REQUIRED_REJECTED",
+          "testName": "MissingRequiredRejected_openShortcutsFolder",
+          "testInput": "#define name ParamContractTest\nopenShortcutsFolder()",
+          "expectedBehavior": "compiler rejects missing required argument",
+          "actualBehavior": "rejected with error: Missing required 1st argument 'target'.\n\n### Open Folder\n\nOpens the supplied page or folder within Shortcuts using Apple's original navigation destination reference.\n\n```\nopenShortcutsFolder(variable target)\n```",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#MissingRequiredRejected"
+        },
+        "optionalParams": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "NO_OPTIONAL_PARAMS",
+          "testName": "OptionalParams_openShortcutsFolder",
+          "expectedBehavior": "action has 0 optional parameters",
+          "actualBehavior": "0 optional parameters declared in schema",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#OptionalParams"
+        },
+        "enumValidation": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "NO_ENUM_PARAMS",
+          "testName": "EnumValidation_openShortcutsFolder",
+          "expectedBehavior": "action has no enum-constrained parameters",
+          "actualBehavior": "0 enum parameters declared in schema",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#EnumValidation"
+        },
+        "dynamicReference": {
+          "status": "PASS",
+          "subKind": "DYNAMIC_VARIABLE_ACCEPTED",
+          "testName": "DynamicReference_openShortcutsFolder",
+          "testInput": "#define name ParamContractTest\n@dynVar = \"sample\"\nopenShortcutsFolder(@dynVar)",
+          "expectedBehavior": "parameter target accepts @dynVar and serializes dynamic reference token",
+          "actualBehavior": "verified dynamic variable token in emitted plist",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#DynamicReference"
+        },
+        "platformGate": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "UNIVERSAL_NO_GATE",
+          "testName": "PlatformGate_openShortcutsFolder",
+          "expectedBehavior": "action is universal with no macOnly/nonMacOnly/minVersion/maxVersion restriction",
+          "actualBehavior": "unrestricted platform availability",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#PlatformGate"
+        },
+        "requiredParamsVerified": true,
+        "optionalParamsVerified": false,
+        "missingRequiredRejectedBool": true,
+        "enumValidationVerified": false,
+        "dynamicReferenceVerified": true,
+        "platformGateVerified": false,
+        "contractPassed": true
+      }
+    },
+    {
+      "name": "renameShortcut",
+      "shortcutIdentifier": "com.apple.shortcuts.RenameShortcutAction",
+      "compilerConstruct": false,
+      "legacySupported": true,
+      "legacySource": "#define name ExecTest\nrenameShortcut(ShortcutInput, \"sample\")",
+      "legacyEmittedIdent": "com.apple.shortcuts.RenameShortcutAction",
+      "v2Supported": true,
+      "v2Source": "renameShortcut(ShortcutInput, name: \"sample\")",
+      "v2EmittedIdent": "com.apple.shortcuts.RenameShortcutAction",
+      "plistIdentifierVerified": true,
+      "parameterContractVerified": true,
+      "decompileSupported": true,
+      "decompileMode": "native_cherri_call",
+      "decompiledSource": "#define from watch, search\n\nrenameShortcut(ShortcutInput, \"sample\")",
+      "roundTripVerified": true,
+      "structuralRoundTripPass": true,
+      "comparisonModeUsed": "FULL_WORKFLOW_SEMANTIC_COMPARISON",
+      "nativeSpecimenParityStatus": "NEEDS_EVIDENCE",
+      "appleRuntimeExecutedStatus": "BLOCKED_DEVICE",
+      "verificationStatuses": [
+        "CATALOG_DISCOVERED",
+        "SCHEMA_REGISTERED",
+        "LEGACY_COMPILE_PASS",
+        "V2_COMPILE_PASS",
+        "PLIST_IDENTIFIER_PASS",
+        "PARAMETER_CONTRACT_PASS",
+        "DECOMPILE_PASS",
+        "STRUCTURAL_ROUNDTRIP_PASS",
+        "NEEDS_EVIDENCE",
+        "BLOCKED_DEVICE"
+      ],
+      "emittedKeysSample": [
+        "AppIntentDescriptor",
+        "UUID",
+        "name",
+        "shortcut"
+      ],
+      "parameterContractDetails": {
+        "actionName": "renameShortcut",
+        "shortcutIdentifier": "com.apple.shortcuts.RenameShortcutAction",
+        "compilerConstruct": false,
+        "requiredParams": {
+          "status": "PASS",
+          "subKind": "REQUIRED_PARAMS_EMITTED",
+          "testName": "RequiredParams_renameShortcut",
+          "testInput": "#define name ExecTest\nrenameShortcut(ShortcutInput, \"sample\")",
+          "expectedBehavior": "valid required arguments compile and emit expected wire keys",
+          "actualBehavior": "compiled 2 required arg(s) with verified wire keys",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#RequiredParams"
+        },
+        "missingRequiredRejected": {
+          "status": "PASS",
+          "subKind": "POSITIONAL_REQUIRED_REJECTED",
+          "testName": "MissingRequiredRejected_renameShortcut",
+          "testInput": "#define name ParamContractTest\nrenameShortcut(ShortcutInput)",
+          "expectedBehavior": "compiler rejects missing required argument",
+          "actualBehavior": "rejected with error: Missing required 2nd argument 'name'.\n\n### Rename Shortcut\n\nRenames the supplied shortcut and returns the updated shortcut reference.\n\n```\nrenameShortcut(..., text name): variable\n```",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#MissingRequiredRejected"
+        },
+        "optionalParams": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "NO_OPTIONAL_PARAMS",
+          "testName": "OptionalParams_renameShortcut",
+          "expectedBehavior": "action has 0 optional parameters",
+          "actualBehavior": "0 optional parameters declared in schema",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#OptionalParams"
+        },
+        "enumValidation": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "NO_ENUM_PARAMS",
+          "testName": "EnumValidation_renameShortcut",
+          "expectedBehavior": "action has no enum-constrained parameters",
+          "actualBehavior": "0 enum parameters declared in schema",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#EnumValidation"
+        },
+        "dynamicReference": {
+          "status": "PASS",
+          "subKind": "DYNAMIC_VARIABLE_ACCEPTED",
+          "testName": "DynamicReference_renameShortcut",
+          "testInput": "#define name ParamContractTest\n@dynVar = \"sample\"\nrenameShortcut(@dynVar, \"sample\")",
+          "expectedBehavior": "parameter shortcut accepts @dynVar and serializes dynamic reference token",
+          "actualBehavior": "verified dynamic variable token in emitted plist",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#DynamicReference"
+        },
+        "platformGate": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "UNIVERSAL_NO_GATE",
+          "testName": "PlatformGate_renameShortcut",
+          "expectedBehavior": "action is universal with no macOnly/nonMacOnly/minVersion/maxVersion restriction",
+          "actualBehavior": "unrestricted platform availability",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#PlatformGate"
+        },
+        "requiredParamsVerified": true,
+        "optionalParamsVerified": false,
+        "missingRequiredRejectedBool": true,
+        "enumValidationVerified": false,
+        "dynamicReferenceVerified": true,
+        "platformGateVerified": false,
+        "contractPassed": true
+      }
+    },
+    {
+      "name": "setShortcutAttribute",
+      "shortcutIdentifier": "com.apple.shortcuts.SetShortcutAttributesAction",
+      "compilerConstruct": false,
+      "legacySupported": true,
+      "legacySource": "#define name ExecTest\nsetShortcutAttribute(\"turn\", \"receivesInputFromSearch\", ShortcutInput, true)",
+      "legacyEmittedIdent": "com.apple.shortcuts.SetShortcutAttributesAction",
+      "v2Supported": true,
+      "v2Source": "setShortcutAttribute(\"turn\", attribute: \"receivesInputFromSearch\", shortcut: ShortcutInput, state: true)",
+      "v2EmittedIdent": "com.apple.shortcuts.SetShortcutAttributesAction",
+      "plistIdentifierVerified": true,
+      "parameterContractVerified": true,
+      "decompileSupported": true,
+      "decompileMode": "native_cherri_call",
+      "decompiledSource": "#define from watch, search\n\nsetShortcutAttribute(\"turn\", \"receivesInputFromSearch\", ShortcutInput, true)",
+      "roundTripVerified": true,
+      "structuralRoundTripPass": true,
+      "comparisonModeUsed": "FULL_WORKFLOW_SEMANTIC_COMPARISON",
+      "nativeSpecimenParityStatus": "NEEDS_EVIDENCE",
+      "appleRuntimeExecutedStatus": "BLOCKED_DEVICE",
+      "verificationStatuses": [
+        "CATALOG_DISCOVERED",
+        "SCHEMA_REGISTERED",
+        "LEGACY_COMPILE_PASS",
+        "V2_COMPILE_PASS",
+        "PLIST_IDENTIFIER_PASS",
+        "PARAMETER_CONTRACT_PASS",
+        "DECOMPILE_PASS",
+        "STRUCTURAL_ROUNDTRIP_PASS",
+        "NEEDS_EVIDENCE",
+        "BLOCKED_DEVICE"
+      ],
+      "emittedKeysSample": [
+        "AppIntentDescriptor",
+        "UUID",
+        "attribute",
+        "operation",
+        "shortcut",
+        "state"
+      ],
+      "parameterContractDetails": {
+        "actionName": "setShortcutAttribute",
+        "shortcutIdentifier": "com.apple.shortcuts.SetShortcutAttributesAction",
+        "compilerConstruct": false,
+        "requiredParams": {
+          "status": "PASS",
+          "subKind": "REQUIRED_PARAMS_EMITTED",
+          "testName": "RequiredParams_setShortcutAttribute",
+          "testInput": "#define name ExecTest\nsetShortcutAttribute(\"turn\", \"receivesInputFromSearch\", ShortcutInput, true)",
+          "expectedBehavior": "valid required arguments compile and emit expected wire keys",
+          "actualBehavior": "compiled 4 required arg(s) with verified wire keys",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#RequiredParams"
+        },
+        "missingRequiredRejected": {
+          "status": "PASS",
+          "subKind": "POSITIONAL_REQUIRED_REJECTED",
+          "testName": "MissingRequiredRejected_setShortcutAttribute",
+          "testInput": "#define name ParamContractTest\nsetShortcutAttribute(\"turn\", \"receivesInputFromSearch\", ShortcutInput)",
+          "expectedBehavior": "compiler rejects missing required argument",
+          "actualBehavior": "rejected with error: Missing required 4th argument 'state'.\n\n### Set Shortcut Attributes\n\nTurns or toggles one original shortcut setting. Operation, attribute, shortcut and Boolean state remain explicit required fields from Apple's contract, including when the native toggle summary hides state.\n\n```\nsetShortcutAttribute(..., ..., ..., bool state)\n```",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#MissingRequiredRejected"
+        },
+        "optionalParams": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "NO_OPTIONAL_PARAMS",
+          "testName": "OptionalParams_setShortcutAttribute",
+          "expectedBehavior": "action has 0 optional parameters",
+          "actualBehavior": "0 optional parameters declared in schema",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#OptionalParams"
+        },
+        "enumValidation": {
+          "status": "PASS",
+          "subKind": "VALID_ACCEPTED_INVALID_REJECTED",
+          "testName": "EnumValidation_setShortcutAttribute",
+          "testInput": "#define name ParamContractTest\nsetShortcutAttribute(\"__INVALID_ENUM_VALUE_P10R5__\", \"receivesInputFromSearch\", ShortcutInput, true)",
+          "expectedBehavior": "valid enum \"turn\" compiles and invalid enum is rejected",
+          "actualBehavior": "rejected invalid enum with error: Invalid value '__INVALID_ENUM_VALUE_P10R5__' for argument 'operation'.\n\n\n### Set Shortcut Attributes\n\nTurns or toggles one original shortcut setting. Operation, attribute, shortcut and Boolean state remain explicit required fields from Apple's contract, including when the native toggle summary hides state.\n\n```\nenum appleShortcutAttributeOperation {\n    'turn',\n    'toggle',\n}\n\nsetShortcutAttribute(appleShortcutAttributeOperation operation, ..., ..., ...)\n```",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#EnumValidation"
+        },
+        "dynamicReference": {
+          "status": "PASS",
+          "subKind": "DYNAMIC_VARIABLE_ACCEPTED",
+          "testName": "DynamicReference_setShortcutAttribute",
+          "testInput": "#define name ParamContractTest\n@dynVar = \"sample\"\nsetShortcutAttribute(\"turn\", \"receivesInputFromSearch\", @dynVar, true)",
+          "expectedBehavior": "parameter shortcut accepts @dynVar and serializes dynamic reference token",
+          "actualBehavior": "verified dynamic variable token in emitted plist",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#DynamicReference"
+        },
+        "platformGate": {
+          "status": "NOT_APPLICABLE",
+          "subKind": "UNIVERSAL_NO_GATE",
+          "testName": "PlatformGate_setShortcutAttribute",
+          "expectedBehavior": "action is universal with no macOnly/nonMacOnly/minVersion/maxVersion restriction",
+          "actualBehavior": "unrestricted platform availability",
+          "evidenceRef": "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#PlatformGate"
+        },
+        "requiredParamsVerified": true,
+        "optionalParamsVerified": false,
+        "missingRequiredRejectedBool": true,
+        "enumValidationVerified": true,
+        "dynamicReferenceVerified": true,
+        "platformGateVerified": false,
+        "contractPassed": true
+      }
+    }
+  ]
+}

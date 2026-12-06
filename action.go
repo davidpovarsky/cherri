@@ -1049,6 +1049,7 @@ func checkArg(param *parameterDefinition, argument *actionArgument) {
 	checkAppleSafariWorkflowReferenceArgument(*param, *argument)
 	checkApplePreviewWorkflowReferenceArgument(*param, *argument)
 	checkAppleFreeformWorkflowReferenceArgument(*param, *argument)
+	checkAppleShortcutsWorkflowReferenceArgument(*param, *argument)
 	if argument.valueType == Variable && argument.value == Ask {
 		return
 	}

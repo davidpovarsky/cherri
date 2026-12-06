@@ -1,0 +1,539 @@
+{
+  "schema": "cherri-shortcuts-authoring-qualification/1",
+  "sourceCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+  "baseCommit": "52e2a67a46a1bf4477c37fd1b344b3493cdadcb8",
+  "recordedAtUTC": "2026-12-06T22:05:44.509323+00:00",
+  "status": "AUTHORING_IMPORT_QUALIFIED_NATIVE_GATES_OPEN",
+  "sourceFiles": {
+    "action.go": {
+      "bytes": 59257,
+      "sha256": "fb6d4434d81a590524e777f1f5dd24484a565888ca172947c00ba8eec6a4eb2d"
+    },
+    "actions_std.go": {
+      "bytes": 131927,
+      "sha256": "82080f8feca8911b45d05fc88bc00d796a08ede1c56546dce0c7dc44e8d46859"
+    },
+    "actions_apple_shortcuts_workflows.go": {
+      "bytes": 8908,
+      "sha256": "b6171f07d1a3a99b792f39e09bed3afc339c77fd6fbea0a0c6013b7fbb959435"
+    },
+    "apple_shortcuts_catalog_execution_test.go": {
+      "bytes": 3430,
+      "sha256": "9b3128144bec841136ca3123292bb525cf4904544cbd616f2953737a2ff66390"
+    },
+    "apple_shortcuts_factory_identity_test.go": {
+      "bytes": 1129,
+      "sha256": "99b19a66d4549a4a5a158d2c3c6f8d7d5ae4c09560dd61ad26146e85969d0ff6"
+    },
+    "apple_shortcuts_workflows_native_test.go": {
+      "bytes": 29711,
+      "sha256": "1d65aa24639baf0d849f24c6547bf594628f99d861562b6894070e286e1ba938"
+    },
+    "decompile.go": {
+      "bytes": 104022,
+      "sha256": "634e79d6858b73252a3b5580296c7e332b3fdc0741404a9b3b1b8b0feae15207"
+    },
+    "import.go": {
+      "bytes": 10322,
+      "sha256": "360523538140f95900988d90ec0d5f95f1c00083b2ccc9e70a9d556364322c40"
+    },
+    "variables.go": {
+      "bytes": 6336,
+      "sha256": "d94814340e8f5e8c910e81e4640f0757ac96162e2197264e7f28a64da8ee6e52"
+    },
+    "semantic_import_identifier_names.go": {
+      "bytes": 557,
+      "sha256": "668fc17e3b2e60dab8aa317b8c44cf94ad4540509df6561aa7037e8c97b41286"
+    },
+    "semantic_import_identifier_names_test.go": {
+      "bytes": 5214,
+      "sha256": "1ff43cf8f71d182a7d942502e344f504e1960b067617d88f75be888d6c638466"
+    },
+    "docs/apple-shortcuts-workflows-20261206.md": {
+      "bytes": 5874,
+      "sha256": "77342b53a64c7bacf53b651e37e6f72995de8ad3e6f7b76e613e8897bbca443b"
+    },
+    "docs/language-v2/actions-reference.md": {
+      "bytes": 398145,
+      "sha256": "9c13a293cde245c9397e83aeedcad044b51450d2e5a2d3923d7b6b96257429d2"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 81374,
+      "sha256": "be149333d34f83084817b9af7d3c76c964b3ab2aa7541ff736cf8c3b0c35b4cb"
+    },
+    "internal/language/analysis/apple_shortcuts_reference_args.go": {
+      "bytes": 2052,
+      "sha256": "f49ae183c8d2e30e089a3788ae66b763b801730d5abd94c60a44b00d600d3a1e"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 1052096,
+      "sha256": "e3108cdc00bf739ad2a971011680f7152cee397c817340a4bbc865b262d5f830"
+    },
+    "p10_native_reference_fixture_test.go": {
+      "bytes": 2401,
+      "sha256": "e279860f3420df1e7fd1c4e85823b33c7d53e381816301bf9a53cf5aacb5d9df"
+    },
+    "semantic_import_planner.go": {
+      "bytes": 132666,
+      "sha256": "b7e7ebfbe1eb6e0a46345d1351e9473c4ec95a5f04d3cca79d37bb93e5f98042"
+    },
+    "text_parameter_codec.go": {
+      "bytes": 2577,
+      "sha256": "16e7529c02901eee607f11e8c474a9cc9b666e767bab1bb1a000ecc2bf3a8dda"
+    },
+    "testdata/apple-shortcuts-workflows-native/extract.actionsdata.json": {
+      "bytes": 46157,
+      "sha256": "1d65edcfc9ce1dc3cc8a2cb6e97d81778a94435186520ecf33d4f01832a0dc97"
+    },
+    "testdata/apple-shortcuts-workflows-native/native01.json": {
+      "bytes": 71499,
+      "sha256": "1173c38c704295ef25f40986d265f5bfbef23cdba32055e2634ea8247970be17"
+    },
+    "tests/apple-shortcuts-workflows-20261206/workflow-legacy.cherri": {
+      "bytes": 528,
+      "sha256": "f0cbd185be07da9917d3f4392cce216c90eeb67f388d5c4e3ecc91f02cfe0097"
+    },
+    "tests/apple-shortcuts-workflows-20261206/workflow-v2.cherri": {
+      "bytes": 614,
+      "sha256": "a1c91f3e41e7e61bcf871948eac573959926a435be79c234e5f4b3c921a714ca"
+    }
+  },
+  "catalog": {
+    "definitions": 674,
+    "uniqueIdentifiers": 558,
+    "previousFullObjectsAndSchemaBlocksUnchanged": 667,
+    "newDefinitions": 7,
+    "nativeParameterPositions": 15,
+    "exactEntityFileGuardPositions": 9,
+    "optionalFields": 1,
+    "originalDeclaredOutputs": 2,
+    "canonicalCatalogSHA256": "40bae346ab7046010dd13c1974e5950304a2ac6d5245e1d5bb3c2f1d5b28bc14"
+  },
+  "go": {
+    "distinctNamedPasses": 690,
+    "parents": [
+      "TestAppleShortcutsCatalogExecution",
+      "TestAppleShortcutsFactoryIdentity",
+      "TestAppleShortcutsNativeAvailabilityBoundaries",
+      "TestAppleShortcutsWorkflowsAllReferenceKinds",
+      "TestAppleShortcutsWorkflowsCatalogMetadata",
+      "TestAppleShortcutsWorkflowsDeclaredEnumSerialization",
+      "TestAppleShortcutsWorkflowsInvalidArguments",
+      "TestAppleShortcutsWorkflowsLiteralStates",
+      "TestAppleShortcutsWorkflowsNamedAuthoring",
+      "TestAppleShortcutsWorkflowsOpaqueEnums",
+      "TestAppleShortcutsWorkflowsOptionalOmission",
+      "TestAppleShortcutsWorkflowsOriginalEvidence",
+      "TestAppleShortcutsWorkflowsSemanticDecompile",
+      "TestSemanticImportV2OutputKeywordContextRestoredOnError",
+      "TestSemanticImportV2OutputKeywordNames"
+    ],
+    "strictWholeTypedTreeImportCells": 464,
+    "classicActionSemanticCases": 18,
+    "newKeywordFullWorkflowComparisons": 10,
+    "originalCatalogRows": 7,
+    "unresolvedNamedFailures": [],
+    "accounting": "Distinct latest passing named identities across retained source-bound cohorts. 673 first-cohort identities remain bound to unchanged action/test sources; only the new scoped semantic-V2 output-name regression was corrected and qualified. No full current-source replay is asserted.",
+    "scopeProof": [
+      "Only the synthetic V2 example local identifier changed; all old qualification tests use independent original fixtures.",
+      "The production follow-up is inactive outside semantic V2 decompilation, and transforms only action-output names recognized as keywords by the original lexer; the existing duplicate allocator uses its existing compact source-import suffix in that explicit context.",
+      "All seven action contracts, guards, generated catalog/schema/docs, raw metadata/native states, original executors and strict import paths remain byte-identical. Legacy and ordinary V2 names, literal payloads and producer edges are covered by the new complete workflow tests.",
+      "The first regression used an action-only Legacy helper for a whole-root claim; its failure is retained. The fixture now uses the original full compiler API on both sides with the unchanged full semantic comparator.",
+      "No earlier family/native cohort or accepted strict CLI branch was replayed."
+    ],
+    "sourceDeltas": {
+      "decompile.go": {
+        "before": "72192a37642ba4d302094f43639076a0021cf95a972f4df5b7c5176b8f7439a2",
+        "after": "634e79d6858b73252a3b5580296c7e332b3fdc0741404a9b3b1b8b0feae15207"
+      },
+      "import.go": {
+        "before": "e6be01058d3327f7956710fa5cba20a1f41cfc189d7560802f563612571cfa7c",
+        "after": "360523538140f95900988d90ec0d5f95f1c00083b2ccc9e70a9d556364322c40"
+      },
+      "tests/apple-shortcuts-workflows-20261206/workflow-v2.cherri": {
+        "before": "081cd5badf2c31b95018fdfbe2cc65ec9d3f04b039ba5d89ea9c8ca9bb767bc0",
+        "after": "a1c91f3e41e7e61bcf871948eac573959926a435be79c234e5f4b3c921a714ca"
+      },
+      "variables.go": {
+        "before": "d46d165ce2d633d5c958b08e52dd0f93c852226b84a6073bbed7eab54f9323e0",
+        "after": "d94814340e8f5e8c910e81e4640f0757ac96162e2197264e7f28a64da8ee6e52"
+      }
+    },
+    "newSourceFiles": {
+      "semantic_import_identifier_names.go": "668fc17e3b2e60dab8aa317b8c44cf94ad4540509df6561aa7037e8c97b41286",
+      "semantic_import_identifier_names_test.go": "1ff43cf8f71d182a7d942502e344f504e1960b067617d88f75be888d6c638466"
+    },
+    "rawStreams": [
+      {
+        "path": "scoped-go01/go-events.original.jsonl",
+        "sha256": "421401cf4f38a4f0a1f6ddba9e84ca44b78448ddb35739afe7a7b30025c4c488",
+        "events": 3159,
+        "terminalEvents": 673,
+        "passingEvents": 673,
+        "failedEvents": 0
+      },
+      {
+        "path": "scoped-go02/go-events.original.jsonl",
+        "sha256": "4c0b3045f00a3db3cf221128a3c866359a928c0f91e4d4d97eea76e419c48f96",
+        "events": 124,
+        "terminalEvents": 16,
+        "passingEvents": 5,
+        "failedEvents": 11
+      },
+      {
+        "path": "scoped-go03/go-events.original.jsonl",
+        "sha256": "dcd34c0ac5af7e389bb7e4d1ee8ecf1f748c606591be0378787167b604005070",
+        "events": 77,
+        "terminalEvents": 17,
+        "passingEvents": 17,
+        "failedEvents": 0
+      }
+    ],
+    "sourcePinManifestSHA256": "06cdd1e6226478c7fa442225f170d8122311b721f158ccf54564eb2197deaa6b",
+    "overlappingPriorFivePassesNotAdded": true
+  },
+  "cli": {
+    "strictAcceptedCommands": 34,
+    "strictActualCommandsIncludingFailure": 35,
+    "strictComparisons": [
+      {
+        "path": "final-cli01/legacy-binary-hybrid-legacy.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli01/legacy-binary-hybrid-v2.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli01/legacy-binary-lossless-legacy.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli01/legacy-binary-lossless-v2.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli01/legacy-xml-hybrid-legacy.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli01/legacy-xml-hybrid-v2.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli01/legacy-xml-lossless-legacy.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli01/legacy-xml-lossless-v2.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli02/v2-binary-hybrid-legacy.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli02/v2-binary-hybrid-v2.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli02/v2-binary-lossless-legacy.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli02/v2-binary-lossless-v2.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli02/v2-xml-hybrid-legacy.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli02/v2-xml-hybrid-v2.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli02/v2-xml-lossless-legacy.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      },
+      {
+        "path": "final-cli02/v2-xml-lossless-v2.comparison.json",
+        "sha256": "4715f075022c98d81e7ececae6d8b4d9503963837e2b65c80a616aba0ed86c8e"
+      }
+    ],
+    "hybridPlans": [
+      {
+        "path": "final-cli01/legacy-binary-hybrid-legacy.plan.json",
+        "sha256": "f87b5272ef3ee09e6447edea7598daf7bfe6dc7335694346a5314a3ef492a2db"
+      },
+      {
+        "path": "final-cli01/legacy-binary-hybrid-v2.plan.json",
+        "sha256": "f87b5272ef3ee09e6447edea7598daf7bfe6dc7335694346a5314a3ef492a2db"
+      },
+      {
+        "path": "final-cli01/legacy-xml-hybrid-legacy.plan.json",
+        "sha256": "294b2761fe45845e9dfddcd02c91d86372ecf658b4505b1b83434bd3edd34193"
+      },
+      {
+        "path": "final-cli01/legacy-xml-hybrid-v2.plan.json",
+        "sha256": "294b2761fe45845e9dfddcd02c91d86372ecf658b4505b1b83434bd3edd34193"
+      },
+      {
+        "path": "final-cli02/v2-binary-hybrid-legacy.plan.json",
+        "sha256": "22753c96273f4b673420a1036b9f4746c27404b8583ea93925b63b27d32517d9"
+      },
+      {
+        "path": "final-cli02/v2-binary-hybrid-v2.plan.json",
+        "sha256": "22753c96273f4b673420a1036b9f4746c27404b8583ea93925b63b27d32517d9"
+      },
+      {
+        "path": "final-cli02/v2-xml-hybrid-legacy.plan.json",
+        "sha256": "0979503f7ddd50b4c25cb0a87f267e3fc6cefebf2bfb0744fd5a025f605bf1ec"
+      },
+      {
+        "path": "final-cli02/v2-xml-hybrid-v2.plan.json",
+        "sha256": "0979503f7ddd50b4c25cb0a87f267e3fc6cefebf2bfb0744fd5a025f605bf1ec"
+      }
+    ],
+    "workflowGraphs": [
+      {
+        "mode": "legacy",
+        "ShortcutsActions": 7,
+        "explicitNativeFields": 15,
+        "actualEarlierProducerEdges": 6,
+        "verifiedOutputLabels": 2,
+        "totalActions": 7,
+        "artifactSHA256": "84831bc62c41080b440e16615884cdacf65dd2451ef76568d79a510c83cab52a"
+      },
+      {
+        "mode": "v2",
+        "ShortcutsActions": 7,
+        "explicitNativeFields": 15,
+        "actualEarlierProducerEdges": 6,
+        "verifiedOutputLabels": 2,
+        "totalActions": 8,
+        "artifactSHA256": "37adcdb323fb5fca15ead7d72ba86c11203f8968b409688480be2d0b6c6857c9"
+      }
+    ],
+    "semanticAcceptedCommands": 9,
+    "semanticActualCommandsIncludingFailure": 10,
+    "semanticChecks": [
+      {
+        "fixture": "full",
+        "mode": "legacy",
+        "differences": [],
+        "earlierProducerEdges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "recompiledEarlierProducerEdges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "sourceSHA256": "988b575c4e5db946b0d87f31838ffa0d8ead3628fb989d8a1f237bcd7baf95a5",
+        "artifactSHA256": "20aaa21e4631258cf503ca805d9839b8d7f5a6903ad6d4b94f2403c392e79444",
+        "normalization": "Only action UUID bijection/unreferenced UUID and nonsemantic CustomOutputName/ActionOutput.OutputName; no header, parameter, action, numeric type or other content exclusion."
+      },
+      {
+        "fixture": "full",
+        "mode": "v2",
+        "differences": [],
+        "earlierProducerEdges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "recompiledEarlierProducerEdges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "sourceSHA256": "51f9c565fb4f09f8d3dd6743dd142029a31b1f61910abed7b4aea4b3c01716c4",
+        "artifactSHA256": "6baa2018e59b4de5da27a837110f3d210ffb88916c14cb8e9add9f72715fd639",
+        "normalization": "Only action UUID bijection/unreferenced UUID and nonsemantic CustomOutputName/ActionOutput.OutputName; no header, parameter, action, numeric type or other content exclusion."
+      },
+      {
+        "fixture": "singleton",
+        "mode": "legacy",
+        "differences": [],
+        "earlierProducerEdges": [],
+        "recompiledEarlierProducerEdges": [],
+        "sourceSHA256": "7049d0428c3254166934e4f522e0e94ac3c067338c6d87822655bc43aac57f44",
+        "artifactSHA256": "f0a872f41e0ce0be92fa1ff92d05a501113e8be6c8ce57f866ee46e8dbebf31a",
+        "normalization": "Only action UUID bijection/unreferenced UUID and nonsemantic CustomOutputName/ActionOutput.OutputName; no header, parameter, action, numeric type or other content exclusion."
+      },
+      {
+        "fixture": "singleton",
+        "mode": "v2",
+        "differences": [],
+        "earlierProducerEdges": [],
+        "recompiledEarlierProducerEdges": [],
+        "sourceSHA256": "d5a1376aa096be78643b600ba9f09dcdaf72a24f8f6f23a7fa6ef1c8dd6b7872",
+        "artifactSHA256": "02689e4c5253cd4317e88be94b783089a5c985f8c0b1d068ad79147ef00b28fb",
+        "normalization": "Only action UUID bijection/unreferenced UUID and nonsemantic CustomOutputName/ActionOutput.OutputName; no header, parameter, action, numeric type or other content exclusion."
+      }
+    ],
+    "retainedStrictBinarySHA256": "39304b8220600ab68c2439d97ee6c61845b4b94838889af3d1c1039c6b7c1571",
+    "currentSemanticBinarySHA256": "0ceb70d42c55cd6448f7dba9f9a8886ac42dd07b9eaa597cfeaae2fad8387d5b",
+    "strictNormalization": "none",
+    "semanticNormalization": "Only action UUID bijection/unreferenced UUID and nonsemantic CustomOutputName/ActionOutput.OutputName; no header, parameter, action, numeric type or other content exclusion."
+  },
+  "buildBinding": {
+    "currentBinarySHA256": "0ceb70d42c55cd6448f7dba9f9a8886ac42dd07b9eaa597cfeaae2fad8387d5b",
+    "sourcePinsSHA256": "06cdd1e6226478c7fa442225f170d8122311b721f158ccf54564eb2197deaa6b",
+    "scope": "Binaries were built from retained precommit source bytes and all qualified source files match the immutable implementation commit. Build-info VCS metadata is not rewritten to imply a postcommit rebuild."
+  },
+  "native": {
+    "originalStates": 68,
+    "valid": 52,
+    "refused": 16,
+    "acceptedStatesReplayed": 0,
+    "descriptors": 7,
+    "parameterHelpers": 15,
+    "exactAcceptedCarrierCount": 52,
+    "rawSHA256": "1173c38c704295ef25f40986d265f5bfbef23cdba32055e2634ea8247970be17",
+    "metadataSHA256": "1d65edcfc9ce1dc3cc8a2cb6e97d81778a94435186520ecf33d4f01832a0dc97",
+    "enumGateStatus": "OPEN: original detached static-enum metadata unavailable;16 refusals retained",
+    "noClaim": [
+      "Supplied entity/file runtime compatibility",
+      "User shortcut/folder/options enumeration",
+      "Provider or action execution",
+      "App UI or simulator acceptance",
+      "Signing/device/release acceptance",
+      "Complete native parameter acceptance"
+    ]
+  },
+  "receiptSHA256": {
+    "accepted-accounting-final.json": "8cc16c51faa8adfe9c4fd3044eb875fd697a016b321eb37d843779605fb42909",
+    "test-build01/receipt.json": "7c32fc8aa10e105da052ce270fef364ba16ee117a94bf0fb7d075cda871f1b34",
+    "test-build02/receipt.json": "b3fcc04994d73ea325e653c704960d2b54218bb6bb19a2350adc41a49b59a059",
+    "test-build03/receipt.json": "50818b78fbdcf9df67ae76fe06e69fcdcf3f021c067c56f65223b677d430253d",
+    "scoped-go01/receipt.json": "d6cde03c32b0f9d55b859ffa62219b80f21984fa964cf681500c41a0588d4c8f",
+    "scoped-go02/receipt.json": "c31044e4cf42e35b85f2b15cdba9b2347df70bd9b2a3f2c4e52f540dbd4dba98",
+    "scoped-go03/receipt.json": "f45a4d6e7ea6ab1c6eab722b15871abb56091ade2b716aba2b0753ad76b87a81",
+    "final-build01/receipt.json": "59fcda145175b186a9c328f441c844893bb392f0435a46063f28fbda2f9a8a86",
+    "final-build02/receipt.json": "739591de2099fdec278a64941b822c46990d629d5831cbcde1a7a9ad9635b6ee",
+    "final-cli01/receipt.json": "7626ac1e319b802f6b34c29ae34e58cafac62dea445f136c0e89f7b09afaa344",
+    "final-cli02/receipt.json": "5e6e98f407f8a83d2b78e66a23186542cfa5b4d0c02f845ffcb632b0a8e71880",
+    "semantic-cli01/receipt.json": "fde61509012328b62621b2e4aa4d861a40b17a843b77f82d7c3340a2e77599ad",
+    "semantic-cli02/receipt.json": "4807f6a25abec23c03269cfe35aea7446f56129b2ce9191c15660bc2b618fa40",
+    "fixture-keyword-repair01/receipt.json": "4180f59f0bfca4f43b06cbbd54c4e8bcd5d294020d5aadcd693e8378c08b273b",
+    "semantic-keyword-fix02/receipt.json": "56098e04061996145842ac272aeac440f72088b7728d9ad23b656380c38cd581",
+    "semantic-keyword-fix03/receipt.json": "90df23fdd44bf57f5de0780c7d03e039005211b1e148ba3ff37e878171d46068",
+    "generate01/receipt.json": "41be6f7f06ccfb895b679923b452d8906abe1578fa52984f07fe7d58830e18ab",
+    "mac-native-transfer01.json": "980f14443ddbaff8951d23c4b8951721ebe08d337014fccbdb012e728e97a0ae",
+    "mac-enum-followups-transfer.json": "3396843ebc85938c856648af9f179d35f93d27296767a60d6d28accbd82f13b4",
+    "mac-native/native01/dispatch01/receipt.json": "448b3e2fcac4c5f7de14ace6f426baa813c6fcd06b60e24cf45d08b6031e87ee",
+    "mac-native/native01/dispatch02/receipt.json": "aabee7691ce906b0d8bb84a8eee8a00b19555b70bc14d862dd78b354777ddf51",
+    "mac-native/enum-context04/preparation-failure.json": "dfc101869d0fea36d8e7331220b654f02835a00fd926793ee93923e97d47ef88",
+    "mac-native/enum-context04b/receipt.json": "809e8c86a04a50002aafaf00a1e2a73aa841748854502b46c76c4c8a93145560",
+    "mac-native/enum-helper-reflection05/receipt.json": "67a8471c1f7409da66605b9d2b14f2c2cc468d4d988c4c16fd929521081ad166"
+  },
+  "limitations": [
+    "Candidate674 remains separate from canonical634, Preview651 and Freeform667 product cohorts.",
+    "All seven original C0 rows retain NEEDS_EVIDENCE/BLOCKED_DEVICE.",
+    "Full strict CLI comparisons remain source-bound to their accepted original binary: the later fix is scoped to semantic V2 output naming and leaves those paths unchanged.",
+    "Both cold CLI failures, the new regression fixture/collision failure, and both pre-native scheduling/preparation stops remain retained.",
+    "The general standalone Legacy migration API is not broadened; the verified fix is action-output name allocation in the existing semantic V2 import pipeline."
+  ],
+  "independentReview": {
+    "status": "PASS_SCOPED_SOURCE_AND_ORIGINAL_OUTPUT_REVIEW",
+    "originalMainReceipt": {
+      "bytes": 11295,
+      "sha256": "4c61db525e2b4c224a74abb47125e54936a69ade48ceb27f1cedd596e3fb1e96"
+    },
+    "originalPublicProofAddendum": {
+      "bytes": 3967,
+      "sha256": "4115548cc5932363acd75ea300247ead5c8fd9292ffe88d3d42791b2222aae07"
+    },
+    "publicProjection": "independent-review.json",
+    "producerInvocations": 0,
+    "scope": "All23 implementation pins,377 retained evidence pins,1406 complete source pins,690 latest passing identities,667 old catalog objects and16 strict typed roots verified. Public proof/provenance preserves183 earlier entries and all other metadata; seven append-only entries bind this implementation. Native16 remains OPEN."
+  }
+}
