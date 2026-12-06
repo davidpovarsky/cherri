@@ -731,3 +731,14 @@ original failed run is retained and corrected execution remains required. The
 shared registry, reference, and native Actions resource require actual generation
 from this selected source. No combined compiler, native, Pack installation, or
 final acceptance is claimed.
+
+### 2026-12-06 — Preserve the V3 compiler/native dependency
+
+Explicit V2 native source cards request mapV3 only when original PR50 is
+actually present in the compiler. A source pin or successful C build alone
+does not establish that opt-in feature. The original PR50 stack is now
+adopted byte-exact onto the final integration base; original137 identities
+are retained and17 bounded combined-source identities passed. See
+[function-map V3 integration](docs/language-v2/function-map-v3-integration-20261206/README.md).
+The original component archive cannot replace the combined References/634
+core; final product and consumer bindings remain separate.
