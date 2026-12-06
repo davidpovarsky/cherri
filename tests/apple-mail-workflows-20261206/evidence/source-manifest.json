@@ -1,0 +1,94 @@
+{
+  "base": "420208e32272028d94b07d41dde49301710f20e5",
+  "combinedTrackedHead": "2450c8ec605525077f18fc05a09d895b065716e0",
+  "source": {
+    "action.go": {
+      "bytes": 58827,
+      "sha256": "696f9c9a248f2b95cd80fbbd0e07e989c3efa17fde2f46798a70afea1fa0bdd6"
+    },
+    "actions_apple_mail_workflows.go": {
+      "bytes": 14683,
+      "sha256": "16d9674d4426d500a123ca0d618f816059740bddc106fbcaa3fe4bc6bf949a63"
+    },
+    "actions_std.go": {
+      "bytes": 126159,
+      "sha256": "015642d4c101b40eb9a21063852a10d70af7a90ed9e8e242664486151208a0d3"
+    },
+    "apple_mail_workflow_reference_boundary_test.go": {
+      "bytes": 15667,
+      "sha256": "8f27dc9a616877426e30df401eb7dee405fad2956961d50d04f1416a6026377c"
+    },
+    "apple_mail_workflows_native_test.go": {
+      "bytes": 37466,
+      "sha256": "3a28b6c16562ff6851eddff1c9f4bfe05561a64833b281d05f3f78f58e3c1710"
+    },
+    "docs/apple-runtime/apple-mail-workflows-20261206.md": {
+      "bytes": 10759,
+      "sha256": "aad85428cd1eeb6bc6db2390bf485af444607f87e18902ebbfbf0c9881393b9f"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 80110,
+      "sha256": "7feb73df900882299fd3973db1a0412da424a488169ea089cd86176bad64d30f"
+    },
+    "internal/language/analysis/apple_mail_reference_args.go": {
+      "bytes": 2490,
+      "sha256": "cf6da68c0d7ac7538c9000da7d02954ec864ba049db5811116cad20e96622118"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 914425,
+      "sha256": "35a1e64f968074c5532713765314e30b4d5dc2d3689c44ef6a57e15b06c26f62"
+    },
+    "semantic_import_planner.go": {
+      "bytes": 131524,
+      "sha256": "c927416b4818accdb4387d388cd8448c7f742ca501d43cedc1a00082cd68738f"
+    },
+    "testdata/apple-mail-workflows-native/body-literal-states.json": {
+      "bytes": 5929,
+      "sha256": "a89b08ffd227206f646f30edcad3bfb08b14f2037e15e01408b82909479d9ed0"
+    },
+    "testdata/apple-mail-workflows-native/contract.json": {
+      "bytes": 43529,
+      "sha256": "bf65a7d2a1137a24629673b703067133183cb70b26e4002e11bb1eae698d4dfa"
+    },
+    "testdata/apple-mail-workflows-native/metadata.json": {
+      "bytes": 86486,
+      "sha256": "23f8e694b57f36e7913a9d9a639863d2d8b7b7b05f8eac391f1454aff39c470b"
+    },
+    "testdata/apple-mail-workflows-native/original-email-address-carrier.json": {
+      "bytes": 407,
+      "sha256": "d42c22a63ead6dd97c2e213540b1686abc7d940ba871220f533baea4225d0152"
+    },
+    "testdata/apple-mail-workflows-native/parameter-states.json": {
+      "bytes": 140658,
+      "sha256": "542e9b82a9572c031683c67c34290fce2755f89309d88cfea0cf6747f3b3e928"
+    },
+    "testdata/apple-mail-workflows-native/recipient-whole-field-states.json": {
+      "bytes": 35936,
+      "sha256": "78c3e69f5ce03de36e51628f0978b38cc722169039d0a8af5cc5ed7fb4f6e372"
+    },
+    "tests/apple-mail-workflows-20261206/compose-chain-legacy.cherri": {
+      "bytes": 463,
+      "sha256": "1c3460221a71fa34848f6c06687d689931dd257e641a8dcf1cb7fcb2ac9e4c38"
+    },
+    "tests/apple-mail-workflows-20261206/compose-chain-v2.cherri": {
+      "bytes": 486,
+      "sha256": "258b5aa125b41a2f8ed35e33899b8c0f70c74f16e4a72d8467121e75483f0a11"
+    },
+    "tests/apple-mail-workflows-20261206/full-fields-legacy.cherri": {
+      "bytes": 1001,
+      "sha256": "78d036533edc9ff9c42adb9e7ec78e1da7c58165eb5a99699e2900c8309214c0"
+    },
+    "tests/apple-mail-workflows-20261206/full-fields-v2.cherri": {
+      "bytes": 1274,
+      "sha256": "d957adede86369e36cf50c819141087c10db33346e31c0043ad22100286dc9b4"
+    },
+    "text_parameter_codec.go": {
+      "bytes": 2203,
+      "sha256": "9f1dd72d0240a0dd9e4be4a7cc9224089748159b77c8ade769816d053b914274"
+    },
+    "tools/language-schema/main.go": {
+      "bytes": 29172,
+      "sha256": "41d7ec4eeae535e91e594fdc420a085d9f2d8fc1426ba9f11541cd6b712a03fe"
+    }
+  }
+}
