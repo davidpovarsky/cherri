@@ -757,3 +757,11 @@ Original source-edit validation does not recompile or rewrite UUIDs.
 ## 2026-12-06 — Native function source parameter continuation
 
 Recovered the original function-map consumer and its retained two-method failing baseline without replay. The isolated continuation preserves the accepted wrapping methods and routes captured native-card arguments through the original C validator even when owner or parameter metadata disappears. Added the exact Browser origin argument and four focused compatibility/refusal controls; the original 15 recovered methods remain byte-identical. The candidate's 19 new/recovered methods and four affected original methods await coordinated Apple execution using the accepted original C library. No Go compiler, Pure engine, References implementation or protected UI-test source changed.
+
+
+### 2026-12-06 — Measure compiler overhead before optimization
+
+- Owner: CHERRI-FINAL-COMPLETION-PRO Pure/Preview (actual delegated agent); Asana1221078859369825.
+- Recovered the original same-Go1.27 comparison, complete source maps and untouched historical binaries; the initial custody failure produced no compiler sample. Two finite cohorts now retain 192 actual calls each, with30 measured samples per compiler/scenario. Current S minimal Legacy median26.496ms versus upstream13.680ms, audit42.321ms versus28.715ms; startup11.123ms versus9.308ms. Historical K69af remains separately identified.
+- Every current and historical fork audit emitted the same96 actions and56,113bytes with equal typed canonical action graphs. This is structural evidence, not new Apple runtime acceptance.
+- Add opt-in benchmarks around the existing embedded and Legacy file entry points to locate CPU/allocation cost. Keep their real state-reset/locking behavior; keep private fixture material outside Git. No production optimization or performance acceptance is claimed before profiles and matching before/after measurements.
