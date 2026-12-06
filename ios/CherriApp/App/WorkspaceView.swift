@@ -204,15 +204,7 @@ struct WorkspaceView: View {
                 .accessibilityIdentifier("workspaceDisplayModeMenu")
                 .accessibilityValue(Text(displayMode.title, tableName: "WorkspaceLayout"))
             }
-            ToolbarItem(id: "workspace.build", placement: pinnedTrailingPlacement) {
-                Button {
-                    Task { await build(signed: false) }
-                } label: {
-                    Label("Build", systemImage: "hammer.fill")
-                }
-                .accessibilityIdentifier("buildButton")
-                .disabled(isBusy || currentProviderBuildIssue != nil)
-            }
+            buildToolbarItem
 
             ToolbarItem(id: "workspace.sign", placement: .topBarTrailing) {
                 Button {
@@ -377,9 +369,35 @@ struct WorkspaceView: View {
         }
     }
 
+    @ToolbarContentBuilder
+    private var buildToolbarItem: some ToolbarContent {
+        // Keep one pinned source-history menu. Two separate pinned items left
+        // Options absent from both the bar and overflow in the real iOS 27 UI.
+        if #available(iOS 27.0, *) {
+            ToolbarItem(id: "workspace.build", placement: .topBarTrailing) {
+                buildToolbarButton
+            }
+            .visibilityPriority(.high)
+        } else {
+            ToolbarItem(id: "workspace.build", placement: .topBarTrailing) {
+                buildToolbarButton
+            }
+        }
+    }
+
+    private var buildToolbarButton: some View {
+        Button {
+            Task { await build(signed: false) }
+        } label: {
+            Label("Build", systemImage: "hammer.fill")
+        }
+        .accessibilityIdentifier("buildButton")
+        .disabled(isBusy || currentProviderBuildIssue != nil)
+    }
+
     private var pinnedTrailingPlacement: ToolbarItemPlacement {
-        // Keep Build directly reachable and preserve the source-history anchor
-        // when iOS moves secondary actions into or out of toolbar overflow.
+        // Preserve the single source-history anchor while lower-priority
+        // actions move into or out of the native toolbar overflow.
         if #available(iOS 27.0, *) {
             return .topBarPinnedTrailing
         }
