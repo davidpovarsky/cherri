@@ -1,0 +1,55 @@
+{
+  "changed": {
+    "content_delivery_native_test.go": {
+      "after": {
+        "bytes": 27746,
+        "sha256": "382b3b4b89c377262c9992821ef87f9b8940560f90baf863da799bed24f7c764"
+      },
+      "before": {
+        "bytes": 27038,
+        "sha256": "bc8086d6fff60148b02847d56f966a9b4a1c859a655a939d65f3a70873124792"
+      }
+    },
+    "docs/apple-runtime/content-delivery-20261206.md": {
+      "after": {
+        "bytes": 12513,
+        "sha256": "274fbdcef248f05b4720299e84444ef58c686810b348814b90100e3632336342"
+      },
+      "before": {
+        "bytes": 11348,
+        "sha256": "51bf34a592feed732de038fcd17b95ba2ac78dae9fc20a1391876bdf3c0b31ef"
+      }
+    },
+    "internal/language/schema/generated_registry.go": {
+      "after": {
+        "bytes": 881651,
+        "sha256": "2daa44c42776a28d7d38d60a0aea0b1f8c4b17ac5c111940cab956c609975d51"
+      },
+      "before": {
+        "bytes": 881666,
+        "sha256": "0c58622e3e56065301d56c563005b4edd1f699cba93dbd4c08630176e448cf9e"
+      }
+    },
+    "tools/language-schema/main.go": {
+      "after": {
+        "bytes": 28913,
+        "sha256": "195f15063e5c322c15e6c8ff770ff93d244803b0d779bf1e31b8ab612f4309de"
+      },
+      "before": {
+        "bytes": 28665,
+        "sha256": "38c187db4971d97f99cb379008c8164db4af72849ec095db0263039f8b434c54"
+      }
+    }
+  },
+  "correctionReceipt": {
+    "bytes": 2274,
+    "sha256": "a9634a0e476320e3ed44f985a6bde3469bf991ce9cceeef1f494a5d174b1cf39"
+  },
+  "currentFiles": 20,
+  "packet01": {
+    "bytes": 5175,
+    "sha256": "5110b06efc0a6b4afbb979cb4144846d8e5d9e7c4de1c0f45f6338518fedbc33"
+  },
+  "productMutationAfterQualification": false,
+  "unchangedFiles": 16
+}
