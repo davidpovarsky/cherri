@@ -794,3 +794,8 @@ Actual iOS 27 References acceptance03 reached exact source navigation, edit and 
 The Options ToolbarItem now uses the system topBarPinnedTrailing placement on iOS 27, with the original topBarTrailing fallback for earlier versions. Apple documents this placement as retaining the item's trailing anchor while other items move into overflow. The existing native Menu, identifiers, labels, bindings, undo manager and all original test assertions stay intact. A new small UI test uses the original Clear Source/Undo/Redo path and requires the visible Redo row to persist for six seconds before activation. This targets the observed relocation without replaying symbol search. Source prepared for the root owner's combined native build and actual UI qualification; no new runtime acceptance is claimed here.
 
 References: https://developer.apple.com/documentation/updates/swiftui and the exact installed iPhoneSimulator27.0 SwiftUI interface.
+
+
+## FINAL enum member rename — 2026-12-06
+
+Task1221203671396428: original service, shared mobile JSON and explicit LSP enum-member rename preserve native wire values and exact authorized source identity. Current capability RED retained. Source-bound union46 named passes/10 parents,9 complete NativeWorkflow pairs:29 retained service identities plus17 corrected/new protocol identities, no accepted case replay. The two initial invalid-language examples and their original bytes are retained. Native consumer/Apple acceptance remains root-owned and open. See docs/language/enum-member-rename-20261206/README.md.
