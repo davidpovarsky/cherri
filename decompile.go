@@ -2432,7 +2432,7 @@ func makeActionCallCode(action *ShortcutAction) string {
 
 	actionCallCode.WriteString(fmt.Sprintf("%s(", matchedIdentifier))
 
-	if matchedAction.makeParams != nil || matchedAction.decomp != nil {
+	if matchedAction.decomp != nil {
 		decompActionCustom(&actionCallCode, &matchedAction, action)
 	} else {
 		var matchedParamsSize = len(matchedAction.parameters)
@@ -2587,7 +2587,11 @@ func isActionRepresentable(action *ShortcutAction, def *actionDefinition) bool {
 				}
 				if m, isMap := val.(map[string]any); isMap && !isReferenceValue(m) && m["WFSerializationType"] != "WFTextTokenString" &&
 					!isAppleBooksDynamicTargetState(action.WFWorkflowActionIdentifier, param.key, m) {
-					return false
+					_, exactView := appleSafariViewSourceValue(action.WFWorkflowActionIdentifier, param.key, m)
+					_, exactTransport := appleMapsTransportationSourceValue(action.WFWorkflowActionIdentifier, param.key, m)
+					if !exactView && !exactTransport {
+						return false
+					}
 				}
 			}
 			// Boolean parameter cannot accept non-boolean types (e.g. string enum like "No Alert")
@@ -2819,6 +2823,12 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 		}
 		if argValue == "" {
 			if value, found := action.WFWorkflowActionParameters[param.key]; found {
+				if source, exactView := appleSafariViewSourceValue(action.WFWorkflowActionIdentifier, param.key, value); exactView {
+					value = source
+				}
+				if source, exactTransport := appleMapsTransportationSourceValue(action.WFWorkflowActionIdentifier, param.key, value); exactTransport {
+					value = source
+				}
 				if isMakeArchiveFormatParameter(action.WFWorkflowActionIdentifier, param) {
 					if wire, literal := value.(string); literal {
 						if source, known := archiveFormatSourceValue(wire); known {
