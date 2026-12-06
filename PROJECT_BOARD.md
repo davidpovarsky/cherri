@@ -1,5 +1,20 @@
 # Project Board
 
+### 2026-12-06 — Versioned native language-service document context
+
+The additive `CherriEditorRequest` uses the actual registered URI, version,
+source digest and UTF-16 position for Completion, Hover, Definition,
+Signature Help and the three original Rename operations. Its source-bound
+capability identifies the valid rename operation; imported targets retain
+their own authenticated source snapshots. Proposals never mutate a document.
+The real fixture also corrected the service declaration span for legal
+contextual binding names such as `copy` and `let`, without changing grammar
+or the exact reference guard. Focused acceptance contains 66 distinct names
+in 11 parent methods: 39 final-source passes plus 27 retained unchanged-boundary
+controls. The first failed source-token observation is retained. See the
+[bridge contract and qualification](docs/language/mobile-editor-context-20261206/README.md).
+Original Apple linking and the real native consumer remain coordinated gates.
+
 ### 2026-11-23 — Pagination macro result and V2 main completion
 
 The K10 pagination observer rejected the compiler's required terminal Nothing.
