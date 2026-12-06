@@ -1,0 +1,90 @@
+{
+  "schema": "cherri-exported-module-enums-delivery/1",
+  "utc": "2026-12-06T01:14:38.960205+00:00",
+  "source_base": "7ca54f29c0cf3ad698cb19de22850d5daa3431cf",
+  "source_manifest_sha256": "aad802ea8b7238d2bfc1b85cf654f366675c52c5b21115f8c203ac79cf17b55b",
+  "original_qualification_sha256": "78271108065aed53feaed08f89f58b993f4d54258fdcd9ad9c89dd735e1c5c02",
+  "independent_peer_sha256": "a8717368e8a737b91025f6bc052d440fde7aa4c3b5d7e695fbbcc4df8187ee5d",
+  "independent_peer_status": "ACCEPTED_SCOPED_COMPONENT",
+  "accepted_distinct_named_test_events": 204,
+  "cohorts": [
+    {
+      "directory": "candidate01",
+      "receipt_sha256": "b625abf6bfef781245b83e61b66bb51b8145649f40497f0ea0a17bce8dd52727",
+      "stdout_sha256": "1a18f09c6f223e6137682db923cb43f82fa3604599da19b82e99971b218cfb7e",
+      "named_events": {
+        "run": 81,
+        "pass": 81,
+        "fail": 0,
+        "skip": 0
+      },
+      "accepted_unique": 81,
+      "exit": 0,
+      "source_unchanged": true,
+      "failed": []
+    },
+    {
+      "directory": "service-candidate02",
+      "receipt_sha256": "a09cc5ed71e3e341d0d3cfc2bf7339e8cb5cee9214f84549278b7dcac5cb0b3e",
+      "stdout_sha256": "c00490e85487cda3c5f3c24358e6962eb500645030e76dc0adf76fe9b76fe89a",
+      "named_events": {
+        "run": 105,
+        "pass": 105,
+        "fail": 0,
+        "skip": 0
+      },
+      "accepted_unique": 105,
+      "exit": 0,
+      "source_unchanged": true,
+      "failed": []
+    },
+    {
+      "directory": "native-owner-and-c04-service03",
+      "receipt_sha256": "974bf379ffbd53eec93cac96aaea5ce1cc66b952b698bd2fab09510e640b357a",
+      "stdout_sha256": "bf7687d26ca28e3486323a69c98adcd8a4485d4ea27e56dc68a2acdac06b7d12",
+      "named_events": {
+        "run": 18,
+        "pass": 17,
+        "fail": 1,
+        "skip": 0
+      },
+      "accepted_unique": 17,
+      "exit": 1,
+      "source_unchanged": true,
+      "failed": [
+        "github.com/electrikmilk/cherri/TestNEXTImportedEnumNativeOwnerGraph"
+      ]
+    },
+    {
+      "directory": "native-owner04",
+      "receipt_sha256": "1927fbc365d071fd67706a2f2d20ace6a38508708b11b751e8410cdee700ceac",
+      "stdout_sha256": "231f60ed708190483690b93189e4c89fd6ad07c3d421651ea31bd87e27d7dfa7",
+      "named_events": {
+        "run": 1,
+        "pass": 1,
+        "fail": 0,
+        "skip": 0
+      },
+      "accepted_unique": 1,
+      "exit": 0,
+      "source_unchanged": true,
+      "failed": []
+    }
+  ],
+  "count_note": "Includes named parent and child Go test events; union of separate source-bound cohorts, not one all-green run or original179/full56 gate. The failed native-owner fixture attempt is retained and excluded; its corrected case alone reran.",
+  "originals": {
+    "schema": "cherri-original-evidence-members/1",
+    "archive": "originals.tar.gz",
+    "archive_sha256": "3227d3408458cefef8fe868fb1cfa31679328b05437b5743b5cdfa565334a43f",
+    "archive_bytes": 762818,
+    "member_count": 611,
+    "member_bytes": 1927030,
+    "restored_all_members": true
+  },
+  "limitations": [
+    "No native/runtime/signing/TestFlight execution in this component",
+    "Original179 requirements/full56 gate and primary raw/B02/performance ownership unchanged",
+    "Legacy parser/lowerer/native serializers and canonical registry unchanged",
+    "Span-only Definition and Rename remain document-local; URI-aware navigation uses retained original module source"
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "schema": "cherri-independent-component-review/1",
+  "reviewer_agent": "agent-a9f57415d0614d078c6ad21ad9602c36",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "utc": "2026-12-06T01:12:33.930425+00:00",
+  "component": "Exported module enums: compiler domain ownership and shared editor services",
+  "status": "ACCEPTED_SCOPED_COMPONENT",
+  "blockers": [],
+  "base": "7ca54f29c0cf3ad698cb19de22850d5daa3431cf",
+  "asana": "1221196707906130",
+  "scope": "Independent read-only source/evidence review. No product changes, Go tests, compiler invocations, native probes or provider execution by reviewer.",
+  "reviewed_sources": {
+    "internal/language/analysis/module_enums.go": {
+      "sha256": "463bfcb76616ab049363d73513a2ae3ab85b1f336995e2d3d5c9d9ae91c50559",
+      "bytes": 10660,
+      "kind": "production"
+    },
+    "internal/language/analysis/enums.go": {
+      "sha256": "3df20ef59ce1b0a4b98b99158cec55244bc110fbb7a381038d1939caef369c69",
+      "bytes": 4972,
+      "kind": "production"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "sha256": "e1df74e4253c247e9233d5fa88e155551b828e80de246cb36197c43e9f0549ab",
+      "bytes": 77414,
+      "kind": "production"
+    },
+    "internal/language/analysis/function_arguments.go": {
+      "sha256": "db6761f8595a98caf268682281e9d59721f719edac3f46325ec13fe766ffbae1",
+      "bytes": 4171,
+      "kind": "production"
+    },
+    "internal/language/analysis/module_imports.go": {
+      "sha256": "7485ee8bc507f99e59ababdf589d1e487eeab5aea0aaad5fe2726be8b9fec620",
+      "bytes": 5796,
+      "kind": "production"
+    },
+    "internal/language/service/module_enums.go": {
+      "sha256": "d5fa23bff076e8af0e2b5feb4b98d9b747bc3ddd599c90e8c85b354b7561ba96",
+      "bytes": 17443,
+      "kind": "production"
+    },
+    "internal/language/service/service.go": {
+      "sha256": "cf8fd661d085784bdd04a161bea2024b7735f1c745a95374483784e9231fd6ba",
+      "bytes": 33703,
+      "kind": "production"
+    },
+    "internal/language/service/module_symbols.go": {
+      "sha256": "3cd4c550ed97b1d6560f22999de614c886a5bcbca041efa7469f0d5e60bc66e5",
+      "bytes": 18747,
+      "kind": "production"
+    },
+    "p15_imported_module_enums_test.go": {
+      "sha256": "8ec213b7092c14bd3c54c30865a37b6f05e8530467153d2a36f2478d5fcfc2ff",
+      "bytes": 11455,
+      "kind": "test"
+    },
+    "p15_imported_module_enums_native_test.go": {
+      "sha256": "bd42276f70b86e691b764dda2d53e3dc634997b287055626c130ce49762dadc5",
+      "bytes": 1561,
+      "kind": "test"
+    },
+    "internal/language/service/p15_module_enums_test.go": {
+      "sha256": "bd6d282fb832841be958a42b14b2aefaf7073b60470bc9ffd9b18d69c2d72378",
+      "bytes": 15619,
+      "kind": "test"
+    },
+    "internal/language/service/p15_module_enums_edges_test.go": {
+      "sha256": "c80fd1e711017371c6052f4c941e611ec65ddf82c2dc75fcca7de731e5ebd46b",
+      "bytes": 3447,
+      "kind": "test"
+    }
+  },
+  "packet": {
+    "source-manifest.json": "aad802ea8b7238d2bfc1b85cf654f366675c52c5b21115f8c203ac79cf17b55b",
+    "tracked-shared.patch": "ffadf1e247d846fad64c012fbf27e565932c8c1e0e39ad91732e7bbb2d215f1c",
+    "source-inputs.tar.gz": "9b88ac3a93e6db4656f39582a8e6f3baea8bb1bfac0f5ee10d69195ab8a20aa1",
+    "qualification.json": "78271108065aed53feaed08f89f58b993f4d54258fdcd9ad9c89dd735e1c5c02",
+    "accepted-test-identities.json": "494b68dc3e3d12ebbb18c5ae9889505f199240a9f293e03b801f5057b14f231e"
+  },
+  "review_findings": [
+    "All eight production changes and four new test files reviewed. The six tracked shared-file deltas are confined to enum domain/context integration and original service entry points.",
+    "Source enum identity uses original authorized module-graph declaration pointers, preserving same-module aliases while rejecting distinct modules with equal spellings or wire strings.",
+    "Imported function/action domains are taken from the defining analyzer; same-named caller enums cannot override source or native domains. Imported action schema parameter slices are copied before enum-name rebinding.",
+    "Qualified member resolution checks the actual lexical module binding and original declaration membership. Bare types, unknown exports/members, context mismatches and local shadowing retain diagnostic or original non-module behavior.",
+    "Original parser, lowerer, type-alias machinery, module graph resolver, service module analysis, original enum completion and LSP server are byte-identical to the declared base.",
+    "Readonly snapshot APIs copy member slices and retain original read-only declaration identity; the original 8309-byte core helper body is an identical prefix of the final helper.",
+    "Editor completion uses actual active parameter ownership, preserves other original completion contributions, replaces the complete identifier token and rejects wrong source domains. The adjacent unfinished-dot repair does not borrow context across another expression or line.",
+    "Hover and URI-aware definition navigation use resolved expression identities or actual type annotation spans and original source token spans. Native domains do not invent source locations. Legacy span-only definition and rename remain document-local.",
+    "Tests assert whole typed native graphs, empty/Unicode values, original source immutability, aliases, defining native domains, disk/overlay invalidation, lexical/literal/comment boundaries, access denial, exact UTF-16 source spans and immutable editor queries.",
+    "The invalid reserved-name fixture correction changes only its synthetic function spelling. The unknown-member completion oracle appropriately offers repair members while still forbidding hover/navigation. The actual same-spelling context failure and subsequent repair remain retained."
+  ],
+  "cohort_recounts": [
+    {
+      "directory": "candidate01",
+      "receipt_sha256": "b625abf6bfef781245b83e61b66bb51b8145649f40497f0ea0a17bce8dd52727",
+      "stdout_sha256": "1a18f09c6f223e6137682db923cb43f82fa3604599da19b82e99971b218cfb7e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "timed_out": false,
+      "source_unchanged_recorded": true,
+      "named_recount": {
+        "run": 81,
+        "pass": 81
+      },
+      "failed": []
+    },
+    {
+      "directory": "service-candidate02",
+      "receipt_sha256": "a09cc5ed71e3e341d0d3cfc2bf7339e8cb5cee9214f84549278b7dcac5cb0b3e",
+      "stdout_sha256": "c00490e85487cda3c5f3c24358e6962eb500645030e76dc0adf76fe9b76fe89a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "timed_out": false,
+      "source_unchanged_recorded": true,
+      "named_recount": {
+        "run": 105,
+        "pass": 105
+      },
+      "failed": []
+    },
+    {
+      "directory": "native-owner-and-c04-service03",
+      "receipt_sha256": "974bf379ffbd53eec93cac96aaea5ce1cc66b952b698bd2fab09510e640b357a",
+      "stdout_sha256": "bf7687d26ca28e3486323a69c98adcd8a4485d4ea27e56dc68a2acdac06b7d12",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 1,
+      "timed_out": false,
+      "source_unchanged_recorded": true,
+      "named_recount": {
+        "run": 18,
+        "pass": 17,
+        "fail": 1
+      },
+      "failed": [
+        "github.com/electrikmilk/cherri/TestNEXTImportedEnumNativeOwnerGraph"
+      ]
+    },
+    {
+      "directory": "native-owner04",
+      "receipt_sha256": "1927fbc365d071fd67706a2f2d20ace6a38508708b11b751e8410cdee700ceac",
+      "stdout_sha256": "231f60ed708190483690b93189e4c89fd6ad07c3d421651ea31bd87e27d7dfa7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "timed_out": false,
+      "source_unchanged_recorded": true,
+      "named_recount": {
+        "run": 1,
+        "pass": 1
+      },
+      "failed": []
+    }
+  ],
+  "accepted_distinct_named_identities": 204,
+  "count_scope": "204 includes parent and child Go test events across four separate retained cohorts (81 + 105 + 17 + 1), not a single all-green final run. The failed native fixture remains recorded.",
+  "retained_full_graph_pairs_independently_compared": [
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__action_context--enum-candidate",
+      "control_sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4",
+      "candidate_sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4",
+      "strict_retained_graph_equal": true,
+      "actions": 2
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__action_qualified--enum-candidate",
+      "control_sha256": "b144511d6ce2e13c194535dd15f0f0912595594d7b2bb5e9a66f2b937c6ad336",
+      "candidate_sha256": "b144511d6ce2e13c194535dd15f0f0912595594d7b2bb5e9a66f2b937c6ad336",
+      "strict_retained_graph_equal": true,
+      "actions": 2
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__caller_same_name--enum-candidate",
+      "control_sha256": "edc34593b9e788599f1fa9214a41c1da40c1f3c487e2b2dc5ba34941da1c966a",
+      "candidate_sha256": "c6cb5bd46d680f760613939bff7c2dfc3418223f91e230fa2798a13ad1ff49b2",
+      "strict_retained_graph_equal": true,
+      "actions": 35
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__empty_wire--enum-candidate",
+      "control_sha256": "ae18b1048ab9982717f2014aa1e34a07098a6861e03b9149113f68d8b1eaaa72",
+      "candidate_sha256": "ae18b1048ab9982717f2014aa1e34a07098a6861e03b9149113f68d8b1eaaa72",
+      "strict_retained_graph_equal": true,
+      "actions": 2
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__existing_type_alias--enum-candidate",
+      "control_sha256": "0deae0d23bc8288c20a13e8fb3ca54b4d27a17b9012574adc2bcaf627f2eb922",
+      "candidate_sha256": "a08cba0b3956a62759cf960a15d3fc124627ad9d0c43ddea360b922d4511edde",
+      "strict_retained_graph_equal": true,
+      "actions": 3
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__function_context--enum-candidate",
+      "control_sha256": "b452a82e67a59aef911290c9cd2bdb40fb0d54ac3add5633b8225b02c9f98003",
+      "candidate_sha256": "0c2b1383a38a0cffcd0ba1426b0fadb874d7c95b656e0775e128bf4c67c84d11",
+      "strict_retained_graph_equal": true,
+      "actions": 35
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__function_named_empty--enum-candidate",
+      "control_sha256": "c899806716fe514b82a6db08ff871abe6d6416634067b3776574dbacd154aa29",
+      "candidate_sha256": "c9173741e2115849362c3d831c49217403a2a7376a589294c839513fdad26013",
+      "strict_retained_graph_equal": true,
+      "actions": 35
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__function_qualified--enum-candidate",
+      "control_sha256": "c354c75f3dba9593692f1788c2fea0a7fc1ebd2b3a887d12a45ade11e6d67cf0",
+      "candidate_sha256": "f20fead1c6c4616d17314e6d9381aa5e1b3f799ee49dd4f03110f9d2932ab034",
+      "strict_retained_graph_equal": true,
+      "actions": 35
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__qualified--enum-candidate",
+      "control_sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4",
+      "candidate_sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4",
+      "strict_retained_graph_equal": true,
+      "actions": 2
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__same_module_aliases--enum-candidate",
+      "control_sha256": "cb19d88b3ad155b172b7823b2a622d2a57d3fe6420ff2e7c2cead9c7fed99bc1",
+      "candidate_sha256": "b75c19019acddb6c137c8f2ec0c63b7d000a4ee80884e5ef6d7c7b2a6443944e",
+      "strict_retained_graph_equal": true,
+      "actions": 35
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__transitive_context--enum-candidate",
+      "control_sha256": "81915a59cb5ea2c811f07c36e7c6728ba2ce1ff8c7cc935867180fce341d9390",
+      "candidate_sha256": "eb1026ec14c5225b334d2ec1ec63fbcad1bef951cc758fba2bdd8f03502079ec",
+      "strict_retained_graph_equal": true,
+      "actions": 30
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__typed_assignment--enum-candidate",
+      "control_sha256": "0b55608220e307624e025fff5a5945f38303c3b27978387ce472c2826dc9fc9b",
+      "candidate_sha256": "1cfb91daa978a7fc0d658ffc92533caaeb48c13d3c21275f49a391545c60d51e",
+      "strict_retained_graph_equal": true,
+      "actions": 6
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__typed_binding--enum-candidate",
+      "control_sha256": "42255e24b1b9a47e9bee3aae1168a5870cfd6ad031ca46bf25ec54f2c85d03d9",
+      "candidate_sha256": "914d80d873fc916ef84dd8f0d4d5dbf11bb2b4740f9e0c78295d9299b60b694c",
+      "strict_retained_graph_equal": true,
+      "actions": 3
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__unicode_wire--enum-candidate",
+      "control_sha256": "b144511d6ce2e13c194535dd15f0f0912595594d7b2bb5e9a66f2b937c6ad336",
+      "candidate_sha256": "b144511d6ce2e13c194535dd15f0f0912595594d7b2bb5e9a66f2b937c6ad336",
+      "strict_retained_graph_equal": true,
+      "actions": 2
+    },
+    {
+      "name": "TestNEXTImportedEnumActualNativeGraphs__uppercase_alias--enum-candidate",
+      "control_sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4",
+      "candidate_sha256": "7bbcd910607fe8be01b80edb53df210c0a2af0c8294ce13baca85d20923c08d4",
+      "strict_retained_graph_equal": true,
+      "actions": 2
+    },
+    {
+      "name": "native_defining_domain",
+      "control_sha256": "eef2ce4cd7570c477278d114acd0529fb74deade5dad5f88ca7b3f2d38876d15",
+      "candidate_sha256": "dd722dfdc9e4cbf888baf8ac80e8ad39675061b86a64a7e910450c1e0e54285e",
+      "strict_retained_graph_equal": true,
+      "actions": 35
+    }
+  ],
+  "data_comparison_scope": "Only already-produced plist files were decoded and compared. Action-owner UUIDs, typed ActionOutput references and control-group identities were consistently relabeled; no scalar type, parameter, action, output name, header or array ordering was removed.",
+  "preserved_original_boundaries": {
+    "internal/language/lower/lower.go": "a8a74462753cfec7b614861d250ffe00ca61217d3c0ba24782f8a361f3d6a5db",
+    "internal/language/syntax/parser.go": "b07a369b6076f1191046a0be75f9314930f815560b2c062500a533657966e6a2",
+    "internal/language/analysis/type_aliases.go": "2a380ae14ebb2ed791d5a52fa41261e85e19e54f3799baedbc2a980d0aeae985",
+    "internal/language/modules/graph.go": "ed688429c96c6f63543439e809a11d6e3bf24c1bb5d01d4ef2c7ff2bda7719f7",
+    "internal/language/service/module_analysis.go": "e470453b9f20e3e91eedc7e767ca39cd41bf0b235e50210a23e6db36939479e6",
+    "internal/language/service/enum_completion.go": "a5e114f4eb92a7f8bf505915e4e42cb197d4968cfa879b6fd9b84503cb5c32d5",
+    "internal/language/lsp/server.go": "e8f32ac6158e7a3497e4f689637903532cba7a3a07554ba9b37e012d62b8c8f8"
+  },
+  "limits": [
+    "No claim that original 179 acceptance requirements or 56 full gates passed.",
+    "No native device/provider/UI execution, signing, TestFlight or assembled product acceptance.",
+    "No cross-file rename or span-only cross-document navigation was added.",
+    "Review is bound to the listed source/evidence bytes; integration into other owner branches requires their usual conflict review."
+  ]
+}
