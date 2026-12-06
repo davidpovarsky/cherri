@@ -886,7 +886,7 @@ func isNumericOrTextImageParamKey(key string) bool {
 // It is not the default authored Text encoder; variableTypes alone cannot
 // determine whether a parameter uses an attachment or token-string envelope.
 func isAttachmentCapableTextParam(actionIdent string, paramKey string) bool {
-	if isTrelloEnumParameter(actionIdent, paramKey) || isEvernoteEnumParameter(actionIdent, paramKey) || isWordPressStringStateParameter(actionIdent, paramKey) || isReadingPublishingStringStateParameter(actionIdent, paramKey) || isContentDeliveryStringStateParameter(actionIdent, paramKey) || isAppleMailWorkflowEnumParameter(actionIdent, paramKey) || isAppleMapsTransportationParameter(actionIdent, paramKey) {
+	if isTrelloEnumParameter(actionIdent, paramKey) || isEvernoteEnumParameter(actionIdent, paramKey) || isWordPressStringStateParameter(actionIdent, paramKey) || isReadingPublishingStringStateParameter(actionIdent, paramKey) || isContentDeliveryStringStateParameter(actionIdent, paramKey) || isAppleMailWorkflowEnumParameter(actionIdent, paramKey) || isAppleMapsTransportationParameter(actionIdent, paramKey) || isAppleSafariViewParameter(actionIdent, paramKey) {
 		return true
 	}
 	if isImgurEnumParameter(actionIdent, paramKey) {
@@ -1046,6 +1046,7 @@ func checkArg(param *parameterDefinition, argument *actionArgument) {
 	checkContentDeliveryReferenceArgument(*param, *argument)
 	checkAppleMailWorkflowReferenceArgument(*param, *argument)
 	checkAppleMapsNavigationReferenceArgument(*param, *argument)
+	checkAppleSafariWorkflowReferenceArgument(*param, *argument)
 	if argument.valueType == Variable && argument.value == Ask {
 		return
 	}
