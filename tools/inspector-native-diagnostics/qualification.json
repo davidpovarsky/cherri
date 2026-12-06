@@ -1,0 +1,34 @@
+{
+  "appleInvocations": 0,
+  "compilerInvocations": 0,
+  "exitCode": 0,
+  "formalAcceptanceGranted": false,
+  "methodCount": 6,
+  "methods": [
+    "test_existing_matching_process_refuses_before_any_invocation",
+    "test_actual_nonzero_child_output_is_preserved_without_acceptance",
+    "test_actual_timeout_reaps_only_the_started_process",
+    "test_ambiguous_new_matches_never_sample_any_process",
+    "test_sample_error_preserves_actual_native_exit_and_complete_output",
+    "test_unique_match_samples_once_and_retains_original_sample_bytes"
+  ],
+  "nativeDiagnostic": "NOT_RUN",
+  "nativeModelAcceptance": "NOT_GRANTED",
+  "observedAppleAX": false,
+  "originalSourceCommit": "ff6a784e4e8c680e96e0adaed04438f9be7a992a",
+  "portableReceiptSHA256": "b6e655d0e45e2a7fc0d60b5b26909b5e25724e98d788cec34d149153aaeafc9c",
+  "schema": "cherri-inspector-diagnostic-portable/1",
+  "sourcePins": {
+    "sample_owned_witness.py": {
+      "bytes": 11960,
+      "sha256": "7c73231ecc9c8ac72c276427af6314677b2257b48be66e5b1a87014522a4c401"
+    },
+    "test_sample_owned_witness.py": {
+      "bytes": 5328,
+      "sha256": "c7de7ffd469c6bbd0485bfef75d494851093a6c80b696be5505e3d1a908df291"
+    }
+  },
+  "sourceUnchanged": true,
+  "stderrSHA256": "7dbd07e72b9089c7dfb9980d99f60c5f803babcd075fcd43f22e6b305cc217eb",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
