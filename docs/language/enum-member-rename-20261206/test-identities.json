@@ -1,0 +1,232 @@
+[
+  {
+    "package": "github.com/electrikmilk/cherri",
+    "test": "TestFinalMobileEnumMemberRenameLifecycleAndRequiredName",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri",
+    "test": "TestFinalMobileEnumMemberRenameOriginalJSON",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri",
+    "test": "TestFinalMobileEnumMemberRenameOriginalJSON/explicit",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri",
+    "test": "TestFinalMobileEnumMemberRenameOriginalJSON/implicit",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+    "test": "TestFinalLSPEnumMemberRenameActualProtocol",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+    "test": "TestFinalLSPEnumMemberRenameActualProtocol/explicit",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+    "test": "TestFinalLSPEnumMemberRenameActualProtocol/implicit_unicode",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+    "test": "TestFinalLSPEnumMemberRenameRefusals",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+    "test": "TestFinalLSPEnumMemberRenameRefusals/closed",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+    "test": "TestFinalLSPEnumMemberRenameRefusals/collision",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+    "test": "TestFinalLSPEnumMemberRenameRefusals/missing_version",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+    "test": "TestFinalLSPEnumMemberRenameRefusals/split_surrogate",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/lsp",
+    "test": "TestFinalLSPEnumMemberRenameRefusals/stale_version",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameAuthorizedImportClosure",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameCurrentCapability",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenamePreservesNativeSemantics",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenamePreservesNativeSemantics/explicit_declaration",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenamePreservesNativeSemantics/explicit_trivia_and_literal",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenamePreservesNativeSemantics/function_default_argument_alias",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenamePreservesNativeSemantics/hebrew_crlf",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenamePreservesNativeSemantics/implicit_trivia",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenamePreservesNativeSemantics/implicit_value",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenamePreservesNativeSemantics/no_op",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenamePreservesNativeSemantics/other_domain_and_value",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenamePreservesNativeSemantics/typed_list",
+    "cohort": "focused02"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic/collision",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic/comment",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic/contextual_keyword",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic/empty",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic/enum_name",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic/invalid_analysis_27947ba8",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic/invalid_analysis_76bd1bb5",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic/keyword",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic/leading_digit",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic/literal",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic/space",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameRefusalsAreAtomic/value_binding",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameSnapshotAndImportAuthority",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameSnapshotAndImportAuthority/closed",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameSnapshotAndImportAuthority/imported_declaration_readonly",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameSnapshotAndImportAuthority/same_version_different_bytes",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameSnapshotAndImportAuthority/split_surrogate",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameSnapshotAndImportAuthority/stale_version",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameSnapshotAndImportAuthority/unopened_uri",
+    "cohort": "service01"
+  },
+  {
+    "package": "github.com/electrikmilk/cherri/internal/language/service",
+    "test": "TestFinalEnumMemberRenameVersionedEditorProposal",
+    "cohort": "service01"
+  }
+]

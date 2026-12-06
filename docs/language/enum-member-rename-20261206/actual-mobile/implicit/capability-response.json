@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "method": "renameCapability",
+  "textDocument": {
+    "uri": "file:///enum-member-mobile-implicit.cherri",
+    "version": 31,
+    "sha256": "f4f858dfdb6abadf60e3b4531540406818beda8134fc60c38ca73963507ebc16"
+  },
+  "documents": [
+    {
+      "uri": "file:///enum-member-mobile-implicit.cherri",
+      "version": 31,
+      "text": "// 😀 שלום\r\nenum Mode{Ready,Done=\"done\"}\r\nlet a:Mode=.Ready\r\n",
+      "sha256": "f4f858dfdb6abadf60e3b4531540406818beda8134fc60c38ca73963507ebc16"
+    }
+  ],
+  "symbol": {
+    "uri": "file:///enum-member-mobile-implicit.cherri",
+    "name": "Ready",
+    "declaredName": "Ready",
+    "kind": "enumMember",
+    "range": {
+      "start": {
+        "line": 2,
+        "character": 12
+      },
+      "end": {
+        "line": 2,
+        "character": 17
+      }
+    },
+    "declaration": {
+      "ok": true,
+      "uri": "file:///enum-member-mobile-implicit.cherri",
+      "range": {
+        "start": {
+          "line": 1,
+          "character": 10
+        },
+        "end": {
+          "line": 1,
+          "character": 15
+        }
+      }
+    },
+    "renameMethod": "renameEnumMember"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "expected": "// 😀 שלום\r\nenum Mode{Available=\"wire-ready\",Done=\"done\"}\r\nlet a:Mode=.Available\r\n",
+  "original": "// 😀 שלום\r\nenum Mode{Ready=\"wire-ready\",Done=\"done\"}\r\nlet a:Mode=.Ready\r\n"
+}

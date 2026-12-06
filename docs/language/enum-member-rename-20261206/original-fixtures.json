@@ -1,0 +1,367 @@
+{
+  "schema": "cherri-enum-member-original-fixtures/1",
+  "implementationCommit": "6a9cbd4639e028b587aaa61811bc8997efffe28c",
+  "originalArtifacts": 72,
+  "artifacts": [
+    {
+      "path": "baseline01/fixtures/TestFinalEnumMemberRenameCurrentCapability/original-capability.json",
+      "bytes": 2335,
+      "sha256": "d1c4233f2b084e8a0e606ff16d77cbb4b8448b2d027c012e2084a3017019dc8c"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameCurrentCapability/original-capability.json",
+      "bytes": 2290,
+      "sha256": "c5938e07264f7cd093ec72525b910d31c40d60a71163cd2d9bb66f894b59ab00"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__explicit_declaration/complete-native-workflows.json",
+      "bytes": 4682,
+      "sha256": "44b98e31e4217acdf2d1a91dbbedb647b23c88589e94eef462e359195b01be58"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__explicit_declaration/proposal.json",
+      "bytes": 1791,
+      "sha256": "5f82c87d92c4ead82d7114d79cdfb605eb6a9f08cc4efad8c14e935868e856fe"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__explicit_trivia_and_literal/complete-native-workflows.json",
+      "bytes": 3336,
+      "sha256": "69dde105fda61b91ee72ba55deda65aad1a2ea5605ead868a3f89a9524aab6b7"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__explicit_trivia_and_literal/proposal.json",
+      "bytes": 1382,
+      "sha256": "baa8c536b45f80e978160470e2a44b05ba02da92e85ad41ef8673a4424da8d6c"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__hebrew_crlf/complete-native-workflows.json",
+      "bytes": 4700,
+      "sha256": "278197d5f863d6b056ed4fcd507a8e2b4b824a7d1aee4620c7a16251c9893234"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__hebrew_crlf/proposal.json",
+      "bytes": 1939,
+      "sha256": "5656bc414f7f1538b8356f9165a200c3f8d4420a4be8263b9a2e63083793d725"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__implicit_trivia/complete-native-workflows.json",
+      "bytes": 2904,
+      "sha256": "9ac28d544c630fc4d281e672a72a975643afbba84001956cefd12a8a665f0274"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__implicit_trivia/proposal.json",
+      "bytes": 1238,
+      "sha256": "12536220b1387fbeead91e5cbce8b228afc4ca0beda289807ef404bff0bc2e09"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__implicit_value/complete-native-workflows.json",
+      "bytes": 4662,
+      "sha256": "0d4b0a6390458d0dc7bdb7aaa1980d52cf18375574d5222a10d1c9b825bc9291"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__implicit_value/proposal.json",
+      "bytes": 1749,
+      "sha256": "4a5f1a1c3c8d0376c66b9ac9d7fb9e545e62e481f14773a1983f5cfa8396eac8"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__no_op/complete-native-workflows.json",
+      "bytes": 2904,
+      "sha256": "9ac28d544c630fc4d281e672a72a975643afbba84001956cefd12a8a665f0274"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__no_op/proposal.json",
+      "bytes": 245,
+      "sha256": "48bf61313ff107463056037c8a26c819c4c2c896f866f5a51bcdb39f312f7a46"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__other_domain_and_value/complete-native-workflows.json",
+      "bytes": 5878,
+      "sha256": "69c8c978baddbf8724939ae6315181c99275b5bb48bc8b40d0a24b0f9c78acc4"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__other_domain_and_value/proposal.json",
+      "bytes": 1585,
+      "sha256": "9c061510d3ad3dd71502d6fb59a9f1f8b98a4e3dc84eebe3ff75f0d8f57860c2"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameRefusalsAreAtomic__collision/refusal.json",
+      "bytes": 611,
+      "sha256": "885676847cb38d97b8c8dfb98d362d3e6a46ada9b7448a55cce50b2f5db074f1"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameRefusalsAreAtomic__comment/refusal.json",
+      "bytes": 613,
+      "sha256": "2e4c0eafb06a16a1acbd8d2f15aecb9b08506c55a2ca90ecea126dcc694cc341"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameRefusalsAreAtomic__contextual_keyword/refusal.json",
+      "bytes": 600,
+      "sha256": "a68472e11f077163a8c7080638eba3db7fb0e458aefc32f99893a558021caa28"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameRefusalsAreAtomic__empty/refusal.json",
+      "bytes": 592,
+      "sha256": "a566ad8d701eef2754df560610b6d01d38be4a8f5c1fde50c8dd5bd0b9ddb523"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameRefusalsAreAtomic__enum_name/refusal.json",
+      "bytes": 609,
+      "sha256": "227e8e7f23092ea630ca7ecd1cf6cb19d2a7c5f0c37ee0bacc655c0bcdbbdf85"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameRefusalsAreAtomic__invalid_analysis_27947ba8/refusal.json",
+      "bytes": 639,
+      "sha256": "31ad3f98b0f831787847c5b3d1c82184cd045b9bbeb3b12d414ca9575f9b1eba"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameRefusalsAreAtomic__invalid_analysis_76bd1bb5/refusal.json",
+      "bytes": 631,
+      "sha256": "24cde458f010798e15e7026854dcc9c582c6feaf1dc0c7b1c84e5b505caca337"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameRefusalsAreAtomic__keyword/refusal.json",
+      "bytes": 598,
+      "sha256": "532c9a4be7889634f5341ec9ec12df95f7a21b731eacaab12018e02892825264"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameRefusalsAreAtomic__leading_digit/refusal.json",
+      "bytes": 604,
+      "sha256": "3637c4213ad8a6410d3335fc888aa61ac305a236a0d23a1dda6829a28a8ee29e"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameRefusalsAreAtomic__literal/refusal.json",
+      "bytes": 614,
+      "sha256": "c600ba11be17ea6ea96e58b816f8153d86962b2ab4460d8f5fc6a70be8304077"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameRefusalsAreAtomic__space/refusal.json",
+      "bytes": 610,
+      "sha256": "59ac0df2fca136ee81f44707be15e8431a8d2911c15206ab7d382b29dfc80b61"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameRefusalsAreAtomic__value_binding/refusal.json",
+      "bytes": 609,
+      "sha256": "2c4e1cd02ecadadfd6ade3a375e582b2e5c74acb8ec49a73bd6e744cf6372dbe"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameSnapshotAndImportAuthority__closed/refusal.json",
+      "bytes": 625,
+      "sha256": "d86f531d68f0bad77162c01ce30f15045159d9bb82f88db43575235220436c59"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameSnapshotAndImportAuthority__imported_declaration_readonly/import-refusal.json",
+      "bytes": 3120,
+      "sha256": "5f24374cd34424cb08ab820ce3b62a5dd1e98335b83be8752eb117dbb181d1e8"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameSnapshotAndImportAuthority__same_version_different_bytes/refusal.json",
+      "bytes": 601,
+      "sha256": "cf27cdf691a222119f14bf300793a1f42280aa7c18247cb82e743dbf32498001"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameSnapshotAndImportAuthority__split_surrogate/refusal.json",
+      "bytes": 595,
+      "sha256": "dfb0df45e0eee1ed0586915c0eecd185c65098d5d6008962842c44e2f553ac54"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameSnapshotAndImportAuthority__stale_version/refusal.json",
+      "bytes": 606,
+      "sha256": "2c527493a72ab57eb5c2c71c072829254f824b7f4138bf54f04b0513cd48f9b4"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameSnapshotAndImportAuthority__unopened_uri/refusal.json",
+      "bytes": 617,
+      "sha256": "4a035d13d8fd09904de0eb9f8ec1fb113dc80991d0d9651dc75a813af2c3afe9"
+    },
+    {
+      "path": "service01/fixtures/TestFinalEnumMemberRenameVersionedEditorProposal/versioned-proposal.json",
+      "bytes": 2567,
+      "sha256": "c34454e69e1661ec9692b7e70c516baf0a3002811a3b836e2fb33f9275a4fee7"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalEnumMemberRenameAuthorizedImportClosure/authorized-closure.json",
+      "bytes": 3529,
+      "sha256": "4b7b047a2dfcca1a97b6e45bc338467ca8f6837781324371aaa5466a69c09395"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__function_default_argument_alias/complete-native-workflows.json",
+      "bytes": 31734,
+      "sha256": "92388035e0ae06c9aa8bdfbc7afefc42398e8dcb64f7cc3a1f989e1902788cc8"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__function_default_argument_alias/proposal.json",
+      "bytes": 2553,
+      "sha256": "4da68650c99b7823cd63ef92da972c54dcaa6c8b641500dfd6a31558ab1a461a"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__typed_list/complete-native-workflows.json",
+      "bytes": 3266,
+      "sha256": "62e6035def49540ce72bcad44f3732b765b8b72cab953c23d518f9c557078b86"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalEnumMemberRenamePreservesNativeSemantics__typed_list/proposal.json",
+      "bytes": 1803,
+      "sha256": "e96301c8930033f7ce0d403697dc979cb4bd424778d9f4635aa84a7803960743"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameActualProtocol__explicit/request.original.bin",
+      "bytes": 767,
+      "sha256": "755c2ccc881fb27a5195b7201b682e25acfb4cf412811cddbeddaa9bbd84bce1"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameActualProtocol__explicit/response.original.bin",
+      "bytes": 1245,
+      "sha256": "da88b1c99da13cff70c4a2473723d071365c4c5a1df0023f2ae47d2d88dc4ba9"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameActualProtocol__explicit/response.original.json",
+      "bytes": 2343,
+      "sha256": "5f6fd903bf7fcab3c53e32eb63de6962456e2d3662c9f795f38f9f3fd738034a"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameActualProtocol__implicit_unicode/request.original.bin",
+      "bytes": 790,
+      "sha256": "90aa2cd5111179c44e63b4d9a5a3c1ed49db96818d5236aebb92cb2110d9913b"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameActualProtocol__implicit_unicode/response.original.bin",
+      "bytes": 1265,
+      "sha256": "5c1766cb01184430d075c5c4791d71312a40fc47eb33499def3f7ebbf5563cb8"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameActualProtocol__implicit_unicode/response.original.json",
+      "bytes": 2363,
+      "sha256": "388f1897309c46c0b8ff33ccef2c35e8ed65cb8055d9edb997169dbec3107c64"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__closed/request.original.bin",
+      "bytes": 710,
+      "sha256": "db937a437ce270631aa64c2c2f3e2fc0deb96c87e1e3fd0b2aa98e4885c65012"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__closed/response.original.bin",
+      "bytes": 686,
+      "sha256": "5e5f16195149a8d5c5270015901b88e2c87628cf23c9a3f1f9eef9596ebe27e1"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__closed/response.original.json",
+      "bytes": 1010,
+      "sha256": "6525ca396822c4cb48308df6a8d0192b74448624744ce6036c57ae7733652437"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__collision/request.original.bin",
+      "bytes": 557,
+      "sha256": "65632fcb11819ea9bf2cb65f010e29aee1a7af4c091b6634b7aa1ff6a44171b4"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__collision/response.original.bin",
+      "bytes": 709,
+      "sha256": "c94badba8ecf1efa8d5e5abaf0964414d6a18e080df23aa627caba0243820c8a"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__collision/response.original.json",
+      "bytes": 1032,
+      "sha256": "9a971315c4e37f5786741205141c7c5b685959b27288d70227869faab99f03fc"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__missing_version/request.original.bin",
+      "bytes": 550,
+      "sha256": "6f183e31bdad8d25572f3903fcd2d41b74777c44240747212c163987af7003f0"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__missing_version/response.original.bin",
+      "bytes": 672,
+      "sha256": "d1115acd288f9ef005d57f256077c95ca1e70e3ae70288a118e9254d1d7340ae"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__missing_version/response.original.json",
+      "bytes": 996,
+      "sha256": "2613699c61145c405794dde8c7b3cee70ca0286afab3236ce43636bb4768df8e"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__split_surrogate/request.original.bin",
+      "bytes": 561,
+      "sha256": "9d917aa6bb77f5ee0af3a9c0ed87b38c6194c0835dae745ebdddf2ef31a73dc2"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__split_surrogate/response.original.bin",
+      "bytes": 686,
+      "sha256": "5e5f16195149a8d5c5270015901b88e2c87628cf23c9a3f1f9eef9596ebe27e1"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__split_surrogate/response.original.json",
+      "bytes": 1010,
+      "sha256": "6525ca396822c4cb48308df6a8d0192b74448624744ce6036c57ae7733652437"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__stale_version/request.original.bin",
+      "bytes": 562,
+      "sha256": "1e89072f6d89875929f0d7a54e58ea60a860ff68ab03d7260bf065561be69f8b"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__stale_version/response.original.bin",
+      "bytes": 703,
+      "sha256": "4fab932d7062a54d7d9327207ea8dbdcfd003a5de0ec5a440815cecb0f795959"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalLSPEnumMemberRenameRefusals__stale_version/response.original.json",
+      "bytes": 1026,
+      "sha256": "a37307c9a2b26af2ed298fb7a560485d8d2867b8e33d52073764591fa8e40938"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalMobileEnumMemberRenameLifecycleAndRequiredName/refusals.json",
+      "bytes": 863,
+      "sha256": "a0dcbaa9520e3039ab701fe515023db070ae473bcab7466bfcf5eea4da1b882d"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalMobileEnumMemberRenameOriginalJSON__explicit/capability-request.json",
+      "bytes": 273,
+      "sha256": "d64a6003c00702d198e575a9777382c0c7bb084a73402ebf2d4f61df59faa810"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalMobileEnumMemberRenameOriginalJSON__explicit/capability-response.json",
+      "bytes": 1165,
+      "sha256": "f52de5ae7da6174bd3776f9a448b0e2ade88202f83e5f5e805695a85d4ef3399"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalMobileEnumMemberRenameOriginalJSON__explicit/rename-request.json",
+      "bytes": 299,
+      "sha256": "66afe2ab7f8d94811547ac3439168feb8dd4202dff1f9ea4edc239aed100bfe1"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalMobileEnumMemberRenameOriginalJSON__explicit/rename-response.json",
+      "bytes": 1544,
+      "sha256": "1fdcc34f181f70a1b2e4ab9f640772b4b5a6d521019f8126b9973eee8fc6670f"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalMobileEnumMemberRenameOriginalJSON__explicit/source.json",
+      "bytes": 227,
+      "sha256": "2eab28b192774f19e33e8d0a6c714ab306fca17c2248f9e60ddff99350ffc97a"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalMobileEnumMemberRenameOriginalJSON__implicit/capability-request.json",
+      "bytes": 273,
+      "sha256": "22109010a5917dd514c49be20f02ce2af95050e41c5fae9048fe54033ac39deb"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalMobileEnumMemberRenameOriginalJSON__implicit/capability-response.json",
+      "bytes": 1150,
+      "sha256": "12a69ef0c3707dfcbc539ce8038940325344ebcc7c027f47ef393765ab44f941"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalMobileEnumMemberRenameOriginalJSON__implicit/rename-request.json",
+      "bytes": 299,
+      "sha256": "614498f14b4a8e9bd55bcedcf387e9f97dcd590ac3737ba9befe48270959557c"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalMobileEnumMemberRenameOriginalJSON__implicit/rename-response.json",
+      "bytes": 1534,
+      "sha256": "42daa0310973d0d8b3f3cb92f4d1a8e296c52e60b7b1aa749980abee820e7b74"
+    },
+    {
+      "path": "focused02/fixtures/TestFinalMobileEnumMemberRenameOriginalJSON__implicit/source.json",
+      "bytes": 207,
+      "sha256": "f5d2e3a0c4d5376dcdb84f8e66b246147a468dc6d34bbd0e6f590f6adf51c058"
+    }
+  ]
+}
