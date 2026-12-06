@@ -614,3 +614,53 @@ extension NativeCrossScopeSourceEditingUITests {
         attach("Actual reference navigation and one source undo redo")
     }
 }
+
+extension NativeCrossScopeSourceEditingUITests {
+    func testActualSourceHistoryMenuRemainsAvailableAcrossToolbarChanges() throws {
+        original = "let value=1\nlet other=value"
+        try prepareDocument(hebrew: false)
+
+        // Use the shipped source edit and its existing native undo manager.
+        // No symbol search, compiler call or application-state injection is needed.
+        try button("clearEditorButton").tap()
+        let confirmation = app.alerts["Clear Document?"].buttons["Clear Document"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        XCTAssertTrue(confirmation.isEnabled && confirmation.isHittable)
+        confirmation.tap()
+        try expectSource("")
+        try history("undoSourceButton", expected: original)
+
+        // The retained iOS 27 failure moved Options out of overflow while its
+        // enabled Redo row was already open. Require the real toolbar anchor.
+        let options = app.navigationBars.descendants(matching: .any)
+            .matching(identifier: "workspaceOptionsButton")
+        XCTAssertTrue(wait(8) { self.visible(options) != nil })
+        let anchor = try XCTUnwrap(visible(options))
+        XCTAssertEqual(anchor.label, "Options")
+        XCTAssertTrue(anchor.isEnabled && anchor.isHittable)
+        anchor.tap()
+
+        let query = app.descendants(matching: .any).matching(identifier: "redoSourceButton")
+        XCTAssertTrue(wait(8) { self.visible(query) != nil })
+        let redo = try XCTUnwrap(visible(query))
+        XCTAssertEqual(redo.label, "Redo Source Edit")
+        XCTAssertTrue(redo.isEnabled && redo.isHittable)
+        try expectSource(original)
+        attach("Actual pinned history menu before native toolbar settling")
+
+        // This is a persistence assertion, not extra time for a missing control.
+        // The original failure removed the already-visible row after about 3 s.
+        let disappears = XCTNSPredicateExpectation(
+            predicate: NSPredicate { _, _ in !query.firstMatch.exists }, object: nil)
+        disappears.isInverted = true
+        XCTAssertEqual(XCTWaiter.wait(for: [disappears], timeout: 6), .completed,
+                       "The open source-history menu must retain its Redo control")
+        let retained = try XCTUnwrap(visible(query))
+        XCTAssertEqual(retained.label, "Redo Source Edit")
+        XCTAssertTrue(retained.isEnabled && retained.isHittable)
+        attach("Actual pinned history menu retained before Redo")
+        retained.tap()
+        try expectSource("")
+        XCTAssertTrue(wait { !self.app.staticTexts["compiledStatusText"].exists })
+    }
+}

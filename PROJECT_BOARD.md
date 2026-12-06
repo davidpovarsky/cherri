@@ -770,3 +770,12 @@ Recovered the original function-map consumer and its retained two-method failing
 ### Compiler performance qualification — 2026-12-06
 
 Source 86516254 with test-only correction efbbca1c preserves all measured workflow graphs and 29 focused methods. Original paired same-Go measurements show audit CLI 42.182→36.395ms, embedded Legacy 28.202→16.178ms, and nested V2 22.850→17.045ms. Startup improvement is uncertain and audit peak RSS increased 192 KiB. See docs/compiler-performance.md and its sanitized sample/qualification artifacts. Full product/Apple integration remains separate.
+
+
+## Native source history toolbar anchoring — 2026-12-06
+
+Actual iOS 27 References acceptance03 reached exact source navigation, edit and Undo. Its enabled Redo row disappeared when UIKit moved Options from its overflow submenu into the navigation bar; stable ToolbarItem IDs alone did not prevent this. Preserve that failed receipt and its AX/video. The pinned CodeEditor updates selection only when needed, and the navigation reveal is once per navigation ID; no focus defect is established.
+
+The Options ToolbarItem now uses the system topBarPinnedTrailing placement on iOS 27, with the original topBarTrailing fallback for earlier versions. Apple documents this placement as retaining the item's trailing anchor while other items move into overflow. The existing native Menu, identifiers, labels, bindings, undo manager and all original test assertions stay intact. A new small UI test uses the original Clear Source/Undo/Redo path and requires the visible Redo row to persist for six seconds before activation. This targets the observed relocation without replaying symbol search. Source prepared for the root owner's combined native build and actual UI qualification; no new runtime acceptance is claimed here.
+
+References: https://developer.apple.com/documentation/updates/swiftui and the exact installed iPhoneSimulator27.0 SwiftUI interface.

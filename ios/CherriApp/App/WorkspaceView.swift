@@ -235,7 +235,7 @@ struct WorkspaceView: View {
 
             // Preserve the native menu's identity while editor history changes
             // and UIKit moves individual controls into or out of its overflow.
-            ToolbarItem(id: "workspace.options", placement: .topBarTrailing) {
+            ToolbarItem(id: "workspace.options", placement: sourceOptionsPlacement) {
                 Menu {
                     Button { sourceEditor.undo() } label: {
                         Label("Undo Source Edit", systemImage: "arrow.uturn.backward")
@@ -375,6 +375,15 @@ struct WorkspaceView: View {
             guard !Task.isCancelled else { return }
             await build(signed: false, liveBuild: true)
         }
+    }
+
+    private var sourceOptionsPlacement: ToolbarItemPlacement {
+        // The source-history menu must keep its native anchor when iOS moves
+        // neighboring actions into or out of the toolbar overflow menu.
+        if #available(iOS 27.0, *) {
+            return .topBarPinnedTrailing
+        }
+        return .topBarTrailing
     }
 
     private var displayMode: CherriWorkspaceDisplayMode {
