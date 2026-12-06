@@ -1,0 +1,5 @@
+#include '../Mail.cherri'
+// This text is a synthetic prior producer for wire qualification, not a Mail entity.
+const message = "synthetic Mail message input"
+// readAnchor has no native result; it must never be used as an input.
+const readAnchor = pureSetMailMessageRead(pureMailDescriptorSetMailMessageIsRead, message, false)

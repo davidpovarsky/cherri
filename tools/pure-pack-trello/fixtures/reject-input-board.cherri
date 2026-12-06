@@ -1,0 +1,2 @@
+#include '../trello.cherri'
+pureCreateTrelloList("List", ShortcutInput)

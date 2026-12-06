@@ -1,0 +1,49 @@
+// Opt-in WordPress authoring for unchanged Original Cherri.
+// Run verify_wordpress.py against the original unsigned output before publication.
+// Two explicit profiles share one native ID and the same 18 observed fields.
+// Native account choices, post types and formats remain supplied opaque strings.
+
+action 'wordpress.post' purePostToWordPress(
+    variable content: 'WFInput',
+    text ?title: 'Title',
+    text ?account: 'WFAccount',
+    text ?blog: 'Blog',
+    text ?postType: 'Type',
+    text ?format: 'Format',
+    text ?status: 'Status',
+    text ?categories: 'Categories',
+    text ?tags: 'Tags',
+    bool ?advanced: 'Advanced',
+    bool ?allowComments: 'AllowComments',
+    text ?slug: 'Slug',
+    text ?excerpt: 'Excerpt',
+    text ?date: 'Date',
+    text ?template: 'Template',
+    variable ?featuredImage: 'ThumbnailImage',
+    bool ?showCustomFields: 'ShowCustomFields',
+    &dictionary ?customFields: 'CustomFields'
+): variable
+
+action 'wordpress.post' purePostToWordPressReferences(
+    variable content: 'WFInput',
+    text ?title: 'Title',
+    text ?account: 'WFAccount',
+    text ?blog: 'Blog',
+    variable ?postType: 'Type',
+    variable ?format: 'Format',
+    variable ?status: 'Status',
+    variable ?categories: 'Categories',
+    variable ?tags: 'Tags',
+    bool ?advanced: 'Advanced',
+    bool ?allowComments: 'AllowComments',
+    text ?slug: 'Slug',
+    text ?excerpt: 'Excerpt',
+    text ?date: 'Date',
+    variable ?template: 'Template',
+    variable ?featuredImage: 'ThumbnailImage',
+    bool ?showCustomFields: 'ShowCustomFields',
+    &dictionary ?customFields: 'CustomFields'
+): variable
+
+// Original encoded-reference syntax preserves the explicit native empty array.
+#ref pureWordPressEmptyCustomFields eyJXRlNlcmlhbGl6YXRpb25UeXBlIjoiV0ZEaWN0aW9uYXJ5RmllbGRWYWx1ZSIsIlZhbHVlIjp7IldGRGljdGlvbmFyeUZpZWxkVmFsdWVJdGVtcyI6W119fQ==

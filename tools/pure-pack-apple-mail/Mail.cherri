@@ -1,0 +1,127 @@
+// Standalone Mail declarations for unchanged original Pure bcc009.
+// Pass the exact matching pureMailDescriptor constant as the first argument.
+// Every call requires a const identity binding so Pure emits its own fresh UUID.
+// Five native-void calls retain NO declared output. Their const names are unused
+// identity anchors only: verify_mail.py rejects every reference to those anchors.
+// Entity/recipient/array slots below accept prior native output references only;
+// synthetic compiler fixtures prove wire shape, not Mail entity/runtime validity.
+// Run verify_mail.py on every original unsigned artifact before publication.
+
+action 'com.apple.mail.ArchiveMessageIntent' pureArchiveMailMessages(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable messages: 'entities'
+): variable
+
+action 'com.apple.mail.ComposeMessageIntent' pureComposeMailDraft(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable ?to: 'to',
+    variable ?cc: 'cc',
+    variable ?bcc: 'bcc',
+    text ?subject: 'subject',
+    text ?body: 'body',
+    variable ?account: 'account',
+    variable ?attachments: 'attachments'
+): variable
+
+action 'com.apple.mail.DeleteDraftIntent' pureDeleteMailDrafts(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable drafts: 'entities'
+)
+
+action 'com.apple.mail.DeleteMessageIntent' pureDeleteMailMessages(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable messages: 'entities'
+): variable
+
+action 'com.apple.mail.ForwardMessageIntent' pureForwardMailMessage(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable message: 'target',
+    variable ?to: 'to',
+    variable ?cc: 'cc',
+    variable ?bcc: 'bcc',
+    text ?subject: 'subject',
+    text ?body: 'body',
+    variable ?account: 'account',
+    variable ?attachments: 'attachments'
+): variable
+
+action 'com.apple.mail.ReplyMessageIntent' pureReplyToMailMessage(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable message: 'target',
+    variable ?to: 'to',
+    variable ?cc: 'cc',
+    variable ?bcc: 'bcc',
+    text ?subject: 'subject',
+    text ?body: 'body',
+    variable ?account: 'account',
+    variable ?attachments: 'attachments',
+    bool ?replyAll: 'isReplyAll'
+): variable
+
+action 'com.apple.mail.SaveDraftIntent' pureSaveMailDraft(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable draft: 'target'
+): variable
+
+action 'com.apple.mail.SendDraftIntent' pureSendMailDraft(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable draft: 'target',
+    text ?scheduledAt: 'sendLaterDate'
+)
+
+action 'com.apple.mail.SendMail' pureSendMailMessage(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable to: 'to',
+    variable cc: 'cc',
+    variable bcc: 'bcc',
+    variable attachments: 'attachments',
+    text ?subject: 'subject',
+    text ?body: 'body',
+    variable ?account: 'account',
+    variable ?inReplyTo: 'inReplyTo'
+)
+
+action 'com.apple.mail.SetMailMessageIsRead' pureSetMailMessageRead(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable message: 'message',
+    bool read: 'read'
+)
+
+action 'com.apple.mail.UnsubscribeMessageIntent' pureUnsubscribeMailMessages(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable messages: 'messages'
+)
+
+action 'com.apple.mail.UpdateMessageIntent' pureUpdateMailMessages(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable messages: 'target',
+    bool ?read: 'isRead',
+    bool ?flagged: 'isFlagged',
+    bool ?junk: 'isJunk',
+    text ?flagColor: 'flagColor',
+    variable ?mailbox: 'mailbox'
+): variable
+
+// Dynamic flagColor is an attachment, while literal flags use the text profile.
+action 'com.apple.mail.UpdateMessageIntent' pureUpdateMailMessagesReferences(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable messages: 'target',
+    bool ?read: 'isRead',
+    bool ?flagged: 'isFlagged',
+    bool ?junk: 'isJunk',
+    variable ?flagColor: 'flagColor',
+    variable ?mailbox: 'mailbox'
+): variable
+
+#ref pureMailDescriptorArchiveMessageIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiQXJjaGl2ZU1lc3NhZ2VJbnRlbnQiLCJCdW5kbGVJZGVudGlmaWVyIjoiY29tLmFwcGxlLm1haWwiLCJOYW1lIjoiTWFpbCIsIlRlYW1JZGVudGlmaWVyIjoiMDAwMDAwMDAwMCJ9
+#ref pureMailDescriptorComposeMessageIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiQ29tcG9zZU1lc3NhZ2VJbnRlbnQiLCJCdW5kbGVJZGVudGlmaWVyIjoiY29tLmFwcGxlLm1haWwiLCJOYW1lIjoiTWFpbCIsIlRlYW1JZGVudGlmaWVyIjoiMDAwMDAwMDAwMCJ9
+#ref pureMailDescriptorDeleteDraftIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiRGVsZXRlRHJhZnRJbnRlbnQiLCJCdW5kbGVJZGVudGlmaWVyIjoiY29tLmFwcGxlLm1haWwiLCJOYW1lIjoiTWFpbCIsIlRlYW1JZGVudGlmaWVyIjoiMDAwMDAwMDAwMCJ9
+#ref pureMailDescriptorDeleteMessageIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiRGVsZXRlTWVzc2FnZUludGVudCIsIkJ1bmRsZUlkZW50aWZpZXIiOiJjb20uYXBwbGUubWFpbCIsIk5hbWUiOiJNYWlsIiwiVGVhbUlkZW50aWZpZXIiOiIwMDAwMDAwMDAwIn0=
+#ref pureMailDescriptorForwardMessageIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiRm9yd2FyZE1lc3NhZ2VJbnRlbnQiLCJCdW5kbGVJZGVudGlmaWVyIjoiY29tLmFwcGxlLm1haWwiLCJOYW1lIjoiTWFpbCIsIlRlYW1JZGVudGlmaWVyIjoiMDAwMDAwMDAwMCJ9
+#ref pureMailDescriptorReplyMessageIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiUmVwbHlNZXNzYWdlSW50ZW50IiwiQnVuZGxlSWRlbnRpZmllciI6ImNvbS5hcHBsZS5tYWlsIiwiTmFtZSI6Ik1haWwiLCJUZWFtSWRlbnRpZmllciI6IjAwMDAwMDAwMDAifQ==
+#ref pureMailDescriptorSaveDraftIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiU2F2ZURyYWZ0SW50ZW50IiwiQnVuZGxlSWRlbnRpZmllciI6ImNvbS5hcHBsZS5tYWlsIiwiTmFtZSI6Ik1haWwiLCJUZWFtSWRlbnRpZmllciI6IjAwMDAwMDAwMDAifQ==
+#ref pureMailDescriptorSendDraftIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiU2VuZERyYWZ0SW50ZW50IiwiQnVuZGxlSWRlbnRpZmllciI6ImNvbS5hcHBsZS5tYWlsIiwiTmFtZSI6Ik1haWwiLCJUZWFtSWRlbnRpZmllciI6IjAwMDAwMDAwMDAifQ==
+#ref pureMailDescriptorSendMail eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiU2VuZE1haWwiLCJCdW5kbGVJZGVudGlmaWVyIjoiY29tLmFwcGxlLm1haWwiLCJOYW1lIjoiTWFpbCIsIlRlYW1JZGVudGlmaWVyIjoiMDAwMDAwMDAwMCJ9
+#ref pureMailDescriptorSetMailMessageIsRead eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiU2V0TWFpbE1lc3NhZ2VJc1JlYWQiLCJCdW5kbGVJZGVudGlmaWVyIjoiY29tLmFwcGxlLm1haWwiLCJOYW1lIjoiTWFpbCIsIlRlYW1JZGVudGlmaWVyIjoiMDAwMDAwMDAwMCJ9
+#ref pureMailDescriptorUnsubscribeMessageIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiVW5zdWJzY3JpYmVNZXNzYWdlSW50ZW50IiwiQnVuZGxlSWRlbnRpZmllciI6ImNvbS5hcHBsZS5tYWlsIiwiTmFtZSI6Ik1haWwiLCJUZWFtSWRlbnRpZmllciI6IjAwMDAwMDAwMDAifQ==
+#ref pureMailDescriptorUpdateMessageIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiVXBkYXRlTWVzc2FnZUludGVudCIsIkJ1bmRsZUlkZW50aWZpZXIiOiJjb20uYXBwbGUubWFpbCIsIk5hbWUiOiJNYWlsIiwiVGVhbUlkZW50aWZpZXIiOiIwMDAwMDAwMDAwIn0=

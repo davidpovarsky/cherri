@@ -1,0 +1,3 @@
+#include '../Mail.cherri'
+@message = "synthetic mutable reference"
+const anchor = pureSetMailMessageRead(pureMailDescriptorSetMailMessageIsRead, @message, false)

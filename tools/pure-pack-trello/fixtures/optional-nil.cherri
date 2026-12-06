@@ -1,0 +1,9 @@
+#include '../trello.cherri'
+
+const board = pureCreateTrelloBoard("Board", nil)
+const list = pureCreateTrelloList("List", board, nil)
+const card = pureAddTrelloCard("Card", board, list, nil, nil, nil, "")
+const boards = pureGetTrelloItems(nil, nil, nil)
+const inactive = pureGetTrelloItems("Boards", board, list)
+const topList = pureCreateTrelloList("Top list", board, "Top")
+const bottomCard = pureAddTrelloCard("Bottom card", board, topList, "2026-12-06", "Bottom")

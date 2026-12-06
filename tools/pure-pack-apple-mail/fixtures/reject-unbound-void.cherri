@@ -1,0 +1,3 @@
+#include '../Mail.cherri'
+const message = "synthetic prior producer"
+pureSetMailMessageRead(pureMailDescriptorSetMailMessageIsRead, message, false)

@@ -1,0 +1,22 @@
+#include 'actions/calendar'
+#include '../Mail.cherri'
+// Synthetic wire inputs are not claimed to be native Mail entities.
+const messages = "synthetic message collection"
+const recipients = "synthetic recipient collection"
+const account = "synthetic account reference"
+const attachments = "synthetic attachments"
+const mailbox = "synthetic mailbox reference"
+const scheduled = date("2026-12-06T09:30:00Z")
+const label = "שלום 🧪"
+const outputArchiveMessageIntent = pureArchiveMailMessages(pureMailDescriptorArchiveMessageIntent, messages)
+const outputComposeMessageIntent = pureComposeMailDraft(pureMailDescriptorComposeMessageIntent, recipients, recipients, recipients, "שלום 🧪", "", account, attachments)
+const anchorDeleteDraftIntent = pureDeleteMailDrafts(pureMailDescriptorDeleteDraftIntent, messages)
+const outputDeleteMessageIntent = pureDeleteMailMessages(pureMailDescriptorDeleteMessageIntent, messages)
+const outputForwardMessageIntent = pureForwardMailMessage(pureMailDescriptorForwardMessageIntent, messages, recipients, recipients, recipients, "שלום 🧪", "", account, attachments)
+const outputReplyMessageIntent = pureReplyToMailMessage(pureMailDescriptorReplyMessageIntent, messages, recipients, recipients, recipients, "שלום 🧪", "", account, attachments, false)
+const outputSaveDraftIntent = pureSaveMailDraft(pureMailDescriptorSaveDraftIntent, messages)
+const anchorSendDraftIntent = pureSendMailDraft(pureMailDescriptorSendDraftIntent, messages, scheduled)
+const anchorSendMail = pureSendMailMessage(pureMailDescriptorSendMail, recipients, recipients, recipients, attachments, "שלום 🧪", "", account, messages)
+const anchorSetMailMessageIsRead = pureSetMailMessageRead(pureMailDescriptorSetMailMessageIsRead, messages, false)
+const anchorUnsubscribeMessageIntent = pureUnsubscribeMailMessages(pureMailDescriptorUnsubscribeMessageIntent, messages)
+const outputUpdateMessageIntent = pureUpdateMailMessages(pureMailDescriptorUpdateMessageIntent, messages, false, true, false, "red", mailbox)

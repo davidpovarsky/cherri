@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "missing-1": 1,
+    "missing-2": 1,
+    "missing-3": 1,
+    "missing-4": 1
+  },
+  "candidate": {
+    "full": 0,
+    "references": 0,
+    "optional": 0,
+    "explicit-empty": 0,
+    "original-header": 0,
+    "reject-content-literal": 1,
+    "reject-required-nil": 0,
+    "reject-global": 0,
+    "reject-mutable": 0,
+    "reject-picker-token": 0,
+    "reject-account-reference": 0,
+    "reject-control-reference": 0,
+    "reject-auto-empty": 0,
+    "reject-dict-number": 0,
+    "reject-control-number": 1,
+    "reject-dict-shape": 1,
+    "reject-picker-literal": 1,
+    "encoded-fields": 0
+  }
+}
