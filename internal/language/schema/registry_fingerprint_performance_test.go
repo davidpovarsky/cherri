@@ -97,7 +97,6 @@ func TestP15FingerprintOriginalWireParity(t *testing.T) {
 				PrimaryParameterID: value, CompilerConstruct: true, MacOnly: index%2 == 0, NonMacOnly: index%2 != 0,
 				MinVersion: version, MaxVersion: -version, EvidenceStatus: EvidenceStatus(value),
 				ScopedBlock: true, ScopedBlockOptional: true,
-				BlockSignature:   &ScopedBlockSignature{Inputs: []ScopedBlockInput{{TypeName: value, NativeReference: true}}, Invocation: value, Result: value},
 				PlatformVersions: map[string]PlatformVersionBounds{"z" + value: {MinVersion: value, MaxVersion: value}, "a": {MinVersion: "1", MaxVersion: "27.10"}},
 				AppIntent:        &AppIntentDescriptor{Name: value, BundleIdentifier: value, AppIntentIdentifier: value, TeamIdentifier: value},
 				StaticParameters: map[string]any{"z" + value: []any{value, false, []byte{0, 255}, map[string]any{"nested": value}}, "a": nil},
@@ -111,6 +110,25 @@ func TestP15FingerprintOriginalWireParity(t *testing.T) {
 			}
 			check(fmt.Sprintf("all fields %d/%g", index, version), []*ActionSchema{action})
 		}
+	}
+}
+
+// A non-null block-signature struct is outside the original native catalog
+// metadata encoder. Both algorithms must keep its exact refusal; do not turn a
+// synthetic hashing fixture into new catalog authority.
+func TestP15FingerprintUnsupportedBlockSignatureParity(t *testing.T) {
+	registry := DefaultRegistry()
+	action := &ActionSchema{CallableName: "synthetic", ScopedBlock: true, BlockSignature: &ScopedBlockSignature{Invocation: "once"}}
+	capture := func(run func()) (failure any) {
+		defer func() { failure = recover() }()
+		run()
+		return nil
+	}
+	original := capture(func() { registry.p15OriginalFingerprint([]*ActionSchema{action}) })
+	current := capture(func() { registry.computeFingerprint([]*ActionSchema{action}) })
+	const expected = "schema fingerprint: unsupported semantic metadata type schema.ScopedBlockSignature"
+	if fmt.Sprint(original) != expected || fmt.Sprint(current) != expected {
+		t.Fatalf("unsupported metadata refusal changed: original=%v current=%v", original, current)
 	}
 }
 
