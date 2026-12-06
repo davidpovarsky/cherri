@@ -1,0 +1,62 @@
+{
+  "acceptedIdentities": {
+    "count": 617,
+    "incrementalNotOneFullRun": true,
+    "methods": 13,
+    "strictCells": 480
+  },
+  "at": "2026-12-06T07:30:04.700584+00:00",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "decision": "ACCEPT_COMPONENT_SCOPE",
+  "findings": [],
+  "limits": [
+    "Component source authoring, strict import/serialization and local Apple metadata qualification only.",
+    "Named arrays accept qualified references or explicit empty arrays; nonempty literal entity/enum arrays are unqualified.",
+    "No Maps launch, provider action, navigation/location/entity-options query, device runtime, signing, integration, general56/179 CI or release acceptance."
+  ],
+  "parent": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "privacy": {
+    "credentialSignatureFindings": 0,
+    "derivedProjectionFidelityExact": true,
+    "privateOperationalFilesExcluded": true
+  },
+  "privateOriginalArchiveSHA256": "f6713c37d6824c75ec255a781d7bbd7754d413a24ef5c496e414272300b6b9fd",
+  "publicSourceArchiveSHA256": "7e58d0928f40bdc612baff858ddddf6fff05d189a8a3c0dcf29160c19673f76a",
+  "publication": "Ordinary isolated Draft permitted with source095 and reviewed public packet; private originals stay in original handoff custody. Existing source14 remain immutable; public qualification may reference this peer in a new packaging commit.",
+  "readerHistory": [
+    {
+      "finalReceiptAbsent": true,
+      "job": "job_9f1fbace3c49",
+      "phase": "01",
+      "result": "TIMEOUT"
+    },
+    {
+      "phase": "03",
+      "receipt": "2ba7ebc39f24d0869186315565a0d25e84bce377c6f75a279087b7dc35b52fdf",
+      "result": "RFC3339 variable fraction parser failed after shared-source verification"
+    },
+    {
+      "phase": "04",
+      "receipt": "d71f3648281428002c0cf1ba0f6d2fbdc1ce6f7a02539d856127484ebf45b946",
+      "result": "Reader strict-mode suffix incorrectly assumed pure; original source uses lossless"
+    },
+    {
+      "phase": "05",
+      "receipt": "545f52cb709a83662d42b4aad2bbcba7f0ff7617fcd89fda7c163c0b115e328f",
+      "result": "PASS after reader-only corrections; no source, compiler, native or test replay"
+    }
+  ],
+  "reviewScope": [
+    "Full new Maps factory, analyzer helper, thirteen test method bodies, metadata/carrier contracts, docs and complete shared patch reviewed by ROOT.",
+    "All fourteen current and Git source blobs match authenticated manifest; all six shared changes apply exactly from parent Git bytes; original four method bodies byte-identical.",
+    "All286 private archive members independently hash-verified; final public144 members verified as129 exact originals plus15 omission-only explicit projections.",
+    "Latest617 identities reconstructed independently from original raw event streams with full nanosecond timezone ordering; all PASS, thirteen current methods,480 full strict hybrid/lossless cells across both dialects and XML/binary.",
+    "Two original CLI Plists independently parsed and complete typed action arrays reconstructed against real native descriptors and original earlier UUID references. Five command exits0; both graph snapshots contain five genuine prior-producer edges.",
+    "Catalog610 independently typed-compared with original causal610 and all607 parent records; precisely three new actions and nine fields.",
+    "Real native03/04 evidence remains metadata and unqualified arrays respectively. Singleton array collapse and0 validity preserved; no speculative carrier support."
+  ],
+  "reviewerAgent": "agent-4d23f274d98447498018dd5e4b04da69",
+  "reviewerCompilerNativeOrTestExecutions": 0,
+  "schema": "cherri-independent-component-peer/1",
+  "sourceCommit": "095fa39e7e14d14f7a4fa53f544f4f6bc4b1b428"
+}
