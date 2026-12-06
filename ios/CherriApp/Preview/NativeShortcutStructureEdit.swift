@@ -53,6 +53,8 @@ struct NativeShortcutStructureEditor {
     private let mode: String
     private let sourceRequired: Bool
     private let origins: [Int: Origin]
+    private let parameterOnlyIndices: Set<Int>
+    private let parameterOnlyDeclarations: [Range<Int>]
     private let scopes: [[Frame]]
     private let ranges: [Int: Range<Int>]
     private let ordinary: Set<Int>
@@ -64,6 +66,8 @@ struct NativeShortcutStructureEditor {
         guard compiled.actualMode == "v2" || compiled.actualMode == "legacy",
               let map = compiled.previewSourceMap,
               map.supportsNativeSourceEditing, map.mode == compiled.actualMode,
+              let functionDeclarations = CherriPreviewFunctionOrigins.declarationRanges(
+                  in: map, source: compiled.sourceRequest.source),
               map.name == compiled.name,
               map.buildProfile == compiled.sourceRequest.buildProfile.rawValue,
               map.document == compiled.sourceRequest.document,
@@ -76,7 +80,9 @@ struct NativeShortcutStructureEditor {
                       mode: compiled.actualMode, origins: map.entries.map {
                           Origin(index: $0.actionIndex, identifier: $0.actionIdentifier,
                                  start: $0.callStart, end: $0.callEnd)
-                      }, sourceRequired: true)
+                       }, sourceRequired: true,
+                       parameterOnlyIndices: Set(map.entries.filter { $0.function != nil }.map(\.actionIndex)),
+                       parameterOnlyDeclarations: functionDeclarations)
     }
 
     /// Low-level graph planning with caller-supplied UTF-8 origins. Legacy
@@ -88,7 +94,8 @@ struct NativeShortcutStructureEditor {
     }
 
     private init(plist: Data, source: String, mode: String, origins: [Origin],
-                 sourceRequired: Bool) throws {
+                 sourceRequired: Bool, parameterOnlyIndices: Set<Int> = [],
+                 parameterOnlyDeclarations: [Range<Int>] = []) throws {
         let root = try Self.read(plist)
         let actions = try Self.actionArray(root)
         if let questions = root["WFWorkflowImportQuestions"] {
@@ -218,6 +225,8 @@ struct NativeShortcutStructureEditor {
         self.mode = mode
         self.sourceRequired = sourceRequired
         self.origins = unique
+        self.parameterOnlyIndices = parameterOnlyIndices
+        self.parameterOnlyDeclarations = parameterOnlyDeclarations
         self.scopes = scopes
         self.ranges = ranges
         self.ordinary = ordinary
@@ -226,7 +235,12 @@ struct NativeShortcutStructureEditor {
     }
 
     func canEdit(_ index: Int) -> Bool {
-        guard let range = ranges[index] else { return false }
+        guard let range = ranges[index],
+              parameterOnlyIndices.isDisjoint(with: range) else { return false }
+        if !parameterOnlyDeclarations.isEmpty {
+            guard let region = try? sourceRegion(index),
+                  !parameterOnlyDeclarations.contains(where: { $0.overlaps(region.range) }) else { return false }
+        }
         if range.count == 1, !ordinary.contains(index) { return false }
         if mode == "legacy", !sourceRequired {
             // Graph-only callers can reason about atomic native groups without

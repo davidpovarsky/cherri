@@ -115,6 +115,17 @@ struct CherriPreviewSourceMap: Codable, Sendable {
         let callStart: Int
         let callEnd: Int
         let parameters: [Parameter]
+        let function: FunctionOwner?
+
+        init(actionIndex: Int, actionIdentifier: String, callStart: Int, callEnd: Int,
+             parameters: [Parameter], function: FunctionOwner? = nil) {
+            self.actionIndex = actionIndex
+            self.actionIdentifier = actionIdentifier
+            self.callStart = callStart
+            self.callEnd = callEnd
+            self.parameters = parameters
+            self.function = function
+        }
     }
 
     let version: Int
