@@ -87,11 +87,18 @@ struct NativeShortcutPreview: View {
                 NativeSourceParameterBrowser(compiled: item.compiled, regions: item.regions,
                                              onSave: onSourceParameterEdit, direct: item.direct)
             }
-            .sheet(item: $wrapSelection) { item in
+            .sheet(item: $wrapSelection, onDismiss: {
+                NativeStructureWrapTrace.record("presentation-dismissed", selection: wrapSelection)
+            }) { item in
                 NativeStructureWrapSheet(selection: item) { request in
                     guard item.compilationID == compiled.id else { throw NativeStructureError.stale }
                     return try await onStructureWrap(item.actionIndex, request)
                 }
+                .onAppear { NativeStructureWrapTrace.record("sheet-appeared", selection: item) }
+                .onDisappear { NativeStructureWrapTrace.record("sheet-disappeared", selection: item) }
+            }
+            .onChange(of: wrapSelection?.id) { _, _ in
+                NativeStructureWrapTrace.record("selection-changed", selection: wrapSelection)
             }
             .alert(NativePreviewControlText.text("Confirm shortcut edit"), isPresented: $showStructureConfirmation) {
                 Button(NativePreviewControlText.text("Cancel"), role: .cancel) {
@@ -203,7 +210,10 @@ struct NativeShortcutPreview: View {
                             Section {
                                 ForEach(NativeStructureWrapRequest.Kind.allCases) { kind in
                                     Button(NativeStructureWrapText.text(kind.rawValue), systemImage: kind.symbol) {
-                                        wrapSelection = .init(compilationID: compiled.id, actionIndex: action.id, kind: kind)
+                                        let selection = NativeStructureWrapSheet.Selection(
+                                            compilationID: compiled.id, actionIndex: action.id, kind: kind)
+                                        NativeStructureWrapTrace.record("menu-action", selection: selection)
+                                        wrapSelection = selection
                                     }
                                     .accessibilityIdentifier("nativeWrap_\(kind.id)_\(action.id)")
                                 }
