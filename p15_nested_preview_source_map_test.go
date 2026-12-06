@@ -239,7 +239,7 @@ func TestNextNestedPreviewExcludedContexts(t *testing.T) {
 }
 
 func TestNextNestedPreviewRejectsInvalidVersions(t *testing.T) {
-	for _, version := range []any{-1, 3, 1.5, "2", true} {
+	for _, version := range []any{-1, 4, 1.5, "2", true} {
 		t.Run(fmt.Sprint(version), func(t *testing.T) {
 			var result = nextNestedPreviewRequest(t, "wait(2)\n", version, "v2", nil)
 			if result.OK || result.PlistBase64 != "" || result.PreviewSourceMap != nil || result.Error == "" {
