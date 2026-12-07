@@ -97,6 +97,8 @@ private final class DeliveredCodeEditorState: ObservableObject {
 
 private struct DeliveredCodeEditorFixture: View {
     @ObservedObject var state: DeliveredCodeEditorState
+    var includesParameterField = false
+    @State private var parameterDraft = "Unrelated native parameter"
 
     var body: some View {
         let delivery = CherriSourceSelectionDelivery(navigation: state.navigation,
@@ -133,6 +135,11 @@ private struct DeliveredCodeEditorFixture: View {
                         state.completed?(id, success)
                     }.frame(width: 0, height: 0)
                 }
+            if includesParameterField {
+                TextField("Parameter", text: $parameterDraft, axis: .vertical)
+                    .frame(height: 44)
+                    .accessibilityIdentifier("selectionDeliveryUnrelatedParameter")
+            }
         }.frame(width: 320, height: 240)
     }
 }
@@ -425,7 +432,11 @@ final class CherriSourceSelectionDeliveryTests: XCTestCase {
         try await exerciseOriginalEditor(reference: true)
     }
 
-    private func exerciseOriginalEditor(reference: Bool) async throws {
+    func testOriginalCodeEditorRevealsDefinitionBesideUnrelatedNativeParameterField() async throws {
+        try await exerciseOriginalEditor(reference: false, includesParameterField: true)
+    }
+
+    private func exerciseOriginalEditor(reference: Bool, includesParameterField: Bool = false) async throws {
         let source = "// " + String(repeating: "שלום 🌍 wrapped ", count: 80)
             + "\nlet target = \"value\"\n" + String(repeating: "// spacer\n", count: 70)
             + "show(target)\n"
@@ -433,7 +444,7 @@ final class CherriSourceSelectionDeliveryTests: XCTestCase {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let previous = scene.windows.first { $0.isKeyWindow }
         let window = UIWindow(windowScene: scene)
-        let host = UIHostingController(rootView: DeliveredCodeEditorFixture(state: state))
+        let host = UIHostingController(rootView: DeliveredCodeEditorFixture(state: state, includesParameterField: includesParameterField))
         window.rootViewController = host
         window.makeKeyAndVisible()
         defer {
@@ -447,6 +458,27 @@ final class CherriSourceSelectionDeliveryTests: XCTestCase {
         }, evaluatedWith: nil)
         await fulfillment(of: [ready], timeout: 5)
         let editor = try XCTUnwrap(state.editor)
+        if includesParameterField {
+            func selectableTextViews(in root: UIView) -> [UITextView] {
+                if let editor = root as? UITextView {
+                    return editor.isSelectable && editor.window != nil ? [editor] : []
+                }
+                return root.subviews.flatMap { selectableTextViews(in: $0) }
+            }
+            let parameterReady = expectation(for: NSPredicate { _, _ in
+                MainActor.assumeIsolated {
+                    selectableTextViews(in: host.view).contains {
+                        $0 !== editor && ($0.text ?? "") == "Unrelated native parameter"
+                    }
+                }
+            }, evaluatedWith: nil)
+            await fulfillment(of: [parameterReady], timeout: 5)
+            let candidates = selectableTextViews(in: host.view)
+            XCTAssertTrue(candidates.contains { $0 === editor })
+            XCTAssertTrue(candidates.contains {
+                $0 !== editor && ($0.text ?? "") == "Unrelated native parameter"
+            }, "The fixture must contain an actual additional selectable native field")
+        }
         state.position.selections = [NSRange(location: source.utf16.count, length: 0)]
         let atEnd = expectation(for: NSPredicate { _, _ in
             MainActor.assumeIsolated { editor.selectedRange.location == source.utf16.count }
