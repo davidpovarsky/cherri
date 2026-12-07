@@ -1152,6 +1152,52 @@ extension CherriEditorUITests {
         name.typeText("Available")
         let confirm = dialog.buttons["Rename"]
         XCTAssertTrue(confirm.isEnabled && confirm.isHittable)
+        // typeText can temporarily hide the software keyboard. The original
+        // recording shows this alert moving after the action frame was read.
+        // Require its real keyboard and action geometry to settle before the
+        // single touch; failure never falls through to a guessed coordinate.
+        let keyboard = app.keyboards.firstMatch
+        var stableGeometry: [CGRect]?
+        var stableSince: TimeInterval?
+        let minimumStableSeconds: TimeInterval = 0.35
+        let application: XCUIApplication = app
+        let settled = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard application.state == .runningForeground,
+                  application.alerts.matching(identifier: "Rename Symbol").count == 1,
+                  dialog.buttons.matching(identifier: "Rename").count == 1,
+                  application.keyboards.count == 1,
+                  name.value as? String == "Available",
+                  confirm.isEnabled && confirm.isHittable,
+                  keyboard.keys.firstMatch.exists && keyboard.keys.firstMatch.isHittable else {
+                stableGeometry = nil
+                stableSince = nil
+                return false
+            }
+            let geometry = [keyboard.frame, dialog.frame, confirm.frame, application.windows.firstMatch.frame]
+            let finite = geometry.allSatisfy { frame in
+                !frame.isEmpty && [frame.minX, frame.minY, frame.width, frame.height].allSatisfy { $0.isFinite }
+            }
+            guard finite, geometry[3].contains(geometry[0]),
+                  geometry[3].contains(geometry[1]), geometry[1].contains(geometry[2]),
+                  geometry[0].contains(keyboard.keys.firstMatch.frame),
+                  geometry[1].maxY <= geometry[0].minY else {
+                stableGeometry = nil
+                stableSince = nil
+                return false
+            }
+            let now = ProcessInfo.processInfo.systemUptime
+            if stableGeometry != geometry {
+                stableGeometry = geometry
+                stableSince = now
+                return false
+            }
+            return stableSince.map { now - $0 >= minimumStableSeconds } ?? false
+        }, object: nil)
+        let settlement = XCTWaiter.wait(for: [settled], timeout: 5)
+        guard settlement == .completed else {
+            XCTFail("The real keyboard, exact field value and native Rename action must settle before the one touch")
+            return
+        }
         // Xcode 27 resolves the system action label through conflicting legacy
         // Button / modern StaticText attributes, then treats this same alert as
         // an interruption and presses Cancel. Touch the exact observed native
@@ -1167,13 +1213,16 @@ extension CherriEditorUITests {
               dialog.buttons.matching(identifier: "Rename").count == 1,
               coordinates.allSatisfy({ $0.isFinite }),
               !actionFrame.isEmpty, !dialogFrame.isEmpty, !windowFrame.isEmpty,
-              dialogFrame.contains(actionFrame), windowFrame.contains(dialogFrame) else {
+              dialogFrame.contains(actionFrame), windowFrame.contains(dialogFrame),
+              name.value as? String == "Available",
+              stableGeometry == [keyboard.frame, dialogFrame, actionFrame, windowFrame] else {
             XCTFail("The exact native Rename action must have a finite frame inside its unique visible alert and application window")
             return
         }
         let actionReceipt: [String: Any] = [
             "schemaVersion": "1", "alert": "Rename Symbol", "action": "Rename",
-            "input": "native-action-center", "actionFrame": [
+            "input": "native-action-center", "keyboardGeometrySettled": true,
+            "minimumStableSeconds": minimumStableSeconds, "actionFrame": [
                 Double(actionFrame.minX), Double(actionFrame.minY),
                 Double(actionFrame.width), Double(actionFrame.height)],
             "alertContainedInWindow": true, "actionContainedInAlert": true,
