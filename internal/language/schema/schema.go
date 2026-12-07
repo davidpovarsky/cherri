@@ -40,6 +40,12 @@ type AppIntentDescriptor struct {
 	RequiresAppInstallation *bool  `json:"requiresAppInstallation,omitempty"`
 }
 
+// AcceptedFormMetadata describes an outer compile-time metadata container.
+// The action's existing builder validates its contents and the frontend's
+// binding rules. It does not declare a runtime attachment or pure literal:
+// explicitly authored native token leaves can remain inside a literal container.
+const AcceptedFormMetadata = "metadata"
+
 // ParameterSchema defines an argument accepted by an action.
 type ParameterSchema struct {
 	ID             string         `json:"id"`

@@ -9979,7 +9979,7 @@ func initDefaultRegistry() *Registry {
 					TypeName: "AnyContent",
 					RawType: "variable",
 					Optional: true,
-					AcceptedForms: []string{"attachment(output)", "attachment(variable)"},
+					AcceptedForms: []string{"metadata"},
 					WireKey: "WFContentItemFilter",
 					Codec: "token",
 					Variadic: false,

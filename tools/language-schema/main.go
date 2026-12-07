@@ -46,16 +46,17 @@ type LegacyAction struct {
 }
 
 type LegacyParameter struct {
-	Name       string   `json:"name"`
-	Key        string   `json:"key"`
-	Type       string   `json:"type"`
-	Optional   bool     `json:"optional"`
-	Reference  bool     `json:"reference,omitempty"`
-	Literal    bool     `json:"literal,omitempty"`
-	Default    *string  `json:"default"`
-	Enum       string   `json:"enum"`
-	EnumValues []string `json:"enumValues"`
-	Infinite   bool     `json:"infinite"`
+	Name                string   `json:"name"`
+	Key                 string   `json:"key"`
+	Type                string   `json:"type"`
+	Optional            bool     `json:"optional"`
+	Reference           bool     `json:"reference,omitempty"`
+	Literal             bool     `json:"literal,omitempty"`
+	CompileTimeMetadata bool     `json:"compileTimeMetadata,omitempty"`
+	Default             *string  `json:"default"`
+	Enum                string   `json:"enum"`
+	EnumValues          []string `json:"enumValues"`
+	Infinite            bool     `json:"infinite"`
 }
 
 type LegacyAppIntent struct {
@@ -298,6 +299,9 @@ func validateCatalogFacts(catalog *LegacyCatalog) error {
 				return fmt.Errorf("action %q has duplicate parameter label %q", action.Name, p.Name)
 			}
 			labels[p.Name] = true
+			if p.CompileTimeMetadata && (p.Type != "variable" || p.Literal || p.Reference || p.Infinite || p.Enum != "") {
+				return fmt.Errorf("action %q parameter %q has an incompatible compile-time metadata declaration", action.Name, p.Name)
+			}
 			codec := effectiveParameterCodec(p)
 			if !backend.IsRegisteredParameterCodec(codec) {
 				return fmt.Errorf("action %q parameter %q uses unregistered codec %q", action.Name, p.Name, codec)
@@ -596,6 +600,12 @@ func loadAppleEncodings() *AppleEncodingsData {
 }
 
 func determineAcceptedFormsAndEvidence(a *LegacyAction, p LegacyParameter, codec string, appleEnc *AppleEncodingsData) ([]string, string) {
+	if p.CompileTimeMetadata {
+		// This is a compiler input constraint, not a claim that Apple accepts
+		// arbitrary runtime attachments or that metadata leaves are pure literals.
+		// Keep the existing codec and original action-builder validation.
+		return []string{schema.AcceptedFormMetadata}, "EvidenceInferred"
+	}
 	if appleEnc != nil && a.ShortcutIdentifier != "" {
 		if params, ok := appleEnc.ActionParameters[a.ShortcutIdentifier]; ok {
 			for i := range params {

@@ -53,6 +53,9 @@ type parameterDefinition struct {
 	optional     bool
 	infinite     bool
 	literal      bool
+	// compileTimeMetadata describes an outer metadata container consumed by the
+	// existing action builder, not a generic runtime attachment or pure literal.
+	compileTimeMetadata bool
 }
 
 // actionArgument is a varValue value used to define collected argument values by the parser.

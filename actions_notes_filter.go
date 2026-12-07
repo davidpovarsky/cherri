@@ -23,7 +23,7 @@ func newNotesFilterAction() *actionDefinition {
 			requiresAppInstallation:   requiresAppInstallation(true),
 		},
 		parameters: []parameterDefinition{
-			{name: "filter", key: "WFContentItemFilter", validType: Variable, optional: true},
+			{name: "filter", key: "WFContentItemFilter", validType: Variable, optional: true, compileTimeMetadata: true},
 			{name: "sortBy", key: "WFContentItemSortProperty", validType: String, enum: "appleNotesFilterSortProperty", optional: true},
 			{name: "sortOrder", key: "WFContentItemSortOrder", validType: String, optional: true},
 			{name: "limitEnabled", key: "WFContentItemLimitEnabled", validType: Bool, optional: true},
