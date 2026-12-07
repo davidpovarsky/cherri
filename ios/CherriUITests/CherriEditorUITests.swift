@@ -1152,7 +1152,38 @@ extension CherriEditorUITests {
         name.typeText("Available")
         let confirm = dialog.buttons["Rename"]
         XCTAssertTrue(confirm.isEnabled && confirm.isHittable)
-        confirm.tap()
+        // Xcode 27 resolves the system action label through conflicting legacy
+        // Button / modern StaticText attributes, then treats this same alert as
+        // an interruption and presses Cancel. Touch the exact observed native
+        // action center; keep every result assertion and original bound below.
+        let actionFrame = confirm.frame
+        let dialogFrame = dialog.frame
+        let windowFrame = app.windows.firstMatch.frame
+        let coordinates = [actionFrame.minX, actionFrame.minY, actionFrame.width, actionFrame.height,
+                           dialogFrame.minX, dialogFrame.minY, dialogFrame.width, dialogFrame.height,
+                           windowFrame.minX, windowFrame.minY, windowFrame.width, windowFrame.height]
+        guard app.state == .runningForeground,
+              app.alerts.matching(identifier: "Rename Symbol").count == 1,
+              dialog.buttons.matching(identifier: "Rename").count == 1,
+              coordinates.allSatisfy({ $0.isFinite }),
+              !actionFrame.isEmpty, !dialogFrame.isEmpty, !windowFrame.isEmpty,
+              dialogFrame.contains(actionFrame), windowFrame.contains(dialogFrame) else {
+            XCTFail("The exact native Rename action must have a finite frame inside its unique visible alert and application window")
+            return
+        }
+        let actionReceipt: [String: Any] = [
+            "schemaVersion": "1", "alert": "Rename Symbol", "action": "Rename",
+            "input": "native-action-center", "actionFrame": [
+                Double(actionFrame.minX), Double(actionFrame.minY),
+                Double(actionFrame.width), Double(actionFrame.height)],
+            "alertContainedInWindow": true, "actionContainedInAlert": true,
+            "fallbackUsed": false, "attempts": 1,
+        ]
+        if let bytes = try? JSONSerialization.data(withJSONObject: actionReceipt, options: [.sortedKeys]),
+           let json = String(data: bytes, encoding: .utf8) {
+            print("[CHERRI_NATIVE_ALERT_ACTION] \(json)")
+        }
+        confirm.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         XCTAssertTrue(dialog.waitForNonExistence(timeout: 5))
         expectedSyntheticSource = expected
         XCTAssertTrue(waitForEditorValue(editor) {
