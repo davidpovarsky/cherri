@@ -1,0 +1,101 @@
+{
+  "startedAt": "2026-12-07T19:41:01.534652+00:00",
+  "owner": "agent-9fa04e096836498dacd4766a1cd25f94",
+  "conversation": "conv-11243ca6bb2d485eacb9f4d7ca21e6a5",
+  "sourceCommit": "190d1482edb4a4aa6bd4d2a4edaf5d3e7469b5be",
+  "reusedCoreSource": "4939c84014eb165ad7a47847ea970c74a604e0bd",
+  "device": "8EB54AA0-0BAB-44D2-9A2F-0A833F900157",
+  "sourceFiles": 357,
+  "productFiles": 119,
+  "buildReceiptSHA256": "8612abafb243f3b06bb8142b5d656be28d8fa6b3e79f90ddf84b2a95ef85d801",
+  "xctestrunOriginalSHA256": "23f3a4fe44d0b05dc32d28edde658e1e108967641a4a0d108486bf7c5d704e16",
+  "xctestrunModified": false,
+  "rebuild": false,
+  "selectedTargets": [
+    "CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+    "CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo"
+  ],
+  "perCaseTimeoutSeconds": 180,
+  "aggregateTimeoutSeconds": 600,
+  "originalControllerSHA256": "00c928add0f62bf4b65e9b911fcc56dd076d0bdc5ce98c3256b88679469aa70c",
+  "scope": "First actual execution of two additive Collection UI cases: Unicode Add/Remove and Cancel exactness; nested dictionary/list Add/Remove atomic Save and single Undo/Redo. No accepted eight Collection units,14 native units,Enum,E03 orReferences replay. Original180/600s limits and assertions unchanged. AcceptedCore4939 and old documentation inputs; currentc81 Core/docs/iPad/RTL/release separate.",
+  "admissionPolicy": "Existing owner directive: process counts diagnostic only; original disk/memory envelope retained, exact owned device/source/product enforced.",
+  "freshAdmission": {
+    "uidProcesses": 2190,
+    "uidLimit": 2666,
+    "freeDiskBytes": 31913562112,
+    "memoryFreePercent": 42
+  },
+  "stages": [
+    {
+      "name": "boot",
+      "exit": 0,
+      "at": "2026-12-07T19:41:02.385606+00:00"
+    },
+    {
+      "name": "bootstatus",
+      "exit": 0,
+      "at": "2026-12-07T19:41:07.516208+00:00"
+    }
+  ],
+  "argv": [
+    "/usr/bin/xcodebuild",
+    "-xctestrun",
+    "/Users/m1/caches/managed/derived/beb2b102f486f8b4420f60cc/Build/Products/CherriFinalNativeAcceptance_iphonesimulator27.0-arm64.xctestrun",
+    "-destination",
+    "platform=iOS Simulator,id=8EB54AA0-0BAB-44D2-9A2F-0A833F900157",
+    "-destination-timeout",
+    "60",
+    "-parallel-testing-enabled",
+    "NO",
+    "-jobs",
+    "1",
+    "-resultBundlePath",
+    "/Users/m1/builds/cherri-final-native-acceptance-af233cf2/evidence/continuation-11243ca6/native-ui14/Tests.xcresult",
+    "-collect-test-diagnostics",
+    "never",
+    "-test-timeouts-enabled",
+    "YES",
+    "-maximum-test-execution-time-allowance",
+    "180",
+    "-only-testing:CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+    "-only-testing:CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo",
+    "test-without-building"
+  ],
+  "pid": 40214,
+  "timedOut": false,
+  "exit": 0,
+  "finishedAt": "2026-12-07T19:45:51.055679+00:00",
+  "traceContainerExit": 0,
+  "sourceSelectionTraces": [],
+  "shutdownExit": 0,
+  "changedProducts": [],
+  "changedSource": [],
+  "xctestrunUnchanged": true,
+  "logSHA256": "719af2637388791a067c67f7a1edb962b7d871b17e5d8b15339c8c2f5da03787",
+  "outcomes": [
+    "Test Case '-[CherriUITests.NativeSourceParameterUITests testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact]' passed (103.950 seconds).",
+    "Test Case '-[CherriUITests.NativeSourceParameterUITests testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo]' passed (140.336 seconds)."
+  ],
+  "errors": [
+    "** TEST EXECUTE SUCCEEDED **"
+  ],
+  "exports": [
+    {
+      "name": "summary",
+      "exit": 0,
+      "stdoutSHA256": "e527c9fb0405c6c443cc59e22297a261c612dc97fd0155252be3c044f94f0ff1"
+    },
+    {
+      "name": "tests",
+      "exit": 0,
+      "stdoutSHA256": "aae82f31c7b382666d6d41e72de1061bdda4b1746abc73d3e72f8f34e426d8e5"
+    },
+    {
+      "name": "attachments",
+      "exit": 0,
+      "stdoutSHA256": "1db5a3544c115208d593962140d06901c3b52ba24cf6a9890edd8b6a70284920"
+    }
+  ],
+  "status": "PASS"
+}

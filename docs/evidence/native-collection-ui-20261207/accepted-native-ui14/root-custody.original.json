@@ -1,0 +1,25 @@
+{
+  "status": "PASS_ORIGINAL_CUSTODY_NATIVE_UI14",
+  "atUTC": "2026-12-07T19:57:43.030327+00:00",
+  "source": "190d1482edb4a4aa6bd4d2a4edaf5d3e7469b5be",
+  "core": "4939c84014eb165ad7a47847ea970c74a604e0bd",
+  "sourceHost": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "sourceRoot": "/Users/m1/builds/cherri-final-native-acceptance-af233cf2/evidence/continuation-11243ca6",
+  "originalFiles": 131,
+  "originalBytes": 8967562,
+  "allReadbackHashesExact": true,
+  "sourceManifestSHA256": "233c981ac52e449a34b8ef096499f0abd7ca05b03542d55b0982b4a9d78577d2",
+  "transferSHA256": "66455e400896eec1160291cdeb088987b6c72ca3927363c58cab957312694932",
+  "transferBytes": 9216000,
+  "uiReceiptSHA256": "a301bad9a7152b2c4634cdb9fa3cc025ec26f4d78a596b5b43acbf410174db42",
+  "buildReceiptSHA256": "8612abafb243f3b06bb8142b5d656be28d8fa6b3e79f90ddf84b2a95ef85d801",
+  "actualTestOutcomes": [
+    "Test Case '-[CherriUITests.NativeSourceParameterUITests testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact]' passed (103.950 seconds).",
+    "Test Case '-[CherriUITests.NativeSourceParameterUITests testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo]' passed (140.336 seconds)."
+  ],
+  "sourceAndProductsUnchanged": true,
+  "ownedSimulatorShutdownExit": 0,
+  "rootVisualReview": "PENDING",
+  "producerReruns": 0,
+  "fullNativeProductOrCurrentC81ReleaseAcceptance": false
+}

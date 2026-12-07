@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "at": "2026-12-07T19:37:25.919029+00:00",
+  "source": "190d1482edb4a4aa6bd4d2a4edaf5d3e7469b5be",
+  "returncode": 0,
+  "timedOut": false,
+  "seconds": 10.818,
+  "sourcePins": 357,
+  "changedInputs": [],
+  "productFiles": 119,
+  "logSHA256": "c71bc4d0423a9a333d363f147e0f982580603e80de3a2ccb89a4d2e78cb1cc02",
+  "sourcePinsSHA256": "59b092e3f86529dccae86aa5f7a4a39505395d11c16b73da3eaa254b0e8929bc",
+  "productsSHA256": "87068b159d7f10c33dbe56796bea657b4ae95b40563701dfc1b6cfa3974a1d47",
+  "reusedCoreSource": "4939c84014eb165ad7a47847ea970c74a604e0bd",
+  "scheme": "CherriFinalNativeAcceptance",
+  "selectedTests": [
+    "CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+    "CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo"
+  ],
+  "newCoreBuilds": 0,
+  "testExecutions": 0,
+  "plan": {
+    "workspace": "/Users/m1/builds/cherri-final-native-acceptance-af233cf2/source",
+    "workspace_lock_key": "d9a82467c58f8c9896f722cf.workspace.lock",
+    "project": "CherriFINALAcceptance",
+    "profile": "final-native-debug",
+    "job_key": "beb2b102f486f8b4420f60cc",
+    "package_key": "8efceeea3f2f95a96be68be9",
+    "derived": "/Users/m1/caches/managed/derived/beb2b102f486f8b4420f60cc",
+    "sources": "/Users/m1/caches/managed/sources/beb2b102f486f8b4420f60cc",
+    "packages": "/Users/m1/caches/managed/packages/8efceeea3f2f95a96be68be9"
+  },
+  "memoryFreePercentBefore": 43,
+  "freeDiskBeforeBytes": 31911010304,
+  "sourcePreparationReceiptSHA256": "4b5fa634362a1bf89acccef5b086c86675691e2193cc5410a2f23b826d2a32c7",
+  "scope": "Two additive Collection UI methods only. Existing native units, Enum, E03, References not rerun. Original Core4939 and old documentation inputs retained. Native UI acceptance awaits actual test execution; currentc81 Core/docs and iPad/RTL/release separate."
+}

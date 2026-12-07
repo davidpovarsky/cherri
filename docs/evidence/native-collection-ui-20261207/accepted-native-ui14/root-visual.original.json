@@ -1,0 +1,43 @@
+{
+  "status": "PASS_SCOPED_ACTUAL_COLLECTION_UI_REVIEW",
+  "atUTC": "2026-12-07T20:07:31.555097+00:00",
+  "source": "190d1482edb4a4aa6bd4d2a4edaf5d3e7469b5be",
+  "core": "4939c84014eb165ad7a47847ea970c74a604e0bd",
+  "originalCustodyReceiptSHA256": "3e2c33e45514ffec242c4562cca5528f4a687d5fc9c42b3aef128df033bf6d67",
+  "actualImagesViewedIndividually": [
+    {
+      "file": "EACCC6C5-A7F2-432E-B7B6-798F8877B437.png",
+      "sha256": "0de6a7732fc0e405d38f65e3b0779b879720b02a2fe8eb2ec8d86a77d4cea973",
+      "observed": "Actual native list contains Hebrew/cherry value and empty item, Remove/Add controls, original source expression; full RTL layout acceptance separate."
+    },
+    {
+      "file": "256696D7-F39F-4492-BE28-2F86CF6D4632.png",
+      "sha256": "c17e74b5ba5a38b7ba33d41399ca9d7b7ddcbb2042d2f77f62a3d1573b45a805",
+      "observed": "Cancel restores exact original settings dictionary/list and Compiled V2 three actions."
+    },
+    {
+      "file": "3D3E1233-2EBA-4A2B-A40C-38C855BACCFC.png",
+      "sha256": "8d34e04aaf0e3098fc2ec072e7464300ce6ffe333372f95dd0842628ac9ff844",
+      "observed": "Actual nested dictionary retains key2 empty literal after two Adds and one Remove."
+    },
+    {
+      "file": "560855E9-CD80-4929-8334-C437B8AC7153.png",
+      "sha256": "099b20df0bf87aa0823f76b13c2922ac02bf304b662ccabaa886a17700b20c0b",
+      "observed": "Actual Undo restores original first/second list; edited-document Ready state, no post-Undo compile claim."
+    },
+    {
+      "file": "7B646CEC-C85B-4595-BE9E-16D0DDB8216E.png",
+      "sha256": "65eb421c2d4ed8735e4b2286c8e443853bf6f9b5164720493909db91927ce02b",
+      "observed": "Actual Redo restores second plus key2 dictionary in code editor; Ready state, no post-Redo compile claim."
+    }
+  ],
+  "actualNativeTestResults": [
+    "PASS103.950s Unicode/AddRemove/Cancel",
+    "PASS140.336s nestedDictionaryList/Save/UndoRedo"
+  ],
+  "uiTestAssertionsAndSourceUnchanged": true,
+  "previousEightStaleDraftUnitResultsReused": true,
+  "staleCapturedClosureUIClaim": false,
+  "iPadFullRTLCurrentCoreOrReleaseClaim": false,
+  "producerReruns": 0
+}
