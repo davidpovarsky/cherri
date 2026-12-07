@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -12,9 +13,31 @@ import (
 	"howett.net/plist"
 )
 
+// semanticNativeClientVersionCompile uses the public compiler's complete natural
+// workflow output. The hybrid verifier preserves an imported header's absence,
+// so it intentionally omits natural defaults when no raw header was imported.
+func semanticNativeClientVersionCompile(src string, legacy bool) (map[string]any, error) {
+	mode := "v2"
+	if legacy {
+		mode = "legacy"
+	}
+	response := compileForMobileMode(src, "Native Version", mode, false)
+	if !response.OK {
+		return nil, fmt.Errorf("native client version compile: %s", response.Error)
+	}
+	if response.Mode != mode {
+		return nil, fmt.Errorf("native client version frontend changed: want %q, got %q", mode, response.Mode)
+	}
+	raw, err := base64.StdEncoding.DecodeString(response.PlistBase64)
+	if err != nil {
+		return nil, err
+	}
+	return decodeShortcutRawMap(raw)
+}
+
 func semanticNativeClientVersionFixture(t *testing.T, value string) (map[string]any, []byte) {
 	t.Helper()
-	root, err := compileHybridSource("#define from watch, search\nnothing()\n", true)
+	root, err := semanticNativeClientVersionCompile("#define from watch, search\nnothing()\n", true)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -46,7 +69,7 @@ func TestSemanticNativeClientVersionRoundTrip(t *testing.T) {
 				if value == versions["27"] && strings.Contains(response.Source, "nativeClientVersion") {
 					t.Fatalf("unchanged default acquired unnecessary metadata:\n%s", response.Source)
 				}
-				actual, err := compileHybridSource(response.Source, mode == "legacy")
+				actual, err := semanticNativeClientVersionCompile(response.Source, mode == "legacy")
 				if err != nil {
 					t.Fatalf("semantic source failed compilation: %v\n%s", err, response.Source)
 				}
@@ -78,7 +101,7 @@ func TestSemanticNativeClientVersionMetadataEdits(t *testing.T) {
 			if edited == response.Source {
 				t.Fatalf("missing editable natural workflow surface:\n%s", response.Source)
 			}
-			actual, err := compileHybridSource(edited, mode == "legacy")
+			actual, err := semanticNativeClientVersionCompile(edited, mode == "legacy")
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -121,7 +144,7 @@ func TestNativeClientVersionMigrationAndPrecedence(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			legacy := tc.header + "#define from watch, search\nnothing()\n"
-			want, err := compileHybridSource(legacy, true)
+			want, err := semanticNativeClientVersionCompile(legacy, true)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -132,7 +155,7 @@ func TestNativeClientVersionMigrationAndPrecedence(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			actual, err := compileHybridSource(v2, false)
+			actual, err := semanticNativeClientVersionCompile(v2, false)
 			if err != nil {
 				t.Fatalf("migrated source failed: %v\n%s", err, v2)
 			}
@@ -190,7 +213,7 @@ func TestNativeClientVersionRejectsNonliteral(t *testing.T) {
 	for _, value := range []string{"", "18.0", "null", "true", "{}", "\"18.0\" \"extra\"", "\"unterminated"} {
 		t.Run("legacy/"+value, func(t *testing.T) {
 			source := "#define nativeClientVersion " + value + "\nnothing()\n"
-			if root, err := compileHybridSource(source, true); err == nil || root != nil {
+			if root, err := semanticNativeClientVersionCompile(source, true); err == nil || root != nil {
 				t.Fatalf("invalid metadata reached native output: value=%q root=%v err=%v", value, root, err)
 			}
 			if migrated, err := MigrateSemanticLegacySourceToV2Strict(source); err == nil || migrated != "" {
@@ -227,7 +250,7 @@ func TestNativeClientVersionDoesNotChangeTargetBounds(t *testing.T) {
 				if mode == "v2" {
 					source = fmt.Sprintf("shortcut \"Native Version Target\" { minVersion: %q\nnativeClientVersion: %s }\nisCharging()\n", tc.target, nativeLiteral)
 				}
-				root, err := compileHybridSource(source, mode == "legacy")
+				root, err := semanticNativeClientVersionCompile(source, mode == "legacy")
 				if !tc.allowed {
 					if err == nil || root != nil {
 						t.Fatalf("native client string bypassed the OS target: root=%v err=%v", root, err)
