@@ -68,6 +68,8 @@ func TestCherri(t *testing.T) {
 			fmt.Print("\n")
 		}
 	}
+
+	runCanonicalV2CompilerFixtures(t)
 }
 
 func TestCherriNoSign(t *testing.T) {
