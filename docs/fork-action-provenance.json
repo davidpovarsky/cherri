@@ -6253,7 +6253,10 @@
         "actions_notes_filter.go",
         "actions_std.go",
         "apple_notes_filter_native_test.go",
-        "docs/apple-runtime/notes-filter-20261204.md"
+        "docs/apple-runtime/notes-filter-20261204.md",
+        "apple_notes_filter_metadata_capability_test.go",
+        "p10_catalog_metadata_contract_test.go",
+        "docs/language-v2/compile-time-metadata.md"
       ],
       "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
       "originalFirstForkCommit": "7b723d54878b9e2224d9aa7ab5ebbf952f9549c1",
@@ -6266,7 +6269,9 @@
         "The original implementation and corrected earlier failures are retained; no new filter engine and no native runtime replay."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [
+        "2026-12-07, implementation 30d6b3bea76a60033fbe28f44c66a6fb968cede2: expose compileTimeMetadata on the existing filter input and the typed metadata form, without changing native identifiers, token codec, builder, Legacy direct-const dictionary boundary or V2 binding refusals. Add actual metadata rejection controls alongside all six original catalog dimensions and retain sortOrder runtime-token proof. Original failing migration and cold-cache build failures remain retained."
+      ]
     },
     {
       "name": "deleteVoiceMemosFolders",
@@ -10263,6 +10268,27 @@
       "change": "Preserve optional descriptor absence, choose current Notes aliases only on complete original descriptor equality, retain unknown descriptors as raw, and connect Notes enum reference carriers to existing typed import/emit hooks. Other families and descriptor-free old forms retain their original route.",
       "evidence": "Original37descriptor fixtures,54failed-leaf repairs, new descriptor-corruption tests, affected opaque-enum controls,16strict fulltyped roots and4semantic wholegraphs; testdata/apple-notes-workflows-native/qualification.json.",
       "note": "No provider/user Notes operation, noApple workflow execution, no fullproduct orrelease acceptance."
+    },
+    {
+      "name": "Canonical compile-time metadata parameter capability",
+      "firstForkCommit": "30d6b3bea76a60033fbe28f44c66a6fb968cede2",
+      "locations": [
+        "action.go",
+        "actions_catalog.go",
+        "actions_notes_filter.go",
+        "internal/language/schema/schema.go",
+        "internal/language/schema/generated_registry.go",
+        "tools/language-schema/main.go",
+        "tools/language-schema/compile_time_metadata_test.go",
+        "p10_structural_roundtrip_test.go",
+        "p10_catalog_metadata_contract_test.go",
+        "apple_notes_filter_metadata_capability_test.go",
+        "docs/language-v2/compile-time-metadata.md"
+      ],
+      "reason": "The original717 catalog migration selected filterNotesNative.filter as a generic runtime variable because its existing compile-time input constraint was missing from canonical metadata. The original Notes builder correctly refused that value.",
+      "change": "Declare the single original filter slot as compileTimeMetadata and export acceptedForms metadata while retaining the existing token codec and inferred evidence status. Require actual dictionary/scalar runtime rejection controls, keep all six original parameter dimensions, and select a declared runtime-capable field for dynamic-token verification. No guard, analyzer, lowerer or fingerprint algorithm change.",
+      "evidence": "Original failed migration receipt aa024f9f077f72cf28a0df104ef806fe47e1a0a44899dbc7faaa287133883f2a, full report ea0431183e0964b7c9b94c04db537f0e58b93533da911386b1dcd105f7a5f107. Independent11-file source review c115bb9293c501567df5203a72ededfa071eed4d41d4a8f61b96e65dc5397e9f. Qualification receipt0a797267bdaa25ebe2bf81beb807dda0ccc1641e872227ad97db728f4d6066c3:161 distinct named passes; all716 other catalog objects exact;2,093 source pins stable; original failed parent PASS with1,434 captures/717 structural roundtrips. Full report d60eee9a902b3ffd1831f94d7c835adc3439c6347bdb2c05eb3d8ebeab0fe47f. Evidence root /mnt/development/cherri-continuous-catalog-integration-11243ca6/evidence/metadata-qualification02.",
+      "note": "Source/component/local-gate qualification only. The actual Linux binary records Go1.24.13 and base2260 plus reviewed dirty source; program/fixture pins are byte-exact to the implementation commit. Clean integrated S consumer packaging, hosted acceptance, native action/device/UI and release remain separate. Original60s cold-cache failure and20s transport-wrapper failure retained; continuation15.136s CLI/54.510s test build/31.623s gate preserved original limits. No Apple producer or broader Notes/Voice replay."
     }
   ]
 }
