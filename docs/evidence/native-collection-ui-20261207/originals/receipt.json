@@ -1,0 +1,32 @@
+{
+  "schema": "native-collection-authentic-ui-source-preparation/1",
+  "atUTC": "2026-12-07T18:56:33.224077+00:00",
+  "base": "b892b6987e9d1c960c510cfd0b570badbd70898f",
+  "branch": "continuous/native-collection-ui-11243ca6",
+  "source": "/mnt/development/projects/cherri-continuous-native-collection-ui-11243ca6/source",
+  "task": "1221204688178310",
+  "file": "ios/CherriUITests/NativeSourceParameterUITests.swift",
+  "beforeSHA256": "64f1be726ba66ccbfb317646df66cf1dba8fecbde767692d4421d082033aad66",
+  "afterSHA256": "2d157a1a475e09ecf6d4163b9a38085131bd1ffa5a46dba73ce69c5495c386bf",
+  "additionSHA256": "d1debe3e0e3beb16bf9c0e06bca32580b81b2d31f524c46e1f914b933ac0f48f",
+  "patchSHA256": "d26f091aa9562fd7d1da0db52fc671a57528b4d179fc07900c6ca32db693d132",
+  "originalFileReverseExact": true,
+  "existingTestBodiesAndHelpers": "All original bytes exact after removal of one contiguous addition before the class closing brace.",
+  "newMethods": [
+    "testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+    "testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo"
+  ],
+  "scope": "Real production UI controls/keyboard/source values, nested Add/Remove/Cancel/commit/UndoRedo; no injected callbacks or app-state/source hooks.",
+  "nativeStaleCallbackClaim": false,
+  "runtime": "NOT_RUN",
+  "build": "NOT_RUN",
+  "rootOwnsBuildRuntimeAcceptance": true,
+  "schemeChange": false,
+  "productionChanges": false,
+  "compilerChanges": false,
+  "old8UnitReplay": false,
+  "limits": [
+    "Source candidate needs independent root review and actual Apple execution.",
+    "Current-draft continuity after a real scalar edit is covered; deterministic stale captured-closure rejection is not simulated."
+  ]
+}

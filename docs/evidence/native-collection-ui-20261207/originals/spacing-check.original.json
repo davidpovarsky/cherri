@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "/mnt/development/projects/cherri-continuous-native-collection-ui-11243ca6/source",
+    "diff",
+    "--check",
+    "--",
+    "ios/CherriUITests/NativeSourceParameterUITests.swift"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": ""
+}
