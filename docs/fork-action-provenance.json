@@ -6267,6 +6267,110 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "deleteVoiceMemosFolders",
+      "identifier": "com.apple.VoiceMemos.DeleteFolder",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_voicememos_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_voicememos_reference_args.go",
+        "apple_voicememos_workflows_native_test.go",
+        "testdata/apple-voicememos-workflows-native",
+        "docs/apple-runtime/voicememos-workflows-20261207.md"
+      ],
+      "firstForkCommit": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "change": "Add the original public Voice Memos intent through the shared canonical factory, preserving exact native descriptor fields, required entity references, original collection states, no-output contract and declared platform exclusions.",
+      "reason": "Independent installed Apple metadata, ToolKit registration and an original finite native parameter observation qualify this missing public callable.",
+      "evidence": "testdata/apple-voicememos-workflows-native/README.md and pinned originals; docs/apple-runtime/voicememos-workflows-20261207.md records four descriptors/four helpers/fourteen native states, eight focused parents, original C0 checks, sixteen full typed-root CLI and four semantic comparisons.",
+      "notes": [
+        "The four call names and exact native IDs are absent from the observed upstream source baseline; local API labels do not alter native identifiers or parameter keys.",
+        "All prior 713 catalog objects remain exact; native specimen export and Apple action/device/UI execution are not accepted by metadata or compiler success."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "deleteVoiceMemos",
+      "identifier": "com.apple.VoiceMemos.DeleteRecording",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_voicememos_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_voicememos_reference_args.go",
+        "apple_voicememos_workflows_native_test.go",
+        "testdata/apple-voicememos-workflows-native",
+        "docs/apple-runtime/voicememos-workflows-20261207.md"
+      ],
+      "firstForkCommit": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "change": "Add the original public Voice Memos intent through the shared canonical factory, preserving exact native descriptor fields, required entity references, original collection states, no-output contract and declared platform exclusions.",
+      "reason": "Independent installed Apple metadata, ToolKit registration and an original finite native parameter observation qualify this missing public callable.",
+      "evidence": "testdata/apple-voicememos-workflows-native/README.md and pinned originals; docs/apple-runtime/voicememos-workflows-20261207.md records four descriptors/four helpers/fourteen native states, eight focused parents, original C0 checks, sixteen full typed-root CLI and four semantic comparisons.",
+      "notes": [
+        "The four call names and exact native IDs are absent from the observed upstream source baseline; local API labels do not alter native identifiers or parameter keys.",
+        "All prior 713 catalog objects remain exact; native specimen export and Apple action/device/UI execution are not accepted by metadata or compiler success."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openVoiceMemosFolder",
+      "identifier": "com.apple.VoiceMemos.OpenFolder",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_voicememos_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_voicememos_reference_args.go",
+        "apple_voicememos_workflows_native_test.go",
+        "testdata/apple-voicememos-workflows-native",
+        "docs/apple-runtime/voicememos-workflows-20261207.md"
+      ],
+      "firstForkCommit": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "change": "Add the original public Voice Memos intent through the shared canonical factory, preserving exact native descriptor fields, required entity references, original collection states, no-output contract and declared platform exclusions.",
+      "reason": "Independent installed Apple metadata, ToolKit registration and an original finite native parameter observation qualify this missing public callable.",
+      "evidence": "testdata/apple-voicememos-workflows-native/README.md and pinned originals; docs/apple-runtime/voicememos-workflows-20261207.md records four descriptors/four helpers/fourteen native states, eight focused parents, original C0 checks, sixteen full typed-root CLI and four semantic comparisons.",
+      "notes": [
+        "The four call names and exact native IDs are absent from the observed upstream source baseline; local API labels do not alter native identifiers or parameter keys.",
+        "All prior 713 catalog objects remain exact; native specimen export and Apple action/device/UI execution are not accepted by metadata or compiler success."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "selectVoiceMemo",
+      "identifier": "com.apple.VoiceMemos.SelectRecording",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_voicememos_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_voicememos_reference_args.go",
+        "apple_voicememos_workflows_native_test.go",
+        "testdata/apple-voicememos-workflows-native",
+        "docs/apple-runtime/voicememos-workflows-20261207.md"
+      ],
+      "firstForkCommit": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "change": "Add the original public Voice Memos intent through the shared canonical factory, preserving exact native descriptor fields, required entity references, original collection states, no-output contract and declared platform exclusions.",
+      "reason": "Independent installed Apple metadata, ToolKit registration and an original finite native parameter observation qualify this missing public callable.",
+      "evidence": "testdata/apple-voicememos-workflows-native/README.md and pinned originals; docs/apple-runtime/voicememos-workflows-20261207.md records four descriptors/four helpers/fourteen native states, eight focused parents, original C0 checks, sixteen full typed-root CLI and four semantic comparisons.",
+      "notes": [
+        "The four call names and exact native IDs are absent from the observed upstream source baseline; local API labels do not alter native identifiers or parameter keys.",
+        "All prior 713 catalog objects remain exact; native specimen export and Apple action/device/UI execution are not accepted by metadata or compiler success."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
