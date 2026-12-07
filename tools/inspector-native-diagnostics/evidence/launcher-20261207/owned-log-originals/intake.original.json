@@ -1,0 +1,27 @@
+{
+  "atUTC": "2026-12-07T16:14:23.183601+00:00",
+  "currentNativeResult": "TIMEOUT; sample file absent; no model/AX acceptance",
+  "files": {
+    "process.original.json": {
+      "bytes": 1149,
+      "originalPath": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01-log01/process.original.json",
+      "sha256": "8df8e3c2f48d4b3065de368da42cbda749b2eeafd27aa73b1f3091197f77a8f9"
+    },
+    "sample-manual.original.1": {
+      "bytes": 3905,
+      "originalPath": "/usr/share/man/man1/sample.1",
+      "sha256": "fdd0929543a726027215630b471e1fe4d551e7c8cdd8d3cbba4e0c6ea8195853"
+    },
+    "stderr.original.log": {
+      "bytes": 0,
+      "originalPath": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01-log01/stderr.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.original.log": {
+      "bytes": 97059,
+      "sha256": "567e796e5f837c593154e17a6ae0f034620bf582c015eb32e014422554d8c92d"
+    }
+  },
+  "initialFullExport": "Transport truncated137661 to124296 bytes; JSON parse refused before any copy. Four separately hashed original chunks used; no native retry.",
+  "status": "ALL_FOUR_ORIGINALS_BYTE_EXACT"
+}

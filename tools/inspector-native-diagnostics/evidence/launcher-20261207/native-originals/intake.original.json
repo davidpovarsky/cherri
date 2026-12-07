@@ -1,0 +1,294 @@
+{
+  "atUTC": "2026-12-07T16:07:18.622515+00:00",
+  "bytes": 50165,
+  "count": 31,
+  "files": {
+    "device-after.original.plist": {
+      "bytes": 729,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659402650887000,
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/device.plist",
+      "sha256": "5963f9b3779644ceb54041bce890cc0c797adf187847714bcfe37ec0e2044e59",
+      "uid": 501
+    },
+    "dispatch-guard.original.json": {
+      "bytes": 2043,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659362187363000,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/dispatch-guard.original.json",
+      "sha256": "3f85a0e269a871c7d598504e1bd56e6f73d7e85cb64d5f726ca77e6d8ceede64",
+      "uid": 501
+    },
+    "lease-finished.original.json": {
+      "bytes": 886,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659402876344600,
+      "path": "/Users/m1/.local/state/mac-storage/leases/cherri-continuous-inspector-launcher-11243ca6-phase01.json",
+      "sha256": "748a0e18cf4a24d30770b756da1468729209282bcb47b0d74851eb65822e4409",
+      "uid": 501
+    },
+    "phase/admission.original.json": {
+      "bytes": 1072,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659374199925800,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/admission.original.json",
+      "sha256": "4f3976c20a597cd71cddd7e26db13b6bf3d6e99d3ba8d9c61d87a0646e79641d",
+      "uid": 501
+    },
+    "phase/boot/process.original.json": {
+      "bytes": 527,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659363352632600,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/boot/process.original.json",
+      "sha256": "1daa3f230a589df08ea82c8699647029bb71e2a184ed5536852a4d0d61d8549f",
+      "uid": 501
+    },
+    "phase/boot/stderr.original.log": {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659362419394000,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/boot/stderr.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    "phase/boot/stdout.original.log": {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659362419348200,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/boot/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    "phase/bootstatus/process.original.json": {
+      "bytes": 536,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659368624192500,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/bootstatus/process.original.json",
+      "sha256": "85448411a9edb542d7a52052b18d12ed9c4216c45c4e4b895306c10940479223",
+      "uid": 501
+    },
+    "phase/bootstatus/stderr.original.log": {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659363353314800,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/bootstatus/stderr.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    "phase/bootstatus/stdout.original.log": {
+      "bytes": 146,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659368539230200,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/bootstatus/stdout.original.log",
+      "sha256": "582300592b0801c1686bd2ab570611a7cb8b39d5bfa2f8d909c4850a95e9d489",
+      "uid": 501
+    },
+    "phase/diagnostic-process/process.original.json": {
+      "bytes": 866,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659398777155800,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic-process/process.original.json",
+      "sha256": "a09a3a9c889b408bc48ca0e29385485596a4c1098457b7f035fde76834ed0967",
+      "uid": 501
+    },
+    "phase/diagnostic-process/stderr.original.log": {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659374201424600,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic-process/stderr.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    "phase/diagnostic-process/stdout.original.log": {
+      "bytes": 319,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659398733599700,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic-process/stdout.original.log",
+      "sha256": "5ea51ab99cc9f9e63d6b441d4f9f7ae1456c8ab851b79dac9ca35b729b726926",
+      "uid": 501
+    },
+    "phase/diagnostic/admission.original.json": {
+      "bytes": 1072,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659386438520000,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/admission.original.json",
+      "sha256": "4f3976c20a597cd71cddd7e26db13b6bf3d6e99d3ba8d9c61d87a0646e79641d",
+      "uid": 501
+    },
+    "phase/diagnostic/inputs-after.original.json": {
+      "bytes": 3467,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659398732540400,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/inputs-after.original.json",
+      "sha256": "7767860ff386d9d602de5c0ebd9f3db0b5376b18537f9cae286fe0a93ff3ea9d",
+      "uid": 501
+    },
+    "phase/diagnostic/inputs-before.original.json": {
+      "bytes": 3329,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659386449737700,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/inputs-before.original.json",
+      "sha256": "cafcb857a82eb09d0901c7c55e8974d6087f56179ed9940d7803b8977a0d7fe1",
+      "uid": 501
+    },
+    "phase/diagnostic/native/stderr.original.log": {
+      "bytes": 52,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659398696077800,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/native/stderr.original.log",
+      "sha256": "bbd6bc5ca84311fb1bb93a586062abfca22761192ea289e38f7b866567c4608c",
+      "uid": 501
+    },
+    "phase/diagnostic/native/stdout.original.log": {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659386687207400,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/native/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    "phase/diagnostic/processes-before.original.json": {
+      "bytes": 95,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659386633972700,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/processes-before.original.json",
+      "sha256": "ef7b3ed0bd2e987130e0992c59c11ae9ead2fb93f2e231fb3cc29bcf5f5c8920",
+      "uid": 501
+    },
+    "phase/diagnostic/receipt.original.json": {
+      "bytes": 7353,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659398728910800,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/receipt.original.json",
+      "sha256": "eb7e209689b1bb5c8b90a01dd01396132146cb51586c4e1ee447bb538ffaccc8",
+      "uid": 501
+    },
+    "phase/diagnostic/sample/stderr.original.log": {
+      "bytes": 84,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659392358110700,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/sample/stderr.original.log",
+      "sha256": "a89b9ac76b55224e6bb3857f13cf57df8344c2da5c9afa00f7e9b20de52a1bbd",
+      "uid": 501
+    },
+    "phase/diagnostic/sample/stdout.original.log": {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659390216274400,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/sample/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    "phase/inputs-before.original.json": {
+      "bytes": 2146,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659362239137500,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/inputs-before.original.json",
+      "sha256": "6ed3978410c2e1eecb12dc3b352eaf7cdfb065f038d37ff4ede6bdc32350bdcb",
+      "uid": 501
+    },
+    "phase/producer.original.py": {
+      "bytes": 15002,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659362230108000,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/producer.original.py",
+      "sha256": "d10001d50ab7a443acdfe5d29c2a08d0718c088a2cff6610de9c0b854fa13b85",
+      "uid": 501
+    },
+    "phase/receipt.original.json": {
+      "bytes": 4131,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659402875714000,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/receipt.original.json",
+      "sha256": "b0daa7ffbfa0cb6e877ae5651a24a1b90caacb07da64e71c66134f0d868eca49",
+      "uid": 501
+    },
+    "phase/resources-before-boot.original.json": {
+      "bytes": 1568,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659362419126800,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/resources-before-boot.original.json",
+      "sha256": "778de9ef0ea53a34fc2b49d468ee61eb96eb9a22deb1af0b0d443b5bf7369c0f",
+      "uid": 501
+    },
+    "phase/resources-before-diagnostic.original.json": {
+      "bytes": 1552,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659374198600400,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/resources-before-diagnostic.original.json",
+      "sha256": "fb9da2f67132d2e3fe7d84207230d5118738382654252e940e91ea4fac0777c1",
+      "uid": 501
+    },
+    "phase/shutdown/process.original.json": {
+      "bytes": 531,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659402872140800,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/shutdown/process.original.json",
+      "sha256": "66326396060edcb88333667b7c59af3a73bd79d1d857021ae258750888c3922a",
+      "uid": 501
+    },
+    "phase/shutdown/stderr.original.log": {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659398779125800,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/shutdown/stderr.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    "phase/shutdown/stdout.original.log": {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796659398779054800,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/shutdown/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    "source-transfer.original.json": {
+      "bytes": 2659,
+      "gid": 20,
+      "mode": 420,
+      "mtimeNS": 1796658992125514800,
+      "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/source-transfer.original.json",
+      "sha256": "26f942f62bf58b48e11d2bfaa78b59885d10eaa677062ed2d93dd93428121f5b",
+      "uid": 501
+    }
+  },
+  "formalAcceptanceGranted": false,
+  "nativeReceiptSHA256": "b0daa7ffbfa0cb6e877ae5651a24a1b90caacb07da64e71c66134f0d868eca49",
+  "nativeReplays": 0,
+  "permissionChanges": false,
+  "schema": "cherri-inspector-original-intake/1",
+  "sourceObservedUTC": "2026-12-07T16:06:39.989213+00:00",
+  "sourcePreserved": true,
+  "status": "ALL_ORIGINAL_BYTES_READBACK_VERIFIED_NATIVE_FAILED"
+}

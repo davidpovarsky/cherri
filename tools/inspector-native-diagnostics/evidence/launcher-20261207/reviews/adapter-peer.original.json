@@ -1,0 +1,71 @@
+{
+  "schema": "cherri-independent-inspector-launcher-source-review/1",
+  "atUTC": "2026-12-07T15:13:29.464943+00:00",
+  "status": "PASS_SOURCE_REVIEW",
+  "reviewerAgent": "agent-6f53a810c3e24994a6f505f796f103a1",
+  "reviewerRun": "chat-c94ada1df327471c9c36479b46f1304c",
+  "source": "b7d98af0e933abf7ad96bc93c9a2e9baea2bc2c8",
+  "base": "1926182e72fe36d372c25270918300c750a34dcb",
+  "worktree": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/source",
+  "packetSHA256": "4dcef81e48c9d78b7b5d160f1a7914bf4a72452fe2887bb740e6004e15bb91f5",
+  "files": {
+    "tools/inspector-native-diagnostics/sample_owned_launcher.py": {
+      "bytes": 14826,
+      "sha256": "6519949f819e6a7ac83ecfbb8e4cb9015bafe8e3e2c673554c921ffd0e2460f9"
+    },
+    "tools/inspector-native-diagnostics/test_sample_owned_launcher.py": {
+      "bytes": 11719,
+      "sha256": "9761fdac839f2d7d4fd986e6a363cd803a660feb1eb20de508db64c6d8348b45"
+    },
+    "tools/inspector-native-diagnostics/LAUNCHER_OBSERVATION.md": {
+      "bytes": 4190,
+      "sha256": "045ea91e8af1ce8965332c198817f510f60a9083c8086c9d7bb5e9e4476ef5cd"
+    },
+    "PROJECT_BOARD.md": {
+      "bytes": 68911,
+      "sha256": "0ee2da2adf931fcf9bfb398cf0625df8d7b797b685548e790cbd15aea3b377f2"
+    }
+  },
+  "protectedSourcesUnchanged": {
+    "tools/inspector-native-diagnostics/sample_owned_witness.py": "d1614833f08a66af04ee0388136f12f988d5b97820debdb442480f164def7447",
+    "tools/inspector-native-diagnostics/test_sample_owned_witness.py": "59e17e7cf4d6d5779a9daaf2bb2344a65433004d7a09a7bf93ddda218de47844",
+    "tools/inspector-owned-capture/owned_stored_graph_witness.m": "be1f7fe7631ad0ab981bedddd2c460e33f3f6e33d2435ae85c1926187b1fb013"
+  },
+  "immutableGitBlobsVerified": 7,
+  "portableReceiptSHA256": "4f545789ac219c2ff4c8fa74b154ca1d06872a115efd4848da4c74674849497d",
+  "retainedPortableOutput": {
+    "exitCode": 0,
+    "methods": 15,
+    "seconds": 2.6297880039783195,
+    "stdout": {
+      "path": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/portable01/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/portable01/stderr.original.log",
+      "sha256": "278ebf2fbfdf452347185e5ee217a1147fcf358061880c83725e507c75982310"
+    }
+  },
+  "checks": [
+    "Reviewed all new launcher/controller and fifteen portable test methods, documentation, and only the changed board section; checked immutable Git blobs against source packet and protected helper/test/witness hashes.",
+    "Original xcrun simctl spawn route, original device/name/four input hashes, exact witness46fb and sourcebe1f, actual CoreSimulator/shim/version pins remain fixed; there are no executable/route/timeout CLI overrides or boot/build/import/acceptance calls.",
+    "Fresh90-second root admission, exact host/device/source/output, accepted capacity/owned lease fields, original device lock and already-booted device state are required before dispatch.",
+    "Sampler can target only the new direct child PID with equal current UID, exact parent/group, kernel start time after dispatch, resolved exact simctl executable and pin; a second exact identity check and child poll precede sampling.",
+    "Intermediate xcrun/bash identities are observed without sampling; executable, UID/parent/group/PID/start-time/source drift and unreadable identity refuse the sample without replacing the target PID.",
+    "Original witness matches are checked before dispatch, during observation and again before sample authorization; a seen witness prevents launcher sampling. Unknown inventory PIDs remain explicit rather than receiving positive identification.",
+    "At most one one-second sample, capped at three seconds, begins no earlier than three seconds; observation uses the original12-second native deadline, five-second sample/cleanup reserve and unchanged16-second elapsed acceptance check.",
+    "Refusals and sample failures retain the original child output/exit; inherited stop_owned behavior and original source helpers remain unchanged. The adapter grants no Apple AX, model/import, runtime or formal acceptance.",
+    "Retained portable output and receipt independently read back:15methods, exit0,2.629788seconds; synthetic inventory/identity/pin/sample callbacks are explicitly UNIT_TEST_ONLY. No original tests replayed by this review."
+  ],
+  "findings": [],
+  "limitations": [
+    "Read-only source and retained portable-result review; no Mac invocation, stack sample, simulator action, new test or build was performed.",
+    "Unreadable process-inventory entries cannot certify absolute witness absence; authorization is based on no observed matching witness plus exact owned-launcher identity and root lease/admission. The existing helper retains these entries explicitly.",
+    "Native12/whole16 are the preserved helper deadlines and elapsed checks. This review grants no observed native timing/process success or device/UI acceptance. Root must supply fresh capacity/ownership allocation and retain the actual run result."
+  ],
+  "testsExecutedByReviewer": 0,
+  "nativeCallsByReviewer": 0,
+  "sourceMutations": 0,
+  "permissionsChanged": false,
+  "rootDispatchAuthorizationGranted": false
+}

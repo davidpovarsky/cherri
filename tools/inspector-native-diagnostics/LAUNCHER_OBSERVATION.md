@@ -27,3 +27,7 @@ A completed diagnostic records process facts only. Original model equality, impo
 The new 15-method cohort passed once in 2.630 seconds on Linux. It uses actual isolated Python children with explicitly synthetic identity/inventory/pin/sample callbacks. The controls exercise original nonzero-output retention, one exact-child sample, intermediate route waiting, foreign/reused/mismatched identity refusal, source hash drift, witness arrival races, unreadable identity, sample failure, real timeout/reaping, the sampling reserve and rejection of an increased cap.
 
 These are process-lifetime controls, not Apple observations. Earlier accepted tests were not rerun. Native execution is NOT_RUN at this source freeze.
+
+## Subsequent single native observation — 2026-12-07
+
+Root and independent source reviews accepted b7d98af0. The one allocated original-device invocation timed out at12.086s; its one optional sample also timed out and produced no stack file. Both failures, exact route/source/input pins, successful owned shutdown and original73-event selected log are retained in [the failed diagnostic proof](evidence/launcher-20261207/README.md). The kernel explicitly allowed the exact witness via the developer-tool environment after the CMS/CT messages; no signing rejection is inferred. No model, import or AX acceptance was granted, and no immediate native retry is allocated.

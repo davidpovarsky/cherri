@@ -1,0 +1,61 @@
+{
+  "schema": "cherri-inspector-owned-launcher-source-review-packet/1",
+  "atUTC": "2026-12-07T14:46:57.195839+00:00",
+  "status": "SOURCE_FROZEN_NATIVE_NOT_RUN",
+  "task": "1221197106347577",
+  "owner": "agent-9221ee8da3aa4f39bc7365bd8fc1d490",
+  "conversation": "conv-11243ca6bb2d485eacb9f4d7ca21e6a5",
+  "branch": "continuous/inspector-launcher-11243ca6",
+  "source": "b7d98af0e933abf7ad96bc93c9a2e9baea2bc2c8",
+  "base": "1926182e72fe36d372c25270918300c750a34dcb",
+  "worktree": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/source",
+  "files": {
+    "tools/inspector-native-diagnostics/sample_owned_launcher.py": {
+      "bytes": 14826,
+      "sha256": "6519949f819e6a7ac83ecfbb8e4cb9015bafe8e3e2c673554c921ffd0e2460f9"
+    },
+    "tools/inspector-native-diagnostics/test_sample_owned_launcher.py": {
+      "bytes": 11719,
+      "sha256": "9761fdac839f2d7d4fd986e6a363cd803a660feb1eb20de508db64c6d8348b45"
+    },
+    "tools/inspector-native-diagnostics/LAUNCHER_OBSERVATION.md": {
+      "bytes": 4190,
+      "sha256": "045ea91e8af1ce8965332c198817f510f60a9083c8086c9d7bb5e9e4476ef5cd"
+    },
+    "PROJECT_BOARD.md": {
+      "bytes": 68911,
+      "sha256": "0ee2da2adf931fcf9bfb398cf0625df8d7b797b685548e790cbd15aea3b377f2"
+    }
+  },
+  "protectedSourcesUnchanged": {
+    "tools/inspector-native-diagnostics/sample_owned_witness.py": "d1614833f08a66af04ee0388136f12f988d5b97820debdb442480f164def7447",
+    "tools/inspector-native-diagnostics/test_sample_owned_witness.py": "59e17e7cf4d6d5779a9daaf2bb2344a65433004d7a09a7bf93ddda218de47844",
+    "tools/inspector-owned-capture/owned_stored_graph_witness.m": "be1f7fe7631ad0ab981bedddd2c460e33f3f6e33d2435ae85c1926187b1fb013"
+  },
+  "diffSHA256": "9012286cf16cfc8bec9a06e6facfb3e5222b8f5ece8f9e84cdb373b015fc09a3",
+  "portable": {
+    "methods": 15,
+    "status": "PASS",
+    "receipt": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/portable01/receipt.original.json",
+    "sha256": "4f545789ac219c2ff4c8fa74b154ca1d06872a115efd4848da4c74674849497d",
+    "originalTestsReplayed": 0,
+    "bound": "Actual Linux Python children; fake identity/inventory/source/sample marked UNIT_TEST_ONLY"
+  },
+  "nativePlan": {
+    "AppleInvocations": 0,
+    "rootAllocationRequired": true,
+    "independentSourceReviewRequired": true,
+    "originalRoute": "/usr/bin/xcrun simctl spawn original-device original-witness original-inputs",
+    "nativeCapSeconds": 12,
+    "wholeEnvelopeSeconds": 16,
+    "sampleCallsMaximum": 1,
+    "sampleEarliestSeconds": 3,
+    "sampleDurationSeconds": 1,
+    "sampleProcessCapSeconds": 3,
+    "sampleTarget": "New exact direct child launcher PID only after current CoreSimulator executable pin, UID/parent/group/start-time and repeated witness-absence checks",
+    "witnessBinarySHA256": "46fbf5bc3cc5166221704a720b2fa236b204af4f1ca998930d122e6f14f9da6c"
+  },
+  "noAcceptanceGranted": true,
+  "pushed": false,
+  "reviewFirst": "No PR/push triggering inherited broad CI before root intake"
+}

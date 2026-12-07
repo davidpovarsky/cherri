@@ -1,0 +1,2682 @@
+[{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497277184,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439130,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BC387AEB-1CEF-3513-92D7-D7F913596711",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 4460,
+        "imageUUID" : "BC387AEB-1CEF-3513-92D7-D7F913596711"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/xcrun",
+  "senderImagePath" : "\/usr\/lib\/system\/libsystem_info.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:07.020037+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436897985767,
+  "personaName" : "",
+  "eventMessage" : "Membership API: translate identifier",
+  "processImageUUID" : "B0A3613C-7093-30B4-98B0-8B593F429C03",
+  "traceID" : 39604340113277186,
+  "processID" : 88391,
+  "senderProgramCounter" : 4460,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Unknown binary with magic 0x%08x at %s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439130,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "66E38FFA-61DA-333E-8D1C-1A061B65D9E7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 22340,
+        "imageUUID" : "66E38FFA-61DA-333E-8D1C-1A061B65D9E7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/xcrun",
+  "senderImagePath" : "\/Applications\/Xcode.app\/Contents\/Developer\/usr\/lib\/libxcrun.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:07.027451+0000",
+  "machTimestamp" : 27436898163713,
+  "personaName" : "",
+  "eventMessage" : "Unknown binary with magic 0x622f2123 at \/Applications\/Xcode.app\/Contents\/Developer\/usr\/bin\/simctl",
+  "processImageUUID" : "B0A3613C-7093-30B4-98B0-8B593F429C03",
+  "traceID" : 111617627521028,
+  "processID" : 88391,
+  "senderProgramCounter" : 22340,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497278832,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BC387AEB-1CEF-3513-92D7-D7F913596711",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 11064,
+        "imageUUID" : "BC387AEB-1CEF-3513-92D7-D7F913596711"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libsystem_info.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:08.023103+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436922059368,
+  "personaName" : "",
+  "eventMessage" : "Retrieve User by ID",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 39596935589658882,
+  "processID" : 88391,
+  "senderProgramCounter" : 11064,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:08.023940+0000",
+  "machTimestamp" : 27436922079441,
+  "personaName" : "",
+  "eventMessage" : "[0x10314b900] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25250490724122628,
+  "processID" : 88391,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:08.030600+0000",
+  "machTimestamp" : 27436922239294,
+  "personaName" : "",
+  "eventMessage" : "[0x10315dae0] activating connection: mach=false listener=false peer=false name=com.apple.CoreSimulator.CoreSimulatorService",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25250490724122628,
+  "processID" : 88391,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Info",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s():SCSession( id=%{public}ld, this=0x%{public}p option=%d) created, forUID=%{public}d mach_port_t=0x%{public}x.",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CarbonCore",
+  "category" : "coreservicesdaemon",
+  "personaType" : -1,
+  "threadID" : 77439239,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "A2180BAC-D51D-3E70-ACCE-E33F35587CB7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 562468,
+        "imageUUID" : "A2180BAC-D51D-3E70-ACCE-E33F35587CB7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/CoreServices.framework\/Versions\/A\/Frameworks\/CarbonCore.framework\/Versions\/A\/CarbonCore",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:08.034529+0000",
+  "machTimestamp" : 27436922333589,
+  "personaName" : "",
+  "eventMessage" : "SCSession():SCSession( id=100, this=0x0x7483414000 option=65538) created, forUID=501 mach_port_t=0x2703.",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 346375694978384132,
+  "processID" : 88391,
+  "senderProgramCounter" : 562468,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Info",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s():SCSession( id=%{public}ld, this=0x%{public}p option=%d) created, forUID=%{public}d mach_port_t=0x%{public}x.",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CarbonCore",
+  "category" : "coreservicesdaemon",
+  "personaType" : -1,
+  "threadID" : 77439239,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "A2180BAC-D51D-3E70-ACCE-E33F35587CB7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 562468,
+        "imageUUID" : "A2180BAC-D51D-3E70-ACCE-E33F35587CB7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/CoreServices.framework\/Versions\/A\/Frameworks\/CarbonCore.framework\/Versions\/A\/CarbonCore",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:08.034532+0000",
+  "machTimestamp" : 27436922333646,
+  "personaName" : "",
+  "eventMessage" : "SCSession():SCSession( id=101, this=0x0x7483414100 option=65538) created, forUID=501 mach_port_t=0x2503.",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 346375694978384132,
+  "processID" : 88391,
+  "senderProgramCounter" : 562468,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Info",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s():Instantiating server (coreservicesd based) SCSession, port=0x%{public}x serverOptions=0x%x.",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CarbonCore",
+  "category" : "coreservicesdaemon",
+  "personaType" : -1,
+  "threadID" : 77439239,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "A2180BAC-D51D-3E70-ACCE-E33F35587CB7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 7172,
+        "imageUUID" : "A2180BAC-D51D-3E70-ACCE-E33F35587CB7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/CoreServices.framework\/Versions\/A\/Frameworks\/CarbonCore.framework\/Versions\/A\/CarbonCore",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:08.034533+0000",
+  "machTimestamp" : 27436922333671,
+  "personaName" : "",
+  "eventMessage" : "connectToCoreServicesD():Instantiating server (coreservicesd based) SCSession, port=0x2703 serverOptions=0x10002.",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 346363935357927684,
+  "processID" : 88391,
+  "senderProgramCounter" : 7172,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280000,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BC387AEB-1CEF-3513-92D7-D7F913596711",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 11064,
+        "imageUUID" : "BC387AEB-1CEF-3513-92D7-D7F913596711"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/usr\/lib\/system\/libsystem_info.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.298303+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436976664148,
+  "personaName" : "",
+  "eventMessage" : "Retrieve User by ID",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 39596935589658882,
+  "processID" : 88423,
+  "senderProgramCounter" : 11064,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.304921+0000",
+  "machTimestamp" : 27436976823002,
+  "personaName" : "",
+  "eventMessage" : "[0x10359c100] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 25250490724122628,
+  "processID" : 88423,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280001,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 8728,
+        "imageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/OpenDirectory.framework\/Versions\/A\/Frameworks\/CFOpenDirectory.framework\/Versions\/A\/CFOpenDirectory",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.383649+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436978712458,
+  "personaName" : "",
+  "eventMessage" : "Open a given node",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 826285874491949314,
+  "processID" : 88423,
+  "senderProgramCounter" : 8728,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 497280001,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.385227+0000",
+  "machTimestamp" : 27436978750327,
+  "personaName" : "",
+  "eventMessage" : "[0x10359f2c0] activating connection: mach=true listener=false peer=false name=com.apple.system.opendirectoryd.api",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 25250490724188164,
+  "processID" : 88423,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280002,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 34084,
+        "imageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/OpenDirectory.framework\/Versions\/A\/Frameworks\/CFOpenDirectory.framework\/Versions\/A\/CFOpenDirectory",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.398871+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436979077791,
+  "personaName" : "",
+  "eventMessage" : "Retrieve node details",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 826286321168548098,
+  "processID" : 88423,
+  "senderProgramCounter" : 34084,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280003,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 28704,
+        "imageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/OpenDirectory.framework\/Versions\/A\/Frameworks\/CFOpenDirectory.framework\/Versions\/A\/CFOpenDirectory",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.404321+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436979208586,
+  "personaName" : "",
+  "eventMessage" : "Closing a node reference",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 826290401387479298,
+  "processID" : 88423,
+  "senderProgramCounter" : 28704,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280004,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 8728,
+        "imageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/OpenDirectory.framework\/Versions\/A\/Frameworks\/CFOpenDirectory.framework\/Versions\/A\/CFOpenDirectory",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.405939+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436979247432,
+  "personaName" : "",
+  "eventMessage" : "Open a given node",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 826285874491949314,
+  "processID" : 88423,
+  "senderProgramCounter" : 8728,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280005,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 34084,
+        "imageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/OpenDirectory.framework\/Versions\/A\/Frameworks\/CFOpenDirectory.framework\/Versions\/A\/CFOpenDirectory",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.406913+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436979270794,
+  "personaName" : "",
+  "eventMessage" : "Retrieve node details",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 826286321168548098,
+  "processID" : 88423,
+  "senderProgramCounter" : 34084,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280006,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 28704,
+        "imageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/OpenDirectory.framework\/Versions\/A\/Frameworks\/CFOpenDirectory.framework\/Versions\/A\/CFOpenDirectory",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.409282+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436979327645,
+  "personaName" : "",
+  "eventMessage" : "Closing a node reference",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 826290401387479298,
+  "processID" : 88423,
+  "senderProgramCounter" : 28704,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280007,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 8728,
+        "imageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/OpenDirectory.framework\/Versions\/A\/Frameworks\/CFOpenDirectory.framework\/Versions\/A\/CFOpenDirectory",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.409771+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436979339394,
+  "personaName" : "",
+  "eventMessage" : "Open a given node",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 826285874491949314,
+  "processID" : 88423,
+  "senderProgramCounter" : 8728,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280008,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 34084,
+        "imageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/OpenDirectory.framework\/Versions\/A\/Frameworks\/CFOpenDirectory.framework\/Versions\/A\/CFOpenDirectory",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.411310+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436979376323,
+  "personaName" : "",
+  "eventMessage" : "Retrieve node details",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 826286321168548098,
+  "processID" : 88423,
+  "senderProgramCounter" : 34084,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280009,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 28704,
+        "imageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/OpenDirectory.framework\/Versions\/A\/Frameworks\/CFOpenDirectory.framework\/Versions\/A\/CFOpenDirectory",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.414105+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436979443395,
+  "personaName" : "",
+  "eventMessage" : "Closing a node reference",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 826290401387479298,
+  "processID" : 88423,
+  "senderProgramCounter" : 28704,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280010,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 8728,
+        "imageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/OpenDirectory.framework\/Versions\/A\/Frameworks\/CFOpenDirectory.framework\/Versions\/A\/CFOpenDirectory",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.416707+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436979505845,
+  "personaName" : "",
+  "eventMessage" : "Open a given node",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 826285874491949314,
+  "processID" : 88423,
+  "senderProgramCounter" : 8728,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280011,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 16296,
+        "imageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/OpenDirectory.framework\/Versions\/A\/Frameworks\/CFOpenDirectory.framework\/Versions\/A\/CFOpenDirectory",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:10.421567+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27436979622492,
+  "personaName" : "",
+  "eventMessage" : "Querying records from directories",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 826298351371944194,
+  "processID" : 88423,
+  "senderProgramCounter" : 16296,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:11.285624+0000",
+  "machTimestamp" : 27437000359870,
+  "personaName" : "",
+  "eventMessage" : "[0x748288ef80] activating connection: mach=false listener=false peer=false name=com.apple.CoreSimulator.CoreSimulatorService",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25250490724122628,
+  "processID" : 88391,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439239,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:11.323926+0000",
+  "machTimestamp" : 27437001279099,
+  "personaName" : "",
+  "eventMessage" : "[0x748288f0c0] activating connection: mach=false listener=false peer=false name=com.apple.CoreSimulator.CoreSimulatorService",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25250490724122628,
+  "processID" : 88391,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] invalidated after the last release of the connection object",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 65924,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:11.380407+0000",
+  "machTimestamp" : 27437002634654,
+  "personaName" : "",
+  "eventMessage" : "[0x748288ef80] invalidated after the last release of the connection object",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25241570077048836,
+  "processID" : 88391,
+  "senderProgramCounter" : 65924,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:11.380419+0000",
+  "machTimestamp" : 27437002634934,
+  "personaName" : "",
+  "eventMessage" : "[0x748288f200] activating connection: mach=true listener=false peer=false name=com.apple.CoreSimulator.simdiskimaged",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25250490724122628,
+  "processID" : 88391,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497278833,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "727E905E-F344-3823-8E13-E7A096388321",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 471124,
+        "imageUUID" : "727E905E-F344-3823-8E13-E7A096388321"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/CoreFoundation.framework\/Versions\/A\/CoreFoundation",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:11.623230+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27437008462407,
+  "personaName" : "",
+  "eventMessage" : "Loading Preferences From System CFPrefsD",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 56610963201458434,
+  "processID" : 88391,
+  "senderProgramCounter" : 471124,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280012,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 28704,
+        "imageUUID" : "537D9D7D-9092-3692-BE4D-447AFB0465F7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/OpenDirectory.framework\/Versions\/A\/Frameworks\/CFOpenDirectory.framework\/Versions\/A\/CFOpenDirectory",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:11.623293+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27437008463913,
+  "personaName" : "",
+  "eventMessage" : "Closing a node reference",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 826290401387479298,
+  "processID" : 88423,
+  "senderProgramCounter" : 28704,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497280013,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BC387AEB-1CEF-3513-92D7-D7F913596711",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 11064,
+        "imageUUID" : "BC387AEB-1CEF-3513-92D7-D7F913596711"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/usr\/lib\/system\/libsystem_info.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:11.687558+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27437010006273,
+  "personaName" : "",
+  "eventMessage" : "Retrieve User by ID",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 39596935589658882,
+  "processID" : 88423,
+  "senderProgramCounter" : 11064,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497278834,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "727E905E-F344-3823-8E13-E7A096388321",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 471124,
+        "imageUUID" : "727E905E-F344-3823-8E13-E7A096388321"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/CoreFoundation.framework\/Versions\/A\/CoreFoundation",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.014825+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27437017860695,
+  "personaName" : "",
+  "eventMessage" : "Loading Preferences From System CFPrefsD",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 56610963201458434,
+  "processID" : 88391,
+  "senderProgramCounter" : 471124,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497278835,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "727E905E-F344-3823-8E13-E7A096388321",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 471124,
+        "imageUUID" : "727E905E-F344-3823-8E13-E7A096388321"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/CoreFoundation.framework\/Versions\/A\/CoreFoundation",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.015473+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27437017876248,
+  "personaName" : "",
+  "eventMessage" : "Loading Preferences From System CFPrefsD",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 56610963201458434,
+  "processID" : 88391,
+  "senderProgramCounter" : 471124,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "examining %@ [%u]",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439427,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 12380,
+        "imageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/usr\/bin\/sample",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.124747+0000",
+  "machTimestamp" : 27437020498809,
+  "personaName" : "",
+  "eventMessage" : "examining <private> [88391]",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 98277441798148,
+  "processID" : 88423,
+  "senderProgramCounter" : 12380,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "eventType" : "activityCreateEvent",
+  "launchPersonaName" : "",
+  "formatString" : "",
+  "userID" : 501,
+  "activityIdentifier" : 497278836,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BC387AEB-1CEF-3513-92D7-D7F913596711",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 4460,
+        "imageUUID" : "BC387AEB-1CEF-3513-92D7-D7F913596711"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libsystem_info.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.199390+0000",
+  "creatorActivityID" : 0,
+  "machTimestamp" : 27437022290248,
+  "personaName" : "",
+  "eventMessage" : "Membership API: translate identifier",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 39604340113277186,
+  "processID" : 88391,
+  "senderProgramCounter" : 4460,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "No persisted cache on this platform.",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EA99C094-01F2-3A79-8AFE-368392B35226",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 259988,
+        "imageUUID" : "EA99C094-01F2-3A79-8AFE-368392B35226"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/libMobileGestalt.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.259387+0000",
+  "machTimestamp" : 27437023730186,
+  "personaName" : "",
+  "eventMessage" : "No persisted cache on this platform.",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 505818637752598532,
+  "processID" : 88391,
+  "senderProgramCounter" : 259988,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439627,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.361644+0000",
+  "machTimestamp" : 27437026184347,
+  "personaName" : "",
+  "eventMessage" : "[0x788ac63e80] activating connection: mach=true listener=false peer=false name=com.apple.coresymbolicationd",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 25250490724122628,
+  "processID" : 88423,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439240,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.435434+0000",
+  "machTimestamp" : 27437027955296,
+  "personaName" : "",
+  "eventMessage" : "[0x748288f980] activating connection: mach=false listener=true peer=false name=(anonymous)",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25250490724122628,
+  "processID" : 88391,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] Connection returned listener port: 0x%x",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439240,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 60716,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.435446+0000",
+  "machTimestamp" : 27437027955596,
+  "personaName" : "",
+  "eventMessage" : "[0x748288f980] Connection returned listener port: 0x400b",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25242089768091652,
+  "processID" : 88391,
+  "senderProgramCounter" : 60716,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439240,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 83580,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.435634+0000",
+  "machTimestamp" : 27437027960114,
+  "personaName" : "",
+  "eventMessage" : "[0x748288f980] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25243313833771012,
+  "processID" : 88391,
+  "senderProgramCounter" : 83580,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439638,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.452034+0000",
+  "machTimestamp" : 27437028353700,
+  "personaName" : "",
+  "eventMessage" : "[0x788a8e0000] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 25250490724122628,
+  "processID" : 88423,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Starting query at qos 0x%x",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.metadata",
+  "category" : "Metadata",
+  "personaType" : -1,
+  "threadID" : 77439638,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "DB51BB9F-F63F-30C7-88B8-0F23756F2571",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 41164,
+        "imageUUID" : "DB51BB9F-F63F-30C7-88B8-0F23756F2571"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/CoreServices.framework\/Versions\/A\/Frameworks\/Metadata.framework\/Versions\/A\/Metadata",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.454279+0000",
+  "machTimestamp" : 27437028407588,
+  "personaName" : "",
+  "eventMessage" : "Starting query at qos 0x11",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 772336949234237444,
+  "processID" : 88423,
+  "senderProgramCounter" : 41164,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439460,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.548482+0000",
+  "machTimestamp" : 27437030668455,
+  "personaName" : "",
+  "eventMessage" : "[0x788a8e0140] activating connection: mach=true listener=false peer=false name=com.apple.metadata.mds",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 25250490724122628,
+  "processID" : 88423,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] Connection returned listener port: 0x%x",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439638,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 60716,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.556176+0000",
+  "machTimestamp" : 27437030853105,
+  "personaName" : "",
+  "eventMessage" : "[0x788a8e0280] Connection returned listener port: 0x5203",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 25242089768091652,
+  "processID" : 88423,
+  "senderProgramCounter" : 60716,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439638,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.556205+0000",
+  "machTimestamp" : 27437030853815,
+  "personaName" : "",
+  "eventMessage" : "[0x788a8e0280] activating connection: mach=false listener=true peer=false name=(anonymous)",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 25250490724122628,
+  "processID" : 88423,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439437,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.844488+0000",
+  "machTimestamp" : 27437037772592,
+  "personaName" : "",
+  "eventMessage" : "[0x788a8e03c0] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x788a8e0280.peer[125].0x788a8e03c0",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 25250490724122628,
+  "processID" : 88423,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Info",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s():SCSession( id=%{public}ld, this=0x%{public}p option=%d) created, forUID=%{public}d mach_port_t=0x%{public}x.",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CarbonCore",
+  "category" : "coreservicesdaemon",
+  "personaType" : -1,
+  "threadID" : 77439437,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "A2180BAC-D51D-3E70-ACCE-E33F35587CB7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 562468,
+        "imageUUID" : "A2180BAC-D51D-3E70-ACCE-E33F35587CB7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/CoreServices.framework\/Versions\/A\/Frameworks\/CarbonCore.framework\/Versions\/A\/CarbonCore",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.896660+0000",
+  "machTimestamp" : 27437039024723,
+  "personaName" : "",
+  "eventMessage" : "SCSession():SCSession( id=100, this=0x0x788a685200 option=65538) created, forUID=501 mach_port_t=0x4b03.",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 346375694978384132,
+  "processID" : 88423,
+  "senderProgramCounter" : 562468,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Info",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s():SCSession( id=%{public}ld, this=0x%{public}p option=%d) created, forUID=%{public}d mach_port_t=0x%{public}x.",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CarbonCore",
+  "category" : "coreservicesdaemon",
+  "personaType" : -1,
+  "threadID" : 77439437,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "A2180BAC-D51D-3E70-ACCE-E33F35587CB7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 562468,
+        "imageUUID" : "A2180BAC-D51D-3E70-ACCE-E33F35587CB7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/CoreServices.framework\/Versions\/A\/Frameworks\/CarbonCore.framework\/Versions\/A\/CarbonCore",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.896662+0000",
+  "machTimestamp" : 27437039024786,
+  "personaName" : "",
+  "eventMessage" : "SCSession():SCSession( id=101, this=0x0x788a685300 option=65538) created, forUID=501 mach_port_t=0x4d03.",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 346375694978384132,
+  "processID" : 88423,
+  "senderProgramCounter" : 562468,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Info",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s():Instantiating server (coreservicesd based) SCSession, port=0x%{public}x serverOptions=0x%x.",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CarbonCore",
+  "category" : "coreservicesdaemon",
+  "personaType" : -1,
+  "threadID" : 77439437,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "A2180BAC-D51D-3E70-ACCE-E33F35587CB7",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 7172,
+        "imageUUID" : "A2180BAC-D51D-3E70-ACCE-E33F35587CB7"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/usr\/bin\/sample",
+  "senderImagePath" : "\/System\/Library\/Frameworks\/CoreServices.framework\/Versions\/A\/Frameworks\/CarbonCore.framework\/Versions\/A\/CarbonCore",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:12.896664+0000",
+  "machTimestamp" : 27437039024813,
+  "personaName" : "",
+  "eventMessage" : "connectToCoreServicesD():Instantiating server (coreservicesd based) SCSession, port=0x4b03 serverOptions=0x10002.",
+  "processImageUUID" : "2CBCDF0B-C78D-38A8-9FD6-30F10AF1C211",
+  "traceID" : 346363935357927684,
+  "processID" : 88423,
+  "senderProgramCounter" : 7172,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.082278+0000",
+  "machTimestamp" : 27437043479560,
+  "personaName" : "",
+  "eventMessage" : "[0x748288f840] activating connection: mach=false listener=true peer=false name=(anonymous)",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25250490724122628,
+  "processID" : 88391,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] Connection returned listener port: 0x%x",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 60716,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.082285+0000",
+  "machTimestamp" : 27437043479731,
+  "personaName" : "",
+  "eventMessage" : "[0x748288f840] Connection returned listener port: 0x4c23",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25242089768091652,
+  "processID" : 88391,
+  "senderProgramCounter" : 60716,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439635,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 83580,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.212001+0000",
+  "machTimestamp" : 27437046592916,
+  "personaName" : "",
+  "eventMessage" : "[0x748288f840] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25243313833771012,
+  "processID" : 88391,
+  "senderProgramCounter" : 83580,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.513232+0000",
+  "machTimestamp" : 27437053822448,
+  "personaName" : "",
+  "eventMessage" : "[0x7482df6bc0] activating connection: mach=false listener=false peer=false name=com.apple.CoreSimulator.SimLaunchHost-arm64",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25250490724122628,
+  "processID" : 88391,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Info",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439764,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "B7A7A426-B5BD-3FE9-A02D-3974CB1F3AC6",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 39804,
+        "imageUUID" : "B7A7A426-B5BD-3FE9-A02D-3974CB1F3AC6"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/XPCServices\/com.apple.CoreSimulator.CoreSimulatorService.xpc\/Contents\/MacOS\/com.apple.CoreSimulator.CoreSimulatorService",
+  "senderImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/XPCServices\/com.apple.CoreSimulator.CoreSimulatorService.xpc\/Contents\/MacOS\/com.apple.CoreSimulator.CoreSimulatorService",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.513452+0000",
+  "machTimestamp" : 27437053827724,
+  "personaName" : "",
+  "eventMessage" : "Requesting spawn of \/Users\/m1\/builds\/cherri-final-inspector-af233cf2\/evidence\/serialization-build01\/owned-stored-graph-witness with options: {\n    arguments =     (\n        \"\/Users\/m1\/builds\/cherri-final-inspector-af233cf2\/evidence\/serialization-build01\/owned-stored-graph-witness\",\n        \"\/Users\/m1\/builds\/cherri-next-inspector-observed-import-4343abda\/evidence\/verification-source-inputs01\/stored.plist\",\n        \"\/Users\/m1\/builds\/cherri-next-inspector-observed-import-4343abda\/evidence\/verification-source-inputs01\/unsigned.shortcut\",\n        \"qa-scroll-editor-next-4343abda-v2\",\n        \"\/Users\/m1\/builds\/cherri-next-inspector-observed-import-4343abda\/evidence\/verification-source-inputs01\/source.cherri\",\n        \"\/Users\/m1\/builds\/cherri-next-inspector-observed-import-4343abda\/evidence\/verification-source-inputs01\/diagnostic.json\"\n    );\n    environment =     {\n    };\n    standalone = 0;\n    stderr = 2;\n    stdin = 0;\n    stdout = 1;\n}",
+  "processImageUUID" : "B7A7A426-B5BD-3FE9-A02D-3974CB1F3AC6",
+  "traceID" : 9223542993749934340,
+  "processID" : 79237,
+  "senderProgramCounter" : 39804,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.515194+0000",
+  "machTimestamp" : 27437053869550,
+  "personaName" : "",
+  "eventMessage" : "[0x7482df6d00] activating connection: mach=false listener=true peer=false name=(anonymous)",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25250490724122628,
+  "processID" : 88391,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] Connection returned listener port: 0x%x",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 60716,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.515196+0000",
+  "machTimestamp" : 27437053869585,
+  "personaName" : "",
+  "eventMessage" : "[0x7482df6d00] Connection returned listener port: 0x4453",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25242089768091652,
+  "processID" : 88391,
+  "senderProgramCounter" : 60716,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Info",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439764,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "B7A7A426-B5BD-3FE9-A02D-3974CB1F3AC6",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 39804,
+        "imageUUID" : "B7A7A426-B5BD-3FE9-A02D-3974CB1F3AC6"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/XPCServices\/com.apple.CoreSimulator.CoreSimulatorService.xpc\/Contents\/MacOS\/com.apple.CoreSimulator.CoreSimulatorService",
+  "senderImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/XPCServices\/com.apple.CoreSimulator.CoreSimulatorService.xpc\/Contents\/MacOS\/com.apple.CoreSimulator.CoreSimulatorService",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.515477+0000",
+  "machTimestamp" : 27437053876337,
+  "personaName" : "",
+  "eventMessage" : "Spawning via launchd: {\n    Arguments =     (\n        \"\/Users\/m1\/builds\/cherri-final-inspector-af233cf2\/evidence\/serialization-build01\/owned-stored-graph-witness\",\n        \"\/Users\/m1\/builds\/cherri-next-inspector-observed-import-4343abda\/evidence\/verification-source-inputs01\/stored.plist\",\n        \"\/Users\/m1\/builds\/cherri-next-inspector-observed-import-4343abda\/evidence\/verification-source-inputs01\/unsigned.shortcut\",\n        \"qa-scroll-editor-next-4343abda-v2\",\n        \"\/Users\/m1\/builds\/cherri-next-inspector-observed-import-4343abda\/evidence\/verification-source-inputs01\/source.cherri\",\n        \"\/Users\/m1\/builds\/cherri-next-inspector-observed-import-4343abda\/evidence\/verification-source-inputs01\/diagnostic.json\"\n    );\n    Environment =     (\n    );\n    Executable = \"\/Users\/m1\/builds\/cherri-final-inspector-af233cf2\/evidence\/serialization-build01\/owned-stored-graph-witness\";\n    Flags = 0;\n    Suspended = \"(unset, NO)\";\n}",
+  "processImageUUID" : "B7A7A426-B5BD-3FE9-A02D-3974CB1F3AC6",
+  "traceID" : 9223542993749934340,
+  "processID" : 79237,
+  "senderProgramCounter" : 39804,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "AMFI: '%s' has no CMS blob?\n",
+  "userID" : 0,
+  "activityIdentifier" : 0,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439766,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "1ABDF511-33E5-35E2-A8BE-0AFD0FAB06C9",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 106128,
+        "imageUUID" : "1ABDF511-33E5-35E2-A8BE-0AFD0FAB06C9"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/kernel",
+  "senderImagePath" : "\/System\/Library\/Extensions\/AppleMobileFileIntegrity.kext\/Contents\/MacOS\/AppleMobileFileIntegrity",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.528291+0000",
+  "machTimestamp" : 27437054183872,
+  "personaName" : "",
+  "eventMessage" : "AMFI: '\/Users\/m1\/builds\/cherri-final-inspector-af233cf2\/evidence\/serialization-build01\/owned-stored-graph-witness' has no CMS blob?",
+  "processImageUUID" : "A68631F1-6B54-30AB-89D0-3CF684C5674D",
+  "traceID" : 387049568337924,
+  "processID" : 0,
+  "senderProgramCounter" : 106128,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "AMFI: '%s': Unrecoverable CT signature issue, bailing out.\n",
+  "userID" : 0,
+  "activityIdentifier" : 0,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439766,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "1ABDF511-33E5-35E2-A8BE-0AFD0FAB06C9",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 87956,
+        "imageUUID" : "1ABDF511-33E5-35E2-A8BE-0AFD0FAB06C9"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/kernel",
+  "senderImagePath" : "\/System\/Library\/Extensions\/AppleMobileFileIntegrity.kext\/Contents\/MacOS\/AppleMobileFileIntegrity",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.528302+0000",
+  "machTimestamp" : 27437054184145,
+  "personaName" : "",
+  "eventMessage" : "AMFI: '\/Users\/m1\/builds\/cherri-final-inspector-af233cf2\/evidence\/serialization-build01\/owned-stored-graph-witness': Unrecoverable CT signature issue, bailing out.",
+  "processImageUUID" : "A68631F1-6B54-30AB-89D0-3CF684C5674D",
+  "traceID" : 384824775278596,
+  "processID" : 0,
+  "senderProgramCounter" : 87956,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Debug",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Process (%s) allowed via dev tool environment (%s)",
+  "userID" : 0,
+  "activityIdentifier" : 0,
+  "subsystem" : "",
+  "category" : "",
+  "personaType" : -1,
+  "threadID" : 77439767,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "DFE87659-F051-3555-975D-16C4DC622740",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 36944,
+        "imageUUID" : "DFE87659-F051-3555-975D-16C4DC622740"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/kernel",
+  "senderImagePath" : "\/System\/Library\/Extensions\/AppleSystemPolicy.kext\/Contents\/MacOS\/AppleSystemPolicy",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.530011+0000",
+  "machTimestamp" : 27437054225143,
+  "personaName" : "",
+  "eventMessage" : "Process (\/Users\/m1\/builds\/cherri-final-inspector-af233cf2\/evidence\/serialization-build01\/owned-stored-graph-witness) allowed via dev tool environment (\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/XPCServices\/SimulatorTrampoline.xpc\/Contents\/MacOS\/SimulatorTrampoline)",
+  "processImageUUID" : "A68631F1-6B54-30AB-89D0-3CF684C5674D",
+  "traceID" : 53695681659396,
+  "processID" : 0,
+  "senderProgramCounter" : 36944,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.530292+0000",
+  "machTimestamp" : 27437054231888,
+  "personaName" : "",
+  "eventMessage" : "[0x7482df6e40] activating connection: mach=true listener=false peer=false name=com.apple.analyticsd",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25250490724122628,
+  "processID" : 88391,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Info",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Daemon status changed from %d to %d",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CoreAnalytics",
+  "category" : "client",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 6424,
+        "imageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Versions\/A\/CoreAnalytics",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.530962+0000",
+  "machTimestamp" : 27437054247968,
+  "personaName" : "",
+  "eventMessage" : "Daemon status changed from 0 to 1",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 767679800231067908,
+  "processID" : 88391,
+  "senderProgramCounter" : 6424,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Received configuration update from daemon (initial)",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CoreAnalytics",
+  "category" : "client",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 7876,
+        "imageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Versions\/A\/CoreAnalytics",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:13.532085+0000",
+  "machTimestamp" : 27437054274928,
+  "personaName" : "",
+  "eventMessage" : "Received configuration update from daemon (initial)",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 767683124535754756,
+  "processID" : 88391,
+  "senderProgramCounter" : 7876,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Entering exit handler.",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CoreAnalytics",
+  "category" : "client",
+  "personaType" : -1,
+  "threadID" : 77439635,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45096,
+        "imageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Versions\/A\/CoreAnalytics",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:18.692757+0000",
+  "machTimestamp" : 27437178131058,
+  "personaName" : "",
+  "eventMessage" : "Entering exit handler.",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 767684176802742276,
+  "processID" : 88391,
+  "senderProgramCounter" : 45096,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Queueing exit procedure onto XPC queue. Any further messages sent will be discarded. activeSendTransactions=%d",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CoreAnalytics",
+  "category" : "client",
+  "personaType" : -1,
+  "threadID" : 77439635,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 106340,
+        "imageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Versions\/A\/CoreAnalytics",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:18.692762+0000",
+  "machTimestamp" : 27437178131183,
+  "personaName" : "",
+  "eventMessage" : "Queueing exit procedure onto XPC queue. Any further messages sent will be discarded. activeSendTransactions=0",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 767684825342803972,
+  "processID" : 88391,
+  "senderProgramCounter" : 106340,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Cancelling XPC connection. Any further reply handler invocations will not retry messages",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CoreAnalytics",
+  "category" : "client",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 51480,
+        "imageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Versions\/A\/CoreAnalytics",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:18.693235+0000",
+  "machTimestamp" : 27437178142522,
+  "personaName" : "",
+  "eventMessage" : "Cancelling XPC connection. Any further reply handler invocations will not retry messages",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 767681617002233860,
+  "processID" : 88391,
+  "senderProgramCounter" : 51480,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 83580,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:18.693237+0000",
+  "machTimestamp" : 27437178142566,
+  "personaName" : "",
+  "eventMessage" : "[0x7482df6e40] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25243313833771012,
+  "processID" : 88391,
+  "senderProgramCounter" : 83580,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "XPC connection invalidated (daemon unloaded\/disabled)",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CoreAnalytics",
+  "category" : "client",
+  "personaType" : -1,
+  "threadID" : 77439210,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 67108,
+        "imageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Versions\/A\/CoreAnalytics",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:18.693258+0000",
+  "machTimestamp" : 27437178143076,
+  "personaName" : "",
+  "eventMessage" : "XPC connection invalidated (daemon unloaded\/disabled)",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 767684370076270596,
+  "processID" : 88391,
+  "senderProgramCounter" : 67108,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Exiting exit handler.",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CoreAnalytics",
+  "category" : "client",
+  "personaType" : -1,
+  "threadID" : 77439635,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45168,
+        "imageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Versions\/A\/CoreAnalytics",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:18.693308+0000",
+  "machTimestamp" : 27437178144288,
+  "personaName" : "",
+  "eventMessage" : "Exiting exit handler.",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 767684275586990084,
+  "processID" : 88391,
+  "senderProgramCounter" : 45168,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439240,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:18.698369+0000",
+  "machTimestamp" : 27437178265754,
+  "personaName" : "",
+  "eventMessage" : "[0x7482df70c0] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x7482df6d00.peer[67177].0x7482df70c0",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25250490724122628,
+  "processID" : 88391,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439240,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 83580,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:18.698490+0000",
+  "machTimestamp" : 27437178268643,
+  "personaName" : "",
+  "eventMessage" : "[0x7482df6d00] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25243313833771012,
+  "processID" : 88391,
+  "senderProgramCounter" : 83580,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] invalidated because the client process (pid %d) either cancelled the connection or exited",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 77439240,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 91324,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:18.698505+0000",
+  "machTimestamp" : 27437178269017,
+  "personaName" : "",
+  "eventMessage" : "[0x7482df70c0] invalidated because the client process (pid 67177) either cancelled the connection or exited",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 25241162055155716,
+  "processID" : 88391,
+  "senderProgramCounter" : 91324,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Entering exit handler.",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CoreAnalytics",
+  "category" : "client",
+  "personaType" : -1,
+  "threadID" : 77439635,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45096,
+        "imageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Versions\/A\/CoreAnalytics",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:18.698659+0000",
+  "machTimestamp" : 27437178272700,
+  "personaName" : "",
+  "eventMessage" : "Entering exit handler.",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 767684176802742276,
+  "processID" : 88391,
+  "senderProgramCounter" : 45096,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Queueing exit procedure onto XPC queue. Any further messages sent will be discarded. activeSendTransactions=%d",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CoreAnalytics",
+  "category" : "client",
+  "personaType" : -1,
+  "threadID" : 77439635,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 106340,
+        "imageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Versions\/A\/CoreAnalytics",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:18.698661+0000",
+  "machTimestamp" : 27437178272760,
+  "personaName" : "",
+  "eventMessage" : "Queueing exit procedure onto XPC queue. Any further messages sent will be discarded. activeSendTransactions=0",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 767684825342803972,
+  "processID" : 88391,
+  "senderProgramCounter" : 106340,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Exiting exit handler.",
+  "userID" : 501,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.CoreAnalytics",
+  "category" : "client",
+  "personaType" : -1,
+  "threadID" : 77439635,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45168,
+        "imageUUID" : "BD3F050B-5131-3206-A468-4B4F18965F11"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/Library\/Developer\/PrivateFrameworks\/CoreSimulator.framework\/Versions\/A\/Resources\/bin\/simctl",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Versions\/A\/CoreAnalytics",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-07 16:03:18.698770+0000",
+  "machTimestamp" : 27437178275355,
+  "personaName" : "",
+  "eventMessage" : "Exiting exit handler.",
+  "processImageUUID" : "A9F26CDD-1971-3BD1-8DD3-0D53B9D541C7",
+  "traceID" : 767684275586990084,
+  "processID" : 88391,
+  "senderProgramCounter" : 45168,
+  "parentActivityIdentifier" : 0
+}]

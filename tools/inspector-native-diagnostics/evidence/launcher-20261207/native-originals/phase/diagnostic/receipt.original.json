@@ -1,0 +1,247 @@
+{
+  "argv": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "spawn",
+    "03100A57-3D45-4E53-BE26-2C66BD48E694",
+    "/Users/m1/builds/cherri-final-inspector-af233cf2/evidence/serialization-build01/owned-stored-graph-witness",
+    "/Users/m1/builds/cherri-next-inspector-observed-import-4343abda/evidence/verification-source-inputs01/stored.plist",
+    "/Users/m1/builds/cherri-next-inspector-observed-import-4343abda/evidence/verification-source-inputs01/unsigned.shortcut",
+    "qa-scroll-editor-next-4343abda-v2",
+    "/Users/m1/builds/cherri-next-inspector-observed-import-4343abda/evidence/verification-source-inputs01/source.cherri",
+    "/Users/m1/builds/cherri-next-inspector-observed-import-4343abda/evidence/verification-source-inputs01/diagnostic.json"
+  ],
+  "completedUTC": "2026-12-07T16:03:18.727345+00:00",
+  "discoveryBudgetSeconds": 7.0,
+  "dispatchEpochMicroseconds": 1796659386641381,
+  "earliestLauncherSampleSeconds": 3.0,
+  "elapsedSeconds": 12.086020165999999,
+  "exitCode": 143,
+  "formalAcceptanceGranted": false,
+  "nativePID": 88391,
+  "nativeTimeoutSeconds": 12,
+  "observations": [
+    {
+      "elapsedSeconds": 0.22433808299999924,
+      "observedUTC": "2026-12-07T16:03:06.865687+00:00",
+      "witnessInventory": {
+        "matchingPIDs": [],
+        "unreadablePIDs": [
+          18665,
+          35620,
+          41372
+        ]
+      }
+    },
+    {
+      "elapsedSeconds": 0.5707691659999998,
+      "observedUTC": "2026-12-07T16:03:07.212126+00:00",
+      "witnessInventory": {
+        "matchingPIDs": [],
+        "unreadablePIDs": [
+          18665,
+          35620,
+          41372,
+          88400
+        ]
+      }
+    },
+    {
+      "elapsedSeconds": 0.8224866249999998,
+      "observedUTC": "2026-12-07T16:03:07.463848+00:00",
+      "witnessInventory": {
+        "matchingPIDs": [],
+        "unreadablePIDs": [
+          18665,
+          35620,
+          41372
+        ]
+      }
+    },
+    {
+      "elapsedSeconds": 1.151539999999999,
+      "observedUTC": "2026-12-07T16:03:07.792895+00:00",
+      "witnessInventory": {
+        "matchingPIDs": [],
+        "unreadablePIDs": [
+          18665,
+          35620,
+          41372
+        ]
+      }
+    },
+    {
+      "elapsedSeconds": 1.4960488329999997,
+      "observedUTC": "2026-12-07T16:03:08.137397+00:00",
+      "witnessInventory": {
+        "matchingPIDs": [],
+        "unreadablePIDs": [
+          18665,
+          35620,
+          41372
+        ]
+      }
+    },
+    {
+      "elapsedSeconds": 1.7353637079999995,
+      "observedUTC": "2026-12-07T16:03:08.376721+00:00",
+      "witnessInventory": {
+        "matchingPIDs": [],
+        "unreadablePIDs": [
+          18665,
+          35620,
+          41372
+        ]
+      }
+    },
+    {
+      "elapsedSeconds": 2.19753925,
+      "observedUTC": "2026-12-07T16:03:08.838883+00:00",
+      "witnessInventory": {
+        "matchingPIDs": [],
+        "unreadablePIDs": [
+          18665,
+          35620,
+          41372
+        ]
+      }
+    },
+    {
+      "elapsedSeconds": 2.474043,
+      "observedUTC": "2026-12-07T16:03:09.115387+00:00",
+      "witnessInventory": {
+        "matchingPIDs": [],
+        "unreadablePIDs": [
+          18665,
+          35620,
+          41372
+        ]
+      }
+    },
+    {
+      "elapsedSeconds": 2.82571175,
+      "observedUTC": "2026-12-07T16:03:09.467067+00:00",
+      "witnessInventory": {
+        "matchingPIDs": [],
+        "unreadablePIDs": [
+          18665,
+          35620,
+          41372
+        ]
+      }
+    },
+    {
+      "elapsedSeconds": 2.9646961659999995,
+      "launcherIdentity": {
+        "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl",
+        "parentPID": 88311,
+        "pid": 88391,
+        "processGroupID": 88391,
+        "startMicroseconds": 687495,
+        "startSeconds": 1796659386,
+        "uid": 501
+      },
+      "observedUTC": "2026-12-07T16:03:09.606040+00:00",
+      "witnessInventory": {
+        "matchingPIDs": [],
+        "unreadablePIDs": [
+          18665,
+          35620,
+          41372
+        ]
+      },
+      "witnessInventoryBeforeSample": {
+        "matchingPIDs": [],
+        "unreadablePIDs": [
+          18665,
+          35620,
+          41372
+        ]
+      }
+    }
+  ],
+  "observedAppleAX": false,
+  "originalImportAccepted": false,
+  "parentReaped": true,
+  "processesAfter": {
+    "matchingPIDs": [],
+    "unreadablePIDs": [
+      18665,
+      35620,
+      41372
+    ]
+  },
+  "sample": {
+    "binary": {
+      "bytes": 706560,
+      "path": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl",
+      "sha256": "3f644d5dc842574dec0124bd9e240c4d55b7b065f69231e03f813876baa00c82"
+    },
+    "confirmedIdentity": {
+      "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl",
+      "parentPID": 88311,
+      "pid": 88391,
+      "processGroupID": 88391,
+      "startMicroseconds": 687495,
+      "startSeconds": 1796659386,
+      "uid": 501
+    },
+    "identity": {
+      "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl",
+      "parentPID": 88311,
+      "pid": 88391,
+      "processGroupID": 88391,
+      "startMicroseconds": 687495,
+      "startSeconds": 1796659386,
+      "uid": 501
+    },
+    "process": {
+      "argv": [
+        "/usr/bin/sample",
+        "88391",
+        "1",
+        "5",
+        "-file",
+        "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/sample/sample.original.txt"
+      ],
+      "completedUTC": "2026-12-07T16:03:13.336359+00:00",
+      "elapsedSeconds": 3.1201975419999997,
+      "exitCode": -15,
+      "parentReaped": true,
+      "pid": 88423,
+      "startedUTC": "2026-12-07T16:03:10.216204+00:00",
+      "stderr": {
+        "bytes": 84,
+        "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/sample/stderr.original.log",
+        "sha256": "a89b9ac76b55224e6bb3857f13cf57df8344c2da5c9afa00f7e9b20de52a1bbd"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/sample/stdout.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timedOut": true
+    },
+    "status": "LAUNCHER_PROCESS_RECORDED",
+    "target": "owned-simctl-launcher"
+  },
+  "sampledPID": 88391,
+  "samplingAndCleanupReserveSeconds": 5.0,
+  "schema": "cherri-owned-launcher-stack-diagnostic/1",
+  "scope": "one-original-witness-with-one-launcher-stack-sample",
+  "startedUTC": "2026-12-07T16:03:06.641351+00:00",
+  "stderr": {
+    "bytes": 52,
+    "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/native/stderr.original.log",
+    "sha256": "bbd6bc5ca84311fb1bb93a586062abfca22761192ea289e38f7b866567c4608c"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/native/stdout.original.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timedOut": true,
+  "verifierInvoked": false,
+  "wholeBudgetSeconds": 16,
+  "workflowExecuted": false
+}

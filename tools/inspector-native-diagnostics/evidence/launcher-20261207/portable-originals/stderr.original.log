@@ -1,0 +1,20 @@
+test_actual_nonzero_output_survives_without_any_sample (__main__.LauncherLifetimeTests.test_actual_nonzero_output_survives_without_any_sample) ... ok
+test_caps_cannot_be_increased_by_the_adapter (__main__.LauncherLifetimeTests.test_caps_cannot_be_increased_by_the_adapter) ... ok
+test_changed_kernel_identity_refuses_before_sample (__main__.LauncherLifetimeTests.test_changed_kernel_identity_refuses_before_sample) ... ok
+test_exact_route_hash_drift_refuses_sampling (__main__.LauncherLifetimeTests.test_exact_route_hash_drift_refuses_sampling) ... ok
+test_existing_witness_refuses_before_starting_child (__main__.LauncherLifetimeTests.test_existing_witness_refuses_before_starting_child) ... ok
+test_foreign_executable_is_not_a_launcher (__main__.LauncherLifetimeTests.test_foreign_executable_is_not_a_launcher) ... ok
+test_identity_work_cannot_consume_sampling_reserve (__main__.LauncherLifetimeTests.test_identity_work_cannot_consume_sampling_reserve) ... ok
+test_intermediate_xcrun_is_never_sampled (__main__.LauncherLifetimeTests.test_intermediate_xcrun_is_never_sampled) ... ok
+test_old_foreign_uid_parent_group_or_pid_refuses_sampling (__main__.LauncherLifetimeTests.test_old_foreign_uid_parent_group_or_pid_refuses_sampling) ... ok
+test_only_exact_new_direct_child_is_sampled_once (__main__.LauncherLifetimeTests.test_only_exact_new_direct_child_is_sampled_once) ... ok
+test_real_deadline_reaps_only_owned_child (__main__.LauncherLifetimeTests.test_real_deadline_reaps_only_owned_child) ... ok
+test_sample_failure_does_not_shorten_or_hide_child_failure (__main__.LauncherLifetimeTests.test_sample_failure_does_not_shorten_or_hide_child_failure) ... ok
+test_unreadable_identity_retains_original_child_output (__main__.LauncherLifetimeTests.test_unreadable_identity_retains_original_child_output) ... ok
+test_witness_already_present_prevents_launcher_sampling (__main__.LauncherLifetimeTests.test_witness_already_present_prevents_launcher_sampling) ... ok
+test_witness_appearing_during_verification_prevents_sample (__main__.LauncherLifetimeTests.test_witness_appearing_during_verification_prevents_sample) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.462s
+
+OK

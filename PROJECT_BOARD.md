@@ -618,3 +618,8 @@ See tools/inspector-native-diagnostics/routing-qualification.json.
 ## 2026-12-07 — Observe the owned Inspector launcher
 
 The retained phase03 log has an 8.652856-second client event gap before SimLaunchHost, which appeared at+11.644727s of the original12s invocation. Current shim/version metadata does not establish a signing fault or justify an alternate route. A separate adapter reuses the original identity/retention helpers and exact witness bytes, observing only one newly-owned route-resolved simctl PID while no witness has appeared. Fifteen new Linux process-lifetime controls pass; all original sources/tests remain exact. Source review and root-owned Mac allocation precede any native run. Original strict model rejection and real AX acceptance stay open. See tools/inspector-native-diagnostics/LAUNCHER_OBSERVATION.md.
+
+
+## 2026-12-07 — Original Inspector launcher observation retained
+
+The one independently reviewed and root-allocated Mac1 diagnostic at b7d98af0 retained a native12.086s timeout and a sample-process timeout without a stack artifact. Original source/input/route pins stayed exact; the owned device returned toShutdown and its lease closed. Selected system logs explicitly allow the witness via the developer-tool environment, so CMS/CT text is not treated as a signing rejection. All original outputs and failures remain in tools/inspector-native-diagnostics/evidence/launcher-20261207/verification.json. No model/import/AX/Inspector acceptance or native retry is implied; old portable tests and compiler/Pure/native builds were not replayed.

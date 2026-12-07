@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/usr/bin/log",
+    "show",
+    "--style",
+    "json",
+    "--info",
+    "--debug",
+    "--timezone",
+    "UTC",
+    "--start",
+    "2026-12-07 16:02:54+0000",
+    "--end",
+    "2026-12-07 16:03:23+0000",
+    "--predicate",
+    "processID == 88311 OR processID == 88391 OR processID == 88423 OR eventMessage CONTAINS[c] \"/cherri-final-inspector-af233cf2/evidence/serialization-build01/owned-stored-graph-witness\""
+  ],
+  "completedUTC": "2026-12-07T16:08:05.486400+00:00",
+  "elapsedSeconds": 1.609156584,
+  "exitCode": 0,
+  "parentReaped": true,
+  "pid": 90668,
+  "startedUTC": "2026-12-07T16:08:03.877039+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01-log01/stderr.original.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 97059,
+    "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01-log01/stdout.original.log",
+    "sha256": "567e796e5f837c593154e17a6ae0f034620bf582c015eb32e014422554d8c92d"
+  },
+  "timedOut": false
+}

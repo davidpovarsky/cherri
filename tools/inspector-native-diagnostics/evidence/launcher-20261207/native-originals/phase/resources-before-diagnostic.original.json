@@ -1,0 +1,53 @@
+{
+  "admitted": true,
+  "at": "2026-12-07T16:02:53.928219+00:00",
+  "availableMemory": 9448928051,
+  "budget": {
+    "diskFloor": 6442450944,
+    "foreignDisk": 4294967296,
+    "foreignMemory": 2147483648,
+    "memoryMargin": 1073741824,
+    "ownDisk": 67108864,
+    "ownMemory": 536870912
+  },
+  "diskFree": 29535776768,
+  "leases": [
+    {
+      "alive": null,
+      "file": "cherri-app-four-ui-eb5f-9762df32c2604fd6a969a7d8377bab64.json",
+      "pid": null,
+      "sha256": "3a79fb1e4ddc4e6123c999bb8c4c8ec29ddf6c7d7049e6b8c55c1c3bbad15643",
+      "state": "reserved",
+      "status": ""
+    },
+    {
+      "alive": false,
+      "file": "pinkha-next-task-stream-255b921a-baseline-r1-20261207-0400-supervisor.json",
+      "pid": 65699,
+      "sha256": "67fe599b92b09e7259857705b9709aa8dd90983d1f1388c51b41c04c05489002",
+      "state": "running",
+      "status": "closure_pending"
+    },
+    {
+      "alive": false,
+      "file": "2085ac0ed0527a02e0eb4736.json",
+      "pid": 81267,
+      "sha256": "a2dca441e93a301dc03b2151da58c1fc33997f6f6df47eddbbe10aa9adebb7e0",
+      "state": "running",
+      "status": ""
+    }
+  ],
+  "maxUserProcesses": 3500,
+  "memoryMetric": "original phase03 memory_pressure percentage times hw.memsize",
+  "memoryPressureOriginal": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 55%\n",
+  "selectedProcesses": [],
+  "userProcesses": 1495,
+  "witnessProcesses": {
+    "matchingPIDs": [],
+    "unreadablePIDs": [
+      18665,
+      35620,
+      41372
+    ]
+  }
+}

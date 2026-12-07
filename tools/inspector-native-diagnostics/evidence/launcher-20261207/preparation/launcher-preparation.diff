@@ -1,0 +1,117 @@
+--- original-phase03-producer.original.py
++++ launcher-phase01-producer.py
+@@ -17,7 +17,8 @@
+ import time
+ 
+ sys.dont_write_bytecode = True
+-ROOT = Path('/Users/m1/builds/cherri-final-inspector-af233cf2')
++ROOT = Path('/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6')
++PREVIOUS = Path('/Users/m1/builds/cherri-final-inspector-af233cf2')
+ OLD = Path('/Users/m1/builds/cherri-next-inspector-observed-import-4343abda')
+ DEVICE = '03100A57-3D45-4E53-BE26-2C66BD48E694'
+ HOST = '109bcd84-6a7a-475f-9c53-0cf427912d04'
+@@ -25,11 +26,11 @@
+ DEVICE_PLIST = Path('/Users/m1/Library/Developer/CoreSimulator/Devices') / DEVICE / 'device.plist'
+ LEASE_ROOT = Path('/Users/m1/.local/state/mac-storage/leases')
+ LOCK_ROOT = Path('/Users/m1/.local/state/mac-storage/locks')
+-LEASE = LEASE_ROOT / 'cherri-final-inspector-serialization-af233cf2-phase03.json'
+-OUT = ROOT / 'evidence/serialization-phase03'
+-WRAPPER = ROOT / 'source-serialization-observation01/sample_owned_witness.py'
+-EXECUTABLE = ROOT / 'evidence/serialization-build01/owned-stored-graph-witness'
+-ORIGINAL_SOURCE = ROOT / 'source-serialization-observation01/owned_stored_graph_witness.m'
++LEASE = LEASE_ROOT / 'cherri-continuous-inspector-launcher-11243ca6-phase01.json'
++OUT = ROOT / 'evidence/launcher-phase01'
++WRAPPER = ROOT / 'source/sample_owned_launcher.py'
++EXECUTABLE = PREVIOUS / 'evidence/serialization-build01/owned-stored-graph-witness'
++ORIGINAL_SOURCE = PREVIOUS / 'source-serialization-observation01/owned_stored_graph_witness.m'
+ INPUTS = OLD / 'evidence/verification-source-inputs01'
+ START = time.monotonic()
+ 
+@@ -110,16 +111,15 @@
+               'ownDisk': int(1.5 * 1024**3) if boot else 64 * 1024**2,
+               'foreignMemory': max(2 * 1024**3, foreign_memory),
+               'ownMemory': int(2.5 * 1024**3) if boot else 512 * 1024**2,
+-              'memoryMargin': 1024**3, 'userProcessBuffer': 300}
++              'memoryMargin': 1024**3}
+     observation = {'at': now(), 'diskFree': shutil.disk_usage(ROOT).free, 'memoryPressureOriginal': memory,
+                    'availableMemory': total * int(match.group(1)) // 100,
+                    'memoryMetric': 'original phase03 memory_pressure percentage times hw.memsize',
+                    'userProcesses': user_count, 'maxUserProcesses': int(tiny(['/usr/sbin/sysctl', '-n', 'kern.maxprocperuid'])),
+                    'selectedProcesses': selected, 'leases': leases, 'budget': budget,
+-                   'witnessProcesses': diagnostic.exact_processes(EXECUTABLE)}
++                   'witnessProcesses': diagnostic.original.exact_processes(EXECUTABLE)}
+     observation['admitted'] = (observation['diskFree'] >= budget['diskFloor'] + budget['foreignDisk'] + budget['ownDisk']
+         and observation['availableMemory'] >= budget['foreignMemory'] + budget['ownMemory'] + budget['memoryMargin']
+-        and (not boot or observation['userProcesses'] + 300 < observation['maxUserProcesses'])
+         and not observation['witnessProcesses']['matchingPIDs'])
+     return observation
+ 
+@@ -154,9 +154,9 @@
+ 
+ 
+ require(sys.platform == 'darwin' and socket.gethostname() == HOST, 'HOST_IDENTITY')
+-require(sha(WRAPPER) == '4b351020f524970132afc410de3e9ccf286fa873e925fd207c474f02ffae7520', 'FROZEN_DIAGNOSTIC')
++require(sha(WRAPPER) == '6519949f819e6a7ac83ecfbb8e4cb9015bafe8e3e2c673554c921ffd0e2460f9', 'FROZEN_DIAGNOSTIC')
+ require(sha(OWNER) == '02830645f67583e97644c5004b94120f30aeb22772e8c56a3b93be0befde184d', 'ORIGINAL_OWNER')
+-require(sha(ROOT / 'evidence/serialization-build01/receipt.original.json') == 'b1680d1109c9319e9097f0ab09ee802686a4b60afc4e19f28e21e64052eb87c9', 'ORIGINAL_BUILD_RECEIPT')
++require(sha(PREVIOUS / 'evidence/serialization-build01/receipt.original.json') == 'b1680d1109c9319e9097f0ab09ee802686a4b60afc4e19f28e21e64052eb87c9', 'ORIGINAL_BUILD_RECEIPT')
+ require(sha(OLD / 'source/tools/inspector-owned-capture/owned_stored_graph_witness.m') == 'ce49032981ae426a81082c5b0271613e08d9a998ab5ce139944a04348f35e360', 'PARENT_SOURCE_PRESERVED')
+ require(sha(OLD / 'evidence/native-witness-build01/owned-stored-graph-witness') == '82a5e7d46ac22add246892ef7e486389cf50c5024a7a2e9bde0f072635c708cc', 'PARENT_BINARY_PRESERVED')
+ require(not OUT.exists() and not LEASE.exists(), 'CREATE_ONLY_PHASE')
+@@ -165,11 +165,11 @@
+ spec = importlib.util.spec_from_file_location('original_diagnostic', WRAPPER)
+ diagnostic = importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(diagnostic)
+-pins = {EXECUTABLE: diagnostic.EXECUTABLE_SHA, ORIGINAL_SOURCE: diagnostic.SOURCE_SHA,
+-        **{INPUTS / name: digest for name, digest in diagnostic.PINS.items()}}
++pins = {EXECUTABLE: diagnostic.EXECUTABLE_SHA256, ORIGINAL_SOURCE: diagnostic.WITNESS_SOURCE_SHA256,
++        **{INPUTS / name: digest for name, digest in diagnostic.original.PINS.items()}}
+ require(all(sha(path) == expected for path, expected in pins.items()), 'ORIGINAL_BYTE_PINS')
+-write(OUT / 'inputs-before.original.json', {str(p): diagnostic.pin(p) for p in pins})
+-protected_workspaces = [ROOT, OLD, Path('/Users/m1/builds/cherri-next-inspector-capture-4343abda'),
++write(OUT / 'inputs-before.original.json', {str(p): diagnostic.original.pin(p) for p in pins})
++protected_workspaces = [ROOT, PREVIOUS, OLD, Path('/Users/m1/builds/cherri-next-inspector-capture-4343abda'),
+                         Path('/Users/m1/builds/cherri-next-inspector-continuation-4343abda')]
+ locks = []
+ for workspace in protected_workspaces:
+@@ -179,16 +179,19 @@
+     fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+     locks.append(handle)
+ state = {'schema': 'cherri-final-original-stack-phase/1', 'startedUTC': now(), 'status': 'INCOMPLETE',
+-         'wrapperSourceCommit': '55ab14de564ae59df1e39bfa1fa1c44bb41993d1',
++         'wrapperSourceCommit': 'b7d98af0e933abf7ad96bc93c9a2e9baea2bc2c8',
+          'nativeWitnessSourceCommit': '1926182e72fe36d372c25270918300c750a34dcb',
+          'diagnosticSuccessorExecutableSHA256': '46fbf5bc3cc5166221704a720b2fa236b204af4f1ca998930d122e6f14f9da6c',
+-         'wrapperAdaptation': {'sourceSHA256': 'd1614833f08a66af04ee0388136f12f988d5b97820debdb442480f164def7447', 'generatedSHA256': '4b351020f524970132afc410de3e9ccf286fa873e925fd207c474f02ffae7520', 'changedConstantsOnly': ['EXECUTABLE_SHA','SOURCE_SHA']},
++         'wrapperAdaptation': {'originalHelperSHA256': 'd1614833f08a66af04ee0388136f12f988d5b97820debdb442480f164def7447', 'separateReviewedAdapterSHA256': '6519949f819e6a7ac83ecfbb8e4cb9015bafe8e3e2c673554c921ffd0e2460f9', 'originalHelperChanged': False},
++         'rootReviewSHA256': '0a1ed12292bc970b1e9a0ef0e01b01dd2256ba76b2a1bed7182e8bb2de4141ca',
++         'preparationOriginalProducerSHA256': 'e9a989ec2965bda5ae1e1c7b20c8c6167f470d0f3393bc43818a9de619c45664',
++         'processCountAdmission': 'Removed by explicit Mac AGENTS owner directive20261202; observed counts remain diagnostic only',
+          'nativeInvocationCount': 0, 'workflowExecuted': False, 'observedAppleAX': False,
+          'originalImportAccepted': False, 'formalAcceptanceGranted': False, 'verifierInvoked': False}
+ lease = {'state': 'running', 'status': 'running', 'pid': os.getpid(),
+-         'owner': 'agent-1c880612cccd471d88dd5de5158aa544', 'conversation': 'conv-af233cf22d2443939141e6dae31df01d',
++         'owner': 'agent-9221ee8da3aa4f39bc7365bd8fc1d490', 'conversation': 'conv-11243ca6bb2d485eacb9f4d7ca21e6a5',
+          'workspace': str(ROOT), 'deviceUDID': DEVICE, 'task': '1221197106347577',
+-         'phase': 'one-original-witness-with-one-stack-sample', 'startedUTC': state['startedUTC'],
++         'phase': 'one-original-witness-with-one-launcher-stack-sample', 'startedUTC': state['startedUTC'],
+          'diskBudgetBytes': int(1.5 * 1024**3), 'memoryBudgetBytes': int(2.5 * 1024**3),
+          'producerSHA256': sha(Path(__file__)), 'diagnosticSHA256': sha(WRAPPER)}
+ booted_here = False
+@@ -207,13 +210,15 @@
+     write(OUT / 'resources-before-diagnostic.original.json', before)
+     require(before['admitted'], 'NOT_DISPATCHED_DIAGNOSTIC_CAPACITY')
+     admission = {'schema': 'cherri-inspector-stack-diagnostic-admission/1',
+-                 'scope': 'one-original-witness-with-one-stack-sample', 'host': HOST, 'deviceUdid': DEVICE,
++                 'scope': 'one-original-witness-with-one-launcher-stack-sample', 'host': HOST, 'deviceUdid': DEVICE,
+                  'deviceLeaseOwned': True, 'capacityAccepted': True, 'observedUTC': before['at'],
+                  'executable': str(EXECUTABLE), 'originalWitnessSource': str(ORIGINAL_SOURCE),
+                  'inputs': str(INPUTS), 'output': str(OUT / 'diagnostic'),
+                  'deviceLock': str(LOCK_ROOT / 'cherri-final-inspector-af233cf2-diagnostic.lock'),
+                  'devicePlist': str(DEVICE_PLIST)}
+     write(OUT / 'admission.original.json', admission)
++    state['diagnosticControllerDispatched'] = True
++    state['nativeInvocationCount'] = None  # Unknown until the original child receipt exists.
+     native = process('diagnostic-process', [sys.executable, '-B', str(WRAPPER), '--admission', str(OUT / 'admission.original.json'), '--out', str(OUT / 'diagnostic')], 25)
+     receipt = OUT / 'diagnostic/receipt.original.json'
+     if receipt.exists():

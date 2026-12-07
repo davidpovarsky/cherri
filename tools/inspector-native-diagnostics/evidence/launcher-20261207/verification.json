@@ -1,0 +1,497 @@
+{
+  "atUTC": "2026-12-07T16:17:36.073942+00:00",
+  "codePins": {
+    "tools/inspector-native-diagnostics/sample_owned_launcher.py": "6519949f819e6a7ac83ecfbb8e4cb9015bafe8e3e2c673554c921ffd0e2460f9",
+    "tools/inspector-native-diagnostics/sample_owned_witness.py": "d1614833f08a66af04ee0388136f12f988d5b97820debdb442480f164def7447",
+    "tools/inspector-native-diagnostics/test_sample_owned_launcher.py": "9761fdac839f2d7d4fd986e6a363cd803a660feb1eb20de508db64c6d8348b45",
+    "tools/inspector-native-diagnostics/test_sample_owned_witness.py": "59e17e7cf4d6d5779a9daaf2bb2344a65433004d7a09a7bf93ddda218de47844",
+    "tools/inspector-owned-capture/owned_stored_graph_witness.m": "be1f7fe7631ad0ab981bedddd2c460e33f3f6e33d2435ae85c1926187b1fb013"
+  },
+  "evidenceFiles": {
+    "README.md": {
+      "bytes": 5254,
+      "sha256": "e7452ccd27aa922c8da7353563e58371649db9737ed12a9575ea54e3f77213d0"
+    },
+    "native-originals/device-after.original.plist": {
+      "bytes": 729,
+      "sha256": "5963f9b3779644ceb54041bce890cc0c797adf187847714bcfe37ec0e2044e59"
+    },
+    "native-originals/dispatch-guard.original.json": {
+      "bytes": 2043,
+      "sha256": "3f85a0e269a871c7d598504e1bd56e6f73d7e85cb64d5f726ca77e6d8ceede64"
+    },
+    "native-originals/intake.original.json": {
+      "bytes": 12356,
+      "sha256": "3bc292d7b7d46af97bbf574537c4579e5647240952b4c7b19780c226e87f27a2"
+    },
+    "native-originals/lease-finished.original.json": {
+      "bytes": 886,
+      "sha256": "748a0e18cf4a24d30770b756da1468729209282bcb47b0d74851eb65822e4409"
+    },
+    "native-originals/phase/admission.original.json": {
+      "bytes": 1072,
+      "sha256": "4f3976c20a597cd71cddd7e26db13b6bf3d6e99d3ba8d9c61d87a0646e79641d"
+    },
+    "native-originals/phase/boot/process.original.json": {
+      "bytes": 527,
+      "sha256": "1daa3f230a589df08ea82c8699647029bb71e2a184ed5536852a4d0d61d8549f"
+    },
+    "native-originals/phase/boot/stderr.original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/boot/stdout.original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/bootstatus/process.original.json": {
+      "bytes": 536,
+      "sha256": "85448411a9edb542d7a52052b18d12ed9c4216c45c4e4b895306c10940479223"
+    },
+    "native-originals/phase/bootstatus/stderr.original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/bootstatus/stdout.original.log": {
+      "bytes": 146,
+      "sha256": "582300592b0801c1686bd2ab570611a7cb8b39d5bfa2f8d909c4850a95e9d489"
+    },
+    "native-originals/phase/diagnostic-process/process.original.json": {
+      "bytes": 866,
+      "sha256": "a09a3a9c889b408bc48ca0e29385485596a4c1098457b7f035fde76834ed0967"
+    },
+    "native-originals/phase/diagnostic-process/stderr.original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/diagnostic-process/stdout.original.log": {
+      "bytes": 319,
+      "sha256": "5ea51ab99cc9f9e63d6b441d4f9f7ae1456c8ab851b79dac9ca35b729b726926"
+    },
+    "native-originals/phase/diagnostic/admission.original.json": {
+      "bytes": 1072,
+      "sha256": "4f3976c20a597cd71cddd7e26db13b6bf3d6e99d3ba8d9c61d87a0646e79641d"
+    },
+    "native-originals/phase/diagnostic/inputs-after.original.json": {
+      "bytes": 3467,
+      "sha256": "7767860ff386d9d602de5c0ebd9f3db0b5376b18537f9cae286fe0a93ff3ea9d"
+    },
+    "native-originals/phase/diagnostic/inputs-before.original.json": {
+      "bytes": 3329,
+      "sha256": "cafcb857a82eb09d0901c7c55e8974d6087f56179ed9940d7803b8977a0d7fe1"
+    },
+    "native-originals/phase/diagnostic/native/stderr.original.log": {
+      "bytes": 52,
+      "sha256": "bbd6bc5ca84311fb1bb93a586062abfca22761192ea289e38f7b866567c4608c"
+    },
+    "native-originals/phase/diagnostic/native/stdout.original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/diagnostic/processes-before.original.json": {
+      "bytes": 95,
+      "sha256": "ef7b3ed0bd2e987130e0992c59c11ae9ead2fb93f2e231fb3cc29bcf5f5c8920"
+    },
+    "native-originals/phase/diagnostic/receipt.original.json": {
+      "bytes": 7353,
+      "sha256": "eb7e209689b1bb5c8b90a01dd01396132146cb51586c4e1ee447bb538ffaccc8"
+    },
+    "native-originals/phase/diagnostic/sample/stderr.original.log": {
+      "bytes": 84,
+      "sha256": "a89b9ac76b55224e6bb3857f13cf57df8344c2da5c9afa00f7e9b20de52a1bbd"
+    },
+    "native-originals/phase/diagnostic/sample/stdout.original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/inputs-before.original.json": {
+      "bytes": 2146,
+      "sha256": "6ed3978410c2e1eecb12dc3b352eaf7cdfb065f038d37ff4ede6bdc32350bdcb"
+    },
+    "native-originals/phase/producer.original.py": {
+      "bytes": 15002,
+      "sha256": "d10001d50ab7a443acdfe5d29c2a08d0718c088a2cff6610de9c0b854fa13b85"
+    },
+    "native-originals/phase/receipt.original.json": {
+      "bytes": 4131,
+      "sha256": "b0daa7ffbfa0cb6e877ae5651a24a1b90caacb07da64e71c66134f0d868eca49"
+    },
+    "native-originals/phase/resources-before-boot.original.json": {
+      "bytes": 1568,
+      "sha256": "778de9ef0ea53a34fc2b49d468ee61eb96eb9a22deb1af0b0d443b5bf7369c0f"
+    },
+    "native-originals/phase/resources-before-diagnostic.original.json": {
+      "bytes": 1552,
+      "sha256": "fb9da2f67132d2e3fe7d84207230d5118738382654252e940e91ea4fac0777c1"
+    },
+    "native-originals/phase/shutdown/process.original.json": {
+      "bytes": 531,
+      "sha256": "66326396060edcb88333667b7c59af3a73bd79d1d857021ae258750888c3922a"
+    },
+    "native-originals/phase/shutdown/stderr.original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/shutdown/stdout.original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/sentinel-job.original.json": {
+      "bytes": 9804,
+      "sha256": "0da235a0bee51ffb84f4abe968c7ab296b09537666c93536dbe1a96b78c2a312"
+    },
+    "native-originals/source-transfer.original.json": {
+      "bytes": 2659,
+      "sha256": "26f942f62bf58b48e11d2bfaa78b59885d10eaa677062ed2d93dd93428121f5b"
+    },
+    "owned-log-originals/intake.original.json": {
+      "bytes": 1255,
+      "sha256": "db91425a622afd7d5716c1b8318ce26c25226b0d36fd5553353333c207bb6c27"
+    },
+    "owned-log-originals/process.original.json": {
+      "bytes": 1149,
+      "sha256": "8df8e3c2f48d4b3065de368da42cbda749b2eeafd27aa73b1f3091197f77a8f9"
+    },
+    "owned-log-originals/stderr.original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "owned-log-originals/stdout.original.log": {
+      "bytes": 97059,
+      "sha256": "567e796e5f837c593154e17a6ae0f034620bf582c015eb32e014422554d8c92d"
+    },
+    "portable-originals/receipt.original.json": {
+      "bytes": 1534,
+      "sha256": "4f545789ac219c2ff4c8fa74b154ca1d06872a115efd4848da4c74674849497d"
+    },
+    "portable-originals/source-before.original.json": {
+      "bytes": 675,
+      "sha256": "9db69279a5300562bced87cc818da8b6e3bdbc0c6fceb908f30d22022a2b36f3"
+    },
+    "portable-originals/stderr.original.log": {
+      "bytes": 2219,
+      "sha256": "278ebf2fbfdf452347185e5ee217a1147fcf358061880c83725e507c75982310"
+    },
+    "portable-originals/stdout.original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preparation/launcher-phase01-producer.py": {
+      "bytes": 15002,
+      "sha256": "d10001d50ab7a443acdfe5d29c2a08d0718c088a2cff6610de9c0b854fa13b85"
+    },
+    "preparation/launcher-preparation.diff": {
+      "bytes": 9215,
+      "sha256": "e95d8bc4abedcc12e0099866792e63c96af8e29cedd906f2bbc46588dcb7d3b1"
+    },
+    "preparation/launcher-preparation.original.json": {
+      "bytes": 914,
+      "sha256": "d0e192d5468414c06082dfc9ef9dacafb28a47d793bdedb15d921a8c5e731ce4"
+    },
+    "preparation/launcher-source-review-packet.json": {
+      "bytes": 3019,
+      "sha256": "4dcef81e48c9d78b7b5d160f1a7914bf4a72452fe2887bb740e6004e15bb91f5"
+    },
+    "preparation/mac1-AGENTS-readback.original.json": {
+      "bytes": 304,
+      "sha256": "935a992e373354280704b942535ea626f7b892a1e4b3bdf9bfe0e81886fb0b03"
+    },
+    "preparation/original-phase03-producer.original.py": {
+      "bytes": 14509,
+      "sha256": "e9a989ec2965bda5ae1e1c7b20c8c6167f470d0f3393bc43818a9de619c45664"
+    },
+    "reviews/adapter-peer.original.json": {
+      "bytes": 5343,
+      "sha256": "3517660c67abf3ed1c988855425204f5db97a63c33d919b2504372a95b20a6c0"
+    },
+    "reviews/preparation-peer-review.original.json": {
+      "bytes": 4138,
+      "sha256": "9339473e565e8cc5c8dc9514658541240aececbb59386b4ed90eba85a39e96c4"
+    },
+    "reviews/root-source-review.original.json": {
+      "bytes": 877,
+      "sha256": "0a1ed12292bc970b1e9a0ef0e01b01dd2256ba76b2a1bed7182e8bb2de4141ca"
+    }
+  },
+  "evidenceFilesBase": "directory containing this verification.json; all keys including README.md are relative",
+  "externalOperationalWitnesses": {
+    "installedSampleManual": {
+      "path": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-log01-originals01/sample-manual.original.1",
+      "sha256": "fdd0929543a726027215630b471e1fe4d551e7c8cdd8d3cbba4e0c6ea8195853"
+    },
+    "macOwnerPolicy": {
+      "path": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/prepared/mac1-AGENTS.original.md",
+      "sha256": "5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc"
+    }
+  },
+  "formalAcceptanceGranted": false,
+  "modelPayloadCaptured": false,
+  "nativeBuilds": 0,
+  "nativeElapsedSeconds": 12.086020166,
+  "nativeExitCode": 143,
+  "nativeInvocationCount": 1,
+  "nativeTimedOut": true,
+  "observedAppleAX": false,
+  "oldTestsReplayed": 0,
+  "originalCopies": {
+    "native-originals/device-after.original.plist": {
+      "bytes": 729,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/device-after.original.plist",
+      "sha256": "5963f9b3779644ceb54041bce890cc0c797adf187847714bcfe37ec0e2044e59"
+    },
+    "native-originals/dispatch-guard.original.json": {
+      "bytes": 2043,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/dispatch-guard.original.json",
+      "sha256": "3f85a0e269a871c7d598504e1bd56e6f73d7e85cb64d5f726ca77e6d8ceede64"
+    },
+    "native-originals/intake.original.json": {
+      "bytes": 12356,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/intake.original.json",
+      "sha256": "3bc292d7b7d46af97bbf574537c4579e5647240952b4c7b19780c226e87f27a2"
+    },
+    "native-originals/lease-finished.original.json": {
+      "bytes": 886,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/lease-finished.original.json",
+      "sha256": "748a0e18cf4a24d30770b756da1468729209282bcb47b0d74851eb65822e4409"
+    },
+    "native-originals/phase/admission.original.json": {
+      "bytes": 1072,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/admission.original.json",
+      "sha256": "4f3976c20a597cd71cddd7e26db13b6bf3d6e99d3ba8d9c61d87a0646e79641d"
+    },
+    "native-originals/phase/boot/process.original.json": {
+      "bytes": 527,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/boot/process.original.json",
+      "sha256": "1daa3f230a589df08ea82c8699647029bb71e2a184ed5536852a4d0d61d8549f"
+    },
+    "native-originals/phase/boot/stderr.original.log": {
+      "bytes": 0,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/boot/stderr.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/boot/stdout.original.log": {
+      "bytes": 0,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/boot/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/bootstatus/process.original.json": {
+      "bytes": 536,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/bootstatus/process.original.json",
+      "sha256": "85448411a9edb542d7a52052b18d12ed9c4216c45c4e4b895306c10940479223"
+    },
+    "native-originals/phase/bootstatus/stderr.original.log": {
+      "bytes": 0,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/bootstatus/stderr.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/bootstatus/stdout.original.log": {
+      "bytes": 146,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/bootstatus/stdout.original.log",
+      "sha256": "582300592b0801c1686bd2ab570611a7cb8b39d5bfa2f8d909c4850a95e9d489"
+    },
+    "native-originals/phase/diagnostic-process/process.original.json": {
+      "bytes": 866,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/diagnostic-process/process.original.json",
+      "sha256": "a09a3a9c889b408bc48ca0e29385485596a4c1098457b7f035fde76834ed0967"
+    },
+    "native-originals/phase/diagnostic-process/stderr.original.log": {
+      "bytes": 0,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/diagnostic-process/stderr.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/diagnostic-process/stdout.original.log": {
+      "bytes": 319,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/diagnostic-process/stdout.original.log",
+      "sha256": "5ea51ab99cc9f9e63d6b441d4f9f7ae1456c8ab851b79dac9ca35b729b726926"
+    },
+    "native-originals/phase/diagnostic/admission.original.json": {
+      "bytes": 1072,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/diagnostic/admission.original.json",
+      "sha256": "4f3976c20a597cd71cddd7e26db13b6bf3d6e99d3ba8d9c61d87a0646e79641d"
+    },
+    "native-originals/phase/diagnostic/inputs-after.original.json": {
+      "bytes": 3467,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/diagnostic/inputs-after.original.json",
+      "sha256": "7767860ff386d9d602de5c0ebd9f3db0b5376b18537f9cae286fe0a93ff3ea9d"
+    },
+    "native-originals/phase/diagnostic/inputs-before.original.json": {
+      "bytes": 3329,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/diagnostic/inputs-before.original.json",
+      "sha256": "cafcb857a82eb09d0901c7c55e8974d6087f56179ed9940d7803b8977a0d7fe1"
+    },
+    "native-originals/phase/diagnostic/native/stderr.original.log": {
+      "bytes": 52,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/diagnostic/native/stderr.original.log",
+      "sha256": "bbd6bc5ca84311fb1bb93a586062abfca22761192ea289e38f7b866567c4608c"
+    },
+    "native-originals/phase/diagnostic/native/stdout.original.log": {
+      "bytes": 0,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/diagnostic/native/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/diagnostic/processes-before.original.json": {
+      "bytes": 95,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/diagnostic/processes-before.original.json",
+      "sha256": "ef7b3ed0bd2e987130e0992c59c11ae9ead2fb93f2e231fb3cc29bcf5f5c8920"
+    },
+    "native-originals/phase/diagnostic/receipt.original.json": {
+      "bytes": 7353,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/diagnostic/receipt.original.json",
+      "sha256": "eb7e209689b1bb5c8b90a01dd01396132146cb51586c4e1ee447bb538ffaccc8"
+    },
+    "native-originals/phase/diagnostic/sample/stderr.original.log": {
+      "bytes": 84,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/diagnostic/sample/stderr.original.log",
+      "sha256": "a89b9ac76b55224e6bb3857f13cf57df8344c2da5c9afa00f7e9b20de52a1bbd"
+    },
+    "native-originals/phase/diagnostic/sample/stdout.original.log": {
+      "bytes": 0,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/diagnostic/sample/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/inputs-before.original.json": {
+      "bytes": 2146,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/inputs-before.original.json",
+      "sha256": "6ed3978410c2e1eecb12dc3b352eaf7cdfb065f038d37ff4ede6bdc32350bdcb"
+    },
+    "native-originals/phase/producer.original.py": {
+      "bytes": 15002,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/producer.original.py",
+      "sha256": "d10001d50ab7a443acdfe5d29c2a08d0718c088a2cff6610de9c0b854fa13b85"
+    },
+    "native-originals/phase/receipt.original.json": {
+      "bytes": 4131,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/receipt.original.json",
+      "sha256": "b0daa7ffbfa0cb6e877ae5651a24a1b90caacb07da64e71c66134f0d868eca49"
+    },
+    "native-originals/phase/resources-before-boot.original.json": {
+      "bytes": 1568,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/resources-before-boot.original.json",
+      "sha256": "778de9ef0ea53a34fc2b49d468ee61eb96eb9a22deb1af0b0d443b5bf7369c0f"
+    },
+    "native-originals/phase/resources-before-diagnostic.original.json": {
+      "bytes": 1552,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/resources-before-diagnostic.original.json",
+      "sha256": "fb9da2f67132d2e3fe7d84207230d5118738382654252e940e91ea4fac0777c1"
+    },
+    "native-originals/phase/shutdown/process.original.json": {
+      "bytes": 531,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/shutdown/process.original.json",
+      "sha256": "66326396060edcb88333667b7c59af3a73bd79d1d857021ae258750888c3922a"
+    },
+    "native-originals/phase/shutdown/stderr.original.log": {
+      "bytes": 0,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/shutdown/stderr.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/phase/shutdown/stdout.original.log": {
+      "bytes": 0,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/phase/shutdown/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-originals/sentinel-job.original.json": {
+      "bytes": 9804,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/sentinel-job.original.json",
+      "sha256": "0da235a0bee51ffb84f4abe968c7ab296b09537666c93536dbe1a96b78c2a312"
+    },
+    "native-originals/source-transfer.original.json": {
+      "bytes": 2659,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-phase01-originals01/source-transfer.original.json",
+      "sha256": "26f942f62bf58b48e11d2bfaa78b59885d10eaa677062ed2d93dd93428121f5b"
+    },
+    "owned-log-originals/intake.original.json": {
+      "bytes": 1255,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-log01-originals01/intake.original.json",
+      "sha256": "db91425a622afd7d5716c1b8318ce26c25226b0d36fd5553353333c207bb6c27"
+    },
+    "owned-log-originals/process.original.json": {
+      "bytes": 1149,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-log01-originals01/process.original.json",
+      "sha256": "8df8e3c2f48d4b3065de368da42cbda749b2eeafd27aa73b1f3091197f77a8f9"
+    },
+    "owned-log-originals/stderr.original.log": {
+      "bytes": 0,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-log01-originals01/stderr.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "owned-log-originals/stdout.original.log": {
+      "bytes": 97059,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/mac1-launcher-log01-originals01/stdout.original.log",
+      "sha256": "567e796e5f837c593154e17a6ae0f034620bf582c015eb32e014422554d8c92d"
+    },
+    "portable-originals/receipt.original.json": {
+      "bytes": 1534,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/portable01/receipt.original.json",
+      "sha256": "4f545789ac219c2ff4c8fa74b154ca1d06872a115efd4848da4c74674849497d"
+    },
+    "portable-originals/source-before.original.json": {
+      "bytes": 675,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/portable01/source-before.original.json",
+      "sha256": "9db69279a5300562bced87cc818da8b6e3bdbc0c6fceb908f30d22022a2b36f3"
+    },
+    "portable-originals/stderr.original.log": {
+      "bytes": 2219,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/portable01/stderr.original.log",
+      "sha256": "278ebf2fbfdf452347185e5ee217a1147fcf358061880c83725e507c75982310"
+    },
+    "portable-originals/stdout.original.log": {
+      "bytes": 0,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/portable01/stdout.original.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preparation/launcher-phase01-producer.py": {
+      "bytes": 15002,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/prepared/launcher-phase01-producer.py",
+      "sha256": "d10001d50ab7a443acdfe5d29c2a08d0718c088a2cff6610de9c0b854fa13b85"
+    },
+    "preparation/launcher-preparation.diff": {
+      "bytes": 9215,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/prepared/launcher-preparation.diff",
+      "sha256": "e95d8bc4abedcc12e0099866792e63c96af8e29cedd906f2bbc46588dcb7d3b1"
+    },
+    "preparation/launcher-preparation.original.json": {
+      "bytes": 914,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/prepared/launcher-preparation.original.json",
+      "sha256": "d0e192d5468414c06082dfc9ef9dacafb28a47d793bdedb15d921a8c5e731ce4"
+    },
+    "preparation/launcher-source-review-packet.json": {
+      "bytes": 3019,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/prepared/launcher-source-review-packet.json",
+      "sha256": "4dcef81e48c9d78b7b5d160f1a7914bf4a72452fe2887bb740e6004e15bb91f5"
+    },
+    "preparation/mac1-AGENTS-readback.original.json": {
+      "bytes": 304,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/prepared/mac1-AGENTS-readback.original.json",
+      "sha256": "935a992e373354280704b942535ea626f7b892a1e4b3bdf9bfe0e81886fb0b03"
+    },
+    "preparation/original-phase03-producer.original.py": {
+      "bytes": 14509,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/prepared/original-phase03-producer.original.py",
+      "sha256": "e9a989ec2965bda5ae1e1c7b20c8c6167f470d0f3393bc43818a9de619c45664"
+    },
+    "reviews/adapter-peer.original.json": {
+      "bytes": 5343,
+      "originalPath": "/mnt/development/cherri-continuous-apple-voicememos-11243ca6/evidence/inspector-peer-review01/receipt.json",
+      "sha256": "3517660c67abf3ed1c988855425204f5db97a63c33d919b2504372a95b20a6c0"
+    },
+    "reviews/preparation-peer-review.original.json": {
+      "bytes": 4138,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/preparation-peer-review.original.json",
+      "sha256": "9339473e565e8cc5c8dc9514658541240aececbb59386b4ed90eba85a39e96c4"
+    },
+    "reviews/root-source-review.original.json": {
+      "bytes": 877,
+      "originalPath": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/evidence/root-source-review.original.json",
+      "sha256": "0a1ed12292bc970b1e9a0ef0e01b01dd2256ba76b2a1bed7182e8bb2de4141ca"
+    }
+  },
+  "rootReviewSHA256": "0a1ed12292bc970b1e9a0ef0e01b01dd2256ba76b2a1bed7182e8bb2de4141ca",
+  "sampleSourceStatusMeaning": "Process facts retained, not a stack-capture success",
+  "sampleTimedOut": true,
+  "schema": "cherri-inspector-launcher-failed-observation-proof/1",
+  "source": "b7d98af0e933abf7ad96bc93c9a2e9baea2bc2c8",
+  "sourcePinsBase": "repository root",
+  "stackArtifactCaptured": false,
+  "status": "NATIVE_TIMEOUT_SAMPLE_TIMEOUT_NO_STACK_NO_ACCEPTANCE",
+  "workflowExecuted": false
+}

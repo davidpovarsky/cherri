@@ -1,0 +1,28 @@
+{
+  "atUTC": "2026-12-07T16:02:42.187040+00:00",
+  "caps": {
+    "boot": 30,
+    "bootstatus": 90,
+    "native": 12,
+    "nativeEnvelope": 16,
+    "outerController": 25,
+    "ownedShutdown": 25
+  },
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "oneInvocation": true,
+  "pins": {
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/simctl": "3aa7fb5fe56ffa521705ebd884d23750e9005ce51c2b51c48d96bca1b09ef932",
+    "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Info.plist": "3bc5759780e6f287d643f498447a28526ae7aa97bf34178a58ecd63b1dc739b8",
+    "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl": "3f644d5dc842574dec0124bd9e240c4d55b7b065f69231e03f813876baa00c82",
+    "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/prepared/launcher-phase01-producer.py": "d10001d50ab7a443acdfe5d29c2a08d0718c088a2cff6610de9c0b854fa13b85",
+    "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/source/sample_owned_launcher.py": "6519949f819e6a7ac83ecfbb8e4cb9015bafe8e3e2c673554c921ffd0e2460f9",
+    "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/source/sample_owned_witness.py": "d1614833f08a66af04ee0388136f12f988d5b97820debdb442480f164def7447",
+    "/Users/m1/builds/cherri-final-inspector-af233cf2/evidence/serialization-build01/owned-stored-graph-witness": "46fbf5bc3cc5166221704a720b2fa236b204af4f1ca998930d122e6f14f9da6c",
+    "/Users/m1/builds/cherri-final-inspector-af233cf2/source-serialization-observation01/owned_stored_graph_witness.m": "be1f7fe7631ad0ab981bedddd2c460e33f3f6e33d2435ae85c1926187b1fb013"
+  },
+  "preparationPeer": "catalog_safari PASS exact d10001d5/e95d8bc4 against e9a989ec; durable receipt pending",
+  "rootAllocation": "One original device boot preparation and one observation, explicitly confirmed; no other device/source changes",
+  "rootReviewSHA256": "0a1ed12292bc970b1e9a0ef0e01b01dd2256ba76b2a1bed7182e8bb2de4141ca",
+  "source": "b7d98af0e933abf7ad96bc93c9a2e9baea2bc2c8",
+  "uid": 501
+}

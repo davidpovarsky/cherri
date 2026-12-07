@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "bootstatus",
+    "03100A57-3D45-4E53-BE26-2C66BD48E694",
+    "-b"
+  ],
+  "capSeconds": 90,
+  "completedUTC": "2026-12-07T16:02:48.620508+00:00",
+  "elapsedSeconds": 5.267505583,
+  "exitCode": 0,
+  "parentReaped": true,
+  "pid": 88169,
+  "startedUTC": "2026-12-07T16:02:43.353130+00:00",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutSHA256": "582300592b0801c1686bd2ab570611a7cb8b39d5bfa2f8d909c4850a95e9d489",
+  "timedOut": false
+}

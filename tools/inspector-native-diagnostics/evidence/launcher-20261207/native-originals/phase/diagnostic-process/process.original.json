@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-B",
+    "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/source/sample_owned_launcher.py",
+    "--admission",
+    "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/admission.original.json",
+    "--out",
+    "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic"
+  ],
+  "capSeconds": 25,
+  "completedUTC": "2026-12-07T16:03:18.776317+00:00",
+  "elapsedSeconds": 24.575401334000002,
+  "exitCode": 0,
+  "parentReaped": true,
+  "pid": 88311,
+  "startedUTC": "2026-12-07T16:02:54.200997+00:00",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutSHA256": "5ea51ab99cc9f9e63d6b441d4f9f7ae1456c8ab851b79dac9ca35b729b726926",
+  "timedOut": false
+}

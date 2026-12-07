@@ -1,0 +1,66 @@
+{
+  "schema": "cherri-independent-inspector-preparation-source-review/1",
+  "atUTC": "2026-12-07T16:02:43.027836+00:00",
+  "reviewer": "agent-6f53a810c3e24994a6f505f796f103a1",
+  "conversation": "conv-11243ca6bb2d485eacb9f4d7ca21e6a5",
+  "status": "PASS_SOURCE_REVIEW",
+  "findings": [],
+  "sourceAdapterCommit": "b7d98af0e933abf7ad96bc93c9a2e9baea2bc2c8",
+  "verifiedFiles": [
+    {
+      "path": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/prepared/launcher-phase01-producer.py",
+      "bytes": 15002,
+      "sha256": "d10001d50ab7a443acdfe5d29c2a08d0718c088a2cff6610de9c0b854fa13b85"
+    },
+    {
+      "path": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/prepared/original-phase03-producer.original.py",
+      "bytes": 14509,
+      "sha256": "e9a989ec2965bda5ae1e1c7b20c8c6167f470d0f3393bc43818a9de619c45664"
+    },
+    {
+      "path": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/prepared/launcher-preparation.diff",
+      "bytes": 9215,
+      "sha256": "e95d8bc4abedcc12e0099866792e63c96af8e29cedd906f2bbc46588dcb7d3b1"
+    },
+    {
+      "path": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/prepared/mac1-AGENTS.original.md",
+      "bytes": 9449,
+      "sha256": "5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc"
+    },
+    {
+      "path": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/prepared/mac1-AGENTS-readback.original.json",
+      "bytes": 304,
+      "sha256": "935a992e373354280704b942535ea626f7b892a1e4b3bdf9bfe0e81886fb0b03"
+    },
+    {
+      "path": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/source/tools/inspector-native-diagnostics/sample_owned_launcher.py",
+      "bytes": 14826,
+      "sha256": "6519949f819e6a7ac83ecfbb8e4cb9015bafe8e3e2c673554c921ffd0e2460f9"
+    },
+    {
+      "path": "/mnt/development/projects/cherri-continuous-inspector-launch-11243ca6/source/tools/inspector-native-diagnostics/sample_owned_witness.py",
+      "bytes": 16550,
+      "sha256": "d1614833f08a66af04ee0388136f12f988d5b97820debdb442480f164def7447"
+    }
+  ],
+  "fullDiffExact": true,
+  "syntaxParsedWithoutExecution": true,
+  "reviewedBoundaries": [
+    "Only new owned workspaces, lease, agent/conversation and reviewed adapter aliases changed; previous original binary/source/input locations remain read-only pins.",
+    "Actual retained Mac1 owner directive explicitly removes numerical process-count admission gates. Process counts remain diagnostic; no OS limits, owner rules, storage or memory reserve is changed.",
+    "Original boot 30s, bootstatus 90s, outer controller 25s and owned shutdown 25s remain; frozen adapter native 12s and whole 16s remain.",
+    "Workspace locks cover new and original roots, foreign active leases are respected, original device identity and state are verified before owned boot, and cleanup is restricted to the owned boot and original owner identity.",
+    "Fresh resource observation supplies admission timestamp, adapter enforces nonnegative age at most 90s, original source/helper/route/binary/input hashes and owned output/device lock.",
+    "Dispatch count remains unknown after outer dispatch until a receipt exists; the frozen adapter creates that receipt only after original xcrun child launch/reaping. Count is dispatch evidence, not proof of witness start or Apple AX success.",
+    "Receipt keys exitCode/timedOut/sample are compatible with the preparation controller; original failures and final cleanup are preserved.",
+    "All native AX/workflow execution/import/formal acceptance flags remain false. Source review neither dispatches a producer nor grants runtime/product/release acceptance."
+  ],
+  "reviewOperations": {
+    "AppleInvocations": 0,
+    "builds": 0,
+    "testReplays": 0,
+    "sourceMutations": 0,
+    "permissionChanges": 0
+  },
+  "reviewerReadFailureRetained": "Initial reviewer path omitted tools/inspector-native-diagnostics and returned FileNotFoundError before any producer. Correct exact repository path was subsequently read and hash-verified; producer/source unchanged."
+}

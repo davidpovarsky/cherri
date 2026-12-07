@@ -1,0 +1,61 @@
+{
+  "atUTC": "2026-12-07T15:56:32.125149+00:00",
+  "builds": 0,
+  "conversation": "conv-11243ca6bb2d485eacb9f4d7ca21e6a5",
+  "diskFreeBefore": 29742686208,
+  "files": {
+    "prepared/launcher-phase01-producer.py": {
+      "bytes": 15002,
+      "sha256": "d10001d50ab7a443acdfe5d29c2a08d0718c088a2cff6610de9c0b854fa13b85"
+    },
+    "source/sample_owned_launcher.py": {
+      "bytes": 14826,
+      "sha256": "6519949f819e6a7ac83ecfbb8e4cb9015bafe8e3e2c673554c921ffd0e2460f9"
+    },
+    "source/sample_owned_witness.py": {
+      "bytes": 16550,
+      "sha256": "d1614833f08a66af04ee0388136f12f988d5b97820debdb442480f164def7447"
+    }
+  },
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "nativeInvocations": 0,
+  "originalPins": {
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/simctl": {
+      "bytes": 1357,
+      "sha256": "3aa7fb5fe56ffa521705ebd884d23750e9005ce51c2b51c48d96bca1b09ef932"
+    },
+    "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Info.plist": {
+      "bytes": 1481,
+      "sha256": "3bc5759780e6f287d643f498447a28526ae7aa97bf34178a58ecd63b1dc739b8"
+    },
+    "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl": {
+      "bytes": 706560,
+      "sha256": "3f644d5dc842574dec0124bd9e240c4d55b7b065f69231e03f813876baa00c82"
+    },
+    "/Users/m1/AGENTS.md": {
+      "bytes": 9449,
+      "sha256": "5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc"
+    },
+    "/Users/m1/builds/cherri-final-inspector-af233cf2/evidence/serialization-build01/owned-stored-graph-witness": {
+      "bytes": 72408,
+      "sha256": "46fbf5bc3cc5166221704a720b2fa236b204af4f1ca998930d122e6f14f9da6c"
+    },
+    "/Users/m1/builds/cherri-final-inspector-af233cf2/evidence/serialization-build01/receipt.original.json": {
+      "bytes": 2081,
+      "sha256": "b1680d1109c9319e9097f0ab09ee802686a4b60afc4e19f28e21e64052eb87c9"
+    },
+    "/Users/m1/builds/cherri-final-inspector-af233cf2/source-serialization-observation01/owned_stored_graph_witness.m": {
+      "bytes": 17455,
+      "sha256": "be1f7fe7631ad0ab981bedddd2c460e33f3f6e33d2435ae85c1926187b1fb013"
+    },
+    "/Users/m1/builds/cherri-next-inspector-capture-4343abda/runs/inspector-01/phase-device-01/owner-record.json": {
+      "bytes": 469,
+      "sha256": "02830645f67583e97644c5004b94120f30aeb22772e8c56a3b93be0befde184d"
+    }
+  },
+  "owner": "agent-9221ee8da3aa4f39bc7365bd8fc1d490",
+  "permissionChanges": false,
+  "rootSourceReviewSHA256": "0a1ed12292bc970b1e9a0ef0e01b01dd2256ba76b2a1bed7182e8bb2de4141ca",
+  "source": "b7d98af0e933abf7ad96bc93c9a2e9baea2bc2c8",
+  "transferredBytes": 46378
+}

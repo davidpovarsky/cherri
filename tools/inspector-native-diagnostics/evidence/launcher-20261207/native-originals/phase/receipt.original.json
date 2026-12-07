@@ -1,0 +1,102 @@
+{
+  "completedUTC": "2026-12-07T16:03:22.874756+00:00",
+  "deviceShutdown": true,
+  "diagnosticControllerDispatched": true,
+  "diagnosticReceiptSHA256": "eb7e209689b1bb5c8b90a01dd01396132146cb51586c4e1ee447bb538ffaccc8",
+  "diagnosticSuccessorExecutableSHA256": "46fbf5bc3cc5166221704a720b2fa236b204af4f1ca998930d122e6f14f9da6c",
+  "elapsedSeconds": 40.647505415999994,
+  "formalAcceptanceGranted": false,
+  "inputsUnchanged": true,
+  "nativeExitCode": 143,
+  "nativeInvocationCount": 1,
+  "nativeTimedOut": true,
+  "nativeWitnessSourceCommit": "1926182e72fe36d372c25270918300c750a34dcb",
+  "observedAppleAX": false,
+  "originalImportAccepted": false,
+  "preparationOriginalProducerSHA256": "e9a989ec2965bda5ae1e1c7b20c8c6167f470d0f3393bc43818a9de619c45664",
+  "processCountAdmission": "Removed by explicit Mac AGENTS owner directive20261202; observed counts remain diagnostic only",
+  "rootReviewSHA256": "0a1ed12292bc970b1e9a0ef0e01b01dd2256ba76b2a1bed7182e8bb2de4141ca",
+  "sample": {
+    "binary": {
+      "bytes": 706560,
+      "path": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl",
+      "sha256": "3f644d5dc842574dec0124bd9e240c4d55b7b065f69231e03f813876baa00c82"
+    },
+    "confirmedIdentity": {
+      "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl",
+      "parentPID": 88311,
+      "pid": 88391,
+      "processGroupID": 88391,
+      "startMicroseconds": 687495,
+      "startSeconds": 1796659386,
+      "uid": 501
+    },
+    "identity": {
+      "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl",
+      "parentPID": 88311,
+      "pid": 88391,
+      "processGroupID": 88391,
+      "startMicroseconds": 687495,
+      "startSeconds": 1796659386,
+      "uid": 501
+    },
+    "process": {
+      "argv": [
+        "/usr/bin/sample",
+        "88391",
+        "1",
+        "5",
+        "-file",
+        "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/sample/sample.original.txt"
+      ],
+      "completedUTC": "2026-12-07T16:03:13.336359+00:00",
+      "elapsedSeconds": 3.1201975419999997,
+      "exitCode": -15,
+      "parentReaped": true,
+      "pid": 88423,
+      "startedUTC": "2026-12-07T16:03:10.216204+00:00",
+      "stderr": {
+        "bytes": 84,
+        "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/sample/stderr.original.log",
+        "sha256": "a89b9ac76b55224e6bb3857f13cf57df8344c2da5c9afa00f7e9b20de52a1bbd"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/cherri-continuous-inspector-launch-11243ca6/evidence/launcher-phase01/diagnostic/sample/stdout.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timedOut": true
+    },
+    "status": "LAUNCHER_PROCESS_RECORDED",
+    "target": "owned-simctl-launcher"
+  },
+  "schema": "cherri-final-original-stack-phase/1",
+  "shutdown": {
+    "argv": [
+      "/usr/bin/xcrun",
+      "simctl",
+      "shutdown",
+      "03100A57-3D45-4E53-BE26-2C66BD48E694"
+    ],
+    "capSeconds": 25,
+    "completedUTC": "2026-12-07T16:03:22.869641+00:00",
+    "elapsedSeconds": 4.0907348750000025,
+    "exitCode": 0,
+    "parentReaped": true,
+    "pid": 88479,
+    "startedUTC": "2026-12-07T16:03:18.778984+00:00",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timedOut": false
+  },
+  "startedUTC": "2026-12-07T16:02:42.239809+00:00",
+  "status": "DIAGNOSTIC_RECORDED_NO_ACCEPTANCE",
+  "verifierInvoked": false,
+  "workflowExecuted": false,
+  "wrapperAdaptation": {
+    "originalHelperChanged": false,
+    "originalHelperSHA256": "d1614833f08a66af04ee0388136f12f988d5b97820debdb442480f164def7447",
+    "separateReviewedAdapterSHA256": "6519949f819e6a7ac83ecfbb8e4cb9015bafe8e3e2c673554c921ffd0e2460f9"
+  },
+  "wrapperSourceCommit": "b7d98af0e933abf7ad96bc93c9a2e9baea2bc2c8"
+}
