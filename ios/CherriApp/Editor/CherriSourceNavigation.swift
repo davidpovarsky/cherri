@@ -239,7 +239,7 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
                 guard let self else { return }
                 self.resolutionScheduled = false
                 guard self.window != nil, let resolved = self.resolved,
-                      let editor = CherriNativeEditorLocator.enclosing(self),
+                      let editor = CherriNativeEditorLocator.enclosing(self, source: self.source),
                       (editor.text ?? "").utf16.elementsEqual(self.source.utf16) else { return }
                 let manager = editor.undoManager
                 let sameSource = self.lastResolvedSource?.utf16.elementsEqual(self.source.utf16) == true
@@ -260,7 +260,7 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
                   documentID == nativeEditorOwner?.documentID,
                   let editor = delivery.nativeEditor(for: ticket, navigation: navigation,
                       source: source, owner: nativeEditorOwner, anchor: self),
-                  CherriNativeEditorLocator.enclosing(self) === editor else {
+                  CherriNativeEditorLocator.enclosing(self, source: self.source) === editor else {
 #if DEBUG
                 if navigation != nil {
                     CherriSourceSelectionTrace.record(.deliveryAdmissionRejected,
@@ -306,7 +306,7 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
                       self.documentID == self.nativeEditorOwner?.documentID,
                       delivery.nativeEditor(for: ticket, navigation: navigation,
                           source: self.source, owner: self.nativeEditorOwner, anchor: self) === editor,
-                      CherriNativeEditorLocator.enclosing(self) === editor else {
+                      CherriNativeEditorLocator.enclosing(self, source: self.source) === editor else {
 #if DEBUG
                     CherriSourceSelectionTrace.record(.queueAdmissionRejected,
                         navigationID: navigation.id, deliveryID: delivery.traceID,
@@ -322,7 +322,7 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
                 editor.layoutIfNeeded()
                 guard delivery.nativeEditor(for: ticket, navigation: navigation,
                           source: self.source, owner: self.nativeEditorOwner, anchor: self) === editor,
-                      CherriNativeEditorLocator.enclosing(self) === editor else {
+                      CherriNativeEditorLocator.enclosing(self, source: self.source) === editor else {
 #if DEBUG
                     CherriSourceSelectionTrace.record(.layoutAdmissionRejected,
                         navigationID: navigation.id, deliveryID: delivery.traceID,
@@ -357,7 +357,7 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
                 guard let self, self.window != nil, self.navigation?.id == navigation.id else { return }
                 self.scheduledID = nil
                 self.completedID = navigation.id
-                guard let editor = CherriNativeEditorLocator.enclosing(self),
+                guard let editor = CherriNativeEditorLocator.enclosing(self, source: navigation.source),
                       (editor.text ?? "").utf16.elementsEqual(navigation.source.utf16),
                       editor.selectedRange == navigation.selection else {
                     self.completed?(navigation.id, false)
@@ -374,11 +374,13 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
     }
 }
 
-/// Resolve only the nearest unambiguous native editor. Callers must additionally
-/// verify their own exact source and selection before using the returned view.
+/// Resolve the nearest unambiguous native editor in the requested source snapshot.
+/// Other SwiftUI text inputs can share the hosting root. Filter by the existing
+/// exact UTF-16 source contract before testing uniqueness; identity, owner, window
+/// and selection still require the caller\'s independent validation.
 @MainActor
 enum CherriNativeEditorLocator {
-    static func enclosing(_ anchor: UIView) -> UITextView? {
+    static func enclosing(_ anchor: UIView, source: String? = nil) -> UITextView? {
         guard anchor.window != nil else { return nil }
         var ancestor = anchor.superview
         for _ in 0..<12 {
@@ -392,7 +394,10 @@ enum CherriNativeEditorLocator {
                 // SwiftUI's accessibilityIdentifier is exposed through AX but
                 // is not necessarily assigned to the underlying UIView.
                 if let editor = view as? UITextView {
-                    if editor.isSelectable, editor.window === anchor.window { matches.append(editor) }
+                    if editor.isSelectable, editor.window === anchor.window,
+                       source.map({ (editor.text ?? "").utf16.elementsEqual($0.utf16) }) ?? true {
+                        matches.append(editor)
+                    }
                     // The original CodeView contains its own non-selectable
                     // UITextView minimap, even when the minimap is hidden.
                     // It is an implementation detail of this editor, not a
@@ -409,7 +414,7 @@ enum CherriNativeEditorLocator {
 #if DEBUG
     /// Observe the unchanged locator after a rejected admission. This never
     /// supplies an editor, authorization, retries or completion to the product.
-    static func traceHierarchy(_ anchor: UIView, observedEditor: UITextView?,
+    static func traceHierarchy(_ anchor: UIView, observedEditor: UITextView?, source: String?,
                                navigationID: UUID?, deliveryID: UUID,
                                owner: CherriSourceNavigation.Owner?) {
         guard CherriSourceSelectionTrace.canRecord else { return }
@@ -427,7 +432,10 @@ enum CherriNativeEditorLocator {
                     visited += 1
                     if visited > 512 { reason = "viewLimit"; break }
                     if let editor = view as? UITextView {
-                        if editor.isSelectable, editor.window === anchor.window { matches.append(editor) }
+                        if editor.isSelectable, editor.window === anchor.window,
+                       source.map({ (editor.text ?? "").utf16.elementsEqual($0.utf16) }) ?? true {
+                        matches.append(editor)
+                    }
                         continue
                     }
                     pending.append(contentsOf: view.subviews)

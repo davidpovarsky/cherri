@@ -41,7 +41,7 @@ final class CherriSourceSelectionDelivery {
     var traceNavigationID: UUID? { navigation?.id }
 
     func traceLocatorHierarchy(at anchor: CherriSourceNavigationReveal.Anchor) {
-        CherriNativeEditorLocator.traceHierarchy(anchor, observedEditor: editor,
+        CherriNativeEditorLocator.traceHierarchy(anchor, observedEditor: editor, source: source,
             navigationID: navigation?.id, deliveryID: id, owner: owner)
     }
 
