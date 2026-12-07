@@ -62,6 +62,8 @@ A separate eight-command semantic CLI cohort passed four complete graph comparis
 
 The native filter's eight renamed API parents passed. The restored upstream filter examples preserve exact parameters, strict round-trips and rejection of unsupported argument shapes. The original per-entry catalog executor passed for all 37 new callables using the source-bound initial results and the two failed-entry repairs; it supplied no native/runtime credit.
 
+The original shared App Intent descriptor gate passed all four controls (five named pass events). The original provenance gate passed after two missing historical commit objects were recovered byte-for-byte from an existing source clone. Its initial failure, the 1,809 original bytes and the repaired gate result are retained; no branch, history, registry entry or assertion was rewritten to obtain the pass. The 190 existing action provenance entries stay unchanged, with 39 new entries recorded separately after the implementation commit.
+
 See [qualification.json](../../testdata/apple-notes-workflows-native/qualification.json) for immutable receipt hashes and exact scope. All initial failures remain failures in their original records.
 
 ## Boundaries and integration
