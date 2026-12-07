@@ -307,6 +307,9 @@ jobs:
           CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/pure-public
           CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/ai-control
           CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/named-production
+          CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values
+          CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport
+          CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison
         shell: bash
         run: |
           set -euo pipefail
@@ -326,7 +329,10 @@ jobs:
             "$CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT" \
             "$CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT" \
             "$CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT" \
-            "$CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR" ; do
+            "$CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR" \
+            "$CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS" \
+            "$CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT" \
+            "$CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT" ; do
             test ! -e "$evidence"
             test ! -L "$evidence"
             mkdir -m 700 -p -- "$evidence"
@@ -353,6 +359,9 @@ jobs:
           CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/pure-public
           CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/ai-control
           CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/named-production
+          CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values
+          CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport
+          CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison
         run: python3 -B tools/p10r15/run_full_go_suite.py --mode acceptance --shard-index ${{ matrix.shard }} --report "$RUNNER_TEMP/corpus-acceptance-suite/cherri-full-go-suite.json"
 
       - name: Preserve original shard discovery and all terminal events
@@ -394,6 +403,11 @@ jobs:
             ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-benchmark.json
             ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/ai-control/rp50-control/original-control-records.json
             ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/named-production/named-production-*/named-production-combined.original.log
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/evidence-manifest.original.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/intake-report.original.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/execution-audit.original.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-complete-local-evidence.json
           if-no-files-found: error
           retention-days: 14
 

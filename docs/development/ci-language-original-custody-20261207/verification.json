@@ -1,0 +1,376 @@
+{
+  "assertionsModified": false,
+  "baseSource": "35e3669c0e984eca2cd7b5a0f299c9e6a9b02d39",
+  "budgetsModified": false,
+  "families": [
+    {
+      "directory": "structured-values",
+      "events": 1356,
+      "hook": "CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS",
+      "outerOriginal": {
+        "path": "/mnt/development/projects/cherri-continuous-ci-11243ca6/evidence/integrated-ci47859897279-originals01/artifacts/cherri-corpus-acceptance-suite-3-47859897279-1/acceptance-3.jsonl",
+        "sha256": "2c08b840233cf3fb2dc83833d4f70388500b48f986e1d9bd8a4dbf20be8e6965",
+        "terminal": {
+          "Action": "pass",
+          "Elapsed": 28.25,
+          "Package": "github.com/electrikmilk/cherri/tools/language-acceptance",
+          "Test": "TestStructuredValueActualProductionEvidence",
+          "Time": "2026-12-07T16:03:02.935414229Z"
+        }
+      },
+      "parent": "TestStructuredValueActualProductionEvidence",
+      "prefix": "structured-values-cohort",
+      "preservationScope": "existing synthetic local unit/native-structure only",
+      "proofs": [
+        "structured-values-intake-*/evidence-manifest.original.json",
+        "structured-values-intake-*/intake-report.original.json",
+        "structured-values-intake-*/execution-audit.original.json"
+      ],
+      "records": 8,
+      "requirements": [
+        "T05",
+        "L01",
+        "F04",
+        "RP20"
+      ],
+      "retainedFiles": [
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-cohort-*/structured-values-cohort-process.json",
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-cohort-*/structured-values-cohort-go.jsonl",
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-cohort-*/structured-values-cohort-stderr.log",
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/evidence-manifest.original.json",
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/intake-report.original.json",
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/execution-audit.original.json"
+      ]
+    },
+    {
+      "directory": "function-transport",
+      "events": 358,
+      "hook": "CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT",
+      "outerOriginal": {
+        "path": "/mnt/development/projects/cherri-continuous-ci-11243ca6/evidence/integrated-ci47859897279-originals01/artifacts/cherri-corpus-acceptance-suite-3-47859897279-1/acceptance-3.jsonl",
+        "sha256": "2c08b840233cf3fb2dc83833d4f70388500b48f986e1d9bd8a4dbf20be8e6965",
+        "terminal": {
+          "Action": "pass",
+          "Elapsed": 3.45,
+          "Package": "github.com/electrikmilk/cherri/tools/language-acceptance",
+          "Test": "TestFunctionTransportActualProductionEvidence",
+          "Time": "2026-12-07T15:58:12.296959452Z"
+        }
+      },
+      "parent": "TestFunctionTransportActualProductionEvidence",
+      "prefix": "function-transport-fn05",
+      "preservationScope": "existing synthetic local unit/native-structure only",
+      "proofs": [
+        "function-transport-evidence.json"
+      ],
+      "records": 2,
+      "requirements": [
+        "FN05"
+      ],
+      "retainedFiles": [
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-fn05-*/function-transport-fn05-process.json",
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-fn05-*/function-transport-fn05-go.jsonl",
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-fn05-*/function-transport-fn05-stderr.log",
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-evidence.json"
+      ]
+    },
+    {
+      "directory": "text-comparison",
+      "events": 222,
+      "hook": "CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT",
+      "outerOriginal": {
+        "path": "/mnt/development/projects/cherri-continuous-ci-11243ca6/evidence/integrated-ci47859897279-originals01/artifacts/cherri-corpus-acceptance-suite-0-47859897279-1/acceptance-0.jsonl",
+        "sha256": "2273ec9cb942b280e95676d337d2b812e34f03b8383f58a5c5603ac61ff0f133",
+        "terminal": {
+          "Action": "pass",
+          "Elapsed": 4.57,
+          "Package": "github.com/electrikmilk/cherri/tools/language-acceptance",
+          "Test": "TestTextComparisonActualProductionEvidence",
+          "Time": "2026-12-07T16:14:14.277718377Z"
+        }
+      },
+      "parent": "TestTextComparisonActualProductionEvidence",
+      "prefix": "n03-text-comparison",
+      "preservationScope": "existing synthetic local unit/native-structure only",
+      "proofs": [
+        "n03-complete-local-evidence.json"
+      ],
+      "records": 2,
+      "requirements": [
+        "N03"
+      ],
+      "retainedFiles": [
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-text-comparison-*/n03-text-comparison-process.json",
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-text-comparison-*/n03-text-comparison-go.jsonl",
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-text-comparison-*/n03-text-comparison-stderr.log",
+        "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-complete-local-evidence.json"
+      ]
+    }
+  ],
+  "fn05AndN03TemporaryAuditCopied": false,
+  "originalCIPassDoesNotRecoverMissingFiles": true,
+  "priorCI": {
+    "missingOriginalsPreservedAsGap": true,
+    "originalMemberCount": 105,
+    "run": 47859897279,
+    "testedSource": "ae43d9534494625da31c337cff15ebb4e0e1237d"
+  },
+  "producerCommandsModified": false,
+  "producerExecutions": 0,
+  "schema": "cherri-original-language-custody-map/1",
+  "sourcePins": [
+    {
+      "bytes": 18844,
+      "gitBlob": "93f2997cdeca45f44163fd6103da515714436c1c",
+      "path": "tools/language-acceptance/editor_contract_execution.go",
+      "sha256": "fc65f90fcd021372e5c9b810b49e290ad47ede7f905f362c4742635ba6613c50",
+      "unchangedSinceCI": true
+    },
+    {
+      "bytes": 12186,
+      "gitBlob": "a5a81b2b979b6c7615cfda8cc369692ab9b30eb9",
+      "path": "tools/language-acceptance/function_transport_execution.go",
+      "sha256": "92c62c1e3de5f4f3b64ac7cbaeb204ef2d262caa4b2412b2b05a996279b42601",
+      "unchangedSinceCI": true
+    },
+    {
+      "bytes": 10318,
+      "gitBlob": "1d50d04dc94d3c396020fae6f28f61db6ebef80e",
+      "path": "tools/language-acceptance/function_transport_execution_test.go",
+      "sha256": "4a5eeac42e4ec431a5d8d4d645d7c24f430ec3c8133c202c4e5668dc6968fb2d",
+      "unchangedSinceCI": true
+    },
+    {
+      "bytes": 9741,
+      "gitBlob": "07e33c682640088d92486b5b629313e37aa60d30",
+      "path": "tools/language-acceptance/state_acceptance_execution.go",
+      "sha256": "b969cbff32bbc943dec39cf4325eb2c6ab79a6f33d977d7855ba1cf7b678614d",
+      "unchangedSinceCI": true
+    },
+    {
+      "bytes": 13672,
+      "gitBlob": "2d2ab6afe094e825d07efcd3608748a182050b09",
+      "path": "tools/language-acceptance/structured_value_execution.go",
+      "sha256": "b971e5a2c628a6fac06f951b0816967daaea348b6de78cf45000585c9c03a074",
+      "unchangedSinceCI": true
+    },
+    {
+      "bytes": 14194,
+      "gitBlob": "7fd80eeca6ad840f6475fc4eb77161c82659cf38",
+      "path": "tools/language-acceptance/structured_value_execution_test.go",
+      "sha256": "203d494a512fd141c68faf6dd2507bb47501893e131be04ccd38463092dec405",
+      "unchangedSinceCI": true
+    },
+    {
+      "bytes": 228736,
+      "gitBlob": "ba085009d94efe1fce5d41a6c271b1a4b2e6bec0",
+      "path": "tools/language-acceptance/structured_value_inventory.json",
+      "sha256": "e13092e2a74d0a41d050d3191e7d1439156c2e27b11785e45b053529c3e2674c",
+      "unchangedSinceCI": true
+    },
+    {
+      "bytes": 9739,
+      "gitBlob": "e7e91ef5d3a240350a60cc85abdd415b81c02a7a",
+      "path": "tools/language-acceptance/text_comparison_execution.go",
+      "sha256": "1b33df356d5cbda65ee81b14a0b59c63e657d5bfe1f8cc22a35890bcc5a16e23",
+      "unchangedSinceCI": true
+    },
+    {
+      "bytes": 14815,
+      "gitBlob": "6507b2810e9a423f7ac70fef090712b58466b44d",
+      "path": "tools/language-acceptance/text_comparison_execution_test.go",
+      "sha256": "53e0a1f258104a40cf8bdc2343d600f43f6484bb977467f1c45cddfda65f93f1",
+      "unchangedSinceCI": true
+    },
+    {
+      "bytes": 21559,
+      "gitBlob": "4c7ec797302b10fb2bdab723d7b597e84671276a",
+      "path": "tools/language-acceptance/text_comparison_inventory.json",
+      "sha256": "06e6fca2f5e96fca6c2917121e8eecccb4dc3ad7266149f29e9b5967d626c107",
+      "unchangedSinceCI": true
+    },
+    {
+      "bytes": 27221,
+      "gitBlob": "f1cc0e4ad7d8f75887836379db7163195fe9379a",
+      "path": "tools/p10r15/run_full_go_suite.py",
+      "sha256": "db5e06d3c8e7064bb9741db171ab600c48b8d2f90bb7970ea9f23df49676fb56",
+      "unchangedSinceCI": true
+    }
+  ],
+  "sourceSHint": "This workflow-only successor does not alter or rebuild frozen S1/D/K.",
+  "staticQualification": {
+    "artifactPaths": [
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-process.json"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-cohort-owned0001/structured-values-cohort-process.json",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-cohort-*/structured-values-cohort-process.json"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-go.jsonl"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-cohort-owned0001/structured-values-cohort-go.jsonl",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-cohort-*/structured-values-cohort-go.jsonl"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-stderr.log"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-cohort-owned0001/structured-values-cohort-stderr.log",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-cohort-*/structured-values-cohort-stderr.log"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/evidence-manifest.original.json"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-owned0001/evidence-manifest.original.json",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/evidence-manifest.original.json"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/intake-report.original.json"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-owned0001/intake-report.original.json",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/intake-report.original.json"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/execution-audit.original.json"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-owned0001/execution-audit.original.json",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/execution-audit.original.json"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-process.json"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-fn05-owned0001/function-transport-fn05-process.json",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-fn05-*/function-transport-fn05-process.json"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-go.jsonl"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-fn05-owned0001/function-transport-fn05-go.jsonl",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-fn05-*/function-transport-fn05-go.jsonl"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-stderr.log"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-fn05-owned0001/function-transport-fn05-stderr.log",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-fn05-*/function-transport-fn05-stderr.log"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-evidence.json"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-evidence.json",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-evidence.json"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-process.json"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-text-comparison-owned0001/n03-text-comparison-process.json",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-text-comparison-*/n03-text-comparison-process.json"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-go.jsonl"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-text-comparison-owned0001/n03-text-comparison-go.jsonl",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-text-comparison-*/n03-text-comparison-go.jsonl"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-stderr.log"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-text-comparison-owned0001/n03-text-comparison-stderr.log",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-text-comparison-*/n03-text-comparison-stderr.log"
+      },
+      {
+        "matchingPatterns": [
+          "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-complete-local-evidence.json"
+        ],
+        "representative": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-complete-local-evidence.json",
+        "sourceDeclaredPath": "${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-complete-local-evidence.json"
+      }
+    ],
+    "checks": {
+      "duplicateYAMLKeysRejected": true,
+      "historicalMissingOriginalsRecovered": false,
+      "hostedRetentionProved": false,
+      "independentReservedPaths": 3,
+      "negativeControlsRejected": 11,
+      "originalCommandTimeoutAndShardCountUnchanged": true,
+      "originalWorkflowSemanticsUnchangedAfterRemovingAdditions": true,
+      "producerExecutions": 0,
+      "sourceDeclaredArtifactsCovered": 14
+    },
+    "negativeControls": [
+      {
+        "control": "missing-execution-hook-structured-values",
+        "reason": "missing or foreign output hook CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS",
+        "result": "REJECTED"
+      },
+      {
+        "control": "missing-execution-hook-function-transport",
+        "reason": "missing or foreign output hook CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT",
+        "result": "REJECTED"
+      },
+      {
+        "control": "missing-execution-hook-text-comparison",
+        "reason": "missing or foreign output hook CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT",
+        "result": "REJECTED"
+      },
+      {
+        "control": "missing-reservation-operand",
+        "reason": "exact guarded reservation absent",
+        "result": "REJECTED"
+      },
+      {
+        "control": "wrong-shard-root",
+        "reason": "missing or foreign output hook CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT",
+        "result": "REJECTED"
+      },
+      {
+        "control": "missing-original-intake-report",
+        "reason": "exact added proof paths absent or expanded",
+        "result": "REJECTED"
+      },
+      {
+        "control": "expanded-unbounded-output-scope",
+        "reason": "exact added proof paths absent or expanded",
+        "result": "REJECTED"
+      },
+      {
+        "control": "upload-only-after-success",
+        "reason": "original workflow semantics changed",
+        "result": "REJECTED"
+      },
+      {
+        "control": "changed-original-command",
+        "reason": "original workflow semantics changed",
+        "result": "REJECTED"
+      },
+      {
+        "control": "changed-original-timeout",
+        "reason": "original workflow semantics changed",
+        "result": "REJECTED"
+      },
+      {
+        "control": "lost-symlink-reservation-guard",
+        "reason": "original workflow semantics changed",
+        "result": "REJECTED"
+      }
+    ],
+    "receiptSHA256": "9d45fd312d07452b222cbb2dae58d74abe0ca7b243e421d2fb3ea07920d73467",
+    "status": "PASS_STATIC_CUSTODY_MAPPING"
+  },
+  "totalDeclaredEvents": 1936,
+  "totalRecords": 12,
+  "totalRequiredArtifactPaths": 14
+}
