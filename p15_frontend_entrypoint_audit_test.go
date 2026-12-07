@@ -272,7 +272,7 @@ const p15RP52ApprovedSwiftRequestCompile = `static func compile(request: CherriE
         let accessed = fileURL?.startAccessingSecurityScopedResource() ?? false
         defer { if accessed { fileURL?.stopAccessingSecurityScopedResource() } }
         let result = try await Task.detached(priority: .userInitiated) {
-            if request.document != nil {
+            if request.document != nil || CherriPreviewSourceMap.requestedVersion(for: request.mode) != nil {
                 return try callDocumentCompileBridge(request: request, signed: signed)
             }
             return try callCompileBridge(source: request.source, name: request.name,
@@ -314,16 +314,22 @@ const p15RP52ApprovedSwiftDocumentRequest = `private struct DocumentCompileReque
         let mode: String
         let buildProfile: String
         let signed: Bool
-        let document: CherriDocumentCompileContext
+        let document: CherriDocumentCompileContext?
+        let previewSourceMapVersion: Int?
+        let deriveUUIDs: Bool?
     }`
 
 const p15RP52ApprovedSwiftDocumentBridge = `private static func callDocumentCompileBridge(request: CherriEditorBuildRequest, signed: Bool) throws -> CompiledShortcut {
-        guard let document = request.document else {
-            throw CompilationDiagnostic(message: "Document compilation requires a document context.", line: 1, column: 1)
-        }
+        // The original JSON bridge accepts nil context for source-only drafts.
+        // This enables its versioned map option without inventing file authority.
+        let previewVersion = CherriPreviewSourceMap.requestedVersion(for: request.mode)
+        // The original compiler's opt-in keeps mapped V2 preview identities
+        // stable across the initial build and each source-preserving rebuild.
         let payload = DocumentCompileRequest(source: request.source, name: request.name,
                                              mode: request.mode, buildProfile: request.buildProfile.rawValue,
-                                             signed: signed, document: document)
+                                             signed: signed, document: request.document,
+                                             previewSourceMapVersion: previewVersion,
+                                             deriveUUIDs: previewVersion == 3 ? true : nil)
         let json = String(decoding: try JSONEncoder().encode(payload), as: UTF8.self)
         let pointer = json.withCString { CherriCompileDocument(UnsafeMutablePointer(mutating: $0)) }
         return try compiledShortcut(decodeBridgeResponse(pointer), request: request)
@@ -341,6 +347,12 @@ const p15RP52ApprovedSwiftCompiledShortcut = `private static func compiledShortc
 
         guard let actualMode = response.mode, actualMode == "v2" || actualMode == "legacy" else {
             throw CompilationDiagnostic(message: "Compiler response did not identify its selected language mode.", line: 1, column: 1)
+        }
+        if let requestedVersion = CherriPreviewSourceMap.requestedVersion(for: request.mode),
+           let map = response.previewSourceMap {
+            guard map.version == requestedVersion, map.mode == actualMode else {
+                throw CompilationDiagnostic(message: "Compiler source-map version does not match this native editing request.", line: 1, column: 1)
+            }
         }
         if let sourceSymbols = response.sourceSymbols {
             _ = try sourceSymbols.validatedNames(for: request, actualMode: actualMode)
@@ -375,6 +387,42 @@ const p15RP52ApprovedSwiftDecode = `private static func decodeBridgeResponse(_ r
         }
         return response
     }`
+
+// The original compiler keeps v3 V2-only. Source-only V2 requests use its
+// existing JSON C ABI; nil document adds no file authority. Reviewed native
+// integrations 2599ccba/a1ff3599/d3eca314 preserve this boundary.
+const p15RP52ApprovedSwiftMappingVersion = `import Foundation
+
+extension CherriPreviewSourceMap {
+    static func requestedVersion(for mode: String) -> Int? {
+        mode == "v2" ? 3 : nil
+    }
+
+    var supportsNativeSourceEditing: Bool {
+        guard version == 3 || entries.allSatisfy({ $0.function == nil }) else { return false }
+        switch (version, mode) {
+        case (1, "v2"), (1, "legacy"), (2, "v2"), (3, "v2"): return true
+        default: return false
+        }
+    }
+
+    var explicitRequestVersion: Int? { version == 1 ? nil : version }
+}`
+
+func p15RP52SwiftMappingVersionError(raw []byte) error {
+	actual, err := p15RP52SwiftTokens(string(raw))
+	if err != nil {
+		return err
+	}
+	expected, err := p15RP52SwiftTokens(p15RP52ApprovedSwiftMappingVersion)
+	if err != nil {
+		return err
+	}
+	if !reflect.DeepEqual(actual, expected) {
+		return fmt.Errorf("Swift source-map policy changed original mode/version authority")
+	}
+	return nil
+}
 
 func p15RP52SwiftEntryError(raw []byte) error {
 	tokens, err := p15RP52SwiftTokens(string(raw))
@@ -611,11 +659,11 @@ func TestP15RP52EntrypointSourceBoundaries(t *testing.T) {
 	for _, fault := range []struct{ name, before, after string }{
 		{"request_mode_dropped", "mode: request.mode, signed: signed", "mode: \"auto\", signed: signed"},
 		{"request_source_dropped", "callCompileBridge(source: request.source", "callCompileBridge(source: \"fallback\""},
-		{"document_branch_dropped", "if request.document != nil {", "if false {"},
+		{"document_branch_dropped", "if request.document != nil || CherriPreviewSourceMap.requestedVersion(for: request.mode) != nil {", "if false {"},
 		{"document_payload_mode_dropped", "mode: request.mode, buildProfile:", "mode: \"legacy\", buildProfile:"},
 		{"document_payload_profile_dropped", "buildProfile: request.buildProfile.rawValue", "buildProfile: \"debug\""},
-		{"document_payload_sign_dropped", "signed: signed, document: document", "signed: false, document: document"},
-		{"document_payload_context_dropped", "signed: signed, document: document", "signed: signed, document: request.document!"},
+		{"document_payload_sign_dropped", "signed: signed, document: request.document", "signed: false, document: request.document"},
+		{"document_payload_context_dropped", "signed: signed, document: request.document", "signed: signed, document: nil"},
 		{"document_json_bridge_bypassed", "CherriCompileDocument(UnsafeMutablePointer(mutating: $0))", "CherriCompile(UnsafeMutablePointer(mutating: $0), nil)"},
 		{"response_document_relabel", "response.document == request.document", "response.document == response.document"},
 		{"response_map_context_dropped", "response.previewSourceMap == nil || response.previewSourceMap?.document == request.document", "true"},
@@ -627,12 +675,22 @@ func TestP15RP52EntrypointSourceBoundaries(t *testing.T) {
 		{"response_memory_release_dropped", p15RP52ApprovedSwiftDecode, strings.Replace(p15RP52ApprovedSwiftDecode, "defer { CherriFree(resultPointer) }", "defer { _ = resultPointer }", 1)},
 		{"request_cancellation_check_dropped", "try Task.checkCancellation()", "_ = Task.isCancelled"},
 		{"request_security_scope_release_dropped", "defer { if accessed { fileURL?.stopAccessingSecurityScopedResource() } }", "defer { _ = accessed }"},
-		{"payload_field_shape_changed", p15RP52ApprovedSwiftDocumentRequest, strings.Replace(p15RP52ApprovedSwiftDocumentRequest, "let document: CherriDocumentCompileContext", "let document: CherriDocumentCompileContext?", 1)},
+		{"payload_field_shape_changed", p15RP52ApprovedSwiftDocumentRequest, strings.Replace(p15RP52ApprovedSwiftDocumentRequest, "let document: CherriDocumentCompileContext?", "let document: String?", 1)},
 		{"duplicate_request_entry", "enum CherriCompiler {", "enum CherriCompiler {\n" + p15RP52ApprovedSwiftRequestCompile},
 		{"duplicate_document_bridge", "enum CherriCompiler {", "enum CherriCompiler {\n" + p15RP52ApprovedSwiftDocumentBridge},
 		{"duplicate_response_decoder", "enum CherriCompiler {", "enum CherriCompiler {\n" + p15RP52ApprovedSwiftDecode},
 		{"duplicate_payload_struct", "enum CherriCompiler {", "enum CherriCompiler {\n" + p15RP52ApprovedSwiftDocumentRequest},
 		{"unknown_compile_overload", "enum CherriCompiler {", "enum CherriCompiler {\nstatic func compile(data: Data) async throws -> CompiledShortcut { fatalError() }\n"},
+		{"v2_preview_branch_dropped", "request.document != nil || CherriPreviewSourceMap.requestedVersion(for: request.mode) != nil", "request.document != nil"},
+		{"document_predicate_dropped", "request.document != nil || CherriPreviewSourceMap.requestedVersion(for: request.mode) != nil", "CherriPreviewSourceMap.requestedVersion(for: request.mode) != nil"},
+		{"preview_dispatch_mode_dropped", "if request.document != nil || CherriPreviewSourceMap.requestedVersion(for: request.mode) != nil", "if request.document != nil || CherriPreviewSourceMap.requestedVersion(for: \"legacy\") != nil"},
+		{"preview_payload_mode_dropped", "let previewVersion = CherriPreviewSourceMap.requestedVersion(for: request.mode)", "let previewVersion = CherriPreviewSourceMap.requestedVersion(for: \"legacy\")"},
+		{"document_payload_preview_version_dropped", "previewSourceMapVersion: previewVersion", "previewSourceMapVersion: nil"},
+		{"document_payload_derive_policy_dropped", "deriveUUIDs: previewVersion == 3 ? true : nil", "deriveUUIDs: false"},
+		{"document_payload_derive_unconditional", "deriveUUIDs: previewVersion == 3 ? true : nil", "deriveUUIDs: true"},
+		{"response_map_version_validation_dropped", "map.version == requestedVersion", "true"},
+		{"response_map_mode_validation_dropped", "map.mode == actualMode", "true"},
+		{"response_map_request_mode_dropped", "if let requestedVersion = CherriPreviewSourceMap.requestedVersion(for: request.mode)", "if let requestedVersion = CherriPreviewSourceMap.requestedVersion(for: \"legacy\")"},
 	} {
 		t.Run("swift_"+fault.name, func(t *testing.T) {
 			corrupt := strings.Replace(string(swiftSource), fault.before, fault.after, 1)
@@ -662,6 +720,39 @@ func TestP15RP52EntrypointSourceBoundaries(t *testing.T) {
 		})
 	}
 
+	// The separate policy input owns the V2-only opt-in and Legacy/Auto
+	// omission. Audit it independently from the bridge's call-site forwarding.
+	mappingSource, err := os.ReadFile("ios/CherriApp/Compiler/CherriPreviewSourceMappingVersion.swift")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Run("actual_swift_map_version", func(t *testing.T) {
+		if err := p15RP52SwiftMappingVersionError(mappingSource); err != nil {
+			t.Fatal(err)
+		}
+	})
+	for _, fault := range []struct{ name, before, after string }{
+		{"legacy_opt_in", "mode == \"v2\" ? 3 : nil", "mode == \"legacy\" ? 3 : nil"},
+		{"auto_opt_in", "mode == \"v2\" ? 3 : nil", "mode == \"auto\" ? 3 : nil"},
+		{"unconditional_opt_in", "mode == \"v2\" ? 3 : nil", "3"},
+		{"v2_downgrade", "mode == \"v2\" ? 3 : nil", "mode == \"v2\" ? 1 : nil"},
+		{"legacy_v3_edit", "case (1, \"v2\"), (1, \"legacy\"), (2, \"v2\"), (3, \"v2\"): return true", "case (1, \"v2\"), (1, \"legacy\"), (2, \"v2\"), (3, \"v2\"), (3, \"legacy\"): return true"},
+		{"unknown_version_edit", "default: return false", "default: return true"},
+		{"function_origin_guard_dropped", "version == 3 || entries.allSatisfy({ $0.function == nil })", "true"},
+		{"version_one_shape_changed", "version == 1 ? nil : version", "version"},
+		{"duplicate_live_extension", "extension CherriPreviewSourceMap {", "extension CherriPreviewSourceMap {}\nextension CherriPreviewSourceMap {"},
+		{"conditional_source", "extension CherriPreviewSourceMap {", "#if false\nextension CherriPreviewSourceMap {}\n#endif\nextension CherriPreviewSourceMap {"},
+	} {
+		t.Run("swift_map_"+fault.name, func(t *testing.T) {
+			if strings.Count(string(mappingSource), fault.before) != 1 {
+				t.Fatal("source corruption target is not unique")
+			}
+			changed := strings.Replace(string(mappingSource), fault.before, fault.after, 1)
+			if p15RP52SwiftMappingVersionError([]byte(changed)) == nil {
+				t.Fatal("Swift source-map authority fault accepted", fault.name)
+			}
+		})
+	}
 	for _, prefix := range []struct{ name, value string }{
 		{"nested_comment", "/* outer /* enum CherriCompiler { invalid } */ end */\n"},
 		{"opaque_interpolation", "let note = \"\\(call(\"enum CherriCompiler { invalid }\"))\"\n"},
