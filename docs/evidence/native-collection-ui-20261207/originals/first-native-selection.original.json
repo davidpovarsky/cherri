@@ -1,0 +1,33 @@
+{
+  "schema": "cherri-native-collection-first-ui-selection/1",
+  "atUTC": "2026-12-07T19:14:29.669075+00:00",
+  "task": "1221204688178310",
+  "sourceBase": "b892b6987e9d1c960c510cfd0b570badbd70898f",
+  "scheme": "CherriFinalNativeAcceptance",
+  "target": "CherriUITests",
+  "testFile": "ios/CherriUITests/NativeSourceParameterUITests.swift",
+  "sourceSHA256": "2d157a1a475e09ecf6d4163b9a38085131bd1ffa5a46dba73ce69c5495c386bf",
+  "onlyTesting": [
+    "CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+    "CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo"
+  ],
+  "methodScope": {
+    "testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact": [
+      "Actual native scalar typing changes first to Hebrew plus cherry emoji",
+      "Subsequent Add empty item and Remove second preserve exact current UTF8/trivia",
+      "Parent Cancel leaves full original document and original compilation unchanged"
+    ],
+    "testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo": [
+      "Add a nested dictionary through actual type menu",
+      "Two dictionary Adds then Remove key preserve key2 and original spacing",
+      "Remove first list item and publish root only after actual valid Save",
+      "One real Undo/Redo restores full original/edited document and preview invalidation"
+    ]
+  },
+  "old8FoundationTests": "Accepted separately; not selected for replay",
+  "otherOldTests": "Not selected for replay",
+  "noDeterministicStaleClosureClaim": true,
+  "run": "NOT_RUN",
+  "build": "NOT_RUN",
+  "destinationAndProducerOwner": "Root selects and freshly admits exact owned simulator/build inputs; no destination or new resource allocation is invented here."
+}

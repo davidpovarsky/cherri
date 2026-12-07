@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-07T19:14:23.601709+00:00",
+  "status": "ACCEPT_ADDITIVE_SOURCE_FOR_NATIVE_QUALIFICATION",
+  "base": "b892b6987e9d1c960c510cfd0b570badbd70898f",
+  "branch": "continuous/native-collection-ui-11243ca6",
+  "path": "ios/CherriUITests/NativeSourceParameterUITests.swift",
+  "candidateSHA256": "2d157a1a475e09ecf6d4163b9a38085131bd1ffa5a46dba73ce69c5495c386bf",
+  "patchSHA256": "d26f091aa9562fd7d1da0db52fc671a57528b4d179fc07900c6ca32db693d132",
+  "oldBytesRecoveredExactly": true,
+  "newLinesOnly": 174,
+  "oldTestsUnchanged": 2,
+  "otherTrackedIOSFilesExact": 354,
+  "newCases": [
+    "testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+    "testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo"
+  ],
+  "sourceReview": "Matches actual production Add Item/Remove item AX contracts, exact authored UTF-8/trivia, draft-only Cancel and atomic parent Save/Undo/Redo; screenshots/hierarchies retained. Existing real document/startup/native input helpers preserved. No app injection or production change.",
+  "scope": "Source-only; no Swift/native tests run. Current-draft continuity, no deterministic stale-closure UI claim. Existing8collection units/prior14 not replayed.",
+  "reviewerCorrection": "review01 chose a marker after the newly inserted blank line and failed its inverse equality; original failure retained. Review02 reconstructs every original byte via equal/insert-only line spans. Candidate2d157 and patchd26 unchanged."
+}

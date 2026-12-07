@@ -1,0 +1,63 @@
+{
+  "schema": "cherri-native-collection-ui-source-proof/1",
+  "atUTC": "2026-12-07T19:17:49.297825+00:00",
+  "agent": "agent-9221ee8da3aa4f39bc7365bd8fc1d490",
+  "conversation": "conv-11243ca6bb2d485eacb9f4d7ca21e6a5",
+  "task": "1221204688178310",
+  "base": "b892b6987e9d1c960c510cfd0b570badbd70898f",
+  "sourceFile": "ios/CherriUITests/NativeSourceParameterUITests.swift",
+  "sourceSHA256": "2d157a1a475e09ecf6d4163b9a38085131bd1ffa5a46dba73ce69c5495c386bf",
+  "additionLines": 174,
+  "originalFileReverseExact": true,
+  "otherTrackedIOSFilesUnchanged": 354,
+  "rootSourceReviewSHA256": "7a24ebfb1a55a41741d5dc2d90cfb8dca36c0acc0c8e6506d78165ab3c4e9e24",
+  "evidenceRelativeRoot": "docs/evidence/native-collection-ui-20261207",
+  "evidenceFiles": [
+    {
+      "path": "originals/before.original.swift",
+      "bytes": 18289,
+      "sha256": "64f1be726ba66ccbfb317646df66cf1dba8fecbde767692d4421d082033aad66"
+    },
+    {
+      "path": "originals/addition.swift",
+      "bytes": 9048,
+      "sha256": "d1debe3e0e3beb16bf9c0e06bca32580b81b2d31f524c46e1f914b933ac0f48f"
+    },
+    {
+      "path": "originals/source.patch",
+      "bytes": 9704,
+      "sha256": "d26f091aa9562fd7d1da0db52fc671a57528b4d179fc07900c6ca32db693d132"
+    },
+    {
+      "path": "originals/receipt.json",
+      "bytes": 1731,
+      "sha256": "3d88ab0f82b02858cfbed550906055f1b8635387a91a81f84d9d0304b8a7ca32"
+    },
+    {
+      "path": "originals/spacing-check.original.json",
+      "bytes": 270,
+      "sha256": "67d4d2a444e871efd2318a564c1f32bccfd8fafa7bc3a66d0e2e510ac8b65f4f"
+    },
+    {
+      "path": "originals/root-source-review.original.json",
+      "bytes": 1480,
+      "sha256": "7a24ebfb1a55a41741d5dc2d90cfb8dca36c0acc0c8e6506d78165ab3c4e9e24"
+    },
+    {
+      "path": "originals/first-native-selection.original.json",
+      "bytes": 1807,
+      "sha256": "05627dfcdcde5283acb3609cddba2538c417f2ed62d69ff41a6337737b3c8d8c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2887,
+      "sha256": "5991ac7750b4d5a93898e6c4079f59bd30cc7bdb0fc1ffb9e92262542d9c51ba"
+    }
+  ],
+  "build": "NOT_RUN",
+  "newUIRuntime": "NOT_RUN",
+  "noDeterministicStaleClosureClaim": true,
+  "productionChanges": false,
+  "oldAcceptedCohortReplay": false,
+  "rootOwnsAppleProducer": true
+}
